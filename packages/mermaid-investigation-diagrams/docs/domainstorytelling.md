@@ -9,13 +9,13 @@ A_Clerk : 01 -- "checks" -> W_Order <- "updates" -- A_Customer id S_Check
 annotate workobject W_Order@S_Check "Reviewed instance"
 ```
 
-Repeated step numbers denote concurrent activities. `id S_...` disambiguates sentences. Actors retain shared identity, while each work object has a distinct instance within each sentence, with its original ID retained as `canonicalId`. Forward and reverse chained activities retain their actual source and target.
+Repeated step numbers denote concurrent activities. `id S_...` disambiguates sentences. Actors retain shared identity, while each work object has a distinct instance within each sentence, with its original ID retained as `canonicalId`. Forward and reverse continuations stay anchored to the latest work object; a new work-object continuation advances that anchor. The initial activity must target a work object.
 
 ## Implemented notation
 
 Actor and work-object declarations accept quoted labels and built-in icon names. Actor icons are person, people and system; object icons are document, folder, call, email, conversation and info. Each has executable SVG drawing code. External icon-pack loading is not supported and is rejected explicitly.
 
-Named groups support block nesting and `in G_...` membership. The renderer shows context cards, parent relations and exact membership labels. It does not silently enclose a shared actor in one context when it participates in several stories. Annotations can target actors, groups, a numbered step (all concurrent sentences), a stable sentence ID or an exact `W_Object@S_Sentence` instance.
+Named groups support block nesting and `in G_...` membership. The renderer shows context cards, parent relations and exact membership labels. It does not silently enclose a shared actor in one context when it participates in several stories. Annotations can target actors, groups, an unambiguous numbered step, a stable sentence ID or an exact `W_Object@S_Sentence` instance. Numeric annotations of a repeated step are rejected; use stable sentence IDs.
 
 `option mode=as_done` and `option mode=as_imagined` declare the viewpoint. When omitted, the displayed viewpoint is `unspecified`; no observational status is invented. Use separate diagrams for different viewpoints. The common title, accessibility and strict metadata grammar is also available. Generic typed node/edge form is supported for programmatic authors; activities require one subject and one object/recipient connection.
 

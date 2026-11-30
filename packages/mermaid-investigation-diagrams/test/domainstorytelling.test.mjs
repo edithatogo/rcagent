@@ -26,7 +26,8 @@ A_Customer : 01 -- "places" -> W_Order -- "to" -> A_Clerk id S_Open
 A_Clerk : 01 -- "reviews" -> W_Order <- "checks" -- A_Customer id S_Close in G_Office
 annotate actor A_Clerk "Handles exceptions"
 annotate group G_Team "Candidate context"
-annotate sentence 01 "Concurrent activities"
+annotate sentence S_Open "First concurrent sentence"
+annotate sentence S_Close "Second concurrent sentence"
 annotate workobject W_Order@S_Close "Reviewed instance"`);
  assert.equal(model.nodes.filter(n=>n.type==='activity').length,4);
  assert.equal(model.nodes.filter(n=>n.type==='work_object').length,2);
@@ -35,7 +36,7 @@ annotate workobject W_Order@S_Close "Reviewed instance"`);
  const objects=model.nodes.filter(n=>n.type==='work_object');
  assert.equal(objects[0].attributes.annotations,undefined);
  assert.deepEqual(objects[1].attributes.annotations,['Reviewed instance']);
- assert.ok(model.nodes.filter(n=>n.type==='activity').every(n=>n.attributes.annotations.includes('Concurrent activities')));
+ assert.ok(model.nodes.filter(n=>n.type==='activity').every(n=>n.attributes.annotations.length === 1));
  const before=structuredClone(model);validate(model);assert.deepEqual(model,before);
 });
 test('explicit sentence IDs disambiguate concurrent activities and unused actors remain declared',()=>{
@@ -54,7 +55,9 @@ for(const [name,source,pattern] of [
  ['bad arrow','A_A : 1 -- "does" <- W_X',/arrows/],
  ['missing label','A_A : 1 -- does -> W_X',/quoted/],
  ['missing chain target','A_A : 1 -- "does" ->',/chain/],
- ['invalid target','A_A : 1 -- "does" -> wrong',/actor\/work-object/],
+ ['invalid target','A_A : 1 -- "does" -> wrong',/work object/],
+ ['initial actor target','A_A : 1 -- "does" -> A_B',/work object/],
+ ['ambiguous numeric annotation','A_A : 1 -- "does" -> W_X\nA_A : 1 -- "checks" -> W_X\nannotate sentence 1 "Ambiguous"',/ambiguous/],
  ['unknown group','A_A : 1 -- "does" -> W_X in G_Missing',/group membership/],
  ['bad sentence ID','A_A : 1 -- "does" -> W_X id wrong',/sentence ID/],
  ['duplicate sentence ID','A_A : 1 -- "does" -> W_X id S_X\nA_A : 2 -- "does" -> W_X id S_X',/duplicate sentence/],
@@ -76,6 +79,7 @@ test('semantic validation rejects malformed typed graph declarations',()=>{
  m=>m.nodes.find(n=>n.type==='activity').attributes.mode='as_done',
  m=>m.edges[0].attributes.kind='causes',m=>m.edges.pop(),
  m=>m.nodes[0].attributes.annotations=1,m=>m.nodes[0].attributes.parent='G_X',
+ m=>m.nodes[0].attributes.icon=['people'],m=>m.options.mode=['unspecified'],
  m=>m.nodes.push({id:'G_X',type:'group',label:'Cyclic',attributes:{parent:'G_X'}})]) {
  const m=valid();change(m);assert.throws(()=>validate(m));
  }
@@ -93,4 +97,17 @@ test('actual Mermaid renders built-in icons, group membership, annotations and s
  assert.ok(document.querySelector('[data-node-type="group"]'));
  assert.match(document.documentElement.textContent,/Groups: Context/);
  assert.match(document.documentElement.textContent,/<script>text only<\/script>/);
+});
+
+test('actor continuations stay anchored to the latest work object in both directions',()=>{
+ const m=valid('domainstorytelling-beta\nA_Sales : 01 -- "hands over" -> W_Lead -- "to" -> A_Consulting -- "and" -> A_Onboarding <- "reviews" -- A_Manager');
+ const object=m.nodes.find(n=>n.type==='work_object');
+ const actions=m.nodes.filter(n=>n.type==='activity');
+ for(const action of actions.slice(1,3)) assert.equal(m.edges.find(e=>e.to===action.id).from,object.id);
+ assert.equal(m.edges.find(e=>e.from===actions[3].id).to,object.id);
+ assert.equal(m.edges.find(e=>e.to===actions[3].id).from,'A_Manager');
+});
+test('an unambiguous numeric sentence annotation resolves its exact sentence',()=>{
+ const m=valid(basic+'\nannotate sentence 01 "One sentence"');
+ assert.deepEqual(m.nodes.find(n=>n.type==='activity').attributes.annotations,['One sentence']);
 });

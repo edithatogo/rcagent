@@ -113,20 +113,24 @@ export function parseDomainstorytelling(source: string): DiagramModel {
     nodes.set(node.id,node); if (!actor) instances.set(key,node); return node;
   }
   for (const story of stories) {
-    let current = entity(story.actor, story);
+    const origin = entity(story.actor, story);
+    let latestWorkObject: DiagramNode | undefined;
     const activities: DiagramNode[] = [];
     for (let position = 0; position < story.parts.length; position += 4) {
       const [left, text, right, target] = story.parts.slice(position, position + 4);
       const forward = left === '--' && right === '->';
       requireCondition(forward || (left === '<-' && right === '--'), `line ${story.line}: invalid activity arrows`);
       requireCondition(target, `line ${story.line}: missing activity target`);
+      if (position === 0) requireCondition(forward && target.startsWith('W_'), `line ${story.line}: the initial activity must target a work object`);
       const next = entity(target,story);
       const activity: DiagramNode = { id:`Activity_${++serial}`,type:'activity',label:quoted(text),attributes:{step:story.step,mode:model.options.mode ?? 'unspecified',sentenceId:story.id,groups:story.groups} };
       nodes.set(activity.id,activity); activities.push(activity);
-      const from = forward ? current : next; const to = forward ? next : current;
+      const anchor = position === 0 ? origin : latestWorkObject;
+      requireCondition(anchor, `line ${story.line}: continuation requires a work object`);
+      const from = forward ? anchor : next; const to = forward ? next : anchor;
       model.edges.push({id:`Link_${++serial}`,from:from.id,to:activity.id,label:'performs or passes',attributes:{kind:'subject'}});
       model.edges.push({id:`Link_${++serial}`,from:activity.id,to:to.id,label:'acts on or passes to',attributes:{kind:'object'}});
-      current = next;
+      if (next.type === 'work_object') latestWorkObject = next;
       requireCondition(nodes.size <= LIMITS.nodes && model.edges.length <= LIMITS.edges, 'expanded story exceeds element limits');
     }
     sentenceActivities.set(story.id,activities);
@@ -144,7 +148,9 @@ export function parseDomainstorytelling(source: string): DiagramModel {
     if (annotation.kind === 'group') { const node = groups.get(annotation.target); if (node) targets = [node]; }
     if (annotation.kind === 'workobject') { const node = instances.get(annotation.target); if (node) targets = [node]; }
     if (annotation.kind === 'sentence') {
-      targets = sentenceActivities.get(annotation.target) ?? stories.filter(story => /^\d+$/.test(annotation.target) && story.step === Number(annotation.target)).flatMap(story => sentenceActivities.get(story.id) ?? []);
+      const matches = stories.filter(story => /^\d+$/.test(annotation.target) && story.step === Number(annotation.target));
+      requireCondition(matches.length <= 1, 'ambiguous numeric sentence annotation; use a stable S_ sentence ID');
+      targets = sentenceActivities.get(annotation.target) ?? matches.flatMap(story => sentenceActivities.get(story.id) ?? []);
     }
     requireCondition(targets.length, `annotation target is unknown: ${annotation.target}`);
     for (const target of targets) { const values = target.attributes.annotations; target.attributes.annotations = [...(stringArray(values) ? values : []),annotation.text]; }
@@ -155,17 +161,18 @@ export function parseDomainstorytelling(source: string): DiagramModel {
 
 export function validateDomainstorytelling(model: DiagramModel): DiagramAnalysis {
   validateStructure(model,['actor','work_object','activity','group'],['icon','groups','parent','step','mode','sentenceId','annotations'],['kind'],['mode']);
-  requireCondition(MODES.includes(String(model.options.mode)), 'story mode must be unspecified, as_done or as_imagined');
+  requireCondition(model.kind === 'domainstorytelling', 'Expected a Domain Storytelling model');
+  requireCondition(typeof model.options.mode === 'string' && MODES.includes(model.options.mode), 'story mode must be unspecified, as_done or as_imagined');
   const nodes = new Map(model.nodes.map(node => [node.id,node]));
   requireCondition(model.nodes.some(node => node.type === 'actor') && model.nodes.some(node => node.type === 'activity'), 'story needs an actor and a numbered activity');
   for (const node of model.nodes) {
     const a = node.attributes;
     if (a.annotations !== undefined) requireCondition(stringArray(a.annotations), 'annotations must be text arrays');
     if (a.groups !== undefined) requireCondition(Array.isArray(a.groups) && a.groups.every(id => typeof id === 'string' && nodes.get(id)?.type === 'group'), 'unknown group membership');
-    if (node.type === 'actor' || node.type === 'work_object') requireCondition((node.type === 'actor' ? ACTOR_ICONS : OBJECT_ICONS).includes(String(a.icon)), 'unsupported icon: use a documented built-in icon');
+    if (node.type === 'actor' || node.type === 'work_object') requireCondition(typeof a.icon === 'string' && (node.type === 'actor' ? ACTOR_ICONS : OBJECT_ICONS).includes(a.icon), 'unsupported icon: use a documented built-in icon');
     if (node.type === 'activity') {
       requireCondition(typeof a.step === 'number' && Number.isSafeInteger(a.step) && a.step > 0, 'activity requires positive integer step');
-      requireCondition(MODES.includes(String(a.mode)) && a.mode === model.options.mode, 'activity viewpoint must match story mode');
+      requireCondition(typeof a.mode === 'string' && MODES.includes(a.mode) && a.mode === model.options.mode, 'activity viewpoint must match story mode');
       requireCondition(model.edges.filter(edge => edge.to === node.id).length === 1 && model.edges.filter(edge => edge.from === node.id).length === 1, 'activity requires one subject and one object/recipient');
     }
     if (node.type === 'group') {
