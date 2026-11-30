@@ -1,0 +1,20 @@
+seips-beta
+title "Synthetic notification work-system comparison"
+accTitle "SEIPS comparison of supplied work-as-done and work-as-imagined descriptions"
+accDescr "Synthetic partial work system. Both views remain separately identified. Only declared interactions are drawn; the comparison does not establish causation or the superiority of either view."
+option mode=comparison
+node person_done person "Operators in observed work" view=as_done canonicalId=operators
+node person_plan person "Operators in written plan" view=as_imagined canonicalId=operators
+node task_done task "Review a shared queue" view=as_done canonicalId=review
+node task_plan task "Review assigned notifications" view=as_imagined canonicalId=review
+node process_done process "Observed notification review" view=as_done
+node process_plan process "Planned notification review" view=as_imagined
+node outcome_done outcome "Review state: not yet established" view=as_done status=unknown
+node outcome_plan outcome "Intended review state" view=as_imagined status=unassessed
+edge interaction_done person_done -> task_done "Declared observed task relationship" kind=interaction
+edge interaction_plan person_plan -> task_plan "Declared planned task relationship" kind=interaction
+edge process_done_link task_done -> process_done "Observed task forms part of process" kind=process
+edge process_plan_link task_plan -> process_plan "Planned task forms part of process" kind=process
+edge outcome_done_link process_done -> outcome_done "Recorded process-outcome relation" kind=outcome status=unknown
+edge outcome_plan_link process_plan -> outcome_plan "Intended process-outcome relation" kind=outcome status=unassessed
+edge compare_processes process_done -> process_plan "Compare supplied process descriptions" kind=comparison
