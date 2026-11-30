@@ -31,23 +31,26 @@
     "parent_issue": "https://github.com/edithatogo/rcagent/issues/3",
     "coordination_issue": "https://github.com/edithatogo/rcagent/issues/125",
     "branch": "docs/decision-models-spec-plan-20261116",
-    "registration_state": "dm01_completed_pending_exact_head_checks_and_merge",
-    "pull_request": "https://github.com/edithatogo/rcagent/pull/147"
+    "registration_state": "dm01_merged_dm02_pending_acceptance",
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/147",
+    "issue": "https://github.com/edithatogo/rcagent/issues/207",
+    "current_pull_request": "https://github.com/edithatogo/rcagent/pull/153"
   },
   "portfolio_number": {
-    "status": "unallocated_pending_coordinator_reconciliation",
-    "reason": "Preserve pending AcciMap and HEAPS registration and shared integration ownership."
+    "status": "allocated_pending_PR143_receipt",
+    "number": 17,
+    "reconciliation": "../../reconciliation/20261130-issues.md"
   },
   "authorisation": {
-    "date": "2026-11-17",
+    "date": "2026-11-30",
     "date_basis": "Australia/Brisbane",
-    "instruction": "Implement DM01, open a PR, check actions pass, then merge.",
-    "current_scope": "DM01_context_sources_study_definition_review_checks_and_merge",
-    "implementation": "DM01_only",
+    "instruction": "Reconcile the conductor tracks and these github issues, then start implementing the tracks one by one.",
+    "current_scope": "reconciliation_and_sequential_reversible_in_scope_implementation",
+    "implementation": "ready_bounded_packages_with_existing_PR_owners_preserved",
     "model_execution": false,
     "dependency_installation": "existing_locked_quality_environment_only",
     "deployment": false,
-    "merge": "user_authorised_bounded_PR147_after_checks",
+    "merge": "existing_shared_integrator_and_applicable_explicit_merge_authority_preserved",
     "shared_contract_acceptance": "existing_coordinator_retained"
   },
   "owners": {
@@ -56,7 +59,7 @@
     "assurance": "frontier-assurance_20261113",
     "death_review_applicability": "death-review_20261113"
   },
-  "autonomy": "complete_DM01_review_checks_and_merge_then_stop_at_named_scope",
+  "autonomy": "continuous-autonomy-with-owner-decision-gates",
   "autonomy_contract": "../../autonomy.json",
   "hard_dependencies": [],
   "phase_dependencies": [
@@ -82,7 +85,7 @@
       "depends_on": [
         "DM01"
       ],
-      "status": "pending"
+      "status": "in_progress_existing_PR153_pending_acceptance"
     },
     {
       "id": "DM03",
@@ -167,7 +170,6 @@
     }
   ],
   "decision_gates": [
-    "DM02 and later packages remain outside the current named DM01 increment",
     "Shared-contract and file-allocation receiving agreement with the existing coordinator",
     "Only genuinely new data, rights, licence, egress, spend, deployment or residual-risk scope beyond established authority"
   ],
@@ -193,6 +195,10 @@
       "date": "2026-11-16",
       "scope": "context_specification_plan_and_repository_documentation_only",
       "evidence": "./planning-evidence.md"
+    },
+    {
+      "date": "2026-11-30",
+      "scope": "Owner requested Conductor/issue reconciliation and sequential reversible implementation; historical DM01-only dispatch is superseded, existing receiving, data and authority gates preserved."
     }
   ],
   "planning_verification": {
@@ -240,5 +246,29 @@
       "tree": "e6706fc1b2406810c726cbe3cdbd24320d837758",
       "delta_from_integrated_quality_input": "H4 acceptance documentation only; no implementation/test/dependency/workflow changes"
     }
+  },
+  "track_number": 17,
+  "latest_reconciliation": {
+    "date": "2026-11-30",
+    "dm01_pr": 147,
+    "dm01_merged": true,
+    "dm01_merge": "96c6fe25ecdaf07875ae205ba74d6404314085f2",
+    "dm02_pr": 153,
+    "dm02_source": "5b00ab7bb65a069d75cd137c81323635744476c2",
+    "dm02_accepted": false,
+    "model_qualification": false,
+    "historical_verification_fields": "Retained as dated publication observations; this current reconciliation supersedes their pending DM01 delivery state."
+  },
+  "historical_authorisation": {
+    "date": "2026-11-17",
+    "date_basis": "Australia/Brisbane",
+    "instruction": "Implement DM01, open a PR, check actions pass, then merge.",
+    "current_scope": "DM01_context_sources_study_definition_review_checks_and_merge",
+    "implementation": "DM01_only",
+    "model_execution": false,
+    "dependency_installation": "existing_locked_quality_environment_only",
+    "deployment": false,
+    "merge": "user_authorised_bounded_PR147_after_checks",
+    "shared_contract_acceptance": "existing_coordinator_retained"
   }
 }

@@ -1,8 +1,24 @@
 # Decision models implementation and verification plan
 
-Status: **DM01 documentation and agent verification complete; exact-head hosted checks and the authorised merge are recorded separately in PR #147**. The earlier specification-only delivery is preserved in [planning-evidence.md](./planning-evidence.md). The 17 November 2026 bounded increment delivers the context, source-admission and frozen study-definition package; DM02–DM11 remain pending.
+Historical 17 November publication state (superseded by the current dispatch section below): **DM01 documentation and agent verification complete; exact-head hosted checks and the authorised merge were recorded separately in PR #147**. The earlier specification-only delivery is preserved in [planning-evidence.md](./planning-evidence.md). The 17 November 2026 bounded increment delivers the context, source-admission and frozen study-definition package; DM02–DM11 remain pending.
 
-Continue automatically through DM01, review, bounded rework, exact-head checks and the authorised merge. Record the recommendation, supporting evidence and safe default. Retain owner decision gates for genuinely new data/rights, spend, egress, deployment and irreversible actions. Stop after DM01; the named increment does not start DM02 or execute a model.
+For that historical increment, the instruction was: continue automatically through DM01, review, bounded rework, exact-head checks and the authorised merge. Record the recommendation, supporting evidence and safe default. Retain owner decision gates for genuinely new data/rights, spend, egress, deployment and irreversible actions. Stop after DM01; the named increment does not start DM02 or execute a model.
+
+## Current dispatch — 30 November 2026
+
+The preceding DM01-only instructions are retained as the historical 17 November
+increment. DM01 merged in PR #147 at 96c6fe25ecdaf07875ae205ba74d6404314085f2.
+The owner has now requested issue reconciliation and sequential implementation:
+continue automatically through ready bounded packages; do not ask for routine
+approval. Record the recommendation and safe default at each checkpoint.
+
+Track 17 now maps to [#207](https://github.com/edithatogo/rcagent/issues/207).
+DM02 is implemented on [#153](https://github.com/edithatogo/rcagent/pull/153) and
+awaits current-base validation and receiving acknowledgement; it is not accepted
+or an unstarted replacement task. Later packages consume the existing DM02
+contract only when their required evidence is present. No model execution or
+clinical qualification follows from this registration. See the
+[reconciliation](../../reconciliation/20261130-issues.md).
 
 ## Execution and ownership contract
 
@@ -37,7 +53,7 @@ The first useful sequence is **DM01 → DM02 → (DM03 and DM04) → DM05 → DM
 - [x] **DM01.3 — Freeze the first research task.** Select a bounded public/synthetic text task, intended user, target hardware, primary material-error contrast, useful-coverage floor, severe-event endpoint and annotation protocol. Fix numerical margins, precision/sample-size plan, threshold selection, split lineage and stopping rules before holdout access; label pilot estimates as exploratory. Preserve existing HDC authority only within its established scope.
 - [x] **Checkpoint A1.** Agent reviewers examine acceptance, evidence integrity and safety/privacy. Publish a source/fit-gap receipt, decision log and ready/blocked map. Do not mark model/runtime or clinical capability supported.
 
-DM01 acceptance: [context and receiving map](./dm01/context-pack.md), [source admission](./dm01/source-admission.md), [frozen study](./dm01/study-protocol.md) and [verification/review receipt](./dm01/verification.md). The original and integrated local full gates retain their environment failures; final-head hosted checks are required before merge. DM02 has not started.
+DM01 acceptance: [context and receiving map](./dm01/context-pack.md), [source admission](./dm01/source-admission.md), [frozen study](./dm01/study-protocol.md) and [verification/review receipt](./dm01/verification.md). The original and integrated local full gates retain their historical environment failures. DM01 subsequently passed its delivery gate and merged through PR #147. DM02 is implemented in the existing PR #153 and remains pending current-base checks and receiving acknowledgement.
 
 - [ ] **DM02.1 — Complete request/output schemas.** Convert the documented primitive/envelope design into versioned JSON Schema and checked Python types in coordinator-allocated files. Freeze provider-native versus canonical semantics, status/error precedence, source/view/hash domains, limits, calibration and thresholds. Keep Pydantic optional and avoid changing canonical safety-work records without receiving agreement.
 - [ ] **DM02.2 — Write independent contract fixtures first.** Cover C01–C42 in the contract appendix, including missing versus null, `found` just below/equal/above 0.5, exclusive/multi-label probabilities, score direction, unit/date/box validation, unsupported runtime features, timeouts and privacy/authority vetoes. Add Hypothesis combinations that exercise real boundary risks.
