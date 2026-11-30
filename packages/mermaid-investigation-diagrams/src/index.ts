@@ -4,11 +4,15 @@ export type { DiagramKind, DiagramModel, DiagramNode, DiagramEdge, DiagramAnalys
 export { bowtie, parseBowtie, validateBowtie } from './bowtie.js';
 export { faulttree, validateFaulttree } from './faulttree.js';
 
+export { eventtree, validateEventtree } from './eventtree.js';
+
 import type { Mermaid } from 'mermaid';
 import { bowtie } from './bowtie.js';
 import { faulttree } from './faulttree.js';
 
-export const investigationDiagrams = [bowtie, faulttree];
+import { eventtree } from './eventtree.js';
+
+export const investigationDiagrams = [bowtie, faulttree, eventtree];
 export async function registerInvestigationDiagrams(mermaid: Mermaid): Promise<void> {
   await mermaid.registerExternalDiagrams(investigationDiagrams);
 }
