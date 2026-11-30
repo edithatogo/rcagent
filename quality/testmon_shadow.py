@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from quality.validation_scope import classify
+from quality.native_receipt import compare, read_receipt
 
 Identity = tuple[str, str, str]
 Report = dict[Identity, str]
@@ -23,6 +24,7 @@ SHA = re.compile(r"[0-9a-f]{40}")
 
 
 def read_report(path: Path) -> Report:
+    """Historical JUnit reader; not used for native shadow qualification."""
     with path.open("rb") as handle:
         data = handle.read(16 * 1024 * 1024 + 1)
     if len(data) > 16 * 1024 * 1024 or b"<!DOCTYPE" in data or b"<!ENTITY" in data:
@@ -77,7 +79,8 @@ def environment_identity() -> str:
 def run_pytest(root: Path, state: Path, label: str, *options: str) -> tuple[int, float]:
     env = {key: value for key, value in os.environ.items() if not key.startswith(("TESTMON_", "TMNET_", "PYTEST_", "COVERAGE_"))}
     env["TESTMON_DATAFILE"] = str(state / "testmon.sqlite")
-    command = (sys.executable, "-m", "pytest", *options, "-o", "junit_family=xunit1", "--junitxml", str(state / f"{label}.xml"))
+    env["RCAGENT_NATIVE_RECEIPT"] = str(state / f"{label}.native.json")
+    command = (sys.executable, "-m", "pytest", "-p", "quality.native_receipt", *options)
     start = time.monotonic()
     result = subprocess.run(command, cwd=root, env=env, check=False, timeout=1800)  # nosec B603 -- fixed local Python module, no shell
     return result.returncode, round(time.monotonic() - start, 3)
@@ -111,19 +114,19 @@ def main() -> int:
         state.mkdir(mode=0o700, parents=False, exist_ok=False)
         code, elapsed = run_pytest(root, state, "seed", "--testmon", "--testmon-noselect")
         full_code, full_elapsed = run_pytest(root, state, "baseline", "--no-testmon")
-        seed = read_report(state / "seed.xml")
-        full = read_report(state / "baseline.xml")
-        if code or full_code or not full or seed != full or not (state / "testmon.sqlite").is_file() or clean_head(root) != head:
+        seed = read_receipt(state / "seed.native.json", code)
+        full = read_receipt(state / "baseline.native.json", full_code)
+        if code or full_code or not full.selected or full.observed != full.selected or seed != full or not (state / "testmon.sqlite").is_file() or clean_head(root) != head or environment_identity() != identity:
             raise ValueError("baseline not qualified; use a new experiment directory")
-        (state / "baseline.json").write_text(json.dumps({"head": head, "root": str(root), "environment": identity, "count": len(full), "seed_seconds": elapsed, "full_seconds": full_elapsed, "database_sha256": digest(state / "testmon.sqlite"), "baseline_sha256": digest(state / "baseline.xml")}), encoding="utf-8")
-        print(f"Baseline recorded: {len(full)} report identities; advisory only.")
+        (state / "baseline.json").write_text(json.dumps({"head": head, "root": str(root), "environment": identity, "count": len(full.selected), "seed_seconds": elapsed, "full_seconds": full_elapsed, "database_sha256": digest(state / "testmon.sqlite"), "baseline_sha256": digest(state / "baseline.native.json")}), encoding="utf-8")
+        print(f"Baseline recorded: {len(full.selected)} exact node identities; seed {elapsed}s; full {full_elapsed}s; advisory only.")
         return 0
     if not state.is_dir() or not (state / "baseline.json").is_file() or (state / "attempt").exists():
         raise ValueError("missing or consumed seed; use a new experiment directory")
     baseline = json.loads((state / "baseline.json").read_text(encoding="utf-8"))
     if baseline["root"] != str(root) or baseline["environment"] != identity or not (state / "testmon.sqlite").is_file():
         raise ValueError("seed checkout, environment or database does not match; run ordinary full validation")
-    if baseline["database_sha256"] != digest(state / "testmon.sqlite") or baseline["baseline_sha256"] != digest(state / "baseline.xml"):
+    if baseline["database_sha256"] != digest(state / "testmon.sqlite") or baseline["baseline_sha256"] != digest(state / "baseline.native.json"):
         raise ValueError("seed bytes changed; run ordinary full validation")
     try:
         scope = classify(diff(root, baseline["head"], head), (), tuple(args.reviewed_python))
@@ -138,25 +141,43 @@ def main() -> int:
             selected_code, selected_seconds = run_pytest(root, state, "selected", "--testmon", "--testmon-nocollect")
         except (OSError, subprocess.SubprocessError):
             selected_error = True
-    full_code, full_seconds = run_pytest(root, state, "full", "--no-testmon")
-    full = read_report(state / "full.xml")
+    full_code = None
+    full_seconds = None
+    full_error = None
+    full = None
+    baseline_full = None
     counts = None
+    try:
+        full_code, full_seconds = run_pytest(root, state, "full", "--no-testmon")
+    except (OSError, subprocess.SubprocessError):
+        full_error = "execution_error"
+    if full_error is None:
+        try:
+            full = read_receipt(state / "full.native.json", full_code)
+            baseline_full = read_receipt(state / "baseline.native.json", 0)
+        except (OSError, ValueError):
+            full_error = "invalid_receipt"
     if scope == "shadow" and not selected_error:
         try:
-            selected = read_report(state / "selected.xml")
-            counts = compare_reports(selected, full)
-            if selected_code not in {0, 1, 5} or (selected_code == 5 and selected) or (selected_code == 0 and not selected):
-                selected_error = True
-        except (OSError, ValueError, ET.ParseError):
+            selected = read_receipt(state / "selected.native.json", selected_code)
+            if full_error is None and full is not None and baseline_full is not None:
+                counts = compare(baseline_full, selected, full)
+        except (OSError, ValueError):
             selected_error = True
-    stable = clean_head(root) == head and environment_identity() == identity
-    collection_stable = full.keys() == read_report(state / "baseline.xml").keys()
-    receipt = {"base": baseline["head"], "head": head, "route": scope, "selected_exit": selected_code, "full_exit": full_code, "selected_seconds": selected_seconds, "full_seconds": full_seconds, "comparison": counts, "selected_error": selected_error, "stable": stable, "collection_stable": collection_stable, "acceptance": False}
+    try:
+        stable = clean_head(root) == head and environment_identity() == identity
+    except (OSError, ValueError, subprocess.SubprocessError, importlib.metadata.PackageNotFoundError):
+        stable = False
+    collection_stable = (
+        full_error is None and full is not None and baseline_full is not None
+        and full.selected == full.observed == baseline_full.selected == baseline_full.observed
+    )
+    receipt = {"base": baseline["head"], "head": head, "route": scope, "selected_exit": selected_code, "full_exit": full_code, "selected_seconds": selected_seconds, "full_seconds": full_seconds, "comparison": counts, "selected_error": selected_error, "full_error": full_error, "stable": stable, "collection_stable": collection_stable, "acceptance": False}
     (state / "comparison.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
     print(json.dumps(receipt, indent=2))
-    if not full or full_code or not stable or not collection_stable or selected_error:
+    if full_error is not None or full is None or not full.selected or full_code or not stable or not collection_stable or selected_error:
         return 1
-    if counts is not None and (counts["omitted_failures"] or counts["outcome_mismatches"] or counts["unexpected_selected"] or selected_code not in {0, 5}):
+    if counts is not None and (any(value for key, value in counts.items() if key not in {"selected", "full"}) or selected_code not in {0, 5}):
         return 1
     return 0
 

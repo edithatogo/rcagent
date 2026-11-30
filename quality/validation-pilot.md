@@ -34,7 +34,7 @@ noselect, nocollect and no-testmon modes and limitations on static resources.
 The [candidate release](https://pypi.org/project/pytest-testmon/2.4.1/) is MIT,
 Python >=3.11, and provides a universal wheel. Its published SHA-256 is in
 testmon-pilot-requirements.txt. This pins the candidate bytes, not publisher
-identity, security or runtime compatibility; PyPI reports no provenance
+identity or security; PyPI reports no provenance
 attestation for the wheel. Do not install into the normal acceptance venv.
 
 Use a dedicated public/synthetic checkout, a disposable external environment,
@@ -54,7 +54,7 @@ Stop if the candidate fails dependency or runtime checks; do not resolve
 missing dependencies by changing the normal lock. On Windows use the
 equivalent environment/interpreter paths. The candidate is not installed
 automatically by the normal sync. Never enable cloud storage, tmnet, or
-shared/hosted testmon caches. Neither SQLite nor JUnit reports are uploaded.
+shared/hosted testmon caches. Neither SQLite nor native reports are uploaded.
 
 Start with a clean, passing baseline that includes the pilot code. Choose a
 fresh, non-existent STATE_DIR outside the checkout, on the same local machine:
@@ -64,8 +64,10 @@ fresh, non-existent STATE_DIR outside the checkout, on the same local machine:
 ```
 
 Seed runs every test twice: first with testmon collection and no selection,
-then without testmon. It requires matching nonempty JUnit report identities
-and outcomes, zero exits, unchanged clean HEAD, and a generated database.
+then without testmon. It requires matching nonempty exact pytest node IDs
+and native setup/call/teardown outcomes, zero exits, unchanged clean HEAD,
+unchanged environment identity, and a generated database. The independent
+unfiltered run supplies the full collection inventory.
 State includes revision, environment fingerprint, report and database hashes.
 Create one reviewed, committed synthetic Python change in the same disposable
 checkout (no change to the pilot itself) and run:
@@ -80,8 +82,12 @@ option for each reviewed path; without it the comparison runs the unfiltered
 oracle only. The runner selects with testmon without updating the baseline
 database, then always executes an unfiltered pytest oracle for a valid seed.
 Unsupported scope executes the unfiltered oracle alone. The JSON receipt
-records counts, timings, missed failures, mismatched outcomes, unexpected
-selected identities, stable source and baseline/full identity parity.
+records counts, timings, missed failures, omitted changed outcomes, outcome
+mismatches, unexpected identities, stable source and baseline/full identity
+parity. A collection or execution failure or invalid receipt still produces
+a failed comparison receipt with bounded error category and available exit
+status. The attempt stays consumed. Native phase outcomes distinguish skip,
+xfail, xpass and strict xpass; incomplete collection or report evidence fails.
 Every receipt declares acceptance false. A failing full oracle remains
 failing even if the selected suite detected the same fault. A stale, missing,
 changed or consumed seed is refused; use ordinary full validation instead.
@@ -104,20 +110,40 @@ run explicitly from the checkout root:
 uv run --no-sync python -m pytest quality/preview-tests -q
 ```
 
-The ordinary full suite remains untouched. This isolated result is not
-pinned-interpreter, pinned-pytest, full-repository or actual-testmon evidence.
-The current executor cannot resolve GitHub/PyPI for a fresh locked clone
-or install the plugin. Full rcagent qualification and measured reduction
-remain pending. JUnit file/class/name is a report identity, not an exact
-pytest node ID; strict skips versus xfail and collection-only identity
-parity need further qualification. Environment identity covers package
-versions, interpreter and platform, not all environment/ignored resources.
-Testmon cannot track arbitrary resource or subprocess dependencies.
-Retain both complete reports and injected regression observations locally.
-Compare actual testmon selections with full runs on reviewed code, resource,
-subprocess and fixture fault examples, then test reproducible exact node
-identities and strict outcome parity before considering gate changes.
-No speedup, gate bypass, scientific or clinical capability is claimed.
+The ordinary full suite remains unchanged. The isolated source prototype
+above is historical; the subsequent qualification-only branch supplied
+actual pinned-runtime and rcagent-suite evidence:
+
+- [Hosted run 46403328515](https://github.com/edithatogo/rcagent/actions/runs/46403328515)
+  at advisory source fabd49f34b17fcc72f73c61d9ba5c4c51ab9415a used
+  Python 3.15.2, pytest 9.2.0 and hash-pinned testmon 2.4.1. All 16
+  preview tests and 12 subtests passed. Both full baseline runs passed
+  3,320 tests with exact node and phase-outcome parity. Seed took 299.747 s;
+  the independent unfiltered baseline took 84.460 s.
+- A single disposable synthetic diagnostic-text change selected 8 tests
+  (0.647 s); the full oracle ran 3,320 (89.111 s). Both detected the same
+  expected failing node with zero omitted failures, omitted changed
+  outcomes, mismatches or unexpected identities. This is one controlled
+  case, not a representative speedup or a reduction in required CI.
+- Cold/warm same-run fresh-venv locked sync took 10.950 s and 0.123 s,
+  with equal installed distributions. Cross-run cache restoration and
+  production cache adoption remain separate.
+- The subsequent review correction at cf8ea62a59c02b1d20efdbb3d40b04b82c3e4fb7 preserves
+  structured failure evidence for a consumed attempt, including collection
+  errors and missing/malformed receipts. Five regression cases failed on
+  the previous code; nine focused tests passed on the corrected code in
+  the isolated local Python 3.13.5 / pytest 9.0.2 environment. The new
+  source/test blobs are received unchanged from that branch. Exact-head
+  hosted qualification of this correction and independent review remain
+  required. No temporary qualification workflow is received.
+
+Native pytest reporting replaces the JUnit reader in the shadow runner;
+legacy XML helpers are retained only for historical regression tests.
+Collection-level skips and subtest reporting, static/ignored resources,
+subprocess and environment invalidation, representative change families,
+cross-platform parity and cache isolation remain open. The classifier and
+runner are advisory; every comparison retains acceptance false. Do not
+promote selected-only checks or infer estate-wide savings from this pilot.
 
 Ownership: #209 owns only the new quality files; leave #143, #208, the
 workflow PRs, lock owners, and existing receiving coordinator intact.
