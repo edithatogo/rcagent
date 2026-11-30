@@ -1,0 +1,76 @@
+# Investigation representation delivery plan
+
+Continue automatically through ready tasks and bounded review/rework; do not
+ask for routine approval. The recommendation is to reconcile incumbents first,
+then implement one small representation at a time. The safe default is to keep
+unsupported or unresolved states visible and withhold rendering/operational
+claims until their own gates pass.
+
+## Portfolio prerequisite and registration
+
+- [~] IR00: reconcile this single programme with #162–190, specialist Tracks
+  15/16/17 and shared registry/roadmap ownership in PR #143. These files are a
+  planning increment; shared registration and receiving acceptance remain with
+  the integration owner.
+- [ ] Priority R01: receive the Track 13 shared renderer/domain-validation repair
+  before new method rendering. This priority is recorded here and implemented
+  by its existing owner, not duplicated in Track 18.
+
+## Sequential leaf queue
+
+The order below is a dispatch order, not a claim that each earlier entire leaf
+is a hard dependency of every later leaf. A blocked scope releases its WIP slot.
+Record the missing evidence and ownership before selecting the next ready
+independent source-only increment. Only one implementation leaf is active at a
+time in this programme.
+
+- [ ] IR01 / #183: receive PR #192 inventory in its incumbent branch; preserve
+  exact template admission, method mapping and proposed-type distinctions.
+  Reconcile current patch coverage, review, checks and actual receiving state.
+- [ ] IR02 / #189: receive PR #201 independent evidence and repair the existing
+  PR #191 visual lane. Retain the returned XmR geometry, contrast, narrow-view,
+  zoom, dark/light and method-semantics findings. Actual rendered evidence is
+  required before admitting those visuals.
+- [ ] IR03 / #163 and #185: specify, implement and independently test the small
+  synthetic source-only action/evidence projection using existing canonical
+  validation and fingerprints. Preserve implementation/effectiveness and
+  evidence/interpretation distinctions; no rendering or public export yet.
+- [ ] IR04 / #164: qualify exploratory Five Whys branches, variable depth,
+  contrary evidence and stop/abstain semantics; preserve reviewer-controlled
+  conversion from a question/hypothesis into a finding.
+- [ ] IR05 / #165, #166, #167, #172 and #173: take Ishikawa, Yorkshire, SEIPS,
+  HFACS and London Protocol one by one. Establish each exact source/taxonomy
+  contract and selection boundary; reuse factor identities and preserve disputes.
+- [ ] IR06 / #168 and #169: qualify defence-layer and Bow-Tie/barrier views one
+  by one with proposed method-scoped barrier identifiers mapped to accepted
+  factor/action records and uncertain effectiveness visible. Receive agreement
+  before any canonical schema extension.
+- [ ] IR07 / #171: compose the accepted D2/D3 clock and partial-order contracts
+  into a bounded view; preserve unknown order and source-versus-recording times.
+- [ ] IR08 / #174, #175, #176, #177 and #179: define and qualify STAMP/CAST/STPA,
+  FTA, ETA, CLD and FRAM separately; layout support is not semantic acceptance.
+- [ ] IR09 / #170 and #178: qualify FMEA scale handling and XmR calculation
+  separately with independent numerical fixtures and explicit assumptions.
+- [ ] IR10 / #180, #181, #182 and #184: take narrative, event/process and
+  sensemaking views one by one after checking exact syntax and suitable fallback;
+  preserve human attribution and avoid automated severity/pathway decisions.
+- [ ] IR11 / #186, #187 and #188: compose review-route, participation and learning
+  views with existing HEAPS, death-review, jurisdiction and interface owners;
+  preserve concurrent routes, consent uncertainty and source-system boundaries.
+- [ ] IR12 / #190: compose decision-time/abstention displays with accepted Track
+  17 contracts and Track 12/13 components; do not imply model qualification.
+
+## Repeated leaf checkpoint
+
+Before each leaf, recheck its issue, incumbent PR, exact source head, owner and
+owned files; update the bounded context and fit-gap. Freeze a small positive and
+negative synthetic contract, implement only the remaining adapter gap, obtain
+agent-panel review and run meaningful applicable tests. Record failed attempts
+and limitations. Verify required exact-head hosted checks and receiving status
+before changing the leaf to `[x]`; never infer completion from issue state.
+
+Update the owning issue and catalogue with the bounded result, leave unmet
+acceptance criteria open, then continue to the next ready leaf. Do not duplicate
+the active AcciMap, HEAPS, decision-model, FAW11, signal-property, visual or
+security implementations. Preserve the original proposal issues and historical
+acceptance receipts.
