@@ -1,6 +1,6 @@
 # Track 13: Frontier assurance and incremental capability evidence
 
-Status: FAW06 is delivered through [PR #131](https://github.com/edithatogo/rcagent/pull/131), merged as `419c04d7e1c0a16e924e0b7058604671855625a2`. Its exact final head and merged master both passed all nine hosted Quality jobs. The zero-diagnostic typing baseline and allowances remain empty; explicit `Any` is rejected. FAW07 / D0 is in progress under one coordinator and the two owner-confirmed ordinary ChatGPT workers. [Implementation PR #132](https://github.com/edithatogo/rcagent/pull/132) and [verification PR #133](https://github.com/edithatogo/rcagent/pull/133) are draft handoffs, not accepted capability evidence. The wider track remains open.
+Status: FAW06, FAW07/D0, FAW08/D1, FAW09/D2 and FAW10/D3 are accepted for bounded software evidence only. [D3 merge #155](https://github.com/edithatogo/rcagent/pull/155) at `54c67551db71` passed nine exact-head Quality jobs, dependency/privacy and subsequent master conformance. [D3 acceptance](./faw10-d3-acceptance-20261117.md). FAW11/D4 bounded comparison infrastructure is merged through [PR #156](https://github.com/edithatogo/rcagent/pull/156) and [accepted as software only](./faw11-d4-infrastructure-acceptance-20261117.md); its three non-regex methods, full empirical comparison and model/clinical qualification remain open. FAW12/D5 [bounded synthetic provenance software accepted](./faw12-d5-bounded-acceptance-20261118.md) through merged PR #158, while actual OCR, structured-log execution and scientific validation remain open. The wider Track 13 is in progress.
 
 - [Specification and MoSCoW requirements](./spec.md)
 - [Executable work packages and acceptance](./plan.md)
@@ -10,6 +10,18 @@ Status: FAW06 is delivered through [PR #131](https://github.com/edithatogo/rcage
 - [Recommendation-incorporation evidence and review](./recommendations-evidence-20261116.md)
 - [FAW07 / D0 acceptance and exclusive file ownership](./faw07-d0-contract.md)
 - [FAW07 / D0 live reconciliation and handoff record](./faw07-d0-coordination.json)
+- [16 November D0 completion, independent verification and integration record](./faw07-d0-completion-20261116.md)
+- [D0 observed merge and acceptance](./faw07-d0-acceptance-20261116.md)
+- [FAW08 / D1 bounded extraction contract](./faw08-d1-contract.md)
+- [16 November D1 source completion and independent verification](./faw08-d1-completion-20261116.md)
+- [17 November D1 observed merge and acceptance](./faw08-d1-acceptance-20261117.md)
+- [FAW09 / D2 bounded partial-chronology contract](./faw09-d2-contract.md)
+- [D2 source completion and verification](./faw09-d2-completion-20261117.md)
+- [D2 observed merge and acceptance](./faw09-d2-acceptance-20261117.md)
+- [FAW10 / D3 bounded synthetic admission contract](./faw10-d3-contract.md)
+- [FAW10 / D3 observed source merge and acceptance](./faw10-d3-acceptance-20261117.md)
+- [FAW11 / D4 bounded comparator software receipt](./faw11-d4-infrastructure-acceptance-20261117.md)
+- [FAW12 / D5 bounded synthetic source provenance acceptance](./faw12-d5-bounded-acceptance-20261118.md)
 - [Evidence ledger](./evidence.jsonl)
 - [Capability demonstration ladder](../../research/frontier-assurance/capability-ladder.md)
 - [Programmatic, multi-model and multimodal triangulation](../../research/frontier-assurance/triangulation.md)

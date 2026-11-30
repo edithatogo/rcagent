@@ -16,6 +16,15 @@
 12. [Machine-Readable Roadmap](./roadmap.json)
 13. [Track Registry](./tracks.md)
 
+## Current issue reconciliation
+
+[30 November issue/track mapping](./reconciliation/20261130-issues.md) and its
+[machine-readable snapshot](./reconciliation/20261130-issues.json) supersede
+the historical dispatch cursor without rewriting accepted D0–D5 receipts.
+Track 15 is reserved for the existing AcciMap PR; Track 16 is HEAPS, Track 17
+is decision models, and Track 18 coordinates investigation representations.
+The next non-overlapping implementation is Track 13 R01 renderer admission.
+
 ## Execution Records
 
 - [Active Tracks](./tracks/)
@@ -37,9 +46,9 @@ When these disagree, preserve the conflict and reconcile it before claiming comp
 ## Current assurance and demonstration programme
 
 - [Track 13 — frontier assurance](./tracks/frontier-assurance_20261113/index.md), [#125](https://github.com/edithatogo/rcagent/issues/125): repair evidence/export/template defects, strengthen CI, then demonstrate source-linked extraction, timelines and decision-time packets before comparative model research.
-- Current increment: [FAW07 / D0 contract and ownership](./tracks/frontier-assurance_20261113/faw07-d0-contract.md), with one integration coordinator and the two existing ordinary ChatGPT workers. FAW06 is delivered; D0 acceptance is pending and later stages remain outside this increment.
+- Current delivery: [FAW10 / D3 bounded synthetic acceptance](./tracks/frontier-assurance_20261113/faw10-d3-acceptance-20261117.md), source PR #155 at `54c6755`, following nine exact-head Quality successes and successful automatic master conformance. Earlier D0–D2 receipts remain authoritative; [D4 bounded comparator software accepted](./tracks/frontier-assurance_20261113/faw11-d4-infrastructure-acceptance-20261117.md) through PR #156; all three non-regex methods and empirical qualification remain open. [D5 bounded synthetic provenance component accepted](./tracks/frontier-assurance_20261113/faw12-d5-bounded-acceptance-20261118.md) through merged PR #158; actual OCR/process execution not performed. Checkpoint B remains open.
 - [Track 14 — death reviews](./tracks/death-review_20261113/index.md), [#126](https://github.com/edithatogo/rcagent/issues/126): NSW/Queensland mortality-learning profiles and source transitions, composed from the same qualified components.
 - [Capability ladder](./research/frontier-assurance/capability-ladder.md), [triangulation](./research/frontier-assurance/triangulation.md), [claim admission](./research/frontier-assurance/claim-admission.md), [engineering](./research/frontier-assurance/engineering.md) and [selective Rust assessment](./architecture/0013-selective-rust-evidence-core.md).
-- [16 November review incorporation and implementation order](./tracks/frontier-assurance_20261113/recommendations-20261116.md): renderer follow-up, dependency reuse, D0–D3 product path, selected profile composition and comparative research. Existing AcciMap [#139](https://github.com/edithatogo/rcagent/issues/139) and HEAPS [#140](https://github.com/edithatogo/rcagent/issues/140) owners retain their separate scopes; track-number/shared-registration reconciliation remains with the coordinator.
+- [16 November review incorporation and implementation order](./tracks/frontier-assurance_20261113/recommendations-20261116.md): renderer follow-up, dependency reuse, D0–D3 product path, selected profile composition and comparative research. Existing AcciMap [#139](https://github.com/edithatogo/rcagent/issues/139) and HEAPS [#140](https://github.com/edithatogo/rcagent/issues/140) owners retain their separate scopes. The 30 November mapping reserves Track 15 and allocates Track 16 in pending PR #143; final receiving integration remains with the coordinator.
 
 Use the [bounded context pack](./context-packs/frontier-assurance.md) and [repository constraints](../CONSTRAINTS.md). Track 12 retains scientific implementation ownership; Tracks 13 and 14 add assurance and an application profile. A plan, a passing software check and an empirically qualified component are separate states.

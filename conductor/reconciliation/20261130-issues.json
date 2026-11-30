@@ -1,0 +1,1332 @@
+{
+  "schema_version": "1.0",
+  "snapshot_date": "2026-11-30",
+  "repository": "edithatogo/rcagent",
+  "default_branch": "master",
+  "receiving_base": "f118562b0945b7691cce8130daadbebc2a22acc2",
+  "classification": "public_repository_metadata_and_synthetic_only_planning",
+  "scope": {
+    "initial_open_issues": 38,
+    "additional_issue_records": [
+      4,
+      207
+    ],
+    "total_issue_records": 40,
+    "open_pull_requests_observed": 20,
+    "catalogue_leaf_count": 28
+  },
+  "authority": {
+    "instruction": "Reconcile the Conductor tracks and GitHub issues, then implement ready tracks one by one.",
+    "shared_document_lane": 143,
+    "runtime_and_scientific_owners_preserved": true,
+    "merge_or_release_claim": false
+  },
+  "source_endpoints": [
+    "https://api.github.com/repos/edithatogo/rcagent/issues?state=open&per_page=100",
+    "https://api.github.com/repos/edithatogo/rcagent/pulls?state=open&per_page=100",
+    "https://api.github.com/repos/edithatogo/rcagent/issues/4",
+    "https://api.github.com/repos/edithatogo/rcagent/issues/207"
+  ],
+  "native_hierarchy": {
+    "observed": [
+      {
+        "parent": 1,
+        "observed_children": [
+          2,
+          3,
+          4,
+          19
+        ]
+      },
+      {
+        "parent": 2,
+        "observed_children": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "parent": 3,
+        "observed_children": [
+          10,
+          11,
+          12,
+          13,
+          15
+        ]
+      },
+      {
+        "parent": 4,
+        "observed_children": [
+          14,
+          16
+        ]
+      },
+      {
+        "parent": 162,
+        "observed_children": []
+      }
+    ],
+    "proposed": [
+      {
+        "parent": 1,
+        "children": [
+          2,
+          3,
+          4,
+          19
+        ]
+      },
+      {
+        "parent": 2,
+        "children": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          125
+        ]
+      },
+      {
+        "parent": 3,
+        "children": [
+          10,
+          11,
+          12,
+          13,
+          15,
+          116,
+          126,
+          207
+        ]
+      },
+      {
+        "parent": 4,
+        "children": [
+          14,
+          16,
+          139,
+          140,
+          162
+        ]
+      },
+      {
+        "parent": 162,
+        "children": [
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190
+        ]
+      }
+    ],
+    "mutation_status": "pending",
+    "mutation_performed": false,
+    "reason": "No native subissue mutation capability was available in the inspected connector surface. Markdown links and this mapping do not create GitHub native edges.",
+    "verification_required": "Read back each parent subissue list after any authorised native reconciliation; preserve existing historical children."
+  },
+  "merged_receipts": [
+    {
+      "pull_request": 127,
+      "url": "https://github.com/edithatogo/rcagent/pull/127",
+      "source_commit": "ce35323999b87ee208c280a6b5ff5c0ff498dfc4",
+      "merge_commit": "a38dd9c1215c317bd5d0558b9383c1444f9cbfb2",
+      "observation": "merged_state_and_commits_verified_by_coordinator_API",
+      "scope": "frontier assurance and death-review planning/source integration; does not complete Tracks 12-14"
+    },
+    {
+      "pull_request": 147,
+      "url": "https://github.com/edithatogo/rcagent/pull/147",
+      "source_commit": "4290a16872acfe5b919f6e0dab4883bff81a4e1e",
+      "merge_commit": "96c6fe25ecdaf07875ae205ba74d6404314085f2",
+      "observation": "merged_state_and_commits_verified_by_coordinator_API",
+      "scope": "DM01 planning/source/frozen study definition; no DM02 or model acceptance"
+    }
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "[Roadmap] Safety Systems Workbench",
+      "url": "https://github.com/edithatogo/rcagent/issues/1",
+      "state": "open",
+      "updated_at": "2026-11-18T11:58:25Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "portfolio",
+      "track_number": null,
+      "proposed_parent_issue": null,
+      "delivery_state": "open",
+      "reconciliation": "Retain open while mapped descendant work and acceptance remain incomplete."
+    },
+    {
+      "number": 2,
+      "title": "[Workstream A] Foundation & Governance",
+      "url": "https://github.com/edithatogo/rcagent/issues/2",
+      "state": "open",
+      "updated_at": "2026-11-12T20:32:32Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "workstream",
+      "track_number": null,
+      "proposed_parent_issue": 1,
+      "delivery_state": "open",
+      "reconciliation": "Retain open while mapped descendant work and acceptance remain incomplete."
+    },
+    {
+      "number": 3,
+      "title": "[Workstream B] Data, Models & Evaluation",
+      "url": "https://github.com/edithatogo/rcagent/issues/3",
+      "state": "open",
+      "updated_at": "2026-11-12T20:32:34Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "workstream",
+      "track_number": null,
+      "proposed_parent_issue": 1,
+      "delivery_state": "open",
+      "reconciliation": "Retain open while mapped descendant work and acceptance remain incomplete."
+    },
+    {
+      "number": 4,
+      "title": "[Workstream C] Product, Interfaces & Distribution",
+      "url": "https://github.com/edithatogo/rcagent/issues/4",
+      "state": "closed",
+      "updated_at": "2026-08-29T12:46:24Z",
+      "observation_source": "separate_issue_api_read_after_initial_snapshot",
+      "role": "workstream",
+      "track_number": null,
+      "proposed_parent_issue": 1,
+      "delivery_state": "reopen_pending",
+      "reconciliation": "Reopen for newly reconciled existing AcciMap, HEAPS and catalogue scope; reopening is pending at this snapshot and does not undo archived Track 09/11 acceptance.",
+      "planned_reopen": true
+    },
+    {
+      "number": 74,
+      "title": "Dependency Dashboard",
+      "url": "https://github.com/edithatogo/rcagent/issues/74",
+      "state": "open",
+      "updated_at": "2026-11-30T00:34:56Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "maintenance_dashboard",
+      "track_number": null,
+      "proposed_parent_issue": null,
+      "delivery_state": "ongoing_maintenance",
+      "reconciliation": "Dependency maintenance stays outside the numbered delivery tracks and does not imply portfolio completion."
+    },
+    {
+      "number": 116,
+      "title": "Track 12: Cognitive autopsy \u2014 HDC research, component qualification and local model evaluation",
+      "url": "https://github.com/edithatogo/rcagent/issues/116",
+      "state": "open",
+      "updated_at": "2026-11-18T12:24:10Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "track",
+      "track_number": 12,
+      "track_id": "cognitive-autopsy_20261107",
+      "proposed_parent_issue": 3,
+      "delivery_state": "research_open",
+      "reconciliation": "Planning and scientific programme retained; no model or clinical qualification inferred.",
+      "track_location": "conductor/tracks/cognitive-autopsy_20261107",
+      "location_state": "present_at_receiving_base"
+    },
+    {
+      "number": 125,
+      "title": "Track 13: Frontier assurance, defect repair and staged capability demonstrations",
+      "url": "https://github.com/edithatogo/rcagent/issues/125",
+      "state": "open",
+      "updated_at": "2026-11-18T12:27:10Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "track",
+      "track_number": 13,
+      "track_id": "frontier-assurance_20261113",
+      "proposed_parent_issue": 2,
+      "delivery_state": "in_progress",
+      "reconciliation": "FAW06 and bounded D0-D5 receipts retained; R01 renderer admission is the next selected pending task.",
+      "track_location": "conductor/tracks/frontier-assurance_20261113",
+      "location_state": "present_at_receiving_base"
+    },
+    {
+      "number": 126,
+      "title": "Track 14: Evidence-grounded death reviews with NSW and Queensland profiles",
+      "url": "https://github.com/edithatogo/rcagent/issues/126",
+      "state": "open",
+      "updated_at": "2026-11-18T12:24:04Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "track",
+      "track_number": 14,
+      "track_id": "death-review_20261113",
+      "proposed_parent_issue": 3,
+      "delivery_state": "planning_integrated_science_open",
+      "reconciliation": "Planning/source guards integrated via #127; source gaps, component execution and clinical qualification remain open.",
+      "track_location": "conductor/tracks/death-review_20261113",
+      "location_state": "present_at_receiving_base"
+    },
+    {
+      "number": 139,
+      "title": "AcciMap: qualify the guided workflow and synthetic companion graph",
+      "url": "https://github.com/edithatogo/rcagent/issues/139",
+      "state": "open",
+      "updated_at": "2026-11-18T12:27:13Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "track",
+      "track_number": 15,
+      "track_id": "accimap-workflow_20261116",
+      "proposed_parent_issue": 4,
+      "delivery_state": "reserved_remote_handoff",
+      "reconciliation": "Existing implementation is in #141 only; no duplicate local track is created. Registration does not accept its runtime or visuals.",
+      "track_location": "https://github.com/edithatogo/rcagent/tree/dc42b2e5660c5070db0b1b48b5a83fd17f54425e/conductor/tracks/accimap-workflow_20261116",
+      "location_state": "remote_pr_only_at_receiving_base",
+      "registration": "reserved_pending_receiving_of_existing_PR141"
+    },
+    {
+      "number": 140,
+      "title": "HEAPS: Queensland review profile and staged qualification",
+      "url": "https://github.com/edithatogo/rcagent/issues/140",
+      "state": "open",
+      "updated_at": "2026-11-18T12:24:15Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "track",
+      "track_number": 16,
+      "track_id": "qld-heaps-review_20261116",
+      "proposed_parent_issue": 4,
+      "delivery_state": "h4_accepted_h5_pending",
+      "reconciliation": "H4 is accepted through #142/#152; H5 remains on #154; H6 local instruments and practice evidence remain unqualified.",
+      "track_location": "conductor/tracks/qld-heaps-review_20261116",
+      "location_state": "present_at_receiving_base"
+    },
+    {
+      "number": 162,
+      "title": "[Proposal] Investigation methods and Mermaid diagram coverage - canonical rcagent catalogue",
+      "url": "https://github.com/edithatogo/rcagent/issues/162",
+      "state": "open",
+      "updated_at": "2026-11-20T05:14:07Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "track",
+      "track_number": 18,
+      "track_id": "investigation-representations_20261130",
+      "proposed_parent_issue": 4,
+      "delivery_state": "catalogue_open",
+      "reconciliation": "Single catalogue owner for #163-190; existing method/profile/research owners and draft #191/#192/#201 remain distinct.",
+      "location_state": "registered_in_reconciliation_increment",
+      "track_location": "conductor/tracks/investigation-representations_20261130"
+    },
+    {
+      "number": 163,
+      "title": "[Proposal][Method] RCA\u00b2: evidence-to-action and effectiveness representations",
+      "url": "https://github.com/edithatogo/rcagent/issues/163",
+      "state": "open",
+      "updated_at": "2026-11-18T12:19:14Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        7,
+        14,
+        116,
+        125
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred.",
+      "specialist_track_numbers": [
+        2,
+        9,
+        12,
+        13
+      ]
+    },
+    {
+      "number": 164,
+      "title": "[Proposal][Method] Five Whys exploratory chains and hypothesis branches",
+      "url": "https://github.com/edithatogo/rcagent/issues/164",
+      "state": "open",
+      "updated_at": "2026-11-18T12:19:09Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 165,
+      "title": "[Proposal][Method] Fishbone / Ishikawa factor taxonomy and native Mermaid adoption proposal",
+      "url": "https://github.com/edithatogo/rcagent/issues/165",
+      "state": "open",
+      "updated_at": "2026-11-18T12:19:16Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 166,
+      "title": "[Proposal][Method] Yorkshire Contributory Factors Framework mapping and diagrams",
+      "url": "https://github.com/edithatogo/rcagent/issues/166",
+      "state": "open",
+      "updated_at": "2026-11-18T12:19:19Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 167,
+      "title": "[Proposal][Method] SEIPS 2.0/3.0 work-system interactions and redesign views",
+      "url": "https://github.com/edithatogo/rcagent/issues/167",
+      "state": "open",
+      "updated_at": "2026-11-18T12:19:22Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 168,
+      "title": "[Proposal][Method] Swiss Cheese defence-layer representation and uncertainty",
+      "url": "https://github.com/edithatogo/rcagent/issues/168",
+      "state": "open",
+      "updated_at": "2026-11-18T12:19:24Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 169,
+      "title": "[Proposal][Method] Bow-Tie method and barrier-analysis composition with Mermaid #8841",
+      "url": "https://github.com/edithatogo/rcagent/issues/169",
+      "state": "open",
+      "updated_at": "2026-11-18T12:19:27Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 170,
+      "title": "[Proposal][Method] FMEA failure-mode and effects analysis with prospective risk views",
+      "url": "https://github.com/edithatogo/rcagent/issues/170",
+      "state": "open",
+      "updated_at": "2026-11-18T12:20:42Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 171,
+      "title": "[Proposal][Method] Timeline reconstruction with uncertainty, partial order and handover",
+      "url": "https://github.com/edithatogo/rcagent/issues/171",
+      "state": "open",
+      "updated_at": "2026-11-18T12:20:32Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        116,
+        125
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred.",
+      "specialist_track_numbers": [
+        12,
+        13
+      ]
+    },
+    {
+      "number": 172,
+      "title": "[Proposal][Method] HFACS classification hierarchy and non-punitive context",
+      "url": "https://github.com/edithatogo/rcagent/issues/172",
+      "state": "open",
+      "updated_at": "2026-11-18T12:20:35Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 173,
+      "title": "[Proposal][Method] London Protocol interview and contributory-factor representations",
+      "url": "https://github.com/edithatogo/rcagent/issues/173",
+      "state": "open",
+      "updated_at": "2026-11-18T12:20:39Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 174,
+      "title": "[Proposal][Method] STAMP control structures, CAST and STPA unsafe control actions",
+      "url": "https://github.com/edithatogo/rcagent/issues/174",
+      "state": "open",
+      "updated_at": "2026-11-18T12:20:51Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 175,
+      "title": "[Proposal][Diagram] Fault Tree Analysis (FTA): deductive hazard logic and cut-set displays",
+      "url": "https://github.com/edithatogo/rcagent/issues/175",
+      "state": "open",
+      "updated_at": "2026-11-18T12:29:34Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 176,
+      "title": "[Proposal][Diagram] Event Tree Analysis (ETA): branch identity, stage alignment and consequence outcomes",
+      "url": "https://github.com/edithatogo/rcagent/issues/176",
+      "state": "open",
+      "updated_at": "2026-11-18T12:20:48Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 177,
+      "title": "[Proposal][Diagram] Causal Loop Diagrams (CLD): polarity, delays and hypotheses",
+      "url": "https://github.com/edithatogo/rcagent/issues/177",
+      "state": "open",
+      "updated_at": "2026-11-18T12:20:58Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 178,
+      "title": "[Proposal][Diagram] XmR and statistical process control: baselines, limits and signals",
+      "url": "https://github.com/edithatogo/rcagent/issues/178",
+      "state": "open",
+      "updated_at": "2026-11-18T12:21:04Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 179,
+      "title": "[Proposal][Diagram] FRAM / Safety-II: functions, six aspects and variability couplings",
+      "url": "https://github.com/edithatogo/rcagent/issues/179",
+      "state": "open",
+      "updated_at": "2026-11-18T12:21:01Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 180,
+      "title": "[Proposal][Diagram] Domain Storytelling: numbered work-as-done narratives and artifact handoffs",
+      "url": "https://github.com/edithatogo/rcagent/issues/180",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:13Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 181,
+      "title": "[Proposal][Diagram] Event Modeling vs Eventstorming: event, command and read-model chronology",
+      "url": "https://github.com/edithatogo/rcagent/issues/181",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:10Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 182,
+      "title": "[Proposal][Diagram] Swimlane and BPMN 2.0 process models for cross-team review workflows",
+      "url": "https://github.com/edithatogo/rcagent/issues/182",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:15Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 183,
+      "title": "[Proposal][Diagram] Existing Mermaid diagram-type compatibility and fallback registry",
+      "url": "https://github.com/edithatogo/rcagent/issues/183",
+      "state": "open",
+      "updated_at": "2026-11-18T13:20:08Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        139,
+        162
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 184,
+      "title": "[Proposal][Diagram] Cynefin sensemaking, method selection and bounded risk-triage visuals",
+      "url": "https://github.com/edithatogo/rcagent/issues/184",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:22Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred."
+    },
+    {
+      "number": 185,
+      "title": "[Proposal][Diagram] Requirements, kanban, measurement and CAPA traceability diagrams",
+      "url": "https://github.com/edithatogo/rcagent/issues/185",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:28Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        7,
+        14,
+        116,
+        125
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred.",
+      "specialist_track_numbers": [
+        2,
+        9,
+        12,
+        13
+      ]
+    },
+    {
+      "number": 186,
+      "title": "[Proposal][Review] Incident review pathways: RCA, focused review, SAE, HEAPS and concurrent mortality routes",
+      "url": "https://github.com/edithatogo/rcagent/issues/186",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:25Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        126,
+        140
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred.",
+      "specialist_track_numbers": [
+        14,
+        16
+      ]
+    },
+    {
+      "number": 187,
+      "title": "[Proposal][Review] Just Culture, patient-family participation and open disclosure governance views",
+      "url": "https://github.com/edithatogo/rcagent/issues/187",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:30Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        14,
+        126,
+        140
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred.",
+      "specialist_track_numbers": [
+        9,
+        14,
+        16
+      ]
+    },
+    {
+      "number": 188,
+      "title": "[Proposal][Review] Lookback, clusters, clinical-risk and organisational learning review representations",
+      "url": "https://github.com/edithatogo/rcagent/issues/188",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:33Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        126,
+        140
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred.",
+      "specialist_track_numbers": [
+        14,
+        16
+      ]
+    },
+    {
+      "number": 189,
+      "title": "[Proposal][Review] Shared diagram provenance, privacy, accessibility and compatibility acceptance",
+      "url": "https://github.com/edithatogo/rcagent/issues/189",
+      "state": "open",
+      "updated_at": "2026-11-20T05:14:05Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        7,
+        8,
+        14,
+        125
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred.",
+      "specialist_track_numbers": [
+        2,
+        3,
+        9,
+        13
+      ]
+    },
+    {
+      "number": 190,
+      "title": "[Proposal][Review] Decision-model/AI assistance: uncertainty, abstention and decision-time displays",
+      "url": "https://github.com/edithatogo/rcagent/issues/190",
+      "state": "open",
+      "updated_at": "2026-11-18T12:22:56Z",
+      "observation_source": "initial_open_issue_snapshot",
+      "role": "catalogue_leaf",
+      "track_number": 18,
+      "canonical_issue": 162,
+      "proposed_parent_issue": 162,
+      "delivery_state": "proposal_open",
+      "specialist_issue_links": [
+        116,
+        125,
+        207
+      ],
+      "reconciliation": "Preserve source-bound proposal and existing method owner; no implementation, native Mermaid support or clinical acceptance inferred.",
+      "specialist_track_numbers": [
+        12,
+        13,
+        17
+      ]
+    },
+    {
+      "number": 207,
+      "title": "Track 17: Decision models \u2014 contracts, optional adapters and qualification",
+      "url": "https://github.com/edithatogo/rcagent/issues/207",
+      "state": "open",
+      "updated_at": "2026-11-30T08:06:24Z",
+      "observation_source": "new_issue_confirmed_by_separate_api_read",
+      "role": "track",
+      "track_number": 17,
+      "track_id": "decision-models_20261116",
+      "track_location": "conductor/tracks/decision-models_20261116",
+      "location_state": "present_at_receiving_base",
+      "proposed_parent_issue": 3,
+      "delivery_state": "dm01_accepted_dm02_pending",
+      "reconciliation": "DM01 integrated via #147; DM02 implemented on #153 pending checks and receiving mapping; DM03-DM11 planned/conditional.",
+      "id": 6691747325,
+      "created_at": "2026-11-30T08:06:24Z"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 137,
+      "title": "fix(deps): update dependency ruff to v0.17.4",
+      "head": "daef055b07dbfaa9e482f31f16be237c3b6f458f",
+      "branch": "renovate/ruff-0.x",
+      "url": "https://github.com/edithatogo/rcagent/pull/137",
+      "draft": false,
+      "updated_at": "2026-11-16T13:23:15Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/137"
+      ]
+    },
+    {
+      "number": 141,
+      "title": "feat: qualify the AcciMap workflow and synthetic companion graph",
+      "head": "dc42b2e5660c5070db0b1b48b5a83fd17f54425e",
+      "branch": "feat/accimap-workflow-20261116",
+      "url": "https://github.com/edithatogo/rcagent/pull/141",
+      "draft": true,
+      "updated_at": "2026-11-16T07:45:54Z",
+      "owner_issue": 139,
+      "delivery_state": "draft_existing_accimap_implementation",
+      "observed_checks": "Quality/conformance/dependency/privacy success; codecov/patch failure; two offline-security checks cancelled",
+      "blockers": [
+        "84.02778% patch coverage",
+        "actual browser/layout qualification remains open",
+        "current-base qualification and shared registration"
+      ],
+      "comparison": {
+        "ahead_by": 2,
+        "behind_by": 113
+      },
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/141#issuecomment-6910451326",
+        "https://github.com/edithatogo/rcagent/actions/runs/43825289254"
+      ]
+    },
+    {
+      "number": 143,
+      "title": "docs(conductor): incorporate repository recommendations and implementation order",
+      "head": "ff82e1a41283a500e579f5ef83e96b2802dd3e2e",
+      "branch": "docs/frontier-reuse-execution-plan-20261116",
+      "url": "https://github.com/edithatogo/rcagent/pull/143",
+      "draft": true,
+      "updated_at": "2026-11-16T07:47:00Z",
+      "owner_issue": 125,
+      "delivery_state": "incumbent_shared_document_reconciliation_lane",
+      "observed_checks": "Historical exact-head Quality/dependency/privacy success; two offline-security checks cancelled",
+      "blockers": [
+        "reconcile 113 receiving commits without reverting D0-D5 evidence",
+        "fresh current-base validation and agent review"
+      ],
+      "comparison": {
+        "ahead_by": 1,
+        "behind_by": 113
+      },
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/143",
+        "https://github.com/edithatogo/rcagent/actions/runs/43825720009"
+      ]
+    },
+    {
+      "number": 153,
+      "title": "feat(dm02): versioned model-free decision contracts and conformance fixtures",
+      "head": "5b00ab7bb65a069d75cd137c81323635744476c2",
+      "branch": "feat/dm02-contract-schemas-20261117",
+      "url": "https://github.com/edithatogo/rcagent/pull/153",
+      "draft": true,
+      "updated_at": "2026-11-17T09:34:36Z",
+      "owner_issue": 207,
+      "delivery_state": "dm02_implemented_acceptance_pending",
+      "observed_checks": "Required validation matrix failed at Ruff; combined coverage skipped; offline-security cancelled",
+      "blockers": [
+        "five Ruff diagnostics before runtime validation",
+        "receiving file/status/port mapping disposition",
+        "current-base qualification"
+      ],
+      "comparison": {
+        "ahead_by": 19,
+        "behind_by": 59
+      },
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/actions/runs/44056832505/job/133948984472",
+        "https://github.com/edithatogo/rcagent/issues/125#issuecomment-6943868352"
+      ]
+    },
+    {
+      "number": 154,
+      "title": "test(heaps): H5 independent public-interface qualification",
+      "head": "c09b366989355ec7cf07a4abd2bf0a28ad1be5b9",
+      "branch": "test/heaps-h5-independent-qualification-20261117",
+      "url": "https://github.com/edithatogo/rcagent/pull/154",
+      "draft": false,
+      "updated_at": "2026-11-17T11:31:47Z",
+      "owner_issue": 140,
+      "delivery_state": "h5_implemented_acceptance_pending",
+      "observed_checks": "Required validation matrix failed at Ruff formatting; combined coverage skipped; offline-security cancelled",
+      "blockers": [
+        "tests/test_heaps_h5_qualification.py requires Ruff formatting",
+        "fresh current-base matrix/acceptance after repair"
+      ],
+      "comparison": {
+        "ahead_by": 7,
+        "behind_by": 59
+      },
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/actions/runs/44072658272/job/134006613276",
+        "https://github.com/edithatogo/rcagent/pull/154#issuecomment-6946573930"
+      ]
+    },
+    {
+      "number": 160,
+      "title": "test(faw11): frozen synthetic Checkpoint-B evaluation with ConText-style and fitted linear baselines",
+      "head": "4f6fb94720880fd9d2089460de547bc056d141db",
+      "branch": "feat/faw11-b1-frozen-comparators-20261118",
+      "url": "https://github.com/edithatogo/rcagent/pull/160",
+      "draft": true,
+      "updated_at": "2026-11-18T11:39:26Z",
+      "owner_issue": 125,
+      "delivery_state": "bounded_synthetic_comparison_pending",
+      "observed_checks": "Quality/dependency/privacy success; codecov/patch failure; offline-security cancelled",
+      "blockers": [
+        "86.66667% patch coverage",
+        "current-base qualification and scientific/engineering disposition"
+      ],
+      "comparison": {
+        "ahead_by": 17,
+        "behind_by": 12
+      },
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/actions/runs/44296061621",
+        "https://github.com/edithatogo/rcagent/pull/160#issuecomment-6977480771"
+      ]
+    },
+    {
+      "number": 191,
+      "title": "feat(visual assurance): synthetic safety diagrams and fail-closed SVG checks",
+      "head": "6026771b9dc26e61eeb7debe11ed06d1ba89158f",
+      "branch": "docs/proposals/investigation-visuals-20261118",
+      "url": "https://github.com/edithatogo/rcagent/pull/191",
+      "draft": true,
+      "updated_at": "2026-11-20T05:13:42Z",
+      "owner_issue": 189,
+      "delivery_state": "visual_source_pass_rendered_review_returned",
+      "observed_checks": "Quality/patch/dependency/privacy success; offline-security cancelled",
+      "blockers": [
+        "XmR polyline tuple separators",
+        "six footer contrast failures",
+        "actual complete asset browser/320px/zoom/dark-light/semantic qualification",
+        "receiving disposition"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/191#issuecomment-7009319944",
+        "https://github.com/edithatogo/rcagent/pull/191#issuecomment-7031109759"
+      ]
+    },
+    {
+      "number": 192,
+      "title": "feat(diagrams): deterministic admission-linked method/template inventory",
+      "head": "c8555063d92acfacf956016d6e72ac8bdce27cc1",
+      "branch": "feat/diagram-inventory-20261118",
+      "url": "https://github.com/edithatogo/rcagent/pull/192",
+      "draft": true,
+      "updated_at": "2026-11-18T13:20:52Z",
+      "owner_issue": 183,
+      "delivery_state": "inventory_implemented_acceptance_pending",
+      "observed_checks": "Quality/dependency/privacy success; codecov/patch failure; offline-security cancelled",
+      "blockers": [
+        "83.44371% patch coverage",
+        "current-base qualification and receiving disposition"
+      ],
+      "comparison": {
+        "ahead_by": 4,
+        "behind_by": 3
+      },
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/actions/runs/44312506651",
+        "https://github.com/edithatogo/rcagent/pull/192#issuecomment-6979682864"
+      ]
+    },
+    {
+      "number": 194,
+      "title": "build(deps): bump actions/setup-python from 6.3.0 to 7.1.0",
+      "head": "38b7dbdbead495673f4b889d65e3603a3430015b",
+      "branch": "dependabot/github_actions/actions/setup-python-7.1.0",
+      "url": "https://github.com/edithatogo/rcagent/pull/194",
+      "draft": false,
+      "updated_at": "2026-11-19T03:48:29Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/194"
+      ]
+    },
+    {
+      "number": 195,
+      "title": "build(deps): bump actions/upload-artifact from 4.6.2 to 7.0.2",
+      "head": "1143252ac0cf16e3368b7a0997d666bad38dbb69",
+      "branch": "dependabot/github_actions/actions/upload-artifact-7.0.2",
+      "url": "https://github.com/edithatogo/rcagent/pull/195",
+      "draft": false,
+      "updated_at": "2026-11-19T03:57:22Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/195"
+      ]
+    },
+    {
+      "number": 196,
+      "title": "build(deps): bump codecov/codecov-action from 5.5.5 to 7.1.1",
+      "head": "11cf4f98b9e7bb550b541c2ec879b8b814df2d26",
+      "branch": "dependabot/github_actions/codecov/codecov-action-7.1.1",
+      "url": "https://github.com/edithatogo/rcagent/pull/196",
+      "draft": false,
+      "updated_at": "2026-11-19T03:48:35Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/196"
+      ]
+    },
+    {
+      "number": 198,
+      "title": "[StepSecurity] Apply security best practices",
+      "head": "0b48d2ad4c4d0e44c8f7406683f95d8eb8633e76",
+      "branch": "chore/GHA-190829-stepsecurity-remediation",
+      "url": "https://github.com/edithatogo/rcagent/pull/198",
+      "draft": false,
+      "updated_at": "2026-11-19T08:29:33Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/198"
+      ]
+    },
+    {
+      "number": 199,
+      "title": "test: add bounded synthetic signal and admission properties",
+      "head": "3641236792466abc89bb821917befd2a4033d75a",
+      "branch": "codex/synthetic-signal-properties-20261120",
+      "url": "https://github.com/edithatogo/rcagent/pull/199",
+      "draft": true,
+      "updated_at": "2026-11-30T03:03:57Z",
+      "owner_issue": 125,
+      "delivery_state": "ordinary_candidate_correctness_verified_admission_pending",
+      "observed_checks": "14 successful and 2 cancelled offline-security check entries; ordinary five-property execution and matrix verified in existing handoff",
+      "blockers": [
+        "shared Track 13 index overlap with #143",
+        "independent agent-panel disposition",
+        "separate cancelled-security disposition"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/199#issuecomment-7267554967"
+      ]
+    },
+    {
+      "number": 200,
+      "title": "security: pilot pinned reusable OpenGrep on portable Python core",
+      "head": "8dfd3f1cefc92070c8f8760bf8395c2023770b1f",
+      "branch": "security/opengrep-sast-pilot-20261120",
+      "url": "https://github.com/edithatogo/rcagent/pull/200",
+      "draft": true,
+      "updated_at": "2026-11-30T07:51:39Z",
+      "owner_issue": null,
+      "delivery_state": "active_external_security_owner",
+      "observed_checks": "Latest refreshed head not qualified in this reconciliation; historical runs are not transferred to it",
+      "blockers": [
+        "source-provider and receiving qualification remain with current OpenGrep owner"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/200"
+      ]
+    },
+    {
+      "number": 201,
+      "title": "docs(conductor): independent PR191 visual-method receiving evidence",
+      "head": "15b144cc5526e7893a108f2dc5cbdcfbce2d6517",
+      "branch": "docs/pr191-independent-visual-receipt-20261120",
+      "url": "https://github.com/edithatogo/rcagent/pull/201",
+      "draft": true,
+      "updated_at": "2026-11-20T05:13:02Z",
+      "owner_issue": 189,
+      "delivery_state": "independent_evidence_only_draft",
+      "observed_checks": "Not re-qualified by this reconciliation",
+      "blockers": [
+        "receipt does not repair or accept #191"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/201"
+      ]
+    },
+    {
+      "number": 202,
+      "title": "build(deps): bump actions/dependency-review-action from 4.9.0 to 5.0.1",
+      "head": "4a3d2a5fc26874ccbe590f46edd894590173ef21",
+      "branch": "dependabot/github_actions/actions/dependency-review-action-5.0.1",
+      "url": "https://github.com/edithatogo/rcagent/pull/202",
+      "draft": false,
+      "updated_at": "2026-11-27T10:15:09Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/202"
+      ]
+    },
+    {
+      "number": 203,
+      "title": "chore(deps): pin step-security/harden-runner action to v2.23.0",
+      "head": "c078327ae77110eb65839d24e13a309a829fa190",
+      "branch": "renovate/github-actions",
+      "url": "https://github.com/edithatogo/rcagent/pull/203",
+      "draft": false,
+      "updated_at": "2026-11-29T13:26:03Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/203"
+      ]
+    },
+    {
+      "number": 204,
+      "title": "fix(deps): update dependency hypothesis to v6.170.17",
+      "head": "e7bc6a6077e896035c51b1c6b3db83bb7268ec24",
+      "branch": "renovate/hypothesis-6.x",
+      "url": "https://github.com/edithatogo/rcagent/pull/204",
+      "draft": false,
+      "updated_at": "2026-11-29T13:26:32Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/204"
+      ]
+    },
+    {
+      "number": 205,
+      "title": "fix(deps): update dependency pyyaml to v6.0.4",
+      "head": "a1c0ddf69d99b2ca53e8264c05dddf564c3d4522",
+      "branch": "renovate/pyyaml-6.x",
+      "url": "https://github.com/edithatogo/rcagent/pull/205",
+      "draft": false,
+      "updated_at": "2026-11-29T17:43:46Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/205"
+      ]
+    },
+    {
+      "number": 206,
+      "title": "fix(deps): update dependency ty to v0.0.108",
+      "head": "2695a6486efa18b48ba22d18498d2575859cecaf",
+      "branch": "renovate/ty-0.x",
+      "url": "https://github.com/edithatogo/rcagent/pull/206",
+      "draft": false,
+      "updated_at": "2026-11-30T00:34:54Z",
+      "owner_issue": 74,
+      "delivery_state": "existing_dependency_or_security_maintenance_lane",
+      "observed_checks": "not_inspected_in_this_bounded_reconciliation",
+      "blockers": [
+        "retain current owner; inspect exact-head gates in maintenance lane"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/rcagent/pull/206"
+      ]
+    }
+  ],
+  "next_action": {
+    "id": "R01",
+    "owner_track": 13,
+    "owner_issue": 125,
+    "status": "selected_pending_implementation",
+    "purpose": "Make render_view reuse canonical domain validation before rendering.",
+    "production_path": "tools/interface_actions.py",
+    "test_path": "tests/test_interface_actions.py",
+    "reuse": "tools.evidence_core.validate_record",
+    "acceptance": [
+      "unknown-source references, duplicate IDs and invalid transitions reject",
+      "valid-record, hash, audience and privacy behaviours remain intact",
+      "focused regression, applicable full checks and independent agent review recorded on exact changes"
+    ],
+    "implementation_receipt": null
+  },
+  "cursor_reconciliation": {
+    "supersedes": "The operational D0-only cursor in the dated 16 November planning handoff.",
+    "preserves": "The dated recommendations, execution-order-20261116.json, original failures, frozen studies and accepted D0-D5 receipts.",
+    "current_order": "R01 renderer admission first; then select existing dependency-ready handoffs before new downstream implementation. Each implementation uses one bounded lane.",
+    "qualification_boundary": "Proposal registration, issue state, software tests, empirical qualification and clinical authority remain distinct."
+  },
+  "checks_policy_observation": {
+    "ruleset_url": "https://github.com/edithatogo/rcagent/rules/21834601",
+    "strict_current_base": true,
+    "required_status_contexts": [
+      "dependency-review",
+      "validate (ubuntu-latest)",
+      "validate (macos-latest)",
+      "validate (windows-latest)"
+    ],
+    "required_github_approvals": 0,
+    "repository_agent_panel_required": true,
+    "offline_security": "Cancelled or queued is not passed; no scan completion or waived requirement is inferred."
+  },
+  "verification": {
+    "status": "structural_snapshot_checks_passed",
+    "not_claimed": [
+      "current-head hosted validation of the reconciliation increment",
+      "native GitHub hierarchy mutation",
+      "R01 runtime implementation",
+      "method, model, clinical or operational qualification"
+    ],
+    "checks": [
+      "JSON parses",
+      "all 38 initial open issues covered once plus #4/#207",
+      "28 catalogue leaves map to #162",
+      "observed native graph matches retained API input",
+      "proposed graph acyclic and preserves observed children",
+      "20 PR heads match retained input",
+      "Markdown issue and PR rows match JSON"
+    ],
+    "results": {
+      "unique_issue_mappings": 40,
+      "initial_issue_mappings": 38,
+      "catalogue_leaf_mappings": 28,
+      "exact_pr_head_mappings": 20,
+      "native_snapshot_preserved": true,
+      "proposed_graph_acyclic": true,
+      "observed_children_preserved": true,
+      "markdown_json_issue_and_pr_identity_parity": true,
+      "trailing_whitespace": false
+    },
+    "execution": "Python standard-library structural checks against retained API snapshot; no runtime, network-write or hosted-check execution."
+  },
+  "publication_reconciliation": {
+    "receiving_base": "d01ff7241ad555b4228db86f7553ccac3fd19f26",
+    "delta_from_snapshot": "PR137 Ruff dependency 0.17.3 to 0.17.4 and lock only; no runtime source change",
+    "completed_during_preparation": [
+      137
+    ],
+    "initial_snapshot_preserved": true,
+    "runtime_acceptance_changed": false
+  }
+}

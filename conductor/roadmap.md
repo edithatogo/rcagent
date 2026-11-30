@@ -18,6 +18,25 @@
 
 GitHub uses native nested subissues for portfolio ownership and native issue dependencies for hard-start blockers. Conductor distinguishes those hard blockers from later phase dependencies so useful foundation work can begin without over-serialising the programme.
 
+## Current portfolio reconciliation — 30 November 2026
+
+The [complete issue map](./reconciliation/20261130-issues.md) reconciles the open
+issue set with current master, incumbent PRs and accepted receipts. Its
+[machine-readable snapshot](./reconciliation/20261130-issues.json) records
+observed state separately from planned work and native GitHub hierarchy.
+
+| Track | Issue | Current state |
+|---|---|---|
+| 15 AcciMap, number reserved | #139 | Existing PR #141 contains the track; do not duplicate it before receipt |
+| 16 Queensland HEAPS | #140 | H4 received; H5 in #154 and H6 conditional |
+| 17 Decision models | #207 | DM01 received; DM02 in #153; no model qualification |
+| 18 Investigation representations | #162 | Catalogue with 28 leaves; reuse #191/#192/#201 and specialist owners |
+
+Sequence the first new production increment as Track 13 R01 canonical renderer
+admission. Preserve all active repair lanes, particularly #200 OpenGrep. Follow
+with dependency-ready existing qualification work and bounded catalogue leaves.
+This is an execution order, not a claim that all earlier stages passed.
+
 ## Continuous Portfolio Execution
 
 An instruction to implement, proceed, continue, resume, or finish is standing
@@ -202,7 +221,7 @@ otherwise it remains an integrated module using the shared contracts.
 
 The [repository recommendation map](./tracks/frontier-assurance_20261113/recommendations-20261116.md)
 and [machine-readable planning view](./tracks/frontier-assurance_20261113/execution-order-20261116.json)
-make the current Tracks 12–14 sequence explicit: finish the owned D0 increment,
+recorded the then-current Tracks 12–14 sequence: finish the owned D0 increment,
 repair the renderer admission follow-up, deliver D1 extraction → D2 uncertain
 chronology → D3 decision-time evidence/concerns, qualify included components and
 final output, compose selected D6 profiles, then run D7 comparisons and selected
