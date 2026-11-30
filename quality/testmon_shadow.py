@@ -141,22 +141,41 @@ def main() -> int:
             selected_code, selected_seconds = run_pytest(root, state, "selected", "--testmon", "--testmon-nocollect")
         except (OSError, subprocess.SubprocessError):
             selected_error = True
-    full_code, full_seconds = run_pytest(root, state, "full", "--no-testmon")
-    full = read_receipt(state / "full.native.json", full_code)
-    baseline_full = read_receipt(state / "baseline.native.json", 0)
+    full_code = None
+    full_seconds = None
+    full_error = None
+    full = None
+    baseline_full = None
     counts = None
+    try:
+        full_code, full_seconds = run_pytest(root, state, "full", "--no-testmon")
+    except (OSError, subprocess.SubprocessError):
+        full_error = "execution_error"
+    if full_error is None:
+        try:
+            full = read_receipt(state / "full.native.json", full_code)
+            baseline_full = read_receipt(state / "baseline.native.json", 0)
+        except (OSError, ValueError):
+            full_error = "invalid_receipt"
     if scope == "shadow" and not selected_error:
         try:
             selected = read_receipt(state / "selected.native.json", selected_code)
-            counts = compare(baseline_full, selected, full)
+            if full_error is None and full is not None and baseline_full is not None:
+                counts = compare(baseline_full, selected, full)
         except (OSError, ValueError):
             selected_error = True
-    stable = clean_head(root) == head and environment_identity() == identity
-    collection_stable = full.selected == full.observed == baseline_full.selected == baseline_full.observed
-    receipt = {"base": baseline["head"], "head": head, "route": scope, "selected_exit": selected_code, "full_exit": full_code, "selected_seconds": selected_seconds, "full_seconds": full_seconds, "comparison": counts, "selected_error": selected_error, "stable": stable, "collection_stable": collection_stable, "acceptance": False}
+    try:
+        stable = clean_head(root) == head and environment_identity() == identity
+    except (OSError, ValueError, subprocess.SubprocessError, importlib.metadata.PackageNotFoundError):
+        stable = False
+    collection_stable = (
+        full_error is None and full is not None and baseline_full is not None
+        and full.selected == full.observed == baseline_full.selected == baseline_full.observed
+    )
+    receipt = {"base": baseline["head"], "head": head, "route": scope, "selected_exit": selected_code, "full_exit": full_code, "selected_seconds": selected_seconds, "full_seconds": full_seconds, "comparison": counts, "selected_error": selected_error, "full_error": full_error, "stable": stable, "collection_stable": collection_stable, "acceptance": False}
     (state / "comparison.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
     print(json.dumps(receipt, indent=2))
-    if not full.selected or full_code or not stable or not collection_stable or selected_error:
+    if full_error is not None or full is None or not full.selected or full_code or not stable or not collection_stable or selected_error:
         return 1
     if counts is not None and (any(value for key, value in counts.items() if key not in {"selected", "full"}) or selected_code not in {0, 5}):
         return 1
