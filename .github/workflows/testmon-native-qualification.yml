@@ -1,0 +1,95 @@
+name: One-shot native testmon and cache qualification
+
+on:
+  push:
+    branches:
+      - qualification/testmon-native-20261130
+    paths:
+      - .github/workflows/testmon-native-qualification.yml
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    name: Advisory native outcomes, cold-warm cache, actual suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.15.2"
+      - name: Compare cold and warm locked sync in fresh environments
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          export UV_CACHE_DIR="$RUNNER_TEMP/rcagent-qualification-uv"
+          test ! -e "$UV_CACHE_DIR"
+          for mode in cold warm; do
+            export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/rcagent-$mode"
+            test ! -e "$UV_PROJECT_ENVIRONMENT"
+            python - <<'PY'
+          import os, subprocess, time
+          start = time.monotonic()
+          subprocess.run(["uv", "sync", "--locked", "--extra", "validate", "--extra", "test", "--extra", "lint", "--extra", "assurance"], check=True)
+          print("LOCKED_SYNC_SECONDS", os.path.basename(os.environ["UV_PROJECT_ENVIRONMENT"]), round(time.monotonic()-start, 3), flush=True)
+          PY
+            uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+            "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import hashlib, importlib.metadata as m, json; print(hashlib.sha256(json.dumps(sorted((d.metadata["Name"],d.version) for d in m.distributions())).encode()).hexdigest())' > "$RUNNER_TEMP/$mode-packages.sha256"
+          done
+          cmp "$RUNNER_TEMP/cold-packages.sha256" "$RUNNER_TEMP/warm-packages.sha256"
+          sha256sum uv.lock
+          echo "Cold/warm installed distribution inventories match"
+          uv pip install --python "$RUNNER_TEMP/rcagent-warm/bin/python" --no-deps --require-hashes --only-binary :all: -r quality/testmon-pilot-requirements.txt
+          uv pip check --python "$RUNNER_TEMP/rcagent-warm/bin/python"
+          "$RUNNER_TEMP/rcagent-warm/bin/python" -c 'import importlib.metadata as m, sys; assert sys.version_info[:3] == (3,15,2); assert m.version("pytest") == "9.2.0"; assert m.version("pytest-testmon") == "2.4.1"'
+      - name: Verify isolated comparator and documentation pilot tests
+        run: '"$RUNNER_TEMP/rcagent-warm/bin/python" -m pytest --no-testmon quality/preview-tests -q'
+      - name: Seed and independently compare the actual full rcagent suite
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/rcagent-warm/bin/python" -m quality.testmon_shadow seed --state "$RUNNER_TEMP/rcagent-shadow-state"
+      - name: Compare selected and full runs on a disposable synthetic diagnostic change
+        shell: bash
+        run: |
+          set -euo pipefail
+          original="$(git rev-parse HEAD)"
+          trap 'git reset --hard "$original" >/dev/null' EXIT
+          path=tools/docling_synthetic_evaluation.py
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("tools/docling_synthetic_evaluation.py")
+          source = p.read_bytes()
+          old = b'errors.append("receipt hash mismatch")'
+          assert source.count(old) == 1
+          p.write_bytes(source.replace(old, b'errors.append("synthetic receipt digest mismatch")'))
+          PY
+          git -c user.name="Synthetic qualification" -c user.email="synthetic@example.invalid" commit -am "Synthetic-only diagnostic text experiment; never push"
+          test "$(git diff --name-only "$original" HEAD)" = "$path"
+          set +e
+          "$RUNNER_TEMP/rcagent-warm/bin/python" -m quality.testmon_shadow compare --state "$RUNNER_TEMP/rcagent-shadow-state" --reviewed-python "$path"
+          status=$?
+          set -e
+          test "$status" = 1
+          "$RUNNER_TEMP/rcagent-warm/bin/python" - <<'PY'
+          import json, os
+          from pathlib import Path
+          from quality.native_receipt import read_receipt
+          state = Path(os.environ["RUNNER_TEMP"]) / "rcagent-shadow-state"
+          receipt = json.loads((state / "comparison.json").read_text())
+          print("ACTUAL_SUITE_COMPARISON", json.dumps(receipt, sort_keys=True))
+          assert receipt["route"] == "shadow" and receipt["stable"] and receipt["collection_stable"] and not receipt["selected_error"]
+          assert receipt["full_exit"] == receipt["selected_exit"] == 1
+          counts = receipt["comparison"]
+          assert 0 < counts["selected"] < counts["full"]
+          assert all(value == 0 for key, value in counts.items() if key not in {"selected", "full"})
+          full = read_receipt(state / "full.native.json", 1)
+          failures = {node for node, phases in full.outcomes.items() if any(outcome in {"failed", "strict_xpass"} for _, outcome in phases)}
+          assert failures == {"tests/test_docling_synthetic_evaluation.py::test_missing_provenance_and_unsafe_boundary_fail_closed"}
+          print("One actual-suite diagnostic regression detected; no omitted failure or changed outcome; advisory only")
+          PY
