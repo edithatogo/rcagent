@@ -1,5 +1,9 @@
 # Native Mermaid reuse and catalogue coverage audit
 
+The [qualification receipt](qualification-results.md) records the later fresh
+hosted executions, including all 17 native parser checks before and after
+extension registration. Historical parser evidence below remains labelled.
+
 ## Evidence boundary
 
 This audit maps all 28 children of [catalogue #162](https://github.com/edithatogo/rcagent/issues/162), #163–190, plus the existing AcciMap owner #139. It records diagram-code coverage separately from canonical-record integration, method qualification and operational acceptance.

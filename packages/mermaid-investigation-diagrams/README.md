@@ -115,6 +115,9 @@ evidence, uncertainty and recorded/available times is retained as supplied.
 
 ## Verification boundaries
 
+The [qualification receipt](docs/qualification-results.md) records exact tested
+source revisions, hosted results, corrected findings and the individual PRs.
+
 Tests call the real `mermaid.parse()` and `mermaid.render()` APIs. jsdom provides
 the DOM; geometry APIs are not mocked. Calculated SVG layouts are separate from
 measured font/browser layout, which needs rendering evidence. A valid source,

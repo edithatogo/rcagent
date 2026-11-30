@@ -1,6 +1,7 @@
 # Track 18: Investigation methods and evidence representations
 
-**State:** planning and ownership reconciliation; no runtime acceptance.
+**State:** optional Mermaid drawing code implemented in open PRs; canonical
+integration and receiving acceptance remain open.
 **Catalogue:** [#162](https://github.com/edithatogo/rcagent/issues/162).
 **Workstream:** Product, Interfaces and Distribution [#4](https://github.com/edithatogo/rcagent/issues/4).
 
@@ -16,6 +17,8 @@ and their receipts are not reopened by this registration.
 - [Bounded execution context](./context-pack.md)
 - [Existing-system fit and remaining gaps](./fit-gap.md)
 - [Planning evidence ledger](./evidence.jsonl)
+- [Executable Mermaid implementation increment](./native-mermaid-implementation.md)
+- [Diagram code and qualification receipt](../../../packages/mermaid-investigation-diagrams/docs/qualification-results.md)
 
 ## Current receiving lanes
 

@@ -1,5 +1,9 @@
 # Independent acceptance review: diagram semantics and native reuse
 
+For later closure and fresh combined results, see the
+[qualification receipt](qualification-results.md). This record preserves the
+review state at the exact historical sources identified below.
+
 ## Review state and exact sources
 
 This is a bounded source and execution record from the diagram-requirements reviewer. It is not a blanket acceptance of the final combined package, an upstream merge, a protected-branch merge or clinical deployment.

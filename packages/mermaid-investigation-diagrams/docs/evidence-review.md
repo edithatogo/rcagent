@@ -1,5 +1,9 @@
 # Evidence-integrity review receipt
 
+For later closure and fresh combined results, see the
+[qualification receipt](qualification-results.md). This record preserves the
+historical local and recovery evidence at the sources identified below.
+
 ## Restoration status
 
 **Historical local outcome:** the reproduced findings below were closed in the

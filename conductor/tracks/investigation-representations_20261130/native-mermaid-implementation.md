@@ -57,8 +57,11 @@ removes the optional package without altering case data or accepted contracts.
 
 ## Evidence status
 
-Implementation and review are in progress. Hosted checks, per-type acceptance and
-receiving merge are recorded as observed; this document is not a completion claim.
+All twelve extension types have executable code and separate open PRs. The
+[qualification receipt](../../../packages/mermaid-investigation-diagrams/docs/qualification-results.md)
+records exact source, tests, hosted checks, review closure and remaining gates.
+Receiving merge and clinical/domain integration remain separate from this
+drawing-code increment.
 
 ## Recovery and current delivery
 
