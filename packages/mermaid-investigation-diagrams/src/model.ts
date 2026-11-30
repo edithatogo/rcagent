@@ -1,7 +1,7 @@
 /** The parsed, non-inferential model shared by the Mermaid extensions. */
 export const KINDS = [
   'faulttree', 'eventtree', 'causalloop', 'xmrchart', 'fram', 'bowtie',
-  'accimap', 'stamp', 'domainstorytelling', 'seips', 'swisscheese',
+  'accimap', 'stamp', 'domainstorytelling', 'seips', 'swisscheese', 'bpmn',
 ] as const;
 
 export type DiagramKind = typeof KINDS[number];

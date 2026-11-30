@@ -18,6 +18,8 @@ export { stamp, analyseStamp } from './stamp.js';
 
 export { domainstorytelling, parseDomainstorytelling, validateDomainstorytelling } from './domainstorytelling.js';
 
+export { bpmn, parseBpmn, validateBpmn } from './bpmn/index.js';
+
 import type { Mermaid } from 'mermaid';
 import { bowtie } from './bowtie.js';
 import { faulttree } from './faulttree.js';
@@ -36,7 +38,9 @@ import { stamp } from './stamp.js';
 
 import { domainstorytelling } from './domainstorytelling.js';
 
-export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop, xmrchart, fram, accimap, stamp, domainstorytelling];
+import { bpmn } from './bpmn/index.js';
+
+export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop, xmrchart, fram, accimap, stamp, domainstorytelling, bpmn];
 export async function registerInvestigationDiagrams(mermaid: Mermaid): Promise<void> {
   await mermaid.registerExternalDiagrams(investigationDiagrams);
 }
