@@ -1257,19 +1257,12 @@
   ],
   "next_action": {
     "id": "R01",
-    "owner_track": 13,
-    "owner_issue": 125,
-    "status": "selected_pending_implementation",
-    "purpose": "Make render_view reuse canonical domain validation before rendering.",
-    "production_path": "tools/interface_actions.py",
-    "test_path": "tests/test_interface_actions.py",
-    "reuse": "tools.evidence_core.validate_record",
-    "acceptance": [
-      "unknown-source references, duplicate IDs and invalid transitions reject",
-      "valid-record, hash, audience and privacy behaviours remain intact",
-      "focused regression, applicable full checks and independent agent review recorded on exact changes"
-    ],
-    "implementation_receipt": null
+    "track": 13,
+    "issue": 125,
+    "status": "source_implemented_pending_hosted_and_receiving_acceptance",
+    "pull_request": 208,
+    "source_head": "148ef42d5108da76b54b199ceb7622a05a01a6ed",
+    "next": "Observe exact-head hosted checks and existing receiving disposition; preserve all other owners."
   },
   "cursor_reconciliation": {
     "supersedes": "The operational D0-only cursor in the dated 16 November planning handoff.",
@@ -1328,5 +1321,27 @@
     ],
     "initial_snapshot_preserved": true,
     "runtime_acceptance_changed": false
+  },
+  "initial_next_action": {
+    "id": "R01",
+    "owner_track": 13,
+    "owner_issue": 125,
+    "status": "selected_pending_implementation",
+    "purpose": "Make render_view reuse canonical domain validation before rendering.",
+    "production_path": "tools/interface_actions.py",
+    "test_path": "tests/test_interface_actions.py",
+    "reuse": "tools.evidence_core.validate_record",
+    "acceptance": [
+      "unknown-source references, duplicate IDs and invalid transitions reject",
+      "valid-record, hash, audience and privacy behaviours remain intact",
+      "focused regression, applicable full checks and independent agent review recorded on exact changes"
+    ],
+    "implementation_receipt": null
+  },
+  "issue_sync": {
+    "issue_descriptions_updated": 39,
+    "workstream_4_reopened": true,
+    "renovate_dashboard_74": "mapped_in_snapshot_bot_body_preserved",
+    "native_hierarchy_mutated": false
   }
 }
