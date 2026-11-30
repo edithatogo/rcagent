@@ -121,7 +121,9 @@ test('actual Mermaid renders a SEIPS comparison without merging views or adding 
   const doc = new JSDOM(svg, { contentType: 'image/svg+xml' }).window.document;
   assert.equal(doc.querySelectorAll('[data-node-id]').length, 8);
   assert.equal(doc.querySelectorAll('[data-edge-id]').length, 7);
-  assert.equal(doc.querySelectorAll('[data-region="work-system"]').length, 1);
+  const frames=[...doc.querySelectorAll('[data-region="work-system"]')];
+  assert.equal(frames.length, 2);
+  assert.deepEqual(frames.map(frame=>frame.getAttribute('data-view')).sort(),['as_done','as_imagined']);
   assert.match(doc.querySelector('[data-node-id="person_done"]').textContent, /as_done/);
   assert.match(doc.querySelector('[data-node-id="person_plan"]').textContent, /as_imagined/);
   assert.match(doc.documentElement.textContent, /does not establish causal contribution/);
