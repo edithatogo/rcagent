@@ -55,8 +55,10 @@ export function externalDiagram(kind: DiagramKind, analyse: Analyse, draw: Draw,
           const state = states.get(parser.parser.yy);
           if (!state) throw new Error('Missing isolated Mermaid diagram database');
           const title = state.model.title;
+          const description = state.model.description;
           state.model = parse ? parse(text) : parseDiagram(text, kind);
           if (!state.model.title) state.model.title = title;
+          if (!state.model.description) state.model.description = description;
           state.analysis = analyse(state.model);
           Object.assign(state, settings);
         },

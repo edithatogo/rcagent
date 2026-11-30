@@ -46,6 +46,7 @@ test('definition database and error boundary follow Mermaid lifecycle', async ()
   assert.equal(db.getAccDescription(),'Details');
   await diagram.parser.parse('seips-beta\n');
   assert.equal(db.getDiagramTitle(),'Frontmatter');
+  assert.equal(db.getAccDescription(),'Details');
   db.validate();
   assert.throws(()=>diagram.renderer.draw('', 'missing', '12.4.0', {db}), /drawing surface/);
   db.clear();

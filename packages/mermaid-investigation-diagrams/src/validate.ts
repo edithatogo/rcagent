@@ -1,4 +1,4 @@
-import { LIMITS } from './parser.js';
+import { LIMITS, isXmlText } from './parser.js';
 import type { Attributes, DiagramModel } from './model.js';
 
 export const META_ATTRIBUTES = ['status', 'evidence', 'counterevidence', 'uncertainty', 'source',
@@ -16,7 +16,7 @@ export function allowedAttributes(attributes: Attributes, allowed: readonly stri
     for (const entry of values) {
       requireCondition(entry === null || typeof entry === 'boolean' ||
         (typeof entry === 'number' && Number.isFinite(entry)) ||
-        (typeof entry === 'string' && entry.length <= LIMITS.label), `${context}: invalid attribute value`);
+        (typeof entry === 'string' && entry.length <= LIMITS.label && isXmlText(entry)), `${context}: invalid attribute value`);
     }
     if ((META_ATTRIBUTES as readonly string[]).includes(key)) {
       requireCondition(typeof value === 'string' ||
@@ -39,13 +39,13 @@ export function validateStructure(model: DiagramModel, types: readonly string[],
   }
   for (const node of model.nodes) {
     requireCondition(types.includes(node.type), `unsupported ${model.kind} node type ${node.type}`);
-    requireCondition(node.label.trim() && node.label.length <= LIMITS.label, `invalid label for ${node.id}`);
+    requireCondition(node.label.trim() && node.label.length <= LIMITS.label && isXmlText(node.label), `invalid label for ${node.id}`);
     allowedAttributes(node.attributes, [...META_ATTRIBUTES, ...nodeAttributes], node.id);
   }
   const nodeIds = new Set(model.nodes.map(node => node.id));
   for (const edge of model.edges) {
     requireCondition(nodeIds.has(edge.from) && nodeIds.has(edge.to), `edge ${edge.id}: unknown endpoint`);
-    requireCondition(edge.label.trim() && edge.label.length <= LIMITS.label, `invalid label for ${edge.id}`);
+    requireCondition(edge.label.trim() && edge.label.length <= LIMITS.label && isXmlText(edge.label), `invalid label for ${edge.id}`);
     allowedAttributes(edge.attributes, [...META_ATTRIBUTES, ...edgeAttributes], edge.id);
   }
   allowedAttributes(model.options, optionAttributes, 'options');

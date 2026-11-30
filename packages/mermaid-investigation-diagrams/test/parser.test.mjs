@@ -57,6 +57,10 @@ const invalid = [
   ['fram-beta\ntitle "A" "B"', /malformed/], ['fram-beta\nclick a href "javascript:alert(1)"', /unsupported/],
   ['fram-beta\n%%{init: {}}%%', /unsupported/],
   ['fram-beta\nnode a function "\\u0001"', /control character/],
+  ['fram-beta\nnode a function "A" status="\\ud800"', /invalid Unicode/],
+  ['fram-beta\nnode a function "\\udfff"', /invalid Unicode/],
+  ['fram-beta\nnode a function "A" evidence=["\\uffff"]', /invalid Unicode/],
+  ['fram-beta\nnode a function "A" status="\ud800"', /invalid Unicode/],
 ];
 for (const [source, message] of invalid) test(`rejects ${JSON.stringify(source).slice(0,100)}`, () => {
   assert.throws(() => parseDiagram(source), message);

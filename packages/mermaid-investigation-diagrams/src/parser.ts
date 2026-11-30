@@ -3,6 +3,16 @@ import { KINDS, emptyModel, type Attributes, type DiagramKind, type DiagramModel
 export const LIMITS = Object.freeze({ sourceBytes: 262144, nodes: 128, edges: 256, points: 4096, label: 2000 });
 const IDENTIFIER = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
 
+/** XML 1.0 text cannot contain lone surrogates, noncharacters or C0 controls. */
+export function isXmlText(value: string): boolean {
+  return Array.from(value).every(character => {
+    const point = character.codePointAt(0) ?? 0;
+    return point === 9 || point === 10 || point === 13 ||
+      (point >= 0x20 && point <= 0xd7ff) || (point >= 0xe000 && point <= 0xfffd) ||
+      (point >= 0x10000 && point <= 0x10ffff);
+  });
+}
+
 function fail(message: string): never { throw new Error(message); }
 
 /** Whitespace separates tokens except inside a JSON string or scalar array. */
@@ -44,8 +54,12 @@ function parseValue(token: string): Value {
   if (/^(?:["\[\d.+-]|true$|false$|null$|NaN$|Infinity$)/.test(token)) {
     let value: unknown;
     try { value = JSON.parse(token); } catch { return fail('invalid JSON scalar or array'); }
-    if (scalar(value)) return value;
+    if (scalar(value)) {
+      if (typeof value === 'string' && !isXmlText(value)) fail('invalid Unicode or control character');
+      return value;
+    }
     if (Array.isArray(value) && value.length <= LIMITS.points && value.every(scalar)) {
+      if (value.some(item => typeof item === 'string' && !isXmlText(item))) fail('invalid Unicode or control character');
       return value;
     }
     return fail('only finite scalars and scalar arrays are supported');
@@ -89,6 +103,7 @@ export function parseDiagram(source: string, expectedKind?: DiagramKind): Diagra
   if (typeof source !== 'string' || new TextEncoder().encode(source).length > LIMITS.sourceBytes) {
     fail('diagram source exceeds size limit');
   }
+  if (!isXmlText(source)) fail('invalid Unicode or control character in source');
   const lines = source.replaceAll('\r\n', '\n').split('\n');
   let model: DiagramModel | undefined;
   const headings = new Set<string>();
