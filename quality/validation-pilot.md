@@ -1,0 +1,124 @@
+# Advisory test selection and documentation validation pilot
+
+Track 13, FA04/FA05, issue #125; continuation of
+[the development validation guide](development-validation.md) in #209.
+Status: isolated executable candidate; not qualified for acceptance or rollout.
+All required Quality, coverage, security, review and receiving checks remain
+unchanged. No production dependencies or shared workflows are modified.
+
+## Local documentation preview
+
+From the repository root in the ordinary locked development environment,
+with a clean committed candidate and the full ancestor commit SHA:
+
+```sh
+uv run --no-sync python -m quality.documentation_preview \
+  --base "$BASE_SHA" --reviewed-doc quality/development-validation.md
+```
+
+Only explicitly reviewed modifications of existing regular prose files
+under docs/ or quality/ can receive the documentation preview. Review the
+actual consumers before passing any path. The example is not a blanket
+declaration that Markdown is non-executable. The command checks whitespace,
+Unicode hazards, Conductor/repository contracts, and selected governance and
+schema tests using the repository's existing tooling. The ordinary Vale and
+all other required hosted checks still run. No new/add/delete/rename/mode
+change, unknown path, mixed scope, invalid diff, shared contract, policy or
+non-text resource is admitted by the classifier. Such changes use the
+original full validation command. The preview is not a merge check.
+
+## Automated testmon shadow comparison
+
+Upstream [testmon documentation](https://www.testmon.org/) describes the
+noselect, nocollect and no-testmon modes and limitations on static resources.
+The [candidate release](https://pypi.org/project/pytest-testmon/2.4.1/) is MIT,
+Python >=3.11, and provides a universal wheel. Its published SHA-256 is in
+testmon-pilot-requirements.txt. This pins the candidate bytes, not publisher
+identity, security or runtime compatibility; PyPI reports no provenance
+attestation for the wheel. Do not install into the normal acceptance venv.
+
+Use a dedicated public/synthetic checkout, a disposable external environment,
+no credentials, no private files or ignored test resources, and an offline
+test phase after approved dependency installation. In POSIX shell, choose an
+unused absolute path PILOT_VENV outside the checkout, and set:
+
+```sh
+export UV_PROJECT_ENVIRONMENT="$PILOT_VENV"
+uv sync --locked --extra validate --extra test --extra lint --extra assurance
+uv pip install --python "$PILOT_VENV/bin/python" --no-deps --require-hashes \
+  --only-binary :all: -r quality/testmon-pilot-requirements.txt
+uv pip check --python "$PILOT_VENV/bin/python"
+```
+
+Stop if the candidate fails dependency or runtime checks; do not resolve
+missing dependencies by changing the normal lock. On Windows use the
+equivalent environment/interpreter paths. The candidate is not installed
+automatically by the normal sync. Never enable cloud storage, tmnet, or
+shared/hosted testmon caches. Neither SQLite nor JUnit reports are uploaded.
+
+Start with a clean, passing baseline that includes the pilot code. Choose a
+fresh, non-existent STATE_DIR outside the checkout, on the same local machine:
+
+```sh
+"$PILOT_VENV/bin/python" -m quality.testmon_shadow seed --state "$STATE_DIR"
+```
+
+Seed runs every test twice: first with testmon collection and no selection,
+then without testmon. It requires matching nonempty JUnit report identities
+and outcomes, zero exits, unchanged clean HEAD, and a generated database.
+State includes revision, environment fingerprint, report and database hashes.
+Create one reviewed, committed synthetic Python change in the same disposable
+checkout (no change to the pilot itself) and run:
+
+```sh
+"$PILOT_VENV/bin/python" -m quality.testmon_shadow compare \
+  --state "$STATE_DIR" --reviewed-python tools/example.py
+```
+
+Replace tools/example.py with the actual reviewed changed path. Repeat the
+option for each reviewed path; without it the comparison runs the unfiltered
+oracle only. The runner selects with testmon without updating the baseline
+database, then always executes an unfiltered pytest oracle for a valid seed.
+Unsupported scope executes the unfiltered oracle alone. The JSON receipt
+records counts, timings, missed failures, mismatched outcomes, unexpected
+selected identities, stable source and baseline/full identity parity.
+Every receipt declares acceptance false. A failing full oracle remains
+failing even if the selected suite detected the same fault. A stale, missing,
+changed or consumed seed is refused; use ordinary full validation instead.
+Each state is single-use. This comparison is not a coverage gate and is not
+the existing full-validation command. After the experiment, return to the
+original locked environment and run tools.full_validation before acceptance.
+
+## Evidence and remaining qualification
+
+The six Python source/test blobs in this increment were executed as an
+isolated prototype with Python 3.13.5, pytest 9.0.2 and Git 2.47.3.
+Three RED collections failed before the relevant modules existed. The final
+focused run passed 12 tests and 12 unittest subtests. A real pytest xunit1
+report contained 12 distinct parsed identities. The classifier's real Git
+test distinguishes a reviewed prose modification from a mixed JSON change.
+Tests and executable pilots are isolated under quality/ and preview-tests;
+run explicitly from the checkout root:
+
+```sh
+uv run --no-sync python -m pytest quality/preview-tests -q
+```
+
+The ordinary full suite remains untouched. This isolated result is not
+pinned-interpreter, pinned-pytest, full-repository or actual-testmon evidence.
+The current executor cannot resolve GitHub/PyPI for a fresh locked clone
+or install the plugin. Full rcagent qualification and measured reduction
+remain pending. JUnit file/class/name is a report identity, not an exact
+pytest node ID; strict skips versus xfail and collection-only identity
+parity need further qualification. Environment identity covers package
+versions, interpreter and platform, not all environment/ignored resources.
+Testmon cannot track arbitrary resource or subprocess dependencies.
+Retain both complete reports and injected regression observations locally.
+Compare actual testmon selections with full runs on reviewed code, resource,
+subprocess and fixture fault examples, then test reproducible exact node
+identities and strict outcome parity before considering gate changes.
+No speedup, gate bypass, scientific or clinical capability is claimed.
+
+Ownership: #209 owns only the new quality files; leave #143, #208, the
+workflow PRs, lock owners, and existing receiving coordinator intact.
+Rollback is removal of these new pilot files, not changing the full gate.
