@@ -1,0 +1,13 @@
+swisscheese-beta
+title "Synthetic notification defence layers"
+accTitle "Ordered defence layers with separately declared failure trajectories"
+accDescr "Synthetic example. Gap values are illustrative display positions, not probabilities. Two layer failures are supplied assertions. A continuation into the unknown review layer is a hypothesis. The effective alternative channel is part of the sequence, not a failure trajectory."
+node a layer "Route check" order=1 gap=0.2 status=failed evidence="synthetic-A"
+node b layer "Receipt check" order=2 gap=0.7 status=failed evidence="synthetic-B"
+node c layer "Review check" order=3 status=unknown
+node d layer "Alternative channel" order=4 status=effective evidence="synthetic-D"
+edge s1 a -> b "Declared sequence" kind=sequence
+edge s2 b -> c "Declared sequence" kind=sequence
+edge s3 c -> d "Declared sequence" kind=sequence
+edge t1 a -> b "Supplied failure trajectory" kind=trajectory status=observed
+edge t2 b -> c "Possible continuation" kind=trajectory status=hypothesis

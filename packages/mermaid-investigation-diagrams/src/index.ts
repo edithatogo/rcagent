@@ -20,6 +20,8 @@ export { domainstorytelling, parseDomainstorytelling, validateDomainstorytelling
 
 export { bpmn, parseBpmn, validateBpmn } from './bpmn/index.js';
 
+export { swisscheese, analyseSwisscheese } from './swisscheese.js';
+
 import type { Mermaid } from 'mermaid';
 import { bowtie } from './bowtie.js';
 import { faulttree } from './faulttree.js';
@@ -40,7 +42,9 @@ import { domainstorytelling } from './domainstorytelling.js';
 
 import { bpmn } from './bpmn/index.js';
 
-export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop, xmrchart, fram, accimap, stamp, domainstorytelling, bpmn];
+import { swisscheese } from './swisscheese.js';
+
+export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop, xmrchart, fram, accimap, stamp, domainstorytelling, bpmn, swisscheese];
 export async function registerInvestigationDiagrams(mermaid: Mermaid): Promise<void> {
   await mermaid.registerExternalDiagrams(investigationDiagrams);
 }
