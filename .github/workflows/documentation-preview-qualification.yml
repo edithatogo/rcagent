@@ -1,0 +1,85 @@
+name: One-shot actual documentation preview qualification
+
+on:
+  push:
+    branches:
+      - qualification/testmon-native-20261130
+    paths:
+      - .github/workflows/documentation-preview-qualification.yml
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 9684d96d957d331bfb62e83dafac83155c3bd24e
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c61a1 # v6.3.0
+        with:
+          python-version: "3.15.2"
+      - name: Install unchanged locked public environment
+        run: |
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/docs-venv" uv sync --locked --extra validate --extra test --extra lint --extra assurance
+          uv pip check --python "$RUNNER_TEMP/docs-venv/bin/python"
+      - name: Qualify real preview and conservative fallback without repeating full CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD)"
+          trap 'git reset --hard "$base" >/dev/null' EXIT
+          doc=quality/development-validation.md
+          python="$RUNNER_TEMP/docs-venv/bin/python"
+          export BASE="$base" DOC="$doc"
+          # Check named consumers of the exact prose path before the advisory route.
+          git grep -n -F 'development-validation.md' "$base" -- tools tests scripts quality || test "$?" = 1
+          printf '\nThis is a disposable prose-only validation experiment.\n' >> "$doc"
+          git -c user.name="Synthetic qualification" -c user.email="synthetic@example.invalid" commit -am "Synthetic documentation preview experiment"
+          test "$(git diff --name-only "$base" HEAD)" = "$doc"
+          "$python" - <<'PY'
+          import os, subprocess, time
+          from pathlib import Path
+          from quality.documentation_preview import commands
+          from quality.testmon_shadow import clean_head, diff
+          from quality.validation_scope import classify
+          root = Path.cwd()
+          head = clean_head(root)
+          base = os.environ["BASE"]
+          doc = os.environ["DOC"]
+          assert classify(diff(root, base, head), (doc,), ()) == "docs"
+          assert classify(diff(root, base, head), (), ()) == "full"
+          assert len(commands("docs", base, head)) == 4
+          start = time.monotonic()
+          subprocess.run([os.sys.executable, "-m", "quality.documentation_preview", "--base", base, "--reviewed-doc", doc], check=True)
+          print("DOC_PREVIEW_SECONDS", round(time.monotonic()-start, 3), flush=True)
+          PY
+          printf '\nDisposable whitespace failure.  \n' >> "$doc"
+          git -c user.name="Synthetic qualification" -c user.email="synthetic@example.invalid" commit -am "Synthetic whitespace regression"
+          set +e
+          "$python" -m quality.documentation_preview --base "$base" --reviewed-doc "$doc"
+          status=$?
+          set -e
+          test "$status" != 0
+          echo "Preview rejects deliberate whitespace regression"
+          git reset --hard "$base" >/dev/null
+          printf '\n# Disposable dependency manifest change.\n' >> pyproject.toml
+          git -c user.name="Synthetic qualification" -c user.email="synthetic@example.invalid" commit -am "Synthetic unknown dependency change"
+          "$python" - <<'PY'
+          import os
+          from pathlib import Path
+          from quality.documentation_preview import commands
+          from quality.testmon_shadow import clean_head, diff
+          from quality.validation_scope import classify
+          root = Path.cwd()
+          base = os.environ["BASE"]
+          head = clean_head(root)
+          assert classify(diff(root, base, head), (os.environ["DOC"], "pyproject.toml"), ("pyproject.toml",)) == "full"
+          assert commands("full", base, head)[0][2] == "tools.full_validation"
+          print("Unknown dependency scope routes to unchanged full validation; not re-executed in this experiment.")
+          PY
