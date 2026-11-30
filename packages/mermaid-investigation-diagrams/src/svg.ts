@@ -76,6 +76,9 @@ export function textBlock(
     fill: options.muted ? palette.muted : palette.text,
     'text-anchor': options.anchor ?? 'start', 'font-weight': options.bold ? '700' : '400',
     class: options.className ?? 'diagram-label',
+    'data-layout-left': options.anchor === 'middle' ? x - width / 2 : x,
+    'data-layout-top': y - FONT_SIZE, 'data-layout-width': width,
+    'data-layout-height': lines.length * LINE_HEIGHT + 4,
   });
   for (let index = 0; index < lines.length; index += 1) {
     element(text, 'tspan', { x, dy: index === 0 ? 0 : LINE_HEIGHT }, lines[index]);
@@ -214,20 +217,31 @@ export function renderWithLayout(
   const context: SvgContext = { svg, root, edges, nodes, annotations, palette, markerId };
   const dimensions = layout(context, model, analysis);
   if (!Number.isFinite(dimensions.width) || !Number.isFinite(dimensions.height) || dimensions.width <= 0 || dimensions.height <= 0) throw new Error('Invalid diagram dimensions');
-  const width = Math.max(640, dimensions.width);
+  // Expand the canvas using the renderer's own conservative text rectangles.
+  // These are calculable layout bounds, not invented browser measurements.
+  let minX = 0; let minY = 0; let maxX = dimensions.width; let maxY = dimensions.height;
+  for (const text of root.querySelectorAll('text[data-layout-left]')) {
+    const x = Number(text.getAttribute('data-layout-left'));
+    const y = Number(text.getAttribute('data-layout-top'));
+    minX = Math.min(minX, x - 12); minY = Math.min(minY, y - 12);
+    maxX = Math.max(maxX, x + Number(text.getAttribute('data-layout-width')) + 12);
+    maxY = Math.max(maxY, y + Number(text.getAttribute('data-layout-height')) + 12);
+  }
+  const offsetX = -minX; const offsetY = -minY;
+  const width = Math.max(640, maxX + offsetX);
   const header = element(svg, 'g', { 'data-section': 'header' });
   let headerHeight = 30;
   headerHeight += textBlock(header, model.title || `${model.kind} diagram`, 32, headerHeight, width - 64, palette, { bold: true }) + 8;
   if (model.description) headerHeight += textBlock(header, model.description, 32, headerHeight, width - 64, palette) + 8;
   headerHeight += 14;
-  root.setAttribute('transform', `translate(0 ${headerHeight})`);
-  const height = details(context, model, analysis, headerHeight + dimensions.height + 32, width);
+  root.setAttribute('transform', `translate(${offsetX} ${headerHeight + offsetY})`);
+  const height = details(context, model, analysis, headerHeight + maxY + offsetY + 32, width);
   const background = element(svg, 'rect', { x: 0, y: 0, width, height, fill: palette.background, 'data-background': 'true' });
   svg.insertBefore(background, svg.firstChild);
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   svg.setAttribute('width', String(width));
   svg.setAttribute('height', String(height));
-  svg.setAttribute('style', `max-width: 100%; height: auto; background: ${palette.background}`);
+  svg.setAttribute('style', `max-width: none; width: ${width}px; height: ${height}px; background: ${palette.background}`);
   svg.setAttribute('role', 'img');
   svg.setAttribute('data-renderer', 'rcagent-mermaid-investigation');
   element(svg, 'desc', {}, JSON.stringify({ kind: model.kind, source: model, analysis }));
