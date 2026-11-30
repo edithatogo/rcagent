@@ -46,12 +46,48 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python
+        id: python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: ${{ matrix.python }}
 
       - name: Install pinned uv
         run: python -m pip install --disable-pip-version-check uv==0.13.8
+
+      # First rollout: only the qualified Linux/x64, Python 3.15.2 environment.
+      # PRs may restore public packages; only reviewed master pushes publish them.
+      - name: Restore exact locked package cache
+        id: package-cache
+        if: runner.os == 'Linux' && runner.arch == 'X64' && matrix.python == '3.15.2'
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/rcagent-uv-package-cache
+          key: rcagent-quality-v1-${{ runner.os }}-${{ runner.arch }}-py${{ steps.python.outputs.python-version }}-uv0.13.8-validate-test-lint-assurance-${{ hashFiles('uv.lock', 'pyproject.toml') }}
+
+      - name: Seed third-party package cache on master miss
+        id: seed-package-cache
+        if: steps.package-cache.outcome == 'success' && steps.package-cache.outputs.cache-hit != 'true' && steps.package-cache.outputs.cache-primary-key != '' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        continue-on-error: true
+        env:
+          UV_CACHE_DIR: ${{ runner.temp }}/rcagent-uv-package-cache
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/rcagent-cache-seed-venv
+        run: uv sync --locked --no-install-project --extra validate --extra test --extra lint --extra assurance
+
+      # Save before the ordinary install builds the editable checkout.
+      # Never persist a venv, local project build, coverage or testmon state.
+      - name: Save locked package cache on master
+        if: steps.seed-package-cache.outcome == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/rcagent-uv-package-cache
+          key: ${{ steps.package-cache.outputs.cache-primary-key }}
+
+      - name: Use qualified package cache
+        if: steps.package-cache.outcome == 'success' && (steps.package-cache.outputs.cache-hit == 'true' || steps.seed-package-cache.outcome == 'success')
+        shell: bash
+        run: echo "UV_CACHE_DIR=$RUNNER_TEMP/rcagent-uv-package-cache" >> "$GITHUB_ENV"
 
       - name: Install locked validation dependencies
         run: uv sync --locked --extra validate --extra test --extra lint --extra assurance
