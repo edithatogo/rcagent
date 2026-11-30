@@ -1,0 +1,115 @@
+name: One-shot cross-runner locked package cache qualification
+
+on:
+  push:
+    branches:
+      - qualification/testmon-native-20261130
+    paths:
+      - .github/workflows/testmon-cache-qualification.yml
+
+permissions:
+  contents: read
+
+jobs:
+  cold:
+    name: Cold locked sync and isolated package cache save
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      packages: ${{ steps.inventory.outputs.digest }}
+      key: ${{ steps.identity.outputs.key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: cf8ea62a59c02b1d20efdbb3d40b04b82c3e4fb7
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.15.2"
+      - name: Identify one experiment cache
+        id: identity
+        shell: bash
+        env:
+          KEY: rcagent-advisory-${{ runner.os }}-${{ runner.arch }}-py3.15.2-uv0.13.8-validate-test-lint-assurance-${{ hashFiles('uv.lock', 'pyproject.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+      - name: Cold sync
+        shell: bash
+        env:
+          UV_CACHE_DIR: ${{ runner.temp }}/rcagent-public-package-cache
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/rcagent-cold-venv
+        run: |
+          set -euo pipefail
+          test ! -e "$UV_CACHE_DIR"
+          test ! -e "$UV_PROJECT_ENVIRONMENT"
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          python - <<'PY'
+          import subprocess, time
+          start = time.monotonic()
+          subprocess.run(["uv","sync","--locked","--extra","validate","--extra","test","--extra","lint","--extra","assurance"],check=True)
+          print("COLD_SYNC_SECONDS",round(time.monotonic()-start,3),flush=True)
+          PY
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+      - name: Record distribution inventory digest
+        id: inventory
+        shell: bash
+        run: |
+          digest="$("$RUNNER_TEMP/rcagent-cold-venv/bin/python" -c 'import hashlib, importlib.metadata as m, json; print(hashlib.sha256(json.dumps(sorted((d.metadata["Name"],d.version) for d in m.distributions())).encode()).hexdigest())')"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          du -sh "$RUNNER_TEMP/rcagent-public-package-cache"
+      - name: Save exact experiment package cache only
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/rcagent-public-package-cache
+          key: ${{ steps.identity.outputs.key }}
+
+  warm:
+    name: Fresh runner restore and pinned focused verification
+    needs: cold
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: cf8ea62a59c02b1d20efdbb3d40b04b82c3e4fb7
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.15.2"
+      - name: Check fresh cache and environment paths
+        run: |
+          test ! -e "$RUNNER_TEMP/rcagent-public-package-cache"
+          test ! -e "$RUNNER_TEMP/rcagent-warm-venv"
+      - name: Restore exact experiment key
+        id: restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/rcagent-public-package-cache
+          key: rcagent-advisory-${{ runner.os }}-${{ runner.arch }}-py3.15.2-uv0.13.8-validate-test-lint-assurance-${{ hashFiles('uv.lock', 'pyproject.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Prove exact cache hit and independently locked offline sync
+        shell: bash
+        env:
+          HIT: ${{ steps.restore.outputs.cache-hit }}
+          EXPECTED_PACKAGES: ${{ needs.cold.outputs.packages }}
+          UV_CACHE_DIR: ${{ runner.temp }}/rcagent-public-package-cache
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/rcagent-warm-venv
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          python - <<'PY'
+          import subprocess, time
+          start = time.monotonic()
+          subprocess.run(["uv","sync","--locked","--offline","--extra","validate","--extra","test","--extra","lint","--extra","assurance"],check=True)
+          print("RESTORED_SYNC_SECONDS",round(time.monotonic()-start,3),flush=True)
+          PY
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          digest="$("$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import hashlib, importlib.metadata as m, json; print(hashlib.sha256(json.dumps(sorted((d.metadata["Name"],d.version) for d in m.distributions())).encode()).hexdigest())')"
+          test "$digest" = "$EXPECTED_PACKAGES"
+          echo "Exact restored cache and cold/warm distribution inventories match"
+          uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" --no-deps --require-hashes --only-binary :all: -r quality/testmon-pilot-requirements.txt
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import importlib.metadata as m, sys; assert sys.version_info[:3] == (3,15,2); assert m.version("pytest") == "9.2.0"; assert m.version("pytest-testmon") == "2.4.1"'
+      - name: Run changed pilot and comparator regression tests once
+        run: '"$RUNNER_TEMP/rcagent-warm-venv/bin/python" -m pytest --no-testmon quality/preview-tests -q'
