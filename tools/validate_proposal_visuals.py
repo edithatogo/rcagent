@@ -49,6 +49,13 @@ ALLOWED_TAGS = frozenset(
 LOCAL_URL = re.compile(r"^url\(#([A-Za-z_][A-Za-z0-9_.-]*)\)$")
 URL_VALUE = re.compile(r"url\([^)]*\)", re.IGNORECASE)
 PROHIBITED_DECLARATIONS = re.compile(r"<!\s*(?:doctype|entity)|<\?xml-stylesheet", re.IGNORECASE)
+UNSIGNED_NUMBER = r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+POINT_NUMBER = re.compile(rf"[+-]?{UNSIGNED_NUMBER}")
+COMMA_WSP = r"(?:[ \t\r\n]+,?[ \t\r\n]*|,[ \t\r\n]*)"
+# SVG permits a negative second coordinate without an intervening separator.
+# https://www.w3.org/TR/SVG11/shapes.html#PointsBNF
+COORDINATE_PAIR = rf"{POINT_NUMBER.pattern}(?:{COMMA_WSP}{POINT_NUMBER.pattern}|-{UNSIGNED_NUMBER})"
+POINTS = re.compile(rf"[ \t\r\n]*{COORDINATE_PAIR}(?:{COMMA_WSP}{COORDINATE_PAIR})*[ \t\r\n]*")
 
 
 def _float(value: str | None) -> float | None:
@@ -68,6 +75,16 @@ def _name(tag: str) -> str:
 def _geometry(element: ET.Element, width: float, height: float) -> bool:
     """Check only elementary geometry; paths and text extents need visual review."""
     tag = _name(element.tag)
+    if tag in {"polygon", "polyline"}:
+        points = element.get("points", "")
+        if POINTS.fullmatch(points) is None:
+            return False
+        point_values = [_float(value) for value in POINT_NUMBER.findall(points)]
+        minimum = 6 if tag == "polygon" else 4
+        return len(point_values) >= minimum and all(
+            value is not None and 0 <= value <= (width if index % 2 == 0 else height)
+            for index, value in enumerate(point_values)
+        )
     attributes: tuple[str, ...] = ()
     if tag == "rect":
         attributes = ("x", "y", "width", "height")

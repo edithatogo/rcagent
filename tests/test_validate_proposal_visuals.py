@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import re
+import xml.etree.ElementTree as ET
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -7,6 +10,7 @@ import pytest
 from tools.validate_proposal_visuals import (
     EXPECTED_FILES,
     ROOT,
+    SVG_NS,
     VISUALS_DIR,
     validate_directory,
     validate_svg,
@@ -125,6 +129,60 @@ def test_geometry_rejects_off_canvas_shapes(element: str) -> None:
     assert any("out-of-bounds" in item for item in validate_svg(source))
 
 
+@pytest.mark.parametrize("tag", ["polygon", "polyline"])
+@pytest.mark.parametrize(
+    "points",
+    [
+        "0,0 200,0 100,100",
+        "0 0,200 0,100 100",
+        "+0,-0 2e2,0 1E2,1e2",
+        ".0-0 200.,.0 100.,100.",
+        " \t0,0,\n200,0 100,100\r ",
+    ],
+)
+def test_polygon_and_polyline_accept_finite_svg_coordinate_syntax(tag: str, points: str) -> None:
+    source = VALID.replace("</svg>", f'<{tag} points="{points}"/></svg>')
+    assert validate_svg(source) == []
+
+
+@pytest.mark.parametrize("tag", ["polygon", "polyline"])
+@pytest.mark.parametrize(
+    "points",
+    [
+        None,
+        "",
+        "0,0",
+        "0,0 200,0 100",
+        "0,,0 200,0 100,100",
+        ",0,0 200,0 100,100",
+        "0,0 200,0 100,100,",
+        # Minimized XmR defect: adjacent decimal pairs were joined without a separator.
+        "10,10.520.5,20 30,30",
+        "0+0 200,0 100,100",
+        "0,0 200,0 100px,100",
+        "0,0 200,0 1_0,100",
+        "0,0 200,0 NaN,100",
+        "0,0 200,0 Infinity,100",
+        "0,0 200,0 1e309,100",
+        "0,0 200,0 -1,100",
+        "0,0 200,0 201,100",
+        "0,0 200,0 100,-1",
+        "0,0 200,0 100,101",
+    ],
+)
+def test_polygon_and_polyline_reject_invalid_coordinates(tag: str, points: str | None) -> None:
+    attribute = "" if points is None else f' points="{points}"'
+    source = VALID.replace("</svg>", f"<{tag}{attribute}/></svg>")
+    assert validate_svg(source) == [f"out-of-bounds or invalid geometry: {tag}"]
+
+
+def test_polyline_needs_two_vertices_and_polygon_needs_three() -> None:
+    polyline = VALID.replace("</svg>", '<polyline points="0,0 200,100"/></svg>')
+    polygon = polyline.replace("<polyline ", "<polygon ")
+    assert validate_svg(polyline) == []
+    assert validate_svg(polygon) == ["out-of-bounds or invalid geometry: polygon"]
+
+
 def test_directory_reports_actual_malformed_svg(tmp_path: Path) -> None:
     directory = tmp_path / VISUALS_DIR
     directory.mkdir(parents=True)
@@ -158,3 +216,72 @@ def test_main_cli_reports_missing_directory(
 def test_checked_in_proposal_assets_pass_all_structural_gates() -> None:
     # This checks actual PR source assets, not just the isolated synthetic test fixtures.
     assert validate_directory(ROOT) == []
+
+
+def test_checked_in_xmr_has_ordered_vertices_for_every_observation_marker() -> None:
+    root = ET.fromstring((ROOT / VISUALS_DIR / "issue-178-xmr.svg").read_text(encoding="utf-8"))
+    polylines = root.findall(f"{{{SVG_NS}}}polyline")
+    markers = root.findall(f"{{{SVG_NS}}}circle")
+    assert len(polylines) == 2
+    assert len(markers) == 19
+    offset = 0
+    for polyline, expected_count in zip(polylines, (10, 9), strict=True):
+        # Read the asset independently of the validator, preserving vertex order.
+        pairs = [point.split(",") for point in polyline.attrib["points"].split()]
+        assert len(pairs) == expected_count
+        assert all(len(pair) == 2 for pair in pairs)
+        vertices = [(float(pair[0]), float(pair[1])) for pair in pairs]
+        centres = [
+            (float(marker.attrib["cx"]), float(marker.attrib["cy"]))
+            for marker in markers[offset : offset + expected_count]
+        ]
+        assert vertices == centres
+        assert all(left[0] < right[0] for left, right in pairwise(vertices))
+        offset += expected_count
+
+
+def _relative_luminance(colour: str) -> float:
+    # WCAG 2.2: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+    assert re.fullmatch(r"#[0-9a-fA-F]{6}", colour)
+    channels = [int(colour[index : index + 2], 16) / 255 for index in (1, 3, 5)]
+    linear = [
+        channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4
+        for channel in channels
+    ]
+    return sum(
+        weight * channel for weight, channel in zip((0.2126, 0.7152, 0.0722), linear, strict=True)
+    )
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "issue-139-accimap.svg",
+        "issue-167-seips.svg",
+        "issue-168-swiss-cheese.svg",
+        "issue-174-stamp.svg",
+        "issue-178-xmr.svg",
+        "issue-179-fram.svg",
+    ],
+)
+def test_checked_in_proposal_footer_meets_normal_text_contrast(filename: str) -> None:
+    root = ET.fromstring((ROOT / VISUALS_DIR / filename).read_text(encoding="utf-8"))
+    background = root.find(f"{{{SVG_NS}}}rect")
+    assert background is not None
+    assert background.attrib["fill"] in {"white", "#fff", "#ffffff"}
+    assert float(background.get("x", "0")) == float(background.get("y", "0")) == 0
+    assert background.attrib["width"] == root.attrib["width"]
+    assert background.attrib["height"] == root.attrib["height"]
+    footers = [
+        element
+        for element in root.findall(f"{{{SVG_NS}}}text")
+        if "".join(element.itertext()).startswith("Synthetic proposal")
+    ]
+    assert len(footers) == 1
+    footer = footers[0]
+    assert not list(footer)
+    for element in (root, background, footer):
+        assert float(element.get("opacity", "1")) == 1
+        assert float(element.get("fill-opacity", "1")) == 1
+    contrast = 1.05 / (_relative_luminance(footer.attrib["fill"]) + 0.05)
+    assert contrast >= 4.5, f"{filename} footer contrast is {contrast:.6f}:1"
