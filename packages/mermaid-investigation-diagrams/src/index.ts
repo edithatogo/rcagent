@@ -12,6 +12,8 @@ export { xmrchart, validateXmrchart } from './xmrchart.js';
 
 export { fram, validateFram } from './fram.js';
 
+export { accimap, analyseAccimap } from './accimap.js';
+
 import type { Mermaid } from 'mermaid';
 import { bowtie } from './bowtie.js';
 import { faulttree } from './faulttree.js';
@@ -24,7 +26,9 @@ import { xmrchart } from './xmrchart.js';
 
 import { fram } from './fram.js';
 
-export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop, xmrchart, fram];
+import { accimap } from './accimap.js';
+
+export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop, xmrchart, fram, accimap];
 export async function registerInvestigationDiagrams(mermaid: Mermaid): Promise<void> {
   await mermaid.registerExternalDiagrams(investigationDiagrams);
 }
