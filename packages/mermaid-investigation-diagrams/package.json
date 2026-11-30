@@ -17,14 +17,20 @@
   "files": [
     "dist",
     "README.md",
-    "src/bpmn/vendor"
+    "docs",
+    "examples",
+    "src/bpmn/vendor",
+    "scripts/render.mjs",
+    "scripts/render-examples.mjs"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test test/*.test.mjs",
-    "test:coverage": "npm run build && node --experimental-test-coverage --test-coverage-include=dist/*.js --test-coverage-lines=90 --test test/*.test.mjs",
+    "test:coverage": "npm run build && node --experimental-test-coverage --test-coverage-include='dist/**/*.js' --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=95 --test test/*.test.mjs",
     "render:examples": "npm run build && node scripts/render-examples.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "check:browser": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext scripts/browser-entry.ts",
+    "render": "npm run build && node scripts/render.mjs"
   },
   "peerDependencies": {
     "mermaid": ">=12.4.0 <13"

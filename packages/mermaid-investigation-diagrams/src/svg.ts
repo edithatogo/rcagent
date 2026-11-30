@@ -244,5 +244,5 @@ export function renderWithLayout(
   svg.setAttribute('style', `max-width: none; width: ${width}px; height: ${height}px; background: ${palette.background}`);
   svg.setAttribute('role', 'img');
   svg.setAttribute('data-renderer', 'rcagent-mermaid-investigation');
-  element(svg, 'desc', {}, JSON.stringify({ kind: model.kind, source: model, analysis }));
+  element(svg, 'desc', { 'data-source-metadata': 'true' }, JSON.stringify({ kind: model.kind, source: model, analysis }));
 }

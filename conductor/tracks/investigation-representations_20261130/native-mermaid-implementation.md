@@ -28,9 +28,9 @@ are stacked in dependency order so each diff is reviewable; a passing focused
 test does not imply that the PR is merged or operationally admitted.
 
 New type queue: Bowtie, fault tree, event tree, causal loop, XmR, FRAM, AcciMap,
-STAMP, Domain Storytelling, SEIPS and Swiss Cheese. Existing Mermaid types
+STAMP, Domain Storytelling, SEIPS, Swiss Cheese and a bounded BPMN collaboration renderer. Existing Mermaid types
 (including Ishikawa, Event Modeling, swimlane and Cynefin) reuse the upstream
-implementation. Formal BPMN is separate from swimlane and is not claimed by it.
+implementation. Formal BPMN is separate from swimlane. Its implementation retains a pinned MIT-licensed upstream parser and supplies an independent validator/renderer; it does not claim an execution engine or upstream acceptance.
 The native-extension increment is the active integration leaf. Independent
 implementation work owns distinct semantic and layout files; the integrator owns
 registration, shared contracts, staged commits and PR order.
@@ -59,3 +59,17 @@ removes the optional package without altering case data or accepted contracts.
 
 Implementation and review are in progress. Hosted checks, per-type acceptance and
 receiving merge are recorded as observed; this document is not a completion claim.
+
+## Recovery and current delivery
+
+The twelve type implementations are delivered as separate stacked PRs, beginning
+with foundation #211. The authoring executor became unavailable after #222 and
+before the SEIPS PR was saved. Remaining patches were recovered from in-session
+source/patch content through the GitHub connector. Hosted CI validates the new
+remote candidate; pre-outage local test results are not substituted for tests of
+that restored candidate. No local browser restriction was bypassed.
+
+Public-validator resource bounds, marked structured SVG metadata, decoded
+frontmatter validation and the final Domain Storytelling reverse-actor rule are
+covered by new regressions in the qualification increment. The associated review
+receipts distinguish executed checks, exact-source inspections and pending gates.

@@ -111,3 +111,7 @@ test('an unambiguous numeric sentence annotation resolves its exact sentence',()
  const m=valid(basic+'\nannotate sentence 01 "One sentence"');
  assert.deepEqual(m.nodes.find(n=>n.type==='activity').attributes.annotations,['One sentence']);
 });
+
+test('reverse continuations accept actors only',()=>{
+ assert.throws(()=>valid('domainstorytelling-beta\nA_A : 1 -- "creates" -> W_A <- "updates" -- W_B'),/reverse continuations require an actor/);
+});

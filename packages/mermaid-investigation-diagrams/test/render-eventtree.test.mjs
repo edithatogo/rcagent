@@ -29,4 +29,12 @@ test('event-tree repeats a later stage for each occurrence and displays conditio
   assert.ok(svg.querySelector('[data-node-id="a"]').textContent.includes('0.6'));
   assert.ok(svg.querySelector('[data-node-id="c"]').textContent.includes('unknown'));
   assert.ok(svg.querySelector('[data-edge-id="edge5"]').textContent.includes('unknown'));
+  assert.ok(svg.querySelector('[data-layer="annotations"]').textContent.includes('conditional on the initiating event'));
+  const precise = 0.8 * 0.9;
+  const secondSvg = new JSDOM('<svg xmlns="http://www.w3.org/2000/svg" id="eta-precise"></svg>').window.document.querySelector('svg');
+  renderEventtree(secondSvg, model, {pathProbabilities:{a:precise,b:0.08,c:null,d:null}}, 'default');
+  const outcome = secondSvg.querySelector('[data-node-id="a"]');
+  assert.ok(outcome.textContent.includes('0.72'));
+  assert.ok(!outcome.textContent.includes('0.7200000000000001'));
+  assert.equal(outcome.getAttribute('data-path-probability'), String(precise));
 });

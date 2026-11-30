@@ -76,7 +76,13 @@ function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnaly
   const units = typeof model.options.units === 'string' ? model.options.units : '';
   const introductionHeight = heading(context, `${model.series.name}; fixed baseline observations 1–${result.baseline}`, 40, 25, width - 80);
   let y = 35 + introductionHeight;
-  if (result.degenerate) y += textBlock(context.annotations, 'Degenerate baseline: all estimated limits coincide. The baseline cannot establish ordinary process variation.', 40, y + 15, width - 80, context.palette) + 20;
+  const qualification = element(context.annotations, 'g', { 'data-qualification': model.options.baselineStable === true ? 'supplied-stability-assertion' : 'exploratory' });
+  const stability = model.options.baselineStable === true
+    ? 'Baseline stability is a supplied assertion, not an independently verified result. The displayed limits are estimates.'
+    : 'Exploratory limits: baseline stability has not been asserted. These limits and point flags do not establish a stable process or qualified predictions.';
+  y += textBlock(qualification, stability, 40, y + 15, width - 80, context.palette, { bold: true }) + 20;
+  y += textBlock(qualification, `Baseline size: ${result.baseline} observations. Observation count alone does not establish that a baseline is adequate or representative.`, 40, y + 15, width - 80, context.palette) + 20;
+  if (result.degenerate) y += textBlock(qualification, 'Degenerate baseline: no variation was estimated and all estimated limits coincide. Signal flags are not qualified and are not calculated; their absence is not evidence of control.', 40, y + 15, width - 80, context.palette, { bold: true }) + 20;
   y = panel(context, 'Individuals', model.series.values, { mean: result.mean, lower: result.lowerLimit, upper: result.upperLimit }, result.individualSignals, result.baseline, y, plotWidth, units);
   y = panel(context, 'Moving range', result.movingRanges, { mean: result.meanMovingRange, lower: 0, upper: result.movingRangeUpperLimit }, result.movingRangeSignals, result.baseline, y + 30, plotWidth, units);
   return { width, height: y + 25 };

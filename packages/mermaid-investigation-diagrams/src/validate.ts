@@ -28,6 +28,15 @@ export function allowedAttributes(attributes: Attributes, allowed: readonly stri
 
 export function validateStructure(model: DiagramModel, types: readonly string[], nodeAttributes: readonly string[],
   edgeAttributes: readonly string[], optionAttributes: readonly string[] = []): void {
+  for (const [field, value] of Object.entries({ title: model.title, description: model.description, accessibilityTitle: model.accessibilityTitle ?? '' })) {
+    requireCondition(typeof value === 'string' && value.length <= LIMITS.label && isXmlText(value),
+      `invalid or oversized diagram ${field}`);
+  }
+  requireCondition(model.loops.length <= LIMITS.edges && model.loops.every(loop => Array.isArray(loop.edges) && loop.edges.length <= LIMITS.edges), 'diagram loop limit exceeded');
+  if (model.series !== null) {
+    requireCondition(Array.isArray(model.series.values) && model.series.values.length <= LIMITS.points, 'diagram series limit exceeded');
+    requireCondition(typeof model.series.name === 'string' && model.series.name.trim() && model.series.name.length <= LIMITS.label && isXmlText(model.series.name), 'invalid series name');
+  }
   requireCondition(model.nodes.length <= LIMITS.nodes && model.edges.length <= LIMITS.edges, 'diagram element limit exceeded');
   requireCondition(model.kind === 'xmrchart' || model.nodes.length > 0, 'diagram requires nodes');
   const all = [...model.nodes, ...model.edges, ...model.loops];

@@ -23,3 +23,22 @@ test('XmR plots measured values and aligned ranges in separate panels without co
   assert.equal(mr.querySelector('[data-limit="UCL"]').getAttribute('data-value'), '6.534');
   assert.ok(svg.textContent.includes('minutes'));
 });
+
+test('XmR qualification is intrinsic even without a supplied accessibility description', () => {
+  const model = emptyModel('xmrchart');
+  model.series = {name:'Qualification fixture',values:[1,2,3,2,1,2]}; model.baseline = 6;
+  model.options.baselineStable = false;
+  const result = {mean:11/6,movingRanges:[null,1,1,1,1,1],meanMovingRange:1,lowerLimit:-0.83,upperLimit:4.5,movingRangeUpperLimit:3.267,individualSignals:[],movingRangeSignals:[],baseline:6,degenerate:false};
+  const makeSvg = () => new JSDOM('<svg xmlns="http://www.w3.org/2000/svg" id="xmr-qualification"></svg>').window.document.querySelector('svg');
+  const exploratory = makeSvg(); renderXmrchart(exploratory, model, {xmr:result}, 'default');
+  assert.match(exploratory.querySelector('[data-qualification]').textContent, /Exploratory limits/);
+  assert.match(exploratory.querySelector('[data-qualification]').textContent, /6 observations/);
+  model.options.baselineStable = true;
+  const asserted = makeSvg(); renderXmrchart(asserted, model, {xmr:result}, 'default');
+  assert.match(asserted.querySelector('[data-qualification]').textContent, /supplied assertion, not an independently verified result/);
+  model.series.values = [2,2,2,2,2,2];
+  const degenerate = makeSvg();
+  renderXmrchart(degenerate, model, {xmr:{...result,mean:2,movingRanges:[null,0,0,0,0,0],meanMovingRange:0,lowerLimit:2,upperLimit:2,movingRangeUpperLimit:0,degenerate:true}}, 'dark');
+  assert.match(degenerate.querySelector('[data-qualification]').textContent, /no variation was estimated/);
+  assert.match(degenerate.querySelector('[data-qualification]').textContent, /absence is not evidence of control/);
+});

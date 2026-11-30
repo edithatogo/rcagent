@@ -6,6 +6,8 @@ import {
   drawEdge, edgeLabel, heading, nodeBox, nodeSize, renderWithLayout, wrapText,
 } from '../svg.js';
 
+function displayProbability(value: number): string { return Number(value.toPrecision(7)).toString(); }
+
 function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnalysis): Dimensions {
   const labels = model.options.stages;
   const stages = Array.isArray(labels) ? labels.filter((value): value is string => typeof value === 'string') : [];
@@ -17,11 +19,15 @@ function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnaly
     const node = byId.get(id);
     if (node?.type !== 'outcome') return [];
     const probability = analysis.pathProbabilities?.[id];
-    return [`Path probability: ${probability === null || probability === undefined ? 'unknown' : probability}`];
+    return [`Conditional path probability: ${probability === null || probability === undefined ? 'unknown' : displayProbability(probability)}`];
   };
+  const columnCount = stages.length + 2;
+  const width = Math.max(1000, columnCount * 460 + 80);
+  const qualification = 'Path probabilities are conditional on the initiating event. They combine supplied conditional branch probabilities; unknown values remain unknown.';
+  const qualificationHeight = heading(context, qualification, 40, 25, width - 80) + 30;
   const sizes = new Map(model.nodes.map(node => [node.id, nodeSize(node, 240, extra(node.id))]));
   const labelHeight = Math.max(45, ...model.edges.map(edge => wrapText(`${edgeLabel(edge)} | p: ${edge.attributes.probability ?? 'unknown'}`, 168).length * LINE_HEIGHT + 10));
-  const headingHeight = Math.max(...['Initiating event', ...stages.map((label, index) => `Stage ${index + 1}: ${label}`), 'Outcome paths'].map(label => wrapText(label, 260).length * LINE_HEIGHT)) + 35;
+  const headingHeight = qualificationHeight + Math.max(...['Initiating event', ...stages.map((label, index) => `Stage ${index + 1}: ${label}`), 'Outcome paths'].map(label => wrapText(label, 260).length * LINE_HEIGHT)) + 35;
   const pitchY = Math.max(100, ...[...sizes.values()].map(size => size.height)) + labelHeight + 45;
   const positions = new Map<string, number>();
   const active = new Set<string>();
@@ -37,11 +43,9 @@ function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnaly
   }
   visit(initiating[0]?.id ?? '');
   if (positions.size !== model.nodes.length) throw new Error('Event-tree renderer received unreachable occurrences');
-  const columnCount = stages.length + 2;
-  const width = Math.max(1000, columnCount * 460 + 80);
-  heading(context, 'Initiating event', 40, 25, 260);
-  stages.forEach((label, index) => heading(context, `Stage ${index + 1}: ${label}`, 40 + (index + 1) * 460, 25, 260));
-  heading(context, 'Outcome paths', 40 + (columnCount - 1) * 460, 25, 260);
+  heading(context, 'Initiating event', 40, qualificationHeight + 25, 260);
+  stages.forEach((label, index) => heading(context, `Stage ${index + 1}: ${label}`, 40 + (index + 1) * 460, qualificationHeight + 25, 260));
+  heading(context, 'Outcome paths', 40 + (columnCount - 1) * 460, qualificationHeight + 25, 260);
   const boxes = new Map<string, Box>();
   let height = 250;
   for (const node of model.nodes) {
@@ -50,7 +54,9 @@ function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnaly
     const column = node.type === 'initiating' ? 0 : node.type === 'outcome' ? columnCount - 1 : numberAttribute(node.attributes, 'stage');
     if (column === undefined) throw new Error('Event-tree stage is missing');
     const box = { x: 40 + column * 460, y: positions.get(node.id) ?? 0, ...size };
-    boxes.set(node.id, box); nodeBox(context, node, box, { shape: 'rect', extra: extra(node.id) });
+    boxes.set(node.id, box);
+    const rendered = nodeBox(context, node, box, { shape: 'rect', extra: extra(node.id) });
+    if (node.type === 'outcome') rendered.setAttribute('data-path-probability', String(analysis.pathProbabilities?.[node.id] ?? 'unknown'));
     height = Math.max(height, box.y + box.height + 40);
   }
   for (const edge of model.edges) {
@@ -60,12 +66,13 @@ function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnaly
     const end = { x: to.x, y: to.y + to.height / 2 };
     const jointX = start.x + 95;
     const probability = edge.attributes.probability;
-    const value = typeof probability === 'number' ? String(probability) : 'unknown';
-    drawEdge(context, edge, start, end, {
+    const value = typeof probability === 'number' ? displayProbability(probability) : 'unknown';
+    const rendered = drawEdge(context, edge, start, end, {
       path: `M ${start.x} ${start.y} H ${jointX} V ${end.y} H ${end.x}`,
       label: `${edgeLabel(edge)}${edgeLabel(edge) ? ' | ' : ''}p: ${value}`,
       labelPoint: { x: (jointX + end.x) / 2, y: end.y }, labelWidth: 180,
     });
+    rendered.setAttribute('data-conditional-probability', typeof probability === 'number' ? String(probability) : 'unknown');
   }
   return { width, height };
 }

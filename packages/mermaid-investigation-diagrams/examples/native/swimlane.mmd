@@ -1,0 +1,8 @@
+swimlane-beta LR
+  subgraph first [Request team]
+    a["Submit request"]
+  end
+  subgraph second [Review team]
+    b["Review request"]
+  end
+  a -->|handoff declared| b

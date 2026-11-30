@@ -122,6 +122,7 @@ export function parseDomainstorytelling(source: string): DiagramModel {
       requireCondition(forward || (left === '<-' && right === '--'), `line ${story.line}: invalid activity arrows`);
       requireCondition(target, `line ${story.line}: missing activity target`);
       if (position === 0) requireCondition(forward && target.startsWith('W_'), `line ${story.line}: the initial activity must target a work object`);
+      if (position > 0) requireCondition(forward || target.startsWith('A_'), `line ${story.line}: reverse continuations require an actor`);
       const next = entity(target,story);
       const activity: DiagramNode = { id:`Activity_${++serial}`,type:'activity',label:quoted(text),attributes:{step:story.step,mode:model.options.mode ?? 'unspecified',sentenceId:story.id,groups:story.groups} };
       nodes.set(activity.id,activity); activities.push(activity);
