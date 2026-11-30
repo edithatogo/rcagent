@@ -7,24 +7,13 @@ import json
 import math
 import re
 import unicodedata
-from collections.abc import Iterable
 from collections.abc import Set as AbstractSet
 from copy import deepcopy
 from datetime import UTC, datetime
-from pathlib import Path
-from typing import Literal, Protocol, TypedDict, TypeGuard, cast
+from typing import Literal, TypedDict, TypeGuard, cast
 
-from jsonschema import Draft202012Validator
-from jsonschema.exceptions import ValidationError
-
+from tools.evidence_core import validate_record
 from tools.json_shapes import JsonObject, is_array, is_object
-
-
-class _SchemaValidator(Protocol):
-    """The object-validation method used from jsonschema's overloaded API."""
-
-    def iter_errors(self, _instance: object) -> Iterable[ValidationError]: ...
-
 
 SCHEMA_VERSION = "1.0"
 AUDIENCES = {
@@ -1030,15 +1019,7 @@ def render_view(
     if not isinstance(source_hash, str) or not SHA256_RE.fullmatch(source_hash):
         raise ValueError("canonical source hash is invalid")
     source_payload = {key: value for key, value in record.items() if key != "source_sha256"}
-    schema: object = json.loads(
-        (Path(__file__).parents[1] / "conductor/schemas/safety-work.schema.json").read_text()
-    )
-    if not is_object(schema):
-        raise ValueError("canonical source schema must be an object")
-    # jsonschema accepts arbitrary instances; its deprecated overload has an
-    # incomplete annotation. Adapt that method, without asserting payload validity.
-    validator = cast(_SchemaValidator, Draft202012Validator(schema))
-    if list(validator.iter_errors(source_payload)):
+    if validate_record(source_payload):
         raise ValueError("canonical source record is invalid")
     if record["source_sha256"] != canonical_hash(source_payload):
         raise ValueError("canonical source hash does not match record")
