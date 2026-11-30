@@ -104,8 +104,10 @@ def test_cache_failure_or_miss_keeps_original_install_and_gate() -> None:
         "uv sync --locked --extra validate --extra test --extra lint --extra assurance"
     )
     gate = _step("Run deterministic strict repository gate")
-    assert "if" not in install and "continue-on-error" not in install
-    assert "if" not in gate and "continue-on-error" not in gate
+    assert "if" not in install
+    assert "continue-on-error" not in install
+    assert "if" not in gate
+    assert "continue-on-error" not in gate
     steps = _steps()
     order = [
         _step("Restore exact locked package cache"),
