@@ -42,7 +42,8 @@
         "local-runtime-model-lab_20260731",
         "domain-adaptation-finetuning_20260731",
         "cognitive-autopsy_20261107",
-        "death-review_20261113"
+        "death-review_20261113",
+        "decision-models_20261116"
       ]
     },
     {
@@ -50,7 +51,9 @@
       "issue": 4,
       "tracks": [
         "interfaces-templates-action-loop_20260731",
-        "distribution-registries-plugins_20260731"
+        "distribution-registries-plugins_20260731",
+        "qld-heaps-review_20261116",
+        "investigation-representations_20261130"
       ]
     }
   ],
@@ -232,6 +235,52 @@
         "cognitive-autopsy_20261107",
         "frontier-assurance_20261113"
       ]
+    },
+    {
+      "number": 16,
+      "id": "qld-heaps-review_20261116",
+      "issue": 140,
+      "hard_dependencies": [],
+      "phase_dependencies": [
+        "frontier-assurance_20261113",
+        "cognitive-autopsy_20261107"
+      ],
+      "registration": "pending_receipt_of_PR143"
+    },
+    {
+      "number": 17,
+      "id": "decision-models_20261116",
+      "issue": 207,
+      "hard_dependencies": [],
+      "phase_dependencies": [
+        "cognitive-autopsy_20261107",
+        "frontier-assurance_20261113",
+        "death-review_20261113",
+        "evidence-workflow-core_20260731",
+        "privacy-security-assurance_20260731",
+        "benchmark-evaluation-harness_20260731",
+        "multimodal-capability-fabric_20260731",
+        "retrieval-knowledge-system_20260731",
+        "local-runtime-model-lab_20260731"
+      ],
+      "registration": "pending_receipt_of_PR143"
+    },
+    {
+      "number": 18,
+      "id": "investigation-representations_20261130",
+      "issue": 162,
+      "hard_dependencies": [],
+      "phase_dependencies": [
+        "evidence-workflow-core_20260731",
+        "privacy-security-assurance_20260731",
+        "interfaces-templates-action-loop_20260731",
+        "frontier-assurance_20261113",
+        "cognitive-autopsy_20261107",
+        "death-review_20261113",
+        "qld-heaps-review_20261116",
+        "decision-models_20261116"
+      ],
+      "registration": "pending_receipt_of_PR143"
     }
   ],
   "owner_decision_gates": [
@@ -284,5 +333,18 @@
     "openai-private-plugin-validation",
     "openai-universal-plugin-directory-preparation",
     "other-client-adapter-assessment"
-  ]
+  ],
+  "pending_registrations": [
+    {
+      "number": 15,
+      "id": "accimap-workflow_20261116",
+      "issue": 139,
+      "workstream": "product-interfaces-distribution",
+      "pull_request": 141,
+      "source_head": "dc42b2e5660c5070db0b1b48b5a83fd17f54425e",
+      "status": "number_reserved_existing_unmerged_owner",
+      "reason": "Track files are in PR141, not receiving master. Register only when that existing lane is received; no duplicate local track."
+    }
+  ],
+  "issue_reconciliation": "conductor/reconciliation/20261130-issues.json"
 }
