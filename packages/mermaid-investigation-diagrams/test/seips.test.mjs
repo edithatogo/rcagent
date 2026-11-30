@@ -126,6 +126,7 @@ test('actual Mermaid renders a SEIPS comparison without merging views or adding 
   assert.deepEqual(frames.map(frame=>frame.getAttribute('data-view')).sort(),['as_done','as_imagined']);
   assert.match(doc.querySelector('[data-node-id="person_done"]').textContent, /as_done/);
   assert.match(doc.querySelector('[data-node-id="person_plan"]').textContent, /as_imagined/);
-  assert.match(doc.documentElement.textContent, /does not establish causal contribution/);
+  const visibleText=[...doc.querySelectorAll('text')].map(node=>node.textContent).join(' ');
+  assert.match(visibleText, /do not establish causal contribution/);
   assert.equal(doc.querySelectorAll('script,foreignObject,image,a').length, 0);
 });
