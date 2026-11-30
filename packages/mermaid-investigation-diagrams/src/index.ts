@@ -6,13 +6,17 @@ export { faulttree, validateFaulttree } from './faulttree.js';
 
 export { eventtree, validateEventtree } from './eventtree.js';
 
+export { causalloop, validateCausalloop } from './causalloop.js';
+
 import type { Mermaid } from 'mermaid';
 import { bowtie } from './bowtie.js';
 import { faulttree } from './faulttree.js';
 
 import { eventtree } from './eventtree.js';
 
-export const investigationDiagrams = [bowtie, faulttree, eventtree];
+import { causalloop } from './causalloop.js';
+
+export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop];
 export async function registerInvestigationDiagrams(mermaid: Mermaid): Promise<void> {
   await mermaid.registerExternalDiagrams(investigationDiagrams);
 }

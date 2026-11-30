@@ -1,0 +1,10 @@
+causalloop-beta
+title "Synthetic workload feedback hypotheses"
+accDescr "Signed hypotheses; polarity describes proposed response direction, not a causal estimate."
+node workload variable "Workload" version="scenario 1"
+node delay variable "Processing delay"
+node followup variable "Follow-up requests"
+edge wd workload -> delay "increases" sign=+ status=hypothesis
+edge df delay -> followup "increases" sign=+ delay="response lag" status=hypothesis
+edge fw followup -> workload "adds work" sign=+ status=hypothesis
+loop reinforcing wd df fw
