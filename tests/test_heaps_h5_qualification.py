@@ -417,9 +417,7 @@ def test_independent_subprocess_reject_and_abstain(
         assert (output / "status.json").is_file()
         receipt = _decode((output / "status.json").read_bytes())
         assert receipt["review"] == "not_requested"
-        assert receipt["preparation"] == (
-            "empty" if variant_id == "HP20-empty" else "all_abstain"
-        )
+        assert receipt["preparation"] == ("empty" if variant_id == "HP20-empty" else "all_abstain")
         assert console["review_disposition"] == "withheld"
 
 
@@ -456,9 +454,15 @@ def test_manifest_inventory_complete_for_each_admitted_variant(variant_id: str) 
         listed.update(text_value(mapping(row)["path"]) for row in sequence(groups[name]))
     assert listed == set(result.files) - DETACHED_CHANNELS
     assert {
-        "case.json", "profile.json", "mapping.json", "template.md",
-        "ingress/case.json", "ingress/profile.json",
-        "report.md", "chronology.md", "actions.md",
+        "case.json",
+        "profile.json",
+        "mapping.json",
+        "template.md",
+        "ingress/case.json",
+        "ingress/profile.json",
+        "report.md",
+        "chronology.md",
+        "actions.md",
     } <= listed
 
     case = _decode(scenario.case)
@@ -478,9 +482,7 @@ def test_manifest_inventory_complete_for_each_admitted_variant(variant_id: str) 
             expected_sources.add(citation)
         else:
             expected_sources.add(text_value(row["locator"]).removeprefix("synthetic:"))
-    declared_sources = {
-        text_value(mapping(row)["path"]) for row in sequence(groups["sources"])
-    }
+    declared_sources = {text_value(mapping(row)["path"]) for row in sequence(groups["sources"])}
     assert declared_sources == expected_sources
     for path in expected_sources:
         assert result.files[path] == scenario.assets[path]
@@ -502,8 +504,7 @@ def test_manifest_inventory_complete_for_each_admitted_variant(variant_id: str) 
             path = text_value(entry["path"])
             raw = scenario.assets[path]
             assert any(
-                result.files.get(candidate) == raw
-                for candidate in (path, "history/" + path)
+                result.files.get(candidate) == raw for candidate in (path, "history/" + path)
             )
 
 
@@ -555,8 +556,10 @@ def test_frozen_case_specific_semantics_and_retained_ids(variant_id: str) -> Non
         assert required["account_conflict"] == "unresolved"
         assert required["alternatives"] == "retained"
         for identity in (
-            "syn-stmt-staff", "syn-stmt-consumer",
-            "syn-stmt-document-gap", "syn-stmt-recall",
+            "syn-stmt-staff",
+            "syn-stmt-consumer",
+            "syn-stmt-document-gap",
+            "syn-stmt-recall",
         ):
             assert identity in report
         assert "Reported accounts" in report
@@ -565,7 +568,8 @@ def test_frozen_case_specific_semantics_and_retained_ids(variant_id: str) -> Non
     elif variant_id.startswith("HP09-"):
         expected_state = text_value(required["consumer_participation"])
         participation = [
-            mapping(row) for row in sequence(profile["participation"])
+            mapping(row)
+            for row in sequence(profile["participation"])
             if mapping(mapping(row)["role_ref"])["id"] == "syn-role-consumer"
         ]
         assert len(participation) == 1
@@ -613,15 +617,15 @@ def test_frozen_case_specific_semantics_and_retained_ids(variant_id: str) -> Non
         assert status["submission"] == "not_submitted"
     elif variant_id == "HP18-duplicate-source-family":
         snapshots = [
-            mapping(row) for row in sequence(profile["source_snapshots"])
+            mapping(row)
+            for row in sequence(profile["source_snapshots"])
             if "incident_evidence" in sequence(mapping(row)["purposes"])
         ]
         assert len(snapshots) == required["incident_source_count"]
         family_count = len({text_value(row["source_family_id"]) for row in snapshots})
         assert family_count == required["incident_source_family_count"]
         assert (
-            f"Incident source count: {len(snapshots)}; "
-            f"incident source-family count: {family_count}"
+            f"Incident source count: {len(snapshots)}; incident source-family count: {family_count}"
         ) in report
         assert "Independent corroboration is not established" in report
     elif variant_id == "HP19-missing-documentation":
