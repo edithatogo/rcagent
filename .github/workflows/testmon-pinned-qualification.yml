@@ -1,0 +1,97 @@
+name: One-shot pinned testmon qualification
+
+on:
+  push:
+    branches:
+      - qualification/testmon-pinned-20261130
+    paths:
+      - .github/workflows/testmon-pinned-qualification.yml
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-qualification:
+    name: Advisory pinned testmon synthetic qualification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 38444f42d6d28e971fbd0b8af5c7f09d3c61c61f
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.15.2"
+      - name: Install locked public dependencies and hash-pinned advisory overlay
+        shell: bash
+        run: |
+          export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/testmon-venv"
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          uv sync --locked --extra validate --extra test --extra lint --extra assurance
+          uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" --no-deps --require-hashes --only-binary :all: -r quality/testmon-pilot-requirements.txt
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import importlib.metadata as m, sys; assert sys.version_info[:3] == (3,15,2); assert m.version("pytest") == "9.2.0"; assert m.version("pytest-testmon") == "2.4.1"; print("Pinned Python, pytest and testmon verified")'
+      - name: Exercise isolated pilot tests
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/testmon-venv/bin/python" -m pytest --no-testmon quality/preview-tests -q
+      - name: Qualify real testmon selection against a synthetic unfiltered oracle
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/testmon-venv/bin/python" - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tempfile
+          import time
+
+          with tempfile.TemporaryDirectory(prefix="testmon-synthetic-", dir=os.environ["RUNNER_TEMP"]) as temporary:
+              root = Path(temporary)
+              (root / "left.py").write_text("def answer():\n    return 1\n", encoding="utf-8")
+              (root / "right.py").write_text("def answer():\n    return 2\n", encoding="utf-8")
+              (root / "test_left.py").write_text("from left import answer\n\ndef test_left():\n    assert answer() == 1\n", encoding="utf-8")
+              (root / "test_right.py").write_text("from right import answer\n\ndef test_right():\n    assert answer() == 2\n", encoding="utf-8")
+              (root / "conftest.py").write_text(
+                  'import json, os\nfrom pathlib import Path\n'
+                  'collected = []\nselected = []\nreports = []\n'
+                  'def pytest_itemcollected(item):\n    collected.append(item.nodeid)\n'
+                  'def pytest_collection_finish(session):\n    selected.extend(item.nodeid for item in session.items)\n'
+                  'def pytest_runtest_logreport(report):\n    reports.append([report.nodeid, report.when, report.outcome, hasattr(report, "wasxfail")])\n'
+                  'def pytest_sessionfinish(session, exitstatus):\n    Path(os.environ["SYNTHETIC_RECEIPT"]).write_text(json.dumps({"collected": collected, "selected": selected, "reports": reports, "exit": int(exitstatus)}), encoding="utf-8")\n',
+                  encoding="utf-8",
+              )
+              env = {k: v for k, v in os.environ.items() if not k.startswith(("TESTMON_", "TMNET_", "PYTEST_", "COVERAGE_", "GITHUB_TOKEN", "GH_TOKEN", "ACTIONS_RUNTIME_TOKEN"))}
+              env["TESTMON_DATAFILE"] = str(root / "testmon.sqlite")
+
+              def run(label, *options):
+                  receipt_path = root / (label + ".json")
+                  env["SYNTHETIC_RECEIPT"] = str(receipt_path)
+                  start = time.monotonic()
+                  result = subprocess.run((sys.executable, "-m", "pytest", "-q", *options), cwd=root, env=env, check=False, timeout=120)
+                  receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+                  assert receipt["exit"] == result.returncode
+                  receipt["seconds"] = round(time.monotonic() - start, 3)
+                  print(label, json.dumps(receipt, sort_keys=True), flush=True)
+                  return receipt
+
+              left = "test_left.py::test_left"
+              right = "test_right.py::test_right"
+              seed = run("seed", "--testmon", "--testmon-noselect")
+              assert seed["exit"] == 0 and set(seed["selected"]) == {left, right}
+              assert (root / "testmon.sqlite").is_file()
+              (root / "left.py").write_text("def answer():\n    return 3\n", encoding="utf-8")
+              # Avoid timestamp/size-based bytecode reuse in the deliberate fixture change.
+              for bytecode in root.glob("__pycache__/left.*.pyc"):
+                  bytecode.unlink()
+              candidate = run("selected", "--testmon", "--testmon-nocollect")
+              oracle = run("oracle", "--no-testmon")
+              failures = lambda receipt: {r[0] for r in receipt["reports"] if r[2] == "failed"}
+              assert oracle["exit"] == 1 and set(oracle["selected"]) == {left, right}
+              assert failures(oracle) == {left}
+              assert candidate["exit"] == 1 and failures(candidate) == failures(oracle)
+              assert set(candidate["selected"]) == {left}
+              print("Qualified one synthetic regression: 1 selected of 2, no omitted failure; advisory only, not full-repository parity.", flush=True)
+          PY
