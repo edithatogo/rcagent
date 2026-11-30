@@ -37,16 +37,37 @@ test('actual Mermaid parser and SVG render call the external definition and clea
 
 test('definition database and error boundary follow Mermaid lifecycle', async () => {
   const {diagram}=await externalDiagram('seips',()=>({}),()=>{}).loader();
-  diagram.db.setDiagramTitle('Frontmatter');
-  diagram.db.setAccTitle('Accessible');
-  diagram.db.setAccDescription('Details');
-  assert.equal(diagram.db.getAccTitle(),'Accessible');
-  assert.equal(diagram.db.getAccDescription(),'Details');
+  const db=diagram.db;
+  diagram.parser.parser.yy=db;
+  db.setDiagramTitle('Frontmatter');
+  db.setAccTitle('Accessible');
+  db.setAccDescription('Details');
+  assert.equal(db.getAccTitle(),'Accessible');
+  assert.equal(db.getAccDescription(),'Details');
   await diagram.parser.parse('seips-beta\n');
-  assert.equal(diagram.db.getDiagramTitle(),'Frontmatter');
-  diagram.db.validate();
-  assert.throws(()=>diagram.renderer.draw('', 'missing', '12.4.0', {}), /drawing surface/);
-  diagram.db.clear();
-  assert.equal(diagram.db.getDiagramTitle(),'');
-  assert.equal(diagram.db.getAccTitle(),'seips diagram');
+  assert.equal(db.getDiagramTitle(),'Frontmatter');
+  db.validate();
+  assert.throws(()=>diagram.renderer.draw('', 'missing', '12.4.0', {db}), /drawing surface/);
+  db.clear();
+  assert.equal(db.getDiagramTitle(),'');
+  assert.equal(db.getAccTitle(),'seips diagram');
+});
+
+test('retained Mermaid Diagram objects have independent models and titles',async()=>{
+  mermaid.initialize({startOnLoad:false,securityLevel:'strict'});
+  const first=await mermaid.mermaidAPI.getDiagramFromText('bowtie-beta\ntitle "Retained first"');
+  const second=await mermaid.mermaidAPI.getDiagramFromText('bowtie-beta\ntitle "Retained second"');
+  assert.notEqual(first.db,second.db);
+  for(const [diagram,id,title] of [[first,'retained-one','Retained first'],[second,'retained-two','Retained second']]){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id=id;document.body.append(svg);
+    await diagram.render(id,'12.4.0');
+    assert.equal(svg.textContent,title);
+  }
+});
+
+test('sandbox rendering uses Mermaid iframe surface without weakening security',async()=>{
+  mermaid.initialize({startOnLoad:false,securityLevel:'sandbox'});
+  const result=await mermaid.render('sandbox-test','bowtie-beta\ntitle "Sandbox"');
+  assert.match(result.svg,/<iframe/);
+  assert.equal(mermaid.mermaidAPI.getConfig().securityLevel,'sandbox');
 });

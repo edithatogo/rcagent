@@ -11,44 +11,71 @@ function isSvg(element: Element | null): element is SVGSVGElement {
     element.namespaceURI === 'http://www.w3.org/2000/svg';
 }
 
-/** A fresh database is created per loader; Mermaid clears it before every parse. */
+function isIframe(element: Element | null): element is HTMLIFrameElement {
+  return element !== null && element.tagName.toLowerCase() === 'iframe' &&
+    element.namespaceURI === 'http://www.w3.org/1999/xhtml';
+}
+
+/** Mermaid obtains a fresh database for every Diagram, including retained instances. */
 export function externalDiagram(kind: DiagramKind, analyse: Analyse, draw: Draw, parse?: Parse): ExternalDiagramDefinition {
   const id = `rcagent-${kind}`;
   return {
     id,
     detector: text => new RegExp(`^\\s*${kind}-beta(?:\\s|$)`).test(text),
     loader: async () => {
-      let model = emptyModel(kind);
-      let analysis: DiagramAnalysis = {};
-      let accessibilityTitle = '';
-      let theme: 'default' | 'dark' = 'default';
-      const db = {
-        preserveCommentsWhenParsing: true,
-        clear: () => { model = emptyModel(kind); analysis = {}; accessibilityTitle = ''; },
-        getDiagramTitle: () => model.title,
-        setDiagramTitle: (value: string) => { model.title = value; },
-        getAccTitle: () => model.accessibilityTitle || accessibilityTitle || model.title || `${kind} diagram`,
-        setAccTitle: (value: string) => { accessibilityTitle = value; },
-        getAccDescription: () => model.description ||
-          `${kind} representation of supplied assertions. Diagram structure does not establish causation or effectiveness.`,
-        setAccDescription: (value: string) => { model.description = value; },
-        validate: () => { analysis = analyse(model); },
+      interface State {
+        model: DiagramModel;
+        analysis: DiagramAnalysis;
+        accessibilityTitle: string;
+        theme: 'default' | 'dark';
+        sandbox: boolean;
+      }
+      const states = new WeakMap<object, State>();
+      let settings: Pick<State, 'theme' | 'sandbox'> = { theme: 'default', sandbox: false };
+      const makeDb = () => {
+        const state: State = { model: emptyModel(kind), analysis: {}, accessibilityTitle: '', ...settings };
+        const db = {
+          preserveCommentsWhenParsing: true,
+          clear: () => { state.model = emptyModel(kind); state.analysis = {}; state.accessibilityTitle = ''; },
+          getDiagramTitle: () => state.model.title,
+          setDiagramTitle: (value: string) => { state.model.title = value; },
+          getAccTitle: () => state.model.accessibilityTitle || state.accessibilityTitle || state.model.title || `${kind} diagram`,
+          setAccTitle: (value: string) => { state.accessibilityTitle = value; },
+          getAccDescription: () => state.model.description ||
+            `${kind} representation of supplied assertions. Diagram structure does not establish causation or effectiveness.`,
+          setAccDescription: (value: string) => { state.model.description = value; },
+          validate: () => { state.analysis = analyse(state.model); },
+        };
+        states.set(db, state);
+        return db;
+      };
+      const parser = {
+        parser: { yy: makeDb() },
+        parse: (text: string) => {
+          const state = states.get(parser.parser.yy);
+          if (!state) throw new Error('Missing isolated Mermaid diagram database');
+          const title = state.model.title;
+          state.model = parse ? parse(text) : parseDiagram(text, kind);
+          if (!state.model.title) state.model.title = title;
+          state.analysis = analyse(state.model);
+          Object.assign(state, settings);
+        },
       };
       return { id, diagram: {
-        db,
-        init: config => { theme = config.theme === 'dark' ? 'dark' : 'default'; },
-        parser: { parse: text => {
-          const title = model.title;
-          model = parse ? parse(text) : parseDiagram(text, kind);
-          if (!model.title) model.title = title;
-          analysis = analyse(model);
-        } },
-        renderer: { draw: (_text, svgId) => {
-          const element = document.getElementById(svgId);
+        get db() { return makeDb(); },
+        init: config => { settings = { theme: config.theme === 'dark' ? 'dark' : 'default', sandbox: config.securityLevel === 'sandbox' }; },
+        parser,
+        renderer: { draw: (_text, svgId, _version, diagramObject) => {
+          const state = states.get(diagramObject.db);
+          if (!state) throw new Error('Missing isolated Mermaid diagram database');
+          const iframe = document.getElementById(`i${svgId}`);
+          const sandboxDocument = isIframe(iframe) ? iframe.contentDocument : null;
+          const surfaceDocument = state.sandbox && sandboxDocument ? sandboxDocument : document;
+          const element = surfaceDocument.getElementById(svgId);
           if (!isSvg(element)) {
             throw new Error('Mermaid did not provide an SVG drawing surface');
           }
-          draw(element, model, analysis, theme);
+          draw(element, state.model, state.analysis, state.theme);
         } },
       } };
     },
