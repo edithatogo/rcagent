@@ -1,0 +1,39 @@
+{
+  "name": "@rcagent/mermaid-investigation-diagrams",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Executable investigation diagram extensions for Mermaid",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:coverage": "npm run build && node --experimental-test-coverage --test-coverage-include=dist/*.js --test-coverage-lines=90 --test test/*.test.mjs",
+    "render:examples": "npm run build && node scripts/render-examples.mjs",
+    "test:browser": "playwright test"
+  },
+  "peerDependencies": {
+    "mermaid": ">=12.4.0 <13"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "esbuild": "0.28.2",
+    "jsdom": "31.0.1",
+    "mermaid": "12.4.0",
+    "type-fest": "6.0.3",
+    "typescript": "7.0.2"
+  }
+}
