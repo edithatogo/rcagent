@@ -1,7 +1,7 @@
 /** Individuals and moving-range panels sharing observation positions and explicit missing gaps. */
 import type { DiagramAnalysis, DiagramModel } from '../model.js';
 import {
-  type Dimensions, type SvgContext, type Theme, element, heading, renderWithLayout, textBlock,
+  LINE_HEIGHT, type Dimensions, type SvgContext, type Theme, element, heading, renderWithLayout, textBlock,
 } from '../svg.js';
 
 function format(value: number): string { return Number(value.toPrecision(7)).toString(); }
@@ -18,26 +18,45 @@ function panel(
   const legendHeight = textBlock(group, `CL ${format(limits.mean)} | LCL ${format(limits.lower)} | UCL ${format(limits.upper)}`, left, legendY, plotWidth, context.palette);
   const top = legendY + legendHeight + 20;
   const finite = values.filter((value): value is number => value !== null);
-  let minimum = Math.min(limits.lower, ...finite); let maximum = Math.max(limits.upper, ...finite);
-  const padding = (maximum - minimum || Math.max(1, Math.abs(maximum) * 0.1)) * 0.12;
-  minimum -= padding; maximum += padding;
+  const minimum = Math.min(limits.lower, ...finite); const maximum = Math.max(limits.upper, ...finite);
+  // Normalise before subtracting opposite extremes or multiplying by pixel height.
+  // Padding stays in coordinate space: a padded MAX_VALUE is not a finite datum.
+  const scale = Math.max(Math.abs(minimum), Math.abs(maximum)) || 1;
+  const low = minimum / scale; const high = maximum / scale;
+  const span = high - low;
   const x = (index: number): number => left + (values.length <= 1 ? plotWidth / 2 : index * plotWidth / (values.length - 1));
-  const y = (value: number): number => top + height * (maximum - value) / (maximum - minimum);
+  const y = (value: number): number => {
+    const fraction = span === 0 ? 0.5 : (high - value / scale) / span;
+    return top + height * ((0.12 + fraction) / 1.24);
+  };
   const baselineRight = baseline >= values.length ? left + plotWidth : (x(baseline - 1) + x(baseline)) / 2;
   element(group, 'rect', { x: left, y: top, width: Math.max(0, baselineRight - left), height, fill: context.palette.surface, 'data-baseline-window': `${baseline}` });
   element(group, 'path', { d: `M ${left} ${top} V ${top + height} H ${left + plotWidth}`, stroke: context.palette.line, 'stroke-width': 1.2, fill: 'none' });
+  const ticks = new Set<number>();
   for (let tick = 0; tick <= 4; tick += 1) {
-    const value = minimum + (maximum - minimum) * tick / 4;
+    // Keep endpoints exact and interpolate normalised values so subnormal raw
+    // terms cannot round separately to zero. No padded value is converted back.
+    const fraction = tick / 4;
+    const value = minimum === maximum || tick === 0 ? minimum : tick === 4 ? maximum
+      : (low * (1 - fraction) + high * fraction) * scale;
+    if (ticks.has(value)) continue;
+    ticks.add(value);
     const ty = y(value);
     element(group, 'path', { d: `M ${left - 5} ${ty} H ${left}`, stroke: context.palette.line });
     textBlock(group, format(value), 10, ty + 5, 85, context.palette);
   }
+  const limitLabels: { y: number; names: string[] }[] = [];
   for (const [key, value] of [['CL', limits.mean], ['LCL', limits.lower], ['UCL', limits.upper]] as const) {
     const lineY = y(value);
     element(group, 'path', { d: `M ${left} ${lineY} H ${left + plotWidth}`, fill: 'none', stroke: key === 'CL' ? context.palette.accent : context.palette.line, 'stroke-width': key === 'CL' ? 1.8 : 1.3, 'stroke-dasharray': key === 'CL' ? '1 0' : key === 'UCL' ? '8 5' : '3 5', 'data-limit': key, 'data-value': value });
-    if (limits.lower !== limits.upper) textBlock(group, key, left + plotWidth + 15, lineY + 5, 75, context.palette);
+    const existing = limitLabels.find(label => Math.abs(label.y - lineY) < LINE_HEIGHT);
+    if (existing) existing.names.push(key);
+    else limitLabels.push({ y: lineY, names: [key] });
   }
-  if (limits.lower === limits.upper) textBlock(group, 'CL = LCL = UCL', left + plotWidth + 15, y(limits.mean) + 5, 145, context.palette);
+  for (const label of limitLabels) {
+    const text = limits.lower === limits.upper ? 'CL = LCL = UCL' : label.names.join(' / ');
+    textBlock(group, text, left + plotWidth + 15, label.y + 5, 145, context.palette);
+  }
   element(group, 'path', { d: `M ${baselineRight} ${top} V ${top + height}`, fill: 'none', stroke: context.palette.muted, 'stroke-width': 1, 'stroke-dasharray': '3 4', 'data-baseline-end': baseline });
   let segment: { x: number; y: number; observation: number }[] = [];
   function flush(): void {

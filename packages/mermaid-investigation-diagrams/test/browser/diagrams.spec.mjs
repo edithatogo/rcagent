@@ -67,16 +67,60 @@ async function measure(page) {
     };
     const luminance = colour => rgb(colour).map(channel => channel/255).map(channel => channel <= .04045 ? channel/12.92 : ((channel+.055)/1.055)**2.4)
       .reduce((sum,channel,index) => sum + channel*[.2126,.7152,.0722][index],0);
-    const backgrounds = [...svg.querySelectorAll('[data-background], [data-node-id] > rect, [data-node-id] > ellipse, [data-node-id] > polygon, [data-node-id] > circle')]
-      .map(element => getComputedStyle(element).fill).filter(colour => colour !== 'none' && colour !== 'transparent');
-    const colours = [...new Set(backgrounds)];
-    const contrast = texts.map(text => ({ text:text.text, ratio:Math.min(...colours.map(background => {
-      const a=luminance(text.fill),b=luminance(background); return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-    })) }));
+    // These renderers put each node's outer shape before its internal symbols.
+    // Sample that carrier, not decorative ink such as a filled BPMN envelope.
+    // FTA gates and Swiss plates use paths; unfilled BPMN pool/lane frames expose
+    // the overall background. Both an outer surface and the overall background
+    // are checked because some node captions sit outside their outer symbol.
+    const carriers = new Map();
+    const sample = (element,purpose) => {
+      if (!element) throw new Error(`Missing contrast background carrier: ${purpose}`);
+      if (!carriers.has(element)) carriers.set(element,purpose);
+    };
+    for (const element of svg.querySelectorAll('[data-background]')) sample(element,'diagram-background');
+    for (const node of svg.querySelectorAll('[data-node-id]')) {
+      const outer = [...node.children].find(child => child.matches('rect,ellipse,polygon,circle,path'));
+      sample(outer,'node-outer');
+    }
+    // labelBox() emits a backing rect immediately before every edge/loop label.
+    for (const label of svg.querySelectorAll('text.edge-label')) {
+      const backing = label.previousElementSibling;
+      if (backing?.localName !== 'rect') throw new Error('Relationship label has no background carrier');
+      sample(backing,'relationship-label');
+    }
+    for (const [selector,purpose] of [
+      ['[data-baseline-window]','xmr-baseline'],
+      ['[data-aspect] > circle','fram-aspect-label'],
+      ['[data-step] > circle','story-step-label'],
+      ['[data-layer="level-bands"] [data-level] > rect','accimap-level'],
+      ['[data-region="work-system"] > rect','seips-work-system'],
+    ]) for (const element of svg.querySelectorAll(selector)) sample(element,purpose);
+    const backgroundSamples = [...carriers].map(([element,purpose]) => {
+      const style = getComputedStyle(element);
+      return {
+        purpose, shape:element.localName, fill:style.fill,
+        fillOpacity:Number.parseFloat(style.fillOpacity), opacity:Number.parseFloat(style.opacity),
+        node:element.closest('[data-node-id]')?.getAttribute('data-node-id') ?? null,
+        edge:element.closest('[data-edge-id]')?.getAttribute('data-edge-id') ?? null,
+        panel:element.closest('[data-panel]')?.getAttribute('data-panel') ?? null,
+      };
+    }).filter(sample => sample.fill !== 'none' && sample.fill !== 'transparent');
+    if (!backgroundSamples.length) throw new Error('No diagram backgrounds were sampled for contrast');
+    // Keep the conservative cross-product of all text colours and actual carrier
+    // fills, including both endpoints of translucent surface/background blends.
+    const colours = [...new Set(backgroundSamples.map(sample => sample.fill))];
+    const contrast = texts.map(text => {
+      const samples = colours.map(background => {
+        const a=luminance(text.fill),b=luminance(background);
+        return {background,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+      });
+      const worst = samples.reduce((left,right) => left.ratio <= right.ratio ? left : right);
+      return {text:text.text,foreground:text.fill,...worst};
+    });
     return {
       width:viewBox.width,height:viewBox.height,displayWidth:svg.getBoundingClientRect().width,
       textCount:texts.length,minimumFontSize:Math.min(...texts.map(text => text.fontSize)),
-      outside,collisions,edgeOverNodes,lowContrast:contrast.filter(item => item.ratio < 4.5),
+      outside,collisions,edgeOverNodes,backgroundSamples,lowContrast:contrast.filter(item => item.ratio < 4.5),
       actualBrowserGeometry:true,geometryMocks:false,
     };
   });
@@ -88,7 +132,10 @@ for (const fixture of fixtureNames) for (const theme of ['default','dark']) {
     const rendered = await page.evaluate(async ({fixture,theme}) => window.mermaidQualification.renderFixture(fixture,theme), {fixture,theme});
     expect(rendered.diagramType).toBe(`rcagent-${fixture.replace(/\.mmd$/u,'')}`);
     const svg = page.locator('#diagram-viewport > svg');
-    await expect(svg).toHaveAttribute('role','img');
+    // Mermaid 12.4's public render step applies its graphics-document role and
+    // document fallback after the external renderer finishes (src/accessibility.ts).
+    await expect(svg).toHaveAttribute('role','graphics-document document');
+    await expect(svg).toHaveAttribute('aria-roledescription',rendered.diagramType);
     await expect(svg).toHaveAccessibleName(/\S/u);
     await expect(svg.locator('script,foreignObject,iframe,image,a')).toHaveCount(0);
     const report = await measure(page);
@@ -105,6 +152,7 @@ for (const fixture of fixtureNames) for (const theme of ['default','dark']) {
     expect(report.outside,'Actual text must remain within the SVG canvas').toEqual([]);
     expect(report.collisions,'Actual text labels must not obscure each other').toEqual([]);
     expect(report.edgeOverNodes,'Relationship labels must not cover nodes').toEqual([]);
+    expect(report.backgroundSamples.length,'Contrast checks must sample actual diagram backgrounds').toBeGreaterThan(0);
     expect(report.lowContrast,'14px text must achieve 4.5:1 contrast against diagram surfaces').toEqual([]);
     expect(errors).toEqual([]);
     const reading = page.locator('#reading-alternative');
