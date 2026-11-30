@@ -248,20 +248,20 @@ def _choice(
 def _score(
     request: JsonObject, result: JsonObject, context: dm.ContractContext
 ) -> dm.ContractContext:
+    rubric: JsonObject = {
+        "rubric_id": "synthetic-rubric",
+        "ordered_levels": [
+            {"level_id": "high", "description": "Synthetic severe", "severity_order": 0},
+            {"level_id": "low", "description": "Synthetic non-severe", "severity_order": 1},
+        ],
+        "severe_level_ids": ["high"],
+    }
+    rubric_hash = fingerprint(rubric)
     updated = _set_question(
         request,
         result,
         context,
-        {
-            **_common_question(context, "score"),
-            "rubric_id": "synthetic-rubric",
-            "rubric_hash": _hash_bytes(b"ordinal-rubric"),
-            "ordered_levels": [
-                {"level_id": "high", "description": "Synthetic severe", "severity_order": 0},
-                {"level_id": "low", "description": "Synthetic non-severe", "severity_order": 1},
-            ],
-            "severe_level_ids": ["high"],
-        },
+        {**_common_question(context, "score"), **rubric, "rubric_hash": rubric_hash},
         {
             "kind": "score",
             "ordered_level_ids": ["high", "low"],
@@ -270,7 +270,7 @@ def _score(
             "native_semantics": "category",
         },
     )
-    return replace(updated, trusted_rubrics={"synthetic-rubric": _hash_bytes(b"ordinal-rubric")})
+    return replace(updated, trusted_rubrics={"synthetic-rubric": rubric_hash})
 
 
 def _typed(
@@ -384,7 +384,7 @@ def test_public_schema_mutation_cannot_change_subsequent_validation() -> None:
     public_schema = dm.schema_for("capability")
     _obj(public_schema["$defs"])["capability"] = {}
     cap["untrusted_extra_field"] = "synthetic"
-    assert any("Additional properties" in error for error in dm.validate_capability(cap))
+    assert any(error.endswith("additionalProperties") for error in dm.validate_capability(cap))
 
 
 def test_schema_content_changes_are_observed_after_prior_validation(
@@ -1026,3 +1026,114 @@ def test_severe_tail_rejects_nonprobabilities_without_coercion(probability: obje
             {"kind": "score", "probabilities": {"high": probability}},
             {"severe_level_ids": ["high"]},
         )
+
+
+@pytest.mark.parametrize("envelope", ["request", "result", "capability"])
+def test_review_schema_diagnostics_do_not_echo_instance_values_or_keys(envelope: str) -> None:
+    req, res, cap, ctx = _sample()
+    marker = "SYNTHETIC_DM02_REVIEW_CANARY"
+    if envelope == "request":
+        _question(req)["kind"] = marker
+        errors = dm.validate_request(req, ctx, cap)
+    elif envelope == "result":
+        _payload(res)[marker] = marker
+        errors = dm.validate_result(res, req, ctx, cap)
+    else:
+        cap[marker] = marker
+        errors = dm.validate_capability(cap)
+    assert errors
+    assert all(marker not in error for error in errors)
+    assert any(error.startswith(f"{envelope}.schema:") for error in errors)
+
+
+@pytest.mark.parametrize("kind", ["choice", "score", "boxes"])
+def test_review_schema_valid_integral_numbers_do_not_crash(kind: str) -> None:
+    req, res, cap, ctx = _sample()
+    limits = _obj(cap["limits"])
+    limits.update({"max_questions": 8.0, "max_candidates": 8.0, "max_regions": 4.0})
+    if kind == "choice":
+        ctx = _choice(req, res, ctx)
+    elif kind == "score":
+        ctx = _score(req, res, ctx)
+        question = _question(req)
+        for level in _array(question["ordered_levels"]):
+            row = _obj(level)
+            severity = row["severity_order"]
+            assert isinstance(severity, int)
+            row["severity_order"] = float(severity)
+        trusted_hash = fingerprint(
+            {key: question[key] for key in ("rubric_id", "ordered_levels", "severe_level_ids")}
+        )
+        question["rubric_hash"] = trusted_hash
+        ctx = replace(ctx, trusted_rubrics={"synthetic-rubric": trusted_hash})
+    else:
+        ctx = _typed(req, res, ctx, "boxes")
+        ctx = _replace_anchor(ctx, media=True)
+        _question(req)["max_regions"] = 2.0
+    req["capability_receipt_hash"] = fingerprint(cap)
+    res["capability_receipt_hash"] = req["capability_receipt_hash"]
+    _obj(req["operation"])["deadline_monotonic_ns"] = 100.0
+    ctx = replace(ctx, now_monotonic_ns=99)
+    assert dm.validate_capability(cap) == []
+    assert dm.validate_request(req, ctx, cap) == []
+    assert dm.validate_result(res, req, ctx, cap) == []
+    assert "operation.deadline_expired" in dm.validate_request(
+        req, replace(ctx, now_monotonic_ns=100), cap
+    )
+
+
+@pytest.mark.parametrize("field", ["severe_subset", "description", "severity_order"])
+def test_review_rubric_definition_cannot_change_under_trusted_hash(field: str) -> None:
+    req, res, cap, ctx = _sample()
+    ctx = _score(req, res, ctx)
+    assert dm.validate_request(req, ctx, cap) == []
+    question = _question(req)
+    if field == "severe_subset":
+        question["severe_level_ids"] = ["low"]
+    elif field == "description":
+        _obj(_array(question["ordered_levels"])[0])["description"] = "Synthetic altered"
+    else:
+        _obj(_array(question["ordered_levels"])[1])["severity_order"] = 2
+    assert "score.rubric_hash" in dm.validate_request(req, ctx, cap)
+    assert "score.rubric_hash" in dm.validate_result(res, req, ctx, cap)
+
+
+@pytest.mark.parametrize("kind", ["choice", "score", "multilabel"])
+def test_review_calibrated_mass_preserves_exclusive_and_multilabel_semantics(kind: str) -> None:
+    req, res, cap, ctx = _sample()
+    if kind == "score":
+        ctx = _score(req, res, ctx)
+        labels = ("high", "low")
+    else:
+        ctx = _choice(req, res, ctx, multiple=kind == "multilabel")
+        labels = ("alpha", "beta")
+    calibrator = _hash_bytes(b"synthetic-review-calibrator")
+    ctx = replace(ctx, calibration_required=True, calibrator_hash=calibrator)
+    calibration = _obj(_answer(res)["calibration"])
+    calibration.update(
+        {
+            "calibrator_hash": calibrator,
+            "calibrated_probabilities": {labels[0]: 0.3, labels[1]: 0.7},
+        }
+    )
+    assert dm.validate_result(res, req, ctx, cap) == []
+    calibration["calibrated_probabilities"] = {labels[0]: 0.9, labels[1]: 0.9}
+    errors = dm.validate_result(res, req, ctx, cap)
+    if kind == "multilabel":
+        assert errors == []
+    else:
+        assert "calibration.exclusive_mass" in errors
+
+
+def test_review_empty_exclusive_prediction_requires_explicit_abstention() -> None:
+    req, res, cap, ctx = _sample()
+    ctx = replace(_choice(req, res, ctx), eligible_continue=True)
+    policy = _obj(res["policy"])
+    policy["disposition"] = "continue_bounded_step"
+    assert dm.validate_result(res, req, ctx, cap) == []
+    _payload(res)["selected_ids"] = []
+    assert "choice.exclusive_selection" in dm.validate_result(res, req, ctx, cap)
+    _answer(res).update({"status": "abstained", "output": None})
+    res["status"] = "abstained"
+    policy["disposition"] = "abstain"
+    assert dm.validate_result(res, req, ctx, cap) == []

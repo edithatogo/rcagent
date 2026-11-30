@@ -193,13 +193,14 @@ def _validator_for(kind: MessageKind, schema_text: str) -> _SchemaValidator:
 
 def _schema_errors(value: object, kind: MessageKind) -> list[str]:
     validator = _validator_for(kind, SCHEMA_PATH.read_text(encoding="utf-8"))
-    errors: list[ValidationError] = sorted(
-        validator.iter_errors(value),
-        key=lambda error: (tuple(str(p) for p in error.path), error.message),
+    # Instance paths may include untrusted property names; messages may quote
+    # entire rejected values. Use only paths through the trusted local schema.
+    return sorted(
+        {
+            f"{kind}.schema:{'/'.join(str(p) for p in error.absolute_schema_path)}"
+            for error in validator.iter_errors(value)
+        }
     )
-    return [
-        f"{kind}.schema:{'/'.join(str(p) for p in error.path)}:{error.message}" for error in errors
-    ]
 
 
 def validate_capability(capability: object) -> list[str]:
@@ -246,6 +247,17 @@ def _number(value: object) -> float | None:
     except (OverflowError, ValueError):
         return None
     return result if math.isfinite(result) else None
+
+
+def _integer(value: object) -> int | None:
+    """Accept JSON Schema integers, including finite integral JSON floats."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float) and math.isfinite(value) and value.is_integer():
+        return int(value)
+    return None
 
 
 def _wire_binding_matches(value: JsonObject, ctx: ContractContext) -> list[str]:
@@ -309,19 +321,18 @@ def validate_request(request: object, context: ContractContext, capability: obje
     if len(ids) != len(set(ids)) or set(ids) != set(context.questions):
         errors.append("question.identity_set")
     limits = require_object(cap["limits"], context="limits")
-    if len(questions) > int(str(limits["max_questions"])):
+    max_questions = _integer(limits["max_questions"])
+    if max_questions is None or len(questions) > max_questions:
         errors.append("capability.question_limit")
     operation = require_object(req["operation"], context="operation")
     timeout = _number(operation["timeout_seconds"])
     maximum_timeout = _number(limits["timeout_seconds"])
     if timeout is None or maximum_timeout is None or timeout > maximum_timeout:
         errors.append("capability.timeout_limit")
-    deadline = operation["deadline_monotonic_ns"]
-    if (
-        context.now_monotonic_ns is not None
-        and isinstance(deadline, int)
-        and deadline <= context.now_monotonic_ns
-    ):
+    deadline = _integer(operation["deadline_monotonic_ns"])
+    if deadline is None:
+        errors.append("operation.invalid_deadline")
+    elif context.now_monotonic_ns is not None and deadline <= context.now_monotonic_ns:
         errors.append("operation.deadline_expired")
     combinations = {
         (item["kind"], item["modality"], item["multiple"]) for item in _rows(cap["supported"])
@@ -343,7 +354,8 @@ def validate_request(request: object, context: ContractContext, capability: obje
             ids = _ids(candidates, "candidate_id")
             if len(ids) != len(set(ids)):
                 errors.append("choice.duplicate_candidate")
-            if len(candidates) > int(str(limits["max_candidates"])):
+            max_candidates = _integer(limits["max_candidates"])
+            if max_candidates is None or len(candidates) > max_candidates:
                 errors.append("capability.candidate_limit")
             if question["candidate_set_hash"] != fingerprint(question["candidates"]):
                 errors.append("choice.candidate_hash")
@@ -354,10 +366,21 @@ def validate_request(request: object, context: ContractContext, capability: obje
         if kind == "score":
             if context.trusted_rubrics.get(str(question["rubric_id"])) != question["rubric_hash"]:
                 errors.append("score.untrusted_rubric")
+            definition = {
+                key: question[key] for key in ("rubric_id", "ordered_levels", "severe_level_ids")
+            }
+            if question["rubric_hash"] != fingerprint(definition):
+                errors.append("score.rubric_hash")
             levels = _rows(question["ordered_levels"])
             levels_ids = _ids(levels, "level_id")
-            order = [int(str(part["severity_order"])) for part in levels]
-            if len(set(levels_ids)) != len(levels_ids) or order != sorted(set(order)):
+            order = [
+                value for part in levels if (value := _integer(part["severity_order"])) is not None
+            ]
+            if (
+                len(order) != len(levels)
+                or len(set(levels_ids)) != len(levels_ids)
+                or order != sorted(set(order))
+            ):
                 errors.append("score.level_order")
             severe = question["severe_level_ids"]
             if is_array(severe) and not {str(x) for x in severe}.issubset(levels_ids):
@@ -439,7 +462,9 @@ def _primitive_errors(
                 errors.append("probability.invalid")
             elif abs(sum(v for v in probs if v is not None) - 1) > PROBABILITY_TOLERANCE:
                 errors.append("choice.exclusive_mass")
-            if is_array(selected) and len(selected) > 1:
+            # This function is called only for an answer with status "ok".
+            # A missing exclusive prediction must instead explicitly abstain.
+            if is_array(selected) and len(selected) != 1:
                 errors.append("choice.exclusive_selection")
     if kind == "score":
         levels = _rows(question["ordered_levels"])
@@ -511,10 +536,14 @@ def _primitive_errors(
                 errors.append("region.media_transform")
             regions = [value] if kind == "box" else value
             if is_array(regions):
-                maximum = question["max_regions"] if kind == "boxes" else 1
+                maximum = _integer(question["max_regions"]) if kind == "boxes" else 1
                 limits = require_object(cap["limits"], context="capability limits")
-                if len(regions) > int(str(maximum)) or len(regions) > int(
-                    str(limits["max_regions"])
+                max_regions = _integer(limits["max_regions"])
+                if (
+                    maximum is None
+                    or max_regions is None
+                    or len(regions) > maximum
+                    or len(regions) > max_regions
                 ):
                     errors.append("region.count_limit")
                 seen: set[tuple[float, float, float, float]] = set()
@@ -618,6 +647,14 @@ def validate_result(
                 )
                 if set(values) != set(ids_for_prob):
                     errors.append("calibration.class_keys")
+                if question["kind"] == "score" or not question["multiple"]:
+                    probs = [_number(value) for value in values.values()]
+                    if (
+                        any(value is None or not 0 <= value <= 1 for value in probs)
+                        or abs(sum(value for value in probs if value is not None) - 1)
+                        > PROBABILITY_TOLERANCE
+                    ):
+                        errors.append("calibration.exclusive_mass")
     if res["status"] == "ok" and any(a["status"] != "ok" for a in answers):
         errors.append("result.partial_success")
     if res["status"] != "ok" and all(a["status"] == "ok" for a in answers):

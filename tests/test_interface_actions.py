@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Callable
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -117,6 +118,17 @@ def canonical_record() -> json_shapes.JsonObject:
         "jurisdiction": "synthetic",
         "privacy_mode": "fully_local",
         "authority": "synthetic-none",
+        "roles": [{"role_id": "syn-role-1", "role_type": "reviewer"}],
+        "sources": [
+            {
+                "source_id": "syn-source-1",
+                "source_type": "record",
+                "title": "Synthetic record",
+                "fingerprint": "sha256:" + HASH,
+                "acquired_at": "2026-08-29T00:00:00Z",
+                "authority": "synthetic-none",
+            }
+        ],
         "statements": [],
         "events": [],
         "reviews": [
@@ -773,6 +785,81 @@ def test_audience_views_expose_limits_and_never_send() -> None:
     assert "reviews" not in view
     assert view["external_action"] is False
     assert len(arr(view["disclaimers"])) == 3
+
+
+@pytest.mark.parametrize(
+    "audience",
+    ["investigator", "reviewer", "consumer_family", "staff", "governance", "executive", "auditor"],
+)
+def test_renderer_canonical_admission_preserves_valid_views(audience: str) -> None:
+    payload = read_json(ROOT / "tests/fixtures/safety-work/valid-case.json")
+    record = {**payload, "source_sha256": canonical_hash(payload)}
+    original = deepcopy(record)
+
+    view = render_view(
+        record,
+        audience=audience,
+        data_class="generated_synthetic",
+        view_context=view_context(),
+    )
+
+    assert record == original
+    assert view["source_sha256"] == record["source_sha256"]
+    assert view["source_schema_version"] == payload["schema_version"]
+    assert view["source_version"] == payload["version"]
+    assert view["audience"] == audience
+    assert view["external_action"] is False
+    assert len(arr(view["disclaimers"])) == 3
+
+
+@pytest.mark.parametrize("audience", ["auditor", "consumer_family"])
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "unknown_source",
+        "duplicate_identifier",
+        "illegal_transition",
+        "mistyped_relationship",
+        "discontinuous_history",
+        "terminal_state_mismatch",
+        "unknown_reviewer_role",
+    ],
+)
+def test_renderer_canonical_admission_rejects_domain_faults(fault: str, audience: str) -> None:
+    payload = read_json(ROOT / "tests/fixtures/safety-work/valid-case.json")
+    if fault == "unknown_source":
+        rows(payload["evidence"])[0]["source_id"] = "source-unregistered-synthetic"
+    elif fault == "duplicate_identifier":
+        arr(payload["sources"]).append(deepcopy(rows(payload["sources"])[0]))
+    elif fault == "illegal_transition":
+        rows(payload["events"])[0]["from_state"] = "closed"
+    elif fault == "mistyped_relationship":
+        rows(payload["relationships"])[0]["relation"] = "implements"
+    elif fault == "discontinuous_history":
+        event = deepcopy(rows(payload["events"])[0])
+        event["event_id"] = "event-discontinuous-synthetic"
+        arr(payload["events"]).append(event)
+    elif fault == "terminal_state_mismatch":
+        payload["state"] = "closed"
+    elif fault == "unknown_reviewer_role":
+        rows(payload["reviews"])[0]["reviewer_role_ids"] = ["role-unregistered-synthetic"]
+    else:
+        raise AssertionError("unknown test mutation")
+
+    # These counterexamples pass the renderer's former schema-only boundary.
+    # A fresh hash rules out stale identity as the reason for rejecting them.
+    schema = read_json(ROOT / "conductor/schemas/safety-work.schema.json")
+    assert validate(payload, schema, cls=Draft202012Validator) is None
+    record = {**payload, "source_sha256": canonical_hash(payload)}
+    original = deepcopy(record)
+    with pytest.raises(ValueError, match=r"^canonical source record is invalid$"):
+        render_view(
+            record,
+            audience=audience,
+            data_class="generated_synthetic",
+            view_context=view_context(),
+        )
+    assert record == original
 
 
 def test_view_minimises_by_audience_and_rejects_nested_active_content() -> None:

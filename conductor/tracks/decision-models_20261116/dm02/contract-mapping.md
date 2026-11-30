@@ -136,3 +136,20 @@ allocation and production mapping. The DM02 proposal asks that owner to
 accept or return the isolated paths and mapping before DM03/DM04 consume
 them. Without an explicit receiving acknowledgment, **Checkpoint A2 is
 engineering-qualified only; shared production integration remains held**.
+
+## Review clarification — 30 November 2026
+
+For the unpublished decision-models/0.1 companion, `rubric_hash` binds the
+canonical fingerprint of the object containing `rubric_id`, `ordered_levels`
+(including descriptions and explicit severity order) and `severe_level_ids`.
+The independently supplied broker `trusted_rubrics` map must contain that
+same digest. No wire-supplied assertion can substitute changed rubric contents.
+This is a pre-integration definition; no runtime registry is modified.
+
+Schema diagnostics use trusted schema paths, never instance values, instance
+paths or upstream error messages. Schema-valid finite integral JSON floats
+are accepted for integer counts, severity order and deadline comparisons;
+raw identity hashes still bind exact representations. Successful exclusive
+Choice requires one selection; an empty prediction uses explicit abstention.
+Calibrated exclusive Choice/Score distributions must also sum to one within
+the existing tolerance; independent multi-label probabilities remain independent.
