@@ -14,6 +14,8 @@ export { fram, validateFram } from './fram.js';
 
 export { accimap, analyseAccimap } from './accimap.js';
 
+export { stamp, analyseStamp } from './stamp.js';
+
 import type { Mermaid } from 'mermaid';
 import { bowtie } from './bowtie.js';
 import { faulttree } from './faulttree.js';
@@ -28,7 +30,9 @@ import { fram } from './fram.js';
 
 import { accimap } from './accimap.js';
 
-export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop, xmrchart, fram, accimap];
+import { stamp } from './stamp.js';
+
+export const investigationDiagrams = [bowtie, faulttree, eventtree, causalloop, xmrchart, fram, accimap, stamp];
 export async function registerInvestigationDiagrams(mermaid: Mermaid): Promise<void> {
   await mermaid.registerExternalDiagrams(investigationDiagrams);
 }
