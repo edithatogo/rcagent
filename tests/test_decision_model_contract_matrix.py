@@ -1,21 +1,33 @@
 """Independent DM02 model-free envelope and invariant controls.
 
-Each C01–C42 scenario uses newly authored synthetic data. Success demonstrates
+Each C01-C42 scenario uses newly authored synthetic data. Success demonstrates
 software-contract checks only; no model, patient case or clinical authority.
 """
 
 from __future__ import annotations
 
+import json
+from collections.abc import Iterable
 from dataclasses import replace
 from hashlib import sha256
+from pathlib import Path
+from typing import Protocol, cast
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import ValidationError
 
 from tools import decision_model_contracts as dm
 from tools.evidence_core import fingerprint
 from tools.json_shapes import JsonObject, is_array, require_object
+
+
+class SchemaValidator(Protocol):
+    """Use the upstream validator without assuming the synthetic input is valid."""
+
+    def iter_errors(self, instance: object, /) -> Iterable[ValidationError]: ...
 
 
 def _hash_bytes(value: bytes) -> str:
@@ -352,12 +364,42 @@ def _validate(
 
 def test_canonical_json_schema_has_complete_dialect_and_parses_all_three_envelopes() -> None:
     req, res, cap, ctx = _sample()
-    for kind, value in (("request", req), ("result", res), ("capability", cap)):
+    envelopes: tuple[tuple[dm.MessageKind, JsonObject], ...] = (
+        ("request", req),
+        ("result", res),
+        ("capability", cap),
+    )
+    for kind, value in envelopes:
         schema = dm.schema_for(kind)
         Draft202012Validator.check_schema(schema)
-        assert list(Draft202012Validator(schema).iter_errors(value)) == []
+        validator = cast(SchemaValidator, Draft202012Validator(schema))
+        assert list(validator.iter_errors(value)) == []
     assert dm.validate_request(req, ctx, cap) == []
     assert dm.validate_result(res, req, ctx, cap) == []
+
+
+def test_public_schema_mutation_cannot_change_subsequent_validation() -> None:
+    cap = _capability()
+    assert dm.validate_capability(cap) == []
+    public_schema = dm.schema_for("capability")
+    _obj(public_schema["$defs"])["capability"] = {}
+    cap["untrusted_extra_field"] = "synthetic"
+    assert any("Additional properties" in error for error in dm.validate_capability(cap))
+
+
+def test_schema_content_changes_are_observed_after_prior_validation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw: object = json.loads(dm.SCHEMA_PATH.read_text(encoding="utf-8"))
+    schema = _obj(raw)
+    path = tmp_path / "synthetic-schema.json"
+    path.write_text(json.dumps(schema), encoding="utf-8")
+    monkeypatch.setattr(dm, "SCHEMA_PATH", path)
+    cap = _capability()
+    assert dm.validate_capability(cap) == []
+    _obj(schema["$defs"])["capability"] = {"const": {"synthetic-version": "changed"}}
+    path.write_text(json.dumps(schema), encoding="utf-8")
+    assert dm.validate_capability(cap)
 
 
 @pytest.mark.parametrize(
@@ -371,7 +413,7 @@ def test_canonical_json_schema_has_complete_dialect_and_parses_all_three_envelop
     ],
 )
 def test_c01_to_c03_strict_json_rejects_duplicates_and_non_finite(wire: str) -> None:
-    with pytest.raises(ValueError, match="duplicate|non-finite"):
+    with pytest.raises(ValueError, match=r"duplicate|non-finite"):
         dm.strict_decode(wire)
 
 
@@ -514,6 +556,7 @@ def test_c19_numbers_never_guess_or_convert_units() -> None:
         ("inverted", "region.inverted"),
         ("page", "region.media_transform"),
         ("transform", "region.media_transform"),
+        ("media", "region.media_transform"),
         ("count", "region.count_limit"),
     ],
 )
@@ -521,6 +564,7 @@ def test_c20_to_c21_boxes_reject_bad_geometry_and_provenance(variant: str, error
     req, res, cap, ctx = _sample()
     ctx = _typed(req, res, ctx, "boxes")
     ctx = _replace_anchor(ctx, media=True)
+    assert _validate(req, res, cap, ctx) == []
     payload = _payload(res)
     if variant == "inverted":
         _obj(_array(payload["value"])[0])["right"] = 0.0
@@ -528,12 +572,64 @@ def test_c20_to_c21_boxes_reject_bad_geometry_and_provenance(variant: str, error
         payload["page_index"] = 1
     elif variant == "transform":
         payload["transform_hash"] = _hash_bytes(b"wrong")
+    elif variant == "media":
+        payload["media_anchor_id"] = "image-other"
     else:
         payload["value"] = [
             {"left": float(i) / 10, "top": 0.0, "right": float(i + 1) / 10, "bottom": 0.5}
             for i in range(3)
         ]
     assert any(error in e for e in _validate(req, res, cap, ctx))
+
+
+@pytest.mark.parametrize("kind", ["box", "boxes"])
+def test_media_request_uses_the_requested_source_anchor_media_identity(kind: str) -> None:
+    req, res, cap, ctx = _sample()
+    ctx = _typed(req, res, ctx, kind)
+    ctx = _replace_anchor(ctx, media=True)
+    assert "image-1" not in ctx.anchors
+    assert ctx.anchors["anchor-1"].media_anchor_id == "image-1"
+    assert dm.validate_request(req, ctx, cap) == []
+    assert dm.validate_result(res, req, ctx, cap) == []
+
+
+@pytest.mark.parametrize(
+    "violation", ["unpermitted", "unrequested", "cross-case", "cross-view", "stale-bytes"]
+)
+def test_media_metadata_cannot_bypass_source_anchor_admission(violation: str) -> None:
+    req, res, cap, ctx = _sample()
+    ctx = _typed(req, res, ctx, "box")
+    ctx = _replace_anchor(ctx, media=True)
+    anchor = ctx.anchors["anchor-1"]
+    if violation == "unpermitted":
+        ctx = replace(ctx, anchors={"anchor-1": replace(anchor, permitted=False)})
+    elif violation == "unrequested":
+        other = replace(anchor, anchor_id="anchor-other", media_anchor_id=None)
+        ctx = replace(ctx, anchors={"anchor-1": anchor, "anchor-other": other})
+        req["source_anchor_ids"] = ["anchor-other"]
+    elif violation == "cross-case":
+        ctx = replace(ctx, anchors={"anchor-1": replace(anchor, case_id="case-other")})
+    elif violation == "cross-view":
+        ctx = replace(ctx, anchors={"anchor-1": replace(anchor, view_id="view-other")})
+    else:
+        ctx = replace(ctx, anchors={"anchor-1": replace(anchor, raw_bytes=b"changed-source")})
+    assert "source.unpermitted_media" in dm.validate_request(req, ctx, cap)
+    assert dm.validate_result(res, req, ctx, cap)
+
+
+@pytest.mark.parametrize("field", ["media_anchor_id", "transform_hash", "page_index"])
+def test_media_question_cannot_substitute_trusted_media_coordinates(field: str) -> None:
+    req, res, cap, ctx = _sample()
+    ctx = _typed(req, res, ctx, "box")
+    ctx = _replace_anchor(ctx, media=True)
+    replacement: object = {
+        "media_anchor_id": "anchor-1",
+        "transform_hash": _hash_bytes(b"untrusted-transform"),
+        "page_index": 1,
+    }[field]
+    _question(req)[field] = replacement
+    _payload(res)[field] = replacement
+    assert "source.unpermitted_media" in dm.validate_request(req, ctx, cap)
 
 
 def test_c22_to_c24_timeout_cancel_unavailable_and_missing_calibration_abstain() -> None:
@@ -612,10 +708,10 @@ def test_c31_untrusted_text_cannot_override_instruction_or_add_tools() -> None:
 
 
 def test_c34_to_c36_lineage_deduplication_hash_and_view_changes_fail_closed() -> None:
-    req, res, cap, ctx = _sample()
+    req, _res, cap, ctx = _sample()
     _array(req["source_anchor_ids"]).append("anchor-1")
     assert dm.validate_request(req, ctx, cap)
-    req, res, cap, ctx = _sample()
+    req, _res, cap, ctx = _sample()
     old = dm.idempotency_identity(req)
     req["view_hash"] = _hash_bytes(b"changed-view")
     assert dm.idempotency_identity(req) != old
@@ -718,6 +814,215 @@ def test_number_candidate_must_match_source_bytes_not_only_unit() -> None:
     ctx = _replace_anchor(ctx, target="5", unit="mg")
     assert _validate(req, res, cap, ctx) == []
     _payload(res)["value"] = 6
-    assert any(
-        "source.mismatched_text" in error for error in _validate(req, res, cap, ctx)
+    assert any("source.mismatched_text" in error for error in _validate(req, res, cap, ctx))
+
+
+@pytest.mark.parametrize("wire", [b"{", b"\xff"])
+def test_wire_parser_rejects_invalid_encoding_or_syntax(wire: bytes) -> None:
+    with pytest.raises(ValueError, match="invalid JSON encoding or syntax"):
+        dm.strict_decode(wire)
+
+
+def test_wire_parser_inspects_numbers_in_nested_arrays() -> None:
+    assert dm.strict_decode('{"values":[1,2.5]}') == {"values": [1, 2.5]}
+    with pytest.raises(ValueError, match="non-finite JSON number"):
+        dm.strict_decode('{"values":[1e999]}')
+
+
+@pytest.mark.parametrize(
+    ("violation", "diagnostic"),
+    [
+        ("view-bytes", "identity.trusted_view_bytes"),
+        ("compartment", "authority.compartment_id"),
+        ("capability-scope", "authority.capability_scope"),
+        ("question-set", "question.identity_set"),
+        ("question-kind", "question.registered_kind"),
+        ("timeout", "capability.timeout_limit"),
+        ("deadline", "operation.deadline_expired"),
+    ],
+)
+def test_request_cannot_overwrite_broker_identity_or_resource_limits(
+    violation: str, diagnostic: str
+) -> None:
+    req, _res, cap, ctx = _sample()
+    assert dm.validate_request(req, ctx, cap) == []
+    if violation == "view-bytes":
+        ctx = replace(ctx, view_bytes=b"different synthetic view")
+    elif violation == "compartment":
+        req["compartment_id"] = "different-fixture-compartment"
+    elif violation == "capability-scope":
+        _obj(cap["privacy"])["allowed_data_classes"] = ["public"]
+        req["capability_receipt_hash"] = fingerprint(cap)
+    elif violation == "question-set":
+        ctx = replace(ctx, questions={})
+    elif violation == "question-kind":
+        ctx = replace(ctx, questions={"q-severe": "choice"})
+    elif violation == "timeout":
+        _obj(cap["limits"])["timeout_seconds"] = 10
+        req["capability_receipt_hash"] = fingerprint(cap)
+    else:
+        deadline = _obj(req["operation"])["deadline_monotonic_ns"]
+        assert isinstance(deadline, int)
+        ctx = replace(ctx, now_monotonic_ns=deadline)
+    assert diagnostic in dm.validate_request(req, ctx, cap)
+
+
+def test_request_cannot_exceed_the_admitted_question_count() -> None:
+    req, _res, cap, ctx = _sample()
+    second = {**_question(req), "question_id": "q-second"}
+    req["questions"] = [_question(req), second]
+    ctx = replace(ctx, questions={"q-severe": "noul", "q-second": "noul"})
+    _obj(cap["limits"])["max_questions"] = 1
+    req["capability_receipt_hash"] = fingerprint(cap)
+    assert "capability.question_limit" in dm.validate_request(req, ctx, cap)
+
+
+@pytest.mark.parametrize("boundary", ["byte-bounds", "partial-utf8"])
+def test_text_extraction_requires_a_complete_utf8_span(boundary: str) -> None:
+    req, res, cap, ctx = _sample()
+    ctx = _typed(req, res, ctx)
+    anchor = ctx.anchors["anchor-1"]
+    assert dm.validate_result(res, req, ctx, cap) == []
+    if boundary == "byte-bounds":
+        anchor = replace(anchor, end_byte=len(anchor.raw_bytes) + 1)
+        diagnostic = "source.byte_span_bounds"
+    else:
+        anchor = replace(anchor, end_byte=anchor.start_byte + 1)
+        diagnostic = "source.partial_utf8"
+    ctx = replace(ctx, anchors={"anchor-1": anchor})
+    assert diagnostic in dm.validate_result(res, req, ctx, cap)
+
+
+@pytest.mark.parametrize(
+    ("violation", "diagnostic"),
+    [
+        ("request-identity", "result.identity.request_id"),
+        ("unknown-question", "result.answer_set"),
+        ("answer-kind", "result.answer_kind"),
+        ("partial-success", "result.partial_success"),
+        ("false-failure", "result.false_failure"),
+        ("policy-identity", "policy.identity"),
+    ],
+)
+def test_result_cannot_substitute_request_answers_status_or_policy(
+    violation: str, diagnostic: str
+) -> None:
+    req, res, cap, ctx = _sample()
+    assert dm.validate_result(res, req, ctx, cap) == []
+    if violation == "request-identity":
+        res["request_id"] = "request-other"
+    elif violation == "unknown-question":
+        _answer(res)["question_id"] = "q-absent"
+    elif violation == "answer-kind":
+        _answer(res)["kind"] = "choice"
+    elif violation == "partial-success":
+        _answer(res).update({"status": "timeout", "output": None})
+    elif violation == "false-failure":
+        res["status"] = "timeout"
+    else:
+        _obj(res["policy"])["policy_hash"] = _hash_bytes(b"untrusted-policy")
+    assert diagnostic in dm.validate_result(res, req, ctx, cap)
+
+
+@pytest.mark.parametrize("kind", ["noul", "choice", "score"])
+def test_calibration_requires_the_exact_trusted_probability_labels(kind: str) -> None:
+    req, res, cap, ctx = _sample()
+    expected: dict[str, float]
+    if kind == "choice":
+        ctx = _choice(req, res, ctx)
+        expected = {"alpha": 0.6, "beta": 0.4}
+    elif kind == "score":
+        ctx = _score(req, res, ctx)
+        expected = {"high": 0.3, "low": 0.7}
+    else:
+        expected = {"yes": 0.25}
+    calibrator = _hash_bytes(b"trusted-synthetic-calibrator")
+    ctx = replace(ctx, calibration_required=True, calibrator_hash=calibrator)
+    calibration = _obj(_answer(res)["calibration"])
+    calibration.update({"calibrator_hash": calibrator, "calibrated_probabilities": expected})
+    assert dm.validate_result(res, req, ctx, cap) == []
+    calibration["calibrated_probabilities"] = {"unrequested-class": 0.5}
+    diagnostic = "calibration.noul_keys" if kind == "noul" else "calibration.class_keys"
+    assert diagnostic in dm.validate_result(res, req, ctx, cap)
+
+
+@pytest.mark.parametrize("violation", ["missing-hash", "missing-probabilities", "stale-hash"])
+def test_calibration_cannot_be_partial_or_inherited_from_another_calibrator(violation: str) -> None:
+    req, res, cap, ctx = _sample()
+    calibrator = _hash_bytes(b"trusted-synthetic-calibrator")
+    ctx = replace(ctx, calibrator_hash=calibrator)
+    calibration = _obj(_answer(res)["calibration"])
+    calibration.update({"calibrator_hash": calibrator, "calibrated_probabilities": {"yes": 0.25}})
+    assert dm.validate_result(res, req, ctx, cap) == []
+    if violation == "missing-hash":
+        calibration["calibrator_hash"] = None
+    elif violation == "missing-probabilities":
+        calibration["calibrated_probabilities"] = None
+    else:
+        calibration["calibrator_hash"] = _hash_bytes(b"other-calibrator")
+    diagnostic = (
+        "calibration.stale_binding" if violation == "stale-hash" else "calibration.partial_binding"
     )
+    assert diagnostic in dm.validate_result(res, req, ctx, cap)
+
+
+def test_required_calibration_without_a_trusted_calibrator_must_abstain() -> None:
+    req, res, cap, ctx = _sample()
+    ctx = replace(ctx, calibration_required=True)
+    assert ctx.calibrator_hash is None
+    assert "policy.disposition_override" in dm.validate_result(res, req, ctx, cap)
+    _obj(res["policy"])["disposition"] = "abstain"
+    assert dm.validate_result(res, req, ctx, cap) == []
+
+
+@pytest.mark.parametrize(
+    ("flags", "expected"),
+    [
+        ({"privacy_veto": True, "eligible_continue": True}, "abstain"),
+        ({"authority_veto": True, "hard_review": True}, "abstain"),
+        ({"all_required_valid": False}, "abstain"),
+        ({"calibrated": False}, "abstain"),
+        ({"uncertain": True}, "abstain"),
+        ({"source_conflict": True}, "escalate"),
+        ({"eligible_continue": True}, "continue_bounded_step"),
+        ({}, "candidate_for_review"),
+    ],
+)
+def test_policy_vetoes_and_missing_evidence_cannot_be_overridden(
+    flags: dict[str, bool], expected: str
+) -> None:
+    assert dm.gate_disposition(**flags) == expected
+
+
+def test_idempotency_does_not_identify_a_malformed_request() -> None:
+    with pytest.raises(ValueError, match="invalid request for idempotency binding"):
+        dm.idempotency_identity({"request_id": "incomplete"})
+
+
+@pytest.mark.parametrize(
+    ("output", "question", "diagnostic"),
+    [
+        (None, {}, "score output and question are required"),
+        ({"kind": "noul"}, {}, "score output and question are required"),
+        ({"kind": "score"}, {"severe_level_ids": []}, "incomplete score probability binding"),
+        (
+            {"kind": "score", "probabilities": {"high": 0.3}},
+            {"severe_level_ids": ["unknown"]},
+            "unknown severe level",
+        ),
+    ],
+)
+def test_severe_tail_rejects_incomplete_or_unknown_bindings(
+    output: object, question: object, diagnostic: str
+) -> None:
+    with pytest.raises(ValueError, match=diagnostic):
+        dm.severe_tail_probability(output, question)
+
+
+@pytest.mark.parametrize("probability", [True, -0.1, 1.1, float("nan"), 10**400])
+def test_severe_tail_rejects_nonprobabilities_without_coercion(probability: object) -> None:
+    with pytest.raises(ValueError, match="invalid severe probability"):
+        dm.severe_tail_probability(
+            {"kind": "score", "probabilities": {"high": probability}},
+            {"severe_level_ids": ["high"]},
+        )

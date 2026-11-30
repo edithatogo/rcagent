@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import json
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
+from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
-from typing import Literal, Protocol, TypeAlias, TypedDict
+from typing import Literal, Protocol, TypeAlias, TypedDict, cast
 
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
@@ -44,6 +45,12 @@ RESULT_STATUSES = frozenset(
 )
 
 MessageKind: TypeAlias = Literal["request", "result", "capability"]
+
+
+class _SchemaValidator(Protocol):
+    """Describe jsonschema's object-validation boundary without claiming input validity."""
+
+    def iter_errors(self, instance: object, /) -> Iterable[ValidationError]: ...
 
 
 class DecisionBinding(TypedDict):
@@ -113,8 +120,8 @@ class ContractContext:
     calibrator_hash: str | None = None
     eligible_continue: bool = False
     now_monotonic_ns: int | None = None
-    trusted_candidate_sets: Mapping[str, str] = field(default_factory=dict)
-    trusted_rubrics: Mapping[str, str] = field(default_factory=dict)
+    trusted_candidate_sets: Mapping[str, str] = field(default_factory=dict[str, str])
+    trusted_rubrics: Mapping[str, str] = field(default_factory=dict[str, str])
     trusted_fields: frozenset[str] = frozenset()
 
 
@@ -158,8 +165,8 @@ def strict_decode(raw: bytes | str, *, max_bytes: int = MAX_WIRE_BYTES) -> JsonO
     return require_object(decoded, context="decision-model wire")
 
 
-def _schema() -> JsonObject:
-    parsed: object = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+def _schema(text: str) -> JsonObject:
+    parsed: object = json.loads(text)
     schema = require_object(parsed, context="decision-model schema")
     Draft202012Validator.check_schema(schema)
     return schema
@@ -168,12 +175,24 @@ def _schema() -> JsonObject:
 def schema_for(kind: MessageKind) -> JsonObject:
     """Return a self-contained canonical schema for the selected wire envelope."""
 
-    schema = _schema()
+    schema = _schema(SCHEMA_PATH.read_text(encoding="utf-8"))
     return {"$schema": schema["$schema"], "$defs": schema["$defs"], "$ref": f"#/$defs/{kind}"}
 
 
+@lru_cache(maxsize=3)
+def _validator_for(kind: MessageKind, schema_text: str) -> _SchemaValidator:
+    """Reuse private validators by schema text without exposing their objects."""
+    schema = _schema(schema_text)
+    envelope = {
+        "$schema": schema["$schema"],
+        "$defs": schema["$defs"],
+        "$ref": f"#/$defs/{kind}",
+    }
+    return cast(_SchemaValidator, Draft202012Validator(envelope, format_checker=FormatChecker()))
+
+
 def _schema_errors(value: object, kind: MessageKind) -> list[str]:
-    validator = Draft202012Validator(schema_for(kind), format_checker=FormatChecker())
+    validator = _validator_for(kind, SCHEMA_PATH.read_text(encoding="utf-8"))
     errors: list[ValidationError] = sorted(
         validator.iter_errors(value),
         key=lambda error: (tuple(str(p) for p in error.path), error.message),
@@ -341,16 +360,19 @@ def validate_request(request: object, context: ContractContext, capability: obje
             if len(set(levels_ids)) != len(levels_ids) or order != sorted(set(order)):
                 errors.append("score.level_order")
             severe = question["severe_level_ids"]
-            if is_array(severe) and not set(str(x) for x in severe).issubset(levels_ids):
+            if is_array(severe) and not {str(x) for x in severe}.issubset(levels_ids):
                 errors.append("score.severe_membership")
         if (
             kind in {"text", "number", "date", "box", "boxes"}
             and question["field_spec_id"] not in context.trusted_fields
         ):
             errors.append("field.untrusted_definition")
-        if kind in {"box", "boxes"} and (
-            question["media_anchor_id"] not in context.anchors
-            or not context.anchors[str(question["media_anchor_id"])].permitted
+        if kind in {"box", "boxes"} and not any(
+            anchor.media_anchor_id == question["media_anchor_id"]
+            and anchor.transform_hash == question["transform_hash"]
+            and anchor.page_index == question["page_index"]
+            and not _validate_anchor(anchor_id, req, context)
+            for anchor_id, anchor in context.anchors.items()
         ):
             errors.append("source.unpermitted_media")
     return sorted(set(errors))
@@ -481,6 +503,10 @@ def _primitive_errors(
                 or anchor.media_anchor_id != question["media_anchor_id"]
                 or anchor.transform_hash != question["transform_hash"]
                 or anchor.page_index != question["page_index"]
+                or any(
+                    output[key] != question[key]
+                    for key in ("media_anchor_id", "transform_hash", "page_index")
+                )
             ):
                 errors.append("region.media_transform")
             regions = [value] if kind == "box" else value
@@ -599,10 +625,14 @@ def validate_result(
     policy = require_object(res["policy"], context="result policy")
     if policy["policy_hash"] != context.policy_hash:
         errors.append("policy.identity")
-    calibrated_ok = not context.calibration_required or all(
-        is_object(calibration_value := a.get("calibration"))
-        and calibration_value.get("calibrator_hash") == context.calibrator_hash
-        for a in answers
+    calibrated_ok = not context.calibration_required or (
+        context.calibrator_hash is not None
+        and all(
+            is_object(calibration_value := a.get("calibration"))
+            and is_object(calibration_value.get("calibrated_probabilities"))
+            and calibration_value.get("calibrator_hash") == context.calibrator_hash
+            for a in answers
+        )
     )
     expected_disposition = gate_disposition(
         hard_review=context.hard_review,
