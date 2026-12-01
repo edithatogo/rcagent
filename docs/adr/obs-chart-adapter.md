@@ -1,9 +1,9 @@
 # ADR: optional paper observation chart evidence adapter
 
-Date: 2026-12-02 (Australia/Brisbane)  
-Status: accepted for bounded synthetic engineering implementation; clinical use unqualified  
-Base: `eec2e8c88e421b1845e16a10e9fc1b66c964a176` (`master`)  
-Owners: Track 12 scientific components; Track 13 D0–D5 assurance; Track 14 DR-17 consumer
+- Date: 2026-12-02 (Australia/Brisbane)
+- Status: accepted for bounded synthetic engineering implementation; clinical use unqualified
+- Base: `eec2e8c88e421b1845e16a10e9fc1b66c964a176` (`master`)
+- Owners: Track 12 scientific components; Track 13 D0–D5 assurance; Track 14 DR-17 consumer
 
 ## Decision and scope
 
@@ -51,12 +51,15 @@ Sources inspected on 2026-12-02:
    Its historical rules must not be represented as current Queensland policy.
 2. [Official NSW SAGO chart](https://www.cec.health.nsw.gov.au/__data/assets/pdf_file/0012/258699/NSW-Health-Standard-Adult-General-Observation-Chart.PDF),
    two PDF pages containing four chart panels. Preserve the printed imprint;
-   do not invent a formal revision date from it.
+   do not invent a formal revision date from it. Observed 476,329 bytes, SHA-256
+   `c0d20ede85b89a18e1b1685cfce5022f72bb272b06174cf1754becbb901d1d8f`.
 3. [NSW PD2025_014, Recognition and management of patients who are deteriorating](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2025_014.pdf),
    issued 7 April 2025, observed Active. Sections 3.4, 4.2, 4.3 and 9.2 distinguish
    altered criteria, consultation, call and attendance. The front matter has an
    inconsistent `PD2024_014` footer; the cover, revision history and body identify
    `PD2025_014`. Preserve this source inconsistency.
+   Observed 642,123 bytes, SHA-256
+   `decf6a4e04026823eb054aefab074544a0ae4c9d8183a767eeabdc0b0d3359ed`.
 4. [Hughes et al., Between the flags, 2014](https://doi.org/10.1136/bmjqs-2014-002845),
    the programme designers' primary account, corroborates the inclusive numeric
    SAGO boundaries; the current chart governs the expanded ACVPU labels.
@@ -72,8 +75,15 @@ Q-ADDS has seven scored components: respiratory rate, saturation, oxygen,
 systolic BP, pulse, temperature and consciousness. An `E` is an emergency
 criterion, not a number to add. Sedation is a separate trigger, not an eighth
 component. Oxygen device/mode and the selected BP reference affect the rules.
-A full score is unavailable when any component is missing or crosses a scoring
-boundary. A readable independent emergency trigger remains reportable.
+A full score is unavailable when a required component is missing or its
+extracted interval straddles scoring boundaries. A readable independent
+emergency trigger remains reportable. A discrepancy with the extracted written
+total requires review of both source crops before calling it an arithmetic error.
+For the historical 15/30-minute review actions, observation-to-attendance is an
+explicit retrospective engineering convention: the printed form attaches the
+action to the observation but does not separately define a clock-origin sentence.
+Receipt timing comparisons describe that convention and preserve request time
+separately; they do not declare a clinical timeliness failure.
 
 SAGO has no additive total. Yellow records a consultation/review-decision
 criterion; it does not prove that a clinical-review call was required. Red
@@ -87,7 +97,9 @@ separate source applicability assessment.
 ## Extraction architecture
 
 1. Admit only the explicitly enabled synthetic pathway, with bounded local PNG
-   input. Hash the exact bytes and retain the image size, template/rule versions
+   compressed bytes and dimensions checked before decoding. The declaration and
+   known template are an input contract, not an automated privacy guarantee.
+   Hash the exact bytes and retain the image size, template/rule versions
    and extraction configuration. Reject unsupported formats and dimensions.
 2. Select an explicitly identified original test template; check its registration
    anchors, grid lines and dimensions using OpenCV. Apply only recorded, bounded
@@ -95,7 +107,8 @@ separate source applicability assessment.
    Automatic clinical-form identification and PDF rasterisation are future
    qualification work, not hidden assumptions in this implementation.
 3. Locate column timestamp, score, oxygen-mode and observation regions from the
-   registered template. Run local OCR with a timeout and token confidence floor.
+   registered template. Run local OCR with per-call and whole-page budgets and
+   a token confidence floor.
    Preserve recognised text and crop coordinates. Missing or invalid date/time
    anchors remain unknown; do not infer midnight rollover, date or timezone.
 4. Remove known grid/background features and locate plotted markers using

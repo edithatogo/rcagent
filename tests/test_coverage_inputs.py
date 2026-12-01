@@ -57,6 +57,24 @@ def test_all_required_branch_inputs_are_retained(
     assert "all 4 required matrix members" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("prefix", ["adapters/obs_chart_evidence", "adapters/other_adapter"])
+def test_only_observation_adapter_is_added_to_validated_source_scope(
+    matrix: tuple[Path, Path], prefix: str
+) -> None:
+    repository, directory = matrix
+    source = repository / prefix / "sample.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("value = 1\n", encoding="utf-8")
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=f"{prefix}/sample.py")
+    if prefix == "adapters/obs_chart_evidence":
+        assert len(validate_inputs(directory, repository=repository)) == 4
+    else:
+        with pytest.raises(ValueError, match="outside the current tools"):
+            validate_inputs(directory, repository=repository)
+
+
 @pytest.mark.parametrize("change", ["missing", "extra"])
 def test_partial_or_unexpected_matrix_cannot_pass(matrix: tuple[Path, Path], change: str) -> None:
     repository, directory = matrix
