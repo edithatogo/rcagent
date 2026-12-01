@@ -18,7 +18,8 @@ explicit unknown evidence and no automated clinician interpretation.
 - `AGENTS.md`, `CONSTRAINTS.md`, `PRIVACY.md`, Conductor index/workflow,
   product guidelines, Track 12 specification/plan/metadata and bounded context.
 - [ADR](../../docs/adr/spirometry-adapter.md), committed before implementation
-  as `687c0e9`; ATS/ERS 2019 and 2022, official GLI licensing and SpiroLLM
+  locally as `687c0e9`, published with the identical tree as `713a0117`;
+  ATS/ERS 2019 and 2022, official GLI licensing and SpiroLLM
   author repository are its primary source anchors.
 
 ## Owned files and dependencies

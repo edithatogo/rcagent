@@ -2,9 +2,13 @@
 
 ## Owner-requested spirometry extension — 2 December 2026
 
-- [~] Implement the optional, synthetic-only spirometry evidence component under
-  the [ADR](../../../docs/adr/spirometry-adapter.md), then complete strict
-  validation and bounded agent review. [Delivery evidence](./spirometry-evidence-20261202.md).
+- [x] Implement and independently agent-review the optional, synthetic-only
+  spirometry evidence component under the
+  [ADR](../../../docs/adr/spirometry-adapter.md). All 227 focused tests pass.
+  [Delivery evidence](./spirometry-evidence-20261202.md).
+- [~] Complete the existing hosted Quality matrix. Local full validation reached
+  93.80% branch-enabled coverage; its 52 Unix-socket/process failures reproduce
+  on the untouched base. The full gate remains unsuccessful locally.
   This does not promote the existing scientific, model or clinical studies.
 
 The owner requested these repository and research updates on 2026-11-07 and confirmed existing HDC ethics approval. This plan schedules future implementation; unchecked items are not completed work.
