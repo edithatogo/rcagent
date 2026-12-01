@@ -101,7 +101,13 @@ _EVIDENCE_KEYS = {
 }
 
 
+def _concrete_dict(value: object) -> TypeGuard[dict[object, object]]:
+    return type(value) is dict
+
+
 def _fields(value: object, keys: set[str]) -> JsonObject:
+    if not _concrete_dict(value):
+        raise ValueError(ERROR)
     row = require_object(value, context="grounding object")
     if set(row) != keys:
         raise ValueError(ERROR)
@@ -190,7 +196,7 @@ def _bbox(value: object, page: PageObservation) -> list[int]:
 
 def _blocks(
     value: object, pages: list[PageObservation], source: JsonObject, case_id: str
-) -> list[BlockObservation]:
+) -> tuple[list[BlockObservation], SourceObservation]:
     page_index = {page["id"]: page for page in pages}
     inputs = _rows(value, MAX_BLOCKS)
     identities: set[str] = set()
@@ -211,13 +217,14 @@ def _blocks(
     admitted = inspect_case({"case_id": case_id, "sources": [source], "evidence": evidence})
     if admitted["status"] != "accepted":
         raise ValueError(ERROR)
-    return sorted(
+    blocks: list[BlockObservation] = sorted(
         [
             {"id": identity, "page_id": page_id, "bbox": box, "evidence": span}
             for (identity, page_id, box), span in zip(bindings, admitted["spans"], strict=True)
         ],
         key=lambda block: block["id"],
     )
+    return blocks, admitted["sources"][0]
 
 
 def _inspect(
@@ -244,19 +251,17 @@ def _inspect(
         "bytes": len(original),
     }
     source = _fields(record["derived_source"], _SOURCE_KEYS)
-    if _text(source["id"]) == document_observation["id"] or source["state"] != "present":
+    # D0 accepts general text containers; this adapter requires exact primitives
+    # before admission so user-defined equality/getters cannot change identity.
+    for key in ("id", "case_id", "state", "fingerprint"):
+        _text(source[key])
+    _text(source["content"], MAX_SOURCE_BYTES)
+    _integer(source["version"])
+    if source["id"] == document_observation["id"] or source["state"] != "present":
         raise ValueError(ERROR)
     pages = _pages(record["pages"], witnesses)
-    blocks = _blocks(record["blocks"], pages, source, case_id)
-    # D0 has already checked the complete source and all quoted spans.
-    derived: SourceObservation = {
-        "case_id": case_id,
-        "source_id": _text(source["id"]),
-        "version": _integer(source["version"]),
-        "state": "present",
-        "sha256": _text(source["fingerprint"]),
-        "bytes": len(_text(source["content"], MAX_SOURCE_BYTES).encode("utf-8")),
-    }
+    blocks, derived = _blocks(record["blocks"], pages, source, case_id)
+    # Reuse the same D0 observation that admitted the quoted spans.
     result: DocumentGroundingReceipt = {
         "schema_version": "document-grounding-1.0",
         "status": "synthetic_bindings_checked",

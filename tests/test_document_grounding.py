@@ -342,3 +342,44 @@ def test_non_text_markers_cannot_pass_by_custom_equality(field: str) -> None:
     target[field] = ForgedMarker()
     with pytest.raises(ValueError, match=ERROR):
         inspect_document_grounding(document_bytes(), page_bytes(), case)
+
+
+class MisleadingSourceText(str):
+    __slots__ = ()
+
+    def __eq__(self, other: object) -> bool:
+        return other in ("present", "[Case ID]")
+
+    def __ne__(self, other: object) -> bool:
+        return not self.__eq__(other)
+
+    def __hash__(self) -> int:
+        return hash("[Case ID]")
+
+
+class DivergentSource(dict[str, object]):
+    def __getitem__(self, key: str) -> object:
+        if key == "fingerprint":
+            return "sha256:" + "0" * 64
+        return super().__getitem__(key)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("state", MisleadingSourceText("withdrawn")),
+        ("case_id", MisleadingSourceText("[Other case]")),
+    ],
+)
+def test_source_text_subclasses_cannot_disguise_state_or_case(field: str, value: str) -> None:
+    case = case_input()
+    obj(case["derived_source"])[field] = value
+    with pytest.raises(ValueError, match=ERROR):
+        inspect_document_grounding(document_bytes(), page_bytes(), case)
+
+
+def test_source_dictionary_override_cannot_change_the_admitted_digest() -> None:
+    case = case_input()
+    case["derived_source"] = DivergentSource(obj(case["derived_source"]))
+    with pytest.raises(ValueError, match=ERROR):
+        inspect_document_grounding(document_bytes(), page_bytes(), case)
