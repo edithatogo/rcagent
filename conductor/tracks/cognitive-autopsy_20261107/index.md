@@ -37,3 +37,11 @@ Status: planned research and implementation; no model or clinical capability is 
 - [Component-refinement evidence and agent reviews](./refinement-evidence.md)
 - [Recommendation incorporation and owner handoffs](./incorporation-map.md)
 - [Owner-incorporation verification and review receipt](./incorporation-evidence.md)
+
+## Synthetic spirometry modality extension
+
+- [ADR](../../../docs/adr/spirometry-adapter.md), written before implementation.
+- [Bounded context](../../context-packs/spirometry-evidence.md) and
+  [delivery evidence](./spirometry-evidence-20261202.md). This optional adapter
+  separates extraction, technical quality, reference patterns and clinician
+  interpretation. No patient input or model/clinical qualification is implied.

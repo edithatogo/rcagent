@@ -101,7 +101,16 @@ def test_corrupt_database_rejection_closes_its_connection(matrix: tuple[Path, Pa
 
 
 @pytest.mark.parametrize(
-    "filename", ["/tmp/sample.py", "tools/../sample.py", "unrelated.py", "tools/missing.py"]
+    "filename",
+    [
+        "/tmp/sample.py",
+        "tools/../sample.py",
+        "unrelated.py",
+        "tools/missing.py",
+        "adapters/unrelated/sample.py",
+        "adapters/spirometry_evidence/../sample.py",
+        "adapters/spirometry_evidence_missing/sample.py",
+    ],
 )
 def test_foreign_or_missing_source_cannot_supply_coverage(
     matrix: tuple[Path, Path], filename: str
@@ -112,6 +121,20 @@ def test_foreign_or_missing_source_cannot_supply_coverage(
     write_data(path, filename=filename)
     with pytest.raises(ValueError, match="outside the current tools"):
         validate_inputs(directory, repository=repository)
+
+
+@pytest.mark.parametrize("separator", ["/", "\\"])
+def test_spirometry_sources_can_supply_branch_coverage(
+    matrix: tuple[Path, Path], separator: str
+) -> None:
+    repository, directory = matrix
+    source = repository / "adapters/spirometry_evidence/sample.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("x = 1\n", encoding="utf-8")
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=separator.join(("adapters", "spirometry_evidence", "sample.py")))
+    assert len(validate_inputs(directory, repository=repository)) == 4
 
 
 def test_missing_input_directory_cannot_pass(tmp_path: Path) -> None:

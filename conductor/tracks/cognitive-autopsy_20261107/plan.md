@@ -1,5 +1,12 @@
 # Cognitive autopsy implementation plan
 
+## Owner-requested spirometry extension — 2 December 2026
+
+- [~] Implement the optional, synthetic-only spirometry evidence component under
+  the [ADR](../../../docs/adr/spirometry-adapter.md), then complete strict
+  validation and bounded agent review. [Delivery evidence](./spirometry-evidence-20261202.md).
+  This does not promote the existing scientific, model or clinical studies.
+
 The owner requested these repository and research updates on 2026-11-07 and confirmed existing HDC ethics approval. This plan schedules future implementation; unchecked items are not completed work.
 
 Continue automatically through ready tasks, agent review and bounded rework. Do not ask for routine approval. Record each recommendation with evidence; the safe default is a local research-only result with unsupported capabilities withheld. Escalate only a genuinely new reserved action, not an already authorised corpus study or reversible repository change.

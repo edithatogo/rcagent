@@ -59,12 +59,17 @@ def validate_inputs(directory: Path, *, repository: Path) -> list[Path]:
                 if (
                     relative.is_absolute()
                     or not relative.parts
-                    or relative.parts[0] != "tools"
+                    or not (
+                        relative.parts[0] == "tools"
+                        or relative.parts[:2] == ("adapters", "spirometry_evidence")
+                    )
                     or ".." in relative.parts
                     or relative.suffix != ".py"
                     or not (repository / relative).is_file()
                 ):
-                    raise ValueError(f"coverage source is outside the current tools: {name}")
+                    raise ValueError(
+                        f"coverage source is outside the current tools/approved adapters: {name}"
+                    )
         paths.append(path)
     return paths
 
