@@ -26,6 +26,13 @@ test = [
   "hypothesis==6.170.17",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
+  "Pillow==13.0.0",
+  "pydicom==3.0.2",
+]
+cxr = [
+  "jsonschema==4.26.0",
+  "Pillow==13.0.0",
+  "pydicom==3.0.2",
 ]
 assurance = [
   "bandit==1.9.4",
@@ -37,7 +44,8 @@ profile = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["tools"]
+# Preserve the adapter namespace without packaging unrelated client adapters.
+only-include = ["tools", "adapters/cxr_evidence"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers"
@@ -46,7 +54,7 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["tools"]
+source = ["tools", "adapters/cxr_evidence"]
 relative_files = true
 
 [tool.coverage.report]
@@ -85,7 +93,7 @@ ignore = ["E501"] # long lines are governed by formatting intent, not CI failure
 "tools/optional_adapter_probe.py" = ["N806"]
 
 [tool.basedpyright]
-include = ["tools", "tests"]
+include = ["tools", "tests", "adapters/cxr_evidence"]
 pythonVersion = "3.11"
 pythonPlatform = "All"
 typeCheckingMode = "strict"
@@ -100,7 +108,7 @@ exclude_dirs = [".venv", "tests"]
 skips = ["B404"]
 
 [tool.vulture]
-paths = ["tools", "tests"]
+paths = ["tools", "tests", "adapters/cxr_evidence"]
 min_confidence = 80
 
 [tool.pytest-gremlins]

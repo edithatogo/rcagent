@@ -12,6 +12,11 @@ Continue automatically through ready tasks, agent review and bounded rework. Do 
 
 - [x] Reconcile capture/extraction/distribution ownership, add bounded generic owner plans, resolve the four planning ambiguities, and verify the planning handoff. [Coverage and handoffs](./incorporation-map.md); [verification and delivery limits](./incorporation-evidence.md). Existing implementation leaves remain pending; hosted integration is recorded by the exact-head PR checks.
 
+## Optional CXR evidence contract — 2026-12-02
+
+- [x] Implement and validate the bounded synthetic CXR receipt, image admission, account/timeline cross-references and overlays. The repaired source in PR #232 passed the complete supported-runner Quality matrix, including 4,321 tests per Linux/macOS job. The additional coverage follow-up brings the local CXR suite to 272 passing tests; its final published head needs separate hosted checks. See [hosted verification and review](./cxr-hosted-20261202.md) and the preserved [original local evidence](./cxr-evidence-20261202.md). This completes bounded software implementation and source verification; zero models are qualified.
+- [!] Owner protected-branch integration remains pending. The final PR head must retain its required checks. Optional Offline AI security remains queued for the existing self-hosted runner and is recorded as unexecuted; it is not an enforced merge-check context. No real-image or clinical execution occurred.
+
 ## Phase 1: Snapshot, contracts and frozen design — target days 1–2
 
 The [16 November repository-review refinement](../frontier-assurance_20261113/recommendations-20261116.md)
