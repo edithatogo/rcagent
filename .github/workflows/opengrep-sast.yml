@@ -1,0 +1,80 @@
+name: OpenGrep SAST pilot
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  opengrep-sast:
+    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@b224309002b8d6ff2e7c5818ac9ec93f9f3aaec4
+    permissions:
+      contents: read
+    with:
+      source_path: tools
+
+  qodana-full-source:
+    name: Qodana all tracked source (advisory findings)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SEMGREP_SEND_METRICS: 'off'
+      OPENGREP_SEND_METRICS: 'off'
+      SEMGREP_ENABLE_VERSION_CHECK: '0'
+      OPENGREP_ENABLE_VERSION_CHECK: '0'
+    steps:
+      - name: Check out repository without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up the repository Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.15.2'
+      - name: Create a fresh verified scanner environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -e .venv || -L .venv ]]; then
+            echo 'Expected a fresh checkout without a scanner environment.' >&2
+            exit 1
+          fi
+          python -I -m venv --without-pip .venv
+          .venv/bin/python -I - <<'PYTHON'
+          import platform
+          import sys
+          from pathlib import Path
+          if platform.python_implementation() != "CPython" or sys.version_info[:3] != (3, 15, 2):
+              raise SystemExit("Expected CPython 3.15.2")
+          if sys.prefix == sys.base_prefix or Path(sys.prefix).resolve() != Path(".venv").resolve():
+              raise SystemExit("Expected the repository scanner environment")
+          PYTHON
+          printf '%s\n' "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Acquire the verified standalone engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/opengrep-qodana"
+          curl --fail --silent --show-error --location --proto '=https' \
+            --proto-redir '=https' --tlsv1.2 --max-time 120 --max-filesize 201326592 \
+            'https://github.com/opengrep/opengrep/releases/download/v2.0.0/opengrep_linux_x86' \
+            --output "$RUNNER_TEMP/opengrep-qodana/opengrep"
+          test "$(wc -c < "$RUNNER_TEMP/opengrep-qodana/opengrep")" -eq 161274624
+          printf '%s  %s\n' \
+            '37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0' \
+            "$RUNNER_TEMP/opengrep-qodana/opengrep" | sha256sum --check --status
+          chmod 0500 "$RUNNER_TEMP/opengrep-qodana/opengrep"
+          test "$("$RUNNER_TEMP/opengrep-qodana/opengrep" --version)" = '2.0.0'
+      - name: Run every applicable Qodana profile
+        uses: edithatogo/repository-standards/.github/actions/opengrep-qodana-profiles@b224309002b8d6ff2e7c5818ac9ec93f9f3aaec4
+        with:
+          engine_path: ${{ runner.temp }}/opengrep-qodana/opengrep
+          engine_version: '2.0.0'
+          engine_sha256: 37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0
+          source_path: .
+          profiles: auto
