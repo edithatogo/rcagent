@@ -10,14 +10,18 @@ retain scientific, clinical, policy and operational authority.
 
 ## Work packages
 
-- [~] TC01: Register ownership and frozen-manifest/attempt accounting contract.
-- [~] TC02: Implement and review the bounded reference-free input and labelled-slot scorer.
+- [x] TC01: Register ownership and frozen-manifest/attempt accounting contract.
+- [x] TC02: Implement and review the bounded reference-free input and labelled-slot scorer.
 - [ ] TC03: Admit selected HDC/clinical temporal sources, labels and family splits.
 - [ ] TC04: Execute rules/classical and qualified encoder/local arms with complete ledgers.
 - [ ] TC05: Execute matched frontier substitutions and separate whole-system ablations.
 - [ ] TC06: Analyse calibration, critical errors, correction time/resources and adaptation value.
 
 ## Receiving and review
+
+TC01–TC02 received in [PR #228](https://github.com/edithatogo/rcagent/pull/228),
+merge `08a8c2666fec85ad160daa01c1586afa8f38737e`, after exact-head required checks
+and independent agent review. Later empirical packages remain open.
 
 Use the [current receipt](../../reconciliation/20261202-document-timeline.md),
 exact source/fixture identities, meaningful tests and agent review. A completed
