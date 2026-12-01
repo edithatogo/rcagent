@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-12T20:10:44Z",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "workstream": "foundation-governance",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/125",
@@ -310,5 +310,37 @@
       "pull_request": "https://github.com/edithatogo/rcagent/pull/208",
       "source_head": "148ef42d5108da76b54b199ceb7622a05a01a6ed"
     }
-  ]
+  ],
+  "blood_gas_adapter": {
+    "status": "implemented_synthetic_full_gate_blocked_socket_environment",
+    "scope": "generated_synthetic_thermal_slip_extraction_and_mathematical_consistency",
+    "adr": "../../../docs/adr/blood-gas-adapter.md",
+    "receipt": "./blood-gas-20261202.md",
+    "work_packages": [
+      "FAW08",
+      "FAW09",
+      "FAW10",
+      "FAW12"
+    ],
+    "scientific_owner": "Track 12 CAW02/04/08/10",
+    "qualified_capabilities": 0,
+    "clinical_validation": "not_performed",
+    "d3_integration": "candidate_binding_only_recipient_admission_pending",
+    "implementation_commit": "d5c8cb1e3630f71dc7d7cee151607bf1eb62bb48",
+    "focused_validation": {
+      "passed": 137,
+      "adapter_branch_coverage_percent": 95.18
+    },
+    "full_validation": {
+      "status": "failed",
+      "passed": 4020,
+      "failed": 53,
+      "skipped": 11,
+      "branch_coverage_percent": 94.05,
+      "historical_object_failure": "repaired_then_one_focused_test_passed",
+      "remaining_socket_blocked_tests": 52,
+      "full_suite_rerun_after_history_repair": false
+    },
+    "next_acceptance_action": "Run tools.full_validation on a runner permitting the existing Unix-socket fixtures and containing the pinned historical object"
+  }
 }

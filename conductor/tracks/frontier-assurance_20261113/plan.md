@@ -113,3 +113,10 @@ Revert individual implementation commits or disable an optional adapter; preserv
 
 These bounded code and planning tasks are delivered in [PR #225](https://github.com/edithatogo/rcagent/pull/225), whose receiving record carries the final integration checks. They refine existing work packages. Checkpoint B, device measurements,
 model execution and clinical validation remain open until separate receipts.
+
+## Blood-gas thermal slips — 2 December 2026
+
+- [~] FAW08–10 / FAW12, Track 12 CAW02/04/08/10: the explicitly requested optional, synthetic-only blood-gas adapter is implemented locally under the [ADR](../../../docs/adr/blood-gas-adapter.md), with separate image/OCR provenance, strict receipts, manufacturer-specific mathematical consistency and conservative clock binding. [Execution and review evidence](./blood-gas-20261202.md) records 137 passing focused tests and a failed complete gate (4,020 passed, 53 failed, 11 skipped). One historical-object failure was repaired and passed separately; 52 existing socket/session tests remain environment-blocked. Full repository acceptance, real-data access, clinical qualification, broad vendor-layout support and full D3 admission remain open.
+
+This is a bounded modality increment within existing work packages. It does
+not revise earlier D0–D3 acceptance, other modality owners or Checkpoint B.
