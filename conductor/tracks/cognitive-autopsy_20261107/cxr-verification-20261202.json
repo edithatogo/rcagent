@@ -9,8 +9,13 @@
   "environment": {
     "os": "Linux",
     "architecture": "x86_64",
-    "python": "3.12.16",
+    "python": "3.15.2",
     "uv": "0.13.9"
+  },
+  "environment_correction": {
+    "previous_python_value": "3.12.16",
+    "corrected_python_value": "3.15.2",
+    "reason": "The receipt originally captured the system interpreter. The retained full-validation pytest header, benchmark runtime and baseline traceback identify the uv environment as CPython 3.15.2. Result counts are unchanged."
   },
   "python_package_versions": {
     "Pillow": "13.0.0",

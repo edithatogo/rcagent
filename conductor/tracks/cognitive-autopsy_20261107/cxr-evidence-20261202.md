@@ -76,6 +76,11 @@ baseline allowance, suppression, lower coverage floor or workflow change was
 introduced. The complete gate is not represented as passing: the later focused
 history repair and baseline comparison explain its failure without rewriting it.
 
+Continuation review corrected the JSON receipt's interpreter field from the
+system Python version to CPython 3.15.2, using the retained full-validation
+pytest header, benchmark runtime and baseline traces. The result counts and
+source identities are unchanged; the correction is recorded in the receipt.
+
 The independently built wheel came from the exact implementation commit; SHA-256
 `888a6ba1853fcfca06df66103102b2f71ef415829537f891f139d847eb099167`.
 Its ten adapter members, including the schema, match the committed source.
