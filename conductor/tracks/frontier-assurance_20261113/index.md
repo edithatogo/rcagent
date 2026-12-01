@@ -42,3 +42,10 @@ Status: FAW06, FAW07/D0, FAW08/D1, FAW09/D2 and FAW10/D3 are accepted for bounde
 - [GitHub issue 125](https://github.com/edithatogo/rcagent/issues/125)
 
 Track 12 owns CA01–CA12 and CAW01–CAW25 scientific implementation. This track repairs its foundations, defines demonstration and promotion evidence, and hardens the delivery harness. [Track 14](../death-review_20261113/index.md) adds the death-review application profile. Existing negative studies and archived receipts remain intact.
+
+## Synthetic CTG modality increment — 2 December 2026
+
+The [CTG engineering receipt](../../reconciliation/20261202-ctg-evidence.md)
+tracks an optional adapter's source fixity, clock handling, waveform extraction,
+negative receipts and overlay checks. These are D0–D2-related synthetic invariants,
+not amendments to accepted historical demonstrations or qualification of D3–D8.

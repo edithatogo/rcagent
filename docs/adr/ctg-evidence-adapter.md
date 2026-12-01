@@ -81,7 +81,9 @@ speed can be 1, 2 or 3 cm/min. External TOCO stays in **relative units**, not mm
 
 The evidence array uses a regular 4 Hz grid, reflecting the CTU-UHB source
 dataset's sampling convention. Effective horizontal pixel rate is separately
-reported as `pixels_per_cm * paper_speed_cm_min / 60`. At 300 dpi and 1 cm/min
+reported as `pixels_per_cm * paper_speed_cm_min / 60 * hypot(a, d)`, where
+`(a, d)` is the affine transform's time-axis vector (unit length without skew
+or rescaling). At 300 dpi and 1 cm/min without rescaling
 this is approximately 1.97 px/s; a 4 Hz output grid does not recover missing
 physiological detail. Low spatial resolution is disclosed and blocks an
 unqualified native-resolution claim. No interpolation across missing/ambiguous
@@ -135,7 +137,9 @@ can still contain ink/annotation contamination; this is a digitisation failure
 mode, not solved merely by separating JSON fields. No OCR or sticker semantic
 verification is claimed.
 
-Retain relative strip offsets independently of absolute clock anchors. Require
+Relative waveform times start at zero at `first_digitized_sample`. The separately
+reported `timing.start_utc` already applies the strip offset and any justified
+clock correction; sample UTC is `start_utc + relative_seconds[i]`. Require
 explicit second-precision numeric timezone offsets for a resolved UTC anchor;
 unknown timezone, named zones, alternatives and `-00:00` remain unresolved via
 the existing clock parser. A clock correction requires its own evidence reference.
@@ -147,7 +151,10 @@ overlay independently; hash the receipt with its own fingerprint omitted. The
 overlay draws recovered curves in the original scan coordinate system and
 requires visual inspection. It is a geometric aid, not independent corroboration
 or proof of clinical meaning. Execution environment/commands belong in a separate
-engineering receipt.
+engineering receipt. A receipt consumer must revalidate calibration, channel
+types/masks/counts, derived resolution and all digest links even when the caller
+supplies self-consistent hashes. Hashes provide fixity and internal consistency,
+not source authenticity or permission to admit clinical material.
 
 ## Validation, ownership and replacement
 

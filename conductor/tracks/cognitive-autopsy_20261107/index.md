@@ -37,3 +37,11 @@ Status: planned research and implementation; no model or clinical capability is 
 - [Component-refinement evidence and agent reviews](./refinement-evidence.md)
 - [Recommendation incorporation and owner handoffs](./incorporation-map.md)
 - [Owner-incorporation verification and review receipt](./incorporation-evidence.md)
+
+## Synthetic CTG modality increment — 2 December 2026
+
+The owner-authorised [CTG adapter ADR](../../../docs/adr/ctg-evidence-adapter.md)
+adds a bounded synthetic scan-to-waveform experiment under this track's component
+ownership. The [engineering receipt](../../reconciliation/20261202-ctg-evidence.md)
+records implementation, validation and remaining qualification. It does not
+admit real traces, foundation models or clinical interpretation.
