@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "observed_on": "2026-12-02",
+  "date_basis": "Australia/Brisbane",
+  "scope": "affected timeline/document ownership and delivery only",
+  "baseline": {
+    "branch": "master",
+    "commit": "eec2e8c88e421b1845e16a10e9fc1b66c964a176"
+  },
+  "prior_complete_issue_snapshot": "conductor/reconciliation/20261130-issues.json",
+  "native_merged_prs": [
+    {
+      "number": 141,
+      "merge_commit": "65ca2ba1411894b071fddd330e475f7fae4534dd"
+    },
+    {
+      "number": 143,
+      "merge_commit": "f5bd7ff93418c8d591a616495a18000968e1a6b9"
+    },
+    {
+      "number": 153,
+      "merge_commit": "5cd9f558220fd4a5e9c41502f290b0ee9431b9de"
+    },
+    {
+      "number": 208,
+      "merge_commit": "c532dc23faecb7eb1a59297f1ba066cd3d36dfa1"
+    },
+    {
+      "number": 225,
+      "merge_commit": "eec2e8c88e421b1845e16a10e9fc1b66c964a176"
+    },
+    {
+      "number": 228,
+      "source_head": "ae98640556819f0aed0ff8f2f5f8d082ae58996f",
+      "merge_commit": "08a8c2666fec85ad160daa01c1586afa8f38737e",
+      "tree": "b4b32745828643b8f6edd72ffc5ae3f6258a2d8b"
+    }
+  ],
+  "new_tracks": [
+    {
+      "number": 19,
+      "id": "document-evidence_20261202",
+      "issue": 226
+    },
+    {
+      "number": 20,
+      "id": "timeline-comparison_20261202",
+      "issue": 227
+    }
+  ],
+  "native_parent_links_verified": false,
+  "model_runs": 0,
+  "dataset_payloads_downloaded": 0,
+  "qualified_capabilities": 0,
+  "current_increment_state": "bounded synthetic software received; model, dataset, device and empirical qualification remain open",
+  "historical_records_preserved": [
+    "conductor/reconciliation/20261130-issues.json",
+    "conductor/tracks/frontier-assurance_20261113/execution-order-20261116.json"
+  ],
+  "source_policy_watch": "existing weekly automation retained; no duplicate schedule or live SearchRight claim",
+  "pruning": {
+    "automatic_delete_on_merge": true,
+    "eligible_merged_branch": "codex/typing-native-conformance-20261113",
+    "retained_unreceived_branches": [
+      "qualification/testmon-native-20261130",
+      "qualification/testmon-pinned-20261130"
+    ],
+    "merged_feature_branch_deleted": "feat/granite-tracks-20261202",
+    "remote_tracking_pruned": true,
+    "local_received_branches_removed": [
+      "feat/document-evidence-20261202",
+      "feat/timeline-comparison-20261202",
+      "feat/granite-tracks-20261202"
+    ],
+    "clean_implementation_worktrees_removed": 2,
+    "eligible_merged_branch_deleted": false,
+    "remaining_cleanup_reason": "connector has no branch-delete operation; browser action produced no verified change"
+  },
+  "local_validation": {
+    "receipt": "conductor/reconciliation/20261202-document-timeline-validation.md",
+    "integrated_source_commit": "522107203c1e7ba3abb38efb3b211de94bb38747",
+    "integrated_source_tree": "aa62b218019477566e42767e2b4b5161dd6068a9",
+    "focused_passed": 169,
+    "full_suite": {
+      "state": "failed",
+      "passed": 4052,
+      "failed": 52,
+      "skipped": 11,
+      "environment_probe": "AF_UNIX socket creation denied with PermissionError errno 1"
+    },
+    "required_hosted_checks": "passed subsequently at the exact published head; local failure record preserved"
+  },
+  "receiving": {
+    "pr": 228,
+    "source_head": "ae98640556819f0aed0ff8f2f5f8d082ae58996f",
+    "merge_commit": "08a8c2666fec85ad160daa01c1586afa8f38737e",
+    "merged_at_utc": "2026-12-01T20:52:35Z",
+    "tree": "b4b32745828643b8f6edd72ffc5ae3f6258a2d8b",
+    "reviewed_tree_equal": true,
+    "method": "normal merge; required checks preserved",
+    "publication_commit_map": [
+      {
+        "local": "5b03bf4e907fb733627ab70aa6644b4132227443",
+        "remote": "78f093e90a63681ec36a0ecee1786a6d165da515",
+        "tree": "6d5c730ded0502a7a01cfd21df10bee90f1a165a",
+        "message": "chore(conductor): register document and comparison delivery tracks\n\nAdd Tracks 19 and 20 beneath the existing science and assurance owners, pin Granite and labelled document candidates, and reconcile received PR and source-acquisition state. Preserve empirical, runtime and clinical qualification boundaries."
+      },
+      {
+        "local": "7e64db65d20f5a9f0b9caba1f457d3e2c3814329",
+        "remote": "a148de5f9c786f8e6b28325a958c9174c45b4428",
+        "tree": "013b3ade329c22d2a976a0b62f59606de47ca5a2",
+        "message": "Add bounded synthetic document grounding adapter\n\nSigned-off-by: Codex <codex@openai.com>"
+      },
+      {
+        "local": "be38a127d5be8b821a69ce9e6f068c8eaa5c5a0e",
+        "remote": "6bed9d94e0c21bb43e09c52295a1406137d244d2",
+        "tree": "02d57ddeadd33e82f15fcd25a8da6f1bb37884ca",
+        "message": "Reject overridable document source identities\n\nSigned-off-by: Codex <codex@openai.com>"
+      },
+      {
+        "local": "bc4fdc412dfa793cc8b0d4d2ecb07d1e27ee0207",
+        "remote": "9562e97647edc08dfaf191f911b03cbdfb4ba01e",
+        "tree": "b1dc27287e48a6cd99daa7b8ae06e5d947c26def",
+        "message": "Require concrete document annotation containers"
+      },
+      {
+        "local": "980174a3c5589155a901471fb961a90dcac16b04",
+        "remote": "ee15a771b052cfda68cdd810789fdd014cc73869",
+        "tree": "2d7456003d818c43f3817df5338a43e820a60a8f",
+        "message": "test: freeze synthetic timeline comparison references and attempts"
+      },
+      {
+        "local": "2f95d3fb46b070adee54e47fbdd80d419404a6a3",
+        "remote": "2fdba3d1efdd5eb8c5547892a91e74e4901572d1",
+        "tree": "e83e5d3e279bad82f5674aaae947c6cc587b6571",
+        "message": "feat: score frozen synthetic timeline comparison attempts"
+      },
+      {
+        "local": "a8d9d2c43fc21ff10c397078ca54b6faf237a55c",
+        "remote": "f204a2e196c94b46a50e15b5120f8fee452a5dbf",
+        "tree": "1f13e24ec9c78a09b9888abd4f4dcc882045b2fb",
+        "message": "fix: reject overridable Python values in timeline scoring"
+      },
+      {
+        "local": "522107203c1e7ba3abb38efb3b211de94bb38747",
+        "remote": "20f3330ba9d78bbd93cf5efff83c73d917f32168",
+        "tree": "aa62b218019477566e42767e2b4b5161dd6068a9",
+        "message": "fix: retain bounded JSON type errors in attempt denominators"
+      },
+      {
+        "local": "8be5160383c82771d4260fce1309a964e2d45e95",
+        "remote": "ae98640556819f0aed0ff8f2f5f8d082ae58996f",
+        "tree": "b4b32745828643b8f6edd72ffc5ae3f6258a2d8b",
+        "message": "conductor(checkpoint): record bounded adapter validation and review"
+      }
+    ]
+  },
+  "hosted_acceptance": {
+    "head": "ae98640556819f0aed0ff8f2f5f8d082ae58996f",
+    "quality_run": 46741170233,
+    "state": "success",
+    "linux_python_3_11": {
+      "passed": 4115,
+      "branch_coverage_percent": 94.99
+    },
+    "linux_python_3_15_2": {
+      "passed": 4115,
+      "branch_coverage_percent": 94.99
+    },
+    "macos": {
+      "passed": 4115,
+      "branch_coverage_percent": 95.01
+    },
+    "windows": {
+      "passed": 3854,
+      "platform_skipped": 261
+    },
+    "combined_coverage": {
+      "job": 142982633175,
+      "input_databases": 4,
+      "required_floor_percent": 90,
+      "reported_rounded_percent": 95,
+      "state": "success"
+    },
+    "mutation": {
+      "generated": 24,
+      "killed": 24,
+      "excluded_verdicts": 0
+    },
+    "profile": {
+      "iterations": 300,
+      "data_class": "synthetic",
+      "measurement": "CPU and allocations; not model/laptop performance"
+    },
+    "diagrams": {
+      "run": 46741170200,
+      "node_tests_passed": 471,
+      "browser_tests_passed": 84
+    },
+    "privacy_run": 46741170292,
+    "dependency_review_run": 46741170260,
+    "codeql_run": 46741161633,
+    "opengrep_qodana_run": 46741171133,
+    "optional_offline_ai_security": {
+      "runs": [
+        46741171229,
+        46741161802
+      ],
+      "observed_state": "queued",
+      "executed": false
+    }
+  },
+  "security_review": {
+    "reviewer": "granite_model_review",
+    "reviewer_class": "agent",
+    "changed_file_blocker_identified": false,
+    "blocking_opengrep": {
+      "python_files": 87,
+      "findings": 0,
+      "analysis_errors": 0
+    },
+    "qodana_supplement_advisories": 3,
+    "qodana_full_source": {
+      "files": 293,
+      "advisories": 174,
+      "analysis_errors": 0,
+      "per_finding_attribution": "unavailable from aggregate logs; no finding-level artifacts",
+      "semantic_detection_coverage": "not_established",
+      "historical_registry_parity": "unavailable"
+    },
+    "codeql": "analysis/upload succeeded; zero-alert count not established",
+    "finding_by_finding_clearance": false
+  },
+  "native_issue_reconciliation": {
+    "issues": [
+      {
+        "number": 3,
+        "url": "https://github.com/edithatogo/rcagent/issues/3",
+        "state": "open",
+        "updated_at": "2026-12-01T20:54:31Z",
+        "history_preserved": true
+      },
+      {
+        "number": 125,
+        "url": "https://github.com/edithatogo/rcagent/issues/125",
+        "state": "open",
+        "updated_at": "2026-12-01T20:54:32Z",
+        "history_preserved": true
+      },
+      {
+        "number": 126,
+        "url": "https://github.com/edithatogo/rcagent/issues/126",
+        "state": "open",
+        "updated_at": "2026-12-01T20:54:34Z",
+        "history_preserved": true
+      },
+      {
+        "number": 171,
+        "url": "https://github.com/edithatogo/rcagent/issues/171",
+        "state": "open",
+        "updated_at": "2026-12-01T20:54:36Z",
+        "history_preserved": true
+      },
+      {
+        "number": 207,
+        "url": "https://github.com/edithatogo/rcagent/issues/207",
+        "state": "open",
+        "updated_at": "2026-12-01T20:54:38Z",
+        "history_preserved": true
+      },
+      {
+        "number": 226,
+        "url": "https://github.com/edithatogo/rcagent/issues/226",
+        "state": "open",
+        "updated_at": "2026-12-01T20:54:40Z",
+        "history_preserved": true
+      },
+      {
+        "number": 227,
+        "url": "https://github.com/edithatogo/rcagent/issues/227",
+        "state": "open",
+        "updated_at": "2026-12-01T20:54:42Z",
+        "history_preserved": true
+      }
+    ],
+    "original_bodies_preserved": true,
+    "open_states_preserved": true,
+    "native_hierarchy_mutated": false
+  },
+  "remaining_work": {
+    "track19": [
+      "DE03",
+      "DE04",
+      "DE05",
+      "DE06"
+    ],
+    "track20": [
+      "TC03",
+      "TC04",
+      "TC05",
+      "TC06"
+    ],
+    "tracks_closed": false,
+    "current_model_runs": 0,
+    "qualified_capabilities": 0
+  }
+}

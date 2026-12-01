@@ -208,3 +208,13 @@ Code, fixtures and source registers can be delivered while empirical, device,
 clinical and operational qualification remain open. Record actual tests and
 receiving commits in the delivery receipt. Revert a bounded adapter or registry
 update without rewriting earlier D0–D5 results or consumed study protocols.
+
+## Delivery tracks added on 2 December 2026
+
+[Track 19](../../tracks/document-evidence_20261202/index.md) implements the
+source/page/derived-text seam and document qualification; [Track 20](../../tracks/timeline-comparison_20261202/index.md)
+implements frozen-reference and complete-attempt scoring/execution. These are
+bounded delivery scopes under this study and Track 13 assurance. The initial
+labelled-slot score does not replace span/temporal/clinical metrics above.
+See [document-model roles and evaluation](./document-models.md). Plain-text arms
+remain independent of optional document conversion and visual retrieval.

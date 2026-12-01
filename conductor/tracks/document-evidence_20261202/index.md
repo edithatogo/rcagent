@@ -1,0 +1,15 @@
+# Track 19: Document Evidence Qualification
+
+[Issue #226](https://github.com/edithatogo/rcagent/issues/226) ·
+[Specification](./spec.md) · [Plan](./plan.md) · [Metadata](./metadata.json) ·
+[Context pack](../../context-packs/document-evidence_20261202.md)
+
+Original document and page bytes, derived text and declared source-coordinate mappings; optional document-model qualification.
+
+This delivery track implements parts of the existing
+[timeline study](../../research/cognitive-autopsy/timeline-study.md).
+Track 12 retains scientific design and data admission; Track 13 retains shared
+D0–D5 contracts and assurance. Track 14 owns policy applicability, Track 17
+native decisions and Track 18 presentation. The first increment uses invented
+fixtures and no model. Current receiving evidence is recorded in the
+[2 December reconciliation](../../reconciliation/20261202-document-timeline.md).
