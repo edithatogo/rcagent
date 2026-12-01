@@ -46,7 +46,7 @@
   "model_runs": 0,
   "dataset_payloads_downloaded": 0,
   "qualified_capabilities": 0,
-  "current_increment_state": "planning registered; bounded adapters under implementation and review",
+  "current_increment_state": "implementation and independent agent review complete; hosted acceptance and receiving pending",
   "historical_records_preserved": [
     "conductor/reconciliation/20261130-issues.json",
     "conductor/tracks/frontier-assurance_20261113/execution-order-20261116.json"
@@ -59,5 +59,19 @@
       "qualification/testmon-native-20261130",
       "qualification/testmon-pinned-20261130"
     ]
+  },
+  "local_validation": {
+    "receipt": "conductor/reconciliation/20261202-document-timeline-validation.md",
+    "integrated_source_commit": "522107203c1e7ba3abb38efb3b211de94bb38747",
+    "integrated_source_tree": "aa62b218019477566e42767e2b4b5161dd6068a9",
+    "focused_passed": 169,
+    "full_suite": {
+      "state": "failed",
+      "passed": 4052,
+      "failed": 52,
+      "skipped": 11,
+      "environment_probe": "AF_UNIX socket creation denied with PermissionError errno 1"
+    },
+    "required_hosted_checks": "pending"
   }
 }

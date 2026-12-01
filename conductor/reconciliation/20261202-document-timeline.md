@@ -46,9 +46,12 @@ candidates extend the dataset register. Exact revisions and source access/rights
 limits are recorded; metadata retrieval is not payload admission, model inference
 or hardware qualification. See [document models](../research/cognitive-autopsy/document-models.md).
 
-The two bounded model-free adapters are under implementation and review. Their
-receipts will identify exact fixture/source revisions, independent review and
-actual validation. No new canonical schema, model/runtime dependency, clinical
+The two bounded model-free adapters are implemented and independently reviewed.
+The [local validation receipt](./20261202-document-timeline-validation.md) binds
+source/fixture identities, repairs and 169 focused passes. Full local validation
+failed in 52 existing socket/process tests; a direct AF_UNIX probe is denied by
+the execution environment. Exact-head hosted acceptance and native receipt remain
+pending. No new canonical schema, model/runtime dependency, clinical
 record processing or policy interpretation is part of this increment. The
 existing weekly policy watch remains enabled; no second schedule is created.
 
