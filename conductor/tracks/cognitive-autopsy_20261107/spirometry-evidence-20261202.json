@@ -385,7 +385,7 @@
     },
     "source_manifest_sha256": "3310ce6c99743e2d05fffc1a288500c79e79d74bee3e51e3dcecd4d6e676ce28",
     "readme_sha256": "9591577407473f2dbb1a232f989de7ba5812d19052a08a0d5234c121854e45e8",
-    "source_snapshot": "Frozen corrected source/test manifest in this receipt; latest PR head identifies its publication. Earlier hosted results are not claimed for this correction.",
+    "source_snapshot": "Corrected source/test payload at the published code revision. Receipt-only descendants retain this payload only while the complete 21-file manifest matches; current PR-head gates still apply.",
     "independent_focused_run": {
       "command": "uv run --no-sync python -m pytest -q tests/test_spirometry_*.py",
       "modules": 8,
@@ -420,7 +420,8 @@
             "raw": "FEV1 3500mL",
             "after_uncertainty_l": 0.0005
           }
-        ]
+        ],
+        "github_thread_resolved": true
       },
       {
         "thread_id": "PRRT_kwDORYfw0s6-TUg7",
@@ -432,7 +433,8 @@
           "JSON helper depends only on standard-library typing",
           "isolated serialization imported installed site-packages outside checkout"
         ],
-        "code_change_required": false
+        "code_change_required": false,
+        "github_thread_resolved": true
       }
     ],
     "schema_fields_changed": false,
@@ -448,12 +450,84 @@
       "cli_exit_code": 0,
       "output_receipt_sha256": "164c0d198d051484a90e8179a09b0480e661474f2db4942e99c71229583117e5"
     },
-    "hosted_result_authority": "exact-head checks on https://github.com/edithatogo/rcagent/pull/231"
+    "hosted_result_authority": "exact-head checks on https://github.com/edithatogo/rcagent/pull/231",
+    "published_code_revision": "16bb5717d34d4ebe9bf686130cf7bc1631001bd1",
+    "hosted_result": {
+      "head_sha": "16bb5717d34d4ebe9bf686130cf7bc1631001bd1",
+      "run_id": 46762654070,
+      "run_url": "https://github.com/edithatogo/rcagent/actions/runs/46762654070",
+      "conclusion": "success",
+      "jobs_passed": 9,
+      "completed_at": "2026-12-02T08:52:15+10:00",
+      "generated_merge_checkout": "32c846a40121dce1125aebbd4878d9ab3888a660",
+      "head_and_merge_tree": "3be3e43f7b9c5b4850ff6b13dc2ffb2e96035305",
+      "matrix": [
+        {
+          "os": "Linux",
+          "python": "3.15.2",
+          "job_id": 143055011626,
+          "passed": 4406,
+          "skipped": 1,
+          "coverage_percent": 94.9
+        },
+        {
+          "os": "Linux",
+          "python": "3.11",
+          "job_id": 143055011401,
+          "passed": 4406,
+          "skipped": 1,
+          "coverage_percent": 94.9
+        },
+        {
+          "os": "macOS",
+          "python": "3.15.2",
+          "job_id": 143055011327,
+          "passed": 4406,
+          "skipped": 1,
+          "coverage_percent": 94.91
+        },
+        {
+          "os": "Windows",
+          "python": "3.15.2",
+          "job_id": 143055011324,
+          "passed": 4145,
+          "skipped": 262,
+          "coverage_percent_as_printed": 90,
+          "existing_platform_floor_deferred_to_union": true
+        }
+      ],
+      "combined_coverage": {
+        "job_id": 143060057428,
+        "required_databases": 4,
+        "coverage_percent_as_printed": 95,
+        "floor_percent": 90,
+        "conclusion": "success",
+        "artifact_id": 15547729570,
+        "artifact_sha256": "5720f3e66152d0dce9ce3d04014ada5237a6341abf78a6f3499c1a81b3f9cd0a"
+      },
+      "mutation": {
+        "job_id": 143055011270,
+        "killed": 24,
+        "survived": 0,
+        "excluded_verdicts": 0
+      },
+      "profile": {
+        "job_id": 143055011233,
+        "synthetic_iterations": 300,
+        "conclusion": "success"
+      },
+      "patch_coverage": {
+        "check_id": 143057639367,
+        "percent": 91.75,
+        "target_percent": 90,
+        "conclusion": "success"
+      }
+    }
   },
   "offline_security_observation": {
-    "observed_head": "3c9eb72b88d0580359fec3bf51e0101330918d29",
-    "run_id": 46752376375,
-    "job_id": 143018695636,
+    "observed_head": "16bb5717d34d4ebe9bf686130cf7bc1631001bd1",
+    "run_id": 46762655106,
+    "job_id": 143055013724,
     "status": "queued",
     "assigned_runner": "",
     "labels": [
@@ -463,6 +537,14 @@
       "ai-security-offline"
     ],
     "completion_claimed": false,
-    "branch_protection_requiredness": "not independently readable: integration returned HTTP403"
+    "branch_protection_requiredness": "not independently readable: integration returned HTTP403",
+    "workflow_source": "https://github.com/edithatogo/repository-standards/blob/36362fa872e4ce747266a6e795fcefa3dd343f67/.github/workflows/reusable-ai-sec-pipeline.yml",
+    "enforce_ai_false_changes_runner_selection": false,
+    "preflight_requirements": [
+      "docker available",
+      "SECURITY_IMAGE_DIGEST in sha256:<64-lowercase-hex> form",
+      "matching localhost/offline-ai-security image locally present"
+    ],
+    "next_owner_step": "Existing runner operator makes an eligible configured runner available to rcagent; no new workflow or gate bypass."
   }
 }

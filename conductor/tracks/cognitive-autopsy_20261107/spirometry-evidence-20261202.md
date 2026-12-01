@@ -4,10 +4,10 @@
 
 Owner-requested synthetic engineering extension, 2 December 2026
 (Australia/Brisbane). The optional adapter is implemented and its 287 focused
-tests pass. The requested repository governance command passes. The complete
-hosted Quality matrix passed on review head `1af29c9`; its exact results are
-recorded below, together with the completed `3c9eb72` follow-up. Adapter `0.1.1`
-then corrects the compact printed-row defect found in PR review. The requested
+tests pass. The requested repository governance command passes. Adapter `0.1.1`
+passed the complete hosted Quality matrix and 91.75% patch coverage on
+`16bb5717d34d4ebe9bf686130cf7bc1631001bd1`. Exact results for this correction and
+the earlier `1af29c9`/`3c9eb72` snapshots are retained below. The requested
 full validation command remains unsuccessful
 in this local execution environment:
 all 52 failing tests reproduce on the untouched base, with Unix-socket creation
@@ -216,11 +216,51 @@ checkout. Its receipt digest is
 `164c0d198d051484a90e8179a09b0480e661474f2db4942e99c71229583117e5`.
 
 The review branch incorporates verified master
-`341b35780e42bfa109346b0164b3c643bc86b42b` without conflicts. The correction's
-hosted outcome must be assessed on its own published head. PR review findings
-are recorded with their dispositions in the JSON receipt; no CI requirement is
-waived. The separate offline-security job was still queued for its designated
-self-hosted runner when this reconciliation was prepared.
+`341b35780e42bfa109346b0164b3c643bc86b42b` without conflicts. Both PR review threads
+were resolved with the recorded fix or supported-installation evidence.
+
+### Final corrected payload validation: `16bb571`
+
+[Quality run 46762654070](https://github.com/edithatogo/rcagent/actions/runs/46762654070)
+passed all nine jobs on exact head
+`16bb5717d34d4ebe9bf686130cf7bc1631001bd1`, completing at 08:52:15 AEST on
+2 December 2026. GitHub's generated merge checkout `32c846a40121dce1125aebbd4878d9ab3888a660`
+has the same tree as that head: `3be3e43f7b9c5b4850ff6b13dc2ffb2e96035305`.
+
+| Corrected environment | Pytest result | Coverage with branches enabled |
+|---|---:|---:|
+| Linux, Python 3.15.2 | 4,406 passed, 1 skipped | 94.90% |
+| Linux, Python 3.11 | 4,406 passed, 1 skipped | 94.90% |
+| macOS, Python 3.15.2 | 4,406 passed, 1 skipped | 94.91% |
+| Windows, Python 3.15.2 | 4,145 passed, 262 skipped | 90% as printed; existing deferral |
+
+All four branch databases passed the required combined gate, which printed 95%
+and enforced the 90% floor. The combined artifact `15547729570` has digest
+`5720f3e66152d0dce9ce3d04014ada5237a6341abf78a6f3499c1a81b3f9cd0a`.
+Mutation killed all 24 mutants; profiling completed 300 synthetic round-trips.
+The separate patch check `143057639367` passed at **91.75%** against **90%**.
+
+This receipt binds the corrected source/test payload at `16bb571` to manifest
+`3310ce6c99743e2d05fffc1a288500c79e79d74bee3e51e3dcecd4d6e676ce28`.
+Subsequent receipt-only commits do not change that payload. Their repository
+checks still apply; an earlier run is not relabelled as testing a later head.
+The complete PR-head status remains visible on PR 231.
+
+### Remaining execution dependency
+
+[Offline-security run 46762655106](https://github.com/edithatogo/rcagent/actions/runs/46762655106)
+was queued without an assigned runner. Its
+[pinned reusable workflow](https://github.com/edithatogo/repository-standards/blob/36362fa872e4ce747266a6e795fcefa3dd343f67/.github/workflows/reusable-ai-sec-pipeline.yml)
+requires all four labels `self-hosted`, `linux`, `x64`, `ai-security-offline`,
+Docker, a configured `SECURITY_IMAGE_DIGEST`, and the corresponding local offline
+image. `enforce_ai: false` does not bypass runner allocation or preflight.
+
+The next operational step belongs to the existing runner operator: make an
+eligible, correctly configured runner available to the repository so the queued
+job can execute. The observation does not establish whether a runner is offline,
+busy, missing or ineligible. The integration could not read branch protection
+(HTTP 403), so whether this check is merge-required is not claimed. No runner,
+credential, workflow, threshold or gate was changed to bypass this dependency.
 
 ## Agent review and resolved defects
 

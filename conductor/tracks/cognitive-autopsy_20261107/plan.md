@@ -19,8 +19,14 @@
 - [x] Reproduce and correct the PR review's compact-row precision defect;
   independently verify adapter `0.1.1` and its 18 new regression cases. Confirm
   the separate packaging finding is not a defect in the supported wheel.
-  The correction's own hosted checks and the queued offline-security workflow
-  remain explicit receiving conditions; master integration belongs to the owner.
+- [x] Validate corrected payload `16bb571` on all nine hosted Quality jobs;
+  patch coverage passed at 91.75%. Freeze the exact source/test manifest and
+  hosted evidence in the delivery receipt. Receipt-only descendants retain that
+  payload and still require their own repository-head checks.
+- [!] Existing offline-security execution awaits an eligible configured
+  `ai-security-offline` runner. Its operator owns that infrastructure step;
+  master integration remains with the owner. No adapter feature is deferred
+  behind this runner dependency.
   This does not promote the existing scientific, model or clinical studies.
 
 The owner requested these repository and research updates on 2026-11-07 and confirmed existing HDC ethics approval. This plan schedules future implementation; unchecked items are not completed work.
