@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-12T20:10:44Z",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-01",
   "workstream": "foundation-governance",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/125",
@@ -247,27 +247,68 @@
       140
     ]
   },
-  "current_reconciliation": "../../reconciliation/20261130-issues.md",
+  "current_reconciliation": "../../reconciliation/20261201-timeline.md",
   "current_dispatch": {
-    "next": "Observe exact-head hosted results for PR208; receive through existing integration owner; H1-IF2 remains separate",
+    "date": "2026-12-01",
+    "status": "bounded_synthetic_sources_validated_research_gates_open",
+    "next": "Select exact labelled dataset/annotation manifests, preserve family/style/generator holdouts, then run the measured local/frontier development comparison. Recurring policy observations require source review; Checkpoint B remains open.",
     "owned_paths": [
-      "tools/interface_actions.py",
-      "tests/test_interface_actions.py"
+      "tools/timeline_linkage.py",
+      "tools/policy_watch.py",
+      "tests/test_timeline_linkage.py",
+      "tests/test_policy_watch.py",
+      "tests/fixtures/timeline-linkage.json",
+      "conductor/research/cognitive-autopsy/",
+      "conductor/research/death-review/sources.json"
     ],
-    "status": "source_implemented_pending_hosted_and_receiving_acceptance",
-    "preserved_open_lanes": [
-      141,
-      153,
-      154,
-      160,
-      191,
-      192,
-      199,
-      200,
-      201
-    ],
-    "date": "2026-11-30",
-    "pull_request": "https://github.com/edithatogo/rcagent/pull/208",
-    "source_head": "148ef42d5108da76b54b199ceb7622a05a01a6ed"
-  }
+    "reconciliation": "../../reconciliation/20261201-timeline.md",
+    "received_r01": {
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/208",
+      "source_head": "07348711db655cda07233e496d5fb65436de49c8",
+      "merge_commit": "c532dc23faecb7eb1a59297f1ba066cd3d36dfa1"
+    },
+    "runtime_or_clinical_admission": false,
+    "implementation_pull_request": "https://github.com/edithatogo/rcagent/pull/225",
+    "receiving_gate_record": "https://github.com/edithatogo/rcagent/pull/225",
+    "received_drawing_stack": {
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/211",
+      "merge_commit": "b941289b0e9f291f16676f1cae2754565a513f6c"
+    }
+  },
+  "timeline_refinement": {
+    "observed_on_utc": "2026-12-01",
+    "study": "../../research/cognitive-autopsy/timeline-study.md",
+    "datasets": "../../research/cognitive-autopsy/component-datasets.json",
+    "model_candidates": "../../research/cognitive-autopsy/timeline-model-candidates.json",
+    "source_register": "../../research/death-review/sources.json",
+    "reconciliation": "../../reconciliation/20261201-timeline.md",
+    "status": "bounded_implementation_and_planning_no_model_qualification",
+    "model_runs": 0,
+    "qualified_models": [],
+    "implementation_pull_request": "https://github.com/edithatogo/rcagent/pull/225"
+  },
+  "dispatch_history": [
+    {
+      "next": "Observe exact-head hosted results for PR208; receive through existing integration owner; H1-IF2 remains separate",
+      "owned_paths": [
+        "tools/interface_actions.py",
+        "tests/test_interface_actions.py"
+      ],
+      "status": "source_implemented_pending_hosted_and_receiving_acceptance",
+      "preserved_open_lanes": [
+        141,
+        153,
+        154,
+        160,
+        191,
+        192,
+        199,
+        200,
+        201
+      ],
+      "date": "2026-11-30",
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/208",
+      "source_head": "148ef42d5108da76b54b199ceb7622a05a01a6ed"
+    }
+  ]
 }

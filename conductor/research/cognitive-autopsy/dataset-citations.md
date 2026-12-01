@@ -10,6 +10,42 @@ The project mirror is [edithatogo/corpus-cases-medilegal-nz](https://huggingface
 
 The owner confirms existing ethics approval for HDC corpus research. HDC is the main cohort; the following datasets are optional transfer/robustness experiments and do not block that work.
 
+## Timeline dataset reconciliation — 1 December 2026
+
+The existing [component register](./component-datasets.json) is extended with
+immutable candidate identities and label/access limits. No payload was admitted
+or read by this metadata review.
+
+The project Hub card at `3f28e54c743539bad93a41cb99129f42dbcf8f35`
+exposes three coronial aggregate/index configurations (100, 50 and 7 rows in Hub
+metadata), not a verified HDC temporal gold set. Its inventory references
+`c4f52a0eb50c05b72527c0f4a1c971d423c38b16`; the card corrects an earlier coronial
+completeness claim based on synthetic fixture identifiers. This does not revoke
+the already confirmed HDC ethics approval or establish that every HDC source is
+invalid. The HDC source adapter at `52c30468f692a6337a549c09e00f1caff2efaa75`
+requires document metadata (case_id/date/title/commissioner/citation/url), which
+is distinct from adjudicated event spans, actors, temporal links and availability.
+Request the exact selected HDC edition and annotation receipt through CAW01;
+retain unknown case counts and label completeness until verified. A Hub split
+named train is not evidence of a research split.
+
+| Candidate | Existing labels useful for timeline evaluation | Limits |
+|---|---|---|
+| i2b2 2012 | Clinical events, time expressions and temporal relations in discharge summaries | Individual approved access; no recipient-availability oracle |
+| THYME / Clinical TempEval | EVENT/TIMEX3, document/section time, temporal relations; selected coreference/UMLS | Controlled notes; pathology subsets may lack relation annotations |
+| MATRES | Event-start before/after/equal/vague | News-domain onset relations, not complete event intervals; parent-text rights pending |
+| TimeBank / TimeBank-Dense | TimeML event/time/links; Dense includes containment/simultaneity/vague | Shares parent documents with MATRES/TempEval; keep one family split |
+| HDC selected study cohort | Findings and source narratives, with task labels still to verify/create | Findings are comparison material, not complete incident-timeline truth |
+| MIMIC-IV / MIMIC-IV-Note | Structured timestamps and clinical narrative | Parent data do not contain gold narrative temporal links or actual reading/awareness |
+
+The verified code reference is [MIT-LCP/mimic-code](https://github.com/MIT-LCP/mimic-code)
+at `e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2`. Its MIT code licence does not
+license clinical data. A uniquely identified user-owned MIMIC fork was not found
+in bounded searches; this is an unresolved identity, not evidence of absence.
+MIMIC preparation removes audit trails and shifts dates per patient, so preserve
+within-patient intervals without assuming shared calendars across patients.
+DiReCT and SDBench below retain their distinct diagnostic targets.
+
 ## Supplementary datasets
 
 | Resource and exact citation | Proposed role | Access, limitations and use decision |

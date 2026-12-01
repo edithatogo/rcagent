@@ -1,8 +1,8 @@
 {
-  "register_version": "0.1.0",
+  "register_version": "0.2.0",
   "status": "planning_candidates_only",
-  "checked_on": "2026-11-07",
-  "scope": "Eight optional NLP dataset families and two optional process-log datasets; metadata only, no admitted or downloaded payloads.",
+  "checked_on": "2026-12-01",
+  "scope": "Optional component datasets, incident-cohort source identities and temporal transfer candidates; metadata only, no admitted or downloaded payloads.",
   "raw_data_included": false,
   "downloaded_dataset_count": 0,
   "admitted_dataset_ids": [],
@@ -98,7 +98,10 @@
       "selected_release": null,
       "selected_revision": null,
       "sha256": null,
-      "admitted": false
+      "admitted": false,
+      "candidate_release": "2012 temporal relations challenge",
+      "split_group": "patient and parent discharge-summary family",
+      "annotation_use": "Event/time spans and temporal links; no recipient-availability labels."
     },
     {
       "dataset_id": "thyme",
@@ -112,7 +115,7 @@
       ],
       "source_urls": [
         "https://aclanthology.org/Q14-1012/",
-        "https://github.com/stylerw/thymedata/blob/master/README.md"
+        "https://github.com/stylerw/thymedata/blob/b669d5e225c26a1eddf542ac2dd07bbe3ea28ba6/README.md"
       ],
       "label_scope": [
         "THYME-TimeML event annotations",
@@ -139,7 +142,10 @@
       "selected_release": null,
       "selected_revision": null,
       "sha256": null,
-      "admitted": false
+      "admitted": false,
+      "candidate_revision": "b669d5e225c26a1eddf542ac2dd07bbe3ea28ba6",
+      "split_group": "patient",
+      "annotation_use": "EVENT/TIMEX3, document/section time and TLINK/ALINK; selected documents add coreference/UMLS. Pathology notes can be entity-only: unannotated relations are not negatives. Preserve exact source bytes and line endings."
     },
     {
       "dataset_id": "mednli",
@@ -453,6 +459,238 @@
       "selected_revision": null,
       "sha256": null,
       "admitted": false
+    },
+    {
+      "dataset_id": "hdc_nz_project_mirror",
+      "name": "Project medico-legal mirror: observed coronial index/aggregates",
+      "priority": "primary_intended_hdc_cohort_pending_selected_payload",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/edithatogo/corpus-cases-medilegal-nz/blob/3f28e54c743539bad93a41cb99129f42dbcf8f35/README.md",
+        "https://github.com/edithatogo/corpus-cases-medilegal-nz/blob/52c30468f692a6337a549c09e00f1caff2efaa75/src/corpus_cases_medilegal_nz/sources/hdc.py"
+      ],
+      "label_scope": [
+        "No incident-timeline gold labels verified; current exposed configs are coronial metadata/aggregates"
+      ],
+      "access": {
+        "status": "public_metadata_inspected_no_rows_read"
+      },
+      "rights": {
+        "summary": "license: other; source_specific_review_required; code, compilation and source-record rights are distinct.",
+        "public_mirror_permitted": false
+      },
+      "candidate_revision": "3f28e54c743539bad93a41cb99129f42dbcf8f35",
+      "candidate_release": null,
+      "split_group": "Conditional on a selected HDC case-text payload: HDC case and related report family. Observed coronial aggregate/index rows are not incident-case evaluation units.",
+      "does_not_establish": [
+        "complete HDC case-text inventory",
+        "event/time/actor/availability adjudication",
+        "rights to redistribute all underlying reports"
+      ],
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false,
+      "evaluation_unit_status": "No case-level evaluation units admitted from the observed aggregate/index configs."
+    },
+    {
+      "dataset_id": "matres",
+      "name": "MATRES",
+      "priority": "optional_temporal_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://github.com/CogComp/MATRES/tree/2ca4c8c122899d3a1ea77ef805ed048f06c9047f",
+        "https://aclanthology.org/P18-1122/"
+      ],
+      "label_scope": [
+        "event-start before",
+        "event-start after",
+        "event-start equal",
+        "vague"
+      ],
+      "access": {
+        "status": "public_annotations_not_obtained"
+      },
+      "rights": {
+        "summary": "Exact annotation and parent text terms unresolved; no licence file found in inspected tree.",
+        "public_mirror_permitted": false
+      },
+      "candidate_revision": "2ca4c8c122899d3a1ea77ef805ed048f06c9047f",
+      "candidate_release": null,
+      "split_group": "TimeBank/TempEval parent-document family",
+      "does_not_establish": [
+        "recipient-specific availability",
+        "clinician awareness",
+        "incident causal ground truth"
+      ],
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "timebank_1_2",
+      "name": "TimeBank 1.2",
+      "priority": "optional_temporal_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://catalog.ldc.upenn.edu/LDC2006T08"
+      ],
+      "label_scope": [
+        "EVENT",
+        "TIMEX3",
+        "MAKEINSTANCE",
+        "SIGNAL",
+        "TLINK",
+        "SLINK",
+        "ALINK"
+      ],
+      "access": {
+        "status": "LDC_access_not_obtained"
+      },
+      "rights": {
+        "summary": "LDC agreement and source copyrights apply.",
+        "public_mirror_permitted": false
+      },
+      "candidate_revision": null,
+      "candidate_release": "LDC2006T08",
+      "split_group": "TimeBank/TempEval parent-document family",
+      "does_not_establish": [
+        "recipient-specific availability",
+        "clinician awareness",
+        "incident causal ground truth"
+      ],
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "timebank_dense",
+      "name": "TimeBank-Dense",
+      "priority": "optional_temporal_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://aclanthology.org/P14-2082/",
+        "https://www.usna.edu/Users/cs/nchamber/caevo/"
+      ],
+      "label_scope": [
+        "before",
+        "after",
+        "includes",
+        "is_included",
+        "simultaneous",
+        "vague"
+      ],
+      "access": {
+        "status": "paper_verified_payload_not_obtained"
+      },
+      "rights": {
+        "summary": "Original annotation payload terms and parent TimeBank text rights remain unresolved.",
+        "public_mirror_permitted": false
+      },
+      "candidate_revision": null,
+      "candidate_release": "2014; 36 TimeBank documents",
+      "split_group": "TimeBank/TempEval parent-document family",
+      "does_not_establish": [
+        "recipient-specific availability",
+        "clinician awareness",
+        "incident causal ground truth"
+      ],
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "mimic_iv",
+      "name": "MIMIC-IV",
+      "priority": "optional_temporal_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://physionet.org/content/mimiciv/3.1/"
+      ],
+      "label_scope": [
+        "Structured clinical timestamps; no adjudicated incident timeline"
+      ],
+      "access": {
+        "status": "credentialed_not_obtained"
+      },
+      "rights": {
+        "summary": "PhysioNet credentialing, training and project DUA; derivatives retain source restrictions.",
+        "public_mirror_permitted": false
+      },
+      "candidate_revision": null,
+      "candidate_release": "3.1",
+      "split_group": "parent subject and encounter",
+      "does_not_establish": [
+        "shared calendar across patients",
+        "full audit trails (removed in preparation)",
+        "who read or understood information",
+        "narrative temporal-link gold labels"
+      ],
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "mimic_iv_note",
+      "name": "MIMIC-IV-Note",
+      "priority": "optional_temporal_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://physionet.org/content/mimic-iv-note/2.2/"
+      ],
+      "label_scope": [
+        "Deidentified clinical narratives; no temporal relation gold labels in parent release"
+      ],
+      "access": {
+        "status": "credentialed_not_obtained"
+      },
+      "rights": {
+        "summary": "PhysioNet Credentialed Health Data License 1.5.0; credentialing, CITI training and DUA.",
+        "public_mirror_permitted": false
+      },
+      "candidate_revision": null,
+      "candidate_release": "2.2",
+      "split_group": "parent subject and encounter",
+      "does_not_establish": [
+        "recipient-specific availability",
+        "clinician awareness",
+        "incident causal ground truth"
+      ],
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
     }
+  ],
+  "code_references": [
+    {
+      "repository": "MIT-LCP/mimic-code",
+      "revision": "e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2",
+      "url": "https://github.com/MIT-LCP/mimic-code",
+      "license": "MIT for code only",
+      "role": "SQL/build/concept definitions; not dataset admission or timeline gold",
+      "user_owned_fork": "not uniquely identified in bounded authenticated search"
+    }
+  ],
+  "cross_dataset_leakage": [
+    "MATRES, TimeBank, TimeBank-Dense and TempEval share parent documents; deduplicate before all split assignments.",
+    "All report versions, copied notes, derived variants and synthetic renderings remain with their parent family.",
+    "Recipient-availability labels require separate explicit reference annotations; document time is not a substitute."
   ]
 }

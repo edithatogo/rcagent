@@ -1,0 +1,714 @@
+{
+  "schema_version": "synthetic-timeline-linkage-fixture-1.0",
+  "privacy_mode": "invented-synthetic-only",
+  "oracle_method": "Agent-authored literal semantic expectations frozen before adapter implementation. Line offsets are measured from the literal source; no parser output supplies labels. This is a visible development fixture, not an independent clinical or held-out validation.",
+  "grouping_rule": "All cases and future mutations with the same root_family_id remain in the same study split; this fixture is development only.",
+  "cases": [
+    {
+      "case_id": "three-clocks-complete",
+      "root_family_id": "clocks",
+      "split": "development",
+      "input": {
+        "case_id": "three-clocks-complete",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "three-clocks-complete",
+            "state": "present",
+            "content": "[Clinician A] performed \"handover\" at 2026-12-01T09:00:00Z; recorded at 2026-12-01T09:10:00Z; available to [RN B] at 2026-12-01T09:15:00Z; available to [RN C] at 2026-12-01T10:00:00Z.",
+            "fingerprint": "sha256:9c7a02c846eae1489006337786f3b8646ee46ad926823243de20e502e7da3ccd"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "handover",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            },
+            {
+              "kind": "recording",
+              "recipient_id": null,
+              "text": "2026-12-01T09:10:00Z",
+              "status": "resolved"
+            },
+            {
+              "kind": "availability",
+              "recipient_id": "[RN B]",
+              "text": "2026-12-01T09:15:00Z",
+              "status": "resolved"
+            },
+            {
+              "kind": "availability",
+              "recipient_id": "[RN C]",
+              "text": "2026-12-01T10:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 183,
+          "text": "[Clinician A] performed \"handover\" at 2026-12-01T09:00:00Z; recorded at 2026-12-01T09:10:00Z; available to [RN B] at 2026-12-01T09:15:00Z; available to [RN C] at 2026-12-01T10:00:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "future-availability",
+      "root_family_id": "clocks",
+      "split": "development",
+      "input": {
+        "case_id": "future-availability",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "future-availability",
+            "state": "present",
+            "content": "[Clinician A] performed \"handover\" at 2026-12-01T09:00:00Z; recorded at 2026-12-01T09:20:00Z; available to [RN B] at 2026-12-01T11:00:00Z.",
+            "fingerprint": "sha256:c6cd30e9c1791f1fb941c345276b4c464e7d3f77046cd64b25fd5c973b5f6cf7"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "handover",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            },
+            {
+              "kind": "recording",
+              "recipient_id": null,
+              "text": "2026-12-01T09:20:00Z",
+              "status": "resolved"
+            },
+            {
+              "kind": "availability",
+              "recipient_id": "[RN B]",
+              "text": "2026-12-01T11:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 138,
+          "text": "[Clinician A] performed \"handover\" at 2026-12-01T09:00:00Z; recorded at 2026-12-01T09:20:00Z; available to [RN B] at 2026-12-01T11:00:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "missing-event-clock",
+      "root_family_id": "clocks",
+      "split": "development",
+      "input": {
+        "case_id": "missing-event-clock",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "missing-event-clock",
+            "state": "present",
+            "content": "[Clinician A] performed \"handover\"; recorded at 2026-12-01T09:20:00Z.",
+            "fingerprint": "sha256:a0124981723f298bd8ff267cdd744796aa8df4118ec0b64b3059def57fd501c9"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "partial",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "handover",
+          "clocks": [
+            {
+              "kind": "recording",
+              "recipient_id": null,
+              "text": "2026-12-01T09:20:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [
+            "missing_event_clock"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 69,
+          "text": "[Clinician A] performed \"handover\"; recorded at 2026-12-01T09:20:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "ambiguous-event-clock",
+      "root_family_id": "clocks",
+      "split": "development",
+      "input": {
+        "case_id": "ambiguous-event-clock",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "ambiguous-event-clock",
+            "state": "present",
+            "content": "[Clinician A] performed \"handover\" at 2026-12-01T09:00:00Z or 2026-12-01T10:00:00Z.",
+            "fingerprint": "sha256:8f2507547d7b3d610f26c509db6b948d6a907b7e2d0936eed8833fc18092604a"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "partial",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "handover",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z or 2026-12-01T10:00:00Z",
+              "status": "ambiguous"
+            }
+          ],
+          "reasons": [
+            "clock_ambiguous"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 83,
+          "text": "[Clinician A] performed \"handover\" at 2026-12-01T09:00:00Z or 2026-12-01T10:00:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "unknown-timezone",
+      "root_family_id": "clocks",
+      "split": "development",
+      "input": {
+        "case_id": "unknown-timezone",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "unknown-timezone",
+            "state": "present",
+            "content": "[Clinician A] performed \"handover\" at 2026-12-01T09:00:00.",
+            "fingerprint": "sha256:aefb3fefeff25af77872d2f58527c7d40d9da1d6fa91fe4b51ee3b501da8a85b"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "partial",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "handover",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00",
+              "status": "unknown"
+            }
+          ],
+          "reasons": [
+            "clock_unknown"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 58,
+          "text": "[Clinician A] performed \"handover\" at 2026-12-01T09:00:00."
+        }
+      ]
+    },
+    {
+      "case_id": "invalid-date",
+      "root_family_id": "clocks",
+      "split": "development",
+      "input": {
+        "case_id": "invalid-date",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "invalid-date",
+            "state": "present",
+            "content": "[Clinician A] performed \"handover\" at 2026-02-30T09:00:00Z.",
+            "fingerprint": "sha256:c2a134632a13f2412e7f262ef38856c80f5539463196bfceba27d360323a4776"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "partial",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "handover",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-02-30T09:00:00Z",
+              "status": "invalid"
+            }
+          ],
+          "reasons": [
+            "clock_invalid"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 59,
+          "text": "[Clinician A] performed \"handover\" at 2026-02-30T09:00:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "assertion-scope",
+      "root_family_id": "assertions",
+      "split": "development",
+      "input": {
+        "case_id": "assertion-scope",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "assertion-scope",
+            "state": "present",
+            "content": "[Clinician A] did not perform \"sample check\" at 2026-12-01T09:00:00Z.\n[Clinician A] planned \"sample check\" at 2026-12-01T10:00:00Z.\n[Clinician A] may have performed \"sample check\" at 2026-12-01T11:00:00Z.\n[Clinician A] performed \"sample check\" at 2026-12-01T12:00:00Z.",
+            "fingerprint": "sha256:40c688d505983d46048d3a1c366416a528c2cf9ea58fb0d7b23cc10e0572b1f0"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "negated",
+          "action": "sample check",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 70,
+          "text": "[Clinician A] did not perform \"sample check\" at 2026-12-01T09:00:00Z.\n"
+        },
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "planned",
+          "action": "sample check",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T10:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 70,
+          "end_byte": 132,
+          "text": "[Clinician A] planned \"sample check\" at 2026-12-01T10:00:00Z.\n"
+        },
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "uncertain",
+          "action": "sample check",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T11:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 132,
+          "end_byte": 205,
+          "text": "[Clinician A] may have performed \"sample check\" at 2026-12-01T11:00:00Z.\n"
+        },
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "sample check",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T12:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 205,
+          "end_byte": 268,
+          "text": "[Clinician A] performed \"sample check\" at 2026-12-01T12:00:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "repeated-events",
+      "root_family_id": "repetition",
+      "split": "development",
+      "input": {
+        "case_id": "repeated-events",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "repeated-events",
+            "state": "present",
+            "content": "[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z.\n[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z.",
+            "fingerprint": "sha256:2ebbca8a5a1f80846fdc5f61cf61b5a8e01a2206b351c222f4a8b369a554f6b0"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "check",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 57,
+          "text": "[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z.\n"
+        },
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "check",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 57,
+          "end_byte": 113,
+          "text": "[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "unicode-prefix",
+      "root_family_id": "unicode",
+      "split": "development",
+      "input": {
+        "case_id": "unicode-prefix",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "unicode-prefix",
+            "state": "present",
+            "content": "Résumé 🧪\n[Clínician A] performed \"révision\" at 2026-12-01T09:00:00Z; available to [RN B] at 2026-12-01T10:00:00Z.",
+            "fingerprint": "sha256:063ee33c96a20b16a9c35698d59fb824c348b43153bf1ff29d23d907b899b532"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "abstained",
+          "reasons": [
+            "unsupported_clause"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 14,
+          "text": "Résumé 🧪\n"
+        },
+        {
+          "status": "recognised",
+          "actor": "[Clínician A]",
+          "assertion": "affirmed",
+          "action": "révision",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            },
+            {
+              "kind": "availability",
+              "recipient_id": "[RN B]",
+              "text": "2026-12-01T10:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 14,
+          "end_byte": 120,
+          "text": "[Clínician A] performed \"révision\" at 2026-12-01T09:00:00Z; available to [RN B] at 2026-12-01T10:00:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "actor-confusion",
+      "root_family_id": "actors",
+      "split": "development",
+      "input": {
+        "case_id": "actor-confusion",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "actor-confusion",
+            "state": "present",
+            "content": "[Clinician A] performed \"contact [RN B]\" at 2026-12-01T09:00:00Z; available to [RN C] at 2026-12-01T10:00:00Z.",
+            "fingerprint": "sha256:37e871d95cf8eaed6afaa0e42ad22083205a367f059e9dea1c5f59af914cd1b5"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "contact [RN B]",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            },
+            {
+              "kind": "availability",
+              "recipient_id": "[RN C]",
+              "text": "2026-12-01T10:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 110,
+          "text": "[Clinician A] performed \"contact [RN B]\" at 2026-12-01T09:00:00Z; available to [RN C] at 2026-12-01T10:00:00Z."
+        }
+      ]
+    },
+    {
+      "case_id": "unsupported-grammar",
+      "root_family_id": "unsupported",
+      "split": "development",
+      "input": {
+        "case_id": "unsupported-grammar",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "unsupported-grammar",
+            "state": "present",
+            "content": "She performed \"check\" at 2026-12-01T09:00:00Z.\nClinician A performed \"check\" at 2026-12-01T09:00:00Z.\n[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z because the report was available.",
+            "fingerprint": "sha256:d0cbfc934d6dfcf4223a4b70b01231add81fcfe054c5a8af4b7534f71599df9b"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "abstained",
+          "reasons": [
+            "unsupported_clause"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 47,
+          "text": "She performed \"check\" at 2026-12-01T09:00:00Z.\n"
+        },
+        {
+          "status": "abstained",
+          "reasons": [
+            "unsupported_clause"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 47,
+          "end_byte": 102,
+          "text": "Clinician A performed \"check\" at 2026-12-01T09:00:00Z.\n"
+        },
+        {
+          "status": "abstained",
+          "reasons": [
+            "unsupported_clause"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 102,
+          "end_byte": 191,
+          "text": "[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z because the report was available."
+        }
+      ]
+    },
+    {
+      "case_id": "conditional-qualifier",
+      "root_family_id": "assertions",
+      "split": "development",
+      "input": {
+        "case_id": "conditional-qualifier",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "conditional-qualifier",
+            "state": "present",
+            "content": "[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z unless cancelled.",
+            "fingerprint": "sha256:9adae6f41c5f37ff5a265913a686052cc475e98a6773a52711c9454918230307"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "abstained",
+          "reasons": [
+            "unsupported_clause"
+          ],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 73,
+          "text": "[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z unless cancelled."
+        }
+      ]
+    },
+    {
+      "case_id": "source-revision-disagreement",
+      "root_family_id": "repetition",
+      "split": "development",
+      "input": {
+        "case_id": "source-revision-disagreement",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "source-revision-disagreement",
+            "state": "present",
+            "content": "[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z.",
+            "fingerprint": "sha256:cdcafbfa73991eadac628460d6ba4ade743bb96146c868a9c9184894fe351ff1"
+          },
+          {
+            "id": "note",
+            "version": 2,
+            "case_id": "source-revision-disagreement",
+            "state": "present",
+            "content": "[Clinician A] did not perform \"check\" at 2026-12-01T09:00:00Z.",
+            "fingerprint": "sha256:96da5390c5600198d72a82da0d684084a521b1d3c2e4f38f4c88fe8e3b7892e0"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "affirmed",
+          "action": "check",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 1,
+          "start_byte": 0,
+          "end_byte": 56,
+          "text": "[Clinician A] performed \"check\" at 2026-12-01T09:00:00Z."
+        },
+        {
+          "status": "recognised",
+          "actor": "[Clinician A]",
+          "assertion": "negated",
+          "action": "check",
+          "clocks": [
+            {
+              "kind": "event",
+              "recipient_id": null,
+              "text": "2026-12-01T09:00:00Z",
+              "status": "resolved"
+            }
+          ],
+          "reasons": [],
+          "source_id": "note",
+          "source_version": 2,
+          "start_byte": 0,
+          "end_byte": 62,
+          "text": "[Clinician A] did not perform \"check\" at 2026-12-01T09:00:00Z."
+        }
+      ]
+    }
+  ]
+}

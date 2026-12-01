@@ -13,9 +13,9 @@ continue automatically through ready bounded packages; do not ask for routine
 approval. Record the recommendation and safe default at each checkpoint.
 
 Track 17 now maps to [#207](https://github.com/edithatogo/rcagent/issues/207).
-DM02 is implemented on [#153](https://github.com/edithatogo/rcagent/pull/153) and
-awaits current-base validation and receiving acknowledgement; it is not accepted
-or an unstarted replacement task. Later packages consume the existing DM02
+DM02 isolated companion contracts were received through [#153](https://github.com/edithatogo/rcagent/pull/153),
+merged at `5cd9f558220fd4a5e9c41502f290b0ee9431b9de`. Shared mappings and runtime
+admission retain their own evidence requirements. Later packages consume the existing DM02
 contract only when their required evidence is present. No model execution or
 clinical qualification follows from this registration. See the
 [reconciliation](../../reconciliation/20261130-issues.md).
@@ -53,7 +53,7 @@ The first useful sequence is **DM01 → DM02 → (DM03 and DM04) → DM05 → DM
 - [x] **DM01.3 — Freeze the first research task.** Select a bounded public/synthetic text task, intended user, target hardware, primary material-error contrast, useful-coverage floor, severe-event endpoint and annotation protocol. Fix numerical margins, precision/sample-size plan, threshold selection, split lineage and stopping rules before holdout access; label pilot estimates as exploratory. Preserve existing HDC authority only within its established scope.
 - [x] **Checkpoint A1.** Agent reviewers examine acceptance, evidence integrity and safety/privacy. Publish a source/fit-gap receipt, decision log and ready/blocked map. Do not mark model/runtime or clinical capability supported.
 
-DM01 acceptance: [context and receiving map](./dm01/context-pack.md), [source admission](./dm01/source-admission.md), [frozen study](./dm01/study-protocol.md) and [verification/review receipt](./dm01/verification.md). The original and integrated local full gates retain their historical environment failures. DM01 subsequently passed its delivery gate and merged through PR #147. DM02 is implemented in the existing PR #153 and remains pending current-base checks and receiving acknowledgement. See [the isolated contract and rollback map](./dm02/contract-mapping.md) and [review-repair receipt](./dm02/review-repair-20261130.md).
+DM01 acceptance: [context and receiving map](./dm01/context-pack.md), [source admission](./dm01/source-admission.md), [frozen study](./dm01/study-protocol.md) and [verification/review receipt](./dm01/verification.md). The original and integrated local full gates retain their historical environment failures. DM01 subsequently passed its delivery gate and merged through PR #147. DM02 isolated companion contracts were subsequently received through PR #153; shared-interface and runtime acceptance remain separate. See [the isolated contract and rollback map](./dm02/contract-mapping.md) and [review-repair receipt](./dm02/review-repair-20261130.md).
 
 - [~] **DM02.1 — Complete request/output schemas.** Convert the documented primitive/envelope design into versioned JSON Schema and checked Python types in coordinator-allocated files. Freeze provider-native versus canonical semantics, status/error precedence, source/view/hash domains, limits, calibration and thresholds. Keep Pydantic optional and avoid changing canonical safety-work records without receiving agreement.
 - [~] **DM02.2 — Write independent contract fixtures first.** Cover C01–C42 in the contract appendix, including missing versus null, `found` just below/equal/above 0.5, exclusive/multi-label probabilities, score direction, unit/date/box validation, unsupported runtime features, timeouts and privacy/authority vetoes. Add Hypothesis combinations that exercise real boundary risks.
@@ -128,3 +128,13 @@ Each receipt records task, base/head/tree, environment, privacy mode, actual com
 ## Rollback
 
 This proposal can be withdrawn by reverting only its documentation/registry commit. Future changes must allow disabling an optional adapter and restoring the authorised rules/manual path while retaining source records and historical receipts. Do not delete evidence or revert safeguards to make a failed model, export or connector appear usable.
+
+## Receiving reconciliation — 1 December 2026 UTC
+
+The earlier pending-PR wording above is historical. DM02 PR #153 merged as
+`5cd9f558220fd4a5e9c41502f290b0ee9431b9de` from source
+`fea62f2dadb189a639d5644ee959e49be4cc1f01`. Its isolated companion contracts
+are received; this does not attest that every shared mapping or runtime is
+admitted. DM03/04/08 consume the [timeline candidate register](../../research/cognitive-autopsy/timeline-model-candidates.json)
+for native decision experiments. API-only Jev1.14 and d1.2-ultra must not be
+represented as downloadable local weights; d1-2B is a distinct candidate.

@@ -14,11 +14,11 @@
 | Status | Track | GitHub | Scope |
 |---|---|---:|---|
 | [ ] | [12 Cognitive autopsy](./tracks/cognitive-autopsy_20261107/index.md) | [#116](https://github.com/edithatogo/rcagent/issues/116) | Canonical CA01–CA12 / CAW01–CAW25 scientific component programme; models remain unqualified |
-| [~] | [13 Frontier assurance](./tracks/frontier-assurance_20261113/index.md) | [#125](https://github.com/edithatogo/rcagent/issues/125) | FAW06 and D0-D2 remain accepted; [FAW10/D3 accepted](./tracks/frontier-assurance_20261113/faw10-d3-acceptance-20261117.md) at 54c6755 with source and conformance checks; [D4 bounded software merged](./tracks/frontier-assurance_20261113/faw11-d4-infrastructure-acceptance-20261117.md) at e420392, three other method arms and empirical qualification open; [D5 bounded synthetic software merged](./tracks/frontier-assurance_20261113/faw12-d5-bounded-acceptance-20261118.md) at 73d61b8; actual modalities and Checkpoint B open |
+| [~] | [13 Frontier assurance](./tracks/frontier-assurance_20261113/index.md) | [#125](https://github.com/edithatogo/rcagent/issues/125) | FAW06 and D0-D2 remain accepted; [FAW10/D3 accepted](./tracks/frontier-assurance_20261113/faw10-d3-acceptance-20261117.md) at 54c6755 with source and conformance checks; [D4 bounded software merged](./tracks/frontier-assurance_20261113/faw11-d4-infrastructure-acceptance-20261117.md) at e420392, PR #160 adds two conventional arms; generative and empirical qualification open; [D5 bounded synthetic software merged](./tracks/frontier-assurance_20261113/faw12-d5-bounded-acceptance-20261118.md) at 73d61b8; actual modalities and Checkpoint B open |
 | [ ] | [14 Death reviews](./tracks/death-review_20261113/index.md) | [#126](https://github.com/edithatogo/rcagent/issues/126) | NSW/Queensland mortality learning and death-review application profile |
-| [~] | [15 AcciMap — reserved pending receipt](https://github.com/edithatogo/rcagent/tree/dc42b2e5660c5070db0b1b48b5a83fd17f54425e/conductor/tracks/accimap-workflow_20261116) | [#139](https://github.com/edithatogo/rcagent/issues/139) | Existing PR #141 implementation remains unmerged; no duplicate local track or acceptance |
-| [~] | [16 Queensland HEAPS](./tracks/qld-heaps-review_20261116/index.md) | [#140](https://github.com/edithatogo/rcagent/issues/140) | H4 bounded synthetic software received; H5 qualification in PR #154, H6 current local instruments and practice evaluation conditional |
-| [~] | [17 Decision models](./tracks/decision-models_20261116/index.md) | [#207](https://github.com/edithatogo/rcagent/issues/207) | DM01 received through PR #147; DM02 existing source in PR #153 awaits acceptance; later packages planned; no model qualification |
+| [~] | [15 AcciMap](./tracks/accimap-workflow_20261116/index.md) | [#139](https://github.com/edithatogo/rcagent/issues/139) | PR #141 merged as 65ca2ba; bounded workflow/graph receipt retained; no clinical qualification |
+| [~] | [16 Queensland HEAPS](./tracks/qld-heaps-review_20261116/index.md) | [#140](https://github.com/edithatogo/rcagent/issues/140) | H4 bounded synthetic software received; H5 public-interface qualification merged through PR #154 as 9a1308c; H6 current local instruments and practice evaluation conditional |
+| [~] | [17 Decision models](./tracks/decision-models_20261116/index.md) | [#207](https://github.com/edithatogo/rcagent/issues/207) | DM01 received through PR #147; DM02 isolated contracts merged through PR #153; actual model/runtime acceptance remains open; later packages planned; no model qualification |
 | [~] | [18 Investigation representations](./tracks/investigation-representations_20261130/index.md) | [#162](https://github.com/edithatogo/rcagent/issues/162) | One catalogue programme for #163–190; retain inventory #192 and visual #191/#201 owners and negative findings |
 
 The [8 November local-model planning note](./tracks/local-model-cognitive-autopsy_20261108/index.md) is an input to Tracks 12/13, not a second implementation owner. It does not reopen archived Track 08 or expand its empty supported set.
@@ -29,12 +29,12 @@ capabilities. AcciMap [#139](https://github.com/edithatogo/rcagent/issues/139)
 (`accimap-workflow_20261116`) and HEAPS
 [#140](https://github.com/edithatogo/rcagent/issues/140)
 (`qld-heaps-review_20261116`) are existing parallel owner handoffs; their track
-numbers were unallocated in that historical proposal; the current rows reserve 15 and allocate 16 pending PR #143 receipt. This entry
+numbers were unallocated in that historical proposal; the current rows allocate 15 and 16 through received PRs #141/#143. This entry
 does not duplicate their track content or claim their implementation.
 
 The [current issue map](./reconciliation/20261130-issues.md) records every open
 issue, exact incumbent PR heads and bounded next actions. Number allocation is
-part of the pending PR #143 handoff; it does not accept a branch implementation.
+part of the received PR #143 handoff; it does not accept a branch implementation.
 Native GitHub hierarchy is recorded separately from proposed parent links.
 
 ### Workstream A: Foundation and Governance

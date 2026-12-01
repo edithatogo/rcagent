@@ -1,7 +1,7 @@
 # Track 18: Investigation methods and evidence representations
 
-**State:** optional Mermaid drawing code implemented in open PRs; canonical
-integration and receiving acceptance remain open.
+**State:** bounded inventory, synthetic visuals and optional Mermaid drawing code
+received; canonical method/view integration and operational qualification remain open.
 **Catalogue:** [#162](https://github.com/edithatogo/rcagent/issues/162).
 **Workstream:** Product, Interfaces and Distribution [#4](https://github.com/edithatogo/rcagent/issues/4).
 
@@ -22,13 +22,21 @@ and their receipts are not reopened by this registration.
 
 ## Current receiving lanes
 
-The existing inventory [PR #192](https://github.com/edithatogo/rcagent/pull/192),
+The inventory [PR #192](https://github.com/edithatogo/rcagent/pull/192),
 visual-assurance [PR #191](https://github.com/edithatogo/rcagent/pull/191) and
 independent evidence [PR #201](https://github.com/edithatogo/rcagent/pull/201)
-remain their receiving lanes. A registration entry does not accept their code,
-assets or checks. The shared Track 13 R01 renderer repair takes priority before
-new method rendering; [PR #143](https://github.com/edithatogo/rcagent/pull/143)
-coordinates portfolio reconciliation.
+were received on 30 November. Their exact source/merge identities are retained
+in metadata alongside the original registration observations. Track 13 R01 was
+received through [PR #208](https://github.com/edithatogo/rcagent/pull/208).
+
+The complete fourteen-PR Mermaid stack was received through
+[PR #211](https://github.com/edithatogo/rcagent/pull/211), merge
+`b941289b0e9f291f16676f1cae2754565a513f6c`, after the source/resource and scanner-compatibility
+repairs and final hosted checks. The standalone package passed 471 Node and
+84 hosted browser cases. This accepts bounded drawing software, not all method
+leaves, canonical evidence mappings or a clinical workflow. See the
+[receiving record](./mermaid-receiving-20261201.md) and
+[timeline study](../../research/cognitive-autopsy/timeline-study.md).
 
 Continue automatically through ready leaves and bounded rework; do not ask for
 routine approval. The recommendation is to receive existing work before adding

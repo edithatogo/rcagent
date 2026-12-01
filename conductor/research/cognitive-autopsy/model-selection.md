@@ -6,29 +6,65 @@ These are priorities for experiments, not qualified models or supported hardware
 
 Use a short development tournament, then freeze finalists. Do not benchmark every available model on the final test set. Exact Hub commit, weight hashes, tokenizer/template, licence, runtime/build, quantisation, hardware, reasoning budget and context envelope are required before execution.
 
-## Candidates and roles
+## Current qualification queue — 1 December 2026
 
-| Candidate | Role and rationale | Trade-off and admission facts |
-| --- | --- | --- |
-| [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | First general local baseline for structured claims, temporal reconstruction and source-grounded decision context | Apache-2.0 on the publisher card. Start with text; native multimodality does not qualify clinical image interpretation. Verify current runtime support and quantify context/truncation effects. |
-| [google/medgemma-1.5-4b-it](https://huggingface.co/google/medgemma-1.5-4b-it) | Medical-specialised comparator for clinically material detail | HAI-DEF terms and gated access. Compare with a general model; medical adaptation is not evidence of better RCA or calibrated uncertainty. Publisher limitations include lack of optimisation/evaluation for multi-turn applications. |
-| [google/gemma-3-4b-it](https://huggingface.co/google/gemma-3-4b-it) | Parent-family control alongside MedGemma to examine the value of medical adaptation | Gemma terms, not Apache-2.0. This is a useful architectural/size control, not a claim that every pre/post-training difference is isolated. |
-| [openai/gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b) | Local reasoning/verification challenger; test low/medium reasoning budget and a bounded critic role | Apache-2.0, native Harmony format and MXFP4. Publisher states a 16 GB memory fit; actual context, KV cache, concurrency and runtime overhead need measurement. Do not show reasoning traces as evidence of a clinician's cognition. |
-| [LiquidAI/LFM2.5-1.2B-Instruct](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct) | Optional fast local extractor/router for short, tightly specified source-grounded tasks | Hybrid convolution/attention architecture; LFM Open License v1.0. The publisher discourages knowledge-intensive tasks. Do not appoint it the final clinical reasoner. Its value must survive comparison with rules and the general baseline. |
-| [Qwen/Qwen3.5-27B](https://huggingface.co/Qwen/Qwen3.5-27B) | Optional scale challenger if smaller models miss important context and sufficient hardware is available | Apache-2.0; greater weight and runtime cost. Add only to answer a specific capacity question. |
+The [pinned timeline candidate register](./timeline-model-candidates.json) records
+exact publisher revisions, native formats, rights, role and evidence limits.
+These are current candidates for qualification; none has executed in this update.
+The earlier November shortlist remains in Git history and is not silently promoted.
 
-An alternative efficiency experiment is [LiquidAI/LFM2-24B-A2B](https://huggingface.co/LiquidAI/LFM2-24B-A2B), whose publisher describes a hybrid mixture-of-experts model under LFM Open License v1.0. Use it instead of an additional large-scale arm when CPU/RAM efficiency is the research question. Active parameters affect compute; total weights still need storage/memory. Neither it nor a larger Qwen model is required for the first paper.
+| Priority | Type / exact model family | Intended experiment |
+|---|---|---|
+| First | GLiNER2.5-small-v1 (74M card label) | Event/entity/span proposals against regex and classical NLP |
+| First | Qwen3-Embedding-0.6B and Qwen3-Reranker-0.6B | Separate retrieval-recall and ranking ablations after lexical retrieval |
+| First | MiniCPM5-2B, official Q4_K_M | Small local structured language fallback under the same evidence budget |
+| Next | GLiNER2.5-Decide | Native decision/routing probabilities through the existing DM02 contract |
+| Next | BioClinical-ModernBERT-base | Supervised medical-encoder comparison, with a matched general encoder control |
+| Next | K2-Horizon-3.7B, official Q4_K_M | Alternate language architecture; verify custom runtime before use |
+| Conditional | Qwen3.5-4B; LiquidAI/d1-2B; Inkling-2-Mini | Existing-family alternative, separately licensed decision model, or 32 GB capacity ceiling |
 
-The model-selection evidence consists of the linked primary cards, reviewed 2026-11-07, and the [MedGemma limitations](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card). Publisher benchmarks are motivation only, not rcagent evaluation results.
+A model name is not its resident size. Observed official Q4 weight files are
+1,561,318,368 bytes for MiniCPM5 and 3,156,598,144 bytes for K2; these are Hub file
+metadata, not downloaded hashes or RAM measurements. MiniCPM5 has about 2.52B
+total parameters and K2 about 5.06B total, despite the shorter core-size names.
+Inkling's 26.4B total weights are a different resource category from its 3.4B
+active parameters. Preserve card/metadata discrepancies in the register.
+
+TypeSafe Jev1.14 and Liquid d1.2-ultra are documented hosted/API offerings in the
+checked sources, not verified downloadable local weights. LiquidAI/d1-2B is a
+separate checkpoint with conditional LFM Open License terms. These names must
+not substitute for each other in runtime, price, capability or licence claims.
+
+Use a short development tournament with at most two language finalists. First
+measure the rules, ConText-style/classical and lexical baselines; then add each
+component only where it improves a specified residual error. Native decision
+models, encoders, generators, embedders and rerankers have separate outputs and
+calibration tasks. No component can grant evidence access or clinical authority.
+General leaderboard results, trending ranks and publisher hardware timings are
+not incident-timeline SOTA evidence. No proprietary Google API is required.
 
 ## Practical local combinations
 
-1. **Lean first system:** deterministic parsing/validation + Qwen3.5-9B + compartment-bound lexical retrieval. This is the primary architecture to beat.
-2. **Medical adaptation comparison:** MedGemma versus Gemma-3-4B with the same evidence and task rubric. Keep it as an empirical comparison rather than assigning medical tasks by brand.
-3. **Staged local system:** rules or LFM extraction → the better qualified general/medical reasoner → a different local model checking source support and omissions. Route only within admitted capabilities. Require an ablation showing the critic improves material-error/coverage outcomes; correlated agreement is not validation.
-4. **Resource-constrained fallback:** rules and a small extractor produce chronology and evidence links, with judgement withheld. A useful bounded product can exist without a model that passes interpretation.
+1. **CPU baseline:** deterministic extraction, exact source verification, lexical
+   retrieval and a calibrated regularised linear classifier. GitHub Actions runs
+   synthetic regression and bounded optional encoder smoke tests only after
+   dependencies/weights are admitted.
+2. **16 GB laptop candidate:** GLiNER extraction and optional embedding/reranking,
+   loaded sequentially, with MiniCPM5 as a bounded language fallback. Device fit
+   and useful coverage remain to measure; standard Actions is not a GPU service.
+3. **32 GB laptop challenger:** test K2 or another admitted language finalist
+   against the lean system. Consider Inkling only for a stated capacity question
+   and after measuring total memory with the intended context.
+4. **Medical adaptation ablation:** BioClinical-ModernBERT versus the matched
+   general ModernBERT checkpoint, with identical task-head training, splits and
+   labelled examples. The general control is pinned alongside the medical checkpoint in the register;
+   both still require admitted artefacts and a task head before any run. Medical vocabulary
+   adaptation is not proof of better timeline reconstruction.
 
-Load models sequentially if concurrent memory is excessive. A model cascade should use calibrated task/uncertainty rules and local state, not unrestricted multi-agent deliberation. Keep deterministic checks outside all model authority.
+Ablate clustering, reranking, semantic verification and fallback separately.
+Preserve negation, units, time, actors and source versions; duplicate or copied
+notes are one provenance family. Clusters propose candidate links, never merge
+independent accounts or prove that repeated statements are separate evidence.
 
 ## Hardware and runtime evaluation
 
