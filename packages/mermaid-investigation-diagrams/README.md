@@ -40,18 +40,44 @@ Build the package and import its public entry point through your application's b
 
 ```js
 import mermaid from 'mermaid';
-import { registerInvestigationDiagrams } from './packages/mermaid-investigation-diagrams/dist/index.js';
+import { registerInvestigationDiagrams, renderStandaloneInvestigationDiagram } from './packages/mermaid-investigation-diagrams/dist/index.js';
 
 await registerInvestigationDiagrams(mermaid);
-mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'default' });
 const source = await fetch('/diagrams/bowtie.mmd').then(response => response.text());
-const { svg } = await mermaid.render('my-investigation', source);
+const { svg } = await renderStandaloneInvestigationDiagram(mermaid, 'my-investigation', source, 'default');
 ```
 
 Mount the returned SVG in a focusable scroll region so intrinsic text remains
 readable on narrow screens. Provide the source or complete diagram metadata as a
 reading alternative. The browser host in `scripts/browser-entry.ts` demonstrates
 this integration.
+
+### Standalone resource policy
+
+The supplied CLI, example renderer and browser host use
+`renderStandaloneInvestigationDiagram`. The host owns the Mermaid instance and
+selects a fixed light or dark theme. The wrapper rejects Mermaid configuration
+directives and all YAML frontmatter before parsing; use the extension's `title`,
+`accTitle` and `accDescr` statements instead. Ordinary comments remain supported.
+
+Before saving or mounting SVG, the wrapper checks an allowlist of generated SVG
+elements and attributes. It rejects executable/embedded content, `href`, base
+URL overrides, external CSS URLs, imports, font faces and image-set resources.
+CSS escapes and comments are rejected rather than interpreted by a second CSS
+parser. Internal fragment references used by markers remain supported. The
+checks are for this package's generated output, not a general SVG sanitiser.
+
+The lower-level `registerInvestigationDiagrams` API remains available for other
+Mermaid hosts. Registration alone does not enforce the wrapper's resource
+policy: Mermaid's `strict` setting can still accept source-supplied CSS in those
+hosts. Third-party hosts must apply their own source/configuration, mounting and
+network policy. The hosted test page also retains its restrictive Content
+Security Policy. No packet-capture or general network-isolation claim follows
+from the source and SVG checks.
+
+SVG metadata and reading alternatives retain complete supplied declarations,
+evidence references and uncertainty. They are not de-identified or approved for
+public disclosure by rendering; preserve the source's applicable data boundary.
 
 ## Render your own source to SVG
 
@@ -117,6 +143,8 @@ evidence, uncertainty and recorded/available times is retained as supplied.
 
 The [qualification receipt](docs/qualification-results.md) records exact tested
 source revisions, hosted results, corrected findings and the individual PRs.
+The [standalone resource repair](docs/external-resource-repair-20261201.md)
+records the later source-configuration defect and its bounded revalidation.
 
 Tests call the real `mermaid.parse()` and `mermaid.render()` APIs. jsdom provides
 the DOM; geometry APIs are not mocked. Calculated SVG layouts are separate from

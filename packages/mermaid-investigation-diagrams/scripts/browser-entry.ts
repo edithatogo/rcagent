@@ -1,6 +1,6 @@
 /** Hosted-browser example host. The public registration path and Mermaid renderer are exercised unchanged. */
 import mermaid from 'mermaid';
-import { investigationDiagrams, registerInvestigationDiagrams } from '../dist/index.js';
+import { investigationDiagrams, registerInvestigationDiagrams, renderStandaloneInvestigationDiagram } from '../dist/index.js';
 import type { DiagramAnalysis, DiagramModel } from '../dist/index.js';
 
 interface Fixture { name: string; source: string }
@@ -57,15 +57,11 @@ async function renderSource(name: string, source: string, theme: 'default' | 'da
   status.textContent = 'Rendering…';
   document.documentElement.dataset.theme = theme;
   themeControl.value = theme;
-  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme });
-  const parsed = await mermaid.parse(source);
-  if (!parsed) throw new Error('Mermaid did not accept the supplied diagram');
-  const result = await mermaid.render(`qualification-${++serial}`, source);
+  const result = await renderStandaloneInvestigationDiagram(mermaid, `qualification-${++serial}`, source, theme);
   const parsedSvg = new DOMParser().parseFromString(result.svg, 'image/svg+xml');
   if (parsedSvg.querySelector('parsererror')) throw new Error('Mermaid returned malformed SVG');
   const svg = parsedSvg.documentElement;
   if (svg.namespaceURI !== 'http://www.w3.org/2000/svg' || svg.localName !== 'svg') throw new Error('Mermaid did not return an SVG surface');
-  if (svg.querySelector('script,foreignObject,iframe,image,a')) throw new Error('Unexpected executable or external SVG content');
   const mounted = document.importNode(svg, true) as unknown as SVGSVGElement;
   const record = metadata(mounted);
   caption.textContent = record.source.title || `${record.source.kind} diagram`;
@@ -75,7 +71,7 @@ async function renderSource(name: string, source: string, theme: 'default' | 'da
   viewport.replaceChildren(mounted);
   viewport.scrollTo(0, 0);
   await document.fonts.ready;
-  const current: Rendered = { fixture: name, theme, diagramType: parsed.diagramType, model: record.source, analysis: record.analysis };
+  const current: Rendered = { fixture: name, theme, diagramType: result.diagramType, model: record.source, analysis: record.analysis };
   window.mermaidQualification.current = current;
   status.textContent = `Rendered ${record.source.kind} in ${theme === 'dark' ? 'dark' : 'light'} colours.`;
   return current;

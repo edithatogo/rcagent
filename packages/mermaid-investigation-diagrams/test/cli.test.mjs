@@ -24,3 +24,17 @@ test('CLI renders editable Mermaid source, rejects invalid input and preserves e
   assert.ok((await stat(output)).size>1000);
  } finally { await rm(directory,{recursive:true,force:true}); }
 });
+
+for (const [name, prefix] of [
+ ['frontmatter', '---\nconfig:\n  themeCSS: \'& { background-image: url("https://example.invalid/synthetic-resource"); }\'\n---\n'],
+ ['directive', '%%{init: {"themeCSS":"& { background-image: url(https://example.invalid/synthetic-resource); }"}}%%\n'],
+]) test(`CLI rejects ${name} resource configuration before replacing an output`, async()=>{
+ const directory=await mkdtemp(join(tmpdir(),'mermaid-cli-resource-'));
+ try {
+  const input=join(directory,'input.mmd'),output=join(directory,'output.svg');
+  const source=await readFile(new URL('../examples/bowtie.mmd',import.meta.url),'utf8');
+  await writeFile(input,prefix+source);await writeFile(output,'existing output');
+  await assert.rejects(()=>exec(process.execPath,['scripts/render.mjs',input,output],{cwd:root}),/source configuration|frontmatter/i);
+  assert.equal(await readFile(output,'utf8'),'existing output');
+ } finally { await rm(directory,{recursive:true,force:true}); }
+});

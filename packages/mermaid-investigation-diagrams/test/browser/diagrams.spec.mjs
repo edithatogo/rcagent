@@ -207,3 +207,26 @@ test('long literal markup is readable text and never executable SVG', async ({ p
   expect(report.edgeOverNodes).toEqual([]);
   expect(await page.locator('#reading-alternative').textContent()).toContain(literal);
 });
+
+test('standalone browser host rejects source resource configuration before mounting', async ({ page }) => {
+  const externalRequests=[];
+  page.on('request',request=>{if(request.url().includes('example.invalid'))externalRequests.push(request.url());});
+  const before=await page.locator('#diagram-viewport').innerHTML();
+  const errors=await page.evaluate(async()=>{
+    const source=window.mermaidQualification.fixtures.find(fixture=>fixture.name==='bowtie.mmd').source;
+    const prefixes=[
+      '---\nconfig:\n  themeCSS: \'& { background-image:url("https://example.invalid/synthetic-resource"); }\'\n---\n',
+      '%%{init: {"themeCSS":"& { background-image:url(https://example.invalid/synthetic-resource); }"}}%%\n',
+    ];
+    const failures=[];
+    for(const prefix of prefixes){
+      try{await window.mermaidQualification.renderSource('resource-control',prefix+source,'default');failures.push('unexpected success');}
+      catch(error){failures.push(String(error));}
+    }
+    return failures;
+  });
+  expect(errors).toHaveLength(2);
+  for(const error of errors)expect(error).toMatch(/configuration\/frontmatter/);
+  expect(await page.locator('#diagram-viewport').innerHTML()).toBe(before);
+  expect(externalRequests).toEqual([]);
+});
