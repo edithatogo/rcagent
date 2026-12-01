@@ -30,7 +30,7 @@ def main() -> None:
     lock = ROOT / "requirements.lock"
     if hashlib.sha256(lock.read_bytes()).hexdigest() != LOCK_SHA256:
         raise RuntimeError("archived inference lock changed")
-    for directory in ("receipts", "logs", "outputs", "tmp", "model", "hf-empty", "torch-empty"):
+    for directory in ("receipts", "logs", "outputs", "tmp", "model", "hf-empty", "torch-empty", "source-review"):
         (ROOT / directory).mkdir(exist_ok=True)
     stages = []
     failure = None

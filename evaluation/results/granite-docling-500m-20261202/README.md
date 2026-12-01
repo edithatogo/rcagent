@@ -141,17 +141,23 @@ The recorded scripts use the original host's Python path and Linux APIs; this is
 an experiment harness, not a cross-platform laptop installer.
 
 Copy the scripts, the two `.in` files, the two `.lock` files and `fixture/` into the
-new directory; create empty `receipts`, `logs`, `outputs`, `tmp`, `model`, `hf-empty`
-and `torch-empty` directories. Do not copy the old receipts into the replay's
+new directory; the replay helper creates empty `receipts`, `logs`, `outputs`,
+`tmp`, `model`, `hf-empty`, `torch-empty` and `source-review` directories. Do not copy the old receipts into the replay's
 active receipt directory. Use `replay_setup.py --python /absolute/python3.12`
 to install the already frozen inference lock without resolving new dependency
 versions. The original `setup_env.py` is retained as acquisition provenance;
 running it instead would resolve a new lock and constitute a different setup.
 
-`replay_setup.py` was syntax-inspected but was not executed. It is a separate
-handoff helper, not part of the original frozen inference manifest. The archived
-execution therefore does not establish that the replay helper or the complete
-replay instructions have passed an end-to-end replay.
+At the initial handoff, `replay_setup.py` had been syntax-inspected but had not
+been executed. A later [targeted regression](../../../tests/test_granite_replay_setup.py)
+executes the current helper in a fresh directory with mocked Python/uv
+subprocesses and metadata HTTP. It then calls the unchanged downloader's actual
+metadata writer and checks its output bytes. The regression first failed because
+`source-review` was missing; it passes after the helper creates that directory.
+Filesystem setup, logs, the setup receipt and the metadata write are real within
+the temporary test directory. No installation, network request, model download
+or inference occurs in the test. The helper remains separate from the original
+frozen inference manifest, and a complete end-to-end replay remains unexecuted.
 
 Then, from that new directory, execute these distinct stages:
 
