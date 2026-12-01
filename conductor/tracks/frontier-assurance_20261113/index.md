@@ -24,6 +24,7 @@ Status: FAW06, FAW07/D0, FAW08/D1, FAW09/D2 and FAW10/D3 are accepted for bounde
 - [FAW12 / D5 bounded synthetic source provenance acceptance](./faw12-d5-bounded-acceptance-20261118.md)
 - [Evidence ledger](./evidence.jsonl)
 - [Blood-gas adapter ADR](../../../docs/adr/blood-gas-adapter.md) and [bounded synthetic implementation receipt](./blood-gas-20261202.md)
+- [Blood-gas hosted validation and receiving record](./blood-gas-hosted-20261202.md), [machine-readable observation](./blood-gas-hosted-20261202.json), and [current PR checks](https://github.com/edithatogo/rcagent/pull/233)
 - [Capability demonstration ladder](../../research/frontier-assurance/capability-ladder.md)
 - [Programmatic, multi-model and multimodal triangulation](../../research/frontier-assurance/triangulation.md)
 - [Hallucination prevention and verification contract](../../research/frontier-assurance/claim-admission.md)

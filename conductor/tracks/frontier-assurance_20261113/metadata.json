@@ -312,7 +312,7 @@
     }
   ],
   "blood_gas_adapter": {
-    "status": "implemented_synthetic_full_gate_blocked_socket_environment",
+    "status": "implemented_draft_pr_awaiting_receiving_acceptance",
     "scope": "generated_synthetic_thermal_slip_extraction_and_mathematical_consistency",
     "adr": "../../../docs/adr/blood-gas-adapter.md",
     "receipt": "./blood-gas-20261202.md",
@@ -331,7 +331,7 @@
       "passed": 137,
       "adapter_branch_coverage_percent": 95.18
     },
-    "full_validation": {
+    "original_local_full_validation": {
       "status": "failed",
       "passed": 4020,
       "failed": 53,
@@ -341,6 +341,25 @@
       "remaining_socket_blocked_tests": 52,
       "full_suite_rerun_after_history_repair": false
     },
-    "next_acceptance_action": "Run tools.full_validation on a runner permitting the existing Unix-socket fixtures and containing the pinned historical object"
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/233",
+    "receiving_gate_record": "https://github.com/edithatogo/rcagent/pull/233",
+    "hosted_receipt": "./blood-gas-hosted-20261202.md",
+    "hosted_observation": "./blood-gas-hosted-20261202.json",
+    "initial_hosted_validation": {
+      "source_head": "5b0b1b71613520f04f1659c995b38db981ae1b80",
+      "tested_merge": "85ae4321d2134fafc4cd982b903279e247c37a5a",
+      "run_id": 46760936359,
+      "status": "failed_windows_fixture_newline_translation",
+      "linux_and_macos_full_gates": "passed",
+      "combined_coverage": "skipped"
+    },
+    "fixture_repair": {
+      "local_commit": "20b7f3fba8194461d804189ca65c07790e4145d0",
+      "remote_commit": "8914cda4c9cd15f9bf887ea8352b931e6a57b4ce",
+      "local_adapter_and_gate_regressions_passed": 224,
+      "independent_focused_cases_passed": 5,
+      "production_code_changed": false
+    },
+    "next_acceptance_action": "Observe normal corrected-head checks in PR233, retain unavailable security-runner evidence, and hand over to the existing sole integrator"
   }
 }
