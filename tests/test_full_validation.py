@@ -13,6 +13,7 @@ from tools.full_validation import CHECKS
 def test_full_validation_is_local_deterministic_and_matches_quality_gate() -> None:
     modules = [command[2] for command in CHECKS]
     assert all(command[:2] == (sys.executable, "-m") for command in CHECKS)
+    assert all(command[-3:] == ("tools", "tests", "adapters") for command in CHECKS[:3])
     assert modules == [
         "ruff",
         "ruff",
