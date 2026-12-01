@@ -1,0 +1,80 @@
+{
+  "schema": "scratch-granite-postprocessing-1.0",
+  "inference_rerun": false,
+  "model_loaded_or_executed": false,
+  "inference_environment_modified": false,
+  "source_pixel_alignment_admitted": false,
+  "support_or_clinical_qualification": false,
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "preregistered_manifest_sha256": "3431d080e51ee8715ffabbff5c077a7998a9ea051311f241e45f3d1538ea4945",
+  "raw_sha256": "56fedbbea272891b397347a5d9d668d48b0f2ff342742265d852377ef96fa317",
+  "parser_input_sha256": "16daba19bbc291e02d445f78d70d1005d343b2d532aa15afc0a39b2c3d5b4d4e",
+  "transformation": "remove exactly one terminal <|end_of_text|> token; no XML repair",
+  "parser_options": {
+    "page_no": 1,
+    "max_xml_bytes": 4096,
+    "max_xml_depth": 16,
+    "max_xml_elements": 128,
+    "repair_unescaped_text": false
+  },
+  "deserialize_seconds": 0.0007223020002129488,
+  "outputs": [
+    {
+      "filename": "docling-document.json",
+      "bytes": 1780,
+      "sha256": "61d72981c0308fab0e519ca6d3dc1fa821f8442222a60513800a23267f488125"
+    },
+    {
+      "filename": "docling-markdown.md",
+      "bytes": 29,
+      "sha256": "2ca4e2ec7938f02719f53f8b6ca6723cdaa13121aceec99359a9f31e87871a9f"
+    },
+    {
+      "filename": "docling-texts.json",
+      "bytes": 36,
+      "sha256": "0f91f5bc77c84b2a7244e2b2e8efa7c68e1d3826e2834c6ffce0e8dd205101da"
+    }
+  ],
+  "parsed_page_sizes": {
+    "1": {
+      "width": 512.0,
+      "height": 512.0
+    }
+  },
+  "coordinate_scope": "upstream default DocLang coordinate frame only; not mapped or validated against source pixels",
+  "text_diagnostic": {
+    "reference_sha256": "dcae7c9c0a8b19f22d90a7f238d925e07255cfabbfa73639e5a5d29c3ab6f3e9",
+    "reference_read_after_producer_exit": true,
+    "authored_document_families": 1,
+    "paired_page_count": 1,
+    "selected_page_number": 1,
+    "expected_lines": [
+      "[Case ID]",
+      "[RN B] gave 12 mg."
+    ],
+    "observed_text_items": [
+      "[Case ID]",
+      "[RN B] gave 12 mg."
+    ],
+    "exact_text_and_item_order_match": true,
+    "raw_literal_line_containment_and_order": true,
+    "reference_authorship": "separate agent, correlated agent panel; not independent human or scientific gold",
+    "layout_scored": false,
+    "timeline_semantics_scored": false,
+    "metric_scope": "descriptive check on one visible invented page; no population accuracy estimate"
+  },
+  "status": "upstream_deserialization_completed",
+  "wall_seconds": 1.358598893000817,
+  "peak_rss_bytes": 106299392,
+  "cpu_user_seconds": 1.391192,
+  "cpu_system_seconds": 0.31052799999999997
+}

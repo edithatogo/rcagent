@@ -4,10 +4,12 @@
 - Base: `eec2e8c88e421b1845e16a10e9fc1b66c964a176`; created 2 December 2026, Australia/Brisbane.
 - Fresh until: a change to consumed evidence contracts, source pins or ownership.
 - Privacy: invented fixtures and public source metadata only.
+- Current follow-up base: `341b35780e42bfa109346b0164b3c643bc86b42b`.
 - Context budget: AGENTS, CONSTRAINTS, this track, existing timeline study and
   directly consumed D0/D2/D3/D5/benchmark helpers; load no clinical records.
 - Owned files: the track and context pack; `tools/timeline_comparison.py`,
-  its focused test and optional invented fixture. Integration owns shared navigation.
+  its focused test and optional invented fixture; `tools/timeline_execution.py`,
+  its focused test and frozen execution fixture. Integration owns shared navigation.
 
 ## Objective and acceptance
 
@@ -33,4 +35,7 @@ The first adapter is received through PR #228, merge
 [receiving receipt](../reconciliation/20261202-document-timeline.md) binds exact
 source/fixture identities, review and hosted checks. Continue only the later
 ready work packages; actual dataset/model/device admission remains open. Revert
-the adapter and registration independently of previous study receipts.
+the adapter and registration independently of previous study receipts. The
+[execution follow-up](../reconciliation/20261202-execution-followup.md) records
+the actual rules/control increment, complete ledger and reviewed limitations.
+TC04 remains partial; no learned temporal or frontier model was executed by it.

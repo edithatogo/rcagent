@@ -1,0 +1,130 @@
+{
+  "schema_version": "execution-followup-1.0",
+  "observed_on": "2026-12-02",
+  "date_basis": "Australia/Brisbane",
+  "baseline_commit": "341b35780e42bfa109346b0164b3c643bc86b42b",
+  "reviewed_integrated_source_commit": "dde3fe48a5ce83073cc4d6b65524f7842b9fcd57",
+  "state": "reviewed_pending_hosted_receiving",
+  "source_sha256": {
+    "tools/timeline_execution.py": "e013ab2cce604f2026aef848883f3c65793ebdd7dc500d8297be28efdc54ac1c",
+    "tests/test_timeline_execution.py": "c62cadda45de7f4ab0b5b0e66dda5e07fab2ac876ff4afa8d3b712d022a67778",
+    "tests/fixtures/timeline-execution.json": "22f6e4b1342d4ca6e62de9ba58736bd824044b9bd2efca17a37661ae6dc12909",
+    "tools/native_document_probe.py": "e998b756e07b9126ee41a7223af066c6a326118f81d2db6083665b1b961230cc",
+    "tests/test_native_document_probe.py": "41a7165c2bdf50eb4cd8a0ec6c9d013fdf4161213e31c8a468c62ab725d63fd9",
+    "tests/fixtures/native-document/reference.json": "dcae7c9c0a8b19f22d90a7f238d925e07255cfabbfa73639e5a5d29c3ab6f3e9",
+    "tests/fixtures/native-document/observed.json": "1887419b301079b328e1f8888ebbb3bea07a2be78716b9719f808e24bf3698f3",
+    "tests/fixtures/native-document/source.pdf": "4d381ec0ae31384e59babbac570ed31c68e34f24964e863b7ce50efb2178d00e"
+  },
+  "scientific_scope": "visible invented development; no sealed holdout, clinical or general capability qualification",
+  "timeline": {
+    "cases": 14,
+    "authored_family_labels": 13,
+    "attempts": 28,
+    "known_slots_per_arm": 44,
+    "unknown_slots_per_arm": 40,
+    "rules_correct_known": 39,
+    "rules_completed": 11,
+    "rules_abstained": 2,
+    "rules_failed": 1,
+    "control_abstained": 14,
+    "unknown_overclaims": 0,
+    "learned_model_runs": 0,
+    "receipt": "evaluation/results/timeline-execution-20261202/author-execution.json"
+  },
+  "native_document": {
+    "documents": 1,
+    "pages": 2,
+    "exact_page_text": 2,
+    "unique_regions_matched": 4,
+    "coarse_regions_contained": 4,
+    "exact_page_order": 2,
+    "execution_receipt": "evaluation/results/native-document-20261202/experiment.json",
+    "execution_receipt_sha256": "6d40cea194ef1ea64530bbf134f86552bfd879d11983be9abe356b9a38db8d1e",
+    "supplied_observation_authenticates_execution": false
+  },
+  "model": {
+    "candidate_id": "granite_docling_v2_500m",
+    "revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+    "attempts_declared_and_observed": 1,
+    "completed": 1,
+    "paired_native_model_pages": 1,
+    "authored_documents": 1,
+    "generated_tokens": 28,
+    "reached_eos": true,
+    "generation_seconds": 4.200807983999766,
+    "child_wall_seconds": 11.433340369001598,
+    "rusage_peak_rss_bytes": 3827593216,
+    "reference_text_items_exact": 2,
+    "pixel_alignment_admitted": false,
+    "runtime_supported": false,
+    "consumer_laptop_measured": false,
+    "github_actions_model_run": false,
+    "receipt": "evaluation/results/granite-docling-500m-20261202/receipts/infer.json",
+    "preregistered_manifest_sha256": "61655ae64747e2de5af196eabf68e804dd47322622c918354d29528bd542b559",
+    "handoff_zip_sha256": "0c3a58e26db49faec3427bffa3e8c05b30f7f5f24f1468960029e42bb33c9ad0",
+    "source_pixel_geometry": "unadmitted; processor and deserializer use a 512x512 frame, source is 512x384",
+    "guard": "0.2-second sampling and termination thresholds; not hard RSS/cgroup enforcement",
+    "attempt_integrity": "observed single attempt; historical paths can be overwritten; no immutable attempt ledger",
+    "source_integrity": "verified on-disk snapshots; no loaded-code attestation"
+  },
+  "postprocessing": {
+    "docling_core": "2.109.0",
+    "doclang": "0.10.1",
+    "inference_rerun": false,
+    "xml_repair": false,
+    "exact_text_items": 2,
+    "manifest_sha256": "3431d080e51ee8715ffabbff5c077a7998a9ea051311f241e45f3d1538ea4945"
+  },
+  "agent_reviews": [
+    {
+      "reviewer": "document_eval_review",
+      "scope": "timeline execution source, fixture and tests",
+      "focused_tests_passed": 28,
+      "blocking_findings": 0,
+      "author_overlap": "separate document lane"
+    },
+    {
+      "reviewer": "conductor_followup_audit",
+      "scope": "native document source/fixtures/receipt, pure replay and three negative checks; frozen model artifacts/scripts/output",
+      "blocking_findings": 0,
+      "author_overlap": "separate timeline lane"
+    },
+    {
+      "reviewer": "root",
+      "scope": "integration, both source boundaries, frozen references, scope and evidence reconciliation",
+      "blocking_findings": 0,
+      "author_overlap": "Conductor integration; no authorship of adapter sources"
+    }
+  ],
+  "review_limits": "correlated agent engineering panel, not independent human, clinical, legal or policy acceptance",
+  "local_validation": {
+    "command": "uv run --no-sync python -m tools.full_validation",
+    "state": "failed",
+    "static_and_repository_gates": "passed",
+    "typing_diagnostics": 0,
+    "typing_debt": 0,
+    "deterministic_regression_cases": 7,
+    "pytest_passed": 4120,
+    "pytest_failed": 52,
+    "pytest_skipped": 12,
+    "branch_coverage_percent": 93.85,
+    "failure": "existing socket/process tests: host denies AF_UNIX sockets; supported hosted tests remain enabled",
+    "log_sha256": "6549019e9ade1f80d51cf326e2db044eb84aabfa931f02e0809cb13ce6375de6",
+    "bandit_note": "gate passed with warnings from unchanged suppression comments; no new suppression or allowance"
+  },
+  "required_hosted_checks": "pending",
+  "receiving": "pending",
+  "qualified_capabilities": 0,
+  "real_cases_processed": 0,
+  "dataset_payloads_downloaded": 0,
+  "open_work_packages": [
+    "DE03",
+    "DE04",
+    "DE05",
+    "DE06",
+    "TC03",
+    "TC04",
+    "TC05",
+    "TC06"
+  ]
+}

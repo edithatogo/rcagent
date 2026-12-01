@@ -13,3 +13,9 @@ D0–D5 contracts and assurance. Track 14 owns policy applicability, Track 17
 native decisions and Track 18 presentation. The first increment uses invented
 fixtures and no model. Current receiving evidence is recorded in the
 [2 December reconciliation](../../reconciliation/20261202-document-timeline.md).
+
+The [execution follow-up](../../reconciliation/20261202-execution-followup.md)
+records actual native extraction on two invented pages and one pinned 500M CPU
+attempt on their shared first page. DE03 remains partial; upstream DocLang
+coordinates, broader documents and actual target-device performance still need
+qualification. The pure mapping evaluator does not authenticate execution.

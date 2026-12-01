@@ -1,0 +1,57 @@
+{
+  "schema_version": "native-document-reference-1.0",
+  "data_class": "invented-visible-development",
+  "reference_origin": "literal-authored-before-producer",
+  "case_id": "[Case ID]",
+  "source_sha256": "sha256:4d381ec0ae31384e59babbac570ed31c68e34f24964e863b7ce50efb2178d00e",
+  "text_view": "CRLF-to-LF-only",
+  "layout_scope": "coarse authored line-region containment, not glyph or pixel-perfect gold",
+  "pages": [
+    {
+      "id": "page-1",
+      "number": 1,
+      "width_px": 512,
+      "height_px": 384,
+      "expected_text": "[Case ID]\n[RN B] gave 12 mg.",
+      "regions": [
+        {
+          "id": "heading-1",
+          "text": "[Case ID]",
+          "container_bbox": [32, 32, 480, 88]
+        },
+        {
+          "id": "line-1",
+          "text": "[RN B] gave 12 mg.",
+          "container_bbox": [32, 112, 480, 168]
+        }
+      ],
+      "reading_order": ["heading-1", "line-1"]
+    },
+    {
+      "id": "page-2",
+      "number": 2,
+      "width_px": 512,
+      "height_px": 384,
+      "expected_text": "Café review\n[Clinician A] planned review.",
+      "regions": [
+        {
+          "id": "heading-2",
+          "text": "Café review",
+          "container_bbox": [32, 32, 480, 88]
+        },
+        {
+          "id": "line-2",
+          "text": "[Clinician A] planned review.",
+          "container_bbox": [32, 112, 480, 168]
+        }
+      ],
+      "reading_order": ["heading-2", "line-2"]
+    }
+  ],
+  "limitations": [
+    "Authored visible development examples; no sealed holdout or independent clinical outcomes.",
+    "The text labels and coarse line regions were written before extractor implementation or extraction.",
+    "A shared document generator and style do not establish independent document families.",
+    "No scanned OCR, table structure, chart interpretation or document-wide reading-order qualification."
+  ]
+}

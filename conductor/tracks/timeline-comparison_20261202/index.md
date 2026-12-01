@@ -13,3 +13,9 @@ D0–D5 contracts and assurance. Track 14 owns policy applicability, Track 17
 native decisions and Track 18 presentation. The first increment uses invented
 fixtures and no model. Current receiving evidence is recorded in the
 [2 December reconciliation](../../reconciliation/20261202-document-timeline.md).
+
+The [execution follow-up](../../reconciliation/20261202-execution-followup.md)
+records actual rules/control execution with complete attempts on newly frozen
+invented references. TC04 remains partial: this result does not execute a learned
+temporal model or frontier comparator. Temporal dataset and label admission
+remains with Track 12.

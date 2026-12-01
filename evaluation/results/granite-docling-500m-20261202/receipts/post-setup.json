@@ -1,0 +1,57 @@
+{
+  "schema": "scratch-granite-post-setup-1.0",
+  "stages": [
+    {
+      "stage": "post-resolve",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "compile",
+        "--python",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "--generate-hashes",
+        "--no-cache",
+        "requirements-post.in",
+        "--output-file",
+        "requirements-post.lock"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 15.264140129089355,
+      "disk_free_after": 10543357952
+    },
+    {
+      "stage": "post-venv",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "venv",
+        "--python",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        ".post-venv"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.06432008743286133,
+      "disk_free_after": 10543267840
+    },
+    {
+      "stage": "post-install",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "sync",
+        "--python",
+        "/workspace/scratch/rcagent-granite-smoke-20261202/.post-venv/bin/python",
+        "--require-hashes",
+        "--no-cache",
+        "requirements-post.lock"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.914585113525391,
+      "disk_free_after": 10375917568
+    }
+  ],
+  "failure": null,
+  "inference_environment_modified": false,
+  "inference_rerun": false,
+  "preregistered_manifest_sha256": "61655ae64747e2de5af196eabf68e804dd47322622c918354d29528bd542b559",
+  "post_lock_sha256": "429d9f966d9da6b2f29bb739bce7f1ff7887f7d76580fd75238070bb4a451a7c"
+}

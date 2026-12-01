@@ -37,6 +37,12 @@ They deliver the existing Track 12 study under Track 13 assurance. Granite
 conversion, visual extraction and retrieval candidates remain unqualified;
 model-free synthetic implementation and actual model studies have separate receipts.
 
+The [execution follow-up](./reconciliation/20261202-execution-followup.md) adds
+actual rules/control execution, a frozen native-PDF experiment and one pinned
+Docling 500M CPU attempt with separately pinned upstream deserialization. Those
+bounded development results leave dataset, geometry, device and clinical
+qualification open; the source and receiving states are recorded separately.
+
 ## Execution Records
 
 - [Active Tracks](./tracks/)
