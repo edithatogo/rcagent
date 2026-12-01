@@ -4,9 +4,9 @@
   "type": "research",
   "status": "in_progress",
   "created_at": "2026-11-16",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-02",
   "date_basis": "requested_client_date_Australia_Brisbane",
-  "description": "DM01 merged as source/study freeze; DM02 opt-in model-free contracts and review repair await current-base qualification and shared receiving acknowledgement. DM03–DM11 remain pending.",
+  "description": "DM01 and isolated DM02 contracts are merged; actual model/runtime qualification and shared production-registry receiving agreement remain open.",
   "workstream": "data-models-evaluation",
   "repositories": [
     "edithatogo/rcagent"
@@ -31,7 +31,7 @@
     "parent_issue": "https://github.com/edithatogo/rcagent/issues/3",
     "coordination_issue": "https://github.com/edithatogo/rcagent/issues/125",
     "branch": "docs/decision-models-spec-plan-20261116",
-    "registration_state": "dm01_merged_dm02_pending_acceptance",
+    "registration_state": "dm01_and_isolated_dm02_merged",
     "pull_request": "https://github.com/edithatogo/rcagent/pull/147",
     "issue": "https://github.com/edithatogo/rcagent/issues/207",
     "current_pull_request": "https://github.com/edithatogo/rcagent/pull/153",
@@ -39,7 +39,7 @@
     "dm02_pr": "https://github.com/edithatogo/rcagent/pull/153"
   },
   "portfolio_number": {
-    "status": "allocated_pending_PR143_receipt",
+    "status": "allocated_received_PR143",
     "number": 17,
     "reconciliation": "../../reconciliation/20261130-issues.md"
   },
@@ -87,7 +87,7 @@
       "depends_on": [
         "DM01"
       ],
-      "status": "in_progress_existing_PR153_pending_acceptance"
+      "status": "isolated_contracts_merged_shared_mapping_open"
     },
     {
       "id": "DM03",
@@ -178,19 +178,15 @@
     "Shared production-contract and registry mapping acceptance remains with the existing coordinator; an isolated companion merge cannot supply this acceptance"
   ],
   "verification": {
-    "status": "dm01_documentation_and_agent_checks_passed_hosted_pending",
-    "scope": "context_source_admission_and_synthetic_protocol_only",
-    "receipt": "./dm01/verification.md",
+    "status": "isolated_DM01_DM02_source_received",
+    "scope": "model-free companion contracts only",
     "model_runs": 0,
     "qualified_capabilities": 0,
     "real_cases_processed": 0,
     "clinical_validation": "not_performed",
-    "implementation_tasks_completed": 3,
-    "checkpoints_completed": 1,
-    "pending_task_and_checkpoint_markers": 39,
-    "agent_review": "./dm01/verification.json",
-    "full_validation": "local_failed_existing_socket_restriction; exact-head hosted evidence required",
-    "hosted_ci": "DM01 merged; DM02 previous head 83faa900 passed 16 non-offline checks, offline security queued; review repair/current-base candidate pending fresh checks."
+    "receipt": "../../reconciliation/20261202-document-timeline.md",
+    "shared_production_mapping_accepted": false,
+    "historical_receipt": "./dm01/verification.md"
   },
   "sources": "./sources.md",
   "contract_proposal": "./contracts.md",
@@ -258,15 +254,17 @@
   },
   "track_number": 17,
   "latest_reconciliation": {
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "dm01_pr": 147,
     "dm01_merged": true,
-    "dm01_merge": "96c6fe25ecdaf07875ae205ba74d6404314085f2",
     "dm02_pr": 153,
-    "dm02_source": "5b00ab7bb65a069d75cd137c81323635744476c2",
-    "dm02_accepted": false,
+    "dm02_source": "fea62f2dadb189a639d5644ee959e49be4cc1f01",
+    "dm02_merge": "5cd9f558220fd4a5e9c41502f290b0ee9431b9de",
+    "dm02_isolated_contracts_received": true,
+    "shared_production_mapping_accepted": false,
     "model_qualification": false,
-    "historical_verification_fields": "Retained as dated publication observations; this current reconciliation supersedes their pending DM01 delivery state."
+    "receipt": "../../reconciliation/20261202-document-timeline.md",
+    "historical_verification_fields": "Dated initial observations retained; current reconciliation records actual isolated merge only."
   },
   "historical_authorisation": {
     "date": "2026-11-17",
@@ -290,12 +288,42 @@
     "synthetic_matrix": "../../../tests/test_decision_model_contract_matrix.py",
     "coordinator_handoff": "https://github.com/edithatogo/rcagent/issues/125#issuecomment-6943868352",
     "shared_receiving_state": "requested_not_yet_accepted",
-    "source_state": "implementation_and_review_in_progress",
+    "source_state": "isolated_source_merged_PR153",
     "runtime_models_executed": 0,
     "clinical_cases_processed": 0,
     "production_registry_mutations": 0,
     "receiving_base_commit": "b2e47f6b9476dd60d6f3aba1feeba53e9cbd00de",
     "previous_reviewed_head": "83faa9004724b45c31d23c24c9a3ee0fc4226c7e",
-    "review_state": "five_review_findings_repair_candidate_pending_exact_head_checks_and_independent_review"
+    "review_state": "final_source_received_with_existing_limits",
+    "final_source_head": "fea62f2dadb189a639d5644ee959e49be4cc1f01",
+    "merge_commit": "5cd9f558220fd4a5e9c41502f290b0ee9431b9de"
+  },
+  "reconciliation_history": [
+    {
+      "date": "2026-11-30",
+      "dm01_pr": 147,
+      "dm01_merged": true,
+      "dm01_merge": "96c6fe25ecdaf07875ae205ba74d6404314085f2",
+      "dm02_pr": 153,
+      "dm02_source": "5b00ab7bb65a069d75cd137c81323635744476c2",
+      "dm02_accepted": false,
+      "model_qualification": false,
+      "historical_verification_fields": "Retained as dated publication observations; this current reconciliation supersedes their pending DM01 delivery state."
+    }
+  ],
+  "historical_verification": {
+    "status": "dm01_documentation_and_agent_checks_passed_hosted_pending",
+    "scope": "context_source_admission_and_synthetic_protocol_only",
+    "receipt": "./dm01/verification.md",
+    "model_runs": 0,
+    "qualified_capabilities": 0,
+    "real_cases_processed": 0,
+    "clinical_validation": "not_performed",
+    "implementation_tasks_completed": 3,
+    "checkpoints_completed": 1,
+    "pending_task_and_checkpoint_markers": 39,
+    "agent_review": "./dm01/verification.json",
+    "full_validation": "local_failed_existing_socket_restriction; exact-head hosted evidence required",
+    "hosted_ci": "DM01 merged; DM02 previous head 83faa900 passed 16 non-offline checks, offline security queued; review repair/current-base candidate pending fresh checks."
   }
 }

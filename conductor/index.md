@@ -28,6 +28,15 @@ R01 was merged through PR #208. The current bounded increment is the
 reconciliation, synthetic linkage and matched model/dataset comparison under
 the existing Track 12/13 owners. See the [1 December receipt](./reconciliation/20261201-timeline.md).
 
+## Current document and comparison delivery
+
+[2 December reconciliation](./reconciliation/20261202-document-timeline.md)
+registers [Track 19 document evidence](./tracks/document-evidence_20261202/index.md)
+and [Track 20 timeline comparison](./tracks/timeline-comparison_20261202/index.md).
+They deliver the existing Track 12 study under Track 13 assurance. Granite
+conversion, visual extraction and retrieval candidates remain unqualified;
+model-free synthetic implementation and actual model studies have separate receipts.
+
 ## Execution Records
 
 - [Active Tracks](./tracks/)
