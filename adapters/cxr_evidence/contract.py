@@ -35,7 +35,8 @@ def text_field(value: JsonObject, key: str) -> str:
 
 
 def number(value: object) -> float:
-    if type(value) not in (int, float) or not isinstance(value, (int, float)):
+    # Narrow for static checking, then exclude bool and numeric subclasses.
+    if not isinstance(value, (int, float)) or type(value) not in (int, float):
         raise ValueError("invalid CXR numeric field")
     if not math.isfinite(value):
         raise ValueError("non-finite CXR number")

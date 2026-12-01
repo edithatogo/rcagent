@@ -39,7 +39,8 @@ def _document(value: object) -> JsonObject:
     abstentions = document["abstentions"]
     if not is_array(abstentions):
         raise ValueError("invalid CXR abstentions")
-    document["abstentions"] = sorted(abstentions, key=str)
+    abstentions = sorted(abstentions, key=str)
+    document["abstentions"] = abstentions
     if status == "not_configured":
         if identity is not None or result is not None or abstentions != ["backend_unavailable"]:
             raise ValueError("inconsistent CXR backend status")

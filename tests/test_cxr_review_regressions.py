@@ -55,3 +55,33 @@ def test_saved_receipt_rejects_nonfinite_unknown_property_and_invalid_utf8() -> 
         CxrEvidenceReceipt(json.dumps(document).encode())
     with pytest.raises(ValueError, match="invalid CXR receipt JSON"):
         CxrEvidenceReceipt(b"\xff")
+
+
+def test_quality_abstention_order_does_not_change_receipt_identity() -> None:
+    image = accepted_image(rotation="limited", inspiration="unknown")
+    backend = SyntheticBackend()
+    receipt = build_receipt(image, context=evidence_context(image), backend=backend)
+    document = receipt.to_dict()
+    document["abstentions"] = ["unknown_quality", "limited_quality"]
+
+    restored = CxrEvidenceReceipt.from_document(document)
+    assert restored.to_json() == receipt.to_json()
+    assert restored.sha256 == receipt.sha256
+    assert CxrEvidenceReceipt(json.dumps(document).encode()).to_json() == receipt.to_json()
+    assert document["abstentions"] == ["unknown_quality", "limited_quality"]
+    assert backend.seen == []
+
+
+@pytest.mark.parametrize(
+    "reasons", [[], ["limited_quality"], ["unknown_quality"], ["backend_unavailable"]]
+)
+def test_quality_abstention_canonicalisation_still_rejects_incorrect_reasons(
+    reasons: list[str],
+) -> None:
+    image = accepted_image(rotation="limited", inspiration="unknown")
+    document = build_receipt(
+        image, context=evidence_context(image), backend=SyntheticBackend()
+    ).to_dict()
+    document["abstentions"] = reasons
+    with pytest.raises(ValueError, match="inconsistent CXR quality abstention status"):
+        CxrEvidenceReceipt.from_document(document)
