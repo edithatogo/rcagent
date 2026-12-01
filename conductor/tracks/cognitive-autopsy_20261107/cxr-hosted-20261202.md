@@ -92,8 +92,9 @@ coverage artifact's digest matched the workflow artifact digest.
 
 Two separate agents added 72 public-API adversarial cases: 26 for malformed PNG
 or DICOM envelopes and source/rendering binding, and 46 for contradictory saved
-receipts, resource limits and UTC overflow. They use the real decoders and
-validators, without mocks or manufactured access to unreachable private guards.
+receipts, resource limits and UTC overflow. They exercise the real decoders and
+validators, without production monkeypatching or private guard calls. The
+injected synthetic backend supplies fixed invented signals.
 No new production defect was found, and no production or coverage configuration
 changed.
 
@@ -133,8 +134,9 @@ The connected GitHub service recreated commits because local Git had no push
 credential. Every remote tree exactly matched the corresponding local tree,
 including the ADR-only first commit, implementation, original verification,
 current-master merge, interpreter-metadata correction and review repair. The
-JSON receipt records the complete mapping. Commit metadata differs; code and
-document content are not silently substituted.
+JSON receipt records the implementation mapping; the PR description extends
+it for this follow-up. Commit metadata differs; code and document content are
+not silently substituted.
 
 A continuation reviewer found that the original JSON receipt captured system
 Python 3.12.16 instead of the actual uv interpreter. Retained benchmark and
