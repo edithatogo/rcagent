@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 CHECKS: tuple[tuple[str, ...], ...] = (
-    (sys.executable, "-m", "ruff", "check", "tools", "tests"),
-    (sys.executable, "-m", "ruff", "format", "--check", "tools", "tests"),
-    (sys.executable, "-m", "ty", "check", "tools", "tests"),
+    (sys.executable, "-m", "ruff", "check", "tools", "tests", "adapters/cxr_evidence"),
+    (sys.executable, "-m", "ruff", "format", "--check", "tools", "tests", "adapters/cxr_evidence"),
+    (sys.executable, "-m", "ty", "check", "tools", "tests", "adapters/cxr_evidence"),
     (sys.executable, "-m", "basedpyright", "--baselinemode=discard"),
     (sys.executable, "-m", "tools.quality_gate", "baseline"),
     (sys.executable, "-m", "tools.quality_gate", "security"),

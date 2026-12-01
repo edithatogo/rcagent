@@ -37,3 +37,11 @@ Status: planned research and implementation; no model or clinical capability is 
 - [Component-refinement evidence and agent reviews](./refinement-evidence.md)
 - [Recommendation incorporation and owner handoffs](./incorporation-map.md)
 - [Owner-incorporation verification and review receipt](./incorporation-evidence.md)
+
+## Optional synthetic image evidence
+
+The [CXR adapter ADR](../../../docs/adr/cxr-evidence-adapter.md) and
+[implementation receipt](./cxr-evidence-20261202.md) record the 2 December owner
+request. This is a bounded software contract under Track 12/13 ownership;
+the image capability remains research-disabled and the qualified model set does
+not change. Track 14 may consume it only after separate applicable qualification.

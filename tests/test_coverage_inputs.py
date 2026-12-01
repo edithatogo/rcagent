@@ -101,17 +101,52 @@ def test_corrupt_database_rejection_closes_its_connection(matrix: tuple[Path, Pa
 
 
 @pytest.mark.parametrize(
-    "filename", ["/tmp/sample.py", "tools/../sample.py", "unrelated.py", "tools/missing.py"]
+    "filename",
+    [
+        "/tmp/sample.py",
+        "tools/../sample.py",
+        "unrelated.py",
+        "tools/missing.py",
+        "adapters/other/sample.py",
+        "adapters/cxr_evidence/../sample.py",
+        "adapters/cxr_evidence_suffix/sample.py",
+        "adapters/cxr_evidence/missing.py",
+    ],
 )
 def test_foreign_or_missing_source_cannot_supply_coverage(
     matrix: tuple[Path, Path], filename: str
 ) -> None:
     repository, directory = matrix
+    if filename in {
+        "adapters/other/sample.py",
+        "adapters/cxr_evidence/../sample.py",
+        "adapters/cxr_evidence_suffix/sample.py",
+    }:
+        # Existing files must still fail the precise adapter scope/traversal guard.
+        source = repository / filename
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text("value = 1\n", encoding="utf-8")
     path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
     path.unlink()
     write_data(path, filename=filename)
-    with pytest.raises(ValueError, match="outside the current tools"):
+    with pytest.raises(ValueError, match="outside the current quality scope"):
         validate_inputs(directory, repository=repository)
+
+
+@pytest.mark.parametrize(
+    "filename", ["adapters/cxr_evidence/sample.py", r"adapters\cxr_evidence\sample.py"]
+)
+def test_cxr_adapter_measurements_are_included_in_matrix_coverage(
+    matrix: tuple[Path, Path], filename: str
+) -> None:
+    repository, directory = matrix
+    adapter = repository / "adapters/cxr_evidence/sample.py"
+    adapter.parent.mkdir(parents=True)
+    adapter.write_text("value = 1\n", encoding="utf-8")
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=filename)
+    assert len(validate_inputs(directory, repository=repository)) == len(MATRIX_ARTIFACTS)
 
 
 def test_missing_input_directory_cannot_pass(tmp_path: Path) -> None:

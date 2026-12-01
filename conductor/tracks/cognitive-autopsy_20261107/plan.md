@@ -12,6 +12,10 @@ Continue automatically through ready tasks, agent review and bounded rework. Do 
 
 - [x] Reconcile capture/extraction/distribution ownership, add bounded generic owner plans, resolve the four planning ambiguities, and verify the planning handoff. [Coverage and handoffs](./incorporation-map.md); [verification and delivery limits](./incorporation-evidence.md). Existing implementation leaves remain pending; hosted integration is recorded by the exact-head PR checks.
 
+## Optional CXR evidence contract — 2026-12-02
+
+- [~] Implement the owner's ADR-first optional synthetic CXR receipt, image admission, account/timeline cross-references and overlay exporter; retain [verification and agent-review evidence](./cxr-evidence-20261202.md). This is bounded software work, with zero qualified models and no real-image or clinical execution.
+
 ## Phase 1: Snapshot, contracts and frozen design — target days 1–2
 
 The [16 November repository-review refinement](../frontier-assurance_20261113/recommendations-20261116.md)
