@@ -4,11 +4,15 @@
 
 - [x] Implement and independently agent-review the optional, synthetic-only
   spirometry evidence component under the
-  [ADR](../../../docs/adr/spirometry-adapter.md). All 227 focused tests pass.
+  [ADR](../../../docs/adr/spirometry-adapter.md). All 269 focused tests pass.
   [Delivery evidence](./spirometry-evidence-20261202.md).
-- [~] Complete the existing hosted Quality matrix. Local full validation reached
-  93.80% branch-enabled coverage; its 52 Unix-socket/process failures reproduce
-  on the untouched base. The full gate remains unsuccessful locally.
+- [x] Complete the existing hosted Quality matrix on `1af29c9`: all nine jobs,
+  four platform/Python environments and combined coverage passed. The local
+  environment's 52 Unix-socket/process failures reproduce on the untouched base.
+- [x] Add and independently review 42 receipt-integrity tests after the separate
+  patch-coverage finding; preserve all coverage thresholds. The
+  [PR's exact-head checks](https://github.com/edithatogo/rcagent/pull/231) remain
+  authoritative for the follow-up's hosted result.
   This does not promote the existing scientific, model or clinical studies.
 
 The owner requested these repository and research updates on 2026-11-07 and confirmed existing HDC ethics approval. This plan schedules future implementation; unchecked items are not completed work.

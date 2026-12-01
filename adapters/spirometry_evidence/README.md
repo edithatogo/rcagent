@@ -90,10 +90,19 @@ same process must share it or use process isolation.
 ## Technical quality and patterns
 
 The Python API is `pipeline.build_receipt`. It accepts optional, explicitly
-source-linked `QualityEvidence`, `SessionDeclaration` and `ReferenceValues`.
+associated `QualityEvidence`, `SessionDeclaration` and `ReferenceValues`.
 The default has no operator evidence, complete inventory, acquisition order or
 reference values. Accordingly, a clean-looking scan normally produces unknown
 technical checks, no definitive session grade and `not_assessed` patterns.
+
+The `source_sha256` on a quality or inventory declaration identifies its
+supporting evidence source, which may differ from the report. Supplying that
+declaration to `build_receipt` explicitly associates it with this invocation's
+report and listed manoeuvres. The adapter validates those identifiers and
+records the association; it does not independently establish that the supporting
+evidence belongs to the report or detect accidental reuse across reports with
+the same manoeuvre identifiers. Standalone pre-associated evidence would need
+a separately validated target-report identity before such a contract is offered.
 
 Quality checks implement the supported ATS/ERS 2019 rules with conservative
 measurement intervals. FEV1 and FVC acceptability, usability and grades are

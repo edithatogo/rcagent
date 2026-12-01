@@ -160,5 +160,132 @@
     "output_receipt_sha256": "e93ef02ab1900c8e1fc4a8808a0c93b92745477d1f70e2f39b2244db29d2781a"
   },
   "hosted_quality_at_local_receipt": "not yet observed; assess exact review head separately",
-  "full_gate_waived": false
+  "full_gate_waived": false,
+  "hosted_quality_baseline": {
+    "head_sha": "1af29c9d802a5321f5f9d12802c40d3534a63f75",
+    "base_sha": "341b35780e42bfa109346b0164b3c643bc86b42b",
+    "run_id": 46748488937,
+    "run_url": "https://github.com/edithatogo/rcagent/actions/runs/46748488937",
+    "conclusion": "success",
+    "completed_at": "2026-12-02T07:31:42+10:00",
+    "jobs_passed": 9,
+    "matrix": [
+      {
+        "os": "Linux",
+        "python": "3.15.2",
+        "job_id": 143004778924,
+        "passed": 4346,
+        "skipped": 1,
+        "coverage_percent": 94.64
+      },
+      {
+        "os": "Linux",
+        "python": "3.11",
+        "job_id": 143004778853,
+        "passed": 4346,
+        "skipped": 1,
+        "coverage_percent": 94.64
+      },
+      {
+        "os": "macOS",
+        "python": "3.15.2",
+        "job_id": 143004778983,
+        "passed": 4346,
+        "skipped": 1,
+        "coverage_percent": 94.65
+      },
+      {
+        "os": "Windows",
+        "python": "3.15.2",
+        "job_id": 143004779032,
+        "passed": 4085,
+        "skipped": 262,
+        "coverage_percent_as_printed": 90,
+        "existing_platform_floor_deferred_to_union": true
+      }
+    ],
+    "combined_coverage": {
+      "job_id": 143009162861,
+      "required_databases": 4,
+      "coverage_percent_as_printed": 95,
+      "floor_percent": 90,
+      "conclusion": "success"
+    },
+    "mutation": {
+      "job_id": 143004778389,
+      "killed": 24,
+      "survived": 0,
+      "excluded_verdicts": 0
+    },
+    "profile": {
+      "job_id": 143004778116,
+      "synthetic_iterations": 300,
+      "conclusion": "success"
+    },
+    "separate_patch_check": {
+      "check_id": 143007034976,
+      "percent": 88.67,
+      "target_percent": 90,
+      "conclusion": "failure",
+      "result_is_separate_from_quality_workflow": true
+    }
+  },
+  "coverage_followup": {
+    "snapshot": "frozen source/test files in this receipt; published follow-up is identified by the PR head",
+    "production_python_changed": false,
+    "new_test_file": "tests/test_spirometry_receipt_integrity.py",
+    "new_test_count": 42,
+    "new_test_sha256": "378c066e8aa3fec9339cbd8188d018fd4d49b1a7bf4d8bc1bbfef216c7432e38",
+    "source_manifest": {
+      "adapters/spirometry_evidence/__init__.py": "b5d1f28a49105e9dc91e4c8146e16d5ca7ea0f072f296e804a5a7d1523fd103f",
+      "adapters/spirometry_evidence/__main__.py": "574a4b4671148a65fdb31781f0003fe3030e5148cba0f5e03540fd4e1775e154",
+      "adapters/spirometry_evidence/configuration.py": "26f322eca3a12b67d2d875fa71120d710aae025fa833ce9da74442be0a356769",
+      "adapters/spirometry_evidence/document.py": "da6f7641d79a90a1abac55740659252e0f1e96e108d327ad455d9eeb1e368946",
+      "adapters/spirometry_evidence/extraction.py": "c7afd926b30b970103f46cf9fac9c1d80cdacf67d4442e4ca27044471ea337a4",
+      "adapters/spirometry_evidence/models.py": "c87ff8e307271312427f9d05cefd4136289f18c17f7406aa865a3d8579294091",
+      "adapters/spirometry_evidence/pipeline.py": "190649470a8e01641a30da6ad3f470564e7028be5a3a5b156285a74006a48979",
+      "adapters/spirometry_evidence/quality.py": "86a460be808f2c1041658baad772dc40fad3d478f78fdef984f19a036777534e",
+      "adapters/spirometry_evidence/reference.py": "5a5cc2ad9e9e074a3de3a4647a388bfcfecc8cbfa06b94d3d7fe5e629ab61feb",
+      "adapters/spirometry_evidence/schemas.py": "9bda9e1bf13c15e8a703184e2c3ac57f61394ed019881bc1c0db799c8ac53099",
+      "adapters/spirometry_evidence/serialization.py": "4a4452a5950cdfd6d8bb2cc9a07db0e86ac90e9cb75c928741198a3693512dff",
+      "docs/adr/spirometry-adapter.md": "e2bd3e75f4acbc668c203c1343f0ed6c25b70f6903f059b28434c2730cc83526",
+      "tests/fixtures/synthetic_spirometry.py": "0ff1858908d2e7bb6adfe345d7e9d2a717d5130a43a7f9cd614b84b56bf37c1c",
+      "tests/test_spirometry_cli.py": "586240bbe2b83a2fa557c87da00737be735e7063ad9713871f4cbe1327adbe01",
+      "tests/test_spirometry_extraction.py": "fc7a8dcbc8dae78e6f783f7ed13500e04b1ddbfc7aaf5074bf45d5892ec817c8",
+      "tests/test_spirometry_models.py": "79e053eaa7b44073850881392f74183ee0f6fa5fe103a7ae41d6420aba0599b2",
+      "tests/test_spirometry_pipeline.py": "c632437f76478b7c4bb8662291ae812750fc0356905bf9bf66c8f49e4b161e7d",
+      "tests/test_spirometry_quality.py": "28ad6b8c62c28fb0545f099287d9a50883f98b8e9e70539ec158207c39c90af4",
+      "tests/test_spirometry_receipt_integrity.py": "378c066e8aa3fec9339cbd8188d018fd4d49b1a7bf4d8bc1bbfef216c7432e38",
+      "tests/test_spirometry_reference.py": "435cd7fd2b0ccb3733b9037c579ea44330018ca1fd39dfb5120dc03882b8aedf",
+      "tests/test_spirometry_serialization.py": "b97ba156ee868552c5e4b61aa3a36a331482e66d35854e7391427fd7a86d1de5"
+    },
+    "source_manifest_sha256": "7ae051326dba45b589bfd7a933039c940fc13f688c5a90f3f7b9a9d9db1b46d2",
+    "independent_focused_run": {
+      "command": "uv run --no-sync python -m pytest -q tests/test_spirometry_*.py",
+      "modules": 8,
+      "passed": 269,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "duration_seconds": 5.01,
+      "actual_local_ocr_executed": true
+    },
+    "focused_schema_coverage": {
+      "statements_covered": 228,
+      "statements_total": 230,
+      "branches_covered": 98,
+      "branches_total": 100,
+      "combined_percent": 98.79
+    },
+    "strict_checks": [
+      "Ruff correctness",
+      "Ruff format",
+      "ty",
+      "basedpyright zero errors warnings notes"
+    ],
+    "independent_review_blocking_findings": 0,
+    "thresholds_or_exclusions_changed": false,
+    "hosted_result_authority": "exact-head checks on https://github.com/edithatogo/rcagent/pull/231"
+  },
+  "supporting_source_contract": "Supporting-source digests may differ from the report; the caller explicitly asserts the report/manoeuvre association. The adapter records but does not independently establish that association or detect cross-report reuse with matching identifiers."
 }

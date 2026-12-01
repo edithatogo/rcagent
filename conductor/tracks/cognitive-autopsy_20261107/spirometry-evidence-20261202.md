@@ -3,12 +3,16 @@
 ## Outcome and scope
 
 Owner-requested synthetic engineering extension, 2 December 2026
-(Australia/Brisbane). The optional adapter is implemented and its 227 focused
-tests pass. The requested repository governance command passes. The requested
-full validation command remains unsuccessful in this execution environment:
+(Australia/Brisbane). The optional adapter is implemented and its 269 focused
+tests pass. The requested repository governance command passes. The complete
+hosted Quality matrix passed on review head `1af29c9`; its exact results are
+recorded below. The requested full validation command remains unsuccessful
+in this local execution environment:
 all 52 failing tests reproduce on the untouched base, with Unix-socket creation
 denied. These failures are retained; no test, security or coverage gate is waived.
-The existing hosted Quality workflow is the remaining complete-matrix gate.
+The subsequent coverage follow-up adds 42 receipt-integrity tests. Final checks
+are assessed on the exact head of [draft PR 231](https://github.com/edithatogo/rcagent/pull/231),
+including the separate changed-line coverage check.
 
 This receipt records engineering evidence, not clinical qualification or closure
 of Track 12, 13 or 14. See the [ADR](../../../docs/adr/spirometry-adapter.md),
@@ -46,8 +50,8 @@ Duplicate physical trace aliases cannot manufacture repeatability. Source,
 render, layout/OCR and analysis settings have separate identities. Printed
 values and curve estimates remain separate when they disagree.
 
-Stage 2 implements evidence-aware ATS/ERS technical checks and independent
-FEV1/FVC acceptability, usability and session grading. Missing evidence remains
+Stage 2 implements evidence-aware ATS/ERS technical checks and separate
+FEV1 and FVC acceptability, usability and session grading. Missing evidence remains
 unknown. Geometric cough-like reversal and abrupt-cutoff observations are
 candidate artefacts; a scan does not establish their clinical cause. The
 reference layer supplies deterministic LMS and LLN arithmetic for explicitly
@@ -77,7 +81,8 @@ evidence record.
 | Command or verification | Observed result |
 |---|---|
 | `uv run python -m tools.validate_repository` | Exit 0; repository governance validation passed |
-| All seven `tests/test_spirometry_*.py` modules, independent reviewer | 227 passed, zero skips, exit 0, 4.40 seconds |
+| Initial seven adapter test modules, independent reviewer | 227 passed, zero skips, exit 0, 4.40 seconds |
+| All eight adapter test modules after the coverage follow-up, independent reviewer | 269 passed, zero skips, exit 0, 5.01 seconds |
 | Ruff correctness and format, ty, strict basedpyright | Passed; 230 files formatted; zero typing errors, warnings or notes |
 | Empty typing-baseline ratchet, Bandit, Vulture, repository contracts | Passed; pre-existing Bandit comment warnings were retained |
 | Deterministic regression benchmark | All seven cases passed |
@@ -88,8 +93,8 @@ evidence record.
 | Installed CLI outside the source checkout | Wrote and validated a synthetic PDF receipt; exit 0 |
 | `git diff --check` | Passed |
 
-All pre-pytest stages of full validation passed. The 11 full-suite skips are
-existing conditional tests; all 227 adapter tests ran in the focused check.
+All pre-pytest stages of local full validation passed. The 11 full-suite skips
+are existing conditional tests; all 269 adapter tests ran in the latest focused check.
 The isolated wheel's base import works without Pillow. Installing its
 `spirometry` extra installs the two pinned optional dependencies, after which
 the installed CLI reads a generated PDF and its layout from a directory outside
@@ -121,8 +126,49 @@ This was a targeted baseline reproduction, not a full baseline repository run.
 The result establishes the same failure set on unmodified code; it neither
 proves every causal detail nor changes the full gate to a pass. No environment
 restriction was bypassed. Full socket/process tests remain enabled for supported
-CI runners. Hosted checks must be assessed against the exact review head; their
-outcome was not available when this local-validation receipt was written.
+CI runners. Hosted results were obtained after the local failure reconciliation
+and are recorded separately below.
+
+### Hosted matrix and coverage follow-up
+
+[Quality run 46748488937](https://github.com/edithatogo/rcagent/actions/runs/46748488937)
+passed all nine jobs on exact head
+`1af29c9d802a5321f5f9d12802c40d3534a63f75`, with base
+`341b35780e42bfa109346b0164b3c643bc86b42b`. It completed on 2 December 2026
+at 07:31:42 AEST. The later base contains additional tests, so its counts differ
+from the initial local run.
+
+| Hosted environment | Pytest result | Branch-enabled coverage |
+|---|---:|---:|
+| Linux, Python 3.15.2 | 4,346 passed, 1 skipped | 94.64% |
+| Linux, Python 3.11 | 4,346 passed, 1 skipped | 94.64% |
+| macOS, Python 3.15.2 | 4,346 passed, 1 skipped | 94.65% |
+| Windows, Python 3.15.2 | 4,085 passed, 262 skipped | 90% as printed; existing per-platform deferral |
+
+The combined gate verified all four branch databases, reported 95% rounded
+coverage and passed the unchanged 90% floor. Mutation killed all 24 mutants;
+the profiling gate completed its 300 synthetic round-trips. The stable Ubuntu
+aggregate, strict typing and prose jobs passed. The Linux/macOS skip is the
+optional local Tesseract test; actual OCR was exercised without skips locally.
+Windows retained its existing platform-dependent skips and supplied coverage
+to the required union gate.
+
+The separate Codecov patch check on that head reported 88.67% against a 90%
+target. It prompted 42 additional tests of meaningful receipt-integrity
+boundaries, not a threshold or exclusion change. The focused schema measurement
+then covered 228/230 statements and 98/100 branches: 98.79% combined coverage.
+The remaining guards are redundant with earlier rejection checks; tests do not
+bypass those checks to manufacture hits.
+
+Independent review found no blocking issue in the new tests, and all 269 adapter
+tests passed. Production Python is unchanged from the initial reviewed tree.
+The new test module digest is
+`378c066e8aa3fec9339cbd8188d018fd4d49b1a7bf4d8bc1bbfef216c7432e38`;
+the complete 21-file follow-up manifest digest is
+`7ae051326dba45b589bfd7a933039c940fc13f688c5a90f3f7b9a9d9db1b46d2`.
+The JSON record retains both snapshots. This receipt binds that follow-up's
+files; the PR's exact-head checks supply its hosted outcome. A green earlier
+matrix is not substituted for the follow-up's patch or matrix results.
 
 ## Agent review and resolved defects
 
@@ -146,7 +192,9 @@ untimed early cutoff, actual image artefact detection, the fixture's independent
 FEV1 clock, complete printed-row token retention, nested clinical-authority
 guards, analysis-configuration digest integrity, complete phase/manoeuvre
 coverage and duplicate physical attempts disguised by crop/tolerance changes.
-The published implementation's tree matches that review exactly.
+The published implementation's tree matches that review exactly. The subsequent
+42-case follow-up received a second independent review and focused run, as
+recorded above.
 
 ## Governance and remaining qualification
 
@@ -165,3 +213,9 @@ reference material, any model runner and real clinical operation each retain
 their separately governed admission requirements. Rollback and follow-up
 ownership are in the context pack; no merge or public release is part of this
 delivery receipt.
+
+Supporting evidence retains its own source digest, which may differ from the
+report. Supplying it to the API is an explicit caller assertion of association
+with the report and manoeuvre identifiers; hashing records that association but
+does not prove its factual correctness or detect reuse with another report
+using the same identifiers. The adapter guide now states that limitation.
