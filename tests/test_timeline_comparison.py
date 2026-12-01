@@ -294,11 +294,8 @@ def test_manifest_semantic_failures_even_with_new_digest(mutation: str) -> None:
 @pytest.mark.parametrize(
     "value",
     [
-        True,
-        False,
         float("nan"),
         float("inf"),
-        1.5,
         2**31,
         -(2**31) - 1,
         object(),
@@ -312,6 +309,18 @@ def test_non_json_and_unbounded_values_rejected(value: object) -> None:
     rows(attempts[0]["predictions"])[0]["value"] = value
     with pytest.raises(ValueError, match=ERROR):
         compare_timeline_attempts(manifest, attempts, expected_fingerprint=frozen)
+
+
+@pytest.mark.parametrize("value", [True, False, 1.5])
+def test_bounded_json_wrong_type_is_invalid_with_complete_denominators(value: object) -> None:
+    manifest, attempts, frozen = fixture()
+    rows(attempts[0]["predictions"])[0]["value"] = value
+    result = compare_timeline_attempts(manifest, attempts, expected_fingerprint=frozen)
+    rules = obj(obj(result["scores"])["rules-stub"])
+    assert result["attempts"] == 9
+    assert (rules["correct_known"], rules["eligible_known"], rules["attempts"]) == (4, 14, 3)
+    assert obj(rules["states"])["invalid"] == 1
+    assert all(obj(score)["eligible_known"] == 14 for score in obj(result["scores"]).values())
 
 
 @pytest.mark.parametrize(

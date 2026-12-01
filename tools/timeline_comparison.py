@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from itertools import combinations
+from math import isfinite
 
 from tools.evidence_core import canonical_bytes, fingerprint
 from tools.faw07_d0_demo import inspect_case
@@ -30,8 +31,12 @@ def _bounded(value: object, depth: int = 0) -> int:
         raise ValueError(_ERROR)
     if value is None:
         return 1
+    if kind is bool:
+        return 5
     if kind is int and isinstance(value, int) and -(2**31) <= value < 2**31:
         return 16
+    if kind is float and isinstance(value, float) and isfinite(value):
+        return 32
     if kind is str and isinstance(value, str):
         if len(value) > 16_384:
             raise ValueError(_ERROR)
