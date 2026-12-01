@@ -344,7 +344,25 @@ def test_forged_capture_fields_stop_before_second_slot(
 ) -> None:
     args, calls, capture = capture_fixture
 
-    def mutated(*parameters: *PrimaryArgs) -> ObjectMap:
+    def mutated(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        parameters: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         result = capture(*parameters)
         parent = result
         for component in field[:-1]:
@@ -371,7 +389,25 @@ def test_lost_or_replaced_journal_prevents_second_capture(
 ) -> None:
     args, calls, capture = capture_fixture
 
-    def damaged(*parameters: *PrimaryArgs) -> ObjectMap:
+    def damaged(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        parameters: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         result = capture(*parameters)
         path = parameters[-1].parent / "journal.jsonl"
         raw = path.read_bytes()
@@ -398,7 +434,25 @@ def test_raw_receipt_and_returned_capture_must_match(
 ) -> None:
     args, calls, capture = capture_fixture
 
-    def mismatched(*parameters: *PrimaryArgs) -> ObjectMap:
+    def mismatched(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        parameters: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         result = capture(*parameters)
         result["unpersisted_extra"] = "synthetic-mismatch"
         return result
@@ -437,7 +491,25 @@ def test_existing_future_slot_receipt_never_overwritten(
     args, calls, capture = capture_fixture
     preserved: list[Path] = []
 
-    def preexisting(*parameters: *PrimaryArgs) -> ObjectMap:
+    def preexisting(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        parameters: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         result = capture(*parameters)
         path = parameters[-1].parent / "slot-2.json"
         path.write_bytes(b"synthetic-existing-evidence")

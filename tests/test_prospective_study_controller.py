@@ -193,7 +193,25 @@ def test_primary_exception_consumes_attempt_never_retries(
 ) -> None:
     args, calls, _ = capture_fixture
 
-    def fail(*parameters: *PrimaryArgs) -> ObjectMap:
+    def fail(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        parameters: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         calls.append(parameters[2])
         raise failure()
 
@@ -214,7 +232,25 @@ def test_first_capture_damage_prevents_second(
 ) -> None:
     args, calls, capture = capture_fixture
 
-    def damaged(*parameters: *PrimaryArgs) -> ObjectMap:
+    def damaged(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        parameters: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         result = capture(*parameters)
         path = parameters[-1]
         if mutation == "cleanup":
@@ -311,7 +347,23 @@ def test_preflight_refusals_create_no_resources(
         original = gate.verify_execution_plan
         count = 0
 
-        def drift(*params: *VerifyArgs) -> Plan:
+        def drift(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: str,
+            argument_5: Path,
+            argument_6: Path,
+            /,
+        ) -> Plan:
+            params: VerifyArgs = (
+                argument_1,
+                argument_2,
+                argument_3,
+                argument_4,
+                argument_5,
+                argument_6,
+            )
             nonlocal count
             count += 1
             plan = original(*params)
@@ -333,7 +385,25 @@ def test_failed_primary_receipt_hash_retained(
 ) -> None:
     args, calls, capture = capture_fixture
 
-    def failure(*params: *PrimaryArgs) -> ObjectMap:
+    def failure(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        params: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         raw = capture(*params)
         raw["status"] = "session_failed"
         raw["error"] = "synthetic-failure"
@@ -436,7 +506,25 @@ def test_health_evidence_required_before_second_slot(
 ) -> None:
     args, calls, capture = capture_fixture
 
-    def damaged(*params: *PrimaryArgs) -> ObjectMap:
+    def damaged(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        params: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         result = capture(*params)
         if mutation == "absent":
             result["health"] = []
@@ -488,7 +576,23 @@ def test_fresh_gate_drift_during_consume_persists_locked_failure(
     args, calls, _ = capture_fixture
     verify = gate.verify_execution_plan
 
-    def drift_after_both_captures(*parameters: *VerifyArgs) -> Plan:
+    def drift_after_both_captures(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> Plan:
+        parameters: VerifyArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+        )
         plan = verify(*parameters)
         journals = list(args[-1].glob("*/journal.jsonl"))
         if journals and b'"capture_complete"' in journals[0].read_bytes():
@@ -668,7 +772,15 @@ def test_controller_defensive_denominator_guard(
     plans = controller.prepare_execution_plans(args[0], args[1], args[2], args[3], args[4])[2]
     monkeypatch.setattr(controller.native, "validated_candidate", one_slot)
 
-    def first_plan(*parameters: *VerifyArgs) -> Plan:
+    def first_plan(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> Plan:
         return plans[0]
 
     monkeypatch.setattr(gate, "verify_execution_plan", first_plan)
@@ -686,7 +798,25 @@ def test_each_raw_directory_sync_precedes_completion_and_next_slot(
     sync = controller.sync_private_directory
     reached = False
 
-    def returned(*parameters: *PrimaryArgs) -> ObjectMap:
+    def returned(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        parameters: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         result = capture(*parameters)
         if failed_receipt:
             result["status"] = "session_failed"

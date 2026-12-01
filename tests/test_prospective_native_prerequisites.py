@@ -119,8 +119,9 @@ def test_original_pins_retained_after_native_parse(
     calls: list[tuple[Path, str]] = []
 
     def changed(
-        *args: *tuple[Path, str],
+        argument_1: Path, argument_2: str, /
     ) -> tuple[subject.native.NativeProtocolDocument, subject.native.NativeProtocolCandidate]:
+        args: tuple[Path, str] = (argument_1, argument_2)
         calls.append(args)
         result = original(*args)
         selected.write_bytes(b"changed after validation")

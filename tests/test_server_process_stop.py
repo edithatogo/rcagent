@@ -188,7 +188,8 @@ def test_ignored_term_fails_and_is_sent_once(
     original = subject.subprocess.Popen
     terms: list[bool] = []
 
-    def popen(*args: *tuple[list[str]], **kwargs: Unpack[PopenOptions]) -> subprocess.Popen[bytes]:
+    def popen(argument_1: list[str], /, **kwargs: Unpack[PopenOptions]) -> subprocess.Popen[bytes]:
+        args: tuple[list[str]] = (argument_1,)
         process = original(*args, **kwargs)
         terminate = process.terminate
 
@@ -313,7 +314,8 @@ def test_read_failure_after_stop_still_reaps(
     real_select = subject.selectors.DefaultSelector.select
     stopping: list[bool] = []
 
-    def popen(*args: *tuple[list[str]], **kwargs: Unpack[PopenOptions]) -> subprocess.Popen[bytes]:
+    def popen(argument_1: list[str], /, **kwargs: Unpack[PopenOptions]) -> subprocess.Popen[bytes]:
+        args: tuple[list[str]] = (argument_1,)
         process = original(*args, **kwargs)
         terminate = process.terminate
 
@@ -348,7 +350,8 @@ def test_signal_error_is_preserved_without_leaking_child(
     calls: list[bool] = []
     children: list[tuple[subprocess.Popen[bytes], Callable[[], None], WaitForProcess]] = []
 
-    def popen(*args: *tuple[list[str]], **kwargs: Unpack[PopenOptions]) -> subprocess.Popen[bytes]:
+    def popen(argument_1: list[str], /, **kwargs: Unpack[PopenOptions]) -> subprocess.Popen[bytes]:
+        args: tuple[list[str]] = (argument_1,)
         process = original(*args, **kwargs)
         send = process.terminate if signal_name == "terminate" else process.kill
         kill, wait = process.kill, process.wait
