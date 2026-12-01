@@ -13,11 +13,20 @@ retain scientific, clinical, policy and operational authority.
 - [x] TC01: Register ownership and frozen-manifest/attempt accounting contract.
 - [x] TC02: Implement and review the bounded reference-free input and labelled-slot scorer.
 - [ ] TC03: Admit selected HDC/clinical temporal sources, labels and family splits.
-- [ ] TC04: Execute rules/classical and qualified encoder/local arms with complete ledgers.
+- [~] TC04: Execute rules/classical and qualified encoder/local arms with complete ledgers.
 - [ ] TC05: Execute matched frontier substitutions and separate whole-system ablations.
 - [ ] TC06: Analyse calibration, critical errors, correction time/resources and adaptation value.
 
 ## Receiving and review
+
+The next bounded increment executes the existing narrative-linkage parser and an
+abstention control through the received comparison seam. New literal references
+are frozen before the bridge; producer views omit labels. Existing event-kind
+classification arms do not answer temporal slots and are not relabelled as
+timeline baselines. This visible-development sub-increment leaves external data
+admission, learned temporal extraction and local/frontier comparison open. The
+integration branch is `feat/timeline-native-execution-20261202`; the isolated
+timeline lane owns only its new execution bridge, focused tests and fixture.
 
 TC01–TC02 received in [PR #228](https://github.com/edithatogo/rcagent/pull/228),
 merge `08a8c2666fec85ad160daa01c1586afa8f38737e`, after exact-head required checks
