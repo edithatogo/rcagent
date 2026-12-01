@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
 
 from adapters.spirometry_evidence import pipeline
-from adapters.spirometry_evidence.extraction import Phase
+from adapters.spirometry_evidence.extraction import (
+    OCRIdentity,
+    Phase,
+    Rect,
+    TableSpec,
+    parse_printed_table,
+)
 from adapters.spirometry_evidence.models import ModelAssessment, ModelIdentity, ModelSignal
 from adapters.spirometry_evidence.pipeline import build_receipt
 from adapters.spirometry_evidence.quality import (
@@ -219,6 +226,167 @@ def test_curve_table_conflict_withholds_measurements_without_overwriting_source(
     assert selected.fev1_l is None
     assert selected.fvc_l is None
     assert printed[0].raw_token.startswith("FEV1")
+
+
+@pytest.mark.parametrize(
+    "row_format",
+    [
+        "{metric}:{number}{unit}",
+        "{metric}{number}{unit}",
+        "{metric} {number}{unit}",
+        "{metric}:{number} {unit}",
+        "{metric} = {number} {unit}",
+    ],
+    ids=["compact-colon", "compact", "attached-unit", "attached-label", "spaced"],
+)
+@pytest.mark.parametrize(
+    ("rows", "uncertainties"),
+    [
+        (
+            (
+                ("FEV1", "3.50", "L"),
+                ("FVC", "4.00", "L"),
+                ("FEV1/FVC", "87.5", "%"),
+                ("PEF", "8.00", "L/s"),
+            ),
+            (0.005, 0.005, 0.0005, 0.005),
+        ),
+        (
+            (
+                ("FEV1", "3500", "mL"),
+                ("FVC", "4000", "mL"),
+                ("FEV1/FVC", "87.50", "%"),
+                ("PEF", "480", "L/min"),
+            ),
+            (0.0005, 0.0005, 0.00005, 0.5 / 60),
+        ),
+        (
+            (
+                ("FEV1", "3500.0", "mL"),
+                ("FVC", "4.000", "L"),
+                ("FEV1/FVC", "0.875", "fraction"),
+                ("PEF", "8000", "mL/s"),
+            ),
+            (0.00005, 0.0005, 0.0005, 0.0005),
+        ),
+    ],
+    ids=[
+        "litres-and-percent",
+        "millilitres-and-litres-per-minute",
+        "fraction-and-millilitres-per-second",
+    ],
+)
+def test_supported_table_whitespace_preserves_rounding_in_composition_and_comparison(
+    row_format: str,
+    rows: tuple[tuple[str, str, str], ...],
+    uncertainties: tuple[float, ...],
+) -> None:
+    lines = tuple(
+        row_format.format(metric=metric, number=number, unit=unit) for metric, number, unit in rows
+    )
+    printed = parse_printed_table(
+        "\n".join(lines), TableSpec(Rect(0, 0, 100, 100), "pre", "pre_1"), method="local_ocr"
+    )
+    assert tuple(value.raw_token for value in printed) == lines
+    selected = pipeline.assemble_manoeuvre_input(
+        CurveEvidence("pre_1", "pre", None, "synthetic-diagnostic-unavailable"),
+        printed,
+        None,
+        (),
+    )
+    assert selected.fev1_l is not None
+    assert selected.fvc_l is not None
+    assert selected.fev1_l.value == 3.5
+    assert selected.fev1_l.uncertainty == pytest.approx(uncertainties[0])
+    assert selected.fvc_l.value == 4.0
+    assert selected.fvc_l.uncertainty == pytest.approx(uncertainties[1])
+
+    # Deliberately different invented curves expose all four reported intervals.
+    diagnostic = analyse_volume_time(
+        ((0.0, 0.0), (0.5, 1.0), (1.0, 1.5), (2.0, 2.0)),
+        baseline_complete=True,
+        time_zero_s=0.0,
+    )
+    evidence = CurveEvidence("pre_1", "pre", diagnostic, flow_volume_pef_l_s=Estimate(1.0))
+    conflicts = pipeline.compare_measurements(evidence, printed)
+    assert tuple(conflict.metric for conflict in conflicts) == ("FEV1", "FVC", "FEV1/FVC", "PEF")
+    assert tuple(conflict.printed.value for conflict in conflicts) == (3.5, 4.0, 0.875, 8.0)
+    assert tuple(conflict.printed.uncertainty for conflict in conflicts) == pytest.approx(
+        uncertainties
+    )
+
+
+class _ScriptedTableOCR:
+    """Supply explicit table text at the local OCR boundary; no OCR performance claim."""
+
+    def __init__(self, text: str) -> None:
+        self._text = text
+
+    def read_text(self, png_bytes: bytes) -> str:
+        assert png_bytes.startswith(b"\x89PNG\r\n\x1a\n")
+        return self._text
+
+    @property
+    def identity(self) -> OCRIdentity:
+        return OCRIdentity(
+            "scripted-fixture",
+            "1",
+            sha256(self._text.encode()).hexdigest(),
+            "table-return-only",
+        )
+
+
+@pytest.mark.parametrize("separator", [":", " "])
+def test_receipt_composes_compact_ocr_values_from_real_image_crops(
+    report: SyntheticReport, separator: str
+) -> None:
+    text = "\n".join(
+        f"{metric}{separator}{number}{unit}"
+        for metric, number, unit in (
+            ("FEV1", "3.5", "L"),
+            ("FVC", "4000", "mL"),
+            ("FEV1/FVC", "87.5", "%"),
+            ("PEF", "480", "L/min"),
+        )
+    )
+    ocr = _ScriptedTableOCR(text)
+    result = build_receipt(
+        report.png_path,
+        report.layout,
+        age_years=40,
+        data_class="generated_synthetic",
+        ocr=ocr,
+    )
+    expected = tuple(
+        value
+        for table in report.layout.tables
+        for value in parse_printed_table(text, table, method="local_ocr")
+    )
+    assert result.extraction.printed_values == expected
+    assert len(expected) == 8
+    assert len(result.extraction.curves) == 6
+    assert result.extraction.ocr_identity == ocr.identity
+    assert all(value.method == "local_ocr" for value in result.extraction.printed_values)
+    assert "FEV1" + separator + "3.5L" in result.to_json()
+    assert result.clinician_interpretation == "not_performed"
+
+
+def test_malformed_manually_constructed_token_cannot_supply_rounding_precision() -> None:
+    printed = parse_printed_table(
+        "FEV1:3.5L\nFVC:4.0L\nFEV1/FVC:87.5%\nPEF:8.0L/s",
+        TableSpec(Rect(0, 0, 100, 100), "pre", "pre_1"),
+        method="local_ocr",
+    )
+    tampered = (replace(printed[0], raw_token="invalid"), *printed[1:])
+    with pytest.raises(
+        ValueError, match="printed token does not match the supported table grammar"
+    ):
+        pipeline.assemble_manoeuvre_input(
+            CurveEvidence("pre_1", "pre", None, "synthetic-diagnostic-unavailable"),
+            tampered,
+            None,
+            (),
+        )
 
 
 def test_model_assessment_is_source_bound_and_cannot_replace_technical_checks(

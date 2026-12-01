@@ -3,14 +3,17 @@
 ## Outcome and scope
 
 Owner-requested synthetic engineering extension, 2 December 2026
-(Australia/Brisbane). The optional adapter is implemented and its 269 focused
+(Australia/Brisbane). The optional adapter is implemented and its 287 focused
 tests pass. The requested repository governance command passes. The complete
 hosted Quality matrix passed on review head `1af29c9`; its exact results are
-recorded below. The requested full validation command remains unsuccessful
+recorded below, together with the completed `3c9eb72` follow-up. Adapter `0.1.1`
+then corrects the compact printed-row defect found in PR review. The requested
+full validation command remains unsuccessful
 in this local execution environment:
 all 52 failing tests reproduce on the untouched base, with Unix-socket creation
 denied. These failures are retained; no test, security or coverage gate is waived.
-The subsequent coverage follow-up adds 42 receipt-integrity tests. Final checks
+The coverage follow-up adds 42 receipt-integrity tests; the review correction
+adds another 18 spacing/precision cases. Final checks
 are assessed on the exact head of [draft PR 231](https://github.com/edithatogo/rcagent/pull/231),
 including the separate changed-line coverage check.
 
@@ -94,7 +97,7 @@ evidence record.
 | `git diff --check` | Passed |
 
 All pre-pytest stages of local full validation passed. The 11 full-suite skips
-are existing conditional tests; all 269 adapter tests ran in the latest focused check.
+are existing conditional tests; all 287 adapter tests ran in the latest focused check.
 The isolated wheel's base import works without Pillow. Installing its
 `spirometry` extra installs the two pinned optional dependencies, after which
 the installed CLI reads a generated PDF and its layout from a directory outside
@@ -161,7 +164,7 @@ The remaining guards are redundant with earlier rejection checks; tests do not
 bypass those checks to manufacture hits.
 
 Independent review found no blocking issue in the new tests, and all 269 adapter
-tests passed. Production Python is unchanged from the initial reviewed tree.
+tests passed. That coverage-only follow-up left production Python unchanged.
 The new test module digest is
 `378c066e8aa3fec9339cbd8188d018fd4d49b1a7bf4d8bc1bbfef216c7432e38`;
 the complete 21-file follow-up manifest digest is
@@ -169,6 +172,55 @@ the complete 21-file follow-up manifest digest is
 The JSON record retains both snapshots. This receipt binds that follow-up's
 files; the PR's exact-head checks supply its hosted outcome. A green earlier
 matrix is not substituted for the follow-up's patch or matrix results.
+
+### Completed coverage follow-up: `3c9eb72`
+
+The follow-up manifest above is now explicitly bound to published commit
+`3c9eb72b88d0580359fec3bf51e0101330918d29`.
+[Quality run 46752375386](https://github.com/edithatogo/rcagent/actions/runs/46752375386)
+completed successfully at 07:52:02 AEST on 2 December 2026. All nine jobs passed.
+Linux/Python 3.15.2 and 3.11 each passed 4,388 tests with one optional OCR skip
+and 94.86% coverage. macOS passed 4,388 with one skip and 94.87%; Windows passed
+4,127 with 262 existing platform-dependent skips and 90% as printed. The union
+validated all four databases, printed 95% and passed its 90% floor. Mutation
+killed all 24 mutants and the profile completed all 300 round-trips.
+
+The separate Codecov patch check passed at 91.26% against its 90% target.
+These are results for `3c9eb72`, not for the later production correction below.
+
+### PR review correction: adapter `0.1.1`
+
+PR review identified a real boundary mismatch: extraction accepted
+`FEV1:3.5L`, but downstream whitespace splitting crashed. `FEV1 3.5L` instead
+silently inflated rounding uncertainty from 0.05 L to 0.5 L. Both behaviours
+were reproduced before the fix. `PrintedValue.rounding_uncertainty` now uses
+the extraction grammar and its shared conversion factors. Numeric grammar,
+physical bounds and serialized printed-value fields are unchanged. The adapter
+version distinguishes corrected execution receipts.
+
+Eighteen new tests cover spacing, integer/decimal precision, trailing zeroes,
+volume/flow/ratio units, discrepancy intervals and malformed source tokens.
+Two complete PNG receipt tests use an explicitly scripted OCR port; these are
+composition tests, not OCR-recognition claims. The existing real OCR test also
+ran. Independent review passed all eight modules: **287 passed, zero skips,
+5.21 seconds**, under Python 3.15.2. The corrected 21-file manifest is
+`3310ce6c99743e2d05fffc1a288500c79e79d74bee3e51e3dcecd4d6e676ce28`.
+
+The separate packaging finding was not reproduced under the supported contract.
+`tools/__init__.py` exists, the wheel includes both `tools` and `adapters`, and
+the JSON guard is a bundled standard-library-only helper. Independent wheel
+inspection and isolated serialization passed. The rebuilt `0.1.1` adapter also
+passed base import without Pillow, compact-row composition after installing
+the extra, and installed CLI processing of an actual synthetic PDF outside the
+checkout. Its receipt digest is
+`164c0d198d051484a90e8179a09b0480e661474f2db4942e99c71229583117e5`.
+
+The review branch incorporates verified master
+`341b35780e42bfa109346b0164b3c643bc86b42b` without conflicts. The correction's
+hosted outcome must be assessed on its own published head. PR review findings
+are recorded with their dispositions in the JSON receipt; no CI requirement is
+waived. The separate offline-security job was still queued for its designated
+self-hosted runner when this reconciliation was prepared.
 
 ## Agent review and resolved defects
 

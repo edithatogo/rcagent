@@ -40,11 +40,7 @@ from .serialization import digest
 
 def _printed_estimate(value: PrintedValue) -> Estimate:
     """Keep the displayed rounding resolution in the comparison interval."""
-    # Extraction preserves the whole printed row, including its metric label.
-    token, unit = value.raw_token.split()[-2:]
-    decimal_places = len(token.split(".")[1]) if "." in token else 0
-    factor = {"ml": 0.001, "ml/s": 0.001, "l/min": 1 / 60, "%": 0.01}.get(unit.lower(), 1.0)
-    return Estimate(value.value, 0.5 * 10.0**-decimal_places * factor, "reported")
+    return Estimate(value.value, value.rounding_uncertainty, "reported")
 
 
 def _diagnose_curve(

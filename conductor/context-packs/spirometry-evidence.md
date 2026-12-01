@@ -60,3 +60,9 @@ the [bounded delivery receipt](../tracks/cognitive-autopsy_20261107/spirometry-e
 No model inference, real patient input or operational deployment is needed to
 complete this engineering task. Context budget: this pack plus the ADR and
 directly edited modules, rather than the full repository.
+
+The continuation reconciles final `3c9eb72` hosted evidence, fixes the PR
+review's compact-row precision defect in adapter `0.1.1`, and refreshes the
+review branch from master `341b357`. It does not merge the PR into master or
+alter the separate offline-security runner. Review dispositions, the corrected
+287-test snapshot and remaining receiving conditions are in the delivery receipt.

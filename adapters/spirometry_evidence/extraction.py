@@ -302,6 +302,16 @@ class PrintedValue:
     region: Rect
     association: Literal["manoeuvre", "session_summary"] = "manoeuvre"
 
+    @property
+    def rounding_uncertainty(self) -> float:
+        """Half the displayed increment, converted to the canonical value's unit."""
+        match = _TABLE_LINE.fullmatch(self.raw_token)
+        if match is None:
+            raise ValueError("printed token does not match the supported table grammar")
+        token, raw_unit = match.group(2), match.group(3)
+        decimal_places = len(token.split(".")[1]) if "." in token else 0
+        return 0.5 * 10.0**-decimal_places * _PRINTED_UNIT_FACTORS[raw_unit.lower()]
+
 
 @dataclass(frozen=True)
 class OCRIdentity:
@@ -633,6 +643,16 @@ _TABLE_LINE = re.compile(
     re.IGNORECASE,
 )
 
+_PRINTED_UNIT_FACTORS: dict[str, float] = {
+    "l": 1.0,
+    "ml": 0.001,
+    "l/s": 1.0,
+    "ml/s": 0.001,
+    "l/min": 1 / 60,
+    "%": 0.01,
+    "fraction": 1.0,
+}
+
 
 def parse_printed_table(
     text: object, table: TableSpec, *, method: TextMethod, page_index: int = 0
@@ -664,23 +684,20 @@ def parse_printed_table(
             metric = "FEV1/FVC"
         if metric in found:
             raise ValueError("printed table contains duplicate or conflicting measurements")
-        value = float(token)
         unit = raw_unit.lower()
+        value = float(token) * _PRINTED_UNIT_FACTORS[unit]
         canonical = "L"
         if metric in ("FEV1", "FVC"):
             if unit not in ("l", "ml"):
                 raise ValueError("printed volume has incompatible units")
-            value *= 0.001 if unit == "ml" else 1
             maximum = 15.0
         elif metric == "PEF":
             if unit not in ("l/s", "l/min", "ml/s"):
                 raise ValueError("printed peak flow has incompatible units")
-            value *= {"l/s": 1, "l/min": 1 / 60, "ml/s": 0.001}[unit]
             canonical, maximum = "L/s", 30.0
         else:
             if unit not in ("%", "fraction"):
                 raise ValueError("printed ratio has incompatible units")
-            value *= 0.01 if unit == "%" else 1
             canonical, maximum = "fraction", 1.0
         if not math.isfinite(value) or not 0 < value <= maximum:
             raise ValueError("printed measurement is outside the supported physical range")

@@ -231,7 +231,7 @@
     }
   },
   "coverage_followup": {
-    "snapshot": "frozen source/test files in this receipt; published follow-up is identified by the PR head",
+    "snapshot": "Published coverage follow-up at the recorded exact commit; superseded for production by the separately recorded review correction.",
     "production_python_changed": false,
     "new_test_file": "tests/test_spirometry_receipt_integrity.py",
     "new_test_count": 42,
@@ -285,7 +285,184 @@
     ],
     "independent_review_blocking_findings": 0,
     "thresholds_or_exclusions_changed": false,
+    "hosted_result_authority": "exact-head checks on https://github.com/edithatogo/rcagent/pull/231",
+    "published_commit": "3c9eb72b88d0580359fec3bf51e0101330918d29",
+    "hosted_result": {
+      "head_sha": "3c9eb72b88d0580359fec3bf51e0101330918d29",
+      "run_id": 46752375386,
+      "run_url": "https://github.com/edithatogo/rcagent/actions/runs/46752375386",
+      "conclusion": "success",
+      "jobs_passed": 9,
+      "completed_at": "2026-12-02T07:52:02+10:00",
+      "matrix": [
+        {
+          "os": "Linux",
+          "python": "3.15.2",
+          "job_id": 143018691658,
+          "passed": 4388,
+          "skipped": 1,
+          "coverage_percent": 94.86
+        },
+        {
+          "os": "Linux",
+          "python": "3.11",
+          "job_id": 143018691724,
+          "passed": 4388,
+          "skipped": 1,
+          "coverage_percent": 94.86
+        },
+        {
+          "os": "macOS",
+          "python": "3.15.2",
+          "job_id": 143018691764,
+          "passed": 4388,
+          "skipped": 1,
+          "coverage_percent": 94.87
+        },
+        {
+          "os": "Windows",
+          "python": "3.15.2",
+          "job_id": 143018691595,
+          "passed": 4127,
+          "skipped": 262,
+          "coverage_percent_as_printed": 90,
+          "existing_platform_floor_deferred_to_union": true
+        }
+      ],
+      "combined_coverage": {
+        "job_id": 143022570943,
+        "required_databases": 4,
+        "coverage_percent_as_printed": 95,
+        "floor_percent": 90,
+        "conclusion": "success"
+      },
+      "mutation": {
+        "job_id": 143018691529,
+        "killed": 24,
+        "survived": 0,
+        "excluded_verdicts": 0
+      },
+      "profile": {
+        "job_id": 143018691519,
+        "synthetic_iterations": 300,
+        "conclusion": "success"
+      },
+      "patch_coverage": {
+        "percent": 91.26,
+        "target_percent": 90,
+        "conclusion": "success",
+        "check_id": 143022388877
+      }
+    }
+  },
+  "supporting_source_contract": "Supporting-source digests may differ from the report; the caller explicitly asserts the report/manoeuvre association. The adapter records but does not independently establish that association or detect cross-report reuse with matching identifiers.",
+  "pr_review_correction": {
+    "adapter_version": "0.1.1",
+    "prior_head": "3c9eb72b88d0580359fec3bf51e0101330918d29",
+    "integrated_master": "341b35780e42bfa109346b0164b3c643bc86b42b",
+    "source_manifest": {
+      "adapters/spirometry_evidence/__init__.py": "1f6b43ac079fa1b1f35581cd5474988ed29cde22ba480f3f9bd3460c2a699946",
+      "adapters/spirometry_evidence/__main__.py": "574a4b4671148a65fdb31781f0003fe3030e5148cba0f5e03540fd4e1775e154",
+      "adapters/spirometry_evidence/configuration.py": "26f322eca3a12b67d2d875fa71120d710aae025fa833ce9da74442be0a356769",
+      "adapters/spirometry_evidence/document.py": "da6f7641d79a90a1abac55740659252e0f1e96e108d327ad455d9eeb1e368946",
+      "adapters/spirometry_evidence/extraction.py": "77030464236bcef7596fb85de3599839ada3d53f9fa12e9cbb54ea3bf4840df2",
+      "adapters/spirometry_evidence/models.py": "c87ff8e307271312427f9d05cefd4136289f18c17f7406aa865a3d8579294091",
+      "adapters/spirometry_evidence/pipeline.py": "a57d920f4db7a24dc06053e47edddf64866fadf0bd9c82b81ed75813824816ce",
+      "adapters/spirometry_evidence/quality.py": "86a460be808f2c1041658baad772dc40fad3d478f78fdef984f19a036777534e",
+      "adapters/spirometry_evidence/reference.py": "5a5cc2ad9e9e074a3de3a4647a388bfcfecc8cbfa06b94d3d7fe5e629ab61feb",
+      "adapters/spirometry_evidence/schemas.py": "9bda9e1bf13c15e8a703184e2c3ac57f61394ed019881bc1c0db799c8ac53099",
+      "adapters/spirometry_evidence/serialization.py": "4a4452a5950cdfd6d8bb2cc9a07db0e86ac90e9cb75c928741198a3693512dff",
+      "docs/adr/spirometry-adapter.md": "e2bd3e75f4acbc668c203c1343f0ed6c25b70f6903f059b28434c2730cc83526",
+      "tests/fixtures/synthetic_spirometry.py": "0ff1858908d2e7bb6adfe345d7e9d2a717d5130a43a7f9cd614b84b56bf37c1c",
+      "tests/test_spirometry_cli.py": "586240bbe2b83a2fa557c87da00737be735e7063ad9713871f4cbe1327adbe01",
+      "tests/test_spirometry_extraction.py": "fc7a8dcbc8dae78e6f783f7ed13500e04b1ddbfc7aaf5074bf45d5892ec817c8",
+      "tests/test_spirometry_models.py": "79e053eaa7b44073850881392f74183ee0f6fa5fe103a7ae41d6420aba0599b2",
+      "tests/test_spirometry_pipeline.py": "66543bbe22ecc3e4f85b9d898dc2e67b50bc1e0b27c32f2597d5cc092c342c91",
+      "tests/test_spirometry_quality.py": "28ad6b8c62c28fb0545f099287d9a50883f98b8e9e70539ec158207c39c90af4",
+      "tests/test_spirometry_receipt_integrity.py": "378c066e8aa3fec9339cbd8188d018fd4d49b1a7bf4d8bc1bbfef216c7432e38",
+      "tests/test_spirometry_reference.py": "435cd7fd2b0ccb3733b9037c579ea44330018ca1fd39dfb5120dc03882b8aedf",
+      "tests/test_spirometry_serialization.py": "b97ba156ee868552c5e4b61aa3a36a331482e66d35854e7391427fd7a86d1de5"
+    },
+    "source_manifest_sha256": "3310ce6c99743e2d05fffc1a288500c79e79d74bee3e51e3dcecd4d6e676ce28",
+    "readme_sha256": "9591577407473f2dbb1a232f989de7ba5812d19052a08a0d5234c121854e45e8",
+    "source_snapshot": "Frozen corrected source/test manifest in this receipt; latest PR head identifies its publication. Earlier hosted results are not claimed for this correction.",
+    "independent_focused_run": {
+      "command": "uv run --no-sync python -m pytest -q tests/test_spirometry_*.py",
+      "modules": 8,
+      "passed": 287,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "duration_seconds": 5.21,
+      "python": "3.15.2",
+      "actual_local_ocr_executed": true
+    },
+    "new_regression_cases": 18,
+    "independent_review_blocking_findings": 0,
+    "review_dispositions": [
+      {
+        "thread_id": "PRRT_kwDORYfw0s6-TUg_",
+        "finding": "accepted compact or partly spaced table rows fail or receive incorrect rounding uncertainty",
+        "decision": "reproduced and fixed with shared table grammar and unit conversion",
+        "examples": [
+          {
+            "raw": "FEV1:3.5L",
+            "before": "ValueError during whitespace unpacking",
+            "after_value_l": 3.5,
+            "after_uncertainty_l": 0.05
+          },
+          {
+            "raw": "FEV1 3.5L",
+            "before_uncertainty_l": 0.5,
+            "after_uncertainty_l": 0.05
+          },
+          {
+            "raw": "FEV1 3500mL",
+            "after_uncertainty_l": 0.0005
+          }
+        ]
+      },
+      {
+        "thread_id": "PRRT_kwDORYfw0s6-TUg7",
+        "finding": "serialization imports bundled tools.json_shapes",
+        "decision": "not a defect under supported repository and complete-wheel installation contract",
+        "evidence": [
+          "tools/__init__.py exists",
+          "wheel packages explicitly includes tools and adapters",
+          "JSON helper depends only on standard-library typing",
+          "isolated serialization imported installed site-packages outside checkout"
+        ],
+        "code_change_required": false
+      }
+    ],
+    "schema_fields_changed": false,
+    "accepted_numeric_grammar_changed": false,
+    "thresholds_or_exclusions_changed": false,
+    "installed_wheel": {
+      "sha256": "646bf2a8f5d9bf5e02d9b901583643e38ff05a4cca5628d5b6ec54748c3d808e",
+      "base_import_without_pillow": true,
+      "isolated_serialization_passed": true,
+      "optional_extra_installed": true,
+      "compact_row_value_l": 3.5,
+      "compact_row_uncertainty_l": 0.05,
+      "cli_exit_code": 0,
+      "output_receipt_sha256": "164c0d198d051484a90e8179a09b0480e661474f2db4942e99c71229583117e5"
+    },
     "hosted_result_authority": "exact-head checks on https://github.com/edithatogo/rcagent/pull/231"
   },
-  "supporting_source_contract": "Supporting-source digests may differ from the report; the caller explicitly asserts the report/manoeuvre association. The adapter records but does not independently establish that association or detect cross-report reuse with matching identifiers."
+  "offline_security_observation": {
+    "observed_head": "3c9eb72b88d0580359fec3bf51e0101330918d29",
+    "run_id": 46752376375,
+    "job_id": 143018695636,
+    "status": "queued",
+    "assigned_runner": "",
+    "labels": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "ai-security-offline"
+    ],
+    "completion_claimed": false,
+    "branch_protection_requiredness": "not independently readable: integration returned HTTP403"
+  }
 }

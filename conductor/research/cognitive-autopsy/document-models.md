@@ -1,0 +1,83 @@
+# Document models for incident evidence
+
+## Scope and qualification order
+
+Track 19 (#226) supplies document-evidence mappings to the existing Track 12
+study; Track 20 (#227) supplies comparison accounting. These are upstream roles:
+page conversion, targeted visual extraction and page retrieval. An accurate
+transcription does not establish event occurrence, actor attribution, policy
+applicability or recipient awareness.
+
+Public publisher metadata was checked on 2 December 2026 Australia/Brisbane.
+Exact revisions, file sizes, publisher hashes and runtime conditions are in
+[timeline-model-candidates.json](./timeline-model-candidates.json). No weights
+were downloaded and no Granite inference or hardware qualification was performed.
+Publisher hashes are distinguished from locally verified artefact hashes.
+
+| Candidate | Role | Qualification priority |
+|---|---|---|
+| Granite Docling v2 500M | Page image to DocLang 0.9 text/layout/reading order | First document-model candidate after native-text baseline |
+| Granite Docling v2 2B | Accuracy challenger for the same conversion task | Add after the 500M residual-error analysis |
+| Granite Vision 5.0 4B | Selected chart, table and form-field extraction | Conditional on a demonstrated visual extraction gap |
+| Granite Embedding 748M Vision R2 | Page-image retrieval; single-vector shortlist and multi-vector ranking | Conditional on visual evidence missed by lexical/text retrieval |
+
+## Formats and runtime boundaries
+
+Docling v2 outputs special DocLang tokens and a 512-by-512 top-left location
+grid. Keep those tokens and the source dimensions; converting the grid to pixel
+coordinates needs a declared, reviewed transformation. The first synthetic
+mapping validator accepts only already declared pixel coordinates and rejects
+transformation claims. The detailed prompt's generated descriptions are distinct
+from literal transcription. Transformers >=5.23.0 is documented; floating vLLM
+nightlies are not admitted by this record. Official MLX variants and optional
+MTP tensors require separate runtime/quantisation receipts.
+
+Vision 5.0 targets cropped complex content. Its card documents Transformers
+>=5.8.1 and vLLM >=0.32; the Docling >=2.151.0 example uses a matching local API
+server because existing local chart/table modes still select Vision 4.1. HTML
+and OTSL outputs replace the removed tables_json task. Validate values, units,
+axes, cells and provenance. Generated chart code remains inert text.
+
+Embedding R2 uses MultiVectorEncoder in sentence-transformers >=6 with
+Transformers >=5.4.0. A plain SentenceTransformer load loses its multi-vector
+head. The examples use custom model code: pin and inspect that code before any
+execution. Account for index/token-vector storage separately from model RAM;
+measure pooling/int8 alternatives on the intended retrieval task.
+
+All four publisher cards declare Apache-2.0. This source observation is not
+runtime installation, data permission or a new distribution decision. Record
+processor/template versions, exact weight bytes, runtime build, quantisation,
+context/resolution, device, network mode and resource measurements for each run.
+
+## Evaluation design
+
+Use [component-datasets.json](./component-datasets.json) and its
+[citation notes](./dataset-citations.md). DocLayNet tests layout/cell mapping;
+PubTables tests table topology/content/location; ViDoRe tests page relevance and
+localisation; OmniDocBench is conditional on its selected research/non-commercial
+terms. None supplies gold incident timelines.
+
+Compare original reference text with extracted text under the same downstream
+timeline harness to measure ingestion loss. Keep original documents, pages,
+crops, OCR derivatives, translated queries and copied reports within parent
+families. Audit training overlap: the Docling report uses a large mixed pool
+including DocLayNet-derived material and generated/adjudicated labels. Its
+converted DocLang evaluation gold differs from original benchmark gold, and two
+sets are internal. Vision's published frontier table comparison uses different
+sample counts, while some tasks use an LLM judge. Reproduce equal denominators;
+do not import those headline scores into the rcagent study.
+
+The laptop sequence measures the lean 500M configuration first, then a justified
+2B/visual component. Published weight-file sizes and accelerator throughput are
+not resident-memory or consumer-device measurements. Standard CI exercises the
+model-free validators; actual optional model runs require a separately admitted
+runtime/device receipt and do not become a normal pull-request dependency.
+
+## Primary sources
+
+- [Docling v2 500M publisher card](https://huggingface.co/ibm-granite/granite-docling-v2-500m)
+- [Docling v2 2B publisher card](https://huggingface.co/ibm-granite/granite-docling-v2-2b)
+- [Vision 5.0 publisher card](https://huggingface.co/ibm-granite/granite-vision-5.0-4b)
+- [Embedding Vision R2 publisher card](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
+- [Docling technical report](https://arxiv.org/html/2611.37727v1)
+- [IBM release announcement](https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work)

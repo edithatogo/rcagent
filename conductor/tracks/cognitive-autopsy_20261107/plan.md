@@ -4,7 +4,7 @@
 
 - [x] Implement and independently agent-review the optional, synthetic-only
   spirometry evidence component under the
-  [ADR](../../../docs/adr/spirometry-adapter.md). All 269 focused tests pass.
+  [ADR](../../../docs/adr/spirometry-adapter.md). All 287 focused tests pass.
   [Delivery evidence](./spirometry-evidence-20261202.md).
 - [x] Complete the existing hosted Quality matrix on `1af29c9`: all nine jobs,
   four platform/Python environments and combined coverage passed. The local
@@ -13,6 +13,14 @@
   patch-coverage finding; preserve all coverage thresholds. The
   [PR's exact-head checks](https://github.com/edithatogo/rcagent/pull/231) remain
   authoritative for the follow-up's hosted result.
+- [x] Reconcile the completed `3c9eb72` follow-up: all nine Quality jobs passed,
+  and Codecov patch coverage passed at 91.26%. Retain these exact-revision
+  results in the delivery Markdown and JSON.
+- [x] Reproduce and correct the PR review's compact-row precision defect;
+  independently verify adapter `0.1.1` and its 18 new regression cases. Confirm
+  the separate packaging finding is not a defect in the supported wheel.
+  The correction's own hosted checks and the queued offline-security workflow
+  remain explicit receiving conditions; master integration belongs to the owner.
   This does not promote the existing scientific, model or clinical studies.
 
 The owner requested these repository and research updates on 2026-11-07 and confirmed existing HDC ethics approval. This plan schedules future implementation; unchecked items are not completed work.

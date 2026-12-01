@@ -33,6 +33,10 @@ uv run python -m adapters.spirometry_evidence \
   --output spirometry-demo/receipt.json
 ```
 
+The built wheel includes both `adapters` and the shared `tools` package. The
+serializer's `tools.json_shapes` import is an internal, standard-library-only
+helper shipped in that distribution. Install the complete distribution.
+
 The generator also creates a PNG and a scanned PDF. The native-text PDF has
 visible printed text; the parser reads actual PDF text and rendered curve
 pixels. The separately returned oracle is not given to the extractor.
@@ -58,6 +62,11 @@ qualified template or explicit abstention.
 fields, duplicate JSON fields, non-finite values and incompatible units are
 rejected. Tables explicitly declare `manoeuvre` or `session_summary` association.
 Summary values are retained without assigning them to a selected loop.
+
+Printed-number rounding uncertainty uses the same table grammar and unit
+conversion as extraction. Compact rows such as `FEV1:3.50L` retain their two
+decimal places and convert uncertainty consistently with spaced rows. Adapter
+version `0.1.1` identifies this correction in execution receipts.
 
 Raster text requires an explicitly supplied local `OCRPort`. Without it,
 curves remain available and printed values remain unavailable. The included
