@@ -400,3 +400,83 @@ def test_missing_external_freeze_is_not_replaced_by_self_hashing() -> None:
     manifest, _, _ = fixture()
     with pytest.raises(ValueError, match=ERROR):
         comparison_inputs(manifest, expected_fingerprint=None)
+
+
+class EqualAnswer(str):
+    __slots__ = ()
+
+    def __eq__(self, _other: object) -> bool:
+        return True
+
+    __hash__ = str.__hash__
+
+
+class ForeignString(str):
+    __slots__ = ()
+
+
+class ForeignList(list[object]):
+    pass
+
+
+class ForeignDict(dict[str, object]):
+    pass
+
+
+class ForeignInt(int):
+    pass
+
+
+def test_overridden_equality_cannot_turn_wrong_actor_into_correct_answer() -> None:
+    manifest, attempts, frozen = fixture()
+    rows(attempts[0]["predictions"])[0]["value"] = "[Wrong actor]"
+    ordinary = compare_timeline_attempts(manifest, attempts, expected_fingerprint=frozen)
+    assert obj(obj(ordinary["scores"])["rules-stub"])["correct_known"] == 9
+    rows(attempts[0]["predictions"])[0]["value"] = EqualAnswer("[Wrong actor]")
+    with pytest.raises(ValueError, match=ERROR):
+        compare_timeline_attempts(manifest, attempts, expected_fingerprint=frozen)
+
+
+@pytest.mark.parametrize(
+    "location",
+    [
+        "manifest_string",
+        "digest_string",
+        "case_dict",
+        "source_list",
+        "string_key",
+        "version_int",
+        "attempt_dict",
+        "attempt_list",
+        "predictions_list",
+    ],
+)
+def test_python_subclasses_rejected_at_raw_object_boundary(location: str) -> None:
+    manifest, attempts, frozen = fixture()
+    supplied_attempts: object = attempts
+    supplied_frozen: object = frozen
+    if location == "manifest_string":
+        manifest["data_class"] = ForeignString("caller-declared-synthetic-only")
+    elif location == "digest_string":
+        supplied_frozen = ForeignString(frozen)
+    elif location == "case_dict":
+        cases = rows(manifest["cases"])
+        manifest["cases"] = [ForeignDict(cases[0]), *cases[1:]]
+    elif location == "source_list":
+        source = obj(rows(manifest["cases"])[0]["source_case"])
+        source["sources"] = ForeignList(rows(source["sources"]))
+    elif location == "string_key":
+        case = rows(manifest["cases"])[0]
+        value = case.pop("case_id")
+        case[ForeignString("case_id")] = value
+    elif location == "version_int":
+        source = rows(obj(rows(manifest["cases"])[0]["source_case"])["sources"])[0]
+        source["version"] = ForeignInt(1)
+    elif location == "attempt_dict":
+        attempts[0] = ForeignDict(attempts[0])
+    elif location == "attempt_list":
+        supplied_attempts = ForeignList(attempts)
+    else:
+        attempts[0]["predictions"] = ForeignList(rows(attempts[0]["predictions"]))
+    with pytest.raises(ValueError, match=ERROR):
+        compare_timeline_attempts(manifest, supplied_attempts, expected_fingerprint=supplied_frozen)

@@ -5,6 +5,8 @@ truth, temporal inference or clinical validity. D0 verifies bytes; caller-held
 freeze fingerprints bind references. The caller must freeze and protect that
 fingerprint before receiving predictions. Source views are caller-selected;
 recipient/cutoff admission remains with D3, never inferred here.
+Raw Python inputs must use exact plain JSON built-ins. Subclasses with custom
+equality, hashing or iteration are rejected, including object keys.
 """
 
 from __future__ import annotations
@@ -23,23 +25,24 @@ _ERROR = "invalid or inadmissible timeline comparison"
 
 
 def _bounded(value: object, depth: int = 0) -> int:
+    kind = type(value)
     if depth > 12:
         raise ValueError(_ERROR)
     if value is None:
         return 1
-    if type(value) is int and -(2**31) <= value < 2**31:
+    if kind is int and isinstance(value, int) and -(2**31) <= value < 2**31:
         return 16
-    if isinstance(value, str):
+    if kind is str and isinstance(value, str):
         if len(value) > 16_384:
             raise ValueError(_ERROR)
         size = len(value.encode("utf-8"))
         if size > 16_384:
             raise ValueError(_ERROR)
         return size + 1
-    if is_array(value) and len(value) <= 256:
+    if kind is list and is_array(value) and len(value) <= 256:
         children = value
-    elif is_object(value) and len(value) <= 16:
-        if any(len(key.encode("utf-8")) > 128 for key in value):
+    elif kind is dict and is_object(value) and len(value) <= 16:
+        if any(type(key) is not str or len(key.encode("utf-8")) > 128 for key in value):
             raise ValueError(_ERROR)
         children = list(value.values())
     else:
@@ -53,14 +56,17 @@ def _bounded(value: object, depth: int = 0) -> int:
 
 
 def _record(value: object, fields: set[str]) -> JsonObject:
+    kind = type(value)
+    if kind is not dict:
+        raise ValueError(_ERROR)
     row = require_object(value, context="comparison record")
-    if set(row) != fields:
+    if any(type(key) is not str for key in row) or set(row) != fields:
         raise ValueError(_ERROR)
     return row
 
 
 def _text(value: object, limit: int = 128) -> str:
-    if not isinstance(value, str) or not value or len(value.encode("utf-8")) > limit:
+    if type(value) is not str or not value or len(value.encode("utf-8")) > limit:
         raise ValueError(_ERROR)
     return value
 
@@ -73,7 +79,8 @@ def _digest(value: object) -> str:
 
 
 def _rows(value: object, maximum: int, *, empty: bool = False) -> list[object]:
-    if not is_array(value) or len(value) > maximum or (not empty and not value):
+    kind = type(value)
+    if kind is not list or not is_array(value) or len(value) > maximum or (not empty and not value):
         raise ValueError(_ERROR)
     return value
 
