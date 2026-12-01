@@ -41,7 +41,9 @@ The [execution follow-up](./reconciliation/20261202-execution-followup.md) adds
 actual rules/control execution, a frozen native-PDF experiment and one pinned
 Docling 500M CPU attempt with separately pinned upstream deserialization. Those
 bounded development results leave dataset, geometry, device and clinical
-qualification open; the source and receiving states are recorded separately.
+qualification open. PR #235 received the final checked source and exact tree;
+the receipt retains intermediate failures and separates software receiving from
+empirical qualification.
 
 ## Execution Records
 

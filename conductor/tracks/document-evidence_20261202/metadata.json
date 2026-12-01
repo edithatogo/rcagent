@@ -18,7 +18,8 @@
       116,
       125
     ],
-    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/228"
+    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/235",
+    "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/228"
   },
   "baseline": {
     "branch": "master",
@@ -60,7 +61,7 @@
   ],
   "dependency_semantics": "Only consumed artifact contracts gate a phase. Plain-text/rules comparisons do not depend on complete document/model qualification.",
   "verification": {
-    "state": "bounded_execution_reviewed_pending_hosted_receiving",
+    "state": "bounded_execution_received_empirical_qualification_open",
     "model_runs": 1,
     "real_cases_processed": 0,
     "qualified_capabilities": 0,
@@ -98,10 +99,20 @@
       "scored_timeline_cases": 0,
       "timeline_attempts": 0,
       "observed_model_runtime_supported": false,
-      "hosted_validation": "pending",
-      "receiving": "pending",
-      "baseline_commit": "341b35780e42bfa109346b0164b3c643bc86b42b"
-    }
+      "hosted_validation": "passed_at_final_source_head",
+      "receiving": "received_PR235",
+      "baseline_commit": "341b35780e42bfa109346b0164b3c643bc86b42b",
+      "source_commit": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+      "receiving_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75",
+      "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+      "quality_run": 46770075520,
+      "codecov_patch_percent": 95.71
+    },
+    "source_commit": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+    "receiving_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75",
+    "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+    "required_quality_run": 46770075520,
+    "required_quality_state": "success"
   },
   "rollback": "Revert the thin adapter and its registration; preserve earlier D0\u2013D5 receipts, source identities and scientific protocols."
 }
