@@ -26,7 +26,7 @@ These are pending implementation refinements, not executed experiments.
 
 Execution now uses the [Track 13 capability ladder](../../research/frontier-assurance/capability-ladder.md): repaired integrity/privacy boundaries first, then D0 evidence binding, D1 explicit extraction, D2 uncertain timelines and D3 decision-time packets. Existing CAW identifiers remain canonical. Death-review composition is [Track 14](../death-review_20261113/index.md); additional models/modalities require measured complementary error reduction.
 
-- [ ] Resolve the exact HDC source/Hugging Face revision through the corpus subtrack; inventory actual case payloads, duplicates, completeness and source spans.
+- [~] Resolve the exact HDC source/Hugging Face revision through CAW01. Metadata identity was verified on 1 December in [the component register](../../research/cognitive-autopsy/component-datasets.json); the current exposed Hub configs are coronial indexes/aggregates. Selected HDC payloads, temporal labels, duplicates, completeness and source spans remain to verify.
 - [ ] Link the existing ethics record in the protected study register; carry the already confirmed approval forward without inventing its identifier or extending its scope.
 - [ ] Map existing contracts to CA01–CA12; implement versioned decision records and A/B/C packet manifests as small extensions.
 - [ ] Separate original text from topic-model preprocessing; preserve negation, units, doses, time and uncertainty.
@@ -45,7 +45,7 @@ Execution now uses the [Track 13 capability ladder](../../research/frontier-assu
 ## Phase 3: Pilot and component comparison — target days 5–10
 
 - [ ] Run a 20–30-case development pilot if the eligible snapshot supports it; estimate runtime, error prevalence, annotation effort and score reliability.
-- [ ] Preselect at most two general local contenders and the medical/base-model pair for the main study; add a small extraction model only where its role is distinct.
+- [ ] Preselect at most two local language contenders and, if useful, a matched medical/general encoder pair; use [pinned candidate identities](../../research/cognitive-autopsy/timeline-model-candidates.json). Add extraction, native-decision, embedding and reranker components only for distinct measured roles.
 - [ ] Refine only on development data, version changes, then freeze all prompts, budgets, scoring and primary contrast.
 - [ ] Execute the held-out HDC evaluation; provisional planning range 80–120 independent cases, final size based on pilot precision and availability.
 - [ ] Compare masked and outcome-exposed runs independently; assess both resistance to hindsight and appropriate response to genuinely decision-relevant new evidence.
@@ -79,3 +79,14 @@ Execution now uses the [Track 13 capability ladder](../../research/frontier-assu
 Days are coding-agent work packages after corpus and hardware access, not promised elapsed clinical-study time. Parallelise one integration lane and two non-overlapping lanes. Corpus/model availability and necessary adjudication determine elapsed time.
 
 If no local model passes, retain the deterministic evidence/chronology product and publish the negative comparison. If source evidence is insufficient, reduce the question to documented information rather than infer cognition. If the hybrid boundary fails, disable the cloud adapter and continue fully local. Revert this documentation commit to remove the plan; implementation must preserve versioned snapshots and allow per-component rollback without deleting historical receipts.
+
+## Timeline study reconciliation — 1 December 2026 UTC
+
+The [timeline study](../../research/cognitive-autopsy/timeline-study.md) refines
+CS03 and CAW01–12/20–23. It separates oracle-input chronology, narrative linkage
+and end-to-end comparison; adds T-F1/T-F2 hosted comparators without reusing
+F0/F1 adaptation identifiers; and defines family splits, uncertainty, coverage,
+false-merge and resource outcomes. Dataset/model registers remain candidate-only.
+The initial linkage grammar and fixture results are engineering development
+evidence, not a held-out or clinical language study. Policy sources and recurrent
+search feed Track 14 applicability review rather than changing clinical rules.

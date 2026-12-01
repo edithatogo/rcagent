@@ -91,3 +91,17 @@ The [verification design](./verification-and-reuse.md) evaluates exact source ch
 The [process-mining extension](./process-mining.md) compares source/reference traces with extracted traces. Missing narrative evidence is not proof of missing care. Process conformance, simulated mechanism recovery and clinical causality are different endpoints. No uncertain timestamp is silently converted to an exact event time.
 
 Candidate supplemental datasets are registered separately; access, label validity and clinical transfer are separate checks. Store citations and manifests in GitHub/Hugging Face as permitted, not controlled payloads. The experiment catalogue remains non-executable until a study adapter and run receipts exist.
+
+## Matched timeline and frontier comparison
+
+Use the [timeline study](./timeline-study.md) for explicit T-R/T-C/T-E/T-L/T-H,
+T-F1/T-F2 hosted and T-A conditional-adaptation arms. T-F does not rename the
+existing F0/F1 adaptation conditions. Separate oracle bindings, narrative
+extraction/linkage and end-to-end outcomes, with a common evidence/schema budget
+and supplementary cost/resource comparisons. Freeze actual hosted snapshot IDs
+and permitted data before calls; none is executed or qualified by this plan.
+Use [component dataset identities](./component-datasets.json) and [local model
+pins](./timeline-model-candidates.json), not unrestricted Hub names or test-set
+tournaments. Preserve family grouping, calibration partitions and source/clock
+unknowns. None of the inspected candidate datasets was verified to supply the complete
+recipient-specific three-clock incident reference contract.

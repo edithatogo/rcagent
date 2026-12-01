@@ -1,0 +1,553 @@
+{
+  "schema_version": "timeline-model-candidates-1.0",
+  "observed_on": "2026-12-01",
+  "status": "candidates_only",
+  "qualified_model_ids": [],
+  "selection_rule": "Current primary-source shortlist, not a timeline SOTA or device-fit claim. Freeze finalists on development families before held-out evaluation.",
+  "runtime_owner": "conductor/archive/local-runtime-model-lab_20260731",
+  "admission_requirements": [
+    "Record source model revision, separate conversion revision, exact artifact SHA256, tokenizer/chat-template/config digest and runtime/package pins.",
+    "Run a real synthetic inference receipt through the existing runtime before marking supported; metadata or dry-run fixtures are not inference evidence.",
+    "Measure peak RSS/VRAM, p50/p95 latency, cold-start cost, output/schema/offset validity, truncation and failure rates on actual hardware.",
+    "Qualify interval normalization, provenance, negation/uncertainty, relation extraction and abstention on incident-family-disjoint gold data.",
+    "Run equal-evidence local/frontier ablations; frontier output is not ground truth. Vendor generic benchmark scores are not incident timeline evidence.",
+    "Preserve rights/licence gates and governed data boundaries. Review custom remote code before execution.",
+    "Inference feasibility does not imply fine-tuning/training feasibility. CPU Actions should use small bounded smoke cases; no paid jobs or scheduled downloads are authorized by this research."
+  ],
+  "hosted_name_checks": [
+    {
+      "requested_name": "TypeSafe Jev1.13",
+      "current_official_name": "Jev1.14",
+      "versioned_api_ids": [
+        "jev-1.14.0",
+        "jev-1.13.0"
+      ],
+      "source_date": "2026-10-14",
+      "finding": "Official docs currently describe latest1.14 through POST /v1/systemone. Bounded official HF discovery found no local weights. Retain as hosted comparator only if separately authorized, not local candidate.",
+      "source": "https://docs.typesafe.ai/models"
+    },
+    {
+      "requested_name": "d1.2-ultra",
+      "current_official_name": "Liquid d1.2-ultra",
+      "source_date": "2026-11-16",
+      "finding": "Official release describes Liquid API access. No exact local checkpoint found in bounded HF search; LiquidAI/d1-2B is a separately released open-weight model with a different licence, version and capability envelope.",
+      "source": "https://www.liquid.ai/blog/d1-2"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "gliner25_small_v1",
+      "priority": "P0_cpu_extraction",
+      "repo_id": "fastino/gliner2.5-small-v1",
+      "model_revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+      "task_roles": [
+        "event/entity/span candidate extraction",
+        "bounded relation/attribute extraction"
+      ],
+      "parameters": {
+        "card_label": "74M",
+        "hub_total_rounded": "73.9M",
+        "active_vs_total": "dense encoder; no MoE claim"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "model card metadata",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "safetensors; GLiNER2.5 boundary extractor / Transformers Gliner2ForSchemaExtraction",
+      "observed_artifacts": [
+        {
+          "repo_id": "fastino/gliner2.5-small-v1",
+          "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+          "filename": "model.safetensors",
+          "size_bytes": 295567700,
+          "sha256": null
+        }
+      ],
+      "runtime_notes": [
+        "Use gliner2[local] AutoExtractor dispatch for 2.5 boundary checkpoints; legacy GLiNER2 span loader is not equivalent.",
+        "Card quantize=True denotes FP16 GPU weights, not CPU INT8.",
+        "CPU/CUDA/MPS documented; validate exact package/runtime commit through existing shared runtime."
+      ],
+      "evidence_limits": [
+        "Model card describes span/schema extraction, not validated clinical incident timeline construction.",
+        "Span offsets require exact source-text preservation.",
+        "Scores require task-specific calibration; source provenance and temporal constraints remain deterministic."
+      ],
+      "sources": [
+        "https://huggingface.co/fastino/gliner2.5-small-v1",
+        "https://huggingface.co/fastino/gliner2.5-small-v1/commit/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "qwen3_embedding_06b",
+      "priority": "P0_cpu_retrieval",
+      "repo_id": "Qwen/Qwen3-Embedding-0.6B",
+      "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "task_roles": [
+        "semantic candidate retrieval",
+        "candidate duplicate/coreference clustering features"
+      ],
+      "parameters": {
+        "total": 595776512,
+        "card_label": "0.6B",
+        "active_vs_total": "dense"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "model card and Hub API",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "BF16 safetensors; sentence-transformers/Transformers",
+      "observed_artifacts": [
+        {
+          "repo_id": "Qwen/Qwen3-Embedding-0.6B",
+          "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "filename": "model.safetensors",
+          "size_bytes": null,
+          "sha256": null
+        }
+      ],
+      "runtime_notes": [
+        "32K advertised context; embedding dimension selectable 32–1024. Bound windows to timeline evidence units rather than advertised maximum.",
+        "Quantized/ONNX conversion is a separate artifact and must have a separate digest and parity result; none selected here."
+      ],
+      "evidence_limits": [
+        "The card's historical June 2025 MTEB first-place claim concerns the 8B sibling, not this 0.6B checkpoint or current timeline performance.",
+        "Similarity proposes candidates; it cannot establish identity, event equality, temporal order or causality."
+      ],
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+        "https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "qwen3_reranker_06b",
+      "priority": "P0_cpu_retrieval",
+      "repo_id": "Qwen/Qwen3-Reranker-0.6B",
+      "model_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "task_roles": [
+        "rerank retrieved source passages",
+        "rank competing event/anchor evidence"
+      ],
+      "parameters": {
+        "total": 595776512,
+        "card_label": "0.6B",
+        "active_vs_total": "dense"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "model card and Hub API",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "BF16 safetensors; Transformers",
+      "observed_artifacts": [
+        {
+          "repo_id": "Qwen/Qwen3-Reranker-0.6B",
+          "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+          "filename": "model.safetensors",
+          "size_bytes": null,
+          "sha256": null
+        }
+      ],
+      "runtime_notes": [
+        "Use the checkpoint's documented query/document prompt and yes/no scoring; do not reuse a generic embedding interface.",
+        "Cap top-k candidates and token length. Batch size and pair count dominate latency."
+      ],
+      "evidence_limits": [
+        "A retrieval relevance score is not calibrated event truth or temporal-relation confidence.",
+        "No incident timeline benchmark demonstrated by this research."
+      ],
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+        "https://huggingface.co/api/models/Qwen/Qwen3-Reranker-0.6B"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "minicpm5_2b_q4",
+      "priority": "P0_laptop_language",
+      "repo_id": "openbmb/MiniCPM5-2B",
+      "model_revision": "42433e90dad95123ab87729fd7011e7110629556",
+      "task_roles": [
+        "bounded language fallback for ambiguous extraction",
+        "structured event/relative-anchor proposals"
+      ],
+      "parameters": {
+        "total": 2516756480,
+        "card_label": "2B",
+        "active_vs_total": "dense; full tensor count 2.5168B"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "model card and Hub API",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "BF16 safetensors; LlamaForCausalLM / Transformers; official GGUF alternatives",
+      "observed_artifacts": [
+        {
+          "repo_id": "openbmb/MiniCPM5-2B-GGUF",
+          "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+          "source_last_modified": "2026-11-11T03:36:23Z",
+          "filename": "MiniCPM5-2B-Q4_K_M.gguf",
+          "size_bytes": 1561318368,
+          "sha256": null
+        },
+        {
+          "repo_id": "openbmb/MiniCPM5-2B-GGUF",
+          "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+          "filename": "MiniCPM5-2B-Q8_0.gguf",
+          "size_bytes": 2679710688,
+          "sha256": null
+        }
+      ],
+      "runtime_notes": [
+        "Config: 42 layers, hidden size2048, 16 attention heads and2 KV heads, max_position_embeddings131072.",
+        "Reuse the existing local language adapter. Pin llama.cpp/runtime and chat template separately; official GGUF existence is not proof the existing runtime handles it correctly.",
+        "Use a short bounded context and constrained response schema; full advertised context is not a laptop budget."
+      ],
+      "evidence_limits": [
+        "Current general language/agentic claims do not establish temporal extraction or incident reconstruction accuracy.",
+        "Reasoning tokens, truncation, schema failures and unsupported claims require measurement on the same evidence harness as frontier comparators."
+      ],
+      "sources": [
+        "https://huggingface.co/openbmb/MiniCPM5-2B",
+        "https://huggingface.co/api/models/openbmb/MiniCPM5-2B",
+        "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+        "https://huggingface.co/api/models/openbmb/MiniCPM5-2B-GGUF"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "gliner25_decide",
+      "priority": "P1_native_decision",
+      "repo_id": "fastino/GLiNER2.5-Decide",
+      "model_revision": "9d1bfb848cd16d93ee56ccbc59cd92bf0f284d90",
+      "task_roles": [
+        "operational routing and abstention candidate",
+        "event status/source-type classification",
+        "single/multilabel evidence triage"
+      ],
+      "parameters": {
+        "card_label": "340M",
+        "hub_total_rounded": "486.4M",
+        "active_vs_total": "dense; card-versus-total discrepancy retained rather than silently treating340M as full footprint"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "model card metadata",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "safetensors; GLiNER2 AutoExtractor / Transformers Gliner2ForSchemaExtraction",
+      "observed_artifacts": [
+        {
+          "repo_id": "fastino/GLiNER2.5-Decide",
+          "revision": "9d1bfb848cd16d93ee56ccbc59cd92bf0f284d90",
+          "filename": "model.safetensors",
+          "size_bytes": 1945828140,
+          "sha256": null
+        }
+      ],
+      "runtime_notes": [
+        "Native single-pass label scorer; no generation is required for the proposed routing role.",
+        "Compare against a calibrated logistic model and rules. Fit thresholds only on development/calibration incident families.",
+        "The decision model name does not authorize clinical decisions or autonomous workflow execution."
+      ],
+      "evidence_limits": [
+        "Vendor Fast Decisions evaluation covers17 generic domains with300 held-out examples per domain, not incident timelines.",
+        "Do not copy the card's exact-match aggregate into clinical accuracy or calibrated probability claims."
+      ],
+      "sources": [
+        "https://huggingface.co/fastino/GLiNER2.5-Decide",
+        "https://huggingface.co/fastino/GLiNER2.5-Decide/commit/9d1bfb848cd16d93ee56ccbc59cd92bf0f284d90"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "bioclinical_modernbert_base",
+      "priority": "P1_medical_encoder_ablation",
+      "repo_id": "thomas-sounack/BioClinical-ModernBERT-base",
+      "model_revision": "c3648aa87af95837c809e6f0c5f85d08160db437",
+      "task_roles": [
+        "medical vocabulary/domain encoder ablation",
+        "task-head features for event attributes or temporal relations"
+      ],
+      "parameters": {
+        "card_label": "150M",
+        "hub_total_rounded": "149.7M",
+        "active_vs_total": "dense encoder"
+      },
+      "license": {
+        "id": "mit",
+        "source": "model card metadata",
+        "rights_review_status": "candidate metadata only; corpus use rights remain separate"
+      },
+      "native_format": "safetensors; Transformers ModernBERT masked language model",
+      "observed_artifacts": [
+        {
+          "repo_id": "thomas-sounack/BioClinical-ModernBERT-base",
+          "revision": "c3648aa87af95837c809e6f0c5f85d08160db437",
+          "filename": "model.safetensors",
+          "size_bytes": 598635000,
+          "sha256": null
+        }
+      ],
+      "runtime_notes": [
+        "This is a masked-language encoder, not an out-of-the-box event or temporal extractor. A task head and governed labels are required.",
+        "Do not treat model inference feasibility as proof that training/fine-tuning fits CPU CI."
+      ],
+      "evidence_limits": [
+        "Biomedical/clinical pretraining is not proof of timeline superiority; keep only if an ablation improves held-out incident families.",
+        "Card pretraining includes clinical corpora: assess contamination before using overlapping public medical benchmarks."
+      ],
+      "sources": [
+        "https://huggingface.co/thomas-sounack/BioClinical-ModernBERT-base",
+        "https://huggingface.co/thomas-sounack/BioClinical-ModernBERT-base/commit/c3648aa87af95837c809e6f0c5f85d08160db437",
+        "https://arxiv.org/abs/2506.10896"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "modernbert_base_control",
+      "priority": "P1_matched_general_encoder_control",
+      "repo_id": "answerdotai/ModernBERT-base",
+      "model_revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+      "task_roles": [
+        "general encoder control for the BioClinical-ModernBERT-base task-head experiment"
+      ],
+      "parameters": {
+        "hub_total_rounded": "149.7M"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "publisher Hub API and card",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "safetensors; Transformers ModernBERT",
+      "observed_artifacts": [],
+      "runtime_notes": [
+        "Use identical labelled examples, task-head architecture, token budget and tuning budget to medical encoder arm.",
+        "This masked-language checkpoint requires a trained task head; it is not an incident event classifier by itself."
+      ],
+      "evidence_limits": [
+        "No local inference or timeline qualification.",
+        "Domain adaptation comparison does not isolate every possible pretraining difference."
+      ],
+      "sources": [
+        "https://huggingface.co/answerdotai/ModernBERT-base",
+        "https://huggingface.co/api/models/answerdotai/ModernBERT-base"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "k2_horizon_37b_q4",
+      "priority": "P1_laptop_language_alternate",
+      "repo_id": "IFM/K2-Horizon-3.7B",
+      "model_revision": "364e884e27fad049a325b9246902a28d25f2da11",
+      "task_roles": [
+        "bounded language alternative to MiniCPM5",
+        "ambiguous temporal-relation proposals"
+      ],
+      "parameters": {
+        "card_label": "3.7B-core",
+        "hub_total_rounded": "5058.3M",
+        "active_vs_total": "dense, num_experts0; full stored model is about5.06B"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "model card and official quant repository LICENSE",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "safetensors; custom k2_horizon architecture; official GGUF",
+      "observed_artifacts": [
+        {
+          "repo_id": "IFM/K2-Horizon-3.7B-GGUF",
+          "revision": "839b82cdd4e8b7c824b509172ae0cd1fab56576e",
+          "source_last_modified": "2026-11-22T01:06:05Z",
+          "filename": "K2-Horizon-4B-Q4_K_M.gguf",
+          "size_bytes": 3156598144,
+          "sha256": null
+        },
+        {
+          "repo_id": "IFM/K2-Horizon-3.7B-GGUF",
+          "revision": "839b82cdd4e8b7c824b509172ae0cd1fab56576e",
+          "filename": "K2-Horizon-4B-Q8_0.gguf",
+          "size_bytes": 5386404224,
+          "sha256": null
+        }
+      ],
+      "runtime_notes": [
+        "Preserve actual official GGUF filename containing4B even though repository is3.7B.",
+        "Custom architecture/remote Python source needs explicit runtime qualification. Do not blindly enable trust_remote_code.",
+        "Official card mentions xllm and version-specific Transformers/SGLang recipes; do not assume existing llama.cpp build support solely because GGUF exists."
+      ],
+      "evidence_limits": [
+        "Card baseline protocols may differ; high-reasoning results recommend at least32768 output tokens and use large evaluation budgets.",
+        "Agent/code/math results and H200-oriented recipes are not laptop performance or timeline validation.",
+        "Current checkpoint differs from older examples/branches; current model revision above is authoritative for this record."
+      ],
+      "sources": [
+        "https://huggingface.co/IFM/K2-Horizon-3.7B",
+        "https://huggingface.co/api/models/IFM/K2-Horizon-3.7B",
+        "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF",
+        "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/commit/839b82cdd4e8b7c824b509172ae0cd1fab56576e",
+        "https://github.com/ifm-ai/xllm"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "qwen35_4b_alternate",
+      "priority": "P2_existing_family_language_alternate",
+      "repo_id": "Qwen/Qwen3.5-4B",
+      "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "task_roles": [
+        "optional compact language comparator if existing runtime already supports architecture"
+      ],
+      "parameters": {
+        "total": 4659865088,
+        "card_label": "4B",
+        "active_vs_total": "dense language model plus vision components; total tensor count4.6599B"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "model card and Hub API",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "safetensors; Qwen3.5 hybrid gated-attention/delta architecture",
+      "observed_artifacts": [],
+      "runtime_notes": [
+        "Advertised262144 context is not a laptop process budget. Text-only workload does not imply vision weights disappear without a qualified conversion.",
+        "No exact quant artifact selected here; retain as alternate, not another mandatory download."
+      ],
+      "evidence_limits": [
+        "Generic family SOTA claims do not qualify the4B checkpoint for timelines.",
+        "Official Qwen3.8-27B exists; no official compact Qwen3.8-4B was identified in bounded HF discovery. Do not invent that version."
+      ],
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.5-4B",
+        "https://huggingface.co/api/models/Qwen/Qwen3.5-4B"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "liquid_d1_2b",
+      "priority": "P2_conditional_native_decision",
+      "repo_id": "LiquidAI/d1-2B",
+      "model_revision": "a6bce774e6dde338dcc3036ceb5d91f78bf4c19e",
+      "task_roles": [
+        "typed native decision/routing comparator",
+        "choice/score and source-span extraction"
+      ],
+      "parameters": {
+        "card_label": "1.92B",
+        "hub_total_rounded": "1918.2M",
+        "active_vs_total": "LFM3-VL-2B-based native decision model"
+      },
+      "license": {
+        "id": "other",
+        "name": "LFM Open License v1.0",
+        "source": "official LICENSE read",
+        "rights_review_status": "conditional; do not auto-admit",
+        "conditions": [
+          "USD10M annual-revenue threshold applies to commercial rights.",
+          "Qualified nonprofit use for noncommercial/research purposes has an exception under the licence.",
+          "This research does not determine any organisation's legal eligibility."
+        ]
+      },
+      "native_format": "safetensors; custom LFM3-VL code; official separate GGUF/ONNX/MLX-8bit repositories observed",
+      "observed_artifacts": [],
+      "runtime_notes": [
+        "Custom code and typed heads require review and an adapter within existing runtime, not a generic chat-completion wrapper.",
+        "Latest revision fixes loading own classes on Transformers5.23; do not rely only on older card minimum5.19.",
+        "This checkpoint is not d1.2-ultra. The latter is documented as an API model.",
+        "CPU example uses float32; available quant formats need separately pinned revision/digest and semantic parity checks."
+      ],
+      "evidence_limits": [
+        "Vendor millisecond latency is on H100/MI325X, not consumer laptop CPU.",
+        "Typed probabilities and extraction spans need task calibration and evidence validation.",
+        "Card warns reliability degrades at long context; advertised128K is not a CI budget."
+      ],
+      "sources": [
+        "https://huggingface.co/LiquidAI/d1-2B",
+        "https://huggingface.co/LiquidAI/d1-2B/blob/a6bce774e6dde338dcc3036ceb5d91f78bf4c19e/LICENSE",
+        "https://huggingface.co/LiquidAI/d1-2B/commit/a6bce774e6dde338dcc3036ceb5d91f78bf4c19e",
+        "https://www.liquid.ai/models?family=decision",
+        "https://www.liquid.ai/blog/d1-2"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "inkling2_mini",
+      "priority": "P2_32gb_ceiling_comparator",
+      "repo_id": "thinkingmachines/Inkling-2-Mini",
+      "model_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "task_roles": [
+        "optional higher-capacity local ceiling comparator"
+      ],
+      "parameters": {
+        "card_label": "26.4B total /3.4B active",
+        "hub_total_rounded": "26388.6M",
+        "effective_active_per_token": "5.4B due layer looping",
+        "active_vs_total": "MoE:3.4B active does not reduce resident storage to a3.4B dense model"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "model card metadata with linked model AUP",
+        "rights_review_status": "review both named licence and linked policy before admission"
+      },
+      "native_format": "~20GB mixed NVFP4/MXFP8 checkpoint; official card links ggml-org GGUF and llama.cpp",
+      "observed_artifacts": [],
+      "runtime_notes": [
+        "Card recommends Apple silicon32GB+ or other32GB+ accelerator memory, with architecture-specific runtime support.",
+        "Model contains24 weight layers applied48 times (middle12 repeated3 times). Active count alone understates compute.",
+        "Do not make standard CPU GitHub Actions installation a dependency of normal CI."
+      ],
+      "evidence_limits": [
+        "Current HF trending position is popularity, not incident timeline SOTA.",
+        "General agentic/code/vision benchmark evidence does not establish clinical event reconstruction quality.",
+        "No local installation, inference, quant artifact digest or current-runtime compatibility receipt produced."
+      ],
+      "sources": [
+        "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "https://huggingface.co/thinkingmachines/Inkling-2-Mini/commit/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    }
+  ]
+}

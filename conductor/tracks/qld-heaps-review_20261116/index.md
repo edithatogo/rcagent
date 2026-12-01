@@ -45,3 +45,11 @@ Stable track ID: `qld-heaps-review_20261116`. The shared coordinator allocates i
 The user subsequently authorised H1 and then explicitly authorised implementing H2 and H3. Those phases deliver original workflow/report assets, closed sidecar contracts and independently authored synthetic fixtures. Their 101 structural/design checks pass; the full local gate retains 52 existing socket/session failures. H1 shared receiving/portfolio tasks remain visible. H4 implementation and hosted-review repairs are complete with 304 passing regressions and identical 16-file CLI output; required hosted checks passed and the implementation merge is recorded in the acceptance receipt. H5/H6 remain separate qualification and local alignment stages.
 
 HEAPS is an application profile across the existing triage, investigate, report and track modes. Reuse the canonical evidence/action contracts and Queensland jurisdiction pack. AcciMap is an optional view owned elsewhere. The current internal QHEPS/CHHHS instrument is unavailable to this review: that limits official-template conformity, not independent public-source planning or synthetic engineering.
+
+## Receiving update — 1 December 2026 UTC
+
+H5 public-interface qualification PR #154 merged as
+`9a1308ca6245f9669e5c75cbd7f7dc95a50b0bc6` from source
+`460e1ce3167f1d20d48543ce54364a3b2fa56a0e`. This supersedes pending-PR navigation
+without extending H5 evidence to current local instruments, H6 practice or
+clinical effectiveness. See [the receiving reconciliation](../../reconciliation/20261201-timeline.md).
