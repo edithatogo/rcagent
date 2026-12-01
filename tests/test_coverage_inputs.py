@@ -57,6 +57,45 @@ def test_all_required_branch_inputs_are_retained(
     assert "all 4 required matrix members" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(
+    "filename", ["adapters/ctg_evidence/sample.py", r"adapters\ctg_evidence\sample.py"]
+)
+def test_ctg_source_retains_complete_branch_matrix(
+    matrix: tuple[Path, Path], filename: str
+) -> None:
+    repository, directory = matrix
+    source = repository / "adapters/ctg_evidence/sample.py"
+    source.parent.mkdir(parents=True)
+    source.write_bytes((repository / "tools/sample.py").read_bytes())
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=filename)
+    assert len(validate_inputs(directory, repository=repository)) == 4
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "adapters/ctg_evidence_extra/sample.py",
+        "adapters/unrelated/sample.py",
+        "adapters/ctg_evidence/nested/sample.py",
+        "other/sample.py",
+    ],
+)
+def test_existing_source_outside_admitted_directories_cannot_supply_coverage(
+    matrix: tuple[Path, Path], filename: str
+) -> None:
+    repository, directory = matrix
+    source = repository / filename
+    source.parent.mkdir(parents=True)
+    source.write_bytes((repository / "tools/sample.py").read_bytes())
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=filename)
+    with pytest.raises(ValueError, match="outside the current tools or CTG adapter"):
+        validate_inputs(directory, repository=repository)
+
+
 @pytest.mark.parametrize("change", ["missing", "extra"])
 def test_partial_or_unexpected_matrix_cannot_pass(matrix: tuple[Path, Path], change: str) -> None:
     repository, directory = matrix

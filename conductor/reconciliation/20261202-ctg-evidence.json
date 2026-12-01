@@ -1,6 +1,49 @@
 {
   "adr_first_revision": "05c18229c74af3d7bd38425d21dd5bf33698cb30",
   "base_revision": "eec2e8c88e421b1845e16a10e9fc1b66c964a176",
+  "coverage_admission_follow_up": {
+    "ctg_algorithm_changed": false,
+    "hosted_matrix_result": "tracked separately on draft PR; not inferred from local checks",
+    "parent_local_revision": "eb1290f273eff5dbc52549c3461de04254e5019d",
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/230",
+    "reason": "Combined coverage validator previously admitted tools sources only and would reject CTG adapter measurements.",
+    "reviews": [
+      {
+        "author_scope": "both coverage-admission files",
+        "disposition": "accepted_bounded_correction",
+        "focused_passed": 21,
+        "model_revision": null,
+        "role": "evidence_integrity"
+      },
+      {
+        "author_scope": "none in this follow-up",
+        "disposition": "accepted_bounded_correction",
+        "focused_passed": 21,
+        "model_revision": null,
+        "role": "acceptance"
+      },
+      {
+        "author_scope": "none",
+        "disposition": "accepted_bounded_correction",
+        "focused_passed": 21,
+        "model_revision": null,
+        "role": "safety_privacy"
+      }
+    ],
+    "source_policy": "Existing tools scope plus Python files with exact parent adapters/ctg_evidence; all other guards and the 90 percent floor unchanged.",
+    "source_sha256": {
+      "tests/test_coverage_inputs.py": "810fe6891336416bc59778c468bae9546f3c3995d2f5b93b75f367eb23260e7e",
+      "tools/coverage_inputs.py": "a49e9883e0daaddad44b0998a7f06f072943dce2fb670fc11a71def1773b8996"
+    },
+    "validation": {
+      "basedpyright": "0 errors, 0 warnings, 0 notes",
+      "focused_passed": 21,
+      "format": "passed",
+      "repository_validation": "passed",
+      "ruff": "passed",
+      "ty": "passed"
+    }
+  },
   "date": "2026-12-02",
   "environment": {
     "architecture": "x86_64",

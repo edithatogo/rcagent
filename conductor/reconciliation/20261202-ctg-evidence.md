@@ -111,6 +111,31 @@ PNG decoder resource exceptions. Regression tests retain these negative cases.
 Agent agreement is engineering review only; exact reviewer model revisions are
 not exposed and correlated model error remains possible.
 
+## Coverage-admission follow-up
+
+After opening [draft PR 230](https://github.com/edithatogo/rcagent/pull/230),
+integration review found that the combined matrix coverage validator admitted
+only `tools/` measurements. This would reject the newly covered CTG sources.
+The follow-up admits Python files whose exact parent is
+`adapters/ctg_evidence`, alongside the existing `tools/` scope. Complete matrix,
+database, path, source-existence and 90% threshold requirements remain intact.
+Sibling adapters, similarly named directories and nested CTG directories remain
+excluded. No workflow, dependency or CTG algorithm file changed in this follow-up.
+
+The author and both independent follow-up reviewers each ran the focused
+coverage-input suite: **21 passed**. Targeted Ruff, formatting, ty and strict
+basedpyright passed with zero diagnostics; root reran repository validation
+successfully. The acceptance and safety/privacy reviewers accepted the two-file
+correction by exact SHA-256, and the author disclosed ownership of the quality
+wiring. The machine receipt records those file identities. These reviews do not
+establish a hosted matrix result.
+
+The preceding local full-gate failure and original implementation reviews remain
+unchanged historical observations. Hosted run results and the mapping between
+local reviewed commits and remote commits with identical Git trees are recorded
+separately on the draft PR. The new correction requires the complete hosted gate;
+success is not inferred from focused tests or an individual platform.
+
 ## Remaining qualification and rollback
 
 This is a bounded synthetic engineering increment. It does not qualify PDF
