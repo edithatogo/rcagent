@@ -1,0 +1,70 @@
+{
+  "schema": "scratch-granite-setup-1.0",
+  "stages": [
+    {
+      "stage": "resolve",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "compile",
+        "--python",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "--generate-hashes",
+        "--no-cache",
+        "requirements.in",
+        "--output-file",
+        "requirements.lock"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.651109218597412,
+      "disk_free_after": 12800266240
+    },
+    {
+      "stage": "venv",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "venv",
+        "--python",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        ".venv"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.06399297714233398,
+      "disk_free_after": 12800176128
+    },
+    {
+      "stage": "install",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "sync",
+        "--python",
+        "/workspace/scratch/rcagent-granite-smoke-20261202/.venv/bin/python",
+        "--require-hashes",
+        "--no-cache",
+        "requirements.lock"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.937081813812256,
+      "disk_free_after": 11801968640
+    },
+    {
+      "stage": "freeze",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "freeze",
+        "--python",
+        "/workspace/scratch/rcagent-granite-smoke-20261202/.venv/bin/python"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.06418132781982422,
+      "disk_free_after": 11801964544
+    }
+  ],
+  "failure": null,
+  "model_executed": false,
+  "no_cuda_dependencies": true,
+  "requirements.in_sha256": "7d293e065699ca5e504e462a8fde4904e6a894fb5505fe70be75c2069ca1291b",
+  "requirements.lock_sha256": "4ba20ab25b1985152a141ae7a458c84924a6970d20b3d53b770dbec9056e8080"
+}

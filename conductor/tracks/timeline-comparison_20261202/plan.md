@@ -19,7 +19,7 @@ retain scientific, clinical, policy and operational authority.
 
 ## Receiving and review
 
-The next bounded increment executes the existing narrative-linkage parser and an
+The current bounded increment executes the existing narrative-linkage parser and an
 abstention control through the received comparison seam. New literal references
 are frozen before the bridge; producer views omit labels. Existing event-kind
 classification arms do not answer temporal slots and are not relabelled as
@@ -27,6 +27,12 @@ timeline baselines. This visible-development sub-increment leaves external data
 admission, learned temporal extraction and local/frontier comparison open. The
 integration branch is `feat/timeline-native-execution-20261202`; the isolated
 timeline lane owns only its new execution bridge, focused tests and fixture.
+
+The [execution receipt](../../reconciliation/20261202-execution-followup.md)
+records 28 actual attempts, including the parser's real budget failure, and the
+known/unknown denominators. The deterministic sub-increment is implemented and
+reviewed; current native receiving is recorded separately. Learned temporal
+baselines, qualified encoder/local arms and empirical data remain in TC04.
 
 TC01–TC02 received in [PR #228](https://github.com/edithatogo/rcagent/pull/228),
 merge `08a8c2666fec85ad160daa01c1586afa8f38737e`, after exact-head required checks
