@@ -121,8 +121,37 @@ two in c2; c4 still has nine source-linked illegible-plot gaps. SAGO remains
 non-additive. Newly exported receipts carry the repaired implementation hashes;
 the earlier receipt files remain preserved as historical outputs.
 
-Hosted platform verification belongs to the draft PR at its published head and
-is distinct from these local measurements. A draft PR is the handoff for the
-owner's receiving decision; it is not authority for this lane to merge into
-master. This local record does not declare hosted execution, a green full gate,
-clinical qualification or a merge.
+## Hosted receiving feedback and compatibility repair
+
+[Draft PR #234](https://github.com/edithatogo/rcagent/pull/234) publishes the exact
+reviewed tree `3664815876a132c21bfc7f27622bcd58c575f084` as source commit
+`ea16d6e8fc8a73801908969e21d7c1f565e0a0ee`, following a separate ADR-only commit.
+The first [Quality run](https://github.com/edithatogo/rcagent/actions/runs/46763759695)
+checked out PR merge commit `17db9807f52fddc34d35109f84553b966253afbc`, combining
+that source head with base `341b35780e42bfa109346b0164b3c643bc86b42b`.
+
+The supported Linux Python 3.15.2 runner passed **all 4,475 tests with zero skips**,
+including native OCR and the previously host-blocked socket/process cases,
+with 95.07% coverage. Tesseract 5.5.0 and English data were verified. macOS passed
+4,459 tests with the 16 explicit native-OCR capability skips and 94.44% coverage;
+that result does not qualify native OCR on macOS. The mutation job killed all
+24 mutants, and the profile job completed its 300 synthetic round-trips.
+
+The Python 3.11 job failed strict typing before pytest: two grid-density
+expressions in `vision.py` passed an unknown NumPy 2.4.6 mean result to `float`.
+This was reproduced in an isolated locked CPython 3.11.18/NumPy 2.4.6 environment.
+The repair expresses the same boolean proportion as `count_nonzero(mask) /
+len(line)`, retaining the per-pixel brightness criterion and 0.98 acceptance
+threshold. No typing ignore, allowance, dependency upgrade or threshold change
+was introduced.
+
+The repaired file passes strict typing with the isolated Python 3.11 interpreter
+explicitly selected: zero errors, warnings or notes. Four existing native
+extraction/registration/legend cases passed in that environment; Ruff, format and
+ty also passed. The initial failed hosted attempt remains evidence, not a green
+matrix claim. The current PR check results and attached receiving evidence own
+the subsequent published-head outcome; earlier successful jobs are not silently
+transferred to a new head.
+
+The draft PR is the handoff for the owner's receiving decision. It does not
+authorise this lane to merge into master or establish clinical qualification.

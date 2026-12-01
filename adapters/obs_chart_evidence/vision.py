@@ -215,11 +215,11 @@ def validate_registration(image: Image) -> None:
     for panel in PANELS:
         for y in range(panel.y0, panel.y1 + 1, ROW_HEIGHT):
             line = image[y, GRID_LEFT:GRID_RIGHT]
-            if float(np.mean(np.mean(line, axis=1) < 210)) < 0.98:
+            if np.count_nonzero(np.mean(line, axis=1) < 210) / len(line) < 0.98:
                 raise ChartExtractionError("synthetic grid registration failed")
         for x in range(GRID_LEFT, GRID_RIGHT + 1, COLUMN_WIDTH):
             line = image[panel.y0 : panel.y1, x]
-            if float(np.mean(np.mean(line, axis=1) < 210)) < 0.98:
+            if np.count_nonzero(np.mean(line, axis=1) < 210) / len(line) < 0.98:
                 raise ChartExtractionError("synthetic column registration failed")
 
 
