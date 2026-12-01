@@ -8,6 +8,7 @@ test values; they establish no relationship to actual disease.
 - [Source phantom](./synthetic-phantom.png)
 - [Canonical receipt](./synthetic-receipt.json)
 - [Self-contained review overlay](./synthetic-overlay.svg)
+- [Rendered PNG preview](./synthetic-overlay.png)
 
 The cyan box surrounds an invented NGT-like marker end. The amber box and red
 heatmap demonstrate independent abnormality-region/model-response rendering.

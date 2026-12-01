@@ -14,7 +14,7 @@ Continue automatically through ready tasks, agent review and bounded rework. Do 
 
 ## Optional CXR evidence contract — 2026-12-02
 
-- [~] Implement the owner's ADR-first optional synthetic CXR receipt, image admission, account/timeline cross-references and overlay exporter; retain [verification and agent-review evidence](./cxr-evidence-20261202.md). This is bounded software work, with zero qualified models and no real-image or clinical execution.
+- [!] CXR receipt, image admission, account/timeline cross-references and overlay exporter implemented; 195 focused tests pass. Repository-wide acceptance is blocked by 52 socket tests that also fail on the unchanged base in this environment. See [verification and agent-review evidence](./cxr-evidence-20261202.md). Zero models are qualified; no real-image or clinical execution occurred.
 
 ## Phase 1: Snapshot, contracts and frozen design — target days 1–2
 

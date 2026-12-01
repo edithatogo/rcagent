@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "status": "implemented_integration_validation_blocked_by_environment",
+  "recorded_at": "2026-12-01T21:06:34Z",
+  "client_date": "2026-12-02",
+  "base_commit": "eec2e8c88e421b1845e16a10e9fc1b66c964a176",
+  "adr_first_commit": "e7e1ead476834bade08e718b9216eaf587c076d6",
+  "implementation_commit": "ee4419057566f0ae80e2a357220e62156fe3429d",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "uv": "0.13.9"
+  },
+  "python_package_versions": {
+    "Pillow": "13.0.0",
+    "pydicom": "3.0.2",
+    "jsonschema": "4.26.0",
+    "ruff": "0.17.4",
+    "ty": "0.0.108",
+    "basedpyright": "1.40.2",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "hypothesis": "6.170.17",
+    "bandit": "1.9.4",
+    "vulture": "2.16"
+  },
+  "source_sha256": {
+    "adapters/cxr_evidence/__init__.py": "79f254fce5c69d8881d9d768d1d9d8512abd78ff62bf9870649f7684d11d8fac",
+    "adapters/cxr_evidence/adapter.py": "23cd5137b53596f178e3fc6eda71c314d7d3c8b36b7a74093307245c87303289",
+    "adapters/cxr_evidence/backend.py": "b2627b2e492d4bef5711f129e8e37b101e1726c4826bd8545d7642ee54adecf1",
+    "adapters/cxr_evidence/comparison.py": "55a9f73cf565d76acdd48424318cbb4a1bf94756b8c6fd0281e55a338af029dd",
+    "adapters/cxr_evidence/contract.py": "3a8f9e301997f6c7eaf7843f7f3c8cb141079021be592db8c7591f3edbabbf61",
+    "adapters/cxr_evidence/images.py": "29651367de468f3108bd8083a6cb0a518716b9608a109b123c0eabd48e818afb",
+    "adapters/cxr_evidence/overlay.py": "5e1ad38c6484e0215a95ec60f375af8806e52d9d6c1d37f7d8788568ac909e07",
+    "adapters/cxr_evidence/receipt.py": "32740846746a3a6a906d7d3806108ff311d559cfa6825d7918814676abae7056",
+    "adapters/cxr_evidence/receipt.schema.json": "6fd99c4d72fc6afaf375b5576ca5d323f7195dbf39f11d552366432188df9809"
+  },
+  "uv_lock_sha256": "0d6184b187d094d70023013d89f7abd21153c64dbf8a4875e9e2c0bf32673c3e",
+  "required_commands": [
+    {
+      "command": "uv sync --locked --extra validate --extra test --extra lint --extra assurance",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run python -m tools.validate_repository",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "uv run python -m tools.full_validation",
+      "exit_code": 1,
+      "passed": 4083,
+      "failed": 53,
+      "skipped": 11,
+      "collected": 4147,
+      "pytest_seconds": 82.27,
+      "branch_coverage_percent": 93.83,
+      "coverage_floor_percent": 90
+    }
+  ],
+  "passed_subgates": [
+    "ruff_check",
+    "ruff_format",
+    "ty",
+    "basedpyright_zero_diagnostics",
+    "typing_zero_debt",
+    "bandit",
+    "vulture",
+    "source_gremlins",
+    "repository_contracts",
+    "benchmark_registry",
+    "seven_deterministic_benchmarks",
+    "branch_coverage_floor"
+  ],
+  "cxr_focused": {
+    "command": "uv run --no-sync python -m pytest tests/test_cxr_images.py tests/test_cxr_evidence.py tests/test_cxr_overlay.py tests/test_cxr_review_regressions.py --cov=adapters/cxr_evidence --cov-report=term-missing -q",
+    "exit_code": 0,
+    "passed": 195,
+    "failed": 0,
+    "branch_coverage_percent": 91.35
+  },
+  "history_repair": {
+    "failure": "missing historical Git source object in shallow checkout",
+    "source_commit_fetched": "e6c1453d68b562829b99f40b925de6d287496601",
+    "command": "uv run --no-sync python -m pytest tests/test_prospective_study_inputs.py::test_actual_protocol_references_and_declared_condition_remain_consistent -q",
+    "exit_code": 0,
+    "passed": 1,
+    "production_changes": false
+  },
+  "baseline_differentiation": {
+    "commit": "eec2e8c88e421b1845e16a10e9fc1b66c964a176",
+    "python_module_origin_verified": true,
+    "exit_code": 1,
+    "failed": 52,
+    "passed": 0,
+    "skipped": 0,
+    "seconds": 1.88,
+    "same_failure_id_set": true,
+    "explicit_socket_permission_errors": 26,
+    "downstream_socket_session_failures": 26,
+    "selected_nodeids": [
+      "tests/test_prospective_primary_session.py::test_primary_uses_exact_selected_request_and_persists_candidate",
+      "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[identity-drift]",
+      "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[missing-package]",
+      "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[interrupt]",
+      "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[exit]",
+      "tests/test_prospective_primary_session.py::test_primary_failure_never_masks_http_or_cleanup_failure",
+      "tests/test_prospective_primary_session.py::test_http_failure_with_successful_gate_stays_failed",
+      "tests/test_prospective_primary_session.py::test_cleanup_failure_and_postflight_failure_both_retained",
+      "tests/test_prospective_primary_session.py::test_real_guarded_git_child_http_and_decoder_composition",
+      "tests/test_prospective_server_session.py::test_fixed_session_reserved_and_locked",
+      "tests/test_prospective_server_session.py::test_health_attempt_budget_stops_without_completion",
+      "tests/test_prospective_server_session.py::test_interrupted_health_keeps_failure_after_worker_cleanup",
+      "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[duplicate]",
+      "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[malformed]",
+      "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[status]",
+      "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[oversize]",
+      "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[http]",
+      "tests/test_prospective_server_session.py::test_loading_health_retries_on_same_socket",
+      "tests/test_prospective_server_session.py::test_completion_failure_is_not_erased_by_successful_stop",
+      "tests/test_prospective_server_session.py::test_socket_replacement_between_health_and_completion_is_rejected",
+      "tests/test_prospective_server_session.py::test_real_synthetic_child_http_and_graceful_stop",
+      "tests/test_prospective_server_session.py::test_delayed_socket_creation_does_not_consume_health_attempts",
+      "tests/test_prospective_server_session.py::test_completion_request_hash_mismatch_rejected",
+      "tests/test_prospective_server_session.py::test_worker_join_failure_preserves_paths_and_blocks_next_run",
+      "tests/test_prospective_server_session.py::test_unexpected_directory_content_is_not_recursively_removed",
+      "tests/test_prospective_server_session.py::test_shared_deadline_expiry_stops_readiness_without_completion",
+      "tests/test_prospective_study_controller.py::test_two_real_synthetic_children_transport_and_admission",
+      "tests/test_unix_http_capture.py::test_exact_body_and_locked_receipt",
+      "tests/test_unix_http_capture.py::test_post_request_bound_by_digest",
+      "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[301]",
+      "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[400]",
+      "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[500]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\n]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Length: 2\\r\\n]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: text/plain\\r\\nContent-Length: 2\\r\\n]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: -1\\r\\n]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 9999999\\r\\n]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nContent-Length: 2\\r\\n]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Type: application/json\\r\\nContent-Length: 2\\r\\n]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nTransfer-Encoding: chunked\\r\\n]",
+      "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nContent-Encoding: gzip\\r\\n]",
+      "tests/test_unix_http_capture.py::test_short_body_retained",
+      "tests/test_unix_http_capture.py::test_bad_http",
+      "tests/test_unix_http_capture.py::test_absolute_deadline_stops_trickling_headers",
+      "tests/test_unix_http_capture.py::test_body_deadline_retains_partial_bytes",
+      "tests/test_unix_http_capture.py::test_shared_directory_rejected",
+      "tests/test_unix_http_capture.py::test_connection_setup_expiry_returns_receipt",
+      "tests/test_unix_http_capture.py::test_connect_failure_returns_receipt",
+      "tests/test_unix_http_capture.py::test_socket_replacement_rejected",
+      "tests/test_unix_http_capture.py::test_socket_symlink_and_foreign_owner_rejected",
+      "tests/test_unix_http_capture.py::test_http_header_line_bound",
+      "tests/test_unix_http_capture.py::test_malformed_header_not_silently_ignored"
+    ],
+    "interpretation": "All 52 remaining failures reproduced on the unmodified base; full gate is not green. No skip or suppression added."
+  },
+  "installed_wheel": {
+    "source_commit": "ee4419057566f0ae80e2a357220e62156fe3429d",
+    "sha256": "888a6ba1853fcfca06df66103102b2f71ef415829537f891f139d847eb099167",
+    "fresh_environment": true,
+    "extras": [
+      "cxr"
+    ],
+    "isolated_python": true,
+    "adapter_members": 10,
+    "member_bytes_match_commit": true,
+    "checks": [
+      "installed_module_origins",
+      "synthetic_png_admission",
+      "default_backend_abstention",
+      "canonical_receipt_roundtrip",
+      "deterministic_default_overlay",
+      "exact_committed_overlay_replay",
+      "source_replacement_rejection",
+      "no_numpy_torch_transformers_imported"
+    ],
+    "result": "passed"
+  },
+  "review": {
+    "reviewer_class": "agent_panel",
+    "exact_model_revisions": "not_exposed",
+    "roles": [
+      "primary_implementation_integration",
+      "image_admission_implementation",
+      "independent_receipt_overlay_tests",
+      "quality_and_adversarial_review"
+    ],
+    "correlated_error_limitation": true,
+    "reproduced_and_fixed": [
+      "source_constructor_bypass",
+      "unknown_utc_offset_promotion",
+      "dicom_uid_warning_disclosure",
+      "backend_description_error_disclosure"
+    ],
+    "final_fault_recheck": "all_four_passed"
+  },
+  "preserved_boundaries": {
+    "portable_skill_tree_at_base_and_implementation": "3c648e47d5029114b18ea4a9e1c0ad01cb608f18",
+    "typing_baseline_sha256": "17bf74b3da1e3acc40247984dcd3b2f6efd08e4b4ffc031e56a5fc28c0be5687",
+    "typing_policy_sha256": "99f83f6e32ac4e6ddf10ccc766588d20468f036dac670a5693dcf384928ef19f",
+    "workflow_yaml_changes": false,
+    "new_static_check_suppressions": false,
+    "real_image_inputs": 0,
+    "model_executions": 0,
+    "model_weight_downloads": 0,
+    "qualified_models": 0
+  },
+  "example_artifacts_sha256": {
+    "docs/examples/cxr-evidence/synthetic-overlay.png": "a8380a8d6dd24e8c1e7eed49b30e954ef570afa2568abb8b1d0fe2c63ed41635",
+    "docs/examples/cxr-evidence/synthetic-overlay.svg": "2563d504882aeb295695fcaa98a6da290c1065c6db905bf1cfe93e04869bb9e0",
+    "docs/examples/cxr-evidence/synthetic-phantom.png": "11a479e8fc77b1f1893a614e443e31154870f205fe46f93e77e5d50efa91ab24",
+    "docs/examples/cxr-evidence/synthetic-receipt.json": "3b4222d7d992cb04158760d0a5b05469d870b0a62b67038bf161a06afbde9b11"
+  },
+  "warnings": [
+    "pydicom 3.0.2 imports deprecated collections.abc.ByteString on Python 3.15; no suppression added",
+    "Existing Bandit annotation warnings remain visible; scan exited 0"
+  ],
+  "integration_unblock": "Run the unchanged implementation on an authorised supported runner allowing AF_UNIX sockets and containing the required historical Git object; then satisfy the existing hosted matrix/review gates.",
+  "publication": {
+    "pushed": false,
+    "pull_request_opened": false,
+    "merged": false,
+    "released": false
+  }
+}
