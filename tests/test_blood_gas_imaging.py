@@ -264,17 +264,27 @@ def test_missing_local_engine_fails_without_network_fallback(
         extract_image(_source(tmp_path / "source.png"))
 
 
-@pytest.mark.parametrize("failure", ["old_engine", "missing_tsv", "raced_directory", ""])
+@pytest.mark.parametrize(
+    ("failure", "line_ending"),
+    [
+        ("old_engine", "\n"),
+        ("missing_tsv", "\n"),
+        ("raced_directory", "\n"),
+        ("", "\n"),
+        ("", "\r\n"),
+    ],
+)
 def test_engine_contract_and_hashes_with_controlled_process_output(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     failure: str,
+    line_ending: str,
 ) -> None:
     def available(_name: str) -> str:
         return "synthetic-tesseract"
 
     monkeypatch.setattr(imaging.shutil, "which", available)
-    raw_tsv = HEADER + _word() + _word("7.18", left=40)
+    raw_tsv = (HEADER + _word() + _word("7.18", left=40)).replace("\n", line_ending)
     retained = tmp_path / "evidence"
 
     def fake_process(
@@ -291,7 +301,7 @@ def test_engine_contract_and_hashes_with_controlled_process_output(
                 "tesseract 4.synthetic" if failure == "old_engine" else "tesseract 5.synthetic"
             )
         elif output is not None and failure != "missing_tsv":
-            output.write_text(raw_tsv, encoding="utf-8")
+            output.write_bytes(raw_tsv.encode("utf-8"))
             if failure == "raced_directory":
                 retained.mkdir()
                 (retained / "processed.png").write_bytes(b"pre-existing evidence")
