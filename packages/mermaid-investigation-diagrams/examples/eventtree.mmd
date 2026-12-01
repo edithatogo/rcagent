@@ -1,0 +1,19 @@
+eventtree-beta
+title "Synthetic notification event tree"
+accDescr "Conditional hypothetical proportions, not empirical failure rates. Each branch retains its complete history."
+option stages=["Detection","Recovery"]
+node start initiating "Notification initiated"
+node detect branch "Detection" stage=1 exhaustive=true
+node recover_yes branch "Recovery after detection" stage=2 exhaustive=true
+node recover_no branch "Recovery without detection" stage=2 exhaustive=true
+node yy outcome "Detected and recovered"
+node yn outcome "Detected and not recovered"
+node ny outcome "Recovered by another route"
+node nn outcome "Not recovered"
+edge begin start -> detect "initiating condition" probability=1
+edge detected detect -> recover_yes "detected" probability=0.8 numerator=8 denominator=10
+edge missed detect -> recover_no "not detected" probability=0.2
+edge recovered_yes recover_yes -> yy "recovered" probability=0.9
+edge failed_yes recover_yes -> yn "not recovered" probability=0.1
+edge recovered_no recover_no -> ny "recovered" probability=0.4
+edge failed_no recover_no -> nn "not recovered" probability=0.6

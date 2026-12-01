@@ -1,0 +1,10 @@
+faulttree-beta
+title "Synthetic notification fault tree"
+accDescr "Structural hypotheses only; shared event IDs do not assert independent probabilities."
+node top top "Notification unavailable" status=unconfirmed
+node gate or "At least one condition"
+node source basic "Source unavailable" status=unknown evidence=["SYN-FTA-01"]
+node route undeveloped "Route condition not investigated" status=unknown
+edge d1 top -> gate "decomposition"
+edge d2 gate -> source "alternative input"
+edge d3 gate -> route "alternative input"

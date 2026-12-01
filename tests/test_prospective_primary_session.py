@@ -94,7 +94,16 @@ def synthetic(session_fixture: SessionFixture, monkeypatch: pytest.MonkeyPatch) 
     )
     checks: list[VerifyArgs] = []
 
-    def verify(*args: *VerifyArgs) -> Plan:
+    def verify(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> Plan:
+        args: VerifyArgs = (argument_1, argument_2, argument_3, argument_4, argument_5, argument_6)
         checks.append(args)
         return plan
 
@@ -142,7 +151,15 @@ def test_gate_failure_prevents_all_session_resources(
     _root, receipt, _, processes, plan, _ = synthetic
     count = 0
 
-    def verify(*args: *VerifyArgs) -> Plan:
+    def verify(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> Plan:
         nonlocal count
         count += 1
         if count == stage:
@@ -171,7 +188,15 @@ def test_changed_plan_prevents_reservation(
     mapping(changed["evidence"])["review_commit"] = "different"
     results = iter([plan, primary.gate.ExecutionPlan(primary.gate.canonical_bytes(changed))])
 
-    def next_plan(*args: *VerifyArgs) -> Plan:
+    def next_plan(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> Plan:
         return next(results)
 
     monkeypatch.setattr(primary.gate, "verify_execution_plan", next_plan)
@@ -192,7 +217,15 @@ def test_postflight_failure_retains_raw_capture(
     _, receipt, _, _, plan, _ = synthetic
     count = 0
 
-    def verify(*args: *VerifyArgs) -> Plan:
+    def verify(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> Plan:
         nonlocal count
         count += 1
         if count == 3:
@@ -215,7 +248,15 @@ def test_primary_failure_never_masks_http_or_cleanup_failure(
     _, receipt, _, _, plan, _ = synthetic
     capture: HttpCapture = primary.session.transport.capture
 
-    def failed_http(*args: *HttpArgs, **kwargs: Unpack[HttpOptions]) -> ObjectMap:
+    def failed_http(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
+    ) -> ObjectMap:
+        args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
         value = mapping(capture(*args, **kwargs))
         if args[2] == "/completion":
             value["status"] = "transport_failed"
@@ -224,7 +265,15 @@ def test_primary_failure_never_masks_http_or_cleanup_failure(
     monkeypatch.setattr(primary.session.transport, "capture", failed_http)
     count = 0
 
-    def verify(*args: *VerifyArgs) -> Plan:
+    def verify(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> Plan:
         nonlocal count
         count += 1
         if count == 3:
@@ -255,7 +304,15 @@ def test_http_failure_with_successful_gate_stays_failed(
 ) -> None:
     capture: HttpCapture = primary.session.transport.capture
 
-    def failed(*args: *HttpArgs, **kwargs: Unpack[HttpOptions]) -> ObjectMap:
+    def failed(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
+    ) -> ObjectMap:
+        args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
         result = mapping(capture(*args, **kwargs))
         if args[2] == "/completion":
             result["status"] = "transport_failed"
@@ -280,7 +337,15 @@ def test_cleanup_failure_and_postflight_failure_both_retained(
     monkeypatch.setattr(primary.session, "remove_owned_path", fail_cleanup)
     count = 0
 
-    def verify(*args: *VerifyArgs) -> Plan:
+    def verify(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> Plan:
         nonlocal count
         count += 1
         if count == 3:

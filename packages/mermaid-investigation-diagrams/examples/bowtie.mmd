@@ -1,0 +1,15 @@
+bowtie-beta
+title "Synthetic notification barrier analysis"
+accTitle "Bowtie: threats, loss of control and possible consequences"
+accDescr "Synthetic example. Barriers are supplied proposals, with effectiveness unknown. Arrows show possible progression."
+hazard H "Notifications can be delayed in [Unit Y]"
+topEvent TOP "Notification is unavailable at the agreed review point"
+threat T1 "Simulated queue overload"
+threat T2 "Simulated routing mismatch"
+preventiveBarrier P1 "Capacity check" status=unknown evidence="synthetic-check-1"
+preventiveBarrier P2 "Route validation" status=unassessed
+mitigativeBarrier M1 "Alternative notification channel" status=unknown
+consequence C1 "Delayed simulated review"
+threatPath T1 --> P1 --> P2 --> TOP
+threatPath T2 --> TOP
+consequencePath TOP --> M1 --> C1

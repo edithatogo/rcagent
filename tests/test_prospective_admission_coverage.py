@@ -83,7 +83,25 @@ def test_request_source_and_arguments_bound_before_next_capture(
     original_validate = admission.validate_captured_receipt
     observed: list[str] = []
 
-    def changed(*parameters: *PrimaryArgs) -> ObjectMap:
+    def changed(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        argument_7: Path,
+        /,
+    ) -> ObjectMap:
+        parameters: PrimaryArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+            argument_7,
+        )
         result = capture(*parameters)
         result[field] = value
         parameters[-1].write_bytes(admission.canonical_bytes(result) + b"\n")
@@ -189,7 +207,23 @@ def test_gate_drift_during_immediate_admission_rejects_capture(
     original_verify = admission.gate.verify_execution_plan
     observed: list[str] = []
 
-    def changed_verify(*parameters: *VerifyArgs) -> ExecutionPlan:
+    def changed_verify(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: str,
+        argument_5: Path,
+        argument_6: Path,
+        /,
+    ) -> ExecutionPlan:
+        parameters: VerifyArgs = (
+            argument_1,
+            argument_2,
+            argument_3,
+            argument_4,
+            argument_5,
+            argument_6,
+        )
         plan = original_verify(*parameters)
         return ExecutionPlan(plan.payload + b" ")
 

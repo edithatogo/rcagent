@@ -1,0 +1,13 @@
+accimap-beta
+title "Synthetic service notification AcciMap"
+accTitle "AcciMap with four declared system levels"
+accDescr "Synthetic example. Level placement and relationship meanings are author supplied; the contested explanation is not a finding. The empty governance level and unlinked question remain explicit."
+option levels=["Policy context","Service governance","Local work","Equipment and setting"]
+node policy factor "Notification policy context" level=1
+node routing factor "Simulated routing arrangement" level=3 status=contested evidence=["synthetic-A"] counterevidence=["synthetic-B"]
+node late event "Notification unavailable at review" level=3
+node setting factor "Shared notification terminal" level=4
+node unresolved factor "Unresolved equipment question" level=4 status=unknown
+edge dependency policy -> routing "Declared dependency" kind=dependency
+edge contribution routing -> late "Proposed contribution" kind=causal status=hypothesis
+edge context setting -> routing "Equipment context" kind=context

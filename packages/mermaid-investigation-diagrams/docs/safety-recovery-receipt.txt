@@ -1,0 +1,61 @@
+Mermaid implementation recovery and safety-role receipt
+=======================================================
+
+Scope and provenance
+--------------------
+The local workspace executor became unavailable before the final source-hash receipt could be produced. No filesystem reread, local compilation, local test execution, or local browser navigation occurred during this recovery.
+
+Recovered code was written only as immutable GitHub blobs/tree objects in edithatogo/rcagent. This recovery created no commit, branch, pull request, deployment, or message to an external recipient.
+
+Recovery base tree: 557f38bab869b35d5dd87e8f4e279765b1282bd7
+Implementation candidate tree before this receipt: 33c5f008ef0fb1424ef3855820ecdf436ac58a88
+
+Restored versus reproduced contents
+-----------------------------------
+- src/renderers/seips.ts and test/render-seips.test.mjs were restored from the successful in-session write and patch contents for the final separated-view layout.
+- The final eventtree/xmrchart renderers and their tests were restored by applying the recorded qualification patch to exact base-tree GitHub blobs. Every replacement required a unique matching source anchor.
+- browser-build.mjs, browser-server.mjs, playwright.config.mjs and test/browser/diagrams.spec.mjs were restored from the in-session harness patches, including the later explicitly labelled 200% CSS zoom scenario.
+- browser-entry.ts was restored with one deliberate recovery change: the reading alternative selects only desc[data-source-metadata="true"]. The coordinator is adding the corresponding fixed marker in shared svg.ts. This avoids interpreting JSON-like author accessibility prose as the structured source record.
+- This receipt is newly written during recovery.
+
+Every implementation blob listed below was fetched back through GitHub and compared with its supplied inline content. This proves storage fidelity, not compilation or runtime correctness.
+
+Historical verification before the outage
+-----------------------------------------
+The focused strict TypeScript check of the owned renderer modules passed, and 17 renderer tests passed after the SEIPS, ETA and XmR corrections. The full updated SEIPS example was rendered by installed Inkscape and visually inspected: supplied views were separate, all seven explicit relationship labels were readable, and the comparison route was distinct. This was raster inspection, not browser qualification.
+
+The original browser harness bundled successfully, its entry passed strict TypeScript, its JavaScript files passed syntax checks, and Playwright test discovery succeeded before the final CSS-zoom project addition. The recovered hashes below have not been recompiled or rerun locally. Historical results must not be represented as a completed check of the recovered source tree.
+
+Required fresh validation
+-------------------------
+Hosted CI must compile and test the newly composed source commit, enforce the coordinator's coverage gates, and run the unchanged strict browser assertions for all twelve registered types, both themes, wide/narrow presentation and 200% CSS zoom. The latter is explicitly CSS zoom, not a claim about native browser zoom.
+
+The browser checks retain actual getBBox/getScreenCTM geometry, label-label collisions, relationship-label/node overlap, 4.5:1 text contrast, source and analysis preservation, focus visibility, keyboard scrolling, page overflow, and literal hostile-markup tests. The fixture server refuses to run outside GitHub Actions. No local policy bypass is part of this recovery.
+
+Safety-role review of other implementation lanes
+-----------------------------------------------
+Before the outage, the review inspected the generic parser, structural validator, Mermaid lifecycle integration, Domain Storytelling parser, Bowtie parser and the method wrapper/semantic modules. No executable-markup path was observed in that inspected code: source text was handled as data, reserved attribute names were rejected, references were validated and per-diagram state was isolated. This statement is a bounded review observation, not a guarantee that all vulnerabilities are absent or a review of later unseen edits.
+
+A concrete missing XML-text validation check in the BPMN lane was reported to its owner. That owner reported source/decoded-text fixes, lexical bounds and 13 focused passing tests; those tests were not executed by this reviewer.
+
+The reviewer also identified a static public-validator bounds inconsistency: the earlier validateStructure did not enforce the parser's loop-count and series-length caps. The attempted direct-model reproduction did not execute after the executor disconnected. The coordinator reports recovering a central validator fix and tests; their closure requires fresh validation of the composed source.
+
+The broad JSON-desc selection in the browser host was identified as a reading-alternative fidelity issue and is addressed by the marked-metadata selection described above. It was not an executable-markup finding.
+
+The last locally observed HEAD was ecdffc4412716ed658adc6b9c3c1735f89a31d86, before subsequent coordinator commits. It is not a final qualification hash. This receipt does not claim a source-hash review of the coordinator's later parser/integration changes.
+
+Exact recovered Git blob identities
+-----------------------------------
+472d97959ce82cbe59446e4b81afe744236653a0  packages/mermaid-investigation-diagrams/playwright.config.mjs
+998bde980d6f646441e7cae06ccaede2ad5210a7  packages/mermaid-investigation-diagrams/scripts/browser-build.mjs
+2e1cea42a1bb409d3c009da136550bb1d20ef28f  packages/mermaid-investigation-diagrams/scripts/browser-entry.ts
+acdb5385abb3594692119adcf5b757c69447df3c  packages/mermaid-investigation-diagrams/scripts/browser-server.mjs
+695fc7f5ab2714708ebabee4f6760cb0bcef999a  packages/mermaid-investigation-diagrams/src/renderers/eventtree.ts
+e0d473a5a3bf1df855468bfb474fbc4c1ff2b5f5  packages/mermaid-investigation-diagrams/src/renderers/seips.ts
+7c62ebabea4652d0f4c3f222b18d31785bc71230  packages/mermaid-investigation-diagrams/src/renderers/xmrchart.ts
+20ce2ebe7270cd1ecb521ef7457be5eddfb761ac  packages/mermaid-investigation-diagrams/test/browser/diagrams.spec.mjs
+c726469e7e66ed98756ea121183af7f60fd8386e  packages/mermaid-investigation-diagrams/test/render-eventtree.test.mjs
+6951d07edccc88fc6208e1986c93a948c59be036  packages/mermaid-investigation-diagrams/test/render-seips.test.mjs
+f6397b414da6155ee766982791b53878c95c0980  packages/mermaid-investigation-diagrams/test/render-xmrchart.test.mjs
+
+Fresh hosted run/commit identities must be attached by the coordinator after execution.

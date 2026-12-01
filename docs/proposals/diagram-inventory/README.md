@@ -4,11 +4,26 @@ This index is the engineering companion to [rcagent #162](https://github.com/edi
 
 The inventory uses the **existing** `skills/rca-investigation/assets/template-admission.json` manifest and files. It does not create a second source of truth for template admission, a new case record schema, or a Mermaid rendering engine. Its contract is deliberately bounded to repository inventory verification.
 
-## Current classification
+## Executable extension implementation
+
+The optional [Mermaid investigation extension package](../../../packages/mermaid-investigation-diagrams/README.md)
+contains parser, validator and renderer code for the nine specialist keywords
+listed by this inventory, plus SEIPS, Swiss Cheese and a bounded BPMN collaboration
+type. Each has a separate implementation PR, executable example and actual Mermaid
+integration tests. Load that package through `registerInvestigationDiagrams()` to
+use its keywords.
+
+The version-1 inventory below is a **portable-template admission inventory**.
+Its legacy `proposed-not-implemented` and `native_diagram_claim: not-established`
+fields do not inspect the optional extension package and must not be used as
+its implementation-status report. Existing admission hashes and historical
+receipts retain their original scope; package verification is recorded separately.
+
+## Portable-template classification
 
 - **14 documented method guides**, including independently named Bow-Tie and generic barrier analysis, linked to existing rcagent proposal issues.
 - **12 admitted portable-draft Mermaid templates**. Their source hashes, actual declared Mermaid keywords and method ownership are checked. `investigation-workflow.mmd` is a workflow view, not a fifteenth investigation method.
-- **Nine proposed specialist diagram keywords** mapped to planning issues. They are explicitly `proposed-not-implemented`, not proof that Mermaid or rcagent supports them.
+- **Nine proposed specialist diagram keywords** mapped to planning issues. Their historical version-1 status is `proposed-not-implemented` within this portable-template report; see the executable extension package above for current code support.
 - Review processes such as HEAPS and death reviews retain separate Conductor ownership and are not confused with investigation methods.
 
 Run the machine-readable inventory (no source changes):

@@ -1,0 +1,7 @@
+fram-beta
+title "Synthetic functional couplings"
+accDescr "Functional dependencies, including a feedback cycle. Variability belongs to functions, not causal fault arrows."
+node prepare function "Prepare notification" input="Request" output="Notification" precondition="Address available" resource="Staff time" control="Local procedure" time="During shift" variability="Timing unknown"
+node send function "Send notification" input="Notification" output="Receipt status" precondition="Network available" resource="Messaging tool" control="Routing rule" time="Before handover"
+edge notification prepare -> send "notification supplied" fromAspect=O toAspect=I status=unconfirmed
+edge receipt send -> prepare "receipt constrains next preparation" fromAspect=O toAspect=C status=unconfirmed

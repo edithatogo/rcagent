@@ -1,0 +1,27 @@
+bpmn-beta LR
+title Synthetic order coordination
+accTitle: Two participants exchanging an order and confirmation
+accDescr: Synthetic notation example. Connections express the supplied process design, not observed performance or effectiveness.
+pool customer "Customer"
+  lane buyer "Buyer"
+    start prepared "Order prepared"
+    send task submit "Submit order"
+    intermediate message reply "Confirmation received"
+    end complete "Request complete"
+pool supplier "Supplier"
+  lane sales "Sales"
+    start message received "Order received"
+    user task review "Review order"
+      boundary timer overdue "Review deadline"
+    xor accepted "Order accepted?"
+    end declined "Order declined"
+  lane warehouse "Warehouse"
+    service task prepare "Prepare shipment"
+    end message confirmed "Confirmation sent"
+prepared --> submit --> reply --> complete
+received --> review --> accepted
+accepted -- yes --> prepare --> confirmed
+accepted -- no --> declined
+overdue --> prepare
+submit -.-> received
+confirmed -.-> reply

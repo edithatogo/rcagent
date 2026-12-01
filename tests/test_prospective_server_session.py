@@ -275,7 +275,15 @@ def test_health_attempt_budget_stops_without_completion(
     root, receipt, calls, _, _ = synthetic
     original: HttpCapture = session.transport.capture
 
-    def loading(*args: *HttpArgs, **kwargs: Unpack[HttpOptions]) -> ObjectMap:
+    def loading(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
+    ) -> ObjectMap:
+        args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
         value = mapping(original(*args, **kwargs))
         value.update(status="transport_failed", http_status=503)
         return value
@@ -317,7 +325,15 @@ def test_bad_health_cannot_be_replaced_by_later_success(
     root, receipt, calls, _, _ = synthetic
     original: HttpCapture = session.transport.capture
 
-    def capture(*args: *HttpArgs, **kwargs: Unpack[HttpOptions]) -> ObjectMap:
+    def capture(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
+    ) -> ObjectMap:
+        args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
         value = mapping(original(*args, **kwargs))
         raw = {
             "duplicate": b'{"status":"bad","status":"ok"}',
@@ -348,7 +364,15 @@ def test_loading_health_retries_on_same_socket(
     root, receipt, calls, _, _ = synthetic
     original: HttpCapture = session.transport.capture
 
-    def capture(*args: *HttpArgs, **kwargs: Unpack[HttpOptions]) -> ObjectMap:
+    def capture(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
+    ) -> ObjectMap:
+        args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
         value = mapping(original(*args, **kwargs))
         if len(calls) == 1:
             value.update(status="transport_failed", http_status=503)
@@ -387,7 +411,10 @@ def test_final_evidence_gaps_fail_closed(
     original: ProcessCapture = session.process.capture_child
     original_transport: HttpCapture = session.transport.capture
 
-    def capture_child(*args: *ProcessArgs, **kwargs: Unpack[ProcessOptions]) -> ObjectMap:
+    def capture_child(
+        argument_1: list[str], argument_2: dict[str, str], /, **kwargs: Unpack[ProcessOptions]
+    ) -> ObjectMap:
+        args: ProcessArgs = (argument_1, argument_2)
         value = mapping(original(*args, **kwargs))
         if damage == "pid":
             value["pid"] = 999
@@ -395,7 +422,15 @@ def test_final_evidence_gaps_fail_closed(
             value["stderr_complete"] = False
         return value
 
-    def capture(*args: *HttpArgs, **kwargs: Unpack[HttpOptions]) -> ObjectMap:
+    def capture(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
+    ) -> ObjectMap:
+        args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
         value = mapping(original_transport(*args, **kwargs))
         if args[2] == "/completion":
             if damage == "admission":
@@ -488,8 +523,14 @@ def test_socket_replacement_between_health_and_completion_is_rejected(
     replacement = unix_socket()
 
     def capture(
-        path: Path, *args: *tuple[str, str, bytes], **kwargs: Unpack[HttpOptions]
+        path: Path,
+        argument_1: str,
+        argument_2: str,
+        argument_3: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
     ) -> ObjectMap:
+        args: tuple[str, str, bytes] = (argument_1, argument_2, argument_3)
         value = mapping(original(path, *args, **kwargs))
         if args[1] == "/health":
             path.unlink()
@@ -555,7 +596,10 @@ def test_delayed_socket_creation_does_not_consume_health_attempts(
     root, receipt, calls, _, _ = synthetic
     original: ProcessCapture = session.process.capture_child
 
-    def delayed(*args: *ProcessArgs, **kwargs: Unpack[ProcessOptions]) -> ObjectMap:
+    def delayed(
+        argument_1: list[str], argument_2: dict[str, str], /, **kwargs: Unpack[ProcessOptions]
+    ) -> ObjectMap:
+        args: ProcessArgs = (argument_1, argument_2)
         threading.Event().wait(0.25)
         return mapping(original(*args, **kwargs))
 
@@ -571,7 +615,15 @@ def test_completion_request_hash_mismatch_rejected(
     root, receipt, _, _, _ = synthetic
     original: HttpCapture = session.transport.capture
 
-    def capture(*args: *HttpArgs, **kwargs: Unpack[HttpOptions]) -> ObjectMap:
+    def capture(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
+    ) -> ObjectMap:
+        args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
         value = mapping(original(*args, **kwargs))
         if args[2] == "/completion":
             value["request_body_sha256"] = "changed"
@@ -589,7 +641,10 @@ def test_worker_join_failure_preserves_paths_and_blocks_next_run(
     release = threading.Event()
     workers: list[threading.Thread] = []
 
-    def capture(*args: *ProcessArgs, **kwargs: Unpack[ProcessOptions]) -> ObjectMap:
+    def capture(
+        argument_1: list[str], argument_2: dict[str, str], /, **kwargs: Unpack[ProcessOptions]
+    ) -> ObjectMap:
+        args: ProcessArgs = (argument_1, argument_2)
         workers.append(threading.current_thread())
         value = mapping(original(*args, **kwargs))
         release.wait(5)
@@ -621,8 +676,14 @@ def test_unexpected_directory_content_is_not_recursively_removed(
     original: HttpCapture = session.transport.capture
 
     def capture(
-        path: Path, *args: *tuple[str, str, bytes], **kwargs: Unpack[HttpOptions]
+        path: Path,
+        argument_1: str,
+        argument_2: str,
+        argument_3: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
     ) -> ObjectMap:
+        args: tuple[str, str, bytes] = (argument_1, argument_2, argument_3)
         value = mapping(original(path, *args, **kwargs))
         (path.parent / "unexpected.txt").write_bytes(b"preserve")
         return value
@@ -700,7 +761,15 @@ def test_shared_deadline_expiry_stops_readiness_without_completion(
     root, receipt, calls, _, _ = synthetic
     original: HttpCapture = session.transport.capture
 
-    def capture(*args: *HttpArgs, **kwargs: Unpack[HttpOptions]) -> ObjectMap:
+    def capture(
+        argument_1: Path,
+        argument_2: str,
+        argument_3: str,
+        argument_4: bytes,
+        /,
+        **kwargs: Unpack[HttpOptions],
+    ) -> ObjectMap:
+        args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
         value = mapping(original(*args, **kwargs))
         value.update(status="transport_failed", http_status=503)
         return value
