@@ -58,7 +58,7 @@ that later step resolves. Do not substitute the different current provider main.
 The final stack already contains shared text/metadata bounds, Event Tree geometry,
 extreme/subnormal XmR and Domain Storytelling corrections from PR #224. Its
 435 Node / 81 Chromium case result belongs to its recorded source, not earlier
-intermediate trees. The composed receiving tree preserves those implementation
+intermediate trees. The initial composed receiving tree preserves those implementation
 bytes. Recheck applicable exact-head workflows on this composition and obtain
 the standing acceptance, evidence-integrity and safety/privacy agent panel.
 
@@ -67,3 +67,49 @@ Qodana parser/receipt holds are distinct from workflow admission. The reference
 repair is not a scan pass or residual-risk acceptance. Current hosted results and
 any remaining holds belong in PR #211's receiving record before integration.
 No clinical, timeline-model, release or deployment qualification is created.
+
+## Receiving findings and bounded repairs
+
+The first published composition, `539b1a2d34e8d15a0227e86b89b9bef2ec35e401`,
+had tree `33334b3c60ed73c97d1b95d2e5d10bcaf4856ba0`. Its hosted Quality,
+Mermaid, privacy and dependency-review workflows completed successfully. The
+corrected reusable OpenGrep workflow executed; its portable job passed and the
+unchanged nested Python helper resolved. Those observations close the earlier
+workflow-admission diagnosis, not the separately failed full-source analysis.
+
+Receiving review then reproduced source-configured external CSS in generated
+SVG. The [standalone resource repair](../../../packages/mermaid-investigation-diagrams/docs/external-resource-repair-20261201.md)
+rejects source configuration before Mermaid processing and checks generated SVG
+before the supplied CLI/browser hosts save or mount it. Its author commit is
+`658c984165c8152b218ef32b85cb42d934744c1b`; layout implementations and the
+low-level registration API retain their previous scope. Local Node validation
+passed 471 cases at 99.08% line / 91.77% branch / 99.80% function coverage, and
+strict browser typing passed. Browser discovery found 84 cases; execution still
+belongs to the final hosted candidate.
+
+An independent acceptance/safety reviewer ran the 37 focused standalone/CLI
+cases, including all twelve examples in both themes, and additional source,
+CSS-encoding and prior-configuration probes. No concrete resource bypass was
+found in the supplied host boundary. Raw third-party registration still accepts
+host-controlled configuration, as the README now explicitly states.
+
+The [Python scanner compatibility receipt](./python-scanner-compatibility-20261201.md)
+records the separate inherited starred-vararg parsing failure and its repair.
+Explicit typed positional stub signatures preserve the original test bodies,
+keyword options and forwarding order. No lint/scanner rule, target scope, skip,
+engine or threshold is changed. Both the direct `Unpack` spelling and a newer
+engine were tested and retained as unsuccessful alternatives.
+
+The unchanged full-source scanner then completed 285/285 targets, with no
+analysis errors or skipped files and 174 advisory matches. Their actual source
+contexts are retained in the [advisory review](./security-advisory-review-20261201.md);
+this is not a zero-finding scan. The affected Python tests have the same 27 local
+transport failures before and after the signature repair. Hosted supported-runner
+execution, exact final head/tree and merge observations must be recorded on
+PR #211; neither source parity nor this receipt pre-claims those results.
+
+Review uses distinct acceptance, evidence-integrity and safety/privacy agent
+roles. A reviewer who authored a repair is not its independent final reviewer;
+shared context and unavailable exact model-build identifiers remain limitations.
+The optional self-hosted Offline AI workflow remains unexecuted while queued.
+No required check or confirmed source finding is waived by that observation.
