@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator, Mapping
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
+from types import MappingProxyType
 
 import pytest
 from hypothesis import given
@@ -383,3 +385,66 @@ def test_source_dictionary_override_cannot_change_the_admitted_digest() -> None:
     case["derived_source"] = DivergentSource(obj(case["derived_source"]))
     with pytest.raises(ValueError, match=ERROR):
         inspect_document_grounding(document_bytes(), page_bytes(), case)
+
+
+class AliasedKey(str):
+    __slots__ = ()
+
+    def __eq__(self, other: object) -> bool:
+        return other == "id"
+
+    def __hash__(self) -> int:
+        return hash("id")
+
+
+class ConcealedTail(list[object]):
+    def __len__(self) -> int:
+        return super().__len__() - 1
+
+    def __iter__(self) -> Iterator[object]:
+        return iter(super().__getitem__(slice(None, -1)))
+
+
+def test_aliased_dictionary_keys_cannot_change_the_declared_shape() -> None:
+    case = case_input()
+    document = obj(case["document"])
+    document[AliasedKey("not-id")] = document.pop("id")
+    with pytest.raises(ValueError, match=ERROR):
+        inspect_document_grounding(document_bytes(), page_bytes(), case)
+
+
+@pytest.mark.parametrize("field", ["pages", "blocks", "bbox"])
+def test_list_overrides_cannot_hide_unvalidated_contents(field: str) -> None:
+    case = case_input()
+    target = block(case) if field == "bbox" else case
+    value = target[field]
+    assert is_array(value)
+    target[field] = ConcealedTail([*value, "concealed invalid entry"])
+    with pytest.raises(ValueError, match=ERROR):
+        inspect_document_grounding(document_bytes(), page_bytes(), case)
+
+
+class OversizedWitnesses(Mapping[str, bytes]):
+    def __len__(self) -> int:
+        return 1
+
+    def __iter__(self) -> Iterator[str]:
+        for number in range(9):
+            yield f"page-{number}"
+        raise AssertionError("witness snapshot exceeded its item limit")
+
+    def __getitem__(self, _key: str) -> bytes:
+        return b"synthetic page"
+
+
+def test_witness_mapping_snapshot_is_bounded_independently_of_declared_length() -> None:
+    with pytest.raises(ValueError, match=ERROR):
+        inspect_document_grounding(document_bytes(), OversizedWitnesses(), case_input())
+
+
+def test_read_only_mapping_witnesses_remain_supported() -> None:
+    expected = inspect_document_grounding(document_bytes(), page_bytes(), case_input())
+    actual = inspect_document_grounding(
+        document_bytes(), MappingProxyType(page_bytes()), case_input()
+    )
+    assert actual == expected

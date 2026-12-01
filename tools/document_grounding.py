@@ -109,7 +109,7 @@ def _fields(value: object, keys: set[str]) -> JsonObject:
     if not _concrete_dict(value):
         raise ValueError(ERROR)
     row = require_object(value, context="grounding object")
-    if set(row) != keys:
+    if any(type(key) is not str for key in row) or set(row) != keys:
         raise ValueError(ERROR)
     return row
 
@@ -141,7 +141,8 @@ def _digest(value: object, raw: bytes) -> str:
 
 
 def _rows(value: object, limit: int) -> list[JsonObject]:
-    if not is_array(value) or not 1 <= len(value) <= limit:
+    kind = type(value)
+    if kind is not list or not is_array(value) or not 1 <= len(value) <= limit:
         raise ValueError(ERROR)
     return [require_object(row, context="grounding row") for row in value]
 
@@ -151,9 +152,19 @@ def _mapping(value: object) -> TypeGuard[Mapping[object, object]]:
 
 
 def _witnesses(value: object) -> dict[str, bytes]:
-    if not _mapping(value) or not 1 <= len(value) <= MAX_PAGES:
+    if not _mapping(value):
         raise ValueError(ERROR)
-    return {_text(key): _bytes(raw, MAX_PAGE_BYTES) for key, raw in value.items()}
+    witnesses: dict[str, bytes] = {}
+    for key, raw in value.items():
+        if len(witnesses) == MAX_PAGES:
+            raise ValueError(ERROR)
+        identity = _text(key)
+        if identity in witnesses:
+            raise ValueError(ERROR)
+        witnesses[identity] = _bytes(raw, MAX_PAGE_BYTES)
+    if not witnesses:
+        raise ValueError(ERROR)
+    return witnesses
 
 
 def _pages(value: object, witnesses: dict[str, bytes]) -> list[PageObservation]:
@@ -185,7 +196,8 @@ def _pages(value: object, witnesses: dict[str, bytes]) -> list[PageObservation]:
 
 
 def _bbox(value: object, page: PageObservation) -> list[int]:
-    if not is_array(value) or len(value) != 4:
+    kind = type(value)
+    if kind is not list or not is_array(value) or len(value) != 4:
         raise ValueError(ERROR)
     box = [_integer(item, 0) for item in value]
     left, top, right, bottom = box
