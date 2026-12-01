@@ -92,3 +92,13 @@ If fine-tuning produces no reliable patient-relevant quality improvement, worsen
 Before choosing or adapting an LLM, run the rules/medspaCy and scikit-learn classical baselines in [component studies](./component-studies.md). A compact local encoder is a separate optional category. Use comparable annotation access, held-out families and measured resources. A general medical benchmark is not evidence for HDC account attribution or information availability.
 
 A verifier is an independently evaluated component with its own false rejection, missed-error and coverage results. Distinct model names or agent consensus do not establish error independence. Compare a bounded critic with deterministic checks and the best single model before adding another model to the local system.
+
+## Document components added on 2 December 2026
+
+[Granite document candidates](./document-models.md) extend the same pinned
+register: Docling v2 500M first, 2B as accuracy challenger, Vision 5.0 4B for
+selected charts/tables/forms, and Embedding 748M Vision R2 for visual-page
+retrieval. Their roles precede timeline reasoning. Runtime/artefact/device
+qualification remains open; no document model is installed or supported by this
+registration. Compare native/lexical baselines and measure downstream ingestion
+loss before adding a component to the local system.

@@ -36,3 +36,12 @@
 
 Later tasks remain recorded requirements, not completion claims from this bounded
 synthetic increment. No clinical/operational study or real-data access is implied.
+
+## Current continuous execution contract
+
+The received Track 15 now participates in the machine roadmap. Continue
+automatically across ready, owned tasks and bounded review repairs; do not ask
+for routine approval. Each recommendation must preserve the accepted evidence
+boundary and identify the safe default. New clinical, rights, operational or
+residual-risk decisions remain with their existing authority. This registration
+clarifies the portfolio contract without reopening historical acceptance.
