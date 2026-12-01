@@ -80,9 +80,30 @@ Pillow Protocol declarations. The declarations/calls were changed to supported
 positional signatures; Vulture then passed without exemptions. This failed
 attempt remains a negative engineering observation.
 
-The final frozen three-agent review and exact implementation revision will be
-recorded in the receipt follow-up. Local source/testing does not establish a
-green hosted gate, integration or release.
+The implementation is frozen at
+`3197bf0c08384548d4c39f34b0cd80fd7a80ac90`. A subsequent receipt-only commit records
+the final reviews and [machine-readable evidence](./20261202-ctg-evidence.json).
+The full run exercised the same implementation files before that commit was
+created; it is not represented as a hosted run on the commit.
+
+All three final agents accepted the bounded synthetic component while retaining
+the supported-runner full gate:
+
+| Role | Authorship disclosure | Final evidence and disposition |
+| --- | --- | --- |
+| Acceptance | No production-code authorship; added only the independently derived overlay-location regression after initial review | Confirmed clean frozen revision, supported/unsupported scope and honest gate status; 36 overlay positions across three skews retained in three passing regression cases |
+| Evidence integrity | Authored packaging/quality wiring, not adapter or CTG tests | Rechecked 19 selected boundary cases: all passed; validated calibration, resolution, digest links, JSON round trips and base import; no remaining reported defect |
+| Safety/privacy | Research/review only; no implementation edits | Rechecked 17 selected boundary cases plus synthetic adversarial/time probes: all passed; original timing and forged-input defects resolved; no remaining hard defect within the stated envelope |
+
+Instructions required exact-revision review of source identity, calibration,
+clock semantics, negative receipts, numeric-only model inputs, annotation
+isolation and privacy; no patient data or model execution. Initial disagreement
+was resolved by code fixes and retained regressions, not votes or relaxed gates.
+Exact reviewer model revisions are unavailable. Reviewers are agents with
+correlated-error limitations; this is neither human agreement nor clinical
+validation. Their recommendations do not override the incomplete full gate.
+No hosted CI, integration or release acceptance was observed when this local
+receipt was written.
 
 Initial agent reviews found and corrected separate time-origin semantics,
 recomputed-hash domain-validation gaps, source/derived binding gaps and uncaught

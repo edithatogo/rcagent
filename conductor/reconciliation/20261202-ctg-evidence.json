@@ -1,0 +1,129 @@
+{
+  "adr_first_revision": "05c18229c74af3d7bd38425d21dd5bf33698cb30",
+  "base_revision": "eec2e8c88e421b1845e16a10e9fc1b66c964a176",
+  "date": "2026-12-02",
+  "environment": {
+    "architecture": "x86_64",
+    "hosted_matrix_executed": false,
+    "os": "Linux",
+    "pillow": "13.0.0",
+    "python": "3.15.2",
+    "uv": "0.13.9"
+  },
+  "implementation_revision": "3197bf0c08384548d4c39f34b0cd80fd7a80ac90",
+  "limitations": [
+    "caller declarations do not prove synthetic provenance or calibration truth",
+    "known affine transforms and separated dark-ink channel bands only",
+    "4 Hz output is not native physiological resolution",
+    "no qualified model/checkpoint or morphology/risk endpoint",
+    "no real-data or clinical qualification",
+    "52 socket/session failures remain unresolved in this execution environment",
+    "agent agreement is not independent human review"
+  ],
+  "next_gate": "Run the unchanged full validation on a permitted supported runner; retain exact head and matrix results before integration or full-gate acceptance.",
+  "reviews": [
+    {
+      "author_scope": "only independently derived overlay-location regression after initial review",
+      "disposition": "accepted_bounded_synthetic_component",
+      "model_revision": null,
+      "open_gate": "complete_supported_runner_validation",
+      "reviewed_revision": "3197bf0c08384548d4c39f34b0cd80fd7a80ac90",
+      "role": "acceptance"
+    },
+    {
+      "author_scope": "packaging and quality wiring only",
+      "disposition": "accepted_bounded_synthetic_component",
+      "focused_cases_passed": 19,
+      "model_revision": null,
+      "open_gate": "complete_supported_runner_validation",
+      "reviewed_revision": "3197bf0c08384548d4c39f34b0cd80fd7a80ac90",
+      "role": "evidence_integrity"
+    },
+    {
+      "author_scope": "none",
+      "disposition": "accepted_bounded_synthetic_component",
+      "focused_cases_passed": 17,
+      "model_revision": null,
+      "open_gate": "complete_supported_runner_validation",
+      "reviewed_revision": "3197bf0c08384548d4c39f34b0cd80fd7a80ac90",
+      "role": "safety_privacy"
+    }
+  ],
+  "schema_version": "ctg-engineering-receipt-0.1",
+  "scope": {
+    "adapter_network_calls": false,
+    "clinical_interpretation": "disabled",
+    "data_class": "generated_synthetic_only",
+    "model_executed": false,
+    "patient_ctg_ingested": false,
+    "pdf_rasterisation": "unsupported"
+  },
+  "source_sha256": {
+    "adapters/ctg_evidence/__init__.py": "ac9e2ba0555a7b8cfcb9283522801d0b02b031fe187bef4040c286e18aa92443",
+    "adapters/ctg_evidence/_raster.py": "8b74a7c8497a60be926304f2e7090307d9bc2847bdcd3337e48eb6210c724e8d",
+    "adapters/ctg_evidence/contracts.py": "8484c13d720d241c4a2a8963f39a0b60353e8a9b33b2d16b42ca4b8668902274",
+    "docs/adr/ctg-evidence-adapter.md": "5379c1c9faf3f6c744c090e492bdf936fbead8c0a50196b6a82a3e8d6a4318f9",
+    "pyproject.toml": "638b90f25b3d72563108dad8ec8f166fa82c4c1d282a49cfb336d403b736bc08",
+    "tests/fixtures/synthetic_ctg.py": "396e71a1a1fcfed1a31ce3f7eea1ca2d4c2c24d97fef5c29b8944472f0c43118",
+    "tests/test_ctg_digitization.py": "6f34b0905535230f0180affffb5d846e03958cbe6d530e4ec8b4a88e1160f01b",
+    "tests/test_ctg_evidence.py": "014e48b8c8fac472819133613d719ae55999931dbd766f0f02cca78e878f2d7e",
+    "tools/full_validation.py": "d258b369eaaeb11ddbcd57b6eb246c14111153b86b9b6842c5d608fef86a5e7e",
+    "tools/quality_gate.py": "3c722d2e72ecb8a69bcd200b4751693ae12f9954874cf8a1c952a13bb720d5ef",
+    "uv.lock": "13ce8a27c7e800758e4e7703c9b3042326d10b0e7ee2b4184dc8bb5eed594023"
+  },
+  "timezone": "Australia/Brisbane",
+  "validation": {
+    "focused": {
+      "command": "uv run --no-sync python -m pytest tests/test_ctg_digitization.py tests/test_ctg_evidence.py -q",
+      "exit_code": 0,
+      "passed": 55
+    },
+    "fresh_base_install": {
+      "base_adapter_typing": "0 errors, 0 warnings, 0 notes",
+      "base_adapter_typing_exit": 0,
+      "base_dependencies": {
+        "jsonschema_available": false,
+        "pillow_available": false
+      },
+      "base_import_exit": 0,
+      "base_sync_exit": 0
+    },
+    "full": {
+      "collected": 4001,
+      "command": "uv run python -m tools.full_validation",
+      "coverage_floor_percent": 90,
+      "ctg_passed": 55,
+      "executed_before_implementation_commit": true,
+      "exit_code": 1,
+      "failed": 53,
+      "implementation_sources_unchanged_at_commit": true,
+      "passed": 3937,
+      "preceding_stages": "passed",
+      "regression_benchmarks_passed": 7,
+      "skipped": 11,
+      "status": "failed_environment_and_initial_missing_history",
+      "total_branch_coverage_percent": 93.84
+    },
+    "history_repair": {
+      "command": "uv run --no-sync python -m pytest tests/test_prospective_study_inputs.py -q",
+      "exit_code": 0,
+      "fetched_exact_commit": "e6c1453d68b562829b99f40b925de6d287496601",
+      "passed": 4
+    },
+    "initial_gate_failure": {
+      "reason": "unused Protocol parameter names",
+      "resolution": "upstream-compatible positional signatures; no exceptions added",
+      "stage": "vulture"
+    },
+    "repository": {
+      "command": "uv run python -m tools.validate_repository",
+      "exit_code": 0
+    },
+    "unchanged_base_socket_controls": {
+      "base_revision": "eec2e8c88e421b1845e16a10e9fc1b66c964a176",
+      "failed": 4,
+      "full_suite_repeated": false,
+      "reason": "AF_UNIX socket creation raises PermissionError errno 1; corresponding synthetic session children fail"
+    }
+  }
+}
