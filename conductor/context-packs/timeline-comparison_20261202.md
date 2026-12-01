@@ -39,3 +39,9 @@ the adapter and registration independently of previous study receipts. The
 [execution follow-up](../reconciliation/20261202-execution-followup.md) records
 the actual rules/control increment, complete ledger and reviewed limitations.
 TC04 remains partial; no learned temporal or frontier model was executed by it.
+
+The execution increment received through PR #235, merge `745cae447512b3121cbe7c66b181d6f03ac19b75`.
+Final source `5d5beaeb4d30a2db96350ac20dd4e71c84a7a081` passed its required hosted checks
+and 95.71% Codecov patch coverage. The [execution receiving record](../reconciliation/20261202-execution-followup.md)
+preserves the tested tree, intermediate failures and remaining scientific scope.
+The received implementation worktrees and feature branch have been pruned.

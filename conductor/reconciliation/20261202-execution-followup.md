@@ -15,7 +15,7 @@ metadata-only and model-free observations retain their original meanings.
 
 Track 12 retains scientific and dataset ownership, Track 13 canonical assurance,
 Track 14 policy applicability, and Tracks 19/20 their delivery scope. Separate
-CTG, spirometry and CXR draft lanes retain their owners. No clinical records,
+CTG, spirometry, CXR, blood-gas and observation-chart lanes retain their owners. No clinical records,
 external model service, paid compute, deployment or clinical decision is part of
 this increment. Existing policy-watch automation is retained.
 
@@ -37,8 +37,9 @@ this increment. Existing policy-watch automation is retained.
   SHA256 `c6779fed65abb397ae95fcd12a8b073dda178f60f58351a94f9662295fc0f05a`.
   Native rendering and model preprocessing have separate transformation records.
 
-Input and reference commits precede the new producer locally. Published commit
-mapping must preserve their content and ordering. Separate agent authorship is
+Input and reference commits precede the new producer locally. The published commit
+mapping preserves their content and ordering, with every published tree matching
+its reviewed local tree. Separate agent authorship is
 recorded with correlated-agent and visible-development limitations; it is not
 independent human or clinical adjudication.
 
@@ -120,8 +121,106 @@ runtime test is skipped in the locked environment; the real producer was exercis
 separately with the recorded optional runtime. Supported hosted socket/process
 tests and all matrix/coverage/mutation gates remain enabled.
 
-Hosted acceptance and native receiving are pending in this candidate record.
-Receipt validation is not a claim that those checks or the merge occurred.
+### Final hosted acceptance and receiving
+
+[PR #235](https://github.com/edithatogo/rcagent/pull/235) received source
+`5d5beaeb4d30a2db96350ac20dd4e71c84a7a081` through normal merge
+`745cae447512b3121cbe7c66b181d6f03ac19b75` at 23:36:38 UTC on 1 December 2026
+(2 December in Australia/Brisbane). The receiving tree is exactly the reviewed
+tree `5d41e6a5830a9566e292fb4811085dab70602ced`. No gate was bypassed.
+
+The [final-source Quality run](https://github.com/edithatogo/rcagent/actions/runs/46770075520)
+passed all nine jobs, including official conformance, the complete platform
+matrix, four-database combined coverage, mutation and the synthetic profile.
+
+| Hosted environment | Passed | Skipped | Coverage with branches enabled |
+| --- | ---: | ---: | --- |
+| Linux / Python 3.11 | 4,242 | 1 | 95.03% |
+| Linux / Python 3.15.2 | 4,242 | 1 | 95.03% |
+| macOS | 4,242 | 1 | 95.05% |
+| Windows | 3,981 | 262 | 90% rounded in its report; retained in the combined gate |
+
+The single non-Windows skip is the optional actual PDFium integration. The final
+Codecov patch gate passed at **95.71%**, above its unchanged 90% target. All four
+required branch databases validated and combined above the 90% floor. Mutation
+recorded 24 of 24 real kills without excluded verdicts; the profile completed
+300 synthetic schema/provenance round-trips. The profile is not a model or
+target-device performance measurement.
+
+Applicable privacy, dependency, Mermaid and CodeQL checks passed. Blocking
+OpenGrep scanned 89 Python files with zero findings and zero analysis errors.
+The supplemental Qodana scan retained three advisories in that scope; the
+all-tracked-source scan retained **176 advisories across 309 files**, with zero
+analysis errors. Those advisory totals have not been individually classified as
+new or pre-existing; a successful scan is not their clearance. Semantic detection
+coverage and historical registry parity remain unestablished/unavailable in the
+scanner receipts. The two optional offline-AI jobs were still queued and are
+not executed scans.
+
+Issues #226, #227, #3 and #125 received appended execution/acceptance evidence.
+Their preceding bodies and open states were read back and preserved; native
+parent links and other owners' work were not changed. DE03 and TC04 remain partial.
+
+The source feature branch was automatically deleted after merge. Four clean
+implementation/test worktrees and their branches were removed after checking
+their owned paths against the received source; the local integration branch was
+also removed. Other delivery owners and retained qualification branches were
+preserved. The older merged `codex/typing-native-conformance-20261113` branch
+remains under the previously recorded connector deletion limitation. Subsequent
+receiving-master [Quality](https://github.com/edithatogo/rcagent/actions/runs/46771413906),
+[official conformance](https://github.com/edithatogo/rcagent/actions/runs/46771413894)
+and the other applicable privacy, diagram and security workflows also passed on
+`745cae447512b3121cbe7c66b181d6f03ac19b75`. Optional offline-AI remained queued;
+the separate post-merge observation is retained in the JSON checkpoint.
+
+### Automated review follow-up
+
+PR #235 review found that the separate replay helper omitted `source-review`,
+which the frozen downloader needs for its metadata file. The helper now creates
+that directory. A regression first failed at the downloader's actual file write
+and then passed after the repair. It uses a fresh directory and real setup,
+log, receipt and metadata writes; installation subprocesses and HTTP transport
+are mocked. The targeted regression does not establish an end-to-end model replay.
+The helper, test and amended bundle checksums have separate identities in the
+JSON checkpoint. All original frozen scripts, manifests, outputs and receipts
+remain unchanged. The recorded handoff ZIP hash identifies the original bundle,
+before this non-frozen helper amendment.
+
+The reported string-subclass fingerprint bypass was rejected by the public API's
+existing recursive exact-built-in admission. The existing regression passed.
+Three additional cases overriding both equality methods rejected before either
+override ran, including a recomputed ordinary freeze and an overridden external
+fingerprint. No production change was warranted by that finding.
+
+The historical model script has a zero-duration edge in throughput calculation:
+it would preserve raw output, record failure and exit nonzero. Its actual
+4.200807983999766-second duration and 28-token output reproduce the recorded
+6.665384399060302 tokens/second exactly. The executed bytes remain frozen. A
+separately versioned runner must retain generation outcomes and report throughput
+as unavailable, with an explicit reason, for nonpositive or nonfinite timing;
+an epsilon-derived rate is not acceptable evidence.
+
+### Native runtime contract coverage
+
+The replay-fix head passed Quality but failed the configured Codecov patch gate
+at 78.85%, against a 90% target. It remained unmerged. Most missing producer
+lines had only been exercised in the separate optional-runtime experiment;
+portable upstream-response rejection and cleanup tests were missing.
+
+A test-only follow-up adds 58 public-API contract cases using an explicitly fake
+backend. They cover native frame/count/type admission, unaltered observation
+capture, output bounds, empty extraction, and exact error/resource ownership
+across ten failure stages. The doubles deliberately return unrelated text and
+non-PNG bytes; their outputs are not actual extraction or rendering evidence.
+
+The combined native/runtime/timeline/replay run passed 127 tests with one optional
+real-runtime skip. Coverage.py's combined statement/branch readout was 96.77%
+for both changed modules: native 97.00% and timeline 96.34%. Every native producer
+line was exercised. An independent reviewer reproduced 98 passing native tests,
+the optional skip and 97.00% coverage. Strict active-scope and repository gates
+passed. No production source, existing test, frozen fixture, experiment, runtime
+dependency, CI configuration, exclusion or coverage threshold changed. The final
+hosted patch result subsequently passed at 95.71%, as recorded above.
 
 ## Reconciled next work
 
@@ -139,3 +238,9 @@ dataset rights records remain unchanged. No restricted or real-case payload was
 processed. Calibration, critical-error analysis and adaptation value still need
 the planned empirical data. The existing policy source/watch lane continues with
 its existing owner and schedule.
+
+The existing policy watch was observed enabled for Monday 08:00 in
+Australia/Brisbane, with the next scheduled check on 7 December 2026. No duplicate
+schedule was created and no successful search was inferred from that configuration.
+SearchRight use remains conditional on an admitted live provider; fallback searches
+must retain their actual provider identity and issuer/version evidence.
