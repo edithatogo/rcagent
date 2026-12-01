@@ -84,3 +84,23 @@ Keep benchmark answers and expert appraisals separate from model-visible evidenc
 The [candidate component dataset register](./component-datasets.json) and [component bibliography](./component-references.bib) extend this source list. See [component studies](./component-studies.md) for assertion, temporal, entailment and error-detection datasets, and [process mining](./process-mining.md) for Sepsis and Hospital Billing logs.
 
 These sources test specified components, not real clinician cognition or the causes of harm. Some are controlled-access; others have unresolved redistribution terms. Do not copy third-party Hugging Face licence tags into the canonical register without the original source terms. The approved HDC study proceeds independently of these optional data-access arrangements. No supplemental payload was downloaded or admitted by this planning update.
+
+## Document and visual retrieval candidates — 2 December 2026
+
+Exact selected revisions and rights/label limits are in the existing component
+register. This addition inspected public metadata/cards only, with no dataset
+payload admission.
+
+| Source | Labels and intended comparison | Important limit |
+|---|---|---|
+| [DocLayNet v1.2](https://huggingface.co/datasets/docling-project/DocLayNet-v1.2) | Human layout regions, PDF text cells and coordinates | CDLA-Permissive-1.0 card; audit training overlap; layout is not complete timeline/transcription truth |
+| [PubTables-1M](https://huggingface.co/datasets/bsmock/pubtables-1m) | Table cells, structure, text and PDF/image coordinates; GriTS measures | Dataset CDLA-Permissive-2.0 differs from MIT software; preserve parent documents |
+| [ViDoRe v3 pharmaceuticals](https://huggingface.co/datasets/vidore/vidore_v3_pharmaceuticals) | Graded query/page relevance and human evidence boxes | 364 underlying queries across six translations are 2,184 rows, not independent cases; source-document/OCR terms vary |
+| [OmniDocBench v1.5](https://huggingface.co/datasets/opendatalab/OmniDocBench/tree/v1_5) | Text, geometry, tables/formulae and reading order | Selected card says research-only/non-commercial; code Apache licence does not override data terms; selected payload count unverified |
+
+For ViDoRe retain both the inspected current revision and the card's separately
+recommended end-to-end evaluation pin. Preserve human raw answers separately
+from an LLM-merged answer field. For OmniDocBench pin the dataset head, not the
+README's last-edit commit. Publisher-revised DocLang gold is a separate condition
+from original benchmark gold. None of these labels establishes incident time,
+recipient availability, clinical interpretation or policy applicability.

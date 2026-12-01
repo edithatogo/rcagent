@@ -1,0 +1,34 @@
+# Context Pack: Timeline Comparison Delivery
+
+- Track: 20, `timeline-comparison_20261202`; issue [#227](https://github.com/edithatogo/rcagent/issues/227).
+- Base: `eec2e8c88e421b1845e16a10e9fc1b66c964a176`; created 2 December 2026, Australia/Brisbane.
+- Fresh until: a change to consumed evidence contracts, source pins or ownership.
+- Privacy: invented fixtures and public source metadata only.
+- Context budget: AGENTS, CONSTRAINTS, this track, existing timeline study and
+  directly consumed D0/D2/D3/D5/benchmark helpers; load no clinical records.
+- Owned files: the track and context pack; `tools/timeline_comparison.py`,
+  its focused test and optional invented fixture. Integration owns shared navigation.
+
+## Objective and acceptance
+
+Frozen synthetic references, complete attempt ledgers and paired labelled-slot scoring; later local/frontier execution. Run discriminating synthetic tests, strict typing, repository contracts
+and the complete required hosted checks. An independent agent panel reviews
+correctness, evidence integrity and safety. No model or clinical qualification
+follows from these checks.
+
+## Dependencies and boundaries
+
+Reuse [the timeline study](../research/cognitive-autopsy/timeline-study.md),
+[Track 13](../tracks/frontier-assurance_20261113/index.md), existing D0/D2/D3/D5
+source, and the archived benchmark/multimodal/runtime contracts. Consume only
+accepted artifact-level interfaces. Do not edit canonical schemas, dependency
+locks, policy mappings, CI or another delivery lane's code.
+
+## Commands and handoff
+
+Use the locked environment from CONSTRAINTS, focused pytest/Ruff/type checks,
+`python -m tools.validate_repository`, then `python -m tools.full_validation`.
+The first adapter is in progress. Record exact source/fixture identities and
+actual results in the reconciliation receipt. Actual dataset/model/device
+admission remains open. Revert the adapter and registration independently of
+previous study receipts.

@@ -18,7 +18,17 @@
 
 GitHub uses native nested subissues for portfolio ownership and native issue dependencies for hard-start blockers. Conductor distinguishes those hard blockers from later phase dependencies so useful foundation work can begin without over-serialising the programme.
 
-## Current portfolio reconciliation — 30 November 2026
+## Current portfolio reconciliation — 2 December 2026
+
+[The current receipt](./reconciliation/20261202-document-timeline.md) supersedes
+pending-registration observations below. Tracks 15–18 and R01 are received in
+their bounded scopes; #225 supplies the timeline baseline and study. New
+[Track 19](./tracks/document-evidence_20261202/index.md), #226, owns document
+mapping/qualification; [Track 20](./tracks/timeline-comparison_20261202/index.md),
+#227, owns comparison delivery under Tracks 12/13. The two first synthetic seams
+can proceed independently. Actual data/model/device qualification remains open.
+
+## Historical portfolio reconciliation — 30 November 2026
 
 The [complete issue map](./reconciliation/20261130-issues.md) reconciles the open
 issue set with current master, incumbent PRs and accepted receipts. Its
@@ -130,6 +140,15 @@ Later phase gates not drawn as hard-start arrows:
 | [12 Cognitive autopsy](./tracks/cognitive-autopsy_20261107/index.md) | [#116](https://github.com/edithatogo/rcagent/issues/116) | B | None for planning/synthetic work | Canonical component studies, HDC evaluation and conditional adaptation; no qualified model yet |
 | [13 Frontier assurance](./tracks/frontier-assurance_20261113/index.md) | [#125](https://github.com/edithatogo/rcagent/issues/125) | A | None for repairs and planning | Strict engineering, repaired evidence/export/template boundaries, D0–D8 capability demonstrations and comparisons |
 | [14 Death reviews](./tracks/death-review_20261113/index.md) | [#126](https://github.com/edithatogo/rcagent/issues/126) | B | None for public-source/synthetic work | NSW/Queensland mortality-learning profile; clinical/model qualification remains prospective |
+| [15 AcciMap](./tracks/accimap-workflow_20261116/index.md) | [#139](https://github.com/edithatogo/rcagent/issues/139) | C | Consumed evidence contracts | Received bounded workflow; later profile and clinical qualification open |
+| [16 Queensland HEAPS](./tracks/qld-heaps-review_20261116/index.md) | [#140](https://github.com/edithatogo/rcagent/issues/140) | C | Consumed evidence contracts | H4/H5 received; H6 local instruments and practice evaluation conditional |
+| [17 Decision models](./tracks/decision-models_20261116/index.md) | [#207](https://github.com/edithatogo/rcagent/issues/207) | B | Consumed companion contracts | Isolated DM02 received; shared production mapping and models open |
+| [18 Investigation representations](./tracks/investigation-representations_20261130/index.md) | [#162](https://github.com/edithatogo/rcagent/issues/162) | C | Consumed method/evidence contracts | Bounded diagram library received; canonical integration remains open |
+| [19 Document evidence](./tracks/document-evidence_20261202/index.md) | [#226](https://github.com/edithatogo/rcagent/issues/226) | B | None for the synthetic mapping seam | Source/page/text mappings and later document-model qualification |
+| [20 Timeline comparison](./tracks/timeline-comparison_20261202/index.md) | [#227](https://github.com/edithatogo/rcagent/issues/227) | B | None for synthetic scoring; consumed artefacts gate empirical arms | Complete paired comparison accounting under the existing study |
+
+Tracks 19/20 are delivery work packages under the existing scientific and assurance
+programme. A text-only comparison does not wait for all document-model phases.
 
 Tracks 12–14 share [one staged programme](./research/frontier-assurance/research-programme.md). Track 12 owns scientific components, Track 13 their assurance and demonstrations, and Track 14 the death-review application. Policy-source gaps pause only the affected rule; empirical and hardware gates do not prevent deterministic development. The first useful product is a source-linked chronology with uncertainty, followed by a decision-time evidence packet.
 
