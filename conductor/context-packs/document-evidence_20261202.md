@@ -28,7 +28,9 @@ locks, policy mappings, CI or another delivery lane's code.
 
 Use the locked environment from CONSTRAINTS, focused pytest/Ruff/type checks,
 `python -m tools.validate_repository`, then `python -m tools.full_validation`.
-The first adapter is in progress. Record exact source/fixture identities and
-actual results in the reconciliation receipt. Actual dataset/model/device
-admission remains open. Revert the adapter and registration independently of
-previous study receipts.
+The first adapter is received through PR #228, merge
+`08a8c2666fec85ad160daa01c1586afa8f38737e`. The
+[receiving receipt](../reconciliation/20261202-document-timeline.md) binds exact
+source/fixture identities, review and hosted checks. Continue only the later
+ready work packages; actual dataset/model/device admission remains open. Revert
+the adapter and registration independently of previous study receipts.

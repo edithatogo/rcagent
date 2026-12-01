@@ -17,7 +17,8 @@
     "coordination_issues": [
       116,
       125
-    ]
+    ],
+    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/228"
   },
   "baseline": {
     "branch": "master",
@@ -65,14 +66,23 @@
   ],
   "dependency_semantics": "Only consumed artifact contracts gate a phase. Plain-text/rules comparisons do not depend on complete document/model qualification.",
   "verification": {
-    "state": "implementation_reviewed_hosted_acceptance_pending",
+    "state": "bounded_adapter_received_empirical_qualification_open",
     "model_runs": 0,
     "real_cases_processed": 0,
     "qualified_capabilities": 0,
     "clinical_validation": "not_performed",
     "receipt": "../../reconciliation/20261202-document-timeline.md",
     "local_validation_receipt": "../../reconciliation/20261202-document-timeline-validation.md",
-    "focused_tests_passed": 78
+    "focused_tests_passed": 78,
+    "source_commit": "ae98640556819f0aed0ff8f2f5f8d082ae58996f",
+    "receiving_commit": "08a8c2666fec85ad160daa01c1586afa8f38737e",
+    "tree": "b4b32745828643b8f6edd72ffc5ae3f6258a2d8b",
+    "required_quality_run": 46741170233,
+    "required_quality_state": "success",
+    "completed_work_packages": [
+      "TC01",
+      "TC02"
+    ]
   },
   "rollback": "Revert the thin adapter and its registration; preserve earlier D0\u2013D5 receipts, source identities and scientific protocols.",
   "conditional_artifact_dependencies": [

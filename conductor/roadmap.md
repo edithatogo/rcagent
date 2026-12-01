@@ -26,7 +26,9 @@ their bounded scopes; #225 supplies the timeline baseline and study. New
 [Track 19](./tracks/document-evidence_20261202/index.md), #226, owns document
 mapping/qualification; [Track 20](./tracks/timeline-comparison_20261202/index.md),
 #227, owns comparison delivery under Tracks 12/13. The two first synthetic seams
-can proceed independently. Actual data/model/device qualification remains open.
+were received through PR #228 after required hosted checks; their empirical
+phases can proceed independently where their inputs are admitted. Actual
+data/model/device qualification remains open.
 
 ## Historical portfolio reconciliation — 30 November 2026
 

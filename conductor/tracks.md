@@ -20,8 +20,8 @@
 | [~] | [16 Queensland HEAPS](./tracks/qld-heaps-review_20261116/index.md) | [#140](https://github.com/edithatogo/rcagent/issues/140) | H4 bounded synthetic software received; H5 public-interface qualification merged through PR #154 as 9a1308c; H6 current local instruments and practice evaluation conditional |
 | [~] | [17 Decision models](./tracks/decision-models_20261116/index.md) | [#207](https://github.com/edithatogo/rcagent/issues/207) | DM01 received through PR #147; DM02 isolated contracts merged through PR #153; actual model/runtime acceptance remains open; later packages planned; no model qualification |
 | [~] | [18 Investigation representations](./tracks/investigation-representations_20261130/index.md) | [#162](https://github.com/edithatogo/rcagent/issues/162) | One catalogue programme for #163–190; retain inventory #192 and visual #191/#201 owners and negative findings |
-| [~] | [19 Document evidence](./tracks/document-evidence_20261202/index.md) | [#226](https://github.com/edithatogo/rcagent/issues/226) | Source/page/derived-text mapping; later document-model qualification under Tracks 12/13 |
-| [~] | [20 Timeline comparison](./tracks/timeline-comparison_20261202/index.md) | [#227](https://github.com/edithatogo/rcagent/issues/227) | Frozen references, complete attempt ledgers and paired labelled-slot scoring; empirical arms remain open |
+| [~] | [19 Document evidence](./tracks/document-evidence_20261202/index.md) | [#226](https://github.com/edithatogo/rcagent/issues/226) | Bounded source/page/derived-text mapping received in PR #228; later document-model qualification under Tracks 12/13 |
+| [~] | [20 Timeline comparison](./tracks/timeline-comparison_20261202/index.md) | [#227](https://github.com/edithatogo/rcagent/issues/227) | Bounded frozen references, complete attempt ledgers and paired labelled-slot scoring received in PR #228; empirical arms remain open |
 
 Current machine registration and source acquisition are reconciled in the
 [2 December receipt](./reconciliation/20261202-document-timeline.md).
