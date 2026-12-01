@@ -206,6 +206,17 @@ def load_bounded_png(path: Path) -> tuple[Image, str]:
     return np.asarray(decoded, dtype=np.uint8), hashlib.sha256(payload).hexdigest()
 
 
+def _dark_pixel_fraction(line: Image) -> float:
+    # Bounded uint8 BGR lines: channel sum < 630 is exactly mean < 210.
+    # Byte integers also avoid NumPy scalar overflow and platform stub variance.
+    pixels = line.tobytes()
+    dark = sum(
+        blue + green + red < 630
+        for blue, green, red in zip(pixels[::3], pixels[1::3], pixels[2::3], strict=True)
+    )
+    return dark / len(line)
+
+
 def validate_registration(image: Image) -> None:
     for anchor in ANCHORS:
         if float(np.mean(_crop(image, anchor) < 60)) < 0.98:
@@ -215,11 +226,11 @@ def validate_registration(image: Image) -> None:
     for panel in PANELS:
         for y in range(panel.y0, panel.y1 + 1, ROW_HEIGHT):
             line = image[y, GRID_LEFT:GRID_RIGHT]
-            if np.count_nonzero(np.mean(line, axis=1) < 210) / len(line) < 0.98:
+            if _dark_pixel_fraction(line) < 0.98:
                 raise ChartExtractionError("synthetic grid registration failed")
         for x in range(GRID_LEFT, GRID_RIGHT + 1, COLUMN_WIDTH):
             line = image[panel.y0 : panel.y1, x]
-            if np.count_nonzero(np.mean(line, axis=1) < 210) / len(line) < 0.98:
+            if _dark_pixel_fraction(line) < 0.98:
                 raise ChartExtractionError("synthetic column registration failed")
 
 

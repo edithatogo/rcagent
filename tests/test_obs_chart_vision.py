@@ -21,6 +21,7 @@ from adapters.obs_chart_evidence.rules import evaluate_column
 from adapters.obs_chart_evidence.template import (
     COLUMN_WIDTH,
     GRID_LEFT,
+    GRID_RIGHT,
     HEIGHT,
     LEGEND_REGION,
     PANELS,
@@ -250,6 +251,33 @@ def test_explicit_synthetic_boundary_and_registration(invented_chart: Path, tmp_
     pixels[PANELS[0].y0 : PANELS[0].y1, GRID_LEFT] = 255
     with pytest.raises(ChartExtractionError, match="column registration failed"):
         vision.validate_registration(pixels)
+
+
+@pytest.mark.parametrize(
+    ("direction", "bright_pixels", "accepted"),
+    [("row", 27, True), ("row", 28, False), ("column", 3, True), ("column", 4, False)],
+)
+def test_registration_brightness_and_density_boundaries(
+    invented_chart: Path, direction: str, bright_pixels: int, accepted: bool
+) -> None:
+    pixels, _ = vision.load_bounded_png(invented_chart)
+    panel = PANELS[0]
+    if direction == "row":
+        line = pixels[panel.y0, GRID_LEFT:GRID_RIGHT]
+        error = "grid registration failed"
+    else:
+        line = pixels[panel.y0 : panel.y1, GRID_LEFT]
+        assert not line.flags.c_contiguous
+        error = "column registration failed"
+    # Unequal channels distinguish the mean criterion from per-channel tests.
+    # Sums 629 and 630 straddle the strict brightness boundary without overflow.
+    line[:] = (255, 255, 119)
+    line[:bright_pixels] = (255, 255, 120)
+    if accepted:
+        vision.validate_registration(pixels)
+    else:
+        with pytest.raises(ChartExtractionError, match=error):
+            vision.validate_registration(pixels)
 
 
 @pytest.mark.parametrize("alteration", ["erased", "changed"])

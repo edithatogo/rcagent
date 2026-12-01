@@ -140,18 +140,41 @@ that result does not qualify native OCR on macOS. The mutation job killed all
 The Python 3.11 job failed strict typing before pytest: two grid-density
 expressions in `vision.py` passed an unknown NumPy 2.4.6 mean result to `float`.
 This was reproduced in an isolated locked CPython 3.11.18/NumPy 2.4.6 environment.
-The repair expresses the same boolean proportion as `count_nonzero(mask) /
+The first repair expressed the same boolean proportion as `count_nonzero(mask) /
 len(line)`, retaining the per-pixel brightness criterion and 0.98 acceptance
 threshold. No typing ignore, allowance, dependency upgrade or threshold change
 was introduced.
 
-The repaired file passes strict typing with the isolated Python 3.11 interpreter
+That file passed strict typing with the isolated Python 3.11 interpreter
 explicitly selected: zero errors, warnings or notes. Four existing native
 extraction/registration/legend cases passed in that environment; Ruff, format and
-ty also passed. The initial failed hosted attempt remains evidence, not a green
-matrix claim. The current PR check results and attached receiving evidence own
-the subsequent published-head outcome; earlier successful jobs are not silently
-transferred to a new head.
+ty also passed.
+
+The second [Quality run](https://github.com/edithatogo/rcagent/actions/runs/46765232911)
+tested source `bd681e0d4444b1100102d2777872c92d736c8909` at merge commit
+`f14e8ce4eb876c2d0a8ea2c9c36809a387780993`. Python 3.11 passed all 4,475 tests
+with no skips and 95.07% coverage, including native OCR. Linux, macOS and Windows
+on Python 3.15.2/NumPy 2.5.4 instead reported two unknown-member typing errors
+from the `count_nonzero` overload declarations. This is a NumPy-version issue,
+not a Windows-only issue; the second overall matrix is also failed evidence.
+
+The final bounded repair counts each grid line's dark pixels with standard-library
+byte arithmetic. For the admitted uint8 BGR image, a channel sum below 630 is
+exactly the original channel mean below 210. `tobytes()` preserves pixel order
+for both contiguous rows and non-contiguous column slices. The registration
+fraction, 0.98 acceptance threshold, geometry, anchor and legend checks are
+unchanged. Four public registration regression cases use unequal channels at
+sums 629/630 and the adjacent whole-pixel acceptance/rejection counts for both
+line directions. No NumPy typing workaround, ignore or baseline allowance remains.
+
+The final source and test files pass strict typing under Linux, macOS and Windows
+targets in both locked environments: Python 3.11.18/NumPy 2.4.6 and Python
+3.15.2/NumPy 2.5.4, with zero errors, warnings or notes in all six checks.
+Eight focused native extraction/registration/legend cases passed; Ruff, format
+and ty also passed. The failed hosted attempts remain historical evidence. The
+current PR check results and attached receiving evidence own the final
+published-head outcome; earlier successful jobs are not silently transferred
+to a new head.
 
 The draft PR is the handoff for the owner's receiving decision. It does not
 authorise this lane to merge into master or establish clinical qualification.
