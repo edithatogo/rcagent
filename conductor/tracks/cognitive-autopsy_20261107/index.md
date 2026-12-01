@@ -42,6 +42,8 @@ Status: planned research and implementation; no model or clinical capability is 
 
 The [CXR adapter ADR](../../../docs/adr/cxr-evidence-adapter.md) and
 [implementation receipt](./cxr-evidence-20261202.md) record the 2 December owner
-request. This is a bounded software contract under Track 12/13 ownership;
+request. The [hosted-validation follow-up](./cxr-hosted-20261202.md) records
+PR #232, review repair, hosted Quality success and the queued optional security scan.
+This is a bounded software contract under Track 12/13 ownership;
 the image capability remains research-disabled and the qualified model set does
 not change. Track 14 may consume it only after separate applicable qualification.

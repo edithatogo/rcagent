@@ -81,6 +81,12 @@ rendering. These bytes are omitted from representations and serialised receipts;
 only the separate `CxrRaster` is passed to a backend. Replacing both source hash
 and review fields cannot manufacture admission for source bytes never checked.
 
+Admission and each provenance check decode the source. The current 16-bit
+`LINEAR` renderer uses a bounded Python loop, so a near-limit image can take
+seconds per check. No latency or peak-memory budget is qualified. The
+[continuation receipt](../../conductor/tracks/cognitive-autopsy_20261107/cxr-hosted-20261202.md)
+records one synthetic timing observation and its limits.
+
 Metadata admission is separate from the burned-in-PHI assertion. The fixture
 assertion is supported by construction without text and bound to exact bytes;
 it is not OCR, a general PHI detector, or proof that an arbitrary caller's image

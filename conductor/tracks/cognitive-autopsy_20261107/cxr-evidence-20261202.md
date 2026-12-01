@@ -1,5 +1,12 @@
 # CXR synthetic adapter implementation and verification
 
+## Continuation
+
+This document retains the original local checkpoint. The
+[hosted-validation and review follow-up](./cxr-hosted-20261202.md) records
+[PR #232](https://github.com/edithatogo/rcagent/pull/232), supported-runner
+results, the canonicalisation repair and the queued optional offline security scan.
+
 ## Ownership and scope
 
 The owner's 2 December 2026 request authorises a CXR evidence adapter, an ADR
@@ -49,10 +56,10 @@ rechecked on the implementation source. Agent model revisions were not exposed.
 Earlier test failures from an overly narrow DICOM transform schema and absent
 account chronology observations were repaired without weakening rejection rules.
 
-## Validation state
+## Original local validation state
 
-**Implementation is complete; repository-wide acceptance remains blocked by
-this environment's Unix-socket restrictions.** The
+**The original local full-validation run was blocked by this environment's
+Unix-socket restrictions.** The
 [machine-readable verification receipt](./cxr-verification-20261202.json)
 contains the exact implementation/source hashes, dependency versions, original
 failure IDs, independent baseline comparison and installed-package results.
@@ -90,11 +97,11 @@ synthetic signals, not model inference. The PNG preview was rendered through
 Inkscape 1.4 and visually inspected; the self-contained SVG is the canonical
 adapter export.
 
-The next integration unblock is a supported authorised runner permitting
+The original integration unblock required a supported authorised runner permitting
 `AF_UNIX` sockets and containing the historical Git object, followed by the
-existing hosted matrix/review gates. No additional source change is indicated by
-the reproduced baseline failures. Cross-platform hosted results were not run in
-this local lane.
+existing hosted matrix/review gates. The reproduced baseline failures did not
+indicate a source repair. Subsequent cross-platform results and a separately
+identified canonicalisation repair are recorded in the continuation above.
 
 ## Remaining scope and rollback
 
@@ -105,5 +112,5 @@ heads; CheXagent-8b exact-weight rights remain unresolved. No model weights were
 downloaded and no real inference was run.
 
 Revert this adapter and its corresponding dependency, test, documentation and
-quality-scope changes to roll back the increment. No public push, PR, merge,
-release or external message is part of this local implementation receipt.
+quality-scope changes to roll back the increment. This original local checkpoint
+predates publication; later branch/PR state is recorded in the continuation.

@@ -14,7 +14,8 @@ Continue automatically through ready tasks, agent review and bounded rework. Do 
 
 ## Optional CXR evidence contract — 2026-12-02
 
-- [!] CXR receipt, image admission, account/timeline cross-references and overlay exporter implemented; 195 focused tests pass. Repository-wide acceptance is blocked by 52 socket tests that also fail on the unchanged base in this environment. See [verification and agent-review evidence](./cxr-evidence-20261202.md). Zero models are qualified; no real-image or clinical execution occurred.
+- [x] Implement and validate the bounded synthetic CXR receipt, image admission, account/timeline cross-references and overlays. The repaired source in PR #232 passed the complete supported-runner Quality matrix, including 4,321 tests per Linux/macOS job. The additional coverage follow-up brings the local CXR suite to 272 passing tests; its final published head needs separate hosted checks. See [hosted verification and review](./cxr-hosted-20261202.md) and the preserved [original local evidence](./cxr-evidence-20261202.md). This completes bounded software implementation and source verification; zero models are qualified.
+- [!] Owner protected-branch integration remains pending. The final PR head must retain its required checks. Optional Offline AI security remains queued for the existing self-hosted runner and is recorded as unexecuted; it is not an enforced merge-check context. No real-image or clinical execution occurred.
 
 ## Phase 1: Snapshot, contracts and frozen design — target days 1–2
 
