@@ -6,16 +6,19 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-30",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-02",
   "date_basis": "requested_client_date_Australia_Brisbane",
   "workstream": "product-interfaces-distribution",
-  "description": "One representation programme for catalogue #162 and proposal leaves #163-190, reusing canonical contracts and retaining existing specialist and PR ownership. Registration is planning only.",
+  "description": "One representation programme for catalogue #162 and proposal leaves #163-190. Bounded inventory, synthetic visual and optional Mermaid drawing code is received; canonical method/view integration remains open.",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/162",
     "parent_issue": "https://github.com/edithatogo/rcagent/issues/4",
     "portfolio_issue": "https://github.com/edithatogo/rcagent/issues/1",
     "coordination_pull_request": "https://github.com/edithatogo/rcagent/pull/143",
-    "status": "planning_reconciliation_receiving_pending"
+    "status": "bounded_drawing_code_received_canonical_integration_open",
+    "drawing_pull_request": "https://github.com/edithatogo/rcagent/pull/211",
+    "drawing_source_head": "5c8a47f3dd7490549318c7235982cf47eba958fb",
+    "drawing_merge_commit": "b941289b0e9f291f16676f1cae2754565a513f6c"
   },
   "autonomy": "continuous-autonomy-with-owner-decision-gates",
   "autonomy_contract": "../../autonomy.json",
@@ -25,9 +28,9 @@
     "scope": "inspected_repository_source_before_reconciliation"
   },
   "authorisation": {
-    "instruction": "Reconcile the conductor tracks and these github issues, then start implementing the tracks one by one.",
-    "scope": "reversible_sequential_repository_implementation_with_existing_gates",
-    "this_increment": "planning_and_ownership_reconciliation_only",
+    "instruction_summary": "Reconcile Conductor recommendations, source policies and comparison datasets/models, merge the PRs, and implement the incident-timeline programme.",
+    "scope": "reversible_repository_implementation_and_normal_reviewed_PR_merges_with_existing_gates",
+    "this_increment": "bounded_drawing_code_receiving_and_timeline_reconciliation",
     "private_data": false,
     "model_execution": false,
     "release": false
@@ -45,33 +48,206 @@
   ],
   "dependency_semantics": "Applicability dependencies gate only their consuming leaves. No whole-track completion barrier is introduced. Track 13 R01 is the portfolio priority before new method rendering; blocked visual work releases its slot for independent source-only work.",
   "specialist_owners": [
-    {"track_number": 15, "issue": 139, "pull_request": 141, "scope": "AcciMap"},
-    {"track_number": 16, "issue": 140, "pull_request": 154, "scope": "HEAPS"},
-    {"track_number": 17, "issue": 207, "pull_request": 153, "scope": "decision_models"},
-    {"track_number": 12, "issue": 116, "scope": "scientific_components"},
-    {"track_number": 13, "issue": 125, "scope": "shared_renderer_and_assurance"},
-    {"track_number": 14, "issue": 126, "scope": "death_review_profiles"}
+    {
+      "track_number": 15,
+      "issue": 139,
+      "pull_request": 141,
+      "scope": "AcciMap"
+    },
+    {
+      "track_number": 16,
+      "issue": 140,
+      "pull_request": 154,
+      "scope": "HEAPS"
+    },
+    {
+      "track_number": 17,
+      "issue": 207,
+      "pull_request": 153,
+      "scope": "decision_models"
+    },
+    {
+      "track_number": 12,
+      "issue": 116,
+      "scope": "scientific_components"
+    },
+    {
+      "track_number": 13,
+      "issue": 125,
+      "scope": "shared_renderer_and_assurance"
+    },
+    {
+      "track_number": 14,
+      "issue": 126,
+      "scope": "death_review_profiles"
+    }
   ],
   "incumbent_receiving_lanes": [
-    {"pull_request": 192, "issue": 183, "head_at_reconciliation": "c8555063d92acfacf956016d6e72ac8bdce27cc1", "scope": "admission_linked_inventory", "status": "unmerged_receiving_checks_and_review_required"},
-    {"pull_request": 191, "issue": 189, "head_at_reconciliation": "6026771b9dc26e61eeb7debe11ed06d1ba89158f", "scope": "synthetic_visual_assets_and_validator", "status": "returned_repairs_and_rendered_acceptance_open"},
-    {"pull_request": 201, "issue": 189, "head_at_reconciliation": "15b144cc5526e7893a108f2dc5cbdcfbce2d6517", "scope": "independent_visual_review_evidence", "status": "unmerged_evidence_only"}
+    {
+      "pull_request": 192,
+      "issue": 183,
+      "head_at_reconciliation": "4f4ba7ea146a3440fc0a5accaeeed386683c4d1c",
+      "scope": "admission_linked_inventory",
+      "status": "merged_bounded_scope_preserve_original_acceptance_limits",
+      "merge_commit": "b671f7d650e30036f39b7f80c356377c8090a2b6"
+    },
+    {
+      "pull_request": 191,
+      "issue": 189,
+      "head_at_reconciliation": "38286c2433cc327ea0d37f5cead9dab10c4da20e",
+      "scope": "synthetic_visual_assets_and_validator",
+      "status": "merged_bounded_scope_preserve_original_acceptance_limits",
+      "merge_commit": "e5ae99055b65306a4e5e6056be350597cab0164c"
+    },
+    {
+      "pull_request": 201,
+      "issue": 189,
+      "head_at_reconciliation": "15b144cc5526e7893a108f2dc5cbdcfbce2d6517",
+      "scope": "independent_visual_review_evidence",
+      "status": "merged_bounded_scope_preserve_original_acceptance_limits",
+      "merge_commit": "96468c6a88a9f7fe3adadf7f2f28ac78591e0f1b"
+    }
   ],
   "planned_leaves": [
-    {"id": "IR01", "issues": [183], "status": "pending", "owner_pr": 192},
-    {"id": "IR02", "issues": [189], "status": "pending", "owner_pr": 191, "evidence_pr": 201},
-    {"id": "IR03", "issues": [163, 185], "status": "pending", "scope": "source_only_action_traceability"},
-    {"id": "IR04", "issues": [164], "status": "pending"},
-    {"id": "IR05", "issues": [165, 166, 167, 172, 173], "status": "pending", "execution": "one_method_at_a_time"},
-    {"id": "IR06", "issues": [168, 169], "status": "pending", "execution": "one_method_at_a_time"},
-    {"id": "IR07", "issues": [171], "status": "pending", "consumes": "accepted_D2_D3_contracts"},
-    {"id": "IR08", "issues": [174, 175, 176, 177, 179], "status": "pending", "execution": "one_method_at_a_time"},
-    {"id": "IR09", "issues": [170, 178], "status": "pending", "execution": "one_method_at_a_time"},
-    {"id": "IR10", "issues": [180, 181, 182, 184], "status": "pending", "execution": "one_view_at_a_time"},
-    {"id": "IR11", "issues": [186, 187, 188], "status": "pending", "execution": "one_view_at_a_time"},
-    {"id": "IR12", "issues": [190], "status": "pending", "consumes": "accepted_decision_model_and_decision_time_contracts"}
+    {
+      "id": "IR01",
+      "issues": [
+        183
+      ],
+      "status": "bounded_software_received",
+      "owner_pr": 192
+    },
+    {
+      "id": "IR02",
+      "issues": [
+        189
+      ],
+      "status": "bounded_software_received",
+      "owner_pr": 191,
+      "evidence_pr": 201
+    },
+    {
+      "id": "IR03",
+      "issues": [
+        163,
+        185
+      ],
+      "status": "pending",
+      "scope": "source_only_action_traceability"
+    },
+    {
+      "id": "IR04",
+      "issues": [
+        164
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "IR05",
+      "issues": [
+        165,
+        166,
+        167,
+        172,
+        173
+      ],
+      "status": "pending",
+      "execution": "one_method_at_a_time"
+    },
+    {
+      "id": "IR06",
+      "issues": [
+        168,
+        169
+      ],
+      "status": "pending",
+      "execution": "one_method_at_a_time"
+    },
+    {
+      "id": "IR07",
+      "issues": [
+        171
+      ],
+      "status": "pending",
+      "consumes": "accepted_D2_D3_contracts"
+    },
+    {
+      "id": "IR08",
+      "issues": [
+        174,
+        175,
+        176,
+        177,
+        179
+      ],
+      "status": "pending",
+      "execution": "one_method_at_a_time"
+    },
+    {
+      "id": "IR09",
+      "issues": [
+        170,
+        178
+      ],
+      "status": "pending",
+      "execution": "one_method_at_a_time"
+    },
+    {
+      "id": "IR10",
+      "issues": [
+        180,
+        181,
+        182,
+        184
+      ],
+      "status": "pending",
+      "execution": "one_view_at_a_time"
+    },
+    {
+      "id": "IR11",
+      "issues": [
+        186,
+        187,
+        188
+      ],
+      "status": "pending",
+      "execution": "one_view_at_a_time"
+    },
+    {
+      "id": "IR12",
+      "issues": [
+        190
+      ],
+      "status": "pending",
+      "consumes": "accepted_decision_model_and_decision_time_contracts"
+    }
   ],
   "verification": {
+    "status": "bounded_drawing_software_received_canonical_views_pending",
+    "scope": "optional_synthetic_diagram_library_and_supplied_hosts",
+    "drawing_acceptance": true,
+    "canonical_contract_integration": false,
+    "model_runs": 0,
+    "real_cases_processed": 0,
+    "native_mermaid_capability_claim": false,
+    "clinical_validation": "not_performed",
+    "hosted_source_head": "5c8a47f3dd7490549318c7235982cf47eba958fb",
+    "hosted_quality_run": 46671556694,
+    "hosted_mermaid_run": 46671556577,
+    "hosted_source_analysis_run": 46671557757,
+    "node_tests_passed": 471,
+    "browser_cases_passed": 84,
+    "receiving_record": "https://github.com/edithatogo/rcagent/pull/211",
+    "receipt": "./mermaid-receiving-20261201.md"
+  },
+  "decision_gates": [
+    "Only genuinely new scope or reserved actions under the existing workflow",
+    "No private-data admission, external message, model execution, release or deployment in this bounded receiving increment",
+    "Exact source, rights and applicability verification before a consuming representation makes a method or syntax claim"
+  ],
+  "rollback": "Revert this planning directory or a later isolated adapter while preserving existing issue history, source records, incumbent PRs and accepted contracts.",
+  "last_reconciled_at_utc": "2026-12-01T14:59:54.848202+00:00",
+  "registration_verification": {
     "status": "local_planning_checks_passed_receiving_pending",
     "scope": "documentation_only",
     "runtime_acceptance": false,
@@ -90,10 +266,35 @@
       "scoped_git_diff_check": "passed"
     }
   },
-  "decision_gates": [
-    "Only genuinely new scope or reserved actions under the existing workflow",
-    "No private-data admission, external message, model execution, release or deployment in this planning increment",
-    "Exact source, rights and applicability verification before a consuming representation makes a method or syntax claim"
+  "registration_incumbent_observation": [
+    {
+      "pull_request": 192,
+      "issue": 183,
+      "head_at_reconciliation": "c8555063d92acfacf956016d6e72ac8bdce27cc1",
+      "scope": "admission_linked_inventory",
+      "status": "unmerged_receiving_checks_and_review_required"
+    },
+    {
+      "pull_request": 191,
+      "issue": 189,
+      "head_at_reconciliation": "6026771b9dc26e61eeb7debe11ed06d1ba89158f",
+      "scope": "synthetic_visual_assets_and_validator",
+      "status": "returned_repairs_and_rendered_acceptance_open"
+    },
+    {
+      "pull_request": 201,
+      "issue": 189,
+      "head_at_reconciliation": "15b144cc5526e7893a108f2dc5cbdcfbce2d6517",
+      "scope": "independent_visual_review_evidence",
+      "status": "unmerged_evidence_only"
+    }
   ],
-  "rollback": "Revert this planning directory or a later isolated adapter while preserving existing issue history, source records, incumbent PRs and accepted contracts."
+  "registration_authorisation": {
+    "instruction": "Reconcile the conductor tracks and these github issues, then start implementing the tracks one by one.",
+    "scope": "reversible_sequential_repository_implementation_with_existing_gates",
+    "this_increment": "planning_and_ownership_reconciliation_only",
+    "private_data": false,
+    "model_execution": false,
+    "release": false
+  }
 }

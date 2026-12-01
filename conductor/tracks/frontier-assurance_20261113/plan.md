@@ -107,9 +107,9 @@ Revert individual implementation commits or disable an optional adapter; preserv
 
 ## Timeline refinement — 1 December 2026 UTC
 
-- [~] FAW08–11 / CAW02/04/08/10: deliver the bounded source-linked narrative adapter and development-only fixtures under the [timeline study](../../research/cognitive-autopsy/timeline-study.md); preserve D0–D3 schemas and explicit abstentions.
-- [~] FAW11 / CAW01/03/05–07/12/22: reconcile labelled data and exact local model candidates, add matched hosted frontier arms, and preserve unexecuted qualification gates.
-- [~] FAW18 / Track 14: source current documents and implement offline source-observation comparison; weekly public search is acquisition, not applicability acceptance.
+- [x] FAW08–11 / CAW02/04/08/10: implement the bounded source-linked narrative adapter and development-only fixtures under the [timeline study](../../research/cognitive-autopsy/timeline-study.md); preserve D0–D3 schemas and explicit abstentions.
+- [x] FAW11 / CAW01/03/05–07/12/22: reconcile labelled data and exact local model candidates, specify matched hosted frontier comparison arms, and preserve unexecuted qualification gates.
+- [x] FAW18 / Track 14: source current documents and implement offline source-observation comparison; weekly public search is acquisition, not applicability acceptance.
 
-These tasks refine existing work packages. Checkpoint B, device measurements,
+These bounded code and planning tasks are delivered in [PR #225](https://github.com/edithatogo/rcagent/pull/225), whose receiving record carries the final integration checks. They refine existing work packages. Checkpoint B, device measurements,
 model execution and clinical validation remain open until separate receipts.

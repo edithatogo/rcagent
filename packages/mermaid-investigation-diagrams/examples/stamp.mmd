@@ -1,0 +1,14 @@
+stamp-beta
+title "Synthetic notification control structure"
+accTitle "STPA-labelled control structure with a supplied unsafe action"
+accDescr "Synthetic partial control structure. The unsafe action is a hypothesis with explicit context. Feedback is explicitly absent in the scenario; no successful control loop is inferred. Hazard reference H1 belongs to a separate synthetic analysis."
+option mode=STPA
+node controller controller "Routing controller"
+node process process "Route notification"
+node constraint constraint "Confirm the route before the review point"
+node action unsafe_action "Confirmation not issued: H1 notification unavailable" UCAcategory=not_provided context="When the alternate route is needed" status=hypothesis source="synthetic-H1"
+edge control controller -> process "Route notification" kind=control
+edge feedback process -> controller "Receipt feedback absent in this scenario" kind=feedback status=absent
+edge rule constraint -> controller "Declared responsibility" kind=constraint
+edge owner controller -> action "Source controller" kind=unsafe_action
+edge target action -> process "Controlled process" kind=unsafe_action

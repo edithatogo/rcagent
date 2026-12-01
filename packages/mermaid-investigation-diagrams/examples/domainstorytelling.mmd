@@ -1,0 +1,13 @@
+domainstorytelling-beta
+title "Synthetic notification story"
+accDescr "A supplied work-as-done story; concurrent step numbers and distinct work-object instances are retained."
+option mode=as_done
+group G_Service "Service context" {
+  A_Requester "Requester" person
+  A_System "Notification service" system
+  W_Notice "Notification" email
+  A_Requester : 01 -- "submits" -> W_Notice -- "to" -> A_System id S_Submit
+  A_System : 02 -- "sends" -> W_Notice id S_Send
+}
+annotate sentence S_Submit "Synthetic sequence, not a measured process."
+annotate workobject W_Notice@S_Send "Delivery status remains unknown."

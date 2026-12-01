@@ -8,11 +8,11 @@ claims until their own gates pass.
 
 ## Portfolio prerequisite and registration
 
-- [~] IR00: reconcile this single programme with #162–190, specialist Tracks
+- [x] IR00: reconcile this single programme with #162–190, specialist Tracks
   15/16/17 and shared registry/roadmap ownership in PR #143. These files are a
-  planning increment; shared registration and receiving acceptance remain with
-  the integration owner.
-- [ ] Priority R01: receive the Track 13 shared renderer/domain-validation repair
+  original registration increment; the current receiving observations are now
+  reconciled in metadata and the receiving record.
+- [x] Priority R01: receive the Track 13 shared renderer/domain-validation repair
   before new method rendering. This priority is recorded here and implemented
   by its existing owner, not duplicated in Track 18.
 
@@ -24,10 +24,10 @@ Record the missing evidence and ownership before selecting the next ready
 independent source-only increment. Only one implementation leaf is active at a
 time in this programme.
 
-- [ ] IR01 / #183: receive PR #192 inventory in its incumbent branch; preserve
+- [x] IR01 / #183: receive PR #192 inventory in its incumbent branch; preserve
   exact template admission, method mapping and proposed-type distinctions.
   Reconcile current patch coverage, review, checks and actual receiving state.
-- [ ] IR02 / #189: receive PR #201 independent evidence and repair the existing
+- [x] IR02 / #189: receive PR #201 independent evidence and repair the existing
   PR #191 visual lane. Retain the returned XmR geometry, contrast, narrow-view,
   zoom, dark/light and method-semantics findings. Actual rendered evidence is
   required before admitting those visuals.
@@ -74,3 +74,17 @@ acceptance criteria open, then continue to the next ready leaf. Do not duplicate
 the active AcciMap, HEAPS, decision-model, FAW11, signal-property, visual or
 security implementations. Preserve the original proposal issues and historical
 acceptance receipts.
+
+## Observed drawing-code receipt — 1 December 2026 UTC
+
+PRs #191, #192, #201 and the R01 repair #208 are received; metadata retains
+exact source and merge identities without erasing the original pending records.
+The complete optional Mermaid stack #211–224 was received through PR #211 at
+`b941289b0e9f291f16676f1cae2754565a513f6c`, after 471 Node and 84 actual hosted
+browser cases and the unchanged Quality/security gates. See the receiving PR
+for final source/tree and review records.
+
+IR03–12 retain their canonical contracts, taxonomy, source, numerical and
+operational acceptance tasks. Drawing a method does not close those leaves.
+IR07 consumes the D2/D3 contracts and the bounded narrative-linkage baseline
+from the [timeline study](../../research/cognitive-autopsy/timeline-study.md).

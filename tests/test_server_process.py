@@ -261,8 +261,9 @@ def test_explicit_environment_and_invocation(
     monkeypatch.setenv("SECRET_TOKEN", "not-for-child")
 
     def capture(
-        *args: *tuple[list[str]], **kwargs: Unpack[PopenOptions]
+        argument_1: list[str], /, **kwargs: Unpack[PopenOptions]
     ) -> subprocess.Popen[bytes]:
+        args: tuple[list[str]] = (argument_1,)
         calls.append(kwargs)
         return original(*args, **kwargs)
 
@@ -495,7 +496,8 @@ def test_pipe_close_failure_is_reported(
             self.wrapped.close()
             raise OSError("private close error")
 
-    def popen(*args: *tuple[list[str]], **kwargs: Unpack[PopenOptions]) -> subprocess.Popen[bytes]:
+    def popen(argument_1: list[str], /, **kwargs: Unpack[PopenOptions]) -> subprocess.Popen[bytes]:
+        args: tuple[list[str]] = (argument_1,)
         process = real_popen(*args, **kwargs)
         stdout = process.stdout
         assert stdout is not None
