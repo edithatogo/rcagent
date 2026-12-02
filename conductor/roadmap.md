@@ -30,6 +30,11 @@ were received through PR #228 after required hosted checks; their empirical
 phases can proceed independently where their inputs are admitted. Actual
 data/model/device qualification remains open.
 
+The [execution follow-up](./reconciliation/20261202-execution-followup.md) received
+through PR #235: actual rules/control timelines, native extraction on two invented
+pages, and one pinned Docling 500M CPU feasibility attempt. DE03 and TC04 remain
+partial; this does not complete dataset, device or model qualification.
+
 ## Historical portfolio reconciliation — 30 November 2026
 
 The [complete issue map](./reconciliation/20261130-issues.md) reconciles the open

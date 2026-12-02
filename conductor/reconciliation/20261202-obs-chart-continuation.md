@@ -178,3 +178,8 @@ to a new head.
 
 The draft PR is the handoff for the owner's receiving decision. It does not
 authorise this lane to merge into master or establish clinical qualification.
+
+The subsequent owner decision is recorded in the
+[approved integration continuation](./20261202-obs-chart-integration.md).
+It authorises normal protected integration after refreshed checks while keeping
+clinical qualification separate; the preceding receipt remains historical.

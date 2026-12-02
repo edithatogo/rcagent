@@ -1,0 +1,93 @@
+{
+  "schema": "scratch-granite-handoff-1.0",
+  "model_repo_id": "ibm-granite/granite-docling-v2-500m",
+  "model_revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+  "preregistered_manifest_sha256": "61655ae64747e2de5af196eabf68e804dd47322622c918354d29528bd542b559",
+  "postprocessing_manifest_sha256": "3431d080e51ee8715ffabbff5c077a7998a9ea051311f241e45f3d1538ea4945",
+  "runtime": {
+    "python_version": "3.12.16",
+    "python_binary_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "distributions_receipt_sha256": "6bb415304cc86c7f18b457d504a7748c9debb1bf5156b41a510972d3a2bb9664",
+    "requirements_lock_sha256": "4ba20ab25b1985152a141ae7a458c84924a6970d20b3d53b770dbec9056e8080",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "transformers": "5.23.0",
+    "device": "cpu",
+    "dtype": "float32",
+    "quantisation": "none",
+    "attention_implementation": "eager",
+    "native_only_trust_remote_code": false,
+    "MTP": "not executed; native Transformers intentionally ignores optional mtp.* serving heads",
+    "CPU_threads": 4,
+    "interop_threads": 1,
+    "seed": 0
+  },
+  "denominator": {
+    "authored_document_families": 1,
+    "authored_document_pages": 2,
+    "model_pages": 1,
+    "paired_native_model_pages": 1,
+    "selected_page": 1,
+    "model_attempts": 1
+  },
+  "observed": {
+    "status": "generation_completed",
+    "generated_tokens": 28,
+    "ended_with_eos": true,
+    "hit_output_budget": false,
+    "generation_seconds": 4.200807983999766,
+    "child_wall_seconds": 11.433340369001598,
+    "supervisor_wall_seconds": 12.469505494998884,
+    "peak_child_rss_bytes": 3827593216,
+    "peak_sampled_rss_bytes": 3420827648,
+    "termination_reason": null,
+    "postprocessing_status": "upstream_deserialization_completed",
+    "exact_text_and_item_order_match": true
+  },
+  "outputs": {
+    "raw_doclang_sha256": "56fedbbea272891b397347a5d9d668d48b0f2ff342742265d852377ef96fa317",
+    "raw_doclang_bytes": 266,
+    "postprocessed": [
+      {
+        "filename": "docling-document.json",
+        "bytes": 1780,
+        "sha256": "61d72981c0308fab0e519ca6d3dc1fa821f8442222a60513800a23267f488125"
+      },
+      {
+        "filename": "docling-markdown.md",
+        "bytes": 29,
+        "sha256": "2ca4e2ec7938f02719f53f8b6ca6723cdaa13121aceec99359a9f31e87871a9f"
+      },
+      {
+        "filename": "docling-texts.json",
+        "bytes": 36,
+        "sha256": "0f91f5bc77c84b2a7244e2b2e8efa7c68e1d3826e2834c6ffce0e8dd205101da"
+      }
+    ]
+  },
+  "remaining_unestablished": [
+    "source-pixel coordinate grounding",
+    "layout accuracy",
+    "document-wide reading order",
+    "scanned-page or handwriting accuracy",
+    "tables and charts",
+    "entity/event extraction and timeline relations",
+    "laptop and Actions performance",
+    "frontier comparison",
+    "population accuracy or latency distribution",
+    "runtime product support",
+    "clinical qualification"
+  ],
+  "archive_excludes": [
+    "model weights",
+    "installed environments",
+    "caches",
+    "bytecode",
+    "credentials",
+    "signed download URLs"
+  ],
+  "replay_setup_status": "syntax inspected; not executed and not part of the original inference manifest",
+  "inference_preregistration_unchanged": true,
+  "inference_rerun": false,
+  "support_or_clinical_qualification": false
+}
