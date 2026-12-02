@@ -1,0 +1,144 @@
+# Spirometry dependency and review follow-up — 2 December 2026
+
+## Scope and receiving state
+
+The owner requested that the remaining dependencies be addressed. The review
+branch was at `5740ca2002dda089e984a2fe1997899ef370ab9a`; master had advanced to
+`e7457040a0ad3bc63e7ee6fd16c07ceb856ad024`, leaving six integration conflicts.
+Two further P2 review findings arrived after the previous handoff. This
+follow-up corrects both in adapter `0.1.2` and reconciles the review branch.
+
+The previous [delivery receipt](./spirometry-evidence-20261202.md) and JSON
+retain their original source identities and results. The accompanying
+[follow-up JSON](./spirometry-dependency-followup-20261202.json) freezes the
+new 21-file source/test manifest and records local validation. The current
+head and hosted checks on [PR 231](https://github.com/edithatogo/rcagent/pull/231)
+remain the receiving authority. Earlier hosted success is not attributed to
+this changed source. Master integration remains with the owner.
+
+## Printed rounding intervals
+
+[Review finding 4762462999](https://github.com/edithatogo/rcagent/pull/231#discussion_r4762462999)
+identified a fixed-centre consistency check. On the previous source,
+`FEV1 3.5 L`, `FVC 4.0 L` and `FEV1/FVC 90 %` were rejected although their
+rounding intervals overlap. Conversely, precise values `3.500 L`, `4.000 L`
+and `89.00 %` were incorrectly accepted by the fixed `0.02` allowance.
+
+The parser now checks whether the FEV1 and FVC intervals admit the required
+ordering and whether their attainable quotient overlaps the printed ratio
+interval. It retains the existing positive-volume/15 L and ratio/1 physical
+bounds. Directed one-ULP outward rounding covers floating-point endpoint
+arithmetic; no replacement clinical-sized tolerance is added. Raw tokens,
+normalised values, units, source regions and serialization fields are unchanged.
+
+The 20 new cases include compact rows, mixed units, coarse and precise values,
+touching endpoints, millilitre normalisation, contradictions and physical
+bounds. They produced 11 failures and 9 passes before the production change,
+then all passed. An independent agent reviewed the arithmetic and boundaries.
+
+## Session-grade integrity
+
+[Review finding 4762463008](https://github.com/edithatogo/rcagent/pull/231#discussion_r4762463008)
+identified a typed-component recombination defect. The previous constructor
+accepted B-grade summaries while retained manoeuvre quality was unknown.
+The pattern assessment could then become `within_supplied_reference_range`.
+
+An actual generated-synthetic PDF reproduced the complete serialization path:
+one retained unknown attempt, a declared complete inventory, and a supplied
+two-acceptable-measurement B summary were accepted by the old source. The
+original `not_assessed` result became a serialized reference-qualified pattern.
+
+`SessionQuality` now checks acceptable and usable counts against retained
+assessments, separately for FEV1 and FVC. Definitive grades require known
+quality for every retained attempt of the corresponding metric. Missing effort
+evidence remains unknown. Existing metric-specific rules and grading thresholds
+are unchanged. Forty-one unit cases and one PDF receipt regression cover count
+over/understatement, incomplete inventories, hidden unknown attempts, U/F
+substitution and valid FEV1/FVC differences. The frozen regression failed before
+the fix and passes afterward. Independent agent execution reproduced the old
+PDF exploit and confirmed rejection of the current construction.
+
+## Branch and validation integration
+
+The six conflict resolutions preserve both parent branches' work:
+
+- Both `obs-chart` and `spirometry` optional extras and their test dependencies
+  remain, together with the inherited `tzdata` requirement. Base dependencies
+  remain empty. The merged lock passes `uv lock --check`.
+- Coverage, Ruff, formatting, ty, strict basedpyright, Bandit and Vulture include
+  both adapters. The four-database union gate, 90% floor, zero typing allowance
+  and all existing security exceptions remain unchanged.
+- The cognitive-autopsy index retains both modality records. Source fixtures,
+  research receipts and the native OCR workflow added on master are preserved.
+- The gate regression tests now require both adapter scopes. The portable
+  `skills/rca-investigation` subtree is unchanged.
+
+Independent review compared the conflict resolutions with both Git parents.
+It found a stale Bandit scope assertion and an incomplete scope assertion in
+the full-validation test; both were corrected. No dependency or artifact hash
+from either parent was removed. The combined scope tests pass.
+
+## Local validation
+
+The restored environment uses Python 3.15.2 and uv 0.13.9 with the committed
+lock. The hosted workflow retains its own pinned uv version.
+
+| Validation | Actual result |
+|---|---|
+| All eight spirometry test modules | 349 passed, zero skips, 8.22 seconds |
+| Combined validation/coverage/security/OCR gate contract tests | 98 passed, 1.57 seconds |
+| `uv run python -m tools.validate_repository` | Passed |
+| Ruff, formatting, ty, basedpyright and zero-debt checks | Passed; strict typing has zero errors, warnings or notes |
+| Bandit, Vulture, repository checks and deterministic benchmarks | Passed; all seven benchmark cases passed |
+| `uv lock --check` and staged whitespace check against receiving master | Passed |
+
+The unscoped staged whitespace check against the older review head reports
+existing whitespace inside two PDFs inherited from master. Both PDF blobs
+remain byte-identical to `e7457040`; their recorded research bytes were preserved.
+`git diff --cached --check e7457040` passes for this increment.
+
+The eight-module run includes actual Tesseract extraction on invented input.
+The deterministic pre-pytest commands from `tools.full_validation.CHECKS` were
+executed in order and all returned zero. This is not a local full-suite pass:
+Unix-socket creation is still denied with `PermissionError: [Errno 1]` in this
+execution environment. The previously reconciled socket failures were not
+rerun simply to reproduce the same environment limitation. Full, unchanged
+socket-capable validation is required on the new published head's hosted jobs.
+
+Agent reviews cover implementation, numerical boundaries, schema integrity
+and integration scopes. They are not independent human review or clinical,
+model, device or empirical qualification.
+
+## Offline-security dependency and wake condition
+
+The existing owner is
+[repository-standards #180](https://github.com/edithatogo/repository-standards/issues/180).
+PR 231's previous [run 46765805049](https://github.com/edithatogo/rcagent/actions/runs/46765805049)
+was still queued with no assigned runner when this follow-up began.
+The caller's pinned workflow at
+`36362fa872e4ce747266a6e795fcefa3dd343f67` resolves correctly; no caller defect
+was found. `enforce_ai: false` does not change its runner selection or preflight.
+
+The [central workflow snapshot](https://github.com/edithatogo/repository-standards/blob/c1dbed53db94e0aaa8df1cdce7de886aa878b79c/.github/workflows/reusable-ai-sec-pipeline.yml)
+still defaults to the same self-hosted labels. Its hosted qualification
+exception is restricted to `aegisworkbench` with `enforce_ai: true`; it does
+not provide an rcagent route. The
+[existing owner checkpoint](https://github.com/edithatogo/repository-standards/issues/180#issuecomment-7282225721)
+also retains image vulnerability/release and actual runner/application
+qualification as incomplete. A source repin alone cannot establish those facts.
+
+The next infrastructure action is for that workstream to establish an approved
+Linux x64 runner eligible specifically for rcagent, with all four labels
+`self-hosted`, `linux`, `x64`, `ai-security-offline`, Docker, a qualified
+`SECURITY_IMAGE_DIGEST`, and the matching local image. The host must satisfy
+the existing isolation and release requirements. No runner host was reachable
+through the available remote-terminal connection in this session; host access
+was requested while the bounded code fixes continued.
+
+Resume consumer acceptance when the operator supplies the qualified image and
+runner identity and the current-head queued job executes. Retain its actual
+conclusion and artifacts; do not count queued, cancelled or bypassed execution
+as success. The prior branch-protection read returned HTTP 403, so this
+receipt makes no claim about the check's merge-requiredness. No runner,
+credential, workflow route, threshold or security gate was changed to evade
+this dependency, and no parallel central remediation project was opened.

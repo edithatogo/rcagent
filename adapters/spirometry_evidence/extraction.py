@@ -654,6 +654,18 @@ _PRINTED_UNIT_FACTORS: dict[str, float] = {
 }
 
 
+def _printed_interval(value: PrintedValue, maximum: float) -> tuple[float, float]:
+    """Retain closed rounding bounds, with directed floating-point arithmetic."""
+    uncertainty = value.rounding_uncertainty
+    return (
+        max(
+            math.nextafter(0.0, math.inf),
+            math.nextafter(value.value - uncertainty, -math.inf),
+        ),
+        min(maximum, math.nextafter(value.value + uncertainty, math.inf)),
+    )
+
+
 def parse_printed_table(
     text: object, table: TableSpec, *, method: TextMethod, page_index: int = 0
 ) -> tuple[PrintedValue, ...]:
@@ -715,9 +727,17 @@ def parse_printed_table(
         )
     if set(found) != {"FEV1", "FVC", "FEV1/FVC", "PEF"}:
         raise ValueError("printed table is incomplete")
-    if found["FEV1"].value > found["FVC"].value + 0.02:
+    fev1_low, fev1_high = _printed_interval(found["FEV1"], 15.0)
+    fvc_low, fvc_high = _printed_interval(found["FVC"], 15.0)
+    ratio_low, ratio_high = _printed_interval(found["FEV1/FVC"], 1.0)
+    if fev1_low > fvc_high:
         raise ValueError("printed FEV1 exceeds FVC")
-    if abs(found["FEV1"].value / found["FVC"].value - found["FEV1/FVC"].value) > 0.02:
+    # Positive-volume division is monotonic. Intersect its attainable range
+    # with the ratio's physical ceiling; one-ULP expansion covers arithmetic
+    # rounding at touching endpoints, rather than adding a fixed tolerance.
+    attainable_low = math.nextafter(fev1_low / fvc_high, -math.inf)
+    attainable_high = min(1.0, math.nextafter(fev1_high / fvc_low, math.inf))
+    if ratio_high < attainable_low or ratio_low > attainable_high:
         raise ValueError("printed ratio conflicts with the printed volumes")
     return tuple(found[metric] for metric in ("FEV1", "FVC", "FEV1/FVC", "PEF"))
 

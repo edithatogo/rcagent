@@ -396,12 +396,103 @@ def test_printed_table_normalises_explicit_units_and_preserves_summary_associati
 
 
 @pytest.mark.parametrize(
+    ("rows", "expected"),
+    [
+        (("FEV1 3.5 L", "FVC 4.0 L", "FEV1/FVC 90 %"), (3.5, 4.0, 0.9)),
+        (("FEV1:3500mL", "FVC:4.0L", "FEV1/FVC:0.9fraction"), (3.5, 4.0, 0.9)),
+        (("FEV1 3.5 L", "FVC 4000 mL", "FEV1/FVC 88 %"), (3.5, 4.0, 0.88)),
+        (("FEV1 0.312 L", "FVC 1 L", "FEV1/FVC 63 %"), (0.312, 1.0, 0.63)),
+        (("FEV1 0.0438 L", "FVC 0.2 L", "FEV1/FVC 17 %"), (0.0438, 0.2, 0.17)),
+        (("FEV1 1.1 L", "FVC 1.0 L", "FEV1/FVC 100 %"), (1.1, 1.0, 1.0)),
+        (("FEV1 1001 mL", "FVC 1.000 L", "FEV1/FVC 100 %"), (1.001, 1.0, 1.0)),
+        (("FEV1 15 L", "FVC 15 L", "FEV1/FVC 97 %"), (15.0, 15.0, 0.97)),
+    ],
+    ids=[
+        "reported-coarse-rounding",
+        "compact-mixed-units-fraction",
+        "mixed-volume-precision",
+        "ratio-touches-upper-volume-bound",
+        "ratio-touches-lower-volume-bound",
+        "physical-ordering-boundary",
+        "normalised-millilitre-boundary",
+        "volume-maximum-feasible",
+    ],
+)
+def test_printed_ratio_accepts_overlapping_rounding_intervals_and_preserves_source(
+    rows: tuple[str, str, str], expected: tuple[float, float, float]
+) -> None:
+    # Closed rounding intervals retain endpoint ambiguity without inventing a
+    # device's tie-breaking rule. The source values themselves must not change.
+    values = parse_printed_table(
+        "\n".join((*rows, "PEF 8 L/s")), _table(), method="local_ocr", page_index=2
+    )
+    assert tuple(value.value for value in values[:3]) == pytest.approx(expected)
+    assert tuple(value.raw_token for value in values[:3]) == rows
+    assert tuple(value.unit for value in values) == ("L", "L", "fraction", "L/s")
+    assert all(value.page_index == 2 and value.method == "local_ocr" for value in values)
+    assert all(value.region == _table().region for value in values)
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        ("FEV1 3.500 L", "FVC 4.000 L", "FEV1/FVC 89.00 %"),
+        ("FEV1 3.500 L", "FVC 4.000 L", "FEV1/FVC 86.00 %"),
+        ("FEV1:3500.000mL", "FVC:4.000000L", "FEV1/FVC:87.510000%"),
+        ("FEV1 0.311 L", "FVC 1 L", "FEV1/FVC 63 %"),
+        ("FEV1 0.0439 L", "FVC 0.2 L", "FEV1/FVC 17 %"),
+        ("FEV1 3.5 L", "FVC 4.0 L", "FEV1/FVC 95 %"),
+        ("FEV1 15 L", "FVC 15 L", "FEV1/FVC 96 %"),
+    ],
+    ids=[
+        "precise-ratio-too-high-within-old-tolerance",
+        "precise-ratio-too-low-within-old-tolerance",
+        "precise-mixed-unit-contradiction",
+        "beyond-upper-volume-bound",
+        "below-lower-volume-bound",
+        "coarse-but-disjoint",
+        "overlap-would-require-volume-above-maximum",
+    ],
+)
+def test_printed_ratio_rejects_disjoint_rounding_intervals(rows: tuple[str, str, str]) -> None:
+    with pytest.raises(ValueError, match="printed ratio conflicts with the printed volumes"):
+        parse_printed_table("\n".join((*rows, "PEF 8 L/s")), _table(), method="pdf_native_text")
+
+
+@pytest.mark.parametrize("fev1", ["FEV1 4.010 L", "FEV1 4001.0 mL"])
+def test_printed_volume_ordering_rejects_disjoint_intervals_within_old_tolerance(
+    fev1: str,
+) -> None:
+    with pytest.raises(ValueError, match="printed FEV1 exceeds FVC"):
+        parse_printed_table(
+            f"{fev1}\nFVC 4.000 L\nFEV1/FVC 100 %\nPEF 8 L/s", _table(), method="local_ocr"
+        )
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        ("FEV1 15.1 L", "FVC 15 L", "FEV1/FVC 100 %"),
+        ("FEV1 3.5 L", "FVC 15.1 L", "FEV1/FVC 23 %"),
+        ("FEV1 4.0 L", "FVC 4.0 L", "FEV1/FVC 100.1 %"),
+    ],
+)
+def test_rounding_does_not_admit_centres_outside_physical_ranges(
+    rows: tuple[str, str, str],
+) -> None:
+    with pytest.raises(
+        ValueError, match="printed measurement is outside the supported physical range"
+    ):
+        parse_printed_table("\n".join((*rows, "PEF 8 L/s")), _table(), method="local_ocr")
+
+
+@pytest.mark.parametrize(
     ("text", "reason"),
     [
         ("FEV1 3.2\nFVC 4 L\nFEV1/FVC 80 %\nPEF 8 L/s", "ambiguous"),
         ("FEV1 3.2 L\nFVC 4 L\nFVC 4 L\nFEV1/FVC 80 %\nPEF 8 L/s", "duplicate"),
         ("FEV1 3.2 L\nFVC 4 L\nFEV1/FVC 0.8 fraction", "incomplete"),
-        ("FEV1 5 L\nFVC 4 L\nFEV1/FVC 80 %\nPEF 8 L/s", "exceeds"),
+        ("FEV1 5 L\nFVC 4 L\nFEV1/FVC 80 %\nPEF 8 L/s", "conflicts"),
         ("FEV1 3.2 L\nFVC 4 L\nFEV1/FVC 60 %\nPEF 8 L/s", "conflicts"),
         ("FEV1 0 L\nFVC 4 L\nFEV1/FVC 80 %\nPEF 8 L/s", "physical range"),
         ("FEV1 3.2 L 3.8 L\nFVC 4 L\nFEV1/FVC 80 %\nPEF 8 L/s", "ambiguous"),

@@ -297,11 +297,27 @@ class SessionQuality:
             raise ValueError("assessment phase does not match session")
         if len({item.manoeuvre_id for item in self.manoeuvres}) != len(self.manoeuvres):
             raise ValueError("duplicate manoeuvre identity")
-        for grade in (self.fev1, self.fvc):
+        for metric, grade in (("FEV1", self.fev1), ("FVC", self.fvc)):
             if not _has_type(grade, MetricGrade):
                 raise ValueError("session requires typed metric grades")
             if grade.grade is not None and (not self.complete_inventory or not self.manoeuvres):
                 raise ValueError("technical grades require a complete nonempty inventory")
+            qualities = tuple(
+                item.fev1 if metric == "FEV1" else item.fvc for item in self.manoeuvres
+            )
+            if (grade.acceptable_count, grade.usable_count) != (
+                sum(item.acceptable == "pass" for item in qualities),
+                sum(item.usable == "pass" for item in qualities),
+            ):
+                raise ValueError(
+                    f"{metric} grade counts differ from retained manoeuvre assessments"
+                )
+            if grade.grade is not None and any(
+                item.acceptable == "unknown" or item.usable == "unknown" for item in qualities
+            ):
+                raise ValueError(
+                    f"{metric} grade requires known quality for every retained manoeuvre"
+                )
 
 
 def _all(states: tuple[CheckState, ...]) -> CheckState:

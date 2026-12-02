@@ -66,7 +66,11 @@ Summary values are retained without assigning them to a selected loop.
 Printed-number rounding uncertainty uses the same table grammar and unit
 conversion as extraction. Compact rows such as `FEV1:3.50L` retain their two
 decimal places and convert uncertainty consistently with spaced rows. Adapter
-version `0.1.1` identifies this correction in execution receipts.
+version `0.1.1` introduced this correction. Version `0.1.2` additionally checks
+printed FEV1, FVC and ratio consistency using their rounding intervals, and
+rejects technical session grades that contradict retained manoeuvre quality.
+Unknown manoeuvre acceptability cannot be promoted to a definitive session
+grade by replacing a typed receipt component.
 
 Raster text requires an explicitly supplied local `OCRPort`. Without it,
 curves remain available and printed values remain unavailable. The included

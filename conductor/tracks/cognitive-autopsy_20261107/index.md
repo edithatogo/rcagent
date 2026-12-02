@@ -37,6 +37,10 @@ Status: planned research and implementation; no model or clinical capability is 
 - [Component-refinement evidence and agent reviews](./refinement-evidence.md)
 - [Recommendation incorporation and owner handoffs](./incorporation-map.md)
 - [Owner-incorporation verification and review receipt](./incorporation-evidence.md)
+- [Bounded observation-chart evidence increment](../../reconciliation/20261202-obs-chart.md)
+  — deterministic synthetic extraction/rules for Track 13/14; scientific
+  qualification and clinical source applicability remain open.
+
 
 ## Synthetic spirometry modality extension
 
@@ -45,3 +49,6 @@ Status: planned research and implementation; no model or clinical capability is 
   [delivery evidence](./spirometry-evidence-20261202.md). This optional adapter
   separates extraction, technical quality, reference patterns and clinician
   interpretation. No patient input or model/clinical qualification is implied.
+- [Dependency and review follow-up](./spirometry-dependency-followup-20261202.md)
+  records adapter `0.1.2`, the merged validation scopes and the existing
+  offline-security owner.

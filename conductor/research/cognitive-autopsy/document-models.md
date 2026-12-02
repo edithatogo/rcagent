@@ -8,11 +8,14 @@ page conversion, targeted visual extraction and page retrieval. An accurate
 transcription does not establish event occurrence, actor attribution, policy
 applicability or recipient awareness.
 
-Public publisher metadata was checked on 2 December 2026 Australia/Brisbane.
-Exact revisions, file sizes, publisher hashes and runtime conditions are in
-[timeline-model-candidates.json](./timeline-model-candidates.json). No weights
-were downloaded and no Granite inference or hardware qualification was performed.
-Publisher hashes are distinguished from locally verified artefact hashes.
+The initial public publisher metadata review occurred on 2 December 2026
+Australia/Brisbane. That review downloaded no weights and performed no Granite
+inference or hardware qualification. Exact revisions, file sizes, publisher hashes
+and runtime conditions are in
+[timeline-model-candidates.json](./timeline-model-candidates.json). The later
+500M execution observation below adds locally verified artifact hashes and an
+actual synthetic CPU run; hardware and general capability qualification remain
+open. Publisher metadata and payload verification retain separate provenance.
 
 | Candidate | Role | Qualification priority |
 |---|---|---|
@@ -72,6 +75,23 @@ The laptop sequence measures the lean 500M configuration first, then a justified
 not resident-memory or consumer-device measurements. Standard CI exercises the
 model-free validators; actual optional model runs require a separately admitted
 runtime/device receipt and do not become a normal pull-request dependency.
+
+## First bounded execution observation
+
+The [2 December execution follow-up](../../reconciliation/20261202-execution-followup.md)
+adds one actual run of the pinned 500M candidate. Verified model/processor bytes,
+Python 3.12.16, Transformers 5.23.0 and CPU-only torch 2.14.1+cpu produced 28 tokens
+with EOS on one shared invented page. Generation took 4.201 seconds; process peak
+RSS was about 3.56 GiB. A separately pinned docling-core 2.109.0 / doclang 0.10.1
+deserializer produced the two reference text items in order without XML repair.
+
+This is one visible development page in one authored family on an x86_64 Linux
+container, with a warmed file cache and forced coarse one-tile processing. It
+does not measure target-laptop or hosted Actions performance. Native PDF extraction
+also succeeded on the two-page source, but the paired native/model denominator is
+only the first page. DocLang's returned 512 by 512 frame is not an admitted mapping
+to the 512 by 384 source image. Exact payload verification and feasible execution
+advance DE03 without promoting any candidate or the discovery-only runtime registry.
 
 ## Primary sources
 

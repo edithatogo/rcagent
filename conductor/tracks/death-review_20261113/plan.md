@@ -72,3 +72,14 @@ runtime qualification is closed by this planning incorporation.
 ## Execution and rollback
 
 Parallelise source reconciliation and synthetic contract work; integrate changes through one owner. Do not duplicate Track 12 studies or Track 13 infrastructure. Revert a guidance/contract change through a normal reviewable commit; retain source history and failed evaluations. If a source becomes stale, disable the affected route-specific recommendation while keeping independent qualified extraction available. If an optional model/modality fails, fall back to the last qualified evidence packet and explicit unanswered questions.
+
+## Paper observation chart increment — 2 December 2026
+
+- [~] DR-17 / DR-C01: receive the optional synthetic observation-chart extraction
+  and threshold-audit increment from Track 12/13. The
+  [ADR](../../../docs/adr/obs-chart-adapter.md) and
+  [bounded receiving record](../../reconciliation/20261202-obs-chart.md)
+  preserve current-source gaps, altered-criteria abstention, non-additive SAGO,
+  independent call/attendance clocks and the absence of clinical qualification.
+  This finite component does not complete DR-17's empirical comparison or any
+  operational review pathway.

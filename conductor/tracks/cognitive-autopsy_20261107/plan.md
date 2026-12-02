@@ -4,7 +4,8 @@
 
 - [x] Implement and independently agent-review the optional, synthetic-only
   spirometry evidence component under the
-  [ADR](../../../docs/adr/spirometry-adapter.md). All 287 focused tests pass.
+  [ADR](../../../docs/adr/spirometry-adapter.md). The `0.1.1` delivery passed
+  287 focused tests.
   [Delivery evidence](./spirometry-evidence-20261202.md).
 - [x] Complete the existing hosted Quality matrix on `1af29c9`: all nine jobs,
   four platform/Python environments and combined coverage passed. The local
@@ -23,8 +24,18 @@
   patch coverage passed at 91.75%. Freeze the exact source/test manifest and
   hosted evidence in the delivery receipt. Receipt-only descendants retain that
   payload and still require their own repository-head checks.
-- [!] Existing offline-security execution awaits an eligible configured
-  `ai-security-offline` runner. Its operator owns that infrastructure step;
+- [x] Address the later rounding-interval and session-grade integrity review
+  findings in adapter `0.1.2`; independently review both fixes and retain
+  their before/after counterexamples. All 349 focused tests pass locally.
+- [x] Reconcile the review branch with master `e7457040`, preserving both
+  observation-chart and spirometry dependencies and validation scopes.
+  [Dependency follow-up](./spirometry-dependency-followup-20261202.md) records
+  local validation and source identity; current PR-head checks remain the
+  receiving authority for hosted validation.
+- [!] Existing offline-security execution remains with
+  [repository-standards #180](https://github.com/edithatogo/repository-standards/issues/180):
+  qualified image/release evidence and an eligible configured
+  `ai-security-offline` runner are required. Its operator owns that infrastructure step;
   master integration remains with the owner. No adapter feature is deferred
   behind this runner dependency.
   This does not promote the existing scientific, model or clinical studies.

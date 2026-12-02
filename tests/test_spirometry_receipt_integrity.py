@@ -8,11 +8,12 @@ import pytest
 
 from adapters.spirometry_evidence.models import ModelAssessment, ModelIdentity
 from adapters.spirometry_evidence.pipeline import build_receipt
-from adapters.spirometry_evidence.quality import Estimate
+from adapters.spirometry_evidence.quality import Estimate, MetricGrade
 from adapters.spirometry_evidence.reference import (
     BronchodilatorAssessment,
     BronchodilatorMetric,
     ReferenceValues,
+    assess_pattern,
 )
 from adapters.spirometry_evidence.schemas import (
     CurveEvidence,
@@ -257,6 +258,49 @@ def test_technical_assessment_cannot_be_transplanted_onto_an_unobserved_attempt(
         ValueError, match="technical assessment refers to an absent source manoeuvre"
     ):
         replace(receipt, sessions=(changed, receipt.sessions[1]))
+
+
+def test_forged_session_grade_cannot_promote_unknown_pdf_effort(
+    report: SyntheticReport,
+) -> None:
+    supplied_reference = reference()
+    original = build_receipt(
+        report.pdf_path,
+        report.layout,
+        age_years=40,
+        data_class="generated_synthetic",
+        reference=supplied_reference,
+        session_declarations=(replace(inventory(), complete_inventory=True),),
+    )
+    pre = original.sessions[0]
+    assert pre.complete_inventory
+    assert len(pre.manoeuvres) == 1
+    assert pre.manoeuvres[0].fev1.acceptable == "unknown"
+    assert pre.manoeuvres[0].fvc.acceptable == "unknown"
+    assert original.patterns[0].label == "not_assessed"
+    forged = MetricGrade(
+        "B",
+        "pass",
+        2,
+        2,
+        Estimate(3.5),
+        Estimate(0.05),
+        Estimate(0.15),
+        "invented-inconsistent-grade",
+    )
+
+    def serialize_promoted_reference() -> str:
+        promoted = replace(pre, fev1=forged, fvc=replace(forged, best_l=Estimate(4.0)))
+        return replace(
+            original,
+            sessions=(promoted, original.sessions[1]),
+            patterns=(assess_pattern(promoted, supplied_reference), original.patterns[1]),
+        ).to_json()
+
+    # Before the session integrity check, these independently valid grade
+    # objects allowed a reference-qualified pattern to survive serialization.
+    with pytest.raises(ValueError, match="FEV1 grade counts differ from retained manoeuvre"):
+        serialize_promoted_reference()
 
 
 def test_empty_technical_inventory_cannot_hide_a_source_attempt(

@@ -18,7 +18,8 @@
       116,
       125
     ],
-    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/228"
+    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/235",
+    "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/228"
   },
   "baseline": {
     "branch": "master",
@@ -27,10 +28,15 @@
   "authorisation": {
     "date": "2026-12-02",
     "scope": "new tracks, reversible implementation, normal checked PR merges and merged-branch pruning",
-    "current_increment": "synthetic-only adapter and public metadata",
-    "model_execution": false,
+    "current_increment": "invented native-PDF extraction and one pinned CPU model feasibility attempt",
+    "model_execution": true,
     "clinical_data": false,
-    "deployment": false
+    "deployment": false,
+    "previous_increment": {
+      "current_increment": "synthetic-only adapter and public metadata",
+      "model_execution": false
+    },
+    "model_scope": "one pinned Granite Docling v2 500M CPU attempt on one invented page; no external inference or paid compute"
   },
   "owners": {
     "integration": "existing incident-timeline integration conversation",
@@ -55,23 +61,58 @@
   ],
   "dependency_semantics": "Only consumed artifact contracts gate a phase. Plain-text/rules comparisons do not depend on complete document/model qualification.",
   "verification": {
-    "state": "bounded_adapter_received_empirical_qualification_open",
-    "model_runs": 0,
+    "state": "bounded_execution_received_empirical_qualification_open",
+    "model_runs": 1,
     "real_cases_processed": 0,
     "qualified_capabilities": 0,
     "clinical_validation": "not_performed",
-    "receipt": "../../reconciliation/20261202-document-timeline.md",
-    "local_validation_receipt": "../../reconciliation/20261202-document-timeline-validation.md",
-    "focused_tests_passed": 91,
-    "source_commit": "ae98640556819f0aed0ff8f2f5f8d082ae58996f",
-    "receiving_commit": "08a8c2666fec85ad160daa01c1586afa8f38737e",
-    "tree": "b4b32745828643b8f6edd72ffc5ae3f6258a2d8b",
-    "required_quality_run": 46741170233,
-    "required_quality_state": "success",
+    "receipt": "../../reconciliation/20261202-execution-followup.md",
     "completed_work_packages": [
       "DE01",
       "DE02"
-    ]
+    ],
+    "partial_work_package": "DE03",
+    "previous_received_adapter": {
+      "state": "bounded_adapter_received_empirical_qualification_open",
+      "model_runs": 0,
+      "real_cases_processed": 0,
+      "qualified_capabilities": 0,
+      "clinical_validation": "not_performed",
+      "receipt": "../../reconciliation/20261202-document-timeline.md",
+      "local_validation_receipt": "../../reconciliation/20261202-document-timeline-validation.md",
+      "focused_tests_passed": 91,
+      "source_commit": "ae98640556819f0aed0ff8f2f5f8d082ae58996f",
+      "receiving_commit": "08a8c2666fec85ad160daa01c1586afa8f38737e",
+      "tree": "b4b32745828643b8f6edd72ffc5ae3f6258a2d8b",
+      "required_quality_run": 46741170233,
+      "required_quality_state": "success",
+      "completed_work_packages": [
+        "DE01",
+        "DE02"
+      ]
+    },
+    "current_increment": {
+      "native_pdf_documents": 1,
+      "native_pdf_pages": 2,
+      "model_page_attempts": 1,
+      "model_completed_attempts": 1,
+      "scored_timeline_cases": 0,
+      "timeline_attempts": 0,
+      "observed_model_runtime_supported": false,
+      "hosted_validation": "passed_at_final_source_head",
+      "receiving": "received_PR235",
+      "baseline_commit": "341b35780e42bfa109346b0164b3c643bc86b42b",
+      "source_commit": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+      "receiving_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75",
+      "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+      "quality_run": 46770075520,
+      "codecov_patch_percent": 95.71
+    },
+    "source_commit": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+    "receiving_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75",
+    "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+    "required_quality_run": 46770075520,
+    "required_quality_state": "success"
   },
   "rollback": "Revert the thin adapter and its registration; preserve earlier D0\u2013D5 receipts, source identities and scientific protocols."
 }

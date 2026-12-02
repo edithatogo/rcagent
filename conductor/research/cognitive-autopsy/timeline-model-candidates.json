@@ -113,7 +113,7 @@
         }
       ],
       "runtime_notes": [
-        "32K advertised context; embedding dimension selectable 32–1024. Bound windows to timeline evidence units rather than advertised maximum.",
+        "32K advertised context; embedding dimension selectable 32\u20131024. Bound windows to timeline evidence units rather than advertised maximum.",
         "Quantized/ONNX conversion is a separate artifact and must have a separate digest and parity result; none selected here."
       ],
       "evidence_limits": [
@@ -575,9 +575,9 @@
           "revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
           "filename": "model.safetensors",
           "size_bytes": 1153217716,
-          "sha256": null,
+          "sha256": "eb24074394103f012c7286c221bcc44bd90724b1d0ee7a592efb205cdeac8338",
           "published_lfs_sha256": "eb24074394103f012c7286c221bcc44bd90724b1d0ee7a592efb205cdeac8338",
-          "checksum_status": "publisher_metadata_only_not_payload_verified"
+          "checksum_status": "pinned_payload_downloaded_and_locally_verified_2026-12-02"
         },
         {
           "repo_id": "ibm-granite/granite-docling-v2-500m-mlx",
@@ -614,9 +614,37 @@
         "https://huggingface.co/ibm-granite/granite-docling-v2-500m/blob/54ee27705cf09546fe711a6641a30fc65db52bf9/README.md"
       ],
       "status": "candidate_unqualified",
-      "inference_performed": false,
-      "weights_downloaded": false,
-      "actual_device_metrics": null
+      "inference_performed": true,
+      "weights_downloaded": true,
+      "actual_device_metrics": {
+        "scope": "one invented 512x384 page; Linux x86_64 CPU container; process cold start with warmed file cache",
+        "runtime": "Python 3.12.16; torch 2.14.1+cpu; torchvision 0.29.1+cpu; transformers 5.23.0",
+        "dtype": "float32",
+        "quantisation": "none",
+        "threads": 4,
+        "attention": "eager",
+        "processor": "forced coarse route; one 512x512 tile; original image not externally resized",
+        "attempts_observed": 1,
+        "generated_tokens": 28,
+        "reached_eos": true,
+        "token_budget": 256,
+        "generation_seconds": 4.200807983999766,
+        "child_wall_seconds": 11.433340369001598,
+        "rusage_peak_rss_bytes": 3827593216,
+        "runtime_supported": false,
+        "consumer_laptop_measured": false,
+        "github_actions_model_run": false,
+        "receipt": "evaluation/results/granite-docling-500m-20261202/receipts/infer.json",
+        "preregistered_manifest_sha256": "61655ae64747e2de5af196eabf68e804dd47322622c918354d29528bd542b559",
+        "limitations": [
+          "one page from one authored document; no variance or performance qualification",
+          "0.2-second resource sampling is not a hard memory ceiling",
+          "declared and observed single attempt; historical receipt paths do not enforce append-only attempts",
+          "installed package/source hashes are snapshots, not authenticated loaded-code attestation",
+          "DocLang source-pixel geometry and downstream timeline loss remain unqualified"
+        ]
+      },
+      "synthetic_feasibility_receipt": "conductor/reconciliation/20261202-execution-followup.md"
     },
     {
       "candidate_id": "granite_docling_v2_2b",
@@ -816,5 +844,14 @@
     "weights_downloaded": false
   },
   "updated_on": "2026-12-02",
-  "update_scope": "Four document candidates checked on 2 December 2026 Australia/Brisbane; earlier entries retain their previous observation dates."
+  "update_scope": "Prior candidate metadata preserved; pinned 500M payload verification and one invented-page CPU feasibility run added on 2 December 2026 Australia/Brisbane. All candidates remain unqualified.",
+  "document_execution_observation": {
+    "date": "2026-12-02",
+    "date_basis": "Australia/Brisbane",
+    "candidate_id": "granite_docling_v2_500m",
+    "model_runs": 1,
+    "source_payloads": "public pinned model artifacts and invented source page",
+    "prior_metadata_only_observation_preserved": true,
+    "qualified_model_ids": []
+  }
 }

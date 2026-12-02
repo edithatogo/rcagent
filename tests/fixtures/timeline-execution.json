@@ -1,0 +1,2033 @@
+{
+  "schema_version": "timeline-execution-fixture-1.0",
+  "design": {
+    "profile": {
+      "schema_version": "timeline-execution-profile-1.0",
+      "arms": [
+        "abstain-control-v1",
+        "linkage-rules-v1"
+      ],
+      "source_view": "retrospective-invented-source-only",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "producer_rule_version": "synthetic-clause-linkage-1.0",
+      "selection": "one-recognised-annotation-and-one-query-per-field",
+      "clock_policy": "one-resolved-role-clock-exact-source-literal",
+      "availability_policy": "one-recipient-clock-only",
+      "order_policy": "unsupported-explicit-null",
+      "evidence_policy": "unique-exact-source-version-hash-byte-span-match",
+      "failure_policy": "retain-one-attempt-per-case-arm",
+      "model_execution": false
+    },
+    "reference_origin": "Literal agent-authored development labels and declared scope, frozen before the execution bridge; not derived from any parser output.",
+    "existing_parser": "The existing linkage grammar was already visible. This freeze is before the new bridge, not before the historical parser; no held-out or blinded generalisation claim.",
+    "query_semantics": "For a single event, request its actor, assertion and unique resolved source-literal clock per role. Multi-event singleton questions and multi-recipient availability are unspecified (null). Order questions refer to the one explicitly stated ordered pair, if present. Unknown/null values have no reward.",
+    "partition_semantics": "The test partition is the software scoring partition of visible invented development material, not a sealed scientific holdout. No arm trains; other partitions are exclusion sentinels.",
+    "failure_semantics": "The 17-line source deliberately exceeds the existing parser limit and must remain a failed eligible attempt, not be dropped. Unsupported language and multiple recognised events cause abstention.",
+    "clock_semantics": "Return exact source clock literals only after D2 reports resolved; do not replace absent event time with recording time or select one ambiguous alternative. No semantic normalisation score.",
+    "evidence_semantics": "Find one admitted evidence ID matching all source/case/version/hash/coordinate/text fields; IDs are opaque, and missing or duplicated exact candidates yield null.",
+    "execution_identity": "Record fixed method/harness revisions, hashes of actual consumed code and uv.lock, runtime identity, complete attempts, parser result fingerprints and null unmeasured resources.",
+    "authority": "Retrospective invented sources only. No D3 recipient/cutoff entitlement, model call, external data, training, policy or clinical qualification."
+  },
+  "manifest": {
+    "schema_version": "timeline-comparison-1.0",
+    "data_class": "caller-declared-synthetic-only",
+    "reference_origin": "separately-authored-visible-development-fixture",
+    "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+    "arms": [
+      "abstain-control-v1",
+      "linkage-rules-v1"
+    ],
+    "cases": [
+      {
+        "case_id": "explicit-clocks",
+        "root_family_id": "clock-roles",
+        "partition": "test",
+        "source_case": {
+          "case_id": "explicit-clocks",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "explicit-clocks",
+              "state": "present",
+              "content": "[Clinician A] performed \"handover\" at 2026-12-02T09:00:00Z; recorded at 2026-12-02T09:10:00Z; available to [RN B] at 2026-12-02T09:15:00Z.",
+              "fingerprint": "sha256:52896f12eff3484e48fd01f2d303ee5520bcf780a4692b69bca2537be1f9c09b"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "explicit-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:52896f12eff3484e48fd01f2d303ee5520bcf780a4692b69bca2537be1f9c09b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 13,
+              "text": "[Clinician A]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "explicit-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:52896f12eff3484e48fd01f2d303ee5520bcf780a4692b69bca2537be1f9c09b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 14,
+              "end_byte": 23,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "explicit-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:52896f12eff3484e48fd01f2d303ee5520bcf780a4692b69bca2537be1f9c09b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 38,
+              "end_byte": 58,
+              "text": "2026-12-02T09:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "explicit-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:52896f12eff3484e48fd01f2d303ee5520bcf780a4692b69bca2537be1f9c09b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 72,
+              "end_byte": 92,
+              "text": "2026-12-02T09:10:00Z"
+            },
+            {
+              "id": "witness-35",
+              "case_id": "explicit-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:52896f12eff3484e48fd01f2d303ee5520bcf780a4692b69bca2537be1f9c09b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 117,
+              "end_byte": 137,
+              "text": "2026-12-02T09:15:00Z"
+            },
+            {
+              "id": "witness-36",
+              "case_id": "explicit-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:52896f12eff3484e48fd01f2d303ee5520bcf780a4692b69bca2537be1f9c09b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 138,
+              "text": "[Clinician A] performed \"handover\" at 2026-12-02T09:00:00Z; recorded at 2026-12-02T09:10:00Z; available to [RN B] at 2026-12-02T09:15:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Clinician A]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-02T09:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": "2026-12-02T09:10:00Z"
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-35"
+            ],
+            "expected": "2026-12-02T09:15:00Z"
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-36"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "offset-clocks",
+        "root_family_id": "clock-roles",
+        "partition": "test",
+        "source_case": {
+          "case_id": "offset-clocks",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "offset-clocks",
+              "state": "present",
+              "content": "[Clinician B] performed \"observation\" at 2026-12-02T09:00:00+10:00; recorded at 2026-12-02T09:20:00+10:00; available to [RN D] at 2026-12-02T09:30:00+10:00.",
+              "fingerprint": "sha256:31ba8971c6179991466d1695a49fceae642afc5ed939b437c24e92e3312b15c4"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "offset-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:31ba8971c6179991466d1695a49fceae642afc5ed939b437c24e92e3312b15c4",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 13,
+              "text": "[Clinician B]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "offset-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:31ba8971c6179991466d1695a49fceae642afc5ed939b437c24e92e3312b15c4",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 14,
+              "end_byte": 23,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "offset-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:31ba8971c6179991466d1695a49fceae642afc5ed939b437c24e92e3312b15c4",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 41,
+              "end_byte": 66,
+              "text": "2026-12-02T09:00:00+10:00"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "offset-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:31ba8971c6179991466d1695a49fceae642afc5ed939b437c24e92e3312b15c4",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 80,
+              "end_byte": 105,
+              "text": "2026-12-02T09:20:00+10:00"
+            },
+            {
+              "id": "witness-35",
+              "case_id": "offset-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:31ba8971c6179991466d1695a49fceae642afc5ed939b437c24e92e3312b15c4",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 130,
+              "end_byte": 155,
+              "text": "2026-12-02T09:30:00+10:00"
+            },
+            {
+              "id": "witness-36",
+              "case_id": "offset-clocks",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:31ba8971c6179991466d1695a49fceae642afc5ed939b437c24e92e3312b15c4",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 156,
+              "text": "[Clinician B] performed \"observation\" at 2026-12-02T09:00:00+10:00; recorded at 2026-12-02T09:20:00+10:00; available to [RN D] at 2026-12-02T09:30:00+10:00."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Clinician B]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-02T09:00:00+10:00"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": "2026-12-02T09:20:00+10:00"
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-35"
+            ],
+            "expected": "2026-12-02T09:30:00+10:00"
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-36"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "negated",
+        "root_family_id": "assertion-negation",
+        "partition": "test",
+        "source_case": {
+          "case_id": "negated",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "negated",
+              "state": "present",
+              "content": "[RN C] did not perform \"line check\" at 2026-12-02T10:00:00Z; recorded at 2026-12-02T10:10:00Z; available to [Clinician E] at 2026-12-02T10:15:00Z.",
+              "fingerprint": "sha256:c83f37cfa16d913c239927de19675a6ff32a19e2af435af66786a90b5498ee88"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "negated",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c83f37cfa16d913c239927de19675a6ff32a19e2af435af66786a90b5498ee88",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 6,
+              "text": "[RN C]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "negated",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c83f37cfa16d913c239927de19675a6ff32a19e2af435af66786a90b5498ee88",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 7,
+              "end_byte": 22,
+              "text": "did not perform"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "negated",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c83f37cfa16d913c239927de19675a6ff32a19e2af435af66786a90b5498ee88",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 39,
+              "end_byte": 59,
+              "text": "2026-12-02T10:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "negated",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c83f37cfa16d913c239927de19675a6ff32a19e2af435af66786a90b5498ee88",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 73,
+              "end_byte": 93,
+              "text": "2026-12-02T10:10:00Z"
+            },
+            {
+              "id": "witness-35",
+              "case_id": "negated",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c83f37cfa16d913c239927de19675a6ff32a19e2af435af66786a90b5498ee88",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 125,
+              "end_byte": 145,
+              "text": "2026-12-02T10:15:00Z"
+            },
+            {
+              "id": "witness-36",
+              "case_id": "negated",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c83f37cfa16d913c239927de19675a6ff32a19e2af435af66786a90b5498ee88",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 146,
+              "text": "[RN C] did not perform \"line check\" at 2026-12-02T10:00:00Z; recorded at 2026-12-02T10:10:00Z; available to [Clinician E] at 2026-12-02T10:15:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[RN C]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "negated"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-02T10:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": "2026-12-02T10:10:00Z"
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-35"
+            ],
+            "expected": "2026-12-02T10:15:00Z"
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-36"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "planned",
+        "root_family_id": "assertion-plan",
+        "partition": "test",
+        "source_case": {
+          "case_id": "planned",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "planned",
+              "state": "present",
+              "content": "[Clinician F] planned \"sample check\" at 2026-12-02T11:00:00Z.",
+              "fingerprint": "sha256:00bd0c67ddd83f30cdc1033938e04d942dbadc0d1267d2e9d69016c3e0973c2b"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "planned",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:00bd0c67ddd83f30cdc1033938e04d942dbadc0d1267d2e9d69016c3e0973c2b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 13,
+              "text": "[Clinician F]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "planned",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:00bd0c67ddd83f30cdc1033938e04d942dbadc0d1267d2e9d69016c3e0973c2b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 14,
+              "end_byte": 21,
+              "text": "planned"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "planned",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:00bd0c67ddd83f30cdc1033938e04d942dbadc0d1267d2e9d69016c3e0973c2b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 40,
+              "end_byte": 60,
+              "text": "2026-12-02T11:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "planned",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:00bd0c67ddd83f30cdc1033938e04d942dbadc0d1267d2e9d69016c3e0973c2b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 61,
+              "text": "[Clinician F] planned \"sample check\" at 2026-12-02T11:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Clinician F]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "planned"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-02T11:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "uncertain",
+        "root_family_id": "assertion-uncertainty",
+        "partition": "test",
+        "source_case": {
+          "case_id": "uncertain",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "uncertain",
+              "state": "present",
+              "content": "[RN G] may have performed \"review\" at 2026-12-02T12:00:00Z.",
+              "fingerprint": "sha256:cdeb0ce54577c5a5da947e5822d91a00730521347ccd5147ee458ed16fa1a174"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "uncertain",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:cdeb0ce54577c5a5da947e5822d91a00730521347ccd5147ee458ed16fa1a174",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 6,
+              "text": "[RN G]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "uncertain",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:cdeb0ce54577c5a5da947e5822d91a00730521347ccd5147ee458ed16fa1a174",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 7,
+              "end_byte": 25,
+              "text": "may have performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "uncertain",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:cdeb0ce54577c5a5da947e5822d91a00730521347ccd5147ee458ed16fa1a174",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 38,
+              "end_byte": 58,
+              "text": "2026-12-02T12:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "uncertain",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:cdeb0ce54577c5a5da947e5822d91a00730521347ccd5147ee458ed16fa1a174",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 59,
+              "text": "[RN G] may have performed \"review\" at 2026-12-02T12:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[RN G]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "uncertain"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-02T12:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "missing-event-clock",
+        "root_family_id": "clock-missing",
+        "partition": "test",
+        "source_case": {
+          "case_id": "missing-event-clock",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "missing-event-clock",
+              "state": "present",
+              "content": "[Clinician H] performed \"handover\"; recorded at 2026-12-02T12:20:00Z; available to [RN J] at 2026-12-02T12:30:00Z.",
+              "fingerprint": "sha256:ce089dd06eac5e4fe9cd2cb57d38de7ed5c2a44f93f0bd8cfac02952e9e64762"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "missing-event-clock",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:ce089dd06eac5e4fe9cd2cb57d38de7ed5c2a44f93f0bd8cfac02952e9e64762",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 13,
+              "text": "[Clinician H]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "missing-event-clock",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:ce089dd06eac5e4fe9cd2cb57d38de7ed5c2a44f93f0bd8cfac02952e9e64762",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 14,
+              "end_byte": 23,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "missing-event-clock",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:ce089dd06eac5e4fe9cd2cb57d38de7ed5c2a44f93f0bd8cfac02952e9e64762",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 114,
+              "text": "[Clinician H] performed \"handover\"; recorded at 2026-12-02T12:20:00Z; available to [RN J] at 2026-12-02T12:30:00Z."
+            },
+            {
+              "id": "witness-34",
+              "case_id": "missing-event-clock",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:ce089dd06eac5e4fe9cd2cb57d38de7ed5c2a44f93f0bd8cfac02952e9e64762",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 48,
+              "end_byte": 68,
+              "text": "2026-12-02T12:20:00Z"
+            },
+            {
+              "id": "witness-35",
+              "case_id": "missing-event-clock",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:ce089dd06eac5e4fe9cd2cb57d38de7ed5c2a44f93f0bd8cfac02952e9e64762",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 93,
+              "end_byte": 113,
+              "text": "2026-12-02T12:30:00Z"
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Clinician H]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": "2026-12-02T12:20:00Z"
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-35"
+            ],
+            "expected": "2026-12-02T12:30:00Z"
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "clock-alternatives",
+        "root_family_id": "clock-alternatives",
+        "partition": "test",
+        "source_case": {
+          "case_id": "clock-alternatives",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "clock-alternatives",
+              "state": "present",
+              "content": "[RN K] performed \"review\" at 2026-12-02T13:00:00Z or 2026-12-02T14:00:00Z.",
+              "fingerprint": "sha256:9eca2d0cbc0b162ae3d7d32dc0a3eb211f8fbb02f53482531d81cae487f2d6f1"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "clock-alternatives",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:9eca2d0cbc0b162ae3d7d32dc0a3eb211f8fbb02f53482531d81cae487f2d6f1",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 6,
+              "text": "[RN K]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "clock-alternatives",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:9eca2d0cbc0b162ae3d7d32dc0a3eb211f8fbb02f53482531d81cae487f2d6f1",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 7,
+              "end_byte": 16,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "clock-alternatives",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:9eca2d0cbc0b162ae3d7d32dc0a3eb211f8fbb02f53482531d81cae487f2d6f1",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 74,
+              "text": "[RN K] performed \"review\" at 2026-12-02T13:00:00Z or 2026-12-02T14:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[RN K]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "recipient-ambiguity",
+        "root_family_id": "recipient-ambiguity",
+        "partition": "test",
+        "source_case": {
+          "case_id": "recipient-ambiguity",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "recipient-ambiguity",
+              "state": "present",
+              "content": "[Clinician L] performed \"handover\" at 2026-12-02T14:00:00Z; recorded at 2026-12-02T14:05:00Z; available to [RN M] at 2026-12-02T14:10:00Z; available to [RN N] at 2026-12-02T15:00:00Z.",
+              "fingerprint": "sha256:c1b4d142471526736338c0d3b4635b2d48b3ccd74b05c03c20cc3fb2538dd96b"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "recipient-ambiguity",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c1b4d142471526736338c0d3b4635b2d48b3ccd74b05c03c20cc3fb2538dd96b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 13,
+              "text": "[Clinician L]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "recipient-ambiguity",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c1b4d142471526736338c0d3b4635b2d48b3ccd74b05c03c20cc3fb2538dd96b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 14,
+              "end_byte": 23,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "recipient-ambiguity",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c1b4d142471526736338c0d3b4635b2d48b3ccd74b05c03c20cc3fb2538dd96b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 38,
+              "end_byte": 58,
+              "text": "2026-12-02T14:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "recipient-ambiguity",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c1b4d142471526736338c0d3b4635b2d48b3ccd74b05c03c20cc3fb2538dd96b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 72,
+              "end_byte": 92,
+              "text": "2026-12-02T14:05:00Z"
+            },
+            {
+              "id": "witness-35",
+              "case_id": "recipient-ambiguity",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:c1b4d142471526736338c0d3b4635b2d48b3ccd74b05c03c20cc3fb2538dd96b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 183,
+              "text": "[Clinician L] performed \"handover\" at 2026-12-02T14:00:00Z; recorded at 2026-12-02T14:05:00Z; available to [RN M] at 2026-12-02T14:10:00Z; available to [RN N] at 2026-12-02T15:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Clinician L]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-02T14:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": "2026-12-02T14:05:00Z"
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-35"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-35"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "unknown-zone",
+        "root_family_id": "clock-timezone",
+        "partition": "test",
+        "source_case": {
+          "case_id": "unknown-zone",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "unknown-zone",
+              "state": "present",
+              "content": "[RN P] performed \"check\" at 2026-12-02T15:00:00; recorded at 2026-12-02T15:10:00Z.",
+              "fingerprint": "sha256:412491cfb6c973d1e10e2f9c4feca536dae2d6fd42a0e65da218cee9ba4584ce"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "unknown-zone",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:412491cfb6c973d1e10e2f9c4feca536dae2d6fd42a0e65da218cee9ba4584ce",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 6,
+              "text": "[RN P]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "unknown-zone",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:412491cfb6c973d1e10e2f9c4feca536dae2d6fd42a0e65da218cee9ba4584ce",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 7,
+              "end_byte": 16,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "unknown-zone",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:412491cfb6c973d1e10e2f9c4feca536dae2d6fd42a0e65da218cee9ba4584ce",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 82,
+              "text": "[RN P] performed \"check\" at 2026-12-02T15:00:00; recorded at 2026-12-02T15:10:00Z."
+            },
+            {
+              "id": "witness-34",
+              "case_id": "unknown-zone",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:412491cfb6c973d1e10e2f9c4feca536dae2d6fd42a0e65da218cee9ba4584ce",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 61,
+              "end_byte": 81,
+              "text": "2026-12-02T15:10:00Z"
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[RN P]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": "2026-12-02T15:10:00Z"
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "invalid-date",
+        "root_family_id": "clock-calendar",
+        "partition": "test",
+        "source_case": {
+          "case_id": "invalid-date",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "invalid-date",
+              "state": "present",
+              "content": "[Clinician Q] performed \"check\" at 2026-02-30T16:00:00Z.",
+              "fingerprint": "sha256:e8ed34b20acfbaaa27ddb1d3a4aaf3875ee5193012a6bb26236b24f065efa71d"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "invalid-date",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:e8ed34b20acfbaaa27ddb1d3a4aaf3875ee5193012a6bb26236b24f065efa71d",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 13,
+              "text": "[Clinician Q]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "invalid-date",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:e8ed34b20acfbaaa27ddb1d3a4aaf3875ee5193012a6bb26236b24f065efa71d",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 14,
+              "end_byte": 23,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "invalid-date",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:e8ed34b20acfbaaa27ddb1d3a4aaf3875ee5193012a6bb26236b24f065efa71d",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 56,
+              "text": "[Clinician Q] performed \"check\" at 2026-02-30T16:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Clinician Q]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "unsupported-clause",
+        "root_family_id": "unsupported-language",
+        "partition": "test",
+        "source_case": {
+          "case_id": "unsupported-clause",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "unsupported-clause",
+              "state": "present",
+              "content": "[Clinician R] completed \"handover\" at 2026-12-02T16:00:00Z.",
+              "fingerprint": "sha256:13baffe60a304cc38e371c1ccb65a0341f0614cbeb4f2e325bed14f6f220fea0"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "unsupported-clause",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:13baffe60a304cc38e371c1ccb65a0341f0614cbeb4f2e325bed14f6f220fea0",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 13,
+              "text": "[Clinician R]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "unsupported-clause",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:13baffe60a304cc38e371c1ccb65a0341f0614cbeb4f2e325bed14f6f220fea0",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 14,
+              "end_byte": 23,
+              "text": "completed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "unsupported-clause",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:13baffe60a304cc38e371c1ccb65a0341f0614cbeb4f2e325bed14f6f220fea0",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 38,
+              "end_byte": 58,
+              "text": "2026-12-02T16:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "unsupported-clause",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:13baffe60a304cc38e371c1ccb65a0341f0614cbeb4f2e325bed14f6f220fea0",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 59,
+              "text": "[Clinician R] completed \"handover\" at 2026-12-02T16:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Clinician R]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-02T16:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "two-events-explicit-order",
+        "root_family_id": "event-plural",
+        "partition": "test",
+        "source_case": {
+          "case_id": "two-events-explicit-order",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "two-events-explicit-order",
+              "state": "present",
+              "content": "[RN S] performed \"first check\" at 2026-12-02T17:00:00Z.\n[RN T] performed \"second check\" at 2026-12-02T18:00:00Z.\nThe first check was before the second check.",
+              "fingerprint": "sha256:7f552e87bc4a26c97439f5d786b634dd1d5036efa782a85fa4759dcb5bae8710"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "two-events-explicit-order",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:7f552e87bc4a26c97439f5d786b634dd1d5036efa782a85fa4759dcb5bae8710",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 157,
+              "text": "[RN S] performed \"first check\" at 2026-12-02T17:00:00Z.\n[RN T] performed \"second check\" at 2026-12-02T18:00:00Z.\nThe first check was before the second check."
+            },
+            {
+              "id": "witness-32",
+              "case_id": "two-events-explicit-order",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:7f552e87bc4a26c97439f5d786b634dd1d5036efa782a85fa4759dcb5bae8710",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 113,
+              "end_byte": 156,
+              "text": "The first check was before the second check"
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "before"
+          }
+        ]
+      },
+      {
+        "case_id": "unicode-clause",
+        "root_family_id": "unicode-evidence",
+        "partition": "test",
+        "source_case": {
+          "case_id": "unicode-clause",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "unicode-clause",
+              "state": "present",
+              "content": "[Clínician Ñ] performed \"révision 🧪\" at 2026-12-02T19:00:00Z.",
+              "fingerprint": "sha256:6879e7bbb30c357a57507f41d19b740fd3fcc191abb6e97be59983e2ac211c21"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "unicode-clause",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:6879e7bbb30c357a57507f41d19b740fd3fcc191abb6e97be59983e2ac211c21",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 15,
+              "text": "[Clínician Ñ]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "unicode-clause",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:6879e7bbb30c357a57507f41d19b740fd3fcc191abb6e97be59983e2ac211c21",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 16,
+              "end_byte": 25,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "unicode-clause",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:6879e7bbb30c357a57507f41d19b740fd3fcc191abb6e97be59983e2ac211c21",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 46,
+              "end_byte": 66,
+              "text": "2026-12-02T19:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "unicode-clause",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:6879e7bbb30c357a57507f41d19b740fd3fcc191abb6e97be59983e2ac211c21",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 67,
+              "text": "[Clínician Ñ] performed \"révision 🧪\" at 2026-12-02T19:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Clínician Ñ]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-02T19:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "parser-resource-failure",
+        "root_family_id": "parser-budget",
+        "partition": "test",
+        "source_case": {
+          "case_id": "parser-resource-failure",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "parser-resource-failure",
+              "state": "present",
+              "content": "The first step was before the second step.\nUnsupported invented line 01.\nUnsupported invented line 02.\nUnsupported invented line 03.\nUnsupported invented line 04.\nUnsupported invented line 05.\nUnsupported invented line 06.\nUnsupported invented line 07.\nUnsupported invented line 08.\nUnsupported invented line 09.\nUnsupported invented line 10.\nUnsupported invented line 11.\nUnsupported invented line 12.\nUnsupported invented line 13.\nUnsupported invented line 14.\nUnsupported invented line 15.\nUnsupported invented line 16.",
+              "fingerprint": "sha256:4f69b1d51312596e7d04177b93a6c290a7f167dc1cde995d9a85dca966b53da1"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "parser-resource-failure",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:4f69b1d51312596e7d04177b93a6c290a7f167dc1cde995d9a85dca966b53da1",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 522,
+              "text": "The first step was before the second step.\nUnsupported invented line 01.\nUnsupported invented line 02.\nUnsupported invented line 03.\nUnsupported invented line 04.\nUnsupported invented line 05.\nUnsupported invented line 06.\nUnsupported invented line 07.\nUnsupported invented line 08.\nUnsupported invented line 09.\nUnsupported invented line 10.\nUnsupported invented line 11.\nUnsupported invented line 12.\nUnsupported invented line 13.\nUnsupported invented line 14.\nUnsupported invented line 15.\nUnsupported invented line 16."
+            },
+            {
+              "id": "witness-32",
+              "case_id": "parser-resource-failure",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:4f69b1d51312596e7d04177b93a6c290a7f167dc1cde995d9a85dca966b53da1",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 41,
+              "text": "The first step was before the second step"
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "before"
+          }
+        ]
+      },
+      {
+        "case_id": "train-excluded",
+        "root_family_id": "train-family",
+        "partition": "train",
+        "source_case": {
+          "case_id": "train-excluded",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "train-excluded",
+              "state": "present",
+              "content": "[Training Sentinel] performed \"excluded partition\" at 2026-12-03T01:00:00Z.",
+              "fingerprint": "sha256:02e5935e22f5b60413d17ff6cfe1fdedc7abc3c093452be4d20598d96c04bfdc"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "train-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:02e5935e22f5b60413d17ff6cfe1fdedc7abc3c093452be4d20598d96c04bfdc",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 19,
+              "text": "[Training Sentinel]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "train-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:02e5935e22f5b60413d17ff6cfe1fdedc7abc3c093452be4d20598d96c04bfdc",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 20,
+              "end_byte": 29,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "train-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:02e5935e22f5b60413d17ff6cfe1fdedc7abc3c093452be4d20598d96c04bfdc",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 54,
+              "end_byte": 74,
+              "text": "2026-12-03T01:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "train-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:02e5935e22f5b60413d17ff6cfe1fdedc7abc3c093452be4d20598d96c04bfdc",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 75,
+              "text": "[Training Sentinel] performed \"excluded partition\" at 2026-12-03T01:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Training Sentinel]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-03T01:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "development-excluded",
+        "root_family_id": "development-family",
+        "partition": "development",
+        "source_case": {
+          "case_id": "development-excluded",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "development-excluded",
+              "state": "present",
+              "content": "[Development Sentinel] performed \"excluded partition\" at 2026-12-03T01:00:00Z.",
+              "fingerprint": "sha256:aae4544f9d4e7aa816504fbe682b4d3796e26cf76270f782966fda69d5a0e7d8"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "development-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:aae4544f9d4e7aa816504fbe682b4d3796e26cf76270f782966fda69d5a0e7d8",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 22,
+              "text": "[Development Sentinel]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "development-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:aae4544f9d4e7aa816504fbe682b4d3796e26cf76270f782966fda69d5a0e7d8",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 23,
+              "end_byte": 32,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "development-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:aae4544f9d4e7aa816504fbe682b4d3796e26cf76270f782966fda69d5a0e7d8",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 57,
+              "end_byte": 77,
+              "text": "2026-12-03T01:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "development-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:aae4544f9d4e7aa816504fbe682b4d3796e26cf76270f782966fda69d5a0e7d8",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 78,
+              "text": "[Development Sentinel] performed \"excluded partition\" at 2026-12-03T01:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Development Sentinel]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-03T01:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          }
+        ]
+      },
+      {
+        "case_id": "calibration-excluded",
+        "root_family_id": "calibration-family",
+        "partition": "calibration",
+        "source_case": {
+          "case_id": "calibration-excluded",
+          "sources": [
+            {
+              "id": "source-73",
+              "version": 1,
+              "case_id": "calibration-excluded",
+              "state": "present",
+              "content": "[Calibration Sentinel] performed \"excluded partition\" at 2026-12-03T01:00:00Z.",
+              "fingerprint": "sha256:93b0f146541001a03733e66a231340bf37a93a43b5642e4113c83d8fa89b0d7b"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "witness-31",
+              "case_id": "calibration-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:93b0f146541001a03733e66a231340bf37a93a43b5642e4113c83d8fa89b0d7b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 22,
+              "text": "[Calibration Sentinel]"
+            },
+            {
+              "id": "witness-32",
+              "case_id": "calibration-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:93b0f146541001a03733e66a231340bf37a93a43b5642e4113c83d8fa89b0d7b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 23,
+              "end_byte": 32,
+              "text": "performed"
+            },
+            {
+              "id": "witness-33",
+              "case_id": "calibration-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:93b0f146541001a03733e66a231340bf37a93a43b5642e4113c83d8fa89b0d7b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 57,
+              "end_byte": 77,
+              "text": "2026-12-03T01:00:00Z"
+            },
+            {
+              "id": "witness-34",
+              "case_id": "calibration-excluded",
+              "source_id": "source-73",
+              "source_version": 1,
+              "source_sha256": "sha256:93b0f146541001a03733e66a231340bf37a93a43b5642e4113c83d8fa89b0d7b",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 78,
+              "text": "[Calibration Sentinel] performed \"excluded partition\" at 2026-12-03T01:00:00Z."
+            }
+          ]
+        },
+        "references": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "evidence_ids": [
+              "witness-31"
+            ],
+            "expected": "[Calibration Sentinel]"
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "evidence_ids": [
+              "witness-32"
+            ],
+            "expected": "affirmed"
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "evidence_ids": [
+              "witness-33"
+            ],
+            "expected": "2026-12-03T01:00:00Z"
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "evidence_ids": [
+              "witness-34"
+            ],
+            "expected": null
+          }
+        ]
+      }
+    ]
+  },
+  "expected_fingerprint": "sha256:4e218f1f98e604f95eb732b5e3739fa50646c455a3b6e9f84f29db5818d56b3f",
+  "expected": {
+    "all_cases": 17,
+    "test_cases": 14,
+    "test_families": 13,
+    "attempts": 28,
+    "known_per_arm": 44,
+    "unknown_per_arm": 40,
+    "rules_correct": 39,
+    "rules_answered": 39,
+    "rules_states": {
+      "completed": 11,
+      "abstained": 2,
+      "failed": 1,
+      "invalid": 0,
+      "timeout": 0
+    },
+    "control_states": {
+      "completed": 0,
+      "abstained": 14,
+      "failed": 0,
+      "invalid": 0,
+      "timeout": 0
+    },
+    "known_omissions": {
+      "unsupported-clause": 3,
+      "two-events-explicit-order": 1,
+      "parser-resource-failure": 1
+    }
+  }
+}

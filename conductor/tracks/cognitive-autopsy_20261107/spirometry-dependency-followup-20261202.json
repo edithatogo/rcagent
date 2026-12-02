@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "record_date": "2026-12-02",
+  "timezone": "Australia/Brisbane",
+  "scope": "spirometry dependency and late-review follow-up",
+  "adapter_version": "0.1.2",
+  "data_class": "generated_synthetic",
+  "prior_head": "5740ca2002dda089e984a2fe1997899ef370ab9a",
+  "integrated_master": "e7457040a0ad3bc63e7ee6fd16c07ceb856ad024",
+  "publication_authority": "https://github.com/edithatogo/rcagent/pull/231",
+  "source_manifest": {
+    "adapters/spirometry_evidence/__init__.py": "f4e97062e89e11701f0be3769ee7966c66fb36f24cf2a431d192849c2e24946f",
+    "adapters/spirometry_evidence/__main__.py": "574a4b4671148a65fdb31781f0003fe3030e5148cba0f5e03540fd4e1775e154",
+    "adapters/spirometry_evidence/configuration.py": "26f322eca3a12b67d2d875fa71120d710aae025fa833ce9da74442be0a356769",
+    "adapters/spirometry_evidence/document.py": "da6f7641d79a90a1abac55740659252e0f1e96e108d327ad455d9eeb1e368946",
+    "adapters/spirometry_evidence/extraction.py": "9097f11465647e15002e8e85599860b2c867007cf1ab37609c12b5b5e350b6cf",
+    "adapters/spirometry_evidence/models.py": "c87ff8e307271312427f9d05cefd4136289f18c17f7406aa865a3d8579294091",
+    "adapters/spirometry_evidence/pipeline.py": "a57d920f4db7a24dc06053e47edddf64866fadf0bd9c82b81ed75813824816ce",
+    "adapters/spirometry_evidence/quality.py": "a501e61f3cfb2e5f76f02bd84973b7dd73739fd4d12f266930efd4f642626d98",
+    "adapters/spirometry_evidence/reference.py": "5a5cc2ad9e9e074a3de3a4647a388bfcfecc8cbfa06b94d3d7fe5e629ab61feb",
+    "adapters/spirometry_evidence/schemas.py": "9bda9e1bf13c15e8a703184e2c3ac57f61394ed019881bc1c0db799c8ac53099",
+    "adapters/spirometry_evidence/serialization.py": "4a4452a5950cdfd6d8bb2cc9a07db0e86ac90e9cb75c928741198a3693512dff",
+    "docs/adr/spirometry-adapter.md": "e2bd3e75f4acbc668c203c1343f0ed6c25b70f6903f059b28434c2730cc83526",
+    "tests/fixtures/synthetic_spirometry.py": "0ff1858908d2e7bb6adfe345d7e9d2a717d5130a43a7f9cd614b84b56bf37c1c",
+    "tests/test_spirometry_cli.py": "586240bbe2b83a2fa557c87da00737be735e7063ad9713871f4cbe1327adbe01",
+    "tests/test_spirometry_extraction.py": "4cfe9e8acbd61fd4ccc0e416885ff2907f769965493c59bc758c856421dda190",
+    "tests/test_spirometry_models.py": "79e053eaa7b44073850881392f74183ee0f6fa5fe103a7ae41d6420aba0599b2",
+    "tests/test_spirometry_pipeline.py": "66543bbe22ecc3e4f85b9d898dc2e67b50bc1e0b27c32f2597d5cc092c342c91",
+    "tests/test_spirometry_quality.py": "280338d73cb39579b5e36373cbd9bddea65e84b1205838caab5328fd523f834f",
+    "tests/test_spirometry_receipt_integrity.py": "0454b62ce2d5cb264652eccceadcb6d96382e807c7e49e7949b95ce88a0c952c",
+    "tests/test_spirometry_reference.py": "435cd7fd2b0ccb3733b9037c579ea44330018ca1fd39dfb5120dc03882b8aedf",
+    "tests/test_spirometry_serialization.py": "b97ba156ee868552c5e4b61aa3a36a331482e66d35854e7391427fd7a86d1de5"
+  },
+  "source_manifest_sha256": "605dd52dc3014c94a9360c9b15aeed21c94680f8751156037e3681b401da1137",
+  "source_snapshot": "This manifest freezes the corrected source and tests; publication and subsequent hosted results are identified by the exact current PR head. Historical runs do not validate this changed source.",
+  "review_findings": [
+    {
+      "thread_id": "PRRT_kwDORYfw0s6-WLDF",
+      "comment_id": 4762462999,
+      "path": "adapters/spirometry_evidence/extraction.py",
+      "finding": "fixed-centre printed consistency ignores rounding intervals",
+      "valid_coarse_input_previously_rejected": [
+        "FEV1 3.5 L",
+        "FVC 4.0 L",
+        "FEV1/FVC 90 %"
+      ],
+      "contradictory_precise_input_previously_accepted": [
+        "FEV1 3.500 L",
+        "FVC 4.000 L",
+        "FEV1/FVC 89.00 %"
+      ],
+      "new_regression_cases": 20,
+      "before_fix": {
+        "failed": 11,
+        "passed": 9
+      },
+      "after_fix": {
+        "passed": 20
+      },
+      "independent_review": "No concrete flaw in interval feasibility, directed endpoint arithmetic, physical bounds or provenance preservation."
+    },
+    {
+      "thread_id": "PRRT_kwDORYfw0s6-WLDN",
+      "comment_id": 4762463008,
+      "path": "adapters/spirometry_evidence/quality.py",
+      "finding": "session grades can contradict retained manoeuvre quality",
+      "old_pdf_receipt_reproduction": {
+        "retained_attempts": 1,
+        "retained_acceptability": "unknown",
+        "supplied_acceptable_count": 2,
+        "supplied_grade": "B",
+        "original_pattern": "not_assessed",
+        "forged_serialized_pattern": "within_supplied_reference_range",
+        "unexpected_serialization_accepted": true
+      },
+      "new_unit_cases": 41,
+      "new_pdf_receipt_cases": 1,
+      "after_fix": "Rejected during SessionQuality construction; counts and known-quality eligibility checked separately for FEV1 and FVC.",
+      "independent_review": "Frozen source hashes verified; old PDF exploit independently reproduced; current guard and metric-specific eligibility verified."
+    }
+  ],
+  "local_validation": {
+    "python": "3.15.2",
+    "uv": "0.13.9",
+    "sync_command": "uv sync --locked --python 3.15.2 --extra validate --extra test --extra lint --extra assurance",
+    "adapter_tests": {
+      "command": "uv run --no-sync python -m pytest -q tests/test_spirometry_*.py",
+      "passed": 349,
+      "skipped": 0,
+      "seconds": 8.22,
+      "real_local_ocr_executed": true
+    },
+    "integration_contract_tests": {
+      "command": "uv run --no-sync python -m pytest -q tests/test_full_validation.py tests/test_quality_gate.py tests/test_coverage_inputs.py tests/test_obs_chart_ci.py",
+      "passed": 98,
+      "seconds": 1.57
+    },
+    "repository_command": "uv run python -m tools.validate_repository",
+    "repository_result": "passed",
+    "pre_pytest_gates": {
+      "source": "tools.full_validation.CHECKS[:-1]",
+      "all_commands_exit_zero": true,
+      "typing_errors": 0,
+      "typing_warnings": 0,
+      "typing_notes": 0,
+      "benchmark_passed": 7,
+      "log_sha256": "bb7668a1453ef7df7e09c63aa2630e6ccf6b177ce231e322c085443c8b0a7150"
+    },
+    "lock_check": "passed",
+    "diff_check": {
+      "command": "git diff --cached --check e7457040a0ad3bc63e7ee6fd16c07ceb856ad024",
+      "result": "passed",
+      "unscoped_prior_head_check": "Reports pre-existing whitespace in two PDFs inherited byte-identically from master; no research artifact bytes were changed."
+    },
+    "full_local_suite_claimed": false,
+    "environment_probe": "Unix-domain socket creation still denied with PermissionError: [Errno 1] Operation not permitted; prior failing suites were not repeated just to reconfirm the restriction."
+  },
+  "hosted_validation": {
+    "status_at_recording": "new exact-head execution required after publication",
+    "authority": "https://github.com/edithatogo/rcagent/pull/231/checks"
+  },
+  "integration_review": {
+    "resolved_conflict_paths": [
+      "conductor/tracks/cognitive-autopsy_20261107/index.md",
+      "pyproject.toml",
+      "tools/coverage_inputs.py",
+      "tools/full_validation.py",
+      "tools/quality_gate.py",
+      "uv.lock"
+    ],
+    "both_optional_extras_retained": true,
+    "base_dependencies": [],
+    "all_parent_lock_artifact_identities_retained": true,
+    "merged_lock_package_entries": 52,
+    "quality_scopes": [
+      "tools",
+      "adapters/obs_chart_evidence",
+      "adapters/spirometry_evidence"
+    ],
+    "coverage_floor_percent": 90,
+    "typing_allowances_added": 0,
+    "four_matrix_databases_required": true,
+    "portable_skill_changed": false,
+    "new_gate_test_exclusions": false,
+    "merged_into_master": false
+  },
+  "offline_security_dependency": {
+    "owner_issue": "https://github.com/edithatogo/repository-standards/issues/180",
+    "observed_previous_head": "5740ca2002dda089e984a2fe1997899ef370ab9a",
+    "observed_run_id": 46765805049,
+    "observed_job_id": 143066036702,
+    "observed_status": "queued",
+    "assigned_runner": "",
+    "consumer_workflow_pin": "36362fa872e4ce747266a6e795fcefa3dd343f67",
+    "current_central_snapshot": "c1dbed53db94e0aaa8df1cdce7de886aa878b79c",
+    "caller_defect_found": false,
+    "enforce_ai_false_changes_runner_selection": false,
+    "hosted_qualification_route_available_for_rcagent": false,
+    "existing_owner_image_and_runner_qualification_complete": false,
+    "remote_terminal_host_available": false,
+    "required_runner_labels": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "ai-security-offline"
+    ],
+    "wake_condition": "Existing owner provides qualified image/release and an online runner eligible for rcagent; current-head security job executes with retained conclusion and artifacts.",
+    "branch_protection_requiredness": "Unverified; prior integration read returned HTTP 403.",
+    "runner_credentials_or_routes_changed": false,
+    "duplicate_central_workstream_created": false
+  },
+  "agent_review": {
+    "reviewer_class": "agent panel",
+    "exact_model_revision": "not exposed",
+    "roles": [
+      "extraction implementation",
+      "quality implementation",
+      "numerical cross-review",
+      "independent integrity and integration review",
+      "root PDF reproduction and integration"
+    ],
+    "limitation": "Shared orchestration and tool environment; not independent human review or empirical/clinical qualification."
+  }
+}

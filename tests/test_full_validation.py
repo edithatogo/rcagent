@@ -37,6 +37,7 @@ def test_full_validation_is_local_deterministic_and_matches_quality_gate() -> No
         "--cov-report=term-missing",
     )
     assert all("adapters/spirometry_evidence" in command for command in CHECKS[:3])
+    assert all("adapters/obs_chart_evidence" in command for command in CHECKS[:3])
 
 
 def test_full_validation_runs_every_check_on_success(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -13,8 +13,10 @@ from adapters.spirometry_evidence.quality import (
     Grade,
     ManeuverAssessment,
     ManeuverInput,
+    MetricGrade,
     OperatorObservations,
     Phase,
+    SessionQuality,
     analyse_volume_time,
     assess_manoeuvre,
     grade_session,
@@ -551,6 +553,143 @@ def test_runtime_session_schema_rejects_conflicting_and_incomplete_grade() -> No
         replace(original, fev1=True)
     with pytest.raises(ValueError, match="complete nonempty inventory"):
         replace(original, complete_inventory=False)
+
+
+def _session_from_observations(
+    declared: tuple[OperatorObservations, ...], *, complete_inventory: bool = True
+) -> SessionQuality:
+    return grade_session(
+        tuple(
+            replace(manoeuvre(f"retained-{index}"), observations=item)
+            for index, item in enumerate(declared)
+        ),
+        phase="pre",
+        age_years=40,
+        complete_inventory=complete_inventory,
+    )
+
+
+def test_session_cannot_promote_unknown_assessments_with_forged_b_grades() -> None:
+    known = _session_from_observations((observations(), observations()))
+    unknown = _session_from_observations((OperatorObservations(), OperatorObservations()))
+    assert known.fev1.grade == known.fvc.grade == "B"
+    assert unknown.fev1.grade is unknown.fvc.grade is None
+    assert all(
+        item.fev1.acceptable == item.fvc.acceptable == "unknown" for item in unknown.manoeuvres
+    )
+    with pytest.raises(ValueError, match="grade counts differ from retained manoeuvre assessments"):
+        replace(unknown, fev1=known.fev1, fvc=known.fvc)
+
+
+@pytest.mark.parametrize("complete_inventory", [False, True])
+@pytest.mark.parametrize("metric", ["fev1", "fvc"])
+@pytest.mark.parametrize(("acceptable", "usable"), [(0, 2), (2, 2), (1, 1), (1, 3)])
+def test_session_counts_match_retained_outcomes_even_without_a_grade(
+    complete_inventory: bool, metric: str, acceptable: int, usable: int
+) -> None:
+    result = _session_from_observations(
+        (
+            observations(),
+            replace(observations(), leak=True),
+            replace(observations(), faulty_zero_flow=True),
+        ),
+        complete_inventory=complete_inventory,
+    )
+    original = result.fev1 if metric == "fev1" else result.fvc
+    assert (original.acceptable_count, original.usable_count) == (1, 2)
+    # Each altered summary is valid in isolation, including its optional best
+    # value, but it overstates or understates the retained assessment counts.
+    altered = MetricGrade(
+        None,
+        "unknown",
+        acceptable,
+        usable,
+        original.best_l if acceptable else None,
+        None,
+        None,
+        "invented_summary_for_a_different_inventory",
+    )
+    with pytest.raises(ValueError, match="grade counts differ from retained manoeuvre assessments"):
+        replace(result, **{metric: altered})
+
+
+@pytest.mark.parametrize("metric", ["fev1", "fvc"])
+def test_matching_counts_cannot_hide_an_additional_unknown_attempt(metric: str) -> None:
+    known = _session_from_observations((observations(), observations()))
+    incomplete_quality = _session_from_observations(
+        (observations(), observations(), OperatorObservations())
+    )
+    original = incomplete_quality.fev1 if metric == "fev1" else incomplete_quality.fvc
+    altered = known.fev1 if metric == "fev1" else known.fvc
+    assert original.grade is None
+    assert original.acceptable_count == altered.acceptable_count == 2
+    assert original.usable_count == altered.usable_count == 2
+    with pytest.raises(
+        ValueError, match="grade requires known quality for every retained manoeuvre"
+    ):
+        replace(incomplete_quality, **{metric: altered})
+
+
+@pytest.mark.parametrize("metric", ["fev1", "fvc"])
+@pytest.mark.parametrize(
+    ("uncertain", "known", "forged_grade"),
+    [
+        (
+            replace(observations(), inspiration_complete=None),
+            replace(observations(), inspiration_complete=False),
+            "U",
+        ),
+        (
+            replace(observations(), leak=True, faulty_zero_flow=None),
+            replace(observations(), leak=True, faulty_zero_flow=True),
+            "F",
+        ),
+    ],
+)
+def test_unknown_quality_cannot_be_relabelled_as_usable_or_failed(
+    metric: str, uncertain: OperatorObservations, known: OperatorObservations, forged_grade: Grade
+) -> None:
+    original = _session_from_observations((uncertain, uncertain))
+    donor = _session_from_observations((known, known))
+    before = original.fev1 if metric == "fev1" else original.fvc
+    altered = donor.fev1 if metric == "fev1" else donor.fvc
+    assert before.grade is None
+    assert altered.grade == forged_grade
+    assert (before.acceptable_count, before.usable_count) == (
+        altered.acceptable_count,
+        altered.usable_count,
+    )
+    with pytest.raises(
+        ValueError, match="grade requires known quality for every retained manoeuvre"
+    ):
+        replace(original, **{metric: altered})
+
+
+@pytest.mark.parametrize("complete_inventory", [False, True])
+@pytest.mark.parametrize(
+    ("declared", "fev1", "fvc"),
+    [
+        (observations(), ("B", 2, 2), ("B", 2, 2)),
+        (OperatorObservations(), (None, 0, 0), (None, 0, 0)),
+        (OperatorObservations(faulty_zero_flow=True), ("F", 0, 0), ("F", 0, 0)),
+        (replace(observations(), leak=True), ("U", 0, 2), ("U", 0, 2)),
+        (replace(observations(), inspiration_complete=None), (None, 0, 2), (None, 0, 2)),
+        (replace(observations(), cough_first_second=True), ("F", 0, 0), ("B", 2, 2)),
+        (replace(observations(), cough_first_second=None), (None, 0, 0), ("B", 2, 2)),
+        (replace(observations(), glottic_closure_later=True), ("B", 2, 2), ("U", 0, 2)),
+        (replace(observations(), glottic_closure_later=None), ("B", 2, 2), (None, 0, 2)),
+    ],
+)
+def test_assessed_sessions_preserve_metric_specific_counts_and_eligibility(
+    complete_inventory: bool,
+    declared: OperatorObservations,
+    fev1: tuple[Grade | None, int, int],
+    fvc: tuple[Grade | None, int, int],
+) -> None:
+    result = _session_from_observations((declared, declared), complete_inventory=complete_inventory)
+    for actual, expected in ((result.fev1, fev1), (result.fvc, fvc)):
+        assert actual.grade == (expected[0] if complete_inventory else None)
+        assert (actual.acceptable_count, actual.usable_count) == expected[1:]
 
 
 def test_runtime_curve_schema_is_typed_and_input_flags_are_boolean() -> None:

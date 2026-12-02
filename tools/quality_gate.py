@@ -185,6 +185,7 @@ def run_security_scan(root: Path) -> int:
                 "bandit",
                 "-r",
                 "tools",
+                "adapters/obs_chart_evidence",
                 "adapters/spirometry_evidence",
                 "-c",
                 "pyproject.toml",
