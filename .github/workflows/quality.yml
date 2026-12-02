@@ -92,6 +92,37 @@ jobs:
       - name: Install locked validation dependencies
         run: uv sync --locked --extra validate --extra test --extra lint --extra assurance
 
+      # Linux must execute the native image/OCR tests. Other matrix members keep
+      # their explicit optional-capability skips; this does not qualify them.
+      - name: Install native observation-chart OCR on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends tesseract-ocr tesseract-ocr-eng
+
+      - name: Require native observation-chart OCR on Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          uv run --no-sync python - <<'PY'
+          import shutil
+          import subprocess
+
+          executable = shutil.which("tesseract")
+          if executable is None:
+              raise SystemExit("Native observation-chart OCR requires local Tesseract.")
+          version = subprocess.run(
+              [executable, "--version"], check=True, capture_output=True, text=True, timeout=10
+          )
+          languages = subprocess.run(
+              [executable, "--list-langs"], check=True, capture_output=True, text=True, timeout=10
+          )
+          if "eng" not in languages.stdout.splitlines():
+              raise SystemExit("Native observation-chart OCR requires English traineddata.")
+          print(version.stdout)
+          print(languages.stdout)
+          PY
+
       - name: Reject growth in the legacy typing baseline
         if: github.event_name == 'pull_request' || github.event_name == 'push'
         shell: bash

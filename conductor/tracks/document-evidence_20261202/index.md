@@ -1,0 +1,24 @@
+# Track 19: Document Evidence Qualification
+
+[Issue #226](https://github.com/edithatogo/rcagent/issues/226) ·
+[Specification](./spec.md) · [Plan](./plan.md) · [Metadata](./metadata.json) ·
+[Context pack](../../context-packs/document-evidence_20261202.md)
+
+Original document and page bytes, derived text and declared source-coordinate mappings; optional document-model qualification.
+
+This delivery track implements parts of the existing
+[timeline study](../../research/cognitive-autopsy/timeline-study.md).
+Track 12 retains scientific design and data admission; Track 13 retains shared
+D0–D5 contracts and assurance. Track 14 owns policy applicability, Track 17
+native decisions and Track 18 presentation. The first increment used invented
+fixtures and no model. Its receiving evidence is recorded in the
+[2 December reconciliation](../../reconciliation/20261202-document-timeline.md).
+
+The [execution follow-up](../../reconciliation/20261202-execution-followup.md)
+records actual native extraction on two invented pages and one pinned 500M CPU
+attempt on their shared first page. DE03 remains partial; upstream DocLang
+coordinates, broader documents and actual target-device performance still need
+qualification. The pure mapping evaluator does not authenticate execution.
+
+The execution follow-up is received through [PR #235](https://github.com/edithatogo/rcagent/pull/235)
+after final-source checks. The track remains in progress for empirical qualification.

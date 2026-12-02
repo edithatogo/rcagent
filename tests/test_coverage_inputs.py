@@ -92,8 +92,34 @@ def test_existing_source_outside_admitted_directories_cannot_supply_coverage(
     path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
     path.unlink()
     write_data(path, filename=filename)
-    with pytest.raises(ValueError, match="outside the current tools or CTG adapter"):
+    with pytest.raises(ValueError, match="outside the current tools, CTG or observation adapters"):
         validate_inputs(directory, repository=repository)
+
+
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        "adapters/obs_chart_evidence",
+        "adapters/obs_chart_evidence/nested",
+        "adapters/obs_chart_evidence_extra",
+        "adapters/other_adapter",
+    ],
+)
+def test_observation_adapter_source_scope_is_retained(
+    matrix: tuple[Path, Path], prefix: str
+) -> None:
+    repository, directory = matrix
+    source = repository / prefix / "sample.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("value = 1\n", encoding="utf-8")
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=f"{prefix}/sample.py")
+    if prefix in ("adapters/obs_chart_evidence", "adapters/obs_chart_evidence/nested"):
+        assert len(validate_inputs(directory, repository=repository)) == 4
+    else:
+        with pytest.raises(ValueError, match="outside the current tools"):
+            validate_inputs(directory, repository=repository)
 
 
 @pytest.mark.parametrize("change", ["missing", "extra"])

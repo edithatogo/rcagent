@@ -1,0 +1,129 @@
+{
+  "fixture_version": "document-grounding-development-1.0",
+  "split": "visible-development",
+  "purpose": "Invented byte witnesses and literal span/box labels; no PDF or raster decoding.",
+  "document_witness": "Invented document container A.\n",
+  "page_witnesses": {
+    "page-1": "Invented page one bytes.\n",
+    "page-2": "Invented page two bytes.\n"
+  },
+  "case": {
+    "case_id": "[Case ID]",
+    "permitted_view": "synthetic-document-grounding-only",
+    "coordinate_system": "top-left-pixels-half-open",
+    "transform": "identity",
+    "document": {
+      "id": "document-A",
+      "version": 1,
+      "sha256": "sha256:0f16a437a1fa739a43259dd2e7682ff6b27df6029de8de4a0713cd685764e5eb"
+    },
+    "derived_source": {
+      "id": "derived-text-A",
+      "version": 1,
+      "case_id": "[Case ID]",
+      "state": "present",
+      "content": "Café: 12 mg.\n[RN B] recorded review.\n",
+      "fingerprint": "sha256:eff98dbb6a9117ae7754f05f4b055d5f7de901d4ebe1a030d5bab1d2be187943"
+    },
+    "pages": [
+      {
+        "id": "page-2",
+        "number": 2,
+        "width_px": 300,
+        "height_px": 200,
+        "sha256": "sha256:c2adbcd40ef2286bd6dcf3a9ab6643cef044c7e4324b4fb8779ca60e2cbecbcf"
+      },
+      {
+        "id": "page-1",
+        "number": 1,
+        "width_px": 200,
+        "height_px": 100,
+        "sha256": "sha256:ff18c42f53145f6197f87639f95dd3369346338757c9abfd46ae7c024994adb6"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "review",
+        "page_id": "page-2",
+        "bbox": [
+          15,
+          40,
+          280,
+          80
+        ],
+        "evidence": {
+          "id": "span-review",
+          "case_id": "[Case ID]",
+          "source_id": "derived-text-A",
+          "source_version": 1,
+          "source_sha256": "sha256:eff98dbb6a9117ae7754f05f4b055d5f7de901d4ebe1a030d5bab1d2be187943",
+          "coordinate_system": "utf8-byte",
+          "start_byte": 14,
+          "end_byte": 37,
+          "text": "[RN B] recorded review."
+        }
+      },
+      {
+        "id": "dose",
+        "page_id": "page-1",
+        "bbox": [
+          10,
+          20,
+          60,
+          35
+        ],
+        "evidence": {
+          "id": "span-dose",
+          "case_id": "[Case ID]",
+          "source_id": "derived-text-A",
+          "source_version": 1,
+          "source_sha256": "sha256:eff98dbb6a9117ae7754f05f4b055d5f7de901d4ebe1a030d5bab1d2be187943",
+          "coordinate_system": "utf8-byte",
+          "start_byte": 7,
+          "end_byte": 12,
+          "text": "12 mg"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "page_ids": [
+      "page-1",
+      "page-2"
+    ],
+    "blocks": [
+      {
+        "id": "dose",
+        "page_id": "page-1",
+        "bbox": [
+          10,
+          20,
+          60,
+          35
+        ],
+        "start_byte": 7,
+        "end_byte": 12,
+        "text": "12 mg"
+      },
+      {
+        "id": "review",
+        "page_id": "page-2",
+        "bbox": [
+          15,
+          40,
+          280,
+          80
+        ],
+        "start_byte": 14,
+        "end_byte": 37,
+        "text": "[RN B] recorded review."
+      }
+    ],
+    "document_bytes": 31,
+    "page_bytes": [
+      25,
+      25
+    ],
+    "derived_bytes": 38
+  }
+}

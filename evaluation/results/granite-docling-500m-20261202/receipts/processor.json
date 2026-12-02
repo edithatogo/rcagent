@@ -1,0 +1,89 @@
+{
+  "schema": "scratch-granite-execution-1.0",
+  "phase": "processor",
+  "model_executed": false,
+  "model_loaded": false,
+  "clinical_qualification": "none",
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "import_seconds": 3.251351187000182,
+  "processor_seconds": 5.71477170199978,
+  "processor": {
+    "image_sha256": "c6779fed65abb397ae95fcd12a8b073dda178f60f58351a94f9662295fc0f05a",
+    "image_dimensions": [
+      512,
+      384
+    ],
+    "original_mode": "RGB",
+    "external_resize": null,
+    "prompt": "<doclang>",
+    "reference_labels_read_by_producer": false,
+    "processor_kwargs": {
+      "fine_route": false,
+      "min_patches": 1,
+      "max_patches": 1,
+      "dense_max_patches": 0,
+      "return_tensors": "pt"
+    },
+    "processor_transform": "bicubic resize of full 512x384 image to one 512x512 tile, RGB normalisation",
+    "source_to_model_pixel_scale": [
+      1.0,
+      1.3333333333333333
+    ],
+    "tensor_identity": {
+      "input_ids": {
+        "shape": [
+          1,
+          76
+        ],
+        "dtype": "torch.int64",
+        "sha256": "1fc35ba3c98f24b2bca2114f81fe1ff8e1d9f63b63605514f1187186c4495a7a"
+      },
+      "attention_mask": {
+        "shape": [
+          1,
+          76
+        ],
+        "dtype": "torch.int64",
+        "sha256": "045d1ce50e2448d37e4c52c848fc3dbbfd81ea4a692a3f28c5c9559f6b7345a6"
+      },
+      "pixel_values": {
+        "shape": [
+          1,
+          1,
+          3,
+          512,
+          512
+        ],
+        "dtype": "torch.float32",
+        "sha256": "259f159689177f2dcd04adf09b7063c5d2b0e591cadca77eba46ac61e506552d"
+      },
+      "pixel_attention_mask": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "torch.bool",
+        "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      }
+    },
+    "input_token_count": 76,
+    "router_execution": "not_called_forced_coarse",
+    "fingerprint": "054a694cb91dda68fbe66814b349e84ecac095643c5a07932b4a4a4c5a46ecd1"
+  },
+  "status": "processor_only_passed",
+  "wall_seconds": 8.966160775999015,
+  "peak_rss_bytes": 569622528,
+  "cpu_user_seconds": 7.152156,
+  "cpu_system_seconds": 1.847664,
+  "process_execution_success": true,
+  "support_or_clinical_qualification": false
+}

@@ -113,7 +113,7 @@
         }
       ],
       "runtime_notes": [
-        "32K advertised context; embedding dimension selectable 32–1024. Bound windows to timeline evidence units rather than advertised maximum.",
+        "32K advertised context; embedding dimension selectable 32\u20131024. Bound windows to timeline evidence units rather than advertised maximum.",
         "Quantized/ONNX conversion is a separate artifact and must have a separate digest and parity result; none selected here."
       ],
       "evidence_limits": [
@@ -548,6 +548,310 @@
       "inference_performed": false,
       "weights_downloaded": false,
       "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "granite_docling_v2_500m",
+      "priority": "P0_document_conversion",
+      "repo_id": "ibm-granite/granite-docling-v2-500m",
+      "model_revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+      "task_roles": [
+        "page-image transcription and layout proposals",
+        "DocLang 0.9 element/box/reading-order extraction"
+      ],
+      "parameters": {
+        "card_label": "500M; 0.54B base; about 0.58B including MTP",
+        "hub_total": 576574722,
+        "active_vs_total": "dense; artifact-specific optional heads and quantisation require separate accounting"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "pinned publisher model card and public API metadata",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "transformers; safetensors; granite_docling",
+      "observed_artifacts": [
+        {
+          "repo_id": "ibm-granite/granite-docling-v2-500m",
+          "revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+          "filename": "model.safetensors",
+          "size_bytes": 1153217716,
+          "sha256": "eb24074394103f012c7286c221bcc44bd90724b1d0ee7a592efb205cdeac8338",
+          "published_lfs_sha256": "eb24074394103f012c7286c221bcc44bd90724b1d0ee7a592efb205cdeac8338",
+          "checksum_status": "pinned_payload_downloaded_and_locally_verified_2026-12-02"
+        },
+        {
+          "repo_id": "ibm-granite/granite-docling-v2-500m-mlx",
+          "revision": "e3039ddaed7428f7ce76cc17b6f55c116fd273fe",
+          "filename": "model.safetensors",
+          "size_bytes": 1087121744,
+          "sha256": null,
+          "published_lfs_sha256": "26ec996ed1a8790482751d935280d6c5e9cb19644032558a9abd213059d2e62f",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        },
+        {
+          "repo_id": "ibm-granite/granite-docling-v2-500m-mlx",
+          "revision": "e3039ddaed7428f7ce76cc17b6f55c116fd273fe",
+          "filename": "mtp/model.safetensors",
+          "size_bytes": 66094992,
+          "sha256": null,
+          "published_lfs_sha256": "da15cc865734d7a73fe0dc3c05624cc962a7d63c0b077226d6d8e5caa670eca5",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        }
+      ],
+      "runtime_notes": [
+        "Transformers>=5.23.0 documented; exact compatible runtime still requires qualification.",
+        "DocLang tags/locations are special tokens: decode with skip_special_tokens=False; model accepts prescribed task prompts, not arbitrary instructions.",
+        "500M density router selects 64 or 256 tokens per tile; preserve route/resolution in the receipt.",
+        "vLLM card requires a nightly; pin and review a compatible build before use. Official Apple-silicon MLX variant exists."
+      ],
+      "evidence_limits": [
+        "Generative transcription and inferred layout require page-level verification; generated descriptions are not literal source text.",
+        "Publisher uses converted/revised DocLang gold, including internal unreleased sets; published scores are not original benchmark scores or clinical evidence.",
+        "H100 throughput does not establish laptop or hosted Actions performance."
+      ],
+      "sources": [
+        "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+        "https://huggingface.co/ibm-granite/granite-docling-v2-500m/blob/54ee27705cf09546fe711a6641a30fc65db52bf9/README.md"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": true,
+      "weights_downloaded": true,
+      "actual_device_metrics": {
+        "scope": "one invented 512x384 page; Linux x86_64 CPU container; process cold start with warmed file cache",
+        "runtime": "Python 3.12.16; torch 2.14.1+cpu; torchvision 0.29.1+cpu; transformers 5.23.0",
+        "dtype": "float32",
+        "quantisation": "none",
+        "threads": 4,
+        "attention": "eager",
+        "processor": "forced coarse route; one 512x512 tile; original image not externally resized",
+        "attempts_observed": 1,
+        "generated_tokens": 28,
+        "reached_eos": true,
+        "token_budget": 256,
+        "generation_seconds": 4.200807983999766,
+        "child_wall_seconds": 11.433340369001598,
+        "rusage_peak_rss_bytes": 3827593216,
+        "runtime_supported": false,
+        "consumer_laptop_measured": false,
+        "github_actions_model_run": false,
+        "receipt": "evaluation/results/granite-docling-500m-20261202/receipts/infer.json",
+        "preregistered_manifest_sha256": "61655ae64747e2de5af196eabf68e804dd47322622c918354d29528bd542b559",
+        "limitations": [
+          "one page from one authored document; no variance or performance qualification",
+          "0.2-second resource sampling is not a hard memory ceiling",
+          "declared and observed single attempt; historical receipt paths do not enforce append-only attempts",
+          "installed package/source hashes are snapshots, not authenticated loaded-code attestation",
+          "DocLang source-pixel geometry and downstream timeline loss remain unqualified"
+        ]
+      },
+      "synthetic_feasibility_receipt": "conductor/reconciliation/20261202-execution-followup.md"
+    },
+    {
+      "candidate_id": "granite_docling_v2_2b",
+      "priority": "P1_document_conversion_accuracy",
+      "repo_id": "ibm-granite/granite-docling-v2-2b",
+      "model_revision": "1a542535d21bf6cc423f9b0fa96e94641b65217a",
+      "task_roles": [
+        "challenger page-image transcription/layout",
+        "complex document structure extraction"
+      ],
+      "parameters": {
+        "card_label": "2B; 2.2B base; 2.48B with output head; 2.68B stored including MTP",
+        "hub_total": 2683522544,
+        "active_vs_total": "dense; artifact-specific optional heads and quantisation require separate accounting"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "pinned publisher model card and public API metadata",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "transformers; safetensors; granite_docling",
+      "observed_artifacts": [
+        {
+          "repo_id": "ibm-granite/granite-docling-v2-2b",
+          "revision": "1a542535d21bf6cc423f9b0fa96e94641b65217a",
+          "filename": "model.safetensors",
+          "size_bytes": 5367138000,
+          "sha256": null,
+          "published_lfs_sha256": "c2b92b0eb8d8d94b839f186d4fc6a622dca4e512ca893b5b191439db56cb86a3",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        },
+        {
+          "repo_id": "ibm-granite/granite-docling-v2-2b-mlx",
+          "revision": "515519298eb1958b1e57518b653c60a8d898e4d8",
+          "filename": "model.safetensors",
+          "size_bytes": 2778544061,
+          "sha256": null,
+          "published_lfs_sha256": "67715245e9e615bfa8c39c401605cbc9d8a826f907d72eb82c107fe08066611b",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        },
+        {
+          "repo_id": "ibm-granite/granite-docling-v2-2b-mlx",
+          "revision": "515519298eb1958b1e57518b653c60a8d898e4d8",
+          "filename": "mtp/model.safetensors",
+          "size_bytes": 415301597,
+          "sha256": null,
+          "published_lfs_sha256": "b2004888eb9db50ed0e31bf838a75ea23f9de837da2b19c664ec8313bbb76160",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        }
+      ],
+      "runtime_notes": [
+        "Transformers>=5.23.0 documented; select and qualify exact build.",
+        "DocLang0.9 uses a 512x512 top-left coordinate grid; preserve page dimensions and transformation, special tokens and reading order.",
+        "Official MLX checkpoint is 8-bit with separate MTP tensors; baseline mlx-vlm>=0.8.1 and speculative-decoding source support differ.",
+        "Float checkpoint, MLX quantisation and MTP configurations require separate artifact/runtime receipts."
+      ],
+      "evidence_limits": [
+        "Preserve output-head and MTP parameter accounting instead of inferring hardware fit from the 2B name.",
+        "An accurate document conversion does not establish event/assertion attribution, policy applicability or temporal truth.",
+        "Any quantisation gain needs paired fidelity/error and actual-device measurement."
+      ],
+      "sources": [
+        "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+        "https://huggingface.co/ibm-granite/granite-docling-v2-2b/blob/1a542535d21bf6cc423f9b0fa96e94641b65217a/README.md"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "granite_vision_5_0_4b",
+      "priority": "P2_targeted_visual_extraction",
+      "repo_id": "ibm-granite/granite-vision-5.0-4b",
+      "model_revision": "3f336654d2c97e104c69039dbaa86aad50754069",
+      "task_roles": [
+        "chart data extraction",
+        "complex table and key-value field proposals"
+      ],
+      "parameters": {
+        "card_label": "4B; 3.9972B Hub total",
+        "hub_total": 3997203904,
+        "active_vs_total": "dense; artifact-specific optional heads and quantisation require separate accounting"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "pinned publisher model card and public API metadata",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "transformers; safetensors; granite4_vision",
+      "observed_artifacts": [
+        {
+          "repo_id": "ibm-granite/granite-vision-5.0-4b",
+          "revision": "3f336654d2c97e104c69039dbaa86aad50754069",
+          "filename": "model-00001-of-00002.safetensors",
+          "size_bytes": 4960094856,
+          "sha256": null,
+          "published_lfs_sha256": "37c8c8ca3af065742d74ce6e6ed9897a8d084fd2a9ad05a06714249aab3f28ce",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        },
+        {
+          "repo_id": "ibm-granite/granite-vision-5.0-4b",
+          "revision": "3f336654d2c97e104c69039dbaa86aad50754069",
+          "filename": "model-00002-of-00002.safetensors",
+          "size_bytes": 3034465472,
+          "sha256": null,
+          "published_lfs_sha256": "f58d962bc289dd82f5ebe437ac4b054c59b2cbe78ce7e536adca73dfbabc18b5",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        }
+      ],
+      "runtime_notes": [
+        "Transformers>=5.8.1 and vLLM>=0.32 documented. Pin architecture, processor and task-expanding chat template.",
+        "Table outputs use HTML or OTSL; tables_json removed. Chart/table task tags expand to fixed prompts.",
+        "Docling>=2.151.0 gives 288-DPI chart crops; current local chart/table stages still select Vision4.1, so the 5.0 example uses a matching local API server.",
+        "Open SigLIP2-derived vision weights are local components, not a proprietary hosted Google API dependency."
+      ],
+      "evidence_limits": [
+        "Publisher explicitly excludes full-page conversion as primary purpose; run only on selected regions after baseline parsing.",
+        "CSV/JSON/HTML/summary content is untrusted derived output; verify values, units, axes, cells and source region; never execute generated chart code.",
+        "Published benchmarks mix LLM-judged tasks and unequal frontier/open sample counts; reproduce a common denominator for any rcagent comparison."
+      ],
+      "sources": [
+        "https://huggingface.co/ibm-granite/granite-vision-5.0-4b",
+        "https://huggingface.co/ibm-granite/granite-vision-5.0-4b/blob/3f336654d2c97e104c69039dbaa86aad50754069/README.md"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "granite_embedding_748m_vision_r2",
+      "priority": "P1_visual_page_retrieval",
+      "repo_id": "ibm-granite/granite-embedding-748m-vision-r2",
+      "model_revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+      "task_roles": [
+        "page-image retrieval",
+        "single-vector shortlist then multi-vector reranking"
+      ],
+      "parameters": {
+        "card_label": "748M; 748.18392M Hub base metadata plus separate dense head",
+        "hub_total": 748183920,
+        "active_vs_total": "dense; artifact-specific optional heads and quantisation require separate accounting"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "pinned publisher model card and public API metadata",
+        "rights_review_status": "candidate metadata only"
+      },
+      "native_format": "sentence-transformers; safetensors; modernvbertr2_granite_naflex_qformer",
+      "observed_artifacts": [
+        {
+          "repo_id": "ibm-granite/granite-embedding-748m-vision-r2",
+          "revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "filename": "2_Dense/model.safetensors",
+          "size_bytes": 393304,
+          "sha256": null,
+          "published_lfs_sha256": "9fa827d5613b60f27eac19f66c8cb6b0b529b321037d16a4bd6547930f78cb14",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        },
+        {
+          "repo_id": "ibm-granite/granite-embedding-748m-vision-r2",
+          "revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "filename": "model.safetensors",
+          "size_bytes": 1496441472,
+          "sha256": null,
+          "published_lfs_sha256": "a39160089adbbfa41bf464ad48974b6ce8bc8752cdab229a8a1fd0d7a70d8c8a",
+          "checksum_status": "publisher_metadata_only_not_payload_verified"
+        }
+      ],
+      "runtime_notes": [
+        "Sentence-transformers>=6 MultiVectorEncoder and Transformers>=5.4.0 documented; plain SentenceTransformer drops the multi-vector head.",
+        "Examples require custom model code: pin and review code, processor, all modules and checkpoint before any local execution.",
+        "One pass emits a 768-dimensional single vector and variable-length 128-dimensional multi-vectors; score cosine and MaxSim separately.",
+        "Use one modality per encode_document call; account for index size and pooling/int8 storage independently of weight quantisation."
+      ],
+      "evidence_limits": [
+        "Retrieval scores show relevance, not event identity, truth, access or clinical authority.",
+        "Dense/small-print pages and language variants can fail; preserve source edition and language filters.",
+        "For text-only inputs compare existing lexical/text embeddings first; H200 throughput and public retrieval scores do not qualify consumer devices."
+      ],
+      "sources": [
+        "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+        "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2/blob/7998c8b63ecc66aa266005eff1bba8b920c1b2d5/README.md"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null
     }
-  ]
+  ],
+  "document_candidate_observation": {
+    "date_basis": "Australia/Brisbane",
+    "retrieved_at_utc": "2026-12-01T20:13:57.473010+00:00",
+    "track": "document-evidence_20261202",
+    "source_payloads": "public model metadata only",
+    "weights_downloaded": false
+  },
+  "updated_on": "2026-12-02",
+  "update_scope": "Prior candidate metadata preserved; pinned 500M payload verification and one invented-page CPU feasibility run added on 2 December 2026 Australia/Brisbane. All candidates remain unqualified.",
+  "document_execution_observation": {
+    "date": "2026-12-02",
+    "date_basis": "Australia/Brisbane",
+    "candidate_id": "granite_docling_v2_500m",
+    "model_runs": 1,
+    "source_payloads": "public pinned model artifacts and invented source page",
+    "prior_metadata_only_observation_preserved": true,
+    "qualified_model_ids": []
+  }
 }

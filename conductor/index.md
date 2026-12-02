@@ -28,6 +28,23 @@ R01 was merged through PR #208. The current bounded increment is the
 reconciliation, synthetic linkage and matched model/dataset comparison under
 the existing Track 12/13 owners. See the [1 December receipt](./reconciliation/20261201-timeline.md).
 
+## Current document and comparison delivery
+
+[2 December reconciliation](./reconciliation/20261202-document-timeline.md)
+registers [Track 19 document evidence](./tracks/document-evidence_20261202/index.md)
+and [Track 20 timeline comparison](./tracks/timeline-comparison_20261202/index.md).
+They deliver the existing Track 12 study under Track 13 assurance. Granite
+conversion, visual extraction and retrieval candidates remain unqualified;
+model-free synthetic implementation and actual model studies have separate receipts.
+
+The [execution follow-up](./reconciliation/20261202-execution-followup.md) adds
+actual rules/control execution, a frozen native-PDF experiment and one pinned
+Docling 500M CPU attempt with separately pinned upstream deserialization. Those
+bounded development results leave dataset, geometry, device and clinical
+qualification open. PR #235 received the final checked source and exact tree;
+the receipt retains intermediate failures and separates software receiving from
+empirical qualification.
+
 ## Execution Records
 
 - [Active Tracks](./tracks/)
@@ -55,3 +72,11 @@ When these disagree, preserve the conflict and reconcile it before claiming comp
 - [16 November review incorporation and implementation order](./tracks/frontier-assurance_20261113/recommendations-20261116.md): renderer follow-up, dependency reuse, D0–D3 product path, selected profile composition and comparative research. Existing AcciMap [#139](https://github.com/edithatogo/rcagent/issues/139) and HEAPS [#140](https://github.com/edithatogo/rcagent/issues/140) owners retain their separate scopes. The received mapping allocates Tracks 15 and 16 through merged PR #143; current source and scientific acceptance remain distinct.
 
 Use the [bounded context pack](./context-packs/frontier-assurance.md) and [repository constraints](../CONSTRAINTS.md). Track 12 retains scientific implementation ownership; Tracks 13 and 14 add assurance and an application profile. A plan, a passing software check and an empirically qualified component are separate states.
+
+The [2 December paper observation chart increment](./reconciliation/20261202-obs-chart.md)
+adds an optional synthetic OpenCV/OCR and deterministic threshold-audit adapter.
+Its actual execution and limits are separate from the historical D5 receipt and
+do not qualify clinical charts or close the parent tracks.
+The [approved receiving continuation](./reconciliation/20261202-obs-chart-integration.md)
+records the owner's integration decision and the separate official-form
+qualification work.

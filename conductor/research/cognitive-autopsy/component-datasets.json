@@ -676,6 +676,241 @@
       "selected_revision": null,
       "sha256": null,
       "admitted": false
+    },
+    {
+      "dataset_id": "doclaynet_v1_2",
+      "name": "DocLayNet v1.2",
+      "priority": "optional_document_evidence_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://github.com/DS4SD/DocLayNet",
+        "https://doi.org/10.1145/3534678.3539043",
+        "https://cdla.io/permissive-1-0/",
+        "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md"
+      ],
+      "label_scope": [
+        "Human layout annotations: 11 classes with bounding boxes/segmentation",
+        "Page/document metadata and embedded PDF text-cell coordinates/content"
+      ],
+      "access": {
+        "status": "public_metadata_reviewed_payload_not_obtained",
+        "repo_id": "docling-project/DocLayNet-v1.2",
+        "gated_at_observation": false,
+        "metadata_observed_at": "2026-12-01T20:16:00.223894+00:00"
+      },
+      "rights": {
+        "summary": "Publisher card body states CDLA-Permissive-1.0; the selected YAML has no licence field. Retain attribution/terms and source-document provenance; absent YAML is not an absent grant.",
+        "public_mirror_permitted": false,
+        "review_status": "project_payload_admission_and_redistribution_not_approved_by_this_metadata_review"
+      },
+      "candidate_revision": "0daf93102e2efce76c3e11a274a5e0d0969391d3",
+      "candidate_release": "v1.2",
+      "split_group": "Parent PDF/document family and layout style; retain publisher splits and group derived crops/versions together",
+      "metadata_denominators": {
+        "unit": "publisher metadata page rows, not independently verified cases",
+        "train": 69375,
+        "validation": 6489,
+        "test": 4999,
+        "total_pages": 80863,
+        "independent_document_count": null,
+        "scored_attempt_count": null
+      },
+      "does_not_establish": [
+        "incident event/actor/assertion/clock gold labels",
+        "recipient-specific information availability",
+        "clinical validation",
+        "Full-page OCR/transcription gold is not established by layout annotations alone",
+        "Granite Docling training used DocLayNet material; audit parent-document and train/test overlap before evaluation"
+      ],
+      "source_metadata_receipt": {
+        "readme_sha256": "665b8f2fd0e3a8be86475779203f3e5fc27af4d8f9a3fe9850b3b8302d09cd78",
+        "readme_bytes": 5995,
+        "verification": "metadata bytes verified; dataset bytes not downloaded"
+      },
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "pubtables_1m",
+      "name": "PubTables-1M",
+      "priority": "optional_document_evidence_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://github.com/microsoft/table-transformer",
+        "https://openaccess.thecvf.com/content/CVPR2022/html/Smock_PubTables-1M_Towards_Comprehensive_Table_Extraction_From_Unstructured_Documents_CVPR_2022_paper.html",
+        "https://cdla.dev/permissive-2-0/",
+        "https://huggingface.co/datasets/bsmock/pubtables-1m/blob/35b1c097807e0b07ec5313879b85956b7b3890db/README.md"
+      ],
+      "label_scope": [
+        "Table detection boxes",
+        "Rows, columns, cells including blanks, headers and text in image/PDF coordinates",
+        "Canonicalized table structure for GriTS topology/content/location evaluation"
+      ],
+      "access": {
+        "status": "public_metadata_reviewed_payload_not_obtained",
+        "repo_id": "bsmock/pubtables-1m",
+        "gated_at_observation": false,
+        "metadata_observed_at": "2026-12-01T20:16:00.199031+00:00"
+      },
+      "rights": {
+        "summary": "Author Hub card declares CDLA-Permissive-2.0 for dataset; Microsoft links this distribution. The table-transformer MIT software licence is separate from dataset/source-document rights.",
+        "public_mirror_permitted": false,
+        "review_status": "project_payload_admission_and_redistribution_not_approved_by_this_metadata_review"
+      },
+      "candidate_revision": "35b1c097807e0b07ec5313879b85956b7b3890db",
+      "candidate_release": "author-distributed PubTables-1M archive edition",
+      "split_group": "Parent PubMed/PDF document family; keep all pages, cropped tables and derived annotations together",
+      "metadata_denominators": {
+        "unit": "publisher annotation/file counts; no archive contents inspected",
+        "table_instances": 947642,
+        "table_train": 758849,
+        "table_validation": 94959,
+        "table_test": 93834,
+        "page_instances": 575305,
+        "page_train": 460589,
+        "page_validation": 57591,
+        "page_test": 57125,
+        "source_pdf_annotation_files": 401733,
+        "scored_attempt_count": null
+      },
+      "does_not_establish": [
+        "incident event/actor/assertion/clock gold labels",
+        "recipient-specific information availability",
+        "clinical validation",
+        "This edition is not the PubTables-v2 benchmark named in Granite Vision 5.0 results",
+        "Author metadata totals are not measured held-out execution denominators"
+      ],
+      "source_metadata_receipt": {
+        "readme_sha256": "24508398ed3e345c337c08e807dc22828379c4cd6c19075e2c5dbc0038cf05a9",
+        "readme_bytes": 3018,
+        "verification": "metadata bytes verified; dataset bytes not downloaded"
+      },
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "vidore_v3_pharmaceuticals",
+      "name": "ViDoRe v3 Pharmaceuticals",
+      "priority": "optional_document_evidence_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/vidore/vidore_v3_pharmaceuticals/blob/3abd4aa8a9445fb5538a78a19ba50bd57bd22b5c/README.md",
+        "https://arxiv.org/abs/2601.08620",
+        "https://huggingface.co/datasets/vidore/vidore_v3_pharmaceuticals/blob/262e203d7c59c55947f7042812e0bcc1eee190b1/README.md"
+      ],
+      "label_scope": [
+        "Graded query-page relevance: 1 critically relevant, 2 fully relevant",
+        "Human relevant-region bounding boxes and raw reference answers",
+        "Mixed human/synthetic queries and translated variants"
+      ],
+      "access": {
+        "status": "public_metadata_reviewed_payload_not_obtained",
+        "repo_id": "vidore/vidore_v3_pharmaceuticals",
+        "gated_at_observation": false,
+        "metadata_observed_at": "2026-12-01T20:16:00.232395+00:00"
+      },
+      "rights": {
+        "summary": "Publisher applies CC-BY-4.0 to generated annotations/qrels/metadata. Original documents and OCR markdown inherit per-document publisher terms in documents_metadata.license; those values have not been inspected.",
+        "public_mirror_permitted": false,
+        "review_status": "project_payload_admission_and_redistribution_not_approved_by_this_metadata_review"
+      },
+      "candidate_revision": "262e203d7c59c55947f7042812e0bcc1eee190b1",
+      "candidate_release": "publisher-recommended end-to-end snapshot",
+      "split_group": "Parent FDA slide-deck/document plus original query family; all six query translations remain one independent query",
+      "metadata_denominators": {
+        "unit": "metadata counts at candidate revision",
+        "documents": 52,
+        "pages": 2313,
+        "translated_query_rows": 2184,
+        "underlying_queries": 364,
+        "qrel_rows": 10392,
+        "scored_attempt_count": null,
+        "current_main_observation": "3abd4aa8a9445fb5538a78a19ba50bd57bd22b5c",
+        "revision_selection_reason": "Current publisher card recommends the earlier pinned revision for end-to-end evaluation"
+      },
+      "does_not_establish": [
+        "incident event/actor/assertion/clock gold labels",
+        "recipient-specific information availability",
+        "clinical validation",
+        "OCR markdown is pipeline output, not transcription gold",
+        "Combined answers are LLM merges of human annotations; preserve raw answers and construction provenance",
+        "Public FDA-hosted slides do not by themselves establish a blanket source-document reuse grant"
+      ],
+      "source_metadata_receipt": {
+        "readme_sha256": "7e00c9a376f0ac79f5c89f7ac254b1f718413ab73e5971eda57eec1487485b06",
+        "readme_bytes": 8714,
+        "verification": "metadata bytes verified; dataset bytes not downloaded"
+      },
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "omnidocbench_v1_5",
+      "name": "OmniDocBench v1.5",
+      "priority": "optional_document_evidence_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://github.com/opendatalab/OmniDocBench",
+        "https://huggingface.co/datasets/opendatalab/OmniDocBench/tree/v1_5",
+        "https://huggingface.co/datasets/opendatalab/OmniDocBench/blob/91fe284bbfacfa687959ae3eb00846ca852aa907/README.md"
+      ],
+      "label_scope": [
+        "Block/span positions and text recognition annotations",
+        "LaTeX formulas and HTML/LaTeX table structure",
+        "Reading order, page/block attributes and paragraph continuation relationships"
+      ],
+      "access": {
+        "status": "public_metadata_reviewed_payload_not_obtained",
+        "repo_id": "opendatalab/OmniDocBench",
+        "gated_at_observation": false,
+        "metadata_observed_at": "2026-12-01T20:16:00.232539+00:00"
+      },
+      "rights": {
+        "summary": "Selected publisher dataset card restricts use to research/non-commercial purposes. The upstream code Apache-2.0 licence does not license source pages. Confirm exact dataset and source terms before payload admission.",
+        "public_mirror_permitted": false,
+        "review_status": "project_payload_admission_and_redistribution_not_approved_by_this_metadata_review"
+      },
+      "candidate_revision": "91fe284bbfacfa687959ae3eb00846ca852aa907",
+      "candidate_release": "v1_5",
+      "split_group": "Parent source-document/page family; group all crops, renderings and benchmark versions; preserve official evaluation grouping",
+      "metadata_denominators": {
+        "unit": "conflicting publisher descriptions; payload not inspected",
+        "intro_page_count": 1355,
+        "release_note_additional_pages": 374,
+        "verified_usable_pages": null,
+        "scored_attempt_count": null
+      },
+      "does_not_establish": [
+        "incident event/actor/assertion/clock gold labels",
+        "recipient-specific information availability",
+        "clinical validation",
+        "Pinned card still says 1,355 pages while v1.5 release notes describe 374 additional pages; exact usable payload denominator is unresolved",
+        "Original benchmark annotations/scores are not the DocLang-converted/revised gold used by Granite publisher evaluations",
+        "A v1_5 tag or last README commit is not a substitute for the resolved dataset revision"
+      ],
+      "source_metadata_receipt": {
+        "readme_sha256": "801de6085c50c7be2660691e3566645adbda85c549cb1404639ac9915f507bed",
+        "readme_bytes": 12368,
+        "verification": "metadata bytes verified; dataset bytes not downloaded"
+      },
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
     }
   ],
   "code_references": [
@@ -691,6 +926,11 @@
   "cross_dataset_leakage": [
     "MATRES, TimeBank, TimeBank-Dense and TempEval share parent documents; deduplicate before all split assignments.",
     "All report versions, copied notes, derived variants and synthetic renderings remain with their parent family.",
-    "Recipient-availability labels require separate explicit reference annotations; document time is not a substitute."
-  ]
+    "Recipient-availability labels require separate explicit reference annotations; document time is not a substitute.",
+    "Document pages, crops, OCR variants and translations stay in the parent-document family.",
+    "Audit Granite training overlap with DocLayNet and other parsing corpora; converted publisher gold and original benchmark gold are separate conditions.",
+    "ViDoRe translated query rows are grouped by underlying query/document; no independent-case multiplication."
+  ],
+  "updated_on": "2026-12-02",
+  "update_scope": "Four document candidates checked on 2 December 2026 Australia/Brisbane; earlier entries retain their previous observation dates."
 }

@@ -28,7 +28,8 @@ def test_full_validation_is_local_deterministic_and_matches_quality_gate() -> No
         "pytest",
     ]
     assert all(
-        command[-3:] == ("tools", "tests", "adapters/ctg_evidence") for command in CHECKS[:3]
+        command[-4:] == ("tools", "tests", "adapters/ctg_evidence", "adapters/obs_chart_evidence")
+        for command in CHECKS[:3]
     )
     command_text = " ".join(part for command in CHECKS for part in command).lower()
     assert all(
