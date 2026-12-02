@@ -72,3 +72,11 @@ When these disagree, preserve the conflict and reconcile it before claiming comp
 - [16 November review incorporation and implementation order](./tracks/frontier-assurance_20261113/recommendations-20261116.md): renderer follow-up, dependency reuse, D0–D3 product path, selected profile composition and comparative research. Existing AcciMap [#139](https://github.com/edithatogo/rcagent/issues/139) and HEAPS [#140](https://github.com/edithatogo/rcagent/issues/140) owners retain their separate scopes. The received mapping allocates Tracks 15 and 16 through merged PR #143; current source and scientific acceptance remain distinct.
 
 Use the [bounded context pack](./context-packs/frontier-assurance.md) and [repository constraints](../CONSTRAINTS.md). Track 12 retains scientific implementation ownership; Tracks 13 and 14 add assurance and an application profile. A plan, a passing software check and an empirically qualified component are separate states.
+
+The [2 December paper observation chart increment](./reconciliation/20261202-obs-chart.md)
+adds an optional synthetic OpenCV/OCR and deterministic threshold-audit adapter.
+Its actual execution and limits are separate from the historical D5 receipt and
+do not qualify clinical charts or close the parent tracks.
+The [approved receiving continuation](./reconciliation/20261202-obs-chart-integration.md)
+records the owner's integration decision and the separate official-form
+qualification work.

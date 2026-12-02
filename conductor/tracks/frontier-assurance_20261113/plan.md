@@ -113,3 +113,13 @@ Revert individual implementation commits or disable an optional adapter; preserv
 
 These bounded code and planning tasks are delivered in [PR #225](https://github.com/edithatogo/rcagent/pull/225), whose receiving record carries the final integration checks. They refine existing work packages. Checkpoint B, device measurements,
 model execution and clinical validation remain open until separate receipts.
+
+## Paper observation chart increment — 2 December 2026
+
+- [~] D0–D5 / Track 14 DR-17: implement and validate the optional deterministic
+  [observation-chart adapter](../../../adapters/obs_chart_evidence/README.md)
+  against an original synthetic colour grid. Preserve the historical Q-ADDS
+  profile, SAGO non-additivity, source-region provenance and explicit gaps.
+  The [bounded receiving record](../../reconciliation/20261202-obs-chart.md)
+  owns actual verification and limitations; this does not close FAW12/D5 or
+  clinical qualification.
