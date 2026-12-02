@@ -109,6 +109,54 @@ Agent reviews cover implementation, numerical boundaries, schema integrity
 and integration scopes. They are not independent human review or clinical,
 model, device or empirical qualification.
 
+## First hosted integration result
+
+[Quality run 46824223260](https://github.com/edithatogo/rcagent/actions/runs/46824223260)
+tested head `1234f6cec21853ddb90c063634f126754538aff4` and tree
+`7bd9a4411e462fddd5777fa89f292542f2806192`. It completed with failure. The
+generated merge checkout had the same tree as the published head.
+
+| Job | Actual result | Branch coverage |
+|---|---|---|
+| Linux / Python 3.15.2 | 4,961 passed; zero skips | 95.04% |
+| Linux / Python 3.11 | 4,961 passed; zero skips | 95.04% |
+| macOS | 4,943 passed; 17 skipped; one failed | 94.45% |
+| Windows | 4,682 passed; 278 skipped; one failed | 90% displayed; existing union deferral |
+| Required four-platform union | Skipped after platform failure | No accepted union result |
+| Aggregate acceptance | Failed | Not accepted |
+
+Both platform failures were the final encoded-PNG equality assertion in
+`test_optional_native_producer_when_runtime_is_present`. Its preceding exact
+text check passed. Installing the shared PDF runtime made this inherited
+optional producer test run on all four platforms. This result establishes
+different PNG files; it does not establish whether decoded pixels differ.
+The adapter tests did not produce these failures.
+
+Patch coverage passed at 92.41%. All 24 release-boundary mutants were killed,
+the 300-iteration synthetic profile passed, and prose lint passed. These
+successful jobs do not replace the failed matrix and skipped union.
+
+The frozen native-document recipe identifies its PNGs as fixed input views,
+not independent rendering gold. The historical experiment records one Linux
+runtime's byte equality. The evaluator separately binds each observation to
+the original PNG bytes supplied for that run. A local counterexample changes
+only lossless encoding and PNG text metadata: both files differ while their
+RGB modes, 512 by 384 dimensions and all decoded pixels remain identical.
+
+The corrected test checks exact decoded pixels, verified PNG format, mode,
+dimensions and page inventory, while retaining original-byte observation and
+grounding hashes. Three new controls accept a different lossless encoding with
+matching current-byte hashes, reject stale hashes for identical pixels, and
+reject a one-pixel change. Mismatch diagnostics contain hashes and a difference
+bounding box rather than PNG payloads. The 44-case native-document suite passes
+locally with zero skips, including the actual renderer. Ruff, formatting, ty and
+strict basedpyright pass with no typing diagnostics.
+
+No frozen research file, production evaluator, dependency, platform exception,
+skip condition or tolerance is changed. The corrected test file's hash and local
+results are retained in the follow-up JSON; the spirometry manifest is unchanged.
+macOS and Windows execution is still required to establish pixel equality.
+
 ## Offline-security dependency and wake condition
 
 The existing owner is

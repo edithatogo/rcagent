@@ -113,11 +113,129 @@
       "unscoped_prior_head_check": "Reports pre-existing whitespace in two PDFs inherited byte-identically from master; no research artifact bytes were changed."
     },
     "full_local_suite_claimed": false,
-    "environment_probe": "Unix-domain socket creation still denied with PermissionError: [Errno 1] Operation not permitted; prior failing suites were not repeated just to reconfirm the restriction."
+    "environment_probe": "Unix-domain socket creation still denied with PermissionError: [Errno 1] Operation not permitted; prior failing suites were not repeated just to reconfirm the restriction.",
+    "native_png_contract_followup": {
+      "path": "tests/test_native_document_probe.py",
+      "sha256": "6e1cb7711a9cadec59adf51973b23201784a5bbd5b3965deb53955c590ec1dc4",
+      "command": "uv run --no-sync python -m pytest -q tests/test_native_document_probe.py",
+      "passed": 44,
+      "skipped": 0,
+      "seconds": 0.47,
+      "actual_native_producer_executed": true,
+      "added_regression_cases": 3,
+      "counterexample": "Different lossless PNG encoding and metadata preserve RGB mode, 512x384 dimensions and every decoded pixel while changing both file byte sequences.",
+      "acceptance": [
+        "identical complete page inventory",
+        "verified PNG containers",
+        "exact mode and dimensions",
+        "exact decoded pixel bytes",
+        "observation hashes bound to original current-run PNG bytes"
+      ],
+      "negative_controls": [
+        "one changed pixel rejected",
+        "stale original-byte hashes rejected even for identical decoded pixels"
+      ],
+      "alternate_lossless_encoding_with_current_hashes_accepted": true,
+      "ruff_and_format": "passed",
+      "ty": "passed",
+      "basedpyright": {
+        "errors": 0,
+        "warnings": 0,
+        "notes": 0
+      },
+      "production_and_frozen_research_files_changed": false,
+      "platform_exceptions_or_new_skips_added": false,
+      "pixel_tolerance_or_normalization_added": false,
+      "hosted_macos_windows_pixel_equality_established": false,
+      "spirometry_source_manifest_unchanged": true,
+      "independent_review": {
+        "result": "no blocking defect",
+        "focused_passed": 44,
+        "focused_skipped": 0,
+        "focused_seconds": 0.56,
+        "additional_in_memory_checks": [
+          "returned grounding-page hashes equal original current PNG byte hashes",
+          "missing and additional page identities rejected",
+          "non-PNG content rejected",
+          "different modes and dimensions rejected",
+          "one-channel one-intensity-level pixel change rejected"
+        ],
+        "production_and_frozen_file_manifest_sha256": "d68e86580fd9063b07f6e92eb8df8daf1afc9ede0b97331774f44cfd9b3d7483",
+        "production_and_frozen_file_manifest_count": 9,
+        "production_and_frozen_manifest_unchanged": true
+      }
+    }
   },
   "hosted_validation": {
-    "status_at_recording": "new exact-head execution required after publication",
-    "authority": "https://github.com/edithatogo/rcagent/pull/231/checks"
+    "status_at_recording": "First integration run failed; the bounded native-PNG test correction requires a new exact-head hosted run after publication.",
+    "authority": "https://github.com/edithatogo/rcagent/pull/231/checks",
+    "first_integration_run": {
+      "run_id": 46824223260,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/46824223260",
+      "head": "1234f6cec21853ddb90c063634f126754538aff4",
+      "tree": "7bd9a4411e462fddd5777fa89f292542f2806192",
+      "generated_merge_checkout": "5b545ea6889a385a364796d65c543bb0c125451e",
+      "merge_checkout_tree_matches_head": true,
+      "conclusion": "failure",
+      "completed_at_utc": "2026-12-02T06:33:02Z",
+      "matrix": [
+        {
+          "platform": "linux",
+          "python": "3.15.2",
+          "job_id": 143265180881,
+          "conclusion": "success",
+          "passed": 4961,
+          "skipped": 0,
+          "failed": 0,
+          "coverage_percent": 95.04
+        },
+        {
+          "platform": "linux",
+          "python": "3.11",
+          "job_id": 143265180924,
+          "conclusion": "success",
+          "passed": 4961,
+          "skipped": 0,
+          "failed": 0,
+          "coverage_percent": 95.04
+        },
+        {
+          "platform": "macos",
+          "job_id": 143265180900,
+          "conclusion": "failure",
+          "passed": 4943,
+          "skipped": 17,
+          "failed": 1,
+          "coverage_percent": 94.45
+        },
+        {
+          "platform": "windows",
+          "job_id": 143265180917,
+          "conclusion": "failure",
+          "passed": 4682,
+          "skipped": 278,
+          "failed": 1,
+          "coverage_display_percent": 90,
+          "floor_deferred_to_required_union": true
+        }
+      ],
+      "failing_test": "tests/test_native_document_probe.py::test_optional_native_producer_when_runtime_is_present",
+      "failure": "Encoded PNG bytes differed from frozen input files; the preceding exact text assertion passed. Decoded-pixel equivalence remained unverified.",
+      "union_conclusion": "skipped",
+      "aggregate_conclusion": "failure",
+      "patch_coverage_percent": 92.41,
+      "patch_coverage_conclusion": "success",
+      "mutation": {
+        "generated": 24,
+        "killed": 24,
+        "conclusion": "success"
+      },
+      "profile": {
+        "iterations": 300,
+        "conclusion": "success"
+      },
+      "vale_conclusion": "success"
+    }
   },
   "integration_review": {
     "resolved_conflict_paths": [
@@ -167,7 +285,14 @@
     "wake_condition": "Existing owner provides qualified image/release and an online runner eligible for rcagent; current-head security job executes with retained conclusion and artifacts.",
     "branch_protection_requiredness": "Unverified; prior integration read returned HTTP 403.",
     "runner_credentials_or_routes_changed": false,
-    "duplicate_central_workstream_created": false
+    "duplicate_central_workstream_created": false,
+    "subsequent_observation": {
+      "head": "1234f6cec21853ddb90c063634f126754538aff4",
+      "run_id": 46824223739,
+      "job_id": 143265181009,
+      "status": "queued",
+      "assigned_runner": ""
+    }
   },
   "agent_review": {
     "reviewer_class": "agent panel",
@@ -177,7 +302,9 @@
       "quality implementation",
       "numerical cross-review",
       "independent integrity and integration review",
-      "root PDF reproduction and integration"
+      "root PDF reproduction and integration",
+      "native PNG contract implementation",
+      "independent native PNG test review"
     ],
     "limitation": "Shared orchestration and tool environment; not independent human review or empirical/clinical qualification."
   }
