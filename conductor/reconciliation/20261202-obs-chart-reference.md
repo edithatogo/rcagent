@@ -125,6 +125,24 @@ Its review-record SHA-256 is
 These are agent engineering reviews with shared model/context limitations,
 not independent human or clinical validation.
 
+### First hosted attempt and portability repair
+
+The first follow-up source `57c62d3d7aa996a67b4c29d4f54c21062e97428a`, tested
+through merge `b532606c2668e60b380a72a9900c805476e7d0d8`, exposed a Windows
+static-check defect in [Quality 46780494039](https://github.com/edithatogo/rcagent/actions/runs/46780494039).
+The `ty` gate rejected the FIFO test's direct `os.mkfifo` reference before pytest
+ran. The pytest Windows marker controlled runtime admission but did not narrow
+the API for static analysis. Root reproduced that diagnostic and the matching
+Windows-target basedpyright failure locally.
+
+A test-only explicit Windows branch now states the same existing FIFO exclusion
+inside the function. The marker, Linux FIFO execution and rejection assertion
+are retained. Windows-target ty and basedpyright pass, and the 106 focused tests
+still execute and pass on Linux. Producer, receipt, lock, availability category
+and repository gates are unchanged. The local full-run receipt above predates
+this test-only repair; final hosted validation must check the new source. Keep
+the failed attempt rather than replacing it with an earlier successful job.
+
 ## Source and capability gaps
 
 Queensland Health's [D-WTS01 instruction](https://www.health.qld.gov.au/__data/assets/pdf_file/0024/735117/d-wts01.pdf),

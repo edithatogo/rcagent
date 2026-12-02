@@ -477,6 +477,10 @@ def test_symlink_is_not_admitted(tmp_path: Path) -> None:
 
 @pytest.mark.skipif(os.name == "nt", reason="FIFO admission is Unix-specific")
 def test_fifo_is_rejected_without_waiting_for_writer(tmp_path: Path) -> None:
+    # The decorator controls execution; the explicit branch also narrows the
+    # platform API for static checkers that do not interpret pytest markers.
+    if sys.platform == "win32":
+        pytest.skip("FIFO admission is Unix-specific")
     path = tmp_path / "fifo"
     os.mkfifo(path)
     with pytest.raises(ReferenceSourceError, match="size or file type"):
