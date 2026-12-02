@@ -70,7 +70,7 @@ time in this programme.
   discriminating tests, source/execution/browser distinctions and three-role review.
 - [ ] Execute the new audit against the twelve implementations, retain actual
   results, and verify applicable hosted checks and receiving state.
-- [ ] Reconcile #139 and #162–190 with exact implementation/native-reuse PRs,
+- [x] Reconcile #139 and #162–190 with exact implementation/native-reuse PRs,
   commits and the skill/audit delivery; preserve unmet method criteria.
 - [x] Assess further diagrams against primary method sources and existing
   profiles in [the candidate note](./additional-diagrams-20261202.md).

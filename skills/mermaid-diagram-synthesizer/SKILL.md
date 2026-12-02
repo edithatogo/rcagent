@@ -53,14 +53,16 @@ node skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs
 ```
 
 This inventories source and reports execution gates as `not_run`. After installing
-the package's locked dependencies with `npm ci --ignore-scripts`, run:
+the package's locked dependencies with
+`npm --prefix packages/mermaid-investigation-diagrams ci --ignore-scripts`, run:
 
 ```sh
 node skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs \
   --execute --output quality-artifacts/mermaid-audit
 ```
 
-To include actual browser qualification after Chromium is provisioned:
+Inside the repository's hosted GitHub Actions qualification environment, after
+Chromium is provisioned, include actual browser qualification with:
 
 ```sh
 node skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs \
@@ -68,8 +70,10 @@ node skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs \
 ```
 
 Use a fresh output directory for each evidence run. `--repo` selects a different
-checkout. Execution mode requires a POSIX host for bounded process-tree cleanup;
-source inventory is also available on Windows. Review executable source before running its tests; the runner executes
+checkout. Execution mode requires a POSIX host for supervised command cleanup;
+source inventory is also available on Windows. The existing browser harness is
+hosted-only; do not spoof CI environment variables to bypass that boundary.
+Review executable source before running its tests; the runner executes
 project code with the caller's permissions and is not a security sandbox. It
 does not install dependencies, call a model or contact GitHub. Do not mix live
 source edits with an execution run; a source change invalidates that run's identity.

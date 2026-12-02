@@ -29,16 +29,22 @@ into fresh execution, native upstream support or operational qualification.
 ## Owned files and exclusions
 
 Own the new `skills/mermaid-diagram-synthesizer/`, its package test and audit
-commands, narrow navigation/current-status documentation, and this Track 18
+commands, the existing hosted browser job's audit invocation and receipt upload,
+narrow navigation/current-status documentation, and this Track 18
 increment's records. Root owns integration, GitHub issue updates and receiving.
 The implementation worker owns only the audit script/catalogue/test/package
 commands. Separate reviewers assess acceptance, evidence integrity and safety.
 
 Keep the portable investigation skill, canonical schemas, admitted templates,
-existing diagram behavior, dependency locks, workflows, thresholds, protections
+existing diagram behavior, dependency locks, underlying gate commands, thresholds, protections
 and other adapter lanes unchanged. Use existing synthetic/public inputs. No
 model/provider calls, private cases, new diagram engines, upstream messages,
 release, marketplace installation or deployment are in this increment.
+
+The hosted browser job now invokes the same existing gates through the audit
+runner and uploads its source-bound receipt. This narrow wiring change exercises
+the new audit's actual browser path and reviewed process/output handling; it
+does not weaken the browser suite, change thresholds or permit local navigation.
 
 ## Reading and checks
 

@@ -63,7 +63,9 @@ jobs:
       - name: Install pinned Playwright Chromium and system dependencies
         run: npx --no-install playwright install --with-deps chromium
       - name: Qualify actual Mermaid rendering and keyboard access
-        run: npm run test:browser
+        run: >-
+          node ../../skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs
+          --execute --browser --output artifacts/skill-audit
       - name: Retain browser reports, SVGs and failure traces
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -73,4 +75,5 @@ jobs:
             packages/mermaid-investigation-diagrams/playwright-report/
             packages/mermaid-investigation-diagrams/test-results/
             packages/mermaid-investigation-diagrams/artifacts/browser-results.json
+            packages/mermaid-investigation-diagrams/artifacts/skill-audit/
           retention-days: 14

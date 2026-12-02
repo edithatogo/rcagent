@@ -10,9 +10,12 @@ Playwright execution. It does not install packages or browsers, fetch GitHub,
 call models or change implementation files. Tests/builds create ordinary ignored
 outputs; reports and command logs go to the selected directory.
 
-Execution mode requires a POSIX host so that a timeout terminates the subprocess
-group. Windows supports source inventory; `--execute` rejects before launching
-project code there. Hosted execution uses the existing Ubuntu workflow.
+Execution mode requires a POSIX host for command supervision and observed
+descendant cleanup. This is not escape-proof process isolation for hostile code.
+Windows supports source inventory; `--execute` rejects before launching project
+code there. Actual browser execution is restricted by the existing harness to
+hosted GitHub Actions; Chromium installation alone does not permit a local run.
+Do not spoof CI environment variables. Hosted execution uses the Ubuntu workflow.
 
 Use locked dependencies and a fresh output directory. Inspect current scripts
 before execution. Do not run tests from an untrusted checkout under the assumption
@@ -24,10 +27,13 @@ that the runner provides sandbox isolation.
   documentation, example and focused test. Validate the declared keyword and
   catalogue/registry agreement. Hash the actual source, tests, scripts, lockfiles,
   workflow and skill. An absent, malformed or drifting catalogue fails.
-- **Execution:** record the fixed argv command, actual exit/result, timing and
+- **Execution:** validate generated output trees, remove disposable compiled
+  output and require a fresh build with emitted JavaScript and declarations for
+  the snapshotted TypeScript sources before the test gates. Record the fixed argv command, actual exit/result, timing and
   log identity. Source-only gates remain `not_run`; a missing binary, timeout,
   incomplete output or failed requested command does not become a pass.
-- **Source identity:** record HEAD and scoped dirty state alongside content
+- **Source identity:** record the actual running auditor's path and hash, requiring
+  agreement with the target checkout. Record HEAD and scoped dirty state alongside content
   hashes. Check source again after execution. Hashes identify content but do not
   prove correctness, provenance of an external claim or independent review.
 - **Browser:** use actual retained browser results. A discovered matrix or an

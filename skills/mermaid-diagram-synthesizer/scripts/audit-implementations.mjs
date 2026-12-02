@@ -3,19 +3,28 @@
 import { createHash } from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync,
-  unlinkSync, writeFileSync } from 'node:fs';
+  opendirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PACKAGE = 'packages/mermaid-investigation-diagrams';
 const SKILL = 'skills/mermaid-diagram-synthesizer';
 const CATALOGUE = `${SKILL}/references/implementation-catalogue.json`;
+const AUDITOR = `${SKILL}/scripts/audit-implementations.mjs`;
+const RUNNING_AUDITOR_PATH = realpathSync(fileURLToPath(import.meta.url));
+const RUNNING_AUDITOR_HASH = createHash('sha256').update(readFileSync(RUNNING_AUDITOR_PATH)).digest('hex');
 const WORKFLOW = '.github/workflows/mermaid-diagrams.yml';
 const IGNORED = new Set(['node_modules', 'dist', 'artifacts', 'test-results', 'playwright-report']);
 const MAX_FILE = 8 * 1024 * 1024;
 const MAX_TOTAL = 64 * 1024 * 1024;
 const MAX_FILES = 4096;
 const MAX_LOG = 16 * 1024 * 1024;
+const MAX_OUTPUT_ENTRIES = 8192;
+const MAX_OUTPUT_DEPTH = 32;
+const PROCESS_POLL_MS = 100;
+const CLEANUP_GRACE_MS = 500;
+const CLEANUP_LIMIT_MS = 3000;
+const PIPE_DRAIN_MS = 1000;
 const EXPECTED = [
   ['bowtie', 169, 212], ['faulttree', 175, 213], ['eventtree', 176, 214],
   ['causalloop', 177, 215], ['xmrchart', 178, 216], ['fram', 179, 217],
@@ -35,6 +44,7 @@ const GATES = [
   { id: 'example_rendering', script: 'render:examples', timeout_ms: 10 * 60_000 },
   { id: 'browser_execution', script: 'test:browser', timeout_ms: 20 * 60_000 },
 ];
+const FRESH_BUILD = { id: 'fresh_build', script: 'build', timeout_ms: 5 * 60_000 };
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const sorted = values => [...values].sort();
 const equalSet = (left, right) => JSON.stringify(sorted(left)) === JSON.stringify(sorted(right));
@@ -254,16 +264,82 @@ function installedVersions(root, lock) {
 }
 
 function checkGeneratedDirectories(root) {
+  let entries = 0;
+  const visit = (filename, relative, depth) => {
+    if (++entries > MAX_OUTPUT_ENTRIES || depth > MAX_OUTPUT_DEPTH) {
+      throw new Error('Generated output traversal exceeds the 8192-entry or 32-level bound');
+    }
+    const stat = lstatSync(filename);
+    if (stat.isSymbolicLink()) throw new Error(`Symlink generated output is not admitted: ${relative}`);
+    if (stat.isDirectory()) {
+      const directory = opendirSync(filename);
+      try {
+        for (let entry; (entry = directory.readSync()) !== null;) {
+          visit(path.join(filename, entry.name), `${relative}/${entry.name}`, depth + 1);
+        }
+      } finally { directory.closeSync(); }
+    } else if (!stat.isFile() || stat.nlink !== 1) {
+      throw new Error(`Generated output must be a regular file with one link: ${relative}`);
+    }
+  };
   for (const name of ['dist', 'artifacts', 'test-results', 'playwright-report']) {
     const relative = `${PACKAGE}/${name}`;
-    if (existsSync(path.join(root, relative))) {
+    if (lstatSync(path.join(root, relative), { throwIfNoEntry: false })) {
       const filename = checkedPath(root, relative);
       if (!lstatSync(filename).isDirectory()) throw new Error(`Generated output is not a directory: ${relative}`);
+      visit(filename, relative, 0);
     }
   }
+  return { inspected_entries: entries, entry_limit: MAX_OUTPUT_ENTRIES, depth_limit: MAX_OUTPUT_DEPTH };
 }
 
-async function executeGate(gate, root, directory, cli) {
+function buildEvidence(root, source) {
+  checkGeneratedDirectories(root);
+  const sources = source.files.filter(file => file.path.startsWith(`${PACKAGE}/src/`) &&
+    file.path.endsWith('.ts') && !file.path.endsWith('.d.ts'));
+  if (!sources.length) throw new Error('Fresh build has no snapshotted TypeScript sources');
+  const files = sources.flatMap(sourceFile => ['.js', '.d.ts'].map(extension => {
+    const relative = sourceFile.path.replace(`${PACKAGE}/src/`, `${PACKAGE}/dist/`).replace(/\.ts$/u, extension);
+    try {
+      const bytes = readSource(root, relative);
+      return { source: sourceFile.path, source_sha256: sourceFile.sha256, path: relative, sha256: hash(bytes), bytes: bytes.length };
+    } catch (error) { throw new Error(`Fresh build did not emit required output ${relative}: ${error.message}`); }
+  }));
+  return { source_files: sources.length, emitted_files: files.length, sha256: hash(JSON.stringify(files)), files };
+}
+
+function auditorIdentity(source) {
+  const target = source.files.find(file => file.path === AUDITOR);
+  let unchanged = false;
+  try { unchanged = hash(readFileSync(RUNNING_AUDITOR_PATH)) === RUNNING_AUDITOR_HASH; } catch { /* Report an unavailable running file. */ }
+  return { path: RUNNING_AUDITOR_PATH, sha256: RUNNING_AUDITOR_HASH, target_path: AUDITOR,
+    target_sha256: target?.sha256 ?? null, matches_target: target?.sha256 === RUNNING_AUDITOR_HASH,
+    unchanged_on_disk: unchanged };
+}
+
+function processTable() {
+  const output = execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,pgid=,lstart=,stat='],
+    { encoding: 'utf8', timeout: 1000, maxBuffer: 1024 * 1024, env: { ...process.env, LC_ALL: 'C' },
+      stdio: ['ignore', 'pipe', 'pipe'] });
+  const rows = output.trim().split('\n');
+  if (rows.length > MAX_FILES) throw new Error('Process supervision exceeds the 4096-process bound');
+  const table = new Map();
+  for (const row of rows) {
+    const match = row.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+([A-Za-z]{3}\s+[A-Za-z]{3}\s+\d+\s+\d{2}:\d{2}:\d{2}\s+\d{4})\s+(\S+)\s*$/u);
+    if (!match) throw new Error('Unsupported POSIX process-table output');
+    table.set(Number(match[1]), { pid: Number(match[1]), parent: Number(match[2]), group: Number(match[3]),
+      birth: match[4].replace(/\s+/gu, ' '), live: !/^[ZX]/u.test(match[5]) });
+  }
+  return table;
+}
+
+/** Fixed npm gates only; the optional shorter timeout supports focused cleanup regressions. */
+export async function executeGate(gate, root, directory, cli) {
+  const known = [FRESH_BUILD, ...GATES].find(candidate => candidate.id === gate.id && candidate.script === gate.script);
+  if (!known || !Number.isInteger(gate.timeout_ms) || gate.timeout_ms < 1 || gate.timeout_ms > known.timeout_ms) {
+    throw new Error('Unknown gate or unbounded command timeout');
+  }
+  processTable(); // Fail before launch when bounded POSIX observation is unavailable.
   const argv = [cli, '--offline', '--ignore-scripts', 'run', gate.script];
   const chunks = [];
   let bytes = 0;
@@ -272,32 +348,96 @@ async function executeGate(gate, root, directory, cli) {
   const startedAt = new Date().toISOString();
   const result = await new Promise(resolve => {
     const child = spawn(process.execPath, argv, { cwd: path.join(root, PACKAGE), shell: false,
-      detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'],
+      detached: true, stdio: ['ignore', 'pipe', 'pipe'],
       env: { ...process.env, npm_config_offline: 'true', npm_config_ignore_scripts: 'true', npm_config_audit: 'false', npm_config_fund: 'false', NO_COLOR: '1' } });
-    const stop = () => {
-      try {
-        if (process.platform !== 'win32' && child.pid) process.kill(-child.pid, 'SIGKILL');
-        else child.kill('SIGKILL');
-      } catch { /* The process may already have closed. */ }
+    const observed = new Map();
+    const errors = [];
+    let stopping = false;
+    let exitCode = null;
+    let exitSignal = null;
+    let spawnError = null;
+    let closed = false;
+    let resolveClosed;
+    const closeEvent = new Promise(done => { resolveClosed = done; });
+    const observe = () => {
+      const table = processTable();
+      const rootProcess = table.get(child.pid);
+      if (rootProcess && !observed.has(child.pid)) observed.set(child.pid, rootProcess.birth);
+      let changed;
+      do {
+        changed = false;
+        for (const current of table.values()) {
+          const parent = table.get(current.parent);
+          if (observed.get(current.pid) !== current.birth && parent && observed.get(parent.pid) === parent.birth) {
+            if (observed.size >= MAX_FILES) throw new Error('Observed descendants exceed the 4096-process bound');
+            observed.set(current.pid, current.birth);
+            changed = true;
+          }
+        }
+      } while (changed);
+      return [...table.values()].filter(current => current.live && observed.get(current.pid) === current.birth);
     };
-    const timer = setTimeout(() => { timedOut = true; stop(); }, gate.timeout_ms);
+    const signal = (live, name) => {
+      for (const current of live) {
+        try { process.kill(current.group === current.pid ? -current.pid : current.pid, name); }
+        catch (error) { if (error.code !== 'ESRCH') errors.push(`Signal ${name}: ${error.message}`); }
+      }
+    };
+    const stop = async () => {
+      if (stopping) return;
+      stopping = true;
+      clearTimeout(timer);
+      clearInterval(monitor);
+      const start = performance.now();
+      let remaining = [];
+      let verified = false;
+      do {
+        try {
+          remaining = observe();
+          if (!remaining.length) { verified = true; break; }
+          signal(remaining, performance.now() - start < CLEANUP_GRACE_MS ? 'SIGTERM' : 'SIGKILL');
+        } catch (error) { errors.push(`Process observation: ${error.message}`); }
+        await new Promise(done => setTimeout(done, PROCESS_POLL_MS));
+      } while (performance.now() - start < CLEANUP_LIMIT_MS);
+      // Drain final output on normal exit, but do not wait forever for inherited pipe descriptors.
+      const drained = closed || await new Promise(done => {
+        const drainTimer = setTimeout(() => done(false), PIPE_DRAIN_MS);
+        void closeEvent.then(() => { clearTimeout(drainTimer); done(true); });
+      });
+      if (!drained) errors.push('Command pipes did not close within the bounded drain period');
+      child.stdout.destroy();
+      child.stderr.destroy();
+      child.unref();
+      resolve({ exit_code: exitCode, signal: exitSignal, error: spawnError,
+        cleanup: { status: verified && !errors.length ? 'passed' : 'failed', observed_processes: observed.size,
+          remaining_pids: remaining.map(current => current.pid), errors: [...new Set(errors)],
+          grace_ms: CLEANUP_GRACE_MS, limit_ms: CLEANUP_LIMIT_MS, pipe_drain_ms: PIPE_DRAIN_MS,
+          pipes_drained: drained } });
+    };
+    const timer = setTimeout(() => { timedOut = true; void stop(); }, gate.timeout_ms);
+    const monitor = setInterval(() => {
+      try { observe(); } catch (error) { errors.push(`Process observation: ${error.message}`); void stop(); }
+    }, PROCESS_POLL_MS);
     const append = chunk => {
       bytes += chunk.length;
-      if (bytes > MAX_LOG) { exceeded = true; stop(); return; }
+      if (bytes > MAX_LOG) { exceeded = true; void stop(); return; }
       chunks.push(chunk);
     };
     child.stdout.on('data', append);
     child.stderr.on('data', append);
-    child.on('error', error => { clearTimeout(timer); resolve({ exit_code: null, signal: null, error: error.message }); });
-    child.on('close', (exit_code, signal) => { clearTimeout(timer); resolve({ exit_code, signal, error: null }); });
+    child.on('error', error => { spawnError = error.message; void stop(); });
+    child.on('exit', (code, reason) => { exitCode = code; exitSignal = reason; void stop(); });
+    child.on('close', () => { closed = true; resolveClosed(); });
+    try { observe(); } catch (error) { errors.push(`Process observation: ${error.message}`); void stop(); }
   });
   const log = Buffer.concat(chunks);
   const filename = `${gate.id}.log`;
   writeFileSync(path.join(directory, filename), log, { flag: 'wx' });
   return { id: gate.id, script: gate.script, requested: true,
-    status: timedOut ? 'timed_out' : exceeded ? 'output_limit' : result.error ? 'unavailable' : result.exit_code === 0 ? 'passed' : 'failed',
+    status: result.cleanup.status !== 'passed' ? 'cleanup_failed' : timedOut ? 'timed_out' : exceeded ? 'output_limit' : result.error ? 'unavailable' : result.exit_code === 0 ? 'passed' : 'failed',
     command: [process.execPath, ...argv], cwd: PACKAGE, started_at: startedAt, finished_at: new Date().toISOString(),
-    ...result, timeout_ms: gate.timeout_ms, log: { path: filename, bytes: log.length, sha256: hash(log), truncated: exceeded } };
+    ...result, timeout_ms: gate.timeout_ms, timed_out: timedOut, output_limit_exceeded: exceeded,
+    log: { path: filename, bytes: log.length, sha256: hash(log), truncated: exceeded } };
 }
 
 function preservePrevious(root, directory, gate) {
@@ -378,7 +518,8 @@ export async function runAudit({ repo, output = null, execute = false, browser =
   const report = { schema_version: 1, audited_at: new Date().toISOString(), repository: 'edithatogo/rcagent',
     scope: 'rcagent external-diagram source inventory and explicitly requested local engineering checks',
     source_revision: before.git, source_snapshot: before.source, declared_versions: before.declared_versions,
-    inventory: before.inventory, installed_versions: null,
+    inventory: before.inventory, installed_versions: null, auditor: auditorIdentity(before.source),
+    fresh_build: { id: FRESH_BUILD.id, script: FRESH_BUILD.script, requested: execute, status: 'not_run', reason: 'Not requested' },
     gates: GATES.map(gate => ({ id: gate.id, script: gate.script,
       requested: execute && (gate.id !== 'browser_execution' || browser), status: 'not_run', reason: 'Not requested' })),
     claims: { structural_inventory_complete: before.inventory.status === 'passed', requested_checks_passed: false,
@@ -390,20 +531,34 @@ export async function runAudit({ repo, output = null, execute = false, browser =
       'Execution reuses existing synthetic tests and their finite scope; a pass does not qualify all possible inputs.',
       'npm offline mode prevents dependency fetching; this is not network sandboxing. The browser harness uses local loopback.',
       'Installed dependency versions are compared with the lock; this is not a full node_modules integrity verification.',
+      'POSIX cleanup supervises observed process identities; descendants reparented before observation and hostile PID races are outside this trusted-code boundary.',
+      'Generated-output checks precede commands but do not isolate the checkout from concurrent filesystem changes; do not edit or run another producer during the audit.',
     ], findings: [] };
   let stopped = before.inventory.status !== 'passed';
   let cli;
   if (execute && !stopped) {
     try {
+      if (!report.auditor.matches_target || !report.auditor.unchanged_on_disk) {
+        throw new Error('Executing auditor must match the target checkout auditor and remain unchanged on disk');
+      }
       cli = npmCli();
       report.installed_versions = installedVersions(before.root, before.lock);
-      checkGeneratedDirectories(before.root);
+      report.generated_output_preflight = checkGeneratedDirectories(before.root);
+      rmSync(path.join(before.root, PACKAGE, 'dist'), { recursive: true, force: true });
+      report.fresh_build = await executeGate(FRESH_BUILD, before.root, directory, cli);
+      report.fresh_build.cleaned_dist = true;
+      if (report.fresh_build.status === 'passed') {
+        try { report.fresh_build.evidence = buildEvidence(before.root, before.source); }
+        catch (error) { report.fresh_build.status = 'incomplete'; report.fresh_build.reason = error.message; }
+      }
+      stopped = report.fresh_build.status !== 'passed';
     }
     catch (error) {
-      report.gates[0] = { ...report.gates[0], status: 'unavailable', reason: error.message };
+      report.fresh_build = { ...report.fresh_build, status: 'unavailable', reason: error.message };
       stopped = true;
     }
   }
+  if (execute && report.fresh_build.status === 'not_run') report.fresh_build.reason = 'Source inventory did not pass';
   for (let index = 0; index < GATES.length; index++) {
     const gate = GATES[index];
     if (!report.gates[index].requested) continue;
@@ -412,6 +567,10 @@ export async function runAudit({ repo, output = null, execute = false, browser =
       continue;
     }
     try {
+      checkGeneratedDirectories(before.root);
+      if (buildEvidence(before.root, before.source).sha256 !== report.fresh_build.evidence.sha256) {
+        throw new Error('Fresh compiled output changed before the requested gate');
+      }
       preservePrevious(before.root, directory, gate);
       const result = await executeGate(gate, before.root, directory, cli);
       report.gates[index] = result;
@@ -426,9 +585,18 @@ export async function runAudit({ repo, output = null, execute = false, browser =
     }
   }
   const after = auditSource(before.root);
+  report.auditor.unchanged_on_disk = auditorIdentity(before.source).unchanged_on_disk;
+  if (execute && !report.auditor.unchanged_on_disk) report.findings.push('Executing auditor changed or became unavailable during the audit');
   report.source_unchanged = before.source.sha256 === after.source.sha256 && before.git.commit === after.git.commit;
   if (!report.source_unchanged || after.inventory.status !== 'passed') report.findings.push('Audited source changed or became incomplete during the audit');
-  for (const gate of report.gates) {
+  report.compiled_output_unchanged = null;
+  if (report.fresh_build.status === 'passed') {
+    try {
+      report.compiled_output_unchanged = buildEvidence(before.root, before.source).sha256 === report.fresh_build.evidence.sha256;
+      if (!report.compiled_output_unchanged) report.findings.push('Fresh compiled output changed during the audit');
+    } catch (error) { report.compiled_output_unchanged = false; report.findings.push(error.message); }
+  }
+  for (const gate of [report.fresh_build, ...report.gates]) {
     if (gate.log && hash(readFileSync(path.join(directory, gate.log.path))) !== gate.log.sha256) report.findings.push(`Command log integrity failed: ${gate.id}`);
   }
   const requested = report.gates.filter(gate => gate.requested);
@@ -437,7 +605,8 @@ export async function runAudit({ repo, output = null, execute = false, browser =
     type.example_rendering = report.gates[2].status;
     type.browser_execution = report.gates[3].status;
   }
-  report.claims.requested_checks_passed = execute && requested.length > 0 && requested.every(gate => gate.status === 'passed') &&
+  report.claims.requested_checks_passed = execute && report.fresh_build.status === 'passed' && report.compiled_output_unchanged &&
+    requested.length > 0 && requested.every(gate => gate.status === 'passed') &&
     before.inventory.status === 'passed' && report.source_unchanged && !report.findings.length;
   report.status = before.inventory.status === 'passed' && report.source_unchanged && !report.findings.length &&
     (!execute || report.claims.requested_checks_passed) ? (execute ? 'requested_checks_passed' : 'inventory_only') : 'incomplete';
