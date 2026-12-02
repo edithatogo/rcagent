@@ -1,5 +1,16 @@
 # Executable Mermaid implementation increment
 
+## Receiving update — 2 December 2026
+
+The optional diagram stack #211–224 was received through
+[PR #211](https://github.com/edithatogo/rcagent/pull/211), merge
+[`b941289b0e9f291f16676f1cae2754565a513f6c`](https://github.com/edithatogo/rcagent/commit/b941289b0e9f291f16676f1cae2754565a513f6c).
+The open PRs and active increment described below are historical states.
+Current work integrates the existing creation skill and audits the received
+implementations; see [the current context](skill-audit-context.md) and
+[integration evidence](skill-integration-20261202.md). The original method and
+canonical integration criteria remain open under their existing owners.
+
 ## Authority and receiving state
 
 On 1 December 2026 (Australia/Brisbane), the owner explicitly requested completion

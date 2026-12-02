@@ -19,6 +19,10 @@ and their receipts are not reopened by this registration.
 - [Planning evidence ledger](./evidence.jsonl)
 - [Executable Mermaid implementation increment](./native-mermaid-implementation.md)
 - [Diagram code and qualification receipt](../../../packages/mermaid-investigation-diagrams/docs/qualification-results.md)
+- [Creation skill and implementation-audit context](./skill-audit-context.md)
+- [Skill integration and current audit evidence](./skill-integration-20261202.md)
+- [Skill audit review rounds and findings](./skill-audit-review-20261202.json)
+- [Additional diagram candidates and native/profile fit](./additional-diagrams-20261202.md)
 
 ## Current receiving lanes
 
