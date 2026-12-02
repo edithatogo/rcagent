@@ -92,6 +92,13 @@ Support is best-effort, with no response-time or availability commitment.
 
 ## Repository validation and contribution
 
+The [Mermaid diagram synthesizer](skills/mermaid-diagram-synthesizer/SKILL.md)
+is a separate repository engineering skill for creating extensions and auditing
+the existing [twelve-type diagram package](packages/mermaid-investigation-diagrams/README.md).
+It provides source inventory, executable checks and issue/PR reconciliation;
+it is not included in the released portable investigation skill. See its
+[creation and audit integration record](conductor/tracks/investigation-representations_20261130/skill-integration-20261202.md).
+
 For a development checkout with its declared dependencies provisioned, run:
 
 ```sh

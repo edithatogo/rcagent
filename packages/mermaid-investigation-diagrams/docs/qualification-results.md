@@ -1,5 +1,20 @@
 # Mermaid implementation and qualification receipt
 
+## Receiving update — 2 December 2026
+
+The earlier open/draft statements below are preserved historical observations.
+All fourteen PRs #211–224 were subsequently received through
+[PR #211](https://github.com/edithatogo/rcagent/pull/211) at merge
+[`b941289b0e9f291f16676f1cae2754565a513f6c`](https://github.com/edithatogo/rcagent/commit/b941289b0e9f291f16676f1cae2754565a513f6c).
+The final source `5c8a47f3dd7490549318c7235982cf47eba958fb` passed 471 Node tests
+and 84 actual hosted browser cases, after the separate resource repair. See
+the [receiving record](../../../conductor/tracks/investigation-representations_20261130/mermaid-receiving-20261201.md)
+and [current skill/audit integration](../../../conductor/tracks/investigation-representations_20261130/skill-integration-20261202.md).
+These later results do not rewrite the earlier counts or establish canonical
+method integration, an upstream release or operational acceptance.
+
+## Preserved implementation qualification snapshot
+
 This receipt records executable diagram code, its individual pull requests and
 fresh verification. Earlier [acceptance](acceptance-review.md),
 [evidence-integrity](evidence-review.md) and

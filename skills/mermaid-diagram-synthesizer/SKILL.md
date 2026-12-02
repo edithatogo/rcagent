@@ -1,0 +1,147 @@
+---
+name: mermaid-diagram-synthesizer
+description: Create, extend, audit and repair Mermaid diagram plugins in rcagent using Conductor, explicit method contracts, real parser/render tests and source-bound evidence. Use for new diagram types, reviewing existing Mermaid implementations, checking issue/PR delivery, or resuming diagram qualification. Distinguish the rcagent external-diagram profile from a Mermaid-monorepo contribution and from ordinary diagram authoring.
+---
+
+# Mermaid diagram synthesizer
+
+Use this repository engineering skill to create and check diagram implementations.
+Keep the portable `skills/rca-investigation` package unchanged. Installing this
+repository skill does not install an agent plugin, publish an npm package or
+make its custom keywords available in GitHub Markdown.
+
+## Select the task and profile
+
+1. **Audit existing implementations:** run the inventory, inspect findings, then
+   execute the applicable existing gates. Read [the audit contract](references/audit-contract.md).
+2. **Create or extend a type:** first test native Mermaid/profile reuse against
+   the requested semantics, then follow [the creation workflow](references/creation-workflow.md).
+3. **Repair a finding:** reproduce it, retain the counterexample, change only
+   the owning implementation and repeat the affected gates before acceptance.
+4. **Reconcile delivery:** inspect native GitHub PR merge fields and receiving
+   ancestry, then update the owning issues using the checked source/PR mapping.
+
+Use the **rcagent external-diagram profile** for this repository. Its package is
+`packages/mermaid-investigation-diagrams`, with Mermaid and tooling pinned by
+its lockfile. Use the original **Mermaid-monorepo profile** only in a separately
+verified upstream checkout with the companion harness. Read [provenance and
+profile differences](references/provenance.md) before transferring evidence.
+
+## Hydrate a bounded context
+
+Read `AGENTS.md`, `CONSTRAINTS.md`, `conductor/index.md`, product guidelines and
+the delivery workflow. Load Track 18's specification, plan, metadata and current
+skill-audit context; inspect the owning issue, open PRs, Git status and current
+base before writing. Preserve other workers' files and historical receipts.
+
+Inspect the package entry point, parser/integration/standalone code, the selected
+type, its renderer, examples and tests. Treat live code and the lockfile as the
+compatibility evidence. Do not invent commands, dependency versions, unavailable
+provider results or source paths from the earlier monorepo overlay.
+
+Use [the implementation catalogue](references/implementation-catalogue.json)
+to map the twelve existing types to source files, issues and implementation PRs.
+Reconcile the catalogue against registration and actual files; a catalogue row
+alone does not establish implementation or test coverage.
+
+## Audit without changing source
+
+From the repository root, run [the audit runner](scripts/audit-implementations.mjs):
+
+```sh
+node skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs
+```
+
+This inventories source and reports execution gates as `not_run`. After installing
+the package's locked dependencies with `npm ci --ignore-scripts`, run:
+
+```sh
+node skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs \
+  --execute --output quality-artifacts/mermaid-audit
+```
+
+To include actual browser qualification after Chromium is provisioned:
+
+```sh
+node skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs \
+  --execute --browser --output quality-artifacts/mermaid-audit-browser
+```
+
+Use a fresh output directory for each evidence run. `--repo` selects a different
+checkout. Execution mode requires a POSIX host for bounded process-tree cleanup;
+source inventory is also available on Windows. Review executable source before running its tests; the runner executes
+project code with the caller's permissions and is not a security sandbox. It
+does not install dependencies, call a model or contact GitHub. Do not mix live
+source edits with an execution run; a source change invalidates that run's identity.
+
+Inspect the report and hashed logs. Missing tools, source drift, failed checks,
+timeouts and unavailable browser execution cannot become passes. A source-only
+inventory can succeed while browser, semantic and hosted qualification remain
+unexecuted. Preserve historical hosted evidence with its original commit and date.
+
+## Create through four scoped stages
+
+1. **Context and contract:** identify the smallest unmet representation need;
+   freeze semantics, supported/unsupported syntax, evidence states, topology,
+   positive/negative synthetic fixtures and acceptance criteria in the owning
+   Conductor leaf. Reuse existing native types, method profiles and shared
+   source identities before adding an engine.
+2. **Grammar and state:** implement or reuse production parsing, method
+   validation and fresh database state. Keep syntax separate from method
+   semantics. Test malformed inputs, references, bounds, unknown attributes,
+   interleaved definitions, complete `clear()` and accessible metadata.
+3. **Layout and integration:** add the dedicated layout and registration through
+   `externalDiagram`/`registerInvestigationDiagrams`; use the safe SVG primitives
+   and supplied standalone wrapper. Check actual Mermaid parse/render, repeated
+   renders, exact attachment points, unsupported constructs and reading alternatives.
+4. **Qualification:** exercise independent semantic/numerical oracles and the
+   existing strict Node/browser gates. Record source/configuration/output hashes,
+   theme/viewport and actual results. Obtain the repository's three-role agent
+   review and required hosted checks before claiming receiving acceptance.
+
+Delegate bounded grammar/layout/review tasks with explicit owned files and a
+frozen contract. Use the available authorised agent workflow; no provider, model
+or paid service is required. Do not activate the original overlay's provider or
+Gemini bridge as a side effect of using this skill.
+
+## Preserve evidence and authority
+
+Keep observations, accounts, hypotheses, findings, recommendations, decisions,
+implementation and effectiveness separate. Preserve contrary evidence, missing
+values, uncertain order and source/recording/availability times. A supplied edge
+or status is not independent verification of causality or effectiveness.
+
+Keep canonical validation with its existing Python/domain owner. The general
+AcciMap drawing does not replace Track 15's profile; the STAMP and BPMN subsets
+do not implement complete analyses or process execution. Keep synthetic inputs
+and the applicable privacy boundary, including SVG metadata and text alternatives.
+
+Use `renderStandaloneInvestigationDiagram` for the supplied hosts. Raw external
+registration does not itself apply the standalone source/CSS/resource policy.
+Check source frontmatter/directives and generated SVG, not merely escaped labels.
+
+## Reconcile and report
+
+Report source inventory, commands actually executed, failed/unavailable gates,
+browser observations, historical evidence and GitHub receiving status separately.
+Name the exact source revision and source digest; never infer a clean source
+identity from HEAD while the working tree is modified.
+
+Update each owning issue with the implementation PR, source commit, receiving
+merge and audit/qualification receipt. Put a dated current-status section above
+stale proposal text while preserving that history. Keep unmet canonical, method,
+release and operational criteria open. Do not close every issue because twelve
+renderers exist, or call the extensions native upstream features.
+
+Follow the user's current publication/integration authority and the repository
+workflow. A creation-only request does not independently authorise pushing,
+messaging upstream, merging or releasing. Stop only the affected operation when
+access or a reserved decision is missing; retain a concrete resumable handoff.
+
+## Bundled resources
+
+- `references/provenance.md` records the recovered source and the two integration profiles.
+- `references/creation-workflow.md` defines the staged creation and repair workflow.
+- `references/audit-contract.md` defines audit execution, evidence and failure semantics.
+- `references/implementation-catalogue.json` maps the existing implementations to files and delivery records.
+- `scripts/audit-implementations.mjs` performs the source inventory and optional execution gates.

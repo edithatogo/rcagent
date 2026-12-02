@@ -62,6 +62,24 @@ time in this programme.
 
 ## Repeated leaf checkpoint
 
+### Developer skill and audit increment — 2 December 2026
+
+- [x] Recover the original `mermaid-diagram-synthesizer` bundle and record exact
+  provenance; verify the received twelve-type package and PR #211–224 merge state.
+- [~] Integrate the repository creation skill with a source-bound audit command,
+  discriminating tests, source/execution/browser distinctions and three-role review.
+- [ ] Execute the new audit against the twelve implementations, retain actual
+  results, and verify applicable hosted checks and receiving state.
+- [ ] Reconcile #139 and #162–190 with exact implementation/native-reuse PRs,
+  commits and the skill/audit delivery; preserve unmet method criteria.
+- [x] Assess further diagrams against primary method sources and existing
+  profiles in [the candidate note](./additional-diagrams-20261202.md).
+
+The owner explicitly requested this tooling/reconciliation increment. It is a
+bounded addition to the existing inventory/assurance scope, not a competing
+method leaf or permission to implement all candidate diagrams. See the
+[current context](./skill-audit-context.md). IR03–12 retain their existing gates.
+
 Before each leaf, recheck its issue, incumbent PR, exact source head, owner and
 owned files; update the bounded context and fit-gap. Freeze a small positive and
 negative synthetic contract, implement only the remaining adapter gap, obtain
