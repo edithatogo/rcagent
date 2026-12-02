@@ -23,6 +23,10 @@ unsupported clock relations remain visible abstentions.
 
 ## Standards and practical requirements
 
+The [timeline process Q&A](./timeline-process-qa.md) preserves the 2 December
+conceptual discussion and prepares the question of warranted and unwarranted
+variation. It is methodological context, not a change to this study's protocol.
+
 The canonical [source register](../death-review/sources.json) carries issuer,
 jurisdiction, edition, access, currentness, uncertainty and source fingerprints.
 Policy requirements and technical conventions are different evidence classes.
