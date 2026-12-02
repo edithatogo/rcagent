@@ -9,7 +9,7 @@ from copy import deepcopy
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
-from typing import Protocol, runtime_checkable
+from typing import Protocol, TypedDict, Unpack, runtime_checkable
 
 import pytest
 from hypothesis import given
@@ -35,6 +35,11 @@ class DirectBitmap(Protocol):
     def close(self) -> None: ...
 
 
+class DirectRenderFlags(TypedDict):
+    may_draw_forms: bool
+    draw_annots: bool
+
+
 class DirectPage(Protocol):
     def render(
         self,
@@ -42,8 +47,7 @@ class DirectPage(Protocol):
         scale: int,
         rotation: int,
         crop: tuple[int, int, int, int],
-        may_draw_forms: bool,
-        draw_annots: bool,
+        **_flags: Unpack[DirectRenderFlags],
     ) -> DirectBitmap: ...
 
     def close(self) -> None: ...

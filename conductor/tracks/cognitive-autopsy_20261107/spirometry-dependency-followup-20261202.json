@@ -246,11 +246,199 @@
         "production_and_frozen_file_manifest_sha256": "d68e86580fd9063b07f6e92eb8df8daf1afc9ede0b97331774f44cfd9b3d7483",
         "production_and_frozen_file_manifest_count": 9,
         "production_and_frozen_manifest_unchanged": true
-      }
+      },
+      "source_revision": "875ec0e170dc5685710f85a3d43ae5b44e266cb5",
+      "subsequent_hosted_run_id": 46830017702,
+      "subsequent_hosted_outcome": "All four platform gates stopped at Vulture before pytest; no hosted raster or test verdict."
+    },
+    "native_type_declaration_followup": {
+      "path": "tests/test_native_document_probe.py",
+      "sha256": "bbb6cb9f5db98feed7a4c024fdcf69b9941c877164bd326dd89e848a1c23e7ba",
+      "prior_source_revision": "875ec0e170dc5685710f85a3d43ae5b44e266cb5",
+      "change": "Required TypedDict boolean keys unpacked into the protocol; all render calls and runtime assertions unchanged.",
+      "independent_review": {
+        "result": "no material issue",
+        "runtime_ast_unchanged": true,
+        "required_flag_names_and_types_preserved": true,
+        "suppression_dependency_config_skip_or_oracle_change": false
+      },
+      "all_pre_pytest_commands_executed_in_order": true,
+      "pre_pytest_command_count": 11,
+      "all_exit_zero": true,
+      "vulture_log_empty": true,
+      "focused_passed": 44,
+      "focused_skipped": 0,
+      "focused_seconds": 0.5,
+      "manifest_sha256": "76e705e8a4015e9490c4c21b90b91bb9871843fab5cc94b4c5ac6e44f942179a",
+      "per_step_results": [
+        {
+          "step": 1,
+          "command": [
+            "python",
+            "-m",
+            "ruff",
+            "check",
+            "tools",
+            "tests",
+            "adapters/obs_chart_evidence",
+            "adapters/spirometry_evidence"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.088,
+          "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        {
+          "step": 2,
+          "command": [
+            "python",
+            "-m",
+            "ruff",
+            "format",
+            "--check",
+            "tools",
+            "tests",
+            "adapters/obs_chart_evidence",
+            "adapters/spirometry_evidence"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.049,
+          "log_sha256": "a302721c8bab8a7c763a5305f47249c15487d6d4c480768dc547f4bec5c96fe3"
+        },
+        {
+          "step": 3,
+          "command": [
+            "python",
+            "-m",
+            "ty",
+            "check",
+            "tools",
+            "tests",
+            "adapters/obs_chart_evidence",
+            "adapters/spirometry_evidence"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.648,
+          "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        {
+          "step": 4,
+          "command": [
+            "python",
+            "-m",
+            "basedpyright",
+            "--baselinemode=discard"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 16.98,
+          "log_sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+        },
+        {
+          "step": 5,
+          "command": [
+            "python",
+            "-m",
+            "tools.quality_gate",
+            "baseline"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.1,
+          "log_sha256": "d523263cf6ea5b2b2054f5dac1d7d716330219781807ca6c682111da3d301a7b"
+        },
+        {
+          "step": 6,
+          "command": [
+            "python",
+            "-m",
+            "tools.quality_gate",
+            "security"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 2.41,
+          "log_sha256": "df80ea216e9c08a8130b971b0b34864ebe4cd5f838fb5cdcc2adf3326b6d940f"
+        },
+        {
+          "step": 7,
+          "command": [
+            "python",
+            "-m",
+            "vulture"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.21,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "step": 8,
+          "command": [
+            "python",
+            "-m",
+            "tools.check_gremlins",
+            "."
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.38,
+          "log_sha256": "97a4522d42a228941a82123778f5f0f6bcae972b52ef43981511ffe50668598f"
+        },
+        {
+          "step": 9,
+          "command": [
+            "python",
+            "-m",
+            "tools.validate_repository"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.049,
+          "log_sha256": "c6270ec9aa35487c50d976a1825261ed5012afc09d39dfb06a301db5480d32f2"
+        },
+        {
+          "step": 10,
+          "command": [
+            "python",
+            "-m",
+            "tools.benchmark_harness",
+            "validate"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.114,
+          "log_sha256": "1e75678828f1e0d42118e57c966475b4b00f02f34f9efeebc09e6f41881553b5"
+        },
+        {
+          "step": 11,
+          "command": [
+            "python",
+            "-m",
+            "tools.benchmark_harness",
+            "run",
+            "--suite",
+            "regression"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.121,
+          "log_sha256": "fb602a4b344d91011e744faca318c25912251ebb9560700b6e134380482565e4"
+        },
+        {
+          "step": 12,
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "tests/test_native_document_probe.py",
+            "-q",
+            "--tb=short"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.938,
+          "log_sha256": "ee3ed90260493d4b84d4691bbf476f3b805e283fd2b36e14e95b856aa73f54fd"
+        }
+      ],
+      "log_hashes_and_command_order_independently_verified": true,
+      "test_file_unchanged_during_validation": true,
+      "spirometry_manifest_unchanged": true,
+      "full_local_pytest_suite_claimed": false
     }
   },
   "hosted_validation": {
-    "status_at_recording": "Both archived-byte and archived-pixel comparison runs failed and remain preserved. The implemented current-runtime recipe comparison requires new exact-head hosted validation after publication.",
+    "status_at_recording": "Three prior failed runs remain preserved. The declaration-only repair passed every local pre-pytest gate and the 44-case native suite; new exact-head full matrix and four-input union execution are required after publication.",
     "authority": "https://github.com/edithatogo/rcagent/pull/231/checks",
     "first_integration_run": {
       "run_id": 46824223260,
@@ -407,6 +595,73 @@
         "conclusion": "success"
       },
       "vale_conclusion": "success"
+    },
+    "type_declaration_run": {
+      "run_id": 46830017702,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/46830017702",
+      "head": "875ec0e170dc5685710f85a3d43ae5b44e266cb5",
+      "tree": "dc843bf4f645ef3854bbfc103a1de5d2e5d75557",
+      "generated_merge_checkout": "e2246814723698fca07d38411225497b096a5924",
+      "merge_checkout_tree_matches_head": true,
+      "conclusion": "failure",
+      "completed_at_utc": "2026-12-02T07:08:35Z",
+      "matrix": [
+        {
+          "platform": "linux",
+          "python": "3.15.2",
+          "job_id": 143284462051,
+          "conclusion": "failure"
+        },
+        {
+          "platform": "linux",
+          "python": "3.11",
+          "job_id": 143284462380,
+          "conclusion": "failure"
+        },
+        {
+          "platform": "macos",
+          "job_id": 143284462393,
+          "conclusion": "failure"
+        },
+        {
+          "platform": "windows",
+          "job_id": 143284462410,
+          "conclusion": "failure"
+        }
+      ],
+      "failing_gate": "vulture",
+      "exit_code": 3,
+      "findings": [
+        "tests/test_native_document_probe.py:45: unused variable 'may_draw_forms' (100% confidence)",
+        "tests/test_native_document_probe.py:46: unused variable 'draw_annots' (100% confidence)"
+      ],
+      "passed_preceding_gates": [
+        "ruff",
+        "format",
+        "ty",
+        "basedpyright",
+        "typing baseline",
+        "security"
+      ],
+      "matrix_pytest_executed": false,
+      "hosted_raster_verdict_exists": false,
+      "matrix_test_counts": null,
+      "matrix_coverage_inputs_retained": 0,
+      "union_conclusion": "skipped",
+      "aggregate_conclusion": "failure",
+      "union_measurement_exists": false,
+      "mutation": {
+        "generated": 24,
+        "killed": 24,
+        "conclusion": "success"
+      },
+      "profile": {
+        "iterations": 300,
+        "scalene_seconds": 21.377,
+        "allocation_footprint_mb": 5.043,
+        "conclusion": "success"
+      },
+      "vale_conclusion": "success"
     }
   },
   "integration_review": {
@@ -459,9 +714,9 @@
     "runner_credentials_or_routes_changed": false,
     "duplicate_central_workstream_created": false,
     "subsequent_observation": {
-      "head": "dd432d5a3bb886b60d511a8163216b1cda9b3efb",
-      "run_id": 46827676830,
-      "job_id": 143276699325,
+      "head": "875ec0e170dc5685710f85a3d43ae5b44e266cb5",
+      "run_id": 46830018324,
+      "job_id": 143284464193,
       "status": "queued",
       "assigned_runner": "",
       "remote_terminal_host_available_on_recheck": false
@@ -511,6 +766,6 @@
     "platform_exceptions_or_new_skips_added": false,
     "pixel_tolerance_or_normalization_added": false,
     "agent_contract_reviews": 2,
-    "implementation_status_at_recording": "Implemented, locally validated and independently reviewed; new exact-head hosted execution required after publication."
+    "implementation_status_at_recording": "Implemented, independently reviewed and all local pre-pytest gates passed after the declaration repair; new exact-head hosted execution required after publication."
   }
 }

@@ -229,6 +229,39 @@ to production source. Ruff, formatting, ty and strict basedpyright passed with
 zero typing diagnostics. The test hash and independent review are recorded in
 the follow-up JSON. Current-head hosted acceptance remains separately required.
 
+## Full-gate typing declaration follow-up
+
+[Quality run 46830017702](https://github.com/edithatogo/rcagent/actions/runs/46830017702)
+tested head `875ec0e170dc5685710f85a3d43ae5b44e266cb5`, tree
+`dc843bf4f645ef3854bbfc103a1de5d2e5d75557`. The generated merge
+`e2246814723698fca07d38411225497b096a5924` had the identical tree. All four
+platform jobs stopped before pytest: Vulture identified the type-only
+`DirectPage.render` parameters `may_draw_forms` and `draw_annots` as unused
+variables at 100% confidence. The focused lint/type checks had not included
+this dead-code gate. No matrix test counts, raster verdicts, coverage inputs or
+union result were produced. The union was skipped and aggregate acceptance
+failed; the run completed at 07:08:35 UTC on 2 December 2026.
+
+Ruff, formatting, ty, basedpyright, the typing baseline and security gates passed
+before Vulture stopped each platform. The separate mutation job killed all 24
+mutants, the 300-iteration profile passed, and prose lint passed. Those results
+do not validate the still-unexecuted platform tests.
+
+The bounded correction expresses the same required render keyword names and
+types with `TypedDict` and `Unpack`. It changes the protocol declaration only;
+the direct render invocation, exact comparison, pixel/hash controls, frozen
+artifacts and production code remain unchanged. No dead-code suppression,
+allowlist, allowance, threshold or skip is added. All eleven commands in
+`tools.full_validation.CHECKS[:-1]` then passed in repository order, including
+Vulture with an empty log and all seven regression benchmark cases. The focused
+native suite passed all 44 cases with zero skips in 0.50 seconds. The follow-up
+JSON retains every command's exit and log hash. Independent review confirmed by
+AST comparison that every runtime function, render invocation, comparison and
+hash control was unchanged. The final test-file hash is
+`bbb6cb9f5db98feed7a4c024fdcf69b9941c877164bd326dd89e848a1c23e7ba`.
+This is complete local pre-pytest validation plus focused tests; the full hosted
+matrix and its four-input coverage union still require current-head execution.
+
 ## Offline-security dependency and wake condition
 
 The existing owner is

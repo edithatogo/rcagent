@@ -41,6 +41,10 @@
   native-document cases pass locally without new skips or tolerances. The
   dependency follow-up preserves both failures; corrected macOS/Windows and
   union acceptance require the current PR-head run.
+- [x] Correct the native test protocol's Vulture finding without changing runtime
+  behavior or adding a suppression. All eleven pre-pytest repository gates and
+  all 44 native-document cases pass; the follow-up preserves the earlier gate
+  failure and separate current-head hosted acceptance requirement.
 - [!] Existing offline-security execution remains with
   [repository-standards #180](https://github.com/edithatogo/repository-standards/issues/180):
   qualified image/release evidence and an eligible configured
