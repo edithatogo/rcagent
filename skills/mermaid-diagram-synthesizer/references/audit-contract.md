@@ -33,13 +33,16 @@ that the runner provides sandbox isolation.
   log identity. Source-only gates remain `not_run`; a missing binary, timeout,
   incomplete output or failed requested command does not become a pass.
 - **Source identity:** record the actual running auditor's path and hash, requiring
-  agreement with the target checkout. Record HEAD and scoped dirty state alongside content
+  agreement with the target checkout before execution. Record HEAD and scoped dirty state alongside content
   hashes. Check source again after execution. Hashes identify content but do not
   prove correctness, provenance of an external claim or independent review.
 - **Browser:** use actual retained browser results. A discovered matrix or an
   earlier run against different bytes is not current execution. The current
   suite has two themes and three presentation projects, including 200% CSS
   presentation; it does not test native browser zoom or all native diagram types.
+  The generated browser JSON report has a separate 32 MiB byte bound because it
+  embeds attachments. Source files and other retained evidence retain the 8 MiB
+  bound; a larger browser report still fails explicitly.
 - **Historical evidence:** link original qualification, resource repair and final
   receiving records with their exact sources. Do not relabel their counts or
   timestamps as the new audit's results.

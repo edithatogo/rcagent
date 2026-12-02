@@ -66,10 +66,10 @@ time in this programme.
 
 - [x] Recover the original `mermaid-diagram-synthesizer` bundle and record exact
   provenance; verify the received twelve-type package and PR #211–224 merge state.
-- [~] Integrate the repository creation skill with a source-bound audit command,
+- [x] Integrate the repository creation skill with a source-bound audit command,
   discriminating tests, source/execution/browser distinctions and three-role review.
-- [ ] Execute the new audit against the twelve implementations, retain actual
-  results, and verify applicable hosted checks and receiving state.
+- [x] Execute the new audit against the twelve implementations and retain its
+  actual local results and the three-role repair-review dispositions.
 - [x] Reconcile #139 and #162–190 with exact implementation/native-reuse PRs,
   commits and the skill/audit delivery; preserve unmet method criteria.
 - [x] Assess further diagrams against primary method sources and existing
@@ -79,6 +79,9 @@ The owner explicitly requested this tooling/reconciliation increment. It is a
 bounded addition to the existing inventory/assurance scope, not a competing
 method leaf or permission to implement all candidate diagrams. See the
 [current context](./skill-audit-context.md). IR03–12 retain their existing gates.
+The final hosted checks and actual receiving state are recorded through
+[PR #238](https://github.com/edithatogo/rcagent/pull/238); this checklist records
+the completed implementation/review work and does not infer a merge.
 
 Before each leaf, recheck its issue, incumbent PR, exact source head, owner and
 owned files; update the bounded context and fit-gap. Freeze a small positive and

@@ -62,9 +62,38 @@ execution, historical evidence and GitHub receiving remain distinct.
 
 ## Repaired candidate validation
 
-Repaired-source review and fresh execution are pending. Their exact source,
-digest, results and limitations will be recorded here before the final receiving
-recommendation. The initial pass is not substituted for those checks.
+The final local qualification candidate is
+`3b192b8c76c56f41ead0cc75a8e4712c43dadef6`. Its clean, unchanged audited scope
+has SHA-256 `0de36bdd0a2d01b0bca16b9a280d26d7ff7a8d0c2fe329590c065937267c3b72`.
+The [local evidence](skill-audit-local-evidence-20261202.json) preserves both
+repaired runs and the exact command/log identities.
+
+| Local check | Observed result |
+| --- | --- |
+| Twelve-type inventory and actual auditor identity | Passed; 135 source files, running auditor matches target |
+| Fresh build | Passed; 42 TypeScript sources and 84 emitted files, unchanged through execution |
+| Node tests and package coverage | 517 passed, zero failed/skipped/cancelled/todo; 99.08% lines, 91.77% branches, 99.80% functions |
+| Strict browser-host typing | Passed |
+| Actual default/dark example rendering | 24 SVGs passed |
+| Observed command cleanup and pipe drainage | Passed for every requested command; no remaining observed processes |
+| Browser execution in the local run | Not requested; hosted-only harness retained |
+| Skill-creator, project skill and repository validators | Passed |
+| Acceptance, evidence-integrity and safety/privacy source reviews | All three passed; original findings and focused counterexample results retained |
+
+The first repaired hosted attempt ran 84 browser cases successfully but the
+overall audit rejected the 11,807,304-byte report under its former source-file
+bound. The [failed attempt](skill-audit-hosted-attempt-20261202.json) remains
+failed. The final repair gives only the exact generated browser-report path a
+32 MiB limit; source files and other evidence keep their 8 MiB bound. Four new
+synthetic reader regressions passed, and an independent reviewer validated,
+retained and preserved the actual downloaded report byte-for-byte. That reader
+check is not a new browser execution. Use PR #238's final receipt for the fresh
+hosted audit and receiving evidence.
+
+The same attempt's Agent Skill Conformance job passed the pinned official
+validator and project profile but could not establish live upstream drift due
+to HTTP 403 rate limiting. Its negative receipt is retained; no offline result
+or weakened conformance rule substitutes for the live check.
 
 The full local repository gate reached pytest after passing lint, formatting,
 strict typing, security/dead-code checks, governance and regression benchmarks.
@@ -95,5 +124,7 @@ implements no additional engine and closes no method leaf.
 [PR #238](https://github.com/edithatogo/rcagent/pull/238) is the authoritative
 native GitHub receiving record for this increment. Its final receipt must identify
 the expected source head, applicable required checks and actual merge/ancestry.
+Final Track 18 receipt-only updates preserve the audited package, skill and
+Mermaid workflow bytes; the scoped digest above is the comparison boundary.
 This static engineering receipt does not independently assert a merge, release,
 personal-plugin installation, canonical acceptance or clinical qualification.

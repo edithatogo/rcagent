@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PACKAGE = 'packages/mermaid-investigation-diagrams';
+const BROWSER_REPORT = `${PACKAGE}/artifacts/browser-results.json`;
 const SKILL = 'skills/mermaid-diagram-synthesizer';
 const CATALOGUE = `${SKILL}/references/implementation-catalogue.json`;
 const AUDITOR = `${SKILL}/scripts/audit-implementations.mjs`;
@@ -16,6 +17,7 @@ const RUNNING_AUDITOR_HASH = createHash('sha256').update(readFileSync(RUNNING_AU
 const WORKFLOW = '.github/workflows/mermaid-diagrams.yml';
 const IGNORED = new Set(['node_modules', 'dist', 'artifacts', 'test-results', 'playwright-report']);
 const MAX_FILE = 8 * 1024 * 1024;
+const MAX_BROWSER_REPORT = 32 * 1024 * 1024;
 const MAX_TOTAL = 64 * 1024 * 1024;
 const MAX_FILES = 4096;
 const MAX_LOG = 16 * 1024 * 1024;
@@ -64,13 +66,23 @@ function checkedPath(root, relative) {
   return current;
 }
 
-function readSource(root, relative) {
+function readBoundedFile(root, relative, maximum, description) {
   const filename = checkedPath(root, relative);
   const stat = lstatSync(filename);
-  if (!stat.isFile() || stat.size > MAX_FILE) throw new Error(`Invalid or oversized source file: ${relative}`);
+  if (!stat.isFile() || stat.size > maximum) throw new Error(`Invalid or oversized ${description}: ${relative}`);
   const bytes = readFileSync(filename);
-  if (!bytes.length) throw new Error(`Empty source file: ${relative}`);
+  if (!bytes.length) throw new Error(`Empty ${description}: ${relative}`);
   return bytes;
+}
+
+function readSource(root, relative) {
+  return readBoundedFile(root, relative, MAX_FILE, 'source file');
+}
+
+function readEvidence(root, relative) {
+  return relative === BROWSER_REPORT
+    ? readBoundedFile(root, relative, MAX_BROWSER_REPORT, 'browser report')
+    : readSource(root, relative);
 }
 
 function collectSource(root, errors) {
@@ -440,25 +452,26 @@ export async function executeGate(gate, root, directory, cli) {
     log: { path: filename, bytes: log.length, sha256: hash(log), truncated: exceeded } };
 }
 
-function preservePrevious(root, directory, gate) {
+export function preservePrevious(root, directory, gate) {
   const name = gate.id === 'example_rendering' ? 'render-manifest.json' : gate.id === 'browser_execution' ? 'browser-results.json' : null;
   if (!name) return;
   const relative = `${PACKAGE}/artifacts/${name}`;
   const filename = path.join(root, relative);
   if (existsSync(filename)) {
-    const bytes = readSource(root, relative); // Reject links and oversized/non-file artefacts before replacing.
+    const bytes = readEvidence(root, relative); // Reject links and oversized/non-file artefacts before replacing.
     writeFileSync(path.join(directory, `previous-${name}`), bytes, { flag: 'wx' });
     unlinkSync(filename);
   }
 }
 
 function retainEvidence(root, directory, relative, destination) {
-  const bytes = readSource(root, relative);
+  const bytes = readEvidence(root, relative);
   writeFileSync(path.join(directory, destination), bytes, { flag: 'wx' });
   return { path: destination, bytes: bytes.length, sha256: hash(bytes) };
 }
 
-function validateGateEvidence(root, directory, gate) {
+/** Validate a retained receipt only; calling this helper does not execute its gate. */
+export function validateGateEvidence(root, directory, gate) {
   if (gate.id === 'node_coverage') {
     const log = readFileSync(path.join(directory, gate.log.path), 'utf8');
     const count = label => {
@@ -493,8 +506,8 @@ function validateGateEvidence(root, directory, gate) {
     return { renders: manifest.renders.length, browser_qualification: false, artifacts };
   }
   if (gate.id === 'browser_execution') {
-    const relative = `${PACKAGE}/artifacts/browser-results.json`;
-    const report = JSON.parse(readSource(root, relative));
+    const relative = BROWSER_REPORT;
+    const report = JSON.parse(readEvidence(root, relative));
     const stats = report.stats;
     if (stats?.expected !== 84 || stats.unexpected !== 0 || stats.skipped !== 0 || stats.flaky !== 0 ||
         (report.errors?.length ?? 0) !== 0 || !Array.isArray(report.suites) || !report.suites.length) {

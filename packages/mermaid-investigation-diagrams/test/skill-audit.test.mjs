@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
-  linkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+  linkSync, rmSync, statSync, symlinkSync, truncateSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { auditSource, executeGate, parseArguments, runAudit } from '../../../skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs';
+import { auditSource, executeGate, parseArguments, preservePrevious, runAudit,
+  validateGateEvidence } from '../../../skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const packagePath = 'packages/mermaid-investigation-diagrams';
@@ -333,6 +334,76 @@ test('successful command drains its complete large final stdout before retaining
   assert.equal(log.length, 2 * 1024 * 1024 + Buffer.byteLength('\nSYNTHETIC_FINAL_SUMMARY\n'));
   assert.ok(log.toString().endsWith('\nSYNTHETIC_FINAL_SUMMARY\n'));
   assert.equal(result.log.sha256, sha256(log));
+});
+
+function syntheticBrowserReceipt() {
+  // Receipt-reader fixture only: these declared counts are not browser execution evidence.
+  return Buffer.from(JSON.stringify({
+    stats: { expected: 84, skipped: 0, unexpected: 0, flaky: 0 }, errors: [],
+    suites: [{ title: 'Synthetic receipt validation fixture; no browser execution',
+      specs: Array.from({ length: 84 }, (_, index) => ({ title: `synthetic case ${index}`, ok: true,
+        tests: [{ status: 'expected', results: [{ status: 'passed', attachments: index === 0
+          ? [{ name: 'synthetic-padding', contentType: 'application/octet-stream', body: 'U1lOVEhFVElD'.repeat(786432) }]
+          : [] }] }] })) }],
+  }));
+}
+
+function browserReceiptFixture(t) {
+  const root = fixture(t);
+  const output = path.join(root, 'receipt-output');
+  const filename = path.join(root, packagePath, 'artifacts/browser-results.json');
+  mkdirSync(path.dirname(filename), { recursive: true });
+  mkdirSync(output);
+  return { root, output, filename };
+}
+
+test('browser report size: synthetic receipt over 8 MiB validates and retains exact bytes without execution', t => {
+  const { root, output, filename } = browserReceiptFixture(t);
+  const bytes = syntheticBrowserReceipt();
+  assert.ok(bytes.length > 8 * 1024 * 1024 && bytes.length < 32 * 1024 * 1024);
+  writeFileSync(filename, bytes);
+  const evidence = validateGateEvidence(root, output, { id: 'browser_execution' });
+  assert.deepEqual(evidence.counts, { expected: 84, skipped: 0, unexpected: 0, flaky: 0 });
+  assert.equal(evidence.artifacts[0].bytes, bytes.length);
+  assert.equal(evidence.artifacts[0].sha256, sha256(bytes));
+  assert.deepEqual(readFileSync(path.join(output, 'browser-results.json')), bytes);
+});
+
+test('browser report size: over 32 MiB rejects validation and preservation without removing the prior file', t => {
+  const { root, output, filename } = browserReceiptFixture(t);
+  writeFileSync(filename, '{}');
+  truncateSync(filename, 32 * 1024 * 1024 + 1);
+  assert.throws(() => validateGateEvidence(root, output, { id: 'browser_execution' }), /Invalid or oversized browser report/u);
+  assert.throws(() => preservePrevious(root, output, { id: 'browser_execution' }), /Invalid or oversized browser report/u);
+  assert.equal(statSync(filename).size, 32 * 1024 * 1024 + 1);
+  assert.equal(existsSync(path.join(output, 'browser-results.json')), false);
+  assert.equal(existsSync(path.join(output, 'previous-browser-results.json')), false);
+});
+
+test('browser report size: a large prior synthetic receipt is preserved and cannot count as new execution', t => {
+  const { root, output, filename } = browserReceiptFixture(t);
+  const bytes = syntheticBrowserReceipt();
+  writeFileSync(filename, bytes);
+  preservePrevious(root, output, { id: 'browser_execution' });
+  assert.equal(existsSync(filename), false);
+  assert.deepEqual(readFileSync(path.join(output, 'previous-browser-results.json')), bytes);
+  assert.throws(() => validateGateEvidence(root, output, { id: 'browser_execution' }), /ENOENT/u);
+});
+
+test('browser report size: source files and other evidence retain the 8 MiB limit', t => {
+  const { root, output } = browserReceiptFixture(t);
+  const source = path.join(root, packagePath, 'docs/synthetic-oversized.md');
+  writeFileSync(source, 'synthetic oversized source');
+  truncateSync(source, 8 * 1024 * 1024 + 1);
+  const inventory = auditSource(root);
+  assert.equal(inventory.inventory.status, 'failed');
+  assert.match(inventory.inventory.findings.join('\n'), /Invalid or oversized source file: .*synthetic-oversized\.md/u);
+  const manifest = path.join(root, packagePath, 'artifacts/render-manifest.json');
+  writeFileSync(manifest, '{}');
+  truncateSync(manifest, 8 * 1024 * 1024 + 1);
+  assert.throws(() => validateGateEvidence(root, output, { id: 'example_rendering' }), /Invalid or oversized source file/u);
+  assert.throws(() => preservePrevious(root, output, { id: 'example_rendering' }), /Invalid or oversized source file/u);
+  assert.equal(existsSync(manifest), true);
 });
 
 test('source content hash changes for an uncommitted edit even with unchanged Git HEAD', t => {
