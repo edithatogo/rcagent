@@ -6,6 +6,11 @@ source-bound negative receipt. It does not execute a clinical model. Read the
 [ADR](../../docs/adr/ctg-evidence-adapter.md) for the scientific and governance
 limits, primary sources and future model-admission requirements.
 
+The separate [reference compatibility profile](REFERENCE_COMPATIBILITY.md)
+recognises the saved research design and preserves prototype receipts without
+converting either contract. It keeps research mapping and clinical admission
+explicitly unavailable.
+
 ## Install and exercise from a checkout
 
 ```sh
