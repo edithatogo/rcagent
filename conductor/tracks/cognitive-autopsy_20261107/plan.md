@@ -32,11 +32,15 @@
   [Dependency follow-up](./spirometry-dependency-followup-20261202.md) records
   local validation and source identity; current PR-head checks remain the
   receiving authority for hosted validation.
-- [x] Record the first integrated head's native-PDF PNG comparison failure and
-  correct the test's encoded-byte assumption while retaining exact pixels and
-  original-byte provenance. The 44 native-document cases pass locally, including
-  three new controls. The dependency follow-up preserves the failed matrix;
-  corrected macOS/Windows and union acceptance require the current PR-head run.
+- [x] Preserve both failed native-PDF comparison runs: first encoded PNG bytes,
+  then actual cross-platform pixel differences against the archived Linux raster.
+  The frozen recipe does not establish that raster as rendering gold.
+- [x] Reconcile the test with its current-runtime transfer/configuration contract:
+  a separate direct PDFium recipe render, exact pixel comparison, original-byte
+  provenance, and rebound-pixel/production-rotation fault discrimination. All 44
+  native-document cases pass locally without new skips or tolerances. The
+  dependency follow-up preserves both failures; corrected macOS/Windows and
+  union acceptance require the current PR-head run.
 - [!] Existing offline-security execution remains with
   [repository-standards #180](https://github.com/edithatogo/repository-standards/issues/180):
   qualified image/release evidence and an eligible configured

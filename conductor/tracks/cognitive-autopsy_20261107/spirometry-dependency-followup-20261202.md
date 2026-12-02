@@ -143,7 +143,7 @@ the original PNG bytes supplied for that run. A local counterexample changes
 only lossless encoding and PNG text metadata: both files differ while their
 RGB modes, 512 by 384 dimensions and all decoded pixels remain identical.
 
-The corrected test checks exact decoded pixels, verified PNG format, mode,
+The first comparison repair checks exact decoded pixels, verified PNG format, mode,
 dimensions and page inventory, while retaining original-byte observation and
 grounding hashes. Three new controls accept a different lossless encoding with
 matching current-byte hashes, reject stale hashes for identical pixels, and
@@ -153,9 +153,81 @@ locally with zero skips, including the actual renderer. Ruff, formatting, ty and
 strict basedpyright pass with no typing diagnostics.
 
 No frozen research file, production evaluator, dependency, platform exception,
-skip condition or tolerance is changed. The corrected test file's hash and local
-results are retained in the follow-up JSON; the spirometry manifest is unchanged.
-macOS and Windows execution is still required to establish pixel equality.
+skip condition or tolerance changed. That candidate's test hash and local
+results are retained in the follow-up JSON at revision `dd432d5a`; the spirometry
+manifest is unchanged. Its subsequent platform result is recorded below.
+
+## Observed cross-platform raster differences
+
+[Quality run 46827676345](https://github.com/edithatogo/rcagent/actions/runs/46827676345)
+tested head `dd432d5a3bb886b60d511a8163216b1cda9b3efb`, tree
+`5297459e0507f65ac2473f531aa0b671b872fbb0`, and completed with failure at
+06:57:10 UTC on 2 December 2026. Generated merge `81b64f82272d22d346f63f9e8337488c6ee6b893`
+had the same tree as the published head.
+
+| Job | Actual result | Branch coverage |
+|---|---|---|
+| Linux / Python 3.15.2 | 4,964 passed; zero skips | 95.04% |
+| Linux / Python 3.11 | 4,964 passed; zero skips | 95.04% |
+| macOS | 4,946 passed; 17 skipped; one failed | 94.45% |
+| Windows | 4,685 passed; 278 skipped; one failed | 90% displayed; existing union deferral |
+| Required four-platform union | Skipped after platform failure | No accepted union result |
+| Aggregate acceptance | Failed | Not accepted |
+
+Both failing jobs passed text equivalence and original-byte hash checks before
+the exact decoded-pixel comparison failed. The page-one differences occupied
+bounding box `(40, 46, 248, 150)` on both platforms. The decoded-pixel SHA-256
+values were:
+
+| Witness | SHA-256 |
+|---|---|
+| Archived expected raster | `822eff9efcdfb94646c8a330752fe71e520cc9297fab88aa6e2c5b4aad57a9de` |
+| Windows current raster | `eeb06efa281f78dc1841df22dd7be92cc6b8cf4596978732ecbf805c8ad3cb6e` |
+| macOS current raster | `cfe3ee5057d29e8f07ff1ad12562456f8919efad714f09bb3d226b3f8e1c61d3` |
+
+These observations disprove an encoding-only explanation and establish actual
+cross-platform raster differences. The cause within the rendering stack was
+not isolated. The archived Linux result remains intact; it does not establish
+identical output from other platform runtimes.
+
+Patch coverage again passed at 92.41%, all 24 mutants were killed, the
+300-iteration profile passed, and prose lint passed. Only the two successful
+Linux coverage inputs were retained. No four-platform union measurement or
+artifact exists for this failed run.
+
+## Current-runtime rendering contract
+
+The frozen recipe expressly excludes independent rendering-gold status for
+the archived PNGs. Independent agent review supports testing the adapter's
+pixel transfer and rendering configuration against a separate current-runtime
+PDFium call using that recipe. The reference path must open the hash-verified
+frozen source independently and must not obtain pixels, page choices or settings
+from adapter observations or production extraction helpers.
+
+Exact page inventory, PNG format, mode, dimensions and every decoded pixel
+remain checked. The reference call uses scale 2, zero rotation and crop, and
+disables forms and annotations. Observation and grounding hashes remain bound
+to the original adapter-emitted PNG bytes. A hash-consistent one-pixel change
+must still fail the separately rendered comparison.
+
+This tests adapter transfer and configuration within each installed runtime.
+Both paths use the same native library, so shared PDFium defects remain outside
+its detection scope. It does not authenticate rendering generally, alter the
+production evaluator's qualification flags, or qualify a new study or device.
+The implemented test has 44 cases, all passing locally with zero skips in
+0.46 seconds. It retains the previous three controls and adds the actual
+producer's hash-consistent pixel mutation inside its existing runtime test.
+The evaluator accepts that record's byte bindings, but the separate render
+comparison rejects the changed pixel with bounding box `(0, 0, 1, 1)`.
+
+A bounded in-memory fault probe changed only the production render calls to
+180-degree rotation. Dimensions, text and byte bindings still passed; the
+unmodified reference-render path rejected the changed pixels with bounding box
+`(40, 46, 472, 338)`. This demonstrates configuration discrimination beyond
+matching dimensions or internally consistent hashes. The fault was not written
+to production source. Ruff, formatting, ty and strict basedpyright passed with
+zero typing diagnostics. The test hash and independent review are recorded in
+the follow-up JSON. Current-head hosted acceptance remains separately required.
 
 ## Offline-security dependency and wake condition
 

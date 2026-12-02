@@ -163,11 +163,94 @@
         "production_and_frozen_file_manifest_sha256": "d68e86580fd9063b07f6e92eb8df8daf1afc9ede0b97331774f44cfd9b3d7483",
         "production_and_frozen_file_manifest_count": 9,
         "production_and_frozen_manifest_unchanged": true
+      },
+      "source_revision": "dd432d5a3bb886b60d511a8163216b1cda9b3efb",
+      "role": "First repair: exact pixels against the archived raster; local success only.",
+      "subsequent_hosted_run_id": 46827676345,
+      "subsequent_hosted_outcome": "Failed on macOS and Windows: actual decoded pixels differ from the archived Linux raster."
+    },
+    "native_current_runtime_followup": {
+      "path": "tests/test_native_document_probe.py",
+      "sha256": "d2c6ac05f1104e062544c1a8cd1e0eb144bd1a7038b02f5f68a85cd7ddc3cfb9",
+      "command": "uv run --no-sync python -m pytest -q tests/test_native_document_probe.py",
+      "passed": 44,
+      "skipped": 0,
+      "seconds": 0.46,
+      "actual_native_producer_executed": true,
+      "separate_direct_recipe_render_executed": true,
+      "reference_path_uses_production_helpers_or_emitted_settings": false,
+      "expected_page_count": 2,
+      "expected_image_dimensions": [
+        512,
+        384
+      ],
+      "observation_and_grounding_original_byte_hashes_asserted": true,
+      "grounding_page_inventory_asserted": true,
+      "actual_producer_rebound_pixel_control": {
+        "observation_image_hash_recomputed": true,
+        "byte_binding_evaluator_accepts": true,
+        "separate_reference_comparator_rejects": true,
+        "diff_bbox": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "inside_existing_runtime_test": true
+      },
+      "production_only_rotation_fault_probe": {
+        "in_memory_only": true,
+        "rotation_degrees": 180,
+        "production_render_calls_changed": 2,
+        "reference_render_unpatched": true,
+        "dimensions_text_and_byte_bindings_passed": true,
+        "exact_pixel_comparison_rejected": true,
+        "diff_bbox": [
+          40,
+          46,
+          472,
+          338
+        ],
+        "actual_pixels_sha256": "dcff90ec9de8c48b85031827487a4ab27b5dcedbe96b03483998342c47f1e8a1",
+        "expected_pixels_sha256": "822eff9efcdfb94646c8a330752fe71e520cc9297fab88aa6e2c5b4aad57a9de"
+      },
+      "ruff_and_format": "passed",
+      "ty": "passed",
+      "basedpyright": {
+        "errors": 0,
+        "warnings": 0,
+        "notes": 0
+      },
+      "production_and_frozen_research_files_changed": false,
+      "dependency_declarations_or_lock_changed": false,
+      "platform_exceptions_or_new_skips_added": false,
+      "pixel_tolerance_or_normalization_added": false,
+      "spirometry_source_manifest_unchanged": true,
+      "independent_review": {
+        "result": "no material defect",
+        "focused_passed": 44,
+        "focused_skipped": 0,
+        "focused_seconds": 0.49,
+        "recipe_parameters_independently_matched": true,
+        "production_only_rotation_fault_independently_reproduced": true,
+        "render_calls_changed": 2,
+        "direct_reference_unaffected_while_fault_active": true,
+        "dimensions_text_and_original_byte_bindings_passed": true,
+        "exact_pixels_rejected": true,
+        "fault_diff_bbox": [
+          40,
+          46,
+          472,
+          338
+        ],
+        "production_and_frozen_file_manifest_sha256": "d68e86580fd9063b07f6e92eb8df8daf1afc9ede0b97331774f44cfd9b3d7483",
+        "production_and_frozen_file_manifest_count": 9,
+        "production_and_frozen_manifest_unchanged": true
       }
     }
   },
   "hosted_validation": {
-    "status_at_recording": "First integration run failed; the bounded native-PNG test correction requires a new exact-head hosted run after publication.",
+    "status_at_recording": "Both archived-byte and archived-pixel comparison runs failed and remain preserved. The implemented current-runtime recipe comparison requires new exact-head hosted validation after publication.",
     "authority": "https://github.com/edithatogo/rcagent/pull/231/checks",
     "first_integration_run": {
       "run_id": 46824223260,
@@ -235,6 +318,95 @@
         "conclusion": "success"
       },
       "vale_conclusion": "success"
+    },
+    "archived_pixel_comparison_run": {
+      "run_id": 46827676345,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/46827676345",
+      "head": "dd432d5a3bb886b60d511a8163216b1cda9b3efb",
+      "tree": "5297459e0507f65ac2473f531aa0b671b872fbb0",
+      "generated_merge_checkout": "81b64f82272d22d346f63f9e8337488c6ee6b893",
+      "merge_checkout_tree_matches_head": true,
+      "conclusion": "failure",
+      "completed_at_utc": "2026-12-02T06:57:10Z",
+      "matrix": [
+        {
+          "platform": "linux",
+          "python": "3.15.2",
+          "job_id": 143276698395,
+          "conclusion": "success",
+          "passed": 4964,
+          "skipped": 0,
+          "failed": 0,
+          "seconds": 193.08,
+          "coverage_percent": 95.04
+        },
+        {
+          "platform": "linux",
+          "python": "3.11",
+          "job_id": 143276698396,
+          "conclusion": "success",
+          "passed": 4964,
+          "skipped": 0,
+          "failed": 0,
+          "seconds": 382.16,
+          "coverage_percent": 95.04
+        },
+        {
+          "platform": "macos",
+          "job_id": 143276698533,
+          "conclusion": "failure",
+          "passed": 4946,
+          "skipped": 17,
+          "failed": 1,
+          "seconds": 238.62,
+          "coverage_percent": 94.45
+        },
+        {
+          "platform": "windows",
+          "job_id": 143276698529,
+          "conclusion": "failure",
+          "passed": 4685,
+          "skipped": 278,
+          "failed": 1,
+          "seconds": 257.81,
+          "coverage_display_percent": 90,
+          "floor_deferred_to_required_union": true
+        }
+      ],
+      "failing_test": "tests/test_native_document_probe.py::test_optional_native_producer_when_runtime_is_present",
+      "preceding_text_and_original_byte_hash_assertions_passed": true,
+      "decoded_pixel_difference": {
+        "page": "page-1",
+        "bbox_on_both_platforms": [
+          40,
+          46,
+          248,
+          150
+        ],
+        "archived_expected_sha256": "822eff9efcdfb94646c8a330752fe71e520cc9297fab88aa6e2c5b4aad57a9de",
+        "windows_actual_sha256": "eeb06efa281f78dc1841df22dd7be92cc6b8cf4596978732ecbf805c8ad3cb6e",
+        "macos_actual_sha256": "cfe3ee5057d29e8f07ff1ad12562456f8919efad714f09bb3d226b3f8e1c61d3",
+        "encoding_only_equivalence_disproved": true,
+        "underlying_rendering_cause_isolated": false
+      },
+      "union_conclusion": "skipped",
+      "aggregate_conclusion": "failure",
+      "matrix_coverage_inputs_retained": 2,
+      "union_measurement_exists": false,
+      "patch_coverage_percent": 92.41,
+      "patch_coverage_conclusion": "success",
+      "mutation": {
+        "generated": 24,
+        "killed": 24,
+        "conclusion": "success"
+      },
+      "profile": {
+        "iterations": 300,
+        "scalene_seconds": 11.912,
+        "allocation_footprint_mb": 5.01,
+        "conclusion": "success"
+      },
+      "vale_conclusion": "success"
     }
   },
   "integration_review": {
@@ -287,11 +459,12 @@
     "runner_credentials_or_routes_changed": false,
     "duplicate_central_workstream_created": false,
     "subsequent_observation": {
-      "head": "1234f6cec21853ddb90c063634f126754538aff4",
-      "run_id": 46824223739,
-      "job_id": 143265181009,
+      "head": "dd432d5a3bb886b60d511a8163216b1cda9b3efb",
+      "run_id": 46827676830,
+      "job_id": 143276699325,
       "status": "queued",
-      "assigned_runner": ""
+      "assigned_runner": "",
+      "remote_terminal_host_available_on_recheck": false
     }
   },
   "agent_review": {
@@ -307,5 +480,37 @@
       "independent native PNG test review"
     ],
     "limitation": "Shared orchestration and tool environment; not independent human review or empirical/clinical qualification."
+  },
+  "native_rendering_contract": {
+    "scope": "adapter rendering configuration and pixel transfer within the current runtime",
+    "source_authority": "tests/fixtures/native-document/source.pdf",
+    "recipe_authority": "tests/fixtures/native-document/source-recipe.json",
+    "archived_png_role": "Fixed research input views; not independent rendering gold.",
+    "reference_render": "Fresh direct PDFium document and public-API render, independent of production extraction helpers and returned observations.",
+    "recipe": {
+      "scale": 2,
+      "rotation": 0,
+      "crop": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "may_draw_forms": false,
+      "draw_annots": false
+    },
+    "comparison": "Exact page inventory, verified PNG format, mode, dimensions and decoded pixels.",
+    "provenance": "Observation and grounding hashes bind the original emitted PNG bytes.",
+    "required_counterexamples": [
+      "one altered emitted pixel with recomputed observation hash must still fail direct-render comparison",
+      "a production-only 180-degree rendering rotation must fail the unpatched direct-render comparison"
+    ],
+    "shared_native_renderer_limitation": "The two paths share PDFium; this tests adapter transfer/configuration, not independent renderer correctness or unsupported fixture features.",
+    "production_qualification_flags_changed": false,
+    "frozen_research_artifacts_changed": false,
+    "platform_exceptions_or_new_skips_added": false,
+    "pixel_tolerance_or_normalization_added": false,
+    "agent_contract_reviews": 2,
+    "implementation_status_at_recording": "Implemented, locally validated and independently reviewed; new exact-head hosted execution required after publication."
   }
 }
