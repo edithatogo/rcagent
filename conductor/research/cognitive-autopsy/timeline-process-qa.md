@@ -3,9 +3,9 @@
 ## Record and scope
 
 - Conversation date: 2 December 2026, Australia/Brisbane.
-- Purpose: preserve the user's first question and the complete answer, then prepare the next question about variation in timeline construction.
+- Purpose: preserve the first two user questions and their complete substantive answers, then prepare the next question about data sources for timeline construction.
 - Attribution: user question; assistant-authored methodological synthesis. This is a discussion record, not an adopted organisational policy or a validated research instrument.
-- Preservation: the first answer's substantive text is retained. Heading levels are nested under this document and chat citation markers are replaced by numbered links to the same public sources.
+- Preservation: the first two answers' substantive text is retained. Heading levels are nested under this document and chat citation markers are replaced by numbered links to the same public sources. Operational repository-status preambles are recorded separately in the delivery receipt.
 - Related work: [incident timeline study](./timeline-study.md), [Track 12](../../tracks/cognitive-autopsy_20261107/index.md), and [Track 20](../../tracks/timeline-comparison_20261202/index.md). Existing study, implementation and qualification ownership is unchanged.
 - Examples: invented, with no real case or patient material.
 - Delivery and review: [documentation receipt](../../reconciliation/20261202-timeline-process-qa.md).
@@ -266,56 +266,149 @@ The chronology constrains those explanations, but temporal sequence alone cannot
 
 **The conceptual progression is from sources, to claims, to reconstructed events and conditions, to a validated chronology, and then to an explicitly reasoned explanation.** Keeping those stages traceable makes it possible to challenge an interpretation without losing the underlying evidence.
 
-## Question 2 — prepared for the next discussion
+## Question 2
 
 User wording: “wha warranted and unwarranted variations are there in that process?”
 
 Normalised question: **What warranted and unwarranted variations are there in the process of creating a clinical incident timeline?**
 
-### Scope and working proposition
+## Answer 2 — preserved from the conversation
 
-The object of comparison is the investigation process and its resulting chronology, rather than variation in the clinical care being investigated. The following is a preparatory synthesis, not an amendment to a frozen study protocol or a validated classification scheme.
+The central distinction I would use is:
 
-**Warranted variation responds to a relevant difference in the question, setting, evidence, people or decision consequences, while preserving evidential integrity. Unwarranted variation changes the standard of evidence or the substantive account without an adequate reason. Some differences are immaterial choices between equally adequate methods; others remain unresolved because the evidence is insufficient to classify them.**
+**Warranted variation adapts the investigation to the question, circumstances, evidence and people involved while preserving the credibility of the reconstruction. Unwarranted variation changes what is included, accepted or implied without an adequate reason.**
 
-NHS England's September 2025 proportional-response guidance supports selecting methods around learning and improvement, using resources proportionately and meeting applicable response requirements. This is methodological support from England, not a substitute for Queensland requirements.[^8]
+There are also **immaterial differences** between equally adequate approaches, and **unresolved differences** that the available evidence cannot yet settle. Those categories matter because uniformity is not, by itself, evidence of quality.
+
+### What can vary, and what should remain consistent?
+
+The **scope, depth, sequence of work, tools, participation arrangements and presentation** can legitimately vary.
+
+The underlying commitments should remain consistent: traceable evidence, faithful representation of source claims, appropriate temporal precision, explicit uncertainty, fair consideration of perspectives, and separation of chronology from causal conclusions.
+
+NHS England's proportional-response guidance supports adapting methods and allocating effort according to learning and improvement needs, within applicable response requirements. That is useful methodological support; it does not determine Queensland's requirements.[^8]
 
 ### Variation across the ten steps
 
-| Step | Potentially warranted variation | Potentially unwarranted variation |
+| Step | Warranted variation | Unwarranted variation |
 |---|---|---|
-| 1. Question and boundaries | Seconds around a sudden event; months across a diagnostic pathway; extension when new evidence reveals relevant earlier decisions | Choosing a start or end point to exclude inconvenient context; defining the question around a presumed culprit |
-| 2. Evidence sources | Different source mixes for paper records, electronic systems, community care or transfers; recording unavailable sources and their consequences | Treating the electronic record as exhaustive; discounting patient/family or junior staff accounts because of status; silent selective sourcing |
-| 3. Claim extraction | Manual or qualified software-assisted extraction; different source languages and document structures; detail proportionate to the question | Dropping negation, uncertainty, planned status or provenance; allowing fluent summaries to replace source support |
-| 4. Event identity | Combining repeated accounts of a single event, or retaining separate repeated attempts, when evidence supports that distinction | Counting copied notes as independent corroboration; merging conflicting accounts simply to obtain one narrative |
-| 5. Time and order | Verified clock correction; approximate times, bounds and partial ordering; detail that changes across the episode | Fabricated precision; silent timezone assumptions; substituting documentation time for occurrence or access for awareness |
-| 6. Reconciliation | Different degrees of support for occurrence and timing; retaining credible alternative sequences; uncertainty revised when new evidence arrives | Preferring seniority or institutional convenience over evidence; averaging incompatible timestamps without a defensible model; forcing consensus |
-| 7. Parallel reconstruction | A single stream for a simple episode; parallel lanes for teams, sites and communications; contextual intervals where material | Omitting relevant concurrent activity; turning sparse observations into a continuous state; presenting one forced sequence as uniquely established |
-| 8. Knowledge and decisions | Participant-specific views and incident-time expectations; separating later understanding from contemporaneous evidence | Importing the eventual diagnosis into earlier decisions; inferring private mental states; assigning awareness from system availability alone |
-| 9. Validation and gaps | More scrutiny where an uncertain fact could alter a consequential finding; staged provisional and later accounts; proportionate factual checking | Checking only preferred hypotheses; excluding perspectives for convenience; stopping when the account supports a desired conclusion |
-| 10. Presentation | Different levels of detail, plain-language versions, accessible formats, translation and different diagrams from the same traceable evidence | Removing material contradictions or uncertainty for readability; presenting materially incompatible accounts to different audiences |
+| **1. Define the question and boundaries** | Examining seconds around a sudden deterioration, or months across a diagnostic pathway; extending the period when earlier decisions become relevant. | Choosing the starting point to exclude inconvenient antecedents; defining the question around an assumed culprit. |
+| **2. Identify the evidence** | Using different combinations of records, logs and accounts according to the setting; prioritising evidence that may disappear. | Treating the accessible electronic record as the complete evidence base; dismissing an account because its author is a patient, family member or junior staff member. |
+| **3. Extract claims** | More detailed extraction where distinctions between planning, ordering, attempting and completing an action affect the investigation. | Losing negation, uncertainty or attribution; converting an intended action into a completed event. |
+| **4. Identify events and participants** | Reconciling local terminology and aliases; combining accounts when they demonstrably concern the same occurrence. | Guessing which person or event a reference concerns; counting copied accounts as independent corroboration. |
+| **5. Establish time and order** | Using exact times, approximate times, intervals or relative order according to the evidence; applying a verified clock correction. | Inventing precision; silently substituting documentation time for event time; choosing a clock correction because it produces a preferred sequence. |
+| **6. Reconcile accounts** | Assessing each source's strengths for the particular claim; retaining competing accounts when necessary. | Automatically preferring seniority, written records, device logs or majority agreement; suppressing material disagreement. |
+| **7. Reconstruct parallel activity** | Adding separate streams for teams, transfers, communications or operational conditions where they matter. | Omitting concurrent activity while drawing conclusions about workload or responsiveness; inferring a continuous clinical state from sparse observations. |
+| **8. Reconstruct knowledge at decisions** | Creating different information views for different participants and moments. | Importing the eventual diagnosis into earlier decisions; treating result availability as evidence that someone recognised its significance. |
+| **9. Validate and investigate gaps** | Directing additional effort towards uncertainty that could alter a consequential finding; revising the account as evidence emerges. | Investigating only preferred explanations; demanding exhaustive proof for one account while accepting another uncritically. |
+| **10. Present the timeline** | Producing a detailed evidence table, accessible narrative or diagram with parallel lanes from the same underlying reconstruction. | Removing uncertainty to make the diagram cleaner; giving different audiences materially incompatible factual accounts. |
 
-### Proposed test for whether a variation is warranted
+This table is a proposed analytical framework, rather than a validated assessment instrument.
 
-1. **Relevant difference:** identify the case, evidence, participation or purpose difference motivating the adaptation.
-2. **Mechanism:** explain how the adaptation improves the fitness of the reconstruction for that purpose.
-3. **Evidence integrity:** preserve source traceability, assertion status, temporal meaning, material disagreements and the distinction between chronology and causal analysis.
-4. **Fair application:** apply comparable evidential rules across professions, services, institutions and outcomes.
-5. **Transparency:** record the choice, its limitations and any later revision.
-6. **Sensitivity:** check whether a material finding changes under other credible choices about boundaries, clock correction, event identity or unresolved order.
+### Three distinctions deserve particular attention
 
-Resource limits can justify prioritisation and a narrower explicitly qualified account. They cannot make unavailable evidence available or justify overstating confidence. An unresolved limitation should remain visible.
+**1. Proportionality changes effort and coverage, while evidential standards remain intact**
 
-### Issues to explore in the next answer
+A focused review may reasonably produce a narrower chronology than a comprehensive investigation.
 
-- **Timing precision versus temporal scale:** the chosen unit of presentation can vary; the underlying supported precision must remain visible.
-- **Different reconstructions versus different histories:** incomplete evidence can support more than one reconstruction. Competing accounts need not have equal support, and disagreement does not establish that both are true.
-- **Adaptable workflow versus stable evidence rules:** stages may overlap or repeat; source provenance, explicit uncertainty and causal discipline remain essential.
-- **Patient, family and staff participation:** adapt timing, format, language and support to individual needs, including an informed choice not to participate. Preserve the perspective as an attributed account and disclose the resulting information limits. NHS guidance supports individualised engagement and language/accessibility adaptations.[^9]
-- **Proportionality versus systematic disadvantage:** less data or fewer resources may require a narrower reconstruction. Treating uncertainty as certainty or routinely excluding a service or population is a different issue.
-- **Perspective versus contradiction:** a family narrative, technical chronology and executive view can differ in detail while remaining traceable to the same evidence. Scope and omitted detail should be explicit.
-- **Rules before conclusions:** predefine important inclusion and normalisation rules where feasible; permit evidence-driven revisions with a recorded reason. The eventual outcome should not determine which evidential rules are applied.
-- **Four useful classifications:** warranted adaptation; immaterial differences between equally adequate methods; unwarranted distortion or inconsistency; unresolved variation requiring further evidence. Avoid forcing every difference into a binary judgment.
+It should accurately state what that narrower chronology establishes. Resource constraints may explain why a question remains unanswered; they cannot justify presenting the answer as known.
+
+Likewise, extensive investigation is warranted when it resolves consequential uncertainty. Additional detail that cannot affect understanding, learning or a decision may add burden without improving the reconstruction.
+
+**2. Different reconstructions can both be defensible**
+
+Suppose the evidence places:
+
+- A clinical review between **10:20 and 10:35**.
+- An escalation call between **10:25 and 10:30**.
+
+Either event could have occurred first. Retaining both possibilities is warranted. Selecting one simply because the diagram needs a single sequence would add unsupported certainty.
+
+The next question is whether the proposed finding holds under **each credible ordering**. If it changes, that uncertainty belongs in the finding.
+
+**3. Comparable participation may require different methods**
+
+An interview, written account, interpreter-assisted discussion or accessible visual narrative may be appropriate ways to obtain a person's perspective. Timing, language, disability, distress and preferred involvement can justify different arrangements.
+
+NHS England's engagement guidance explicitly supports individualised involvement and adaptations for communication and language needs. These adaptations should preserve the meaning and uncertainty of the account.[^9]
+
+### A practical test for whether variation is warranted
+
+For any proposed difference in the process, I would ask:
+
+1. **What relevant difference justifies it?** Identify the feature of the question, evidence, setting or participants.
+2. **What does the adaptation improve?** Explain its contribution to accuracy, understanding, participation or proportionate effort.
+3. **What information or certainty might be lost?** Make the consequences visible.
+4. **Would we apply the same reasoning fairly elsewhere?** Test whether status, institutional interests or the eventual outcome are influencing the choice.
+5. **Can another reviewer inspect and challenge it?** Preserve the evidence and the reason for the decision.
+6. **Would another credible choice change the conclusion?** Where it would, retain that sensitivity in the analysis.
+
+For `rcagent`, this suggests evaluating **consistent evidence handling across several faithful forms of presentation**. Two timelines can differ substantially in wording or layout and still be equally defensible. A small difference that silently changes event identity, timing, uncertainty or who knew what may be far more consequential.
+
+## Question 3 — prepared for the next discussion
+
+> What data sources should typically be sought?
+
+### Scope and organising principle
+
+This question concerns source acquisition for a critical clinical incident timeline. The preparation below is a methodological synthesis and a menu for targeted collection, not a requirement to obtain every source for every case. No actual clinical records are sought, accessed or added to this repository.
+
+Seek sources capable of establishing: the patient's course; the care delivered; communications and decisions; information available to each participant; relevant working conditions; and the applicable expectations. Start with the relevant episode record and the perspectives of those involved, then pursue specific gaps. HSSIB's published approach combines patient/family and staff accounts, records, incident reports, observation, policies, literature and specialist advice.[^3]
+
+Queensland's *Best practice guide to clinical incident management*, second edition (January 2023), describes gathering the health record, interviewing involved people including patient/family/carer, visiting the location, examining equipment and reviewing relevant policies and standards. It treats the incident report as an initial account to be developed through further evidence, and includes care after discovery where relevant to mitigation.[^10]
+
+### Sources usually worth considering early
+
+| Source family | What to seek within the relevant episode | What it can help establish, and its limits |
+|---|---|---|
+| **1. Clinical records across the care pathway** | Medical, nursing, midwifery and allied-health notes; observation charts; assessments and care plans; resuscitation, anaesthetic and procedure records; referrals, handovers and discharge documents. Include relevant ambulance, primary/community care, sending and receiving service records. | Documented condition, assessments, actions and transitions. A later summary may omit detail; a signed or entered time need not be the occurrence time. Retrospective and copied entries remain identifiable. |
+| **2. Patient, family, carer and other witness accounts** | The person's observations, symptom sequence, concerns, requests for help, information received and experience across services; relevant contemporaneous notes or messages they choose to provide through the authorised process. | Events and interactions absent from clinical records, including continuity across services. Distinguish personal observation from later information and inference. Adapt participation to the person's needs and preferences. |
+| **3. Staff accounts from all relevant roles** | Supported individual accounts from direct participants and relevant staff in laboratories, pharmacy, transport, coordination, administration and technical services; contemporaneous notes and later interviews or statements. | What people saw, did, were told and understood, and what constrained their work. Label when an account was obtained and distinguish first-hand evidence from shared debrief narratives. Seniority does not determine credibility. |
+| **4. Incident, complaint and initial response records** | Incident reports and amendments, consumer feedback, complaints, initial review notes, escalation records, relevant debrief material and open-disclosure questions or accounts. | Initial concerns, reported sequence, missing perspectives and leads to other evidence. These records can contain early hypotheses, second-hand accounts and later interpretations; they do not establish the whole chronology. |
+| **5. Diagnostic records and result histories** | Relevant requests; specimen collection/receipt; laboratory accession and analysis; preliminary, verified and amended results; imaging requests, acquisition and reports; critical-result notifications and acknowledgement records. Preserve original tracings/images where material. | Separate the specimen, measurement, report, release and communication stages. A result existing in one system does not establish its availability to a treating clinician. Later diagnostic interpretation is a separate layer from what was reported at the time. |
+| **6. Medicines, blood products and treatment records** | Prescribing, verification, dispensing, preparation and administration records; barcode transactions where used; infusion changes/interruption; transfusion issue and checking records; relevant batch/label information. | Distinguish intended treatment, supply, administration and recorded response. Dispensing or device activation alone does not establish that the intended product reached the intended patient at the intended dose. |
+| **7. Communications and handovers** | Referral and escalation messages, secure clinical messaging, paging/switchboard and telephone records, clinical email where relevant, handover records and retained recordings where they exist and are authorised for review. | Who contacted whom, when, and sometimes what was communicated. Sent, delivered, received, opened, reviewed, understood and acted upon are different claims. A call connection or read indicator may establish only a narrower system event. |
+
+### Additional sources selected by the unresolved question
+
+| Source family | Typical examples | When it matters and what remains uncertain |
+|---|---|---|
+| **8. Native electronic records and audit trails** | Entry/version history, result-release and amendment logs, access events, routing/interface queues, downtime records and relevant application configuration. | When documentation timing, information availability or system behaviour is material. Identify the exact semantics of each event, including service accounts and automatic/background activity. Access alone cannot establish comprehension. |
+| **9. Devices, monitors and physiological traces** | Relevant monitor trends and waveforms, ECG or CTG recordings, point-of-care analyser output, ventilator/infusion/defibrillator records, alarms, settings, calibration and maintenance records. | When physiological sequence, treatment delivery, alarms or device performance is in question. Verify device/patient linkage, clock behaviour and gaps. Preserve the original material; extraction or OCR is a derived representation. |
+| **10. Operational and flow records** | Actual staffing/attendance/allocation and cover, workload and competing demands, bed management, transfer and transport tracking, theatre or procedure lists, queue states, retrieval coordination, service outages and equipment availability. | When examining opportunity, availability, transfer or competing work. Planned rosters are not actual availability; administrative timestamps may not mark physical movement or transfer of clinical responsibility. Seek only the contextual detail needed. |
+| **11. Physical artefacts and environment** | Relevant equipment, labels, medicine containers, tubing, packaging and printed slips; contemporaneous photographs; layout and environmental information; relevant retained video where authorised. | When the physical arrangement or item identity could explain the episode. Preserve original items where possible. A later site visit or similar replacement item can aid understanding but is not direct evidence of the original conditions. |
+| **12. Policies, technical instructions and specialist/contextual evidence** | Applicable incident-time policies, pathways, escalation arrangements, local order sets, equipment instructions and service agreements; relevant prior incidents/audits; biomedical or other expert examination; specialist or post-mortem findings where pertinent and available. | Policies and instructions provide expectations; prior incidents and audits provide context; later expert findings may explain mechanisms. Keep these uses distinct from direct evidence of the episode and from what participants knew then. |
+
+### Preserve early; analyse proportionately
+
+Prioritise preservation of evidence that could be lost or altered: device buffers, short-retention logs and recordings, message histories, original paper/thermal slips, relevant physical items, and the historical versions of amended records. Ask the responsible custodians about actual retention and overwrite behaviour rather than assuming a uniform retention period. Patient care and support remain the immediate priority.
+
+Healthcare Excellence Canada recommends securing potentially relevant equipment, medicines/solutions, packaging, technology and recordings, and photographing items or the area where appropriate.[^4] Preservation should occur through authorised organisational processes, retain item identity and handling history, and keep continued patient care safe. Preserving material does not mean every preserved item needs exhaustive analysis.
+
+### Request provenance and metadata with the content
+
+For each obtained source, record:
+
+- Source identifier, custodian, originating service/system and how it relates to the episode.
+- Original/native artefact where available, plus the exported or derived version used for review.
+- Author, observer or relevant account/device identity, distinguishing these roles.
+- Meaning of each timestamp, timezone/offset, known clock corrections and precision.
+- Relevant creation, signing, amendment, release, notification and access history.
+- Scope and completeness of the extract, including filters, missing intervals and known retention losses.
+- Date and method of collection, version/hash where practical, and transformations such as redaction, OCR or transcription.
+- Links between copied/derived materials, so repeated records are not counted as independent observations.
+
+Maintain a source register with a requested/received/unavailable/not-held/not-sought-with-reason state, the question each source could resolve, and consequential limitations. "No record located" is not automatically evidence that no action occurred.
+
+### Questions to carry into the answer
+
+- What is the core set for this particular episode, and which sources become relevant only after a gap is identified?
+- Which evidence must be preserved now even if its later analysis is uncertain?
+- What does each source directly record, and what inference would remain necessary?
+- Does a source describe occurrence, documentation, system availability, communication, receipt, review, recognition or action?
+- Are apparently corroborating sources independent, or copies of the same underlying observation?
+- Which material describes events, which describes working conditions, and which provides a comparator or retrospective interpretation?
+- What unavailable evidence prevents a stronger conclusion, and how will that limitation be shown?
 
 ## Source notes
 
@@ -330,3 +423,4 @@ Public sources were consulted for this conversation on 2 December 2026 (Australi
 [^7]: Queensland Health, [Clinical incident management guideline, QH-HSDGDL-032-2](https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management), Queensland, sections 3.2.6 and 3.2.8. The public page has inconsistent effective-date metadata; retain the existing source-register limitation.
 [^8]: NHS England, [Guide to responding proportionately to patient safety incidents](https://www.england.nhs.uk/wp-content/uploads/2022/08/b1465-3-guide-to-responding-proportionately-to-patient-safety-incidents-v1.3.pdf), version 1.3, September 2025, PSIRF supporting guidance for England.
 [^9]: NHS England, [Engaging and involving patients, families and staff following a patient safety incident](https://www.england.nhs.uk/wp-content/uploads/2022/08/B1465-2.-Engaging-and-involving...-v1-FINAL.pdf), version 1, August 2022, PSIRF supporting guidance for England; individualised engagement and communication barriers/language services.
+[^10]: Queensland Health, [Best practice guide to clinical incident management](https://clinicalexcellence.qld.gov.au/sites/default/files/docs/resourses/clinicalincidentguide.pdf), second edition, January 2023, printed page 44, gathering information and creating a detailed sequence of events. The indexed primary-source excerpt was inspected on 2 December 2026; direct full-PDF retrieval failed. The excerpt supports the stated method only; full-document inspection or current local adoption is not claimed.
