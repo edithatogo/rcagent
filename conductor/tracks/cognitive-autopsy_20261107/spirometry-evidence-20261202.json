@@ -1,0 +1,550 @@
+{
+  "record_version": "1.0",
+  "date": "2026-12-02",
+  "timezone": "Australia/Brisbane",
+  "scope": "generated-synthetic spirometry adapter engineering verification",
+  "clinical_qualification": "none",
+  "base_commit": "eec2e8c88e421b1845e16a10e9fc1b66c964a176",
+  "local_reviewed_commit": "fd7577fb33aef7886c9340d0cf0dc5037e58c2ad",
+  "published_implementation_commit": "e5c4559459ed8264b8a42d456b21cccfa76f687b",
+  "implementation_tree": "9bb6cdf005cd7461443af2c60c8cdb0cae73db7e",
+  "source_manifest": {
+    "adapters/spirometry_evidence/__init__.py": "b5d1f28a49105e9dc91e4c8146e16d5ca7ea0f072f296e804a5a7d1523fd103f",
+    "adapters/spirometry_evidence/__main__.py": "574a4b4671148a65fdb31781f0003fe3030e5148cba0f5e03540fd4e1775e154",
+    "adapters/spirometry_evidence/configuration.py": "26f322eca3a12b67d2d875fa71120d710aae025fa833ce9da74442be0a356769",
+    "adapters/spirometry_evidence/document.py": "da6f7641d79a90a1abac55740659252e0f1e96e108d327ad455d9eeb1e368946",
+    "adapters/spirometry_evidence/extraction.py": "c7afd926b30b970103f46cf9fac9c1d80cdacf67d4442e4ca27044471ea337a4",
+    "adapters/spirometry_evidence/models.py": "c87ff8e307271312427f9d05cefd4136289f18c17f7406aa865a3d8579294091",
+    "adapters/spirometry_evidence/pipeline.py": "190649470a8e01641a30da6ad3f470564e7028be5a3a5b156285a74006a48979",
+    "adapters/spirometry_evidence/quality.py": "86a460be808f2c1041658baad772dc40fad3d478f78fdef984f19a036777534e",
+    "adapters/spirometry_evidence/reference.py": "5a5cc2ad9e9e074a3de3a4647a388bfcfecc8cbfa06b94d3d7fe5e629ab61feb",
+    "adapters/spirometry_evidence/schemas.py": "9bda9e1bf13c15e8a703184e2c3ac57f61394ed019881bc1c0db799c8ac53099",
+    "adapters/spirometry_evidence/serialization.py": "4a4452a5950cdfd6d8bb2cc9a07db0e86ac90e9cb75c928741198a3693512dff",
+    "docs/adr/spirometry-adapter.md": "e2bd3e75f4acbc668c203c1343f0ed6c25b70f6903f059b28434c2730cc83526",
+    "tests/fixtures/synthetic_spirometry.py": "0ff1858908d2e7bb6adfe345d7e9d2a717d5130a43a7f9cd614b84b56bf37c1c",
+    "tests/test_spirometry_cli.py": "586240bbe2b83a2fa557c87da00737be735e7063ad9713871f4cbe1327adbe01",
+    "tests/test_spirometry_extraction.py": "fc7a8dcbc8dae78e6f783f7ed13500e04b1ddbfc7aaf5074bf45d5892ec817c8",
+    "tests/test_spirometry_models.py": "79e053eaa7b44073850881392f74183ee0f6fa5fe103a7ae41d6420aba0599b2",
+    "tests/test_spirometry_pipeline.py": "c632437f76478b7c4bb8662291ae812750fc0356905bf9bf66c8f49e4b161e7d",
+    "tests/test_spirometry_quality.py": "28ad6b8c62c28fb0545f099287d9a50883f98b8e9e70539ec158207c39c90af4",
+    "tests/test_spirometry_reference.py": "435cd7fd2b0ccb3733b9037c579ea44330018ca1fd39dfb5120dc03882b8aedf",
+    "tests/test_spirometry_serialization.py": "b97ba156ee868552c5e4b61aa3a36a331482e66d35854e7391427fd7a86d1de5"
+  },
+  "manifest_digest_algorithm": "SHA-256 of UTF-8 json.dumps(source_manifest, sort_keys=True, separators=(comma, colon))",
+  "source_manifest_sha256": "dc782b1866767d6c9aac46bae05854356f81c7d69d325e9cca0c4124b3d6bf15",
+  "runtime": {
+    "python": "3.15.2",
+    "uv": "0.13.9",
+    "platform": "Linux x86-64",
+    "pillow": "13.0.0",
+    "pypdfium2": "5.13.0",
+    "tesseract": "5.5.0",
+    "tesseract_binary_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+    "tesseract_eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "repository_validation": {
+    "command": "uv run python -m tools.validate_repository",
+    "exit_code": 0
+  },
+  "focused_independent_tests": {
+    "modules": 7,
+    "passed": 227,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "duration_seconds": 4.4
+  },
+  "full_validation": {
+    "command": "uv run python -m tools.full_validation",
+    "exit_code": 1,
+    "passed": 4115,
+    "failed": 52,
+    "skipped": 11,
+    "collected": 4178,
+    "pytest_duration_seconds": 84.34,
+    "branch_enabled_coverage_percent": 93.8,
+    "coverage_floor_percent": 90,
+    "all_pre_pytest_stages_passed": true
+  },
+  "base_reproduction": {
+    "scope": "the four failing modules only",
+    "passed": 89,
+    "failed": 52,
+    "duration_seconds": 2.13,
+    "clean_checkout": true,
+    "imports_resolved_to_base_checkout": true
+  },
+  "logs": {
+    "full": {
+      "bytes": 139784,
+      "sha256": "65f101e8924a890bd8b2678850cb884826349c404853fb3a951045508c107320"
+    },
+    "base": {
+      "bytes": 108238,
+      "sha256": "5f6bd447b3c23a581e4fc818a505f63a1df822096f10d439495f21138e04cc6b"
+    }
+  },
+  "shared_failing_node_ids": [
+    "tests/test_prospective_primary_session.py::test_cleanup_failure_and_postflight_failure_both_retained",
+    "tests/test_prospective_primary_session.py::test_http_failure_with_successful_gate_stays_failed",
+    "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[exit]",
+    "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[identity-drift]",
+    "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[interrupt]",
+    "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[missing-package]",
+    "tests/test_prospective_primary_session.py::test_primary_failure_never_masks_http_or_cleanup_failure",
+    "tests/test_prospective_primary_session.py::test_primary_uses_exact_selected_request_and_persists_candidate",
+    "tests/test_prospective_primary_session.py::test_real_guarded_git_child_http_and_decoder_composition",
+    "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[duplicate]",
+    "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[http]",
+    "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[malformed]",
+    "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[oversize]",
+    "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[status]",
+    "tests/test_prospective_server_session.py::test_completion_failure_is_not_erased_by_successful_stop",
+    "tests/test_prospective_server_session.py::test_completion_request_hash_mismatch_rejected",
+    "tests/test_prospective_server_session.py::test_delayed_socket_creation_does_not_consume_health_attempts",
+    "tests/test_prospective_server_session.py::test_fixed_session_reserved_and_locked",
+    "tests/test_prospective_server_session.py::test_health_attempt_budget_stops_without_completion",
+    "tests/test_prospective_server_session.py::test_interrupted_health_keeps_failure_after_worker_cleanup",
+    "tests/test_prospective_server_session.py::test_loading_health_retries_on_same_socket",
+    "tests/test_prospective_server_session.py::test_real_synthetic_child_http_and_graceful_stop",
+    "tests/test_prospective_server_session.py::test_shared_deadline_expiry_stops_readiness_without_completion",
+    "tests/test_prospective_server_session.py::test_socket_replacement_between_health_and_completion_is_rejected",
+    "tests/test_prospective_server_session.py::test_unexpected_directory_content_is_not_recursively_removed",
+    "tests/test_prospective_server_session.py::test_worker_join_failure_preserves_paths_and_blocks_next_run",
+    "tests/test_prospective_study_controller.py::test_two_real_synthetic_children_transport_and_admission",
+    "tests/test_unix_http_capture.py::test_absolute_deadline_stops_trickling_headers",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Length: 2\\r\\n]",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: -1\\r\\n]",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nContent-Encoding: gzip\\r\\n]",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nContent-Length: 2\\r\\n]",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nTransfer-Encoding: chunked\\r\\n]",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 9999999\\r\\n]",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Type: application/json\\r\\nContent-Length: 2\\r\\n]",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\n]",
+    "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: text/plain\\r\\nContent-Length: 2\\r\\n]",
+    "tests/test_unix_http_capture.py::test_bad_http",
+    "tests/test_unix_http_capture.py::test_body_deadline_retains_partial_bytes",
+    "tests/test_unix_http_capture.py::test_connect_failure_returns_receipt",
+    "tests/test_unix_http_capture.py::test_connection_setup_expiry_returns_receipt",
+    "tests/test_unix_http_capture.py::test_exact_body_and_locked_receipt",
+    "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[301]",
+    "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[400]",
+    "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[500]",
+    "tests/test_unix_http_capture.py::test_http_header_line_bound",
+    "tests/test_unix_http_capture.py::test_malformed_header_not_silently_ignored",
+    "tests/test_unix_http_capture.py::test_post_request_bound_by_digest",
+    "tests/test_unix_http_capture.py::test_shared_directory_rejected",
+    "tests/test_unix_http_capture.py::test_short_body_retained",
+    "tests/test_unix_http_capture.py::test_socket_replacement_rejected",
+    "tests/test_unix_http_capture.py::test_socket_symlink_and_foreign_owner_rejected"
+  ],
+  "failure_set_digest_algorithm": "SHA-256 of sorted complete node IDs joined with newline, with trailing newline",
+  "failure_set_sha256": "04b8d3486d391c4acbf0bee5eecc77569047fd6dd0a6156c2d48421e2252060a",
+  "demonstrated_failure": "AF_UNIX socket creation raises PermissionError: [Errno 1] Operation not permitted before bind/listen",
+  "independent_review": {
+    "reviewer_class": "coding agent not owning production edits",
+    "model_label": "inherited GPT-6 Astra Pro",
+    "exact_serving_revision": "not exposed",
+    "blocking_findings_remaining": 0,
+    "limitations": [
+      "synthetic engineering scope only",
+      "correlated agent errors possible",
+      "not independent human or clinical review"
+    ]
+  },
+  "installed_wheel_smoke": {
+    "base_import_without_pillow": true,
+    "optional_extra_installed": true,
+    "cli_run_outside_checkout": true,
+    "exit_code": 0,
+    "output_receipt_sha256": "e93ef02ab1900c8e1fc4a8808a0c93b92745477d1f70e2f39b2244db29d2781a"
+  },
+  "hosted_quality_at_local_receipt": "not yet observed; assess exact review head separately",
+  "full_gate_waived": false,
+  "hosted_quality_baseline": {
+    "head_sha": "1af29c9d802a5321f5f9d12802c40d3534a63f75",
+    "base_sha": "341b35780e42bfa109346b0164b3c643bc86b42b",
+    "run_id": 46748488937,
+    "run_url": "https://github.com/edithatogo/rcagent/actions/runs/46748488937",
+    "conclusion": "success",
+    "completed_at": "2026-12-02T07:31:42+10:00",
+    "jobs_passed": 9,
+    "matrix": [
+      {
+        "os": "Linux",
+        "python": "3.15.2",
+        "job_id": 143004778924,
+        "passed": 4346,
+        "skipped": 1,
+        "coverage_percent": 94.64
+      },
+      {
+        "os": "Linux",
+        "python": "3.11",
+        "job_id": 143004778853,
+        "passed": 4346,
+        "skipped": 1,
+        "coverage_percent": 94.64
+      },
+      {
+        "os": "macOS",
+        "python": "3.15.2",
+        "job_id": 143004778983,
+        "passed": 4346,
+        "skipped": 1,
+        "coverage_percent": 94.65
+      },
+      {
+        "os": "Windows",
+        "python": "3.15.2",
+        "job_id": 143004779032,
+        "passed": 4085,
+        "skipped": 262,
+        "coverage_percent_as_printed": 90,
+        "existing_platform_floor_deferred_to_union": true
+      }
+    ],
+    "combined_coverage": {
+      "job_id": 143009162861,
+      "required_databases": 4,
+      "coverage_percent_as_printed": 95,
+      "floor_percent": 90,
+      "conclusion": "success"
+    },
+    "mutation": {
+      "job_id": 143004778389,
+      "killed": 24,
+      "survived": 0,
+      "excluded_verdicts": 0
+    },
+    "profile": {
+      "job_id": 143004778116,
+      "synthetic_iterations": 300,
+      "conclusion": "success"
+    },
+    "separate_patch_check": {
+      "check_id": 143007034976,
+      "percent": 88.67,
+      "target_percent": 90,
+      "conclusion": "failure",
+      "result_is_separate_from_quality_workflow": true
+    }
+  },
+  "coverage_followup": {
+    "snapshot": "Published coverage follow-up at the recorded exact commit; superseded for production by the separately recorded review correction.",
+    "production_python_changed": false,
+    "new_test_file": "tests/test_spirometry_receipt_integrity.py",
+    "new_test_count": 42,
+    "new_test_sha256": "378c066e8aa3fec9339cbd8188d018fd4d49b1a7bf4d8bc1bbfef216c7432e38",
+    "source_manifest": {
+      "adapters/spirometry_evidence/__init__.py": "b5d1f28a49105e9dc91e4c8146e16d5ca7ea0f072f296e804a5a7d1523fd103f",
+      "adapters/spirometry_evidence/__main__.py": "574a4b4671148a65fdb31781f0003fe3030e5148cba0f5e03540fd4e1775e154",
+      "adapters/spirometry_evidence/configuration.py": "26f322eca3a12b67d2d875fa71120d710aae025fa833ce9da74442be0a356769",
+      "adapters/spirometry_evidence/document.py": "da6f7641d79a90a1abac55740659252e0f1e96e108d327ad455d9eeb1e368946",
+      "adapters/spirometry_evidence/extraction.py": "c7afd926b30b970103f46cf9fac9c1d80cdacf67d4442e4ca27044471ea337a4",
+      "adapters/spirometry_evidence/models.py": "c87ff8e307271312427f9d05cefd4136289f18c17f7406aa865a3d8579294091",
+      "adapters/spirometry_evidence/pipeline.py": "190649470a8e01641a30da6ad3f470564e7028be5a3a5b156285a74006a48979",
+      "adapters/spirometry_evidence/quality.py": "86a460be808f2c1041658baad772dc40fad3d478f78fdef984f19a036777534e",
+      "adapters/spirometry_evidence/reference.py": "5a5cc2ad9e9e074a3de3a4647a388bfcfecc8cbfa06b94d3d7fe5e629ab61feb",
+      "adapters/spirometry_evidence/schemas.py": "9bda9e1bf13c15e8a703184e2c3ac57f61394ed019881bc1c0db799c8ac53099",
+      "adapters/spirometry_evidence/serialization.py": "4a4452a5950cdfd6d8bb2cc9a07db0e86ac90e9cb75c928741198a3693512dff",
+      "docs/adr/spirometry-adapter.md": "e2bd3e75f4acbc668c203c1343f0ed6c25b70f6903f059b28434c2730cc83526",
+      "tests/fixtures/synthetic_spirometry.py": "0ff1858908d2e7bb6adfe345d7e9d2a717d5130a43a7f9cd614b84b56bf37c1c",
+      "tests/test_spirometry_cli.py": "586240bbe2b83a2fa557c87da00737be735e7063ad9713871f4cbe1327adbe01",
+      "tests/test_spirometry_extraction.py": "fc7a8dcbc8dae78e6f783f7ed13500e04b1ddbfc7aaf5074bf45d5892ec817c8",
+      "tests/test_spirometry_models.py": "79e053eaa7b44073850881392f74183ee0f6fa5fe103a7ae41d6420aba0599b2",
+      "tests/test_spirometry_pipeline.py": "c632437f76478b7c4bb8662291ae812750fc0356905bf9bf66c8f49e4b161e7d",
+      "tests/test_spirometry_quality.py": "28ad6b8c62c28fb0545f099287d9a50883f98b8e9e70539ec158207c39c90af4",
+      "tests/test_spirometry_receipt_integrity.py": "378c066e8aa3fec9339cbd8188d018fd4d49b1a7bf4d8bc1bbfef216c7432e38",
+      "tests/test_spirometry_reference.py": "435cd7fd2b0ccb3733b9037c579ea44330018ca1fd39dfb5120dc03882b8aedf",
+      "tests/test_spirometry_serialization.py": "b97ba156ee868552c5e4b61aa3a36a331482e66d35854e7391427fd7a86d1de5"
+    },
+    "source_manifest_sha256": "7ae051326dba45b589bfd7a933039c940fc13f688c5a90f3f7b9a9d9db1b46d2",
+    "independent_focused_run": {
+      "command": "uv run --no-sync python -m pytest -q tests/test_spirometry_*.py",
+      "modules": 8,
+      "passed": 269,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "duration_seconds": 5.01,
+      "actual_local_ocr_executed": true
+    },
+    "focused_schema_coverage": {
+      "statements_covered": 228,
+      "statements_total": 230,
+      "branches_covered": 98,
+      "branches_total": 100,
+      "combined_percent": 98.79
+    },
+    "strict_checks": [
+      "Ruff correctness",
+      "Ruff format",
+      "ty",
+      "basedpyright zero errors warnings notes"
+    ],
+    "independent_review_blocking_findings": 0,
+    "thresholds_or_exclusions_changed": false,
+    "hosted_result_authority": "exact-head checks on https://github.com/edithatogo/rcagent/pull/231",
+    "published_commit": "3c9eb72b88d0580359fec3bf51e0101330918d29",
+    "hosted_result": {
+      "head_sha": "3c9eb72b88d0580359fec3bf51e0101330918d29",
+      "run_id": 46752375386,
+      "run_url": "https://github.com/edithatogo/rcagent/actions/runs/46752375386",
+      "conclusion": "success",
+      "jobs_passed": 9,
+      "completed_at": "2026-12-02T07:52:02+10:00",
+      "matrix": [
+        {
+          "os": "Linux",
+          "python": "3.15.2",
+          "job_id": 143018691658,
+          "passed": 4388,
+          "skipped": 1,
+          "coverage_percent": 94.86
+        },
+        {
+          "os": "Linux",
+          "python": "3.11",
+          "job_id": 143018691724,
+          "passed": 4388,
+          "skipped": 1,
+          "coverage_percent": 94.86
+        },
+        {
+          "os": "macOS",
+          "python": "3.15.2",
+          "job_id": 143018691764,
+          "passed": 4388,
+          "skipped": 1,
+          "coverage_percent": 94.87
+        },
+        {
+          "os": "Windows",
+          "python": "3.15.2",
+          "job_id": 143018691595,
+          "passed": 4127,
+          "skipped": 262,
+          "coverage_percent_as_printed": 90,
+          "existing_platform_floor_deferred_to_union": true
+        }
+      ],
+      "combined_coverage": {
+        "job_id": 143022570943,
+        "required_databases": 4,
+        "coverage_percent_as_printed": 95,
+        "floor_percent": 90,
+        "conclusion": "success"
+      },
+      "mutation": {
+        "job_id": 143018691529,
+        "killed": 24,
+        "survived": 0,
+        "excluded_verdicts": 0
+      },
+      "profile": {
+        "job_id": 143018691519,
+        "synthetic_iterations": 300,
+        "conclusion": "success"
+      },
+      "patch_coverage": {
+        "percent": 91.26,
+        "target_percent": 90,
+        "conclusion": "success",
+        "check_id": 143022388877
+      }
+    }
+  },
+  "supporting_source_contract": "Supporting-source digests may differ from the report; the caller explicitly asserts the report/manoeuvre association. The adapter records but does not independently establish that association or detect cross-report reuse with matching identifiers.",
+  "pr_review_correction": {
+    "adapter_version": "0.1.1",
+    "prior_head": "3c9eb72b88d0580359fec3bf51e0101330918d29",
+    "integrated_master": "341b35780e42bfa109346b0164b3c643bc86b42b",
+    "source_manifest": {
+      "adapters/spirometry_evidence/__init__.py": "1f6b43ac079fa1b1f35581cd5474988ed29cde22ba480f3f9bd3460c2a699946",
+      "adapters/spirometry_evidence/__main__.py": "574a4b4671148a65fdb31781f0003fe3030e5148cba0f5e03540fd4e1775e154",
+      "adapters/spirometry_evidence/configuration.py": "26f322eca3a12b67d2d875fa71120d710aae025fa833ce9da74442be0a356769",
+      "adapters/spirometry_evidence/document.py": "da6f7641d79a90a1abac55740659252e0f1e96e108d327ad455d9eeb1e368946",
+      "adapters/spirometry_evidence/extraction.py": "77030464236bcef7596fb85de3599839ada3d53f9fa12e9cbb54ea3bf4840df2",
+      "adapters/spirometry_evidence/models.py": "c87ff8e307271312427f9d05cefd4136289f18c17f7406aa865a3d8579294091",
+      "adapters/spirometry_evidence/pipeline.py": "a57d920f4db7a24dc06053e47edddf64866fadf0bd9c82b81ed75813824816ce",
+      "adapters/spirometry_evidence/quality.py": "86a460be808f2c1041658baad772dc40fad3d478f78fdef984f19a036777534e",
+      "adapters/spirometry_evidence/reference.py": "5a5cc2ad9e9e074a3de3a4647a388bfcfecc8cbfa06b94d3d7fe5e629ab61feb",
+      "adapters/spirometry_evidence/schemas.py": "9bda9e1bf13c15e8a703184e2c3ac57f61394ed019881bc1c0db799c8ac53099",
+      "adapters/spirometry_evidence/serialization.py": "4a4452a5950cdfd6d8bb2cc9a07db0e86ac90e9cb75c928741198a3693512dff",
+      "docs/adr/spirometry-adapter.md": "e2bd3e75f4acbc668c203c1343f0ed6c25b70f6903f059b28434c2730cc83526",
+      "tests/fixtures/synthetic_spirometry.py": "0ff1858908d2e7bb6adfe345d7e9d2a717d5130a43a7f9cd614b84b56bf37c1c",
+      "tests/test_spirometry_cli.py": "586240bbe2b83a2fa557c87da00737be735e7063ad9713871f4cbe1327adbe01",
+      "tests/test_spirometry_extraction.py": "fc7a8dcbc8dae78e6f783f7ed13500e04b1ddbfc7aaf5074bf45d5892ec817c8",
+      "tests/test_spirometry_models.py": "79e053eaa7b44073850881392f74183ee0f6fa5fe103a7ae41d6420aba0599b2",
+      "tests/test_spirometry_pipeline.py": "66543bbe22ecc3e4f85b9d898dc2e67b50bc1e0b27c32f2597d5cc092c342c91",
+      "tests/test_spirometry_quality.py": "28ad6b8c62c28fb0545f099287d9a50883f98b8e9e70539ec158207c39c90af4",
+      "tests/test_spirometry_receipt_integrity.py": "378c066e8aa3fec9339cbd8188d018fd4d49b1a7bf4d8bc1bbfef216c7432e38",
+      "tests/test_spirometry_reference.py": "435cd7fd2b0ccb3733b9037c579ea44330018ca1fd39dfb5120dc03882b8aedf",
+      "tests/test_spirometry_serialization.py": "b97ba156ee868552c5e4b61aa3a36a331482e66d35854e7391427fd7a86d1de5"
+    },
+    "source_manifest_sha256": "3310ce6c99743e2d05fffc1a288500c79e79d74bee3e51e3dcecd4d6e676ce28",
+    "readme_sha256": "9591577407473f2dbb1a232f989de7ba5812d19052a08a0d5234c121854e45e8",
+    "source_snapshot": "Corrected source/test payload at the published code revision. Receipt-only descendants retain this payload only while the complete 21-file manifest matches; current PR-head gates still apply.",
+    "independent_focused_run": {
+      "command": "uv run --no-sync python -m pytest -q tests/test_spirometry_*.py",
+      "modules": 8,
+      "passed": 287,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "duration_seconds": 5.21,
+      "python": "3.15.2",
+      "actual_local_ocr_executed": true
+    },
+    "new_regression_cases": 18,
+    "independent_review_blocking_findings": 0,
+    "review_dispositions": [
+      {
+        "thread_id": "PRRT_kwDORYfw0s6-TUg_",
+        "finding": "accepted compact or partly spaced table rows fail or receive incorrect rounding uncertainty",
+        "decision": "reproduced and fixed with shared table grammar and unit conversion",
+        "examples": [
+          {
+            "raw": "FEV1:3.5L",
+            "before": "ValueError during whitespace unpacking",
+            "after_value_l": 3.5,
+            "after_uncertainty_l": 0.05
+          },
+          {
+            "raw": "FEV1 3.5L",
+            "before_uncertainty_l": 0.5,
+            "after_uncertainty_l": 0.05
+          },
+          {
+            "raw": "FEV1 3500mL",
+            "after_uncertainty_l": 0.0005
+          }
+        ],
+        "github_thread_resolved": true
+      },
+      {
+        "thread_id": "PRRT_kwDORYfw0s6-TUg7",
+        "finding": "serialization imports bundled tools.json_shapes",
+        "decision": "not a defect under supported repository and complete-wheel installation contract",
+        "evidence": [
+          "tools/__init__.py exists",
+          "wheel packages explicitly includes tools and adapters",
+          "JSON helper depends only on standard-library typing",
+          "isolated serialization imported installed site-packages outside checkout"
+        ],
+        "code_change_required": false,
+        "github_thread_resolved": true
+      }
+    ],
+    "schema_fields_changed": false,
+    "accepted_numeric_grammar_changed": false,
+    "thresholds_or_exclusions_changed": false,
+    "installed_wheel": {
+      "sha256": "646bf2a8f5d9bf5e02d9b901583643e38ff05a4cca5628d5b6ec54748c3d808e",
+      "base_import_without_pillow": true,
+      "isolated_serialization_passed": true,
+      "optional_extra_installed": true,
+      "compact_row_value_l": 3.5,
+      "compact_row_uncertainty_l": 0.05,
+      "cli_exit_code": 0,
+      "output_receipt_sha256": "164c0d198d051484a90e8179a09b0480e661474f2db4942e99c71229583117e5"
+    },
+    "hosted_result_authority": "exact-head checks on https://github.com/edithatogo/rcagent/pull/231",
+    "published_code_revision": "16bb5717d34d4ebe9bf686130cf7bc1631001bd1",
+    "hosted_result": {
+      "head_sha": "16bb5717d34d4ebe9bf686130cf7bc1631001bd1",
+      "run_id": 46762654070,
+      "run_url": "https://github.com/edithatogo/rcagent/actions/runs/46762654070",
+      "conclusion": "success",
+      "jobs_passed": 9,
+      "completed_at": "2026-12-02T08:52:15+10:00",
+      "generated_merge_checkout": "32c846a40121dce1125aebbd4878d9ab3888a660",
+      "head_and_merge_tree": "3be3e43f7b9c5b4850ff6b13dc2ffb2e96035305",
+      "matrix": [
+        {
+          "os": "Linux",
+          "python": "3.15.2",
+          "job_id": 143055011626,
+          "passed": 4406,
+          "skipped": 1,
+          "coverage_percent": 94.9
+        },
+        {
+          "os": "Linux",
+          "python": "3.11",
+          "job_id": 143055011401,
+          "passed": 4406,
+          "skipped": 1,
+          "coverage_percent": 94.9
+        },
+        {
+          "os": "macOS",
+          "python": "3.15.2",
+          "job_id": 143055011327,
+          "passed": 4406,
+          "skipped": 1,
+          "coverage_percent": 94.91
+        },
+        {
+          "os": "Windows",
+          "python": "3.15.2",
+          "job_id": 143055011324,
+          "passed": 4145,
+          "skipped": 262,
+          "coverage_percent_as_printed": 90,
+          "existing_platform_floor_deferred_to_union": true
+        }
+      ],
+      "combined_coverage": {
+        "job_id": 143060057428,
+        "required_databases": 4,
+        "coverage_percent_as_printed": 95,
+        "floor_percent": 90,
+        "conclusion": "success",
+        "artifact_id": 15547729570,
+        "artifact_sha256": "5720f3e66152d0dce9ce3d04014ada5237a6341abf78a6f3499c1a81b3f9cd0a"
+      },
+      "mutation": {
+        "job_id": 143055011270,
+        "killed": 24,
+        "survived": 0,
+        "excluded_verdicts": 0
+      },
+      "profile": {
+        "job_id": 143055011233,
+        "synthetic_iterations": 300,
+        "conclusion": "success"
+      },
+      "patch_coverage": {
+        "check_id": 143057639367,
+        "percent": 91.75,
+        "target_percent": 90,
+        "conclusion": "success"
+      }
+    }
+  },
+  "offline_security_observation": {
+    "observed_head": "16bb5717d34d4ebe9bf686130cf7bc1631001bd1",
+    "run_id": 46762655106,
+    "job_id": 143055013724,
+    "status": "queued",
+    "assigned_runner": "",
+    "labels": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "ai-security-offline"
+    ],
+    "completion_claimed": false,
+    "branch_protection_requiredness": "not independently readable: integration returned HTTP403",
+    "workflow_source": "https://github.com/edithatogo/repository-standards/blob/36362fa872e4ce747266a6e795fcefa3dd343f67/.github/workflows/reusable-ai-sec-pipeline.yml",
+    "enforce_ai_false_changes_runner_selection": false,
+    "preflight_requirements": [
+      "docker available",
+      "SECURITY_IMAGE_DIGEST in sha256:<64-lowercase-hex> form",
+      "matching localhost/offline-ai-security image locally present"
+    ],
+    "next_owner_step": "Existing runner operator makes an eligible configured runner available to rcagent; no new workflow or gate bypass."
+  }
+}
