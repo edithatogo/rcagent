@@ -7,6 +7,8 @@ necessity or diagnose deterioration. The portable Markdown skill is unchanged.
 
 The [ADR](../../docs/adr/obs-chart-adapter.md) records the source audit, architecture,
 applicability boundaries and implementation order.
+The separate [reference-layout ADR](../../docs/adr/obs-chart-reference-qualification.md)
+defines the exact-source SAGO blank-form probe below.
 
 ## Run the demonstrated pathway
 
@@ -53,7 +55,7 @@ uv run python -m adapters.obs_chart_evidence demo --synthetic --profile sago --o
 
 | Selection | What is supported | What remains withheld |
 | --- | --- | --- |
-| `qadds-sw150-v6-default120` | Historical Queensland-authored SW150 v6.00, September 2016, seven scored components and separate sedation/emergency criteria | Current inpatient v9, unknown revisions, chronic-hypoxaemia variants, usual/target BP, modifications and real-case applicability |
+| `qadds-sw150-v6-default120` | Historical Queensland-authored SW150 v6.00, September 2016, seven scored components and separate sedation/emergency criteria | Current inpatient revisions, chronic-hypoxaemia variants, usual/target BP, modifications and real-case applicability |
 | `sago-smr110010-061125` | SAGO SMR110010/NH606512 061125 numeric/ACVPU Yellow and Red criteria, plus request-based clinical-review attendance comparison | Additive EWS; numeric oxygen-flow or sedation cutoffs imported from Q-ADDS; unrecorded contextual criteria |
 | `synthetic-obs-v1` | Original 1800 × 2280 RGB PNG, four columns, registered anchors and grid, blue marks, visible ISO basic date and UTC offset | Official clinical-form geometry, arbitrary scans, PDFs, handwriting qualification, skew, scaling, translation, grayscale/alpha images and other layouts |
 
@@ -68,6 +70,56 @@ Current inpatient Q-ADDS material was not publicly verified in this increment.
 The publicly accessible QAS adaptation is a different setting and was not
 substituted. Source PDFs and branded artwork are not distributed. The ADR records
 the source URLs, imprints, retrieval date, observed hashes and rights boundary.
+Queensland Health's [D-WTS01 instruction](https://www.health.qld.gov.au/__data/assets/pdf_file/0024/735117/d-wts01.pdf)
+(v2.4, reviewed 12 December 2025, page 11) cites SW150 v10.00–01/2025 and points
+to QHEPS. The bibliography labels that reference 2024a. This newer revision
+pointer does not supply its complete inpatient chart, matching response pages,
+thresholds, permitted reuse or confirmation of the latest issue. The historical
+v6 rule profile therefore remains unchanged.
+
+## Inspect the pinned public SAGO blank reference
+
+The `inspect-reference` command checks the exact unmodified
+[CEC SAGO PDF](https://www.cec.health.nsw.gov.au/__data/assets/pdf_file/0012/258699/NSW-Health-Standard-Adult-General-Observation-Chart.PDF).
+Its admitted source is **476,329 bytes**, SHA-256
+`c0d20ede85b89a18e1b1685cfce5022f72bb272b06174cf1754becbb901d1d8f`.
+Obtain that reference separately and supply its local path. The command performs
+no download and rejects every other digest before importing a PDF renderer or
+parsing PDF bytes. Patient charts, edited copies and newer source revisions
+cannot enter this pathway. The flag acknowledges the intended public source;
+it does not classify arbitrary files as public.
+
+```bash
+uv sync --locked --extra obs-chart-reference
+uv run --no-sync python -m adapters.obs_chart_evidence inspect-reference \
+  --public-reference \
+  --pdf /tmp/official-sago.pdf \
+  --output /tmp/sago-reference-receipt.json
+```
+
+Use a new output path. This optional extra pins PDFium's Python wrapper and
+Pillow alongside the existing image dependencies. Tesseract is not needed for
+the reference probe; printed anchors come from the PDF text layer. The pure
+layout receipt model imports no native libraries.
+
+The probe checks both physical pages' dimensions, rotation and boxes, then
+measures grid boundaries on the rendered observation page and checks printed
+anchors at their expected coordinates. Its two panels retain **21**
+cardiorespiratory columns and **24** neurological/temperature columns, with
+independent date/time rows and unknown timezone. It never pairs their columns
+by ordinal position. The receipt identifies the actual runtime, measured
+geometry and implementation/configuration fingerprints, with fixed status
+`reference_structure_verified`, `clinical_input_admitted: false` and
+`observation_extraction_available: false`. It contains no vital observations,
+scores, escalation events, full source text or image payload.
+
+Source artwork and rasters stay outside the repository and evidence archives.
+The [CEC copyright notice](https://cec.health.nsw.gov.au/about/copyright) does
+not establish permission to distribute modified form fixtures. Development
+tests use original unbranded grids. A successful blank-reference run establishes
+structure on that runtime; it does not qualify handwriting, patient scans or
+clinical use. Mock renderer tests, authored-grid tests and actual reference
+execution are recorded separately.
 
 ## Audit an existing generated image
 
@@ -139,7 +191,7 @@ system sandbox or empirical qualification of clinical handwriting.
 ## Validation and promotion
 
 ```bash
-uv run python -m pytest tests/test_obs_chart_models.py tests/test_obs_chart_rules.py tests/test_obs_chart_timing.py tests/test_obs_chart_audit.py tests/test_obs_chart_vision.py tests/test_obs_chart_cli.py
+uv run python -m pytest tests/test_obs_chart_models.py tests/test_obs_chart_rules.py tests/test_obs_chart_timing.py tests/test_obs_chart_audit.py tests/test_obs_chart_vision.py tests/test_obs_chart_cli.py tests/test_obs_chart_reference.py tests/test_obs_chart_reference_cli.py
 uv run python -m tools.validate_repository
 uv run python -m tools.full_validation
 ```
@@ -157,5 +209,8 @@ execution there.
 See the [bounded receiving receipt](../../conductor/reconciliation/20261202-obs-chart.md)
 and [continuation record](../../conductor/reconciliation/20261202-obs-chart-continuation.md)
 for actual executed checks, agent review, remaining limitations and rollback.
+The [reference continuation](../../conductor/reconciliation/20261202-obs-chart-reference.md)
+records the approved adapter merge and the separate SAGO reference execution,
+including the final measured receipt and preserved development calibration.
 Clinical-form registration, governed handwriting/scan datasets, current local
 policy applicability and operational deployment remain separate acceptance work.
