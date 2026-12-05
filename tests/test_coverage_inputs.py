@@ -57,8 +57,55 @@ def test_all_required_branch_inputs_are_retained(
     assert "all 4 required matrix members" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("prefix", ["adapters/obs_chart_evidence", "adapters/other_adapter"])
-def test_only_observation_adapter_is_added_to_validated_source_scope(
+@pytest.mark.parametrize(
+    "filename", ["adapters/ctg_evidence/sample.py", r"adapters\ctg_evidence\sample.py"]
+)
+def test_ctg_source_retains_complete_branch_matrix(
+    matrix: tuple[Path, Path], filename: str
+) -> None:
+    repository, directory = matrix
+    source = repository / "adapters/ctg_evidence/sample.py"
+    source.parent.mkdir(parents=True)
+    source.write_bytes((repository / "tools/sample.py").read_bytes())
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=filename)
+    assert len(validate_inputs(directory, repository=repository)) == 4
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "adapters/ctg_evidence_extra/sample.py",
+        "adapters/unrelated/sample.py",
+        "adapters/ctg_evidence/nested/sample.py",
+        "other/sample.py",
+    ],
+)
+def test_existing_source_outside_admitted_directories_cannot_supply_coverage(
+    matrix: tuple[Path, Path], filename: str
+) -> None:
+    repository, directory = matrix
+    source = repository / filename
+    source.parent.mkdir(parents=True)
+    source.write_bytes((repository / "tools/sample.py").read_bytes())
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=filename)
+    with pytest.raises(ValueError, match="outside the current tools, CTG or observation adapters"):
+        validate_inputs(directory, repository=repository)
+
+
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        "adapters/obs_chart_evidence",
+        "adapters/obs_chart_evidence/nested",
+        "adapters/obs_chart_evidence_extra",
+        "adapters/other_adapter",
+    ],
+)
+def test_observation_adapter_source_scope_is_retained(
     matrix: tuple[Path, Path], prefix: str
 ) -> None:
     repository, directory = matrix
@@ -68,7 +115,7 @@ def test_only_observation_adapter_is_added_to_validated_source_scope(
     path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
     path.unlink()
     write_data(path, filename=f"{prefix}/sample.py")
-    if prefix == "adapters/obs_chart_evidence":
+    if prefix in ("adapters/obs_chart_evidence", "adapters/obs_chart_evidence/nested"):
         assert len(validate_inputs(directory, repository=repository)) == 4
     else:
         with pytest.raises(ValueError, match="outside the current tools"):

@@ -11,6 +11,9 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+ctg-evidence = [
+  "Pillow==13.0.0",
+]
 validate = [
   "jsonschema==4.26.0",
   "PyYAML==6.0.4",
@@ -23,6 +26,7 @@ lint = [
   "types-pyyaml==6.0.12.20261111",
 ]
 test = [
+  "Pillow==13.0.0", # synthetic optional-adapter fixtures run in the normal test gate
   "hypothesis==6.170.17",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
@@ -46,7 +50,7 @@ profile = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["tools"]
+packages = ["tools", "adapters"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers"
@@ -55,7 +59,7 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["tools", "adapters.obs_chart_evidence"]
+source = ["tools", "adapters/ctg_evidence", "adapters.obs_chart_evidence"]
 relative_files = true
 
 [tool.coverage.report]
@@ -94,7 +98,7 @@ ignore = ["E501"] # long lines are governed by formatting intent, not CI failure
 "tools/optional_adapter_probe.py" = ["N806"]
 
 [tool.basedpyright]
-include = ["tools", "tests", "adapters/obs_chart_evidence"]
+include = ["tools", "tests", "adapters/ctg_evidence", "adapters/obs_chart_evidence"]
 pythonVersion = "3.11"
 pythonPlatform = "All"
 typeCheckingMode = "strict"
@@ -109,7 +113,7 @@ exclude_dirs = [".venv", "tests"]
 skips = ["B404"]
 
 [tool.vulture]
-paths = ["tools", "tests", "adapters/obs_chart_evidence"]
+paths = ["tools", "tests", "adapters/ctg_evidence", "adapters/obs_chart_evidence"]
 min_confidence = 80
 
 [tool.pytest-gremlins]
