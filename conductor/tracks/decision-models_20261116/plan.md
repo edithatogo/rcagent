@@ -138,3 +138,50 @@ are received; this does not attest that every shared mapping or runtime is
 admitted. DM03/04/08 consume the [timeline candidate register](../../research/cognitive-autopsy/timeline-model-candidates.json)
 for native decision experiments. API-only Jev1.14 and d1.2-ultra must not be
 represented as downloadable local weights; d1-2B is a distinct candidate.
+
+## 5 December 2026 — paired specialist decision challenger amendment
+
+Owner direction under [#207](https://github.com/edithatogo/rcagent/issues/207):
+compare d1.3-ultra and Bison 31B as distinct hosted development arms;
+retain d1.2-ultra, local d1-2B, Jev, rules/encoders and existing generative
+comparators. This amends the DM03/04/05/08/09 candidate queue, not DM01's
+historical frozen evidence or a claim of admission. DM02 shared mappings
+and local execution holds remain unchanged.
+
+OpenRouter advertises `liquid/d1.3-ultra` and `baseten/bison-1` on
+`https://openrouter.ai/api/alpha/decisions`; verify wire contract,
+provider identity, terms and price separately. Source:
+https://openrouter.ai/liquid/d1.3-ultra ;
+https://openrouter.ai/baseten/bison-1 .
+Bison has open weights at https://huggingface.co/baselabs/bison-1
+(MIT modifications / Apache-2.0 base; separate exact source/runtime/rights
+qualification required); 31B is not a default CPU-runner model. No
+verified exact downloadable d1.3-ultra checkpoint. No aliases, model
+substitution, patient text, confidential investigation content or
+operational deployment. Current local-only runtime registry remains empty
+of newly admitted models. No new egress, spend or model inference authorized.
+
+- DM03/04: reuse typed choice/noul/score primitives and fixture-first
+  malformed identity/distribution/abstention tests. Use equal admitted
+  text views and independent oracles; no inference before source, rights,
+  privacy, budget and adapter gates clear. Separate hosted protocol from
+  local runtime qualification and multimodal extension.
+- DM05: compare intake completeness, evidence relevance/sufficiency,
+  candidate taxonomy selection, contradiction and permitted skill routing.
+  No clinical urgency, causality, blame, report or approval decision
+  may be delegated to a model; hard vetoes and exact evidence binding persist.
+- DM08/09: matched grouped frozen synthetic case comparison of rules,
+  local and hosted decision, standalone generative and hybrid cascade.
+  Report missed critical evidence, false acceptance, selective coverage,
+  calibration/Brier, option-order invariance, repeated resource cost/latency,
+  review burden and all failures. No model self-certification or voting
+  presented as independent ground truth; retain disagreement and negative
+  evidence. Future source admission uses the existing timeline register
+  and shared schema owners, not a new registry.
+- Coordinate reusable qualification with models_lang, the
+  [maintenance role comparison](https://github.com/edithatogo/repository-standards/pull/297)
+  and [first development consumer](https://github.com/edithatogo/standards_check/pull/205);
+  domain-specific task qualification stays with Track 17 and Track 12/13/14.
+
+This is a prospective Conductor amendment; no new completion tick, API
+call, fixture output, credential, charge, or clinical capability claim.
