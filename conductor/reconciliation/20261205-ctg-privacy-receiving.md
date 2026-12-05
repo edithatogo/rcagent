@@ -6,7 +6,7 @@ This is a receiving proposal for existing draft rcagent PR #230, under the
 owner's instruction to implement, push and address its remaining blockers.
 It proposes an immutable shared privacy-action revision for receiving tests.
 It does **not** establish accepted default-branch adoption or merge readiness:
-the current shared policy/image checks and the rcagent offline-runner gate
+the current shared image check and the rcagent offline-runner gate
 remain unresolved. The user retains integration and merge decisions.
 
 Only saved synthetic CTG references and repository structural evidence were
@@ -30,10 +30,12 @@ required checks and application dependencies are unchanged. The shared action
 owns its isolated, source-verified Python 3.15.2 scanner environment.
 
 The proposed action revision is
-[`eedcefe1f1553f04c808541bf83ff2b925bb0dd6`](https://github.com/edithatogo/repository-standards/commit/eedcefe1f1553f04c808541bf83ff2b925bb0dd6)
+[`a5d9ca3b82965ce24523002acc1f947b059cf27f`](https://github.com/edithatogo/repository-standards/commit/a5d9ca3b82965ce24523002acc1f947b059cf27f)
 from [standards PR #312](https://github.com/edithatogo/repository-standards/pull/312).
-Its tree `f1e7f07fdbed5241841a5a50bb3fd5b81d0ba484` exactly matches local
-receiving commit `7536d712fe9497e3fc8b9763e79e336e532b0791`.
+Its tree `606a070e52cabc5807a34dfc2f832669f13e7699` exactly matches local
+receiving commit `ee0a6c5ae6f541209113e9cf221205b2005ac416`. Its parents are
+the reviewed privacy candidate `eedcefe1f1553f04c808541bf83ff2b925bb0dd6`
+and current shared main `814c07c12ec9e5173f8a6c73d584861b9b6a9b2b`.
 
 During publication, another integration advanced the shared branch from
 `c0810f9f8d783a8cedcb6da5e740ca66e52ba614` to
@@ -43,6 +45,15 @@ forced. The same two reviewed follow-up files were applied to that observed
 head, preserving its recovery note and promptfoo lock update. The privacy
 action, scanner, installer, privacy dependency locks and scanner tests are byte-identical
 across this received main advance.
+
+Before the CTG receiving proposal was published, the shared owner merged #302
+as `814c07c12ec9e5173f8a6c73d584861b9b6a9b2b`. Its eight changed files
+repair the lock/manifest/review/catalogue consistency and align the reviewed
+Node runtime. They are disjoint from the four-file CTG privacy delta. The
+clean two-parent receiving merge preserves both sources without rewriting
+owner policy. All privacy action, scanner, installer, privacy dependency lock,
+registry and scanner-test bytes remain unchanged. This receives the owner's
+lock repair; it does not qualify the shared image or a CTG execution route.
 
 ## Exact dispositions
 
@@ -82,13 +93,27 @@ in the [shared qualification record](https://github.com/edithatogo/repository-st
 
 ## Executed privacy qualification and its limits
 
-The final candidate's
+The preceding `eedcefe1...` candidate's
 [hosted behavioral and source-canary jobs](https://github.com/edithatogo/repository-standards/actions/runs/47520095212)
 passed: **49 privacy tests and 40 secrets tests, zero skips**. Its source
 canary scanned all four changed text files, with zero secrets, blocking
 privacy findings or advisories. The tested PR merge
 `809e45964d1baf13cc018cb4605293731a540132` has the exact candidate tree
 `f1e7f07fdbed5241841a5a50bb3fd5b81d0ba484`.
+
+After receiving the owner repair, the actual isolated scanner runtime again
+passed **49 privacy tests and 40 secrets tests, zero skips**, on local source
+`ee0a6c5...` with the exact published `a5d9ca3...` tree. The respective log
+SHA-256 values are
+`58b0167b0165b18a6102405eea007c5f8ad89359c7cf9d8ddb9d8e9e7fe2b8ef`
+and `6d8c2eb64da814a5210271a58e617afa86beb4a43231cb95dd957827dc00f81b`.
+
+The final `a5d9ca3...` [hosted privacy qualification](https://github.com/edithatogo/repository-standards/actions/runs/47521842254)
+also passed all **49 privacy and 40 secrets tests without skips**, and the
+candidate-source canary scanned **4/4 text files** with no secrets, blocking
+privacy findings or advisories. Its tested PR merge
+`b5a0a6aaadb50561be8ad22b1b1a553a6a33c0e7` has the exact candidate tree
+`606a070e52cabc5807a34dfc2f832669f13e7699`.
 
 A fresh scan of the reconciled CTG source range
 `c1284ddeda295b4fa389251c0bfc7d440a8ed9d7..6fceb4375abf5fb554ea566f13b4d40a536ef1b6`
@@ -116,12 +141,25 @@ unsupported content. Candidate report SHA-256:
 This scope precedes the proposed workflow/comment and this receiving record;
 the resulting published head requires its own receiving check.
 
+The first complete local receiving proposal, `1ca4bd34e9a0b49acb441ab4aa39cc0c3abb763d`
+(tree `8fa4d64a49137b253185f868da18960af084321d`), also passed both audits.
+The exact master-to-proposal range covered **31/31 text files**, with zero
+secrets or blocking privacy findings, two reviewed spans and eight advisories;
+report SHA-256 `6699d503840b48f7a281164246d355d9fdb57686d1260339a7ba6c049ea2b9a9`.
+The full audit covered **1,550/1,558 paths** with the same eight gaps, one
+reviewed nonsecret, two reviewed CTG spans, zero blockers and 78 advisories;
+report SHA-256 `50b0ecdfae1ceb3e80dc5aff3808ddeb1bacdd3514246b88aced4584a5e0dc0d`.
+These reports precede the owner-repair pin and this record's receiving update;
+the final published head still needs its fresh checks.
+
 The final shared scanner's full audit of the reconciled standards tree also
 exited 0: one already-reviewed tokenizer checksum, zero unreviewed secrets,
 zero blocking privacy findings and 17 advisories across 1,090/1,090 text files.
 Its SHA-256 is
 `27f95c4fe674da9a6a7833752b1c166f507b746770331694c77b5c88ad16bb60`.
-That pre-existing checksum disposition was not added by this CTG work.
+The full audit was repeated on the owner-reconciled `ee0a6c5...` tree and
+produced the same counts and safe-report hash. That pre-existing checksum
+disposition was not added by this CTG work.
 
 ## Repository validation and preserved failures
 
@@ -148,28 +186,49 @@ failures: 1,598 discovered, 1,569 passed and 26 explicit Presidio capability
 skips. The initial candidate's hosted policy suite subsequently passed. That
 historical pass does not qualify the changed shared receiving head below.
 
+The owner-reconciled shared tree's canonical local policy suite ran again:
+**1,599 discovered, 1,557 passed, 39 capability skips, two failures and one
+error**, in 46.358 seconds. Only the three unchanged Unix-socket cases failed;
+the vendor preparation and lock-binding cases passed. Its full log SHA-256 is
+`304ab61abdff0a606abea4137ae1fe9a81d4474ede46e2853bd4e4ced2cf5545`.
+The separate actual-scanner run above exercised all 89 privacy/secrets tests
+without those capability skips. Local environment failures remain recorded.
+
 Normal native commit guards ran from separately verified scanner checkouts;
 no hook was bypassed. The inherited rcagent merge scanned 27 text files with
 zero secrets or blocking findings and one retained advisory in an existing
 Mermaid audit receipt. Both shared commits passed their staged guards.
 
-## Open shared-policy, image and runner gates
+## Shared policy repair and open image/runner gates
 
-The current [shared policy gate](https://github.com/edithatogo/repository-standards/actions/runs/47520095194)
+The preceding `eedcefe1...` [shared policy gate](https://github.com/edithatogo/repository-standards/actions/runs/47520095194)
 **failed** after the incoming main change: 1,598 tests, 1,557 passed, 39
 capability skips, one failure and one error in `test_offline_vendor_preparation`.
 The committed lock bytes no longer match the vendor catalogue's policy-input
 binding. Both the new lock and this mismatch are outside the CTG registry
-changes. The failure remains an integration hold; no catalogue, review digest
-or test was altered merely to make it pass.
+changes. That failure is preserved as historical evidence. The owner's #302
+repair passed its own [policy gate](https://github.com/edithatogo/repository-standards/actions/runs/47521252303/job/145677903709)
+and was then received unchanged into `a5d9ca3...`. No catalogue, review digest
+or test was altered by the CTG lane merely to make it pass.
 
-The [current shared image job](https://github.com/edithatogo/repository-standards/actions/runs/47520095313)
+The reconciled `a5d9ca3...` candidate's own [hosted policy gate](https://github.com/edithatogo/repository-standards/actions/runs/47521842248/job/145679709800)
+then **passed**: 1,599 tests, 1,560 passed and 39 declared capability skips,
+in 59.170 seconds. The tested merge/tree is identified above. This resolves
+the previous lock-binding failure for this receiving candidate; it does not
+supersede the separate image/source and consumer-runner requirements below.
+
+The [current shared image job](https://github.com/edithatogo/repository-standards/actions/runs/47521842243/job/145679709757)
 also fails runtime-policy source verification before image execution. Its
 selector requires the whole source snapshot to match its immutable pin except
 for a pin-only workflow descendant; the receiving base already violates that
 condition. A passing privacy canary does not qualify the shared image. The
-existing #180/#302 source/image work retains ownership of coherent lock,
-catalogue, immutable-source and image qualification.
+existing #180 source/image work retains ownership of immutable-source and
+image qualification. #302 is merged; that state is not image acceptance.
+The received reusable workflow pins `4222eb08b32b68d08ac6a5aa4a53091e53f3bce5`,
+which is not an ancestor of squash-received main `814c07c...`. The actual
+current snapshot also contains the CTG privacy changes. A coherent ancestor
+source snapshot and pin-only descendant, followed by current image evidence,
+remain the existing owner's work. The selector was not weakened.
 
 The earlier CTG [offline job](https://github.com/edithatogo/rcagent/actions/runs/46822077479/job/143258008012)
 cancelled after 24 hours without a runner (`runner_id: 0`, no steps). The
