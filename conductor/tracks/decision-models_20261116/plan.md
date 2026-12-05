@@ -146,11 +146,20 @@ compare d1.3-ultra and Bison 31B as distinct hosted development arms;
 retain d1.2-ultra, local d1-2B, Jev, rules/encoders and existing generative
 comparators. This amends the DM03/04/05/08/09 candidate queue, not DM01's
 historical frozen evidence or a claim of admission. DM02 shared mappings
-and local execution holds remain unchanged.
+and local execution holds remain unchanged. New arms are discovery/planning
+only: DM03/04 implementation, including hosted adapters and fixture writing,
+is explicitly blocked until coordinator-accepted DM02.3 shared mappings,
+statuses, registry, validators and rollback clear. Downstream DM05/08/09
+remain subject to their existing dependencies.
 
 OpenRouter advertises `liquid/d1.3-ultra` and `baseten/bison-1` on
 `https://openrouter.ai/api/alpha/decisions`; verify wire contract,
-provider identity, terms and price separately. Source:
+provider identity, terms and price separately. Alpha is a discovery-only
+unstable endpoint: require a provider-confirmed stable/version-locked wire
+contract before hosted fixture implementation, or a separate recorded
+alpha-risk acceptance with archived schema digest and bounded compatibility
+canary. Unexpected schema/identity or changed terms holds execution. This
+amendment grants neither exception nor spend/egress authority. Source:
 https://openrouter.ai/liquid/d1.3-ultra ;
 https://openrouter.ai/baseten/bison-1 .
 Bison has open weights at https://huggingface.co/baselabs/bison-1
