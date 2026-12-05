@@ -97,6 +97,15 @@ and do not measure browser font geometry.
 
 ## Development
 
+Use the [Mermaid diagram synthesizer skill](../../skills/mermaid-diagram-synthesizer/SKILL.md)
+to create a type, audit these implementations or reconcile their issue/PR links.
+From this package directory, `npm run audit:source` inventories the twelve
+registrations without executing tests. For source-bound executed checks, run
+the skill's audit command from the repository root with `--execute` and a fresh
+output directory; add `--browser` for actual Playwright qualification. The
+[audit contract](../../skills/mermaid-diagram-synthesizer/references/audit-contract.md)
+separates inventory, execution, receiving and canonical acceptance.
+
 Use Node 24.22.3 (or a compatible runtime meeting the lockfile's requirements):
 
 ```sh
