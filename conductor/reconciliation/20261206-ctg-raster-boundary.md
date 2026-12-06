@@ -54,3 +54,47 @@ Only synthetic source/test additions and this reconciliation note are
 proposed. Rollback is a normal revert of this focused commit; no history
 rewrite. Current-head CI and the required agent review panel must precede
 acceptance; the draft remains held.
+
+## Strict typing receiving correction — 6 December 2026
+
+Published raster-boundary head `cfb325e9cb7a21a7b9ebe4ba1645c43f6a93bf34` received
+[Quality run 47593030613](https://github.com/edithatogo/rcagent/actions/runs/47593030613).
+All four platform jobs failed at basedpyright with the same single
+`reportPrivateUsage` diagnostic: the regression file imported the private
+`_channel` implementation from the package root. The required aggregate
+failed and complete-matrix coverage was skipped. Pytest did not run in
+that workflow. The [privacy run](https://github.com/edithatogo/rcagent/actions/runs/47593030626)
+and the separate CodeQL, OpenGrep/Qodana, synthetic-input, dependency,
+Mermaid and skill-conformance checks passed on that earlier head only.
+
+Keep the new regression cases rather than remove them or suppress the
+diagnostic. Extract the pure affine-coordinate and raster-sampling functions
+into the private implementation module `adapters/ctg_evidence/_sampling.py`
+with typed, non-underscore function names `paper_to_scan` and
+`sample_channel`. Reuse these functions for production and direct helper
+tests. The function bodies are unchanged except for the coordinate helper
+name; the model-channel validator, declared package export list, external
+receipt formats, saved fixtures, dependency lock and admission gates are
+unchanged. The existing coverage-input rule admits Python files in this
+exact adapter directory, so no validator or workflow edit is needed.
+
+A local isolated Python 3.13.5 replay of the exact proposed sampling module
+(Git blob `79480faa349ae2bd1454bdeafd13ee3dc12a9283`) ran the seven
+boundary cases with an extracted calibration carrier, plus one test of
+1,000 deterministic affine-coordinate pairs. The first replay passed seven
+boundary cases and failed the extra floating-point test due to exact
+equality between differently rounded sums. With an explicit 1e-12 relative
+and absolute tolerance in the replay oracle, all eight tests passed.
+No production behaviour was changed to obtain that result. This is a
+bounded local replay, not the locked repository suite, strict typing
+execution or an independent review panel.
+
+The local Git CLI still cannot resolve GitHub; the native locked suite,
+basedpyright and pre-push scanner were not available in this environment.
+Publish only the focused candidate through the connector with exact head
+and tree checks. Fresh hosted Quality, privacy and independent review
+remain required. The offline security jobs remain without execution
+evidence. No gate waiver, policy/image pin change, clinical interpretation,
+real records or trial is authorised. Revert this commit if needed; no
+history rewrite. Track 12, Track 13, Track 14 and shared issue #180 retain
+their respective ownership.

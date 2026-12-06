@@ -10,16 +10,16 @@ from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from importlib.metadata import version
 from io import BytesIO
-from typing import Literal, TypeGuard
+from typing import TypeGuard
 
 from tools.faw09_d2_clock import interpret_clock
 from tools.json_shapes import is_array, require_object
 
 from ._raster import Raster, draw_module, open_png
+from ._sampling import paper_to_scan, sample_channel
 from .contracts import (
     Calibration,
     CalibrationEvidence,
-    ChannelEvidence,
     CtgEvidenceReceipt,
     CtgFeatureModel,
     CtgFeatureScores,
@@ -86,11 +86,6 @@ def _text(value: object, limit: int = 512) -> bool:
         return len(value.encode("utf-8")) <= limit
     except UnicodeEncodeError:
         return False
-
-
-def _point(c: Calibration, x: float, y: float) -> tuple[float, float]:
-    a, b, shift_x, d, e, shift_y = c.affine
-    return a * x + b * y + shift_x, d * x + e * y + shift_y
 
 
 def _calibration_parameters(c: Calibration) -> dict[str, object]:
@@ -243,61 +238,6 @@ def _annotations(
     return contemporary, retrospective
 
 
-def _channel(
-    pixels: bytes,
-    width: int,
-    c: Calibration,
-    xs: list[float],
-    top: float,
-    bottom: float,
-    low: float,
-    high: float,
-    units: Literal["bpm", "relative"],
-) -> ChannelEvidence:
-    values: list[float | None] = []
-    states: list[SampleStatus] = []
-    height = len(pixels) // (3 * width)
-    for x in xs:
-        runs: list[list[int]] = []
-        outside = False
-        for y in range(math.ceil(top), math.floor(bottom) + 1):
-            scan_x, scan_y = _point(c, x, y)
-            col, row = round(scan_x), round(scan_y)
-            if not (0 <= col < width and 0 <= row < height):
-                outside = True
-                break
-            at = 3 * (row * width + col)
-            red, green, blue = pixels[at : at + 3]
-            if max(red, green, blue) < 110 and max(red, green, blue) - min(red, green, blue) < 40:
-                if not runs or y != runs[-1][-1] + 1:
-                    runs.append([])
-                runs[-1].append(y)
-        if outside:
-            values.append(None)
-            states.append("ambiguous")
-        elif not runs:
-            values.append(None)
-            states.append("missing")
-        elif len(runs) != 1 or len(runs[0]) > 12 or runs[0][0] <= top or runs[0][-1] >= bottom:
-            values.append(None)
-            states.append("ambiguous")
-        else:
-            centre = sum(runs[0]) / len(runs[0])
-            values.append(round(high - (centre - top) * (high - low) / (bottom - top), 6))
-            states.append("observed")
-    missing, ambiguous = states.count("missing"), states.count("ambiguous")
-    return {
-        "units": units,
-        "values": values,
-        "sample_status": states,
-        "sample_count": len(xs),
-        "missing_samples": missing,
-        "ambiguous_samples": ambiguous,
-        "signal_loss_percent": round(100 * (missing + ambiguous) / len(xs), 6),
-        "ambiguous_percent": round(100 * ambiguous / len(xs), 6),
-    }
-
-
 def _overlay(image: Raster, c: Calibration, xs: list[float], wave: WaveformEvidence) -> bytes:
     overlay = image.copy()
     drawing = draw_module().Draw(overlay)
@@ -313,7 +253,7 @@ def _overlay(image: Raster, c: Calibration, xs: list[float], wave: WaveformEvide
             if value is None:
                 previous = None
                 continue
-            current = _point(c, x, top + (high - value) * (bottom - top) / (high - low))
+            current = paper_to_scan(c, x, top + (high - value) * (bottom - top) / (high - low))
             drawing.point(current, colour)
             if previous is not None:
                 drawing.line([previous, current], colour, 2)
@@ -417,7 +357,7 @@ def digitize_ctg(
         return _finish(receipt)
     for x in (calibration.x_start, calibration.x_end):
         for y in (calibration.fhr_top, calibration.toco_bottom):
-            scan_x, scan_y = _point(calibration, x, y)
+            scan_x, scan_y = paper_to_scan(calibration, x, y)
             if not 0 <= scan_x <= width - 1 or not 0 <= scan_y <= height - 1:
                 receipt["reasons"] = ["calibration_outside_scan"]
                 return _finish(receipt)
@@ -460,7 +400,7 @@ def digitize_ctg(
             receipt["reasons"] = ["invalid_png"]
             return _finish(receipt)
         xs = [calibration.x_start + index * pixel_rate / 4 for index in range(count)]
-        fhr = _channel(
+        fhr = sample_channel(
             pixels,
             width,
             calibration,
@@ -471,7 +411,7 @@ def digitize_ctg(
             high,
             "bpm",
         )
-        toco = _channel(
+        toco = sample_channel(
             pixels,
             width,
             calibration,

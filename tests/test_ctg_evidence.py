@@ -20,12 +20,12 @@ from adapters.ctg_evidence import (
     Calibration,
     PanelReview,
     StickerAnnotation,
-    _channel,
     digitize_ctg,
     prepare_model_input,
     receipt_bytes,
 )
 from adapters.ctg_evidence._raster import Images
+from adapters.ctg_evidence._sampling import sample_channel
 from tests.fixtures.synthetic_ctg import SyntheticCtg, generate_ctg
 from tools.json_shapes import JsonObject, is_array, require_object
 
@@ -406,7 +406,7 @@ def test_channel_bounds_preserve_observed_missing_and_ambiguous(
     # Direct helper fault injection: public affine calibration has a separate guard.
     calibration = replace(synthetic_scan.calibration, affine=(1.0, 0.0, 0.0, 0.0, 1.0, shift_y))
     pixels = b"\xff" * 12 + b"\x00" * 3 + b"\xff" * 12
-    channel = _channel(pixels, 3, calibration, [x], 0.0, 2.0, 0.0, 200.0, "bpm")
+    channel = sample_channel(pixels, 3, calibration, [x], 0.0, 2.0, 0.0, 200.0, "bpm")
     assert channel["sample_status"] == [expected]
     assert channel["values"] == ([100.0] if expected == "observed" else [None])
     assert channel["ambiguous_samples"] == int(expected == "ambiguous")
@@ -418,7 +418,7 @@ def test_outside_column_cannot_alias_the_next_raster_row(synthetic_scan: Synthet
     calibration = replace(synthetic_scan.calibration, affine=(1.0, 0.0, 0.0, 0.0, 1.0, 0.0))
     # Four rows, with ink only in row two, column zero. Column three is outside.
     pixels = b"\xff" * 18 + b"\x00" * 3 + b"\xff" * 15
-    channel = _channel(pixels, 3, calibration, [3.0], 0.0, 2.0, 0.0, 200.0, "bpm")
+    channel = sample_channel(pixels, 3, calibration, [3.0], 0.0, 2.0, 0.0, 200.0, "bpm")
     assert channel["sample_status"] == ["ambiguous"]
     assert channel["values"] == [None]
     assert channel["ambiguous_samples"] == 1
