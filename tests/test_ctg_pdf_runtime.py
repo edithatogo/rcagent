@@ -105,6 +105,14 @@ def test_runtime_integrity_rejections_do_not_reach_native_renderer(
     root = package.metadata.parent
     record = package.metadata / "RECORD"
     payload = root / package.modules[0] / "__init__.py"
+
+    def invalid_spec(name: str) -> ModuleSpec | None:
+        if fault == "missing_spec":
+            return None
+        if fault == "missing_origin":
+            return ModuleSpec(name, None)
+        return ModuleSpec(name, None, origin=str(root))
+
     if fault == "metadata_version":
         (package.metadata / "METADATA").write_text(
             "Name: pypdfium2\nVersion: 0.0.0\n", encoding="utf-8"
@@ -129,14 +137,8 @@ def test_runtime_integrity_rejections_do_not_reach_native_renderer(
         monkeypatch.setattr(
             pdf_raster, "_RUNTIME", ((name, version, identity, count + 1), installed[1].identity())
         )
-    elif fault == "missing_spec":
-        monkeypatch.setattr(importlib.util, "find_spec", lambda _name: None)
-    elif fault == "missing_origin":
-        monkeypatch.setattr(importlib.util, "find_spec", lambda name: ModuleSpec(name, None))
     else:
-        monkeypatch.setattr(
-            importlib.util, "find_spec", lambda name: ModuleSpec(name, None, origin=str(root))
-        )
+        monkeypatch.setattr(importlib.util, "find_spec", invalid_spec)
 
     def forbidden(*_args: object, **_kwargs: object) -> None:
         raise AssertionError("native rendering reached despite runtime mismatch")

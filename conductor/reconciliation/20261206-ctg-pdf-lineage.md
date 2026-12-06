@@ -75,3 +75,24 @@ suite, pinned typing and lint, native pre-push scanner, hosted patch coverage
 and independent review are still required. Shared offline-security runner
 and supported native-runtime qualification remain external holds. Reconcile
 receiving checks before merging in dependency order.
+
+## Receiving parent typing correction — 6 December 2026
+
+The original #247 head `402b4423620e62d4db60005f70d52cceb6f29520` received the
+[Quality run](https://github.com/edithatogo/rcagent/actions/runs/47608376078).
+All four platform jobs failed before pytest on the same eight
+basedpyright diagnostics in the inherited runtime fault tests as
+#246. Ruff, formatting and ty passed; privacy passed. The complete
+matrix coverage job was skipped. Preserve that failed validation.
+
+Receive the exact #246 correction `46fb63c80e9501bf873f94e1b8d185469035ca69` in a
+two-parent merge without rewriting history. Parent changes are confined
+to the runtime test double and its reconciliation record; no overlap
+with the original lineage changes. All 71 local focused cases passed
+after this correction (99% renderer, 95% lineage, 98% combined
+branch-enabled coverage, rounded). No lineage producer, test, fixture,
+receipt schema, native profile or policy/coverage setting is changed.
+The full locked matrix and independent review remain outstanding for
+the receiving revision; offline security remains held. The synthetic
+only, no-clinical-interpretation and blocked timeline-admission
+boundaries remain unchanged.
