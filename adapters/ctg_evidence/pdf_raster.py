@@ -397,7 +397,12 @@ def render_frozen_geometry_page(
     try:
         png = _render_geometry(pdf, plan)
         return bind_geometry_page(
-            pdf, png, page_index=page_index, rotation=rotation, scale=scale, crop_profile=crop_profile
+            pdf,
+            png,
+            page_index=page_index,
+            rotation=rotation,
+            scale=scale,
+            crop_profile=crop_profile,
         )
     except (ImportError, OSError, ValueError, RuntimeError, TypeError, AttributeError):
         return reject_geometry_page(pdf, "geometry_render_failed_or_identity_mismatch")

@@ -142,3 +142,17 @@ native pre-push scanner remain unavailable. Fresh hosted validation and
 independent review are required; the original failed run remains recorded.
 No gate, test case, runtime identity, fixture, receipt, clinical or
 timeline-admission contract is changed. Shared offline security remains held.
+
+### Formatter receiving correction — 6 December 2026
+
+The [next Quality matrix](https://github.com/edithatogo/rcagent/actions/runs/47628822786)
+at `0d04447b9aaafc5b55141f4703610048a8965baa` passed Ruff lint but failed
+the formatting check before pytest on all four platforms. Apply the
+formatter's exact printed multiline argument layout in the appended
+geometry render function. No logic changes. The local corrected
+`pdf_raster.py` Git blob `8a8058965af35088e034b08768982956ede0b76a`
+passed all 36 focused tests (0.35 seconds); geometry module 100%
+branch-enabled coverage. All 96 real render and binding replays again
+reproduced the prior receipt file byte-for-byte. Combined coverage was
+skipped in the failed hosted matrix; retain this result and require
+fresh validation, including strict typing, on the new revision.
