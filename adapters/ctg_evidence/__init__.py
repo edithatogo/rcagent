@@ -256,17 +256,26 @@ def _channel(
 ) -> ChannelEvidence:
     values: list[float | None] = []
     states: list[SampleStatus] = []
+    height = len(pixels) // (3 * width)
     for x in xs:
         runs: list[list[int]] = []
+        outside = False
         for y in range(math.ceil(top), math.floor(bottom) + 1):
             scan_x, scan_y = _point(c, x, y)
-            at = 3 * (round(scan_y) * width + round(scan_x))
+            col, row = round(scan_x), round(scan_y)
+            if not (0 <= col < width and 0 <= row < height):
+                outside = True
+                break
+            at = 3 * (row * width + col)
             red, green, blue = pixels[at : at + 3]
             if max(red, green, blue) < 110 and max(red, green, blue) - min(red, green, blue) < 40:
                 if not runs or y != runs[-1][-1] + 1:
                     runs.append([])
                 runs[-1].append(y)
-        if not runs:
+        if outside:
+            values.append(None)
+            states.append("ambiguous")
+        elif not runs:
             values.append(None)
             states.append("missing")
         elif len(runs) != 1 or len(runs[0]) > 12 or runs[0][0] <= top or runs[0][-1] >= bottom:

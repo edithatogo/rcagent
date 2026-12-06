@@ -20,6 +20,7 @@ from adapters.ctg_evidence import (
     Calibration,
     PanelReview,
     StickerAnnotation,
+    _channel,
     digitize_ctg,
     prepare_model_input,
     receipt_bytes,
@@ -322,6 +323,8 @@ def test_annotations_and_retrospective_review_cannot_change_model_input(
         (("waveform", "fhr", "units"), "mmHg", "invalid CTG channel dimensions or units"),
         (("waveform", "relative_seconds", 1), 10, "inconsistent CTG channel or time dimensions"),
         (("calibration", "parameters", "paper_speed_cm_min"), None, "calibration"),
+        (("calibration", "parameters", "paper_speed_cm_min"), True, "calibration speed"),
+        (("calibration", "parameters", "pixels_per_cm"), False, "calibration pixel scale"),
         (("waveform", "effective_pixel_rate_hz"), 200, "resolution"),
     ],
 )
@@ -384,3 +387,39 @@ def test_duplicate_png_header_cannot_bypass_decoder_resource_guard(
     assert result.receipt["reasons"] == ["invalid_png"]
     assert result.receipt["source"]["source_sha256"] == _digest(altered)
     assert result.receipt["waveform"] is None
+
+
+@pytest.mark.parametrize(
+    ("x", "shift_y", "expected"),
+    [
+        (1.0, 0.0, "observed"),
+        (0.0, 0.0, "missing"),
+        (-1.0, 0.0, "ambiguous"),
+        (3.0, 0.0, "ambiguous"),
+        (1.0, -1.0, "ambiguous"),
+        (1.0, 1.0, "ambiguous"),
+    ],
+)
+def test_channel_bounds_preserve_observed_missing_and_ambiguous(
+    synthetic_scan: SyntheticCtg, x: float, shift_y: float, expected: str
+) -> None:
+    # Direct helper fault injection: public affine calibration has a separate guard.
+    calibration = replace(synthetic_scan.calibration, affine=(1.0, 0.0, 0.0, 0.0, 1.0, shift_y))
+    pixels = b"\xff" * 12 + b"\x00" * 3 + b"\xff" * 12
+    channel = _channel(pixels, 3, calibration, [x], 0.0, 2.0, 0.0, 200.0, "bpm")
+    assert channel["sample_status"] == [expected]
+    assert channel["values"] == ([100.0] if expected == "observed" else [None])
+    assert channel["ambiguous_samples"] == int(expected == "ambiguous")
+    assert channel["missing_samples"] == int(expected == "missing")
+    assert channel["signal_loss_percent"] == (0 if expected == "observed" else 100)
+
+
+def test_outside_column_cannot_alias_the_next_raster_row(synthetic_scan: SyntheticCtg) -> None:
+    calibration = replace(synthetic_scan.calibration, affine=(1.0, 0.0, 0.0, 0.0, 1.0, 0.0))
+    # Four rows, with ink only in row two, column zero. Column three is outside.
+    pixels = b"\xff" * 18 + b"\x00" * 3 + b"\xff" * 15
+    channel = _channel(pixels, 3, calibration, [3.0], 0.0, 2.0, 0.0, 200.0, "bpm")
+    assert channel["sample_status"] == ["ambiguous"]
+    assert channel["values"] == [None]
+    assert channel["ambiguous_samples"] == 1
+    assert channel["missing_samples"] == 0
