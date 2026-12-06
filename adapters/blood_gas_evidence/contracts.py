@@ -7,6 +7,7 @@ import math
 from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Protocol, TypedDict, cast
 
@@ -92,6 +93,12 @@ def strict_json_loads(encoded: bytes | str) -> object:
         raise ValueError("blood-gas JSON nesting exceeds the supported boundary") from exc
 
 
+@lru_cache(maxsize=1)
+def _load_schema() -> object:
+    """Load and parse the schema once; cache for subsequent calls."""
+    return json.loads(Path(__file__).with_name("schema.json").read_text("utf-8"))
+
+
 class _SchemaValidator(Protocol):
     def iter_errors(self, instance: object, /) -> Iterable[ValidationError]: ...
 
@@ -104,7 +111,7 @@ def validate_shape(value: object, definition: str) -> None:
         raise ValueError("input must contain finite JSON values") from exc
     if len(encoded) > 1_048_576:
         raise ValueError("blood-gas JSON exceeds 1 MiB")
-    schema: object = json.loads(Path(__file__).with_name("schema.json").read_text("utf-8"))
+    schema: object = _load_schema()
     document = require_object(schema, context="blood-gas schema")
     document["$ref"] = f"#/$defs/{definition}"
     # Narrow only jsonschema's supported validator API, not unchecked input data.

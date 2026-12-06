@@ -7,6 +7,7 @@ the independent TSV hash preserves the engine's complete original output.
 
 from __future__ import annotations
 
+import contextlib
 import csv
 import io
 import math
@@ -309,7 +310,8 @@ def run_ocr_process(
                 raise ValueError("OCR process output exceeds the configured byte limit")
         finally:
             if process.poll() is None:
-                process.kill()
+                with contextlib.suppress(OSError):
+                    process.kill()  # Process already exited; suppress kill() race error
             process.wait()
 
 
