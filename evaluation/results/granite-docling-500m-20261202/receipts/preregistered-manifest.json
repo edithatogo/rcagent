@@ -1,0 +1,242 @@
+{
+  "schema": "scratch-granite-preregistered-1.0",
+  "frozen_at_utc": "2026-12-01T22:41:26Z",
+  "purpose": "one synthetic CPU feasibility execution; not runtime support or clinical qualification",
+  "attempts": 1,
+  "post_output_tuning": false,
+  "repository_baseline": "341b35780e42bfa109346b0164b3c643bc86b42b",
+  "model_repo_id": "ibm-granite/granite-docling-v2-500m",
+  "model_revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+  "model_artifacts": [
+    {
+      "filename": "config.json",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/resolve/54ee27705cf09546fe711a6641a30fc65db52bf9/config.json",
+      "bytes": 1798,
+      "sha256": "95410800f2199a6df5b83199712888c8384690f658edc8b8014997a97371b4c9",
+      "publisher_lfs_sha256": null,
+      "publisher_git_blob_sha1": "0c067a4dc56b5fc119b6b2d399302510d12e8d79",
+      "verification": "publisher_git_blob_sha1_matched_locally_sha256_recorded"
+    },
+    {
+      "filename": "processor_config.json",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/resolve/54ee27705cf09546fe711a6641a30fc65db52bf9/processor_config.json",
+      "bytes": 758,
+      "sha256": "cf36736a8c0cdc9cb2e357f293747d8d777e7b96b01c952e5eb569834ef259cd",
+      "publisher_lfs_sha256": null,
+      "publisher_git_blob_sha1": "94882fa2b9e9a9fd294dd276b72be59b6be00dd5",
+      "verification": "publisher_git_blob_sha1_matched_locally_sha256_recorded"
+    },
+    {
+      "filename": "generation_config.json",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/resolve/54ee27705cf09546fe711a6641a30fc65db52bf9/generation_config.json",
+      "bytes": 122,
+      "sha256": "a9841f04a9bdc454da2b014adabe9af0e2a8fa7b6a2672db28b61748628badc0",
+      "publisher_lfs_sha256": null,
+      "publisher_git_blob_sha1": "bda99bf2d5b85c7ed2f934cee9f2960fa82ddf00",
+      "verification": "publisher_git_blob_sha1_matched_locally_sha256_recorded"
+    },
+    {
+      "filename": "chat_template.jinja",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/resolve/54ee27705cf09546fe711a6641a30fc65db52bf9/chat_template.jinja",
+      "bytes": 588,
+      "sha256": "a4b0bf4348b014acca131da664d05b61e39d5dc8af980f1913846a57ccc6d289",
+      "publisher_lfs_sha256": null,
+      "publisher_git_blob_sha1": "3b66e93d4b31ff6ba4fbea744407c43bad179212",
+      "verification": "publisher_git_blob_sha1_matched_locally_sha256_recorded"
+    },
+    {
+      "filename": "tokenizer_config.json",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/resolve/54ee27705cf09546fe711a6641a30fc65db52bf9/tokenizer_config.json",
+      "bytes": 118543,
+      "sha256": "3dbc3e8ffeec5820216ad7dbcf2aadb9c39e2d532ddc95d561693435df444924",
+      "publisher_lfs_sha256": null,
+      "publisher_git_blob_sha1": "6705816cf655c8700d780d087eaa7f4ad8ca8c0a",
+      "verification": "publisher_git_blob_sha1_matched_locally_sha256_recorded"
+    },
+    {
+      "filename": "tokenizer.json",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/resolve/54ee27705cf09546fe711a6641a30fc65db52bf9/tokenizer.json",
+      "bytes": 13385514,
+      "sha256": "15021f1dcf6a15acdd41da0894165be39af26e75ca96b0bcd9db9a444fa62461",
+      "publisher_lfs_sha256": "15021f1dcf6a15acdd41da0894165be39af26e75ca96b0bcd9db9a444fa62461",
+      "publisher_git_blob_sha1": "75f9b9b2a613afa2f2c5d57eb36add363fb1edd0",
+      "verification": "publisher_lfs_sha256_matched_locally"
+    },
+    {
+      "filename": "model.safetensors",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/resolve/54ee27705cf09546fe711a6641a30fc65db52bf9/model.safetensors",
+      "bytes": 1153217716,
+      "sha256": "eb24074394103f012c7286c221bcc44bd90724b1d0ee7a592efb205cdeac8338",
+      "publisher_lfs_sha256": "eb24074394103f012c7286c221bcc44bd90724b1d0ee7a592efb205cdeac8338",
+      "publisher_git_blob_sha1": "6158145deb680ce7fc40d7b7516bb6e1e65bfe33",
+      "verification": "publisher_lfs_sha256_matched_locally"
+    }
+  ],
+  "native_model_source_sha256": {
+    "modeling_granite_docling.py": "0cfaaa7eefacd15e94ecaf0e282885e1977f2bf4ceb7b80dc45edebd36b19c65",
+    "processing_granite_docling.py": "ebf9b20038eff66568b76d607f0f741b4ca0314b49cedb804ca929b50f6750a5",
+    "image_processing_granite_docling.py": "5f520853644d96d734219db7541d0a29bf16c3b21f25f1cb759bb4c878fe9efb",
+    "configuration_granite_docling.py": "aad9473da10b19842a493f557fa28ad7e72014d6938a4c723b8df90825a7f61f"
+  },
+  "runtime": {
+    "python_version": "3.12.16",
+    "python_binary_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "distributions_receipt_sha256": "6bb415304cc86c7f18b457d504a7748c9debb1bf5156b41a510972d3a2bb9664",
+    "requirements_lock_sha256": "4ba20ab25b1985152a141ae7a458c84924a6970d20b3d53b770dbec9056e8080",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "transformers": "5.23.0",
+    "device": "cpu",
+    "dtype": "float32",
+    "quantisation": "none",
+    "attention_implementation": "eager",
+    "native_only_trust_remote_code": false,
+    "MTP": "not executed; native Transformers intentionally ignores optional mtp.* serving heads",
+    "CPU_threads": 4,
+    "interop_threads": 1,
+    "seed": 0
+  },
+  "device": {
+    "os_family": "Linux",
+    "architecture": "x86_64",
+    "logical_cpus": 9,
+    "affinity_cpu_count": 9,
+    "total_memory_bytes": 10451402752,
+    "available_memory_before_bytes": 6603456512,
+    "accelerator": "no GPU device exposed; CPU only",
+    "scratch_filesystem": "ext4",
+    "scratch_free_before_bytes": 10560507904,
+    "consumer_laptop_claim": false,
+    "cgroup_limit": "not exposed; resource guard observes RSS and available memory"
+  },
+  "fixture": {
+    "data_class": "invented-visible-development",
+    "authored_source_documents": 1,
+    "authored_pages": 2,
+    "selected_pages": [
+      1
+    ],
+    "selected_page_count": 1,
+    "image_filename": "fixture/input-page-1.png",
+    "image_sha256": "c6779fed65abb397ae95fcd12a8b073dda178f60f58351a94f9662295fc0f05a",
+    "source_pdf_sha256": "4d381ec0ae31384e59babbac570ed31c68e34f24964e863b7ce50efb2178d00e",
+    "reference_sha256": "dcae7c9c0a8b19f22d90a7f238d925e07255cfabbfa73639e5a5d29c3ab6f3e9",
+    "reference_commit": "9047c8998aeb26012aa9ba49b827850cb0049cf2",
+    "rendered_view_commit": "8a3c6b0dd7625c75fc9542efea7d5ee8946bf8c8",
+    "reference_authorship": "separate agent, correlated agent panel; no independent human/scientific gold",
+    "external_resize": null,
+    "labels_provided_to_model": false
+  },
+  "processor_fingerprint": "054a694cb91dda68fbe66814b349e84ecac095643c5a07932b4a4a4c5a46ecd1",
+  "processor": {
+    "image_sha256": "c6779fed65abb397ae95fcd12a8b073dda178f60f58351a94f9662295fc0f05a",
+    "image_dimensions": [
+      512,
+      384
+    ],
+    "original_mode": "RGB",
+    "external_resize": null,
+    "prompt": "<doclang>",
+    "reference_labels_read_by_producer": false,
+    "processor_kwargs": {
+      "fine_route": false,
+      "min_patches": 1,
+      "max_patches": 1,
+      "dense_max_patches": 0,
+      "return_tensors": "pt"
+    },
+    "processor_transform": "bicubic resize of full 512x384 image to one 512x512 tile, RGB normalisation",
+    "source_to_model_pixel_scale": [
+      1.0,
+      1.3333333333333333
+    ],
+    "tensor_identity": {
+      "input_ids": {
+        "shape": [
+          1,
+          76
+        ],
+        "dtype": "torch.int64",
+        "sha256": "1fc35ba3c98f24b2bca2114f81fe1ff8e1d9f63b63605514f1187186c4495a7a"
+      },
+      "attention_mask": {
+        "shape": [
+          1,
+          76
+        ],
+        "dtype": "torch.int64",
+        "sha256": "045d1ce50e2448d37e4c52c848fc3dbbfd81ea4a692a3f28c5c9559f6b7345a6"
+      },
+      "pixel_values": {
+        "shape": [
+          1,
+          1,
+          3,
+          512,
+          512
+        ],
+        "dtype": "torch.float32",
+        "sha256": "259f159689177f2dcd04adf09b7063c5d2b0e591cadca77eba46ac61e506552d"
+      },
+      "pixel_attention_mask": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "torch.bool",
+        "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      }
+    },
+    "input_token_count": 76,
+    "router_execution": "not_called_forced_coarse",
+    "fingerprint": "054a694cb91dda68fbe66814b349e84ecac095643c5a07932b4a4a4c5a46ecd1"
+  },
+  "generation": {
+    "prompt": "<doclang>",
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "skip_special_tokens": false,
+    "output_token_budget_changes_after_output": false
+  },
+  "budget": {
+    "wall_seconds": 180,
+    "rss_bytes": 5368709120,
+    "available_memory_reserve_bytes": 1073741824,
+    "disk_free_reserve_bytes": 4294967296,
+    "sample_interval_seconds": 0.2
+  },
+  "network": {
+    "acquisition": "public pinned artifacts only before execution",
+    "execution": "kernel seccomp denies socket/socketpair/connect; no inherited network descriptors",
+    "offline_env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1",
+      "DO_NOT_TRACK": "1",
+      "HF_HUB_DISABLE_XET": "1",
+      "USE_HUB_KERNELS": "0",
+      "HF_HOME": "/workspace/scratch/rcagent-granite-smoke-20261202/hf-empty"
+    }
+  },
+  "evaluation_plan": {
+    "raw_output": "retain exact generated tokens and DocLang; no custom parser",
+    "text_diagnostic": "after producer exits, check frozen reference-line literal containment/order only",
+    "upstream_postprocessing": "optional separately pinned environment after frozen run, without inference changes",
+    "coordinates": "raw DocLang normalised coordinates remain unadmitted to pixel grounding",
+    "resource_scope": "one process cold start with OS file cache warmed by integrity verification; no p50/p95 or repeated-run variance claim"
+  },
+  "script_sha256": {
+    "setup_env.py": "a8f411ebca44225057dc48722b126b7d09f7ef3f002b8c54ff5b8b16b0c3f3ab",
+    "download_model.py": "a3684ed5fe423cc5c0142ba9c216fbd872e9dff4d906e8dedd61d361fa24472f",
+    "experiment.py": "63f9028c4a6054eef315d8c0560ef03fafad3c424d745819f481bf03537335e3",
+    "supervise.py": "b82f4f3be623fdade039abe4f388487a5319bf02a23f5f3762fee72e5cfd4b73",
+    "freeze.py": "285e7c5587fc4bad886eaaeb5693a50da8a3648a64df8cd53a01638349d7a15c"
+  },
+  "qualification": {
+    "runtime_supported": false,
+    "clinical": "none",
+    "model_executed_before_freeze": false
+  }
+}

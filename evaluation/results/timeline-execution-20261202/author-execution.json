@@ -1,0 +1,1696 @@
+{
+  "schema_version": "timeline-execution-author-receipt-1.0",
+  "base_commit": "341b35780e42bfa109346b0164b3c643bc86b42b",
+  "fixture_commit": "8871bc1000dc9b7b91acc5bc12baa3631a4d551a",
+  "author_commit": "b6ed5934ea10c3d94b8643694a052dfcdc3e155c",
+  "author_tree": "ce7d87c7b53d65eb098e1136f84293c99b6e15ac",
+  "fixture_sha256": "22f6e4b1342d4ca6e62de9ba58736bd824044b9bd2efca17a37661ae6dc12909",
+  "execution": {
+    "schema_version": "timeline-execution-receipt-1.0",
+    "scope": "visible-invented-development-retrospective-labelled-slots",
+    "manifest_fingerprint": "sha256:4e218f1f98e604f95eb732b5e3739fa50646c455a3b6e9f84f29db5818d56b3f",
+    "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+    "software": {
+      "runner_revision": "timeline-execution-1.0",
+      "linkage_revision": "synthetic-clause-linkage-1.0",
+      "source_file_sha256": {
+        "tools/timeline_execution.py": "e013ab2cce604f2026aef848883f3c65793ebdd7dc500d8297be28efdc54ac1c",
+        "tools/timeline_comparison.py": "bae6d181e703d1918daa41077b56fdcabf0db2b84383e907fe350b5c19dedb1e",
+        "tools/timeline_linkage.py": "18e45a3dc5262b923da28de3c00a963a52e06693b1fa9409c26f6ec95c67a993",
+        "tools/faw07_d0_demo.py": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+        "tools/faw09_d2_clock.py": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+        "tools/faw09_d2_timeline.py": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+        "tools/evidence_core.py": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+        "tools/json_shapes.py": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5"
+      },
+      "dependency_lock_sha256": "cfcf9806953231e08354a4bf83be77c35d0ad6951c5ead31f5006b371df687ca",
+      "runtime": {
+        "implementation": "CPython",
+        "python": "3.15.2",
+        "system": "Linux",
+        "machine": "x86_64"
+      }
+    },
+    "methods_invoked": [
+      "abstain-control-v1",
+      "linkage-rules-v1"
+    ],
+    "executions": [
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "clock-alternatives",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:6d1b1ea3668c0a4fcf2fb7bfabc643bcb87e1c316bcbeae653d0eba57e3a8cb1",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "clock-alternatives",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:21bcd6294045568c0878d60e6408a4416f7eec3563f7578d881aacd83ff89e01",
+        "output_fingerprint": "sha256:d5f8b367ddd6191475c1ab89a1ad6ec1cb3e49bd59d3c7c9b85d600197dc2409",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "explicit-clocks",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:109834cf33d3450fefdd8fa8d0c3ac5198a76232608725b98e21b0d65616a17d",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "explicit-clocks",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:453325cb88e3ea5ac72e9125a16cdedbf0e364f50ffd0f59128aabbbec0ec156",
+        "output_fingerprint": "sha256:48ecac7e61b0bddd78244f268c780dd3d44079ac7630c1fac2f37b45d187696e",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "invalid-date",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:73a6e7ec2d93a085aae7eeb146450a482063a7391bfeda3402057edc641994df",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "invalid-date",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:6e5ae588719dcf75129ac93babf0f61e4fe043e2f8d30002e5000fafd2f667ed",
+        "output_fingerprint": "sha256:85eeb8167aaa30e4c62eb7f0e28676e91edf9b218648a7a29892ee59ba48a328",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "missing-event-clock",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:3880f38adc5651ba2ef840525d673b6556b2cc136f89f2fa54cb4a85b3b89035",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "missing-event-clock",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:20e28ab9e6c50b5270a6e11300c20ac6c382a097d6820ba290303e125488bc50",
+        "output_fingerprint": "sha256:793ad4c1a235b76e462f9aaf4acd6e71943218ad5ef3ee8f66059191bcb7f32e",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "negated",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:6af084a0cf1a5fa9bff78a54532c11f97cc1662504f5c260c4e00140c1d4dbe7",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "negated",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:19fb2e3ec67556a637ef7646fd54431b987181a56828585f63c8d91c226b723e",
+        "output_fingerprint": "sha256:fb999e13e5c2dcf2aa067011c6e4bbd7e295f699164740ccd72fec6b503e3bfe",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "offset-clocks",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:171a03beaaedf27c354792535f956a60e453a99b9fca0b3ff20e67c22bea765f",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "offset-clocks",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:d59029ce944a69a93cfba27ea2b343cd7844b3972c73bcdab66923a5148b1ef0",
+        "output_fingerprint": "sha256:829de2c07863c4e62eb1efbe439f5bee36e1c467c768a76b012bcf9061f85074",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "parser-resource-failure",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:2eee4ba0550e4f9fb8bccc04f9cfb2c6224be422f7958ab1e49296391447a77a",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "parser-resource-failure",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:74728d6a39c068d8f335cb043acf797e6b2f97275f20131f746a376723485cfa",
+        "output_fingerprint": null,
+        "failure": "bounded_producer_rejection"
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "planned",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:7c2e146eac74927658aec3c2876262f38bbcb3d52478cf8ab85ac0ea1d6abbea",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "planned",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:5fb0d370e73ad29b47bc091b39e205bc28c0f9f274efad7b13730e2945c5fe4c",
+        "output_fingerprint": "sha256:b20b1a4aa5f5de52cc2f79b534fdca3b26cef787321c268da7a6e53f75d88b7c",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "recipient-ambiguity",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:798b3eb4df1e78d1358f7efe25edb5520cc3a81d1c82f57bad53b4dc3687efde",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "recipient-ambiguity",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:035c85ea0e06f178438f458c40b2963e4bd0fe14bae70e5162ef09f9fb4e2ea2",
+        "output_fingerprint": "sha256:4fe171b9221836da6c4fb9ee448ba23d4c3006c59e3911d4bd9769ac5be66d96",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "two-events-explicit-order",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:45f9e5c602921fe20423c35ab09da0638744954ff0d253a760dd6b00b2810b70",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "two-events-explicit-order",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:ad13e880c81eb02a23d78fd0455e6a98613f8831cccb91669129375ca1a63a68",
+        "output_fingerprint": "sha256:d4ef8f09031ceb0ec2b835f3f62f3f24aabe63cf3cf4a02bbaaa81faabd42137",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "uncertain",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:ac30895938b0d077909147406f7d63148f1a91ebf99c50ae02c302ac9914d8ee",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "uncertain",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:18ff16d181128102831c3cc5f9b26c2c14ac6f91ce3813fdc40370d4271adab5",
+        "output_fingerprint": "sha256:0b7373112609c9ed537b22dcc43aed6af76602023bc3e3723894ba251bcc1247",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "unicode-clause",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:8ff470977e1afaf7d2f99a086546b865d7f7bb3bbddca53ad0b697fe093230ac",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "unicode-clause",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:cb9bdb448e2826a2d9db14bea8d5a05e08b959fa7ba5bdd67cf4fc658bd40f9a",
+        "output_fingerprint": "sha256:4e480ceb66e199e0ff6b6a4def382df8bef8a14a9309679f95e258c2bcf1471d",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "unknown-zone",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:35c1676d6eb46216f67ebd882a379cb333d88d9a33c4be18bb5521eb0002e105",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "unknown-zone",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:156a1707dc788a5836c480f84086f381eec629b464cff927da5d3f7c687b81f9",
+        "output_fingerprint": "sha256:262d2154408cde6564cc0487dc07f97d2fd39814db05322839a380abffc57dd7",
+        "failure": null
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "unsupported-clause",
+        "producer": "explicit-abstention-control-1.0",
+        "invoked": true,
+        "input_fingerprint": "sha256:b7a8270d5441d8e2523faa06876e85f290275e21cc0bf90bc734dcce10d29774",
+        "output_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "failure": null
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "unsupported-clause",
+        "producer": "tools.timeline_linkage.link_narrative",
+        "invoked": true,
+        "input_fingerprint": "sha256:7651ad377e73fb9dcdaf64dda72ae662ef68f1e5114af41deafef004c89ec863",
+        "output_fingerprint": "sha256:3ab9f3a04213bc8336e60a7452ae5e1b55584920fc28ad4157a29a3831b965b4",
+        "failure": null
+      }
+    ],
+    "attempt_ledger": [
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "clock-alternatives",
+        "view_fingerprint": "sha256:55e90ce99c2ff24dd280ee3ea32875d882879a3a2b2f10037a9dcbc0dd78c600",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "clock-alternatives",
+        "view_fingerprint": "sha256:55e90ce99c2ff24dd280ee3ea32875d882879a3a2b2f10037a9dcbc0dd78c600",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[RN K]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "affirmed",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "explicit-clocks",
+        "view_fingerprint": "sha256:d28ae2f30a1a24fad71e79c8b69dd4ad9ad8d4eff88322beb915c43bed177095",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "explicit-clocks",
+        "view_fingerprint": "sha256:d28ae2f30a1a24fad71e79c8b69dd4ad9ad8d4eff88322beb915c43bed177095",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[Clinician A]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "affirmed",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": "2026-12-02T09:00:00Z",
+            "evidence_ids": [
+              "witness-33"
+            ]
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": "2026-12-02T09:10:00Z",
+            "evidence_ids": [
+              "witness-34"
+            ]
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": "2026-12-02T09:15:00Z",
+            "evidence_ids": [
+              "witness-35"
+            ]
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "invalid-date",
+        "view_fingerprint": "sha256:0c7ea96ae4ca41afe8a6cb9afb34e8e355c255b3d87251deff6475419aceb81a",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "invalid-date",
+        "view_fingerprint": "sha256:0c7ea96ae4ca41afe8a6cb9afb34e8e355c255b3d87251deff6475419aceb81a",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[Clinician Q]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "affirmed",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "missing-event-clock",
+        "view_fingerprint": "sha256:bbfb068647a654e68118df9f1d1ab730e80ce01cd304159152c2cf3d8d19701f",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "missing-event-clock",
+        "view_fingerprint": "sha256:bbfb068647a654e68118df9f1d1ab730e80ce01cd304159152c2cf3d8d19701f",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[Clinician H]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "affirmed",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": "2026-12-02T12:20:00Z",
+            "evidence_ids": [
+              "witness-34"
+            ]
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": "2026-12-02T12:30:00Z",
+            "evidence_ids": [
+              "witness-35"
+            ]
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "negated",
+        "view_fingerprint": "sha256:3d01c3de78901406da23c588d28c54577d2379136feccee3ce616e0e157cf641",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "negated",
+        "view_fingerprint": "sha256:3d01c3de78901406da23c588d28c54577d2379136feccee3ce616e0e157cf641",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[RN C]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "negated",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": "2026-12-02T10:00:00Z",
+            "evidence_ids": [
+              "witness-33"
+            ]
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": "2026-12-02T10:10:00Z",
+            "evidence_ids": [
+              "witness-34"
+            ]
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": "2026-12-02T10:15:00Z",
+            "evidence_ids": [
+              "witness-35"
+            ]
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "offset-clocks",
+        "view_fingerprint": "sha256:2c32a640cbd862d978e6791a02fe1fa44ff55cae4a5d36e52040610b0d142bf4",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "offset-clocks",
+        "view_fingerprint": "sha256:2c32a640cbd862d978e6791a02fe1fa44ff55cae4a5d36e52040610b0d142bf4",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[Clinician B]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "affirmed",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": "2026-12-02T09:00:00+10:00",
+            "evidence_ids": [
+              "witness-33"
+            ]
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": "2026-12-02T09:20:00+10:00",
+            "evidence_ids": [
+              "witness-34"
+            ]
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": "2026-12-02T09:30:00+10:00",
+            "evidence_ids": [
+              "witness-35"
+            ]
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "parser-resource-failure",
+        "view_fingerprint": "sha256:0b28d2c19f1a0b855a20766aabb8b0d7d6b2cfab4a2b8c3b16acad17da5c62b4",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "parser-resource-failure",
+        "view_fingerprint": "sha256:0b28d2c19f1a0b855a20766aabb8b0d7d6b2cfab4a2b8c3b16acad17da5c62b4",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "failed",
+        "predictions": []
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "planned",
+        "view_fingerprint": "sha256:402cbbcb5034349a4708dc27b3683fd5de823ad973f5cd1cea2532d93b8a88dd",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "planned",
+        "view_fingerprint": "sha256:402cbbcb5034349a4708dc27b3683fd5de823ad973f5cd1cea2532d93b8a88dd",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[Clinician F]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "planned",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": "2026-12-02T11:00:00Z",
+            "evidence_ids": [
+              "witness-33"
+            ]
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "recipient-ambiguity",
+        "view_fingerprint": "sha256:39e89065fcf842714658820fae63961ce5bdb83651afcd1921ce78e99bd16b71",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "recipient-ambiguity",
+        "view_fingerprint": "sha256:39e89065fcf842714658820fae63961ce5bdb83651afcd1921ce78e99bd16b71",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[Clinician L]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "affirmed",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": "2026-12-02T14:00:00Z",
+            "evidence_ids": [
+              "witness-33"
+            ]
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": "2026-12-02T14:05:00Z",
+            "evidence_ids": [
+              "witness-34"
+            ]
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "two-events-explicit-order",
+        "view_fingerprint": "sha256:fe2a329a414828085e33d3dc62ef8aeefa411dd082d493744a8f4a67b659293e",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "two-events-explicit-order",
+        "view_fingerprint": "sha256:fe2a329a414828085e33d3dc62ef8aeefa411dd082d493744a8f4a67b659293e",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "uncertain",
+        "view_fingerprint": "sha256:1fb460dee374ba83ee78b8a849b78cd5849a8adf0c0283cb9e2b012a4e3cae5b",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "uncertain",
+        "view_fingerprint": "sha256:1fb460dee374ba83ee78b8a849b78cd5849a8adf0c0283cb9e2b012a4e3cae5b",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[RN G]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "uncertain",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": "2026-12-02T12:00:00Z",
+            "evidence_ids": [
+              "witness-33"
+            ]
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "unicode-clause",
+        "view_fingerprint": "sha256:b31f9f435d445b739215266f9ca83a3a1cacd612f9f366e4947326e19ab2101e",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "unicode-clause",
+        "view_fingerprint": "sha256:b31f9f435d445b739215266f9ca83a3a1cacd612f9f366e4947326e19ab2101e",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[Clínician Ñ]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "affirmed",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": "2026-12-02T19:00:00Z",
+            "evidence_ids": [
+              "witness-33"
+            ]
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "unknown-zone",
+        "view_fingerprint": "sha256:2692f814b7a59a343bd3f9168b0fa8a07865422f69a8477f26efc17e717d9596",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "unknown-zone",
+        "view_fingerprint": "sha256:2692f814b7a59a343bd3f9168b0fa8a07865422f69a8477f26efc17e717d9596",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "question-17",
+            "field": "actor",
+            "value": "[RN P]",
+            "evidence_ids": [
+              "witness-31"
+            ]
+          },
+          {
+            "id": "question-18",
+            "field": "assertion",
+            "value": "affirmed",
+            "evidence_ids": [
+              "witness-32"
+            ]
+          },
+          {
+            "id": "question-19",
+            "field": "event_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-20",
+            "field": "recording_time",
+            "value": "2026-12-02T15:10:00Z",
+            "evidence_ids": [
+              "witness-34"
+            ]
+          },
+          {
+            "id": "question-21",
+            "field": "availability_time",
+            "value": null,
+            "evidence_ids": []
+          },
+          {
+            "id": "question-22",
+            "field": "order",
+            "value": null,
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "arm_id": "abstain-control-v1",
+        "case_id": "unsupported-clause",
+        "view_fingerprint": "sha256:7513c72be8ede5803b4bbb9818e6d96adb5a18312bd28550efd541d170258578",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      },
+      {
+        "arm_id": "linkage-rules-v1",
+        "case_id": "unsupported-clause",
+        "view_fingerprint": "sha256:7513c72be8ede5803b4bbb9818e6d96adb5a18312bd28550efd541d170258578",
+        "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+        "status": "abstained",
+        "predictions": []
+      }
+    ],
+    "comparison": {
+      "schema_version": "timeline-comparison-receipt-1.0",
+      "scope": "supplied-synthetic-labelled-slot-answers",
+      "manifest_fingerprint": "sha256:4e218f1f98e604f95eb732b5e3739fa50646c455a3b6e9f84f29db5818d56b3f",
+      "harness_fingerprint": "sha256:f2e415a7d42074b658cd90226dc44199de5e4cc0e5e97def6a4946381c40f1fd",
+      "attempts_fingerprint": "sha256:7ebac3f73e676fa2c97a14dbb6170ff151d563efe6782364d4cce0642f553497",
+      "test_cases": 14,
+      "declared_test_families": 13,
+      "attempts": 28,
+      "scores": {
+        "abstain-control-v1": {
+          "eligible_known": 44,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 44,
+          "unknown_targets": 40,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null,
+          "attempts": 14,
+          "states": {
+            "completed": 0,
+            "failed": 0,
+            "timeout": 0,
+            "invalid": 0,
+            "abstained": 14
+          },
+          "fields": {
+            "actor": {
+              "eligible_known": 12,
+              "answered_known": 0,
+              "correct_known": 0,
+              "unanswered_known": 12,
+              "unknown_targets": 2,
+              "unknown_overclaims": 0,
+              "coverage": 0.0,
+              "accuracy_full_denominator": 0.0,
+              "accuracy_answered_only": null
+            },
+            "assertion": {
+              "eligible_known": 12,
+              "answered_known": 0,
+              "correct_known": 0,
+              "unanswered_known": 12,
+              "unknown_targets": 2,
+              "unknown_overclaims": 0,
+              "coverage": 0.0,
+              "accuracy_full_denominator": 0.0,
+              "accuracy_answered_only": null
+            },
+            "event_time": {
+              "eligible_known": 8,
+              "answered_known": 0,
+              "correct_known": 0,
+              "unanswered_known": 8,
+              "unknown_targets": 6,
+              "unknown_overclaims": 0,
+              "coverage": 0.0,
+              "accuracy_full_denominator": 0.0,
+              "accuracy_answered_only": null
+            },
+            "recording_time": {
+              "eligible_known": 6,
+              "answered_known": 0,
+              "correct_known": 0,
+              "unanswered_known": 6,
+              "unknown_targets": 8,
+              "unknown_overclaims": 0,
+              "coverage": 0.0,
+              "accuracy_full_denominator": 0.0,
+              "accuracy_answered_only": null
+            },
+            "availability_time": {
+              "eligible_known": 4,
+              "answered_known": 0,
+              "correct_known": 0,
+              "unanswered_known": 4,
+              "unknown_targets": 10,
+              "unknown_overclaims": 0,
+              "coverage": 0.0,
+              "accuracy_full_denominator": 0.0,
+              "accuracy_answered_only": null
+            },
+            "order": {
+              "eligible_known": 2,
+              "answered_known": 0,
+              "correct_known": 0,
+              "unanswered_known": 2,
+              "unknown_targets": 12,
+              "unknown_overclaims": 0,
+              "coverage": 0.0,
+              "accuracy_full_denominator": 0.0,
+              "accuracy_answered_only": null
+            }
+          }
+        },
+        "linkage-rules-v1": {
+          "eligible_known": 44,
+          "answered_known": 39,
+          "correct_known": 39,
+          "unanswered_known": 5,
+          "unknown_targets": 40,
+          "unknown_overclaims": 0,
+          "coverage": 0.8863636363636364,
+          "accuracy_full_denominator": 0.8863636363636364,
+          "accuracy_answered_only": 1.0,
+          "attempts": 14,
+          "states": {
+            "completed": 11,
+            "failed": 1,
+            "timeout": 0,
+            "invalid": 0,
+            "abstained": 2
+          },
+          "fields": {
+            "actor": {
+              "eligible_known": 12,
+              "answered_known": 11,
+              "correct_known": 11,
+              "unanswered_known": 1,
+              "unknown_targets": 2,
+              "unknown_overclaims": 0,
+              "coverage": 0.9166666666666666,
+              "accuracy_full_denominator": 0.9166666666666666,
+              "accuracy_answered_only": 1.0
+            },
+            "assertion": {
+              "eligible_known": 12,
+              "answered_known": 11,
+              "correct_known": 11,
+              "unanswered_known": 1,
+              "unknown_targets": 2,
+              "unknown_overclaims": 0,
+              "coverage": 0.9166666666666666,
+              "accuracy_full_denominator": 0.9166666666666666,
+              "accuracy_answered_only": 1.0
+            },
+            "event_time": {
+              "eligible_known": 8,
+              "answered_known": 7,
+              "correct_known": 7,
+              "unanswered_known": 1,
+              "unknown_targets": 6,
+              "unknown_overclaims": 0,
+              "coverage": 0.875,
+              "accuracy_full_denominator": 0.875,
+              "accuracy_answered_only": 1.0
+            },
+            "recording_time": {
+              "eligible_known": 6,
+              "answered_known": 6,
+              "correct_known": 6,
+              "unanswered_known": 0,
+              "unknown_targets": 8,
+              "unknown_overclaims": 0,
+              "coverage": 1.0,
+              "accuracy_full_denominator": 1.0,
+              "accuracy_answered_only": 1.0
+            },
+            "availability_time": {
+              "eligible_known": 4,
+              "answered_known": 4,
+              "correct_known": 4,
+              "unanswered_known": 0,
+              "unknown_targets": 10,
+              "unknown_overclaims": 0,
+              "coverage": 1.0,
+              "accuracy_full_denominator": 1.0,
+              "accuracy_answered_only": 1.0
+            },
+            "order": {
+              "eligible_known": 2,
+              "answered_known": 0,
+              "correct_known": 0,
+              "unanswered_known": 2,
+              "unknown_targets": 12,
+              "unknown_overclaims": 0,
+              "coverage": 0.0,
+              "accuracy_full_denominator": 0.0,
+              "accuracy_answered_only": null
+            }
+          }
+        }
+      },
+      "case_scores": [
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "clock-alternatives",
+          "root_family_id": "clock-alternatives",
+          "status": "abstained",
+          "eligible_known": 2,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 2,
+          "unknown_targets": 4,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "explicit-clocks",
+          "root_family_id": "clock-roles",
+          "status": "abstained",
+          "eligible_known": 5,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 5,
+          "unknown_targets": 1,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "invalid-date",
+          "root_family_id": "clock-calendar",
+          "status": "abstained",
+          "eligible_known": 2,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 2,
+          "unknown_targets": 4,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "missing-event-clock",
+          "root_family_id": "clock-missing",
+          "status": "abstained",
+          "eligible_known": 4,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 4,
+          "unknown_targets": 2,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "negated",
+          "root_family_id": "assertion-negation",
+          "status": "abstained",
+          "eligible_known": 5,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 5,
+          "unknown_targets": 1,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "offset-clocks",
+          "root_family_id": "clock-roles",
+          "status": "abstained",
+          "eligible_known": 5,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 5,
+          "unknown_targets": 1,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "parser-resource-failure",
+          "root_family_id": "parser-budget",
+          "status": "abstained",
+          "eligible_known": 1,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 1,
+          "unknown_targets": 5,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "planned",
+          "root_family_id": "assertion-plan",
+          "status": "abstained",
+          "eligible_known": 3,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 3,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "recipient-ambiguity",
+          "root_family_id": "recipient-ambiguity",
+          "status": "abstained",
+          "eligible_known": 4,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 4,
+          "unknown_targets": 2,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "two-events-explicit-order",
+          "root_family_id": "event-plural",
+          "status": "abstained",
+          "eligible_known": 1,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 1,
+          "unknown_targets": 5,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "uncertain",
+          "root_family_id": "assertion-uncertainty",
+          "status": "abstained",
+          "eligible_known": 3,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 3,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "unicode-clause",
+          "root_family_id": "unicode-evidence",
+          "status": "abstained",
+          "eligible_known": 3,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 3,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "unknown-zone",
+          "root_family_id": "clock-timezone",
+          "status": "abstained",
+          "eligible_known": 3,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 3,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "abstain-control-v1",
+          "case_id": "unsupported-clause",
+          "root_family_id": "unsupported-language",
+          "status": "abstained",
+          "eligible_known": 3,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 3,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "clock-alternatives",
+          "root_family_id": "clock-alternatives",
+          "status": "completed",
+          "eligible_known": 2,
+          "answered_known": 2,
+          "correct_known": 2,
+          "unanswered_known": 0,
+          "unknown_targets": 4,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "explicit-clocks",
+          "root_family_id": "clock-roles",
+          "status": "completed",
+          "eligible_known": 5,
+          "answered_known": 5,
+          "correct_known": 5,
+          "unanswered_known": 0,
+          "unknown_targets": 1,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "invalid-date",
+          "root_family_id": "clock-calendar",
+          "status": "completed",
+          "eligible_known": 2,
+          "answered_known": 2,
+          "correct_known": 2,
+          "unanswered_known": 0,
+          "unknown_targets": 4,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "missing-event-clock",
+          "root_family_id": "clock-missing",
+          "status": "completed",
+          "eligible_known": 4,
+          "answered_known": 4,
+          "correct_known": 4,
+          "unanswered_known": 0,
+          "unknown_targets": 2,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "negated",
+          "root_family_id": "assertion-negation",
+          "status": "completed",
+          "eligible_known": 5,
+          "answered_known": 5,
+          "correct_known": 5,
+          "unanswered_known": 0,
+          "unknown_targets": 1,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "offset-clocks",
+          "root_family_id": "clock-roles",
+          "status": "completed",
+          "eligible_known": 5,
+          "answered_known": 5,
+          "correct_known": 5,
+          "unanswered_known": 0,
+          "unknown_targets": 1,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "parser-resource-failure",
+          "root_family_id": "parser-budget",
+          "status": "failed",
+          "eligible_known": 1,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 1,
+          "unknown_targets": 5,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "planned",
+          "root_family_id": "assertion-plan",
+          "status": "completed",
+          "eligible_known": 3,
+          "answered_known": 3,
+          "correct_known": 3,
+          "unanswered_known": 0,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "recipient-ambiguity",
+          "root_family_id": "recipient-ambiguity",
+          "status": "completed",
+          "eligible_known": 4,
+          "answered_known": 4,
+          "correct_known": 4,
+          "unanswered_known": 0,
+          "unknown_targets": 2,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "two-events-explicit-order",
+          "root_family_id": "event-plural",
+          "status": "abstained",
+          "eligible_known": 1,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 1,
+          "unknown_targets": 5,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "uncertain",
+          "root_family_id": "assertion-uncertainty",
+          "status": "completed",
+          "eligible_known": 3,
+          "answered_known": 3,
+          "correct_known": 3,
+          "unanswered_known": 0,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "unicode-clause",
+          "root_family_id": "unicode-evidence",
+          "status": "completed",
+          "eligible_known": 3,
+          "answered_known": 3,
+          "correct_known": 3,
+          "unanswered_known": 0,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "unknown-zone",
+          "root_family_id": "clock-timezone",
+          "status": "completed",
+          "eligible_known": 3,
+          "answered_known": 3,
+          "correct_known": 3,
+          "unanswered_known": 0,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 1.0,
+          "accuracy_full_denominator": 1.0,
+          "accuracy_answered_only": 1.0
+        },
+        {
+          "arm_id": "linkage-rules-v1",
+          "case_id": "unsupported-clause",
+          "root_family_id": "unsupported-language",
+          "status": "abstained",
+          "eligible_known": 3,
+          "answered_known": 0,
+          "correct_known": 0,
+          "unanswered_known": 3,
+          "unknown_targets": 3,
+          "unknown_overclaims": 0,
+          "coverage": 0.0,
+          "accuracy_full_denominator": 0.0,
+          "accuracy_answered_only": null
+        }
+      ],
+      "paired_differences": [
+        {
+          "left_arm": "abstain-control-v1",
+          "right_arm": "linkage-rules-v1",
+          "difference": "left_minus_right_accuracy_full_denominator",
+          "case_differences": {
+            "clock-alternatives": -1.0,
+            "explicit-clocks": -1.0,
+            "invalid-date": -1.0,
+            "missing-event-clock": -1.0,
+            "negated": -1.0,
+            "offset-clocks": -1.0,
+            "parser-resource-failure": 0.0,
+            "planned": -1.0,
+            "recipient-ambiguity": -1.0,
+            "two-events-explicit-order": 0.0,
+            "uncertain": -1.0,
+            "unicode-clause": -1.0,
+            "unknown-zone": -1.0,
+            "unsupported-clause": 0.0
+          },
+          "family_differences": {
+            "assertion-negation": -1.0,
+            "assertion-plan": -1.0,
+            "assertion-uncertainty": -1.0,
+            "clock-alternatives": -1.0,
+            "clock-calendar": -1.0,
+            "clock-missing": -1.0,
+            "clock-roles": -1.0,
+            "clock-timezone": -1.0,
+            "event-plural": 0.0,
+            "parser-budget": 0.0,
+            "recipient-ambiguity": -1.0,
+            "unicode-evidence": -1.0,
+            "unsupported-language": 0.0
+          },
+          "mean_case_difference": -0.7857142857142857,
+          "mean_family_difference": -0.7692307692307693
+        }
+      ],
+      "model_executed": false,
+      "clinical_qualification": "none",
+      "confidence_intervals": null,
+      "limitations": [
+        "Visible invented references and supplied predictions are not a sealed scientific holdout or proof of model execution.",
+        "D0 proves source byte identity, not semantic labels, clinical truth or independent case families.",
+        "Exact predeclared slots do not measure event discovery, span recall, interval equivalence or temporal inference.",
+        "Caller-selected source views require separate D3 admission for recipient/cutoff claims; no access authority is granted.",
+        "A matching externally supplied digest does not itself prove when the caller froze the manifest.",
+        "Unknown labels earn no correctness reward; failed and invalid attempts remain in full denominators.",
+        "No runtime, hardware, calibration, statistical significance or clinical benefit is measured."
+      ],
+      "receipt_fingerprint": "sha256:6e1ab9b7d54fc2a380b2f62d873606827fc7160f744e93afde782b5a4ed103b2"
+    },
+    "resource_measurements": null,
+    "model_executed": false,
+    "llm_executed": false,
+    "limitations": [
+      "The existing grammar was visible before the bridge fixture freeze; this is visible development execution, not a blinded holdout.",
+      "Case-family IDs are authored grouping declarations, not demonstrated independent data families or a basis for confidence intervals/generalisation.",
+      "Only one recognised source line, one target per field and one resolved clock per role are supported; other source/target ambiguity abstains.",
+      "Order queries are unsupported. Exact source clock literals are scored, not semantic time normalisation or event/span discovery.",
+      "Source spans are supplied candidate witnesses; no D3 recipient/cutoff entitlement, clinical truth or policy authority is established.",
+      "The abstention control is an explicit denominator control, not a competing language or classical model.",
+      "Source-file SHA256 values are on-disk snapshots at execution, not authenticated proof against imports, monkeypatching or file races; resource performance is unmeasured."
+    ],
+    "receipt_fingerprint": "sha256:210d270eba46bdd254ddc41e6217f8f7be425ac3d5a9d4b9ed6b14bcdb899011"
+  },
+  "validation": {
+    "focused_tests": 28,
+    "consumed_contract_tests_passed": 319,
+    "consumed_contract_command": "python -m pytest -q tests/test_timeline_execution.py tests/test_timeline_comparison.py tests/test_timeline_linkage.py tests/test_faw09_d2_timeline.py tests/test_faw10_d3_decision_view.py tests/test_faw07_d0_demo.py --cov=tools.timeline_execution --cov-report=term-missing",
+    "execution_module_branch_coverage_percent": 96.34,
+    "statements": 126,
+    "branches": 38,
+    "ruff": "passed",
+    "format": "passed",
+    "basedpyright": "0 errors, 0 warnings, 0 notes",
+    "ty": "passed",
+    "bandit": "passed",
+    "vulture_min_confidence_80": "passed",
+    "git_diff_check": "passed",
+    "full_local_suite": "not rerun by this author; root owns integrated gate",
+    "hosted_checks": "not run for this unpublished increment",
+    "native_receiving": "pending"
+  }
+}

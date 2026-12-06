@@ -1,0 +1,842 @@
+{
+  "schema_version": "execution-followup-1.0",
+  "observed_on": "2026-12-02",
+  "date_basis": "Australia/Brisbane",
+  "baseline_commit": "341b35780e42bfa109346b0164b3c643bc86b42b",
+  "reviewed_integrated_source_commit": "dde3fe48a5ce83073cc4d6b65524f7842b9fcd57",
+  "state": "bounded_execution_received_empirical_qualification_open",
+  "source_sha256": {
+    "tools/timeline_execution.py": "e013ab2cce604f2026aef848883f3c65793ebdd7dc500d8297be28efdc54ac1c",
+    "tests/test_timeline_execution.py": "c62cadda45de7f4ab0b5b0e66dda5e07fab2ac876ff4afa8d3b712d022a67778",
+    "tests/fixtures/timeline-execution.json": "22f6e4b1342d4ca6e62de9ba58736bd824044b9bd2efca17a37661ae6dc12909",
+    "tools/native_document_probe.py": "e998b756e07b9126ee41a7223af066c6a326118f81d2db6083665b1b961230cc",
+    "tests/test_native_document_probe.py": "41a7165c2bdf50eb4cd8a0ec6c9d013fdf4161213e31c8a468c62ab725d63fd9",
+    "tests/fixtures/native-document/reference.json": "dcae7c9c0a8b19f22d90a7f238d925e07255cfabbfa73639e5a5d29c3ab6f3e9",
+    "tests/fixtures/native-document/observed.json": "1887419b301079b328e1f8888ebbb3bea07a2be78716b9719f808e24bf3698f3",
+    "tests/fixtures/native-document/source.pdf": "4d381ec0ae31384e59babbac570ed31c68e34f24964e863b7ce50efb2178d00e",
+    "tests/test_native_document_runtime.py": "7a4649fe9d3dc6283c757c5b31db2e84b6b663decf1e8a7385ae7fc242521925"
+  },
+  "scientific_scope": "visible invented development; no sealed holdout, clinical or general capability qualification",
+  "timeline": {
+    "cases": 14,
+    "authored_family_labels": 13,
+    "attempts": 28,
+    "known_slots_per_arm": 44,
+    "unknown_slots_per_arm": 40,
+    "rules_correct_known": 39,
+    "rules_completed": 11,
+    "rules_abstained": 2,
+    "rules_failed": 1,
+    "control_abstained": 14,
+    "unknown_overclaims": 0,
+    "learned_model_runs": 0,
+    "receipt": "evaluation/results/timeline-execution-20261202/author-execution.json"
+  },
+  "native_document": {
+    "documents": 1,
+    "pages": 2,
+    "exact_page_text": 2,
+    "unique_regions_matched": 4,
+    "coarse_regions_contained": 4,
+    "exact_page_order": 2,
+    "execution_receipt": "evaluation/results/native-document-20261202/experiment.json",
+    "execution_receipt_sha256": "6d40cea194ef1ea64530bbf134f86552bfd879d11983be9abe356b9a38db8d1e",
+    "supplied_observation_authenticates_execution": false
+  },
+  "model": {
+    "candidate_id": "granite_docling_v2_500m",
+    "revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+    "attempts_declared_and_observed": 1,
+    "completed": 1,
+    "paired_native_model_pages": 1,
+    "authored_documents": 1,
+    "generated_tokens": 28,
+    "reached_eos": true,
+    "generation_seconds": 4.200807983999766,
+    "child_wall_seconds": 11.433340369001598,
+    "rusage_peak_rss_bytes": 3827593216,
+    "reference_text_items_exact": 2,
+    "pixel_alignment_admitted": false,
+    "runtime_supported": false,
+    "consumer_laptop_measured": false,
+    "github_actions_model_run": false,
+    "receipt": "evaluation/results/granite-docling-500m-20261202/receipts/infer.json",
+    "preregistered_manifest_sha256": "61655ae64747e2de5af196eabf68e804dd47322622c918354d29528bd542b559",
+    "handoff_zip_sha256": "0c3a58e26db49faec3427bffa3e8c05b30f7f5f24f1468960029e42bb33c9ad0",
+    "source_pixel_geometry": "unadmitted; processor and deserializer use a 512x512 frame, source is 512x384",
+    "guard": "0.2-second sampling and termination thresholds; not hard RSS/cgroup enforcement",
+    "attempt_integrity": "observed single attempt; historical paths can be overwritten; no immutable attempt ledger",
+    "source_integrity": "verified on-disk snapshots; no loaded-code attestation",
+    "handoff_zip_scope": "original handoff before the non-frozen replay helper correction; original ZIP unchanged"
+  },
+  "postprocessing": {
+    "docling_core": "2.109.0",
+    "doclang": "0.10.1",
+    "inference_rerun": false,
+    "xml_repair": false,
+    "exact_text_items": 2,
+    "manifest_sha256": "3431d080e51ee8715ffabbff5c077a7998a9ea051311f241e45f3d1538ea4945"
+  },
+  "agent_reviews": [
+    {
+      "reviewer": "document_eval_review",
+      "scope": "timeline execution source, fixture and tests",
+      "focused_tests_passed": 28,
+      "blocking_findings": 0,
+      "author_overlap": "separate document lane"
+    },
+    {
+      "reviewer": "conductor_followup_audit",
+      "scope": "native document source/fixtures/receipt, pure replay and three negative checks; frozen model artifacts/scripts/output",
+      "blocking_findings": 0,
+      "author_overlap": "separate timeline lane"
+    },
+    {
+      "reviewer": "root",
+      "scope": "integration, both source boundaries, frozen references, scope and evidence reconciliation",
+      "blocking_findings": 0,
+      "author_overlap": "Conductor integration; no authorship of adapter sources"
+    },
+    {
+      "reviewer": "document_eval_review",
+      "scope": "non-frozen replay helper correction and regression; original-failure reproduction; frozen archive integrity",
+      "reviewed_author_commit": "49388b3d6e919b346d8362d0fc77dc674f72fa89",
+      "reviewed_tree": "31dea2d506bf62fee51fa399648cb0abc3eb9c53",
+      "focused_tests_passed": 1,
+      "blocking_findings": 0,
+      "author_overlap": "separate native-document lane; did not author replay repair"
+    },
+    {
+      "reviewer": "conductor_followup_audit",
+      "scope": "58 new portable public native-producer contract tests, original-error propagation and resource ownership",
+      "reviewed_author_commit": "848073604edc08220b5874df96775798ab148ae4",
+      "reviewed_tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+      "focused_tests_passed": 98,
+      "optional_runtime_skipped": 1,
+      "blocking_findings": 0,
+      "author_overlap": "separate timeline lane; did not author native runtime tests"
+    },
+    {
+      "reviewer": "granite_model_review",
+      "scope": "root-written draft reconciliation pair and Track19 plan; publication ordering and amended/historical archive identity",
+      "draft_snapshot_sha256": "45bac013db5c05383d0305a55649e1035b5ebd9bab00f9c7f9b468b3ba39998c",
+      "snapshot_scope": "before final hosted/receiving/issue/pruning and metadata updates",
+      "blocking_findings": 0,
+      "author_overlap": "authored model experiment and replay repair; does not replace their separate independent component reviews"
+    }
+  ],
+  "review_limits": "correlated agent engineering panel, not independent human, clinical, legal or policy acceptance",
+  "local_validation": {
+    "command": "uv run --no-sync python -m tools.full_validation",
+    "state": "failed",
+    "static_and_repository_gates": "passed",
+    "typing_diagnostics": 0,
+    "typing_debt": 0,
+    "deterministic_regression_cases": 7,
+    "pytest_passed": 4120,
+    "pytest_failed": 52,
+    "pytest_skipped": 12,
+    "branch_coverage_percent": 93.85,
+    "failure": "existing socket/process tests: host denies AF_UNIX sockets; supported hosted tests remain enabled",
+    "log_sha256": "6549019e9ade1f80d51cf326e2db044eb84aabfa931f02e0809cb13ce6375de6",
+    "bandit_note": "gate passed with warnings from unchanged suppression comments; no new suppression or allowance"
+  },
+  "required_hosted_checks": "passed_at_final_source_head",
+  "receiving": {
+    "pr": 235,
+    "source_head": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+    "merge_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75",
+    "merged_at_utc": "2026-12-01T23:36:38Z",
+    "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+    "parents": [
+      "341b35780e42bfa109346b0164b3c643bc86b42b",
+      "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081"
+    ],
+    "reviewed_tree_equal": true,
+    "method": "normal merge; all applicable exact-head checks passed; optional offline AI jobs queued",
+    "source_feature_branch_deleted": true,
+    "remaining_open_prs": [
+      {
+        "number": 234,
+        "title": "Add deterministic observation chart evidence adapter",
+        "draft": true,
+        "head": "988341c5c9e2aa906959cae74a62cc32778b1df5"
+      },
+      {
+        "number": 233,
+        "title": "feat: add deterministic blood-gas thermal slip adapter",
+        "draft": true,
+        "head": "90c50daabd5db865f47ac0980c9aa7cc746474a3"
+      },
+      {
+        "number": 232,
+        "title": "feat: add synthetic CXR evidence adapter and investigator overlays",
+        "draft": false,
+        "head": "d7e60e20e9a62f46c977500e4e8eee66da47b85b"
+      },
+      {
+        "number": 231,
+        "title": "feat: add governed spirometry evidence adapter",
+        "draft": false,
+        "head": "5740ca2002dda089e984a2fe1997899ef370ab9a"
+      },
+      {
+        "number": 230,
+        "title": "Add synthetic CTG evidence adapter with calibrated receipts",
+        "draft": true,
+        "head": "b363906d6f669fc09d63db1df90fb07f8fa4dcf4"
+      }
+    ],
+    "post_merge_checks_observation": {
+      "head": "745cae447512b3121cbe7c66b181d6f03ac19b75",
+      "state": "all_applicable_post_merge_checks_passed_optional_offline_queued",
+      "runs": [
+        {
+          "id": 46771413892,
+          "name": "Privacy and secrets",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "push"
+        },
+        {
+          "id": 46771413998,
+          "name": "Mermaid diagram extensions",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "push"
+        },
+        {
+          "id": 46771413894,
+          "name": "Agent Skill Conformance",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "push"
+        },
+        {
+          "id": 46771414393,
+          "name": "Offline AI security",
+          "status": "queued",
+          "conclusion": null,
+          "event": "push"
+        },
+        {
+          "id": 46771414447,
+          "name": "OpenGrep SAST pilot",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "push"
+        },
+        {
+          "id": 46771413906,
+          "name": "Quality",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "push"
+        },
+        {
+          "id": 46771412703,
+          "name": "Push on master",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "dynamic"
+        }
+      ]
+    },
+    "open_pr_snapshot_scope": "observed immediately after source PR235 merge; separate delivery owners may advance these branches independently"
+  },
+  "qualified_capabilities": 0,
+  "real_cases_processed": 0,
+  "dataset_payloads_downloaded": 0,
+  "open_work_packages": [
+    "DE03",
+    "DE04",
+    "DE05",
+    "DE06",
+    "TC03",
+    "TC04",
+    "TC05",
+    "TC06"
+  ],
+  "replay_helper_amendment": {
+    "author_commit": "49388b3d6e919b346d8362d0fc77dc674f72fa89",
+    "local_commit": "a2bf34dcdca2da5735c38d48b8afa568d705896b",
+    "published_commit": "04d68fce69bdfa075192f462e808fed4ace3d3c5",
+    "helper_sha256": "8f3f4efe564ceb38847a8b17b2cb26626fc30430673eef7109115797ee636f34",
+    "test_sha256": "b614c3039fb416afd5b02a2374428f51741165dd333aa1065989d5be1639b7b2",
+    "bundle_readme_sha256": "5f7ee731307ecef91d2f17e3bf94eee749588954851e16695c3ecfe0f5fd84c7",
+    "bundle_checksum_manifest_sha256": "b863da23ae69f457ce9adcb3dca2d348ae58931c380890d99d86b62e7d33ec38",
+    "bundle_payload_hashes_verified": 53,
+    "failure_before": "FileNotFoundError at unchanged metadata writer after fresh setup succeeded",
+    "focused_passed_after": 1,
+    "real_test_effects": [
+      "directory creation",
+      "setup logs",
+      "setup receipt",
+      "metadata file write"
+    ],
+    "mocked_test_effects": [
+      "Python/uv subprocesses",
+      "disk capacity",
+      "HTTP response"
+    ],
+    "independent_review": "document_eval_review reproduced original failure and corrected pass at exact commit",
+    "strict_active_scope": "Ruff/format, ty, basedpyright zero diagnostics, zero-debt ratchet and governance passed",
+    "full_end_to_end_replay_executed": false,
+    "frozen_experiment_files_changed": false,
+    "model_rerun": false
+  },
+  "automated_review_triage": [
+    {
+      "finding": "missing replay metadata directory",
+      "disposition": "fixed with failing-before/passing-after fresh-directory boundary regression"
+    },
+    {
+      "finding": "string subclass fingerprint bypass",
+      "disposition": "false positive through public API; exact-built-in admission rejects before comparison",
+      "reviewer": "conductor_followup_audit",
+      "extra_malicious_cases_rejected": 3,
+      "override_invocations": 0,
+      "existing_regression_passed": true
+    },
+    {
+      "finding": "zero-duration throughput edge in archived experiment",
+      "disposition": "valid prospective edge; recorded positive timing unaffected; historical source preserved",
+      "elapsed_seconds": 4.200807983999766,
+      "recomputed_tokens_per_second": 6.665384399060302,
+      "prospective_requirement": "new runner preserves generation outcome and reports null throughput plus explicit reason for nonpositive/nonfinite timing"
+    }
+  ],
+  "policy_watch": {
+    "enabled_observed": true,
+    "observed_on": "2026-12-02",
+    "schedule": "Monday 08:00 Australia/Brisbane",
+    "next_scheduled_check": "2026-12-07T08:00:00+10:00",
+    "new_schedule_created": false,
+    "successful_search_inferred": false,
+    "searchright_live_execution_claimed": false,
+    "owner": "Track 14; issuer indexes plus admitted provider/fallback as configured"
+  },
+  "publication": {
+    "source_head": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+    "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+    "all_published_trees_equal_reviewed_local_trees": true,
+    "commit_map": [
+      {
+        "local": "4524f75daa5c38eb6fab677f54c874797ee023a8",
+        "remote": "7570ece768b682a3ac4ea8a0c2d4ea3bf05b4200",
+        "tree": "06ee6f9f91d72235a494016c674df80068a478ca",
+        "message": "conductor: activate bounded synthetic execution follow-up"
+      },
+      {
+        "local": "2adf6f50679679449e4f0ac6385d5783597a80d5",
+        "remote": "d955ba9f9d16136438ad0f5b8f70ef9f8f0c3c43",
+        "tree": "8eea891677c1ab571a0a5681eb0bd78bf682f38a",
+        "message": "Freeze invented native document references before extraction"
+      },
+      {
+        "local": "b95808e5528918f23893ba49d9e703ce5c7ab756",
+        "remote": "acf421bc7b2f6ccfc18fd6953c065a1370f3e2f2",
+        "tree": "2b58e0e3b25a48bd866a112f6faa0a6c6d6c4085",
+        "message": "Freeze rendered invented page views for optional model probes"
+      },
+      {
+        "local": "1856385ad48c690a62e98bfe0ba8dbcfcf902578",
+        "remote": "9c9e119a0a45280d9ff07e100c3eec18e112dfe3",
+        "tree": "fcce9ab6380a98d359fc682febf7969120471c64",
+        "message": "test: freeze synthetic timeline execution contract and references"
+      },
+      {
+        "local": "04f5428ef7a75ecbc9ae300e579c611f9b7c8182",
+        "remote": "86a0a0aa0d1710d47802fa2cb61bb8874a045ca8",
+        "tree": "19d68b641e793f721728a89af9c3f349394f3ce1",
+        "message": "feat: execute frozen synthetic timeline rules and control"
+      },
+      {
+        "local": "dde3fe48a5ce83073cc4d6b65524f7842b9fcd57",
+        "remote": "9aa84360e334ad0767025028003148d4cce0de3d",
+        "tree": "a913f29bc5bd0374f77cc5563e0f29484b5dd2c0",
+        "message": "Measure native extraction on frozen invented document pages"
+      },
+      {
+        "local": "2db921caf7113591203e04b4e83934d0e7d3578b",
+        "remote": "4abb8a110013891308e1c0e41ca0a019e8b10045",
+        "tree": "55173b57ce3eb91fb452fdb3b8fd492b4f90400f",
+        "message": "conductor: record actual synthetic execution and pinned CPU feasibility"
+      },
+      {
+        "local": "a2bf34dcdca2da5735c38d48b8afa568d705896b",
+        "remote": "04d68fce69bdfa075192f462e808fed4ace3d3c5",
+        "tree": "31dea2d506bf62fee51fa399648cb0abc3eb9c53",
+        "message": "fix: prepare metadata directory for Granite replay setup",
+        "author_commit": "49388b3d6e919b346d8362d0fc77dc674f72fa89"
+      },
+      {
+        "local": "934b2ce6760a9edcf516b764607ebd58e35e9d05",
+        "remote": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+        "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+        "message": "test: exercise native document runtime contracts",
+        "author_commit": "848073604edc08220b5874df96775798ab148ae4"
+      }
+    ],
+    "author_lane_equivalence": [
+      {
+        "name": "native_document",
+        "author_head": "7038687c29136c772361dcdcfa24c16b3c958c01",
+        "paths": [
+          "tools/native_document_probe.py",
+          "tests/test_native_document_probe.py",
+          "tests/fixtures/native-document"
+        ],
+        "owned_paths_equal_integrated_source": true
+      },
+      {
+        "name": "timeline_execution",
+        "author_head": "b6ed5934ea10c3d94b8643694a052dfcdc3e155c",
+        "paths": [
+          "tools/timeline_execution.py",
+          "tests/test_timeline_execution.py",
+          "tests/fixtures/timeline-execution.json"
+        ],
+        "owned_paths_equal_integrated_source": true
+      },
+      {
+        "name": "replay_fix",
+        "author_head": "49388b3d6e919b346d8362d0fc77dc674f72fa89",
+        "paths": [
+          "evaluation/results/granite-docling-500m-20261202/replay_setup.py",
+          "evaluation/results/granite-docling-500m-20261202/README.md",
+          "evaluation/results/granite-docling-500m-20261202/SHA256SUMS",
+          "tests/test_granite_replay_setup.py"
+        ],
+        "owned_paths_equal_integrated_source": true
+      },
+      {
+        "name": "native_runtime_contract_tests",
+        "author_head": "848073604edc08220b5874df96775798ab148ae4",
+        "paths": [
+          "tests/test_native_document_runtime.py"
+        ],
+        "owned_paths_equal_integrated_source": true
+      }
+    ],
+    "identity_scope": "Author commits are local history; published commit map and path hashes preserve their received content. Model/source receipts retain original identities."
+  },
+  "intermediate_hosted_observation": {
+    "head": "04d68fce69bdfa075192f462e808fed4ace3d3c5",
+    "quality_run": 46767569039,
+    "quality_state": "success",
+    "codecov_patch_state": "failure",
+    "codecov_patch_percent": 78.85,
+    "configured_patch_target_percent": 90,
+    "disposition": "held unmerged while adding bounded portable runtime-contract tests; threshold and optional runtime dependency boundary unchanged"
+  },
+  "runtime_contract_test_followup": {
+    "author_commit": "848073604edc08220b5874df96775798ab148ae4",
+    "local_commit": "934b2ce6760a9edcf516b764607ebd58e35e9d05",
+    "published_commit": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+    "new_cases": 58,
+    "combined_native_timeline_replay_passed": 127,
+    "optional_real_runtime_skipped": 1,
+    "combined_changed_module_coverage_percent": 96.77,
+    "native_module_coverage_percent": 97.0,
+    "timeline_module_coverage_percent": 96.34,
+    "coverage_scope": "coverage.py combined statements plus measured branches; not branch outcomes alone",
+    "all_native_producer_lines_exercised": true,
+    "test_runtime": "explicit fake backend with unrelated text and non-PNG bytes",
+    "independent_native_tests_passed": 98,
+    "independent_optional_runtime_skipped": 1,
+    "static_and_repository_gates": "Ruff/format, ty, basedpyright zero diagnostics, empty baseline ratchet, Vulture, gremlin and governance passed",
+    "production_or_frozen_evidence_changed": false,
+    "actual_native_or_model_execution": false,
+    "coverage_threshold_or_exclusions_changed": false
+  },
+  "final_reviewed_local_head": "934b2ce6760a9edcf516b764607ebd58e35e9d05",
+  "hosted_acceptance": {
+    "pr": 235,
+    "head": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+    "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+    "base": "341b35780e42bfa109346b0164b3c643bc86b42b",
+    "quality_run": 46770075520,
+    "security_run": 46770075969,
+    "privacy_run": 46770075579,
+    "dependency_run": 46770075510,
+    "mermaid_run": 46770075458,
+    "codeql_run": 46770065554,
+    "offline_queued_runs": [
+      46770076390,
+      46770065616
+    ],
+    "jobs": [
+      {
+        "id": 143080974648,
+        "name": "Release boundary mutation gate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143080974847,
+        "name": "Prose lint (Vale)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143080974932,
+        "name": "Synthetic CPU and memory profile",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143080974969,
+        "name": "validate (windows-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143080974991,
+        "name": "validate (macos-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143080975036,
+        "name": "Python validation (3.15.2)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143080975039,
+        "name": "Python validation (3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143084714659,
+        "name": "Complete matrix branch coverage",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143084962836,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "state": "exact_head_checks_passed",
+    "matrix": {
+      "linux_python_3_11": {
+        "job": 143080975039,
+        "passed": 4242,
+        "skipped": 1,
+        "coverage_percent": 95.03
+      },
+      "linux_python_3_15_2": {
+        "job": 143080975036,
+        "passed": 4242,
+        "skipped": 1,
+        "coverage_percent": 95.03
+      },
+      "macos": {
+        "job": 143080974991,
+        "passed": 4242,
+        "skipped": 1,
+        "coverage_percent": 95.05
+      },
+      "windows": {
+        "job": 143080974969,
+        "passed": 3981,
+        "skipped": 262,
+        "coverage_report_rounded_percent": 90
+      }
+    },
+    "coverage_scope": "coverage.py combined statement and branch readout with branch measurement enabled",
+    "codecov_patch": {
+      "state": "success",
+      "percent": 95.71,
+      "target_percent": 90,
+      "threshold_percent": 1
+    },
+    "combined_coverage": {
+      "job": 143084714659,
+      "state": "success",
+      "required_matrix_members": 4,
+      "validated_branch_databases": 4,
+      "report_rounded_percent": 95,
+      "minimum_percent": 90
+    },
+    "mutation": {
+      "job": 143080974648,
+      "state": "success",
+      "killed": 24,
+      "total": 24,
+      "excluded_verdicts": 0
+    },
+    "profile": {
+      "job": 143080974932,
+      "state": "success",
+      "completed_synthetic_iterations": 300,
+      "workload_wall_seconds": 20.94922,
+      "sampled_profile_seconds": 22.087,
+      "reported_allocation_footprint_mb": 5.013,
+      "scope": "schema validation and provenance workload; not model or device qualification"
+    },
+    "conformance": {
+      "job": 143084962836,
+      "state": "success"
+    },
+    "security": {
+      "head": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+      "workflow_run": 46770075969,
+      "opengrep": {
+        "job": 143080976982,
+        "scanned_python_files": 89,
+        "findings": 0,
+        "analysis_errors": 0
+      },
+      "qodana_supplement": {
+        "job": 143080976982,
+        "advisory_findings": 3,
+        "analysis_errors": 0,
+        "scanned_python_files": 89
+      },
+      "qodana_all_tracked": {
+        "job": 143080976430,
+        "advisory_findings": 176,
+        "analysis_errors": 0,
+        "tracked_files": 309,
+        "scanned_files": 309,
+        "python_advisories": 138,
+        "javascript_typescript_advisories": 38,
+        "semantic_detection_coverage": "not_established",
+        "historical_registry_parity": "unavailable"
+      },
+      "advisories_triaged_as_new_or_preexisting": false
+    },
+    "quality_state": "success",
+    "checks": [
+      {
+        "id": 143084962836,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143084962836"
+      },
+      {
+        "id": 143084714659,
+        "name": "Complete matrix branch coverage",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143084714659"
+      },
+      {
+        "id": 143083926712,
+        "name": "codecov/patch",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/runs/143083926712"
+      },
+      {
+        "id": 143081399635,
+        "name": "Hosted Mermaid browser qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075458/job/143081399635"
+      },
+      {
+        "id": 143081193268,
+        "name": "CodeQL",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/runs/143081193268"
+      },
+      {
+        "id": 143080977394,
+        "name": "offline-ai-security / offline-security",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770076390/job/143080977394"
+      },
+      {
+        "id": 143080976982,
+        "name": "opengrep-sast / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075969/job/143080976982"
+      },
+      {
+        "id": 143080976430,
+        "name": "Qodana all tracked source (advisory findings)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075969/job/143080976430"
+      },
+      {
+        "id": 143080975039,
+        "name": "Python validation (3.11)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143080975039"
+      },
+      {
+        "id": 143080975036,
+        "name": "Python validation (3.15.2)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143080975036"
+      },
+      {
+        "id": 143080974991,
+        "name": "validate (macos-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143080974991"
+      },
+      {
+        "id": 143080974969,
+        "name": "validate (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143080974969"
+      },
+      {
+        "id": 143080974968,
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075510/job/143080974968"
+      },
+      {
+        "id": 143080974939,
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075579/job/143080974939"
+      },
+      {
+        "id": 143080974932,
+        "name": "Synthetic CPU and memory profile",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143080974932"
+      },
+      {
+        "id": 143080974847,
+        "name": "Prose lint (Vale)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143080974847"
+      },
+      {
+        "id": 143080974648,
+        "name": "Release boundary mutation gate",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075520/job/143080974648"
+      },
+      {
+        "id": 143080974494,
+        "name": "Mermaid parsers and renderers",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770075458/job/143080974494"
+      },
+      {
+        "id": 143080949377,
+        "name": "Analyze (javascript-typescript)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770065554/job/143080949377"
+      },
+      {
+        "id": 143080949191,
+        "name": "Analyze (actions)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770065554/job/143080949191"
+      },
+      {
+        "id": 143080948738,
+        "name": "Analyze (python)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770065554/job/143080948738"
+      },
+      {
+        "id": 143080940521,
+        "name": "offline-ai-security / offline-security",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46770065616/job/143080940521"
+      }
+    ]
+  },
+  "pruning": {
+    "source_feature_branch_auto_deleted": true,
+    "clean_worktrees_removed": 4,
+    "local_received_branches_removed": [
+      "feat/native-document-20261202",
+      "feat/timeline-execution-20261202",
+      "fix/granite-replay-setup-20261202",
+      "fix/native-runtime-contract-tests-20261202",
+      "feat/timeline-native-execution-20261202"
+    ],
+    "owned_paths_verified_equal_received_source": true,
+    "retained_qualification_branches": [
+      "qualification/testmon-native-20261130",
+      "qualification/testmon-pinned-20261130"
+    ],
+    "older_merged_branch_cleanup": "codex/typing-native-conformance-20261113 remains; connector lacks delete operation as previously recorded",
+    "remote_tracking_pruned": true,
+    "other_delivery_branches_modified_by_this_work": false
+  },
+  "issue_reconciliation": [
+    {
+      "number": 226,
+      "url": "https://github.com/edithatogo/rcagent/issues/226",
+      "state": "open",
+      "updated_at_utc": "2026-12-01T23:43:02Z",
+      "original_body_preserved": true,
+      "outside_owned_block_preserved": true,
+      "marker": "<!-- conductor-execution-reconciliation:20261202:start -->",
+      "source_pr": 235,
+      "source_head": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+      "merge_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75"
+    },
+    {
+      "number": 227,
+      "url": "https://github.com/edithatogo/rcagent/issues/227",
+      "state": "open",
+      "updated_at_utc": "2026-12-01T23:43:04Z",
+      "original_body_preserved": true,
+      "outside_owned_block_preserved": true,
+      "marker": "<!-- conductor-execution-reconciliation:20261202:start -->",
+      "source_pr": 235,
+      "source_head": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+      "merge_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75"
+    },
+    {
+      "number": 3,
+      "url": "https://github.com/edithatogo/rcagent/issues/3",
+      "state": "open",
+      "updated_at_utc": "2026-12-01T23:43:06Z",
+      "original_body_preserved": true,
+      "outside_owned_block_preserved": true,
+      "marker": "<!-- conductor-execution-reconciliation:20261202:start -->",
+      "source_pr": 235,
+      "source_head": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+      "merge_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75"
+    },
+    {
+      "number": 125,
+      "url": "https://github.com/edithatogo/rcagent/issues/125",
+      "state": "open",
+      "updated_at_utc": "2026-12-01T23:43:09Z",
+      "original_body_preserved": true,
+      "outside_owned_block_preserved": true,
+      "marker": "<!-- conductor-execution-reconciliation:20261202:start -->",
+      "source_pr": 235,
+      "source_head": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+      "merge_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75"
+    }
+  ]
+}

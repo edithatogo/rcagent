@@ -1,7 +1,6 @@
 # Frontier assurance implementation plan
 
 Continue automatically through ready tasks, review and bounded rework. Do not ask for routine approval. Record the recommendation and supporting evidence; the safe default is a bounded synthetic/local result with unqualified capabilities withheld. No failure authorises relaxing a gate or reusing a contaminated holdout.
-
 ## Repository-review incorporation — 16 November 2026
 
 The [recommendation map and implementation order](./recommendations-20261116.md)
@@ -120,3 +119,13 @@ model execution and clinical validation remain open until separate receipts.
 
 This is a bounded modality increment within existing work packages. It does
 not revise earlier D0–D3 acceptance, other modality owners or Checkpoint B.
+
+## Paper observation chart increment — 2 December 2026
+
+- [~] D0–D5 / Track 14 DR-17: implement and validate the optional deterministic
+  [observation-chart adapter](../../../adapters/obs_chart_evidence/README.md)
+  against an original synthetic colour grid. Preserve the historical Q-ADDS
+  profile, SAGO non-additivity, source-region provenance and explicit gaps.
+  The [bounded receiving record](../../reconciliation/20261202-obs-chart.md)
+  owns actual verification and limitations; this does not close FAW12/D5 or
+  clinical qualification.

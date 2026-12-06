@@ -2,6 +2,11 @@
 
 Start with `conductor/index.md`, then load only the selected track's specification, plan, metadata, dependencies, and bounded context pack. Treat `conductor/product-guidelines.md` as the safety and content boundary and `conductor/workflow.md` as the delivery contract.
 
+For Mermaid extension creation, existing implementation audits or diagram-delivery
+reconciliation, read `skills/mermaid-diagram-synthesizer/SKILL.md` and Track 18's
+current skill-audit context. This is repository engineering tooling; keep the
+portable `skills/rca-investigation` package and its admission contracts separate.
+
 Read `CONSTRAINTS.md` for the executable quality contract. Preserve the strict
 typing baseline and policy caps at zero; do not introduce allowances or explicit
 `Any` annotations to pass CI. Track 13 coordinates current assurance and staged demonstrations;
