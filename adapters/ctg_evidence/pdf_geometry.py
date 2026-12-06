@@ -231,8 +231,8 @@ def plan_geometry_page(
     level = float(scale)
     crop_index = _CROP_PROFILES.index(crop_profile)
     crop = _CROPS[crop_index]
-    l, b, r, t = crop_box
-    w, h = r - l, t - b
+    left, b, r, t = crop_box
+    w, h = r - left, t - b
     rw, rh = (h, w) if total in (90, 270) else (w, h)
     full_w, full_h = math.ceil(rw * level), math.ceil(rh * level)
     sx, sy = full_w / rw, full_h / rh
@@ -240,9 +240,9 @@ def plan_geometry_page(
     size = (full_w - cl - cr, full_h - cb - ct)
     transform: Transform
     if total == 0:
-        transform = (sx, 0, -sx * l - cl, 0, -sy, sy * t - ct)
+        transform = (sx, 0, -sx * left - cl, 0, -sy, sy * t - ct)
     elif total == 90:
-        transform = (0, sx, -sx * b - cl, sy, 0, -sy * l - ct)
+        transform = (0, sx, -sx * b - cl, sy, 0, -sy * left - ct)
     elif total == 180:
         transform = (-sx, 0, sx * r - cl, 0, sy, -sy * b - ct)
     else:

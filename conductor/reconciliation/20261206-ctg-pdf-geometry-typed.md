@@ -114,3 +114,31 @@ native execution environment with Track 19 before expanding format or
 resource claims; then synthetic calibration detection and rectification
 can proceed separately. Preserve previous evidence and revert only this
 dependent increment if required. No merge or release in this receipt.
+
+## Hosted lint receiving correction — 6 December 2026
+
+The [Quality matrix](https://github.com/edithatogo/rcagent/actions/runs/47627234643)
+at `eb9e5b78e3752bade58c595bf45a4c4fb225ef9f` failed before tests on Ruff E741 (ambiguous
+crop-box variable `l`) and eight RUF043 diagnostics (regex metacharacters
+in ordinary strings in pytest match expressions). All four platform jobs
+failed and combined coverage was skipped. Privacy, dependency review,
+mutation, profiling, Mermaid, skill validation and the completed SAST
+checks passed on that head only.
+
+Rename `l` to `left` in the crop-box calculation and make the eight
+anchored match expressions raw strings. This is a naming/lint correction,
+not a geometry or admission change. In the recovered exact local source
+checkout, 36 geometry tests passed before the change. Afterwards the same
+36 cases passed in 0.29 seconds with 127/127 geometry statements and
+24/24 branch directions covered. The exact 96 actual native renders
+and binding replays reproduced the prior full typed receipt file
+byte-for-byte, SHA-256
+`ac2d2cc78baa0590df62d5ad453a98bcee28b7df474bf51e1e664ae453b6a300`.
+Corrected local blobs: geometry `c9dfc70c0097c4d209dc1b3b7ac9fc4441504c02`,
+tests `2900459e6daa123be7043c6ce52a021433f043de`.
+
+Pinned local lint, strict typing, the full locked repository suite and
+native pre-push scanner remain unavailable. Fresh hosted validation and
+independent review are required; the original failed run remains recorded.
+No gate, test case, runtime identity, fixture, receipt, clinical or
+timeline-admission contract is changed. Shared offline security remains held.

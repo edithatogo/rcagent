@@ -81,9 +81,9 @@ def test_source_rejected_before_native_runtime(
 
 
 def test_nonbytes_cannot_claim_pdf_identity() -> None:
-    with pytest.raises(ValueError, match="^PDF must be bytes$"):
+    with pytest.raises(ValueError, match=r"^PDF must be bytes$"):
         pdf_raster.render_frozen_geometry_page("not bytes")
-    with pytest.raises(ValueError, match="^PDF must be bytes$"):
+    with pytest.raises(ValueError, match=r"^PDF must be bytes$"):
         plan_geometry_page(bytearray(PDF))
 
 
@@ -138,18 +138,18 @@ def test_page_origin_rotation_and_representative_exact_bytes(
 
 def test_wrong_page_bytes_and_tampered_receipt_rejected() -> None:
     result = bind_geometry_page(PDF, PNG, page_index=1)
-    with pytest.raises(ValueError, match="^geometry_page_identity_mismatch$"):
+    with pytest.raises(ValueError, match=r"^geometry_page_identity_mismatch$"):
         bind_geometry_page(PDF, PNG, page_index=0)
-    with pytest.raises(ValueError, match="^geometry_page_identity_mismatch$"):
+    with pytest.raises(ValueError, match=r"^geometry_page_identity_mismatch$"):
         bind_geometry_page(PDF, PNG + b"changed", page_index=1)
-    with pytest.raises(ValueError, match="^geometry_page_identity_mismatch$"):
+    with pytest.raises(ValueError, match=r"^geometry_page_identity_mismatch$"):
         bind_geometry_page(PDF, b"x" * 1_000_001, page_index=1)
-    with pytest.raises(ValueError, match="^geometry_page_identity_mismatch$"):
+    with pytest.raises(ValueError, match=r"^geometry_page_identity_mismatch$"):
         bind_geometry_page(PDF, bytearray(PNG), page_index=1)
-    with pytest.raises(ValueError, match="^geometry_page_identity_mismatch$"):
+    with pytest.raises(ValueError, match=r"^geometry_page_identity_mismatch$"):
         bind_geometry_page(PDF, PNG, page_index=1, rotation=90)
     changed: dict[str, object] = {**result.receipt, "timeline_admission": "allowed"}
-    with pytest.raises(ValueError, match="^geometry_receipt_binding_mismatch$"):
+    with pytest.raises(ValueError, match=r"^geometry_receipt_binding_mismatch$"):
         verify_geometry_binding(PDF, PNG, changed, page_index=1)
 
 
