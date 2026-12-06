@@ -150,3 +150,34 @@ admission. Shared offline security and independent review remain open.
 ### Test-lint follow-up
 
 The runtime-integrity revision `897cceb72a4c76ac4ace502627e747bda32dc52d` received a fresh [Quality run](https://github.com/edithatogo/rcagent/actions/runs/47607843485). The matrix failed before tests at Ruff PT018 on a compound assertion in the new runtime test. Privacy passed on that revision. Split the assertion into two independent checks; no production code or test case removed. Revised test blob `5cfcdc5b959b92dae35efce2bc960110e476343e` passed the 71-test local combined focused run, with 99% renderer and 95% lineage branch-enabled coverage (98% combined, rounded). Fresh hosted matrix and Codecov patch checks remain required; preserve the failed result, with no lint suppression or gate change.
+
+### Strict-typing receiving follow-up — 6 December 2026
+
+The next [Quality run](https://github.com/edithatogo/rcagent/actions/runs/47608344545)
+at `a6307c3237a3a3853b53c2c1e69fb628e3b250b5` failed in all four platform jobs
+after Ruff, formatting and ty passed. Basedpyright reported eight
+unknown-argument/unknown-lambda-type diagnostics in the three
+`find_spec` replacements in `tests/test_ctg_pdf_runtime.py`.
+The [dependent #247 run](https://github.com/edithatogo/rcagent/actions/runs/47608376078)
+reported the same eight diagnostics. Both combined coverage jobs were
+skipped. Both privacy jobs passed. These failures do not establish
+current-head Quality or patch acceptance.
+
+Replace only the three test lambdas with one explicitly typed
+`invalid_spec(name: str) -> ModuleSpec | None` test double. The same
+missing-module, missing-origin and wrong-origin cases remain. No
+production module, receipt, fixture, dependency, lint or typing setting
+changes. The exact local runtime test blob
+`0b9e5286e3c5d84feda499650ef1c3f3506d94fb` passed the focused command
+`python -m pytest -q tests/test_ctg_pdf_runtime.py tests/test_ctg_pdf_raster.py tests/test_ctg_pdf_lineage.py --cov=adapters.ctg_evidence.pdf_raster --cov=adapters.ctg_evidence.pdf_ctg_lineage --cov-branch --cov-report=term-missing`:
+71 passed in 0.51 s, renderer 99%, lineage 95%, combined 98%
+(rounded). These are isolated namespace-checkout results on Python
+3.13.5, not a full locked suite, native pre-push scan or independent panel.
+Local GitHub DNS and pinned Ruff/ty/basedpyright remain unavailable.
+Fresh hosted Quality, privacy and Codecov patch checks are required.
+
+Receive the parent correction into #247 without rewriting its history
+or changing the tested lineage implementation. Both drafts remain
+unmerged. The shared offline-security runner and native-runtime
+qualification remain open; clinical interpretation and timeline
+admission remain blocked. No test, coverage floor or gate removed.
