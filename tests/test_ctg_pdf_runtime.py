@@ -185,7 +185,8 @@ def native_double(
         decoded.close()
 
     def save(buffer: BytesIO, image_format: str, *, compress_level: int) -> None:
-        assert image_format == "PNG" and compress_level == 6
+        assert image_format == "PNG"
+        assert compress_level == 6
         buffer.write(PNG)
 
     image = Mock(mode="RGB", size=(120, 100), tobytes=Mock(return_value=pixels))
