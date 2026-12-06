@@ -14,6 +14,14 @@ from io import BytesIO
 from pathlib import Path
 from typing import Literal, Protocol, TypedDict, runtime_checkable
 
+from .pdf_geometry import (
+    GeometryPlan,
+    GeometryResult,
+    bind_geometry_page,
+    plan_geometry_page,
+    reject_geometry_page,
+)
+
 _MAX_PDF_BYTES = 1_000_000
 _MAX_PNG_BYTES = 1_000_000
 _PROFILE = "ctg-frozen-pdf-raster-0.1-draft"
@@ -318,3 +326,78 @@ def verify_page_binding(
     expected = _result(pdf, None, _page(profile, png, level), png).receipt
     if _canonical(receipt) != _canonical(expected):
         raise ValueError("receipt binding mismatch")
+
+
+def _render_geometry(pdf: bytes, plan: GeometryPlan) -> bytes:
+    pdfium: object = importlib.import_module("pypdfium2")
+    if str(_member(pdfium, "PDFIUM_INFO")) != _PDFIUM:
+        raise ValueError("native version mismatch")
+    document = _call(pdfium, "PdfDocument", pdf)
+    try:
+        count = _call(document, "__len__")
+        if type(count) is not int or count != 4:
+            raise ValueError("unsupported geometry page count")
+        page = _call(document, "__getitem__", plan.page_index)
+        try:
+            if (
+                _call(page, "get_mediabox", fallback_ok=False) != plan.media
+                or _call(page, "get_cropbox") != plan.crop_box
+                or _call(page, "get_bbox") != plan.crop_box
+                or _call(page, "get_rotation") != plan.intrinsic_rotation
+            ):
+                raise ValueError("geometry readback mismatch")
+            bitmap = _call(
+                page,
+                "render",
+                scale=plan.scale,
+                rotation=plan.additional_rotation,
+                crop=plan.crop,
+                may_draw_forms=False,
+                draw_annots=False,
+            )
+            try:
+                image = _call(bitmap, "to_pil")
+                try:
+                    if _member(image, "mode") != "RGB" or _member(image, "size") != plan.size:
+                        raise ValueError("geometry raster mismatch")
+                    output = BytesIO()
+                    _call(image, "save", output, "PNG", compress_level=6)
+                    return output.getvalue()
+                finally:
+                    _call(image, "close")
+            finally:
+                _call(bitmap, "close")
+        finally:
+            _call(page, "close")
+    finally:
+        _call(document, "close")
+
+
+def render_frozen_geometry_page(
+    pdf: object,
+    *,
+    page_index: object = 0,
+    rotation: object = 0,
+    scale: object = 1,
+    crop_profile: object = "none",
+) -> GeometryResult:
+    """Render a single selected page of the frozen four-page geometry experiment."""
+    if type(pdf) is not bytes:
+        raise ValueError("PDF must be bytes")
+    try:
+        plan = plan_geometry_page(
+            pdf, page_index=page_index, rotation=rotation, scale=scale, crop_profile=crop_profile
+        )
+    except ValueError as exc:
+        return reject_geometry_page(pdf, str(exc))
+    try:
+        _verify_runtime()
+    except (ImportError, OSError, ValueError, RuntimeError, TypeError):
+        return reject_geometry_page(pdf, "runtime_unavailable_or_mismatch")
+    try:
+        png = _render_geometry(pdf, plan)
+        return bind_geometry_page(
+            pdf, png, page_index=page_index, rotation=rotation, scale=scale, crop_profile=crop_profile
+        )
+    except (ImportError, OSError, ValueError, RuntimeError, TypeError, AttributeError):
+        return reject_geometry_page(pdf, "geometry_render_failed_or_identity_mismatch")
