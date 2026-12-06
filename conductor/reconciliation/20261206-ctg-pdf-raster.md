@@ -145,3 +145,8 @@ The full locked repository and native pre-push checks remain unavailable
 locally. The correction does not change the supported PDF set, renderer
 profile, package lock, coverage floor, privacy/security gates or clinical
 admission. Shared offline security and independent review remain open.
+
+
+### Test-lint follow-up
+
+The runtime-integrity revision `897cceb72a4c76ac4ace502627e747bda32dc52d` received a fresh [Quality run](https://github.com/edithatogo/rcagent/actions/runs/47607843485). The matrix failed before tests at Ruff PT018 on a compound assertion in the new runtime test. Privacy passed on that revision. Split the assertion into two independent checks; no production code or test case removed. Revised test blob `5cfcdc5b959b92dae35efce2bc960110e476343e` passed the 71-test local combined focused run, with 99% renderer and 95% lineage branch-enabled coverage (98% combined, rounded). Fresh hosted matrix and Codecov patch checks remain required; preserve the failed result, with no lint suppression or gate change.
