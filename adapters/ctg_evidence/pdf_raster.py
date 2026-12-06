@@ -93,7 +93,7 @@ class PdfRasterResult:
     png: bytes | None
 
 
-class _Rejected(ValueError):
+class _RejectedError(ValueError):
     def __init__(self, reason: str) -> None:
         super().__init__(reason)
         self.reason = reason
@@ -111,16 +111,16 @@ def _canonical(value: object) -> bytes:
 
 def _admit(pdf: bytes, page_index: object, compression: object) -> tuple[_FrozenPage, int]:
     if len(pdf) > _MAX_PDF_BYTES:
-        raise _Rejected("pdf_size_limit")
+        raise _RejectedError("pdf_size_limit")
     if not pdf.startswith(b"%PDF-"):
-        raise _Rejected("invalid_pdf")
+        raise _RejectedError("invalid_pdf")
     profile = _PAGES.get(sha256(pdf).hexdigest())
     if profile is None:
-        raise _Rejected("unadmitted_pdf")
+        raise _RejectedError("unadmitted_pdf")
     if type(page_index) is not int or page_index != 0:
-        raise _Rejected("unsupported_page_index")
+        raise _RejectedError("unsupported_page_index")
     if type(compression) is not int or compression not in (1, 6):
-        raise _Rejected("unsupported_compression")
+        raise _RejectedError("unsupported_compression")
     return profile, compression
 
 
@@ -295,7 +295,7 @@ def render_frozen_page(
         raise ValueError("PDF must be bytes")
     try:
         profile, level = _admit(pdf, page_index, compression)
-    except _Rejected as exc:
+    except _RejectedError as exc:
         return _result(pdf, exc.reason)
     try:
         _verify_runtime()

@@ -83,3 +83,28 @@ before broadening the profile. Add a separately versioned PDF-to-CTG lineage
 handoff with explicit calibration on the rendered page. Preserve the historical
 probe, parent heads and existing gates. Normal rollback is a revert of this
 dependent increment; do not rewrite the parents.
+
+## Hosted lint receiving correction — 6 December 2026
+
+At `9784a39a40795baa219af3e83454ed83791c82a7`, the [Quality matrix](https://github.com/edithatogo/rcagent/actions/runs/47605539230)
+failed on Ruff N818: the exception class `_Rejected` lacks an Error suffix.
+All four platform jobs stopped before pytest; combined coverage was skipped.
+Privacy and the other completed security checks passed on that head only.
+
+Rename the private exception to `_RejectedError` at its declaration and all
+six references. No reasons, control flow, receipt or fixture bytes change.
+In an isolated local checkout, the original module, test file and all five
+vector fixture blobs matched the published Git identities. The retained
+feasibility bundle's 14 manifest entries were also verified. The exact 18
+repository test cases passed before and after this naming-only correction
+(0.17 and 0.13 seconds respectively). All four actual native render and
+binding replay combinations reproduced the exact previously frozen page
+bytes and receipt objects after the change. Corrected module Git blob:
+`abc9885cb7c6561cdf61444fa3a09ca5d28f52b3`.
+
+The local checkout is a bounded namespace replay, not the full repository;
+GitHub DNS, pinned Ruff/basedpyright and the native pre-push scanner remain
+unavailable. Fresh hosted Quality and privacy checks and independent review
+are required before integration. The shared offline-security runner remains
+outside this lane. No dependency, typing allowance, policy, clinical,
+source-admission or qualification gate is altered.
