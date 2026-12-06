@@ -108,3 +108,40 @@ unavailable. Fresh hosted Quality and privacy checks and independent review
 are required before integration. The shared offline-security runner remains
 outside this lane. No dependency, typing allowance, policy, clinical,
 source-admission or qualification gate is altered.
+
+## Runtime integrity and coverage correction — 6 December 2026
+
+The naming-only follow-up `5f989a54b5d51343ab057eae5e68974499d33a00` passed all four platform jobs,
+combined coverage and the aggregate [Quality run](https://github.com/edithatogo/rcagent/actions/runs/47606655943),
+and privacy. [Codecov patch](https://github.com/edithatogo/rcagent/runs/145947813484)
+failed: 65.19% of diff lines hit versus its unchanged 90% target. The Linux
+3.15.2 job reported 59% branch-enabled coverage for the new PDF module
+(181 statements, 62 missed; 48 branches, one partial). Native integrity and
+resource handling were not adequately exercised by the prior normal tests.
+
+Add 29 targeted tests exercising the runtime checks and resource acquisition
+and cleanup through the public renderer. They use actual temporary stdlib
+distribution metadata and explicitly identified invented native-interface
+doubles. Test-only identities are not production allowlist changes, nor
+native executable or supply-chain qualification. A changed RECORD containing
+an extra blank row reproduced a real TypeError on Python 3.13.5 before its
+digest check. The initial run had one failure and 45 passes. Check RECORD
+identity before reading the parsed inventory, and treat runtime metadata
+TypeError as negative evidence. No parser exception or assertion from a
+test double is counted as a successful render.
+
+The final local focused run across raster, runtime and dependent lineage
+tests passed 71 tests. Branch-enabled measurement covered 182 of 183
+renderer statements, 49 of 50 branch directions (rounded 99% total), and
+95% for the dependent lineage module. Exact local source blob
+`bd51aa709a4bc9b942c3b44a4b1ab797e9334ff2`, runtime-test blob
+`663b4e81e3716c2f3590a280cba169ed032cd0d7`. A separate fresh process reran
+actual native rendering of both frozen sources with both encodings; all
+four page bytes and original receipt objects reproduced. The old failed
+run and the hosted patch failure are retained; the new patch check is
+not claimed to have passed before its actual result.
+
+The full locked repository and native pre-push checks remain unavailable
+locally. The correction does not change the supported PDF set, renderer
+profile, package lock, coverage floor, privacy/security gates or clinical
+admission. Shared offline security and independent review remain open.

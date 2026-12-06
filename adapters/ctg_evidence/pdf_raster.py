@@ -134,13 +134,15 @@ def _verify_runtime() -> None:
     for name, version, record_sha, count in _RUNTIME:
         dist = distribution(name)
         record = dist.read_text("RECORD")
-        files = dist.files
         if (
             dist.version != version
             or record is None
             or sha256(record.encode("utf-8")).hexdigest() != record_sha
-            or files is None
         ):
+            raise ValueError("runtime distribution mismatch")
+        # Do not parse the file inventory until its RECORD identity matches.
+        files = dist.files
+        if files is None:
             raise ValueError("runtime distribution mismatch")
         verified = 0
         for entry in files:
@@ -299,7 +301,7 @@ def render_frozen_page(
         return _result(pdf, exc.reason)
     try:
         _verify_runtime()
-    except (ImportError, OSError, ValueError, RuntimeError):
+    except (ImportError, OSError, ValueError, RuntimeError, TypeError):
         return _result(pdf, "runtime_unavailable_or_mismatch")
     try:
         png = _render(pdf, profile, level)
