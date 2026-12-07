@@ -1,8 +1,16 @@
 # NSW and Queensland death-review sources
 
-Checked 12 November 2026 UTC / 13 November 2026 Australia/Brisbane. This is an original planning crosswalk, not legal advice or a replacement for an authorised service's procedures. [sources.json](./sources.json) records version, authority, access, rights, retrieval and uncertainty for each source. References are links; official forms, logos and copyrighted templates are not redistributed.
+Baseline checked 12 November 2026 UTC / 13 November 2026 Australia/Brisbane; material NSW/QLD source observations reconciled 1 and 7 December 2026. Other source entries retain their original observation dates. This is an original planning crosswalk, not legal advice or a replacement for an authorised service's procedures. [sources.json](./sources.json) records version, authority, access, rights, retrieval and uncertainty for each source. References are links; official forms, logos and copyrighted templates are not redistributed.
 
 ## Material currency findings
+
+### 7 December material follow-up
+
+- [First watch receipt](./policy-watch-20261207.json) retains the 1 December full-text NSW observation and the later metadata conflicts, CEC updates and Queensland identifier discrepancy.
+- [Historical NSW recovery receipt](./policy-watch-20261207-historical-nsw.json) records newly accessible text from an official SESLHD-hosted PD2020_047 copy. The central PDF remains inaccessible; the two cover observations differ. Historical and current editions must be selected independently of a retrospective learning method.
+- The November findings below are retained as the historical baseline, except where the later observation is expressly identified. No rule or applicability is accepted by the watch.
+
+### November baseline
 
 - NSW CEC's current [incident-policy page](https://cec.health.nsw.gov.au/incident-management/policy) points to **PD2026_036**. Its [implementation update](https://cec.health.nsw.gov.au/incident-management/policy/key-changes) says the revision was published **9 November 2026** and changes reporting definitions, SAER processes and timeframes. Older CEC report pages still cite PD2020_047. The new directive's full text was not retrievable during this review; changed obligations remain unresolved rather than inherited from 2020.
 - **PD2026_019**, published **9 April 2026**, is Active and expressly replaces **PD2021_006**. NSW's legal compendium, last current at April 2025, still lists the old maternal directive. A current-looking index is not sufficient evidence of currency. [Current maternal directive](https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_019.pdf).
@@ -25,9 +33,11 @@ Sources: [CEC landing page](https://cec.health.nsw.gov.au/improving-practice-and
 
 ## NSW-IM
 
-**Incident Management, PD2026_036**, NSW Health. CEC identifies the current revision and publication on 9 November 2026. The retrieved implementation guidance highlights person-centred, trauma-informed and culturally responsive incident review. The full directive's effective arrangements, replacement statement and detailed changed rules were not verified. **PD2020_047** is retained as historical/transition evidence, not the default current authority. No incident deadline is enabled by this plan.
+**Incident Management, PD2026_036**, NSW Health. The 1 December 2026 observation retrieved the complete PDF, recorded its SHA-256 and confirmed the replacement of PD2020_047. The cover records publication on 9 November 2026 and review on 9 November 2031. The 7 December recheck could not retrieve the PDF; the PDS indexed dates are one day earlier and its status signals conflict with the CEC's identification of the revised directive. Preserve the earlier full-text observation and treat currentness, effective arrangements and incident-specific applicability as unresolved. CEC implementation material is not a substitute for the directive. No incident deadline is enabled by this plan.
 
-Sources: [current policy guidance](https://cec.health.nsw.gov.au/incident-management/policy); [implementation changes](https://cec.health.nsw.gov.au/incident-management/policy/key-changes); [PDS record](https://www1.health.nsw.gov.au/pds/Pages/doc.aspx?dn=PD2026_036); [clinical incident resources](https://cec.health.nsw.gov.au/incident-management/policy/responding-to-a-clinical-incident).
+**Historical PD2020_047** (December 2020): an official SESLHD-hosted copy provides extracted text from 69 pages; its cover lists review on 14 December 2025 and an historical Active status, whereas the central indexed cover lists review on 14 June 2026 and Review status. The central PDF and the alternate raw bytes remain unavailable. The historical copy's section 4.2 and Appendices E/F are accessible for targeted source inspection. The 2020 and 2026 reporting-clock anchors differ and must remain edition-specific. Do not infer equivalent bytes, retrospective applicability or current legal authority from the alternate copy.
+
+Sources: [current policy guidance](https://cec.health.nsw.gov.au/incident-management/policy); [implementation changes](https://cec.health.nsw.gov.au/incident-management/policy/updates) (former key-changes URL retained in the register); [historical SESLHD copy](https://www.seslhd.health.nsw.gov.au/sites/default/files/SESResearch/Standard%201/PD2020_047%20Incident%20Management.pdf); [PDS record](https://www1.health.nsw.gov.au/pds/Pages/doc.aspx?dn=PD2026_036); [clinical incident resources](https://cec.health.nsw.gov.au/incident-management/policy/responding-to-a-clinical-incident).
 
 ## NSW-VD
 
@@ -67,7 +77,7 @@ Source: [QH-HSD-032](https://www.health.qld.gov.au/system-governance/policies-st
 
 ## QLD-CIM
 
-**Clinical Incident Management Guideline, QH-HSDGDL-032-2**, Queensland Health; public version history 4.0 dated 13 March 2026, with conflicting effective-date metadata described above. It permits different incident-analysis methods and addresses patient/family engagement, reporting and learning. Statutory RCA protections have specific conditions; an ordinary review does not automatically acquire them. Engineering implication: represent method selection and protection status explicitly, and preserve uncertain applicability.
+**Clinical Incident Management Guideline, QH-HSDGDL-032-2**, Queensland Health; public version history 4.0 dated 13 March 2026, with conflicting effective-date metadata described above. The 7 December observation additionally identified a mismatch between the authorising-directive label QH-HSD-033:2014 and its linked destination QH-HSD-032; neither conflict is resolved. It permits different incident-analysis methods and addresses patient/family engagement, reporting and learning. Statutory RCA protections have specific conditions; an ordinary review does not automatically acquire them. Engineering implication: represent method selection and protection status explicitly, and preserve uncertain applicability.
 
 Source: [QH-HSDGDL-032-2](https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management). The official [SQEP resource index](https://sqep.csds.qld.edu.au/category/guides/) points to HEAPS/M&M resources; it does not establish a fully retrieved current statewide general screening instrument.
 
