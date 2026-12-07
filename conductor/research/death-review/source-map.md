@@ -99,6 +99,10 @@ Source: [QPPAMRC](https://www.clinicalexcellence.qld.gov.au/committees-and-netwo
 
 Sources: [health-professional guidance](https://www.coronerscourt.qld.gov.au/for-health-professionals); [current Act](https://www.legislation.qld.gov.au/view/whole/html/current/act-2003-013); [Form 1A](https://www.coronerscourt.qld.gov.au/__data/assets/pdf_file/0005/806513/form-1a-medical-practitioner-report-of-a-death-to-a-coroner.pdf).
 
+## NHS England supplementary method evidence (7 December 2026)
+
+The [NHS England proportionate-response guide](https://www.england.nhs.uk/wp-content/uploads/2022/08/b1465-3-guide-to-responding-proportionately-to-patient-safety-incidents-v1.3.pdf) is version 1.3, September 2025 (cover approval reference PAR1465). Its 29-page PDF text is publicly retrievable; the cover and Table 5 on printed page 15 were visually inspected. The table supports a revisable incident chronology, explicit information gaps and early lines of enquiry, alongside a separate examination of work-system barriers and facilitators. Record the guide as a distinct supporting method source, not a replacement for the standards or the learning-response toolkit. The workbook's exact version, URL, worksheets and rights remain unverified; direct toolkit and standards pages still return an access challenge. No template conformance, Australian policy applicability or rule changes follow. See the [method-source observation](./policy-watch-20261207-nhs-method.json).
+
 ## Source admission and refresh rules
 
 Current authority, event-time clinical standards and retrospective learning guidance are different roles. Retain all three where needed; a 2026 rule must not become the standard a clinician was presumed to know in 2024. Retrieval date is not publication date, search-engine freshness is not a new edition, and a past review date alone is not proof of withdrawal. Conflict resolution uses the issuer's current authoritative text and scope, not majority vote among pages.
