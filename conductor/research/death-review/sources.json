@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "purpose": "incident_timeline_and_death_review_source_register",
-  "as_of_local_date": "2026-12-02",
+  "as_of_local_date": "2026-12-07",
   "timezone": "Australia/Brisbane",
   "retrieved_at": "2026-11-12T20:03:13Z",
   "sources": [
@@ -76,11 +76,12 @@
         "https://www1.health.nsw.gov.au/pds/Pages/doc.aspx?dn=PD2026_036",
         "https://cec.health.nsw.gov.au/incident-management/policy",
         "https://cec.health.nsw.gov.au/incident-management/policy/key-changes",
-        "https://cec.health.nsw.gov.au/incident-management/policy/responding-to-a-clinical-incident"
+        "https://cec.health.nsw.gov.au/incident-management/policy/responding-to-a-clinical-incident",
+        "https://cec.health.nsw.gov.au/incident-management/policy/updates"
       ],
-      "observed_status": "Active_full_directive_retrieved",
-      "retrieved_at": "2026-12-01T13:59:00Z",
-      "retrieval_method": "direct_official_HTTPS_PDF_and_local_pdftotext",
+      "observed_status": "issuer_guidance_identifies_current_directive_index_status_and_dates_conflict_full_text_reverification_failed",
+      "retrieved_at": "2026-12-07T08:44:00Z",
+      "retrieval_method": "ChatGPT public web search and official URL fetch; observation window, not source-byte capture",
       "access_scope": "public",
       "rights": {
         "handling": "links_and_original_mapping_only",
@@ -88,16 +89,18 @@
         "source_bytes_redistributed": false,
         "branded_templates_copied": false
       },
-      "byte_capture_sha256": "f90babab03baa84e42a013305246bd0173d35ec7e331b7b428b1258cfd899451",
-      "hash_status": "official_PDF_captured_locally_not_redistributed_in_repository",
+      "byte_capture_sha256": null,
+      "hash_status": "no_current_source_bytes_captured_prior_pdf_hash_retained_in_last_successful_observation",
       "document_id": "PD2026_036",
       "publication_date": "2026-11-09",
       "authority": "NSW_Health_policy_directive",
-      "publication_date_basis": "directive_cover_page",
-      "full_policy_text_verified": true,
-      "access_limit": null,
+      "publication_date_basis": "last_successful_directive_cover_page_and_CEC_updates_page; current PDS index differs",
+      "full_policy_text_verified": false,
+      "access_limit": "Known PDF inaccessible via public web fetch; PDS detail page requires scripts; search index exposes metadata only. Prior complete PDF capture and locators retained as historical verification, not current re-verification.",
       "uncertainty": [
-        "Apply the edition relevant to the incident and authorised process; current publication does not establish retrospective applicability."
+        "Apply the edition relevant to the incident and authorised process; current publication does not establish retrospective applicability.",
+        "PDS index exposes obsolete and rescinded strings and publication/review dates 2026-11-08 and 2031-11-08; CEC still identifies PD2026_036 and 2026-11-09 publication. Prior PDF cover dates 2026-11-09 and 2031-11-09 are not silently overwritten. Rendering/timezone explanations unverified; no withdrawal, replacement or effective-date determination made.",
+        "CEC key-changes URL redirects to the updates page. Do not activate reporting, deadline or applicability rules on this observation."
       ],
       "previous_observation": {
         "retrieved_at": "2026-11-12T20:03:13Z",
@@ -108,15 +111,63 @@
           "Older CEC biannual report pages still cite PD2020_047."
         ]
       },
-      "retrieval_status": "full_text",
-      "byte_count": 997175,
+      "retrieval_status": "metadata_only",
       "review_date": "2031-11-09",
       "replaces": "PD2020_047",
-      "verified_locators": {
-        "chronology": "Appendix E 6.5.1, printed page 53; Appendix F 6.6, printed page 54",
-        "reporting_clock": "Sections 3.9 and 3.11: 60 days from RIB Part A submission; calendar-day convention in section 1, with the directive's weekend/public-holiday due-date adjustments. This locator is not an implemented deadline calculator.",
-        "amendments": "Section 3.19 SAER addendum process"
-      }
+      "last_successful_observation": {
+        "source_id": "NSW-IM",
+        "title": "Incident Management",
+        "issuer": "NSW Health / Clinical Excellence Commission",
+        "jurisdiction": "AU-NSW",
+        "document_type": "policy_directive_with_current_implementation_guidance",
+        "urls": [
+          "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_036.pdf",
+          "https://www1.health.nsw.gov.au/pds/Pages/doc.aspx?dn=PD2026_036",
+          "https://cec.health.nsw.gov.au/incident-management/policy",
+          "https://cec.health.nsw.gov.au/incident-management/policy/key-changes",
+          "https://cec.health.nsw.gov.au/incident-management/policy/responding-to-a-clinical-incident"
+        ],
+        "observed_status": "Active_full_directive_retrieved",
+        "retrieved_at": "2026-12-01T13:59:00Z",
+        "retrieval_method": "direct_official_HTTPS_PDF_and_local_pdftotext",
+        "access_scope": "public",
+        "rights": {
+          "handling": "links_and_original_mapping_only",
+          "redistribution_permission": "not_assumed",
+          "source_bytes_redistributed": false,
+          "branded_templates_copied": false
+        },
+        "byte_capture_sha256": "f90babab03baa84e42a013305246bd0173d35ec7e331b7b428b1258cfd899451",
+        "hash_status": "official_PDF_captured_locally_not_redistributed_in_repository",
+        "document_id": "PD2026_036",
+        "publication_date": "2026-11-09",
+        "authority": "NSW_Health_policy_directive",
+        "publication_date_basis": "directive_cover_page",
+        "full_policy_text_verified": true,
+        "access_limit": null,
+        "uncertainty": [
+          "Apply the edition relevant to the incident and authorised process; current publication does not establish retrospective applicability."
+        ],
+        "previous_observation": {
+          "retrieved_at": "2026-11-12T20:03:13Z",
+          "observed_status": "current_policy_identified_by_issuer_full_text_unretrieved",
+          "full_policy_text_verified": false,
+          "uncertainty": [
+            "Exact effective arrangements, replacement statement, changed definitions and deadlines require full directive verification.",
+            "Older CEC biannual report pages still cite PD2020_047."
+          ]
+        },
+        "retrieval_status": "full_text",
+        "byte_count": 997175,
+        "review_date": "2031-11-09",
+        "replaces": "PD2020_047",
+        "verified_locators": {
+          "chronology": "Appendix E 6.5.1, printed page 53; Appendix F 6.6, printed page 54",
+          "reporting_clock": "Sections 3.9 and 3.11: 60 days from RIB Part A submission; calendar-day convention in section 1, with the directive's weekend/public-holiday due-date adjustments. This locator is not an implemented deadline calculator.",
+          "amendments": "Section 3.19 SAER addendum process"
+        }
+      },
+      "latest_watch_receipt": "conductor/research/death-review/policy-watch-20261207.json"
     },
     {
       "source_id": "NSW-IM-LEGACY",
@@ -129,8 +180,8 @@
         "https://cec.health.nsw.gov.au/incident-management/biannual-report/about"
       ],
       "observed_status": "superseded_by_PD2026_036_confirmed_from_replacement_cover",
-      "retrieved_at": "2026-11-12T20:03:13Z",
-      "retrieval_method": "official_public_page_or_pdf_text_via_web_retrieval",
+      "retrieved_at": "2026-12-07T08:44:00Z",
+      "retrieval_method": "ChatGPT public web search and official URL fetch; observation window, not source-byte capture",
       "access_scope": "public",
       "rights": {
         "handling": "links_and_original_mapping_only",
@@ -144,10 +195,45 @@
       "publication_date": "2020-12-14",
       "review_date": "2026-06-14",
       "authority": "historical_or_event_time_only_subject_to_applicability",
-      "access_limit": "Direct PDF returned 404; search cache showed Status Review.",
+      "access_limit": "Historical index metadata from prior watch; known PDF inaccessible via current public web fetch. CEC biannual report now cites PD2026_036.",
       "uncertainty": [
-        "Retain historical edition for incident-time applicability; legacy source PDF was not newly retrieved."
-      ]
+        "Retain historical edition for incident-time applicability; legacy source PDF was not newly retrieved.",
+        "Historical incident-time edition remains unresolved at full-text level. Updated CEC report guidance is not evidence of retrospective applicability."
+      ],
+      "last_observation": {
+        "source_id": "NSW-IM-LEGACY",
+        "title": "Incident Management (prior directive)",
+        "issuer": "NSW Health",
+        "jurisdiction": "AU-NSW",
+        "document_type": "historical_policy_reference",
+        "urls": [
+          "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2020_047.pdf",
+          "https://cec.health.nsw.gov.au/incident-management/biannual-report/about"
+        ],
+        "observed_status": "superseded_by_PD2026_036_confirmed_from_replacement_cover",
+        "retrieved_at": "2026-11-12T20:03:13Z",
+        "retrieval_method": "official_public_page_or_pdf_text_via_web_retrieval",
+        "access_scope": "public",
+        "rights": {
+          "handling": "links_and_original_mapping_only",
+          "redistribution_permission": "not_assumed",
+          "source_bytes_redistributed": false,
+          "branded_templates_copied": false
+        },
+        "byte_capture_sha256": null,
+        "hash_status": "no_source_bytes_captured_in_repository",
+        "document_id": "PD2020_047",
+        "publication_date": "2020-12-14",
+        "review_date": "2026-06-14",
+        "authority": "historical_or_event_time_only_subject_to_applicability",
+        "access_limit": "Direct PDF returned 404; search cache showed Status Review.",
+        "uncertainty": [
+          "Retain historical edition for incident-time applicability; legacy source PDF was not newly retrieved."
+        ]
+      },
+      "retrieval_status": "metadata_only",
+      "full_policy_text_verified": false,
+      "latest_watch_receipt": "conductor/research/death-review/policy-watch-20261207.json"
     },
     {
       "source_id": "NSW-VD",
@@ -409,11 +495,12 @@
       "jurisdiction": "AU-QLD",
       "document_type": "health_service_directive_guideline",
       "urls": [
-        "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management"
+        "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management",
+        "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety"
       ],
       "observed_status": "current_public_page_metadata_conflict",
-      "retrieved_at": "2026-12-01T13:59:00Z",
-      "retrieval_method": "official_public_page_or_pdf_text_via_web_retrieval",
+      "retrieved_at": "2026-12-07T08:44:00Z",
+      "retrieval_method": "ChatGPT public web search and official URL fetch; observation window, not source-byte capture",
       "access_scope": "public",
       "rights": {
         "handling": "links_and_original_mapping_only",
@@ -433,10 +520,48 @@
       "authority": "guideline_supporting_patient_safety_directive",
       "uncertainty": [
         "Conflicting effective dates unresolved; do not silently repair metadata.",
-        "RCA statutory protection depends on specified conditions; ordinary review is not automatically protected."
+        "RCA statutory protection depends on specified conditions; ordinary review is not automatically protected.",
+        "Section 4 labels the authorising directive QH-HSD-033:2014 but links to QH-HSD-032. Verified link destination; not established as a recent amendment. Both the effective-date and identifier conflicts remain unresolved. QHEPS-only tools not verified."
       ],
       "retrieval_status": "full_text",
-      "full_policy_text_verified": true
+      "full_policy_text_verified": true,
+      "last_observation": {
+        "source_id": "QLD-CIM",
+        "title": "Clinical Incident Management Guideline",
+        "issuer": "Queensland Health",
+        "jurisdiction": "AU-QLD",
+        "document_type": "health_service_directive_guideline",
+        "urls": [
+          "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management"
+        ],
+        "observed_status": "current_public_page_metadata_conflict",
+        "retrieved_at": "2026-12-01T13:59:00Z",
+        "retrieval_method": "official_public_page_or_pdf_text_via_web_retrieval",
+        "access_scope": "public",
+        "rights": {
+          "handling": "links_and_original_mapping_only",
+          "redistribution_permission": "not_assumed",
+          "source_bytes_redistributed": false,
+          "branded_templates_copied": false
+        },
+        "byte_capture_sha256": null,
+        "hash_status": "no_source_bytes_captured_in_repository",
+        "document_id": "QH-HSDGDL-032-2",
+        "version": "4.0",
+        "version_history_date": "2026-03-13",
+        "header_effective_date": "2024-07-01",
+        "approval_block_effective_date": "2027-07-01",
+        "review_date": "2027-07-01",
+        "supersedes": "Version 3.0",
+        "authority": "guideline_supporting_patient_safety_directive",
+        "uncertainty": [
+          "Conflicting effective dates unresolved; do not silently repair metadata.",
+          "RCA statutory protection depends on specified conditions; ordinary review is not automatically protected."
+        ],
+        "retrieval_status": "full_text",
+        "full_policy_text_verified": true
+      },
+      "latest_watch_receipt": "conductor/research/death-review/policy-watch-20261207.json"
     },
     {
       "source_id": "QLD-MM-INDEX",
@@ -799,5 +924,5 @@
   ],
   "policy_engine_implemented": false,
   "unresolved_rule_behaviour": "withhold_rule_and_record_question_for_authorised_review",
-  "reconciliation_note": "Selected sources refreshed on 1 December 2026 UTC; per-source retrieved_at remains authoritative. Unchecked rows retain their original dates."
+  "reconciliation_note": "Selected sources refreshed on 1 December 2026 UTC; per-source retrieved_at remains authoritative. Unchecked rows retain their original dates. Material follow-up on 7 December 2026: NSW-IM, NSW-IM-LEGACY and QLD-CIM observations updated; prior records retained verbatim within affected rows. NSW full text re-verification failed; prior successful hash and locators are historical only. Other rows are not newly refreshed by this follow-up. See conductor/research/death-review/policy-watch-20261207.json. No policy applicability or rule accepted."
 }
