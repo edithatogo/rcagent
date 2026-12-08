@@ -444,8 +444,7 @@ def test_nsw_open_disclosure_transition_withholds_unverified_deadline() -> None:
         "sha256:1b3f77c93e4ff4173c1ab7f243f8a509e7521c99fd85ac58caa85350e9c327e6"
     )
     assert all(
-        "nsw-pd2023-034" not in sequence(item["source_ids"])
-        for item in _rows(value["rules"])
+        "nsw-pd2023-034" not in sequence(item["source_ids"]) for item in _rows(value["rules"])
     )
     assert validate_registry(value) == []
 
@@ -476,8 +475,7 @@ def test_nsw_open_disclosure_hold_rejects_legacy_deadline_and_blank_uncertainty(
     rule["uncertainty"] = " "
     errors = validate_registry(value)
     assert any(
-        "nsw-clinician-disclosure" in error and "cannot set a deadline" in error
-        for error in errors
+        "nsw-clinician-disclosure" in error and "cannot set a deadline" in error for error in errors
     )
     assert any(
         "nsw-clinician-disclosure" in error and "must disclose pending source verification" in error
