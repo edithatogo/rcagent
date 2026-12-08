@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "unaccepted_targeted_public_source_access_recovery",
+  "local_date": "2026-12-09",
+  "timezone": "Australia/Brisbane",
+  "observed_at": "2026-12-08T14:20:16Z",
+  "clock_precision": "UTC capture clock after final public-source retrieval; individual HTTP response times not exposed; not a claim of live issuer fetch",
+  "base": {
+    "pr": 256,
+    "head": "4cec042c30fa83f14e97dc47fc97ae8bb63b4337",
+    "tree": "39c3d658683012d4dec5b6067ef613d949f9dc8d",
+    "source_register_blob": "11fbe5882726bc1dd7e6ebc3922a27fe2e35761c",
+    "source_map_blob": "923fc09d8667c4ac9426e49d750dd76a1658382c",
+    "child_pr": 257,
+    "child_head": "43b1bc3374eead416825a333151d1653a67ebee4"
+  },
+  "provider": "ChatGPT public web search and fetch; cached issuer HTML text; local DNS check; GitHub connector for repository",
+  "searchright_executed": false,
+  "searchright_reason": "No admitted live SearchRight configuration demonstrated; public web fallback used.",
+  "offline_policy_watch_executed": false,
+  "comparison_method": "Explicit structural and field comparison to frozen source register; no Python comparator execution for this new observation.",
+  "queries": [
+    "site:health.nsw.gov.au \"PD2026_036\" \"Incident Management\" pdf",
+    "site:health.nsw.gov.au \"PD2020_047\" \"Incident Management\" pdf review 2026",
+    "site:england.nhs.uk \"timeline mapping\" \"learning response toolkit\" filetype:xlsx",
+    "site:england.nhs.uk \"timeline mapping\" \"learning response toolkit\" Excel",
+    "site:health.qld.gov.au \"QH-HSDGDL-032-2\" \"QH-HSD-033\"",
+    "site:england.nhs.uk \"Patient safety incident response standards\" \"January 2026\" \"version 1.3\" PSIRF",
+    "site:england.nhs.uk \"B1465-Time-line-mapping-v1-FINAL.xls\""
+  ],
+  "observations": [
+    {
+      "source_id": "NHS-PSIRF-STANDARDS",
+      "urls": [
+        "https://www.england.nhs.uk/long-read/patient-safety-incident-response-standards/",
+        "https://www.england.nhs.uk/publication/patient-safety-incident-response-framework-and-supporting-guidance/"
+      ],
+      "access": "cached official HTML text, 406 lines; targeted section inspection; raw HTML unavailable",
+      "edition": "1.3 January 2026",
+      "first_published_month": "2022-08",
+      "page_publication_date": "2024-06-11",
+      "page_last_updated": "2026-01-29",
+      "approval_reference": "PAR1465",
+      "effective_date": null,
+      "review_date": null,
+      "index_conflict": {
+        "index_page_updated": "2026-01-29",
+        "standards_entry_claimed_update_month": "2025-01",
+        "document_edition_month": "2026-01"
+      },
+      "locators": {
+        "edition": "Page header and footer: version 1.3, January 2026; page published 11 June 2024; updated 29 January 2026; approval reference PAR1465.",
+        "change_summary": "Version history summary identifies amended training expectations for oversight roles.",
+        "information_handling": "Standards 7.1–7.3: systems-based evidence gathering, clear synthesis and handling conflicts between information sources.",
+        "scope_boundary": "Standards 15.1–15.2: learning-response purpose is separate from determinations of blame, legal liability, preventability and cause of death.",
+        "methods": "Standard 15.6: use national or comparable systems-based learning methods."
+      },
+      "byte_capture_sha256": null,
+      "material_delta": "Previously blocked direct text representation now accessible through public web retrieval; explicit index/document date discrepancy retained. No confirmation of live currentness or new amendment.",
+      "work_packages": [
+        "CAW02",
+        "CAW04",
+        "CAW08",
+        "DR-05",
+        "DR-11",
+        "DR-20",
+        "FAW18"
+      ]
+    },
+    {
+      "source_id": "NHS-LEARNING-TOOLKIT",
+      "urls": [
+        "https://www.england.nhs.uk/publication/patient-safety-learning-response-toolkit/",
+        "https://www.england.nhs.uk/wp-content/uploads/2022/08/B1465-Time-line-mapping-v1-FINAL.xls"
+      ],
+      "access": "cached official listing (296 lines); workbook link followed but payload inaccessible",
+      "page_first_published": "2022-08-16",
+      "page_last_updated": "2025-03-03",
+      "workbook": {
+        "name": "Timeline mapping",
+        "format": "Microsoft Excel (.xls link)",
+        "listed_size": "79 KB",
+        "filename": "B1465-Time-line-mapping-v1-FINAL.xls",
+        "verified_version": null,
+        "publication_date": null,
+        "effective_date": null,
+        "review_date": null,
+        "byte_capture_sha256": null,
+        "worksheet_inspection": false,
+        "rights_verified": false
+      },
+      "material_delta": "Exact official workbook URL recovered; worksheet/content/rights gap remains. Filename is not a verified version.",
+      "work_packages": [
+        "CAW02",
+        "CAW04",
+        "CAW08",
+        "DR-05",
+        "DR-11",
+        "FAW18"
+      ]
+    },
+    {
+      "source_id": "NHS-PSIRF-PROPORTIONATE-GUIDE",
+      "urls": [
+        "https://www.england.nhs.uk/publication/patient-safety-incident-response-framework-and-supporting-guidance/",
+        "https://www.england.nhs.uk/wp-content/uploads/2022/08/b1465-3-guide-to-responding-proportionately-to-patient-safety-incidents-v1.3.pdf"
+      ],
+      "access": "cached issuer index metadata only; previous full-text PDF observation retained",
+      "version": "1.3",
+      "listed_updated_date": "2025-09-23",
+      "byte_capture_sha256": null,
+      "material_delta": "Day-level update date now established by issuer index; not fresh PDF verification or a new edition.",
+      "work_packages": [
+        "CAW02",
+        "CAW04",
+        "CAW08",
+        "DR-05",
+        "DR-11",
+        "FAW18"
+      ]
+    }
+  ],
+  "other_targeted_checks": {
+    "scope": "Not a new complete watch; no other registry row refreshed",
+    "nsw_current_pdf": {
+      "url": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_036.pdf",
+      "result": "web fetch inaccessible; PDS indexed conflicting status/date and CEC 9 November reference still observed",
+      "pds_index": "https://www1.health.nsw.gov.au/pds/Pages/doc.aspx?dn=PD2026_036",
+      "cec_updates": "https://cec.health.nsw.gov.au/incident-management/policy/updates"
+    },
+    "qld_guideline": {
+      "url": "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management",
+      "result": "indexed header and authorising directive label reproduced; existing conflicts remain unresolved"
+    },
+    "unaffected_rows": "Preserved verbatim; inaccessible or unchecked does not establish unchanged policy."
+  },
+  "retrieval_failures": [
+    {
+      "url": "https://www.england.nhs.uk/wp-content/uploads/2022/08/B1465-Time-line-mapping-v1-FINAL.xls",
+      "result": "web link click reported URL not accessible; no workbook bytes returned"
+    },
+    {
+      "host": "www.england.nhs.uk",
+      "result": "local getaddrinfo gaierror -3 Temporary failure in name resolution"
+    },
+    {
+      "host": "github.com",
+      "result": "local getaddrinfo gaierror -3 Temporary failure in name resolution"
+    },
+    {
+      "host": "www1.health.nsw.gov.au",
+      "result": "local getaddrinfo gaierror -3 Temporary failure in name resolution"
+    }
+  ],
+  "validation": {
+    "prior_source_count": 26,
+    "current_source_count": 26,
+    "changed_source_ids": [
+      "NHS-LEARNING-TOOLKIT",
+      "NHS-PSIRF-PROPORTIONATE-GUIDE",
+      "NHS-PSIRF-STANDARDS"
+    ],
+    "previous_rows_retained": "all three modified rows copied exactly into last_observation; other 23 rows retained",
+    "prior_guide_pdf_clock_preserved": true,
+    "rule_withholding_unchanged": true,
+    "no_independent_review_or_new_hosted_pass_claim": true
+  },
+  "integration": {
+    "reason": "Material access recovery justifies one evidence-only continuation of existing #256; preserve prior tested revisions and #257 code head. Child receiving base advances; revalidate against updated parent; do not merge or force-push.",
+    "prior_offline_security": "Both original PR offline jobs cancelled; shared runner issue edithatogo/repository-standards#180 remains open.",
+    "work_packages_not_closed": [
+      "DR-01",
+      "DR-02",
+      "DR-05",
+      "DR-11",
+      "DR-20",
+      "FAW18",
+      "CAW02",
+      "CAW04",
+      "CAW08"
+    ]
+  },
+  "automatic_policy_acceptance": false,
+  "clinical_thresholds_modified": false,
+  "source_bytes_redistributed": false,
+  "clinical_data_used": false
+}
