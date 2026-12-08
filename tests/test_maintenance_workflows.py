@@ -75,8 +75,8 @@ def test_colab_preflight_is_manual_opt_in_and_credential_free() -> None:
         [
             "set -euo pipefail",
             "umask 077",
-            f'test "$(git rev-parse HEAD)" = \'{COLAB_SOURCE}\'',
-            'printf \'Qualification source: %s\\n\' "$(git rev-parse HEAD)"',
+            f"test \"$(git rev-parse HEAD)\" = '{COLAB_SOURCE}'",
+            "printf 'Qualification source: %s\\n' \"$(git rev-parse HEAD)\"",
             "python --version",
             "for suite in test_colab_ci.py test_public_lifecycle.py test_cpu_qualification.py; do",
             '  env -i PATH="$PATH" HOME="$RUNNER_TEMP" TMPDIR="$RUNNER_TEMP" PYTHONNOUSERSITE=1 \\',
@@ -123,7 +123,7 @@ def test_maintenance_plan_reuses_pinned_central_code_without_write_authority() -
     }
     assert steps[3]["run"] == (
         "set -euo pipefail\n"
-        f'test "$(git -C standards rev-parse HEAD)" = \'{STANDARDS}\'\n'
+        f"test \"$(git -C standards rev-parse HEAD)\" = '{STANDARDS}'\n"
         "PYTHONPATH=standards/scripts python -m unittest discover -s standards/tests "
         "-p test_pr_integration_plan.py -v\n"
     )
