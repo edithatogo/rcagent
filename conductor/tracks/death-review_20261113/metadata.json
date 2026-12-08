@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-12T20:03:13Z",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-09",
   "workstream": "data-models-evaluation",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/126",
@@ -72,7 +72,9 @@
     "PD2020_047: SESLHD-hosted historical PDF text available; cover review date/status differ from central indexed cover, raw bytes unavailable, exact incident-time edition unresolved.",
     "QH-HSDGDL-032-2 effective-date and authorising-directive identifier conflicts",
     "Current local HHS M&M/mortality instrument and NSW screening-tool version",
-    "Current specialty destinations during NSW programme/committee transitions"
+    "Current specialty destinations during NSW programme/committee transitions",
+    "PD2026_053: CEC identifies revised Open Disclosure policy published 9 November 2026; full directive, effective arrangements, roles and timing unverified. Draft candidate source hold; no operational admission.",
+    "QH-HSDGDL-032-2 patient safety notification cross-reference 032-4 / 033-3 differs from official 032-3 identifier; reconcile without changing directive-supported obligations."
   ],
   "historical_publication_state": {
     "issue": "https://github.com/edithatogo/rcagent/issues/126",
@@ -127,5 +129,30 @@
     "scientific_track_complete": false,
     "automatic_policy_acceptance": false,
     "scope": "Source observation and retrieval only. Earlier verification and reconciliation receipts remain historical; no runtime rule or scientific acceptance."
+  },
+  "adjacent_disclosure_hold": {
+    "date": "2026-12-09",
+    "proposal": "https://github.com/edithatogo/rcagent/issues/126#issuecomment-7521102666",
+    "receipt": "../../reconciliation/20261209-nsw-disclosure-hold.json",
+    "parent_pull_request": "https://github.com/edithatogo/rcagent/pull/257",
+    "parent_commit": "8ec715f1582ed6d9a0f96fb077e5a8aa5a5f3042",
+    "status": "draft_candidate_pending_full_hosted_review_and_receiving",
+    "affected_rule": "nsw-clinician-disclosure",
+    "activation_status": "pending_source_verification",
+    "deadline": null,
+    "source_verification_pending": true,
+    "local_jurisdiction_tests_passed": 49,
+    "full_locked_validation_pending": true,
+    "independent_agent_review_pending": true,
+    "scientific_track_complete": false,
+    "automatic_policy_acceptance": false,
+    "operational_deployment": false,
+    "open_work_packages": [
+      "DR-01",
+      "DR-02",
+      "DR-11",
+      "DR-20",
+      "FAW18"
+    ]
   }
 }
