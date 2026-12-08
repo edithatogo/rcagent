@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "synthetic_consumer_candidate_preparation",
+  "local_date": "2026-12-09",
+  "track": "death-review_20261113",
+  "task": "DR-11",
+  "base": {
+    "parent_pr": 258,
+    "parent_head": "6c0f80267383c0f37fcdb47d4db1e0ca2e1eede4",
+    "parent_quality_run": "https://github.com/edithatogo/rcagent/actions/runs/48097483117",
+    "parent_quality_status": "success",
+    "offline_security": "queued"
+  },
+  "input": {
+    "fixture": "tests/fixtures/death-review/dr11-packet.json",
+    "git_blob": "2272711aa036aaee9987104c777444c65bd0554e",
+    "sha256": "edff831b57e662e8c64276668dc077a4b0092b884aecd6673cb303eab78d6ceb",
+    "canonical_case_fingerprint": "sha256:50ca311d12106fa060f499ca77469fedcaff398cc9ad4276e9199250ba7c3d26",
+    "source_provenance": {
+      "catalogue_case": "SYN-DR-005",
+      "source_conflict_case": "SYN-DR-004",
+      "catalogue_git_blob": "a2aedc9ebb8e6847212bccee099cfe2bdc25e964",
+      "base_case_git_blob": "62f38bb7b11289403b4f24c0884478afe7a61a31",
+      "base_profile_git_blob": "13d63698fb03b5307bb3a99e3cf82cc34b7d4a1c",
+      "clock_source_git_blob": "f27d85db272f248498dfae976f61d622b9dcc982",
+      "missing_document_fingerprint_basis": "canonical fictional metadata only",
+      "missing_document_metadata": {
+        "source_id": "syn-dr11-current-policy",
+        "title": "Unavailable fictional local instrument",
+        "state": "unavailable",
+        "version": null
+      }
+    },
+    "source_bytes": "wholly synthetic; missing document has metadata-only fingerprint, no document bytes"
+  },
+  "method": {
+    "existing_consumer": "tools.heaps.assemble_packet",
+    "existing_validator": "tools.jurisdiction_pack.validate_registry",
+    "fixture_scope": "Queensland synthetic HEAPS engineering subset; actual case location unverified. NSW guard probes separate.",
+    "test_file": "tests/test_heaps.py",
+    "expected_cases": 10,
+    "expected_positive": [
+      "Seven concurrent route questions preserved open, two unresolved deadlines, partial source check, unknown chronology, no protection or submission",
+      "Original fictional clock training control only"
+    ],
+    "expected_negative": [
+      "Unavailable obligation source",
+      "Captured superseded obligation source",
+      "Unestablished protection promotion",
+      "Unresolved typed route reference",
+      "Three unavailable-source NSW activation counterexamples",
+      "Superseded-source jurisdiction counterexample"
+    ],
+    "production_code_changed": false
+  },
+  "execution": {
+    "state": "not_run_at_candidate_preparation",
+    "command": "uv run --no-sync pytest -q tests/test_heaps.py -k dr11",
+    "expected_not_observed": true,
+    "full_hosted_quality_required": true,
+    "limitations": "Direct local GitHub checkout unavailable; no full assembler execution or independent agent review claimed at preparation."
+  },
+  "authority": {
+    "clinical_data_used": false,
+    "clinical_or_legal_acceptance": false,
+    "automatic_policy_acceptance": false,
+    "statutory_submission": false,
+    "operational_deployment": false
+  },
+  "remaining": [
+    "Execute actual consumer and guards; retain observed output and exact execution identity",
+    "Independent agent panel and receiving qualification",
+    "Dedicated offline-security runner issue edithatogo/repository-standards#180",
+    "DR-01/02/20 source and authority gaps"
+  ]
+}
