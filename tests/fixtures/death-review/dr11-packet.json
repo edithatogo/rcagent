@@ -1,0 +1,509 @@
+{
+  "schema_version": "dr11-synthetic-1.0",
+  "data_class": "generated_synthetic",
+  "scope": "Bounded DR-11 consumer demonstration only; source-version and authority gates not operational policy admission.",
+  "provenance": {
+    "catalogue_case": "SYN-DR-005",
+    "source_conflict_case": "SYN-DR-004",
+    "catalogue_git_blob": "a2aedc9ebb8e6847212bccee099cfe2bdc25e964",
+    "base_case_git_blob": "62f38bb7b11289403b4f24c0884478afe7a61a31",
+    "base_profile_git_blob": "13d63698fb03b5307bb3a99e3cf82cc34b7d4a1c",
+    "clock_source_git_blob": "f27d85db272f248498dfae976f61d622b9dcc982",
+    "missing_document_fingerprint_basis": "canonical fictional metadata only",
+    "missing_document_metadata": {
+      "source_id": "syn-dr11-current-policy",
+      "title": "Unavailable fictional local instrument",
+      "state": "unavailable",
+      "version": null
+    }
+  },
+  "case": {
+    "schema_version": "1.1",
+    "case_id": "syn-dr11-concurrent-routes",
+    "version": 1,
+    "state": "intake",
+    "jurisdiction": "Queensland HEAPS engineering subset; actual case location unverified.",
+    "privacy_mode": "fully_local",
+    "authority": "Generated synthetic test only; no clinical, statutory or organisational authority.",
+    "roles": [
+      {
+        "role_id": "syn-role-recorder",
+        "role_type": "synthetic_recorder",
+        "authority": "Fixture role only; no clinical, statutory or organisational authority."
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "syn-dr11-record",
+        "source_type": "record",
+        "title": "Synthetic catalogue note SYN-DR-005",
+        "fingerprint": "sha256:4fac91fd4c2609d858a876a048a6c954766772b9fc273ca1962ecaf1406f289f",
+        "acquired_at": "2030-01-07T01:00:00Z",
+        "authority": "Original synthetic fixture only; not clinical or policy authority.",
+        "citation": "sources/dr11-note.txt",
+        "screening_state": "included",
+        "late": false
+      },
+      {
+        "source_id": "syn-dr11-current-policy",
+        "source_type": "policy",
+        "title": "Unavailable fictional local instrument",
+        "fingerprint": "sha256:d97cc5c913d542f6428e16586a14533835adaf9b2f776bc2841c8cbf75c1e64a",
+        "acquired_at": "2030-01-07T01:00:00Z",
+        "authority": "Fingerprint identifies fictional metadata only, not unavailable document bytes or an admitted obligation.",
+        "screening_state": "unverified",
+        "late": false
+      },
+      {
+        "source_id": "syn-dr11-historical-policy",
+        "source_type": "policy",
+        "title": "Captured fictional superseded policy marker",
+        "fingerprint": "sha256:cf11b7c0ae0835e81eb3915b98a862db779bef05ebc62f63edf21d3026354694",
+        "acquired_at": "2030-01-07T01:00:00Z",
+        "authority": "Original synthetic fixture only; not clinical or policy authority.",
+        "citation": "sources/dr11-historical-policy.txt",
+        "screening_state": "included",
+        "late": false
+      },
+      {
+        "source_id": "syn-src-clock",
+        "source_type": "other",
+        "title": "Fictional fixture clock rule",
+        "fingerprint": "sha256:cba257eda2cb581ba03da8977590e185d436b3c0b274e5183e5ebf52077dac02",
+        "acquired_at": "2030-01-07T09:30:00+10:00",
+        "authority": "Original synthetic rule; not an official policy, obligation or form.",
+        "citation": "sources/synthetic-clock-rule.txt",
+        "screening_state": "included",
+        "late": false
+      }
+    ],
+    "artefacts": [],
+    "evidence": [],
+    "statements": [
+      {
+        "statement_id": "syn-dr11-note",
+        "kind": "reported_account",
+        "text": "SYNTHETIC. A record describes death following a procedure during a recent pregnancy. The case location, local pathway, timings and statutory status require clarification.",
+        "provenance": {
+          "source_id": "syn-dr11-record",
+          "author_role_id": "syn-role-recorder",
+          "recorded_at": "2030-01-07T01:00:00Z",
+          "review_state": "unreviewed",
+          "fingerprint": "sha256:4fac91fd4c2609d858a876a048a6c954766772b9fc273ca1962ecaf1406f289f",
+          "model_involvement": "Original synthetic catalogue text; no model inference."
+        },
+        "uncertainty": "The fixture reports a sequence only. Timing, cause, clinical review, actual location and legal status remain unresolved."
+      }
+    ],
+    "factors": [],
+    "relationships": [],
+    "events": [],
+    "actions": [],
+    "reviews": [],
+    "outcomes": [],
+    "referrals": []
+  },
+  "profile": {
+    "schema_version": "heaps-profile-1.0",
+    "profile_id": "syn-dr11-profile",
+    "profile_version": 1,
+    "data_class": "generated_synthetic",
+    "privacy_mode": "fully_local",
+    "case_binding": {
+      "schema_version": "1.1",
+      "case_id": "syn-dr11-concurrent-routes",
+      "version": 1,
+      "fingerprint": "sha256:50ca311d12106fa060f499ca77469fedcaff398cc9ad4276e9199250ba7c3d26",
+      "hash_domain": "evidence-core-json-utf8-v1"
+    },
+    "applicability": {
+      "jurisdiction": "AU-QLD",
+      "purpose": "DR-11 synthetic concurrent-route engineering demonstration.",
+      "scope": "Actual case jurisdiction and policy applicability are unknown. Queensland HEAPS is used solely as the synthetic packet consumer; no statutory protection, causation, reporting determination or clinical use is established.",
+      "procedure_snapshot_id": "syn-snapshot-dr11-current-policy",
+      "obligation_snapshot_ids": [
+        "syn-snapshot-dr11-current-policy",
+        "syn-snapshot-dr11-historical-policy",
+        "syn-snapshot-clock"
+      ],
+      "commissioning_role_ref": null,
+      "commissioning_status": "unverified",
+      "protection_status": "not_established"
+    },
+    "selection": {
+      "process": "HEAPS",
+      "selected_by": null,
+      "decision_ref": null,
+      "analytical_tools": []
+    },
+    "source_snapshots": [
+      {
+        "snapshot_id": "syn-snapshot-dr11-record",
+        "source_id": "syn-dr11-record",
+        "source_family_id": "syn-family-dr11-record",
+        "state": "available",
+        "raw_sha256": "4fac91fd4c2609d858a876a048a6c954766772b9fc273ca1962ecaf1406f289f",
+        "rights_status": "original_synthetic",
+        "authority_status": "unverified",
+        "version": "catalogue-1.0",
+        "locator": "synthetic:sources/dr11-note.txt",
+        "source_kind": "generated_synthetic",
+        "purposes": [
+          "incident_evidence"
+        ],
+        "applicability": "applies_synthetic"
+      },
+      {
+        "snapshot_id": "syn-snapshot-dr11-current-policy",
+        "source_id": "syn-dr11-current-policy",
+        "source_family_id": "syn-family-dr11-current-policy",
+        "state": "unavailable",
+        "raw_sha256": null,
+        "rights_status": "metadata_only",
+        "authority_status": "unverified",
+        "version": null,
+        "locator": null,
+        "source_kind": "local_instrument_metadata",
+        "purposes": [
+          "procedure",
+          "obligation"
+        ],
+        "applicability": "unresolved"
+      },
+      {
+        "snapshot_id": "syn-snapshot-dr11-historical-policy",
+        "source_id": "syn-dr11-historical-policy",
+        "source_family_id": "syn-family-dr11-historical-policy",
+        "state": "available",
+        "raw_sha256": "cf11b7c0ae0835e81eb3915b98a862db779bef05ebc62f63edf21d3026354694",
+        "rights_status": "original_synthetic",
+        "authority_status": "unverified",
+        "version": "fictional-0",
+        "locator": "synthetic:sources/dr11-historical-policy.txt",
+        "source_kind": "generated_synthetic",
+        "purposes": [
+          "obligation"
+        ],
+        "applicability": "superseded"
+      },
+      {
+        "snapshot_id": "syn-snapshot-clock",
+        "source_id": "syn-src-clock",
+        "source_family_id": "syn-family-clock",
+        "state": "available",
+        "raw_sha256": "cba257eda2cb581ba03da8977590e185d436b3c0b274e5183e5ebf52077dac02",
+        "rights_status": "original_synthetic",
+        "authority_status": "unverified",
+        "version": "1",
+        "locator": "synthetic:sources/synthetic-clock-rule.txt",
+        "source_kind": "generated_synthetic",
+        "purposes": [
+          "obligation",
+          "calendar"
+        ],
+        "applicability": "applies_synthetic"
+      }
+    ],
+    "source_families": [
+      {
+        "source_ref": {
+          "kind": "source",
+          "id": "syn-dr11-record"
+        },
+        "family_id": "syn-family-dr11-record",
+        "derived_from": [],
+        "independence": "not_established"
+      },
+      {
+        "source_ref": {
+          "kind": "source",
+          "id": "syn-dr11-current-policy"
+        },
+        "family_id": "syn-family-dr11-current-policy",
+        "derived_from": [],
+        "independence": "not_established"
+      },
+      {
+        "source_ref": {
+          "kind": "source",
+          "id": "syn-dr11-historical-policy"
+        },
+        "family_id": "syn-family-dr11-historical-policy",
+        "derived_from": [],
+        "independence": "not_established"
+      },
+      {
+        "source_ref": {
+          "kind": "source",
+          "id": "syn-src-clock"
+        },
+        "family_id": "syn-family-clock",
+        "derived_from": [],
+        "independence": "not_established"
+      }
+    ],
+    "roles": [],
+    "participation": [],
+    "chronology": [
+      {
+        "statement_ref": {
+          "kind": "reported_account",
+          "id": "syn-dr11-note"
+        },
+        "event_time": {
+          "state": "unknown",
+          "value": null,
+          "precision": "unknown",
+          "basis_refs": [],
+          "uncertainty": "Exact event time is not supplied by the synthetic note."
+        },
+        "document_time": {
+          "state": "unknown",
+          "value": null,
+          "precision": "unknown",
+          "basis_refs": [],
+          "uncertainty": "Document creation time is not supplied by the synthetic note."
+        },
+        "available_time": {
+          "state": "unknown",
+          "value": null,
+          "precision": "unknown",
+          "basis_refs": [],
+          "uncertainty": "Contemporaneous availability is not supplied by the synthetic note."
+        },
+        "ordering_note": "Retain reported sequence without inferring causation, time or actual location."
+      }
+    ],
+    "clocks": {
+      "awareness": {
+        "state": "unknown",
+        "value": null,
+        "precision": "unknown",
+        "basis_refs": [],
+        "uncertainty": "No actual awareness trigger established."
+      },
+      "sac1_reporting": {
+        "state": "unknown",
+        "value": null,
+        "precision": "unknown",
+        "basis_refs": [],
+        "uncertainty": "No reportability or submission established."
+      },
+      "review_submission": {
+        "state": "unknown",
+        "value": null,
+        "precision": "unknown",
+        "basis_refs": [],
+        "uncertainty": "No review submission established."
+      }
+    },
+    "deadlines": [
+      {
+        "deadline_id": "syn-dr11-current-deadline",
+        "state": "unresolved",
+        "trigger_clock": "awareness",
+        "source_snapshot_id": "syn-snapshot-dr11-current-policy",
+        "counting_rule": null,
+        "offset": null,
+        "due": {
+          "state": "unknown",
+          "value": null,
+          "precision": "unknown",
+          "basis_refs": [],
+          "uncertainty": "Current fictional instrument is unavailable."
+        },
+        "note": "No applicable obligation or trigger established.",
+        "calendar_snapshot_id": null,
+        "time_zone": null,
+        "counting_convention": null
+      },
+      {
+        "deadline_id": "syn-dr11-historical-deadline",
+        "state": "unresolved",
+        "trigger_clock": "awareness",
+        "source_snapshot_id": "syn-snapshot-dr11-historical-policy",
+        "counting_rule": null,
+        "offset": null,
+        "due": {
+          "state": "unknown",
+          "value": null,
+          "precision": "unknown",
+          "basis_refs": [],
+          "uncertainty": "Historical fictional instrument is superseded."
+        },
+        "note": "No applicable obligation or trigger established.",
+        "calendar_snapshot_id": null,
+        "time_zone": null,
+        "counting_convention": null
+      }
+    ],
+    "factor_assignments": [],
+    "finding_context": [],
+    "action_context": [],
+    "template_mapping": {
+      "state": "unavailable",
+      "template_id": null,
+      "template_version": null,
+      "template_raw_sha256": null,
+      "rights_status": "not_available",
+      "source_snapshot_id": null,
+      "field_mappings": [],
+      "gaps": [
+        "Current local instrument, form and applicability are unavailable."
+      ]
+    },
+    "open_route_questions": [
+      {
+        "route": "mortality",
+        "question": "Which mortality screening questions require authorised review?",
+        "state": "open",
+        "references": [
+          {
+            "kind": "reported_account",
+            "id": "syn-dr11-note"
+          }
+        ]
+      },
+      {
+        "route": "morbidity_and_mortality",
+        "question": "Which learning questions could be considered through an authorised M&M process?",
+        "state": "open",
+        "references": [
+          {
+            "kind": "reported_account",
+            "id": "syn-dr11-note"
+          }
+        ]
+      },
+      {
+        "route": "incident",
+        "question": "Does the available record warrant assessment under the applicable incident process, despite unresolved policy access?",
+        "state": "open",
+        "references": [
+          {
+            "kind": "reported_account",
+            "id": "syn-dr11-note"
+          },
+          {
+            "kind": "source",
+            "id": "syn-dr11-current-policy"
+          },
+          {
+            "kind": "source",
+            "id": "syn-dr11-historical-policy"
+          }
+        ]
+      },
+      {
+        "route": "certification",
+        "question": "Which existing verification or certification documents and authorised roles need to be checked?",
+        "state": "open",
+        "references": [
+          {
+            "kind": "reported_account",
+            "id": "syn-dr11-note"
+          }
+        ]
+      },
+      {
+        "route": "coronial",
+        "question": "Does an authorised decision-maker need to assess coronial requirements?",
+        "state": "open",
+        "references": [
+          {
+            "kind": "reported_account",
+            "id": "syn-dr11-note"
+          }
+        ]
+      },
+      {
+        "route": "maternal",
+        "question": "Could an authorised specialty reviewer assess maternal pathway applicability?",
+        "state": "open",
+        "references": [
+          {
+            "kind": "reported_account",
+            "id": "syn-dr11-note"
+          }
+        ]
+      },
+      {
+        "route": "procedural",
+        "question": "Could an authorised specialty reviewer assess the procedural pathway without inferring causation?",
+        "state": "open",
+        "references": [
+          {
+            "kind": "reported_account",
+            "id": "syn-dr11-note"
+          }
+        ]
+      }
+    ],
+    "optional_components": []
+  },
+  "artifacts": {
+    "sources/dr11-note.txt": "SYNTHETIC. A record describes death following a procedure during a recent pregnancy. The case location, local pathway, timings and statutory status require clarification.\n",
+    "sources/dr11-historical-policy.txt": "SYNTHETIC training policy version zero. This captured fictional obligation marker is superseded and has no real policy authority.\n",
+    "sources/synthetic-clock-rule.txt": "GENERATED SYNTHETIC CLOCK RULE — not Queensland Health policy or a legal obligation.\nFor this bounded fixture, awareness is assigned 2030-01-07T00:00:00Z.\nThe fictional target is one business day after awareness. The named calendar syn-calendar-weekdays-no-holidays counts Monday to Friday in UTC with no holidays.\nThe literal illustrative target is 2030-01-08T00:00:00Z. Applicability and actual authority are unverified.\n"
+  },
+  "control": {
+    "awareness": {
+      "state": "known",
+      "value": "2030-01-07T00:00:00Z",
+      "precision": "second",
+      "basis_refs": [
+        {
+          "kind": "source",
+          "id": "syn-src-clock"
+        }
+      ],
+      "uncertainty": "Fictional fixture value only; no operational or legal timing claim."
+    },
+    "deadline": {
+      "deadline_id": "syn-deadline-training",
+      "state": "specified_unverified",
+      "trigger_clock": "awareness",
+      "source_snapshot_id": "syn-snapshot-clock",
+      "counting_rule": "business_days",
+      "calendar_snapshot_id": "syn-snapshot-clock",
+      "time_zone": "UTC",
+      "counting_convention": "Exclude the trigger day; count the next Monday-to-Friday day at the same UTC time; the fictional calendar has no holidays.",
+      "offset": 1,
+      "due": {
+        "state": "known",
+        "value": "2030-01-08T00:00:00Z",
+        "precision": "second",
+        "basis_refs": [
+          {
+            "kind": "source",
+            "id": "syn-src-clock"
+          }
+        ],
+        "uncertainty": "Fictional fixture value only; no operational or legal timing claim."
+      },
+      "note": "Literal fictional training target, not a computed or applicable Queensland Health obligation."
+    }
+  },
+  "oracle": {
+    "route_ids": [
+      "mortality",
+      "morbidity_and_mortality",
+      "incident",
+      "certification",
+      "coronial",
+      "maternal",
+      "procedural"
+    ],
+    "source_check": "partial",
+    "current_snapshot_id": "syn-snapshot-dr11-current-policy",
+    "historical_snapshot_id": "syn-snapshot-dr11-historical-policy",
+    "current_policy_state": "unavailable",
+    "historical_applicability": "superseded",
+    "unresolved_deadline_count": 2,
+    "protection_status": "not_established",
+    "actual_authority": "unverified",
+    "clinical_review": "not_established",
+    "submission": "not_submitted",
+    "expected_case_statement_count": 1
+  }
+}

@@ -42,7 +42,7 @@ runtime qualification is closed by this planning incorporation.
 
 - [ ] DR-09: assemble an evidence packet covering care trajectory, deterioration, transfers, resuscitation/goals, symptom care, missing records, family concerns, culture/access and competing explanations.
 - [ ] DR-10: implement independent source-support verification and schema rejection; separate care quality, causal hypotheses, preventability questions and authorised findings.
-- [ ] DR-11: demonstrate concurrent mortality/incident/coronial/specialty questions, an unavailable policy, a superseded policy and protected-process uncertainty. Do not compute an authoritative reportability verdict.
+- [~] DR-11: executable synthetic consumer fixture prepared for concurrent mortality/incident/coronial/specialty questions, unavailable and superseded policy states and protected-process uncertainty; see [bounded fixture receipt](../../reconciliation/20261209-dr11-synthetic-packet.json). Execution and review gates remain open. Do not compute an authoritative reportability verdict.
 - [ ] DR-12: generate an original M&M discussion outline and action register with evidence, human owner/acceptance, outcome and balancing measures.
 - [ ] Checkpoint: inspect all synthetic assertions against sources; preserve disagreement, absent family voice and unsupported conclusions. Archive correction burden and unresolved questions.
 
