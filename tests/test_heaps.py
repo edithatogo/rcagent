@@ -2058,14 +2058,13 @@ def test_dr11_jurisdiction_rejects_synthetic_superseded_policy_promotion() -> No
     registry = jurisdiction_pack.load_registry()
     rule = next(rule for rule in _rows(registry["rules"]) if rule["rule_id"] == "nsw-notify-ims")
     historical = next(
-        source
-        for source in _rows(registry["sources"])
-        if source["source_id"] == "nsw-pd2020-047"
+        source for source in _rows(registry["sources"]) if source["source_id"] == "nsw-pd2020-047"
     )
     # Counterexample only: the actual registry retains the historical access state.
     historical["status"] = "superseded"
     rule.update(source_ids=["nsw-pd2020-047"], activation_status="active")
     errors = jurisdiction_pack.validate_registry(registry)
     assert any(
-        "nsw-notify-ims" in error and "cannot depend on superseded source" in error for error in errors
+        "nsw-notify-ims" in error and "cannot depend on superseded source" in error
+        for error in errors
     )
