@@ -251,7 +251,7 @@ def test_material_drift_opens_review_and_invalidates_receipts_without_changing_b
     baseline = registry()
     candidate = candidate_with_change(
         baseline,
-        "nsw-pd2023-034",
+        "nsw-pd2026-053",
         version="replacement candidate",
         checksum="sha256:" + "0" * 64,
     )
@@ -380,14 +380,14 @@ def test_jurisdiction_cli_validate_due_and_drift_paths(
     )
     assert jurisdiction_pack.main() == 0
     assert "no_material_change" in capsys.readouterr().out
-    changed = candidate_with_change(baseline, "nsw-pd2023-034", status="superseded")
+    changed = candidate_with_change(baseline, "nsw-pd2026-053", status="superseded")
     candidate_path.write_text(json.dumps(changed), encoding="utf-8")
     monkeypatch.setattr(
         sys, "argv", ["jurisdiction-pack", "drift", str(baseline_path), str(candidate_path)]
     )
     assert jurisdiction_pack.main() == 1
     assert "candidate:" in capsys.readouterr().out
-    changed = candidate_with_change(baseline, "nsw-pd2023-034", version="replacement")
+    changed = candidate_with_change(baseline, "nsw-pd2026-053", version="replacement")
     candidate_path.write_text(json.dumps(changed), encoding="utf-8")
     monkeypatch.setattr(
         sys, "argv", ["jurisdiction-pack", "drift", str(baseline_path), str(candidate_path)]
@@ -419,3 +419,108 @@ def test_due_queue_rejects_malformed_cadence(cadence: object) -> None:
         ValueError, match="review cadence must be an integer between 1 and 366 days"
     ):
         due_sources(value, as_of="2026-09-29T00:54:13Z")
+
+
+def test_nsw_open_disclosure_transition_withholds_unverified_deadline() -> None:
+    value = registry()
+    sources = {text_value(source["source_id"]): source for source in _rows(value["sources"])}
+    rule = next(
+        rule for rule in _rows(value["rules"]) if rule["rule_id"] == "nsw-clinician-disclosure"
+    )
+    assert rule["activation_status"] == "pending_source_verification"
+    assert mapping(rule["workflow"])["deadline"] is None
+    assert rule["source_ids"] == ["nsw-pd2026-053", "nsw-cec-open-disclosure-transition-2026"]
+    assert rule["human_review_required"] is True
+    assert text_value(rule["uncertainty"]).strip()
+    assert "decision_id" not in rule
+    assert "decision_status" not in rule
+    assert sources["nsw-pd2026-053"]["status"] == "unavailable"
+    assert sources["nsw-pd2026-053"]["checksum"] is None
+    assert sources["nsw-cec-open-disclosure-transition-2026"]["status"] == "advisory"
+    legacy = sources["nsw-pd2023-034"]
+    assert legacy["status"] == "unavailable"
+    assert legacy["retrieved_at"] == "2026-08-29T00:54:13Z"
+    assert legacy["checksum"] == (
+        "sha256:1b3f77c93e4ff4173c1ab7f243f8a509e7521c99fd85ac58caa85350e9c327e6"
+    )
+    assert all(
+        "nsw-pd2023-034" not in sequence(item["source_ids"])
+        for item in _rows(value["rules"])
+    )
+    assert validate_registry(value) == []
+
+
+@pytest.mark.parametrize("activation", ["active", "pending_owner_decision"])
+def test_nsw_open_disclosure_hold_rejects_owner_approval(activation: str) -> None:
+    value = registry()
+    rule = next(
+        rule for rule in _rows(value["rules"]) if rule["rule_id"] == "nsw-clinician-disclosure"
+    )
+    rule.update(
+        activation_status=activation,
+        decision_id="synthetic-owner-approval",
+        decision_status="approved",
+    )
+    assert any(
+        "nsw-clinician-disclosure" in error and "cannot depend on unavailable source" in error
+        for error in validate_registry(value)
+    )
+
+
+def test_nsw_open_disclosure_hold_rejects_legacy_deadline_and_blank_uncertainty() -> None:
+    value = registry()
+    rule = next(
+        rule for rule in _rows(value["rules"]) if rule["rule_id"] == "nsw-clinician-disclosure"
+    )
+    mapping(rule["workflow"])["deadline"] = "P1D from incident identification"
+    rule["uncertainty"] = " "
+    errors = validate_registry(value)
+    assert any(
+        "nsw-clinician-disclosure" in error and "cannot set a deadline" in error
+        for error in errors
+    )
+    assert any(
+        "nsw-clinician-disclosure" in error and "must disclose pending source verification" in error
+        for error in errors
+    )
+
+
+def test_nsw_open_disclosure_hold_rejects_active_historical_source() -> None:
+    value = registry()
+    rule = next(
+        rule for rule in _rows(value["rules"]) if rule["rule_id"] == "nsw-clinician-disclosure"
+    )
+    rule.update(source_ids=["nsw-pd2023-034"], activation_status="active")
+    assert any(
+        "nsw-clinician-disclosure" in error and "cannot depend on unavailable source" in error
+        for error in validate_registry(value)
+    )
+
+
+def test_nsw_open_disclosure_transition_invalidates_historical_mapping_receipts() -> None:
+    candidate = registry()
+    baseline = deepcopy(candidate)
+    # Reconstruct the former source reference in a detached regression input.
+    # The full previous registry is compared separately in the execution receipt.
+    baseline["sources"] = [
+        source
+        for source in _rows(baseline["sources"])
+        if source["source_id"] not in {"nsw-pd2026-053", "nsw-cec-open-disclosure-transition-2026"}
+    ]
+    old_source = next(
+        source for source in _rows(baseline["sources"]) if source["source_id"] == "nsw-pd2023-034"
+    )
+    old_source["status"] = "current"
+    old_rule = next(
+        rule for rule in _rows(baseline["rules"]) if rule["rule_id"] == "nsw-clinician-disclosure"
+    )
+    old_rule.update(source_ids=["nsw-pd2023-034"], activation_status="active")
+    mapping(old_rule["workflow"])["deadline"] = "P1D from incident identification"
+    old_rule.pop("uncertainty", None)
+    original = deepcopy(baseline)
+    result = compare_snapshots(baseline, candidate)
+    assert result["status"] == "review_required"
+    assert result["receipt_status"] == "invalidated_pending_human_review"
+    assert result["behaviour_updated"] is False
+    assert result["affected_rule_ids"] == ["nsw-clinician-disclosure"]
+    assert baseline == original
