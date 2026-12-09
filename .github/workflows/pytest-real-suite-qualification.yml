@@ -1,0 +1,149 @@
+name: One-shot actual-suite and performance qualification
+
+on:
+  push:
+    branches:
+      - qualification/pytest-selectors-20261209
+    paths:
+      - .github/workflows/pytest-real-suite-qualification.yml
+      - quality/real_suite_qualification.py
+      - quality/benchmark_qualification.py
+      - quality/pyperf-qualification-requirements.txt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: one-shot-real-suite-qualification
+  cancel-in-progress: false
+
+jobs:
+  actual-suite:
+    if: github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/qualification/pytest-selectors-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Install locked suite and isolated selector overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/actual-venv"
+          export UV_CACHE_DIR="$RUNNER_TEMP/actual-uv"
+          uv sync --locked --extra validate --extra test --extra lint --extra assurance
+          uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" --no-deps --require-hashes --only-binary :all: -r quality/selector-qualification-requirements.txt
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          sha256sum uv.lock quality/selector-qualification-requirements.txt quality/real_suite_qualification.py quality/native_receipt.py
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import importlib.metadata as m, sys; assert sys.version_info[:3] == (3,15,2); assert m.version("pytest") == "9.2.0"; assert m.version("pytest-testmon") == "2.4.1"; assert m.version("pytest-impacted") == "0.47.2"'
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends tesseract-ocr tesseract-ocr-eng
+      - name: Compare actual test suite using disposable changes and no external network
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/actual-home"
+          # Enable only the namespace loopback for local integration tests, then
+          # drop privileges and environment. No network interface to the host.
+          sudo -n unshare --net -- /bin/bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --init-groups --no-new-privs \
+              env -i PATH=/usr/bin:/bin HOME="$3" LANG=C.UTF-8 \
+              PYTHONPATH="$4" PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+              GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+              "$5" -B quality/real_suite_qualification.py
+          ' qualification "$(id -u)" "$(id -g)" "$RUNNER_TEMP/actual-home" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/actual-venv/bin/python"
+
+  performance-and-mutation:
+    if: github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/qualification/pytest-selectors-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Install pinned locked test environment and pyperf wheel overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/perf-venv"
+          export UV_CACHE_DIR="$RUNNER_TEMP/perf-uv"
+          uv sync --locked --no-install-project --extra validate --extra test --extra assurance
+          uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" --no-deps --require-hashes --only-binary :all: -r quality/pyperf-qualification-requirements.txt
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          sha256sum uv.lock quality/pyperf-qualification-requirements.txt quality/benchmark_qualification.py tools/profile_workload.py
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import importlib.metadata as m; assert m.version("pyperf") == "2.11.0"; assert m.version("pytest-gremlins") == "1.13.2"'
+      - name: Repeat unprofiled benchmark on the same runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/perf-home" "$RUNNER_TEMP/perf-results"
+          for sample in a b; do
+            sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+              env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/perf-home" LANG=C.UTF-8 PYTHONPATH="$GITHUB_WORKSPACE" \
+              "$RUNNER_TEMP/perf-venv/bin/python" -B quality/benchmark_qualification.py \
+                --processes=6 --values=4 --warmups=2 --min-time=0.1 --timeout=120 \
+                -o "$RUNNER_TEMP/perf-results/$sample.json"
+          done
+          "$RUNNER_TEMP/perf-venv/bin/python" -m pyperf stats "$RUNNER_TEMP/perf-results/a.json" "$RUNNER_TEMP/perf-results/b.json"
+          "$RUNNER_TEMP/perf-venv/bin/python" -m pyperf compare_to "$RUNNER_TEMP/perf-results/a.json" "$RUNNER_TEMP/perf-results/b.json"
+      - name: Advisory Docling validator mutation baseline and raw verdicts
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/mutation-home"
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/mutation-home" LANG=C.UTF-8 PYTHONPATH="$GITHUB_WORKSPACE" \
+            "$RUNNER_TEMP/perf-venv/bin/python" -B -m pytest tests/test_docling_synthetic_evaluation.py -q
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/mutation-home" LANG=C.UTF-8 PYTHONPATH="$GITHUB_WORKSPACE" \
+            "$RUNNER_TEMP/perf-venv/bin/python" -B -m pytest tests/test_docling_synthetic_evaluation.py -q \
+              --gremlins --gremlin-targets=tools/docling_synthetic_evaluation.py \
+              --gremlin-no-coverage-filter --gremlin-report=json --gremlin-workers=2 \
+              --gremlin-mutant-timeout=10 --gremlin-coverage-timeout=60 --strict-pardons --max-pardons=0
+          "$RUNNER_TEMP/perf-venv/bin/python" - <<'PY'
+          from collections import Counter
+          import json
+          from pathlib import Path
+          path = Path("coverage/gremlins/gremlins.json")
+          report = json.loads(path.read_text(encoding="utf-8"))
+          target = Path("tools/docling_synthetic_evaluation.py").resolve()
+          entries = report["results"]
+          statuses = {"zapped", "survived", "timeout", "error", "pardoned"}
+          if not entries or report.get("skipped_files") or report.get("timeout_warning"):
+              raise ValueError("incomplete mutation observation")
+          if {Path(name).resolve() for name in report["files"]} != {target}:
+              raise ValueError("unexpected mutation scope")
+          if any(Path(row["file_path"]).resolve() != target or row["status"] not in statuses for row in entries):
+              raise ValueError("invalid mutation result")
+          if len({row["gremlin_id"] for row in entries}) != len(entries):
+              raise ValueError("duplicate mutation identity")
+          counts = Counter(row["status"] for row in entries)
+          if report["summary"]["total"] != len(entries) or any(report["summary"][status] != counts[status] for status in statuses):
+              raise ValueError("mutation verdict mismatch")
+          print("ADVISORY_MUTATION", json.dumps({"scope": "synthetic_docling", "total": len(entries), "verdicts": dict(counts), "acceptance": False}, sort_keys=True))
+          PY
+      - name: Retain synthetic benchmark and mutation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: advisory-performance-mutation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/perf-results/*.json
+            coverage/gremlins/gremlins.json
+          if-no-files-found: warn
+          retention-days: 14
