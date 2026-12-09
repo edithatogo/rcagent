@@ -1,0 +1,85 @@
+name: One-shot mutation follow-up and receipt regressions
+
+on:
+  push:
+    branches:
+      - qualification/pytest-selectors-20261209
+    paths:
+      - .github/workflows/pytest-mutation-followup.yml
+
+permissions:
+  contents: read
+
+jobs:
+  mutation-followup:
+    if: github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/qualification/pytest-selectors-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Install locked disposable environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/followup-venv"
+          export UV_CACHE_DIR="$RUNNER_TEMP/followup-uv"
+          uv sync --locked --no-install-project --extra validate --extra test --extra assurance
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          sha256sum uv.lock tests/test_docling_synthetic_evaluation.py quality/preview-tests/test_selector_false_green.py tools/docling_synthetic_evaluation.py quality/native_receipt.py
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import importlib.metadata as m; assert m.version("pytest-gremlins") == "1.13.2"'
+      - name: Verify exact receiving regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/followup-home"
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/followup-home" LANG=C.UTF-8 PYTHONPATH="$GITHUB_WORKSPACE" \
+            "$RUNNER_TEMP/followup-venv/bin/python" -B -m pytest quality/preview-tests/test_selector_false_green.py tests/test_docling_synthetic_evaluation.py -q
+      - name: Measure same mutation target and preserve every raw verdict
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/followup-home" LANG=C.UTF-8 PYTHONPATH="$GITHUB_WORKSPACE" \
+            "$RUNNER_TEMP/followup-venv/bin/python" -B -m pytest tests/test_docling_synthetic_evaluation.py -q \
+              --gremlins --gremlin-targets=tools/docling_synthetic_evaluation.py \
+              --gremlin-no-coverage-filter --gremlin-report=json --gremlin-workers=2 \
+              --gremlin-mutant-timeout=10 --gremlin-coverage-timeout=60 --strict-pardons --max-pardons=0
+          "$RUNNER_TEMP/followup-venv/bin/python" - <<'PY'
+          from collections import Counter
+          import json
+          from pathlib import Path
+          report = json.loads(Path("coverage/gremlins/gremlins.json").read_text())
+          target = Path("tools/docling_synthetic_evaluation.py").resolve()
+          rows = report["results"]
+          statuses = {"zapped", "survived", "timeout", "error", "pardoned"}
+          if not rows or report.get("skipped_files") or report.get("timeout_warning"):
+              raise ValueError("incomplete mutation observation")
+          if {Path(name).resolve() for name in report["files"]} != {target}:
+              raise ValueError("unexpected mutation scope")
+          if any(Path(row["file_path"]).resolve() != target or row["status"] not in statuses for row in rows):
+              raise ValueError("invalid mutation result")
+          if len({row["gremlin_id"] for row in rows}) != len(rows):
+              raise ValueError("duplicate mutation identity")
+          counts = Counter(row["status"] for row in rows)
+          if report["summary"]["total"] != len(rows) or any(report["summary"][status] != counts[status] for status in statuses):
+              raise ValueError("mutation verdict mismatch")
+          print("FOLLOWUP_MUTATION", json.dumps({"total": len(rows), "verdicts": dict(counts), "acceptance": False}, sort_keys=True))
+          for row in rows:
+              if row["status"] != "zapped":
+                  print("NONKILLED_MUTATION", json.dumps(row, sort_keys=True))
+          PY
+      - name: Retain synthetic report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-followup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: coverage/gremlins/gremlins.json
+          if-no-files-found: warn
+          retention-days: 14

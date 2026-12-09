@@ -24,6 +24,35 @@ def cases(value: json_shapes.JsonObject) -> list[json_shapes.JsonObject]:
     ]
 
 
+def _rehash(value: json_shapes.JsonObject) -> None:
+    unsigned = {key: item for key, item in value.items() if key != "receipt_sha256"}
+    value["receipt_sha256"] = hashlib.sha256(
+        json.dumps(unsigned, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+@pytest.mark.parametrize("value", [None, [], {1: "invalid"}])
+def test_nonobject_evaluation_returns_explicit_error(value: object) -> None:
+    assert validate_evaluation(value) == ["evaluation must be an object"]
+
+
+def test_rehashed_evaluation_missing_required_class_is_rejected() -> None:
+    value = load_evaluation()
+    value["cases"] = [case for case in cases(value) if case["class"] != "rotated"]
+    _rehash(value)
+    assert validate_evaluation(value) == ["cases must cover every required challenge class exactly"]
+
+
+def test_case_permutation_requires_new_hash_but_preserves_validation() -> None:
+    value = load_evaluation()
+    original_hash = value["receipt_sha256"]
+    value["cases"] = list(reversed(cases(value)))
+    assert validate_evaluation(value) == ["receipt hash mismatch"]
+    _rehash(value)
+    assert value["receipt_sha256"] != original_hash
+    assert validate_evaluation(value) == []
+
+
 def test_evaluation_is_synthetic_bounded_and_complete() -> None:
     value = load_evaluation()
     assert validate_evaluation(value) == []
@@ -75,10 +104,7 @@ def test_rehashed_malformed_fields_return_errors(field: str) -> None:
         value[field] = None
     else:
         cases(value)[0][field] = []
-    unsigned = {key: item for key, item in value.items() if key != "receipt_sha256"}
-    value["receipt_sha256"] = hashlib.sha256(
-        json.dumps(unsigned, sort_keys=True, separators=(",", ":")).encode()
-    ).hexdigest()
+    _rehash(value)
     errors = validate_evaluation(value)
     assert errors
     assert errors == sorted(errors)
@@ -93,7 +119,7 @@ def test_cli_validate_report_and_error(
     assert "validation passed" in capsys.readouterr().out
     monkeypatch.setattr("sys.argv", ["docling", "report"])
     assert main() == 0
-    assert '"profile_id": "documents-ocr"' in capsys.readouterr().out
+    assert capsys.readouterr().out == json.dumps(load_evaluation(), indent=2, sort_keys=True) + "\n"
     monkeypatch.setattr(
         "tools.docling_synthetic_evaluation.load_evaluation",
         lambda: {"cases": "invalid"},
