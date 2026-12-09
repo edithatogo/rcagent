@@ -76,7 +76,7 @@ def run(root: Path, state: Path, name: str, *options: str):
         # Some selector plugins deliberately override pytest's no-tests exit.
         # Record only a verified empty observation for this synthetic comparison.
         # This is not a valid native receipt or an acceptance result.
-        if name != "impacted" or proc.returncode != 0:
+        if name not in {"testmon", "impacted"} or proc.returncode != 0:
             raise
         with receipt_path.open("rb") as handle:
             raw = handle.read(16 * 1024 * 1024 + 1)
@@ -88,8 +88,8 @@ def run(root: Path, state: Path, name: str, *options: str):
                 or data["selected"] != [] or data["reports"] != [] or data["collection_errors"] != []):
             raise ValueError("unexpected invalid raw receipt")
         observed = identities(data["observed"])
-        if not observed:
-            raise ValueError("empty observation without collection evidence")
+        # Testmon can short-circuit collection entirely. The separate full
+        # oracle, not this invalid receipt, supplies the test denominator.
         receipt = Receipt(observed, set(), {}, proc.returncode)
     return receipt, seconds
 
@@ -158,6 +158,7 @@ def experiment(name: str, change: tuple[str, str, str, set[str]]):
             results[engine] = {
                 "seconds": seconds, "exit": selected.exit_code, **counts,
                 "empty_success_invalid_receipt": empty_success,
+                "observed": len(selected.observed),
                 "raw_detection_complete": comparison_clean and not empty_success,
                 "policy_route": "full" if route != "shadow" or not comparison_clean or empty_success else "advisory_shadow",
             }
