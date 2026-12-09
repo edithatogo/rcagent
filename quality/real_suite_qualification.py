@@ -33,6 +33,22 @@ CASES = (
         '"profile_id": "synthetic-other-profile"',
         "tests/test_docling_synthetic_evaluation.py::test_evaluation_is_synthetic_bounded_and_complete",
     ),
+    (
+        "release_inventory_diagnostic",
+        "tools/release_admission.py",
+        'raise ValueError("release rights inventory is stale or incomplete")',
+        'raise ValueError("synthetic release inventory diagnostic")',
+        "tests/test_release_admission.py::test_release_admission_requires_exact_complete_inventory",
+    ),
+)
+# This is the fixed representative cohort, not the whole suite. The earlier
+# full-suite seed failed a Hypothesis deadline under instrumentation.
+COHORT = (
+    "tests/test_docling_synthetic_evaluation.py",
+    "tests/test_evidence_core.py",
+    "tests/test_release_admission.py",
+    "tests/test_release_source.py",
+    "tests/test_server_process_deadline.py",
 )
 TESTMON = ("-p", "testmon.pytest_testmon", "--testmon")
 
@@ -47,8 +63,8 @@ def run(root, state, label, *options):
     result = subprocess.run(
         (sys.executable, "-B", "-m", "pytest", "-q",
          "-p", "quality.native_receipt", "-p", "hypothesis.extra.pytestplugin",
-         "--hypothesis-seed=4126", *options),
-        cwd=root, env=env, capture_output=True, text=True, timeout=720, check=False,
+         "--hypothesis-seed=4126", *COHORT, *options),
+        cwd=root, env=env, capture_output=True, text=True, timeout=180, check=False,
     )
     seconds = round(time.monotonic() - start, 3)
     print("REAL_RUN", label, result.returncode, seconds, flush=True)
@@ -87,7 +103,7 @@ def main():
                 or not clean(root)):
             raise ValueError("unfiltered and instrumented baseline not equivalent")
         print("REAL_BASELINE", json.dumps({
-            "revision": base, "nodes": len(baseline.selected),
+            "revision": base, "nodes": len(baseline.selected), "cohort": COHORT,
             "unfiltered_seconds": full_time, "seed_seconds": seed_time,
         }), flush=True)
 
@@ -113,12 +129,12 @@ def main():
                           "--no-ext-diff", "--no-textconv", "-z", base, head, "--")
                 if git(root, "diff", "--name-only", base, head).decode().splitlines() != [path]:
                     raise ValueError("unexpected experiment changes")
-                route = classify(raw, (), ("tools/docling_synthetic_evaluation.py",))
+                route = classify(raw, (), ("tools/docling_synthetic_evaluation.py", "tools/release_admission.py"))
                 full, elapsed, full_exit = run(root, state, "full")
                 if (full is None or full.selected != baseline.selected
                         or full.selected != full.observed or full_exit != 1
                         or witness not in failed(full)):
-                    raise ValueError("full-suite oracle or seeded witness unavailable")
+                    raise ValueError("full-cohort oracle or seeded witness unavailable")
                 results = {}
                 for engine, options in (
                     ("testmon", (*TESTMON, "--testmon-nocollect")),
@@ -150,7 +166,7 @@ def main():
                 if not clean(root):
                     raise ValueError("disposable checkout did not restore")
         print("REAL_SUMMARY", json.dumps({
-            "cases": len(CASES), "acceptance": False,
+            "cases": len(CASES), "cohort": COHORT, "acceptance": False,
         }), flush=True)
 
 

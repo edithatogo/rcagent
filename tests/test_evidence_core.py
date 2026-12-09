@@ -437,3 +437,51 @@ def test_legacy_migration_rejects_malformed_sources_without_mutating_input() -> 
     with pytest.raises(ValueError, match="migration sources must be an array"):
         migrate_record(legacy)
     assert legacy == original
+
+
+def test_independent_record_collections_can_be_reordered_without_changing_validation() -> None:
+    value = record()
+    original = deepcopy(value)
+    candidate = deepcopy(value)
+    for name in ("sources", "statements"):
+        candidate[name] = list(reversed(sequence(candidate[name])))
+    assert candidate != original
+    assert validate_record(candidate) == validate_record(value) == []
+    assert value == original
+    # A registered identifier of the wrong entity kind must remain invalid.
+    for item in (value, candidate):
+        _row(item, "artefacts")["source_id"] = "role-reviewer"
+    expected = "artefacts: unknown source_id 'role-reviewer'"
+    assert expected in validate_record(value)
+    assert validate_record(candidate) == validate_record(value)
+
+
+def test_public_projection_ignores_free_text_and_independent_collection_order() -> None:
+    value = record()
+    value["privacy_mode"] = "public_remote"
+    expected = export_record(value, profile="public")
+    candidate = deepcopy(value)
+    candidate["authority"] = "Synthetic alternate authority text"
+    _row(candidate, "statements")["text"] = "Synthetic alternate statement text"
+    _row(candidate, "sources")["title"] = "Synthetic alternate source title"
+    for name in ("sources", "statements"):
+        candidate[name] = list(reversed(sequence(candidate[name])))
+    original = deepcopy(candidate)
+    assert validate_record(candidate) == []
+    assert export_record(candidate, profile="public") == expected
+    assert candidate == original
+    payload = dict(expected)
+    reported = payload.pop("export_fingerprint")
+    assert reported == fingerprint(payload)
+
+
+def test_audit_receipt_append_preserves_prefix_but_reordering_breaks_chain() -> None:
+    receipts: list[AuditReceipt] = []
+    append_audit_receipt(receipts, {"event": "created"})
+    prefix = deepcopy(receipts)
+    append_audit_receipt(receipts, {"event": "reviewed"})
+    assert receipts[:-1] == prefix
+    assert verify_audit_receipts(prefix) == verify_audit_receipts(receipts) == []
+    errors = verify_audit_receipts(list(reversed(receipts)))
+    assert "receipts[0]: invalid sequence" in errors
+    assert "receipts[0]: invalid previous_hash" in errors
