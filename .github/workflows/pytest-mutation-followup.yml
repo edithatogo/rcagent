@@ -1,9 +1,9 @@
-name: One-shot mutation follow-up and receipt regressions
+name: One-shot evidence-core mutation follow-up
 
 on:
   push:
     branches:
-      - qualification/pytest-selectors-20261209
+      - qualification/faw05-representative-assurance-20261210
     paths:
       - .github/workflows/pytest-mutation-followup.yml
 
@@ -12,9 +12,9 @@ permissions:
 
 jobs:
   mutation-followup:
-    if: github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/qualification/pytest-selectors-20261209'
+    if: github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/qualification/faw05-representative-assurance-20261210'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,7 +31,7 @@ jobs:
           export UV_CACHE_DIR="$RUNNER_TEMP/followup-uv"
           uv sync --locked --no-install-project --extra validate --extra test --extra assurance
           uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
-          sha256sum uv.lock tests/test_docling_synthetic_evaluation.py quality/preview-tests/test_selector_false_green.py tools/docling_synthetic_evaluation.py quality/native_receipt.py
+          sha256sum uv.lock tests/test_evidence_core.py tools/evidence_core.py tests/fixtures/safety-work/valid-case.json
           "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import importlib.metadata as m; assert m.version("pytest-gremlins") == "1.13.2"'
       - name: Verify exact receiving regression tests
         shell: bash
@@ -40,15 +40,15 @@ jobs:
           mkdir "$RUNNER_TEMP/followup-home"
           sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
             env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/followup-home" LANG=C.UTF-8 PYTHONPATH="$GITHUB_WORKSPACE" \
-            "$RUNNER_TEMP/followup-venv/bin/python" -B -m pytest quality/preview-tests/test_selector_false_green.py tests/test_docling_synthetic_evaluation.py -q
+            "$RUNNER_TEMP/followup-venv/bin/python" -B -m pytest tests/test_evidence_core.py -q
       - name: Measure same mutation target and preserve every raw verdict
         shell: bash
         run: |
           set -euo pipefail
           sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
             env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/followup-home" LANG=C.UTF-8 PYTHONPATH="$GITHUB_WORKSPACE" \
-            "$RUNNER_TEMP/followup-venv/bin/python" -B -m pytest tests/test_docling_synthetic_evaluation.py -q \
-              --gremlins --gremlin-targets=tools/docling_synthetic_evaluation.py \
+            "$RUNNER_TEMP/followup-venv/bin/python" -B -m pytest tests/test_evidence_core.py -q \
+              --gremlins --gremlin-targets=tools/evidence_core.py \
               --gremlin-no-coverage-filter --gremlin-report=json --gremlin-workers=2 \
               --gremlin-mutant-timeout=10 --gremlin-coverage-timeout=60 --strict-pardons --max-pardons=0
           "$RUNNER_TEMP/followup-venv/bin/python" - <<'PY'
@@ -56,7 +56,7 @@ jobs:
           import json
           from pathlib import Path
           report = json.loads(Path("coverage/gremlins/gremlins.json").read_text())
-          target = Path("tools/docling_synthetic_evaluation.py").resolve()
+          target = Path("tools/evidence_core.py").resolve()
           rows = report["results"]
           statuses = {"zapped", "survived", "timeout", "error", "pardoned"}
           if not rows or report.get("skipped_files") or report.get("timeout_warning"):
