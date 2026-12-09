@@ -505,7 +505,7 @@ def test_invalid_relation_type_or_value_returns_schema_diagnostic(relation: obje
 
 def test_canonical_bytes_preserve_utf8_and_sorted_keys() -> None:
     value = {"z": "café", "a": 1}
-    expected = '{"a":1,"z":"café"}'.encode("utf-8")
+    expected = '{"a":1,"z":"café"}'.encode()
     assert canonical_bytes(value) == expected
     assert canonical_bytes({"a": 1, "z": "café"}) == expected
 
