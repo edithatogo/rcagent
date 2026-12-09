@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 
-from quality.native_receipt import compare, read_receipt
+from quality.native_receipt import Receipt, compare, identities, read_receipt
 from quality.validation_scope import classify
 
 FILES = {
@@ -68,11 +68,29 @@ def run(root: Path, state: Path, name: str, *options: str):
     )
     seconds = round(time.monotonic() - start, 6)
     # Preserve a failed experiment rather than fabricate a successful selection.
+    receipt_path = state / (name + ".json")
     try:
-        receipt = read_receipt(state / (name + ".json"), proc.returncode)
+        receipt = read_receipt(receipt_path, proc.returncode)
     except (OSError, ValueError):
         print("INVALID_NATIVE_RECEIPT", name, proc.returncode, proc.stdout[-1500:], proc.stderr[-1500:], flush=True)
-        raise
+        # Some selector plugins deliberately override pytest's no-tests exit.
+        # Record only a verified empty observation for this synthetic comparison.
+        # This is not a valid native receipt or an acceptance result.
+        if name != "impacted" or proc.returncode != 0:
+            raise
+        with receipt_path.open("rb") as handle:
+            raw = handle.read(16 * 1024 * 1024 + 1)
+        if len(raw) > 16 * 1024 * 1024:
+            raise ValueError("oversized raw empty receipt")
+        data = json.loads(raw)
+        if (type(data) is not dict or set(data) != {"exit", "observed", "selected", "reports", "collection_errors"}
+                or type(data["exit"]) is not int or data["exit"] not in (0, 5)
+                or data["selected"] != [] or data["reports"] != [] or data["collection_errors"] != []):
+            raise ValueError("unexpected invalid raw receipt")
+        observed = identities(data["observed"])
+        if not observed:
+            raise ValueError("empty observation without collection evidence")
+        receipt = Receipt(observed, set(), {}, proc.returncode)
     return receipt, seconds
 
 
@@ -135,11 +153,13 @@ def experiment(name: str, change: tuple[str, str, str, set[str]]):
         ):
             selected, seconds = run(root, state, engine, *options)
             counts = compare(baseline, selected, full)
-            missed = counts["omitted_failures"]
+            empty_success = not selected.selected and selected.exit_code == 0
+            comparison_clean = not any(value for key, value in counts.items() if key not in {"selected", "full"})
             results[engine] = {
                 "seconds": seconds, "exit": selected.exit_code, **counts,
-                "raw_detection_complete": missed == 0 and not counts["outcome_mismatches"],
-                "policy_route": "full" if route != "shadow" or missed else "advisory_shadow",
+                "empty_success_invalid_receipt": empty_success,
+                "raw_detection_complete": comparison_clean and not empty_success,
+                "policy_route": "full" if route != "shadow" or not comparison_clean or empty_success else "advisory_shadow",
             }
         return {
             "case": name, "base": base, "head": head, "route": route,
