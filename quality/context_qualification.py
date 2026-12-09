@@ -43,7 +43,11 @@ def invoke(root, env, args, timeout=180):
 def signatures(root, state, env):
     result_path = state / "native.json"
     coverage_path = state / ".coverage"
-    env = dict(env, COVERAGE_FILE=str(coverage_path),
+    # coverage 7.15.2 silently drops API-driven dynamic contexts under the
+    # default sysmon core on Python 3.14+. The pure-Python tracing core
+    # supports contexts and arcs without a new native-wheel dependency.
+    # https://coverage.readthedocs.io/en/7.15.4/changes.html#version-7-15-3-2026-08-02
+    env = dict(env, COVERAGE_FILE=str(coverage_path), COVERAGE_CORE="pytrace",
                RCAGENT_NATIVE_RECEIPT=str(result_path),
                PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
     code = invoke(root, env, (
@@ -65,6 +69,7 @@ def signatures(root, state, env):
     groups = defaultdict(list)
     for node in sorted(receipt.selected):
         if not any(context.startswith(node + "|") for context in contexts):
+            print("MISSING_CONTEXT", node, sorted(contexts), flush=True)
             raise ValueError("per-node context unavailable")
         data.set_query_contexts([r"^" + re.escape(node) + r"\|(?:setup|run|teardown)$"])
         arcs = tuple(sorted(data.arcs(target) or ()))
