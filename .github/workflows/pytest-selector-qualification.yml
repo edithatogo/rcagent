@@ -1,0 +1,55 @@
+name: One-shot synthetic selector qualification
+
+on:
+  push:
+    branches:
+      - qualification/pytest-selectors-20261209
+    paths:
+      - .github/workflows/pytest-selector-qualification.yml
+      - quality/selector-qualification-requirements.txt
+      - quality/selector_qualification.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: one-shot-pytest-selector-qualification
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/qualification/pytest-selectors-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Install isolated locked environment and exact wheel overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/selector-venv"
+          export UV_CACHE_DIR="$RUNNER_TEMP/selector-uv"
+          uv sync --locked --no-install-project --extra validate --extra test --extra lint --extra assurance
+          uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" --no-deps --require-hashes --only-binary :all: -r quality/selector-qualification-requirements.txt
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          sha256sum uv.lock quality/selector-qualification-requirements.txt quality/selector_qualification.py quality/native_receipt.py
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -c 'import importlib.metadata as m, sys; assert sys.version_info[:3] == (3,15,2); assert m.version("pytest") == "9.2.0"; assert m.version("pytest-testmon") == "2.4.1"; assert m.version("pytest-impacted") == "0.47.2"'
+      - name: Run synthetic comparisons without network or credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/selector-home"
+          # A missing OS isolation capability is a failed canary, not a reason
+          # to run candidate packages with network access.
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/selector-home" LANG=C.UTF-8 \
+            PYTHONPATH="$GITHUB_WORKSPACE" PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+            GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+            "$RUNNER_TEMP/selector-venv/bin/python" -B quality/selector_qualification.py
