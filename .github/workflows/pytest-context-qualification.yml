@@ -1,0 +1,46 @@
+name: One-shot per-test coverage and mutation signatures
+
+on:
+  push:
+    branches:
+      - qualification/pytest-selectors-20261209
+    paths:
+      - .github/workflows/pytest-context-qualification.yml
+      - quality/context_qualification.py
+
+permissions:
+  contents: read
+
+jobs:
+  context-pilot:
+    if: github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/qualification/pytest-selectors-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Prepare existing locked test tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/context-venv"
+          export UV_CACHE_DIR="$RUNNER_TEMP/context-uv"
+          uv sync --locked --no-install-project --extra validate --extra test --extra assurance
+          uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+          sha256sum uv.lock quality/context_qualification.py tests/test_docling_synthetic_evaluation.py tools/docling_synthetic_evaluation.py quality/native_receipt.py
+      - name: Observe test contexts and bounded mutation signatures
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/context-home"
+          # Diagnostic single-module coverage does not replace the existing
+          # required full-matrix 90 percent coverage gate.
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/context-home" LANG=C.UTF-8 PYTHONPATH="$GITHUB_WORKSPACE" \
+            "$RUNNER_TEMP/context-venv/bin/python" -B quality/context_qualification.py
