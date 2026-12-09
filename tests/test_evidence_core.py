@@ -11,6 +11,7 @@ from tools.evidence_core import (
     AuditReceipt,
     append_audit_receipt,
     can_transition,
+    canonical_bytes,
     canonical_round_trip,
     export_record,
     fingerprint,
@@ -42,7 +43,10 @@ def test_schema_and_round_trip() -> None:
     assert mapping(mapping(definitions["statement"])["properties"])["kind"]
     value = record()
     assert validate_record(value) == []
-    assert canonical_round_trip(value) == value
+    canonical = canonical_round_trip(value)
+    assert canonical == value
+    assert list(canonical) == sorted(value)
+    assert list(_row(canonical, "statements")) == sorted(_row(value, "statements"))
 
 
 def test_invalid_statement_kind_and_reference_fail() -> None:
@@ -118,6 +122,8 @@ def test_fingerprint_redaction_and_public_export_preserve_audit_meaning() -> Non
     assert "content" not in redacted
     assert redacted["original_fingerprint"] == item["fingerprint"]
     assert redacted["custody_state"] == "redacted"
+    assert redacted["redacted"] is True
+    assert item["redacted"] is False
     assert fingerprint({"a": 1, "b": 2}) == fingerprint({"b": 2, "a": 1})
 
     with pytest.raises(ValueError, match="already public"):
@@ -477,11 +483,39 @@ def test_public_projection_ignores_free_text_and_independent_collection_order() 
 
 def test_audit_receipt_append_preserves_prefix_but_reordering_breaks_chain() -> None:
     receipts: list[AuditReceipt] = []
-    append_audit_receipt(receipts, {"event": "created"})
+    first = append_audit_receipt(receipts, {"event": "created"})
     prefix = deepcopy(receipts)
-    append_audit_receipt(receipts, {"event": "reviewed"})
+    second = append_audit_receipt(receipts, {"event": "reviewed"})
+    assert first == receipts[0]
+    assert second == receipts[1]
     assert receipts[:-1] == prefix
     assert verify_audit_receipts(prefix) == verify_audit_receipts(receipts) == []
     errors = verify_audit_receipts(list(reversed(receipts)))
     assert "receipts[0]: invalid sequence" in errors
     assert "receipts[0]: invalid previous_hash" in errors
+
+
+@pytest.mark.parametrize("relation", ["unrecognised-relation", []])
+def test_invalid_relation_type_or_value_returns_schema_diagnostic(relation: object) -> None:
+    value = record()
+    _row(value, "relationships")["relation"] = relation
+    errors = validate_record(value)
+    assert any(error.startswith("relationships.0.relation:") for error in errors)
+
+
+def test_canonical_bytes_preserve_utf8_and_sorted_keys() -> None:
+    value = {"z": "café", "a": 1}
+    expected = '{"a":1,"z":"café"}'.encode("utf-8")
+    assert canonical_bytes(value) == expected
+    assert canonical_bytes({"a": 1, "z": "café"}) == expected
+
+
+def test_additive_migration_retains_already_registered_sources() -> None:
+    legacy = record()
+    legacy["schema_version"] = "1.0"
+    original = deepcopy(legacy)
+    migrated = migrate_record(legacy)
+    assert migrated["sources"] == original["sources"]
+    assert migrated["schema_version"] == "1.1"
+    assert validate_record(migrated) == []
+    assert legacy == original
