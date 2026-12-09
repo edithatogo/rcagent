@@ -37,7 +37,9 @@ Three agent roles reviewed the same Q&A and study-navigation bytes. All approved
 | Evidence integrity — `/root/timeline_qa_evidence` | Source attribution, distinct time roles, partial order, uncertainty, causal boundaries and policy limitations preserved; approved. Nonblocking next-discussion refinement: distinguish delivery, receipt, review and recognition explicitly. The archived answer was not rewritten. |
 | Safety/privacy — `/root/timeline_concept_review` | General methodology and invented examples only; fair participation and study/policy/qualification boundaries preserved; approved. This reviewer previously contributed conceptual research and is not independent of authorship. |
 
-Exact review inputs:
+Exact review inputs at original commit `01edc560e296cce1be55adc31121a918e978bd4f`:
+
+The two document digests below describe that original revision, not the current branch tip. The continuation records its own document digests separately below.
 
 | Document | SHA-256 |
 |---|---|
