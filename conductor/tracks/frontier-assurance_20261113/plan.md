@@ -1,7 +1,6 @@
 # Frontier assurance implementation plan
 
 Continue automatically through ready tasks, review and bounded rework. Do not ask for routine approval. Record the recommendation and supporting evidence; the safe default is a bounded synthetic/local result with unqualified capabilities withheld. No failure authorises relaxing a gate or reusing a contaminated holdout.
-
 ## Repository-review incorporation — 16 November 2026
 
 The [recommendation map and implementation order](./recommendations-20261116.md)
@@ -113,6 +112,13 @@ Revert individual implementation commits or disable an optional adapter; preserv
 
 These bounded code and planning tasks are delivered in [PR #225](https://github.com/edithatogo/rcagent/pull/225), whose receiving record carries the final integration checks. They refine existing work packages. Checkpoint B, device measurements,
 model execution and clinical validation remain open until separate receipts.
+
+## Blood-gas thermal slips — 2 December 2026
+
+- [~] FAW08–10 / FAW12, Track 12 CAW02/04/08/10: the optional synthetic-only blood-gas adapter is implemented under the [ADR](../../../docs/adr/blood-gas-adapter.md). [Draft PR #233](https://github.com/edithatogo/rcagent/pull/233) carries current-head hosted checks and receiving acceptance. The [original receipt](./blood-gas-20261202.md) preserves local failures; the [hosted continuation](./blood-gas-hosted-20261202.md) records successful Linux/macOS full gates, the first Windows fixture failure, and its independently reviewed repair (224 local adapter/gate tests passed). The existing integrator retains shared-file reconciliation and merge ownership. Real-data access, clinical qualification, broad vendor-layout support and full D3 admission remain open.
+
+This is a bounded modality increment within existing work packages. It does
+not revise earlier D0–D3 acceptance, other modality owners or Checkpoint B.
 
 ## Paper observation chart increment — 2 December 2026
 

@@ -137,6 +137,22 @@ def test_missing_input_directory_cannot_pass(tmp_path: Path) -> None:
         validate_inputs(tmp_path / "missing", repository=tmp_path)
 
 
+def test_adapter_branch_coverage_is_admitted_without_weakening_matrix(
+    matrix: tuple[Path, Path],
+) -> None:
+    repository, directory = matrix
+    adapter = repository / "adapters/blood_gas_evidence/example.py"
+    adapter.parent.mkdir(parents=True)
+    adapter.write_text("flag = True\nif flag:\n    result = 1\nelse:\n    result = 2\n")
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=r"adapters\blood_gas_evidence\example.py")
+    assert len(validate_inputs(directory, repository=repository)) == 4
+    adapter.unlink()
+    with pytest.raises(ValueError, match="outside the current tools/adapters"):
+        validate_inputs(directory, repository=repository)
+
+
 @pytest.mark.parametrize("cover_other_branch", [False, True])
 def test_real_combine_normalises_platform_paths_and_enforces_ninety_percent(
     matrix: tuple[Path, Path], cover_other_branch: bool

@@ -23,6 +23,7 @@ lint = [
   "types-pyyaml==6.0.12.20261111",
 ]
 test = [
+  "Pillow==13.0.0",
   "hypothesis==6.170.17",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
@@ -36,6 +37,10 @@ obs-chart = [
   "numpy>=2,<3",
   "opencv-python-headless==4.13.0.92",
 ]
+blood-gas = [
+  "Pillow==13.0.0",
+  "jsonschema==4.26.0",
+]
 assurance = [
   "bandit==1.9.4",
   "pytest-gremlins==1.13.2",
@@ -46,7 +51,7 @@ profile = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["tools"]
+packages = ["tools", "adapters"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers"
@@ -55,7 +60,7 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["tools", "adapters.obs_chart_evidence"]
+source = ["tools", "adapters", "adapters/obs_chart_evidence"]
 relative_files = true
 
 [tool.coverage.report]
@@ -94,7 +99,7 @@ ignore = ["E501"] # long lines are governed by formatting intent, not CI failure
 "tools/optional_adapter_probe.py" = ["N806"]
 
 [tool.basedpyright]
-include = ["tools", "tests", "adapters/obs_chart_evidence"]
+include = ["tools", "tests", "adapters", "adapters/obs_chart_evidence"]
 pythonVersion = "3.11"
 pythonPlatform = "All"
 typeCheckingMode = "strict"
@@ -109,7 +114,7 @@ exclude_dirs = [".venv", "tests"]
 skips = ["B404"]
 
 [tool.vulture]
-paths = ["tools", "tests", "adapters/obs_chart_evidence"]
+paths = ["tools", "tests", "adapters", "adapters/obs_chart_evidence"]
 min_confidence = 80
 
 [tool.pytest-gremlins]

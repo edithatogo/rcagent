@@ -1,0 +1,961 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rcagent:blood-gas-evidence:1.0",
+  "$ref": "#/$defs/BloodGasEvidenceReceipt",
+  "$defs": {
+    "Context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_locator",
+        "note_timestamp",
+        "note_source_ref",
+        "profile",
+        "gap_convention",
+        "temperature_basis",
+        "calibration",
+        "calibration_ref",
+        "clock_role",
+        "clock_threshold_seconds",
+        "minimum_ocr_confidence",
+        "reference_ag",
+        "reference_hco3",
+        "reference_source",
+        "data_class"
+      ],
+      "properties": {
+        "source_locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "note_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note_source_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?=.*\\S)[^\\u0000-\\u001f\\u007f]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile": {
+          "enum": [
+            "istat-ec8-765785-01c",
+            "abl90-996-174k",
+            "rapidpoint500e-11537831e",
+            "unknown"
+          ]
+        },
+        "gap_convention": {
+          "enum": [
+            "with_potassium",
+            "without_potassium",
+            "unknown"
+          ]
+        },
+        "temperature_basis": {
+          "enum": [
+            "37C",
+            "temperature_corrected",
+            "unknown"
+          ]
+        },
+        "calibration": {
+          "enum": [
+            "verified",
+            "uncalibrated",
+            "unknown"
+          ]
+        },
+        "calibration_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?=.*\\S)[^\\u0000-\\u001f\\u007f]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clock_role": {
+          "enum": [
+            "analysis",
+            "collection",
+            "print",
+            "unknown"
+          ]
+        },
+        "clock_threshold_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "minimum_ocr_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reference_ag": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1000,
+              "maximum": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference_hco3": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference_source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?=.*\\S)[^\\u0000-\\u001f\\u007f]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data_class": {
+          "const": "generated_synthetic_only"
+        }
+      }
+    },
+    "ClockWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_start",
+        "local_end",
+        "utc_start",
+        "utc_end",
+        "precision",
+        "timezone"
+      ],
+      "properties": {
+        "local_start": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "local_end": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "utc_start": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "utc_end": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "precision": {
+          "enum": [
+            "day",
+            "minute",
+            "second",
+            "range"
+          ]
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ClockInterpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason",
+        "windows"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "unknown",
+            "invalid",
+            "unsupported"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClockWindow"
+          },
+          "maxItems": 8
+        }
+      }
+    },
+    "OCRLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "confidence",
+        "bbox"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_sha256",
+        "processed_sha256",
+        "transcript_sha256",
+        "tsv_sha256",
+        "width",
+        "height",
+        "source_width",
+        "source_height",
+        "rotation_degrees",
+        "engine_version",
+        "preprocessing_version",
+        "ocr_configuration",
+        "coordinate_system",
+        "text_coordinate_system",
+        "simulation",
+        "parent_transcript_sha256",
+        "lines"
+      ],
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "processed_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "transcript_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tsv_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "source_width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "source_height": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "rotation_degrees": {
+          "type": "number",
+          "minimum": -4,
+          "maximum": 4
+        },
+        "engine_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "preprocessing_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "ocr_configuration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "coordinate_system": {
+          "const": "processed_image_pixels"
+        },
+        "text_coordinate_system": {
+          "const": "unicode_codepoints"
+        },
+        "simulation": {
+          "enum": [
+            "none",
+            "ph_digit_corruption"
+          ]
+        },
+        "parent_transcript_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OCRLine"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      }
+    },
+    "Observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id",
+        "analyte",
+        "raw_label",
+        "raw_value",
+        "raw_unit",
+        "candidate_value",
+        "canonical_unit",
+        "half_quantum",
+        "status",
+        "reasons",
+        "raw_line",
+        "line_index",
+        "char_start",
+        "char_end",
+        "bbox",
+        "ocr_confidence",
+        "measurement_origin"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "analyte": {
+          "enum": [
+            "ph",
+            "ph_corrected",
+            "pco2",
+            "pco2_corrected",
+            "po2",
+            "po2_corrected",
+            "hco3_actual",
+            "hco3_standard",
+            "hco3_unspecified",
+            "total_co2",
+            "sodium",
+            "potassium",
+            "chloride",
+            "glucose",
+            "lactate",
+            "ag_with_k",
+            "ag_without_k",
+            "ag_unspecified"
+          ]
+        },
+        "raw_label": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "raw_value": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "raw_unit": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "candidate_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canonical_unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "1",
+                "mmHg",
+                "mmol/L"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "half_quantum": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "withheld",
+            "unresolved"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 64
+        },
+        "raw_line": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "line_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "ocr_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "measurement_origin": {
+          "enum": [
+            "measured",
+            "calculated",
+            "unspecified"
+          ]
+        }
+      }
+    },
+    "PhysiologicalConsistencyCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check_id",
+        "status",
+        "formula",
+        "input_ids",
+        "observed",
+        "calculated",
+        "expected_interval",
+        "derived",
+        "reasons"
+      ],
+      "properties": {
+        "check_id": {
+          "enum": [
+            "henderson_hasselbalch",
+            "anion_gap",
+            "delta_delta"
+          ]
+        },
+        "status": {
+          "enum": [
+            "consistent",
+            "inconsistent",
+            "computed",
+            "not_assessable"
+          ]
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "input_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 64
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calculated": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_interval": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "derived": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "delta_ag": {
+              "type": "number"
+            },
+            "delta_hco3": {
+              "type": "number"
+            },
+            "delta_gap": {
+              "type": "number"
+            },
+            "delta_ratio": {
+              "type": "number"
+            }
+          }
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 64
+        }
+      }
+    },
+    "ClockSkewAlert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "printed_timestamp",
+        "note_timestamp",
+        "analyzer_clock",
+        "note_clock",
+        "note_minus_analyzer_seconds",
+        "threshold_seconds",
+        "calibration",
+        "clock_role",
+        "reasons",
+        "clock_skew_proven",
+        "interpreted_timestamp",
+        "normalisations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "within_threshold",
+            "timestamp_discrepancy",
+            "not_assessable"
+          ]
+        },
+        "printed_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "analyzer_clock": {
+          "$ref": "#/$defs/ClockInterpretation"
+        },
+        "note_clock": {
+          "$ref": "#/$defs/ClockInterpretation"
+        },
+        "note_minus_analyzer_seconds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "calibration": {
+          "enum": [
+            "verified",
+            "uncalibrated",
+            "unknown"
+          ]
+        },
+        "clock_role": {
+          "enum": [
+            "analysis",
+            "collection",
+            "print",
+            "unknown"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 64
+        },
+        "clock_skew_proven": {
+          "const": false
+        },
+        "interpreted_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "normalisations": {
+          "type": "array",
+          "items": {
+            "const": "remove_whitespace_after_numeric_offset_sign"
+          },
+          "maxItems": 1
+        }
+      }
+    },
+    "TimelineBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "observation_ids",
+        "event_role",
+        "candidate_event_windows",
+        "recording_clock",
+        "recipient_availability",
+        "admitted_values",
+        "reasons"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "candidate_bound",
+            "withheld"
+          ]
+        },
+        "observation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 64
+        },
+        "event_role": {
+          "enum": [
+            "analysis",
+            "collection",
+            "print",
+            "unknown"
+          ]
+        },
+        "candidate_event_windows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClockWindow"
+          },
+          "maxItems": 1
+        },
+        "recording_clock": {
+          "$ref": "#/$defs/ClockInterpretation"
+        },
+        "recipient_availability": {
+          "const": "unknown"
+        },
+        "admitted_values": {
+          "type": "object",
+          "maxProperties": 0,
+          "additionalProperties": false
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 64
+        }
+      }
+    },
+    "BloodGasEvidenceReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "data_class",
+        "interpretation_allowed",
+        "context",
+        "source",
+        "specimen",
+        "observations",
+        "extraction_issues",
+        "checks",
+        "clock_alert",
+        "timeline",
+        "confidence",
+        "review_required",
+        "receipt_sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "blood-gas-1.0"
+        },
+        "data_class": {
+          "const": "generated_synthetic_only"
+        },
+        "interpretation_allowed": {
+          "const": false
+        },
+        "context": {
+          "$ref": "#/$defs/Context"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "specimen": {
+          "enum": [
+            "arterial",
+            "venous",
+            "capillary",
+            "unknown"
+          ]
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "maxItems": 64
+        },
+        "extraction_issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 64
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PhysiologicalConsistencyCheck"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "clock_alert": {
+          "$ref": "#/$defs/ClockSkewAlert"
+        },
+        "timeline": {
+          "$ref": "#/$defs/TimelineBinding"
+        },
+        "confidence": {
+          "enum": [
+            "unverified",
+            "low",
+            "withheld"
+          ]
+        },
+        "review_required": {
+          "const": true
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

@@ -322,6 +322,7 @@ def test_bandit_adapter_preserves_review_and_propagates_exit(
         command: list[str], *, cwd: Path, check: bool, timeout: int
     ) -> subprocess.CompletedProcess[str]:
         assert command[:3] == [sys.executable, "-m", "bandit"]
+        assert command[3:6] == ["-r", "tools", "adapters"]
         assert cwd == quality_gate.ROOT
         assert check is False
         assert timeout == 180
