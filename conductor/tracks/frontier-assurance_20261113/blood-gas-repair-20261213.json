@@ -102,5 +102,75 @@
     "automatic_merge": false,
     "clinical_or_model_qualification": false,
     "numeric_admission": false
+  },
+  "authorised_receiving": {
+    "observed_at": "2026-12-13T09:31:24+10:00",
+    "user_requested_completion_and_merge": true,
+    "source_head": "35059d36024224cf5689f8354df1b55491c24054",
+    "tested_merge": "da45853797892930654ced7832e517f819c8b0d6",
+    "tested_master": "a9a322a0938d5f2f84b132163681f1fb37efecaa",
+    "tested_tree": "6e703b46043e79e4bbc836e98e6f949b6a47e135",
+    "quality_run": 49038385825,
+    "quality_jobs_passed": 9,
+    "linux_python315": {
+      "passed": 5152,
+      "skipped": 1,
+      "coverage_with_branches_percent": 95.12
+    },
+    "linux_python311": {
+      "passed": 5152,
+      "skipped": 1,
+      "coverage_with_branches_percent": 95.12
+    },
+    "macos": {
+      "passed": 5135,
+      "skipped": 18,
+      "coverage_with_branches_percent": 94.55
+    },
+    "windows": {
+      "passed": 4870,
+      "skipped": 283,
+      "coverage_floor": "existing_combined_matrix_policy"
+    },
+    "combined_coverage": {
+      "required_databases_validated": 4,
+      "floor_percent": 90,
+      "status": "passed",
+      "displayed_percent_rounded": 95,
+      "job": 150841990637,
+      "artifact": 16643509380,
+      "archive_sha256": "12cfe2a26af9e510fdb94932dbe2815bad3c2cbcc566beab8eeea0584fb9570d"
+    },
+    "mutation": {
+      "killed": 24,
+      "total": 24,
+      "excluded_verdicts": 0,
+      "baseline_tests_passed": 16
+    },
+    "profile_round_trips_completed": 300,
+    "codecov_patch_percent": 94.89,
+    "codecov_patch_target_percent": 90,
+    "conformance_run": 49038385772,
+    "conformance_status": "passed",
+    "resolved_original_review_threads": 5,
+    "ruleset": 21834601,
+    "strict_branch_up_to_date_required": true,
+    "required_contexts": [
+      "dependency-review",
+      "validate (ubuntu-latest)",
+      "validate (macos-latest)",
+      "validate (windows-latest)"
+    ],
+    "classic_status_contexts_in_branch_metadata": [],
+    "classic_status_enforcement_in_branch_metadata": "off",
+    "full_classic_protection_endpoint": "403",
+    "offline_security_required_in_observed_ruleset": false,
+    "offline_security_scan_complete": false,
+    "offline_security_dependency": "https://github.com/edithatogo/repository-standards/issues/180",
+    "draft_hold_superseded_by_user_instruction": true,
+    "branch_update_before_receiving_edits_matches_tested_tree": true,
+    "updated_head_and_postmerge_observation_record": "https://github.com/edithatogo/rcagent/pull/233",
+    "merge_observed_at_record_creation": false,
+    "clinical_or_model_qualification": false
   }
 }

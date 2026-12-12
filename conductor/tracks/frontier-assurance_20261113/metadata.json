@@ -312,7 +312,7 @@
     }
   ],
   "blood_gas_adapter": {
-    "status": "implemented_draft_pr_awaiting_receiving_acceptance",
+    "status": "bounded_synthetic_software_complete",
     "scope": "generated_synthetic_thermal_slip_extraction_and_mathematical_consistency",
     "adr": "../../../docs/adr/blood-gas-adapter.md",
     "receipt": "./blood-gas-20261202.md",
@@ -360,9 +360,20 @@
       "independent_focused_cases_passed": 5,
       "production_code_changed": false
     },
-    "next_acceptance_action": "Observe current repaired-head hosted checks in PR233; retain local socket failures and unexecuted offline security as distinct evidence; existing receiving owner retains acceptance",
     "current_repair_receipt": "./blood-gas-repair-20261213.md",
     "current_repair_observation": "./blood-gas-repair-20261213.json",
-    "current_repair_source": "be63f98439cb52c01773f0801ae44ccb9c4c91ca"
+    "current_repair_source": "be63f98439cb52c01773f0801ae44ccb9c4c91ca",
+    "software_acceptance": {
+      "scope": "synthetic_extraction_consistency_and_candidate_binding_only",
+      "source_head": "35059d36024224cf5689f8354df1b55491c24054",
+      "tested_merge": "da45853797892930654ced7832e517f819c8b0d6",
+      "quality_run": 49038385825,
+      "quality_jobs_passed": 9,
+      "conformance_run": 49038385772,
+      "user_requested_merge_on": "2026-12-13",
+      "delivery_and_postmerge_record": "https://github.com/edithatogo/rcagent/pull/233",
+      "offline_security_scan": "not_executed_nonrequired_in_observed_ruleset",
+      "infra_dependency": "https://github.com/edithatogo/repository-standards/issues/180"
+    }
   }
 }

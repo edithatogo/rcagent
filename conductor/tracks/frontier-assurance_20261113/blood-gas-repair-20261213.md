@@ -141,3 +141,49 @@ Numeric observations remain review candidates, `timeline.admitted_values` is
 empty, and clock disagreement never proves clock skew. The implementation does
 not acquire clinical qualification, broad vendor-layout qualification, full D3
 recipient admission or Checkpoint B acceptance from these engineering checks.
+
+## Authorised receiving update — 13 December 2026
+
+The user subsequently instructed completion and merge. That instruction
+supersedes the earlier draft-only receiving hold above. The bounded synthetic
+software implementation and engineering validation are complete; actual merge
+and postmerge observations belong to the [PR #233 receiving record](https://github.com/edithatogo/rcagent/pull/233).
+This update does not predeclare a merge that has not yet occurred.
+
+[Quality run 49038385825](https://github.com/edithatogo/rcagent/actions/runs/49038385825)
+passed all nine jobs at source head `35059d36024224cf5689f8354df1b55491c24054`.
+Its actual checkout was `da45853797892930654ced7832e517f819c8b0d6`, combining that
+head with master `a9a322a0938d5f2f84b132163681f1fb37efecaa`; tested tree
+`6e703b46043e79e4bbc836e98e6f949b6a47e135`.
+
+| Environment | Observed tests | Coverage with branches enabled |
+| --- | --- | --- |
+| Linux, Python 3.15.2 | 5,152 passed, 1 skipped | 95.12%; 90% floor passed |
+| Linux, Python 3.11 | 5,152 passed, 1 skipped | 95.12%; 90% floor passed |
+| macOS | 5,135 passed, 18 skipped | 94.55%; 90% floor passed |
+| Windows | 4,870 passed, 283 skipped | Existing combined-floor deferral retained |
+| Combined matrix | All four databases validated | 95% rounded report; 90% floor passed |
+
+Mutation killed 24/24 with no excluded verdicts and 16 baseline tests passed.
+Profiling completed 300 synthetic round trips. Codecov patch coverage passed at
+94.89% against 90%. [Conformance](https://github.com/edithatogo/rcagent/actions/runs/49038385772)
+and the dependency, privacy, synthetic-properties, Mermaid, OpenGrep and CodeQL
+checks passed. All five original review threads are resolved. The machine-readable
+record preserves run and artifact identities, including combined artifact
+`16643509380` and its reported archive digest.
+
+A fresh inspection of ruleset `21834601` found the strict up-to-date requirement
+enabled. Required contexts are `dependency-review`, `validate (ubuntu-latest)`,
+`validate (macos-latest)` and `validate (windows-latest)`. Branch metadata reports
+classic status enforcement off with an empty context list; the full classic
+protection endpoint remains inaccessible. Offline AI is absent from the observed
+required set. Its pending jobs are unexecuted, not failed scans or completed
+scans; infrastructure qualification remains with repository-standards #180.
+
+The branch is updated to include the current master for ordinary protected
+merge eligibility. Before these receiving-document edits, that update produces
+exactly the previously tested tree `6e703b46043e79e4bbc836e98e6f949b6a47e135`.
+The receiving changes add no adapter behavior, dependency, workflow or gate
+modification. Fresh required checks on the updated head and normal merge
+enforcement remain applicable. The earlier local socket failures and all
+clinical/model qualification boundaries remain separate observations.

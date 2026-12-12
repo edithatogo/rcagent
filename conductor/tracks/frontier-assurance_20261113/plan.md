@@ -115,7 +115,7 @@ model execution and clinical validation remain open until separate receipts.
 
 ## Blood-gas thermal slips — 2 December 2026
 
-- [~] FAW08–10 / FAW12, Track 12 CAW02/04/08/10: the optional synthetic-only blood-gas adapter is implemented under the [ADR](../../../docs/adr/blood-gas-adapter.md). [Draft PR #233](https://github.com/edithatogo/rcagent/pull/233) carries current-head hosted checks and receiving acceptance. The [original receipt](./blood-gas-20261202.md) preserves local failures; the [hosted continuation](./blood-gas-hosted-20261202.md) records successful Linux/macOS full gates, the first Windows fixture failure, and its independently reviewed repair (224 local adapter/gate tests passed). The existing integrator retains shared-file reconciliation and merge ownership. Real-data access, clinical qualification, broad vendor-layout support and full D3 admission remain open.
+- [x] Bounded synthetic blood-gas software increment within FAW08–10 / FAW12 and Track 12 CAW02/04/08/10: implementation under the [ADR](../../../docs/adr/blood-gas-adapter.md) and engineering validation are complete. [PR #233](https://github.com/edithatogo/rcagent/pull/233) records delivery, the final receiving head and postmerge checks. The [original receipt](./blood-gas-20261202.md) preserves local failures; the [hosted continuation](./blood-gas-hosted-20261202.md) retains the first Windows fixture failure and its repair. The [13 December receiving update](./blood-gas-repair-20261213.md) records nine successful Quality jobs, passing conformance, four validated coverage databases and explicit user instruction to merge. Real-data access, clinical qualification, broad vendor-layout support and full D3 admission remain open.
 
 This is a bounded modality increment within existing work packages. It does
 not revise earlier D0–D3 acceptance, other modality owners or Checkpoint B.
@@ -127,6 +127,14 @@ tests; the local full gate retains 52 socket-permission failures among 5,073
 passes. Current hosted acceptance remains bound to PR #233's actual head.
 Offline security has no completed scan and retains its existing infrastructure
 dependency; earlier successful hosted results remain historical.
+
+The user's 13 December instruction to complete and merge supersedes the earlier
+draft receiving hold. The active ruleset requires an up-to-date branch and four
+successful check contexts; Offline AI is not in that required set. The receiving
+update incorporates the already-tested master, retains the security dependency
+without claiming a scan, and records actual merge/postmerge observations on
+PR #233. The completed checkbox applies only to this bounded software increment;
+FAW12's broader modality qualification and Checkpoint B remain open.
 
 ## Paper observation chart increment — 2 December 2026
 
