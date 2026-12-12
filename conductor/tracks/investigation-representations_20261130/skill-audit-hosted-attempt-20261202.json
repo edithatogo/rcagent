@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "source_commit": "cb8bc7aa8e1c913fd4676a8158e7e45ea0bd65fc",
+  "local_equivalent": "d766155b9ad23c9bd8a2534b56c1cd2c77ae8782",
+  "status": "failed_integration_attempt_preserved",
+  "browser": {
+    "run_id": 46867498420,
+    "job_id": 143413164170,
+    "job_conclusion": "failure",
+    "audit_status": "incomplete",
+    "browser_gate": {
+      "id": "browser_execution",
+      "script": "test:browser",
+      "requested": true,
+      "status": "incomplete",
+      "command": [
+        "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "/opt/hostedtoolcache/node/24.22.3/x64/lib/node_modules/npm/bin/npm-cli.js",
+        "--offline",
+        "--ignore-scripts",
+        "run",
+        "test:browser"
+      ],
+      "cwd": "packages/mermaid-investigation-diagrams",
+      "started_at": "2026-12-02T11:06:11.473Z",
+      "finished_at": "2026-12-02T11:06:47.249Z",
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "cleanup": {
+        "status": "passed",
+        "observed_processes": 132,
+        "remaining_pids": [],
+        "errors": [],
+        "grace_ms": 500,
+        "limit_ms": 3000,
+        "pipe_drain_ms": 1000,
+        "pipes_drained": true
+      },
+      "timeout_ms": 1200000,
+      "timed_out": false,
+      "output_limit_exceeded": false,
+      "log": {
+        "path": "browser_execution.log",
+        "bytes": 13713,
+        "sha256": "473ba2d799f3c21f825518f1e7a59a60b62fe399d3e52eaacb48c50d5c8f999d",
+        "truncated": false
+      },
+      "reason": "Invalid or oversized source file: packages/mermaid-investigation-diagrams/artifacts/browser-results.json"
+    },
+    "actual_browser_stats": {
+      "startTime": "2026-12-02T11:06:11.986Z",
+      "duration": 35057.587,
+      "expected": 84,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "actual_browser_errors": [],
+    "report_bytes": 11807304,
+    "report_sha256": "acd2b09cbdc42a6a485fd20831edfe77e1ed7e5aebef87ebad4e6a6db1a9e872",
+    "artifact_id": 15596758725,
+    "archive_sha256": "abcac9f613f5b2249b7f4c7f10b6be22e1ad8fb732df07663995436142b09d18",
+    "root_cause": "8MiB source-file bound was incorrectly reused for an11,807,304byte generated browser report. Browser command itself passed84; audit evidence acceptance correctly remained incomplete.",
+    "repair": "Introduce a separate finite browser-report byte bound without changing source bounds, actual browser checks or coverage thresholds."
+  },
+  "skill_conformance": {
+    "run_id": 46867498426,
+    "job_id": 143412632193,
+    "job_conclusion": "failure",
+    "retained_receipt": {
+      "checked_at": "2026-12-02T11:04:38.138825+00:00",
+      "current_conformance": false,
+      "local_validation_passed": true,
+      "official_validator": {
+        "command": [
+          "python",
+          "-I",
+          "-m",
+          "skills_ref.cli",
+          "validate",
+          "skills/rca-investigation"
+        ],
+        "exit_code": 0,
+        "passed": true,
+        "provenance": {
+          "revision": "69ef37e9424c0a7ea9dd2293b559e43ec8176379",
+          "source": "https://github.com/agentskills/agentskills.git",
+          "verified": true
+        }
+      },
+      "project_profile": {
+        "complete": true,
+        "completion_diagnostics": [],
+        "diagnostics": [],
+        "passed": true
+      },
+      "runtime": {
+        "platform": "Linux",
+        "python": "3.15.2"
+      },
+      "schema_version": "1.0",
+      "upstream_drift": {
+        "baseline_revision": "69ef37e9424c0a7ea9dd2293b559e43ec8176379",
+        "checked_at": "2026-12-02T11:04:38.064962+00:00",
+        "current_conformance": false,
+        "message": "HTTP Error 403: rate limit exceeded",
+        "mode": "live",
+        "sources": [
+          "https://agentskills.io/specification",
+          "https://agentskills.io/skill-creation/best-practices",
+          "https://agentskills.io/skill-creation/optimizing-descriptions",
+          "https://agentskills.io/skill-creation/evaluating-skills",
+          "https://github.com/agentskills/agentskills"
+        ],
+        "status": "upstream_unavailable"
+      }
+    },
+    "artifact_id": 15595389585,
+    "archive_sha256": "9b6a734f46b055417d967ba534cfac0c15df1410f39bc88000a651e5cd610655",
+    "classification": "Official pinned validator and project profile passed; live upstream drift request failed HTTP403 rate limit. Do not substitute offline mode or claim current conformance."
+  }
+}

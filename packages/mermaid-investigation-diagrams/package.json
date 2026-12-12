@@ -6,7 +6,7 @@
   "type": "module",
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=22.13.0"
+    "node": "v26.15.0"
   },
   "exports": {
     ".": {
@@ -30,10 +30,12 @@
     "render:examples": "npm run build && node scripts/render-examples.mjs",
     "test:browser": "playwright test",
     "check:browser": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext scripts/browser-entry.ts",
-    "render": "npm run build && node scripts/render.mjs"
+    "render": "npm run build && node scripts/render.mjs",
+    "audit:source": "node ../../skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs",
+    "audit": "node ../../skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs --execute"
   },
   "peerDependencies": {
-    "mermaid": ">=12.4.0 <13"
+    "mermaid": "12.4.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

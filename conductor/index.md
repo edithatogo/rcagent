@@ -80,3 +80,7 @@ do not qualify clinical charts or close the parent tracks.
 The [approved receiving continuation](./reconciliation/20261202-obs-chart-integration.md)
 records the owner's integration decision and the separate official-form
 qualification work.
+The [SAGO reference continuation](./reconciliation/20261202-obs-chart-reference.md)
+records the completed adapter merge and a separate exact-source blank-form
+structure probe. Reference structure, synthetic marks and clinical handwriting
+retain distinct acceptance evidence.
