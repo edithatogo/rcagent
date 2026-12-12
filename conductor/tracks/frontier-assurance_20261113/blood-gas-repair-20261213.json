@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "kind": "blood_gas_review_and_integration_repair",
+  "observed_at": "2026-12-13T09:07:57+10:00",
+  "pull_request": "https://github.com/edithatogo/rcagent/pull/233",
+  "previous_head": "cf24a9e8dfd9e1512f61c8a9825021ac3015e165",
+  "integrated_master": "04e4238af2fc7028cd081f28d506cd769b5dec94",
+  "repair_local_commit": "34ec8f0c646499c26ccff8b78fd1b5f154cfc50e",
+  "repair_remote_commit": "be63f98439cb52c01773f0801ae44ccb9c4c91ca",
+  "identical_source_tree": "0b662ab4990d405e7869ff29f2677687b0c6fc3d",
+  "prior_failures": {
+    "quality_run": 47625651158,
+    "quality_reason": "Ruff W292 missing final newline in coverage_inputs.py and full_validation.py",
+    "conformance_run": 47625651223,
+    "conformance_reason": "unrelated adapter admitted by overbroad coverage scope",
+    "conformance_passed": 4727,
+    "conformance_failed": 1,
+    "conformance_skipped": 18,
+    "tested_checkout": "39d8c269a0b58d7e8247a8e871fc0989ddc07ad6"
+  },
+  "repairs": [
+    "Restore final newlines in two quality-gate files",
+    "Merge current master and preserve CXR/observation-chart contracts and pinned dependencies",
+    "Use exact adapter subtrees for wheel packaging and all quality/coverage scopes",
+    "Copy cached schema root per validation call before selecting its definition",
+    "Retain explicit negative coverage paths and subprocess cleanup regression"
+  ],
+  "local_validation": {
+    "python": "3.15.2",
+    "uv": "0.13.13",
+    "locked_sync": "passed",
+    "governance": "passed",
+    "focused_tests_passed": 239,
+    "schema_interleaving_before_fix": "failed_as_expected",
+    "schema_interleaving_after_fix": "passed",
+    "full_gate_status": "failed_environment_socket_restriction",
+    "full_gate_exit_code": 1,
+    "full_gate_passed": 5073,
+    "full_gate_failed": 52,
+    "full_gate_skipped": 12,
+    "coverage_with_branches_percent": 94.4,
+    "full_gate_log_sha256": "b05b24d940661bedb19a6832d7787f7ee952e93ec6a363bc9488c6d666a7e0d1",
+    "preceding_gates": "Ruff, format, ty, basedpyright, zero-debt baseline, Bandit, Vulture, mutation configuration, governance and seven benchmarks passed",
+    "failure_scope": [
+      "tests/test_prospective_primary_session.py",
+      "tests/test_prospective_server_session.py",
+      "tests/test_prospective_study_controller.py",
+      "tests/test_unix_http_capture.py"
+    ],
+    "failure_cause": "PermissionError: [Errno 1] Operation not permitted at local socket creation or resulting session failures",
+    "gates_or_tests_disabled": false,
+    "installed_wheel_replay": "passed_outside_checkout",
+    "wheel_adapter_scope": [
+      "blood_gas_evidence",
+      "cxr_evidence",
+      "obs_chart_evidence"
+    ]
+  },
+  "review": {
+    "schema_and_process_source_review": "no_required_findings",
+    "integration_review": "no_blocking_findings",
+    "master_contract_files_compared_unchanged": 117,
+    "dependency_versions_changed_from_master": 0,
+    "scientific_review": "no_findings_in_two_reported_formula_claims",
+    "scientific_existing_assertion_invocations_passed": 17,
+    "scientific_adjacent_float_boundary_probes_passed": 3,
+    "scientific_probe_is_full_test_suite": false,
+    "scope": "agent engineering and bounded mathematical reviews; no clinical qualification"
+  },
+  "offline_security": {
+    "observed_head": "cf24a9e8dfd9e1512f61c8a9825021ac3015e165",
+    "pr_run": 47625651684,
+    "pr_job": 146006403671,
+    "push_run": 47625647387,
+    "push_job": 146006391110,
+    "status": "cancelled_without_execution",
+    "runner_id": 0,
+    "steps": 0,
+    "artifacts": 0,
+    "workflow_pin": "36362fa872e4ce747266a6e795fcefa3dd343f67",
+    "policy_pin": "f332dbd32c0e404a3d402346b6139ab8aca47213",
+    "enforce_ai": false,
+    "dependency": "https://github.com/edithatogo/repository-standards/issues/180",
+    "dependency_state": "open",
+    "active_master_ruleset": 21834601,
+    "required_contexts_in_inspected_ruleset": [
+      "dependency-review",
+      "validate (ubuntu-latest)",
+      "validate (macos-latest)",
+      "validate (windows-latest)"
+    ],
+    "offline_job_in_inspected_ruleset": false,
+    "classic_branch_protection_read": "403 Resource not accessible by integration",
+    "complete_requiredness_verified": false,
+    "authorised_rcagent_hosted_route_established": false,
+    "runner_credentials_workflows_changed": false
+  },
+  "receiving": {
+    "current_head_results_location": "PR233 receiving section and linked exact-head runs",
+    "hosted_result_at_record_creation": "pending_new_repaired_head",
+    "prior_december_2_success": "historical_only",
+    "automatic_merge": false,
+    "clinical_or_model_qualification": false,
+    "numeric_admission": false
+  }
+}

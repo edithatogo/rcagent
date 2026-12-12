@@ -120,6 +120,14 @@ model execution and clinical validation remain open until separate receipts.
 This is a bounded modality increment within existing work packages. It does
 not revise earlier D0–D3 acceptance, other modality owners or Checkpoint B.
 
+The [13 December repair](./blood-gas-repair-20261213.md) reconciles current master,
+fixes the newer shared-schema race and quality/coverage failures, and preserves
+the five original review-thread dispositions. The focused selection passes 239
+tests; the local full gate retains 52 socket-permission failures among 5,073
+passes. Current hosted acceptance remains bound to PR #233's actual head.
+Offline security has no completed scan and retains its existing infrastructure
+dependency; earlier successful hosted results remain historical.
+
 ## Paper observation chart increment — 2 December 2026
 
 - [~] D0–D5 / Track 14 DR-17: implement and validate the optional deterministic
