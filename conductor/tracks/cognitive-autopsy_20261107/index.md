@@ -40,3 +40,11 @@ Status: planned research and implementation; no model or clinical capability is 
 - [Bounded observation-chart evidence increment](../../reconciliation/20261202-obs-chart.md)
   — deterministic synthetic extraction/rules for Track 13/14; scientific
   qualification and clinical source applicability remain open.
+
+## Synthetic CTG modality increment — 2 December 2026
+
+The owner-authorised [CTG adapter ADR](../../../docs/adr/ctg-evidence-adapter.md)
+adds a bounded synthetic scan-to-waveform experiment under this track's component
+ownership. The [engineering receipt](../../reconciliation/20261202-ctg-evidence.md)
+records implementation, validation and remaining qualification. It does not
+admit real traces, foundation models or clinical interpretation.

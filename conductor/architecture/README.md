@@ -18,3 +18,4 @@ Use [template.md](./template.md). Accepted ADRs must link validation and rollbac
 ## Current research decisions
 
 - [0013 — Selective Rust evidence core](./0013-selective-rust-evidence-core.md): retain Python while measuring a bounded Rust core/worker spike. A whole-repository migration is not selected.
+- [Synthetic CTG evidence adapter](../../docs/adr/ctg-evidence-adapter.md): optional PNG digitisation and source/clock/annotation contracts; model execution and clinical qualification remain unavailable.
