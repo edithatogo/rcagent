@@ -71,7 +71,7 @@ def test_only_observation_adapter_is_added_to_validated_source_scope(
     if prefix == "adapters/obs_chart_evidence":
         assert len(validate_inputs(directory, repository=repository)) == 4
     else:
-        with pytest.raises(ValueError, match="outside the current tools"):
+        with pytest.raises(ValueError, match="outside the current quality scope"):
             validate_inputs(directory, repository=repository)
 
 

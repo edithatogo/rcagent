@@ -293,7 +293,7 @@ def test_json_boundary_rejects_ambiguous_or_unbounded_observations(observed: byt
 
 def test_optional_native_producer_when_runtime_is_present() -> None:
     if importlib.util.find_spec("pypdfium2") is None:
-        pytest.skip("Optional native runtime is external to the repository lock")
+        pytest.skip("Optional native document runtime is not installed in this environment")
     raw, images = extract_native_document((ROOT / "source.pdf").read_bytes())
     result = evaluate_native_document(
         (ROOT / "source.pdf").read_bytes(),
