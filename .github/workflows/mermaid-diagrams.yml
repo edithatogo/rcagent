@@ -23,15 +23,15 @@ jobs:
         working-directory: packages/mermaid-investigation-diagrams
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pinned Node
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.22.3'
+          node-version: '24.23.0'
       - name: Install locked dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
       - name: Compile strict TypeScript and test actual Mermaid integration
@@ -49,21 +49,23 @@ jobs:
         working-directory: packages/mermaid-investigation-diagrams
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up pinned Node
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.22.3'
+          node-version: '24.23.0'
       - name: Install locked dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
       - name: Install pinned Playwright Chromium and system dependencies
         run: npx --no-install playwright install --with-deps chromium
       - name: Qualify actual Mermaid rendering and keyboard access
-        run: npm run test:browser
+        run: >-
+          node ../../skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs
+          --execute --browser --output artifacts/skill-audit
       - name: Retain browser reports, SVGs and failure traces
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -73,4 +75,5 @@ jobs:
             packages/mermaid-investigation-diagrams/playwright-report/
             packages/mermaid-investigation-diagrams/test-results/
             packages/mermaid-investigation-diagrams/artifacts/browser-results.json
+            packages/mermaid-investigation-diagrams/artifacts/skill-audit/
           retention-days: 14

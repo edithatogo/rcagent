@@ -23,17 +23,17 @@ lint = [
   "types-pyyaml==6.0.12.20261111",
 ]
 test = [
-  "hypothesis==6.170.17",
+  "hypothesis==6.170.28",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
   # Keep real DST-fold tests executable without a system IANA database.
   "tzdata==2026.6",
   # Exercise the opt-in image adapter in the engineering environment.
-  "numpy>=2,<3",
+  "numpy==2.4.6",
   "opencv-python-headless==4.13.0.92",
 ]
 obs-chart = [
-  "numpy>=2,<3",
+  "numpy==2.4.6",
   "opencv-python-headless==4.13.0.92",
 ]
 obs-chart-reference = [

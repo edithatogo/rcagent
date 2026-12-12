@@ -1,0 +1,442 @@
+{
+  "schema_version": 2,
+  "runs": [
+    {
+      "schema_version": 1,
+      "source_commit": "d766155b9ad23c9bd8a2534b56c1cd2c77ae8782",
+      "published_equivalent": "cb8bc7aa8e1c913fd4676a8158e7e45ea0bd65fc",
+      "identical_git_tree": "d4783b38358e8dfe583d304931533553ea3e8dbf",
+      "audit_report_sha256": "e5e73831568220a7bb0dcc8d1ba92235e4296e46b951330679b0693c25d709b7",
+      "source_snapshot_sha256": "47b0b37d50c4cda6cca2e7a524c60aa9ceb350867e57d1b0d4b93a694c8fa2d8",
+      "source_files": 135,
+      "source_revision": {
+        "commit": "d766155b9ad23c9bd8a2534b56c1cd2c77ae8782",
+        "scoped_dirty": false,
+        "scoped_status": [],
+        "error": null
+      },
+      "source_unchanged": true,
+      "compiled_output_unchanged": true,
+      "auditor": {
+        "path": "/workspace/scratch/766a89c74d97/rcagent/skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs",
+        "sha256": "e0acf1415df4719d64646eb687e07b91e600c89e177991636755fd6d12ae27b4",
+        "target_path": "skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs",
+        "target_sha256": "e0acf1415df4719d64646eb687e07b91e600c89e177991636755fd6d12ae27b4",
+        "matches_target": true,
+        "unchanged_on_disk": true
+      },
+      "declared_versions": {
+        "node": "v24.22.3",
+        "mermaid": "12.4.0",
+        "typescript": "7.0.2",
+        "playwright": "1.65.1"
+      },
+      "installed_versions": {
+        "mermaid": "12.4.0",
+        "typescript": "7.0.2",
+        "@playwright/test": "1.65.1",
+        "jsdom": "31.0.1",
+        "esbuild": "0.28.2",
+        "chevrotain": "13.2.0"
+      },
+      "claims": {
+        "structural_inventory_complete": true,
+        "requested_checks_passed": true,
+        "clinical_qualification": false,
+        "canonical_integration_verified": false,
+        "upstream_acceptance_verified": false,
+        "release_or_deployment_verified": false,
+        "github_receiving_verified": false,
+        "general_diagram_qualification": false
+      },
+      "status": "requested_checks_passed",
+      "gates": [
+        {
+          "id": "fresh_build",
+          "script": "build",
+          "status": "passed",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+            "--offline",
+            "--ignore-scripts",
+            "run",
+            "build"
+          ],
+          "exit_code": 0,
+          "signal": null,
+          "started_at": "2026-12-02T11:03:24.715Z",
+          "finished_at": "2026-12-02T11:03:27.122Z",
+          "log": {
+            "path": "fresh_build.log",
+            "bytes": 229,
+            "sha256": "478394813012752b15f532356c013f852e5fa5eca03c1c4552787de91b46814f",
+            "truncated": false
+          },
+          "cleanup": {
+            "status": "passed",
+            "observed_processes": 3,
+            "remaining_pids": [],
+            "errors": [],
+            "grace_ms": 500,
+            "limit_ms": 3000,
+            "pipe_drain_ms": 1000,
+            "pipes_drained": true
+          }
+        },
+        {
+          "id": "node_coverage",
+          "script": "test:coverage",
+          "status": "passed",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+            "--offline",
+            "--ignore-scripts",
+            "run",
+            "test:coverage"
+          ],
+          "exit_code": 0,
+          "signal": null,
+          "started_at": "2026-12-02T11:03:27.137Z",
+          "finished_at": "2026-12-02T11:03:47.270Z",
+          "log": {
+            "path": "node_coverage.log",
+            "bytes": 38905,
+            "sha256": "857ad57eb202e4f3940c4409b03997dfebde9ba7fd2fa1cb645ba6587ce94be1",
+            "truncated": false
+          },
+          "cleanup": {
+            "status": "passed",
+            "observed_processes": 89,
+            "remaining_pids": [],
+            "errors": [],
+            "grace_ms": 500,
+            "limit_ms": 3000,
+            "pipe_drain_ms": 1000,
+            "pipes_drained": true
+          },
+          "counts": {
+            "tests": 513,
+            "pass": 513,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "id": "browser_types",
+          "script": "check:browser",
+          "status": "passed",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+            "--offline",
+            "--ignore-scripts",
+            "run",
+            "check:browser"
+          ],
+          "exit_code": 0,
+          "signal": null,
+          "started_at": "2026-12-02T11:03:47.279Z",
+          "finished_at": "2026-12-02T11:03:48.864Z",
+          "log": {
+            "path": "browser_types.log",
+            "bytes": 396,
+            "sha256": "d10b3a9cc859a710ce7b38952d426bea7f830f2e41d03f4c4f35525fcf9de05c",
+            "truncated": false
+          },
+          "cleanup": {
+            "status": "passed",
+            "observed_processes": 3,
+            "remaining_pids": [],
+            "errors": [],
+            "grace_ms": 500,
+            "limit_ms": 3000,
+            "pipe_drain_ms": 1000,
+            "pipes_drained": true
+          }
+        },
+        {
+          "id": "example_rendering",
+          "script": "render:examples",
+          "status": "passed",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+            "--offline",
+            "--ignore-scripts",
+            "run",
+            "render:examples"
+          ],
+          "exit_code": 0,
+          "signal": null,
+          "started_at": "2026-12-02T11:03:48.874Z",
+          "finished_at": "2026-12-02T11:03:53.126Z",
+          "log": {
+            "path": "example_rendering.log",
+            "bytes": 569,
+            "sha256": "3a124a5084c1098b5654e5cd42a5fe8cb955978eba763635636a7765bd649243",
+            "truncated": false
+          },
+          "cleanup": {
+            "status": "passed",
+            "observed_processes": 6,
+            "remaining_pids": [],
+            "errors": [],
+            "grace_ms": 500,
+            "limit_ms": 3000,
+            "pipe_drain_ms": 1000,
+            "pipes_drained": true
+          },
+          "renders": 24
+        },
+        {
+          "id": "browser_execution",
+          "script": "test:browser",
+          "status": "not_run"
+        }
+      ],
+      "build_evidence": {
+        "source_files": 42,
+        "emitted_files": 84,
+        "sha256": "bfe3569535bf723b8894531de9f9310e6713c3185699f07d28038c33e08866c1"
+      },
+      "coverage_percent": {
+        "line": 99.08,
+        "branch": 91.77,
+        "function": 99.8
+      },
+      "findings": [],
+      "limits": [
+        "Inventory checks structural presence and bindings; they do not prove method semantics or rendering correctness.",
+        "The offline audit does not query GitHub, upstream acceptance, clinical approval or deployment.",
+        "Execution reuses existing synthetic tests and their finite scope; a pass does not qualify all possible inputs.",
+        "npm offline mode prevents dependency fetching; this is not network sandboxing. The browser harness uses local loopback.",
+        "Installed dependency versions are compared with the lock; this is not a full node_modules integrity verification.",
+        "POSIX cleanup supervises observed process identities; descendants reparented before observation and hostile PID races are outside this trusted-code boundary.",
+        "Generated-output checks precede commands but do not isolate the checkout from concurrent filesystem changes; do not edit or run another producer during the audit."
+      ],
+      "retention": "This is a durable summary of the local retained report. The hosted workflow retains its own complete report, logs, SVGs and browser artifacts for its exact source. Local paths identify the original run and do not assert permanent storage of its ignored outputs."
+    },
+    {
+      "schema_version": 1,
+      "source_commit": "3b192b8c76c56f41ead0cc75a8e4712c43dadef6",
+      "audit_report_sha256": "2fe88aa94e06c48899dd54beab0753c0557c3d0c310d0bdf07885d6a89f68354",
+      "source_snapshot_sha256": "0de36bdd0a2d01b0bca16b9a280d26d7ff7a8d0c2fe329590c065937267c3b72",
+      "source_files": 135,
+      "source_revision": {
+        "commit": "3b192b8c76c56f41ead0cc75a8e4712c43dadef6",
+        "scoped_dirty": false,
+        "scoped_status": [],
+        "error": null
+      },
+      "source_unchanged": true,
+      "compiled_output_unchanged": true,
+      "auditor": {
+        "path": "/workspace/scratch/766a89c74d97/rcagent/skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs",
+        "sha256": "f249cd1ee9e6a434271accbb2cfb8024a8d59fa8baf1ce6d78a3b53e136a6500",
+        "target_path": "skills/mermaid-diagram-synthesizer/scripts/audit-implementations.mjs",
+        "target_sha256": "f249cd1ee9e6a434271accbb2cfb8024a8d59fa8baf1ce6d78a3b53e136a6500",
+        "matches_target": true,
+        "unchanged_on_disk": true
+      },
+      "declared_versions": {
+        "node": "v24.22.3",
+        "mermaid": "12.4.0",
+        "typescript": "7.0.2",
+        "playwright": "1.65.1"
+      },
+      "installed_versions": {
+        "mermaid": "12.4.0",
+        "typescript": "7.0.2",
+        "@playwright/test": "1.65.1",
+        "jsdom": "31.0.1",
+        "esbuild": "0.28.2",
+        "chevrotain": "13.2.0"
+      },
+      "claims": {
+        "structural_inventory_complete": true,
+        "requested_checks_passed": true,
+        "clinical_qualification": false,
+        "canonical_integration_verified": false,
+        "upstream_acceptance_verified": false,
+        "release_or_deployment_verified": false,
+        "github_receiving_verified": false,
+        "general_diagram_qualification": false
+      },
+      "status": "requested_checks_passed",
+      "gates": [
+        {
+          "id": "fresh_build",
+          "script": "build",
+          "status": "passed",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+            "--offline",
+            "--ignore-scripts",
+            "run",
+            "build"
+          ],
+          "exit_code": 0,
+          "signal": null,
+          "started_at": "2026-12-02T11:15:21.370Z",
+          "finished_at": "2026-12-02T11:15:23.885Z",
+          "log": {
+            "path": "fresh_build.log",
+            "bytes": 229,
+            "sha256": "478394813012752b15f532356c013f852e5fa5eca03c1c4552787de91b46814f",
+            "truncated": false
+          },
+          "cleanup": {
+            "status": "passed",
+            "observed_processes": 3,
+            "remaining_pids": [],
+            "errors": [],
+            "grace_ms": 500,
+            "limit_ms": 3000,
+            "pipe_drain_ms": 1000,
+            "pipes_drained": true
+          }
+        },
+        {
+          "id": "node_coverage",
+          "script": "test:coverage",
+          "status": "passed",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+            "--offline",
+            "--ignore-scripts",
+            "run",
+            "test:coverage"
+          ],
+          "exit_code": 0,
+          "signal": null,
+          "started_at": "2026-12-02T11:15:23.895Z",
+          "finished_at": "2026-12-02T11:15:45.301Z",
+          "log": {
+            "path": "node_coverage.log",
+            "bytes": 39374,
+            "sha256": "db7bcc131ff7becd399c2bbd06895fbab7cb4ed5da3e4e24f2ccb5b951af6e0a",
+            "truncated": false
+          },
+          "cleanup": {
+            "status": "passed",
+            "observed_processes": 90,
+            "remaining_pids": [],
+            "errors": [],
+            "grace_ms": 500,
+            "limit_ms": 3000,
+            "pipe_drain_ms": 1000,
+            "pipes_drained": true
+          },
+          "counts": {
+            "tests": 517,
+            "pass": 517,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "id": "browser_types",
+          "script": "check:browser",
+          "status": "passed",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+            "--offline",
+            "--ignore-scripts",
+            "run",
+            "check:browser"
+          ],
+          "exit_code": 0,
+          "signal": null,
+          "started_at": "2026-12-02T11:15:45.310Z",
+          "finished_at": "2026-12-02T11:15:46.942Z",
+          "log": {
+            "path": "browser_types.log",
+            "bytes": 396,
+            "sha256": "d10b3a9cc859a710ce7b38952d426bea7f830f2e41d03f4c4f35525fcf9de05c",
+            "truncated": false
+          },
+          "cleanup": {
+            "status": "passed",
+            "observed_processes": 3,
+            "remaining_pids": [],
+            "errors": [],
+            "grace_ms": 500,
+            "limit_ms": 3000,
+            "pipe_drain_ms": 1000,
+            "pipes_drained": true
+          }
+        },
+        {
+          "id": "example_rendering",
+          "script": "render:examples",
+          "status": "passed",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+            "--offline",
+            "--ignore-scripts",
+            "run",
+            "render:examples"
+          ],
+          "exit_code": 0,
+          "signal": null,
+          "started_at": "2026-12-02T11:15:46.950Z",
+          "finished_at": "2026-12-02T11:15:51.383Z",
+          "log": {
+            "path": "example_rendering.log",
+            "bytes": 569,
+            "sha256": "3a124a5084c1098b5654e5cd42a5fe8cb955978eba763635636a7765bd649243",
+            "truncated": false
+          },
+          "cleanup": {
+            "status": "passed",
+            "observed_processes": 6,
+            "remaining_pids": [],
+            "errors": [],
+            "grace_ms": 500,
+            "limit_ms": 3000,
+            "pipe_drain_ms": 1000,
+            "pipes_drained": true
+          },
+          "renders": 24
+        },
+        {
+          "id": "browser_execution",
+          "script": "test:browser",
+          "status": "not_run"
+        }
+      ],
+      "build_evidence": {
+        "source_files": 42,
+        "emitted_files": 84,
+        "sha256": "bfe3569535bf723b8894531de9f9310e6713c3185699f07d28038c33e08866c1"
+      },
+      "coverage_percent": {
+        "line": 99.08,
+        "branch": 91.77,
+        "function": 99.8
+      },
+      "findings": [],
+      "limits": [
+        "Inventory checks structural presence and bindings; they do not prove method semantics or rendering correctness.",
+        "The offline audit does not query GitHub, upstream acceptance, clinical approval or deployment.",
+        "Execution reuses existing synthetic tests and their finite scope; a pass does not qualify all possible inputs.",
+        "npm offline mode prevents dependency fetching; this is not network sandboxing. The browser harness uses local loopback.",
+        "Installed dependency versions are compared with the lock; this is not a full node_modules integrity verification.",
+        "POSIX cleanup supervises observed process identities; descendants reparented before observation and hostile PID races are outside this trusted-code boundary.",
+        "Generated-output checks precede commands but do not isolate the checkout from concurrent filesystem changes; do not edit or run another producer during the audit."
+      ],
+      "receiving_record": "https://github.com/edithatogo/rcagent/pull/238",
+      "receipt_only_change_contract": "Final Track18 receipt updates do not change the snapshotted package, skill or Mermaid workflow. Compare this content digest with the final hosted report; do not infer a full-tree identity from a scoped digest."
+    }
+  ]
+}

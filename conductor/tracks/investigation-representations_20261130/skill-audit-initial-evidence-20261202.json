@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "status": "initial_run_preserved_not_final_acceptance",
+  "source_commit": "160d36413c092ae145011a897aa1660a59d863a8",
+  "published_equivalent": "214f388d60380c9aaa43897160de537637cab3d8",
+  "source_snapshot_sha256": "339e797255d376e592bf8a5c52cfe5074ffc848011f858f8a8ee3cf1e0615e5d",
+  "source_files": 135,
+  "scoped_dirty": false,
+  "source_unchanged": true,
+  "audit_report_sha256": "eda3232f2811c7d424c6323266801d4c4ba1f612c2fbfb3be39bc1efe84f7663",
+  "declared_versions": {
+    "node": "v24.22.3",
+    "mermaid": "12.4.0",
+    "typescript": "7.0.2",
+    "playwright": "1.65.1"
+  },
+  "installed_versions": {
+    "mermaid": "12.4.0",
+    "typescript": "7.0.2",
+    "@playwright/test": "1.65.1",
+    "jsdom": "31.0.1",
+    "esbuild": "0.28.2",
+    "chevrotain": "13.2.0"
+  },
+  "gates": [
+    {
+      "id": "node_coverage",
+      "script": "test:coverage",
+      "status": "passed",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+        "--offline",
+        "--ignore-scripts",
+        "run",
+        "test:coverage"
+      ],
+      "exit_code": 0,
+      "signal": null,
+      "started_at": "2026-12-02T10:45:54.391Z",
+      "finished_at": "2026-12-02T10:46:08.742Z",
+      "log": {
+        "path": "node_coverage.log",
+        "bytes": 37476,
+        "sha256": "620162f2f01139670e7f7b937386ef0c59b907083992f6b808516fe15fc25c4d",
+        "truncated": false
+      },
+      "counts": {
+        "tests": 499,
+        "pass": 499,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "browser_types",
+      "script": "check:browser",
+      "status": "passed",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+        "--offline",
+        "--ignore-scripts",
+        "run",
+        "check:browser"
+      ],
+      "exit_code": 0,
+      "signal": null,
+      "started_at": "2026-12-02T10:46:08.743Z",
+      "finished_at": "2026-12-02T10:46:10.094Z",
+      "log": {
+        "path": "browser_types.log",
+        "bytes": 396,
+        "sha256": "d10b3a9cc859a710ce7b38952d426bea7f830f2e41d03f4c4f35525fcf9de05c",
+        "truncated": false
+      }
+    },
+    {
+      "id": "example_rendering",
+      "script": "render:examples",
+      "status": "passed",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+        "--offline",
+        "--ignore-scripts",
+        "run",
+        "render:examples"
+      ],
+      "exit_code": 0,
+      "signal": null,
+      "started_at": "2026-12-02T10:46:10.094Z",
+      "finished_at": "2026-12-02T10:46:14.960Z",
+      "log": {
+        "path": "example_rendering.log",
+        "bytes": 569,
+        "sha256": "3a124a5084c1098b5654e5cd42a5fe8cb955978eba763635636a7765bd649243",
+        "truncated": false
+      },
+      "renders": 24
+    },
+    {
+      "id": "browser_execution",
+      "script": "test:browser",
+      "status": "not_run"
+    }
+  ],
+  "local_repository_validation": {
+    "status": "failed",
+    "passed": 4543,
+    "failed": 52,
+    "skipped": 12,
+    "failure_class": "Unix socket creation PermissionError errno1 in this environment",
+    "pre_pytest_checks": "lint,format,ty,basedpyright,zero-debt,security,dead-code,governance,benchmark validation/regression passed",
+    "log_sha256": "c078a4c14a47553f9e319b54e17d2bc603abdb505be67bce92862aec019b9941"
+  },
+  "local_chromium_provisioning": {
+    "status": "failed",
+    "reason": "download to cdn.playwright.dev denied by environment network policy",
+    "log_sha256": "a67cf44448d6bbd2d7926f248c524adbfca1fa0eaee33e0ebea5b93cd0dc4c89",
+    "browser_execution": "not_run; existing harness is hosted-only"
+  },
+  "initial_hosted_browser": {
+    "source": "214f388d60380c9aaa43897160de537637cab3d8",
+    "run_id": 46864836115,
+    "job_id": 143403783186,
+    "observed_job_conclusion": "success",
+    "actual_log_summary": "84 passed (33.3s)",
+    "log_readback_tool": "GitHub fetch_workflow_job_logs",
+    "url": "https://github.com/edithatogo/rcagent/actions/runs/46864836115/job/143403783186"
+  },
+  "review_disposition": "Initial source-boundness and safety findings require repairs; these passing observations do not override review. See skill-audit-review-20261202.json."
+}
