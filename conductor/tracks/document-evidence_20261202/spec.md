@@ -26,6 +26,26 @@ meaning. A quote from derivative text remains a derivative quote. Extraction
 metadata must never become event time or recipient availability. Existing D0–D5
 schemas and the prior Docling negative results remain unchanged.
 
+## Native-PDF development execution
+
+`extract_native_document(document_bytes)` invokes optional maintained PDFium
+only after admitting the exact invented source PDF. It accepts no references and
+returns serialized raw observations and rendered page-byte witnesses. The
+`evaluate_native_document` seam separately consumes those observations, the
+reference and a caller-held reference SHA256. Duplicate text observations,
+missing text regions and zero text retain the reference-region denominators.
+Duplicate region identities and incomplete page ledgers reject admission. The
+evaluator composes the existing grounding validator.
+
+The fixed zero-origin, unrotated PDF uses explicit bottom-left canvas to top-left
+pixel conversion at scale two, with outward edge rounding. Native character
+indices are not UTF-8 offsets: construct new derivative spans from extracted
+region strings. Only CRLF-to-LF text-view conversion is declared. Text, coarse
+layout containment and region-order agreement are distinct measurements.
+Supplied observations do not authenticate extraction, rendering or dimensions.
+Actual execution has a separate receipt. The optional runtime stays outside the
+locked core; the exact two-page development source does not admit general PDFs.
+
 ## Model and data phases
 
 [Granite document candidates](../../research/cognitive-autopsy/document-models.md)

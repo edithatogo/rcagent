@@ -1,0 +1,277 @@
+{
+  "artefacts": {
+    "observation_sha256": "1887419b301079b328e1f8888ebbb3bea07a2be78716b9719f808e24bf3698f3",
+    "producer_sha256": "e998b756e07b9126ee41a7223af066c6a326118f81d2db6083665b1b961230cc",
+    "reference_sha256": "dcae7c9c0a8b19f22d90a7f238d925e07255cfabbfa73639e5a5d29c3ab6f3e9",
+    "rendered_pages_identical_to_frozen_views": true,
+    "rendered_pages_sha256": {
+      "page-1": "c6779fed65abb397ae95fcd12a8b073dda178f60f58351a94f9662295fc0f05a",
+      "page-2": "7e6c13d6c8ba56cc265bcdb083255278f1b6df002a385c78a3fd5701391f87f8"
+    },
+    "source_pdf_sha256": "4d381ec0ae31384e59babbac570ed31c68e34f24964e863b7ce50efb2178d00e",
+    "test_sha256": "41a7165c2bdf50eb4cd8a0ec6c9d013fdf4161213e31c8a468c62ab725d63fd9"
+  },
+  "data_class": "one-authored-visible-development-document",
+  "evaluation": {
+    "clinical_qualification": "none",
+    "conversion": {
+      "input": "bottom-left PDF canvas units",
+      "output": "top-left half-open pixels",
+      "page_height": 192,
+      "rounding": "floor lower edges, ceil upper edges",
+      "scale": 2,
+      "text_view": "CRLF-to-LF-only",
+      "transform": "[2*l, 2*(192-t), 2*r, 2*(192-b)]"
+    },
+    "derived_text": "[Case ID]\n[RN B] gave 12 mg.\nCafé review\n[Clinician A] planned review.",
+    "derived_utf8_sha256": "sha256:3d3c3cc0aa864dce55bb60828b57c4a9591243f0bf91c99f88820425ad8e25e2",
+    "document_families": 1,
+    "execution_authenticated": false,
+    "extraction_executed": false,
+    "grounding": {
+      "blocks": [
+        {
+          "bbox": [
+            41,
+            46,
+            139,
+            69
+          ],
+          "evidence": {
+            "case_id": "[Case ID]",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 9,
+            "evidence_id": "page-1-region-1",
+            "source_id": "native-derived-text",
+            "source_sha256": "sha256:3d3c3cc0aa864dce55bb60828b57c4a9591243f0bf91c99f88820425ad8e25e2",
+            "source_version": 1,
+            "start_byte": 0,
+            "text": "[Case ID]",
+            "verified": true
+          },
+          "id": "page-1-region-1",
+          "page_id": "page-1"
+        },
+        {
+          "bbox": [
+            41,
+            126,
+            248,
+            150
+          ],
+          "evidence": {
+            "case_id": "[Case ID]",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 28,
+            "evidence_id": "page-1-region-2",
+            "source_id": "native-derived-text",
+            "source_sha256": "sha256:3d3c3cc0aa864dce55bb60828b57c4a9591243f0bf91c99f88820425ad8e25e2",
+            "source_version": 1,
+            "start_byte": 10,
+            "text": "[RN B] gave 12 mg.",
+            "verified": true
+          },
+          "id": "page-1-region-2",
+          "page_id": "page-1"
+        },
+        {
+          "bbox": [
+            41,
+            46,
+            167,
+            65
+          ],
+          "evidence": {
+            "case_id": "[Case ID]",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 41,
+            "evidence_id": "page-2-region-1",
+            "source_id": "native-derived-text",
+            "source_sha256": "sha256:3d3c3cc0aa864dce55bb60828b57c4a9591243f0bf91c99f88820425ad8e25e2",
+            "source_version": 1,
+            "start_byte": 29,
+            "text": "Café review",
+            "verified": true
+          },
+          "id": "page-2-region-1",
+          "page_id": "page-2"
+        },
+        {
+          "bbox": [
+            41,
+            126,
+            340,
+            149
+          ],
+          "evidence": {
+            "case_id": "[Case ID]",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 71,
+            "evidence_id": "page-2-region-2",
+            "source_id": "native-derived-text",
+            "source_sha256": "sha256:3d3c3cc0aa864dce55bb60828b57c4a9591243f0bf91c99f88820425ad8e25e2",
+            "source_version": 1,
+            "start_byte": 42,
+            "text": "[Clinician A] planned review.",
+            "verified": true
+          },
+          "id": "page-2-region-2",
+          "page_id": "page-2"
+        }
+      ],
+      "case_id": "[Case ID]",
+      "clinical_qualification": "none",
+      "coordinate_system": "top-left-pixels-half-open",
+      "derived_source": {
+        "bytes": 71,
+        "case_id": "[Case ID]",
+        "sha256": "sha256:3d3c3cc0aa864dce55bb60828b57c4a9591243f0bf91c99f88820425ad8e25e2",
+        "source_id": "native-derived-text",
+        "state": "present",
+        "version": 1
+      },
+      "derived_span_identity_verified": true,
+      "document": {
+        "bytes": 1878,
+        "id": "native-source-pdf",
+        "sha256": "sha256:4d381ec0ae31384e59babbac570ed31c68e34f24964e863b7ce50efb2178d00e",
+        "version": 1
+      },
+      "document_coverage_verified": false,
+      "extraction_executed": false,
+      "image_dimensions_verified": false,
+      "mapping_origin": "caller-declared-synthetic-annotations",
+      "model_executed": false,
+      "original_byte_identity_verified": true,
+      "page_byte_identity_verified": true,
+      "pages": [
+        {
+          "bytes": 8971,
+          "height_px": 384,
+          "id": "page-1",
+          "number": 1,
+          "sha256": "sha256:c6779fed65abb397ae95fcd12a8b073dda178f60f58351a94f9662295fc0f05a",
+          "width_px": 512
+        },
+        {
+          "bytes": 11719,
+          "height_px": 384,
+          "id": "page-2",
+          "number": 2,
+          "sha256": "sha256:7e6c13d6c8ba56cc265bcdb083255278f1b6df002a385c78a3fd5701391f87f8",
+          "width_px": 512
+        }
+      ],
+      "permitted_view": "synthetic-document-grounding-only",
+      "reading_order_verified": false,
+      "rendering_verified": false,
+      "result_fingerprint": "sha256:12e8e545187b0db12ce66f5b683fac7d47fbf4da1cb36d8c3487c989006db0c0",
+      "schema_version": "document-grounding-1.0",
+      "semantic_alignment_verified": false,
+      "status": "synthetic_bindings_checked",
+      "transcription_verified": false,
+      "transform": "identity"
+    },
+    "image_dimensions_verified": false,
+    "limitations": [
+      "A supplied observation and matching hashes do not authenticate native execution or rendering.",
+      "Two authored pages form one visible development document family, not a sealed independent sample.",
+      "Layout labels test coarse line containment; native extraction and rendering can share errors.",
+      "No OCR, tables, general reading order, DocLang conversion, resource qualification or clinical inference is measured."
+    ],
+    "model_executed": false,
+    "observation_sha256": "sha256:1887419b301079b328e1f8888ebbb3bea07a2be78716b9719f808e24bf3698f3",
+    "page_attempts": 2,
+    "pages": [
+      {
+        "expected_regions": 2,
+        "observed_regions": 2,
+        "page_id": "page-1",
+        "page_text_exact": true,
+        "reading_order_exact": true,
+        "regions_contained": 2,
+        "regions_matched_once": 2
+      },
+      {
+        "expected_regions": 2,
+        "observed_regions": 2,
+        "page_id": "page-2",
+        "page_text_exact": true,
+        "reading_order_exact": true,
+        "regions_contained": 2,
+        "regions_matched_once": 2
+      }
+    ],
+    "receipt_fingerprint": "sha256:33d6d842514ccfa68d52a596a5c0fe31ebecf17edbc7c2ad5a6843c671ffbeba",
+    "reference_sha256": "sha256:dcae7c9c0a8b19f22d90a7f238d925e07255cfabbfa73639e5a5d29c3ab6f3e9",
+    "rendering_verified": false,
+    "reported_runtime": {
+      "pdfium": "153.0.7999.0",
+      "pillow": "13.0.0",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "pypdfium2": "5.13.0",
+      "python": "3.12.16"
+    },
+    "schema_version": "native-document-evaluation-1.0",
+    "scope": "supplied-visible-development-observations",
+    "source_sha256": "sha256:4d381ec0ae31384e59babbac570ed31c68e34f24964e863b7ce50efb2178d00e"
+  },
+  "execution_observation": {
+    "elapsed_scope": "one producer call including optional imports; not a resource or speed qualification",
+    "extraction_executed": true,
+    "model_executed": false,
+    "network_isolation_independently_verified": false,
+    "network_operations_requested_by_probe": false,
+    "optional_producer_elapsed_seconds": 0.03977347100044426,
+    "peak_memory_measured": false,
+    "producer_called": true,
+    "reference_read_after_producer_returned": true,
+    "rendering_executed": true
+  },
+  "limits": [
+    "Execution observations come from this actual caller run; the pure evaluator does not authenticate them.",
+    "Two pages belong to one authored family and were visible to development; there is no sealed holdout.",
+    "No consumer laptop or GitHub Actions performance, OCR, DocLang conversion, clinical or general document support is qualified.",
+    "Critical package/native binary hashes are a bounded inventory, not complete transitive rights or redistribution clearance."
+  ],
+  "observed_at_utc": "2026-12-01T22:43:36.784005+00:00",
+  "receipt_sha256": "9e9b71ca61919d6e63030802a803a24487deabfc77bf57544ee6ff57b3e92e6c",
+  "rendered_view_commit_before_producer": "8a3c6b0dd7625c75fc9542efea7d5ee8946bf8c8",
+  "runtime": {
+    "critical_packages": [
+      {
+        "critical_file_hashes": [
+          {
+            "bytes": 9716,
+            "file": "pypdfium2-5.13.0.dist-info/RECORD",
+            "sha256": "cbb2b7b6bb58eb774ce9c7674e3cebb9ba810e16ba590146430247f9da27ef7d"
+          },
+          {
+            "bytes": 7669256,
+            "file": "pypdfium2_raw/libpdfium.so",
+            "sha256": "224f8ece41f7e35891f11c10073b7b7062d7a18e9ef870586162a85c46130f7d"
+          }
+        ],
+        "name": "pypdfium2",
+        "version": "5.13.0"
+      },
+      {
+        "critical_file_hashes": [
+          {
+            "bytes": 16241,
+            "file": "pillow-13.0.0.dist-info/RECORD",
+            "sha256": "8a825a0cc300e145dedf519a1506c3e13fdd8848024da884357e5494e9386353"
+          }
+        ],
+        "name": "pillow",
+        "version": "13.0.0"
+      }
+    ],
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "schema_version": "native-document-experiment-1.0",
+  "source_commit_before_producer": "9047c8998aeb26012aa9ba49b827850cb0049cf2"
+}

@@ -62,6 +62,7 @@ def validate_inputs(directory: Path, *, repository: Path) -> list[Path]:
                     or not (
                         relative.parts[0] == "tools"
                         or relative.parts[:2] == ("adapters", "cxr_evidence")
+                        or relative.parts[:2] == ("adapters", "obs_chart_evidence")
                     )
                     or ".." in relative.parts
                     or relative.suffix != ".py"
