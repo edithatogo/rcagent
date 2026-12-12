@@ -118,3 +118,18 @@ def test_release_admission_rejects_sensitive_content_with_matching_hash(tmp_path
     inventory.write_text(json.dumps(value))
     with pytest.raises(ValueError, match="credential or private-data"):
         validate_release_inventory(repository, inventory)
+
+
+def test_release_inventory_permutation_preserves_admission_but_omission_does_not(
+    tmp_path: Path,
+) -> None:
+    repository, inventory = _fixture(tmp_path)
+    original = require_object(json.loads(inventory.read_text()), context="fixture inventory")
+    records = _files(original)
+    reversed_inventory = {**original, "files": list(reversed(records))}
+    inventory.write_text(json.dumps(reversed_inventory))
+    assert validate_release_inventory(repository, inventory) == reversed_inventory
+    reversed_inventory["files"] = list(reversed(records))[1:]
+    inventory.write_text(json.dumps(reversed_inventory))
+    with pytest.raises(ValueError, match="stale or incomplete"):
+        validate_release_inventory(repository, inventory)

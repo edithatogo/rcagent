@@ -256,6 +256,23 @@
         "replacement_path": "replace the thin extraction bridge when a maintained upstream passes the same source/uncertainty fixtures",
         "evidence": "docs/adr/spirometry-adapter.md",
         "project_owned_gap": "axis and trace declarations, source-linked spirometry receipts, evidence-aware technical checks and governed composition"
+      },
+      "cxr_evidence": {
+        "status": "synthetic_software_reviewed_no_model_qualification",
+        "system_of_record": "organisation-owned PACS/RIS and contemporaneous clinical accounts; no connector or write-back is implemented",
+        "selected_system": "existing canonical evidence helpers and maintained Pillow/pydicom parsing behind an optional CXR receipt adapter",
+        "candidate_systems": [
+          "microsoft/rad-dino as an unqualified embedding backbone requiring task heads",
+          "StanfordAIMI/CheXagent-8b for audit only; exact-weight rights unresolved"
+        ],
+        "dependency_class": "optional cxr extra; no inference dependency or image execution in the portable skill",
+        "compatibility_window": "Python 3.11+; receipt 0.1.0; exact dependency versions in uv.lock",
+        "project_owned_gap": "source-bound image admission, separate research signals, account/time alignment and deterministic investigator overlays",
+        "safe_fallback": "synthetic inputs only; no configured backend yields an explicit abstention; real-image admission remains unavailable",
+        "replacement_path": "replace parser/runtime seams with equivalent maintained implementations after source, geometry, privacy and receipt parity; retain investigation semantics",
+        "evidence": "docs/adr/cxr-evidence-adapter.md",
+        "pull_request": "https://github.com/edithatogo/rcagent/pull/232",
+        "qualified_models": []
       }
     },
     {

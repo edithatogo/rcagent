@@ -61,6 +61,7 @@ def validate_inputs(directory: Path, *, repository: Path) -> list[Path]:
                     or not relative.parts
                     or not (
                         relative.parts[0] == "tools"
+                        or relative.parts[:2] == ("adapters", "cxr_evidence")
                         or relative.parts[:2] == ("adapters", "spirometry_evidence")
                         or relative.parts[:2] == ("adapters", "obs_chart_evidence")
                     )
@@ -69,7 +70,7 @@ def validate_inputs(directory: Path, *, repository: Path) -> list[Path]:
                     or not (repository / relative).is_file()
                 ):
                     raise ValueError(
-                        f"coverage source is outside the current tools/approved adapters: {name}"
+                        f"coverage source is outside the current quality scope: {name}"
                     )
         paths.append(path)
     return paths

@@ -148,3 +148,49 @@ promote selected-only checks or infer estate-wide savings from this pilot.
 Ownership: #209 owns only the new quality files; leave #143, #208, the
 workflow PRs, lock owners, and existing receiving coordinator intact.
 Rollback is removal of these new pilot files, not changing the full gate.
+
+## 9 December — selector failure modes and test-effectiveness follow-up
+
+F04/#125; related central [#19](https://github.com/edithatogo/repository-standards/issues/19)
+and [PR #400](https://github.com/edithatogo/repository-standards/pull/400).
+The [six-case qualification](https://github.com/edithatogo/rcagent/actions/runs/48319113895/job/148356458622)
+at `5ccb507729cbabba1f5f9de6a7630c3bd2034083` ran Python 3.15.2,
+pytest 9.2.0, Testmon 2.4.1 and pytest-impacted 0.47.2. Each engine found
+4/6 seeded failing nodes: the dynamic selector missed static JSON and
+subprocess changes, while the static selector missed computed imports and
+subprocess changes. Both returned process exit zero on certain empty
+selections. Preserve the independent full oracle and conservative full
+routing for uncertain scope; no combined-selector admission. On this
+six-test synthetic suite, selector overhead exceeded the full execution
+cost. Earlier successful 3,320-test pilot results are distinct evidence.
+
+Add six permanent preview regressions reproducing the two empty-success
+receipt shapes (native exit zero or overridden exit five), and confirming
+that legitimate no-tests status five cannot hide a failure in the full
+oracle. Locally all six passed on Python 3.13.5/pytest 9.0.2, with native
+receipt source blob `d4759d0b567b462603074ac0f48562bc615b2889` verified
+byte-for-byte against the receiving revision. The acceptance receipt
+validator is unchanged. Execute the advisory preview suite explicitly.
+
+[Unprofiled performance and mutation canary](https://github.com/edithatogo/rcagent/actions/runs/48322573888/job/148368830947)
+at `9d7a32622f4a3d192734859ba53e15a76810fc82` qualified exact-wheel
+pyperf 2.11.0 and measured 30.7 +/- 0.2 ms and 30.7 +/- 0.3 ms in two
+24-value batches of the existing synthetic schema/provenance workload.
+The second batch had an instability warning; no threshold or improvement
+is claimed. The Docling synthetic receipt validator mutation baseline
+generated 25 mutants: 21 killed, 3 survived, 1 error, with 8 unmodified
+tests passing. Raw benchmark/mutation artifacts:
+[16293664940](https://github.com/edithatogo/rcagent/actions/runs/48322573888/artifacts/16293664940)
+(archive digest recorded in the run log, retention 14 days).
+
+The test-only follow-up covers the three surviving mutation locations:
+non-object validation, a missing required challenge class after rebinding
+the hash, and deterministic CLI report serialization. It also adds a
+metamorphic case-permutation relation: semantic validation is invariant
+under reordering the cases with a new matching hash, while the original
+hash must be rejected. No source validator, receipt semantics, required
+release-admission mutation gate, normal dependency lock, or workflow
+changes in this receiving proposal. Repeat the separate advisory mutation
+experiment against these exact tests; investigate the error separately,
+never classify it as a kill. The actual-suite comparison and wider
+qualification remain separately tracked, not completed by this note.

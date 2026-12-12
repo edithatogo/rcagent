@@ -21,3 +21,5 @@ Use [template.md](./template.md). Accepted ADRs must link validation and rollbac
 - [Spirometry evidence adapter](../../docs/adr/spirometry-adapter.md): an
   owner-requested ADR at the specified docs path, with optional deterministic
   extraction and evidence-aware quality checks; synthetic engineering only.
+
+- [CXR evidence adapter](../../docs/adr/cxr-evidence-adapter.md): optional synthetic-only receipt, privacy admission and visual inspection contract; no model or clinical qualification. The ADR was committed before implementation.

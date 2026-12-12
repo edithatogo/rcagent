@@ -52,3 +52,16 @@ Status: planned research and implementation; no model or clinical capability is 
 - [Dependency and review follow-up](./spirometry-dependency-followup-20261202.md)
   records adapter `0.1.2`, the merged validation scopes and the existing
   offline-security owner.
+- [13 December integration receipt](./spirometry-integration-20261213.md)
+  records reconciliation with the current CXR, observation-chart and validation
+  changes, the retained source manifests and current receiving conditions.
+
+## Optional synthetic image evidence
+
+The [CXR adapter ADR](../../../docs/adr/cxr-evidence-adapter.md) and
+[implementation receipt](./cxr-evidence-20261202.md) record the 2 December owner
+request. The [hosted-validation follow-up](./cxr-hosted-20261202.md) records
+PR #232, review repair, hosted Quality success and the queued optional security scan.
+This is a bounded software contract under Track 12/13 ownership;
+the image capability remains research-disabled and the qualified model set does
+not change. Track 14 may consume it only after separate applicable qualification.

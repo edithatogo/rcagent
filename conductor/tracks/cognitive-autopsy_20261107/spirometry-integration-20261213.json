@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "record_date": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "scope": "pre-publication spirometry merge reconciliation and validation",
+  "adapter_version": "0.1.2",
+  "data_class": "generated_synthetic",
+  "published_parent": "a984afc00d8d05ee30468b4108b08d605ce40bde",
+  "receiving_parent": "a9a322a0938d5f2f84b132163681f1fb37efecaa",
+  "receiving_tree": "ce1d4e63fb41d4be7deeac86439872d072aa23ab",
+  "publication_authority": "https://github.com/edithatogo/rcagent/pull/231",
+  "authorisation": "Owner requested continuation through conflict resolution, validation, ordinary integration and receiving-branch verification.",
+  "observed_auto_merge_method": "squash",
+  "spirometry_source_manifest_sha256": "605dd52dc3014c94a9360c9b15aeed21c94680f8751156037e3681b401da1137",
+  "spirometry_manifest_files_verified": 21,
+  "native_production_and_archive_manifest_sha256": "d68e86580fd9063b07f6e92eb8df8daf1afc9ede0b97331774f44cfd9b3d7483",
+  "native_manifest_files_verified": 9,
+  "native_probe_test_sha256": "cf88d3e4276aa60007a5279637d0233f272d6670fa84cd1214e7d4b11c028575",
+  "historical_receipts_unchanged": true,
+  "portable_skill_unchanged": true,
+  "resolution_manifest": {
+    "conductor/architecture/README.md": "dc7d33c69235c97e3e87142db34cf1163e8f272d3b06698ad8bf6284cf70dbfe",
+    "conductor/integration-map.json": "59f4b2b1449a986af019dd2e207c4312d2dc940168918b60356991f2b2187363",
+    "conductor/tracks/cognitive-autopsy_20261107/index.md": "85050737d53f0acfb73cd4dab536446fbf908f935ed485e5ee8507dd8c5f22d6",
+    "pyproject.toml": "51aaef30b931928d57cf0fbdd489b84953482a870e17e49254b247d7acb02bf6",
+    "quality/README.md": "dc3596056c3807822afb89450075e35a3367dd501d4208ea3c95978ae23d0bef",
+    "tests/test_coverage_inputs.py": "8bf8ff1c7c4fddccc63d18df65fef69803ed6ec741f791073b73f47b8d7a38ea",
+    "tests/test_full_validation.py": "cc91ca1940930b9d029769efabd6863e2594f363abeecdf2f6f2c9351c65f825",
+    "tests/test_quality_gate.py": "db183d5811da42f43edd4bfdb8e51d88dcca5b90207995e7138fd2212b8ab766",
+    "tools/coverage_inputs.py": "7ccb806582751d896e6679a5a022281c71203e265186e20e80f9945de30764f6",
+    "tools/full_validation.py": "91e18390eb9636949a70bfb99aae6b3e42b4e0df1c73cb44db5425784255a6e9",
+    "tools/quality_gate.py": "45d9fdfdbaf51eddb5945ab25eb35020ea148bd512ba101307c000e00d8344f6",
+    "uv.lock": "b85eae95ec2e1810b8e137447e6995ce4e0fe681b9a98500a81e2ad1d9506137"
+  },
+  "resolution_manifest_sha256": "ddb3d24bd2ca770c104fa45fb6f59cc1e5e36df18be147279be23b3d67576549",
+  "local_validation": {
+    "python": "3.15.2",
+    "platform": "Linux",
+    "locked_sync": {
+      "exit_code": 0,
+      "resolved_packages": 52,
+      "external_records_unchanged": 51
+    },
+    "repository_validation": {
+      "command": "uv run python -m tools.validate_repository",
+      "exit_code": 0,
+      "log_sha256": "c6270ec9aa35487c50d976a1825261ed5012afc09d39dfb06a301db5480d32f2"
+    },
+    "full_validation": {
+      "command": "uv run python -m tools.full_validation",
+      "exit_code": 1,
+      "pre_pytest_gates_passed": 11,
+      "regression_benchmark_passed": 7,
+      "pytest_collected": 5364,
+      "pytest_passed": 5301,
+      "pytest_failed": 52,
+      "pytest_skipped": 11,
+      "pytest_warnings": 1,
+      "pytest_seconds": 134.66,
+      "branch_enabled_coverage_percent": 94.4,
+      "coverage_floor_percent": 90,
+      "log_sha256": "2a221504e57bee55f98f319fcc4da0279817829c53376dfa0f0b313a8e959445",
+      "failure_boundary": "Unix-domain sockets are denied in this workspace; all 52 failures are in the four unchanged socket-dependent modules. Full-suite acceptance requires hosted execution.",
+      "failed_modules_match_both_parents": {
+        "tests/test_prospective_primary_session.py": {
+          "a984afc00d8d05ee30468b4108b08d605ce40bde": true,
+          "a9a322a0938d5f2f84b132163681f1fb37efecaa": true
+        },
+        "tests/test_prospective_server_session.py": {
+          "a984afc00d8d05ee30468b4108b08d605ce40bde": true,
+          "a9a322a0938d5f2f84b132163681f1fb37efecaa": true
+        },
+        "tests/test_prospective_study_controller.py": {
+          "a984afc00d8d05ee30468b4108b08d605ce40bde": true,
+          "a9a322a0938d5f2f84b132163681f1fb37efecaa": true
+        },
+        "tests/test_unix_http_capture.py": {
+          "a984afc00d8d05ee30468b4108b08d605ce40bde": true,
+          "a9a322a0938d5f2f84b132163681f1fb37efecaa": true
+        }
+      },
+      "groups": {
+        "spirometry": {
+          "passed": 349,
+          "failed": 0,
+          "skipped": 0
+        },
+        "cxr": {
+          "passed": 272,
+          "failed": 0,
+          "skipped": 0
+        },
+        "native_pdf": {
+          "passed": 44,
+          "failed": 0,
+          "skipped": 0
+        },
+        "gate_contracts": {
+          "passed": 98,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "receiving_conditions": [
+    "Successful current-head Quality matrix, all four branch databases and unchanged 90 percent union floor.",
+    "Ordinary protected merge enforcement; no bypass or inferred current protection requiredness.",
+    "Verified receiving commit/tree and its push workflows after integration."
+  ],
+  "offline_security": {
+    "owner": "https://github.com/edithatogo/repository-standards/issues/180",
+    "state": "unexecuted_external_dependency",
+    "caller_blob": "27006fd66c483e2a324d0a4314948270c414608f",
+    "reusable_workflow_revision": "36362fa872e4ce747266a6e795fcefa3dd343f67",
+    "runner_labels": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "ai-security-offline"
+    ],
+    "connected_host_available": false,
+    "prior_head_pr_run": 48946470997,
+    "prior_head_pr_job": 150543365991,
+    "prior_head_push_run": 48946465697,
+    "prior_head_push_job": 150543349396,
+    "prior_jobs_status": "queued_without_assigned_runner",
+    "protection_requiredness": "unverified; ordinary merge path must enforce current rules",
+    "controls_changed": false
+  },
+  "claims_withheld": [
+    "patient-data admission",
+    "clinical qualification",
+    "model qualification",
+    "generic vendor-layout support",
+    "offline runner qualification",
+    "parent study completion"
+  ]
+}
