@@ -70,3 +70,17 @@ def test_absolute_deadline_stops_running_synthetic_child() -> None:
     assert result["error"] == "deadline_exceeded"
     assert result["reaped"] is True
     assert result["execution_deadline_monotonic"] == deadline
+
+
+@pytest.mark.parametrize("offset", [0.0, 100.0, 1000.0])
+def test_absolute_deadline_translation_preserves_the_shorter_budget(
+    monkeypatch: pytest.MonkeyPatch, offset: float
+) -> None:
+    start = 100.0 + offset
+    monkeypatch.setattr(subject.time, "monotonic", lambda: start)
+    monkeypatch.setattr(subject.subprocess, "Popen", Mock(side_effect=OSError()))
+    for timeout, absolute_budget in ((2.0, 5.0), (5.0, 2.0), (2.0, 2.0)):
+        result = subject.capture_child(
+            ["/synthetic/python"], {}, timeout=timeout, deadline=start + absolute_budget
+        )
+        assert result["execution_deadline_monotonic"] == start + min(timeout, absolute_budget)
