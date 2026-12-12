@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "unaccepted_supporting_method_source_recovery",
+  "local_date": "2026-12-07",
+  "observed_at": "2026-12-07T11:06:01Z",
+  "clock_precision": "UTC capture clock immediately following web inspection and failed local byte retrieval; individual HTTP response timestamps not exposed",
+  "base": {
+    "pr": 256,
+    "head": "4c5b783c52f5407131e709d8693a7fab2bf52f58",
+    "source_register_blob": "f119451ce7f79b37ff0b91f59beb52ed716cd806",
+    "source_map_blob": "6586b264fd8f8a84c32eca1a757b3f8ce16a954d",
+    "prior_receipts": [
+      "conductor/research/death-review/policy-watch-20261207.json",
+      "conductor/research/death-review/policy-watch-20261207-historical-nsw.json"
+    ]
+  },
+  "provider": "ChatGPT public web search, official PDF text fetch and page screenshots; direct local curl attempted for bytes; GitHub connector for repository",
+  "query_log": [
+    "site:england.nhs.uk \"timeline mapping\" \"learning response toolkit\" xlsx",
+    "site:england.nhs.uk \"timeline mapping\" \"patient safety\" workbook xlsx",
+    "site:england.nhs.uk \"patient safety incident response standards\" \"PAR1465\"",
+    "site:england.nhs.uk/wp-content/uploads \"timeline mapping\" filetype:xlsx",
+    "site:england.nhs.uk/wp-content/uploads \"timeline-mapping\" PSIRF",
+    "NHS England PSIRF timeline mapping Excel toolkit download timeline-mapping.xlsx"
+  ],
+  "observations": [
+    {
+      "source_id": "NHS-PSIRF-PROPORTIONATE-GUIDE",
+      "title": "Guide to responding proportionately to patient safety incidents",
+      "issuer": "NHS England",
+      "jurisdiction": "UK-England",
+      "document_type": "supporting_method_guidance",
+      "urls": [
+        "https://www.england.nhs.uk/wp-content/uploads/2022/08/b1465-3-guide-to-responding-proportionately-to-patient-safety-incidents-v1.3.pdf",
+        "https://www.england.nhs.uk/publication/patient-safety-incident-response-framework-and-supporting-guidance/?dm_t=0%2C0%2C0%2C0%2C0",
+        "https://www.england.nhs.uk/publication/patient-safety-learning-response-toolkit/"
+      ],
+      "observed_status": "newly_retrieved_supporting_guide_not_established_as_new_publication_or_replacement",
+      "retrieved_at": "2026-12-07T11:06:01Z",
+      "retrieval_method": "ChatGPT public web search and official PDF text retrieval; cover and Table 5 screenshots inspected",
+      "retrieval_status": "full_text",
+      "access_scope": "public",
+      "rights": {
+        "handling": "links_and_original_mapping_only",
+        "redistribution_permission": "not_assumed",
+        "source_bytes_redistributed": false,
+        "branded_templates_copied": false
+      },
+      "byte_capture_sha256": null,
+      "hash_status": "local_DNS_failure_no_source_bytes_captured",
+      "document_id": "PAR1465 (publication approval reference)",
+      "version": "1.3",
+      "edition_month": "2025-09",
+      "publication_date": null,
+      "effective_date": null,
+      "review_date": null,
+      "pdf_page_count": 29,
+      "full_policy_text_verified": false,
+      "authority": "supporting_method_guidance_not_Australian_policy_or_incident_specific_applicability",
+      "verified_locators": {
+        "edition": "Cover (PDF page 1), version 1.3, September 2025; printed approval reference PAR1465.",
+        "timeline_mapping": "Table 5, printed page 15 (PDF page 16): maintain an evolving incident narrative, retain information gaps and develop early lines of enquiry.",
+        "work_system_scan": "Table 5, printed page 15 (PDF page 16): examine work-system barriers and facilitators separately from the chronology."
+      },
+      "access_limit": "Full PDF text returned by web fetch; cover and Table 5 visually inspected. Not a comprehensive edition or full-policy audit; local DNS failed for raw bytes. Separate learning response toolkit workbook remains uninspected.",
+      "uncertainty": [
+        "Not evidence of the separate workbook's exact URL, version, fields, formulas, layout, rights or conformance.",
+        "Supporting guide edition date is a month; day-level publication, effective and review dates are not established.",
+        "No replacement or newly published edition established by this discovery. Do not import English response thresholds into other jurisdictions or automate applicability."
+      ],
+      "related_source_ids": [
+        "NHS-PSIRF-STANDARDS",
+        "NHS-LEARNING-TOOLKIT"
+      ],
+      "latest_watch_receipt": "conductor/research/death-review/policy-watch-20261207-nhs-method.json"
+    }
+  ],
+  "related_observations": [
+    {
+      "source_id": "NHS-PSIRF-STANDARDS",
+      "url": "https://www.england.nhs.uk/long-read/patient-safety-incident-response-standards/",
+      "access": "indexed official text; direct page JavaScript robot-verification wall",
+      "version": "1.3",
+      "updated_date": "2026-01-29",
+      "change": "No new version established; existing unresolved direct-access observation retained."
+    },
+    {
+      "source_id": "NHS-LEARNING-TOOLKIT",
+      "url": "https://www.england.nhs.uk/publication/patient-safety-learning-response-toolkit/",
+      "access": "indexed listing; direct page JavaScript robot-verification wall",
+      "listed_workbook_size": "79 KB",
+      "updated_date": "2025-03-03",
+      "change": "Workbook URL, bytes, worksheet structure, version and rights remain unverified. The newly retrieved supporting guide does not resolve the workbook gap."
+    }
+  ],
+  "retrieval_failures": [
+    {
+      "url": "https://www.england.nhs.uk/wp-content/uploads/2022/08/b1465-3-guide-to-responding-proportionately-to-patient-safety-incidents-v1.3.pdf",
+      "result": "Direct local curl exited 6: Could not resolve host www.england.nhs.uk; no raw PDF bytes or digest obtained."
+    }
+  ],
+  "method_implication": "Original mapping only: preserve a revisionable factual chronology and explicit unanswered questions, separate from work-system analysis. This supports the existing timeline study, not a copied template or new runtime rule.",
+  "affected_work_packages": [
+    "CAW02",
+    "CAW04",
+    "CAW08",
+    "FAW18",
+    "DR-05",
+    "DR-11"
+  ],
+  "searchright_executed": false,
+  "offline_policy_watch_executed": false,
+  "automatic_policy_acceptance": false,
+  "clinical_thresholds_modified": false,
+  "source_bytes_redistributed": false,
+  "clinical_data_used": false,
+  "validation": {
+    "prior_head": "4c5b783c52f5407131e709d8693a7fab2bf52f58",
+    "prior_hosted_workflows_passed": [
+      "Quality",
+      "Dependency Review",
+      "Privacy and secrets",
+      "Mermaid diagram extensions",
+      "OpenGrep SAST pilot"
+    ],
+    "prior_offline_security": "queued; shared infrastructure issue edithatogo/repository-standards#180; not a pass",
+    "structural_guards": [
+      "all 25 prior source rows preserved verbatim; one distinct source identity appended",
+      "existing standards and toolkit rows unchanged",
+      "unchanged rule withholding and policy-engine status",
+      "original evidence receipts unchanged"
+    ],
+    "limits": "No locked local checkout, actual Python comparator replay, complete source audit or independent panel. Prior hosted results apply to prior head, not this continuation."
+  }
+}

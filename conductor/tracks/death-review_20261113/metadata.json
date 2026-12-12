@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-12T20:03:13Z",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-07",
   "workstream": "data-models-evaluation",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/126",
@@ -68,8 +68,9 @@
   ],
   "source_register": "../../research/death-review/sources.json",
   "open_source_questions": [
-    "Incident-specific PD2026_036 applicability and current local implementation instruments remain with the Track 14 profile owner.",
-    "QH-HSDGDL-032-2 effective-date conflict",
+    "PD2026_036: 1 December full-text capture and hash retained; 7 December re-verification failed, indexed dates/status conflict with CEC; effective arrangements and incident-specific applicability remain open.",
+    "PD2020_047: SESLHD-hosted historical PDF text available; cover review date/status differ from central indexed cover, raw bytes unavailable, exact incident-time edition unresolved.",
+    "QH-HSDGDL-032-2 effective-date and authorising-directive identifier conflicts",
     "Current local HHS M&M/mortality instrument and NSW screening-tool version",
     "Current specialty destinations during NSW programme/committee transitions"
   ],
@@ -97,6 +98,34 @@
         "Current local HHS M&M/mortality instrument and NSW screening-tool version",
         "Current specialty destinations during NSW programme/committee transitions"
       ]
+    },
+    {
+      "observed_on": "2026-12-02",
+      "questions": [
+        "Incident-specific PD2026_036 applicability and current local implementation instruments remain with the Track 14 profile owner.",
+        "QH-HSDGDL-032-2 effective-date conflict",
+        "Current local HHS M&M/mortality instrument and NSW screening-tool version",
+        "Current specialty destinations during NSW programme/committee transitions"
+      ]
     }
-  ]
+  ],
+  "policy_watch_reconciliation": {
+    "date": "2026-12-07",
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/256",
+    "receipt": "../../research/death-review/policy-watch-20261207.json",
+    "historical_recovery_receipt": "../../research/death-review/policy-watch-20261207-historical-nsw.json",
+    "status": "review_only_pending_receiving",
+    "blocked_source_tasks": [
+      "DR-01",
+      "DR-02"
+    ],
+    "open_consumer_tasks": [
+      "DR-11",
+      "DR-20",
+      "FAW18"
+    ],
+    "scientific_track_complete": false,
+    "automatic_policy_acceptance": false,
+    "scope": "Source observation and retrieval only. Earlier verification and reconciliation receipts remain historical; no runtime rule or scientific acceptance."
+  }
 }
