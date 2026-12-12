@@ -1,0 +1,166 @@
+"""Keep the optional Colab and deterministic maintenance callers bounded."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import yaml
+
+from tools.json_shapes import JsonObject, object_rows, require_object
+
+WORKFLOWS = Path(__file__).parents[1] / ".github/workflows"
+STANDARDS = "32e2544bd6097713662168dd97ba19c784e5bde0"
+COLAB_SOURCE = "43b8ae016f57a61779b6a6916c8625f49efa9f3c"
+
+
+def _workflow(name: str) -> JsonObject:
+    raw = (WORKFLOWS / name).read_text(encoding="utf-8")
+    # Quote the Actions trigger key for YAML 1.1 readers.
+    value: object = yaml.safe_load(raw.replace("\non:\n", "\n'on':\n", 1))
+    return require_object(value, context="workflow")
+
+
+def _job(workflow: JsonObject, name: str) -> JsonObject:
+    jobs = require_object(workflow["jobs"], context="jobs")
+    assert set(jobs) == {name}
+    return require_object(jobs[name], context="job")
+
+
+def _pinned_steps(job: JsonObject) -> list[JsonObject]:
+    assert not {"environment", "container", "services", "strategy", "secrets", "env"} & job.keys()
+    steps = object_rows(job["steps"])
+    for step in steps:
+        action = step.get("uses")
+        if action is not None:
+            assert isinstance(action, str)
+            assert re.fullmatch(r"[\w/-]+@[0-9a-f]{40}", action)
+        assert "continue-on-error" not in step
+        assert "secrets." not in str(step)
+        assert "inputs." not in str(step)
+    return steps
+
+
+def test_colab_preflight_is_manual_opt_in_and_credential_free() -> None:
+    workflow = _workflow("colab-qualification-preflight.yml")
+    assert workflow["on"] == {"workflow_dispatch": None}
+    assert workflow["permissions"] == {"contents": "read"}
+    job = _job(workflow, "preflight")
+    assert job["if"] == (
+        "github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/master' && "
+        "github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && "
+        "vars.COLAB_PREFLIGHT_ENABLED == 'true'"
+    )
+    assert job["timeout-minutes"] == 8
+    assert "permissions" not in job
+    assert workflow["concurrency"] == {
+        "group": "optional-colab-qualification-preflight",
+        "cancel-in-progress": False,
+    }
+    steps = _pinned_steps(job)
+    assert len(steps) == 4
+    assert all("env" not in step for step in steps)
+    assert steps[1]["with"] == {
+        "repository": "edithatogo/liquid-finetune",
+        "ref": COLAB_SOURCE,
+        "path": "colab-qualification",
+        "persist-credentials": False,
+        "submodules": False,
+        "fetch-depth": 1,
+    }
+    assert steps[2]["with"] == {"python-version": "3.12"}
+    assert steps[3]["working-directory"] == "colab-qualification"
+    assert steps[3]["shell"] == "bash"
+    assert steps[3]["run"] == "\n".join(
+        [
+            "set -euo pipefail",
+            "umask 077",
+            f"test \"$(git rev-parse HEAD)\" = '{COLAB_SOURCE}'",
+            "printf 'Qualification source: %s\\n' \"$(git rev-parse HEAD)\"",
+            "python --version",
+            "for suite in test_colab_ci.py test_public_lifecycle.py test_cpu_qualification.py; do",
+            '  env -i PATH="$PATH" HOME="$RUNNER_TEMP" TMPDIR="$RUNNER_TEMP" PYTHONNOUSERSITE=1 \\',
+            '    timeout --kill-after=10s 180s python -B "fork-qualification/$suite" -v',
+            "done",
+            "",
+        ]
+    )
+
+
+def test_maintenance_plan_reuses_pinned_central_code_without_write_authority() -> None:
+    workflow = _workflow("pr-integration-plan.yml")
+    assert workflow["on"] == {
+        "schedule": [{"cron": "17 */6 * * *"}],
+        "workflow_dispatch": None,
+        "push": {"branches": ["master"]},
+    }
+    assert workflow["permissions"] == {"contents": "read"}
+    job = _job(workflow, "plan")
+    assert job["if"] == (
+        "github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/master' && "
+        "github.event.repository.default_branch == 'master'"
+    )
+    assert job["permissions"] == {
+        "contents": "read",
+        "pull-requests": "read",
+        "checks": "read",
+        "statuses": "read",
+    }
+    assert job["timeout-minutes"] == 10
+    assert workflow["concurrency"] == {
+        "group": "pr-integration-plan",
+        "cancel-in-progress": False,
+    }
+    steps = _pinned_steps(job)
+    assert len(steps) == 7
+    assert steps[1]["with"] == {
+        "repository": "edithatogo/repository-standards",
+        "ref": STANDARDS,
+        "persist-credentials": False,
+        "submodules": False,
+        "fetch-depth": 1,
+        "path": "standards",
+    }
+    assert steps[3]["run"] == (
+        "set -euo pipefail\n"
+        f"test \"$(git -C standards rev-parse HEAD)\" = '{STANDARDS}'\n"
+        "PYTHONPATH=standards/scripts python -m unittest discover -s standards/tests "
+        "-p test_pr_integration_plan.py -v\n"
+    )
+    assert steps[4]["env"] == {"GH_TOKEN": "${{ github.token }}"}
+    observation = steps[4]["run"]
+    assert isinstance(observation, str)
+    assert 'gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 101' in observation
+    assert 'head -c 4194305 > "$RUNNER_TEMP/pr-observations.json"' in observation
+    assert steps[5]["env"] == {"DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}"}
+    plan = steps[5]["run"]
+    assert isinstance(plan, str)
+    assert "python standards/scripts/pr_integration_plan.py" in plan
+    assert '--revision "$(git -C standards rev-parse HEAD)"' in plan
+    assert '--default-branch "$DEFAULT_BRANCH"' in plan
+    for step in steps:
+        assert "gh pr merge" not in str(step)
+        assert "gh run rerun" not in str(step)
+        assert "git push" not in str(step)
+    assert require_object(steps[6]["with"], context="artifact")["path"] == (
+        "${{ runner.temp }}/pr-integration-plan.json"
+    )
+
+
+def test_conflict_observer_keeps_completed_only_wakeup_and_read_only_pin() -> None:
+    workflow = _workflow("merge-conflict-reconcile.yml")
+    triggers = require_object(workflow["on"], context="triggers")
+    assert require_object(triggers["workflow_run"], context="wakeup")["types"] == ["completed"]
+    assert workflow["permissions"] == {"contents": "read", "pull-requests": "read"}
+    job = _job(workflow, "reconcile")
+    assert set(job) == {"if", "uses", "with"}
+    pin = require_object(job["with"], context="pin")["standards_revision"]
+    assert isinstance(pin, str)
+    assert re.fullmatch(r"[0-9a-f]{40}", pin)
+    assert job["uses"] == (
+        "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@"
+        + pin
+    )
+    guard = job["if"]
+    assert isinstance(guard, str)
+    assert "github.event.workflow_run.name != 'Merge conflict reconciliation'" in guard
