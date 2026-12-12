@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import shutil
+import subprocess
 import sys
 from dataclasses import replace
 from hashlib import sha256
@@ -379,6 +380,29 @@ def test_real_local_ocr_reads_faded_skewed_synthetic_triplet(tmp_path: Path) -> 
     corrupted = corrupt_ph(extraction)
     assert any("7.48" in line.text for line in corrupted.lines)
     assert corrupted.source_sha256 == extraction.source_sha256
+
+
+def test_process_exit_during_cleanup_preserves_timeout_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    original_kill = subprocess.Popen[bytes].kill
+    killed = False
+
+    def exit_before_kill_returns(process: subprocess.Popen[bytes]) -> None:
+        nonlocal killed
+        original_kill(process)
+        killed = True
+        raise ProcessLookupError("process exited during cleanup")
+
+    monkeypatch.setattr(subprocess.Popen, "kill", exit_before_kill_returns)
+    with pytest.raises(ValueError, match="local OCR process timed out"):
+        imaging.run_ocr_process(
+            [sys.executable, "-c", "import time; time.sleep(10)"],
+            stdout=tmp_path / "stdout",
+            stderr=tmp_path / "stderr",
+            timeout_seconds=0.03,
+        )
+    assert killed
 
 
 @pytest.mark.parametrize("kind", ["exit", "timeout", "output"])

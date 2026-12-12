@@ -112,7 +112,8 @@ def validate_shape(value: object, definition: str) -> None:
     if len(encoded) > 1_048_576:
         raise ValueError("blood-gas JSON exceeds 1 MiB")
     schema: object = _load_schema()
-    document = require_object(schema, context="blood-gas schema")
+    # Definitions remain shared and read-only; each caller owns its root $ref.
+    document = require_object(schema, context="blood-gas schema").copy()
     document["$ref"] = f"#/$defs/{definition}"
     # Narrow only jsonschema's supported validator API, not unchecked input data.
     validator = cast("_SchemaValidator", Draft202012Validator(document))

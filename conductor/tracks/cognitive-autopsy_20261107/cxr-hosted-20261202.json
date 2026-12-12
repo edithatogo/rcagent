@@ -1,0 +1,655 @@
+{
+  "schema_version": "1.0",
+  "status": "hosted_quality_passed_owner_integration_pending",
+  "client_date": "2026-12-02",
+  "date_basis": "Australia/Brisbane",
+  "original_local_receipt": "conductor/tracks/cognitive-autopsy_20261107/cxr-verification-20261202.json",
+  "pull_request": "https://github.com/edithatogo/rcagent/pull/232",
+  "branch": "feat/cxr-evidence-adapter-20261202",
+  "integrated_master": "341b35780e42bfa109346b0164b3c643bc86b42b",
+  "tested_source": {
+    "local_commit": "74fc7ae2bef9451199b9666c8a61af89111bbe27",
+    "remote_commit": "a93f4fe3666ec23433ed9217d8b92e319f34e39f",
+    "tree": "01a522d63f34b5754c2f95259521a6bc4b599c2d"
+  },
+  "publication_provenance": {
+    "reason": "Connected GitHub service recreated commit metadata; every published tree matched its corresponding reviewed local tree. ADR-first order and merge parents were retained.",
+    "commits": [
+      {
+        "local": "e7e1ead476834bade08e718b9216eaf587c076d6",
+        "remote": "11ba9be953a4a018fba0757391f60a83195134b7",
+        "tree": "6b06e4e01413422991173961f95a6ebe4e2fafb0"
+      },
+      {
+        "local": "ee4419057566f0ae80e2a357220e62156fe3429d",
+        "remote": "1a3335e33670ea881aee3db3ec17e05cfe6f7fc8",
+        "tree": "0cd965e3d919866863f2312d8fa5910d04847803"
+      },
+      {
+        "local": "fdf5b75a2852331fbf0f31af9a4edd9f46a45586",
+        "remote": "b4f4b697465217ac3af9a0e76d568d12dc4b35b4",
+        "tree": "811e707c84692d9a584e7e09c99beff9e8919be2"
+      },
+      {
+        "local": "510a65a42f4c09c1be63dc7a63059e6a5d643f6a",
+        "remote": "7b46685ba88ffae095778a8c32c62b24c3cbe73b",
+        "tree": "1f45051c95227222571aa3b95ecfdd05e04e52cc"
+      },
+      {
+        "local": "d783942d0f73745036a341792fad7c44180eca3f",
+        "remote": "f217c25deadb7913cbc63c01cbb48851bc0c3692",
+        "tree": "97c9240d8e6ab3e4db791c183ac85286a7f54584"
+      },
+      {
+        "local": "74fc7ae2bef9451199b9666c8a61af89111bbe27",
+        "remote": "a93f4fe3666ec23433ed9217d8b92e319f34e39f",
+        "tree": "01a522d63f34b5754c2f95259521a6bc4b599c2d"
+      }
+    ]
+  },
+  "initial_hosted_quality": {
+    "run_id": 46760562906,
+    "url": "https://github.com/edithatogo/rcagent/actions/runs/46760562906",
+    "status": "completed",
+    "conclusion": "success",
+    "source_head": "f217c25deadb7913cbc63c01cbb48851bc0c3692",
+    "integration_commit": "b028cb854265cda81d84d3fd7e5a2bfec0d0cbcf",
+    "base": "341b35780e42bfa109346b0164b3c643bc86b42b",
+    "does_not_validate_subsequent_source_repair": true,
+    "matrix": [
+      {
+        "platform": "ubuntu-latest",
+        "python": "3.15.2",
+        "passed": 4316,
+        "failed": 0,
+        "skipped": 0,
+        "branch_coverage_percent": 94.79
+      },
+      {
+        "platform": "ubuntu-latest",
+        "python": "3.11.18",
+        "passed": 4316,
+        "failed": 0,
+        "skipped": 0,
+        "branch_coverage_percent": 94.79
+      },
+      {
+        "platform": "macos-latest",
+        "python": "3.15.2",
+        "passed": 4316,
+        "failed": 0,
+        "skipped": 0,
+        "branch_coverage_percent": 94.81
+      },
+      {
+        "platform": "windows-latest",
+        "python": "3.15.2",
+        "passed": 4055,
+        "failed": 0,
+        "skipped": 261,
+        "coverage_floor": "existing combined-matrix policy"
+      }
+    ],
+    "complete_coverage": {
+      "required_inputs": 4,
+      "validated_inputs": 4,
+      "floor_percent": 90,
+      "result": "passed",
+      "displayed_rounded_percent": 95
+    },
+    "mutation": {
+      "killed": 24,
+      "total": 24,
+      "excluded_verdicts": 0
+    },
+    "profile": {
+      "iterations": 300,
+      "result": "passed"
+    },
+    "log_evidence": [
+      {
+        "key": "linux_python3152",
+        "job_id": 143047708674,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46760562906/job/143047708674",
+        "selected_log_lines": [
+          "2026-12-01T22:31:39.6025018Z 0 errors, 0 warnings, 0 notes",
+          "2026-12-01T22:31:46.4550116Z Repository governance validation passed.",
+          "2026-12-01T22:31:55.3329940Z platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.6.0",
+          "2026-12-01T22:31:55.3332226Z collected 4316 items",
+          "2026-12-01T22:35:31.8245905Z TOTAL                                        16352    650   6158    493    95%",
+          "2026-12-01T22:35:31.8246923Z Required test coverage of 90.0% reached. Total coverage: 94.79%",
+          "2026-12-01T22:35:31.8247343Z ================= 4316 passed, 1 warning in 222.63s (0:03:42) =================="
+        ]
+      },
+      {
+        "key": "linux_python311",
+        "job_id": 143047708841,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46760562906/job/143047708841",
+        "selected_log_lines": [
+          "2026-12-01T22:31:31.0506511Z 0 errors, 0 warnings, 0 notes",
+          "2026-12-01T22:31:35.5529098Z Repository governance validation passed.",
+          "2026-12-01T22:31:42.8588061Z platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0",
+          "2026-12-01T22:31:42.8589800Z collected 4316 items",
+          "2026-12-01T22:35:54.1303586Z TOTAL                                        16352    650   6158    493    95%",
+          "2026-12-01T22:35:54.3143755Z Required test coverage of 90.0% reached. Total coverage: 94.79%",
+          "2026-12-01T22:35:54.3145168Z ======================= 4316 passed in 257.35s (0:04:17) ======================="
+        ]
+      },
+      {
+        "key": "macos_python3152",
+        "job_id": 143047708492,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46760562906/job/143047708492",
+        "selected_log_lines": [
+          "2026-12-01T22:32:03.9828920Z 0 errors, 0 warnings, 0 notes",
+          "2026-12-01T22:32:10.5857020Z Repository governance validation passed.",
+          "2026-12-01T22:32:17.0409790Z platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.6.0",
+          "2026-12-01T22:32:17.0411840Z collected 4316 items",
+          "2026-12-01T22:35:57.5169150Z TOTAL                                        16352    647   6158    492    95%",
+          "2026-12-01T22:35:57.5170630Z Required test coverage of 90.0% reached. Total coverage: 94.81%",
+          "2026-12-01T22:35:57.5171180Z ================= 4316 passed, 1 warning in 224.86s (0:03:44) =================="
+        ]
+      },
+      {
+        "key": "windows_python3152",
+        "job_id": 143047708534,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46760562906/job/143047708534",
+        "selected_log_lines": [
+          "2026-12-01T22:32:07.5266974Z 0 errors, 0 warnings, 0 notes\r",
+          "2026-12-01T22:32:12.5505400Z Repository governance validation passed.\r",
+          "2026-12-01T22:32:19.0581228Z platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.6.0\r",
+          "2026-12-01T22:32:19.0582358Z collected 4316 items\r",
+          "2026-12-01T22:35:56.0720576Z TOTAL                                        16352   1435   6158    482    90%\r",
+          "2026-12-01T22:35:56.0721549Z ========== 4055 passed, 261 skipped, 1 warning in 221.18s (0:03:41) ===========\r"
+        ]
+      },
+      {
+        "key": "combined_coverage",
+        "job_id": 143050860774,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46760562906/job/143050860774",
+        "selected_log_lines": [
+          "2026-12-01T22:36:28.7739142Z Validated branch measurements from all 4 required matrix members.",
+          "2026-12-01T22:36:30.4726019Z TOTAL                                        16352    643   6158    486    95%"
+        ]
+      },
+      {
+        "key": "mutation",
+        "job_id": 143047708678,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46760562906/job/143047708678",
+        "selected_log_lines": [
+          "2026-12-01T22:31:32.6841609Z Mutation gate: 24/24 killed (100%); no excluded verdicts"
+        ]
+      },
+      {
+        "key": "profile",
+        "job_id": 143047708717,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46760562906/job/143047708717",
+        "selected_log_lines": [
+          "2026-12-01T22:32:09.3411416Z {\"data_class\": \"synthetic\", \"fixture_sha256\": \"sha256:25f159bebf270234e21ba3bba6efd13a6bf522157eb323cacef4511b53345f88\", \"iterations\": 300, \"schema_version\": \"1.0\", \"wall_seconds\": 15.212596, \"workload\": \"schema-validation-and-provenance-round-trip\"}",
+          "2026-12-01T22:32:09.7132974Z Scalene measurement: 300 completed synthetic round-trips; 16.243s; reported allocation footprint 5.009 MB"
+        ]
+      }
+    ]
+  },
+  "review_repair": {
+    "reproduced_before_fix": "Valid quality-abstention receipt with reasons reversed failed with inconsistent CXR quality abstention status.",
+    "fix": "Sort and bind the checked abstention list before all integrity comparisons.",
+    "additional_clarity": "Numeric guard narrows with isinstance before excluding bool and numeric subclasses by exact type.",
+    "local_validation": {
+      "python": "3.15.2",
+      "command": "uv run --no-sync python -m pytest tests/test_cxr_images.py tests/test_cxr_evidence.py tests/test_cxr_overlay.py tests/test_cxr_review_regressions.py --cov=adapters/cxr_evidence --cov-report=term-missing -q",
+      "passed": 200,
+      "failed": 0,
+      "branch_coverage_percent": 91.51,
+      "ruff": "passed",
+      "format": "passed",
+      "ty": "passed",
+      "basedpyright": {
+        "errors": 0,
+        "warnings": 0,
+        "notes": 0
+      },
+      "independent_regressions_passed": 5,
+      "independent_numeric_probe": {
+        "rejected": 9,
+        "accepted": 4
+      }
+    },
+    "other_review_findings": [
+      {
+        "topic": "PNG signature",
+        "classification": "No demonstrated public bypass",
+        "evidence": "Public admit_image and constructor/revalidation reject a corrupted signature; private envelope helper assumes the dispatcher precondition."
+      },
+      {
+        "topic": "DICOM scalar rendering",
+        "classification": "Measured limitation; no demonstrated correctness or resource-boundary defect",
+        "evidence": "One synthetic near-limit measurement; no latency SLA or qualified replacement renderer."
+      }
+    ]
+  },
+  "current_hosted_quality": {
+    "run_id": 46761931309,
+    "url": "https://github.com/edithatogo/rcagent/actions/runs/46761931309",
+    "source_head": "a93f4fe3666ec23433ed9217d8b92e319f34e39f",
+    "integration_commit": "24ca2182b5a916d3c33f4cfc8b68e36290d35395",
+    "base": "341b35780e42bfa109346b0164b3c643bc86b42b",
+    "status": "completed",
+    "conclusion": "success",
+    "matrix": [
+      {
+        "platform": "ubuntu-latest",
+        "python": "3.15.2",
+        "passed": 4321,
+        "failed": 0,
+        "skipped": 0,
+        "branch_coverage_percent": 94.8
+      },
+      {
+        "platform": "ubuntu-latest",
+        "python": "3.11.18",
+        "passed": 4321,
+        "failed": 0,
+        "skipped": 0,
+        "branch_coverage_percent": 94.8
+      },
+      {
+        "platform": "macos-latest",
+        "python": "3.15.2",
+        "passed": 4321,
+        "failed": 0,
+        "skipped": 0,
+        "branch_coverage_percent": 94.82
+      },
+      {
+        "platform": "windows-latest",
+        "python": "3.15.2",
+        "passed": 4060,
+        "failed": 0,
+        "skipped": 261,
+        "coverage_floor": "existing combined-matrix policy"
+      }
+    ],
+    "complete_coverage": {
+      "validated_inputs": 4,
+      "required_inputs": 4,
+      "floor_percent": 90,
+      "result": "passed",
+      "displayed_rounded_percent": 95
+    },
+    "mutation": {
+      "killed": 24,
+      "total": 24,
+      "excluded_verdicts": 0
+    },
+    "profile": {
+      "iterations": 300,
+      "result": "passed"
+    },
+    "jobs": [
+      {
+        "id": 143052513654,
+        "name": "Release boundary mutation gate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143052514052,
+        "name": "Synthetic CPU and memory profile",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143052514142,
+        "name": "Python validation (3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143052514242,
+        "name": "Prose lint (Vale)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143052514347,
+        "name": "validate (windows-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143052514460,
+        "name": "Python validation (3.15.2)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143052514518,
+        "name": "validate (macos-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143057246515,
+        "name": "Complete matrix branch coverage",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143057511926,
+        "name": "validate (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "log_evidence": [
+      {
+        "key": "linux_python3152",
+        "job_id": 143052514460,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46761931309/job/143052514460",
+        "selected_log_lines": [
+          "2026-12-01T22:39:27.0119114Z 0 errors, 0 warnings, 0 notes",
+          "2026-12-01T22:39:33.1946132Z Repository governance validation passed.",
+          "2026-12-01T22:39:42.2173169Z platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.6.0",
+          "2026-12-01T22:39:42.2175540Z collected 4321 items",
+          "2026-12-01T22:42:58.2214423Z TOTAL                                        16353    649   6158    492    95%",
+          "2026-12-01T22:42:58.2215615Z Required test coverage of 90.0% reached. Total coverage: 94.80%",
+          "2026-12-01T22:42:58.2216109Z ================= 4321 passed, 1 warning in 201.92s (0:03:21) =================="
+        ]
+      },
+      {
+        "key": "linux_python311",
+        "job_id": 143052514142,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46761931309/job/143052514142",
+        "selected_log_lines": [
+          "2026-12-01T22:39:26.5705231Z 0 errors, 0 warnings, 0 notes",
+          "2026-12-01T22:39:33.1935834Z Repository governance validation passed.",
+          "2026-12-01T22:39:44.4282453Z platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0",
+          "2026-12-01T22:39:44.4284726Z collected 4321 items",
+          "2026-12-01T22:46:44.7082879Z TOTAL                                        16353    649   6158    492    95%",
+          "2026-12-01T22:46:45.0155883Z Required test coverage of 90.0% reached. Total coverage: 94.80%",
+          "2026-12-01T22:46:45.0157093Z ======================= 4321 passed in 429.92s (0:07:09) ======================="
+        ]
+      },
+      {
+        "key": "macos_python3152",
+        "job_id": 143052514518,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46761931309/job/143052514518",
+        "selected_log_lines": [
+          "2026-12-01T22:39:29.0033750Z 0 errors, 0 warnings, 0 notes",
+          "2026-12-01T22:39:34.1995540Z Repository governance validation passed.",
+          "2026-12-01T22:39:39.6876400Z platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.6.0",
+          "2026-12-01T22:39:39.6912500Z collected 4321 items",
+          "2026-12-01T22:42:27.4302290Z TOTAL                                        16353    646   6158    491    95%",
+          "2026-12-01T22:42:27.4305420Z Required test coverage of 90.0% reached. Total coverage: 94.82%",
+          "2026-12-01T22:42:27.4309780Z ================= 4321 passed, 1 warning in 171.54s (0:02:51) =================="
+        ]
+      },
+      {
+        "key": "windows_python3152",
+        "job_id": 143052514347,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46761931309/job/143052514347",
+        "selected_log_lines": [
+          "2026-12-01T22:39:49.6709415Z 0 errors, 0 warnings, 0 notes\r",
+          "2026-12-01T22:39:56.3215586Z Repository governance validation passed.\r",
+          "2026-12-01T22:40:04.5147199Z platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.6.0\r",
+          "2026-12-01T22:40:04.5149159Z collected 4321 items\r",
+          "2026-12-01T22:44:50.8158593Z TOTAL                                        16353   1434   6158    481    90%\r",
+          "2026-12-01T22:44:50.8159806Z ========== 4060 passed, 261 skipped, 1 warning in 291.83s (0:04:51) ===========\r"
+        ]
+      },
+      {
+        "key": "combined_coverage",
+        "job_id": 143057246515,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46761931309/job/143057246515",
+        "selected_log_lines": [
+          "2026-12-01T22:47:08.3048929Z Validated branch measurements from all 4 required matrix members.",
+          "2026-12-01T22:47:10.0026252Z TOTAL                                        16353    642   6158    485    95%"
+        ]
+      },
+      {
+        "key": "mutation",
+        "job_id": 143052513654,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46761931309/job/143052513654",
+        "selected_log_lines": [
+          "2026-12-01T22:39:22.7578053Z Mutation gate: 24/24 killed (100%); no excluded verdicts"
+        ]
+      },
+      {
+        "key": "profile",
+        "job_id": 143052514052,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/46761931309/job/143052514052",
+        "selected_log_lines": [
+          "2026-12-01T22:39:59.2564752Z {\"data_class\": \"synthetic\", \"fixture_sha256\": \"sha256:25f159bebf270234e21ba3bba6efd13a6bf522157eb323cacef4511b53345f88\", \"iterations\": 300, \"schema_version\": \"1.0\", \"wall_seconds\": 20.691418, \"workload\": \"schema-validation-and-provenance-round-trip\"}",
+          "2026-12-01T22:39:59.5588098Z Scalene measurement: 300 completed synthetic round-trips; 21.629s; reported allocation footprint 5.053 MB"
+        ]
+      }
+    ]
+  },
+  "synthetic_timing_observation": {
+    "clock": "time.perf_counter",
+    "dependencies": {
+      "Pillow": "13.0.0",
+      "pydicom": "3.0.2"
+    },
+    "execution_command": "uv run --no-sync python - (script supplied on stdin)",
+    "input": {
+      "encoding": "DICOM Part10 ExplicitVRLittleEndian; unsigned16 MONOCHROME2; LINEAR centre32768 width65536; slope1 intercept0",
+      "height": 4095,
+      "origin": "invented_synthetic",
+      "pixel_count": 16773120,
+      "recipe": "Create phantom_dicom(64,64,bits=16); split group0002 into FileMetaDataset; set Rows4095 and Columns4096; replace PixelData with little-endian unsigned word32768 repeated4096*4095 times; encode through write_dicom_dataset. No original images or patient material.",
+      "source_bytes": 33546836,
+      "source_sha256": "4131b4437d7df4a838dec2599e7f68ad61265367d32bca91183c04f0c64316ea",
+      "width": 4096
+    },
+    "interpreter": {
+      "implementation": "CPython",
+      "sysconfig_version": "3.15",
+      "version": "3.15.2 (main, Nov 11 2026, 00:19:20) [Clang 23.1.3 ]",
+      "version_info": [
+        3,
+        15,
+        2
+      ]
+    },
+    "limitations": [
+      "One workload and one timing run; no repeated-run variance or peak-memory measurement.",
+      "Input preparation is outside measured operation durations.",
+      "No device-generalised throughput, minimum-memory or SLA claim.",
+      "PNG signature is already enforced at public admission and revalidation boundaries; private helper precondition can be documented.",
+      "Measured DICOM CPU cost is a documented limitation, not a demonstrated correctness or resource-boundary defect.",
+      "Pillow Image.point 65536-entry I-to-L LUT is only a future candidate; no renderer change or parity qualification was performed."
+    ],
+    "measurement_date_client": "2026-12-02",
+    "measurement_timestamp_utc": null,
+    "operations": [
+      {
+        "duration_seconds": 7.935605662998569,
+        "includes": "Initial parsing/rendering plus constructor source re-decode validation",
+        "name": "admit_image"
+      },
+      {
+        "duration_seconds": 4.017778831999749,
+        "includes": "One additional source hash, parsing/rendering and raster/transform comparison",
+        "name": "CxrImage.validate"
+      }
+    ],
+    "output": {
+      "first_last_pixel": [
+        128,
+        128
+      ],
+      "pixel_count": 16773120,
+      "raster_sha256": "be3d5aef40f4fd2e6dd901e501806c72bedb49c15728535fa44791994038f152"
+    },
+    "platform": {
+      "machine": "x86_64",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "release": "6.18.64",
+      "system": "Linux",
+      "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026"
+    },
+    "png_boundary_observations": {
+      "admit_image_corrupted_prefix": "ValueError: unsupported image format",
+      "dataclass_replace_corrupted_source_prefix": "ValueError: unsupported image format"
+    },
+    "purpose": "One bounded synthetic CXR admission observation for PR232 review; not a latency or hardware qualification",
+    "record_created_utc": "2026-12-01T22:38:48.159987+00:00",
+    "retained_script_sha256": "31a13864dc40a558aaa73ecb4f46d592f6eeef3db1b94d27eb255507d99796a7",
+    "schema_version": "1.0",
+    "script_retention": "Exact Python body retained after the observed tool execution; not rerun",
+    "source_commit": "f217c25deadb7913cbc63c01cbb48851bc0c3692",
+    "source_matches_commit": true,
+    "source_path": "adapters/cxr_evidence/images.py",
+    "source_sha256": "29651367de468f3108bd8083a6cb0a518716b9608a109b123c0eabd48e818afb",
+    "timing_runs": 1
+  },
+  "review_panel": {
+    "reviewer_class": "coding agents plus automated PR review",
+    "exact_model_revisions": "not exposed",
+    "reviews": [
+      "Current-base and adjacent-lane overlap review",
+      "Frozen CXR source/provenance review and interpreter-metadata correction verification",
+      "Canonicalisation fix review with independent regressions and numeric-boundary probe",
+      "PNG boundary and single-run DICOM measurement review",
+      "Independent image/receipt boundary test authors and primary-agent review; public APIs and real decoders/validators, without mocking validation to force unreachable guards"
+    ],
+    "limits": "Not independent human clinical review; shared instructions and model-family errors can be correlated. No clinical/privacy/rights authority is delegated."
+  },
+  "adjacent_drafts": [
+    {
+      "pr": 230,
+      "head": "b363906d6f669fc09d63db1df90fb07f8fa4dcf4"
+    },
+    {
+      "pr": 231,
+      "head": "3c9eb72b88d0580359fec3bf51e0101330918d29"
+    }
+  ],
+  "integration_notes": [
+    "Keep CTG, CXR and spirometry as separate implementation lanes until owner receiving integration.",
+    "Union accepted dependency, wheel, scanner and coverage scopes; retain CTG exact-parent coverage restriction.",
+    "Reconcile shared exact-argv tests and additive Conductor records; validate the resulting combined tree.",
+    "Legacy branch-protection endpoint returned HTTP 403. The public active master ruleset was independently read; it requires dependency-review and Ubuntu/macOS/Windows validation, not Offline AI security. No rule or bypass was changed."
+  ],
+  "preserved_boundaries": {
+    "portable_skill_tree": "3c648e47d5029114b18ea4a9e1c0ad01cb608f18",
+    "model_executions": 0,
+    "model_weight_downloads": 0,
+    "real_image_inputs": 0,
+    "qualified_models": 0,
+    "coverage_floor_percent": 90,
+    "typing_allowances_added": 0,
+    "workflow_changes": false
+  },
+  "publication": {
+    "pushed": true,
+    "pull_request_opened": true,
+    "merged": false,
+    "released": false,
+    "draft_at_recording": true
+  },
+  "resume": {
+    "next_action": "Publish the test-and-documentation follow-up, observe its exact-head Quality and Codecov results plus required/runnable repository checks, then mark the PR ready for owner integration review. Preserve the queued optional security observation.",
+    "merge_authority": "Owner retains protected-branch integration; no merge is performed by this lane."
+  },
+  "source_sha256": {
+    "adapters/cxr_evidence/__init__.py": "79f254fce5c69d8881d9d768d1d9d8512abd78ff62bf9870649f7684d11d8fac",
+    "adapters/cxr_evidence/adapter.py": "23cd5137b53596f178e3fc6eda71c314d7d3c8b36b7a74093307245c87303289",
+    "adapters/cxr_evidence/backend.py": "b2627b2e492d4bef5711f129e8e37b101e1726c4826bd8545d7642ee54adecf1",
+    "adapters/cxr_evidence/comparison.py": "55a9f73cf565d76acdd48424318cbb4a1bf94756b8c6fd0281e55a338af029dd",
+    "adapters/cxr_evidence/contract.py": "cc3e5f224b2d65e7687bc85d295d2b3e30cb67fb67bec022d0916cf390b7d1d7",
+    "adapters/cxr_evidence/images.py": "29651367de468f3108bd8083a6cb0a518716b9608a109b123c0eabd48e818afb",
+    "adapters/cxr_evidence/overlay.py": "5e1ad38c6484e0215a95ec60f375af8806e52d9d6c1d37f7d8788568ac909e07",
+    "adapters/cxr_evidence/receipt.py": "5fcdc65e3b1450952a9c8d9432287548444560619b6b3a09e1ca7d77328dfd01",
+    "adapters/cxr_evidence/receipt.schema.json": "6fd99c4d72fc6afaf375b5576ca5d323f7195dbf39f11d552366432188df9809"
+  },
+  "uv_lock_sha256": "0d6184b187d094d70023013d89f7abd21153c64dbf8a4875e9e2c0bf32673c3e",
+  "recorded_at": "2026-12-01T22:59:37Z",
+  "active_master_ruleset": {
+    "id": 21834601,
+    "name": "master-stable-automated-checks",
+    "url": "https://github.com/edithatogo/rcagent/rules/21834601",
+    "observed_at": "2026-12-01T22:49:36Z",
+    "enforcement": "active",
+    "branch": "refs/heads/master",
+    "required_status_checks": [
+      "dependency-review",
+      "validate (ubuntu-latest)",
+      "validate (macos-latest)",
+      "validate (windows-latest)"
+    ],
+    "strict_required_status_checks_policy": true,
+    "offline_ai_security_is_required_context": false,
+    "legacy_branch_protection_endpoint": "HTTP 403; not independently read",
+    "basis": "Public active ruleset and retained repository decisions distinguish the queued optional Offline AI workflow from required contexts.",
+    "altered": false,
+    "bypass_used": false
+  },
+  "pending_optional_workflow": {
+    "workflow": "Offline AI security",
+    "pull_request_run": 46761931769,
+    "push_run": 46761920673,
+    "observed_state": "queued",
+    "required_runner_labels": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "ai-security-offline"
+    ],
+    "workflow_changed": false,
+    "runner_not_reconfigured": true,
+    "next_action": "Retain its queued status separately; the existing labelled runner may execute it without changing the workflow. It is not an enforced merge-check context.",
+    "required_by_observed_master_ruleset": false
+  },
+  "coverage_followup": {
+    "trigger": {
+      "check": "codecov/patch",
+      "source_head": "a93f4fe3666ec23433ed9217d8b92e319f34e39f",
+      "conclusion": "failure",
+      "coverage_percent": 87.47,
+      "target_percent": 90,
+      "fully_hit_lines": 740,
+      "missed_lines": 57,
+      "partial_lines": 49,
+      "url": "https://app.codecov.io/gh/edithatogo/rcagent/pull/232"
+    },
+    "diagnosis": "Codecov distinguishes partially exercised branch lines from fully hit lines. Native combined statement/branch coverage gives partial branch credit. No path-mapping repair or threshold change was required.",
+    "hosted_coverage_artifact": {
+      "id": 15547878197,
+      "run": 46761931309,
+      "sha256": "3c7177b71108458be9ef8b124b6f96090eee9bf8203c890b82c9d62dfe0872b5",
+      "download_digest_verified": true
+    },
+    "change": "72 public-API adversarial regressions for image envelopes, source/rendering binding, saved receipt contradictions, JSON resource limits and UTC overflow; production code unchanged.",
+    "new_tests": {
+      "tests/test_cxr_image_boundaries.py": "2eed8e27fb70cd5f28dac09a6c1cccde9c26672537a97f31347baf512a6a3cd9",
+      "tests/test_cxr_receipt_boundaries.py": "77ccb1743beaab557a898b37e9c80a1192f9e45019dbdff43ef728aeb353a317"
+    },
+    "local_command": "uv run --no-sync python -m pytest tests/test_cxr_images.py tests/test_cxr_evidence.py tests/test_cxr_overlay.py tests/test_cxr_review_regressions.py tests/test_cxr_image_boundaries.py tests/test_cxr_receipt_boundaries.py --cov=adapters/cxr_evidence --cov-report=term-missing --cov-report=json:<scratch>/cxr-final-focused-coverage.json -q",
+    "local_result": {
+      "passed": 272,
+      "failed": 0,
+      "native_branch_enabled_percent": 95.84,
+      "adapter_fully_hit_lines": 799,
+      "adapter_missed_lines": 29,
+      "adapter_partial_lines": 23,
+      "adapter_fully_hit_percent": 93.89
+    },
+    "strict_checks": {
+      "ruff": "passed",
+      "format_files": 229,
+      "ty": "passed",
+      "basedpyright_errors": 0,
+      "basedpyright_warnings": 0,
+      "basedpyright_notes": 0,
+      "repository_validation": "passed"
+    },
+    "production_changes": false,
+    "coverage_configuration_changes": false,
+    "validator_mocks": false,
+    "hosted_followup": "Pending the final test-and-documentation commit; current PR checks must independently confirm Codecov and full Quality.",
+    "recorded_at": "2026-12-01T22:59:37Z",
+    "scratch_output_path_redacted": true
+  }
+}

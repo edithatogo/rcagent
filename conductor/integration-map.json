@@ -246,7 +246,24 @@
       "project_owned_gap": "source-grounded assertions and decision-time information states, controlled case mutations, patient-centred evaluation, clinical verification invariants and evidence-to-process mapping",
       "evidence": "conductor/research/cognitive-autopsy/integration-contract.md",
       "safe_fallback": "fully local deterministic evidence workflow; no model qualification inferred",
-      "replacement_path": "reuse generic algorithms behind consumer fixtures; remove duplicate generic code after parity; keep source/clinical semantics in existing owners"
+      "replacement_path": "reuse generic algorithms behind consumer fixtures; remove duplicate generic code after parity; keep source/clinical semantics in existing owners",
+      "cxr_evidence": {
+        "status": "synthetic_software_reviewed_no_model_qualification",
+        "system_of_record": "organisation-owned PACS/RIS and contemporaneous clinical accounts; no connector or write-back is implemented",
+        "selected_system": "existing canonical evidence helpers and maintained Pillow/pydicom parsing behind an optional CXR receipt adapter",
+        "candidate_systems": [
+          "microsoft/rad-dino as an unqualified embedding backbone requiring task heads",
+          "StanfordAIMI/CheXagent-8b for audit only; exact-weight rights unresolved"
+        ],
+        "dependency_class": "optional cxr extra; no inference dependency or image execution in the portable skill",
+        "compatibility_window": "Python 3.11+; receipt 0.1.0; exact dependency versions in uv.lock",
+        "project_owned_gap": "source-bound image admission, separate research signals, account/time alignment and deterministic investigator overlays",
+        "safe_fallback": "synthetic inputs only; no configured backend yields an explicit abstention; real-image admission remains unavailable",
+        "replacement_path": "replace parser/runtime seams with equivalent maintained implementations after source, geometry, privacy and receipt parity; retain investigation semantics",
+        "evidence": "docs/adr/cxr-evidence-adapter.md",
+        "pull_request": "https://github.com/edithatogo/rcagent/pull/232",
+        "qualified_models": []
+      }
     },
     {
       "track_id": "frontier-assurance_20261113",

@@ -57,9 +57,20 @@ def test_all_required_branch_inputs_are_retained(
     assert "all 4 required matrix members" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("prefix", ["adapters/obs_chart_evidence", "adapters/other_adapter"])
-def test_only_observation_adapter_is_added_to_validated_source_scope(
-    matrix: tuple[Path, Path], prefix: str
+@pytest.mark.parametrize(
+    ("prefix", "admitted"),
+    [
+        ("adapters/blood_gas_evidence", True),
+        ("adapters/cxr_evidence", True),
+        ("adapters/obs_chart_evidence", True),
+        ("adapters/other_adapter", False),
+        ("adapters/blood_gas_evidence_unreviewed", False),
+        ("adapters/nested/blood_gas_evidence", False),
+        ("adapters", False),
+    ],
+)
+def test_only_validated_adapters_are_added_to_source_scope(
+    matrix: tuple[Path, Path], prefix: str, admitted: bool
 ) -> None:
     repository, directory = matrix
     source = repository / prefix / "sample.py"
@@ -68,10 +79,10 @@ def test_only_observation_adapter_is_added_to_validated_source_scope(
     path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
     path.unlink()
     write_data(path, filename=f"{prefix}/sample.py")
-    if prefix == "adapters/obs_chart_evidence":
+    if admitted:
         assert len(validate_inputs(directory, repository=repository)) == 4
     else:
-        with pytest.raises(ValueError, match="outside the current tools"):
+        with pytest.raises(ValueError, match="outside the current quality scope"):
             validate_inputs(directory, repository=repository)
 
 
@@ -119,17 +130,52 @@ def test_corrupt_database_rejection_closes_its_connection(matrix: tuple[Path, Pa
 
 
 @pytest.mark.parametrize(
-    "filename", ["/tmp/sample.py", "tools/../sample.py", "unrelated.py", "tools/missing.py"]
+    "filename",
+    [
+        "/tmp/sample.py",
+        "tools/../sample.py",
+        "unrelated.py",
+        "tools/missing.py",
+        "adapters/other/sample.py",
+        "adapters/cxr_evidence/../sample.py",
+        "adapters/cxr_evidence_suffix/sample.py",
+        "adapters/cxr_evidence/missing.py",
+    ],
 )
 def test_foreign_or_missing_source_cannot_supply_coverage(
     matrix: tuple[Path, Path], filename: str
 ) -> None:
     repository, directory = matrix
+    if filename in {
+        "adapters/other/sample.py",
+        "adapters/cxr_evidence/../sample.py",
+        "adapters/cxr_evidence_suffix/sample.py",
+    }:
+        # Existing files must still fail the precise adapter scope/traversal guard.
+        source = repository / filename
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text("value = 1\n", encoding="utf-8")
     path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
     path.unlink()
     write_data(path, filename=filename)
-    with pytest.raises(ValueError, match="outside the current tools"):
+    with pytest.raises(ValueError, match="outside the current quality scope"):
         validate_inputs(directory, repository=repository)
+
+
+@pytest.mark.parametrize(
+    "filename", ["adapters/cxr_evidence/sample.py", r"adapters\cxr_evidence\sample.py"]
+)
+def test_cxr_adapter_measurements_are_included_in_matrix_coverage(
+    matrix: tuple[Path, Path], filename: str
+) -> None:
+    repository, directory = matrix
+    adapter = repository / "adapters/cxr_evidence/sample.py"
+    adapter.parent.mkdir(parents=True)
+    adapter.write_text("value = 1\n", encoding="utf-8")
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=filename)
+    assert len(validate_inputs(directory, repository=repository)) == len(MATRIX_ARTIFACTS)
 
 
 def test_missing_input_directory_cannot_pass(tmp_path: Path) -> None:
@@ -149,7 +195,7 @@ def test_adapter_branch_coverage_is_admitted_without_weakening_matrix(
     write_data(path, filename=r"adapters\blood_gas_evidence\example.py")
     assert len(validate_inputs(directory, repository=repository)) == 4
     adapter.unlink()
-    with pytest.raises(ValueError, match="outside the current tools/adapters"):
+    with pytest.raises(ValueError, match="outside the current quality scope"):
         validate_inputs(directory, repository=repository)
 
 

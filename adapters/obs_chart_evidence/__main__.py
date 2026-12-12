@@ -1,4 +1,4 @@
-"""Run explicitly synthetic local chart audits from a repository checkout."""
+"""Run synthetic chart audits or inspect the pinned public blank reference locally."""
 
 from __future__ import annotations
 
@@ -193,11 +193,29 @@ def main(argv: list[str] | None = None) -> int:
     audit.add_argument("--escalations", type=Path)
     audit.add_argument("--output", type=Path)
     audit.add_argument("--synthetic", action="store_true")
+    reference = subparsers.add_parser(
+        "inspect-reference", help="verify the pinned public SAGO blank form's structure"
+    )
+    reference.add_argument("--pdf", type=Path, required=True)
+    reference.add_argument("--output", type=Path, required=True)
+    reference.add_argument("--public-reference", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "demo":
             receipt = _demo(args.output_dir, args.profile, synthetic=args.synthetic)
             print(receipt_json(receipt), end="")
+        elif args.command == "inspect-reference":
+            if not args.public_reference:
+                raise ValueError(
+                    "the public-reference pathway requires explicit --public-reference acknowledgement"
+                )
+            from .sago_reference import inspect_sago_reference
+
+            layout_receipt = inspect_sago_reference(args.pdf, public_reference=True)
+            rendered_layout = layout_receipt.to_json()
+            # This receipt describes a known blank source, with no clinical observations.
+            with args.output.open("x", encoding="utf-8") as handle:
+                handle.write(rendered_layout)
         else:
             if not args.synthetic:
                 raise ValueError(
@@ -220,8 +238,9 @@ def main(argv: list[str] | None = None) -> int:
                     handle.write(rendered)
         return 0
     except ImportError:
+        extra = "obs-chart-reference" if args.command == "inspect-reference" else "obs-chart"
         print(
-            "Optional image dependencies are unavailable; install the locked obs-chart extra.",
+            f"Optional runtime dependencies are unavailable; install the locked {extra} extra.",
             file=sys.stderr,
         )
     except OSError:

@@ -10,6 +10,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
+from adapters.blood_gas_evidence import contracts
 from adapters.blood_gas_evidence.adapter import build_receipt, read_receipt, validate_receipt
 from adapters.blood_gas_evidence.contracts import (
     Calibration,
@@ -22,6 +23,7 @@ from adapters.blood_gas_evidence.contracts import (
 )
 from adapters.blood_gas_evidence.imaging import ImageExtraction, OCRLine
 from tools.evidence_core import canonical_bytes
+from tools.json_shapes import JsonObject
 
 LINES = (
     "SYNTHETIC - INVENTED TEST DATA",
@@ -415,6 +417,29 @@ def test_receipt_schema_forbids_admission_and_binds_independent_original_digest(
     for name in ("PhysiologicalConsistencyCheck", "ClockSkewAlert"):
         with pytest.raises(ValueError, match="schema violation"):
             validate_shape({"unknown": True}, name)
+
+
+def test_schema_selection_is_isolated_across_interleaved_validation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    receipt = build_receipt(extraction(), context())
+    original_validator = contracts.Draft202012Validator
+    interleaved = False
+
+    def interleave(document: JsonObject) -> object:
+        nonlocal interleaved
+        if not interleaved:
+            interleaved = True
+            # Pause between schema selection and validator construction, then
+            # validate a different definition as another caller could do.
+            validate_shape(context().as_dict(), "Context")
+        return original_validator(document)
+
+    monkeypatch.setattr(contracts, "Draft202012Validator", interleave)
+    validate_shape(receipt["checks"][0], "PhysiologicalConsistencyCheck")
+    assert interleaved
+    with pytest.raises(ValueError, match="PhysiologicalConsistencyCheck schema violation"):
+        validate_shape(context().as_dict(), "PhysiologicalConsistencyCheck")
 
 
 def test_receipt_file_roundtrip_and_bound(tmp_path: Path) -> None:
