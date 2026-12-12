@@ -18,3 +18,6 @@ Use [template.md](./template.md). Accepted ADRs must link validation and rollbac
 ## Current research decisions
 
 - [0013 — Selective Rust evidence core](./0013-selective-rust-evidence-core.md): retain Python while measuring a bounded Rust core/worker spike. A whole-repository migration is not selected.
+- [Spirometry evidence adapter](../../docs/adr/spirometry-adapter.md): an
+  owner-requested ADR at the specified docs path, with optional deterministic
+  extraction and evidence-aware quality checks; synthetic engineering only.

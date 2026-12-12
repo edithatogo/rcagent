@@ -9,7 +9,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 CHECKS: tuple[tuple[str, ...], ...] = (
-    (sys.executable, "-m", "ruff", "check", "tools", "tests", "adapters/obs_chart_evidence"),
+    (
+        sys.executable,
+        "-m",
+        "ruff",
+        "check",
+        "tools",
+        "tests",
+        "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence",
+    ),
     (
         sys.executable,
         "-m",
@@ -19,8 +28,18 @@ CHECKS: tuple[tuple[str, ...], ...] = (
         "tools",
         "tests",
         "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence",
     ),
-    (sys.executable, "-m", "ty", "check", "tools", "tests", "adapters/obs_chart_evidence"),
+    (
+        sys.executable,
+        "-m",
+        "ty",
+        "check",
+        "tools",
+        "tests",
+        "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence",
+    ),
     (sys.executable, "-m", "basedpyright", "--baselinemode=discard"),
     (sys.executable, "-m", "tools.quality_gate", "baseline"),
     (sys.executable, "-m", "tools.quality_gate", "security"),

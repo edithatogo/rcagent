@@ -26,6 +26,8 @@ test = [
   "hypothesis==6.170.28",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
+  "Pillow==13.0.0",
+  "pypdfium2==5.13.0",
   # Keep real DST-fold tests executable without a system IANA database.
   "tzdata==2026.6",
   # Exercise the opt-in image adapter in the engineering environment.
@@ -42,6 +44,10 @@ obs-chart-reference = [
   "pypdfium2==5.13.0",
   "Pillow==13.0.0",
 ]
+spirometry = [
+  "Pillow==13.0.0",
+  "pypdfium2==5.13.0",
+]
 assurance = [
   "bandit==1.9.4",
   "pytest-gremlins==1.13.2",
@@ -52,7 +58,7 @@ profile = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["tools"]
+packages = ["tools", "adapters"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers"
@@ -61,7 +67,7 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["tools", "adapters.obs_chart_evidence"]
+source = ["tools", "adapters.obs_chart_evidence", "adapters/spirometry_evidence"]
 relative_files = true
 
 [tool.coverage.report]
@@ -100,7 +106,7 @@ ignore = ["E501"] # long lines are governed by formatting intent, not CI failure
 "tools/optional_adapter_probe.py" = ["N806"]
 
 [tool.basedpyright]
-include = ["tools", "tests", "adapters/obs_chart_evidence"]
+include = ["tools", "tests", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
 pythonVersion = "3.11"
 pythonPlatform = "All"
 typeCheckingMode = "strict"
@@ -115,7 +121,7 @@ exclude_dirs = [".venv", "tests"]
 skips = ["B404"]
 
 [tool.vulture]
-paths = ["tools", "tests", "adapters/obs_chart_evidence"]
+paths = ["tools", "tests", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
 min_confidence = 80
 
 [tool.pytest-gremlins]

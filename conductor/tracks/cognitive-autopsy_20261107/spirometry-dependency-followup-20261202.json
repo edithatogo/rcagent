@@ -1,0 +1,771 @@
+{
+  "schema_version": "1.0",
+  "record_date": "2026-12-02",
+  "timezone": "Australia/Brisbane",
+  "scope": "spirometry dependency and late-review follow-up",
+  "adapter_version": "0.1.2",
+  "data_class": "generated_synthetic",
+  "prior_head": "5740ca2002dda089e984a2fe1997899ef370ab9a",
+  "integrated_master": "e7457040a0ad3bc63e7ee6fd16c07ceb856ad024",
+  "publication_authority": "https://github.com/edithatogo/rcagent/pull/231",
+  "source_manifest": {
+    "adapters/spirometry_evidence/__init__.py": "f4e97062e89e11701f0be3769ee7966c66fb36f24cf2a431d192849c2e24946f",
+    "adapters/spirometry_evidence/__main__.py": "574a4b4671148a65fdb31781f0003fe3030e5148cba0f5e03540fd4e1775e154",
+    "adapters/spirometry_evidence/configuration.py": "26f322eca3a12b67d2d875fa71120d710aae025fa833ce9da74442be0a356769",
+    "adapters/spirometry_evidence/document.py": "da6f7641d79a90a1abac55740659252e0f1e96e108d327ad455d9eeb1e368946",
+    "adapters/spirometry_evidence/extraction.py": "9097f11465647e15002e8e85599860b2c867007cf1ab37609c12b5b5e350b6cf",
+    "adapters/spirometry_evidence/models.py": "c87ff8e307271312427f9d05cefd4136289f18c17f7406aa865a3d8579294091",
+    "adapters/spirometry_evidence/pipeline.py": "a57d920f4db7a24dc06053e47edddf64866fadf0bd9c82b81ed75813824816ce",
+    "adapters/spirometry_evidence/quality.py": "a501e61f3cfb2e5f76f02bd84973b7dd73739fd4d12f266930efd4f642626d98",
+    "adapters/spirometry_evidence/reference.py": "5a5cc2ad9e9e074a3de3a4647a388bfcfecc8cbfa06b94d3d7fe5e629ab61feb",
+    "adapters/spirometry_evidence/schemas.py": "9bda9e1bf13c15e8a703184e2c3ac57f61394ed019881bc1c0db799c8ac53099",
+    "adapters/spirometry_evidence/serialization.py": "4a4452a5950cdfd6d8bb2cc9a07db0e86ac90e9cb75c928741198a3693512dff",
+    "docs/adr/spirometry-adapter.md": "e2bd3e75f4acbc668c203c1343f0ed6c25b70f6903f059b28434c2730cc83526",
+    "tests/fixtures/synthetic_spirometry.py": "0ff1858908d2e7bb6adfe345d7e9d2a717d5130a43a7f9cd614b84b56bf37c1c",
+    "tests/test_spirometry_cli.py": "586240bbe2b83a2fa557c87da00737be735e7063ad9713871f4cbe1327adbe01",
+    "tests/test_spirometry_extraction.py": "4cfe9e8acbd61fd4ccc0e416885ff2907f769965493c59bc758c856421dda190",
+    "tests/test_spirometry_models.py": "79e053eaa7b44073850881392f74183ee0f6fa5fe103a7ae41d6420aba0599b2",
+    "tests/test_spirometry_pipeline.py": "66543bbe22ecc3e4f85b9d898dc2e67b50bc1e0b27c32f2597d5cc092c342c91",
+    "tests/test_spirometry_quality.py": "280338d73cb39579b5e36373cbd9bddea65e84b1205838caab5328fd523f834f",
+    "tests/test_spirometry_receipt_integrity.py": "0454b62ce2d5cb264652eccceadcb6d96382e807c7e49e7949b95ce88a0c952c",
+    "tests/test_spirometry_reference.py": "435cd7fd2b0ccb3733b9037c579ea44330018ca1fd39dfb5120dc03882b8aedf",
+    "tests/test_spirometry_serialization.py": "b97ba156ee868552c5e4b61aa3a36a331482e66d35854e7391427fd7a86d1de5"
+  },
+  "source_manifest_sha256": "605dd52dc3014c94a9360c9b15aeed21c94680f8751156037e3681b401da1137",
+  "source_snapshot": "This manifest freezes the corrected source and tests; publication and subsequent hosted results are identified by the exact current PR head. Historical runs do not validate this changed source.",
+  "review_findings": [
+    {
+      "thread_id": "PRRT_kwDORYfw0s6-WLDF",
+      "comment_id": 4762462999,
+      "path": "adapters/spirometry_evidence/extraction.py",
+      "finding": "fixed-centre printed consistency ignores rounding intervals",
+      "valid_coarse_input_previously_rejected": [
+        "FEV1 3.5 L",
+        "FVC 4.0 L",
+        "FEV1/FVC 90 %"
+      ],
+      "contradictory_precise_input_previously_accepted": [
+        "FEV1 3.500 L",
+        "FVC 4.000 L",
+        "FEV1/FVC 89.00 %"
+      ],
+      "new_regression_cases": 20,
+      "before_fix": {
+        "failed": 11,
+        "passed": 9
+      },
+      "after_fix": {
+        "passed": 20
+      },
+      "independent_review": "No concrete flaw in interval feasibility, directed endpoint arithmetic, physical bounds or provenance preservation."
+    },
+    {
+      "thread_id": "PRRT_kwDORYfw0s6-WLDN",
+      "comment_id": 4762463008,
+      "path": "adapters/spirometry_evidence/quality.py",
+      "finding": "session grades can contradict retained manoeuvre quality",
+      "old_pdf_receipt_reproduction": {
+        "retained_attempts": 1,
+        "retained_acceptability": "unknown",
+        "supplied_acceptable_count": 2,
+        "supplied_grade": "B",
+        "original_pattern": "not_assessed",
+        "forged_serialized_pattern": "within_supplied_reference_range",
+        "unexpected_serialization_accepted": true
+      },
+      "new_unit_cases": 41,
+      "new_pdf_receipt_cases": 1,
+      "after_fix": "Rejected during SessionQuality construction; counts and known-quality eligibility checked separately for FEV1 and FVC.",
+      "independent_review": "Frozen source hashes verified; old PDF exploit independently reproduced; current guard and metric-specific eligibility verified."
+    }
+  ],
+  "local_validation": {
+    "python": "3.15.2",
+    "uv": "0.13.9",
+    "sync_command": "uv sync --locked --python 3.15.2 --extra validate --extra test --extra lint --extra assurance",
+    "adapter_tests": {
+      "command": "uv run --no-sync python -m pytest -q tests/test_spirometry_*.py",
+      "passed": 349,
+      "skipped": 0,
+      "seconds": 8.22,
+      "real_local_ocr_executed": true
+    },
+    "integration_contract_tests": {
+      "command": "uv run --no-sync python -m pytest -q tests/test_full_validation.py tests/test_quality_gate.py tests/test_coverage_inputs.py tests/test_obs_chart_ci.py",
+      "passed": 98,
+      "seconds": 1.57
+    },
+    "repository_command": "uv run python -m tools.validate_repository",
+    "repository_result": "passed",
+    "pre_pytest_gates": {
+      "source": "tools.full_validation.CHECKS[:-1]",
+      "all_commands_exit_zero": true,
+      "typing_errors": 0,
+      "typing_warnings": 0,
+      "typing_notes": 0,
+      "benchmark_passed": 7,
+      "log_sha256": "bb7668a1453ef7df7e09c63aa2630e6ccf6b177ce231e322c085443c8b0a7150"
+    },
+    "lock_check": "passed",
+    "diff_check": {
+      "command": "git diff --cached --check e7457040a0ad3bc63e7ee6fd16c07ceb856ad024",
+      "result": "passed",
+      "unscoped_prior_head_check": "Reports pre-existing whitespace in two PDFs inherited byte-identically from master; no research artifact bytes were changed."
+    },
+    "full_local_suite_claimed": false,
+    "environment_probe": "Unix-domain socket creation still denied with PermissionError: [Errno 1] Operation not permitted; prior failing suites were not repeated just to reconfirm the restriction.",
+    "native_png_contract_followup": {
+      "path": "tests/test_native_document_probe.py",
+      "sha256": "6e1cb7711a9cadec59adf51973b23201784a5bbd5b3965deb53955c590ec1dc4",
+      "command": "uv run --no-sync python -m pytest -q tests/test_native_document_probe.py",
+      "passed": 44,
+      "skipped": 0,
+      "seconds": 0.47,
+      "actual_native_producer_executed": true,
+      "added_regression_cases": 3,
+      "counterexample": "Different lossless PNG encoding and metadata preserve RGB mode, 512x384 dimensions and every decoded pixel while changing both file byte sequences.",
+      "acceptance": [
+        "identical complete page inventory",
+        "verified PNG containers",
+        "exact mode and dimensions",
+        "exact decoded pixel bytes",
+        "observation hashes bound to original current-run PNG bytes"
+      ],
+      "negative_controls": [
+        "one changed pixel rejected",
+        "stale original-byte hashes rejected even for identical decoded pixels"
+      ],
+      "alternate_lossless_encoding_with_current_hashes_accepted": true,
+      "ruff_and_format": "passed",
+      "ty": "passed",
+      "basedpyright": {
+        "errors": 0,
+        "warnings": 0,
+        "notes": 0
+      },
+      "production_and_frozen_research_files_changed": false,
+      "platform_exceptions_or_new_skips_added": false,
+      "pixel_tolerance_or_normalization_added": false,
+      "hosted_macos_windows_pixel_equality_established": false,
+      "spirometry_source_manifest_unchanged": true,
+      "independent_review": {
+        "result": "no blocking defect",
+        "focused_passed": 44,
+        "focused_skipped": 0,
+        "focused_seconds": 0.56,
+        "additional_in_memory_checks": [
+          "returned grounding-page hashes equal original current PNG byte hashes",
+          "missing and additional page identities rejected",
+          "non-PNG content rejected",
+          "different modes and dimensions rejected",
+          "one-channel one-intensity-level pixel change rejected"
+        ],
+        "production_and_frozen_file_manifest_sha256": "d68e86580fd9063b07f6e92eb8df8daf1afc9ede0b97331774f44cfd9b3d7483",
+        "production_and_frozen_file_manifest_count": 9,
+        "production_and_frozen_manifest_unchanged": true
+      },
+      "source_revision": "dd432d5a3bb886b60d511a8163216b1cda9b3efb",
+      "role": "First repair: exact pixels against the archived raster; local success only.",
+      "subsequent_hosted_run_id": 46827676345,
+      "subsequent_hosted_outcome": "Failed on macOS and Windows: actual decoded pixels differ from the archived Linux raster."
+    },
+    "native_current_runtime_followup": {
+      "path": "tests/test_native_document_probe.py",
+      "sha256": "d2c6ac05f1104e062544c1a8cd1e0eb144bd1a7038b02f5f68a85cd7ddc3cfb9",
+      "command": "uv run --no-sync python -m pytest -q tests/test_native_document_probe.py",
+      "passed": 44,
+      "skipped": 0,
+      "seconds": 0.46,
+      "actual_native_producer_executed": true,
+      "separate_direct_recipe_render_executed": true,
+      "reference_path_uses_production_helpers_or_emitted_settings": false,
+      "expected_page_count": 2,
+      "expected_image_dimensions": [
+        512,
+        384
+      ],
+      "observation_and_grounding_original_byte_hashes_asserted": true,
+      "grounding_page_inventory_asserted": true,
+      "actual_producer_rebound_pixel_control": {
+        "observation_image_hash_recomputed": true,
+        "byte_binding_evaluator_accepts": true,
+        "separate_reference_comparator_rejects": true,
+        "diff_bbox": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "inside_existing_runtime_test": true
+      },
+      "production_only_rotation_fault_probe": {
+        "in_memory_only": true,
+        "rotation_degrees": 180,
+        "production_render_calls_changed": 2,
+        "reference_render_unpatched": true,
+        "dimensions_text_and_byte_bindings_passed": true,
+        "exact_pixel_comparison_rejected": true,
+        "diff_bbox": [
+          40,
+          46,
+          472,
+          338
+        ],
+        "actual_pixels_sha256": "dcff90ec9de8c48b85031827487a4ab27b5dcedbe96b03483998342c47f1e8a1",
+        "expected_pixels_sha256": "822eff9efcdfb94646c8a330752fe71e520cc9297fab88aa6e2c5b4aad57a9de"
+      },
+      "ruff_and_format": "passed",
+      "ty": "passed",
+      "basedpyright": {
+        "errors": 0,
+        "warnings": 0,
+        "notes": 0
+      },
+      "production_and_frozen_research_files_changed": false,
+      "dependency_declarations_or_lock_changed": false,
+      "platform_exceptions_or_new_skips_added": false,
+      "pixel_tolerance_or_normalization_added": false,
+      "spirometry_source_manifest_unchanged": true,
+      "independent_review": {
+        "result": "no material defect",
+        "focused_passed": 44,
+        "focused_skipped": 0,
+        "focused_seconds": 0.49,
+        "recipe_parameters_independently_matched": true,
+        "production_only_rotation_fault_independently_reproduced": true,
+        "render_calls_changed": 2,
+        "direct_reference_unaffected_while_fault_active": true,
+        "dimensions_text_and_original_byte_bindings_passed": true,
+        "exact_pixels_rejected": true,
+        "fault_diff_bbox": [
+          40,
+          46,
+          472,
+          338
+        ],
+        "production_and_frozen_file_manifest_sha256": "d68e86580fd9063b07f6e92eb8df8daf1afc9ede0b97331774f44cfd9b3d7483",
+        "production_and_frozen_file_manifest_count": 9,
+        "production_and_frozen_manifest_unchanged": true
+      },
+      "source_revision": "875ec0e170dc5685710f85a3d43ae5b44e266cb5",
+      "subsequent_hosted_run_id": 46830017702,
+      "subsequent_hosted_outcome": "All four platform gates stopped at Vulture before pytest; no hosted raster or test verdict."
+    },
+    "native_type_declaration_followup": {
+      "path": "tests/test_native_document_probe.py",
+      "sha256": "bbb6cb9f5db98feed7a4c024fdcf69b9941c877164bd326dd89e848a1c23e7ba",
+      "prior_source_revision": "875ec0e170dc5685710f85a3d43ae5b44e266cb5",
+      "change": "Required TypedDict boolean keys unpacked into the protocol; all render calls and runtime assertions unchanged.",
+      "independent_review": {
+        "result": "no material issue",
+        "runtime_ast_unchanged": true,
+        "required_flag_names_and_types_preserved": true,
+        "suppression_dependency_config_skip_or_oracle_change": false
+      },
+      "all_pre_pytest_commands_executed_in_order": true,
+      "pre_pytest_command_count": 11,
+      "all_exit_zero": true,
+      "vulture_log_empty": true,
+      "focused_passed": 44,
+      "focused_skipped": 0,
+      "focused_seconds": 0.5,
+      "manifest_sha256": "76e705e8a4015e9490c4c21b90b91bb9871843fab5cc94b4c5ac6e44f942179a",
+      "per_step_results": [
+        {
+          "step": 1,
+          "command": [
+            "python",
+            "-m",
+            "ruff",
+            "check",
+            "tools",
+            "tests",
+            "adapters/obs_chart_evidence",
+            "adapters/spirometry_evidence"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.088,
+          "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        {
+          "step": 2,
+          "command": [
+            "python",
+            "-m",
+            "ruff",
+            "format",
+            "--check",
+            "tools",
+            "tests",
+            "adapters/obs_chart_evidence",
+            "adapters/spirometry_evidence"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.049,
+          "log_sha256": "a302721c8bab8a7c763a5305f47249c15487d6d4c480768dc547f4bec5c96fe3"
+        },
+        {
+          "step": 3,
+          "command": [
+            "python",
+            "-m",
+            "ty",
+            "check",
+            "tools",
+            "tests",
+            "adapters/obs_chart_evidence",
+            "adapters/spirometry_evidence"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.648,
+          "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        {
+          "step": 4,
+          "command": [
+            "python",
+            "-m",
+            "basedpyright",
+            "--baselinemode=discard"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 16.98,
+          "log_sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+        },
+        {
+          "step": 5,
+          "command": [
+            "python",
+            "-m",
+            "tools.quality_gate",
+            "baseline"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.1,
+          "log_sha256": "d523263cf6ea5b2b2054f5dac1d7d716330219781807ca6c682111da3d301a7b"
+        },
+        {
+          "step": 6,
+          "command": [
+            "python",
+            "-m",
+            "tools.quality_gate",
+            "security"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 2.41,
+          "log_sha256": "df80ea216e9c08a8130b971b0b34864ebe4cd5f838fb5cdcc2adf3326b6d940f"
+        },
+        {
+          "step": 7,
+          "command": [
+            "python",
+            "-m",
+            "vulture"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.21,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "step": 8,
+          "command": [
+            "python",
+            "-m",
+            "tools.check_gremlins",
+            "."
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.38,
+          "log_sha256": "97a4522d42a228941a82123778f5f0f6bcae972b52ef43981511ffe50668598f"
+        },
+        {
+          "step": 9,
+          "command": [
+            "python",
+            "-m",
+            "tools.validate_repository"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.049,
+          "log_sha256": "c6270ec9aa35487c50d976a1825261ed5012afc09d39dfb06a301db5480d32f2"
+        },
+        {
+          "step": 10,
+          "command": [
+            "python",
+            "-m",
+            "tools.benchmark_harness",
+            "validate"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.114,
+          "log_sha256": "1e75678828f1e0d42118e57c966475b4b00f02f34f9efeebc09e6f41881553b5"
+        },
+        {
+          "step": 11,
+          "command": [
+            "python",
+            "-m",
+            "tools.benchmark_harness",
+            "run",
+            "--suite",
+            "regression"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.121,
+          "log_sha256": "fb602a4b344d91011e744faca318c25912251ebb9560700b6e134380482565e4"
+        },
+        {
+          "step": 12,
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "tests/test_native_document_probe.py",
+            "-q",
+            "--tb=short"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.938,
+          "log_sha256": "ee3ed90260493d4b84d4691bbf476f3b805e283fd2b36e14e95b856aa73f54fd"
+        }
+      ],
+      "log_hashes_and_command_order_independently_verified": true,
+      "test_file_unchanged_during_validation": true,
+      "spirometry_manifest_unchanged": true,
+      "full_local_pytest_suite_claimed": false
+    }
+  },
+  "hosted_validation": {
+    "status_at_recording": "Three prior failed runs remain preserved. The declaration-only repair passed every local pre-pytest gate and the 44-case native suite; new exact-head full matrix and four-input union execution are required after publication.",
+    "authority": "https://github.com/edithatogo/rcagent/pull/231/checks",
+    "first_integration_run": {
+      "run_id": 46824223260,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/46824223260",
+      "head": "1234f6cec21853ddb90c063634f126754538aff4",
+      "tree": "7bd9a4411e462fddd5777fa89f292542f2806192",
+      "generated_merge_checkout": "5b545ea6889a385a364796d65c543bb0c125451e",
+      "merge_checkout_tree_matches_head": true,
+      "conclusion": "failure",
+      "completed_at_utc": "2026-12-02T06:33:02Z",
+      "matrix": [
+        {
+          "platform": "linux",
+          "python": "3.15.2",
+          "job_id": 143265180881,
+          "conclusion": "success",
+          "passed": 4961,
+          "skipped": 0,
+          "failed": 0,
+          "coverage_percent": 95.04
+        },
+        {
+          "platform": "linux",
+          "python": "3.11",
+          "job_id": 143265180924,
+          "conclusion": "success",
+          "passed": 4961,
+          "skipped": 0,
+          "failed": 0,
+          "coverage_percent": 95.04
+        },
+        {
+          "platform": "macos",
+          "job_id": 143265180900,
+          "conclusion": "failure",
+          "passed": 4943,
+          "skipped": 17,
+          "failed": 1,
+          "coverage_percent": 94.45
+        },
+        {
+          "platform": "windows",
+          "job_id": 143265180917,
+          "conclusion": "failure",
+          "passed": 4682,
+          "skipped": 278,
+          "failed": 1,
+          "coverage_display_percent": 90,
+          "floor_deferred_to_required_union": true
+        }
+      ],
+      "failing_test": "tests/test_native_document_probe.py::test_optional_native_producer_when_runtime_is_present",
+      "failure": "Encoded PNG bytes differed from frozen input files; the preceding exact text assertion passed. Decoded-pixel equivalence remained unverified.",
+      "union_conclusion": "skipped",
+      "aggregate_conclusion": "failure",
+      "patch_coverage_percent": 92.41,
+      "patch_coverage_conclusion": "success",
+      "mutation": {
+        "generated": 24,
+        "killed": 24,
+        "conclusion": "success"
+      },
+      "profile": {
+        "iterations": 300,
+        "conclusion": "success"
+      },
+      "vale_conclusion": "success"
+    },
+    "archived_pixel_comparison_run": {
+      "run_id": 46827676345,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/46827676345",
+      "head": "dd432d5a3bb886b60d511a8163216b1cda9b3efb",
+      "tree": "5297459e0507f65ac2473f531aa0b671b872fbb0",
+      "generated_merge_checkout": "81b64f82272d22d346f63f9e8337488c6ee6b893",
+      "merge_checkout_tree_matches_head": true,
+      "conclusion": "failure",
+      "completed_at_utc": "2026-12-02T06:57:10Z",
+      "matrix": [
+        {
+          "platform": "linux",
+          "python": "3.15.2",
+          "job_id": 143276698395,
+          "conclusion": "success",
+          "passed": 4964,
+          "skipped": 0,
+          "failed": 0,
+          "seconds": 193.08,
+          "coverage_percent": 95.04
+        },
+        {
+          "platform": "linux",
+          "python": "3.11",
+          "job_id": 143276698396,
+          "conclusion": "success",
+          "passed": 4964,
+          "skipped": 0,
+          "failed": 0,
+          "seconds": 382.16,
+          "coverage_percent": 95.04
+        },
+        {
+          "platform": "macos",
+          "job_id": 143276698533,
+          "conclusion": "failure",
+          "passed": 4946,
+          "skipped": 17,
+          "failed": 1,
+          "seconds": 238.62,
+          "coverage_percent": 94.45
+        },
+        {
+          "platform": "windows",
+          "job_id": 143276698529,
+          "conclusion": "failure",
+          "passed": 4685,
+          "skipped": 278,
+          "failed": 1,
+          "seconds": 257.81,
+          "coverage_display_percent": 90,
+          "floor_deferred_to_required_union": true
+        }
+      ],
+      "failing_test": "tests/test_native_document_probe.py::test_optional_native_producer_when_runtime_is_present",
+      "preceding_text_and_original_byte_hash_assertions_passed": true,
+      "decoded_pixel_difference": {
+        "page": "page-1",
+        "bbox_on_both_platforms": [
+          40,
+          46,
+          248,
+          150
+        ],
+        "archived_expected_sha256": "822eff9efcdfb94646c8a330752fe71e520cc9297fab88aa6e2c5b4aad57a9de",
+        "windows_actual_sha256": "eeb06efa281f78dc1841df22dd7be92cc6b8cf4596978732ecbf805c8ad3cb6e",
+        "macos_actual_sha256": "cfe3ee5057d29e8f07ff1ad12562456f8919efad714f09bb3d226b3f8e1c61d3",
+        "encoding_only_equivalence_disproved": true,
+        "underlying_rendering_cause_isolated": false
+      },
+      "union_conclusion": "skipped",
+      "aggregate_conclusion": "failure",
+      "matrix_coverage_inputs_retained": 2,
+      "union_measurement_exists": false,
+      "patch_coverage_percent": 92.41,
+      "patch_coverage_conclusion": "success",
+      "mutation": {
+        "generated": 24,
+        "killed": 24,
+        "conclusion": "success"
+      },
+      "profile": {
+        "iterations": 300,
+        "scalene_seconds": 11.912,
+        "allocation_footprint_mb": 5.01,
+        "conclusion": "success"
+      },
+      "vale_conclusion": "success"
+    },
+    "type_declaration_run": {
+      "run_id": 46830017702,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/46830017702",
+      "head": "875ec0e170dc5685710f85a3d43ae5b44e266cb5",
+      "tree": "dc843bf4f645ef3854bbfc103a1de5d2e5d75557",
+      "generated_merge_checkout": "e2246814723698fca07d38411225497b096a5924",
+      "merge_checkout_tree_matches_head": true,
+      "conclusion": "failure",
+      "completed_at_utc": "2026-12-02T07:08:35Z",
+      "matrix": [
+        {
+          "platform": "linux",
+          "python": "3.15.2",
+          "job_id": 143284462051,
+          "conclusion": "failure"
+        },
+        {
+          "platform": "linux",
+          "python": "3.11",
+          "job_id": 143284462380,
+          "conclusion": "failure"
+        },
+        {
+          "platform": "macos",
+          "job_id": 143284462393,
+          "conclusion": "failure"
+        },
+        {
+          "platform": "windows",
+          "job_id": 143284462410,
+          "conclusion": "failure"
+        }
+      ],
+      "failing_gate": "vulture",
+      "exit_code": 3,
+      "findings": [
+        "tests/test_native_document_probe.py:45: unused variable 'may_draw_forms' (100% confidence)",
+        "tests/test_native_document_probe.py:46: unused variable 'draw_annots' (100% confidence)"
+      ],
+      "passed_preceding_gates": [
+        "ruff",
+        "format",
+        "ty",
+        "basedpyright",
+        "typing baseline",
+        "security"
+      ],
+      "matrix_pytest_executed": false,
+      "hosted_raster_verdict_exists": false,
+      "matrix_test_counts": null,
+      "matrix_coverage_inputs_retained": 0,
+      "union_conclusion": "skipped",
+      "aggregate_conclusion": "failure",
+      "union_measurement_exists": false,
+      "mutation": {
+        "generated": 24,
+        "killed": 24,
+        "conclusion": "success"
+      },
+      "profile": {
+        "iterations": 300,
+        "scalene_seconds": 21.377,
+        "allocation_footprint_mb": 5.043,
+        "conclusion": "success"
+      },
+      "vale_conclusion": "success"
+    }
+  },
+  "integration_review": {
+    "resolved_conflict_paths": [
+      "conductor/tracks/cognitive-autopsy_20261107/index.md",
+      "pyproject.toml",
+      "tools/coverage_inputs.py",
+      "tools/full_validation.py",
+      "tools/quality_gate.py",
+      "uv.lock"
+    ],
+    "both_optional_extras_retained": true,
+    "base_dependencies": [],
+    "all_parent_lock_artifact_identities_retained": true,
+    "merged_lock_package_entries": 52,
+    "quality_scopes": [
+      "tools",
+      "adapters/obs_chart_evidence",
+      "adapters/spirometry_evidence"
+    ],
+    "coverage_floor_percent": 90,
+    "typing_allowances_added": 0,
+    "four_matrix_databases_required": true,
+    "portable_skill_changed": false,
+    "new_gate_test_exclusions": false,
+    "merged_into_master": false
+  },
+  "offline_security_dependency": {
+    "owner_issue": "https://github.com/edithatogo/repository-standards/issues/180",
+    "observed_previous_head": "5740ca2002dda089e984a2fe1997899ef370ab9a",
+    "observed_run_id": 46765805049,
+    "observed_job_id": 143066036702,
+    "observed_status": "queued",
+    "assigned_runner": "",
+    "consumer_workflow_pin": "36362fa872e4ce747266a6e795fcefa3dd343f67",
+    "current_central_snapshot": "c1dbed53db94e0aaa8df1cdce7de886aa878b79c",
+    "caller_defect_found": false,
+    "enforce_ai_false_changes_runner_selection": false,
+    "hosted_qualification_route_available_for_rcagent": false,
+    "existing_owner_image_and_runner_qualification_complete": false,
+    "remote_terminal_host_available": false,
+    "required_runner_labels": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "ai-security-offline"
+    ],
+    "wake_condition": "Existing owner provides qualified image/release and an online runner eligible for rcagent; current-head security job executes with retained conclusion and artifacts.",
+    "branch_protection_requiredness": "Unverified; prior integration read returned HTTP 403.",
+    "runner_credentials_or_routes_changed": false,
+    "duplicate_central_workstream_created": false,
+    "subsequent_observation": {
+      "head": "875ec0e170dc5685710f85a3d43ae5b44e266cb5",
+      "run_id": 46830018324,
+      "job_id": 143284464193,
+      "status": "queued",
+      "assigned_runner": "",
+      "remote_terminal_host_available_on_recheck": false
+    }
+  },
+  "agent_review": {
+    "reviewer_class": "agent panel",
+    "exact_model_revision": "not exposed",
+    "roles": [
+      "extraction implementation",
+      "quality implementation",
+      "numerical cross-review",
+      "independent integrity and integration review",
+      "root PDF reproduction and integration",
+      "native PNG contract implementation",
+      "independent native PNG test review"
+    ],
+    "limitation": "Shared orchestration and tool environment; not independent human review or empirical/clinical qualification."
+  },
+  "native_rendering_contract": {
+    "scope": "adapter rendering configuration and pixel transfer within the current runtime",
+    "source_authority": "tests/fixtures/native-document/source.pdf",
+    "recipe_authority": "tests/fixtures/native-document/source-recipe.json",
+    "archived_png_role": "Fixed research input views; not independent rendering gold.",
+    "reference_render": "Fresh direct PDFium document and public-API render, independent of production extraction helpers and returned observations.",
+    "recipe": {
+      "scale": 2,
+      "rotation": 0,
+      "crop": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "may_draw_forms": false,
+      "draw_annots": false
+    },
+    "comparison": "Exact page inventory, verified PNG format, mode, dimensions and decoded pixels.",
+    "provenance": "Observation and grounding hashes bind the original emitted PNG bytes.",
+    "required_counterexamples": [
+      "one altered emitted pixel with recomputed observation hash must still fail direct-render comparison",
+      "a production-only 180-degree rendering rotation must fail the unpatched direct-render comparison"
+    ],
+    "shared_native_renderer_limitation": "The two paths share PDFium; this tests adapter transfer/configuration, not independent renderer correctness or unsupported fixture features.",
+    "production_qualification_flags_changed": false,
+    "frozen_research_artifacts_changed": false,
+    "platform_exceptions_or_new_skips_added": false,
+    "pixel_tolerance_or_normalization_added": false,
+    "agent_contract_reviews": 2,
+    "implementation_status_at_recording": "Implemented, independently reviewed and all local pre-pytest gates passed after the declaration repair; new exact-head hosted execution required after publication."
+  }
+}
