@@ -1,0 +1,17 @@
+{
+  "status": "failed_before_output_creation",
+  "observed_at_utc": "2026-12-12T23:22:29.658047+00:00",
+  "plan_sha256": "f47c22245600ed2ba74fa7659a3a7e9276a078dfd718fb11bc7f26659e94607e",
+  "exit_code": 1,
+  "error": "ModuleNotFoundError: No module named jsonschema",
+  "dependency_path": [
+    "inspect_shard.main",
+    "tools.doclaynet_admission",
+    "tools.evidence_core",
+    "jsonschema"
+  ],
+  "shard_traversal_started": false,
+  "rows_processed": 0,
+  "run_directory_created": false,
+  "correction": "Include the existing evidence_core jsonschema dependency and its transitive packages in the separately hashed inspection runtime, then freeze a new plan before a distinct execution."
+}

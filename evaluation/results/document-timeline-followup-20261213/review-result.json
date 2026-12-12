@@ -1,0 +1,153 @@
+{
+  "reviewer": "/root/related_pr_review_20261213",
+  "review_class": "correlated agent engineering review; not clinical or independent human validation",
+  "checked_at_utc": "2026-12-12T22:59:23.448612+00:00",
+  "master_at_start": "04e4238af2fc7028cd081f28d506cd769b5dec94",
+  "recommendation": "Receive all three after disposing of the false-positive #239 review thread and verifying unchanged native heads/checks; preserve full post-merge validation. No content change required by this review.",
+  "pull_requests": [
+    {
+      "pr": 239,
+      "head_sha": "fa27cd08a48d1095cf29c2bc7417d2d56e9760c0",
+      "reported_base_sha": "01fdbfbdea95e68ad1d5358164fdc224ac25a11f",
+      "mergeable": true,
+      "reviewed_files": [
+        {
+          "path": "conductor/reconciliation/20261202-timeline-process-qa.md",
+          "sha256": "ca871d39aaebe71ea09cc8cc9027c630bb4e4e8a279ce045426f38eb3fa54807"
+        },
+        {
+          "path": "conductor/research/cognitive-autopsy/timeline-process-qa.md",
+          "sha256": "c825cdb6ca989f8a8002b178fe11bb172c4f947b52b2d3722004213ba3a2236f"
+        },
+        {
+          "path": "conductor/research/cognitive-autopsy/timeline-study.md",
+          "sha256": "ca553827532da1fcd6da65f413d8ad41103e443fbcb4cb0848e8a8345e7dc9a3"
+        }
+      ],
+      "blocking_findings": [],
+      "quality_runs": [
+        48222828753
+      ],
+      "all_non_optional_checks_pass": true,
+      "optional_offline_ai": "cancelled; not successful executed scans",
+      "local_verification": {
+        "pr": 239,
+        "sha": "fa27cd08a48d1095cf29c2bc7417d2d56e9760c0",
+        "directory": "/tmp/rcagent-pr239-review-4nfw_bpj",
+        "command": [
+          "/workspace/scratch/4c05057e709d/rcagent/.venv/bin/python",
+          "-m",
+          "tools.validate_repository"
+        ],
+        "returncode": 0,
+        "stdout": "Repository governance validation passed.\n",
+        "stderr": "",
+        "temporary_archive_removed": true
+      },
+      "diff_check": "pass",
+      "false_positive_disposition": {
+        "thread_id": "PRRT_kwDORYfw0s6-ltOW",
+        "comment_id": 4769170543,
+        "claim": "63-character SHA256",
+        "observation": "All six printed digests have 64 characters. Original Q&A/study digests match git bytes at 01edc560e296cce1be55adc31121a918e978bd4f; continuation Q&A/study digests match 86d8225403436ad1e102a06ba3223f59f344d7d4 and current head. Two pre-append receipt digests have valid length but were not independently reproduced.",
+        "remediation": "Record verification and resolve as false positive; no digest rewrite."
+      }
+    },
+    {
+      "pr": 260,
+      "head_sha": "2ddf8fbfd5094c4da877d76412dd7ec81ef6d7d3",
+      "reported_base_sha": "01fdbfbdea95e68ad1d5358164fdc224ac25a11f",
+      "mergeable": true,
+      "reviewed_files": [
+        {
+          "path": "quality/preview-tests/test_selector_false_green.py",
+          "sha256": "a0a0f5b03a9d6456edc4388e0fb7f9ed1ba21cc9d8aeacd695711d30cd0c1f07"
+        },
+        {
+          "path": "quality/validation-pilot.md",
+          "sha256": "99fcc053c1256c73c837f8a727092c725da8a27c517ca236886b42978f9b250a"
+        },
+        {
+          "path": "tests/test_docling_synthetic_evaluation.py",
+          "sha256": "a89df1a27cdd1d69cb5be7690150ba17e02aab7e721f7feeb87708594930e883"
+        }
+      ],
+      "blocking_findings": [],
+      "quality_runs": [
+        48323490468
+      ],
+      "all_non_optional_checks_pass": true,
+      "optional_offline_ai": "cancelled; not successful executed scans",
+      "local_verification": {
+        "pr": 260,
+        "sha": "2ddf8fbfd5094c4da877d76412dd7ec81ef6d7d3",
+        "directory": "/tmp/rcagent-pr260-review-iiqtl67_",
+        "command": [
+          "/workspace/scratch/4c05057e709d/rcagent/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_docling_synthetic_evaluation.py",
+          "quality/preview-tests/test_selector_false_green.py"
+        ],
+        "returncode": 0,
+        "stdout": "...................                                                      [100%]\n19 passed in 0.35s\n",
+        "stderr": "",
+        "temporary_archive_removed": true
+      },
+      "diff_check": "pass"
+    },
+    {
+      "pr": 261,
+      "head_sha": "fa7ea5d762341f97d273a50ce7643dcb64178d59",
+      "reported_base_sha": "01fdbfbdea95e68ad1d5358164fdc224ac25a11f",
+      "mergeable": true,
+      "reviewed_files": [
+        {
+          "path": "tests/test_evidence_core.py",
+          "sha256": "dadcd7c14d288f585a50cadb069d417dc765fde99f4e1c8ac25eac89da9553c7"
+        },
+        {
+          "path": "tests/test_release_admission.py",
+          "sha256": "1beab695a4e6bbc17662ad79a8b5f4d89bf83015535bd0e3a56124e5b0a30973"
+        },
+        {
+          "path": "tests/test_server_process_deadline.py",
+          "sha256": "df6055cd37744d63cf0b7f773efb364e6550a855b7db297db6535c11c322a969"
+        }
+      ],
+      "blocking_findings": [],
+      "quality_runs": [
+        48329558554
+      ],
+      "all_non_optional_checks_pass": true,
+      "optional_offline_ai": "cancelled; not successful executed scans",
+      "local_verification": {
+        "pr": 261,
+        "sha": "fa7ea5d762341f97d273a50ce7643dcb64178d59",
+        "directory": "/tmp/rcagent-pr261-review-s6b1940_",
+        "command": [
+          "/workspace/scratch/4c05057e709d/rcagent/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_evidence_core.py",
+          "tests/test_release_admission.py",
+          "tests/test_server_process_deadline.py"
+        ],
+        "returncode": 0,
+        "stdout": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed in 1.72s\n",
+        "stderr": "",
+        "temporary_archive_removed": true
+      },
+      "diff_check": "pass"
+    }
+  ],
+  "repository_or_remote_mutations": false,
+  "local_verification_environment": {
+    "python": "3.15.2",
+    "pytest": "9.2.0",
+    "jsonschema": "4.26.0",
+    "lock_scope": "current master environment; archived source files are at each exact PR head"
+  }
+}

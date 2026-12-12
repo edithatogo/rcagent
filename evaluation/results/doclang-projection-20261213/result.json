@@ -1,0 +1,164 @@
+{
+  "accuracy_or_clinical_qualification": false,
+  "executed_at_utc": "2026-12-12T23:21:35.370929+00:00",
+  "historical_experiment_modified": false,
+  "literal_reference_comparisons": {
+    "boxes": true,
+    "order": true,
+    "spans": true,
+    "text": true
+  },
+  "new_model_runs": 0,
+  "python": "3.15.2",
+  "reference_frozen_commit": "cc676f31107ec2db6808410e05774052bbca6193",
+  "reference_sha256": "49d4903a946489bf22d19cbfd96f9c30cd42ea5747f03259bda576b88807471e",
+  "result": {
+    "clinical_qualification": "none",
+    "derived_text": "[Case ID]\n[RN B] gave 12 mg.",
+    "export_sha256": "61d72981c0308fab0e519ca6d3dc1fa821f8442222a60513800a23267f488125",
+    "grounding": {
+      "blocks": [
+        {
+          "bbox": [
+            38,
+            45,
+            77,
+            60
+          ],
+          "evidence": {
+            "case_id": "synthetic-doclang-projection",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 9,
+            "evidence_id": "doclang-span-1",
+            "source_id": "doclang-derived-text",
+            "source_sha256": "sha256:24b7afe6fdf02abe9d2a5f643f9e8958af15dd700153d204584971792daca698",
+            "source_version": 1,
+            "start_byte": 0,
+            "text": "[Case ID]",
+            "verified": true
+          },
+          "id": "doclang-block-1",
+          "page_id": "page-1"
+        },
+        {
+          "bbox": [
+            38,
+            126,
+            122,
+            141
+          ],
+          "evidence": {
+            "case_id": "synthetic-doclang-projection",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 28,
+            "evidence_id": "doclang-span-2",
+            "source_id": "doclang-derived-text",
+            "source_sha256": "sha256:24b7afe6fdf02abe9d2a5f643f9e8958af15dd700153d204584971792daca698",
+            "source_version": 1,
+            "start_byte": 10,
+            "text": "[RN B] gave 12 mg.",
+            "verified": true
+          },
+          "id": "doclang-block-2",
+          "page_id": "page-1"
+        }
+      ],
+      "case_id": "synthetic-doclang-projection",
+      "clinical_qualification": "none",
+      "coordinate_system": "top-left-pixels-half-open",
+      "derived_source": {
+        "bytes": 28,
+        "case_id": "synthetic-doclang-projection",
+        "sha256": "sha256:24b7afe6fdf02abe9d2a5f643f9e8958af15dd700153d204584971792daca698",
+        "source_id": "doclang-derived-text",
+        "state": "present",
+        "version": 1
+      },
+      "derived_span_identity_verified": true,
+      "document": {
+        "bytes": 1878,
+        "id": "original-document",
+        "sha256": "sha256:4d381ec0ae31384e59babbac570ed31c68e34f24964e863b7ce50efb2178d00e",
+        "version": 1
+      },
+      "document_coverage_verified": false,
+      "extraction_executed": false,
+      "image_dimensions_verified": false,
+      "mapping_origin": "caller-declared-synthetic-annotations",
+      "model_executed": false,
+      "original_byte_identity_verified": true,
+      "page_byte_identity_verified": true,
+      "pages": [
+        {
+          "bytes": 8971,
+          "height_px": 384,
+          "id": "page-1",
+          "number": 1,
+          "sha256": "sha256:c6779fed65abb397ae95fcd12a8b073dda178f60f58351a94f9662295fc0f05a",
+          "width_px": 512
+        }
+      ],
+      "permitted_view": "synthetic-document-grounding-only",
+      "reading_order_verified": false,
+      "rendering_verified": false,
+      "result_fingerprint": "sha256:eb9c968e6fb193d35b96a496ecf4b2337f3842f7ffae58710d474986f199dae2",
+      "schema_version": "document-grounding-1.0",
+      "semantic_alignment_verified": false,
+      "status": "synthetic_bindings_checked",
+      "transcription_verified": false,
+      "transform": "identity"
+    },
+    "items_in_body_order": [
+      {
+        "doclang_bbox": [
+          38.0,
+          60.0,
+          77.0,
+          79.0
+        ],
+        "end_byte": 9,
+        "source_bbox": [
+          38,
+          45,
+          77,
+          60
+        ],
+        "source_ref": "#/texts/0",
+        "start_byte": 0
+      },
+      {
+        "doclang_bbox": [
+          38.0,
+          168.0,
+          122.0,
+          188.0
+        ],
+        "end_byte": 28,
+        "source_bbox": [
+          38,
+          126,
+          122,
+          141
+        ],
+        "source_ref": "#/texts/1",
+        "start_byte": 10
+      }
+    ],
+    "model_execution_observed": false,
+    "prequantised_geometry_recovered": false,
+    "processor_transform_executed": false,
+    "profile_fingerprint": "sha256:c9a8039488fc13be98faadd19bca6021a260a3c55e9c9a852f408dcb610d524d",
+    "result_fingerprint": "sha256:567e4f722fbf8cbe64c209923d827960212fc2db47c43d407ff1020c4ad147d8",
+    "schema_version": "doclang-projection-1.0",
+    "source_dimensions_verified": false,
+    "status": "synthetic_quantised_projection_checked"
+  },
+  "schema_version": "archived-doclang-projection-replay-1.0",
+  "source_sha256": {
+    "evaluation/results/doclang-projection-20261213/replay.py": "e7558b168e015e6eae06da430f14562dcadea49eb1645c35640485cbec8caea1",
+    "tools/doclang_projection.py": "9d9351f9b91c93e5771a8ec57533bbd126dbae81968b000743e2bf73313fd8c7",
+    "tools/document_grounding.py": "5706b691bb8e4c30184331f5c06debd18806a035020fdbb0a46c81c8d65e884c",
+    "tools/evidence_core.py": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+    "tools/json_shapes.py": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5"
+  }
+}

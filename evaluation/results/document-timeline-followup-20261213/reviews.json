@@ -1,0 +1,66 @@
+{
+  "schema_version": "document-timeline-followup-review-1.0",
+  "date": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "review_mode": "independent read-only agents; root authored implementation",
+  "reviewed_source_sha256": {
+    "tools/doclang_projection.py": "9d9351f9b91c93e5771a8ec57533bbd126dbae81968b000743e2bf73313fd8c7",
+    "tests/test_doclang_projection.py": "928a8aecb340a17f401e66dda102f6232b0fd23ef2c1781e3ff26de04b4e9a4c",
+    "tests/fixtures/doclang-projection.json": "49d4903a946489bf22d19cbfd96f9c30cd42ea5747f03259bda576b88807471e",
+    "tools/document_run.py": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e",
+    "tests/test_document_run.py": "e0e78a9d50b685d7b7d86626d3b1905ddf170ba848ae7e8f077afd3d7856f321",
+    "tools/doclaynet_admission.py": "c73eaf8693d2a5656c312263d493e1641d099edfb8e7ada3aa13d8414662488e",
+    "tests/test_doclaynet_admission.py": "684e935fc6adbc8a72813c0303019191cfa9b3b4e99d1610b259260bdcb66d52"
+  },
+  "components": [
+    {
+      "component": "DocLang projection",
+      "reviewer": "docling_gap_review_20261213",
+      "disposition": "accepted",
+      "tests_passed": 67,
+      "scope": "bounded mapping, pointer semantics, bytes/spans and exact historical replay, not inference or image decoding",
+      "artifact_sha256": {
+        "evaluation/results/doclang-projection-20261213/README.md": "16a6998667251c8179aaa7ab10337692f2f40218f63d0c18761d54c9446e67f9",
+        "evaluation/results/doclang-projection-20261213/replay.py": "e7558b168e015e6eae06da430f14562dcadea49eb1645c35640485cbec8caea1",
+        "evaluation/results/doclang-projection-20261213/result.json": "b77d8f1bec4c944f8b4df39ca55b9e3810b67321ce56ef249912c9db71e8f778"
+      },
+      "reviewer_replay": "matched recorded result after excluding newly generated timestamp"
+    },
+    {
+      "component": "Reusable synthetic document runner",
+      "reviewer": "related_pr_review_20261213",
+      "disposition": "accepted",
+      "tests_passed": 70,
+      "branch_coverage_percent": 94.5,
+      "scope": "exclusive local records, bounded direct children, timing and malformed-state inspection",
+      "native_review_receipt_sha256": "3b806f27d413a3bd82ee9307e8468664f078081b00ed034f94ca0c2d913e4c16",
+      "exercise_review_sha256": "0baf8f297e0645afaea632129a432bfd712f2dc45ee9a0783249f9a0065754fc",
+      "exercise_review": "All four outcome/stream/source identities and six timing examples checked; no second child run"
+    },
+    {
+      "component": "DocLayNet helper and selected shard",
+      "reviewer": "dataset_admission_review_20261213",
+      "disposition": "accepted",
+      "tests_passed": 34,
+      "scope": "selected patent training-shard layout development only",
+      "plan_sha256": "560c0c212bb64f9a9f9dbbb60066bfe415dad44ddd0b62b3fa03bb821710bc3b",
+      "summary_sha256": "56ca848404326666173c9d7c5e2a065cb8d64d49b97999b5dbd121f5317d3168",
+      "inventory_sha256": "46dc59b28161e294d2af65e9fa0cf50a09a597f53e2e534c0c581b173d845dd2",
+      "independent_inventory_fingerprints_recomputed": 963,
+      "second_image_decode_or_model_run": false
+    }
+  ],
+  "findings_corrected_before_acceptance": [
+    "Positional JSON pointers must match actual text-array indices",
+    "Malformed dispositions and contradictory execution/capture result states must fail inspection",
+    "Canonical plan size is bounded before claiming a run",
+    "Boolean start ordinal cannot compare as integer zero",
+    "Exact built-in numeric identity rejects custom metaclass/number overrides before any callbacks"
+  ],
+  "claim_limits": [
+    "No new model inference",
+    "No clinical case processing",
+    "No empirical clinical or target-laptop qualification",
+    "No unseen-test admission"
+  ]
+}

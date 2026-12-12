@@ -25,8 +25,9 @@
 | Timing | Standard finite-number arithmetic | Preserve generation completion/output when duration or throughput is unavailable |
 | Dataset admission | Maintained Arrow Parquet reader, publisher version/licence and LFS hash | Actual payload verification, bounded row inventory, parent-document grouping and explicit raw-coordinate exclusions |
 
-Keep the core dependency-free. The optional Arrow reader is a separately pinned
-acquisition environment, not a new runtime dependency. No new model framework or
+Keep the adapters within the existing repository dependencies. The optional
+Arrow/image reader has a separately pinned acquisition environment, including
+the existing evidence-core JSON Schema dependency. No new model framework or
 experiment platform is required. Reuse the existing process and persistence
 helpers without entering the native prospective-study protocol. Replace these
 thin adapters when upstream contracts supply equivalent evidence guarantees.
