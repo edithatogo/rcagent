@@ -1,10 +1,10 @@
 {
-  "register_version": "0.2.0",
-  "status": "planning_candidates_only",
-  "checked_on": "2026-12-01",
-  "scope": "Optional component datasets, incident-cohort source identities and temporal transfer candidates; metadata only, no admitted or downloaded payloads.",
+  "register_version": "0.3.0",
+  "status": "candidates_with_scoped_development_admission",
+  "checked_on": "2026-12-13",
+  "scope": "Component dataset candidates plus one acquired and inspected DocLayNet patent training shard for layout development. No clinical temporal collection or unseen benchmark is admitted.",
   "raw_data_included": false,
-  "downloaded_dataset_count": 0,
+  "downloaded_dataset_count": 1,
   "admitted_dataset_ids": [],
   "qualified_capabilities": [],
   "admission_requirements": [
@@ -493,7 +493,18 @@
       "selected_revision": null,
       "sha256": null,
       "admitted": false,
-      "evaluation_unit_status": "No case-level evaluation units admitted from the observed aggregate/index configs."
+      "evaluation_unit_status": "No case-level evaluation units admitted from the observed aggregate/index configs.",
+      "latest_metadata_review": {
+        "checked_on": "2026-12-13",
+        "revision": "3f28e54c743539bad93a41cb99129f42dbcf8f35",
+        "repository_files": 108,
+        "case_text_or_temporal_annotation_bundle_found": false,
+        "clinical_rows_read": 0,
+        "observed_configs": "100 annual aggregate observations, 50 historical RIS aggregate observations, 7 latest justice aggregate observations; metadata counts only",
+        "remaining_input": "Location of intended HDC case-text and temporal annotation bundle; existing ethics approval is not requested again.",
+        "repository_entries": 123,
+        "repository_directories": 15
+      }
     },
     {
       "dataset_id": "matres",
@@ -695,15 +706,17 @@
         "Page/document metadata and embedded PDF text-cell coordinates/content"
       ],
       "access": {
-        "status": "public_metadata_reviewed_payload_not_obtained",
+        "status": "selected_public_train_shard_acquired_and_inspected",
         "repo_id": "docling-project/DocLayNet-v1.2",
         "gated_at_observation": false,
-        "metadata_observed_at": "2026-12-01T20:16:00.223894+00:00"
+        "metadata_observed_at": "2026-12-01T20:16:00.223894+00:00",
+        "payload_observed_on": "2026-12-13"
       },
       "rights": {
         "summary": "Publisher card body states CDLA-Permissive-1.0; the selected YAML has no licence field. Retain attribution/terms and source-document provenance; absent YAML is not an absent grant.",
         "public_mirror_permitted": false,
-        "review_status": "project_payload_admission_and_redistribution_not_approved_by_this_metadata_review"
+        "review_status": "selected_shard_development_use_reviewed_primary_license_retained_payload_not_redistributed",
+        "license_receipt": "evaluation/results/doclaynet-development-20261213/LICENSE-CDLA-Permissive-1.0.txt"
       },
       "candidate_revision": "0daf93102e2efce76c3e11a274a5e0d0969391d3",
       "candidate_release": "v1.2",
@@ -722,17 +735,46 @@
         "recipient-specific information availability",
         "clinical validation",
         "Full-page OCR/transcription gold is not established by layout annotations alone",
-        "Granite Docling training used DocLayNet material; audit parent-document and train/test overlap before evaluation"
+        "Granite Docling training used DocLayNet material; audit parent-document and train/test overlap before evaluation",
+        "Selected shard contains patents only and no Footnote annotations; broader document-category coverage is unmeasured."
       ],
       "source_metadata_receipt": {
         "readme_sha256": "665b8f2fd0e3a8be86475779203f3e5fc27af4d8f9a3fe9850b3b8302d09cd78",
         "readme_bytes": 5995,
-        "verification": "metadata bytes verified; dataset bytes not downloaded"
+        "verification": "Exact card bytes and selected shard payload verified; collection-level admission remains open."
       },
-      "selected_release": null,
-      "selected_revision": null,
+      "selected_release": "v1.2",
+      "selected_revision": "0daf93102e2efce76c3e11a274a5e0d0969391d3",
       "sha256": null,
-      "admitted": false
+      "admitted": false,
+      "selected_development_slice": {
+        "path": "data/train-00060-of-00072.parquet",
+        "split": "train",
+        "sha256": "788fc9297237716dbd24ce7051e303a4f99fd14d11c17b84fdf930661630887e",
+        "bytes": 289954194,
+        "pages": 963,
+        "document_category": "patents",
+        "original_filename_groups": 121,
+        "raw_annotations": 13677,
+        "geometry_exclusions": 0,
+        "observed_layout_categories": 10,
+        "absent_category_ids": [
+          2
+        ],
+        "image_dimensions_verified_pages": 963,
+        "frame_px": [
+          1025,
+          1025
+        ],
+        "scope": "layout_development_only",
+        "unseen_test_eligible": false,
+        "temporal_labels": false,
+        "model_runs": 0,
+        "summary": "evaluation/results/doclaynet-development-20261213/observed/summary.json",
+        "summary_sha256": "56ca848404326666173c9d7c5e2a065cb8d64d49b97999b5dbd121f5317d3168",
+        "inventory_sha256": "46dc59b28161e294d2af65e9fa0cf50a09a597f53e2e534c0c581b173d845dd2",
+        "review": "independent source/runtime/inventory consistency review accepted"
+      }
     },
     {
       "dataset_id": "pubtables_1m",
@@ -931,6 +973,21 @@
     "Audit Granite training overlap with DocLayNet and other parsing corpora; converted publisher gold and original benchmark gold are separate conditions.",
     "ViDoRe translated query rows are grouped by underlying query/document; no independent-case multiplication."
   ],
-  "updated_on": "2026-12-02",
-  "update_scope": "Four document candidates checked on 2 December 2026 Australia/Brisbane; earlier entries retain their previous observation dates."
+  "updated_on": "2026-12-13",
+  "update_scope": "Scoped admission of one inspected DocLayNet patent training shard for layout development, source/runtime/failure receipts and HDC aggregate metadata recheck; other candidate-specific observation dates remain historical.",
+  "admission_semantics": "admitted_dataset_ids and each admitted flag describe collection-level admission. A selected development slice is recorded separately and does not promote the complete dataset.",
+  "admitted_development_slices": [
+    {
+      "dataset_id": "doclaynet_v1_2",
+      "revision": "0daf93102e2efce76c3e11a274a5e0d0969391d3",
+      "path": "data/train-00060-of-00072.parquet",
+      "scope": "patent_training_shard_layout_development_only",
+      "receipt": "evaluation/results/doclaynet-development-20261213/observed/summary.json",
+      "unseen_test_eligible": false
+    }
+  ],
+  "previous_register_update": {
+    "updated_on": "2026-12-02",
+    "update_scope": "Four document candidates checked on 2 December 2026 Australia/Brisbane; earlier entries retain their previous observation dates."
+  }
 }

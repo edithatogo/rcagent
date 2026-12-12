@@ -16,9 +16,16 @@ fixtures and no model. Its receiving evidence is recorded in the
 
 The [execution follow-up](../../reconciliation/20261202-execution-followup.md)
 records actual native extraction on two invented pages and one pinned 500M CPU
-attempt on their shared first page. DE03 remains partial; upstream DocLang
-coordinates, broader documents and actual target-device performance still need
-qualification. The pure mapping evaluator does not authenticate execution.
+attempt on their shared first page. At that checkpoint, DocLang projection,
+broader documents and actual target-device performance remained open. The
+13 December bounded projection advances the first of these; DE03 remains partial
+for broader geometry/documents and devices. Pure mapping does not authenticate
+execution.
 
 The execution follow-up is received through [PR #235](https://github.com/edithatogo/rcagent/pull/235)
 after final-source checks. The track remains in progress for empirical qualification.
+
+The [13 December follow-up](../../reconciliation/20261213-document-timeline.md)
+adds checked projection of the existing export, exclusive synthetic run records
+and a fully accounted DocLayNet patent training-shard inventory. DE03 and DE04
+remain partial; wider documents, models, devices and clinical use are unqualified.

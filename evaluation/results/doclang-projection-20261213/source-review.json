@@ -1,0 +1,39 @@
+{
+  "schema_version": "doclang-primary-source-review-1.0",
+  "checked_on": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": "independent read-only docling_gap_review_20261213 agent",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v5.23.0/src/transformers/models/granite_docling/image_processing_granite_docling.py",
+      "sha256": "5f520853644d96d734219db7541d0a29bf16c3b21f25f1cb759bb4c878fe9efb",
+      "bytes": 19233,
+      "finding": "Full-page bicubic resize into the selected tile canvas; max_patches=1 yields one 512 by 512 tile without thumbnail."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/v5.23.0/src/transformers/models/granite_docling/processing_granite_docling.py",
+      "sha256": "ebf9b20038eff66568b76d607f0f741b4ca0314b49cedb804ca929b50f6750a5",
+      "bytes": 8767,
+      "finding": "Tile-grid values build the prompt and are removed from returned model inputs."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docling-project/docling-core/v2.109.0/docling_core/transforms/deserializer/doclang.py",
+      "sha256": "9fab4b14ecce76c6a5301428c4f4a7926b5fd05e0d7b50bc23844843a5525b3b",
+      "bytes": 127037,
+      "finding": "Location quartets produce sorted TOPLEFT boxes in the declared/default page resolution."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docling-project/docling-core/v2.109.0/docling_core/transforms/serializer/_doclang_utils.py",
+      "sha256": "6c978384b2ebe405e50e46d6640f0c5318a02e1165ac8dfda9e3e9d68d6d8405",
+      "bytes": 52441,
+      "finding": "Default 512 grid; round(resolution * coordinate / page_dimension), clamped at resolution minus one."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docling-project/docling-core/v2.109.0/docling_core/types/doc/common/reference.py",
+      "sha256": "5947e6ba6a99d40b895ac04e40008d54c874007cf53c39a5c2af0092fed2e5c6",
+      "bytes": 12442,
+      "finding": "RefItem.resolve indexes the named document collection by positional JSON pointer."
+    }
+  ],
+  "qualification": "Source interpretation only; source hashes do not authenticate the supplied runtime execution or preprocessing."
+}

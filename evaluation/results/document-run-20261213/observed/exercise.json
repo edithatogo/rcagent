@@ -1,0 +1,134 @@
+{
+  "completed_at_utc": "2026-12-12T23:21:36.044041+00:00",
+  "inspection": {
+    "all_results_retained": true,
+    "attempts": [
+      {
+        "attempt_id": "completed",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:c0bc9f92aff7b558dc9a727c2c7491193d56193dcd55c872897180b9e9bbd03f"
+      },
+      {
+        "attempt_id": "nonzero",
+        "disposition": "failed",
+        "execution_observed": true,
+        "result_sha256": "sha256:a163cd08988d7258c2531a8baa7b7c109e3299a91a57efe79a85810e2d0e12b6"
+      },
+      {
+        "attempt_id": "timeout",
+        "disposition": "timed_out",
+        "execution_observed": true,
+        "result_sha256": "sha256:ee0cbaa5e26481bab17e1aec2bdf117b58599c26d1d0f7b243d58c671cfc6761"
+      },
+      {
+        "attempt_id": "output-limit",
+        "disposition": "output_limited",
+        "execution_observed": true,
+        "result_sha256": "sha256:a41ae57e2588067584645f51f3a3d0c7a90d42324ad7bed1ec84266554152210"
+      }
+    ],
+    "clinical_qualification": "none",
+    "descendant_containment_verified": false,
+    "expected_attempts": 4,
+    "hard_memory_limit_enforced": false,
+    "model_identity_verified": false,
+    "network_isolation_verified": false,
+    "plan_fingerprint": "sha256:e404f4ce8968d02266013e7c382cd6d313cc9fb430fe515bca677648adc332aa",
+    "run_id": "synthetic-run-20261213-01",
+    "schema_version": "document-run-inspection-1.0"
+  },
+  "new_model_runs": 0,
+  "repeat_refused": true,
+  "schema_version": "synthetic-document-run-exercise-1.0",
+  "source_sha256": {
+    "evaluation/results/document-run-20261213/exercise.py": "499da63914ceb2fb6fb938d11f8c3620b3b4d25c49575db6e64f428e15d33702",
+    "tools/document_run.py": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e",
+    "tools/evidence_core.py": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+    "tools/json_shapes.py": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+    "tools/prospective_observation_admission.py": "17aa3c7686be4dc1f918ec33a364fb20b34fe0e0389900e61e433d1d0b13c0cc",
+    "tools/prospective_server_session.py": "bdc8fd34412adde063d02902cb8082eb1cc23ed41b9e066c062e9c5b106b8672",
+    "tools/prospective_study_controller.py": "d9af5691d8697c74204c2f8702464da3a57d8f5858317c68164942e887ee2a9f",
+    "tools/server_process.py": "4f5f96d0e0bbd11535c939a2be66693fc9dacd511838f9deaafc089e2f634e79"
+  },
+  "timing_examples": [
+    {
+      "input_class": "valid",
+      "observation": {
+        "duration_seconds": 2.0,
+        "generated_tokens": 4,
+        "generation_status": "completed",
+        "output_base64": "cmV0YWluZWQgc3ludGhldGljIGNvbXBsZXRpb24=",
+        "output_bytes": 29,
+        "output_sha256": "e27f6460b3dac06c0ba86d4a2fd88d65bac43d55741c0797708070cb0f698ddf",
+        "timing_reason": null,
+        "tokens_per_second": 2.0
+      }
+    },
+    {
+      "input_class": "zero",
+      "observation": {
+        "duration_seconds": 0.0,
+        "generated_tokens": 4,
+        "generation_status": "completed",
+        "output_base64": "cmV0YWluZWQgc3ludGhldGljIGNvbXBsZXRpb24=",
+        "output_bytes": 29,
+        "output_sha256": "e27f6460b3dac06c0ba86d4a2fd88d65bac43d55741c0797708070cb0f698ddf",
+        "timing_reason": "duration_nonpositive",
+        "tokens_per_second": null
+      }
+    },
+    {
+      "input_class": "negative",
+      "observation": {
+        "duration_seconds": -1.0,
+        "generated_tokens": 4,
+        "generation_status": "completed",
+        "output_base64": "cmV0YWluZWQgc3ludGhldGljIGNvbXBsZXRpb24=",
+        "output_bytes": 29,
+        "output_sha256": "e27f6460b3dac06c0ba86d4a2fd88d65bac43d55741c0797708070cb0f698ddf",
+        "timing_reason": "duration_nonpositive",
+        "tokens_per_second": null
+      }
+    },
+    {
+      "input_class": "infinity",
+      "observation": {
+        "duration_seconds": null,
+        "generated_tokens": 4,
+        "generation_status": "completed",
+        "output_base64": "cmV0YWluZWQgc3ludGhldGljIGNvbXBsZXRpb24=",
+        "output_bytes": 29,
+        "output_sha256": "e27f6460b3dac06c0ba86d4a2fd88d65bac43d55741c0797708070cb0f698ddf",
+        "timing_reason": "duration_nonfinite",
+        "tokens_per_second": null
+      }
+    },
+    {
+      "input_class": "nan",
+      "observation": {
+        "duration_seconds": null,
+        "generated_tokens": 4,
+        "generation_status": "completed",
+        "output_base64": "cmV0YWluZWQgc3ludGhldGljIGNvbXBsZXRpb24=",
+        "output_bytes": 29,
+        "output_sha256": "e27f6460b3dac06c0ba86d4a2fd88d65bac43d55741c0797708070cb0f698ddf",
+        "timing_reason": "duration_nonfinite",
+        "tokens_per_second": null
+      }
+    },
+    {
+      "input_class": "rate_overflow",
+      "observation": {
+        "duration_seconds": 5e-324,
+        "generated_tokens": 4,
+        "generation_status": "completed",
+        "output_base64": "cmV0YWluZWQgc3ludGhldGljIGNvbXBsZXRpb24=",
+        "output_bytes": 29,
+        "output_sha256": "e27f6460b3dac06c0ba86d4a2fd88d65bac43d55741c0797708070cb0f698ddf",
+        "timing_reason": "throughput_nonfinite",
+        "tokens_per_second": null
+      }
+    }
+  ]
+}

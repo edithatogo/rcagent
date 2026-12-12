@@ -22,3 +22,8 @@ remains with Track 12.
 
 The execution follow-up is received through [PR #235](https://github.com/edithatogo/rcagent/pull/235)
 after final-source checks. The track remains in progress for empirical qualification.
+
+The [13 December follow-up](../../reconciliation/20261213-document-timeline.md)
+closes reusable attempt/timing engineering gaps and records the HDC input recheck.
+The selected DocLayNet slice supplies layout labels only. TC03 and the learned /
+local / frontier portions of TC04–TC06 remain open.

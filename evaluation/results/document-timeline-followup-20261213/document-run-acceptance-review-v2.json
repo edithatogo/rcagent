@@ -1,0 +1,68 @@
+{
+  "reviewer": "/root/related_pr_review_20261213",
+  "review_class": "correlated agent engineering review",
+  "checked_at_utc": "2026-12-12T23:20:23.679680+00:00",
+  "decision": "accept scoped implementation; normal full repository and exact-head hosted gates still required",
+  "source_files_sha256": {
+    "tools/document_run.py": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e",
+    "tests/test_document_run.py": "e0e78a9d50b685d7b7d86626d3b1905ddf170ba848ae7e8f077afd3d7856f321"
+  },
+  "review_snapshot_sha256": "3955e702e4b5e943f310d30704e7f8beeb532817a6d1681dfb2ed2a407ae6dbc",
+  "snapshot_format": "sorted UTF-8 path TAB SHA256 LF",
+  "tests_passed": 70,
+  "coverage": {
+    "covered_lines": 298,
+    "num_statements": 310,
+    "percent_covered": 94.49760765550239,
+    "percent_covered_display": "94",
+    "missing_lines": 12,
+    "excluded_lines": 0,
+    "percent_statements_covered": 96.12903225806451,
+    "percent_statements_covered_display": "96",
+    "num_branches": 108,
+    "num_partial_branches": 11,
+    "covered_branches": 97,
+    "missing_branches": 11,
+    "percent_branches_covered": 89.81481481481481,
+    "percent_branches_covered_display": "90"
+  },
+  "blocking_findings": [],
+  "prior_findings": [
+    {
+      "id": "runner-result-shape",
+      "finding": "Hash-rebound list/dict disposition raised TypeError; captured/null unexecuted result was incorrectly accepted.",
+      "resolution": "Explicit type/state/raw-stream consistency validation; eleven rebound receipt cases and genuine process outcome tests pass."
+    },
+    {
+      "id": "runner-plan-size",
+      "finding": "An accepted plan could serialize to6236962bytes, exceeding4194304byte inspector cap.",
+      "resolution": "262144byte canonical plan cap checked before persistent effects; admission regression passes."
+    },
+    {
+      "id": "runner-metaclass-admission",
+      "finding": "A subsequent reviewer found that tuple membership over types permitted custom metaclass equality and numeric conversion callbacks.",
+      "resolution": "Duration and timeout use explicit type identity before numeric operations; result boolean admission uses identity. New custom-duration regression passes and asserts no callbacks. The removed result-state typing cast is the sole difference between d4fae68a and current262f377d source; independently verified by reconstructing prior bytes."
+    }
+  ],
+  "positive_observations": [
+    "Private exclusive run identity persists before invocation; concurrency test obtains one winner.",
+    "Durable plan and start markers precede launch; retries and overwrites rejected.",
+    "Failures, unknown interrupted outcomes and not-attempted denominators retained.",
+    "Actual synthetic child success, nonzero exit, timeout and output truncation exercised.",
+    "Start fingerprints distinguish false from ordinal0.",
+    "Timing helper retains completed raw bytes while nonpositive/nonfinite timing yields explicit null-rate reason.",
+    "Existing bounded capture and O_EXCL/fsync helpers reused; no historical study records edited.",
+    "Exact current source and tests remained unchanged throughout all 70 independent focused tests."
+  ],
+  "limits": [
+    "Single-owner no-overwrite evidence; same-owner recomputation/tampering and global exactly-once are not attested.",
+    "Artifact hashing is a pre-invocation file snapshot, not loaded-code identity; it warms file cache.",
+    "Timeout limits direct-child capture, not artifact verification or end-to-end hard real-time execution.",
+    "No network isolation, hard-memory enforcement, descendant containment, model or clinical qualification established.",
+    "Raw argv, environment and streams require publication review.",
+    "No model inference or target-device benchmark was part of reviewer tests."
+  ],
+  "verification_receipt": "document-run-acceptance-tests-v2.json",
+  "revision": 2,
+  "supersedes_acceptance_record": "document-run-acceptance-review.json"
+}

@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-12-02",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-13",
   "date_basis": "Australia/Brisbane",
   "workstream": "data-models-evaluation",
   "description": "Original document and page bytes, derived text and declared source-coordinate mappings; optional document-model qualification.",
@@ -18,25 +18,30 @@
       116,
       125
     ],
-    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/235",
-    "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/228"
+    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/265",
+    "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/235"
   },
   "baseline": {
     "branch": "master",
     "commit": "eec2e8c88e421b1845e16a10e9fc1b66c964a176"
   },
   "authorisation": {
-    "date": "2026-12-02",
+    "date": "2026-12-13",
     "scope": "new tracks, reversible implementation, normal checked PR merges and merged-branch pruning",
-    "current_increment": "invented native-PDF extraction and one pinned CPU model feasibility attempt",
-    "model_execution": true,
+    "current_increment": "Reviewed projection/run engineering and public DocLayNet patent training-shard development inspection; no new model inference or clinical records.",
+    "model_execution": false,
     "clinical_data": false,
     "deployment": false,
     "previous_increment": {
       "current_increment": "synthetic-only adapter and public metadata",
       "model_execution": false
     },
-    "model_scope": "one pinned Granite Docling v2 500M CPU attempt on one invented page; no external inference or paid compute"
+    "model_scope": "No new model execution in this increment; earlier 500M feasibility receipt remains historical.",
+    "previous_increment_20261202": {
+      "current_increment": "invented native-PDF extraction and one pinned CPU model feasibility attempt",
+      "model_execution": true,
+      "model_scope": "one pinned Granite Docling v2 500M CPU attempt on one invented page; no external inference or paid compute"
+    }
   },
   "owners": {
     "integration": "existing incident-timeline integration conversation",
@@ -61,12 +66,11 @@
   ],
   "dependency_semantics": "Only consumed artifact contracts gate a phase. Plain-text/rules comparisons do not depend on complete document/model qualification.",
   "verification": {
-    "state": "bounded_execution_received_empirical_qualification_open",
     "model_runs": 1,
     "real_cases_processed": 0,
     "qualified_capabilities": 0,
     "clinical_validation": "not_performed",
-    "receipt": "../../reconciliation/20261202-execution-followup.md",
+    "receipt": "../../reconciliation/20261213-document-timeline.md",
     "completed_work_packages": [
       "DE01",
       "DE02"
@@ -91,28 +95,54 @@
         "DE02"
       ]
     },
-    "current_increment": {
-      "native_pdf_documents": 1,
-      "native_pdf_pages": 2,
-      "model_page_attempts": 1,
-      "model_completed_attempts": 1,
-      "scored_timeline_cases": 0,
-      "timeline_attempts": 0,
-      "observed_model_runtime_supported": false,
-      "hosted_validation": "passed_at_final_source_head",
-      "receiving": "received_PR235",
-      "baseline_commit": "341b35780e42bfa109346b0164b3c643bc86b42b",
+    "received_execution_20261202": {
+      "state": "bounded_execution_received_empirical_qualification_open",
+      "current_increment": {
+        "native_pdf_documents": 1,
+        "native_pdf_pages": 2,
+        "model_page_attempts": 1,
+        "model_completed_attempts": 1,
+        "scored_timeline_cases": 0,
+        "timeline_attempts": 0,
+        "observed_model_runtime_supported": false,
+        "hosted_validation": "passed_at_final_source_head",
+        "receiving": "received_PR235",
+        "baseline_commit": "341b35780e42bfa109346b0164b3c643bc86b42b",
+        "source_commit": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
+        "receiving_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75",
+        "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
+        "quality_run": 46770075520,
+        "codecov_patch_percent": 95.71
+      },
       "source_commit": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
       "receiving_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75",
       "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
-      "quality_run": 46770075520,
-      "codecov_patch_percent": 95.71
+      "required_quality_run": 46770075520,
+      "required_quality_state": "success"
     },
-    "source_commit": "5d5beaeb4d30a2db96350ac20dd4e71c84a7a081",
-    "receiving_commit": "745cae447512b3121cbe7c66b181d6f03ac19b75",
-    "tree": "5d41e6a5830a9566e292fb4811085dab70602ced",
-    "required_quality_run": 46770075520,
-    "required_quality_state": "success"
+    "state": "followup_engineering_reviewed_empirical_qualification_open",
+    "partial_work_packages": [
+      "DE03",
+      "DE04"
+    ],
+    "current_increment": {
+      "date": "2026-12-13",
+      "new_model_runs": 0,
+      "real_cases_processed": 0,
+      "timeline_attempts": 0,
+      "projection_replay_pages": 1,
+      "synthetic_runner_child_attempts": 4,
+      "synthetic_runner_outcomes_retained": 4,
+      "doclaynet_patent_training_pages": 963,
+      "doclaynet_layout_annotations": 13677,
+      "temporal_reference_datasets_admitted": 0,
+      "source_qualification": "bounded engineering and selected development slice only",
+      "focused_tests_passed": 171,
+      "focused_branch_coverage_percent": 96.41,
+      "full_local_validation": "5114 passed,52 failed,12 skipped; existing AF_UNIX denied;94.45% branch coverage; strict/static/governance/7 regression cases passed",
+      "receiving_authority": "https://github.com/edithatogo/rcagent/pull/265",
+      "historical_receipts_preserved": true
+    }
   },
   "rollback": "Revert the thin adapter and its registration; preserve earlier D0\u2013D5 receipts, source identities and scientific protocols."
 }

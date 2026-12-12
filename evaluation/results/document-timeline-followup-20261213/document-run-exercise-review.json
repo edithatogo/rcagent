@@ -1,0 +1,158 @@
+{
+  "artifact_snapshot_sha256": "55887d32ce6f38a4f27a5304e5118716db781ea9c1e979f3bafbdd2453af409c",
+  "artifacts": [
+    {
+      "bytes": 33885232,
+      "id": "python",
+      "sha256": "a7c70ccf838d4e70a0d33ea7227d870d6f5b0d63004e41e8ced94133d3497af4"
+    }
+  ],
+  "bound_artifact_matches_current": true,
+  "file_hashes": {
+    "evaluation/results/document-run-20261213/README.md": "c081b95553639b16c569ce557bafd4419758acec10bc89ac88a29eefdd9c69de",
+    "evaluation/results/document-run-20261213/exercise.py": "499da63914ceb2fb6fb938d11f8c3620b3b4d25c49575db6e64f428e15d33702",
+    "evaluation/results/document-run-20261213/observed/exercise.json": "1f25c0f311e4742351bfaf6051aa537cbe8dcb256aea560c5b97406b1aec32ee",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/completed.result.json": "7e04bf49eb9d573ad126153b701d9a052fae489d6929c5f3cd1a605354197748",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/completed.started.json": "2ac2064f5c20846ea996a58e5cd4201992d431155cff25674d528a94e63b518d",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/nonzero.result.json": "73bd1f9bafaa359e663646dfdc1623683695dd0de928f5d2549714191c2ee2f6",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/nonzero.started.json": "5283973e814920fdfa10241a740ad3ab38fdd64473e93cf160a16cfdd557fd87",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/output-limit.result.json": "d7a86401746026bdcd2131f9b441c892ec5be454594b4a0987524755a53da912",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/output-limit.started.json": "2f9968e6f2bd04883f802272afe1aaeab2974ff63d7b80c0ddb27cae70b0d39b",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/plan.json": "5399232dc4ae183f9ad2f6e0bfa71cec58dd87350b4616c4a5abba5ef487c568",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/timeout.result.json": "e4b519696bb4dcde3ee494e88f8081d68aa4132d4041073b1d72d4e0db6b1630",
+    "evaluation/results/document-run-20261213/observed/synthetic-run-20261213-01/timeout.started.json": "78a17cb3574de9237b3d06036d001abea5ee62ae562bd502c61c8a301e4ebcc2"
+  },
+  "inspection_matches_retained_summary": true,
+  "plan_fingerprint": "sha256:e404f4ce8968d02266013e7c382cd6d313cc9fb430fe515bca677648adc332aa",
+  "repeat_refusal_note": "Historical summary records refusal; independently exercised by the accepted focused test suite, not repeated here.",
+  "repeat_refusal_recorded": true,
+  "results": [
+    {
+      "attempt_id": "completed",
+      "disposition": "captured",
+      "error": "none",
+      "execution_observed": true,
+      "returncode": 0,
+      "streams": {
+        "stderr": {
+          "complete": true,
+          "retained_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "truncated": false
+        },
+        "stdout": {
+          "complete": true,
+          "retained_bytes": 27,
+          "sha256": "81968e9e49af40dcf4a2a54e4a3998c9583a2fdd82ee9dcae893e3179e9c4913",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "attempt_id": "nonzero",
+      "disposition": "failed",
+      "error": "nonzero_exit",
+      "execution_observed": true,
+      "returncode": 3,
+      "streams": {
+        "stderr": {
+          "complete": true,
+          "retained_bytes": 18,
+          "sha256": "3a8945e2f5711789799f141385fb72a7e04b845c2ce3aa4cd3d7911d5f110836",
+          "truncated": false
+        },
+        "stdout": {
+          "complete": true,
+          "retained_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "attempt_id": "timeout",
+      "disposition": "timed_out",
+      "error": "deadline_exceeded",
+      "execution_observed": true,
+      "returncode": -15,
+      "streams": {
+        "stderr": {
+          "complete": false,
+          "retained_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "truncated": false
+        },
+        "stdout": {
+          "complete": false,
+          "retained_bytes": 8,
+          "sha256": "eff64b343dcb2b1dc113648e7089b9ce9f8a7f6c7808a03a2cffb4ad7302f606",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "attempt_id": "output-limit",
+      "disposition": "output_limited",
+      "error": "output_limit_exceeded",
+      "execution_observed": true,
+      "returncode": -15,
+      "streams": {
+        "stderr": {
+          "complete": false,
+          "retained_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "truncated": false
+        },
+        "stdout": {
+          "complete": false,
+          "retained_bytes": 256,
+          "sha256": "85e62acd750c4eb56b7b6a1d66dca5bfaac5f062608a1a893410d0288936c09a",
+          "truncated": true
+        }
+      }
+    }
+  ],
+  "review": "read-only inspection of retained synthetic exercise; no new child or model invocation",
+  "source_hashes": [
+    {
+      "path": "evaluation/results/document-run-20261213/exercise.py",
+      "sha256": "499da63914ceb2fb6fb938d11f8c3620b3b4d25c49575db6e64f428e15d33702"
+    },
+    {
+      "path": "tools/document_run.py",
+      "sha256": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e"
+    },
+    {
+      "path": "tools/evidence_core.py",
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee"
+    },
+    {
+      "path": "tools/json_shapes.py",
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5"
+    },
+    {
+      "path": "tools/prospective_observation_admission.py",
+      "sha256": "17aa3c7686be4dc1f918ec33a364fb20b34fe0e0389900e61e433d1d0b13c0cc"
+    },
+    {
+      "path": "tools/prospective_server_session.py",
+      "sha256": "bdc8fd34412adde063d02902cb8082eb1cc23ed41b9e066c062e9c5b106b8672"
+    },
+    {
+      "path": "tools/prospective_study_controller.py",
+      "sha256": "d9af5691d8697c74204c2f8702464da3a57d8f5858317c68164942e887ee2a9f"
+    },
+    {
+      "path": "tools/server_process.py",
+      "sha256": "4f5f96d0e0bbd11535c939a2be66693fc9dacd511838f9deaafc089e2f634e79"
+    }
+  ],
+  "source_hashes_match_current": true,
+  "timing_examples_checked": 6,
+  "observed_at_utc": "2026-12-12 23:27:00 UTC",
+  "decision": "accept scoped synthetic exercise and README",
+  "blocking_findings": [],
+  "readme_review": "Limits accurately distinguish synthetic process observations, caller-observed timing, and no new model or clinical qualification. Historical absolute interpreter path and private directory mode requirements are disclosed.",
+  "runner_sha256": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e",
+  "runner_tests_sha256": "e0e78a9d50b685d7b7d86626d3b1905ddf170ba848ae7e8f077afd3d7856f321"
+}
