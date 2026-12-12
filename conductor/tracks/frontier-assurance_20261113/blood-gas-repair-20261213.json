@@ -168,9 +168,44 @@
     "offline_security_scan_complete": false,
     "offline_security_dependency": "https://github.com/edithatogo/repository-standards/issues/180",
     "draft_hold_superseded_by_user_instruction": true,
-    "branch_update_before_receiving_edits_matches_tested_tree": true,
     "updated_head_and_postmerge_observation_record": "https://github.com/edithatogo/rcagent/pull/233",
     "merge_observed_at_record_creation": false,
-    "clinical_or_model_qualification": false
+    "clinical_or_model_qualification": false,
+    "initial_branch_update_before_receiving_edits_matches_tested_tree": true,
+    "final_receiving_master": "c5aa918912353a476fd2daf427d228a2004a2940",
+    "additional_merged_adapter_pr": 231,
+    "final_adapter_scope": [
+      "blood_gas_evidence",
+      "cxr_evidence",
+      "obs_chart_evidence",
+      "spirometry_evidence"
+    ],
+    "final_receiving_checks_record": "https://github.com/edithatogo/rcagent/pull/233",
+    "final_integration_focused_tests_passed": 638,
+    "final_wheel_scope_verified": [
+      "blood_gas_evidence",
+      "cxr_evidence",
+      "obs_chart_evidence",
+      "spirometry_evidence"
+    ],
+    "test_namespace_repair": "Qualified blood-gas CLI fixture import after master added tests package initializers; old import failed type checking and test collection",
+    "integration_review_master_files_unchanged": 141,
+    "blood_gas_runtime_unchanged_from_validated_head": true,
+    "final_local_full_validation": {
+      "status": "failed_environment_socket_restriction",
+      "passed": 5448,
+      "failed": 52,
+      "skipped": 11,
+      "coverage_with_branches_percent": 94.43,
+      "log_sha256": "e489ad205f13608867d231cdab951ee034687e83b6fb100c91db5e144ea60df8",
+      "failed_test_modules": [
+        "tests/test_prospective_primary_session.py",
+        "tests/test_prospective_server_session.py",
+        "tests/test_prospective_study_controller.py",
+        "tests/test_unix_http_capture.py"
+      ],
+      "quality_gates_before_pytest": "passed",
+      "no_checks_disabled": true
+    }
   }
 }

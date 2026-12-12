@@ -63,6 +63,7 @@ def validate_inputs(directory: Path, *, repository: Path) -> list[Path]:
                         relative.parts[0] == "tools"
                         or relative.parts[:2] == ("adapters", "blood_gas_evidence")
                         or relative.parts[:2] == ("adapters", "cxr_evidence")
+                        or relative.parts[:2] == ("adapters", "spirometry_evidence")
                         or relative.parts[:2] == ("adapters", "obs_chart_evidence")
                     )
                     or ".." in relative.parts

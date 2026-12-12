@@ -187,3 +187,29 @@ The receiving changes add no adapter behavior, dependency, workflow or gate
 modification. Fresh required checks on the updated head and normal merge
 enforcement remain applicable. The earlier local socket failures and all
 clinical/model qualification boundaries remain separate observations.
+
+Master advanced again during receiving: spirometry PR #231 merged as
+`c5aa918912353a476fd2daf427d228a2004a2940`. The final branch update includes that
+revision and reconciles its shared files additively. All four adapter subtrees
+are explicitly packaged, measured and checked. The spirometry extra, test
+PDFium dependency, native-document regressions and its own implementation and
+receipts are retained. The lock diff from this new master adds only blood-gas
+metadata, with no dependency-version changes. Fresh final-head validation is
+required; the earlier nine-job success is not relabelled as a result for this
+subsequent integration.
+
+This integration exposed a blood-gas test import that relied on the former
+non-package test layout. Master now supplies test-package initializers. The
+unqualified fixture import failed both ty and pytest collection; it is now
+qualified through `tests.test_blood_gas_evidence`. The focused blood-gas,
+spirometry, shared-gate and native-document selection passes 638 tests. The
+rebuilt wheel contains exactly the four declared adapter packages and retains
+the blood-gas schema. Independent integration review found 141 selected master
+files unchanged and the blood-gas runtime byte-identical to validated head
+`35059d36024224cf5689f8354df1b55491c24054`.
+
+The final local full gate after spirometry integration reports 5,448 passed,
+52 failed and 11 skipped, with 94.43% coverage with branches enabled. All
+52 failures remain in the four socket/session modules listed above; this is
+still a failed local execution. Every preceding quality gate passed. The JSON
+retains the final log hash separately from the earlier local attempt.

@@ -4,11 +4,11 @@ import json
 from pathlib import Path
 
 import pytest
-from test_blood_gas_evidence import context, extraction
 
 from adapters.blood_gas_evidence import __main__ as cli
 from adapters.blood_gas_evidence.adapter import build_receipt
 from adapters.blood_gas_evidence.contracts import BloodGasEvidenceReceipt, Context
+from tests.test_blood_gas_evidence import context, extraction
 
 
 def test_cli_extract_and_validate_preserve_receipt_and_derivative_location(

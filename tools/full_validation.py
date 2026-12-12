@@ -19,6 +19,7 @@ CHECKS: tuple[tuple[str, ...], ...] = (
         "adapters/blood_gas_evidence",
         "adapters/cxr_evidence",
         "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence",
     ),
     (
         sys.executable,
@@ -31,6 +32,7 @@ CHECKS: tuple[tuple[str, ...], ...] = (
         "adapters/blood_gas_evidence",
         "adapters/cxr_evidence",
         "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence",
     ),
     (
         sys.executable,
@@ -42,6 +44,7 @@ CHECKS: tuple[tuple[str, ...], ...] = (
         "adapters/blood_gas_evidence",
         "adapters/cxr_evidence",
         "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence",
     ),
     (sys.executable, "-m", "basedpyright", "--baselinemode=discard"),
     (sys.executable, "-m", "tools.quality_gate", "baseline"),

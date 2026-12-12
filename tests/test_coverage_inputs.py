@@ -63,6 +63,7 @@ def test_all_required_branch_inputs_are_retained(
         ("adapters/blood_gas_evidence", True),
         ("adapters/cxr_evidence", True),
         ("adapters/obs_chart_evidence", True),
+        ("adapters/spirometry_evidence", True),
         ("adapters/other_adapter", False),
         ("adapters/blood_gas_evidence_unreviewed", False),
         ("adapters/nested/blood_gas_evidence", False),
@@ -136,6 +137,9 @@ def test_corrupt_database_rejection_closes_its_connection(matrix: tuple[Path, Pa
         "tools/../sample.py",
         "unrelated.py",
         "tools/missing.py",
+        "adapters/unrelated/sample.py",
+        "adapters/spirometry_evidence/../sample.py",
+        "adapters/spirometry_evidence_missing/sample.py",
         "adapters/other/sample.py",
         "adapters/cxr_evidence/../sample.py",
         "adapters/cxr_evidence_suffix/sample.py",
@@ -147,6 +151,9 @@ def test_foreign_or_missing_source_cannot_supply_coverage(
 ) -> None:
     repository, directory = matrix
     if filename in {
+        "adapters/unrelated/sample.py",
+        "adapters/spirometry_evidence/../sample.py",
+        "adapters/spirometry_evidence_missing/sample.py",
         "adapters/other/sample.py",
         "adapters/cxr_evidence/../sample.py",
         "adapters/cxr_evidence_suffix/sample.py",
@@ -160,6 +167,20 @@ def test_foreign_or_missing_source_cannot_supply_coverage(
     write_data(path, filename=filename)
     with pytest.raises(ValueError, match="outside the current quality scope"):
         validate_inputs(directory, repository=repository)
+
+
+@pytest.mark.parametrize("separator", ["/", "\\"])
+def test_spirometry_sources_can_supply_branch_coverage(
+    matrix: tuple[Path, Path], separator: str
+) -> None:
+    repository, directory = matrix
+    source = repository / "adapters/spirometry_evidence/sample.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("x = 1\n", encoding="utf-8")
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=separator.join(("adapters", "spirometry_evidence", "sample.py")))
+    assert len(validate_inputs(directory, repository=repository)) == 4
 
 
 @pytest.mark.parametrize(
