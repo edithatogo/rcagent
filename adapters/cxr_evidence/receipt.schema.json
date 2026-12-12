@@ -1,0 +1,948 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rcagent:cxr-evidence-receipt:0.1.0",
+  "title": "CxrEvidenceReceipt",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "purpose": {
+      "const": "retrospective_evidence_review"
+    },
+    "clinical_status": {
+      "const": "research_only"
+    },
+    "human_review_required": {
+      "const": true
+    },
+    "model_signals_are_retrospective": {
+      "const": true
+    },
+    "image": {
+      "$ref": "#/$defs/image"
+    },
+    "context": {
+      "$ref": "#/$defs/context"
+    },
+    "backend": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/identity"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "backend_status": {
+      "enum": [
+        "not_configured",
+        "completed",
+        "failed",
+        "unsupported_view",
+        "quality_abstention"
+      ]
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/result"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "abstentions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "backend_unavailable",
+          "backend_failed",
+          "unknown_projection",
+          "unsupported_projection",
+          "limited_quality",
+          "unknown_quality",
+          "no_observed_signals"
+        ]
+      },
+      "uniqueItems": true,
+      "maxItems": 7
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/comparison"
+      },
+      "maxItems": 30000
+    }
+  },
+  "required": [
+    "schema_version",
+    "purpose",
+    "clinical_status",
+    "human_review_required",
+    "model_signals_are_retrospective",
+    "image",
+    "context",
+    "backend",
+    "backend_status",
+    "result",
+    "abstentions",
+    "comparisons"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "time": {
+      "type": "object",
+      "properties": {
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "time_basis": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "unknown_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "not_documented",
+                "not_available",
+                "ambiguous",
+                "not_applicable"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "timestamp",
+        "source_ref",
+        "source_sha256",
+        "time_basis",
+        "unknown_reason"
+      ],
+      "additionalProperties": false
+    },
+    "account": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "case_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "image_source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_span": {
+          "type": "object",
+          "properties": {
+            "start_byte": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_byte": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "start_byte",
+            "end_byte"
+          ],
+          "additionalProperties": false
+        },
+        "role": {
+          "enum": [
+            "ED",
+            "ward",
+            "radiology"
+          ]
+        },
+        "recipient_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "documented_at": {
+          "$ref": "#/$defs/time"
+        },
+        "available_at": {
+          "$ref": "#/$defs/time"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "topic": {
+                "enum": [
+                  "NGT",
+                  "ETT",
+                  "CVC",
+                  "pneumothorax",
+                  "airspace_opacity",
+                  "pleural_effusion"
+                ]
+              },
+              "polarity": {
+                "enum": [
+                  "affirmed",
+                  "negated",
+                  "uncertain",
+                  "not_mentioned"
+                ]
+              }
+            },
+            "required": [
+              "topic",
+              "polarity"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "account_id",
+        "case_ref",
+        "image_source_sha256",
+        "source_ref",
+        "source_sha256",
+        "source_span",
+        "role",
+        "recipient_ref",
+        "documented_at",
+        "available_at",
+        "supersedes",
+        "assertions"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "case_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "image_source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_span": {
+          "type": "object",
+          "properties": {
+            "start_byte": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_byte": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "start_byte",
+            "end_byte"
+          ],
+          "additionalProperties": false
+        },
+        "action_type": {
+          "enum": [
+            "feeding_started",
+            "tube_adjusted",
+            "treatment_started",
+            "review_requested",
+            "other"
+          ]
+        },
+        "recipient_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "occurred_at": {
+          "$ref": "#/$defs/time"
+        },
+        "documented_at": {
+          "$ref": "#/$defs/time"
+        }
+      },
+      "required": [
+        "action_id",
+        "case_ref",
+        "image_source_sha256",
+        "source_ref",
+        "source_sha256",
+        "source_span",
+        "action_type",
+        "recipient_ref",
+        "occurred_at",
+        "documented_at"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "case_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "acquisition": {
+          "$ref": "#/$defs/time"
+        },
+        "report_signed": {
+          "$ref": "#/$defs/time"
+        },
+        "report_available": {
+          "$ref": "#/$defs/time"
+        },
+        "report_recipient_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/account"
+          },
+          "maxItems": 64
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "maxItems": 64
+        },
+        "review_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "case_ref",
+        "acquisition",
+        "report_signed",
+        "report_available",
+        "report_recipient_ref",
+        "accounts",
+        "actions",
+        "review_threshold"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "backend_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "model_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "model_revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "runtime": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "device": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "quantisation": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "preprocessing_revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "task_head_revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "weights_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supported_projections": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "AP",
+              "PA",
+              "lateral"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "supported_tasks": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "tube_localisation",
+              "abnormality_scoring"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "network_access": {
+          "const": "disabled"
+        },
+        "data_boundary": {
+          "const": "synthetic_only"
+        }
+      },
+      "required": [
+        "backend_id",
+        "model_id",
+        "model_revision",
+        "runtime",
+        "device",
+        "quantisation",
+        "preprocessing_revision",
+        "task_head_revision",
+        "weights_sha256",
+        "supported_projections",
+        "supported_tasks",
+        "network_access",
+        "data_boundary"
+      ],
+      "additionalProperties": false
+    },
+    "heatmap": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "maxItems": 4096
+        },
+        "method": {
+          "enum": [
+            "synthetic_fixture",
+            "attribution",
+            "localisation"
+          ]
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "values",
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "tube": {
+      "type": "object",
+      "properties": {
+        "signal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "device": {
+          "enum": [
+            "NGT",
+            "ETT",
+            "CVC"
+          ]
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "abstained",
+            "unsupported"
+          ]
+        },
+        "localisation_confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tip_box": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heatmap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/heatmap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "unsupported",
+                "not_visible",
+                "out_of_field",
+                "low_quality",
+                "not_assessed"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "signal_id",
+        "device",
+        "status",
+        "localisation_confidence",
+        "tip_box",
+        "heatmap",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "abnormality": {
+      "type": "object",
+      "properties": {
+        "signal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "label": {
+          "enum": [
+            "pneumothorax",
+            "airspace_opacity",
+            "pleural_effusion"
+          ]
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "abstained",
+            "unsupported"
+          ]
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heatmap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/heatmap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "unsupported",
+                "not_visible",
+                "out_of_field",
+                "low_quality",
+                "not_assessed"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "signal_id",
+        "label",
+        "status",
+        "score",
+        "region",
+        "heatmap",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "raster_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "coordinate_system": {
+          "const": "full_raster_normalised_xyxy"
+        },
+        "geometry_transform": {
+          "const": "identity"
+        },
+        "score_semantics": {
+          "const": "uncalibrated_research_signal"
+        },
+        "tube_signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tube"
+          },
+          "maxItems": 3
+        },
+        "abnormality_signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/abnormality"
+          },
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "schema_version",
+        "raster_sha256",
+        "coordinate_system",
+        "geometry_transform",
+        "score_semantics",
+        "tube_signals",
+        "abnormality_signals"
+      ],
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "raster_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "source_format": {
+          "enum": [
+            "PNG",
+            "DICOM"
+          ]
+        },
+        "projection": {
+          "enum": [
+            "AP",
+            "PA",
+            "lateral",
+            "unknown"
+          ]
+        },
+        "rotation": {
+          "enum": [
+            "acceptable",
+            "limited",
+            "unknown"
+          ]
+        },
+        "inspiration": {
+          "enum": [
+            "acceptable",
+            "limited",
+            "unknown"
+          ]
+        },
+        "transform": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^(?:identity-gray8-v1|dicom-linear-gray8-v1;center=[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][+-]?\\d+)?;width=[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][+-]?\\d+)?;slope=[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][+-]?\\d+)?;intercept=[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][+-]?\\d+)?;signed=[01])$"
+        },
+        "metadata_check": {
+          "const": "passed"
+        },
+        "data_origin": {
+          "const": "synthetic"
+        },
+        "pixel_review": {
+          "type": "object",
+          "properties": {
+            "source_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "method": {
+              "const": "synthetic_construction"
+            },
+            "evidence_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+            },
+            "burned_in_phi_count": {
+              "const": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "source_sha256",
+            "method",
+            "evidence_ref",
+            "burned_in_phi_count"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "source_sha256",
+        "raster_sha256",
+        "width",
+        "height",
+        "source_format",
+        "projection",
+        "rotation",
+        "inspiration",
+        "transform",
+        "metadata_check",
+        "data_origin",
+        "pixel_review"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "action_relative_to_acquisition",
+            "action_relative_to_report",
+            "action_precedes_report_availability",
+            "report_available_by_action",
+            "report_availability_unknown",
+            "report_recipient_mismatch",
+            "time_basis_mismatch",
+            "chronology_conflict",
+            "signal_account_disagreement",
+            "signal_account_agreement",
+            "account_uncertain",
+            "signal_not_documented",
+            "account_not_available_at_action",
+            "no_contemporaneous_account"
+          ]
+        },
+        "signal_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "account_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/+\\-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "knowledge_status": {
+          "enum": [
+            "available_by_action",
+            "after_action",
+            "unknown",
+            "different_recipient",
+            "not_applicable"
+          ]
+        },
+        "elapsed_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "signal_id",
+        "account_id",
+        "action_id",
+        "source_refs",
+        "knowledge_status",
+        "elapsed_seconds"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

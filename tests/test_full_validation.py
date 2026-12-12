@@ -36,6 +36,13 @@ def test_full_validation_is_local_deterministic_and_matches_quality_gate() -> No
         "--cov-report=xml",
         "--cov-report=term-missing",
     )
+    for command in CHECKS[:3]:
+        assert command[-4:] == (
+            "tools",
+            "tests",
+            "adapters/cxr_evidence",
+            "adapters/obs_chart_evidence",
+        )
 
 
 def test_full_validation_runs_every_check_on_success(monkeypatch: pytest.MonkeyPatch) -> None:

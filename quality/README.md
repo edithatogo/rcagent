@@ -24,7 +24,7 @@ reduction and Windows/combined-coverage correction.
 | Locked uv environment | Exact direct and transitive dependencies; Python 3.11 floor plus Linux/macOS/Windows 3.15 matrix | A lock is reproducibility, not a vulnerability or provenance guarantee |
 | Ruff + format | Broad correctness/style families, unused suppressions, debugger checks and deterministic formatting | PT011 legacy rejection-matrix exception; not all optional style rules are useful gates |
 | ty + basedpyright strict | Two static engines; zero diagnostics and allowances; explicit `Any` is an error | Checked types do not replace runtime validation, behavioral tests or dependency review |
-| Bandit | All production tools; all severities/confidence levels; narrow reviewed exceptions | Static patterns cannot prove authorization, privacy or runtime isolation |
+| Bandit | Production tools and the optional CXR adapter; all severities/confidence levels; narrow reviewed exceptions | Static patterns cannot prove authorization, privacy or runtime isolation |
 | Vulture | Fail findings at 80% confidence | Dynamic entry points need manual interpretation at lower confidence |
 | pytest + Hypothesis | Deterministic regressions, generated adversarial report invariants; 90% branch-enabled coverage on Linux/macOS and the complete combined matrix | Windows supplies functional results and branch data to the combined gate; coverage alone does not prove assertions useful |
 | pytest-gremlins | 100% real kills for the public release admission boundary; raw verdict gate | 24 current mutants in one module; other boundaries remain planned |
@@ -80,7 +80,12 @@ profile job and complete-matrix coverage job to succeed. Failed, cancelled or sk
 aggregate. This preserves the existing required checks while adding the new
 Python-floor, mutation and profiling gates without repository-setting changes.
 
-Coverage uses configured `source = ["tools"]` and relative filenames. Every matrix
+The optional `adapters/cxr_evidence` package is included in Ruff, formatting, ty,
+strict basedpyright, Bandit, Vulture and branch coverage. Its procedural phantoms
+run with the development test extra; no model weights or real images are needed.
+See the [CXR verification record](../conductor/tracks/cognitive-autopsy_20261107/cxr-evidence-20261202.md).
+
+Coverage uses configured `source = ["tools", "adapters/cxr_evidence"]` and relative filenames. Every matrix
 member uploads its hidden `.coverage` database separately. `tools.coverage_inputs`
 requires exactly the four expected artifacts, actual executed branch data and
 only current repository source paths before `coverage combine --keep` and the
