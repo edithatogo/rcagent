@@ -187,6 +187,7 @@ def run_security_scan(root: Path) -> int:
                 "tools",
                 "adapters/cxr_evidence",
                 "adapters/obs_chart_evidence",
+                "adapters/spirometry_evidence",
                 "-c",
                 "pyproject.toml",
                 "--baseline",

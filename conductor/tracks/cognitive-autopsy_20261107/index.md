@@ -41,6 +41,21 @@ Status: planned research and implementation; no model or clinical capability is 
   — deterministic synthetic extraction/rules for Track 13/14; scientific
   qualification and clinical source applicability remain open.
 
+
+## Synthetic spirometry modality extension
+
+- [ADR](../../../docs/adr/spirometry-adapter.md), written before implementation.
+- [Bounded context](../../context-packs/spirometry-evidence.md) and
+  [delivery evidence](./spirometry-evidence-20261202.md). This optional adapter
+  separates extraction, technical quality, reference patterns and clinician
+  interpretation. No patient input or model/clinical qualification is implied.
+- [Dependency and review follow-up](./spirometry-dependency-followup-20261202.md)
+  records adapter `0.1.2`, the merged validation scopes and the existing
+  offline-security owner.
+- [13 December integration receipt](./spirometry-integration-20261213.md)
+  records reconciliation with the current CXR, observation-chart and validation
+  changes, the retained source manifests and current receiving conditions.
+
 ## Optional synthetic image evidence
 
 The [CXR adapter ADR](../../../docs/adr/cxr-evidence-adapter.md) and

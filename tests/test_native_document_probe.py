@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import importlib.util
 import json
+from collections.abc import Callable
 from copy import deepcopy
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
+from typing import Protocol, TypedDict, Unpack, runtime_checkable
 
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
+from PIL import Image, ImageChops, PngImagePlugin
 
 from tools.evidence_core import fingerprint
 from tools.json_shapes import JsonObject, is_array, require_object
@@ -24,6 +28,40 @@ ROOT = Path(__file__).parent / "fixtures/native-document"
 REFERENCE_SHA256 = "sha256:dcae7c9c0a8b19f22d90a7f238d925e07255cfabbfa73639e5a5d29c3ab6f3e9"
 OBSERVED_SHA256 = "1887419b301079b328e1f8888ebbb3bea07a2be78716b9719f808e24bf3698f3"
 ERROR = "^invalid native document experiment$"
+
+
+class DirectBitmap(Protocol):
+    def to_pil(self) -> Image.Image: ...
+    def close(self) -> None: ...
+
+
+class DirectRenderFlags(TypedDict):
+    may_draw_forms: bool
+    draw_annots: bool
+
+
+class DirectPage(Protocol):
+    def render(
+        self,
+        *,
+        scale: int,
+        rotation: int,
+        crop: tuple[int, int, int, int],
+        **_flags: Unpack[DirectRenderFlags],
+    ) -> DirectBitmap: ...
+
+    def close(self) -> None: ...
+
+
+class DirectDocument(Protocol):
+    def __len__(self) -> int: ...
+    def __getitem__(self, index: int) -> DirectPage: ...
+    def close(self) -> None: ...
+
+
+@runtime_checkable
+class DirectPdfium(Protocol):
+    PdfDocument: Callable[[bytes], DirectDocument]
 
 
 def obj(value: object) -> JsonObject:
@@ -41,6 +79,104 @@ def observations() -> JsonObject:
 
 def page_images() -> dict[str, bytes]:
     return {f"page-{number}": (ROOT / f"input-page-{number}.png").read_bytes() for number in (1, 2)}
+
+
+def direct_runtime_page_images() -> dict[str, bytes]:
+    """Check adapter transfer/configuration, not independent PDFium rendering fidelity.
+
+    The fixed source-recipe settings and source bytes are independent of emitted
+    observations and production helpers. The native library is deliberately shared;
+    historical frozen PNGs remain study inputs, not a cross-platform raster oracle.
+    """
+    source = (ROOT / "source.pdf").read_bytes()
+    assert "sha256:" + sha256(source).hexdigest() == SOURCE_SHA256
+    pdfium = importlib.import_module("pypdfium2")
+    assert isinstance(pdfium, DirectPdfium)
+    document = pdfium.PdfDocument(source)
+    images: dict[str, bytes] = {}
+    try:
+        assert len(document) == 2
+        for index in range(2):
+            page = document[index]
+            try:
+                bitmap = page.render(
+                    scale=2,
+                    rotation=0,
+                    crop=(0, 0, 0, 0),
+                    may_draw_forms=False,
+                    draw_annots=False,
+                )
+                try:
+                    with bitmap.to_pil() as image, BytesIO() as buffer:
+                        assert image.size == (512, 384)
+                        image.save(buffer, format="PNG")
+                        images[f"page-{index + 1}"] = buffer.getvalue()
+                finally:
+                    bitmap.close()
+            finally:
+                page.close()
+    finally:
+        document.close()
+    return images
+
+
+def decoded_png(raw: bytes, identity: str) -> Image.Image:
+    __tracebackhide__ = True
+    try:
+        with Image.open(BytesIO(raw)) as image:
+            if image.format != "PNG":
+                raise AssertionError(f"{identity}: expected PNG, got {image.format}")
+            image.verify()
+        with Image.open(BytesIO(raw)) as image:
+            return image.copy()
+    except (OSError, SyntaxError) as error:
+        raise AssertionError(f"{identity}: invalid PNG ({type(error).__name__})") from None
+
+
+def assert_same_png_pixels(actual: dict[str, bytes], expected: dict[str, bytes]) -> None:
+    __tracebackhide__ = True
+    assert actual.keys() == expected.keys(), "PNG page identities differ"
+    for identity in expected:
+        with (
+            decoded_png(actual[identity], f"{identity} actual") as actual_image,
+            decoded_png(expected[identity], f"{identity} expected") as expected_image,
+        ):
+            assert (actual_image.mode, actual_image.size) == (
+                expected_image.mode,
+                expected_image.size,
+            ), f"{identity}: PNG mode or dimensions differ"
+            actual_pixels, expected_pixels = actual_image.tobytes(), expected_image.tobytes()
+            if actual_pixels != expected_pixels:
+                with ImageChops.difference(actual_image, expected_image) as difference:
+                    bbox = difference.getbbox(alpha_only=False)
+                raise AssertionError(
+                    f"{identity}: decoded PNG pixels differ; "
+                    f"actual_sha256={sha256(actual_pixels).hexdigest()}; "
+                    f"expected_sha256={sha256(expected_pixels).hexdigest()}; diff_bbox={bbox}"
+                )
+
+
+def reencoded_page_images() -> dict[str, bytes]:
+    images: dict[str, bytes] = {}
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add_text("test-encoding", "lossless alternate container")
+    for identity, raw in page_images().items():
+        with decoded_png(raw, identity) as image, BytesIO() as buffer:
+            image.save(buffer, format="PNG", compress_level=9, pnginfo=metadata)
+            images[identity] = buffer.getvalue()
+    return images
+
+
+def assert_grounding_image_hashes(result: JsonObject, images: dict[str, bytes]) -> None:
+    pages = rows(obj(result["grounding"])["pages"])
+    assert len(pages) == len(images)
+    identities: set[str] = set()
+    for page in pages:
+        identity = page["id"]
+        assert isinstance(identity, str)
+        identities.add(identity)
+        assert page["sha256"] == "sha256:" + sha256(images[identity]).hexdigest()
+    assert identities == images.keys()
 
 
 def evaluate(
@@ -303,4 +439,82 @@ def test_optional_native_producer_when_runtime_is_present() -> None:
         expected_reference_sha256=REFERENCE_SHA256,
     )
     assert all(page["page_text_exact"] is True for page in rows(result["pages"]))
-    assert images == page_images()
+    for page in rows(obj(json.loads(raw))["pages"]):
+        identity = page["id"]
+        assert isinstance(identity, str)
+        assert page["image_sha256"] == "sha256:" + sha256(images[identity]).hexdigest()
+    assert_grounding_image_hashes(result, images)
+    expected_images = direct_runtime_page_images()
+    assert_same_png_pixels(images, expected_images)
+
+    # Internally consistent byte bindings must not hide a producer pixel-transfer fault.
+    altered_images = images.copy()
+    with decoded_png(images["page-1"], "page-1") as image, BytesIO() as buffer:
+        image.putpixel((0, 0), (0, 0, 0))
+        image.save(buffer, format="PNG")
+        altered_images["page-1"] = buffer.getvalue()
+    altered_observation = obj(json.loads(raw))
+    for page in rows(altered_observation["pages"]):
+        if page["id"] == "page-1":
+            page["image_sha256"] = "sha256:" + sha256(altered_images["page-1"]).hexdigest()
+    altered_result = evaluate_native_document(
+        (ROOT / "source.pdf").read_bytes(),
+        altered_images,
+        json.dumps(altered_observation, ensure_ascii=False).encode("utf-8"),
+        (ROOT / "reference.json").read_bytes(),
+        expected_reference_sha256=REFERENCE_SHA256,
+    )
+    assert all(page["page_text_exact"] is True for page in rows(altered_result["pages"]))
+    assert_grounding_image_hashes(altered_result, altered_images)
+    with pytest.raises(AssertionError, match="decoded PNG pixels differ") as failure:
+        assert_same_png_pixels(altered_images, expected_images)
+    assert "diff_bbox=(0, 0, 1, 1)" in str(failure.value)
+
+
+def test_lossless_png_encoding_preserves_pixels_and_current_byte_bindings() -> None:
+    frozen = page_images()
+    images = reencoded_page_images()
+    assert all(images[identity] != frozen[identity] for identity in images)
+    assert_same_png_pixels(images, frozen)
+    observed = observations()
+    for page in rows(observed["pages"]):
+        identity = page["id"]
+        assert isinstance(identity, str)
+        page["image_sha256"] = "sha256:" + sha256(images[identity]).hexdigest()
+    result = evaluate_native_document(
+        (ROOT / "source.pdf").read_bytes(),
+        images,
+        json.dumps(observed, ensure_ascii=False).encode("utf-8"),
+        (ROOT / "reference.json").read_bytes(),
+        expected_reference_sha256=REFERENCE_SHA256,
+    )
+    assert all(page["page_text_exact"] is True for page in rows(result["pages"]))
+    assert_grounding_image_hashes(result, images)
+
+
+def test_lossless_png_encoding_rejects_stale_original_byte_hashes() -> None:
+    images = reencoded_page_images()
+    assert_same_png_pixels(images, page_images())
+    with pytest.raises(ValueError, match=ERROR):
+        evaluate_native_document(
+            (ROOT / "source.pdf").read_bytes(),
+            images,
+            (ROOT / "observed.json").read_bytes(),
+            (ROOT / "reference.json").read_bytes(),
+            expected_reference_sha256=REFERENCE_SHA256,
+        )
+
+
+def test_one_changed_png_pixel_is_rejected_with_compact_diagnostics() -> None:
+    images = page_images()
+    with decoded_png(images["page-1"], "page-1") as image, BytesIO() as buffer:
+        image.putpixel((0, 0), (0, 0, 0))
+        image.save(buffer, format="PNG")
+        images["page-1"] = buffer.getvalue()
+    with pytest.raises(AssertionError, match="decoded PNG pixels differ") as failure:
+        assert_same_png_pixels(images, page_images())
+    message = str(failure.value)
+    assert "actual_sha256=" in message
+    assert "expected_sha256=" in message
+    assert "diff_bbox=(0, 0, 1, 1)" in message
+    assert len(message) < 300
