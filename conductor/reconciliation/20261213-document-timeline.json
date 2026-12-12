@@ -1,0 +1,116 @@
+{
+  "schema_version": "document-timeline-followup-1.0",
+  "date": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "tracks": [
+    19,
+    20
+  ],
+  "baseline_commit": "a9a322a0938d5f2f84b132163681f1fb37efecaa",
+  "source_pr": "https://github.com/edithatogo/rcagent/pull/265",
+  "receiving_authority": "Live native PR state, exact-head checks and merge record; no self-referential future merge claim in this source snapshot.",
+  "fixture_freeze": {
+    "local_commit": "cc676f31107ec2db6808410e05774052bbca6193",
+    "published_equivalent_commit": "12232e1066a83d84a5d3baf9a58b78b4a6d2c5e9",
+    "identical_tree": "71d61a6c4afc3283bc74d832fa677a8eeac96cf6",
+    "context_pack_updated_later_for_runtime_dependency_clarification": true
+  },
+  "source_sha256": {
+    "tools/doclang_projection.py": "9d9351f9b91c93e5771a8ec57533bbd126dbae81968b000743e2bf73313fd8c7",
+    "tests/test_doclang_projection.py": "928a8aecb340a17f401e66dda102f6232b0fd23ef2c1781e3ff26de04b4e9a4c",
+    "tests/fixtures/doclang-projection.json": "49d4903a946489bf22d19cbfd96f9c30cd42ea5747f03259bda576b88807471e",
+    "tools/document_run.py": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e",
+    "tests/test_document_run.py": "e0e78a9d50b685d7b7d86626d3b1905ddf170ba848ae7e8f077afd3d7856f321",
+    "tools/doclaynet_admission.py": "c73eaf8693d2a5656c312263d493e1641d099edfb8e7ada3aa13d8414662488e",
+    "tests/test_doclaynet_admission.py": "684e935fc6adbc8a72813c0303019191cfa9b3b4e99d1610b259260bdcb66d52"
+  },
+  "artifacts": {
+    "evaluation/results/doclang-projection-20261213/result.json": "b77d8f1bec4c944f8b4df39ca55b9e3810b67321ce56ef249912c9db71e8f778",
+    "evaluation/results/document-run-20261213/observed/exercise.json": "1f25c0f311e4742351bfaf6051aa537cbe8dcb256aea560c5b97406b1aec32ee",
+    "evaluation/results/doclaynet-development-20261213/observed/summary.json": "56ca848404326666173c9d7c5e2a065cb8d64d49b97999b5dbd121f5317d3168",
+    "evaluation/results/doclaynet-development-20261213/observed/inventory.csv": "46dc59b28161e294d2af65e9fa0cf50a09a597f53e2e534c0c581b173d845dd2",
+    "evaluation/results/document-timeline-followup-20261213/reviews.json": "112d4bc922fe24fc4f65ffa1b2e73815342cef60e7ccfeb7387d1140eb03e592",
+    "evaluation/results/document-timeline-followup-20261213/validation.json": "eb0a79b480e0fba8840b0646a4fd17079542b24d5b2fac43c7d0a8a5b6c0d103"
+  },
+  "completed": {
+    "projection_replay_pages": 1,
+    "projection_literal_comparisons_matched": 4,
+    "synthetic_child_attempts": 4,
+    "synthetic_child_results_retained": 4,
+    "same_run_repeat_refused": true,
+    "doclaynet_train_patent_pages": 963,
+    "doclaynet_layout_annotations": 13677,
+    "doclaynet_original_filename_groups": 121,
+    "doclaynet_observed_layout_categories": 10,
+    "doclaynet_absent_category_ids": [
+      2
+    ]
+  },
+  "new_model_runs": 0,
+  "new_timeline_attempts": 0,
+  "clinical_cases_processed": 0,
+  "qualified_capabilities": 0,
+  "historical_result_directories_unchanged": [
+    "native-document-20261202",
+    "granite-docling-500m-20261202",
+    "timeline-execution-20261202"
+  ],
+  "work_package_state": {
+    "DE03": "partial; bounded mapping and runner implemented",
+    "DE04": "partial; one patent train shard admitted for development",
+    "DE05": "open",
+    "DE06": "open",
+    "TC03": "input gap: intended HDC case-text and temporal annotation bundle location",
+    "TC04": "partial; historical deterministic baseline only",
+    "TC05": "open",
+    "TC06": "open"
+  },
+  "related_prs": [
+    {
+      "pr": 239,
+      "reviewed_head": "fa27cd08a48d1095cf29c2bc7417d2d56e9760c0",
+      "merge_commit": "c71992bebe0ccd470550fe385e89418f88e00e55",
+      "source_quality_run": 48222828753,
+      "source_quality": "passed",
+      "optional_offline_ai": "cancelled",
+      "branch_pruned": true
+    },
+    {
+      "pr": 260,
+      "reviewed_head": "2ddf8fbfd5094c4da877d76412dd7ec81ef6d7d3",
+      "merge_commit": "f28cf70fe33f57b89a5cadd612ce5f04eb17456f",
+      "source_quality_run": 48323490468,
+      "source_quality": "passed",
+      "optional_offline_ai": "cancelled",
+      "branch_pruned": true
+    },
+    {
+      "pr": 261,
+      "reviewed_head": "fa7ea5d762341f97d273a50ce7643dcb64178d59",
+      "merge_commit": "a9a322a0938d5f2f84b132163681f1fb37efecaa",
+      "source_quality_run": 48329558554,
+      "source_quality": "passed",
+      "optional_offline_ai": "cancelled",
+      "branch_pruned": true
+    }
+  ],
+  "local_validation": {
+    "receipt": "evaluation/results/document-timeline-followup-20261213/validation.json",
+    "full_exit_code": 1,
+    "full_passed": 5114,
+    "full_failed": 52,
+    "full_skipped": 12,
+    "full_branch_coverage_percent": 94.45,
+    "focused_passed": 171,
+    "focused_branch_coverage_percent": 96.41,
+    "failure_reason": "Existing host AF_UNIX restriction; no gate weakening"
+  },
+  "hdc_metadata_recheck": {
+    "revision": "3f28e54c743539bad93a41cb99129f42dbcf8f35",
+    "case_text_temporal_bundle_located": false,
+    "ethics_reapproval_requested": false,
+    "repository_entries": 123,
+    "repository_files": 108,
+    "repository_directories": 15
+  }
+}

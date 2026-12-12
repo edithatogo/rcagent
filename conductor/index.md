@@ -45,6 +45,13 @@ qualification open. PR #235 received the final checked source and exact tree;
 the receipt retains intermediate failures and separates software receiving from
 empirical qualification.
 
+The [13 December follow-up](./reconciliation/20261213-document-timeline.md)
+adds bounded DocLang projection, an exclusive synthetic runner and an inspected
+DocLayNet patent training slice with complete page/annotation accounting. It
+also reconciles received documentation and regression PRs #239, #260 and #261.
+The HDC case-text/temporal bundle, broader document qualification and learned
+local/frontier comparisons remain open. Existing historical receipts are retained.
+
 ## Execution Records
 
 - [Active Tracks](./tracks/)

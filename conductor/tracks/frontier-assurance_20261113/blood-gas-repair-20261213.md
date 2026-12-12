@@ -204,12 +204,43 @@ unqualified fixture import failed both ty and pytest collection; it is now
 qualified through `tests.test_blood_gas_evidence`. The focused blood-gas,
 spirometry, shared-gate and native-document selection passes 638 tests. The
 rebuilt wheel contains exactly the four declared adapter packages and retains
-the blood-gas schema. Independent integration review found 141 selected master
-files unchanged and the blood-gas runtime byte-identical to validated head
-`35059d36024224cf5689f8354df1b55491c24054`.
+the blood-gas schema. At published integration head
+`9774631cdc43885df64915faf608d35beac54022`, independent review found 141 selected
+master files unchanged and the blood-gas runtime byte-identical to validated
+head `35059d36024224cf5689f8354df1b55491c24054`.
 
 The final local full gate after spirometry integration reports 5,448 passed,
 52 failed and 11 skipped, with 94.43% coverage with branches enabled. All
 52 failures remain in the four socket/session modules listed above; this is
 still a failed local execution. Every preceding quality gate passed. The JSON
 retains the final log hash separately from the earlier local attempt.
+
+## Generic timestamp role review repair
+
+A subsequent [review finding](https://github.com/edithatogo/rcagent/pull/233#discussion_r4901240757)
+identified a parser defect: the generic `Timestamp:` label retained its colon
+in the parsed role. That falsely withheld otherwise eligible candidate time
+binding. Eight positive regression cases reproduced six failures and two
+existing passes before the repair. The parser now selects the first word of
+the validated header before its colon, preserving the original timestamp
+characters and the existing clock guards.
+
+All 154 blood-gas tests pass after the repair, including 14 additional cases.
+They cover label spacing and case under declared analysis and collection
+roles, receipt replay, unknown and uncalibrated clocks, ineligible event roles,
+and explicit printed-role conflicts. Admitted values remain empty and source
+review remains required. Schema shape is unchanged. Independent diff review
+found no required correction. All non-pytest full-validation checks passed
+before the next master integration; the machine-readable record retains the
+log hash.
+
+Master then advanced through document-timeline PR #265 as
+`5759167dfb2c7c2e01ffce479dd17872debe2965`. The branch includes that revision.
+Read-only integration review verified that all 67 incoming paths match master
+and that the merge changes no blood-gas runtime, dependency or quality-gate
+file. The combined blood-gas and new document-workflow selection passes all
+325 tests. All non-pytest full-validation checks also pass after this integration,
+with their separate log hash retained in the machine-readable receipt. The
+timestamp repair itself changes adapter behaviour, so earlier hosted results
+are predecessor evidence. Fresh final-head checks and actual merge observations
+remain in the PR receiving record.

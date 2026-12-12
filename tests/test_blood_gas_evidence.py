@@ -311,11 +311,14 @@ def test_missing_specimen_not_inferred_and_no_analytes_not_success() -> None:
 
 
 @pytest.mark.parametrize("calibration", [Calibration.UNKNOWN, Calibration.UNCALIBRATED])
+@pytest.mark.parametrize("label", ["Analysis time", "Timestamp"])
 def test_uncalibrated_clock_cannot_bind_event_even_if_displayed_times_agree(
     calibration: Calibration,
+    label: str,
 ) -> None:
     receipt = build_receipt(
-        extraction(), replace(context(), calibration=calibration, calibration_ref=None)
+        extraction(changed("Analysis time", label)),
+        replace(context(), calibration=calibration, calibration_ref=None),
     )
     assert receipt["clock_alert"]["status"] == "within_threshold"
     assert receipt["timeline"]["status"] == "withheld"
@@ -376,6 +379,43 @@ def test_minute_precision_threshold_is_interval_comparison() -> None:
 def test_print_unknown_or_conflicting_roles_never_become_collection_time(role: ClockRole) -> None:
     receipt = build_receipt(extraction(), replace(context(), clock_role=role))
     assert receipt["timeline"]["status"] == "withheld"
+
+
+@pytest.mark.parametrize("prefix", ["Timestamp: ", "Timestamp:", "tImEsTaMp : ", "TIMESTAMP\t:\t"])
+@pytest.mark.parametrize("role", [ClockRole.ANALYSIS, ClockRole.COLLECTION])
+def test_generic_timestamp_uses_declared_event_role(prefix: str, role: ClockRole) -> None:
+    receipt = build_receipt(
+        extraction(changed("Analysis time: ", prefix)), replace(context(), clock_role=role)
+    )
+    assert receipt["clock_alert"]["printed_timestamp"] == "2026-01-15T09:00:00+10:00"
+    assert receipt["clock_alert"]["normalisations"] == []
+    assert receipt["timeline"]["status"] == "candidate_bound"
+    assert receipt["timeline"]["event_role"] == role
+    assert receipt["timeline"]["candidate_event_windows"]
+    assert "printed_timestamp_role_conflicts_with_context" not in receipt["timeline"]["reasons"]
+    assert receipt["timeline"]["admitted_values"] == {}
+    assert receipt["review_required"] is True
+    assert validate_receipt(receipt, expected_source_sha256="a" * 64) == receipt
+
+
+@pytest.mark.parametrize("role", [ClockRole.PRINT, ClockRole.UNKNOWN])
+def test_generic_timestamp_requires_declared_event_role(role: ClockRole) -> None:
+    receipt = build_receipt(
+        extraction(changed("Analysis time", "Timestamp")), replace(context(), clock_role=role)
+    )
+    assert receipt["timeline"]["status"] == "withheld"
+    assert receipt["timeline"]["candidate_event_windows"] == []
+    assert "analyzer_timestamp_role_not_event" in receipt["timeline"]["reasons"]
+    assert receipt["timeline"]["admitted_values"] == {}
+
+
+@pytest.mark.parametrize("label", ["Collection time", "Print time"])
+def test_explicit_timestamp_role_conflict_still_withholds_binding(label: str) -> None:
+    receipt = build_receipt(extraction(changed("Analysis time", label)), context())
+    assert receipt["timeline"]["status"] == "withheld"
+    assert "printed_timestamp_role_conflicts_with_context" in receipt["timeline"]["reasons"]
+    assert receipt["timeline"]["candidate_event_windows"] == []
+    assert receipt["timeline"]["admitted_values"] == {}
 
 
 def test_context_strictness_and_required_provenance() -> None:

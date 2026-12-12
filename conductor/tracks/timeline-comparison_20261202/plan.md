@@ -19,7 +19,20 @@ retain scientific, clinical, policy and operational authority.
 
 ## Receiving and review
 
-The current bounded increment executes the existing narrative-linkage parser and an
+The [13 December follow-up](../../reconciliation/20261213-document-timeline.md)
+adds reusable attempt/timing engineering and preserves every exercised child
+outcome. It does not add a learned temporal arm or relabel document-layout gold
+as timeline references. TC04 remains partial on the received 28-attempt rules /
+control experiment; no additional timeline attempts were run in this increment.
+
+TC03's HDC metadata recheck found the same aggregate/index repository revision
+and no selected case-text/temporal annotation bundle. The missing input is the
+location and exact version of that intended bundle, not renewed ethics approval.
+Once supplied, retain event/time/actor/assertion/availability provenance and
+case-family splits before matched local/frontier comparisons. MIMIC GitHub code
+does not confer access to credentialed records or clinical temporal gold.
+
+The 2 December bounded increment executed the existing narrative-linkage parser and an
 abstention control through the received comparison seam. New literal references
 are frozen before the bridge; producer views omit labels. Existing event-kind
 classification arms do not answer temporal slots and are not relabelled as

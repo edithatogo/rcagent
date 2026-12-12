@@ -152,7 +152,7 @@ def parse_lines(lines: tuple[OCRLine, ...], context: Context) -> ParsedSlip:
             if line.confidence < context.minimum_ocr_confidence:
                 issues.append("low_score_specimen")
         elif stamp:
-            role = normalised.partition(" ")[0].lower()
+            role = normalised.partition(":")[0].split()[0].lower()
             timestamps.append(
                 (
                     line.text[stamp.start(1) : stamp.end(1)].strip(),

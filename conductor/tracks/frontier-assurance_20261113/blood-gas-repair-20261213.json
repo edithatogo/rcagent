@@ -172,7 +172,7 @@
     "merge_observed_at_record_creation": false,
     "clinical_or_model_qualification": false,
     "initial_branch_update_before_receiving_edits_matches_tested_tree": true,
-    "final_receiving_master": "c5aa918912353a476fd2daf427d228a2004a2940",
+    "final_receiving_master": "5759167dfb2c7c2e01ffce479dd17872debe2965",
     "additional_merged_adapter_pr": 231,
     "final_adapter_scope": [
       "blood_gas_evidence",
@@ -206,6 +206,37 @@
       ],
       "quality_gates_before_pytest": "passed",
       "no_checks_disabled": true
+    },
+    "blood_gas_runtime_comparison_head": "9774631cdc43885df64915faf608d35beac54022",
+    "additional_master_update": {
+      "pull_request": 265,
+      "commit": "5759167dfb2c7c2e01ffce479dd17872debe2965",
+      "incoming_paths_preserved": 67,
+      "shared_adapter_dependency_or_quality_changes": false
     }
+  },
+  "timestamp_role_review_repair": {
+    "prior_head": "9774631cdc43885df64915faf608d35beac54022",
+    "review": "https://github.com/edithatogo/rcagent/pull/233#discussion_r4901240757",
+    "defect": "Generic Timestamp: header retained its delimiter in the role, falsely withholding otherwise eligible candidate binding",
+    "repair": "Select the first word of the regex-validated header before its colon; preserve the original timestamp span and clock guards",
+    "before_repair_positive_regression_failed": 6,
+    "before_repair_positive_regression_passed": 2,
+    "after_repair_blood_gas_tests_passed": 154,
+    "new_test_cases": 14,
+    "non_pytest_full_validation_checks": "passed_before_PR265_integration",
+    "non_pytest_checks_log_sha256": "7b32878a523be5033de6cb8ba43b9fc8cc2ef65bbbba346a36748c78d631952c",
+    "independent_diff_review": "no_required_findings",
+    "raw_timestamp_preserved": true,
+    "unknown_or_uncalibrated_clock_withholding_preserved": true,
+    "explicit_role_conflict_withholding_preserved": true,
+    "receipt_schema_shape_changed": false,
+    "numeric_admission_enabled": false,
+    "receiving_master": "5759167dfb2c7c2e01ffce479dd17872debe2965",
+    "new_head_and_postmerge_record": "https://github.com/edithatogo/rcagent/pull/233",
+    "merge_observed_at_record_creation": false,
+    "integrated_blood_gas_and_document_workflow_tests_passed": 325,
+    "integrated_non_pytest_full_validation_checks": "passed",
+    "integrated_non_pytest_checks_log_sha256": "49386cc2890c5e5c00e147d171e465ab2617aa784c19038322fc2cd3235e8485"
   }
 }

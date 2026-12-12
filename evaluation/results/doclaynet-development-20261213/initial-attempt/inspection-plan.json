@@ -1,0 +1,90 @@
+{
+  "admission_scope": "selected_train_shard_layout_development_only",
+  "category_mapping": {
+    "1": "Caption",
+    "10": "Text",
+    "11": "Title",
+    "2": "Footnote",
+    "3": "Formula",
+    "4": "List-item",
+    "5": "Page-footer",
+    "6": "Page-header",
+    "7": "Picture",
+    "8": "Section-header",
+    "9": "Table"
+  },
+  "clinical_cases_processed": 0,
+  "date": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "execution_id": "doclaynet-train-60-inspection-20261213-01",
+  "input": {
+    "bytes": 289954194,
+    "dataset": "docling-project/DocLayNet-v1.2",
+    "path": "data/train-00060-of-00072.parquet",
+    "revision": "0daf93102e2efce76c3e11a274a5e0d0969391d3",
+    "rows": 963,
+    "sha256": "788fc9297237716dbd24ce7051e303a4f99fd14d11c17b84fdf930661630887e",
+    "split": "train"
+  },
+  "inspection": {
+    "batch_size": 1,
+    "columns": [
+      "metadata",
+      "bboxes",
+      "category_id",
+      "image",
+      "pdf"
+    ],
+    "decode_image": true,
+    "grouping": "SHA256 of exact publisher original_filename UTF-8 bytes; conservative grouping, not independence or duplicate audit.",
+    "overwrite_or_resume": false,
+    "pdf_check": "signature only; not decoded or rendered",
+    "raw_coordinate_policy": "Retain every raw annotation in denominator and digest. Exclude negative origins, nonpositive extents and out-of-frame boxes with reasons; never clip.",
+    "record_rejected_rows": true,
+    "required_format": "PNG",
+    "required_frame": [
+      1025,
+      1025
+    ],
+    "verify_shard_before_and_after": true
+  },
+  "labels_not_established": [
+    "Human transcription",
+    "Human reading order",
+    "Clinical event/time/actor/assertion",
+    "Information availability"
+  ],
+  "model_runs": 0,
+  "prior_exploration": {
+    "held_out_preregistration_claim": false,
+    "metadata_preflight_performed": true,
+    "prior_frame_decoding_performed": false,
+    "raw_regions_observed": 13677,
+    "rows_observed": 963
+  },
+  "rights": {
+    "license": "CDLA-Permissive-1.0",
+    "license_sha256": "2d6f51b40d9b47e2b01e1503e8e16230b5745bc927ae9024f734e36fcee8e7f5",
+    "payload_redistributed": false,
+    "upstream_commit": "66947398f04d050fed84e89e5509828f2ee17ecf"
+  },
+  "runtime": {
+    "distributions": {
+      "Pillow": "13.0.0",
+      "pyarrow": "26.0.1"
+    },
+    "python": "3.12.16"
+  },
+  "schema_version": "doclaynet-development-inspection-plan-1.0",
+  "selection": "Entire pinned train shard 60 of 72; no result-dependent page selection.",
+  "source_sha256": {
+    "evaluation/results/doclaynet-development-20261213/inspect_shard.py": "971d116034b48acace264c7d59902fc374b9b0bdee70e94ff08536bfe981f117",
+    "evaluation/results/doclaynet-development-20261213/requirements.in": "aa59aa31f8fcbdf9533bea61d3190229c8a9d4c1bef6721f15da31133fcc0f1e",
+    "evaluation/results/doclaynet-development-20261213/requirements.lock": "8b8d363c47d96405da0abf5f4ae66e042c6d9a4e2ed1911f79c07b0fd3b3a75f",
+    "tools/doclaynet_admission.py": "c73eaf8693d2a5656c312263d493e1641d099edfb8e7ada3aa13d8414662488e",
+    "tools/evidence_core.py": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+    "tools/json_shapes.py": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5"
+  },
+  "training_overlap": "DocLayNet material occurs in Granite Docling training; this is a development acquisition, not an unseen benchmark.",
+  "unseen_test_eligible": false
+}
