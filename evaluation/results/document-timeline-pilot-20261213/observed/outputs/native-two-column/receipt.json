@@ -1,0 +1,41 @@
+{
+  "schema_version": "document-timeline-producer-1.0",
+  "mode": "native",
+  "input_sha256": "f8c4ad06a5713aefa244dadb0e9629070105e9f30a2b4d6eeb4e2c4967ee04b3",
+  "model_executed": false,
+  "python": "3.15.2",
+  "device": "cpu",
+  "dtype": null,
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "consumer_laptop_or_actions_measurement": false,
+  "clinical_qualification": false,
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "status": "native_extraction_completed",
+  "raw_text": "[Clinician F] performed\r\n\"check\" at\r\n2026-12-13T11:00:00Z;\r\nrecorded at\r\n2026-12-13T11:20:00Z;\r\navailable to [RN G] at\r\n2026-12-13T11:25:00Z.",
+  "output": {
+    "filename": "native-text.txt",
+    "bytes": 141,
+    "sha256": "2e1b86c789354ca08ea5f7dcf201170412b90606249f5c09a63aa82702a9a395"
+  },
+  "versions": {
+    "pypdfium2": "5.13.0",
+    "pdfium": "153.0.7999.0"
+  },
+  "labels_read_by_producer": false,
+  "wall_seconds": 0.02857466800014663,
+  "peak_rss_bytes": 35889152,
+  "cpu_user_seconds": 0.042447,
+  "cpu_system_seconds": 0.01849
+}

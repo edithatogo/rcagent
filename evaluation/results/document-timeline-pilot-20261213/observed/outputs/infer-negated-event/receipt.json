@@ -1,0 +1,93 @@
+{
+  "schema_version": "document-timeline-producer-1.0",
+  "mode": "infer",
+  "input_sha256": "e3992dd790de188a2df168d633ecc956b26f7ccb4aea6d30a584f5efe1abbbc3",
+  "model_executed": true,
+  "python": "3.12.16",
+  "device": "cpu",
+  "dtype": "float32",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "consumer_laptop_or_actions_measurement": false,
+  "clinical_qualification": false,
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "status": "generation_completed",
+  "model_loaded": true,
+  "labels_read_by_producer": false,
+  "model_revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+  "processor_kwargs": {
+    "fine_route": false,
+    "min_patches": 1,
+    "max_patches": 1,
+    "dense_max_patches": 0
+  },
+  "tensor_identity": {
+    "input_ids": {
+      "shape": [
+        1,
+        76
+      ],
+      "dtype": "torch.int64",
+      "sha256": "1fc35ba3c98f24b2bca2114f81fe1ff8e1d9f63b63605514f1187186c4495a7a"
+    },
+    "attention_mask": {
+      "shape": [
+        1,
+        76
+      ],
+      "dtype": "torch.int64",
+      "sha256": "045d1ce50e2448d37e4c52c848fc3dbbfd81ea4a692a3f28c5c9559f6b7345a6"
+    },
+    "pixel_values": {
+      "shape": [
+        1,
+        1,
+        3,
+        512,
+        512
+      ],
+      "dtype": "torch.float32",
+      "sha256": "ca3c81e850a935f82e8f2cb7e8b7851d0a8921e18b03770d1d9817f3e11e3e7b"
+    },
+    "pixel_attention_mask": {
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "torch.bool",
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+    }
+  },
+  "input_token_count": 76,
+  "model_load_seconds": 0.6280469770008494,
+  "generation_seconds": 4.147234613999899,
+  "generated_tokens": 42,
+  "ended_with_eos": true,
+  "hit_output_budget": false,
+  "raw_doclang": {
+    "filename": "raw-doclang.txt",
+    "bytes": 303,
+    "sha256": "f08a794a2a44a972c568cf8eb3ff8356043c83128d0727cf515e9e0a4b7df1ae"
+  },
+  "token_ids": {
+    "filename": "generated-token-ids.json",
+    "bytes": 258,
+    "sha256": "999855d4532d9316b8179de0d6201033b7db9cdd5b30f05952720d74a5022320"
+  },
+  "parameter_count_loaded": 543529218,
+  "wall_seconds": 9.63163498600079,
+  "peak_rss_bytes": 3847909376,
+  "cpu_user_seconds": 19.140764,
+  "cpu_system_seconds": 3.967527
+}
