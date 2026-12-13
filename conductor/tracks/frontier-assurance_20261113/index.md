@@ -26,6 +26,8 @@ Status: FAW06, FAW07/D0, FAW08/D1, FAW09/D2 and FAW10/D3 are accepted for bounde
 - [Blood-gas adapter ADR](../../../docs/adr/blood-gas-adapter.md) and [bounded synthetic implementation receipt](./blood-gas-20261202.md)
 - [Blood-gas hosted validation and receiving record](./blood-gas-hosted-20261202.md), [machine-readable observation](./blood-gas-hosted-20261202.json), and [current PR checks](https://github.com/edithatogo/rcagent/pull/233)
 - [Blood-gas review and current-master repair — 13 December](./blood-gas-repair-20261213.md) and [machine-readable observation](./blood-gas-repair-20261213.json)
+- [Blood-gas document and evaluation continuation](./blood-gas-packets-20261213.md), received through [PR #267](https://github.com/edithatogo/rcagent/pull/267)
+- [Traceable blood-gas clock-review ADR](../../../docs/adr/blood-gas-clock-review.md) and [bounded implementation context](../../context-packs/blood-gas-clock-review.md)
 - [Capability demonstration ladder](../../research/frontier-assurance/capability-ladder.md)
 - [Programmatic, multi-model and multimodal triangulation](../../research/frontier-assurance/triangulation.md)
 - [Hallucination prevention and verification contract](../../research/frontier-assurance/claim-admission.md)
