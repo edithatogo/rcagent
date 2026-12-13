@@ -1,0 +1,82 @@
+{
+  "case_id": "reversed-fields",
+  "details": {
+    "mapping": "exact original character spans converted to UTF-8 byte spans; no boundary or clock repair",
+    "raw": {
+      "entities": {
+        "availability_time": [
+          {
+            "confidence": 0.9998071789741516,
+            "end": 50,
+            "start": 30,
+            "text": "2020-01-17T11:00:00Z"
+          }
+        ],
+        "event_time": [
+          {
+            "confidence": 0.9998916387557983,
+            "end": 122,
+            "start": 102,
+            "text": "2020-01-17T09:00:00Z"
+          }
+        ],
+        "recording_time": [
+          {
+            "confidence": 0.9973185658454895,
+            "end": 88,
+            "start": 68,
+            "text": "2020-01-17T10:00:00Z"
+          }
+        ]
+      }
+    },
+    "unmatched_entities": []
+  },
+  "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+  "prediction_seconds": 0.08131664699976682,
+  "process_peak_rss_bytes": 1152204800,
+  "scores": [
+    {
+      "candidate_id": "sha256:22048a906900f2659ebbddab88b96b0d2417c55de26583002a2ab9b355fca6df",
+      "case_id": "reversed-fields",
+      "scores": {
+        "availability_time": 0.9998071789741516,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    },
+    {
+      "candidate_id": "sha256:27c8e03bed97cdb2f77544aad2a10c689140744d93883bb737c1dd2a6532f394",
+      "case_id": "reversed-fields",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.9973185658454895
+      }
+    },
+    {
+      "candidate_id": "sha256:4d34fc5eedf847e90dcfe1888037535b367bd90c6b3ad192e1f5a70c8a5ae39f",
+      "case_id": "reversed-fields",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.0,
+        "none": 1.0,
+        "recording_time": 0.0
+      }
+    },
+    {
+      "candidate_id": "sha256:5ecafef81c2c16538acb804a6ed3d52464e5925e17d5f65b75cd596e2bc1edea",
+      "case_id": "reversed-fields",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.9998916387557983,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    }
+  ],
+  "status": "completed",
+  "view_fingerprint": "sha256:5f280f5f7d6fced968e45acdc326a584d89d60b4b70a571014a79395f2d07c2f"
+}

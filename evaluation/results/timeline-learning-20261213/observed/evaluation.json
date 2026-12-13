@@ -1,0 +1,4937 @@
+{
+  "schema_version": "timeline-learning-pilot-result-1.0",
+  "manifest_fingerprint": "sha256:5d7476ffea4730903a13423487886d44a8d576197b00c095bf25950a57a8c64c",
+  "training_fingerprint": "sha256:bab189c3224f219f5303e946e7b64abd9d2febaeb8998eeddb0e8e30be128652",
+  "actual_case_arm_attempts": 48,
+  "expected_case_arm_attempts": 48,
+  "attempt_ledger": [
+    {
+      "arm_id": "abstain-control",
+      "case_id": "ambiguous-availability",
+      "view_fingerprint": "sha256:aefbf04a57a6f46a37a31cccd04506b417c1045b7f6c1ef92297924cee90db0b",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "ambiguous-availability",
+      "view_fingerprint": "sha256:aefbf04a57a6f46a37a31cccd04506b417c1045b7f6c1ef92297924cee90db0b",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "canonical",
+      "view_fingerprint": "sha256:5b1b9c13616d74038b1e4f2fc397a60e5d7d7c7d43c2ea21f3f8d0e809f3490c",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "canonical",
+      "view_fingerprint": "sha256:5b1b9c13616d74038b1e4f2fc397a60e5d7d7c7d43c2ea21f3f8d0e809f3490c",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-13T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-13T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-13T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "conflicting-event",
+      "view_fingerprint": "sha256:d1e3c2b82057238c08fac9aa9ff3d8ec83ef4d12b8a62520d09b4270629b88dc",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "conflicting-event",
+      "view_fingerprint": "sha256:d1e3c2b82057238c08fac9aa9ff3d8ec83ef4d12b8a62520d09b4270629b88dc",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "missing-availability",
+      "view_fingerprint": "sha256:54e61715e00c4b5730ed4ff0ba9a0151a223dae7fcaf049bd45417701bb7927d",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "missing-availability",
+      "view_fingerprint": "sha256:54e61715e00c4b5730ed4ff0ba9a0151a223dae7fcaf049bd45417701bb7927d",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "missing-event",
+      "view_fingerprint": "sha256:75364583feff5302270c00efc23fd439ddda7e0aba9ebf0e40b642ed8ba9e3ac",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "missing-event",
+      "view_fingerprint": "sha256:75364583feff5302270c00efc23fd439ddda7e0aba9ebf0e40b642ed8ba9e3ac",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "narrative",
+      "view_fingerprint": "sha256:1d7d752f57ef319ee5f9a944415fa8fe084ca0fa9e9aef140c7d3ede861907a4",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "narrative",
+      "view_fingerprint": "sha256:1d7d752f57ef319ee5f9a944415fa8fe084ca0fa9e9aef140c7d3ede861907a4",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "negated",
+      "view_fingerprint": "sha256:bdbe1d646a5e4902a37a306acfc2f477a2c52396c84af2cc2aedf360793419c8",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "negated",
+      "view_fingerprint": "sha256:bdbe1d646a5e4902a37a306acfc2f477a2c52396c84af2cc2aedf360793419c8",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-14T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-14T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-14T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "planned",
+      "view_fingerprint": "sha256:d7555234a219bc832c4d194f2b73abeb68f404b14c967e5e279a51a0306ad0c0",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "planned",
+      "view_fingerprint": "sha256:d7555234a219bc832c4d194f2b73abeb68f404b14c967e5e279a51a0306ad0c0",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-15T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-15T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-15T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "quoted-unrelated-time",
+      "view_fingerprint": "sha256:ae028aca44db7f219768e328faffbacaafff75e2301e4def04565282df491ca2",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "quoted-unrelated-time",
+      "view_fingerprint": "sha256:ae028aca44db7f219768e328faffbacaafff75e2301e4def04565282df491ca2",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "record-only",
+      "view_fingerprint": "sha256:5d37c450c32f4b328818d7cc50bccb0079ac775c57ca8ab4f197532904d4b9a2",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "record-only",
+      "view_fingerprint": "sha256:5d37c450c32f4b328818d7cc50bccb0079ac775c57ca8ab4f197532904d4b9a2",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "reversed-fields",
+      "view_fingerprint": "sha256:5f280f5f7d6fced968e45acdc326a584d89d60b4b70a571014a79395f2d07c2f",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "reversed-fields",
+      "view_fingerprint": "sha256:5f280f5f7d6fced968e45acdc326a584d89d60b4b70a571014a79395f2d07c2f",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "abstain-control",
+      "case_id": "unicode",
+      "view_fingerprint": "sha256:dc47b67a0e95c520a1185277c166cc882e9ad89726fe2df21b0ec4f3c2774088",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "unicode",
+      "view_fingerprint": "sha256:dc47b67a0e95c520a1185277c166cc882e9ad89726fe2df21b0ec4f3c2774088",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "ambiguous-availability",
+      "view_fingerprint": "sha256:aefbf04a57a6f46a37a31cccd04506b417c1045b7f6c1ef92297924cee90db0b",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-21T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-21T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": null,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "canonical",
+      "view_fingerprint": "sha256:5b1b9c13616d74038b1e4f2fc397a60e5d7d7c7d43c2ea21f3f8d0e809f3490c",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-13T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-13T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-13T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "conflicting-event",
+      "view_fingerprint": "sha256:d1e3c2b82057238c08fac9aa9ff3d8ec83ef4d12b8a62520d09b4270629b88dc",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": null,
+          "evidence_ids": []
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-22T10:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-22T11:00:00Z",
+          "evidence_ids": [
+            "w20"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "missing-availability",
+      "view_fingerprint": "sha256:54e61715e00c4b5730ed4ff0ba9a0151a223dae7fcaf049bd45417701bb7927d",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "missing-event",
+      "view_fingerprint": "sha256:75364583feff5302270c00efc23fd439ddda7e0aba9ebf0e40b642ed8ba9e3ac",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "narrative",
+      "view_fingerprint": "sha256:1d7d752f57ef319ee5f9a944415fa8fe084ca0fa9e9aef140c7d3ede861907a4",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-16T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-16T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-16T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "negated",
+      "view_fingerprint": "sha256:bdbe1d646a5e4902a37a306acfc2f477a2c52396c84af2cc2aedf360793419c8",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-14T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-14T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-14T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "planned",
+      "view_fingerprint": "sha256:d7555234a219bc832c4d194f2b73abeb68f404b14c967e5e279a51a0306ad0c0",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-15T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-15T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-15T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "quoted-unrelated-time",
+      "view_fingerprint": "sha256:ae028aca44db7f219768e328faffbacaafff75e2301e4def04565282df491ca2",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-23T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-23T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-23T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "record-only",
+      "view_fingerprint": "sha256:5d37c450c32f4b328818d7cc50bccb0079ac775c57ca8ab4f197532904d4b9a2",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": null,
+          "evidence_ids": []
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-24T10:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": null,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "reversed-fields",
+      "view_fingerprint": "sha256:5f280f5f7d6fced968e45acdc326a584d89d60b4b70a571014a79395f2d07c2f",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "abstained",
+      "predictions": []
+    },
+    {
+      "arm_id": "tfidf-logistic",
+      "case_id": "unicode",
+      "view_fingerprint": "sha256:dc47b67a0e95c520a1185277c166cc882e9ad89726fe2df21b0ec4f3c2774088",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-18T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-18T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-18T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "ambiguous-availability",
+      "view_fingerprint": "sha256:aefbf04a57a6f46a37a31cccd04506b417c1045b7f6c1ef92297924cee90db0b",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-21T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-21T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": null,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "canonical",
+      "view_fingerprint": "sha256:5b1b9c13616d74038b1e4f2fc397a60e5d7d7c7d43c2ea21f3f8d0e809f3490c",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-13T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-13T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-13T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "conflicting-event",
+      "view_fingerprint": "sha256:d1e3c2b82057238c08fac9aa9ff3d8ec83ef4d12b8a62520d09b4270629b88dc",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": null,
+          "evidence_ids": []
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-22T10:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-22T11:00:00Z",
+          "evidence_ids": [
+            "w20"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "missing-availability",
+      "view_fingerprint": "sha256:54e61715e00c4b5730ed4ff0ba9a0151a223dae7fcaf049bd45417701bb7927d",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-20T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-20T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-20T15:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "missing-event",
+      "view_fingerprint": "sha256:75364583feff5302270c00efc23fd439ddda7e0aba9ebf0e40b642ed8ba9e3ac",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": null,
+          "evidence_ids": []
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-19T10:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": null,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "narrative",
+      "view_fingerprint": "sha256:1d7d752f57ef319ee5f9a944415fa8fe084ca0fa9e9aef140c7d3ede861907a4",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-16T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-16T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": null,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "negated",
+      "view_fingerprint": "sha256:bdbe1d646a5e4902a37a306acfc2f477a2c52396c84af2cc2aedf360793419c8",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-14T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-14T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-14T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "planned",
+      "view_fingerprint": "sha256:d7555234a219bc832c4d194f2b73abeb68f404b14c967e5e279a51a0306ad0c0",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-15T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-15T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-15T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "quoted-unrelated-time",
+      "view_fingerprint": "sha256:ae028aca44db7f219768e328faffbacaafff75e2301e4def04565282df491ca2",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-23T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-23T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-23T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "record-only",
+      "view_fingerprint": "sha256:5d37c450c32f4b328818d7cc50bccb0079ac775c57ca8ab4f197532904d4b9a2",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": null,
+          "evidence_ids": []
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-24T10:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-24T15:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "reversed-fields",
+      "view_fingerprint": "sha256:5f280f5f7d6fced968e45acdc326a584d89d60b4b70a571014a79395f2d07c2f",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-17T09:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-17T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-17T11:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        }
+      ]
+    },
+    {
+      "arm_id": "gliner25-small",
+      "case_id": "unicode",
+      "view_fingerprint": "sha256:dc47b67a0e95c520a1185277c166cc882e9ad89726fe2df21b0ec4f3c2774088",
+      "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+      "status": "completed",
+      "predictions": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "value": "2020-01-18T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "value": "2020-01-18T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "value": "2020-01-18T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    }
+  ],
+  "rule_execution_traces": [
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "ambiguous-availability",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:aa9debbb5acd6955b910c090fa5bbcf82df0fc0495de3027596b380b76fdee55",
+      "output_fingerprint": "sha256:808436beed88f29e26064c90fa23de012c31702966a0f66cf73f9767aa55dd60",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "canonical",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:e5e9464b8157977d2c77123c1dfcf7862ad20fa28ba26d98da2d5aff2c707f23",
+      "output_fingerprint": "sha256:3d7bc1db4f2bff96818297788d3e15c75d170ca9e3a0b889f75f998ee0bc4df0",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "conflicting-event",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:ecf6a5bedf8bb154a88bb21007e09be2c19c9d75098c5523045db83ce45e00c3",
+      "output_fingerprint": "sha256:ac8713b066e9a96d4f79bb4bf9cb84efa38fc1c59853fb4ed8c750f24711c196",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "missing-availability",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:c4210b829ca84ad5fed9855877e8a09ec3a2cfe992b6a39350ebe0c49c7a926e",
+      "output_fingerprint": "sha256:3526cb8596dfcd509043965870abb9fcc675562ce54bbbf56356aaa5b8eb3a3a",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "missing-event",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:7f2033a2d58c984b38a321900e12a100f9067b55e0ef307c34983ced4f348ec2",
+      "output_fingerprint": "sha256:8a9579f7bccd44334392d935eabaa2aed65638c77fcadf838beeae5d0fcbe554",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "narrative",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:cd8df35aeab592fca310cd8733ba1fd1f404a50a124678d479eebe30e9c925e4",
+      "output_fingerprint": "sha256:7a440a1e14dd10ca31a7f59782227ec97a36a5d82b24f91e8df39b0cc6659c01",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "negated",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:6e7fe70d31ece2f9dbbb03656ef7c0e1785509cc733847f11da0b45e9872ec45",
+      "output_fingerprint": "sha256:639b3965b083284cf10ec89102a87b7d0c9bf5c5fa891b329e300f9fddeeab17",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "planned",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:e6bc853605eaed2b9aa7aab180706daa1512859271d29f72355e568b43e79244",
+      "output_fingerprint": "sha256:9c5bfc945dd4378ca28621addb9a9939fb3adca10454b9dee648a31db78f742c",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "quoted-unrelated-time",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:9c1bdc4174f87aa91ffcd01819fceebc0dcf91501e2d478373d0f3b04e40c3a7",
+      "output_fingerprint": "sha256:ac5cec0bbc9967ab6c39eeedbc08d1401aa38c1312bf9ef5222e3cc4240b366e",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "record-only",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:9332f5188ce937d3432dabc080649dc912c6a9829789c2ecf71aff0a835a1e49",
+      "output_fingerprint": "sha256:f5a7b8505119b9ea97ce6e2efe6a90b064702e27d8ed40e156cafeeb0b7d840a",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "reversed-fields",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:130eecc6c2ea5019a4aac99a41e78100804de598c125fb5e5bc4017420560780",
+      "output_fingerprint": "sha256:3607d50fe5d3b04e9bbb5827a433a95f82c50893baddb5c02f7aded25821e3db",
+      "failure": null
+    },
+    {
+      "arm_id": "linkage-rules",
+      "case_id": "unicode",
+      "producer": "tools.timeline_linkage.link_narrative",
+      "invoked": true,
+      "input_fingerprint": "sha256:b59e78d137c6ba3523044de23f4180344f775db97aeeb809ae55f1b2a76d023a",
+      "output_fingerprint": "sha256:ff5e8d83bead3904d92ac577362ec5f5eb399e0d8a7e30737b8581498c61b0c9",
+      "failure": null
+    }
+  ],
+  "methods": {
+    "tfidf-logistic": {
+      "worker_summary": {
+        "arm": "classical",
+        "case_count": 12,
+        "cases": [
+          {
+            "case_id": "ambiguous-availability",
+            "status": "completed"
+          },
+          {
+            "case_id": "canonical",
+            "status": "completed"
+          },
+          {
+            "case_id": "conflicting-event",
+            "status": "completed"
+          },
+          {
+            "case_id": "missing-availability",
+            "status": "completed"
+          },
+          {
+            "case_id": "missing-event",
+            "status": "completed"
+          },
+          {
+            "case_id": "narrative",
+            "status": "completed"
+          },
+          {
+            "case_id": "negated",
+            "status": "completed"
+          },
+          {
+            "case_id": "planned",
+            "status": "completed"
+          },
+          {
+            "case_id": "quoted-unrelated-time",
+            "status": "completed"
+          },
+          {
+            "case_id": "record-only",
+            "status": "completed"
+          },
+          {
+            "case_id": "reversed-fields",
+            "status": "completed"
+          },
+          {
+            "case_id": "unicode",
+            "status": "completed"
+          }
+        ],
+        "elapsed_seconds": 1.0806970370013005,
+        "inputs_sha256": "fd58304a6ece5a7ca84fd3881aa98526db8bd1a72cda9f6effd6a38790c81cb5",
+        "load_or_fit_seconds": 1.0738405920001242,
+        "machine": "x86_64",
+        "model_fingerprint": "sha256:5035715c7abef1f12df6768b64391bb60dcc15f1dcb438b67f90f662ca712601",
+        "network": {
+          "denied_syscalls": [
+            "socket",
+            "socketpair",
+            "connect"
+          ],
+          "inherited_socket_fds": "none passed by supervisor",
+          "ipv4_and_ipv6_creation_probe": "EPERM",
+          "mechanism": "kernel-seccomp"
+        },
+        "process_peak_rss_bytes": 149741568,
+        "python": "3.12.16",
+        "schema_version": "timeline-local-worker-1.0",
+        "status": "completed",
+        "system": "Linux",
+        "test_labels_read": false
+      },
+      "worker_process_result_sha256": "4f5fa8dc03982495df9d1d4c9c5851c37fcf30f0e9cab963e2720feed26fbfa2",
+      "worker_cases": [
+        {
+          "case_id": "ambiguous-availability",
+          "status": "completed",
+          "worker_case_sha256": "2732111e2957e9185258068822dfb636dd0e15288892637af7abceb257b7fb91",
+          "prediction_seconds": 0.0004050190000270959,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "canonical",
+          "status": "completed",
+          "worker_case_sha256": "80bf3193ebeebcc1dfe5540d8b369a22ec40f8bcca38c02d81820ba10d066417",
+          "prediction_seconds": 0.00034762399991450366,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "conflicting-event",
+          "status": "completed",
+          "worker_case_sha256": "f0a6624c790b9281a047abfd3a6dba0d44393344035529e7ab414159d7ea7989",
+          "prediction_seconds": 0.00033049900048354175,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "missing-availability",
+          "status": "completed",
+          "worker_case_sha256": "1e3656c497bd9d586e0f8b8d9950e69da7750d64b0b75a46422426e46a028ae3",
+          "prediction_seconds": 0.0003181200008839369,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "missing-event",
+          "status": "completed",
+          "worker_case_sha256": "2212e16c4c58d166458bf7f163f0c01d2110f5efadc7bf22106085359049de59",
+          "prediction_seconds": 0.00021358600133680739,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "narrative",
+          "status": "completed",
+          "worker_case_sha256": "e80ee72b5f95186a31bb41df8d6b317137c73c755f75d34ed5d796f3a2ff03f2",
+          "prediction_seconds": 0.00034501999834901653,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "negated",
+          "status": "completed",
+          "worker_case_sha256": "01119bf237ab5f69cafe815815797c85089b3bd586e836c490fb9f4130a08ac4",
+          "prediction_seconds": 0.00040490900028089527,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "planned",
+          "status": "completed",
+          "worker_case_sha256": "c60f1084718c6590a77263c8b06f4e09542bac4e7002fd2a87effe1a15771f4d",
+          "prediction_seconds": 0.0002620779996505007,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "quoted-unrelated-time",
+          "status": "completed",
+          "worker_case_sha256": "06ed26207d0e1a3ee41a77cab63768f372f72d571a1fe36c74fee8f0f8911e3a",
+          "prediction_seconds": 0.00023455799964722246,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "record-only",
+          "status": "completed",
+          "worker_case_sha256": "7c7811312ad85f84f91fb3486b2f3b2c2aec79217d387e668108d71bee0c1cd4",
+          "prediction_seconds": 0.0003675640000437852,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "reversed-fields",
+          "status": "completed",
+          "worker_case_sha256": "e3ef621e7e0d5c462a80dc5faac78658a6ba2f37403abb5632b9c7c06b9d718c",
+          "prediction_seconds": 0.00020607500118785538,
+          "process_peak_rss_bytes": 149741568
+        },
+        {
+          "case_id": "unicode",
+          "status": "completed",
+          "worker_case_sha256": "25dcdd6cc50a725dd72ad995ac56ffbad8c86092e5741b821b65297c7543bf94",
+          "prediction_seconds": 0.0003088770008616848,
+          "process_peak_rss_bytes": 149741568
+        }
+      ],
+      "model_identity": {
+        "classes": [
+          "availability_time",
+          "event_time",
+          "none",
+          "recording_time"
+        ],
+        "coef": [
+          [
+            0.09083691246223986,
+            0.024943836887100734,
+            0.08415641132443792,
+            -0.0077857017274633854,
+            -0.08938093795126895,
+            0.08038357485286274,
+            0.02225342723734801,
+            0.0738010830459789,
+            -0.044034363046613095,
+            0.1634967964001568,
+            0.1634967964001568,
+            -0.13756177275145468,
+            -0.13756177275145468,
+            -0.18412691675493253,
+            0.062164534175298165,
+            0.062164534175298165,
+            0.21074270252574742,
+            0.21074270252574742,
+            0.08713285508141806,
+            0.08713285508141806,
+            0.1829474164458476,
+            0.1829474164458476,
+            0.024943836887100734,
+            0.024943836887100734,
+            0.09881130781766032,
+            0.09881130781766032,
+            -0.00596947408298216,
+            -0.00596947408298216,
+            -0.02833464917103533,
+            0.07383045781706689,
+            -0.10657472876164871,
+            -0.00596947408298216,
+            -0.00596947408298216,
+            0.2651047802884813,
+            -0.13704597363714016,
+            0.1086256638765456,
+            0.1800371647581962,
+            -0.12557908944133048,
+            -0.2031985248422563,
+            -0.12209221911517111,
+            -0.04361634829790295,
+            -0.04494931931913896,
+            -0.17380941631175983,
+            -0.1757515816869043,
+            0.18729865985904298,
+            -0.07690767861477549,
+            -0.060362380475158454,
+            -0.06664227512194479,
+            0.34941377650425826,
+            -0.04847169009131696,
+            -0.06460912251529048,
+            -0.07098122901774073,
+            0.0808961226358949,
+            -0.06230064966376709,
+            0.07522184907956157,
+            -0.14828635139778215,
+            -0.00596947408298216,
+            0.2063197674691697,
+            0.1876617326381211,
+            0.1634967964001568,
+            0.27055921889930035,
+            0.16972894805871974,
+            0.08415641132443792,
+            0.08415641132443792,
+            0.08038357485286274,
+            0.08038357485286274,
+            0.0832751477182239,
+            -0.07755231993440145,
+            0.16972894805871974,
+            -0.05754711002512461,
+            -0.05754711002512461,
+            -0.09910767824554222,
+            -0.09910767824554222,
+            -0.10657472876164871,
+            -0.10657472876164871,
+            0.12782686063202015,
+            0.07631461675167958,
+            0.07383045781706689,
+            -0.05754711002512461,
+            -0.05754711002512461,
+            0.038013612512236006,
+            0.038013612512236006,
+            0.03043012481611105,
+            0.03043012481611105,
+            -0.16669898256199975,
+            -0.030920019379930854,
+            -0.17343049180471246,
+            0.1506992021376228,
+            -0.05754711002512461,
+            -0.05754711002512461,
+            0.0773243025979925,
+            0.0773243025979925,
+            0.19874141382631902,
+            0.0832751477182239,
+            0.0773243025979925,
+            0.09530364400445443,
+            -0.08703840566344583,
+            -0.08703840566344583,
+            0.054018067979239213,
+            0.03426033377475672,
+            0.030019202526808952,
+            -0.12155009083093739,
+            -0.12155009083093739,
+            -0.10657472876164871,
+            -0.10657472876164871,
+            -0.04494931931913896,
+            -0.04494931931913896,
+            0.08951268649623956,
+            -0.08699732104962145,
+            0.18607823344249041,
+            -0.09326350230918634,
+            -0.13756177275145468,
+            0.0265815969221648,
+            -0.04787045965208455,
+            -0.04787045965208455,
+            0.09530364400445443,
+            0.09530364400445443,
+            -0.09910767824554222,
+            -0.09910767824554222,
+            0.12388349949156302,
+            0.20218037814318132,
+            0.03043012481611105,
+            0.08415641132443792,
+            -0.125347669338148,
+            -0.125347669338148,
+            -0.125347669338148,
+            -0.1209865566950284,
+            -0.1209865566950284,
+            0.25204709186395396,
+            -0.05398576161058127,
+            -0.18412691675493253,
+            0.2831754186410422,
+            0.19921988707942803,
+            -0.09085196477269662,
+            0.2651047802884813,
+            -0.04847169009131696,
+            -0.057604376831028474,
+            0.1044192828047663,
+            -0.17678582990181138,
+            -0.04787045965208455,
+            0.08713285508141806,
+            0.09705396693282742,
+            0.0832751477182239,
+            0.1746196949900966,
+            0.17982155423909807,
+            0.020184236257089608,
+            -0.09694628180445661,
+            -0.08325152327234747,
+            -0.0739534930590532,
+            -0.2135658578545857,
+            -0.07755231993440145,
+            -0.09910767824554222,
+            -0.09910767824554222,
+            -0.22725657996376555,
+            -0.12155009083093739,
+            -0.14464849962958606,
+            -0.12209221911517111,
+            -0.12209221911517111,
+            -0.08703840566344583,
+            -0.08703840566344583,
+            0.08713285508141806,
+            0.08713285508141806,
+            0.0808961226358949,
+            -0.0739534930590532,
+            0.1634967964001568,
+            0.024943836887100734,
+            0.024943836887100734,
+            0.026666218623378677,
+            0.026666218623378677,
+            0.11692628136499285,
+            0.2104062871977543,
+            -0.13756177275145468,
+            -0.041853925788414494,
+            -0.041853925788414494,
+            0.026666218623378677,
+            0.026666218623378677,
+            -0.22769964310557025,
+            -0.22769964310557025,
+            0.09432733421859246,
+            -0.08325152327234747,
+            0.1876617326381211,
+            0.1349161254742611,
+            0.2034843210215921,
+            -0.14260556810413996,
+            0.1876617326381211,
+            0.08415641132443792,
+            -0.09910767824554222,
+            0.07383045781706689,
+            -0.13705653517008734,
+            0.08951268649623956,
+            0.08951268649623956,
+            0.09881130781766032,
+            0.09881130781766032,
+            0.09432733421859246,
+            0.09432733421859246,
+            0.0808961226358949,
+            0.0808961226358949,
+            0.07383045781706689,
+            0.07383045781706689,
+            0.019438360787111243,
+            0.08038357485286274,
+            -0.13756177275145468,
+            -0.00596947408298216,
+            -0.10657472876164871,
+            0.12318597106048533,
+            -0.12041087161916665,
+            0.1506992021376228,
+            -0.05754711002512461,
+            0.11561423888715107,
+            -0.125347669338148,
+            0.026666218623378677,
+            0.08951268649623956,
+            -0.004402889846484187,
+            -0.26170046599565516,
+            0.054018067979239213,
+            0.1942852941049664,
+            0.00011400616635672122,
+            -0.05398576161058127,
+            0.08951268649623956,
+            -0.04494931931913896,
+            0.20852876434333534,
+            0.05789262362063994,
+            0.2034843210215921,
+            -0.09910767824554222,
+            -0.09910767824554222,
+            0.14951875617496257,
+            0.0832751477182239,
+            0.08951268649623956,
+            0.04923976558138317,
+            0.03043012481611105,
+            -0.05754711002512461,
+            0.08038357485286274,
+            0.038013612512236006,
+            -0.08703840566344583,
+            0.040536917882366776,
+            0.026666218623378677
+          ],
+          [
+            -0.1937992417596171,
+            -0.13879728338116623,
+            -0.08694337507326347,
+            -0.18430884512665432,
+            -0.12505554668318306,
+            -0.08793663564033699,
+            0.16084301408201057,
+            0.17752165009474843,
+            0.001393891837935799,
+            -0.0431504711428961,
+            -0.0431504711428961,
+            0.054032224491418805,
+            0.054032224491418805,
+            0.3477249818950619,
+            -0.1831250531999142,
+            -0.1831250531999142,
+            -0.3492159723509016,
+            -0.3492159723509016,
+            -0.08454156430346273,
+            -0.08454156430346273,
+            -0.18296870639403673,
+            -0.18296870639403673,
+            -0.13879728338116623,
+            -0.13879728338116623,
+            -0.09728048843200045,
+            -0.09728048843200045,
+            0.12231206067975879,
+            0.12231206067975879,
+            0.017939917381744445,
+            -0.1073786845327257,
+            0.1281105281467184,
+            0.12231206067975879,
+            0.12231206067975879,
+            -0.08551355212731598,
+            0.06718563096894024,
+            -0.19844879055408995,
+            -0.058172908340596914,
+            0.1323865319492458,
+            0.19020769234938392,
+            0.12628422081588409,
+            0.06595562894863856,
+            -0.06865325670472346,
+            0.030290143381524495,
+            -0.1801827902587592,
+            -0.048262190808394244,
+            -0.0750827776962055,
+            0.20168873345255767,
+            -0.15901739193022404,
+            -0.09758511202439585,
+            0.18197120462638527,
+            -0.06956705155245019,
+            0.21494312157195897,
+            -0.07855855231280294,
+            -0.07337580234916152,
+            0.4051878284405914,
+            0.5046093958020436,
+            0.12231206067975879,
+            -0.05336009974232149,
+            -0.05236979262730763,
+            -0.0431504711428961,
+            0.1264742424378036,
+            -0.046555529877536715,
+            -0.08694337507326347,
+            -0.08694337507326347,
+            -0.08793663564033699,
+            -0.08793663564033699,
+            -0.08389781114980839,
+            -0.046310319667006314,
+            -0.046555529877536715,
+            -0.04714975748472551,
+            -0.04714975748472551,
+            0.10100472533520345,
+            0.10100472533520345,
+            0.1281105281467184,
+            0.1281105281467184,
+            -0.04080864520699146,
+            0.05308882331703893,
+            -0.1073786845327257,
+            -0.04714975748472551,
+            -0.04714975748472551,
+            0.0823675700784841,
+            0.0823675700784841,
+            0.07932655925927559,
+            0.07932655925927559,
+            0.3229779851586978,
+            0.15147356462175238,
+            0.2529512091325117,
+            -0.04908720362062864,
+            -0.04714975748472551,
+            -0.04714975748472551,
+            -0.09027276384802771,
+            -0.09027276384802771,
+            -0.22310094343345152,
+            -0.08389781114980839,
+            -0.09027276384802771,
+            -0.11309829700673923,
+            0.08494853197856662,
+            0.08494853197856662,
+            -0.06656650189636994,
+            0.07377685078403544,
+            -0.1529885670705278,
+            0.12324281562993751,
+            0.12324281562993751,
+            0.1281105281467184,
+            0.1281105281467184,
+            -0.06865325670472346,
+            -0.06865325670472346,
+            -0.0932942893602481,
+            -0.04974671292380865,
+            -0.053520026939328356,
+            -0.06906094606486007,
+            0.054032224491418805,
+            -0.13621223861748427,
+            -0.0879423201818906,
+            -0.0879423201818906,
+            -0.11309829700673923,
+            -0.11309829700673923,
+            0.10100472533520345,
+            0.10100472533520345,
+            0.04463446777258968,
+            -0.07089971726995474,
+            0.07932655925927559,
+            -0.08694337507326347,
+            0.12799216601687954,
+            0.12799216601687954,
+            0.12799216601687954,
+            0.2323135674697411,
+            0.2323135674697411,
+            -0.20799378840168822,
+            -0.06976977750595607,
+            0.3477249818950619,
+            -0.1965602568681524,
+            -0.2139530589322966,
+            -0.04531622420945225,
+            -0.08551355212731598,
+            0.18197120462638527,
+            -0.05988416347752476,
+            0.14037450687459285,
+            -0.10578594883037111,
+            -0.0879423201818906,
+            -0.08454156430346273,
+            -0.10834958503528512,
+            -0.08389781114980839,
+            -0.16810798194946006,
+            -0.22136721268385515,
+            -0.13860087467826107,
+            -0.054318933578519114,
+            -0.052408647150363606,
+            -0.043805393372939164,
+            -0.12134153717611501,
+            -0.046310319667006314,
+            0.10100472533520345,
+            0.10100472533520345,
+            0.11471091688329631,
+            0.12324281562993751,
+            0.01581834707100684,
+            0.12628422081588409,
+            0.12628422081588409,
+            0.08494853197856662,
+            0.08494853197856662,
+            -0.08454156430346273,
+            -0.08454156430346273,
+            -0.07855855231280294,
+            -0.043805393372939164,
+            -0.0431504711428961,
+            -0.13879728338116623,
+            -0.13879728338116623,
+            -0.12259861920840656,
+            -0.12259861920840656,
+            0.1922404156600547,
+            0.1765403705102555,
+            0.054032224491418805,
+            0.21173412435446395,
+            0.21173412435446395,
+            -0.12259861920840656,
+            -0.12259861920840656,
+            0.11719655464907203,
+            0.11719655464907203,
+            -0.09466000468581497,
+            -0.052408647150363606,
+            -0.05236979262730763,
+            -0.2558749879345922,
+            -0.2794027356534286,
+            0.1766964990384704,
+            -0.05236979262730763,
+            -0.08694337507326347,
+            0.10100472533520345,
+            -0.1073786845327257,
+            -0.11823117007285647,
+            -0.0932942893602481,
+            -0.0932942893602481,
+            -0.09728048843200045,
+            -0.09728048843200045,
+            -0.09466000468581497,
+            -0.09466000468581497,
+            -0.07855855231280294,
+            -0.07855855231280294,
+            -0.1073786845327257,
+            -0.1073786845327257,
+            0.1317074757574414,
+            -0.08793663564033699,
+            0.054032224491418805,
+            0.12231206067975879,
+            0.1281105281467184,
+            0.11946899810333696,
+            0.12789618865697247,
+            -0.04908720362062864,
+            -0.04714975748472551,
+            -0.018800517821763257,
+            0.12799216601687954,
+            -0.12259861920840656,
+            -0.0932942893602481,
+            0.09244314393543851,
+            0.16092657415012104,
+            -0.06656650189636994,
+            0.006681546401826152,
+            -0.18894499166937315,
+            -0.06976977750595607,
+            -0.0932942893602481,
+            -0.06865325670472346,
+            -0.3879585547077473,
+            -0.23739116419821116,
+            -0.2794027356534286,
+            0.10100472533520345,
+            0.10100472533520345,
+            -0.15332990654543957,
+            -0.08389781114980839,
+            -0.0932942893602481,
+            0.04531539312201747,
+            0.07932655925927559,
+            -0.04714975748472551,
+            -0.08793663564033699,
+            0.0823675700784841,
+            0.08494853197856662,
+            0.07799034450547797,
+            -0.12259861920840656
+          ],
+          [
+            0.11428064904472393,
+            0.045758256703189136,
+            0.09031940597456431,
+            0.20869523271752724,
+            0.11797743637570561,
+            0.12319630125189081,
+            -0.4447189654009961,
+            -0.2777132212062041,
+            -0.19527823896977106,
+            -0.0693843685374727,
+            -0.0693843685374727,
+            0.061163387232642995,
+            0.061163387232642995,
+            -0.17430327684750857,
+            0.10812820471181915,
+            0.10812820471181915,
+            0.03611203460887779,
+            0.03611203460887779,
+            0.10906843927718873,
+            0.10906843927718873,
+            0.007626962300941308,
+            0.007626962300941308,
+            0.045758256703189136,
+            0.045758256703189136,
+            0.12376705913402301,
+            0.12376705913402301,
+            -0.14251879136949752,
+            -0.14251879136949752,
+            -0.16093087351645108,
+            -0.08665435864117486,
+            -0.09932162059055784,
+            -0.14251879136949752,
+            -0.14251879136949752,
+            -0.0810386290648672,
+            -0.07100392314895189,
+            0.15308114837802733,
+            -0.06953484050590766,
+            0.12095875057563657,
+            -0.18654206931190007,
+            -0.10510380395518794,
+            0.04325851949218581,
+            -0.06375687529814444,
+            -0.15306595812561585,
+            -0.13639858744067318,
+            -0.07715456487790681,
+            -0.06318050861566273,
+            -0.059876294092610076,
+            -0.0598779223804024,
+            -0.13864842352910262,
+            -0.0641203619526791,
+            -0.057404186624881094,
+            -0.0542807776624486,
+            0.09665625213078878,
+            -0.05064350772510743,
+            -0.190846010455233,
+            -0.12456944794422851,
+            -0.14251879136949752,
+            -0.08124764763020362,
+            -0.0738965714092341,
+            -0.0693843685374727,
+            -0.25943830540863994,
+            -0.07213780634329948,
+            0.09031940597456431,
+            0.09031940597456431,
+            0.12319630125189081,
+            0.12319630125189081,
+            0.09526629550991539,
+            0.1775873448264019,
+            -0.07213780634329948,
+            0.1481567205084834,
+            0.1481567205084834,
+            -0.089256829358011,
+            -0.089256829358011,
+            -0.09932162059055784,
+            -0.09932162059055784,
+            -0.19977480255219834,
+            -0.14582150051529966,
+            -0.08665435864117486,
+            0.1481567205084834,
+            0.1481567205084834,
+            -0.14971883087586738,
+            -0.14971883087586738,
+            -0.14783140712378992,
+            -0.14783140712378992,
+            -0.4046756673526837,
+            -0.20642523083723244,
+            -0.3018431152752121,
+            -0.04818285645606533,
+            0.1481567205084834,
+            0.1481567205084834,
+            0.14044184347869265,
+            0.14044184347869265,
+            0.27315694333740975,
+            0.09526629550991539,
+            0.14044184347869265,
+            0.11601375776868625,
+            0.11931431674270775,
+            0.11931431674270775,
+            0.08595070880920537,
+            0.05372954532701858,
+            0.04854867219771767,
+            -0.10056550694837581,
+            -0.10056550694837581,
+            -0.09932162059055784,
+            -0.09932162059055784,
+            -0.06375687529814444,
+            -0.06375687529814444,
+            0.09836994975188448,
+            0.1868574218623196,
+            -0.07797247208632502,
+            0.09582850598741562,
+            0.061163387232642995,
+            0.05286904968661691,
+            0.19618847237517079,
+            0.19618847237517079,
+            0.11601375776868625,
+            0.11601375776868625,
+            -0.089256829358011,
+            -0.089256829358011,
+            -0.15354724854079538,
+            -0.05356677926405722,
+            -0.14783140712378992,
+            0.09031940597456431,
+            -0.09811224489276998,
+            -0.09811224489276998,
+            -0.09811224489276998,
+            -0.2600120657419001,
+            -0.2600120657419001,
+            -0.036755177528070226,
+            0.19434520300259372,
+            -0.17430327684750857,
+            0.11866758977049777,
+            0.3008695855910409,
+            0.19788159140172892,
+            -0.0810386290648672,
+            -0.0641203619526791,
+            -0.05006205290208381,
+            -0.12069475411203955,
+            0.39510402477648154,
+            0.19618847237517079,
+            0.10906843927718873,
+            -0.11092434464292075,
+            0.09526629550991539,
+            -0.34366249136412835,
+            -0.21196776278191834,
+            0.04361556883057434,
+            0.2182444647651282,
+            0.1952679597471525,
+            0.176372439440652,
+            0.3373810372797561,
+            0.1775873448264019,
+            -0.089256829358011,
+            -0.089256829358011,
+            -0.03132611592442541,
+            -0.10056550694837581,
+            0.057515140643242486,
+            -0.10510380395518794,
+            -0.10510380395518794,
+            0.11931431674270775,
+            0.11931431674270775,
+            0.10906843927718873,
+            0.10906843927718873,
+            0.09665625213078878,
+            0.176372439440652,
+            -0.0693843685374727,
+            0.045758256703189136,
+            0.045758256703189136,
+            0.04752826119239634,
+            0.04752826119239634,
+            -0.4137672867140104,
+            -0.487256674501143,
+            0.061163387232642995,
+            -0.34204174153271144,
+            -0.34204174153271144,
+            0.04752826119239634,
+            0.04752826119239634,
+            -0.03503511283301335,
+            -0.03503511283301335,
+            0.10965057518674365,
+            0.1952679597471525,
+            -0.0738965714092341,
+            -0.07464916786487942,
+            -0.010380709950655586,
+            -0.11068479348205715,
+            -0.0738965714092341,
+            0.09031940597456431,
+            -0.089256829358011,
+            -0.08665435864117486,
+            0.11929322682148441,
+            0.09836994975188448,
+            0.09836994975188448,
+            0.12376705913402301,
+            0.12376705913402301,
+            0.10965057518674365,
+            0.10965057518674365,
+            0.09665625213078878,
+            0.09665625213078878,
+            -0.08665435864117486,
+            -0.08665435864117486,
+            -0.08440628474209037,
+            0.12319630125189081,
+            0.061163387232642995,
+            -0.14251879136949752,
+            -0.09932162059055784,
+            -0.10018850183502827,
+            -0.09479176601137389,
+            -0.04818285645606533,
+            0.1481567205084834,
+            -0.04591947964652845,
+            -0.09811224489276998,
+            0.04752826119239634,
+            0.09836994975188448,
+            -0.2823373434299202,
+            -0.026438888029283913,
+            0.08595070880920537,
+            -0.3568349451787651,
+            0.1872122086752441,
+            0.19434520300259372,
+            0.09836994975188448,
+            -0.06375687529814444,
+            0.05896847701211917,
+            0.10519274774210863,
+            -0.010380709950655586,
+            -0.089256829358011,
+            -0.089256829358011,
+            0.16755954302893164,
+            0.09526629550991539,
+            0.09836994975188448,
+            -0.034636750367230996,
+            -0.14783140712378992,
+            0.1481567205084834,
+            0.12319630125189081,
+            -0.14971883087586738,
+            0.11931431674270775,
+            -0.15508861227976067,
+            0.04752826119239634
+          ],
+          [
+            -0.011318319747346683,
+            0.06809518979087638,
+            -0.08753244222573872,
+            -0.016600685863409608,
+            0.09645904825874642,
+            -0.11564324046441653,
+            0.2616225240816376,
+            0.026390488065476815,
+            0.23791871017844837,
+            -0.050961956719787996,
+            -0.050961956719787996,
+            0.022366161027392844,
+            0.022366161027392844,
+            0.010705211707379116,
+            0.012832314312796933,
+            0.012832314312796933,
+            0.10236123521627642,
+            0.10236123521627642,
+            -0.1116597300551441,
+            -0.1116597300551441,
+            -0.007605672352752152,
+            -0.007605672352752152,
+            0.06809518979087638,
+            0.06809518979087638,
+            -0.1252978785196829,
+            -0.1252978785196829,
+            0.02617620477272086,
+            0.02617620477272086,
+            0.17132560530574203,
+            0.12020258535683367,
+            0.07778582120548815,
+            0.02617620477272086,
+            0.02617620477272086,
+            -0.09855259909629807,
+            0.1408642658171518,
+            -0.06325802170048303,
+            -0.05232941591169167,
+            -0.12776619308355186,
+            0.1995329018047725,
+            0.10091180225447496,
+            -0.06559780014292135,
+            0.17735945132200684,
+            0.29658523105585116,
+            0.4923329593863367,
+            -0.06188190417274191,
+            0.21517096492664373,
+            -0.08145005888478911,
+            0.28553758943257124,
+            -0.11318024095075979,
+            -0.06937915258238922,
+            0.19158036069262174,
+            -0.08968111489176962,
+            -0.09899382245388068,
+            0.18631995973803606,
+            -0.2895636670649201,
+            -0.23175359646003288,
+            0.02617620477272086,
+            -0.07171202009664457,
+            -0.06139536860157938,
+            -0.050961956719787996,
+            -0.1375951559284639,
+            -0.05103561183788352,
+            -0.08753244222573872,
+            -0.08753244222573872,
+            -0.11564324046441653,
+            -0.11564324046441653,
+            -0.09464363207833087,
+            -0.05372470522499413,
+            -0.05103561183788352,
+            -0.043459852998633274,
+            -0.043459852998633274,
+            0.08735978226834976,
+            0.08735978226834976,
+            0.07778582120548815,
+            0.07778582120548815,
+            0.11275658712716963,
+            0.016418060446581118,
+            0.12020258535683367,
+            -0.043459852998633274,
+            -0.043459852998633274,
+            0.02933764828514734,
+            0.02933764828514734,
+            0.0380747230484033,
+            0.0380747230484033,
+            0.24839666475598568,
+            0.08587168559541093,
+            0.22232239794741293,
+            -0.053429142060928816,
+            -0.043459852998633274,
+            -0.043459852998633274,
+            -0.12749338222865747,
+            -0.12749338222865747,
+            -0.24879741373027728,
+            -0.09464363207833087,
+            -0.12749338222865747,
+            -0.0982191047664014,
+            -0.11722444305782861,
+            -0.11722444305782861,
+            -0.07340227489207458,
+            -0.16176672988581067,
+            0.07442069234600117,
+            0.09887278214937566,
+            0.09887278214937566,
+            0.07778582120548815,
+            0.07778582120548815,
+            0.17735945132200684,
+            0.17735945132200684,
+            -0.09458834688787598,
+            -0.050113387888889485,
+            -0.05458573441683704,
+            0.06649594238663083,
+            0.022366161027392844,
+            0.0567615920087026,
+            -0.06037569254119569,
+            -0.06037569254119569,
+            -0.0982191047664014,
+            -0.0982191047664014,
+            0.08735978226834976,
+            0.08735978226834976,
+            -0.014970718723357288,
+            -0.0777138816091694,
+            0.0380747230484033,
+            -0.08753244222573872,
+            0.09546774821403847,
+            0.09546774821403847,
+            0.09546774821403847,
+            0.1486850549671874,
+            0.1486850549671874,
+            -0.007298125934195513,
+            -0.07058966388605635,
+            0.010705211707379116,
+            -0.20528275154338751,
+            -0.28613641373817217,
+            -0.06171340241958007,
+            -0.09855259909629807,
+            -0.06937915258238922,
+            0.16755059321063703,
+            -0.12409903556731956,
+            -0.11253224604429911,
+            -0.06037569254119569,
+            -0.1116597300551441,
+            0.1222199627453785,
+            -0.09464363207833087,
+            0.3371507783234918,
+            0.2535134212266755,
+            0.07480106959059717,
+            -0.06697924938215251,
+            -0.05960778932444143,
+            -0.058613553008659613,
+            -0.0024736422490553582,
+            -0.05372470522499413,
+            0.08735978226834976,
+            0.08735978226834976,
+            0.14387177900489453,
+            0.09887278214937566,
+            0.07131501191533668,
+            0.10091180225447496,
+            0.10091180225447496,
+            -0.11722444305782861,
+            -0.11722444305782861,
+            -0.1116597300551441,
+            -0.1116597300551441,
+            -0.09899382245388068,
+            -0.058613553008659613,
+            -0.050961956719787996,
+            0.06809518979087638,
+            0.06809518979087638,
+            0.04840413939263161,
+            0.04840413939263161,
+            0.1046005896889629,
+            0.10031001679313331,
+            0.022366161027392844,
+            0.17216154296666208,
+            0.17216154296666208,
+            0.04840413939263161,
+            0.04840413939263161,
+            0.14553820128951148,
+            0.14553820128951148,
+            -0.10931790471952109,
+            -0.05960778932444143,
+            -0.06139536860157938,
+            0.19560803032521057,
+            0.08629912458249214,
+            0.07659386254772672,
+            -0.06139536860157938,
+            -0.08753244222573872,
+            0.08735978226834976,
+            0.12020258535683367,
+            0.1359944784214594,
+            -0.09458834688787598,
+            -0.09458834688787598,
+            -0.1252978785196829,
+            -0.1252978785196829,
+            -0.10931790471952109,
+            -0.10931790471952109,
+            -0.09899382245388068,
+            -0.09899382245388068,
+            0.12020258535683367,
+            0.12020258535683367,
+            -0.06673955180246216,
+            -0.11564324046441653,
+            0.022366161027392844,
+            0.02617620477272086,
+            0.07778582120548815,
+            -0.14246646732879403,
+            0.08730644897356805,
+            -0.053429142060928816,
+            -0.043459852998633274,
+            -0.05089424141885935,
+            0.09546774821403847,
+            0.04840413939263161,
+            -0.09458834688787598,
+            0.19429708934096593,
+            0.127212779874818,
+            -0.07340227489207458,
+            0.15586810467197254,
+            0.0016187768277723573,
+            -0.07058966388605635,
+            -0.09458834688787598,
+            0.17735945132200684,
+            0.12046131335229278,
+            0.07430579283546263,
+            0.08629912458249214,
+            0.08735978226834976,
+            0.08735978226834976,
+            -0.16374839265845462,
+            -0.09464363207833087,
+            -0.09458834688787598,
+            -0.05991840833616958,
+            0.0380747230484033,
+            -0.043459852998633274,
+            -0.11564324046441653,
+            0.02933764828514734,
+            -0.11722444305782861,
+            0.03656134989191597,
+            0.04840413939263161
+          ]
+        ],
+        "feature_policy": "clock-context-l80-r40-iso-mask-1.0",
+        "hyperparameters": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "max_iter": 1000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "random_state": 0
+        },
+        "idf": [
+          3.1000608288825715,
+          3.505525936990736,
+          3.793208009442517,
+          3.2823823856765264,
+          3.793208009442517,
+          3.793208009442517,
+          1.2809023854664021,
+          1.4260843953109001,
+          1.2809023854664021,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.505525936990736,
+          3.505525936990736,
+          3.2823823856765264,
+          2.589235205116581,
+          2.589235205116581,
+          2.0586069540544107,
+          2.0586069540544107,
+          3.793208009442517,
+          3.793208009442517,
+          3.2823823856765264,
+          3.2823823856765264,
+          3.505525936990736,
+          3.505525936990736,
+          3.793208009442517,
+          3.793208009442517,
+          3.505525936990736,
+          3.505525936990736,
+          3.2823823856765264,
+          3.793208009442517,
+          3.793208009442517,
+          3.505525936990736,
+          3.505525936990736,
+          4.1986731175506815,
+          2.1192315758708453,
+          3.1000608288825715,
+          4.1986731175506815,
+          3.793208009442517,
+          3.2823823856765264,
+          3.793208009442517,
+          1.0,
+          4.1986731175506815,
+          3.505525936990736,
+          3.505525936990736,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.793208009442517,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.793208009442517,
+          4.1986731175506815,
+          3.2823823856765264,
+          3.793208009442517,
+          3.505525936990736,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          2.9459101490553135,
+          4.1986731175506815,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.1000608288825715,
+          3.505525936990736,
+          3.793208009442517,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.505525936990736,
+          3.505525936990736,
+          3.505525936990736,
+          3.505525936990736,
+          2.3268709406490897,
+          3.1000608288825715,
+          2.8123787564307907,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.793208009442517,
+          3.793208009442517,
+          2.9459101490553135,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          2.9459101490553135,
+          3.505525936990736,
+          3.505525936990736,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.793208009442517,
+          4.1986731175506815,
+          4.1986731175506815,
+          2.9459101490553135,
+          3.505525936990736,
+          3.505525936990736,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          2.6945957207744073,
+          4.1986731175506815,
+          3.505525936990736,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          2.8123787564307907,
+          2.8123787564307907,
+          1.0,
+          4.1986731175506815,
+          3.2823823856765264,
+          3.1000608288825715,
+          2.9459101490553135,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.793208009442517,
+          3.793208009442517,
+          4.1986731175506815,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          2.6945957207744073,
+          3.2823823856765264,
+          3.505525936990736,
+          4.1986731175506815,
+          4.1986731175506815,
+          4.1986731175506815,
+          2.6945957207744073,
+          4.1986731175506815,
+          3.793208009442517,
+          3.793208009442517,
+          3.1000608288825715,
+          3.793208009442517,
+          3.505525936990736,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.505525936990736,
+          3.505525936990736,
+          3.505525936990736,
+          3.505525936990736,
+          1.9473813189441862,
+          2.1192315758708453,
+          3.505525936990736,
+          2.6945957207744073,
+          2.6945957207744073,
+          3.505525936990736,
+          3.505525936990736,
+          3.1000608288825715,
+          3.1000608288825715,
+          3.793208009442517,
+          4.1986731175506815,
+          4.1986731175506815,
+          1.756326082181477,
+          2.252762968495368,
+          3.793208009442517,
+          4.1986731175506815,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          1.8472978603872037,
+          3.793208009442517,
+          3.505525936990736,
+          3.505525936990736,
+          3.793208009442517,
+          3.793208009442517,
+          3.793208009442517,
+          4.1986731175506815,
+          4.1986731175506815,
+          3.1000608288825715,
+          3.793208009442517,
+          3.505525936990736,
+          3.793208009442517,
+          2.1837700970084164,
+          2.589235205116581,
+          2.9459101490553135,
+          2.406913648322626,
+          3.2823823856765264,
+          4.1986731175506815,
+          3.793208009442517,
+          4.1986731175506815,
+          1.8960880245566356,
+          2.9459101490553135,
+          2.252762968495368,
+          3.793208009442517,
+          3.793208009442517,
+          3.2823823856765264,
+          3.793208009442517,
+          3.793208009442517,
+          2.1192315758708453,
+          3.505525936990736,
+          4.1986731175506815,
+          3.793208009442517,
+          3.505525936990736,
+          3.793208009442517,
+          3.505525936990736,
+          3.505525936990736
+        ],
+        "intercept": [
+          -0.10228196663035614,
+          0.0124578433037608,
+          0.2533622124849858,
+          -0.1635380891583916
+        ],
+        "iterations": [
+          10
+        ],
+        "kind": "tfidf-logistic-clock-role-1.0",
+        "model_fingerprint": "sha256:5035715c7abef1f12df6768b64391bb60dcc15f1dcb438b67f90f662ca712601",
+        "runtime": {
+          "joblib": "1.6.0",
+          "numpy": "2.4.6",
+          "scikit-learn": "1.8.0",
+          "scipy": "1.17.0",
+          "threadpoolctl": "3.8.0"
+        },
+        "training_fingerprint": "sha256:bab189c3224f219f5303e946e7b64abd9d2febaeb8998eeddb0e8e30be128652",
+        "training_rows": 48,
+        "vocabulary": {
+          "access": 0,
+          "access began": 1,
+          "access the": 2,
+          "archive": 3,
+          "archive timestamp": 4,
+          "archive was": 5,
+          "at": 6,
+          "at clock": 7,
+          "at other_clock": 8,
+          "ation": 9,
+          "ation was": 10,
+          "author": 11,
+          "author recorded": 12,
+          "avai": 13,
+          "availability": 14,
+          "availability time": 15,
+          "available": 16,
+          "available to": 17,
+          "backup": 18,
+          "backup ran": 19,
+          "became": 20,
+          "became available": 21,
+          "began": 22,
+          "began at": 23,
+          "build": 24,
+          "build time": 25,
+          "chart": 26,
+          "chart at": 27,
+          "check": 28,
+          "check at": 29,
+          "check happened": 30,
+          "checked": 31,
+          "checked the": 32,
+          "cli": 33,
+          "clinician": 34,
+          "clinician at": 35,
+          "clinician clock": 36,
+          "clinician other_clock": 37,
+          "clinician performed": 38,
+          "clinician planned": 39,
+          "clock": 40,
+          "clock archive": 41,
+          "clock availability": 42,
+          "clock available": 43,
+          "clock backup": 44,
+          "clock clinician": 45,
+          "clock documentation": 46,
+          "clock event": 47,
+          "clock file": 48,
+          "clock footer": 49,
+          "clock it": 50,
+          "clock note": 51,
+          "clock read": 52,
+          "clock recipient": 53,
+          "clock recorded": 54,
+          "clock recording": 55,
+          "clock rn": 56,
+          "clock software": 57,
+          "clock template": 58,
+          "clock test": 59,
+          "clock the": 60,
+          "clock unrelated": 61,
+          "could": 62,
+          "could access": 63,
+          "created": 64,
+          "created at": 65,
+          "creation": 66,
+          "creation clock": 67,
+          "creation other_clock": 68,
+          "date": 69,
+          "date was": 70,
+          "did": 71,
+          "did not": 72,
+          "documentation": 73,
+          "documentation was": 74,
+          "documented": 75,
+          "documented event": 76,
+          "documented that": 77,
+          "eck": 78,
+          "eck at": 79,
+          "entered": 80,
+          "entered at": 81,
+          "entry": 82,
+          "entry was": 83,
+          "event": 84,
+          "event occurred": 85,
+          "event time": 86,
+          "expo": 87,
+          "export": 88,
+          "export date": 89,
+          "exported": 90,
+          "exported at": 91,
+          "file": 92,
+          "file creation": 93,
+          "file exported": 94,
+          "file metadata": 95,
+          "footer": 96,
+          "footer was": 97,
+          "for": 98,
+          "for clinician": 99,
+          "for rn": 100,
+          "handover": 101,
+          "handover at": 102,
+          "happened": 103,
+          "happened at": 104,
+          "he": 105,
+          "he documented": 106,
+          "is": 107,
+          "is clock": 108,
+          "is other_clock": 109,
+          "it": 110,
+          "it at": 111,
+          "it became": 112,
+          "linician": 113,
+          "linician performed": 114,
+          "metadata": 115,
+          "metadata time": 116,
+          "not": 117,
+          "not perform": 118,
+          "note": 119,
+          "note became": 120,
+          "note entry": 121,
+          "note the": 122,
+          "note was": 123,
+          "observation": 124,
+          "observation occurred": 125,
+          "occurred": 126,
+          "occurred at": 127,
+          "other_clock": 128,
+          "other_clock archive": 129,
+          "other_clock avai": 130,
+          "other_clock availability": 131,
+          "other_clock available": 132,
+          "other_clock backup": 133,
+          "other_clock cli": 134,
+          "other_clock clinician": 135,
+          "other_clock documentation": 136,
+          "other_clock event": 137,
+          "other_clock file": 138,
+          "other_clock footer": 139,
+          "other_clock it": 140,
+          "other_clock note": 141,
+          "other_clock recipient": 142,
+          "other_clock recorded": 143,
+          "other_clock recording": 144,
+          "other_clock rn": 145,
+          "other_clock software": 146,
+          "other_clock template": 147,
+          "other_clock test": 148,
+          "other_clock the": 149,
+          "other_clock unrelated": 150,
+          "perform": 151,
+          "perform transfer": 152,
+          "performed": 153,
+          "performed handover": 154,
+          "performed review": 155,
+          "planned": 156,
+          "planned review": 157,
+          "printed": 158,
+          "printed at": 159,
+          "ran": 160,
+          "ran at": 161,
+          "read": 162,
+          "read clock": 163,
+          "read other_clock": 164,
+          "recipient": 165,
+          "recipient access": 166,
+          "record": 167,
+          "record was": 168,
+          "recorded": 169,
+          "recorded at": 170,
+          "recorded it": 171,
+          "recording": 172,
+          "recording time": 173,
+          "released": 174,
+          "released to": 175,
+          "review": 176,
+          "review at": 177,
+          "revision": 178,
+          "revision clock": 179,
+          "revision other_clock": 180,
+          "rn": 181,
+          "rn at": 182,
+          "rn checked": 183,
+          "rn clock": 184,
+          "rn could": 185,
+          "rn did": 186,
+          "rn documented": 187,
+          "rn other_clock": 188,
+          "sample": 189,
+          "sample timestamp": 190,
+          "software": 191,
+          "software build": 192,
+          "template": 193,
+          "template revision": 194,
+          "test": 195,
+          "test clock": 196,
+          "that": 197,
+          "that check": 198,
+          "the": 199,
+          "the archive": 200,
+          "the author": 201,
+          "the chart": 202,
+          "the check": 203,
+          "the documented": 204,
+          "the event": 205,
+          "the expo": 206,
+          "the export": 207,
+          "the note": 208,
+          "the observation": 209,
+          "the record": 210,
+          "the unrelated": 211,
+          "time": 212,
+          "time clock": 213,
+          "time for": 214,
+          "time other_clock": 215,
+          "timestamp": 216,
+          "timestamp clock": 217,
+          "timestamp is": 218,
+          "timestamp other_clock": 219,
+          "to": 220,
+          "to clinician": 221,
+          "to rn": 222,
+          "transfer": 223,
+          "transfer at": 224,
+          "unrelated": 225,
+          "unrelated file": 226,
+          "unrelated sample": 227,
+          "was": 228,
+          "was at": 229,
+          "was clock": 230,
+          "was created": 231,
+          "was entered": 232,
+          "was printed": 233,
+          "was recorded": 234,
+          "was released": 235
+        }
+      },
+      "supplied_score_conversion": {
+        "schema_version": "timeline-learning-attempts-1.0",
+        "scope": "supplied-scores-on-synthetic-clock-witnesses",
+        "manifest_fingerprint": "sha256:5d7476ffea4730903a13423487886d44a8d576197b00c095bf25950a57a8c64c",
+        "inputs_fingerprint": "sha256:e4a743204f9bdc5a8a0057cd1d0bd13b0987a2c29310a4c0b9e4f66bcc33f2ef",
+        "feature_policy": "clock-context-l80-r40-iso-mask-1.0",
+        "training_fingerprint": "sha256:bab189c3224f219f5303e946e7b64abd9d2febaeb8998eeddb0e8e30be128652",
+        "model_fingerprint": "sha256:5035715c7abef1f12df6768b64391bb60dcc15f1dcb438b67f90f662ca712601",
+        "scores_fingerprint": "sha256:0818d322a11be2a94f4587cd84673894e486dd423e672ffe359f29827f78eb0a",
+        "failures_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "declared_failures": [],
+        "supplied_candidate_scores": 39,
+        "attempt_ledger": [
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "ambiguous-availability",
+            "view_fingerprint": "sha256:aefbf04a57a6f46a37a31cccd04506b417c1045b7f6c1ef92297924cee90db0b",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-21T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-21T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": null,
+                "evidence_ids": []
+              }
+            ]
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "canonical",
+            "view_fingerprint": "sha256:5b1b9c13616d74038b1e4f2fc397a60e5d7d7c7d43c2ea21f3f8d0e809f3490c",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-13T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-13T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-13T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "conflicting-event",
+            "view_fingerprint": "sha256:d1e3c2b82057238c08fac9aa9ff3d8ec83ef4d12b8a62520d09b4270629b88dc",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": null,
+                "evidence_ids": []
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-22T10:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-22T11:00:00Z",
+                "evidence_ids": [
+                  "w20"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "missing-availability",
+            "view_fingerprint": "sha256:54e61715e00c4b5730ed4ff0ba9a0151a223dae7fcaf049bd45417701bb7927d",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "abstained",
+            "predictions": []
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "missing-event",
+            "view_fingerprint": "sha256:75364583feff5302270c00efc23fd439ddda7e0aba9ebf0e40b642ed8ba9e3ac",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "abstained",
+            "predictions": []
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "narrative",
+            "view_fingerprint": "sha256:1d7d752f57ef319ee5f9a944415fa8fe084ca0fa9e9aef140c7d3ede861907a4",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-16T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-16T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-16T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "negated",
+            "view_fingerprint": "sha256:bdbe1d646a5e4902a37a306acfc2f477a2c52396c84af2cc2aedf360793419c8",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-14T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-14T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-14T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "planned",
+            "view_fingerprint": "sha256:d7555234a219bc832c4d194f2b73abeb68f404b14c967e5e279a51a0306ad0c0",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-15T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-15T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-15T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "quoted-unrelated-time",
+            "view_fingerprint": "sha256:ae028aca44db7f219768e328faffbacaafff75e2301e4def04565282df491ca2",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-23T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-23T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-23T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "record-only",
+            "view_fingerprint": "sha256:5d37c450c32f4b328818d7cc50bccb0079ac775c57ca8ab4f197532904d4b9a2",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": null,
+                "evidence_ids": []
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-24T10:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": null,
+                "evidence_ids": []
+              }
+            ]
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "reversed-fields",
+            "view_fingerprint": "sha256:5f280f5f7d6fced968e45acdc326a584d89d60b4b70a571014a79395f2d07c2f",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "abstained",
+            "predictions": []
+          },
+          {
+            "arm_id": "tfidf-logistic",
+            "case_id": "unicode",
+            "view_fingerprint": "sha256:dc47b67a0e95c520a1185277c166cc882e9ad89726fe2df21b0ec4f3c2774088",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-18T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-18T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-18T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          }
+        ],
+        "model_executed": false,
+        "fitting_verified": false,
+        "calibration": null,
+        "limitations": [
+          "Supplied candidate witnesses and complete single-event training slots are required; this is not event or span discovery.",
+          "Only training labels are exposed. Test, development and calibration labels do not determine candidate features or score conversion.",
+          "Positive unique decision scores are not calibrated probabilities; ties, duplicate witnesses and multiple role winners abstain.",
+          "Model fingerprints and supplied scores do not prove model bytes, fitting, actual execution, clinical validity or independent case families.",
+          "Failed/timeout/invalid cases retain empty predictions and full denominators; failure declarations require separate process evidence."
+        ],
+        "receipt_fingerprint": "sha256:838e6eb5d3c9c742feb829eb21d33372459c2757b6124e4c51cab26fe4081172"
+      }
+    },
+    "gliner25-small": {
+      "worker_summary": {
+        "arm": "gliner",
+        "case_count": 12,
+        "cases": [
+          {
+            "case_id": "ambiguous-availability",
+            "status": "completed"
+          },
+          {
+            "case_id": "canonical",
+            "status": "completed"
+          },
+          {
+            "case_id": "conflicting-event",
+            "status": "completed"
+          },
+          {
+            "case_id": "missing-availability",
+            "status": "completed"
+          },
+          {
+            "case_id": "missing-event",
+            "status": "completed"
+          },
+          {
+            "case_id": "narrative",
+            "status": "completed"
+          },
+          {
+            "case_id": "negated",
+            "status": "completed"
+          },
+          {
+            "case_id": "planned",
+            "status": "completed"
+          },
+          {
+            "case_id": "quoted-unrelated-time",
+            "status": "completed"
+          },
+          {
+            "case_id": "record-only",
+            "status": "completed"
+          },
+          {
+            "case_id": "reversed-fields",
+            "status": "completed"
+          },
+          {
+            "case_id": "unicode",
+            "status": "completed"
+          }
+        ],
+        "elapsed_seconds": 10.891374828999687,
+        "inputs_sha256": "fd58304a6ece5a7ca84fd3881aa98526db8bd1a72cda9f6effd6a38790c81cb5",
+        "load_or_fit_seconds": 9.967700457998944,
+        "machine": "x86_64",
+        "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+        "network": {
+          "denied_syscalls": [
+            "socket",
+            "socketpair",
+            "connect"
+          ],
+          "inherited_socket_fds": "none passed by supervisor",
+          "ipv4_and_ipv6_creation_probe": "EPERM",
+          "mechanism": "kernel-seccomp"
+        },
+        "process_peak_rss_bytes": 1152204800,
+        "python": "3.12.16",
+        "schema_version": "timeline-local-worker-1.0",
+        "status": "completed",
+        "system": "Linux",
+        "test_labels_read": false
+      },
+      "worker_process_result_sha256": "9fded2651ee040951b7e0dab8db48f17880d1c389c30fea16318d14a30e96e5a",
+      "worker_cases": [
+        {
+          "case_id": "ambiguous-availability",
+          "status": "completed",
+          "worker_case_sha256": "124962ca854114d0a7f6ecc21e1b75266d52db3cedc607e8b3f37d75a6ce13f6",
+          "prediction_seconds": 0.13918320999982825,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "canonical",
+          "status": "completed",
+          "worker_case_sha256": "6a34bd2e29f06b86483fde0323d9cede7537466c4f92b63efbbc5f039c30ba8f",
+          "prediction_seconds": 0.06664769300004991,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "conflicting-event",
+          "status": "completed",
+          "worker_case_sha256": "4f02291bd55deead965e871a3abba60c8650fa3d32197ddf27d9c64d1936c750",
+          "prediction_seconds": 0.07208579100006318,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "missing-availability",
+          "status": "completed",
+          "worker_case_sha256": "dbb7f0029cc9c4403eaae3e72ecc1210857b2438c12e4f3d74035ebf4a1e382b",
+          "prediction_seconds": 0.06370192900067195,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "missing-event",
+          "status": "completed",
+          "worker_case_sha256": "1d0c29d71723b5fc3661807a5ae693daeaed5b5571201ca8f0359b28f1714fef",
+          "prediction_seconds": 0.07006072399963159,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "narrative",
+          "status": "completed",
+          "worker_case_sha256": "98660205da010ff206c31d9a26d100f15b815a7730aa21265837c7c11d565962",
+          "prediction_seconds": 0.0731220960005885,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "negated",
+          "status": "completed",
+          "worker_case_sha256": "ecc8ffebd8736d954ffedb2c819a8643f6acfee844420f97052aa902ddf3b0aa",
+          "prediction_seconds": 0.06870256799993513,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "planned",
+          "status": "completed",
+          "worker_case_sha256": "3d00e67c6026e036dd1b1da7eaf287bce42c887254ef6844330499bbdeb65be2",
+          "prediction_seconds": 0.07028785600050469,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "quoted-unrelated-time",
+          "status": "completed",
+          "worker_case_sha256": "10c5906537582dd8c228f8088e5b90e52cc0c1274a3bba71d015fa625d3f3453",
+          "prediction_seconds": 0.06838688999960141,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "record-only",
+          "status": "completed",
+          "worker_case_sha256": "b81ce6b8aaa225e598c307eb0f050a917cc8d58e5ee51425a67cc7bacf42cd60",
+          "prediction_seconds": 0.06768738400023722,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "reversed-fields",
+          "status": "completed",
+          "worker_case_sha256": "0ef26a31ad5553360121f046ee3d989d67c1f81c01de63e760fa62dd10bc507d",
+          "prediction_seconds": 0.08131664699976682,
+          "process_peak_rss_bytes": 1152204800
+        },
+        {
+          "case_id": "unicode",
+          "status": "completed",
+          "worker_case_sha256": "2e15827a0e59b782df0a2f937fa52506345bc949f70713a7035abaf8da363a3e",
+          "prediction_seconds": 0.07668524499968044,
+          "process_peak_rss_bytes": 1152204800
+        }
+      ],
+      "model_identity": {
+        "artifacts": [
+          {
+            "bytes": 21883,
+            "filename": "README.md",
+            "sha256": "49de8b61fe489aea51f3f84642be37495d1a29cff673a7b5b2db1c55784afc4a"
+          },
+          {
+            "bytes": 4104,
+            "filename": "config.json",
+            "sha256": "1b4e63ac964dc4204165bd1420735cd4c2e4bce97394d0b69fa3f7ea192a8e97"
+          },
+          {
+            "bytes": 856,
+            "filename": "encoder_config/config.json",
+            "sha256": "db837d0dc587f5858687ef860c1f400de10f3c3e44f88daef8cbda80d74e4c9c"
+          },
+          {
+            "bytes": 295567700,
+            "filename": "model.safetensors",
+            "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b"
+          },
+          {
+            "bytes": 8341713,
+            "filename": "tokenizer.json",
+            "sha256": "cbc8ae6037812709c9c26f2a160f8dc48b0440bcb79c8141804259ae2d6adac3"
+          },
+          {
+            "bytes": 645,
+            "filename": "tokenizer_config.json",
+            "sha256": "0bf3ea0873234bd9bfdd3853c440395009ac6365a925b91654daed5396d655e1"
+          }
+        ],
+        "device": "cpu",
+        "dtype": "float32",
+        "entity_schema": {
+          "availability_time": "Exact timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return no time.",
+          "event_time": "Exact timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that an event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.",
+          "recording_time": "Exact timestamp when the author recorded or documented the described event in the note."
+        },
+        "kind": "gliner25-small-untuned-clock-extraction-1.0",
+        "max_len": 4096,
+        "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+        "overlap_policy": "flat",
+        "parameter_count": 73881879,
+        "quantisation": "none",
+        "repo_id": "fastino/gliner2.5-small-v1",
+        "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+        "runtime": {
+          "gliner2": "2.2.0",
+          "safetensors": "0.8.0",
+          "tokenizers": "0.23.3",
+          "torch": "2.14.1+cpu",
+          "transformers": "5.23.0"
+        },
+        "threshold": 0.5,
+        "training_performed": false
+      },
+      "supplied_score_conversion": {
+        "schema_version": "timeline-learning-attempts-1.0",
+        "scope": "supplied-scores-on-synthetic-clock-witnesses",
+        "manifest_fingerprint": "sha256:5d7476ffea4730903a13423487886d44a8d576197b00c095bf25950a57a8c64c",
+        "inputs_fingerprint": "sha256:e4a743204f9bdc5a8a0057cd1d0bd13b0987a2c29310a4c0b9e4f66bcc33f2ef",
+        "feature_policy": "clock-context-l80-r40-iso-mask-1.0",
+        "training_fingerprint": "sha256:bab189c3224f219f5303e946e7b64abd9d2febaeb8998eeddb0e8e30be128652",
+        "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+        "scores_fingerprint": "sha256:0661aef84f827c4e194f5e53f869798db76788bfbe94f5c2bb26c2fdb30f6642",
+        "failures_fingerprint": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "declared_failures": [],
+        "supplied_candidate_scores": 39,
+        "attempt_ledger": [
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "ambiguous-availability",
+            "view_fingerprint": "sha256:aefbf04a57a6f46a37a31cccd04506b417c1045b7f6c1ef92297924cee90db0b",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-21T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-21T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": null,
+                "evidence_ids": []
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "canonical",
+            "view_fingerprint": "sha256:5b1b9c13616d74038b1e4f2fc397a60e5d7d7c7d43c2ea21f3f8d0e809f3490c",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-13T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-13T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-13T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "conflicting-event",
+            "view_fingerprint": "sha256:d1e3c2b82057238c08fac9aa9ff3d8ec83ef4d12b8a62520d09b4270629b88dc",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": null,
+                "evidence_ids": []
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-22T10:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-22T11:00:00Z",
+                "evidence_ids": [
+                  "w20"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "missing-availability",
+            "view_fingerprint": "sha256:54e61715e00c4b5730ed4ff0ba9a0151a223dae7fcaf049bd45417701bb7927d",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-20T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-20T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-20T15:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "missing-event",
+            "view_fingerprint": "sha256:75364583feff5302270c00efc23fd439ddda7e0aba9ebf0e40b642ed8ba9e3ac",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": null,
+                "evidence_ids": []
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-19T10:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": null,
+                "evidence_ids": []
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "narrative",
+            "view_fingerprint": "sha256:1d7d752f57ef319ee5f9a944415fa8fe084ca0fa9e9aef140c7d3ede861907a4",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-16T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-16T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": null,
+                "evidence_ids": []
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "negated",
+            "view_fingerprint": "sha256:bdbe1d646a5e4902a37a306acfc2f477a2c52396c84af2cc2aedf360793419c8",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-14T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-14T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-14T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "planned",
+            "view_fingerprint": "sha256:d7555234a219bc832c4d194f2b73abeb68f404b14c967e5e279a51a0306ad0c0",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-15T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-15T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-15T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "quoted-unrelated-time",
+            "view_fingerprint": "sha256:ae028aca44db7f219768e328faffbacaafff75e2301e4def04565282df491ca2",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-23T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-23T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-23T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "record-only",
+            "view_fingerprint": "sha256:5d37c450c32f4b328818d7cc50bccb0079ac775c57ca8ab4f197532904d4b9a2",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": null,
+                "evidence_ids": []
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-24T10:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-24T15:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "reversed-fields",
+            "view_fingerprint": "sha256:5f280f5f7d6fced968e45acdc326a584d89d60b4b70a571014a79395f2d07c2f",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-17T09:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-17T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-17T11:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              }
+            ]
+          },
+          {
+            "arm_id": "gliner25-small",
+            "case_id": "unicode",
+            "view_fingerprint": "sha256:dc47b67a0e95c520a1185277c166cc882e9ad89726fe2df21b0ec4f3c2774088",
+            "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+            "status": "completed",
+            "predictions": [
+              {
+                "id": "q41",
+                "field": "event_time",
+                "value": "2020-01-18T09:00:00Z",
+                "evidence_ids": [
+                  "w17"
+                ]
+              },
+              {
+                "id": "q42",
+                "field": "recording_time",
+                "value": "2020-01-18T10:00:00Z",
+                "evidence_ids": [
+                  "w18"
+                ]
+              },
+              {
+                "id": "q43",
+                "field": "availability_time",
+                "value": "2020-01-18T11:00:00Z",
+                "evidence_ids": [
+                  "w19"
+                ]
+              }
+            ]
+          }
+        ],
+        "model_executed": false,
+        "fitting_verified": false,
+        "calibration": null,
+        "limitations": [
+          "Supplied candidate witnesses and complete single-event training slots are required; this is not event or span discovery.",
+          "Only training labels are exposed. Test, development and calibration labels do not determine candidate features or score conversion.",
+          "Positive unique decision scores are not calibrated probabilities; ties, duplicate witnesses and multiple role winners abstain.",
+          "Model fingerprints and supplied scores do not prove model bytes, fitting, actual execution, clinical validity or independent case families.",
+          "Failed/timeout/invalid cases retain empty predictions and full denominators; failure declarations require separate process evidence."
+        ],
+        "receipt_fingerprint": "sha256:8aea490f18e76479868fb2ccaf388b432ea852648439a7909b93e7f6a1aae148"
+      }
+    }
+  },
+  "comparison": {
+    "schema_version": "timeline-comparison-receipt-1.0",
+    "scope": "supplied-synthetic-labelled-slot-answers",
+    "manifest_fingerprint": "sha256:5d7476ffea4730903a13423487886d44a8d576197b00c095bf25950a57a8c64c",
+    "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+    "attempts_fingerprint": "sha256:8a9a15e76cc0f0dc6ee9c80172c7c1f227082b62b3ee5e3e2ddd664d4b5204b3",
+    "test_cases": 12,
+    "declared_test_families": 1,
+    "attempts": 48,
+    "scores": {
+      "abstain-control": {
+        "eligible_known": 29,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 29,
+        "unknown_targets": 7,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null,
+        "attempts": 12,
+        "states": {
+          "completed": 0,
+          "failed": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "abstained": 12
+        },
+        "fields": {
+          "actor": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "assertion": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "event_time": {
+            "eligible_known": 8,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 8,
+            "unknown_targets": 4,
+            "unknown_overclaims": 0,
+            "coverage": 0.0,
+            "accuracy_full_denominator": 0.0,
+            "accuracy_answered_only": null
+          },
+          "recording_time": {
+            "eligible_known": 12,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 12,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": 0.0,
+            "accuracy_full_denominator": 0.0,
+            "accuracy_answered_only": null
+          },
+          "availability_time": {
+            "eligible_known": 9,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 9,
+            "unknown_targets": 3,
+            "unknown_overclaims": 0,
+            "coverage": 0.0,
+            "accuracy_full_denominator": 0.0,
+            "accuracy_answered_only": null
+          },
+          "order": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          }
+        }
+      },
+      "gliner25-small": {
+        "eligible_known": 29,
+        "answered_known": 27,
+        "correct_known": 27,
+        "unanswered_known": 2,
+        "unknown_targets": 7,
+        "unknown_overclaims": 3,
+        "coverage": 0.9310344827586207,
+        "accuracy_full_denominator": 0.9310344827586207,
+        "accuracy_answered_only": 1.0,
+        "attempts": 12,
+        "states": {
+          "completed": 12,
+          "failed": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "abstained": 0
+        },
+        "fields": {
+          "actor": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "assertion": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "event_time": {
+            "eligible_known": 8,
+            "answered_known": 8,
+            "correct_known": 8,
+            "unanswered_known": 0,
+            "unknown_targets": 4,
+            "unknown_overclaims": 1,
+            "coverage": 1.0,
+            "accuracy_full_denominator": 1.0,
+            "accuracy_answered_only": 1.0
+          },
+          "recording_time": {
+            "eligible_known": 12,
+            "answered_known": 12,
+            "correct_known": 12,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": 1.0,
+            "accuracy_full_denominator": 1.0,
+            "accuracy_answered_only": 1.0
+          },
+          "availability_time": {
+            "eligible_known": 9,
+            "answered_known": 7,
+            "correct_known": 7,
+            "unanswered_known": 2,
+            "unknown_targets": 3,
+            "unknown_overclaims": 2,
+            "coverage": 0.7777777777777778,
+            "accuracy_full_denominator": 0.7777777777777778,
+            "accuracy_answered_only": 1.0
+          },
+          "order": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          }
+        }
+      },
+      "linkage-rules": {
+        "eligible_known": 29,
+        "answered_known": 9,
+        "correct_known": 9,
+        "unanswered_known": 20,
+        "unknown_targets": 7,
+        "unknown_overclaims": 0,
+        "coverage": 0.3103448275862069,
+        "accuracy_full_denominator": 0.3103448275862069,
+        "accuracy_answered_only": 1.0,
+        "attempts": 12,
+        "states": {
+          "completed": 3,
+          "failed": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "abstained": 9
+        },
+        "fields": {
+          "actor": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "assertion": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "event_time": {
+            "eligible_known": 8,
+            "answered_known": 3,
+            "correct_known": 3,
+            "unanswered_known": 5,
+            "unknown_targets": 4,
+            "unknown_overclaims": 0,
+            "coverage": 0.375,
+            "accuracy_full_denominator": 0.375,
+            "accuracy_answered_only": 1.0
+          },
+          "recording_time": {
+            "eligible_known": 12,
+            "answered_known": 3,
+            "correct_known": 3,
+            "unanswered_known": 9,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": 0.25,
+            "accuracy_full_denominator": 0.25,
+            "accuracy_answered_only": 1.0
+          },
+          "availability_time": {
+            "eligible_known": 9,
+            "answered_known": 3,
+            "correct_known": 3,
+            "unanswered_known": 6,
+            "unknown_targets": 3,
+            "unknown_overclaims": 0,
+            "coverage": 0.3333333333333333,
+            "accuracy_full_denominator": 0.3333333333333333,
+            "accuracy_answered_only": 1.0
+          },
+          "order": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          }
+        }
+      },
+      "tfidf-logistic": {
+        "eligible_known": 29,
+        "answered_known": 22,
+        "correct_known": 22,
+        "unanswered_known": 7,
+        "unknown_targets": 7,
+        "unknown_overclaims": 1,
+        "coverage": 0.7586206896551724,
+        "accuracy_full_denominator": 0.7586206896551724,
+        "accuracy_answered_only": 1.0,
+        "attempts": 12,
+        "states": {
+          "completed": 9,
+          "failed": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "abstained": 3
+        },
+        "fields": {
+          "actor": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "assertion": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "event_time": {
+            "eligible_known": 8,
+            "answered_known": 6,
+            "correct_known": 6,
+            "unanswered_known": 2,
+            "unknown_targets": 4,
+            "unknown_overclaims": 1,
+            "coverage": 0.75,
+            "accuracy_full_denominator": 0.75,
+            "accuracy_answered_only": 1.0
+          },
+          "recording_time": {
+            "eligible_known": 12,
+            "answered_known": 9,
+            "correct_known": 9,
+            "unanswered_known": 3,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": 0.75,
+            "accuracy_full_denominator": 0.75,
+            "accuracy_answered_only": 1.0
+          },
+          "availability_time": {
+            "eligible_known": 9,
+            "answered_known": 7,
+            "correct_known": 7,
+            "unanswered_known": 2,
+            "unknown_targets": 3,
+            "unknown_overclaims": 0,
+            "coverage": 0.7777777777777778,
+            "accuracy_full_denominator": 0.7777777777777778,
+            "accuracy_answered_only": 1.0
+          },
+          "order": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          }
+        }
+      }
+    },
+    "case_scores": [
+      {
+        "arm_id": "abstain-control",
+        "case_id": "ambiguous-availability",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "canonical",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "conflicting-event",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "missing-availability",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "missing-event",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "narrative",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "negated",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "planned",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "quoted-unrelated-time",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "record-only",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 1,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 1,
+        "unknown_targets": 2,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "reversed-fields",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "abstain-control",
+        "case_id": "unicode",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "ambiguous-availability",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 2,
+        "answered_known": 2,
+        "correct_known": 2,
+        "unanswered_known": 0,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "canonical",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "conflicting-event",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 2,
+        "answered_known": 2,
+        "correct_known": 2,
+        "unanswered_known": 0,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "missing-availability",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 2,
+        "answered_known": 2,
+        "correct_known": 2,
+        "unanswered_known": 0,
+        "unknown_targets": 1,
+        "unknown_overclaims": 1,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "missing-event",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 2,
+        "answered_known": 1,
+        "correct_known": 1,
+        "unanswered_known": 1,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.5,
+        "accuracy_full_denominator": 0.5,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "narrative",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 2,
+        "correct_known": 2,
+        "unanswered_known": 1,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.6666666666666666,
+        "accuracy_full_denominator": 0.6666666666666666,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "negated",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "planned",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "quoted-unrelated-time",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 2,
+        "answered_known": 2,
+        "correct_known": 2,
+        "unanswered_known": 0,
+        "unknown_targets": 1,
+        "unknown_overclaims": 1,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "record-only",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 1,
+        "answered_known": 1,
+        "correct_known": 1,
+        "unanswered_known": 0,
+        "unknown_targets": 2,
+        "unknown_overclaims": 1,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "reversed-fields",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "gliner25-small",
+        "case_id": "unicode",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "ambiguous-availability",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "canonical",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "conflicting-event",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "missing-availability",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "missing-event",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "narrative",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "negated",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "planned",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "quoted-unrelated-time",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "record-only",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 1,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 1,
+        "unknown_targets": 2,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "reversed-fields",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "linkage-rules",
+        "case_id": "unicode",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "ambiguous-availability",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 2,
+        "answered_known": 2,
+        "correct_known": 2,
+        "unanswered_known": 0,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "canonical",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "conflicting-event",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 2,
+        "answered_known": 2,
+        "correct_known": 2,
+        "unanswered_known": 0,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "missing-availability",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "missing-event",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 2,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 2,
+        "unknown_targets": 1,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "narrative",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "negated",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "planned",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "quoted-unrelated-time",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 2,
+        "answered_known": 2,
+        "correct_known": 2,
+        "unanswered_known": 0,
+        "unknown_targets": 1,
+        "unknown_overclaims": 1,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "record-only",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 1,
+        "answered_known": 1,
+        "correct_known": 1,
+        "unanswered_known": 0,
+        "unknown_targets": 2,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "reversed-fields",
+        "root_family_id": "authored-test-wording",
+        "status": "abstained",
+        "eligible_known": 3,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 3,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null
+      },
+      {
+        "arm_id": "tfidf-logistic",
+        "case_id": "unicode",
+        "root_family_id": "authored-test-wording",
+        "status": "completed",
+        "eligible_known": 3,
+        "answered_known": 3,
+        "correct_known": 3,
+        "unanswered_known": 0,
+        "unknown_targets": 0,
+        "unknown_overclaims": 0,
+        "coverage": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "accuracy_answered_only": 1.0
+      }
+    ],
+    "paired_differences": [
+      {
+        "left_arm": "abstain-control",
+        "right_arm": "gliner25-small",
+        "difference": "left_minus_right_accuracy_full_denominator",
+        "case_differences": {
+          "ambiguous-availability": -1.0,
+          "canonical": -1.0,
+          "conflicting-event": -1.0,
+          "missing-availability": -1.0,
+          "missing-event": -0.5,
+          "narrative": -0.6666666666666666,
+          "negated": -1.0,
+          "planned": -1.0,
+          "quoted-unrelated-time": -1.0,
+          "record-only": -1.0,
+          "reversed-fields": -1.0,
+          "unicode": -1.0
+        },
+        "family_differences": {
+          "authored-test-wording": -0.9305555555555555
+        },
+        "mean_case_difference": -0.9305555555555555,
+        "mean_family_difference": -0.9305555555555555
+      },
+      {
+        "left_arm": "abstain-control",
+        "right_arm": "linkage-rules",
+        "difference": "left_minus_right_accuracy_full_denominator",
+        "case_differences": {
+          "ambiguous-availability": 0.0,
+          "canonical": -1.0,
+          "conflicting-event": 0.0,
+          "missing-availability": 0.0,
+          "missing-event": 0.0,
+          "narrative": 0.0,
+          "negated": -1.0,
+          "planned": -1.0,
+          "quoted-unrelated-time": 0.0,
+          "record-only": 0.0,
+          "reversed-fields": 0.0,
+          "unicode": 0.0
+        },
+        "family_differences": {
+          "authored-test-wording": -0.25
+        },
+        "mean_case_difference": -0.25,
+        "mean_family_difference": -0.25
+      },
+      {
+        "left_arm": "abstain-control",
+        "right_arm": "tfidf-logistic",
+        "difference": "left_minus_right_accuracy_full_denominator",
+        "case_differences": {
+          "ambiguous-availability": -1.0,
+          "canonical": -1.0,
+          "conflicting-event": -1.0,
+          "missing-availability": 0.0,
+          "missing-event": 0.0,
+          "narrative": -1.0,
+          "negated": -1.0,
+          "planned": -1.0,
+          "quoted-unrelated-time": -1.0,
+          "record-only": -1.0,
+          "reversed-fields": 0.0,
+          "unicode": -1.0
+        },
+        "family_differences": {
+          "authored-test-wording": -0.75
+        },
+        "mean_case_difference": -0.75,
+        "mean_family_difference": -0.75
+      },
+      {
+        "left_arm": "gliner25-small",
+        "right_arm": "linkage-rules",
+        "difference": "left_minus_right_accuracy_full_denominator",
+        "case_differences": {
+          "ambiguous-availability": 1.0,
+          "canonical": 0.0,
+          "conflicting-event": 1.0,
+          "missing-availability": 1.0,
+          "missing-event": 0.5,
+          "narrative": 0.6666666666666666,
+          "negated": 0.0,
+          "planned": 0.0,
+          "quoted-unrelated-time": 1.0,
+          "record-only": 1.0,
+          "reversed-fields": 1.0,
+          "unicode": 1.0
+        },
+        "family_differences": {
+          "authored-test-wording": 0.6805555555555555
+        },
+        "mean_case_difference": 0.6805555555555555,
+        "mean_family_difference": 0.6805555555555555
+      },
+      {
+        "left_arm": "gliner25-small",
+        "right_arm": "tfidf-logistic",
+        "difference": "left_minus_right_accuracy_full_denominator",
+        "case_differences": {
+          "ambiguous-availability": 0.0,
+          "canonical": 0.0,
+          "conflicting-event": 0.0,
+          "missing-availability": 1.0,
+          "missing-event": 0.5,
+          "narrative": -0.33333333333333337,
+          "negated": 0.0,
+          "planned": 0.0,
+          "quoted-unrelated-time": 0.0,
+          "record-only": 0.0,
+          "reversed-fields": 1.0,
+          "unicode": 0.0
+        },
+        "family_differences": {
+          "authored-test-wording": 0.18055555555555555
+        },
+        "mean_case_difference": 0.18055555555555555,
+        "mean_family_difference": 0.18055555555555555
+      },
+      {
+        "left_arm": "linkage-rules",
+        "right_arm": "tfidf-logistic",
+        "difference": "left_minus_right_accuracy_full_denominator",
+        "case_differences": {
+          "ambiguous-availability": -1.0,
+          "canonical": 0.0,
+          "conflicting-event": -1.0,
+          "missing-availability": 0.0,
+          "missing-event": 0.0,
+          "narrative": -1.0,
+          "negated": 0.0,
+          "planned": 0.0,
+          "quoted-unrelated-time": -1.0,
+          "record-only": -1.0,
+          "reversed-fields": 0.0,
+          "unicode": -1.0
+        },
+        "family_differences": {
+          "authored-test-wording": -0.5
+        },
+        "mean_case_difference": -0.5,
+        "mean_family_difference": -0.5
+      }
+    ],
+    "model_executed": false,
+    "clinical_qualification": "none",
+    "confidence_intervals": null,
+    "limitations": [
+      "Visible invented references and supplied predictions are not a sealed scientific holdout or proof of model execution.",
+      "D0 proves source byte identity, not semantic labels, clinical truth or independent case families.",
+      "Exact predeclared slots do not measure event discovery, span recall, interval equivalence or temporal inference.",
+      "Caller-selected source views require separate D3 admission for recipient/cutoff claims; no access authority is granted.",
+      "A matching externally supplied digest does not itself prove when the caller froze the manifest.",
+      "Unknown labels earn no correctness reward; failed and invalid attempts remain in full denominators.",
+      "No runtime, hardware, calibration, statistical significance or clinical benefit is measured."
+    ],
+    "receipt_fingerprint": "sha256:fd8bec08d16552776e79060060a981c404ac72615043e9f3c8e99e29a52d7413"
+  },
+  "limitations": [
+    "Visible development on authored wording; supplied source-clock witnesses, not event discovery.",
+    "Train/test wording overlaps and fixed09/10/11role clock values can confound pretrained results; classical features mask clock values.",
+    "Negated/planned timestamps are attributes of assertions, not proof events occurred.",
+    "Single trial; no calibration, clinical generalisation, frontier comparison, target laptop or hosted Actions performance qualification.",
+    "Core score-admission checks do not authenticate fitting; actual optional worker executions and exported artifacts are retained separately."
+  ]
+}

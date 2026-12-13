@@ -1,0 +1,49 @@
+{
+  "schema_version": "independent-agent-engineering-review-1.0",
+  "reviewer": "/root/document_remaining_20261213",
+  "recorded_at_utc": "2026-12-13T00:31:22.971900+00:00",
+  "scope": "Independent final source/test, failure-ledger delta and optional worker/evaluator review before GLiNER execution",
+  "files_sha256": {
+    "tools/timeline_learning.py": "0843db9e1ca886ce7ae5c794400c971810136bfdb051ddca45c02c375f115d51",
+    "tests/test_timeline_learning.py": "491ea6fc04f34480b8d6ac248643e2a7b35aba358ab100fc6c8d80ffde22615e",
+    "evaluation/results/timeline-learning-20261213/worker.py": "37e3862c4af72c48511f5123f0e7f562478da50ce6f4006a46322873cbef2c3d",
+    "evaluation/results/timeline-learning-20261213/evaluate.py": "68b1e3efd56fff12c701049390931a80cf94e3cf7094cba2fd3ecfb202c2e4d1",
+    "evaluation/results/timeline-learning-20261213/run-plan.json": "a55409fce9daa8e890c81f6511d63866407e4b9b50a25dee5082bd41a0d95797",
+    "evaluation/results/timeline-learning-20261213/protocol.json": "28d7b75d85796aadc7536be6b68700fa4772dbbe5f48b9aff3dc9a87e1a761d5"
+  },
+  "verdict": "accepted_for_frozen_visible_development_pilot",
+  "blocking_findings": [],
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_timeline_learning.py --no-cov",
+    "passed": 77,
+    "failed": 0,
+    "seconds": 0.32
+  },
+  "resolved_findings": [
+    {
+      "finding": "Evaluator dereferenced capture:null in a legitimate not_invoked process outcome, losing the comparison ledger.",
+      "before": "Actual evaluate.py invocation exited1 with AttributeError; stderr retained in review-evaluator-negative/stderr.log.",
+      "fix": "Explicit dictionary guard before reading capture.error; model-less cases retain failed state.",
+      "after": "Same counterfactual work directory evaluated successfully, retaining48case/arm attempts including24failedlocalmodel attempts.",
+      "probe_result_sha256": "1166976be99ef055d90a63a19995bd24ffc751420dd3493fe345cf26381978a8"
+    },
+    {
+      "finding": "Malformed complete worker candidate scores could abort the whole combined comparison.",
+      "fix": "Evaluator validates each case through existing core before accumulating; a rejected candidate ledger becomes invalid with empty predictions.",
+      "review": "Source checked; normal model execution and independent actual score receipts still required."
+    }
+  ],
+  "accepted_properties": [
+    "Failure declarations are limited to current test cases, unique and exactly failed/timeout/invalid. Failed cases cannot carry candidate scores; remaining cases require complete candidate ledgers.",
+    "Failure and score fingerprints are deterministic and all case/slot denominators remain in comparison.",
+    "Only complete explicit training clock labels enter fitting; test and non-training labels do not enter features or worker inputs.",
+    "Exact finite primitive score admission and source UTF-8 witness validation remain intact.",
+    "Worker has fixed CPU/native model identity, schema, thresholds and parameters; unknown/ambiguous cases can abstain.",
+    "Raw output and fitted vocabulary/IDF/coefficients are retained separately; model fingerprints alone are not fitting or inference proof."
+  ],
+  "limits": [
+    "The optional script expects its own fixed worker JSON schema and is not a general hostile/corrupt artifact reader; fatal malformed artifact JSON would prevent an evaluation result rather than silently pass.",
+    "Visible authored development cases; no clinical, population, frontier-model or hardware qualification.",
+    "Initial61-test review was superseded as the failure-ledger delta arrived before its source-hash snapshot; this receipt binds the final77-test reviewed version."
+  ]
+}

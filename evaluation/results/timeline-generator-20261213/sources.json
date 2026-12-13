@@ -1,0 +1,55 @@
+{
+  "schema_version": "timeline-generator-source-review-1.0",
+  "review_date": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "model": {
+    "repo_id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "public": true,
+    "license": "Apache-2.0",
+    "publisher": "Qwen Team",
+    "native_architecture": "Qwen3_5ForConditionalGeneration",
+    "parameters": 873438784,
+    "parameter_dtypes": {
+      "F32": 2592,
+      "BF16": 873436192
+    },
+    "pipeline_tag": "image-text-to-text",
+    "weight_bytes": 1746942600,
+    "weight_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+  },
+  "primary_sources": [
+    {
+      "kind": "revision-pinned model card",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/README.md",
+      "sha256": "87a163af54f32fa608a0f8d3ac67945c53dd2b4a7c96740b3d7fdc28e8458864"
+    },
+    {
+      "kind": "revision-pinned licence",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    {
+      "kind": "publisher API including LFS SHA256 identities",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3.5-0.8B/revision/2fc06364715b967f1860aea9cf38778875588b17?blobs=true",
+      "captured_at": "setup/publisher-api.json",
+      "sha256": "69fbf4448d99497a048457628863c79d05eef5140dd7bb623d3f9123a518560b"
+    }
+  ],
+  "runtime_evidence": "Installed Transformers5.23.0 native qwen3_5 implementation plus torch2.14.1+cpu, all pins in setup/loader-review.json and shared optional requirements.lock; no new framework installed.",
+  "admission": "Bounded local public/synthetic exploratory development experiment only; no SOTA ranking or clinical qualification.",
+  "data": "Identical reference-free clock views from the historical four-arm synthetic timeline study; separate fifth-arm manifest preserves every original case and reference.",
+  "decoding": "Explicit non-thinking greedy generation differs from the model card sampling defaults; no claim to reproduce publisher benchmark scores.",
+  "license_handling": "Model weights, original licence and attribution are held locally outside Git; acquisition retains exact source and artefact hashes. No model checkpoint or model-card text is redistributed in this bundle.",
+  "explicit_completion_policy": {
+    "model_config_eos_token_id": 248044,
+    "chat_tokenizer_eos_token_id": 248046,
+    "tokenizer_pad_token_id": 248044,
+    "stop_token_ids": [
+      248044,
+      248046
+    ],
+    "admission": "One terminal source-backed stop token is required; only that token is removed before exact JSON parsing. Internal special tokens or fences are not stripped.",
+    "publisher_generation_config": "No separate generation_config.json in the pinned publisher file inventory."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "case_id": "missing-event",
+  "details": {
+    "mapping": "exact original character spans converted to UTF-8 byte spans; no boundary or clock repair",
+    "raw": {
+      "entities": {
+        "availability_time": [
+          {
+            "confidence": 0.9965837001800537,
+            "end": 127,
+            "start": 107,
+            "text": "2020-01-19T11:00:00Z"
+          },
+          {
+            "confidence": 0.9764794707298279,
+            "end": 173,
+            "start": 153,
+            "text": "2020-01-19T15:00:00Z"
+          }
+        ],
+        "event_time": [
+          {
+            "confidence": 0.5745626091957092,
+            "end": 72,
+            "start": 52,
+            "text": "2020-01-19T10:00:00Z"
+          }
+        ],
+        "recording_time": [
+          {
+            "confidence": 0.9773558378219604,
+            "end": 72,
+            "start": 52,
+            "text": "2020-01-19T10:00:00Z"
+          }
+        ]
+      }
+    },
+    "unmatched_entities": []
+  },
+  "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+  "prediction_seconds": 0.07006072399963159,
+  "process_peak_rss_bytes": 1152204800,
+  "scores": [
+    {
+      "candidate_id": "sha256:096a467d7d638e23b89687beee4ed4623c707ad9382280fc0648fdbabbc8c26f",
+      "case_id": "missing-event",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.5745626091957092,
+        "none": 0.0,
+        "recording_time": 0.9773558378219604
+      }
+    },
+    {
+      "candidate_id": "sha256:1e488a68ba171302c9c8e50a0be4e6235d97f7da00d8fe87774693d109c18fbd",
+      "case_id": "missing-event",
+      "scores": {
+        "availability_time": 0.9764794707298279,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    },
+    {
+      "candidate_id": "sha256:988f6574e1aa8a1381c13d707c3e21a1e5d0fa2e5915c76df514ede926f956b4",
+      "case_id": "missing-event",
+      "scores": {
+        "availability_time": 0.9965837001800537,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    }
+  ],
+  "status": "completed",
+  "view_fingerprint": "sha256:75364583feff5302270c00efc23fd439ddda7e0aba9ebf0e40b642ed8ba9e3ac"
+}

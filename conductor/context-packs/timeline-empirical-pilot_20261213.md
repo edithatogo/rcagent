@@ -65,3 +65,16 @@ labels, witness integrity, ambiguous candidates, nonfinite/duplicate scores and
 complete denominators. Keep all existing strict/full gates unchanged. Record
 source and receiving Actions separately, preserve historical results and
 reconcile only work supported by actual receipts.
+
+## Separately frozen compact generator extension
+
+After the four-arm clock development result exists, add one explicit exploratory
+Qwen3.5-0.8B generator arm over the identical twelve source/query views. It is
+not a preregistered five-arm superiority experiment. Keep earlier outputs and
+manifests unchanged. Freeze the exact pinned publisher files, native loader,
+reference-free two-message prompts, tokenizer, strict parser, EOS policy,
+BF16 CPU configuration, four sequential three-case processes and all failure
+budgets before loading the model. Use the existing optional runtime and run
+ledger, with no hosted inference, new credentials or paid compute. Retain every
+case, including malformed/token-capped, failed or timed-out outputs; no retries,
+JSON repair, output-based prompt tuning or qualification claim follows the run.
