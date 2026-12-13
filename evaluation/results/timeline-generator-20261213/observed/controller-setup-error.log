@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/4c05057e709d/rcagent/evaluation/results/timeline-generator-20261213/execute_run.py", line 33, in <module>
+    main()
+  File "/workspace/scratch/4c05057e709d/rcagent/evaluation/results/timeline-generator-20261213/execute_run.py", line 25, in main
+    inspection = run_document_batch(
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4c05057e709d/rcagent/tools/document_run.py", line 514, in run_document_batch
+    root_identity = private_directory_identity(output_root)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4c05057e709d/rcagent/tools/prospective_server_session.py", line 201, in private_directory_identity
+    if not callable(getuid) or path.resolve(strict=True) != path or path.is_symlink():
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/4c05057e709d/timeline-generator-work-20261213/runs'

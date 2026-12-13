@@ -1,0 +1,54 @@
+{
+  "schema_version": "independent-generator-failure-review-1.0",
+  "reviewed_on": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": "timeline_remaining_20261213",
+  "disposition": "accepted_as_retained_failure_evidence",
+  "blocking_findings_for_failure_accounting": [],
+  "frozen_local_commit": "734b00cafd24b6fc18d26512f800491ad521a406",
+  "run_plan_fingerprint": "sha256:fbde4ac3c9d28e5cd6db9ef09396e343e97973b100bf65d47ed77f3f57d625a4",
+  "evaluation_sha256": "edde0ca959af9683b41fd066286a55b64f003a7d6878e31e3d41910615352442",
+  "review_activity": {
+    "model_weight_load": false,
+    "generation": false,
+    "training": false,
+    "supervisor_and_raw_capture_revalidation": true,
+    "complete_comparison_recalculation": true
+  },
+  "observed_failures": {
+    "supervisor_process_attempts": 4,
+    "failed_with_exit_one": 4,
+    "supervisor_start_result_and_capture_hashes_match": true,
+    "captured_stdout_and_stderr_complete": true,
+    "loading_info_error_lists_empty": true,
+    "worker_case_start_files": 0,
+    "worker_case_result_files": 0,
+    "retained_worker_summaries_have_no_completed_cases": true,
+    "error": "ValueError: unexpected model parameter count, device or dtype",
+    "error_position": "After native from_pretrained returned and loading-info.json was persisted, before model identity admission or any per-case generation loop.",
+    "generator_case_slots_retained": 12,
+    "generator_case_statuses": {"failed": 12},
+    "historical_case_slots_preserved": 48,
+    "combined_case_slots": 60,
+    "full_comparison_reproduced_exactly": true
+  },
+  "earlier_controller_setup": {
+    "receipt": "observed/controller-setup-error.json",
+    "classification": "Missing external runs directory caused controller failure before attempt identity or model invocation.",
+    "correction": "Create the external private output-root directory; original frozen source and plan remained unchanged."
+  },
+  "diagnosis": {
+    "native_meta_review": "repair-01/meta-architecture-review.json",
+    "native_profile_sha256": "f0a9cf2e2686fee562de19a154eb074dc929070350a9d46ce607f08128568272",
+    "publisher_checkpoint_elements": 873438784,
+    "native_unique_parameter_elements": 852985920,
+    "explicitly_ignored_mtp_elements": 20452864,
+    "finding": "The native loader explicitly excludes 15 MTP tensors. Independent meta-only construction exactly matches the other 473 names and shapes, proving the publisher-total parameter guard is inappropriate for this native architecture. CPU/dtype and other identity checks must remain intact in any repair."
+  },
+  "limits": [
+    "These four failed processes provide no generated timeline answers or generator quality estimate.",
+    "Zero scored unknown overclaims in failed cases is not evidence of successful or safe abstention.",
+    "A separately frozen repair must retain these four process failures and twelve case slots under their original identity; it cannot rewrite them as successful attempts.",
+    "Retained local receipts and code-path evidence are not external or tamper-resistant execution attestation."
+  ]
+}
