@@ -1,0 +1,711 @@
+{
+  "schema_version": "blood-gas-clock-delivery-observation-1.0",
+  "recorded_on": "2026-12-13",
+  "scope": "Track13 FAW08-10/FAW12; Track12 CAW02/04/08/10; generated synthetic clock review only",
+  "receiving_record": "https://github.com/edithatogo/rcagent/pull/268",
+  "source": {
+    "base_merge": "937e721ea13be4d77ba112c282bc98548feec79d",
+    "adr": {
+      "local": "0b42b0ee7c6d76830aaf66ba86b694d68f86583a",
+      "published": "4200bb733b9e77a1f4ef75b957caafb13d2c7079",
+      "tree": "b1771c57ebd6c8e7a3a7769a99feed4141f905a0"
+    },
+    "frozen_inputs": {
+      "local": "084a160e5fb336e00baa8060583e532223eca41b",
+      "published": "e6993dfa942a44bd5f349d65dc48b22bbdcc757a",
+      "tree": "5abda2ceaae958e4381f93b528049105de2f1604"
+    },
+    "implementation": {
+      "local": "72d14a0814062d5ab348a8ae4c75f14c5a5645b2",
+      "published": "2dfdd342ff1b8a19e636ed0c7b7517d503d8a914",
+      "tree": "61a82944809ac9d6ea72b04aa29081603598a5d6"
+    },
+    "escaped_input_replay_source": {
+      "local": "6ed0b00fb1193ea2b76130004231e5098fe5a6c7",
+      "published": "73606d4fc04ae2e980b00c53f0a70bee761cba3a",
+      "tree": "a7fab2a0d4f4607a0ad322b1e70a8edb4106fb5a"
+    },
+    "published_trees_equal_local_trees": true,
+    "original_schema_definitions_preserved": 11,
+    "added_schema_definitions": 14
+  },
+  "profile": "iso-t-ascii-space-1.0",
+  "schema": "blood-gas-clock-review-1.0",
+  "qualification": "post_observation_development_replay",
+  "ocr_executed_for_study": false,
+  "clinical_qualification": false,
+  "vendor_layout_qualification": false,
+  "d3_admission": false,
+  "controlled_cases": 43,
+  "decoded_control_sha256": "79cbff59b84c6690029e39252f30a3e89fc725284defb13bffb4760212b52fb0",
+  "serialization_correction": "evaluation/blood-gas/clock-review-development-v1/serialization-correction.json",
+  "runs": [
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213",
+      "source_revision": "72d14a0814062d5ab348a8ae4c75f14c5a5645b2",
+      "manifest_sha256": "d0d46c3bf34d17c897141706329c9936f3662a0cc15b5557702141abba4c86e0",
+      "receipt_sha256": "42620b6ff8a9baf2069b6d4971b7b3fc27545cfe2680b7e94ef6d7a02a1f2cf7",
+      "report_file_sha256": "7814585a1fa708cd4e10adf70f4dcccf1e863cca96262eb825969ec0a5a07749",
+      "runtime_file_sha256": "ec2a18c84a5abe0eebbca6b89da806d418bcef9e2dd3a18f16e02ebbd998e476",
+      "declared_cases": 14,
+      "physically_verified_receipts": 13,
+      "unavailable_original_cases": 1,
+      "failed_reviews": 0,
+      "expectations_met": 14,
+      "pinned_input_files": 74,
+      "pipeline_source_files": 13,
+      "launch_observed_at_utc": "2026-12-13T05:38:46Z"
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs",
+      "source_revision": "6ed0b00fb1193ea2b76130004231e5098fe5a6c7",
+      "manifest_sha256": "dd50208ea8b9d7189e373d8f7b0a529282aab42232facdc581a316ada2691a22",
+      "receipt_sha256": "6321034da3242abf2273204aa15fd70325dc099f779a429e657423db004f4e63",
+      "report_file_sha256": "f32da2eae3631f7773b6a6b47c1fcbffe662e44f93137793e9321c520f2aaa35",
+      "runtime_file_sha256": "2915b8a8e0b3164c856efc2fc0130ae2a15f35a8a78fbf6f64988db5f000de36",
+      "declared_cases": 14,
+      "physically_verified_receipts": 13,
+      "unavailable_original_cases": 1,
+      "failed_reviews": 0,
+      "expectations_met": 14,
+      "pinned_input_files": 74,
+      "pipeline_source_files": 13,
+      "launch_observed_at_utc": "2026-12-13T05:42:11Z"
+    }
+  ],
+  "paired_metrics": {
+    "injected_fault": {
+      "baseline_candidate_bindings": 0,
+      "baseline_comparisons": 0,
+      "baseline_resolved_clocks": 0,
+      "declared_cases": 1,
+      "expectations_met": 1,
+      "failed_cases": 0,
+      "newly_resolved_clocks": 1,
+      "newly_resolved_withheld": 1,
+      "review_candidate_bindings": 0,
+      "review_comparisons": 0,
+      "review_resolved_clocks": 1,
+      "reviewed_cases": 1,
+      "unavailable_cases": 0,
+      "unexpected_candidate_bindings": 0
+    },
+    "native_ocr": {
+      "baseline_candidate_bindings": 1,
+      "baseline_comparisons": 1,
+      "baseline_resolved_clocks": 2,
+      "declared_cases": 13,
+      "expectations_met": 13,
+      "failed_cases": 0,
+      "newly_resolved_clocks": 8,
+      "newly_resolved_withheld": 8,
+      "review_candidate_bindings": 1,
+      "review_comparisons": 1,
+      "review_resolved_clocks": 10,
+      "reviewed_cases": 12,
+      "unavailable_cases": 1,
+      "unexpected_candidate_bindings": 0
+    }
+  },
+  "identical_case_outputs_between_runs": 41,
+  "historical_thermal_files_preserved": 95,
+  "history_preservation_base": "937e721ea13be4d77ba112c282bc98548feec79d",
+  "validation": {
+    "repository_governance": {
+      "command": "uv run python -m tools.validate_repository",
+      "exit_code": 0
+    },
+    "focused": {
+      "passed": 537,
+      "failed": 0,
+      "branch_coverage_percent": 95.56,
+      "scope": "blood-gas adapter and retained replay tool",
+      "log_sha256": "98f53bee16209266202eb47f468be09af3ebb1875c1ec0362942b1b5c9f6bc09"
+    },
+    "serialization_correction_regression": {
+      "passed": 181,
+      "failed": 0,
+      "scope": "clock review and controlled replay tool"
+    },
+    "first_full": {
+      "command": "uv run python -m tools.full_validation",
+      "exit_code": 1,
+      "stopped_at": "tools.check_gremlins",
+      "finding": "one literal U+00A0 in the negative-control JSON",
+      "log_sha256": "d6d532850a951158caee6832ee61d51b1fd2b35ace124fba3cdf4f74c3c4d1fa"
+    },
+    "corrected_full": {
+      "command": "uv run python -m tools.full_validation",
+      "exit_code": 1,
+      "static_security_governance_benchmarks": "passed",
+      "collected": 6156,
+      "passed": 6093,
+      "failed": 52,
+      "skipped": 11,
+      "warnings": 1,
+      "pytest_seconds": 127.37,
+      "branch_coverage_percent": 94.58,
+      "failure_cause": "existing environment denies AF_UNIX socket creation with PermissionError errno 1",
+      "failure_set_exactly_matches_previous_run": true,
+      "previous_receiving_record": "https://github.com/edithatogo/rcagent/pull/267",
+      "failed_tests": [
+        "FAILED tests/test_prospective_primary_session.py::test_cleanup_failure_and_postflight_failure_both_retained",
+        "FAILED tests/test_prospective_primary_session.py::test_http_failure_with_successful_gate_stays_failed",
+        "FAILED tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[exit]",
+        "FAILED tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[identity-drift]",
+        "FAILED tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[interrupt]",
+        "FAILED tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[missing-package]",
+        "FAILED tests/test_prospective_primary_session.py::test_primary_failure_never_masks_http_or_cleanup_failure",
+        "FAILED tests/test_prospective_primary_session.py::test_primary_uses_exact_selected_request_and_persists_candidate",
+        "FAILED tests/test_prospective_primary_session.py::test_real_guarded_git_child_http_and_decoder_composition",
+        "FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[duplicate]",
+        "FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[http]",
+        "FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[malformed]",
+        "FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[oversize]",
+        "FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[status]",
+        "FAILED tests/test_prospective_server_session.py::test_completion_failure_is_not_erased_by_successful_stop",
+        "FAILED tests/test_prospective_server_session.py::test_completion_request_hash_mismatch_rejected",
+        "FAILED tests/test_prospective_server_session.py::test_delayed_socket_creation_does_not_consume_health_attempts",
+        "FAILED tests/test_prospective_server_session.py::test_fixed_session_reserved_and_locked",
+        "FAILED tests/test_prospective_server_session.py::test_health_attempt_budget_stops_without_completion",
+        "FAILED tests/test_prospective_server_session.py::test_interrupted_health_keeps_failure_after_worker_cleanup",
+        "FAILED tests/test_prospective_server_session.py::test_loading_health_retries_on_same_socket",
+        "FAILED tests/test_prospective_server_session.py::test_real_synthetic_child_http_and_graceful_stop",
+        "FAILED tests/test_prospective_server_session.py::test_shared_deadline_expiry_stops_readiness_without_completion",
+        "FAILED tests/test_prospective_server_session.py::test_socket_replacement_between_health_and_completion_is_rejected",
+        "FAILED tests/test_prospective_server_session.py::test_unexpected_directory_content_is_not_recursively_removed",
+        "FAILED tests/test_prospective_server_session.py::test_worker_join_failure_preserves_paths_and_blocks_next_run",
+        "FAILED tests/test_prospective_study_controller.py::test_two_real_synthetic_children_transport_and_admission",
+        "FAILED tests/test_unix_http_capture.py::test_absolute_deadline_stops_trickling_headers",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Length: 2\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: -1\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nContent-Encoding: gzip\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nContent-Length: 2\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nTransfer-Encoding: chunked\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 9999999\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Type: application/json\\r\\nContent-Length: 2\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: text/plain\\r\\nContent-Length: 2\\r\\n]",
+        "FAILED tests/test_unix_http_capture.py::test_bad_http",
+        "FAILED tests/test_unix_http_capture.py::test_body_deadline_retains_partial_bytes",
+        "FAILED tests/test_unix_http_capture.py::test_connect_failure_returns_receipt",
+        "FAILED tests/test_unix_http_capture.py::test_connection_setup_expiry_returns_receipt",
+        "FAILED tests/test_unix_http_capture.py::test_exact_body_and_locked_receipt",
+        "FAILED tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[301]",
+        "FAILED tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[400]",
+        "FAILED tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[500]",
+        "FAILED tests/test_unix_http_capture.py::test_http_header_line_bound",
+        "FAILED tests/test_unix_http_capture.py::test_malformed_header_not_silently_ignored",
+        "FAILED tests/test_unix_http_capture.py::test_post_request_bound_by_digest",
+        "FAILED tests/test_unix_http_capture.py::test_shared_directory_rejected",
+        "FAILED tests/test_unix_http_capture.py::test_short_body_retained",
+        "FAILED tests/test_unix_http_capture.py::test_socket_replacement_rejected",
+        "FAILED tests/test_unix_http_capture.py::test_socket_symlink_and_foreign_owner_rejected"
+      ],
+      "log_sha256": "e742ea86304c0c1d1ca56d16471eaa7fce0a08c98f5e395c78dd90c8c5e022a3",
+      "tests_or_thresholds_weakened": false
+    },
+    "hosted_checks_merge_and_postmerge": "The receiving PR owns actual final-head checks, merge and postmerge observations; this source record does not assert their completion."
+  },
+  "packaging": {
+    "source_revision": "6ed0b00fb1193ea2b76130004231e5098fe5a6c7",
+    "wheel_sha256": "6d0223eb76f98c13f47daa6cad93acf57dfc7085316c8c0e36a6f3d80e790fa4",
+    "wheel_bytes": 537923,
+    "source_members_checked": 148,
+    "verification_receipt_sha256": "3e8cc4deb1de3624bd6236c13a78b9be999ca083b17f16207a85383c4a36a905",
+    "accepted_method": "fresh isolated installed project target using existing locked dependency runtime; executed outside checkout",
+    "python": "3.15.2",
+    "Pillow": "13.0.0",
+    "jsonschema": "4.26.0",
+    "attrs": "26.1.0",
+    "jsonschema_specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds_py": "2026.6.3",
+    "uv_lock_sha256": "dfe4e0f0a5b1b32104d61aa280e3180d75a6411909c4539a5c5ca5f5adbf23e3",
+    "checks": [
+      "installed review-clock",
+      "installed receipt-only validation with source/parent pins",
+      "installed physical validation with retained image/PNG/TSV",
+      "installed study runner help"
+    ],
+    "all_exit_zero": true,
+    "tests_package_available": false,
+    "ocr_or_network_executed": false,
+    "fresh_dependency_resolution": "two offline attempts failed because locked rpds-py 2026.6.3 was unavailable in usable cache; no new dependencies acquired",
+    "excluded_fallback": "older environment with rpds-py 2026.9.1 is not counted as locked-runtime acceptance"
+  },
+  "agent_review": {
+    "module_contract_and_tamper": "passed",
+    "study_denominators_and_output_integrity": "passed",
+    "actual_both_runs_and_serialization_equality": "passed",
+    "fixed_findings": [
+      "binding metric originally counted unrelated projection mismatches; now compares binding status and windows",
+      "negative-control JSON uses escaped U+00A0; decoded case and oracle unchanged"
+    ],
+    "open_findings": []
+  },
+  "privacy": {
+    "implementation_staged": {
+      "files": 10,
+      "blocking": 0,
+      "advisory": 0,
+      "gitleaks_findings": 0
+    },
+    "first_run_and_correction_staged": {
+      "files": 52,
+      "blocking": 0,
+      "advisory": 6,
+      "gitleaks_findings": 0
+    },
+    "advisory_context": "synthetic OCR confidence scores and measured timing digits; no policy exemptions added",
+    "hosted": "The receiving PR owns the actual final-head scanner receipt; no hosted result is asserted here.",
+    "corrected_run_and_delivery_staged": {
+      "files": 50,
+      "blocking": 0,
+      "advisory": 7,
+      "gitleaks_findings": 0
+    }
+  },
+  "retained_outputs": [
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/blank/original-result.json",
+      "sha256": "6006f24886abd1ae6a28a7e3b7636d2d579edfe50721db3fb0b8dd87378f1832",
+      "bytes": 987
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/blank/result.json",
+      "sha256": "0e2001e9dfe209bdf2059adc14a6033e871205c16e65ff369999ec31433b6e37",
+      "bytes": 459
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/blur/original-result.json",
+      "sha256": "49dcf17b9b3dc0d5aa7ba4d42768c4c686f1edef214766fc989aa76b451633ed",
+      "bytes": 4084
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/blur/result.json",
+      "sha256": "b1afa36cb931f88b008657076aac5e5ccd4ae58cc0c53548f607d0d726e40c4e",
+      "bytes": 1266
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/blur/review.json",
+      "sha256": "7c7af0aa4a410ac74a40727d6f1c32eb58a2cf684f06172f83eaf3904d118da8",
+      "bytes": 13875
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/clean/original-result.json",
+      "sha256": "8ae21c0a2a1de94bf0370399b038af6cedfe8c838e92649c7455046e605ed848",
+      "bytes": 4519
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/clean/result.json",
+      "sha256": "d61afcf8f7120344912cd57293c389e18e0ba691e921be04eab570853d9b25b9",
+      "bytes": 1267
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/clean/review.json",
+      "sha256": "b78707eabed46b2af3ae44557176f0e7122d55b110058588425c3a12da8b79f3",
+      "bytes": 15267
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/downsample/original-result.json",
+      "sha256": "8861105d981b3e47c2c19eec59c72553fe0687631068648ff07c28fd09a7edaa",
+      "bytes": 4573
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/downsample/result.json",
+      "sha256": "c73063f129b7d26ee9a86e945636a8b5df471fc5bc2c92ae9c5be5ef6b2bf353",
+      "bytes": 1106
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/downsample/review.json",
+      "sha256": "0c7a5666953cb18edb531a6283270b5d6c609269ca485dd2dfc9c1a00a641164",
+      "bytes": 14542
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/faded/original-result.json",
+      "sha256": "0eb7c5c8584fd37f0315a1aa720ee87419ddf22a11b72f1bab8ede0d20b0592e",
+      "bytes": 4519
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/faded/result.json",
+      "sha256": "5922cb62001cd8fd7f36fb7282854fb2ee4f5f9aaad8eff6a017357bd169d0a6",
+      "bytes": 1267
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/faded/review.json",
+      "sha256": "3c47ffbd2bdc69559965af60d74b026b0adb54519de0ad0eb0a6d4efa574e154",
+      "bytes": 15344
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/jpeg/original-result.json",
+      "sha256": "e0fcec4371cf7213595970c83ef741851f3c5a05fd6e33cab1390e69a007d046",
+      "bytes": 4316
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/jpeg/result.json",
+      "sha256": "fc0d369027bb170b49b6cc2fcccd9059af91c80b93076e9845071328017845e1",
+      "bytes": 1376
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/jpeg/review.json",
+      "sha256": "f38de89382f7b7761eb3dfabf175d2635a7ea8e32073bd87e94a5659d403aa07",
+      "bytes": 14747
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/local-fade-band/original-result.json",
+      "sha256": "bceaf960fce38a2cac89e9a9118af23d3fcc6319f9c9d3032019cb793dbabdd8",
+      "bytes": 4553
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/local-fade-band/result.json",
+      "sha256": "357e85bba2216c060cc91423d4bbbb0ae8ed8ad7ec8b751d6a002ba3ae13b05f",
+      "bytes": 1277
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/local-fade-band/review.json",
+      "sha256": "f88d49dc7ed5b489730921cc0ed68131fec2416ea8f26846dee625596d5c9270",
+      "bytes": 15277
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/manifest-input.json",
+      "sha256": "d0d46c3bf34d17c897141706329c9936f3662a0cc15b5557702141abba4c86e0",
+      "bytes": 19409
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/missing-pco2/original-result.json",
+      "sha256": "205ff02e15c92d1886b9916cc6f17fd0817eafdc67853910161ce20326e05734",
+      "bytes": 4173
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/missing-pco2/result.json",
+      "sha256": "24a7bdb0de0d3974bffae286bfa15cce52cdd6bc7d30fe1db946f3213d11b2df",
+      "bytes": 1274
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/missing-pco2/review.json",
+      "sha256": "cb4dda80f1a2fe73105074a6e95d858cb7c63f2e57b5514d62bd1a7d727e06b5",
+      "bytes": 14455
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/missing-specimen/original-result.json",
+      "sha256": "c41dac6f0f5796cd19552ad57c1b2fce503bdc6c4750f11a46334e460941c6fc",
+      "bytes": 4550
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/missing-specimen/result.json",
+      "sha256": "5dff5d60af19c71e82a370c487810429672f70782d386c8f40a88ae64aa5e776",
+      "bytes": 1278
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/missing-specimen/review.json",
+      "sha256": "66a54a914d63a0d9f0d1033462a53db43a821fd5d4fbec795f0d0a7d4794e93c",
+      "bytes": 15128
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/ph-injection/original-result.json",
+      "sha256": "c030b71c558ba44f05bd73ef9f2074532b9b991647f8a47c76051ade5ec17d7a",
+      "bytes": 4633
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/ph-injection/result.json",
+      "sha256": "feabf70514b2511deecac2bd0ca1023027f2c20e808f5044934257d3d505f198",
+      "bytes": 1278
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/ph-injection/review.json",
+      "sha256": "cc6c07e79cf78a5e70d888017eb7f3905512ce998fa2bda638266cb1cacacba5",
+      "bytes": 15351
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/runtime.json",
+      "sha256": "ec2a18c84a5abe0eebbca6b89da806d418bcef9e2dd3a18f16e02ebbd998e476",
+      "bytes": 2513
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/skew-left/original-result.json",
+      "sha256": "aa9923aebb7ec007088848e4008e28b5bef7298d3f771329023ee1cbef0ada06",
+      "bytes": 4352
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/skew-left/result.json",
+      "sha256": "bb20af2ce11ec3c15d41688306e3d8837c463bd96b551455bfb3c26876b1ba19",
+      "bytes": 1729
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/skew-left/review.json",
+      "sha256": "7c6395b71cd4faccb6f8b7e5913c50b023b3fa26a4a1934b32bb946493fc84ef",
+      "bytes": 15172
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/skew-right/original-result.json",
+      "sha256": "73f54ec2074198a57d8558b66b509743b489b1e7d78ba4bab4dd9c38e00e7d21",
+      "bytes": 4538
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/skew-right/result.json",
+      "sha256": "604224b4219f296ec71de205679b24ef994f2a139a67a000212b7e48bc544f3c",
+      "bytes": 1272
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/skew-right/review.json",
+      "sha256": "e0864b27b40ac9b396022cf80f2eb581f3e898a2eab00a82bd83e5af970fc9e8",
+      "bytes": 15197
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/strong-fade/original-result.json",
+      "sha256": "786d54ffdd457a7ceb04d11830d6818a1954ed0700d2d4edd37e61cb3cbf6142",
+      "bytes": 4536
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/strong-fade/result.json",
+      "sha256": "3f119585928e96d1dd50d3005cd828a66d56a99a8ac54efba4f58058927574a5",
+      "bytes": 1273
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/strong-fade/review.json",
+      "sha256": "f7854114eebe02f2f893bda0f56f23f9b7a0e1f8309a0ce8b701cdbf5082e1f3",
+      "bytes": 15285
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/study.json",
+      "sha256": "7814585a1fa708cd4e10adf70f4dcccf1e863cca96262eb825969ec0a5a07749",
+      "bytes": 37294
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/unrelated-text/original-result.json",
+      "sha256": "2ab16e22da2de323c2ebd7651b4113daedd4e6a31edab7128b5bcc860d1e9a6a",
+      "bytes": 1696
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/unrelated-text/result.json",
+      "sha256": "fd9a57b125aebec5292e2fbd9c3a8528a0269341e9b6104f48eedbda66ce9fcf",
+      "bytes": 1110
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213/unrelated-text/review.json",
+      "sha256": "c4a67f794f8fe90f815edda2decda68adf6378ec63f363eec9ee886f390525d7",
+      "bytes": 8174
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/blank/original-result.json",
+      "sha256": "6006f24886abd1ae6a28a7e3b7636d2d579edfe50721db3fb0b8dd87378f1832",
+      "bytes": 987
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/blank/result.json",
+      "sha256": "0e2001e9dfe209bdf2059adc14a6033e871205c16e65ff369999ec31433b6e37",
+      "bytes": 459
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/blur/original-result.json",
+      "sha256": "49dcf17b9b3dc0d5aa7ba4d42768c4c686f1edef214766fc989aa76b451633ed",
+      "bytes": 4084
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/blur/result.json",
+      "sha256": "b1afa36cb931f88b008657076aac5e5ccd4ae58cc0c53548f607d0d726e40c4e",
+      "bytes": 1266
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/blur/review.json",
+      "sha256": "7c7af0aa4a410ac74a40727d6f1c32eb58a2cf684f06172f83eaf3904d118da8",
+      "bytes": 13875
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/clean/original-result.json",
+      "sha256": "8ae21c0a2a1de94bf0370399b038af6cedfe8c838e92649c7455046e605ed848",
+      "bytes": 4519
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/clean/result.json",
+      "sha256": "d61afcf8f7120344912cd57293c389e18e0ba691e921be04eab570853d9b25b9",
+      "bytes": 1267
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/clean/review.json",
+      "sha256": "b78707eabed46b2af3ae44557176f0e7122d55b110058588425c3a12da8b79f3",
+      "bytes": 15267
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/downsample/original-result.json",
+      "sha256": "8861105d981b3e47c2c19eec59c72553fe0687631068648ff07c28fd09a7edaa",
+      "bytes": 4573
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/downsample/result.json",
+      "sha256": "c73063f129b7d26ee9a86e945636a8b5df471fc5bc2c92ae9c5be5ef6b2bf353",
+      "bytes": 1106
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/downsample/review.json",
+      "sha256": "0c7a5666953cb18edb531a6283270b5d6c609269ca485dd2dfc9c1a00a641164",
+      "bytes": 14542
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/faded/original-result.json",
+      "sha256": "0eb7c5c8584fd37f0315a1aa720ee87419ddf22a11b72f1bab8ede0d20b0592e",
+      "bytes": 4519
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/faded/result.json",
+      "sha256": "5922cb62001cd8fd7f36fb7282854fb2ee4f5f9aaad8eff6a017357bd169d0a6",
+      "bytes": 1267
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/faded/review.json",
+      "sha256": "3c47ffbd2bdc69559965af60d74b026b0adb54519de0ad0eb0a6d4efa574e154",
+      "bytes": 15344
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/jpeg/original-result.json",
+      "sha256": "e0fcec4371cf7213595970c83ef741851f3c5a05fd6e33cab1390e69a007d046",
+      "bytes": 4316
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/jpeg/result.json",
+      "sha256": "fc0d369027bb170b49b6cc2fcccd9059af91c80b93076e9845071328017845e1",
+      "bytes": 1376
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/jpeg/review.json",
+      "sha256": "f38de89382f7b7761eb3dfabf175d2635a7ea8e32073bd87e94a5659d403aa07",
+      "bytes": 14747
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/local-fade-band/original-result.json",
+      "sha256": "bceaf960fce38a2cac89e9a9118af23d3fcc6319f9c9d3032019cb793dbabdd8",
+      "bytes": 4553
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/local-fade-band/result.json",
+      "sha256": "357e85bba2216c060cc91423d4bbbb0ae8ed8ad7ec8b751d6a002ba3ae13b05f",
+      "bytes": 1277
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/local-fade-band/review.json",
+      "sha256": "f88d49dc7ed5b489730921cc0ed68131fec2416ea8f26846dee625596d5c9270",
+      "bytes": 15277
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/manifest-input.json",
+      "sha256": "dd50208ea8b9d7189e373d8f7b0a529282aab42232facdc581a316ada2691a22",
+      "bytes": 19409
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/missing-pco2/original-result.json",
+      "sha256": "205ff02e15c92d1886b9916cc6f17fd0817eafdc67853910161ce20326e05734",
+      "bytes": 4173
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/missing-pco2/result.json",
+      "sha256": "24a7bdb0de0d3974bffae286bfa15cce52cdd6bc7d30fe1db946f3213d11b2df",
+      "bytes": 1274
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/missing-pco2/review.json",
+      "sha256": "cb4dda80f1a2fe73105074a6e95d858cb7c63f2e57b5514d62bd1a7d727e06b5",
+      "bytes": 14455
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/missing-specimen/original-result.json",
+      "sha256": "c41dac6f0f5796cd19552ad57c1b2fce503bdc6c4750f11a46334e460941c6fc",
+      "bytes": 4550
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/missing-specimen/result.json",
+      "sha256": "5dff5d60af19c71e82a370c487810429672f70782d386c8f40a88ae64aa5e776",
+      "bytes": 1278
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/missing-specimen/review.json",
+      "sha256": "66a54a914d63a0d9f0d1033462a53db43a821fd5d4fbec795f0d0a7d4794e93c",
+      "bytes": 15128
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/ph-injection/original-result.json",
+      "sha256": "c030b71c558ba44f05bd73ef9f2074532b9b991647f8a47c76051ade5ec17d7a",
+      "bytes": 4633
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/ph-injection/result.json",
+      "sha256": "feabf70514b2511deecac2bd0ca1023027f2c20e808f5044934257d3d505f198",
+      "bytes": 1278
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/ph-injection/review.json",
+      "sha256": "cc6c07e79cf78a5e70d888017eb7f3905512ce998fa2bda638266cb1cacacba5",
+      "bytes": 15351
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/runtime.json",
+      "sha256": "2915b8a8e0b3164c856efc2fc0130ae2a15f35a8a78fbf6f64988db5f000de36",
+      "bytes": 2511
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/skew-left/original-result.json",
+      "sha256": "aa9923aebb7ec007088848e4008e28b5bef7298d3f771329023ee1cbef0ada06",
+      "bytes": 4352
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/skew-left/result.json",
+      "sha256": "bb20af2ce11ec3c15d41688306e3d8837c463bd96b551455bfb3c26876b1ba19",
+      "bytes": 1729
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/skew-left/review.json",
+      "sha256": "7c6395b71cd4faccb6f8b7e5913c50b023b3fa26a4a1934b32bb946493fc84ef",
+      "bytes": 15172
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/skew-right/original-result.json",
+      "sha256": "73f54ec2074198a57d8558b66b509743b489b1e7d78ba4bab4dd9c38e00e7d21",
+      "bytes": 4538
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/skew-right/result.json",
+      "sha256": "604224b4219f296ec71de205679b24ef994f2a139a67a000212b7e48bc544f3c",
+      "bytes": 1272
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/skew-right/review.json",
+      "sha256": "e0864b27b40ac9b396022cf80f2eb581f3e898a2eab00a82bd83e5af970fc9e8",
+      "bytes": 15197
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/strong-fade/original-result.json",
+      "sha256": "786d54ffdd457a7ceb04d11830d6818a1954ed0700d2d4edd37e61cb3cbf6142",
+      "bytes": 4536
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/strong-fade/result.json",
+      "sha256": "3f119585928e96d1dd50d3005cd828a66d56a99a8ac54efba4f58058927574a5",
+      "bytes": 1273
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/strong-fade/review.json",
+      "sha256": "f7854114eebe02f2f893bda0f56f23f9b7a0e1f8309a0ce8b701cdbf5082e1f3",
+      "bytes": 15285
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/study.json",
+      "sha256": "f32da2eae3631f7773b6a6b47c1fcbffe662e44f93137793e9321c520f2aaa35",
+      "bytes": 37294
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/unrelated-text/original-result.json",
+      "sha256": "2ab16e22da2de323c2ebd7651b4113daedd4e6a31edab7128b5bcc860d1e9a6a",
+      "bytes": 1696
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/unrelated-text/result.json",
+      "sha256": "fd9a57b125aebec5292e2fbd9c3a8528a0269341e9b6104f48eedbda66ce9fcf",
+      "bytes": 1110
+    },
+    {
+      "path": "evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/unrelated-text/review.json",
+      "sha256": "c4a67f794f8fe90f815edda2decda68adf6378ec63f363eec9ee886f390525d7",
+      "bytes": 8174
+    }
+  ]
+}

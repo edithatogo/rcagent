@@ -1,0 +1,563 @@
+{
+  "assessment": {
+    "analyzer_clock": {
+      "reason": null,
+      "status": "resolved",
+      "windows": [
+        {
+          "local_end": "2026-01-15T09:00:00",
+          "local_start": "2026-01-15T09:00:00",
+          "precision": "second",
+          "timezone": "+10:00",
+          "utc_end": "2026-01-14T23:00:00Z",
+          "utc_start": "2026-01-14T23:00:00Z"
+        }
+      ]
+    },
+    "calibration": "verified",
+    "clock_role": "analysis",
+    "clock_skew_proven": false,
+    "interpreted_timestamp": "2026-01-15T09:00:00+10:00",
+    "note_clock": {
+      "reason": null,
+      "status": "resolved",
+      "windows": [
+        {
+          "local_end": "2026-01-15T09:01:00",
+          "local_start": "2026-01-15T09:01:00",
+          "precision": "second",
+          "timezone": "+10:00",
+          "utc_end": "2026-01-14T23:01:00Z",
+          "utc_start": "2026-01-14T23:01:00Z"
+        }
+      ]
+    },
+    "note_minus_analyzer_seconds": null,
+    "note_timestamp": "2026-01-15T09:01:00+10:00",
+    "reasons": [
+      "missing_ambiguous_or_low_score_analyzer_time"
+    ],
+    "status": "not_assessable",
+    "threshold_seconds": 300.0
+  },
+  "blood_gas": {
+    "checks": [
+      {
+        "calculated": null,
+        "check_id": "henderson_hasselbalch",
+        "derived": {},
+        "expected_interval": null,
+        "formula": "actual_HCO3_from_pH_pCO2:istat-ec8-765785-01c:37C",
+        "input_ids": [],
+        "observed": null,
+        "reasons": [
+          "missing_ambiguous_or_unusable_actual_triplet"
+        ],
+        "status": "not_assessable"
+      },
+      {
+        "calculated": null,
+        "check_id": "anion_gap",
+        "derived": {},
+        "expected_interval": null,
+        "formula": "Na+K-Cl-HCO3_actual",
+        "input_ids": [],
+        "observed": null,
+        "reasons": [
+          "missing_ambiguous_or_unusable_electrolytes"
+        ],
+        "status": "not_assessable"
+      },
+      {
+        "calculated": null,
+        "check_id": "delta_delta",
+        "derived": {},
+        "expected_interval": null,
+        "formula": "delta_gap=(AG-reference_AG)-(reference_HCO3-HCO3); delta_ratio=(AG-reference_AG)/(reference_HCO3-HCO3)",
+        "input_ids": [],
+        "observed": null,
+        "reasons": [
+          "dependency_check_not_usable"
+        ],
+        "status": "not_assessable"
+      }
+    ],
+    "clock_alert": {
+      "analyzer_clock": {
+        "reason": null,
+        "status": "resolved",
+        "windows": [
+          {
+            "local_end": "2026-01-15T09:00:00",
+            "local_start": "2026-01-15T09:00:00",
+            "precision": "second",
+            "timezone": "+10:00",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "utc_start": "2026-01-14T23:00:00Z"
+          }
+        ]
+      },
+      "calibration": "verified",
+      "clock_role": "analysis",
+      "clock_skew_proven": false,
+      "interpreted_timestamp": "2026-01-15T09:00:00+10:00",
+      "normalisations": [
+        "remove_whitespace_after_numeric_offset_sign"
+      ],
+      "note_clock": {
+        "reason": null,
+        "status": "resolved",
+        "windows": [
+          {
+            "local_end": "2026-01-15T09:01:00",
+            "local_start": "2026-01-15T09:01:00",
+            "precision": "second",
+            "timezone": "+10:00",
+            "utc_end": "2026-01-14T23:01:00Z",
+            "utc_start": "2026-01-14T23:01:00Z"
+          }
+        ]
+      },
+      "note_minus_analyzer_seconds": null,
+      "note_timestamp": "2026-01-15T09:01:00+10:00",
+      "printed_timestamp": "2026-01-15T09:00:00+ 10:00",
+      "reasons": [
+        "missing_ambiguous_or_low_score_analyzer_time"
+      ],
+      "status": "not_assessable",
+      "threshold_seconds": 300.0
+    },
+    "confidence": "low",
+    "context": {
+      "calibration": "verified",
+      "calibration_ref": "synthetic:authored-calibration-assertion",
+      "clock_role": "analysis",
+      "clock_threshold_seconds": 300.0,
+      "data_class": "generated_synthetic_only",
+      "gap_convention": "with_potassium",
+      "minimum_ocr_confidence": 80.0,
+      "note_source_ref": "synthetic:authored-evaluation-note",
+      "note_timestamp": "2026-01-15T09:01:00+10:00",
+      "profile": "istat-ec8-765785-01c",
+      "reference_ag": 16.0,
+      "reference_hco3": 24.0,
+      "reference_source": "synthetic:illustrative-references-not-clinical-policy",
+      "source_locator": "synthetic:thermal-development-v1/jpeg",
+      "temperature_basis": "37C"
+    },
+    "data_class": "generated_synthetic_only",
+    "extraction_issues": [
+      "unrecognised_analyte_row",
+      "low_score_timestamp"
+    ],
+    "interpretation_allowed": false,
+    "observations": [
+      {
+        "analyte": "ph",
+        "bbox": [
+          57,
+          348,
+          173,
+          380
+        ],
+        "candidate_value": 7.18,
+        "canonical_unit": "1",
+        "char_end": 136,
+        "char_start": 129,
+        "half_quantum": 0.005,
+        "line_index": 5,
+        "measurement_origin": "unspecified",
+        "observation_id": "obs-6",
+        "ocr_confidence": 95.094559,
+        "raw_label": "PH",
+        "raw_line": "PH 7.18",
+        "raw_unit": "",
+        "raw_value": "7.18",
+        "reasons": [],
+        "status": "candidate"
+      },
+      {
+        "analyte": "pco2",
+        "bbox": [
+          58,
+          408,
+          304,
+          440
+        ],
+        "candidate_value": 40.0,
+        "canonical_unit": "mmHg",
+        "char_end": 149,
+        "char_start": 137,
+        "half_quantum": 0.5,
+        "line_index": 6,
+        "measurement_origin": "unspecified",
+        "observation_id": "obs-7",
+        "ocr_confidence": 73.020996,
+        "raw_label": "pCO2",
+        "raw_line": "pCO2 40 mmHg",
+        "raw_unit": "mmHg",
+        "raw_value": "40",
+        "reasons": [
+          "low_ocr_score"
+        ],
+        "status": "withheld"
+      },
+      {
+        "analyte": "hco3_actual",
+        "bbox": [
+          58,
+          467,
+          448,
+          495
+        ],
+        "candidate_value": 14.9,
+        "canonical_unit": "mmol/L",
+        "char_end": 173,
+        "char_start": 150,
+        "half_quantum": 0.05,
+        "line_index": 7,
+        "measurement_origin": "calculated",
+        "observation_id": "obs-8",
+        "ocr_confidence": 89.830048,
+        "raw_label": "HCO3 actual",
+        "raw_line": "HCO3 actual 14.9 mmol/L",
+        "raw_unit": "mmol/L",
+        "raw_value": "14.9",
+        "reasons": [],
+        "status": "candidate"
+      },
+      {
+        "analyte": "sodium",
+        "bbox": [
+          57,
+          527,
+          309,
+          555
+        ],
+        "candidate_value": 140.0,
+        "canonical_unit": "mmol/L",
+        "char_end": 188,
+        "char_start": 174,
+        "half_quantum": 0.5,
+        "line_index": 8,
+        "measurement_origin": "unspecified",
+        "observation_id": "obs-9",
+        "ocr_confidence": 64.632828,
+        "raw_label": "Na+",
+        "raw_line": "Na+ 140 mmol/L",
+        "raw_unit": "mmol/L",
+        "raw_value": "140",
+        "reasons": [
+          "low_ocr_score"
+        ],
+        "status": "withheld"
+      },
+      {
+        "analyte": "chloride",
+        "bbox": [
+          57,
+          647,
+          288,
+          674
+        ],
+        "candidate_value": 104.0,
+        "canonical_unit": "mmol/L",
+        "char_end": 216,
+        "char_start": 202,
+        "half_quantum": 0.5,
+        "line_index": 10,
+        "measurement_origin": "unspecified",
+        "observation_id": "obs-11",
+        "ocr_confidence": 91.702446,
+        "raw_label": "Cl-",
+        "raw_line": "Cl- 104 mmol/L",
+        "raw_unit": "mmol/L",
+        "raw_value": "104",
+        "reasons": [],
+        "status": "candidate"
+      },
+      {
+        "analyte": "ag_with_k",
+        "bbox": [
+          56,
+          705,
+          342,
+          736
+        ],
+        "candidate_value": 27.9,
+        "canonical_unit": "mmol/L",
+        "char_end": 234,
+        "char_start": 217,
+        "half_quantum": 0.05,
+        "line_index": 11,
+        "measurement_origin": "calculated",
+        "observation_id": "obs-12",
+        "ocr_confidence": 26.941513,
+        "raw_label": "AG(K)",
+        "raw_line": "AG(K) 27.9 mmol/L",
+        "raw_unit": "mmol/L",
+        "raw_value": "27.9",
+        "reasons": [
+          "low_ocr_score"
+        ],
+        "status": "withheld"
+      }
+    ],
+    "receipt_sha256": "9e0024843acf9b7e51afe03b940e71a61001fa22c11ba8f9b5b3c0ca5521439f",
+    "review_required": true,
+    "schema_version": "blood-gas-1.0",
+    "source": {
+      "coordinate_system": "processed_image_pixels",
+      "engine_version": "tesseract 5.5.0",
+      "height": 900,
+      "lines": [
+        {
+          "bbox": [
+            56,
+            48,
+            606,
+            74
+          ],
+          "confidence": 73.669891,
+          "text": "SYNTHETIC.- INVENTED. TEST DATA"
+        },
+        {
+          "bbox": [
+            56,
+            108,
+            242,
+            134
+          ],
+          "confidence": 39.244972,
+          "text": "i-STAT EC8+"
+        },
+        {
+          "bbox": [
+            56,
+            166,
+            333,
+            200
+          ],
+          "confidence": 95.677498,
+          "text": "Specimen: Arterial"
+        },
+        {
+          "bbox": [
+            56,
+            226,
+            706,
+            261
+          ],
+          "confidence": 52.53083,
+          "text": "Analysis time: 2026-01-15T09:00:00+ 10:00"
+        },
+        {
+          "bbox": [
+            56,
+            286,
+            426,
+            320
+          ],
+          "confidence": 90.353798,
+          "text": "Temperature basis: 37 C"
+        },
+        {
+          "bbox": [
+            57,
+            348,
+            173,
+            380
+          ],
+          "confidence": 95.094559,
+          "text": "PH 7.18"
+        },
+        {
+          "bbox": [
+            58,
+            408,
+            304,
+            440
+          ],
+          "confidence": 73.020996,
+          "text": "pCO2 40 mmHg"
+        },
+        {
+          "bbox": [
+            58,
+            467,
+            448,
+            495
+          ],
+          "confidence": 89.830048,
+          "text": "HCO3 actual 14.9 mmol/L"
+        },
+        {
+          "bbox": [
+            57,
+            527,
+            309,
+            555
+          ],
+          "confidence": 64.632828,
+          "text": "Na+ 140 mmol/L"
+        },
+        {
+          "bbox": [
+            58,
+            586,
+            274,
+            614
+          ],
+          "confidence": 73.290199,
+          "text": "K+6.8 mmol/L"
+        },
+        {
+          "bbox": [
+            57,
+            647,
+            288,
+            674
+          ],
+          "confidence": 91.702446,
+          "text": "Cl- 104 mmol/L"
+        },
+        {
+          "bbox": [
+            56,
+            705,
+            342,
+            736
+          ],
+          "confidence": 26.941513,
+          "text": "AG(K) 27.9 mmol/L"
+        },
+        {
+          "bbox": [
+            56,
+            768,
+            659,
+            794
+          ],
+          "confidence": 83.151337,
+          "text": "SYNTHETIC.- NOT A CLINICAL RECORD"
+        }
+      ],
+      "ocr_configuration": "--oem 1 --psm 6 -l eng",
+      "parent_transcript_sha256": null,
+      "preprocessing_version": "thermal-local-mean-1.0",
+      "processed_sha256": "7f1555ff8b1aae5a80c40a75a642b0607b87922dde0d79f64a970514685b232d",
+      "rotation_degrees": 0.0,
+      "simulation": "none",
+      "source_height": 900,
+      "source_sha256": "9594b685888a5fdbb5244505ed8f18117b11a0454edcce34d1737c0634d71ea2",
+      "source_width": 1300,
+      "text_coordinate_system": "unicode_codepoints",
+      "transcript_sha256": "95b6b2731695b3b1795839ca94c16ef96852b986ce332988b86244f24cbb5930",
+      "tsv_sha256": "f98959d3d9eff005860f1b6d3972a23f8d1e7d8d684d6c7f65d5192642c56c4f",
+      "width": 1300
+    },
+    "specimen": "arterial",
+    "timeline": {
+      "admitted_values": {},
+      "candidate_event_windows": [],
+      "event_role": "analysis",
+      "observation_ids": [
+        "obs-6",
+        "obs-7",
+        "obs-8",
+        "obs-9",
+        "obs-11",
+        "obs-12"
+      ],
+      "reasons": [
+        "missing_ambiguous_or_low_score_analyzer_time",
+        "source_review_and_separate_D3_recipient_availability_required"
+      ],
+      "recipient_availability": "unknown",
+      "recording_clock": {
+        "reason": null,
+        "status": "resolved",
+        "windows": [
+          {
+            "local_end": "2026-01-15T09:01:00",
+            "local_start": "2026-01-15T09:01:00",
+            "precision": "second",
+            "timezone": "+10:00",
+            "utc_end": "2026-01-14T23:01:00Z",
+            "utc_start": "2026-01-14T23:01:00Z"
+          }
+        ]
+      },
+      "status": "withheld"
+    }
+  },
+  "comparison_basis": "normalised_candidate",
+  "data_class": "generated_synthetic_only",
+  "interpretation_allowed": false,
+  "normalisation": {
+    "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+    "edit_coordinate_system": "printed_timestamp_unicode_codepoints",
+    "edits": [
+      {
+        "end": 21,
+        "removed": " ",
+        "start": 20
+      }
+    ],
+    "printed_timestamp": "2026-01-15T09:00:00+ 10:00",
+    "profile": "iso-t-ascii-space-1.0",
+    "reasons": [
+      "ascii_space_deletion_candidate_requires_source_review"
+    ],
+    "source_span": {
+      "bbox": [
+        56,
+        226,
+        706,
+        261
+      ],
+      "char_end": 104,
+      "char_start": 78,
+      "line_index": 3,
+      "ocr_confidence": 52.53083
+    },
+    "status": "proposed",
+    "timestamp_line_count": 1
+  },
+  "receipt_sha256": "60b7d7a86ddffb6327b88c2570bdff8626e9d6fe9f62a028fe2a90de41fd3a3c",
+  "review_required": true,
+  "schema_version": "blood-gas-clock-review-1.0",
+  "timeline": {
+    "admitted_values": {},
+    "candidate_event_windows": [],
+    "event_role": "analysis",
+    "observation_ids": [
+      "obs-6",
+      "obs-7",
+      "obs-8",
+      "obs-9",
+      "obs-11",
+      "obs-12"
+    ],
+    "reasons": [
+      "missing_ambiguous_or_low_score_analyzer_time",
+      "source_review_and_separate_D3_recipient_availability_required"
+    ],
+    "recipient_availability": "unknown",
+    "recording_clock": {
+      "reason": null,
+      "status": "resolved",
+      "windows": [
+        {
+          "local_end": "2026-01-15T09:01:00",
+          "local_start": "2026-01-15T09:01:00",
+          "precision": "second",
+          "timezone": "+10:00",
+          "utc_end": "2026-01-14T23:01:00Z",
+          "utc_start": "2026-01-14T23:01:00Z"
+        }
+      ]
+    },
+    "status": "withheld"
+  }
+}

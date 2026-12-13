@@ -427,7 +427,7 @@
       }
     },
     "clock_review_continuation": {
-      "status": "in_progress",
+      "status": "implemented_and_development_replay_recorded",
       "adr": "../../../docs/adr/blood-gas-clock-review.md",
       "context": "../../context-packs/blood-gas-clock-review.md",
       "base_merge": "937e721ea13be4d77ba112c282bc98548feec79d",
@@ -449,7 +449,28 @@
       "serialization_correction": "../../../evaluation/blood-gas/clock-review-development-v1/serialization-correction.json",
       "initial_controls_sha256": "9c8567bbff219ea5b2edcc69ea16eb05842564c429fa2d5ae97ceb4dbca3d3f9",
       "initial_manifest_sha256": "d0d46c3bf34d17c897141706329c9936f3662a0cc15b5557702141abba4c86e0",
-      "decoded_controls_sha256": "79cbff59b84c6690029e39252f30a3e89fc725284defb13bffb4760212b52fb0"
+      "decoded_controls_sha256": "79cbff59b84c6690029e39252f30a3e89fc725284defb13bffb4760212b52fb0",
+      "record": "./blood-gas-clock-review-20261213.md",
+      "observation": "./blood-gas-clock-review-20261213.json",
+      "implementation_source": "72d14a0814062d5ab348a8ae4c75f14c5a5645b2",
+      "corrected_replay_source": "6ed0b00fb1193ea2b76130004231e5098fe5a6c7",
+      "corrected_replay": "../../../evaluation/blood-gas/clock-review-development-v1/run-20261213-escaped-inputs/study.json",
+      "corrected_report_sha256": "6321034da3242abf2273204aa15fd70325dc099f779a429e657423db004f4e63",
+      "first_run_retained": true,
+      "first_and_corrected_case_outputs_identical": true,
+      "native_declared_cases": 13,
+      "native_reviewed_cases": 12,
+      "native_newly_resolved_clocks": 8,
+      "native_newly_resolved_withheld": 8,
+      "native_candidate_bindings_before": 1,
+      "native_candidate_bindings_after": 1,
+      "injected_cases": 1,
+      "unexpected_bindings": 0,
+      "focused_tests_passed": 537,
+      "focused_branch_coverage_percent": 95.56,
+      "local_full_validation": "6093 passed;52 existing socket-permission failures;11 skipped;94.58%coverage",
+      "receiving_record": "https://github.com/edithatogo/rcagent/pull/268",
+      "receiving_and_postmerge_evidence": "recorded on receiving PR for exact final head; not inferred from source checkbox"
     }
   }
 }

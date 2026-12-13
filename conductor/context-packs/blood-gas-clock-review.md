@@ -54,10 +54,11 @@
   continually rewriting frozen study outputs.
 - Rollback: remove only the new envelope, commands and study tooling; retain
   original receipts, frozen artifacts and this increment's historical evidence.
-- Current state: implementation `72d14a0` was frozen before the first retained
-  replay, which matched all 14 expectations. Full validation then found one
-  literal U+00A0 in the negative-control JSON. The recorded serialization
-  correction changes it to its JSON escape with identical decoded controls;
-  retain the first run and freeze this repair before the separate rerun.
-  Independent source/output review passes. Full validation and receiving
-  gates remain open until their actual observations are recorded.
+- Current state: implementation `72d14a0` and serialization correction `6ed0b00`
+  each preceded their retained replay. Both runs match all 14 expectations;
+  all 41 per-case outputs are identical and all 95 historical files unchanged.
+  Independent source/output review and 537 focused tests pass. The full local
+  gate passes static stages and 6,093 tests, with the same 52 existing socket
+  permission failures and 11 skips. The [delivery record](../tracks/frontier-assurance_20261113/blood-gas-clock-review-20261213.md)
+  binds evidence; [PR #268](https://github.com/edithatogo/rcagent/pull/268) owns
+  actual final-head hosted checks, normal merge and observed postmerge status.
