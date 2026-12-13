@@ -65,3 +65,11 @@ PR #232, review repair, hosted Quality success and the queued optional security 
 This is a bounded software contract under Track 12/13 ownership;
 the image capability remains research-disabled and the qualified model set does
 not change. Track 14 may consume it only after separate applicable qualification.
+
+## Synthetic CTG modality increment — 2 December 2026
+
+The owner-authorised [CTG adapter ADR](../../../docs/adr/ctg-evidence-adapter.md)
+adds a bounded synthetic scan-to-waveform experiment under this track's component
+ownership. The [engineering receipt](../../reconciliation/20261202-ctg-evidence.md)
+records implementation, validation and remaining qualification. It does not
+admit real traces, foundation models or clinical interpretation.

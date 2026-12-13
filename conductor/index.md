@@ -63,6 +63,13 @@ in progress for broader clinical, frontier and target-device qualification.
 
 ## Execution Records
 
+The [13 December open-PR integration](./reconciliation/20261213-open-pr-integration.md)
+and [machine record](./reconciliation/20261213-open-pr-integration.json) reconcile
+the remaining CTG, policy/death-review, maintenance and decision-model PRs into
+one reviewed receiving lane. Actual final-head CI, merge and postmerge outcomes
+belong to its protected integration PR; scientific and operational qualification
+remain separate.
+
 - [Active Tracks](./tracks/)
 - [Decisions](./decisions/README.md)
 - [Architecture Decision Records](./architecture/README.md)
