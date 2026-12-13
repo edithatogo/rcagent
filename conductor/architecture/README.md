@@ -23,3 +23,5 @@ Use [template.md](./template.md). Accepted ADRs must link validation and rollbac
   extraction and evidence-aware quality checks; synthetic engineering only.
 
 - [CXR evidence adapter](../../docs/adr/cxr-evidence-adapter.md): optional synthetic-only receipt, privacy admission and visual inspection contract; no model or clinical qualification. The ADR was committed before implementation.
+
+- [Synthetic CTG evidence adapter](../../docs/adr/ctg-evidence-adapter.md): optional PNG digitisation and source/clock/annotation contracts; model execution and clinical qualification remain unavailable.

@@ -37,10 +37,11 @@ def test_full_validation_is_local_deterministic_and_matches_quality_gate() -> No
         "--cov-report=term-missing",
     )
     for command in CHECKS[:3]:
-        assert command[-6:] == (
+        assert command[-7:] == (
             "tools",
             "tests",
             "adapters/blood_gas_evidence",
+            "adapters/ctg_evidence",
             "adapters/cxr_evidence",
             "adapters/obs_chart_evidence",
             "adapters/spirometry_evidence",

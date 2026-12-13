@@ -1181,6 +1181,9 @@ blood-gas-pdf = [
     { name = "pillow" },
     { name = "pypdfium2" },
 ]
+ctg-evidence = [
+    { name = "pillow" },
+]
 cxr = [
     { name = "jsonschema" },
     { name = "pillow" },
@@ -1248,6 +1251,7 @@ requires-dist = [
     { name = "opencv-python-headless", marker = "extra == 'test'", specifier = "==4.13.0.92" },
     { name = "pillow", marker = "extra == 'blood-gas'", specifier = "==13.0.0" },
     { name = "pillow", marker = "extra == 'blood-gas-pdf'", specifier = "==13.0.0" },
+    { name = "pillow", marker = "extra == 'ctg-evidence'", specifier = "==13.0.0" },
     { name = "pillow", marker = "extra == 'cxr'", specifier = "==13.0.0" },
     { name = "pillow", marker = "extra == 'obs-chart-reference'", specifier = "==13.0.0" },
     { name = "pillow", marker = "extra == 'spirometry'", specifier = "==13.0.0" },
@@ -1270,7 +1274,7 @@ requires-dist = [
     { name = "tzdata", marker = "extra == 'test'", specifier = "==2026.6" },
     { name = "vulture", marker = "extra == 'assurance'", specifier = "==2.16" },
 ]
-provides-extras = ["validate", "lint", "test", "blood-gas", "blood-gas-pdf", "cxr", "obs-chart", "obs-chart-reference", "spirometry", "assurance", "profile"]
+provides-extras = ["ctg-evidence", "validate", "lint", "test", "blood-gas", "blood-gas-pdf", "cxr", "obs-chart", "obs-chart-reference", "spirometry", "assurance", "profile"]
 
 [package.metadata.requires-dev]
 conformance = [{ name = "skills-ref", git = "https://github.com/agentskills/agentskills.git?subdirectory=skills-ref&rev=69ef37e9424c0a7ea9dd2293b559e43ec8176379" }]

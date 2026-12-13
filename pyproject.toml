@@ -11,6 +11,9 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+ctg-evidence = [
+  "Pillow==13.0.0",
+]
 validate = [
   "jsonschema==4.26.0",
   "PyYAML==6.0.4",
@@ -74,7 +77,7 @@ profile = [
 
 [tool.hatch.build.targets.wheel]
 # Preserve the adapter namespace without packaging unrelated client adapters.
-only-include = ["tools", "adapters/blood_gas_evidence", "adapters/cxr_evidence", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
+only-include = ["tools", "adapters/blood_gas_evidence", "adapters/ctg_evidence", "adapters/cxr_evidence", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers"
@@ -83,7 +86,7 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["tools", "adapters/blood_gas_evidence", "adapters/cxr_evidence", "adapters.obs_chart_evidence", "adapters/spirometry_evidence"]
+source = ["tools", "adapters/blood_gas_evidence", "adapters/ctg_evidence", "adapters/cxr_evidence", "adapters.obs_chart_evidence", "adapters/spirometry_evidence"]
 relative_files = true
 
 [tool.coverage.report]
@@ -122,7 +125,7 @@ ignore = ["E501"] # long lines are governed by formatting intent, not CI failure
 "tools/optional_adapter_probe.py" = ["N806"]
 
 [tool.basedpyright]
-include = ["tools", "tests", "adapters/blood_gas_evidence", "adapters/cxr_evidence", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
+include = ["tools", "tests", "adapters/blood_gas_evidence", "adapters/ctg_evidence", "adapters/cxr_evidence", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
 pythonVersion = "3.11"
 pythonPlatform = "All"
 typeCheckingMode = "strict"
@@ -137,7 +140,7 @@ exclude_dirs = [".venv", "tests"]
 skips = ["B404"]
 
 [tool.vulture]
-paths = ["tools", "tests", "adapters/blood_gas_evidence", "adapters/cxr_evidence", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
+paths = ["tools", "tests", "adapters/blood_gas_evidence", "adapters/ctg_evidence", "adapters/cxr_evidence", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
 min_confidence = 80
 
 [tool.pytest-gremlins]

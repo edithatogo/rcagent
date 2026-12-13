@@ -322,10 +322,11 @@ def test_bandit_adapter_preserves_review_and_propagates_exit(
         command: list[str], *, cwd: Path, check: bool, timeout: int
     ) -> subprocess.CompletedProcess[str]:
         assert command[:3] == [sys.executable, "-m", "bandit"]
-        assert command[3:9] == [
+        assert command[3:10] == [
             "-r",
             "tools",
             "adapters/blood_gas_evidence",
+            "adapters/ctg_evidence",
             "adapters/cxr_evidence",
             "adapters/obs_chart_evidence",
             "adapters/spirometry_evidence",
