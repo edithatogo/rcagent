@@ -1,7 +1,7 @@
 {
   "schema_version": "document-timeline-pilot-protocol-1.0",
   "reference_sha256": "c3c184452494afbfd4d89d18b9a35ef1440776b902dbe254e4d1fc925e2c1cfa",
-  "run_plan_fingerprint": "sha256:62dd62b6d6c2f99b6c6cf1b8ed3c10ceb07fd96c55c73c48fe4a997a950e2239",
+  "run_plan_fingerprint": "sha256:0c422da344ba2eb685e2c8a16b0e7b6c63119fa5c90859e7c8399616756e71ac",
   "attempts": 12,
   "cases": 6,
   "families": 1,
@@ -83,5 +83,22 @@
     "machine": "x86_64",
     "core_python": "3.15.2"
   },
-  "status": "awaiting_independent_review_and_git_freeze_before_execution"
+  "status": "awaiting_independent_review_and_git_freeze_before_execution",
+  "prior_run_plan_fingerprints": [
+    {
+      "fingerprint": "sha256:62dd62b6d6c2f99b6c6cf1b8ed3c10ceb07fd96c55c73c48fe4a997a950e2239",
+      "state": "frozen_but_never_executed",
+      "superseded_before_execution_reason": "Independent pre-execution review required binding the evaluator and consumed interpretation/provenance helpers before model output was available.",
+      "archive": "pre-evaluator-plan/"
+    }
+  ],
+  "evaluator": {
+    "path": "evaluate.py",
+    "sha256": "8e4e423c52cd47ca7d330e7b39d3b60a387db9ffa1003a96854fe8f0f789366c",
+    "source_hashes_bound_in_run_plan": true,
+    "model_reconstruction": "Existing project_doclang_page follows positional flat text body refs. Reject groups/tables/pictures/nested/multipage structures; no fallback parser.",
+    "execution_identity_chain": "Native input PDF and output descriptor; inference input PNG, model revision, EOS, raw descriptor; postprocessor raw input and export descriptor all checked before scoring.",
+    "field_selection": "Only one recognised source segment/annotation; one resolved clock per role; all other fields abstain; targets never passed to link_narrative."
+  },
+  "device_receipt": "setup/device.json"
 }
