@@ -29,7 +29,8 @@ The source-hold change does not instruct clinicians to delay authorised disclosu
 The CTG PDF positive profile remains tied to its previously observed runtime and
 payload identities; a different runtime returns negative evidence. The new
 maintenance observer can retain replacement proposal envelopes at repository
-visibility but cannot apply or publish them. Its planner emits bounded metadata.
+visibility but cannot apply patches or publish pull requests. Its planner emits
+bounded metadata.
 
 ## Integration repairs and independent review
 
