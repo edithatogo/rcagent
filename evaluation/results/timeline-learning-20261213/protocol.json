@@ -1,7 +1,7 @@
 {
   "schema_version": "timeline-learning-pilot-protocol-1.0",
   "manifest_fingerprint": "sha256:5d7476ffea4730903a13423487886d44a8d576197b00c095bf25950a57a8c64c",
-  "run_plan_fingerprint": "sha256:69b773a5b324deca93e44138800f6fa3f49ef830578e9bfff5ea32dd99b62e24",
+  "run_plan_fingerprint": "sha256:7d4a73f614fb7d4f5eaab8f78f1333479c5af60b94186a340ec82cb2f769e534",
   "training_fingerprint": "sha256:bab189c3224f219f5303e946e7b64abd9d2febaeb8998eeddb0e8e30be128652",
   "feature_policy": "clock-context-l80-r40-iso-mask-1.0",
   "pretrained_role": "Untuned boundary entity extraction restricted to exact supplied clock witnesses after character-to-byte conversion",
@@ -30,5 +30,10 @@
     "previous_unexecuted_plan_fingerprint": "sha256:5b3f3f21710ee784961b84442e9b6a4125b63ac22e8fd3dd1412e6caaf51ff46",
     "reason": "Add explicit failed/timeout/invalid case ledger admission before execution; pin aggregate scorer and execution command. No model outcomes inspected.",
     "failure_policy": "Failed cases have no fabricated candidate scores; complete candidate ledger required for successful cases."
+  },
+  "pre_execution_evaluator_review": {
+    "previous_unexecuted_plan_fingerprint": "sha256:69b773a5b324deca93e44138800f6fa3f49ef830578e9bfff5ea32dd99b62e24",
+    "finding": "capture:null missing-output path and malformed per-case candidate ledger must retain failures",
+    "correction": "Handle null capture explicitly; reuse core per-case admission before batch aggregation. No inference performed."
   }
 }

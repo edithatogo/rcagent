@@ -1,6 +1,7 @@
 """Retain every fixed case/arm, including setup, call and capture failures."""
 from __future__ import annotations
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -55,7 +56,8 @@ def main() -> None:
             path = folder / (view['case_id'] + '.json')
             case = json.loads(path.read_text()) if path.exists() else None
             if case is None:
-                error = process.get('capture', {}).get('error') if process else None
+                capture = process.get('capture') if isinstance(process, dict) else None
+                error = capture.get('error') if isinstance(capture, dict) else None
                 state = 'timeout' if error and 'deadline' in error else 'failed'
                 failures.append({'case_id': view['case_id'], 'status': state})
                 ledger.append({'case_id': view['case_id'], 'status': state, 'reason': 'no_worker_case_receipt', 'capture_error': error})
@@ -66,8 +68,18 @@ def main() -> None:
                 failures.append({'case_id': view['case_id'], 'status': 'invalid'})
                 ledger.append({'case_id': view['case_id'], 'status': 'invalid', 'reason': 'worker_identity_mismatch'})
             else:
-                scores.extend(case['scores'])
-                ledger.append({'case_id': view['case_id'], 'status': 'completed', 'worker_case_sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'prediction_seconds': case['prediction_seconds'], 'process_peak_rss_bytes': case['process_peak_rss_bytes']})
+                # Reuse the core validator on this case before collecting it;
+                # one invalid worker record must not erase other attempts.
+                selected = deepcopy(manifest)
+                selected['cases'] = [row for row in selected['cases'] if row['partition'] == 'train' or row['case_id'] == view['case_id']]
+                try:
+                    timeline_learning_attempts(selected, case['scores'], expected_fingerprint=fingerprint(selected), arm_id=arm, model_fingerprint=recorded, training_fingerprint=inputs['training_fingerprint'])
+                except (ValueError, TypeError, KeyError) as exc:
+                    failures.append({'case_id': view['case_id'], 'status': 'invalid'})
+                    ledger.append({'case_id': view['case_id'], 'status': 'invalid', 'reason': 'worker_candidate_ledger_rejected', 'error': str(exc)})
+                else:
+                    scores.extend(case['scores'])
+                    ledger.append({'case_id': view['case_id'], 'status': 'completed', 'worker_case_sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'prediction_seconds': case['prediction_seconds'], 'process_peak_rss_bytes': case['process_peak_rss_bytes']})
         receipt = timeline_learning_attempts(manifest, scores, expected_fingerprint=frozen, arm_id=arm, model_fingerprint=recorded, training_fingerprint=inputs['training_fingerprint'], failures=failures)
         attempts.extend(receipt['attempt_ledger'])
         method_receipts[arm] = {'worker_summary': summary, 'worker_process_result_sha256': hashlib.sha256(process_path.read_bytes()).hexdigest() if process_path.exists() else None, 'worker_cases': ledger, 'model_identity': identity, 'supplied_score_conversion': receipt}
