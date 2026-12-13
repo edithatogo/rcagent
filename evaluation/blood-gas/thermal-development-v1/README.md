@@ -33,3 +33,13 @@ withholding does not establish clinical verification.
 
 The [decision record](../../../docs/adr/blood-gas-packets-and-evaluation.md)
 specifies this experiment's authority and limits.
+
+## Recorded execution
+
+The [13 December run](./run-20261213/evaluation.json) retains every declared case,
+including the blank failure. Native OCR recovered 70/76 exact field tuples;
+47/76 remained useful after gates. Timestamp recognition remained weak. Read
+the [engineering observation](../../../conductor/tracks/frontier-assurance_20261113/blood-gas-packets-20261213.md)
+for the complete denominators, limitations and independent artifact verification.
+The [post-observation HH probe](./followup-20261213/observation.json) is separately
+identified and excluded from the frozen 14-case evaluation.

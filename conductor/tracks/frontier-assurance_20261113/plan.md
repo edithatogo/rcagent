@@ -138,12 +138,17 @@ FAW12's broader modality qualification and Checkpoint B remain open.
 
 ### Blood-gas continuation — 13 December 2026
 
-- [~] FAW08–10 / FAW12: implement physical evidence-bundle verification, explicit
+- [x] FAW08–10 / FAW12: implement physical evidence-bundle verification, explicit
   PNG/PDF page/crop lineage and a frozen 14-case actual-OCR development evaluation
   under the [continuation ADR](../../../docs/adr/blood-gas-packets-and-evaluation.md).
   Reuse the accepted page reader and existing receipt/clock/arithmetic contracts.
   Keep every execution and failure in the measurement denominator. Clinical
   qualification, automatic segmentation and D3 numeric admission stay open.
+  The [source observation](./blood-gas-packets-20261213.md) records 343 focused
+  passes, the complete frozen OCR measurement and its clock/recognition limits,
+  independent artifact replay and the preserved 52 local socket failures.
+  Hosted receiving and actual merge belong to the linked PR record; this
+  checkbox does not establish clinical or manufacturer-layout qualification.
 
 ## Paper observation chart increment — 2 December 2026
 
