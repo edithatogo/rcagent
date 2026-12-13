@@ -125,9 +125,12 @@ def _object(value: object) -> JsonObject:
     return require_object(value, context="test receipt object")
 
 
-def test_control_identity_precedes_implementation() -> None:
+def test_control_identity_and_decoded_semantics_are_frozen() -> None:
     assert sha256(_CONTROLS_PATH.read_bytes()).hexdigest() == (
-        "9c8567bbff219ea5b2edcc69ea16eb05842564c429fa2d5ae97ceb4dbca3d3f9"
+        "43c32c9abd743c9dbbe5ec88729e3f4e9ffcd9bcca94f5b3767c1a4ea2294a66"
+    )
+    assert sha256(canonical_bytes(_CONTROLS)).hexdigest() == (
+        "79cbff59b84c6690029e39252f30a3e89fc725284defb13bffb4760212b52fb0"
     )
     assert len(_cases()) == 43
 

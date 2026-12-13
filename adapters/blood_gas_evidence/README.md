@@ -220,8 +220,12 @@ report substantial recognition errors and failed cases.
 
 The separate [clock-review manifest](../../evaluation/blood-gas/clock-review-development-v1/manifest.json)
 declares literal expected outcomes for all 14 retained cases, including the
-blank slip's unavailable parent. Its inputs were committed before the new
-implementation and replay. The profile and these expectations were designed
+blank slip's unavailable parent. Its decoded expectations were committed before
+the new implementation and replay. A later
+[serialization correction](../../evaluation/blood-gas/clock-review-development-v1/serialization-correction.json)
+escapes the negative control's U+00A0 without changing any decoded case or
+expectation; the original run and raw-input identities remain retained. The
+profile and these expectations were designed
 after observing the original OCR results: this is development evidence, not a
 blinded accuracy study or a new OCR run.
 

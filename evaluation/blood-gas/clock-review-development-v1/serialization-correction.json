@@ -1,0 +1,34 @@
+{
+  "schema_version": "blood-gas-clock-input-correction-1.0",
+  "reason": "Repository gremlin gate requires JSON escape spelling for the U+00A0 negative control. Exactly one UTF-8 U+00A0 becomes the six ASCII bytes for its JSON escape.",
+  "original_source_revision": "72d14a0814062d5ab348a8ae4c75f14c5a5645b2",
+  "original_source_tree": "61a82944809ac9d6ea72b04aa29081603598a5d6",
+  "controls": {
+    "path": "../../../tests/fixtures/blood_gas_clock_review.json",
+    "original_raw_sha256": "9c8567bbff219ea5b2edcc69ea16eb05842564c429fa2d5ae97ceb4dbca3d3f9",
+    "corrected_raw_sha256": "43c32c9abd743c9dbbe5ec88729e3f4e9ffcd9bcca94f5b3767c1a4ea2294a66",
+    "decoded_canonical_sha256": "79cbff59b84c6690029e39252f30a3e89fc725284defb13bffb4760212b52fb0",
+    "decoded_equality_checked": true
+  },
+  "manifest": {
+    "path": "manifest.json",
+    "original_raw_sha256": "d0d46c3bf34d17c897141706329c9936f3662a0cc15b5557702141abba4c86e0",
+    "corrected_raw_sha256": "dd50208ea8b9d7189e373d8f7b0a529282aab42232facdc581a316ada2691a22",
+    "only_change": "controls.sha256"
+  },
+  "expectations_changed": false,
+  "production_pipeline_changed": false,
+  "first_run": {
+    "path": "run-20261213/study.json",
+    "receipt_sha256": "42620b6ff8a9baf2069b6d4971b7b3fc27545cfe2680b7e94ef6d7a02a1f2cf7",
+    "retained": true
+  },
+  "first_full_validation": {
+    "exit_code": 1,
+    "stage": "tools.check_gremlins",
+    "finding": "tests/fixtures/blood_gas_clock_review.json:597:31: NO-BREAK SPACE in code file (U+00A0)"
+  },
+  "corrected_replay": "run-20261213-escaped-inputs/study.json",
+  "qualification": "post_observation_development_replay",
+  "original_published_revision": "2dfdd342ff1b8a19e636ed0c7b7517d503d8a914"
+}

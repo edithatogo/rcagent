@@ -54,9 +54,10 @@
   continually rewriting frozen study outputs.
 - Rollback: remove only the new envelope, commands and study tooling; retain
   original receipts, frozen artifacts and this increment's historical evidence.
-- Current state: ADR and literal controlled/retained inputs were committed
-  before production code. The new module, strict additive schemas, CLI and
-  paired runner are implemented. Core/CLI tests and independent source review
-  pass; the runner's binding-mismatch metric was corrected during review.
-  Freeze the implementation before the retained execution. Actual outputs,
-  full validation and new receiving gates remain open until recorded.
+- Current state: implementation `72d14a0` was frozen before the first retained
+  replay, which matched all 14 expectations. Full validation then found one
+  literal U+00A0 in the negative-control JSON. The recorded serialization
+  correction changes it to its JSON escape with identical decoded controls;
+  retain the first run and freeze this repair before the separate rerun.
+  Independent source/output review passes. Full validation and receiving
+  gates remain open until their actual observations are recorded.

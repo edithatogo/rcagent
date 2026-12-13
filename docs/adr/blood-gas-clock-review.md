@@ -165,3 +165,21 @@ repository governance and full validation; retain environment failures
 separately. Agent panels review source, contracts and actual outputs. Current
 hosted checks, normal expected-head merge and observed postmerge results remain
 the delivery gates under the user's standing merge authority.
+
+## Recorded input-serialization correction
+
+The first retained replay completed at implementation `72d14a0814062d5ab348a8ae4c75f14c5a5645b2`
+(published with the identical tree as `2dfdd342ff1b8a19e636ed0c7b7517d503d8a914`).
+The complete repository gate then rejected a literal U+00A0 in the negative
+control JSON. Replace exactly that character's UTF-8 spelling with its ASCII
+JSON escape `\u00a0`; the decoded case must still contain the nonbreaking space
+and remain unsupported by the lexical profile. No production rule, threshold,
+context or expected result changes.
+
+The [correction receipt](../../evaluation/blood-gas/clock-review-development-v1/serialization-correction.json)
+records old/new raw hashes, identical decoded-control canonical hashes and the
+manifest's sole corresponding hash update. Original raw inputs remain in the
+versioned implementation tree; the first replay and its unsuccessful full-gate
+observation remain retained. Freeze the correction before repeating the paired
+replay into a separate directory. This is a serialization repair after
+observation, not a new or independently qualified oracle.
