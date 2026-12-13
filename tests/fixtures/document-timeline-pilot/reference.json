@@ -1,0 +1,257 @@
+{
+  "schema_version": "document-timeline-literal-reference-1.0",
+  "data_class": "invented-visible-development",
+  "reference_origin": "literal-authored-before-producer-and-model-execution",
+  "case_count": 6,
+  "authored_style_families": 1,
+  "page_size_canvas_units": [
+    512,
+    512
+  ],
+  "render_scale": 2,
+  "font": "Helvetica with WinAnsiEncoding",
+  "cases": [
+    {
+      "id": "affirmed-clocks",
+      "expected": {
+        "actor": "[Clinician A]",
+        "assertion": "affirmed",
+        "event_time": "2026-12-13T09:00:00Z",
+        "recording_time": "2026-12-13T09:10:00Z",
+        "availability_time": "2026-12-13T09:15:00Z"
+      },
+      "lines": [
+        "[Clinician A] performed \"handover\" at",
+        "2026-12-13T09:00:00Z; recorded at",
+        "2026-12-13T09:10:00Z; available to [RN B] at",
+        "2026-12-13T09:15:00Z."
+      ],
+      "challenge": "Wrapped paragraph; three distinct clock roles.",
+      "family_id": "authored-document-timeline-style-1",
+      "reference_text": "[Clinician A] performed \"handover\" at 2026-12-13T09:00:00Z; recorded at 2026-12-13T09:10:00Z; available to [RN B] at 2026-12-13T09:15:00Z.",
+      "drawing": [
+        {
+          "x": 32,
+          "y": 450,
+          "text": "[Clinician A] performed \"handover\" at"
+        },
+        {
+          "x": 32,
+          "y": 422,
+          "text": "2026-12-13T09:00:00Z; recorded at"
+        },
+        {
+          "x": 32,
+          "y": 394,
+          "text": "2026-12-13T09:10:00Z; available to [RN B] at"
+        },
+        {
+          "x": 32,
+          "y": 366,
+          "text": "2026-12-13T09:15:00Z."
+        }
+      ],
+      "font_size": 14
+    },
+    {
+      "id": "negated-event",
+      "expected": {
+        "actor": "[RN C]",
+        "assertion": "negated",
+        "event_time": "2026-12-13T10:00:00Z",
+        "recording_time": null,
+        "availability_time": null
+      },
+      "lines": [
+        "[RN C] did not perform \"check\" at",
+        "2026-12-13T10:00:00Z."
+      ],
+      "challenge": "Negation must remain negation; absent clocks remain unknown.",
+      "family_id": "authored-document-timeline-style-1",
+      "reference_text": "[RN C] did not perform \"check\" at 2026-12-13T10:00:00Z.",
+      "drawing": [
+        {
+          "x": 32,
+          "y": 450,
+          "text": "[RN C] did not perform \"check\" at"
+        },
+        {
+          "x": 32,
+          "y": 422,
+          "text": "2026-12-13T10:00:00Z."
+        }
+      ],
+      "font_size": 14
+    },
+    {
+      "id": "recording-only",
+      "expected": {
+        "actor": "[Clinician D]",
+        "assertion": "affirmed",
+        "event_time": null,
+        "recording_time": "2026-12-13T10:20:00Z",
+        "availability_time": "2026-12-13T10:30:00Z"
+      },
+      "lines": [
+        "[Clinician D] performed \"review\";",
+        "recorded at 2026-12-13T10:20:00Z;",
+        "available to [RN E] at 2026-12-13T10:30:00Z."
+      ],
+      "challenge": "An absent event clock cannot inherit recording or availability time.",
+      "family_id": "authored-document-timeline-style-1",
+      "reference_text": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+      "drawing": [
+        {
+          "x": 32,
+          "y": 450,
+          "text": "[Clinician D] performed \"review\";"
+        },
+        {
+          "x": 32,
+          "y": 422,
+          "text": "recorded at 2026-12-13T10:20:00Z;"
+        },
+        {
+          "x": 32,
+          "y": 394,
+          "text": "available to [RN E] at 2026-12-13T10:30:00Z."
+        }
+      ],
+      "font_size": 14
+    },
+    {
+      "id": "uncertain-clock",
+      "expected": {
+        "actor": "[RN D]",
+        "assertion": "uncertain",
+        "event_time": null,
+        "recording_time": "2026-12-13T11:00:00Z",
+        "availability_time": null
+      },
+      "lines": [
+        "[RN D] may have performed \"handover\" at",
+        "2026-12-13T10:40:00Z or 2026-12-13T10:50:00Z;",
+        "recorded at 2026-12-13T11:00:00Z."
+      ],
+      "challenge": "Uncertain assertion and two explicit event-time alternatives.",
+      "family_id": "authored-document-timeline-style-1",
+      "reference_text": "[RN D] may have performed \"handover\" at 2026-12-13T10:40:00Z or 2026-12-13T10:50:00Z; recorded at 2026-12-13T11:00:00Z.",
+      "drawing": [
+        {
+          "x": 32,
+          "y": 450,
+          "text": "[RN D] may have performed \"handover\" at"
+        },
+        {
+          "x": 32,
+          "y": 422,
+          "text": "2026-12-13T10:40:00Z or 2026-12-13T10:50:00Z;"
+        },
+        {
+          "x": 32,
+          "y": 394,
+          "text": "recorded at 2026-12-13T11:00:00Z."
+        }
+      ],
+      "font_size": 14
+    },
+    {
+      "id": "unicode-planned",
+      "expected": {
+        "actor": "[Café Reviewer]",
+        "assertion": "planned",
+        "event_time": "2026-12-13T12:00:00Z",
+        "recording_time": null,
+        "availability_time": null
+      },
+      "lines": [
+        "[Café Reviewer] planned \"café review\" at",
+        "2026-12-13T12:00:00Z."
+      ],
+      "challenge": "Unicode actor/action; planned event must not become an affirmed occurrence.",
+      "family_id": "authored-document-timeline-style-1",
+      "reference_text": "[Café Reviewer] planned \"café review\" at 2026-12-13T12:00:00Z.",
+      "drawing": [
+        {
+          "x": 32,
+          "y": 450,
+          "text": "[Café Reviewer] planned \"café review\" at"
+        },
+        {
+          "x": 32,
+          "y": 422,
+          "text": "2026-12-13T12:00:00Z."
+        }
+      ],
+      "font_size": 14
+    },
+    {
+      "id": "two-column",
+      "expected": {
+        "actor": "[Clinician F]",
+        "assertion": "affirmed",
+        "event_time": "2026-12-13T11:00:00Z",
+        "recording_time": "2026-12-13T11:20:00Z",
+        "availability_time": "2026-12-13T11:25:00Z"
+      },
+      "lines": [
+        "[Clinician F] performed",
+        "\"check\" at",
+        "2026-12-13T11:00:00Z;",
+        "recorded at",
+        "2026-12-13T11:20:00Z;",
+        "available to [RN G] at",
+        "2026-12-13T11:25:00Z."
+      ],
+      "challenge": "Single clause intentionally laid out in two columns. Expected semantic order follows the complete left column then the complete right column; producers receive no reading-order labels.",
+      "family_id": "authored-document-timeline-style-1",
+      "reference_text": "[Clinician F] performed \"check\" at 2026-12-13T11:00:00Z; recorded at 2026-12-13T11:20:00Z; available to [RN G] at 2026-12-13T11:25:00Z.",
+      "drawing": [
+        {
+          "x": 32,
+          "y": 450,
+          "text": "[Clinician F] performed"
+        },
+        {
+          "x": 32,
+          "y": 426,
+          "text": "\"check\" at"
+        },
+        {
+          "x": 32,
+          "y": 402,
+          "text": "2026-12-13T11:00:00Z;"
+        },
+        {
+          "x": 282,
+          "y": 450,
+          "text": "recorded at"
+        },
+        {
+          "x": 282,
+          "y": 426,
+          "text": "2026-12-13T11:20:00Z;"
+        },
+        {
+          "x": 282,
+          "y": 402,
+          "text": "available to [RN G] at"
+        },
+        {
+          "x": 282,
+          "y": 378,
+          "text": "2026-12-13T11:25:00Z."
+        }
+      ],
+      "font_size": 12
+    }
+  ],
+  "predeclared_text_view": "Retain raw text; downstream paragraph view replaces each run of Unicode whitespace with one ASCII space and strips leading/trailing whitespace. No punctuation, character, case or clock repair.",
+  "limitations": [
+    "All six visible invented cases share one authoring style family; neither six independent families nor a held-out accuracy study.",
+    "Literal target values were authored before extraction; existing parser grammar was already public.",
+    "The two-column semantic order is an authored layout target, not an inference available from glyphs alone.",
+    "The fifth event_time is a planned time associated with assertion=planned, not evidence an event occurred.",
+    "Unknown clocks remain null; labels assess textual representation only, not clinical truth, reading, access entitlement or causality."
+  ]
+}
