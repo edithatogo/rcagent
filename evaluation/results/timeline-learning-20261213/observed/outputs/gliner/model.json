@@ -1,0 +1,58 @@
+{
+  "artifacts": [
+    {
+      "bytes": 21883,
+      "filename": "README.md",
+      "sha256": "49de8b61fe489aea51f3f84642be37495d1a29cff673a7b5b2db1c55784afc4a"
+    },
+    {
+      "bytes": 4104,
+      "filename": "config.json",
+      "sha256": "1b4e63ac964dc4204165bd1420735cd4c2e4bce97394d0b69fa3f7ea192a8e97"
+    },
+    {
+      "bytes": 856,
+      "filename": "encoder_config/config.json",
+      "sha256": "db837d0dc587f5858687ef860c1f400de10f3c3e44f88daef8cbda80d74e4c9c"
+    },
+    {
+      "bytes": 295567700,
+      "filename": "model.safetensors",
+      "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b"
+    },
+    {
+      "bytes": 8341713,
+      "filename": "tokenizer.json",
+      "sha256": "cbc8ae6037812709c9c26f2a160f8dc48b0440bcb79c8141804259ae2d6adac3"
+    },
+    {
+      "bytes": 645,
+      "filename": "tokenizer_config.json",
+      "sha256": "0bf3ea0873234bd9bfdd3853c440395009ac6365a925b91654daed5396d655e1"
+    }
+  ],
+  "device": "cpu",
+  "dtype": "float32",
+  "entity_schema": {
+    "availability_time": "Exact timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return no time.",
+    "event_time": "Exact timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that an event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.",
+    "recording_time": "Exact timestamp when the author recorded or documented the described event in the note."
+  },
+  "kind": "gliner25-small-untuned-clock-extraction-1.0",
+  "max_len": 4096,
+  "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+  "overlap_policy": "flat",
+  "parameter_count": 73881879,
+  "quantisation": "none",
+  "repo_id": "fastino/gliner2.5-small-v1",
+  "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+  "runtime": {
+    "gliner2": "2.2.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.23.0"
+  },
+  "threshold": 0.5,
+  "training_performed": false
+}

@@ -1,10 +1,10 @@
 {
-  "register_version": "0.3.0",
+  "register_version": "0.4.0",
   "status": "candidates_with_scoped_development_admission",
   "checked_on": "2026-12-13",
-  "scope": "Component dataset candidates plus one acquired and inspected DocLayNet patent training shard for layout development. No clinical temporal collection or unseen benchmark is admitted.",
+  "scope": "Component dataset candidates plus scoped DocLayNet layout and MAVEN-ERE general-domain temporal development slices. No clinical temporal collection or unseen benchmark is admitted.",
   "raw_data_included": false,
-  "downloaded_dataset_count": 1,
+  "downloaded_dataset_count": 2,
   "admitted_dataset_ids": [],
   "qualified_capabilities": [],
   "admission_requirements": [
@@ -953,6 +953,61 @@
       "selected_revision": null,
       "sha256": null,
       "admitted": false
+    },
+    {
+      "dataset_id": "maven_ere_1_0",
+      "name": "MAVEN-ERE 1.0",
+      "priority": "public_temporal_development",
+      "study_ids": [
+        "CS03"
+      ],
+      "citation_keys": [
+        "wang2022mavenere"
+      ],
+      "source_urls": [
+        "https://github.com/THU-KEG/MAVEN-ERE/tree/ac81a9711a69f43f55bfbc50b3bb573fd11c64b0",
+        "https://aclanthology.org/2022.emnlp-main.60/",
+        "https://aclanthology.org/2024.findings-emnlp.651/"
+      ],
+      "label_scope": [
+        "human event/coreference annotations",
+        "TIMEX and six temporal relation labels",
+        "causal and subevent relations; not used for this classifier"
+      ],
+      "access": {
+        "status": "public_author_archive_acquired_and_selected_slice_inspected",
+        "evidence_url": "https://github.com/THU-KEG/MAVEN-ERE/blob/ac81a9711a69f43f55bfbc50b3bb573fd11c64b0/README.md"
+      },
+      "rights": {
+        "verification": "primary_repository_and_paper_terms_reviewed",
+        "summary": "MAVEN-ERE GPL-3.0; underlying MAVEN CC-BY-SA-4.0 and Wikipedia CC-BY-SA-3.0 retain separate layers. Selected local research use with attribution; no raw text, annotations or upstream model feature arrays included in this repository.",
+        "public_mirror_permitted": null,
+        "receipt": "evaluation/results/temporal-data-review-20261213/sources.json"
+      },
+      "candidate_release": "1.0",
+      "candidate_revision": "ac81a9711a69f43f55bfbc50b3bb573fd11c64b0",
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false,
+      "split_group": "Original document; exact ID/title/source/raw-row overlap audit complete, near-duplicate/topic/pretraining overlap unresolved.",
+      "does_not_establish": [
+        "clinical incident gold",
+        "recipient-specific availability",
+        "event discovery or open-world relation recall",
+        "unseen evaluation on pretrained models",
+        "collection-level admission"
+      ],
+      "observed_payload": {
+        "archive_sha256": "e7053ef322bcfcc7b89c02d86677a0e182bca472b881b91741d9db1cd13792b9",
+        "archive_bytes": 19635238,
+        "documents": 4480,
+        "train_documents": 2913,
+        "validation_documents": 710,
+        "test_documents": 857,
+        "test_relation_labels": "not published; no temporal scoring on test rows"
+      },
+      "selected_development_slice_receipt": "evaluation/results/temporal-data-review-20261213/README.md"
     }
   ],
   "code_references": [
@@ -974,7 +1029,7 @@
     "ViDoRe translated query rows are grouped by underlying query/document; no independent-case multiplication."
   ],
   "updated_on": "2026-12-13",
-  "update_scope": "Scoped admission of one inspected DocLayNet patent training shard for layout development, source/runtime/failure receipts and HDC aggregate metadata recheck; other candidate-specific observation dates remain historical.",
+  "update_scope": "Add acquired MAVEN-ERE 1.0 source/annotation inspection and a frozen 128-train/32-validation development experiment; preserve previous collection-level non-admission and HDC input gap.",
   "admission_semantics": "admitted_dataset_ids and each admitted flag describe collection-level admission. A selected development slice is recorded separately and does not promote the complete dataset.",
   "admitted_development_slices": [
     {
@@ -984,10 +1039,32 @@
       "scope": "patent_training_shard_layout_development_only",
       "receipt": "evaluation/results/doclaynet-development-20261213/observed/summary.json",
       "unseen_test_eligible": false
+    },
+    {
+      "dataset_id": "maven_ere_1_0",
+      "revision": "ac81a9711a69f43f55bfbc50b3bb573fd11c64b0",
+      "archive_sha256": "e7053ef322bcfcc7b89c02d86677a0e182bca472b881b91741d9db1cd13792b9",
+      "scope": "first_128_train_and_first_32_validation_documents_general_domain_development_only",
+      "train_documents": 128,
+      "validation_documents": 32,
+      "train_positive_temporal_pairs": 66297,
+      "validation_positive_temporal_pairs": 12571,
+      "reference_condition": "Gold candidate endpoints, orientation, coreference and TIMEX spans supplied; six-way relation classification only.",
+      "metadata_inspection_documents": 4480,
+      "structurally_audited_training_documents": 128,
+      "unseen_test_eligible": false,
+      "receipt": "evaluation/results/temporal-data-review-20261213/observed/summary.json",
+      "execution_receipt": "evaluation/results/temporal-data-review-20261213/classical-observed/summary.json"
     }
   ],
   "previous_register_update": {
     "updated_on": "2026-12-02",
     "update_scope": "Four document candidates checked on 2 December 2026 Australia/Brisbane; earlier entries retain their previous observation dates."
+  },
+  "previous_register_update_20261213_engineering": {
+    "register_version": "0.3.0",
+    "scope": "Component dataset candidates plus one acquired and inspected DocLayNet patent training shard for layout development. No clinical temporal collection or unseen benchmark is admitted.",
+    "downloaded_dataset_count": 1,
+    "update_scope": "Scoped admission of one inspected DocLayNet patent training shard for layout development, source/runtime/failure receipts and HDC aggregate metadata recheck; other candidate-specific observation dates remain historical."
   }
 }

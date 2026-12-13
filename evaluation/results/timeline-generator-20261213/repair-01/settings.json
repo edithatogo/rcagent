@@ -1,0 +1,64 @@
+{
+  "arm_id": "qwen35-08b-generator-native-v2",
+  "attention": "eager",
+  "batches": [
+    [
+      "ambiguous-availability",
+      "canonical",
+      "conflicting-event"
+    ],
+    [
+      "missing-availability",
+      "missing-event",
+      "narrative"
+    ],
+    [
+      "negated",
+      "planned",
+      "quoted-unrelated-time"
+    ],
+    [
+      "record-only",
+      "reversed-fields",
+      "unicode"
+    ]
+  ],
+  "device": "cpu",
+  "do_sample": false,
+  "dtype": "bfloat16",
+  "enable_thinking": false,
+  "max_new_tokens": 192,
+  "maximum_input_tokens": 2048,
+  "native_load_profile_sha256": "f0a9cf2e2686fee562de19a154eb074dc929070350a9d46ce607f08128568272",
+  "num_beams": 1,
+  "prompt": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+  "quantisation": "none",
+  "repair_of_plan_fingerprint": "sha256:fbde4ac3c9d28e5cd6db9ef09396e343e97973b100bf65d47ed77f3f57d625a4",
+  "repo_id": "Qwen/Qwen3.5-0.8B",
+  "resource_limits": {
+    "hard_memory_containment": false,
+    "minimum_host_available_bytes": 4294967296,
+    "rss_bytes": 4831838208,
+    "rss_sampling_seconds": 0.05,
+    "threads": 4,
+    "worker_timeout_seconds": 120
+  },
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "runtime": {
+    "psutil": "7.2.2",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.23.0"
+  },
+  "schema_version": "timeline-generator-settings-1.0",
+  "terminal_eos_ids": [
+    248044,
+    248046
+  ],
+  "terminal_eos_required": true,
+  "tokenizer_eos_token_id": 248046,
+  "tokenizer_pad_token_id": 248044,
+  "training_performed": false,
+  "vision_input": false
+}

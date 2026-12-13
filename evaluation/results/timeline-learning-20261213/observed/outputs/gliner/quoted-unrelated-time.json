@@ -1,0 +1,72 @@
+{
+  "case_id": "quoted-unrelated-time",
+  "details": {
+    "mapping": "exact original character spans converted to UTF-8 byte spans; no boundary or clock repair",
+    "raw": {
+      "entities": {
+        "availability_time": [
+          {
+            "confidence": 0.9981513619422913,
+            "end": 189,
+            "start": 169,
+            "text": "2020-01-23T11:00:00Z"
+          }
+        ],
+        "event_time": [
+          {
+            "confidence": 0.9922486543655396,
+            "end": 46,
+            "start": 26,
+            "text": "2020-01-23T09:00:00Z"
+          }
+        ],
+        "recording_time": [
+          {
+            "confidence": 0.9946200847625732,
+            "end": 144,
+            "start": 124,
+            "text": "2020-01-23T10:00:00Z"
+          }
+        ]
+      }
+    },
+    "unmatched_entities": []
+  },
+  "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+  "prediction_seconds": 0.06838688999960141,
+  "process_peak_rss_bytes": 1152204800,
+  "scores": [
+    {
+      "candidate_id": "sha256:a753a5e32711c891296acaa79bdcacf36f9478a35b02446693120d2df94855fe",
+      "case_id": "quoted-unrelated-time",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.9922486543655396,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    },
+    {
+      "candidate_id": "sha256:b5ee7cc27a83b67171c5269df43dd5b12f5baccb60591416c44bfb20c80ba38f",
+      "case_id": "quoted-unrelated-time",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.9946200847625732
+      }
+    },
+    {
+      "candidate_id": "sha256:fd715c3aa9fb53f94af0784c950a88f2f2698eeb9cd815e29714835265ae26fa",
+      "case_id": "quoted-unrelated-time",
+      "scores": {
+        "availability_time": 0.9981513619422913,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    }
+  ],
+  "status": "completed",
+  "view_fingerprint": "sha256:ae028aca44db7f219768e328faffbacaafff75e2301e4def04565282df491ca2"
+}

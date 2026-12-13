@@ -49,8 +49,17 @@ The [13 December follow-up](./reconciliation/20261213-document-timeline.md)
 adds bounded DocLang projection, an exclusive synthetic runner and an inspected
 DocLayNet patent training slice with complete page/annotation accounting. It
 also reconciles received documentation and regression PRs #239, #260 and #261.
-The HDC case-text/temporal bundle, broader document qualification and learned
-local/frontier comparisons remain open. Existing historical receipts are retained.
+At that checkpoint, the HDC case-text/temporal bundle, broader document
+qualification and learned local/frontier comparisons remained open. Existing
+historical receipts are retained.
+
+The [13 December empirical pilot](./reconciliation/20261213-timeline-empirical-pilot.md)
+adds actual train-only clock learning, a pinned small pretrained extractor and
+a compact generator with initial failures and invalid outputs retained,
+paired native/Docling ingestion-loss measurements and a labelled MAVEN-ERE
+development comparison. All attempted cases, unknown overclaims and the
+classical model's negative accuracy comparison are retained. Tracks 19/20 remain
+in progress for broader clinical, frontier and target-device qualification.
 
 ## Execution Records
 

@@ -1,0 +1,82 @@
+{
+  "schema_version": "independent-development-review-1.0",
+  "reviewed_on": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": "timeline_remaining_20261213",
+  "disposition": "accepted_for_stated_development_scope",
+  "blocking_findings": [],
+  "review_activity": {
+    "pre_execution_source_and_evaluator_review": true,
+    "post_execution_retained_byte_and_ledger_review": true,
+    "downstream_parser_replay": true,
+    "model_inference_rerun": false,
+    "native_pdf_extraction_rerun": false,
+    "model_output_tuning": false
+  },
+  "reviewed_artifacts_sha256": {
+    "evaluate.py": "8e4e423c52cd47ca7d330e7b39d3b60a387db9ffa1003a96854fe8f0f789366c",
+    "observed/evaluation.json": "76d5679509431fa6be8178acb1b6b482c8e95dfb7ed0555e2936e6a50b7cf4f4",
+    "observed/execution-summary.json": "11a79974c6c4187cb0a40c3a9b14836dd9f403bef843d7aa56ebe4c4e99db406",
+    "observed/run-inspection.json": "4c2098908f235e5e1ffd857539c2f28ccd200084ddbd35f4801be1b3c2f83ea7",
+    "observed/archive-replay.json": "7d5f75304671896455fca6352cce32515c26fbad0b2ba65ac03d697d1bfc4973",
+    "run-plan.json": "7578ba3c9b083b19bece01eb3f4070ceb19bc8e7efcf1760d9efa87c0657b4da",
+    "post-run-plan.json": "977ea54c1eb272cb5f716a1dff8e6423c59577196b990e740780a8ba7f405416",
+    "protocol.json": "17707b2dd08d17a222e31a14faabde15aad2dbe2602894cdcf516291f76c2900",
+    "reference.json": "c3c184452494afbfd4d89d18b9a35ef1440776b902dbe254e4d1fc925e2c1cfa",
+    "authoring.json": "16087e2da23615233f3d6d4d12e849ede025fa80d0e6d84240f4867cc1ef1677"
+  },
+  "frozen_bindings": {
+    "source_plan_commit": "1720b9912b3a114c8f071d0b6c6674a3d316e70f",
+    "source_plan_fingerprint": "sha256:0c422da344ba2eb685e2c8a16b0e7b6c63119fa5c90859e7c8399616756e71ac",
+    "source_plan_artifacts_rehashed": 45,
+    "post_plan_commit": "0596d523d28ad0d2388a96375ca6cd9f4923cebf",
+    "post_plan_fingerprint": "sha256:2c461a4f1b39675b975683a1f331eabf14abff31d6e94754f9dc99affa36b060",
+    "post_plan_artifacts_rehashed": 21,
+    "both_committed_plan_blobs_match_published_bytes": true,
+    "all_artifact_sizes_and_hashes_match": true
+  },
+  "published_checksum_snapshot": {
+    "bundle_entries_verified": 117,
+    "fixture_entries_verified": 15,
+    "mismatches": 0,
+    "scope": "Checksum entries present before adding this independent review; later publication may extend the checksum files."
+  },
+  "ledger_review": {
+    "source_attempts": 12,
+    "postprocessing_attempts": 6,
+    "all_start_and_result_fingerprints_match": true,
+    "all_attempts_captured_with_exit_zero": true,
+    "all_stdout_and_stderr_hashes_and_lengths_match": true,
+    "captured_stdout_matches_producer_receipts": true,
+    "all_raw_doclang_and_generated_token_descriptors_match": true,
+    "all_model_attempts_end_with_eos": true,
+    "token_budget_stops": 0,
+    "summary_per_attempt_resource_values_match_receipts": true,
+    "method": "Read-only canonical ledger validation on archived files. The live runner's private-directory admission guard is not treated as an archive-reader contract; no archived permissions were changed."
+  },
+  "recomputed_results": {
+    "observation_rows": 18,
+    "cases_per_arm": 6,
+    "authored_style_families": 1,
+    "arms": ["original-text", "native-pdfium", "docling-500m"],
+    "per_arm": {
+      "exact_paragraphs": 6,
+      "reference_characters": 621,
+      "character_edits": 0,
+      "known_correct_slots": 23,
+      "unknown_abstained_slots": 7,
+      "known_slot_loss_from_original": 0
+    },
+    "retained_raw_text_and_paragraph_hashes_match": true,
+    "strict_doclang_source_and_derivative_provenance_matches": true,
+    "all_replayed_parser_outputs_match_retained_evaluation": true,
+    "all_returned_utf8_witnesses_bind_their_own_derivative": true
+  },
+  "scope_and_limits": [
+    "The six pages form one authored, visible style family and use easy, short, legible text. This is not an independent clinical or broad document qualification set.",
+    "Whitespace-only reconstruction is declared and applied equally. Characters, punctuation, dates and reading order are not repaired. The preserved two-column order is the author's declared order for this document only.",
+    "Unknown-slot abstention is separate from known-slot recovery. Negated and planned assertions do not establish that an event occurred.",
+    "Resource observations are per-process container measurements with warmed files. Sampled RSS protection is not hard memory or descendant containment, and this review is not external execution attestation.",
+    "No residual transcription or downstream slot error was observed on this fixture. That supplies no measured advantage for a 2B, Vision or visual-retrieval challenger and no evidence of equivalence on difficult documents."
+  ]
+}

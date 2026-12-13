@@ -1,0 +1,34 @@
+{
+  "admission": "Require terminal EOS and strict JSON shape, duplicate-key rejection and supplied clock witness IDs. Remove only terminal EOS for decoding, never repair malformed output. Existing scorer judges values and evidence correctness.",
+  "combined_case_arm_attempts": 60,
+  "decode_policy": "Greedy, nonthinking, 192 maximum output tokens; this is not a reproduction of publisher sampling-based benchmarks.",
+  "exploratory_extension": true,
+  "extended_manifest_fingerprint": "sha256:2760af9d2089ec7971efc3f1c1cab0464f1c11773f2f6d186290353395d88d00",
+  "failure_accounting": "Every case retained; missing cases inherit timeout when the supervisor reports a deadline, otherwise failure. Invalid raw output remains visible and receives no repaired predictions.",
+  "historical_four_arm_result_sha256": "d84a6426dd552708fb1c3b7115eb62b0c446ab164d04cf0a46a3930be966d5bf",
+  "limitations": [
+    "Visible synthetic development only; supplied clock witnesses, not event discovery.",
+    "Authored templates and fixed 09/10/11 role-hour values can confound results.",
+    "Negated/planned timestamps are assertion attributes, not proof of occurrence.",
+    "A single untuned generator and four sequential three-case worker processes; no calibration or tuning.",
+    "No clinical, independent-family, frontier, consumer-laptop or hosted-Actions qualification."
+  ],
+  "new_case_arm_attempts": 12,
+  "new_worker_processes": 4,
+  "no_retry_or_tuning_after_outcomes": true,
+  "original_manifest_fingerprint": "sha256:5d7476ffea4730903a13423487886d44a8d576197b00c095bf25950a57a8c64c",
+  "original_views_identical": true,
+  "reason": "The historical four-arm development result already exists; this is an explicitly new fifth generator arm, not a preregistered five-arm superiority test.",
+  "resource_limits": {
+    "hard_memory_containment": false,
+    "minimum_host_available_bytes": 4294967296,
+    "rss_bytes": 4831838208,
+    "rss_sampling_seconds": 0.05,
+    "threads": 4,
+    "worker_timeout_seconds": 120
+  },
+  "run_plan_fingerprint": "sha256:fbde4ac3c9d28e5cd6db9ef09396e343e97973b100bf65d47ed77f3f57d625a4",
+  "schema_version": "timeline-generator-protocol-1.0",
+  "status": "prepared_before_generator_execution",
+  "trial_count": 1
+}

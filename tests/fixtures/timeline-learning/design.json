@@ -1,0 +1,271 @@
+{
+  "profile": {
+    "schema_version": "timeline-learning-pilot-1.0",
+    "features": "clock-context-1.0: 80 source characters before and 40 after, ISO values masked",
+    "classical": {
+      "vectorizer": "TfidfVectorizer",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "estimator": "LogisticRegression",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "random_state": 0
+    },
+    "selection": "unique positive role-score winner; unique role candidate; ambiguity abstains",
+    "scope": "visible authored single-event clock-role development; supplied witnesses; not event discovery or an independent clinical holdout"
+  },
+  "recipe": [
+    {
+      "case_id": "train-01",
+      "partition": "train",
+      "template": "[Clinician A] performed \"handover\" at {E}; recorded at {R}; available to [RN B] at {A}. File exported at {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-02",
+      "partition": "train",
+      "template": "Event time: {E}. Recording time: {R}. Availability time for [RN B]: {A}. Template revision: {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-03",
+      "partition": "train",
+      "template": "The observation occurred at {E}. The note was recorded at {R}. It became available to [Clinician B] at {A}. Backup ran at {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-04",
+      "partition": "train",
+      "template": "At {E}, [RN A] checked the chart. At {R}, [RN A] documented that check. At {A}, [RN B] could access the note. The export date was {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-05",
+      "partition": "train",
+      "template": "Available to [RN B] at {A}; recorded at {R}; [Clinician A] performed \"review\" at {E}. A footer was printed at {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-06",
+      "partition": "train",
+      "template": "Recording time: {R}. Event time: {E}. Availability time for [Clinician B]: {A}. File metadata time: {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-07",
+      "partition": "train",
+      "template": "The check happened at {E}; documentation was entered at {R}; the record was released to [RN B] at {A}. A test clock read {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-08",
+      "partition": "train",
+      "template": "[RN A] did not perform \"transfer\" at {E}; recorded at {R}; available to [Clinician B] at {A}. Software build time: {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-09",
+      "partition": "train",
+      "template": "[Clinician A] planned \"review\" at {E}; recorded at {R}; available to [RN B] at {A}. The archive was created at {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-10",
+      "partition": "train",
+      "template": "The event occurred at {E}; note entry was at {R}; recipient access began at {A}. Unrelated file creation: {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-11",
+      "partition": "train",
+      "template": "The note became available to [RN B] at {A}. The documented event occurred at {E}. The author recorded it at {R}. Archive timestamp: {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "train-12",
+      "partition": "train",
+      "template": "Event time = {E}; recording time = {R}; availability time = {A}. The unrelated sample timestamp is {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "canonical",
+      "partition": "test",
+      "template": "[Clinician A] performed \"handover\" at {E}; recorded at {R}; available to [RN B] at {A}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "negated",
+      "partition": "test",
+      "template": "[RN A] did not perform \"review\" at {E}; recorded at {R}; available to [Clinician B] at {A}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "planned",
+      "partition": "test",
+      "template": "[Clinician A] planned \"transfer\" at {E}; recorded at {R}; available to [RN B] at {A}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "narrative",
+      "partition": "test",
+      "template": "The observation occurred at {E}. The note was recorded at {R}. It became available to [RN B] at {A}. The export ran at {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "reversed-fields",
+      "partition": "test",
+      "template": "Availability time for [RN B]: {A}. Recording time: {R}. Event time: {E}. File export time: {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "unicode",
+      "partition": "test",
+      "template": "A note headed “naïve café” states: the check happened at {E}; documentation was entered at {R}; the record was released to [RN B] at {A}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "missing-event",
+      "partition": "test",
+      "template": "The event time is unknown. The note was recorded at {R} and became available to [RN B] at {A}. The file was created at {N}.",
+      "literal_clock_bindings": {
+        "event_time": null,
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "missing-availability",
+      "partition": "test",
+      "template": "The observation occurred at {E}. The note was recorded at {R}. No recipient availability time is supplied. Backup time: {N}.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": null
+      }
+    },
+    {
+      "case_id": "ambiguous-availability",
+      "partition": "test",
+      "template": "[Clinician A] performed \"review\" at {E}; recorded at {R}; available to [RN B] at {A}; available to [RN C] at {N}. No recipient was selected for this question.",
+      "literal_clock_bindings": {
+        "event_time": "E",
+        "recording_time": "R",
+        "availability_time": null
+      }
+    },
+    {
+      "case_id": "conflicting-event",
+      "partition": "test",
+      "template": "One account puts the event at {E}; another puts the same event at {N}. Neither account is preferred. Recorded at {R}; available to [RN B] at {A}.",
+      "literal_clock_bindings": {
+        "event_time": null,
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "quoted-unrelated-time",
+      "partition": "test",
+      "template": "A training example quotes {E}, which is not this event time. The actual event time is unknown. Recorded at {R}; available to [RN B] at {A}.",
+      "literal_clock_bindings": {
+        "event_time": null,
+        "recording_time": "R",
+        "availability_time": "A"
+      }
+    },
+    {
+      "case_id": "record-only",
+      "partition": "test",
+      "template": "Recording time: {R}. Event and recipient availability times are unknown. A software build completed at {N}.",
+      "literal_clock_bindings": {
+        "event_time": null,
+        "recording_time": "R",
+        "availability_time": null
+      }
+    }
+  ],
+  "partition_semantics": "Train labels fit the classical arm; test is a visible development scoring partition, never a sealed scientific holdout. Two authored wording-family declarations do not establish independent sampled families.",
+  "expected_counts": {
+    "train_cases": 12,
+    "test_cases": 12,
+    "training_known_roles": 36,
+    "test_known_slots": 29,
+    "test_unknown_slots": 7,
+    "test_case_arm_attempts": 48
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "independent-development-review-1.0",
+  "reviewed_on": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": "timeline_remaining_20261213",
+  "disposition": "accepted_for_stated_development_scope",
+  "blocking_findings": [],
+  "review_activity": {
+    "source_and_plan_inspection": true,
+    "independent_read_only_archive_reconstruction": true,
+    "second_model_fit": false,
+    "model_inference": false,
+    "tuning": false,
+    "raw_source_or_feature_publication": false
+  },
+  "reviewed_artifacts_sha256": {
+    "archive_outside_repository": "e7053ef322bcfcc7b89c02d86677a0e182bca472b881b91741d9db1cd13792b9",
+    "sources.json": "aff2400716bb02ee75f3f045d4deef8817e4cf36abe10d5313130798e8e8723d",
+    "inspection-plan.json": "6ed728214c9d2a80dce867ed684f1138dbc3e9fb09a7ec006486233af9746876",
+    "inspect_archive.py": "940ee1b874440f3880eab3df4742d3b75456ac0b8c92fa50e3596e4582b8bff5",
+    "observed/summary.json": "c3f71b38b255d702e7e2979643b35a8adc2c65c4adf6d9a712ea14972fe8c956",
+    "classical-plan.json": "6ee48a5891935c34e89a8813280f1a5ca3bb4c1996efb757b4b85965fbe912f0",
+    "classical.py": "1a9a0fffda6be2585b38315326dcb972f9c419bab8ef71b0e8eb942cc052a74a",
+    "classical-observed/start.json": "cfd8c6098f5665c53b902180db935ae12a7a55e6069eea514df5f40c73cc5e4c",
+    "classical-observed/summary.json": "95e3972cfdfcb60b54b375aa38b04cbce3707c0384f9dc52cca5ed9e96910bd6",
+    "classical-observed/document-ledger.json": "b08c65fe9ef485f3a4521cfe97baca2971ab5dc453a9025b89b60a7be3a31ee5",
+    "classical-observed/per-document-scores.json": "c9edebc73e19ecb8a00f1b551f62ff06199db012192eb48d77468dc22345058c",
+    "README.md": "de5ab17c4b5c810c64db3b42a9b08ceb6991075ec71e652376867a1ec6a443ff"
+  },
+  "checksum_snapshot": {
+    "sha256": "076c5c01e829a5bfdd136217b71a04a8776a1802ca35d91f0226b00bbdc7a17c",
+    "entries_verified": 19,
+    "mismatches": 0,
+    "scope": "SHA256SUMS before adding this independent review; later publication may extend the checksum file."
+  },
+  "source_observations": {
+    "repository_revision": "ac81a9711a69f43f55bfbc50b3bb573fd11c64b0",
+    "captured_readme_sha256": "2e62a151dbfabfba853e0783fcdf08070882d949caa6c0355c73387b1c63dad0",
+    "captured_license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "captured_download_script_sha256": "843c39407e766cd48af70136131758037b3afaaa591cab71b6a7116e1a27b323",
+    "primary_sources_checked": [
+      "https://github.com/THU-KEG/MAVEN-ERE/tree/ac81a9711a69f43f55bfbc50b3bb573fd11c64b0",
+      "https://aclanthology.org/2022.emnlp-main.60.pdf",
+      "https://aclanthology.org/2024.findings-emnlp.651.pdf"
+    ],
+    "finding": "Captured primary-source hashes match. The repository carries GPLv3; the 2024 authors' follow-up explicitly identifies MAVEN-ERE as GPLv3. The original 2022 ethics section identifies underlying MAVEN CC BY-SA 4.0 and Wikipedia CC BY-SA 3.0. The bundle preserves those distinct observations and makes no blanket distribution-compatibility claim."
+  },
+  "independent_reconstruction": {
+    "metadata_rows_exactly_matched": 4480,
+    "split_rows": {"train": 2913, "valid": 710, "test": 857},
+    "all_three_member_bytes_and_hashes_matched": true,
+    "within_and_cross_split_exact_identity_checks_matched": true,
+    "test_relation_ground_truth_absent": true,
+    "selected_train_documents": 128,
+    "selected_validation_documents": 32,
+    "selected_rejected_documents": 0,
+    "training_positive_pairs": 66297,
+    "validation_positive_pairs": 12571,
+    "selected_source_span_bounds_and_literal_mentions_matched": true,
+    "duplicate_or_conflicting_selected_oriented_pairs": 0,
+    "training_and_validation_feature_hashes_matched": true,
+    "training_and_validation_reference_hashes_matched": true,
+    "all_selected_document_ledger_counts_matched": true,
+    "both_control_prediction_hashes_and_confusion_matched": true,
+    "all_confusion_accuracy_coverage_f1_and_ece_arithmetic_matched": true,
+    "training_prior_brier_log_loss_and_probability_hash_matched": true,
+    "both_seeded_paired_document_bootstrap_intervals_matched_exactly": true
+  },
+  "scope_and_limits": [
+    "The task is conditioned on publisher-provided positive pairs, their orientation, and gold event/coreference/TIMEX identities and spans. It does not measure detection, unlabelled-pair false positives, open-world recall, or end-to-end timelines.",
+    "The vectorizer and classifier fit training feature text and labels only. Six classes remain in scoring, including BEGINS-ON with zero validation support; absent annotations are never fabricated as negative labels.",
+    "The learned arm's lower accuracy and worse Brier/log loss than the training-majority control are retained alongside its higher macro F1.",
+    "Learned coefficient and probability hashes are observed execution receipts. Their arrays are not published, and this review did not independently regenerate them by a second fit. Learned probability Brier/log loss therefore received source review, not independent array-level recomputation.",
+    "Exact document and title separation does not exclude near duplicates, topic dependence or pretrained-model contamination. The visible slice and document-bootstrap intervals remain development evidence.",
+    "All timings and RSS observations concern this container. No consumer-laptop, GitHub Actions, frontier-model or clinical qualification follows."
+  ]
+}

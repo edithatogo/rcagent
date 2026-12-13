@@ -1,0 +1,62 @@
+{
+  "schema_version": "maven-ere-classical-development-1.0",
+  "declared_on": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "archive_sha256": "e7053ef322bcfcc7b89c02d86677a0e182bca472b881b91741d9db1cd13792b9",
+  "inspection_plan_sha256": "6ed728214c9d2a80dce867ed684f1138dbc3e9fb09a7ec006486233af9746876",
+  "inspection_script_sha256": "940ee1b874440f3880eab3df4742d3b75456ac0b8c92fa50e3596e4582b8bff5",
+  "training_selection": "First 128 rows in original MAVEN_ERE/train.jsonl order",
+  "evaluation_selection": "First 32 rows in original MAVEN_ERE/valid.jsonl order",
+  "test_usage": "None beyond the prior all-split metadata and byte-hash inventory",
+  "task": "Classify the publisher-supplied oriented positive event/TIMEX relation candidates among six temporal classes",
+  "classes": ["BEFORE", "BEGINS-ON", "CONTAINS", "ENDS-ON", "OVERLAP", "SIMULTANEOUS"],
+  "representation": "For each endpoint choose its earliest source mention by sentence/token-start/token-end/id. Concatenate left_kind, left_trigger, right_kind, right_trigger, left_sentence and right_sentence with fixed newline field labels. Event/TIMEX identities, event type IDs, relation labels and source split are never feature text. Both candidate endpoints and event/coreference/TIMEX spans are supplied annotations.",
+  "vectorizer": {
+    "class": "sklearn.feature_extraction.text.TfidfVectorizer",
+    "analyzer": "word",
+    "ngram_range": [1, 2],
+    "lowercase": true,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "norm": "l2",
+    "use_idf": true,
+    "smooth_idf": true,
+    "sublinear_tf": false,
+    "min_df": 1,
+    "max_df": 1.0,
+    "max_features": null,
+    "fit_on": "training pair feature texts only"
+  },
+  "classifier": {
+    "class": "sklearn.linear_model.LogisticRegression",
+    "solver": "lbfgs",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000,
+    "tol": 0.0001,
+    "random_state": 0,
+    "fit_intercept": true
+  },
+  "controls": [
+    "Training-majority class for every evaluation candidate; probability vector is the training empirical class distribution",
+    "Source-order control: BEFORE when left earliest source position precedes right, otherwise abstain; abstentions retain the full reference denominator"
+  ],
+  "validation_policy": "Reject duplicate or conflicting labelled pairs and failed span/endpoint integrity for the whole affected document, retaining rejection reasons and raw candidate counts. Report every selected document; no retry or tuning after scores.",
+  "metrics": [
+    "Raw selected document and per-class candidate denominators, exclusions and failures",
+    "Accuracy over all eligible positive candidates, macro F1 across all six labels, coverage, covered accuracy and confusion with ABSTAIN column",
+    "Per-document paired accuracy differences and 1000 document-bootstrap percentile intervals with seed 0",
+    "Multiclass Brier sum-of-squares, log loss and 10 equal-width confidence-bin ECE for logistic and training-prior controls",
+    "Actual fit/prediction wall time and process peak RSS; container observation, not laptop or hosted Actions qualification"
+  ],
+  "runtime_versions": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.0",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "numerical_thread_limit": 2,
+  "network_during_fit": "No network used by this script; no enforced network sandbox is claimed",
+  "raw_payloads_in_repository": false,
+  "qualification": "Visible development on general-domain Wikipedia narratives; conditioned on gold candidate endpoints/spans and only published positive relation pairs. No event detection, open-world relation recall, incident timeline or clinical validation, no model-training contamination exclusion, no frontier comparison. Class weighting and ECE do not constitute validated calibration."
+}

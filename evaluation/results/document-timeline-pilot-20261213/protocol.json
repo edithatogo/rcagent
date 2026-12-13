@@ -1,0 +1,104 @@
+{
+  "schema_version": "document-timeline-pilot-protocol-1.0",
+  "reference_sha256": "c3c184452494afbfd4d89d18b9a35ef1440776b902dbe254e4d1fc925e2c1cfa",
+  "run_plan_fingerprint": "sha256:0c422da344ba2eb685e2c8a16b0e7b6c63119fa5c90859e7c8399616756e71ac",
+  "attempts": 12,
+  "cases": 6,
+  "families": 1,
+  "arms": [
+    "native-pdfium",
+    "granite-docling-v2-500m"
+  ],
+  "model": {
+    "id": "ibm-granite/granite-docling-v2-500m",
+    "revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+    "dtype": "float32",
+    "quantisation": "none",
+    "device": "cpu",
+    "runtime": {
+      "python": "3.12.16",
+      "transformers": "5.23.0",
+      "torch": "2.14.1+cpu"
+    },
+    "prompt": "<doclang>",
+    "max_new_tokens": 512,
+    "greedy": true,
+    "processor": {
+      "fine_route": false,
+      "min_patches": 1,
+      "max_patches": 1,
+      "dense_max_patches": 0
+    },
+    "input_frame": [
+      1024,
+      1024
+    ],
+    "model_tile": [
+      512,
+      512
+    ],
+    "transform": "full-page bicubic resize, no crop/padding/rotation",
+    "threads": 4
+  },
+  "postprocessor": {
+    "docling-core": "2.109.0",
+    "doclang": "0.10.1",
+    "terminal_token_removal": "exactly one terminal <|end_of_text|>",
+    "xml_repair": false,
+    "byte_limit": 16384,
+    "depth_limit": 16,
+    "element_limit": 256
+  },
+  "downstream_view": "Replace every run of Unicode whitespace with one ASCII space; strip ends; no other repair. Retain raw text and fresh view hashes/spans.",
+  "evaluation": {
+    "known_targets": "Exact actor, assertion and event/recording/availability clock literals in frozen reference; null targets remain unknown.",
+    "loss": "Paired change in correctly recovered known target count, denominator fixed before execution; retain every missing/rejected/truncated/failed output.",
+    "unknown": "Report answered unknown slots separately; never count abstention as recovered known information.",
+    "transcription": "Exact paragraph-view equality and character edit distance, separately from target recovery.",
+    "order": "Sixth page has left-column then right-column authored order; no post-output rearrangement or repair.",
+    "not_scored": [
+      "clinical truth",
+      "policy applicability",
+      "recipient reading/entitlement",
+      "generalisation",
+      "model ranking"
+    ]
+  },
+  "resources": {
+    "per_attempt_timeout_seconds": 120,
+    "model_sampled_rss_ceiling_bytes": 5368709120,
+    "available_memory_reserve_bytes": 1073741824,
+    "memory_poll_seconds": 0.2,
+    "memory_control": "in-process watchdog, not hard memory isolation",
+    "peak_rss": "POSIX getrusage process maximum on this Linux container",
+    "coldness": "new process for each attempt; model/page integrity hashing warms OS file cache",
+    "repeated_trials": 1,
+    "target_laptop_or_actions": false
+  },
+  "source_authoring": "All visible invented pages share one style family. One source-authoring API failure was corrected before any extraction; retained separately.",
+  "post_output_tuning": false,
+  "model_executed_before_freeze": false,
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "core_python": "3.15.2"
+  },
+  "status": "awaiting_independent_review_and_git_freeze_before_execution",
+  "prior_run_plan_fingerprints": [
+    {
+      "fingerprint": "sha256:62dd62b6d6c2f99b6c6cf1b8ed3c10ceb07fd96c55c73c48fe4a997a950e2239",
+      "state": "frozen_but_never_executed",
+      "superseded_before_execution_reason": "Independent pre-execution review required binding the evaluator and consumed interpretation/provenance helpers before model output was available.",
+      "archive": "pre-evaluator-plan/"
+    }
+  ],
+  "evaluator": {
+    "path": "evaluate.py",
+    "sha256": "8e4e423c52cd47ca7d330e7b39d3b60a387db9ffa1003a96854fe8f0f789366c",
+    "source_hashes_bound_in_run_plan": true,
+    "model_reconstruction": "Existing project_doclang_page follows positional flat text body refs. Reject groups/tables/pictures/nested/multipage structures; no fallback parser.",
+    "execution_identity_chain": "Native input PDF and output descriptor; inference input PNG, model revision, EOS, raw descriptor; postprocessor raw input and export descriptor all checked before scoring.",
+    "field_selection": "Only one recognised source segment/annotation; one resolved clock per role; all other fields abstain; targets never passed to link_narrative."
+  },
+  "device_receipt": "setup/device.json"
+}

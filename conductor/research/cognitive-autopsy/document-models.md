@@ -101,3 +101,34 @@ advance DE03 without promoting any candidate or the discovery-only runtime regis
 - [Embedding Vision R2 publisher card](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
 - [Docling technical report](https://arxiv.org/html/2611.37727v1)
 - [IBM release announcement](https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work)
+
+## Paired ingestion pilot — 13 December 2026
+
+The [new document experiment](../../../evaluation/results/document-timeline-pilot-20261213/README.md)
+freezes six invented one-page documents and 30 reference slots before the
+producer. Original text, native PDFium extraction and pinned 500M DocLang output
+remain separate source identities with fresh UTF-8 witnesses. Strict upstream
+deserialisation and the reviewed flat-page projection retain the page mapping;
+only whitespace is collapsed for paragraph reconstruction.
+
+All three conditions recovered 23 of 23 known slots and abstained on all seven
+unknown slots. Both extracted conditions reconstructed all six reference
+paragraphs exactly after that declared whitespace operation: zero character
+edits over 621 reference characters and zero downstream known-slot loss.
+All six model generations reached EOS without truncation. Raw generations,
+postprocessing, complete attempt receipts and an independent archived replay are
+retained; no output-based prompt or model tuning was performed.
+
+The 500M CPU FP32 runs used a single coarse 512-square tile from each full
+1024-square page. Generation took 4.147–10.441 seconds and maximum observed
+process RSS was 3,851,603,968 bytes (about 3.59 GiB). Native extraction took
+0.021–0.035 seconds inside its producer, with maximum RSS 35,889,152 bytes.
+These are single container trials with warm file caches, not laptop or hosted
+Actions performance qualification. Six easy pages in one authored style family
+do not establish broader geometry, scan, table, handwriting or clinical accuracy.
+
+No residual error on this fixture justifies a 2B, targeted Vision 5.0 or visual
+embedding run. Those exact registered candidates remain conditional. The next
+useful document experiment needs a separately frozen challenge set with complex
+structures and actual residual errors; it should preserve the same original,
+native and derived-text downstream denominator.

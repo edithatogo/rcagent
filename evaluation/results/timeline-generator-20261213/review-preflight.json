@@ -1,0 +1,100 @@
+{
+  "schema_version": "independent-generator-preflight-review-1.0",
+  "reviewed_on": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": "timeline_remaining_20261213",
+  "disposition": "accepted_for_declared_exploratory_execution_after_source_freeze",
+  "blocking_findings_remaining": [],
+  "model_loaded_during_review": false,
+  "model_inference_during_review": false,
+  "training_during_review": false,
+  "plan_fingerprint": "sha256:fbde4ac3c9d28e5cd6db9ef09396e343e97973b100bf65d47ed77f3f57d625a4",
+  "manifest_fingerprint": "sha256:2760af9d2089ec7971efc3f1c1cab0464f1c11773f2f6d186290353395d88d00",
+  "reviewed_artifacts_sha256": {
+    "common.py": "5b58b6eb52d83ce22fee35a7acea69e2a97f9a5cb56bd1b91eb1ceb88beef3d1",
+    "worker.py": "b93d8446458e430b00fe335d10faab2d7973f8cc148045c2490556de80fda216",
+    "evaluate.py": "6b1a0780443ef98c9ea579a988c7cadac427267bfe1b9e1fdce516ed7ced35f8",
+    "prepare_run.py": "be59e7af9147f954260fa03c366a63b6477d6668d0ae77c25b1f250140eafb24",
+    "execute_run.py": "1367dc2e26e2c9d73f680bd7cb879ef7dcf558bbfc0328466e1f9bed5c967ce4",
+    "settings.json": "d73abeba40a7103a8301e7c8e6ad6b627698ba176e20d0efd8d0745a0fa3b0d5",
+    "protocol.json": "334e35e2c3bc98d430fc0f8d14095250af24a4484719b0774110d0e76cf0247e",
+    "run-plan.json": "9b6177ed0f54d77f303f592c61ac5aa58ee12486a8644e078164d5e37198bff9",
+    "inputs/messages.json": "e6143e0d495aa55e6106469ad2cbccb4822b521703264c96605ad57f9f8329cd"
+  },
+  "source_and_input_checks": {
+    "plan_artifact_sizes_and_hashes_verified": 47,
+    "public_model": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "publisher_license_observation": "apache-2.0",
+    "native_architecture": "Qwen3_5ForConditionalGeneration",
+    "weight_bytes": 1746942600,
+    "weight_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "weight_hash_matches_pinned_publisher_lfs": true,
+    "independently_counted_safetensors_parameters": 873438784,
+    "safetensors_parameter_dtypes": {"F32": 2592, "BF16": 873436192},
+    "safetensors_payload_size_matches_header_offsets": true,
+    "prepared_source_only_prompts_reconstructed": 12,
+    "actual_tokenizer_input_fingerprints_reproduced": 12,
+    "input_token_count_range": [418, 578],
+    "references_family_ids_and_case_metadata_enter_messages": false,
+    "original_source_query_views_unchanged": true,
+    "manifest_change_is_only_fifth_arm_addition": true,
+    "historical_48_attempt_comparison_reproduced_exactly": true
+  },
+  "completion_policy": {
+    "tokenizer_eos_token_id": 248046,
+    "tokenizer_eos_token": "<|im_end|>",
+    "tokenizer_pad_token_id": 248044,
+    "model_config_text_eos_token_id": 248044,
+    "accepted_terminal_token_ids": [248044, 248046],
+    "both_terminal_ids_verified_with_actual_pinned_tokenizer": true,
+    "framing": "Remove exactly one accepted terminal token for JSON decoding. Verify both raw and JSON strings against retained-token decoding. No repair or alternate parse.",
+    "token_budget_without_terminal_token": "invalid_with_raw_output_retained"
+  },
+  "admission_and_failure_checks": {
+    "strict_source_only_prompt_projections": 12,
+    "malformed_or_unsupported_json_cases_rejected": 11,
+    "wrong_values_are_preserved_for_scoring": true,
+    "unverified_supervisor_or_model_rejected": true,
+    "changed_raw_json_message_or_input_identity_rejected": true,
+    "boolean_token_ids_and_missing_terminal_eos_rejected": true,
+    "missing_partial_nonobject_duplicate_nonfinite_and_oversize_receipts_retained_as_errors": true,
+    "mixed_fault_probe": {
+      "method": "Synthetic temporary receipts with a stub tokenizer and stub already-validated supervisor interface; no child process or model was run.",
+      "historical_attempt_rows": 48,
+      "new_case_rows": 12,
+      "total_attempt_rows": 60,
+      "new_case_states": {"completed": 2, "invalid": 7, "failed": 1, "timeout": 2},
+      "completed_case_before_valid_supervisor_timeout_preserved": true,
+      "partial_case_and_model_receipts_preserved_in_denominator": true,
+      "unverified_supervisor_does_not_admit_completed_case_files": true,
+      "timing": "Admission/failure helpers exercised before the final EOS-only amendment; final source inspected and both accepted tokens independently exercised with the pinned tokenizer afterward."
+    }
+  },
+  "findings_resolved_before_execution": [
+    "Require terminal completion before admitting parseable JSON produced at the token cap.",
+    "Gate case admission on a validated, matching supervisor result while retaining completed cases preceding a valid timeout.",
+    "Bind retained token IDs to the exact raw and JSON response strings used for scoring.",
+    "Treat malformed or partial receipts as failed/invalid cases instead of aborting fixed-denominator evaluation.",
+    "Resolve the publisher model-config EOS versus chat-tokenizer EOS difference explicitly; the initial single hardcoded EOS would have rejected the actual tokenizer."
+  ],
+  "execution_scope": {
+    "new_cases": 12,
+    "worker_processes": 4,
+    "cases_per_worker": 3,
+    "timeout_seconds_per_worker": 120,
+    "maximum_new_tokens": 192,
+    "maximum_input_tokens": 2048,
+    "decode": "Greedy, nonthinking, one beam, one attempt without output-based retry or tuning.",
+    "device": "CPU BF16 with permitted FP32 parameters, eager attention, four intra-op threads",
+    "sampled_rss_limit_bytes": 4831838208,
+    "hard_memory_or_descendant_containment_claimed": false
+  },
+  "limits": [
+    "This fifth arm was chosen after the historical four-arm results existed. It is an exploratory extension, not a preregistered five-arm superiority test.",
+    "Source views contain supplied clock witnesses. This does not evaluate clock-span discovery, full timelines or clinical evidence extraction.",
+    "Shared authored templates and repeated role-hour values can confound the visible synthetic results. Unknown overclaims and invalid outputs must remain explicit.",
+    "No frontier, consumer-laptop, hosted-Actions, calibrated-risk or clinical qualification follows from this preflight or a successful small run.",
+    "Hash and process receipts are single-owner local evidence, not tamper-resistant or external execution attestation."
+  ]
+}

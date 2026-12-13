@@ -1,0 +1,53 @@
+{
+  "schema_version": "timeline-learning-independent-source-review-1.0",
+  "reviewer": "/root/source_remaining_20261213",
+  "observed_on": "2026-12-13",
+  "review_type": "Same-session independent agent source and discriminating fixture review; not blinded, independent-model, human or clinical review",
+  "source_sha256": {
+    "evaluation/results/timeline-learning-20261213/worker.py": "37e3862c4af72c48511f5123f0e7f562478da50ce6f4006a46322873cbef2c3d",
+    "evaluation/results/timeline-learning-20261213/run-plan.json": "8c1170d930213ab3ffe4d83f9107944ce347df094dc8620a2bbbf137c037caf1",
+    "tools/timeline_learning.py": "3798dee1b338038c02d402eb8af1c1242fae62b234cbdc4cf1e369eee8a07bbe",
+    "tests/test_timeline_learning.py": "ddaa953635a7e629c8f7105e26c39b393cec6e81c60ac1d04cf36e87366d4f4d",
+    "tests/fixtures/timeline-learning/manifest.json": "c9587d8587ceeb000301f76646e0b67623a7fb82a1b38f201d95b902efc2786a",
+    "tests/fixtures/timeline-learning/design.json": "460876bf4fcbba5df93d81a38e56caf927039540b71cd56d7f011e738c7fbaa9"
+  },
+  "plan_fingerprint": "sha256:5b3f3f21710ee784961b84442e9b6a4125b63ac22e8fd3dd1412e6caaf51ff46",
+  "bound_artifacts_verified": 33,
+  "bound_artifact_bytes": 335636801,
+  "training_candidates": 48,
+  "test_cases": 12,
+  "test_candidates": 39,
+  "pytest": {
+    "command": "uv run --no-sync pytest -q tests/test_timeline_learning.py",
+    "passed": 61,
+    "elapsed_seconds_reported": 0.31
+  },
+  "independent_probe_script_sha256": "51f99ad8ab1aa81ed516f45256a7e6776ee7a6d49e2bb93d7c16d90767e3c94a",
+  "independent_probes": [
+    "Reference/expected/role fields absent from test views",
+    "Training clock-context features exclude literal ISO hours/dates",
+    "Actual original Unicode character offsets mapped to exact UTF-8 byte spans",
+    "Unmatched non-clock extraction retained with reason",
+    "Duplicate extracted span rejected",
+    "Out-of-bounds span rejected"
+  ],
+  "actual_model_inference_during_review": false,
+  "findings": [
+    {
+      "id": "TW01",
+      "severity": "scope/prompt consistency",
+      "finding": "Initial event_time instruction mentioned events that happened or were planned, while the frozen fixture also labels the temporal anchor of negated assertions.",
+      "resolution": "Root changed the instruction before any inference/final plan freeze to explicitly include affirmed, negated and planned event assertions without occurrence claims. Reviewed worker hash binds that correction.",
+      "status": "resolved_before_execution"
+    }
+  ],
+  "limitations": [
+    "This uses supplied clock witnesses and complete single-event training slot labels.",
+    "Train/test wording shares authored templates; partition labels do not establish independent case families.",
+    "Role hours are fixed at 09/10/11/15 across authored cases; classical features mask clocks but the untuned encoder sees them.",
+    "GLiNER confidence is uncalibrated; selection and abstention do not validate clinical reliability.",
+    "Execution/source hashes establish a bounded engineering pilot, not general discovery or target-laptop qualification."
+  ],
+  "verdict": "accepted_for_declared_synthetic_development_execution",
+  "unresolved_blocking_findings": []
+}

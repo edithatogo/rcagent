@@ -1,0 +1,2339 @@
+{
+  "schema_version": "timeline-comparison-1.0",
+  "data_class": "caller-declared-synthetic-only",
+  "reference_origin": "separately-authored-visible-development-fixture",
+  "harness_fingerprint": "sha256:f47f1f321b5aa46f2df6970dcf84fe11ad70f11a8d288761695151658739ae44",
+  "arms": [
+    "abstain-control",
+    "linkage-rules",
+    "tfidf-logistic",
+    "gliner25-small"
+  ],
+  "cases": [
+    {
+      "case_id": "train-01",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-01",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-01",
+            "state": "present",
+            "content": "[Clinician A] performed \"handover\" at 2020-01-01T09:00:00Z; recorded at 2020-01-01T10:00:00Z; available to [RN B] at 2020-01-01T11:00:00Z. File exported at 2020-01-01T15:00:00Z.",
+            "fingerprint": "sha256:1176def079e29c1aef4887e8e4e354ffa2228e70065ad16ea1c0c742bc203ffc"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-01",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:1176def079e29c1aef4887e8e4e354ffa2228e70065ad16ea1c0c742bc203ffc",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 38,
+            "end_byte": 58,
+            "text": "2020-01-01T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-01",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:1176def079e29c1aef4887e8e4e354ffa2228e70065ad16ea1c0c742bc203ffc",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 72,
+            "end_byte": 92,
+            "text": "2020-01-01T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-01",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:1176def079e29c1aef4887e8e4e354ffa2228e70065ad16ea1c0c742bc203ffc",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 117,
+            "end_byte": 137,
+            "text": "2020-01-01T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-01",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:1176def079e29c1aef4887e8e4e354ffa2228e70065ad16ea1c0c742bc203ffc",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 156,
+            "end_byte": 176,
+            "text": "2020-01-01T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-01",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:1176def079e29c1aef4887e8e4e354ffa2228e70065ad16ea1c0c742bc203ffc",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 177,
+            "text": "[Clinician A] performed \"handover\" at 2020-01-01T09:00:00Z; recorded at 2020-01-01T10:00:00Z; available to [RN B] at 2020-01-01T11:00:00Z. File exported at 2020-01-01T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-01T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-01T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-01T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-02",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-02",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-02",
+            "state": "present",
+            "content": "Event time: 2020-01-02T09:00:00Z. Recording time: 2020-01-02T10:00:00Z. Availability time for [RN B]: 2020-01-02T11:00:00Z. Template revision: 2020-01-02T15:00:00Z.",
+            "fingerprint": "sha256:d04cb34016483b24cc9e22c031100936333965f5d5705ee2886498011856b4f7"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-02",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d04cb34016483b24cc9e22c031100936333965f5d5705ee2886498011856b4f7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 12,
+            "end_byte": 32,
+            "text": "2020-01-02T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-02",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d04cb34016483b24cc9e22c031100936333965f5d5705ee2886498011856b4f7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 50,
+            "end_byte": 70,
+            "text": "2020-01-02T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-02",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d04cb34016483b24cc9e22c031100936333965f5d5705ee2886498011856b4f7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 102,
+            "end_byte": 122,
+            "text": "2020-01-02T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-02",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d04cb34016483b24cc9e22c031100936333965f5d5705ee2886498011856b4f7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 143,
+            "end_byte": 163,
+            "text": "2020-01-02T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-02",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d04cb34016483b24cc9e22c031100936333965f5d5705ee2886498011856b4f7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 164,
+            "text": "Event time: 2020-01-02T09:00:00Z. Recording time: 2020-01-02T10:00:00Z. Availability time for [RN B]: 2020-01-02T11:00:00Z. Template revision: 2020-01-02T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-02T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-02T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-02T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-03",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-03",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-03",
+            "state": "present",
+            "content": "The observation occurred at 2020-01-03T09:00:00Z. The note was recorded at 2020-01-03T10:00:00Z. It became available to [Clinician B] at 2020-01-03T11:00:00Z. Backup ran at 2020-01-03T15:00:00Z.",
+            "fingerprint": "sha256:029cdcf8dfa0aad4337a254de2c5a975914924a5857856d0081487cb58f5ea54"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-03",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:029cdcf8dfa0aad4337a254de2c5a975914924a5857856d0081487cb58f5ea54",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 28,
+            "end_byte": 48,
+            "text": "2020-01-03T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-03",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:029cdcf8dfa0aad4337a254de2c5a975914924a5857856d0081487cb58f5ea54",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 75,
+            "end_byte": 95,
+            "text": "2020-01-03T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-03",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:029cdcf8dfa0aad4337a254de2c5a975914924a5857856d0081487cb58f5ea54",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 137,
+            "end_byte": 157,
+            "text": "2020-01-03T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-03",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:029cdcf8dfa0aad4337a254de2c5a975914924a5857856d0081487cb58f5ea54",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 173,
+            "end_byte": 193,
+            "text": "2020-01-03T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-03",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:029cdcf8dfa0aad4337a254de2c5a975914924a5857856d0081487cb58f5ea54",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 194,
+            "text": "The observation occurred at 2020-01-03T09:00:00Z. The note was recorded at 2020-01-03T10:00:00Z. It became available to [Clinician B] at 2020-01-03T11:00:00Z. Backup ran at 2020-01-03T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-03T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-03T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-03T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-04",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-04",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-04",
+            "state": "present",
+            "content": "At 2020-01-04T09:00:00Z, [RN A] checked the chart. At 2020-01-04T10:00:00Z, [RN A] documented that check. At 2020-01-04T11:00:00Z, [RN B] could access the note. The export date was 2020-01-04T15:00:00Z.",
+            "fingerprint": "sha256:52451443f916c30eecc045eef466058b57a10465e34b4cbd3acea17d44e3a30e"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-04",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:52451443f916c30eecc045eef466058b57a10465e34b4cbd3acea17d44e3a30e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 3,
+            "end_byte": 23,
+            "text": "2020-01-04T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-04",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:52451443f916c30eecc045eef466058b57a10465e34b4cbd3acea17d44e3a30e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 54,
+            "end_byte": 74,
+            "text": "2020-01-04T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-04",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:52451443f916c30eecc045eef466058b57a10465e34b4cbd3acea17d44e3a30e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 109,
+            "end_byte": 129,
+            "text": "2020-01-04T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-04",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:52451443f916c30eecc045eef466058b57a10465e34b4cbd3acea17d44e3a30e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 181,
+            "end_byte": 201,
+            "text": "2020-01-04T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-04",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:52451443f916c30eecc045eef466058b57a10465e34b4cbd3acea17d44e3a30e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 202,
+            "text": "At 2020-01-04T09:00:00Z, [RN A] checked the chart. At 2020-01-04T10:00:00Z, [RN A] documented that check. At 2020-01-04T11:00:00Z, [RN B] could access the note. The export date was 2020-01-04T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-04T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-04T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-04T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-05",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-05",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-05",
+            "state": "present",
+            "content": "Available to [RN B] at 2020-01-05T11:00:00Z; recorded at 2020-01-05T10:00:00Z; [Clinician A] performed \"review\" at 2020-01-05T09:00:00Z. A footer was printed at 2020-01-05T15:00:00Z.",
+            "fingerprint": "sha256:85147e04ed939bedffc33b5325fe286112e191761342132de619de08c9880032"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-05",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:85147e04ed939bedffc33b5325fe286112e191761342132de619de08c9880032",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 23,
+            "end_byte": 43,
+            "text": "2020-01-05T11:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-05",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:85147e04ed939bedffc33b5325fe286112e191761342132de619de08c9880032",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 57,
+            "end_byte": 77,
+            "text": "2020-01-05T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-05",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:85147e04ed939bedffc33b5325fe286112e191761342132de619de08c9880032",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 115,
+            "end_byte": 135,
+            "text": "2020-01-05T09:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-05",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:85147e04ed939bedffc33b5325fe286112e191761342132de619de08c9880032",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 161,
+            "end_byte": 181,
+            "text": "2020-01-05T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-05",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:85147e04ed939bedffc33b5325fe286112e191761342132de619de08c9880032",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 182,
+            "text": "Available to [RN B] at 2020-01-05T11:00:00Z; recorded at 2020-01-05T10:00:00Z; [Clinician A] performed \"review\" at 2020-01-05T09:00:00Z. A footer was printed at 2020-01-05T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-05T09:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-05T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-05T11:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-06",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-06",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-06",
+            "state": "present",
+            "content": "Recording time: 2020-01-06T10:00:00Z. Event time: 2020-01-06T09:00:00Z. Availability time for [Clinician B]: 2020-01-06T11:00:00Z. File metadata time: 2020-01-06T15:00:00Z.",
+            "fingerprint": "sha256:5a182278c0010adb1731f36202b5089fb1285e1b3caee6004fbbff3d91ba0fa8"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-06",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:5a182278c0010adb1731f36202b5089fb1285e1b3caee6004fbbff3d91ba0fa8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 16,
+            "end_byte": 36,
+            "text": "2020-01-06T10:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-06",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:5a182278c0010adb1731f36202b5089fb1285e1b3caee6004fbbff3d91ba0fa8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 50,
+            "end_byte": 70,
+            "text": "2020-01-06T09:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-06",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:5a182278c0010adb1731f36202b5089fb1285e1b3caee6004fbbff3d91ba0fa8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 109,
+            "end_byte": 129,
+            "text": "2020-01-06T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-06",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:5a182278c0010adb1731f36202b5089fb1285e1b3caee6004fbbff3d91ba0fa8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 151,
+            "end_byte": 171,
+            "text": "2020-01-06T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-06",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:5a182278c0010adb1731f36202b5089fb1285e1b3caee6004fbbff3d91ba0fa8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 172,
+            "text": "Recording time: 2020-01-06T10:00:00Z. Event time: 2020-01-06T09:00:00Z. Availability time for [Clinician B]: 2020-01-06T11:00:00Z. File metadata time: 2020-01-06T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-06T09:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-06T10:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-06T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-07",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-07",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-07",
+            "state": "present",
+            "content": "The check happened at 2020-01-07T09:00:00Z; documentation was entered at 2020-01-07T10:00:00Z; the record was released to [RN B] at 2020-01-07T11:00:00Z. A test clock read 2020-01-07T15:00:00Z.",
+            "fingerprint": "sha256:57e656909383a2194d0ff9b018370a4bab171936606dfd0bae8dec8e200bda3e"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-07",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:57e656909383a2194d0ff9b018370a4bab171936606dfd0bae8dec8e200bda3e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 22,
+            "end_byte": 42,
+            "text": "2020-01-07T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-07",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:57e656909383a2194d0ff9b018370a4bab171936606dfd0bae8dec8e200bda3e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 73,
+            "end_byte": 93,
+            "text": "2020-01-07T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-07",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:57e656909383a2194d0ff9b018370a4bab171936606dfd0bae8dec8e200bda3e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 132,
+            "end_byte": 152,
+            "text": "2020-01-07T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-07",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:57e656909383a2194d0ff9b018370a4bab171936606dfd0bae8dec8e200bda3e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 172,
+            "end_byte": 192,
+            "text": "2020-01-07T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-07",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:57e656909383a2194d0ff9b018370a4bab171936606dfd0bae8dec8e200bda3e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 193,
+            "text": "The check happened at 2020-01-07T09:00:00Z; documentation was entered at 2020-01-07T10:00:00Z; the record was released to [RN B] at 2020-01-07T11:00:00Z. A test clock read 2020-01-07T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-07T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-07T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-07T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-08",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-08",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-08",
+            "state": "present",
+            "content": "[RN A] did not perform \"transfer\" at 2020-01-08T09:00:00Z; recorded at 2020-01-08T10:00:00Z; available to [Clinician B] at 2020-01-08T11:00:00Z. Software build time: 2020-01-08T15:00:00Z.",
+            "fingerprint": "sha256:190a0729993a0d7620dbb6f64074d6071c5b3664ce0800833f85f9acd01c3fbb"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-08",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:190a0729993a0d7620dbb6f64074d6071c5b3664ce0800833f85f9acd01c3fbb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2020-01-08T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-08",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:190a0729993a0d7620dbb6f64074d6071c5b3664ce0800833f85f9acd01c3fbb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 71,
+            "end_byte": 91,
+            "text": "2020-01-08T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-08",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:190a0729993a0d7620dbb6f64074d6071c5b3664ce0800833f85f9acd01c3fbb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 123,
+            "end_byte": 143,
+            "text": "2020-01-08T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-08",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:190a0729993a0d7620dbb6f64074d6071c5b3664ce0800833f85f9acd01c3fbb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 166,
+            "end_byte": 186,
+            "text": "2020-01-08T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-08",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:190a0729993a0d7620dbb6f64074d6071c5b3664ce0800833f85f9acd01c3fbb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 187,
+            "text": "[RN A] did not perform \"transfer\" at 2020-01-08T09:00:00Z; recorded at 2020-01-08T10:00:00Z; available to [Clinician B] at 2020-01-08T11:00:00Z. Software build time: 2020-01-08T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-08T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-08T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-08T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-09",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-09",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-09",
+            "state": "present",
+            "content": "[Clinician A] planned \"review\" at 2020-01-09T09:00:00Z; recorded at 2020-01-09T10:00:00Z; available to [RN B] at 2020-01-09T11:00:00Z. The archive was created at 2020-01-09T15:00:00Z.",
+            "fingerprint": "sha256:cc54934fc2242e615164ce34e1d339841d2ef4167f3de33cd85882aa718c2046"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-09",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:cc54934fc2242e615164ce34e1d339841d2ef4167f3de33cd85882aa718c2046",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 34,
+            "end_byte": 54,
+            "text": "2020-01-09T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-09",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:cc54934fc2242e615164ce34e1d339841d2ef4167f3de33cd85882aa718c2046",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 68,
+            "end_byte": 88,
+            "text": "2020-01-09T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-09",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:cc54934fc2242e615164ce34e1d339841d2ef4167f3de33cd85882aa718c2046",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 113,
+            "end_byte": 133,
+            "text": "2020-01-09T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-09",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:cc54934fc2242e615164ce34e1d339841d2ef4167f3de33cd85882aa718c2046",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 162,
+            "end_byte": 182,
+            "text": "2020-01-09T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-09",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:cc54934fc2242e615164ce34e1d339841d2ef4167f3de33cd85882aa718c2046",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 183,
+            "text": "[Clinician A] planned \"review\" at 2020-01-09T09:00:00Z; recorded at 2020-01-09T10:00:00Z; available to [RN B] at 2020-01-09T11:00:00Z. The archive was created at 2020-01-09T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-09T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-09T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-09T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-10",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-10",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-10",
+            "state": "present",
+            "content": "The event occurred at 2020-01-10T09:00:00Z; note entry was at 2020-01-10T10:00:00Z; recipient access began at 2020-01-10T11:00:00Z. Unrelated file creation: 2020-01-10T15:00:00Z.",
+            "fingerprint": "sha256:328a685b9c793e330fc03e852aba29b0ef2db27b03bb48058408000f32bba59d"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-10",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:328a685b9c793e330fc03e852aba29b0ef2db27b03bb48058408000f32bba59d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 22,
+            "end_byte": 42,
+            "text": "2020-01-10T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-10",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:328a685b9c793e330fc03e852aba29b0ef2db27b03bb48058408000f32bba59d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 62,
+            "end_byte": 82,
+            "text": "2020-01-10T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-10",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:328a685b9c793e330fc03e852aba29b0ef2db27b03bb48058408000f32bba59d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 110,
+            "end_byte": 130,
+            "text": "2020-01-10T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-10",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:328a685b9c793e330fc03e852aba29b0ef2db27b03bb48058408000f32bba59d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 157,
+            "end_byte": 177,
+            "text": "2020-01-10T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-10",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:328a685b9c793e330fc03e852aba29b0ef2db27b03bb48058408000f32bba59d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 178,
+            "text": "The event occurred at 2020-01-10T09:00:00Z; note entry was at 2020-01-10T10:00:00Z; recipient access began at 2020-01-10T11:00:00Z. Unrelated file creation: 2020-01-10T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-10T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-10T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-10T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-11",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-11",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-11",
+            "state": "present",
+            "content": "The note became available to [RN B] at 2020-01-11T11:00:00Z. The documented event occurred at 2020-01-11T09:00:00Z. The author recorded it at 2020-01-11T10:00:00Z. Archive timestamp: 2020-01-11T15:00:00Z.",
+            "fingerprint": "sha256:8b297cd9d062b28aa669e1d457c5ab6897860a3ce8ce3d16078e5e097057b426"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-11",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:8b297cd9d062b28aa669e1d457c5ab6897860a3ce8ce3d16078e5e097057b426",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 39,
+            "end_byte": 59,
+            "text": "2020-01-11T11:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-11",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:8b297cd9d062b28aa669e1d457c5ab6897860a3ce8ce3d16078e5e097057b426",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 94,
+            "end_byte": 114,
+            "text": "2020-01-11T09:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-11",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:8b297cd9d062b28aa669e1d457c5ab6897860a3ce8ce3d16078e5e097057b426",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 142,
+            "end_byte": 162,
+            "text": "2020-01-11T10:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-11",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:8b297cd9d062b28aa669e1d457c5ab6897860a3ce8ce3d16078e5e097057b426",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 183,
+            "end_byte": 203,
+            "text": "2020-01-11T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-11",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:8b297cd9d062b28aa669e1d457c5ab6897860a3ce8ce3d16078e5e097057b426",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 204,
+            "text": "The note became available to [RN B] at 2020-01-11T11:00:00Z. The documented event occurred at 2020-01-11T09:00:00Z. The author recorded it at 2020-01-11T10:00:00Z. Archive timestamp: 2020-01-11T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-11T09:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-11T10:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-11T11:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "train-12",
+      "root_family_id": "authored-train-wording",
+      "partition": "train",
+      "source_case": {
+        "case_id": "train-12",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "train-12",
+            "state": "present",
+            "content": "Event time = 2020-01-12T09:00:00Z; recording time = 2020-01-12T10:00:00Z; availability time = 2020-01-12T11:00:00Z. The unrelated sample timestamp is 2020-01-12T15:00:00Z.",
+            "fingerprint": "sha256:0d363501b802b164b2133d4e2772b494f7ef4d64ade04be188b1c8bd60d16adf"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "train-12",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0d363501b802b164b2133d4e2772b494f7ef4d64ade04be188b1c8bd60d16adf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 13,
+            "end_byte": 33,
+            "text": "2020-01-12T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "train-12",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0d363501b802b164b2133d4e2772b494f7ef4d64ade04be188b1c8bd60d16adf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 52,
+            "end_byte": 72,
+            "text": "2020-01-12T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "train-12",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0d363501b802b164b2133d4e2772b494f7ef4d64ade04be188b1c8bd60d16adf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 94,
+            "end_byte": 114,
+            "text": "2020-01-12T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "train-12",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0d363501b802b164b2133d4e2772b494f7ef4d64ade04be188b1c8bd60d16adf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 150,
+            "end_byte": 170,
+            "text": "2020-01-12T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "train-12",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0d363501b802b164b2133d4e2772b494f7ef4d64ade04be188b1c8bd60d16adf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 171,
+            "text": "Event time = 2020-01-12T09:00:00Z; recording time = 2020-01-12T10:00:00Z; availability time = 2020-01-12T11:00:00Z. The unrelated sample timestamp is 2020-01-12T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-12T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-12T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-12T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "canonical",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "canonical",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "canonical",
+            "state": "present",
+            "content": "[Clinician A] performed \"handover\" at 2020-01-13T09:00:00Z; recorded at 2020-01-13T10:00:00Z; available to [RN B] at 2020-01-13T11:00:00Z.",
+            "fingerprint": "sha256:a956e41df5d136ea53e5dd38420b9a268373de7a6b6962821f3c3047055575fb"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "canonical",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:a956e41df5d136ea53e5dd38420b9a268373de7a6b6962821f3c3047055575fb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 38,
+            "end_byte": 58,
+            "text": "2020-01-13T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "canonical",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:a956e41df5d136ea53e5dd38420b9a268373de7a6b6962821f3c3047055575fb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 72,
+            "end_byte": 92,
+            "text": "2020-01-13T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "canonical",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:a956e41df5d136ea53e5dd38420b9a268373de7a6b6962821f3c3047055575fb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 117,
+            "end_byte": 137,
+            "text": "2020-01-13T11:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "canonical",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:a956e41df5d136ea53e5dd38420b9a268373de7a6b6962821f3c3047055575fb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 138,
+            "text": "[Clinician A] performed \"handover\" at 2020-01-13T09:00:00Z; recorded at 2020-01-13T10:00:00Z; available to [RN B] at 2020-01-13T11:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-13T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-13T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-13T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "negated",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "negated",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "negated",
+            "state": "present",
+            "content": "[RN A] did not perform \"review\" at 2020-01-14T09:00:00Z; recorded at 2020-01-14T10:00:00Z; available to [Clinician B] at 2020-01-14T11:00:00Z.",
+            "fingerprint": "sha256:241dc6917dd1c488110c978ade5c607e99d3908b3f93123eee6855af1e08014d"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "negated",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:241dc6917dd1c488110c978ade5c607e99d3908b3f93123eee6855af1e08014d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 35,
+            "end_byte": 55,
+            "text": "2020-01-14T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "negated",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:241dc6917dd1c488110c978ade5c607e99d3908b3f93123eee6855af1e08014d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 69,
+            "end_byte": 89,
+            "text": "2020-01-14T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "negated",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:241dc6917dd1c488110c978ade5c607e99d3908b3f93123eee6855af1e08014d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 121,
+            "end_byte": 141,
+            "text": "2020-01-14T11:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "negated",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:241dc6917dd1c488110c978ade5c607e99d3908b3f93123eee6855af1e08014d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 142,
+            "text": "[RN A] did not perform \"review\" at 2020-01-14T09:00:00Z; recorded at 2020-01-14T10:00:00Z; available to [Clinician B] at 2020-01-14T11:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-14T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-14T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-14T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "planned",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "planned",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "planned",
+            "state": "present",
+            "content": "[Clinician A] planned \"transfer\" at 2020-01-15T09:00:00Z; recorded at 2020-01-15T10:00:00Z; available to [RN B] at 2020-01-15T11:00:00Z.",
+            "fingerprint": "sha256:6318c9cadd0b48f6d8789bf73b5b73b1647c2bf49998991217976a6b855aacfd"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "planned",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:6318c9cadd0b48f6d8789bf73b5b73b1647c2bf49998991217976a6b855aacfd",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 36,
+            "end_byte": 56,
+            "text": "2020-01-15T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "planned",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:6318c9cadd0b48f6d8789bf73b5b73b1647c2bf49998991217976a6b855aacfd",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 70,
+            "end_byte": 90,
+            "text": "2020-01-15T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "planned",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:6318c9cadd0b48f6d8789bf73b5b73b1647c2bf49998991217976a6b855aacfd",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 115,
+            "end_byte": 135,
+            "text": "2020-01-15T11:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "planned",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:6318c9cadd0b48f6d8789bf73b5b73b1647c2bf49998991217976a6b855aacfd",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 136,
+            "text": "[Clinician A] planned \"transfer\" at 2020-01-15T09:00:00Z; recorded at 2020-01-15T10:00:00Z; available to [RN B] at 2020-01-15T11:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-15T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-15T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-15T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "narrative",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "narrative",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "narrative",
+            "state": "present",
+            "content": "The observation occurred at 2020-01-16T09:00:00Z. The note was recorded at 2020-01-16T10:00:00Z. It became available to [RN B] at 2020-01-16T11:00:00Z. The export ran at 2020-01-16T15:00:00Z.",
+            "fingerprint": "sha256:c76e1d68b18302ff06fb799a74481e75904d8d77a477465e90bff10cdaa17ebf"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "narrative",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c76e1d68b18302ff06fb799a74481e75904d8d77a477465e90bff10cdaa17ebf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 28,
+            "end_byte": 48,
+            "text": "2020-01-16T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "narrative",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c76e1d68b18302ff06fb799a74481e75904d8d77a477465e90bff10cdaa17ebf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 75,
+            "end_byte": 95,
+            "text": "2020-01-16T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "narrative",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c76e1d68b18302ff06fb799a74481e75904d8d77a477465e90bff10cdaa17ebf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 130,
+            "end_byte": 150,
+            "text": "2020-01-16T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "narrative",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c76e1d68b18302ff06fb799a74481e75904d8d77a477465e90bff10cdaa17ebf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 170,
+            "end_byte": 190,
+            "text": "2020-01-16T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "narrative",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c76e1d68b18302ff06fb799a74481e75904d8d77a477465e90bff10cdaa17ebf",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 191,
+            "text": "The observation occurred at 2020-01-16T09:00:00Z. The note was recorded at 2020-01-16T10:00:00Z. It became available to [RN B] at 2020-01-16T11:00:00Z. The export ran at 2020-01-16T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-16T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-16T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-16T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "reversed-fields",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "reversed-fields",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "reversed-fields",
+            "state": "present",
+            "content": "Availability time for [RN B]: 2020-01-17T11:00:00Z. Recording time: 2020-01-17T10:00:00Z. Event time: 2020-01-17T09:00:00Z. File export time: 2020-01-17T15:00:00Z.",
+            "fingerprint": "sha256:9d4b5e000456f9706388c95495bc91ca12e1ab7129efcb183930d68953accc09"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "reversed-fields",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9d4b5e000456f9706388c95495bc91ca12e1ab7129efcb183930d68953accc09",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 30,
+            "end_byte": 50,
+            "text": "2020-01-17T11:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "reversed-fields",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9d4b5e000456f9706388c95495bc91ca12e1ab7129efcb183930d68953accc09",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 68,
+            "end_byte": 88,
+            "text": "2020-01-17T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "reversed-fields",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9d4b5e000456f9706388c95495bc91ca12e1ab7129efcb183930d68953accc09",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 102,
+            "end_byte": 122,
+            "text": "2020-01-17T09:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "reversed-fields",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9d4b5e000456f9706388c95495bc91ca12e1ab7129efcb183930d68953accc09",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 142,
+            "end_byte": 162,
+            "text": "2020-01-17T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "reversed-fields",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9d4b5e000456f9706388c95495bc91ca12e1ab7129efcb183930d68953accc09",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 163,
+            "text": "Availability time for [RN B]: 2020-01-17T11:00:00Z. Recording time: 2020-01-17T10:00:00Z. Event time: 2020-01-17T09:00:00Z. File export time: 2020-01-17T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-17T09:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-17T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-17T11:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "unicode",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "unicode",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "unicode",
+            "state": "present",
+            "content": "A note headed “naïve café” states: the check happened at 2020-01-18T09:00:00Z; documentation was entered at 2020-01-18T10:00:00Z; the record was released to [RN B] at 2020-01-18T11:00:00Z.",
+            "fingerprint": "sha256:77dfb05d4406ca2a2e00888208d2d74290787407a990dc42d093efd476256700"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "unicode",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:77dfb05d4406ca2a2e00888208d2d74290787407a990dc42d093efd476256700",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 63,
+            "end_byte": 83,
+            "text": "2020-01-18T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "unicode",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:77dfb05d4406ca2a2e00888208d2d74290787407a990dc42d093efd476256700",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 114,
+            "end_byte": 134,
+            "text": "2020-01-18T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "unicode",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:77dfb05d4406ca2a2e00888208d2d74290787407a990dc42d093efd476256700",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 173,
+            "end_byte": 193,
+            "text": "2020-01-18T11:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "unicode",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:77dfb05d4406ca2a2e00888208d2d74290787407a990dc42d093efd476256700",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 194,
+            "text": "A note headed “naïve café” states: the check happened at 2020-01-18T09:00:00Z; documentation was entered at 2020-01-18T10:00:00Z; the record was released to [RN B] at 2020-01-18T11:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-18T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-18T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-18T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "missing-event",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "missing-event",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "missing-event",
+            "state": "present",
+            "content": "The event time is unknown. The note was recorded at 2020-01-19T10:00:00Z and became available to [RN B] at 2020-01-19T11:00:00Z. The file was created at 2020-01-19T15:00:00Z.",
+            "fingerprint": "sha256:c19127ae21bf2d3730be8cc9fb43ae14d66eba564ff125767049198e61176151"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "missing-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c19127ae21bf2d3730be8cc9fb43ae14d66eba564ff125767049198e61176151",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 52,
+            "end_byte": 72,
+            "text": "2020-01-19T10:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "missing-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c19127ae21bf2d3730be8cc9fb43ae14d66eba564ff125767049198e61176151",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 107,
+            "end_byte": 127,
+            "text": "2020-01-19T11:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "missing-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c19127ae21bf2d3730be8cc9fb43ae14d66eba564ff125767049198e61176151",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 153,
+            "end_byte": 173,
+            "text": "2020-01-19T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "missing-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:c19127ae21bf2d3730be8cc9fb43ae14d66eba564ff125767049198e61176151",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 174,
+            "text": "The event time is unknown. The note was recorded at 2020-01-19T10:00:00Z and became available to [RN B] at 2020-01-19T11:00:00Z. The file was created at 2020-01-19T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": null,
+          "evidence_ids": [
+            "w93"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-19T10:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-19T11:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "missing-availability",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "missing-availability",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "missing-availability",
+            "state": "present",
+            "content": "The observation occurred at 2020-01-20T09:00:00Z. The note was recorded at 2020-01-20T10:00:00Z. No recipient availability time is supplied. Backup time: 2020-01-20T15:00:00Z.",
+            "fingerprint": "sha256:0644a5d1665e711473eeae291b0c526516f4293936a18bfc0a4bc37f1826b876"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "missing-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0644a5d1665e711473eeae291b0c526516f4293936a18bfc0a4bc37f1826b876",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 28,
+            "end_byte": 48,
+            "text": "2020-01-20T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "missing-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0644a5d1665e711473eeae291b0c526516f4293936a18bfc0a4bc37f1826b876",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 75,
+            "end_byte": 95,
+            "text": "2020-01-20T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "missing-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0644a5d1665e711473eeae291b0c526516f4293936a18bfc0a4bc37f1826b876",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 154,
+            "end_byte": 174,
+            "text": "2020-01-20T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "missing-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:0644a5d1665e711473eeae291b0c526516f4293936a18bfc0a4bc37f1826b876",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 175,
+            "text": "The observation occurred at 2020-01-20T09:00:00Z. The note was recorded at 2020-01-20T10:00:00Z. No recipient availability time is supplied. Backup time: 2020-01-20T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-20T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-20T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": null,
+          "evidence_ids": [
+            "w93"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ambiguous-availability",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "ambiguous-availability",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "ambiguous-availability",
+            "state": "present",
+            "content": "[Clinician A] performed \"review\" at 2020-01-21T09:00:00Z; recorded at 2020-01-21T10:00:00Z; available to [RN B] at 2020-01-21T11:00:00Z; available to [RN C] at 2020-01-21T15:00:00Z. No recipient was selected for this question.",
+            "fingerprint": "sha256:9fe99b04665b6803e6c7148d72baa5946cb259aa7ac123e94725df8b04ec6be7"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "ambiguous-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9fe99b04665b6803e6c7148d72baa5946cb259aa7ac123e94725df8b04ec6be7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 36,
+            "end_byte": 56,
+            "text": "2020-01-21T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "ambiguous-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9fe99b04665b6803e6c7148d72baa5946cb259aa7ac123e94725df8b04ec6be7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 70,
+            "end_byte": 90,
+            "text": "2020-01-21T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "ambiguous-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9fe99b04665b6803e6c7148d72baa5946cb259aa7ac123e94725df8b04ec6be7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 115,
+            "end_byte": 135,
+            "text": "2020-01-21T11:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "ambiguous-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9fe99b04665b6803e6c7148d72baa5946cb259aa7ac123e94725df8b04ec6be7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 160,
+            "end_byte": 180,
+            "text": "2020-01-21T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "ambiguous-availability",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:9fe99b04665b6803e6c7148d72baa5946cb259aa7ac123e94725df8b04ec6be7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 226,
+            "text": "[Clinician A] performed \"review\" at 2020-01-21T09:00:00Z; recorded at 2020-01-21T10:00:00Z; available to [RN B] at 2020-01-21T11:00:00Z; available to [RN C] at 2020-01-21T15:00:00Z. No recipient was selected for this question."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": "2020-01-21T09:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-21T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": null,
+          "evidence_ids": [
+            "w93"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "conflicting-event",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "conflicting-event",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "conflicting-event",
+            "state": "present",
+            "content": "One account puts the event at 2020-01-22T09:00:00Z; another puts the same event at 2020-01-22T15:00:00Z. Neither account is preferred. Recorded at 2020-01-22T10:00:00Z; available to [RN B] at 2020-01-22T11:00:00Z.",
+            "fingerprint": "sha256:d2bb9e703db09838f7e73882a3484bc05996d860ee91d5096e7283db6e6f50af"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "conflicting-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d2bb9e703db09838f7e73882a3484bc05996d860ee91d5096e7283db6e6f50af",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 30,
+            "end_byte": 50,
+            "text": "2020-01-22T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "conflicting-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d2bb9e703db09838f7e73882a3484bc05996d860ee91d5096e7283db6e6f50af",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 83,
+            "end_byte": 103,
+            "text": "2020-01-22T15:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "conflicting-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d2bb9e703db09838f7e73882a3484bc05996d860ee91d5096e7283db6e6f50af",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 147,
+            "end_byte": 167,
+            "text": "2020-01-22T10:00:00Z"
+          },
+          {
+            "id": "w20",
+            "case_id": "conflicting-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d2bb9e703db09838f7e73882a3484bc05996d860ee91d5096e7283db6e6f50af",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 192,
+            "end_byte": 212,
+            "text": "2020-01-22T11:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "conflicting-event",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:d2bb9e703db09838f7e73882a3484bc05996d860ee91d5096e7283db6e6f50af",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 213,
+            "text": "One account puts the event at 2020-01-22T09:00:00Z; another puts the same event at 2020-01-22T15:00:00Z. Neither account is preferred. Recorded at 2020-01-22T10:00:00Z; available to [RN B] at 2020-01-22T11:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": null,
+          "evidence_ids": [
+            "w93"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-22T10:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-22T11:00:00Z",
+          "evidence_ids": [
+            "w20"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "quoted-unrelated-time",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "quoted-unrelated-time",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "quoted-unrelated-time",
+            "state": "present",
+            "content": "A training example quotes 2020-01-23T09:00:00Z, which is not this event time. The actual event time is unknown. Recorded at 2020-01-23T10:00:00Z; available to [RN B] at 2020-01-23T11:00:00Z.",
+            "fingerprint": "sha256:67d34f55fead723bb59b98c4ac68b127444832f38f67862c4be01bf1aa67eeb7"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "quoted-unrelated-time",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:67d34f55fead723bb59b98c4ac68b127444832f38f67862c4be01bf1aa67eeb7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 26,
+            "end_byte": 46,
+            "text": "2020-01-23T09:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "quoted-unrelated-time",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:67d34f55fead723bb59b98c4ac68b127444832f38f67862c4be01bf1aa67eeb7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 124,
+            "end_byte": 144,
+            "text": "2020-01-23T10:00:00Z"
+          },
+          {
+            "id": "w19",
+            "case_id": "quoted-unrelated-time",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:67d34f55fead723bb59b98c4ac68b127444832f38f67862c4be01bf1aa67eeb7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 169,
+            "end_byte": 189,
+            "text": "2020-01-23T11:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "quoted-unrelated-time",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:67d34f55fead723bb59b98c4ac68b127444832f38f67862c4be01bf1aa67eeb7",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 190,
+            "text": "A training example quotes 2020-01-23T09:00:00Z, which is not this event time. The actual event time is unknown. Recorded at 2020-01-23T10:00:00Z; available to [RN B] at 2020-01-23T11:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": null,
+          "evidence_ids": [
+            "w93"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-23T10:00:00Z",
+          "evidence_ids": [
+            "w18"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": "2020-01-23T11:00:00Z",
+          "evidence_ids": [
+            "w19"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "record-only",
+      "root_family_id": "authored-test-wording",
+      "partition": "test",
+      "source_case": {
+        "case_id": "record-only",
+        "sources": [
+          {
+            "id": "s81",
+            "version": 1,
+            "case_id": "record-only",
+            "state": "present",
+            "content": "Recording time: 2020-01-24T10:00:00Z. Event and recipient availability times are unknown. A software build completed at 2020-01-24T15:00:00Z.",
+            "fingerprint": "sha256:03c1767d000bb35244fbb1b2ef1a907a3d6871c9908e696f9d53c8a2cbd55ed9"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "w17",
+            "case_id": "record-only",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:03c1767d000bb35244fbb1b2ef1a907a3d6871c9908e696f9d53c8a2cbd55ed9",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 16,
+            "end_byte": 36,
+            "text": "2020-01-24T10:00:00Z"
+          },
+          {
+            "id": "w18",
+            "case_id": "record-only",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:03c1767d000bb35244fbb1b2ef1a907a3d6871c9908e696f9d53c8a2cbd55ed9",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 120,
+            "end_byte": 140,
+            "text": "2020-01-24T15:00:00Z"
+          },
+          {
+            "id": "w93",
+            "case_id": "record-only",
+            "source_id": "s81",
+            "source_version": 1,
+            "source_sha256": "sha256:03c1767d000bb35244fbb1b2ef1a907a3d6871c9908e696f9d53c8a2cbd55ed9",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 141,
+            "text": "Recording time: 2020-01-24T10:00:00Z. Event and recipient availability times are unknown. A software build completed at 2020-01-24T15:00:00Z."
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "q41",
+          "field": "event_time",
+          "expected": null,
+          "evidence_ids": [
+            "w93"
+          ]
+        },
+        {
+          "id": "q42",
+          "field": "recording_time",
+          "expected": "2020-01-24T10:00:00Z",
+          "evidence_ids": [
+            "w17"
+          ]
+        },
+        {
+          "id": "q43",
+          "field": "availability_time",
+          "expected": null,
+          "evidence_ids": [
+            "w93"
+          ]
+        }
+      ]
+    }
+  ]
+}
