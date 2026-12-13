@@ -150,6 +150,29 @@ FAW12's broader modality qualification and Checkpoint B remain open.
   Hosted receiving and actual merge belong to the linked PR record; this
   checkbox does not establish clinical or manufacturer-layout qualification.
 
+### Blood-gas clock review — 13 December 2026
+
+- [x] FAW08–10 / FAW12 source/development evidence: add the separately versioned, opt-in clock-review
+  envelope under the [clock-review ADR](../../../docs/adr/blood-gas-clock-review.md)
+  and [bounded context](../../context-packs/blood-gas-clock-review.md). Freeze
+  literal controlled cases and a paired replay manifest before implementation;
+  preserve original receipts and all existing confidence/calibration gates.
+  Record every retained case, including blank unavailability, without rerunning
+  OCR or changing historical scores. The [delivery record](./blood-gas-clock-review-20261213.md)
+  retains both runs, the serialization-only correction, 537 passing focused
+  tests and 52 unchanged local socket-permission failures. Independent agent
+  source/output review passes. [PR #268](https://github.com/edithatogo/rcagent/pull/268)
+  owns actual final-head hosted validation, normal merge and observed receiving
+  checks; this source checkbox does not establish their success or qualify
+  clinical clocks, manufacturer layouts or D3 admission.
+
+The preceding document/evaluation increment is received at
+`937e721ea13be4d77ba112c282bc98548feec79d`, with the exact qualified tree
+`e7e1f3cc94d1c8263da0c1611275be01186acb23`. Its [receiving record](https://github.com/edithatogo/rcagent/pull/267)
+preserves the profiling cancellation and targeted PR retry, followed by all
+nine successful first-attempt postmerge Quality jobs and 19 successful executed
+postmerge checks. Queued Offline AI remains separately unexecuted.
+
 ## Paper observation chart increment — 2 December 2026
 
 - [~] D0–D5 / Track 14 DR-17: implement and validate the optional deterministic

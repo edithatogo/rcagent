@@ -1,0 +1,1257 @@
+{
+  "schema_version": "blood-gas-clock-controls-1.0",
+  "data_class": "generated_synthetic_only",
+  "qualification": "post_observation_development",
+  "default_context": {
+    "source_locator": "synthetic:clock-review-controls",
+    "note_timestamp": "2026-01-15T09:01:00+10:00",
+    "note_source_ref": "synthetic:clock-review-controls-note",
+    "profile": "unknown",
+    "gap_convention": "unknown",
+    "temperature_basis": "unknown",
+    "calibration": "verified",
+    "calibration_ref": "synthetic:clock-review-controls-calibration",
+    "clock_role": "analysis",
+    "clock_threshold_seconds": 300.0,
+    "minimum_ocr_confidence": 80.0,
+    "reference_ag": null,
+    "reference_hco3": null,
+    "reference_source": null,
+    "data_class": "generated_synthetic_only"
+  },
+  "cases": [
+    {
+      "case_id": "p01-canonical-t",
+      "description": "An exact T-form expression is unchanged and retains its original comparison.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "unchanged",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p02-offset-space",
+      "description": "Deleting a literal ASCII space after the offset sign reproduces the existing resolved interpretation.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p03-observed-split-month",
+      "description": "The observed split-month expression conserves every digit and separator.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p04-split-date-digits",
+      "description": "Spaces split the year, month and day without adding or deleting digits.",
+      "timestamp_lines": [
+        "Analysis time: 202 6-0 1-1 5T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p05-split-time-digits",
+      "description": "Spaces split the hour, minute and second without changing their fixed widths.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T0 9:0 0:0 0+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p06-split-offset-digits",
+      "description": "Spaces split both numeric offset fields without altering the sign.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00+1 0:0 0"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p07-spaces-at-existing-separators",
+      "description": "Spaces surround existing separators; no punctuation is supplied or rewritten.",
+      "timestamp_lines": [
+        "Analysis time: 2026 - 01 - 15 T 09 : 00 : 00 + 10 : 00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p08-negative-offset",
+      "description": "A negative offset is preserved while its internal spaces are deleted.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00- 0 5:0 0"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-15T09:01:00-05:00"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00-05:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-15T14:00:00Z",
+            "utc_end": "2026-01-15T14:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-15T14:00:00Z",
+            "utc_end": "2026-01-15T14:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p09-space-before-z",
+      "description": "An existing uppercase UTC designator is preserved.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-14T23:00:00 Z"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-14T23:01:00Z"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-14T23:00:00Z",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p10-minute-precision",
+      "description": "Minute precision remains a window; the signed comparison interval is not collapsed to a point.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T0 9:0 0+1 0:0 0"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-15T09:01+10:00"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:59Z",
+            "precision": "minute"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          1.0,
+          119.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:59Z",
+            "precision": "minute"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "p11-legacy-space-separator",
+      "description": "The legacy space-separated timestamp is outside the new T-only grammar and retains its original valid assessment.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15 09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "n01-missing-month-digit",
+      "description": "A missing month digit cannot be supplied by deleting spaces.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 -15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n02-extra-month-digit",
+      "description": "An extra month digit cannot be discarded to obtain a plausible date.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1 1-15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n03-missing-offset-sign",
+      "description": "The note cannot supply a missing numeric offset sign.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n04-conflicting-offset-signs",
+      "description": "Conflicting offset signs are retained and unsupported.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00+ -10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n05-missing-time-colon",
+      "description": "A missing time separator cannot be inserted.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T0900:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n06-ambiguous-slash-date",
+      "description": "Day-first and month-first slash conventions are not guessed.",
+      "timestamp_lines": [
+        "Analysis time: 01/02/2026 09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n07-letter-o-is-not-zero",
+      "description": "An uppercase letter O is not translated to a numeric zero.",
+      "timestamp_lines": [
+        "Analysis time: 2026-O1-15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n08-unicode-dash",
+      "description": "A Unicode en dash is not rewritten as an ASCII date separator.",
+      "timestamp_lines": [
+        "Analysis time: 2026–01-15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n09-nonbreaking-space",
+      "description": "A nonbreaking space is not an ASCII U+0020 deletion.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0\u00a01-15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n10-tab-in-month",
+      "description": "A tab between month digits is not deleted.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0\t1-15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n11-identical-alternatives",
+      "description": "Even identical alternatives retain the parent ambiguous interpretation; they are not collapsed into a single time.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00+10:00 or 2026-01-15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "ambiguous",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          },
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n12-unrecognised-label",
+      "description": "The retained downsample label error does not authorise a new label-recognition rule.",
+      "timestamp_lines": [
+        "Analysts time: 2026-01-15T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "unavailable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unknown",
+        "analyzer_reason": "explicit_unknown",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n13-invalid-calendar",
+      "description": "A fixed-width lexical proposal may expose an invalid calendar date, which remains invalid.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 2-30T09:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-02-30T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "invalid",
+        "analyzer_reason": "invalid_calendar_or_time",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n14-invalid-offset",
+      "description": "A fixed-width lexical proposal may expose an invalid +14:01 offset, which remains unresolved.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00+1 4:0 1"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+14:01",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "invalid",
+        "analyzer_reason": "invalid_offset",
+        "windows": [
+          {
+            "utc_start": null,
+            "utc_end": null,
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "n15-missing-date-time-separator",
+      "description": "An internal hour space cannot be moved to invent the missing date/time separator.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-150 9:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unsupported",
+        "analyzer_reason": "unsupported_clock_expression",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g01-below-confidence-threshold",
+      "description": "A resolved lexical candidate below the unchanged confidence threshold cannot be compared or bound.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 79.999,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g02-at-confidence-threshold",
+      "description": "The unchanged minimum-confidence threshold is inclusive.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 80.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "g03-unknown-calibration",
+      "description": "An assessable displayed-time comparison does not establish calibration.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "calibration": "unknown",
+        "calibration_ref": null
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g04-uncalibrated",
+      "description": "An explicitly uncalibrated analyzer cannot gain a timeline binding from lexical recovery.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "calibration": "uncalibrated",
+        "calibration_ref": null
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g05-absent-offset",
+      "description": "No timezone is supplied to a syntactically complete timestamp without an offset.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "unknown",
+        "analyzer_reason": "timezone_unknown",
+        "windows": [
+          {
+            "utc_start": null,
+            "utc_end": null,
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g06-unknown-offset",
+      "description": "The explicit unknown -00:00 offset is preserved as unknown.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00-00:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00-00:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "unknown",
+        "analyzer_reason": "offset_unknown",
+        "windows": [
+          {
+            "utc_start": null,
+            "utc_end": null,
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g07-named-timezone",
+      "description": "A canonical named timezone retains the parent unresolved assessment and never uses host timezone data.",
+      "timestamp_lines": [
+        "Analysis time: 2026-01-15T09:00:00 Australia/Brisbane"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "not_applicable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unknown",
+        "analyzer_reason": "named_timezone_unresolved",
+        "windows": [
+          {
+            "utc_start": null,
+            "utc_end": null,
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g08-duplicate-identical-rows",
+      "description": "Two identical timestamp rows still have no unique selected timestamp.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00",
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "unavailable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unknown",
+        "analyzer_reason": "explicit_unknown",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g09-duplicate-conflicting-rows",
+      "description": "The note cannot select one of two conflicting timestamp rows.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00",
+        "Analysis time: 2026-01-15T10:00:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "unavailable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unknown",
+        "analyzer_reason": "explicit_unknown",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g10-note-later-discrepancy",
+      "description": "A later note produces a signed positive discrepancy without proving clock skew.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-15T11:00:00+10:00"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "timestamp_discrepancy",
+        "delta": [
+          7200.0,
+          7200.0
+        ],
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g11-note-earlier-discrepancy",
+      "description": "An earlier note produces a signed negative discrepancy without proving clock skew.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-15T08:00:00+10:00"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "timestamp_discrepancy",
+        "delta": [
+          -3600.0,
+          -3600.0
+        ],
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g12-minute-threshold-straddle",
+      "description": "Minute rounding crosses the existing 300-second discrepancy threshold and remains unassessable.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00+10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-15T09:05+10:00"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:59Z",
+            "precision": "minute"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": [
+          241.0,
+          359.0
+        ],
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g13-note-offset-unknown",
+      "description": "A note with no offset cannot establish a signed UTC comparison.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-15T09:01:00"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g14-explicit-role-conflict",
+      "description": "A collection label conflicts with the declared analysis role even when displayed clocks agree.",
+      "timestamp_lines": [
+        "Collection time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {},
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g15-generic-unknown-role",
+      "description": "A generic timestamp and unknown declared role do not establish an event role.",
+      "timestamp_lines": [
+        "Timestamp: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "clock_role": "unknown"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g16-note-spaces-not-normalised",
+      "description": "The repair applies only to the analyzer timestamp; the note is never normalised.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-15T09:0 1:00+10:00"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    },
+    {
+      "case_id": "g17-ambiguous-note",
+      "description": "Multiple explicit note alternatives remain ambiguous and cannot select an analyzer interpretation.",
+      "timestamp_lines": [
+        "Analysis time: 2026-0 1-15T09:00:00+ 10:00"
+      ],
+      "timestamp_score": 99.0,
+      "context_overrides": {
+        "note_timestamp": "2026-01-15T09:01:00+10:00 or 2026-01-15T09:02:00+10:00"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      }
+    }
+  ]
+}

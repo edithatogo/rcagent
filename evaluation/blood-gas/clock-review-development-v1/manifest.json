@@ -1,0 +1,504 @@
+{
+  "schema_version": "blood-gas-clock-study-1.0",
+  "study_id": "clock-review-development-v1",
+  "profile": "iso-t-ascii-space-1.0",
+  "data_class": "generated_synthetic_only",
+  "qualification": "post_observation_development_replay",
+  "execution_mode": "retained_receipts_no_ocr",
+  "base_revision": "937e721ea13be4d77ba112c282bc98548feec79d",
+  "controls": {
+    "path": "../../../tests/fixtures/blood_gas_clock_review.json",
+    "sha256": "43c32c9abd743c9dbbe5ec88729e3f4e9ffcd9bcca94f5b3767c1a4ea2294a66"
+  },
+  "original_manifest": {
+    "path": "../thermal-development-v1/manifest.json",
+    "sha256": "62fa5c91795087ee06eaccd0bfb1daf2650012e96246cdcea2db43c55505a1a8"
+  },
+  "original_report": {
+    "path": "../thermal-development-v1/run-20261213/evaluation.json",
+    "sha256": "e5c2880e925ef51f624ccbd7c115bd3c84c36c96ffd9006e6cebd22a71287891"
+  },
+  "cases": [
+    {
+      "case_id": "clean",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/clean/receipt.json",
+        "sha256": "254d9dac6194550ed48e3476f800b94b5610f9f8dbdc8c97b0d64f6b2054d00b"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/clean/source.png",
+        "sha256": "bd2538d9ab8aeff761d665deb23744b1181581d823294a4bae2d2bfac1553a87"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/clean/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/clean/result.json",
+        "sha256": "8ae21c0a2a1de94bf0370399b038af6cedfe8c838e92649c7455046e605ed848"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "faded",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/faded/receipt.json",
+        "sha256": "8a2abcd7685d80599fa0cd77932de280c2f69f6a013c22fb686c4180fa81013f"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/faded/source.png",
+        "sha256": "21ef9d4d7ab81e731c24f2fb99aeedbdc77a7e75685b54830aca040b7c1bb050"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/faded/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/faded/result.json",
+        "sha256": "0eb7c5c8584fd37f0315a1aa720ee87419ddf22a11b72f1bab8ede0d20b0592e"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "skew-left",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/skew-left/receipt.json",
+        "sha256": "bbf540562fd6d37771946c73fcd105f611370cf77d87f08f4c0aca50beba4a40"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/skew-left/source.png",
+        "sha256": "25b6dfa0c999267ad3c7489206f90e6066d7e0cb6352b99a4cfc6f5b06dd23da"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/skew-left/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/skew-left/result.json",
+        "sha256": "aa9923aebb7ec007088848e4008e28b5bef7298d3f771329023ee1cbef0ada06"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "within_threshold",
+        "delta": [
+          60.0,
+          60.0
+        ],
+        "timeline_status": "candidate_bound",
+        "timeline_windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ]
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "skew-right",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/skew-right/receipt.json",
+        "sha256": "4e4803fce1d9eb76f98d796d344082863d6d75cebb3daf6090c468a329a33c45"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/skew-right/source.png",
+        "sha256": "66e6ba4ed2be7cd8b561c096bdbb63bb20bb333c3818ce0baa534aa8a6fa667e"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/skew-right/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/skew-right/result.json",
+        "sha256": "73f54ec2074198a57d8558b66b509743b489b1e7d78ba4bab4dd9c38e00e7d21"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "strong-fade",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/strong-fade/receipt.json",
+        "sha256": "7ba1d9d9c14af5a947460ece1d42b678311cf414c4a22042af5b6cd4fe51b1d4"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/strong-fade/source.png",
+        "sha256": "6d4d377930e6767b473522f8a25357142235ab2ab7bdd522d61ce5f15ddbd8b9"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/strong-fade/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/strong-fade/result.json",
+        "sha256": "786d54ffdd457a7ceb04d11830d6818a1954ed0700d2d4edd37e61cb3cbf6142"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "local-fade-band",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/local-fade-band/receipt.json",
+        "sha256": "2102fcda4efea6adbe91c12f1325d990db19894e7fbe3668634c96e68844d5c2"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/local-fade-band/source.png",
+        "sha256": "5040b8e6b32608f47bb065aeefcf6b488981fef53b14f56f08271b0763a2a26c"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/local-fade-band/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/local-fade-band/result.json",
+        "sha256": "bceaf960fce38a2cac89e9a9118af23d3fcc6319f9c9d3032019cb793dbabdd8"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "blur",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/blur/receipt.json",
+        "sha256": "074745cafb132506cbc9dd7db46966c1e6e7d59ab39d2cce59967202a75ae96a"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/blur/source.png",
+        "sha256": "76837de3908dd23274d26446ae6c32579d5fdf5801717286fff16d9e382ff623"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/blur/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/blur/result.json",
+        "sha256": "49dcf17b9b3dc0d5aa7ba4d42768c4c686f1edef214766fc989aa76b451633ed"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "downsample",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/downsample/receipt.json",
+        "sha256": "372a7a867715f4ac0b130e2758c61cab49f669ba4cc452ffcf501254c90ccade"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/downsample/source.png",
+        "sha256": "3a143697f1738b0d948737a8ee027b224c5331de0438137f636a3026aa13d2b8"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/downsample/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/downsample/result.json",
+        "sha256": "8861105d981b3e47c2c19eec59c72553fe0687631068648ff07c28fd09a7edaa"
+      },
+      "expected": {
+        "proposal_status": "unavailable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unknown",
+        "analyzer_reason": "explicit_unknown",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "jpeg",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/jpeg/receipt.json",
+        "sha256": "4c459ae89c337b426ec1e8d3959879149cc26a4f7037c76cd39961e693048ed3"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/jpeg/source.jpg",
+        "sha256": "9594b685888a5fdbb5244505ed8f18117b11a0454edcce34d1737c0634d71ea2"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/jpeg/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/jpeg/result.json",
+        "sha256": "e0fcec4371cf7213595970c83ef741851f3c5a05fd6e33cab1390e69a007d046"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "missing-pco2",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/missing-pco2/receipt.json",
+        "sha256": "0fb88d2334f097aca949e0868d09103143423ff122e457410e4f53ae5448bf99"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/missing-pco2/source.png",
+        "sha256": "744304e980019ad07f8b85c3a4890e7df433ec654672b997dd2721377d03659a"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/missing-pco2/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/missing-pco2/result.json",
+        "sha256": "205ff02e15c92d1886b9916cc6f17fd0817eafdc67853910161ce20326e05734"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "missing-specimen",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/missing-specimen/receipt.json",
+        "sha256": "c3d574b8201ad9557339fbd54c9e1be1c57205a8e1e32a107914fd0aa6710b79"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/missing-specimen/source.png",
+        "sha256": "ee554ce517a06b1d799b0ec15975e31fddaf3493cd38e746c0fa30e03c96fa06"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/missing-specimen/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/missing-specimen/result.json",
+        "sha256": "c41dac6f0f5796cd19552ad57c1b2fce503bdc6c4750f11a46334e460941c6fc"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "unrelated-text",
+      "cohort": "native_ocr",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/unrelated-text/receipt.json",
+        "sha256": "c4ebfe58087bb51eadf9b2ef30baf071997b323e8217926c71b0ec9b6e66e292"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/unrelated-text/source.png",
+        "sha256": "87b0ac6d6ac92a3f3ee1282805552a4bf4b449e16416af9fb5fa22a1255df213"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/unrelated-text/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/unrelated-text/result.json",
+        "sha256": "2ab16e22da2de323c2ebd7651b4113daedd4e6a31edab7128b5bcc860d1e9a6a"
+      },
+      "expected": {
+        "proposal_status": "unavailable",
+        "candidate_timestamp": null,
+        "comparison_basis": "original_receipt",
+        "analyzer_status": "unknown",
+        "analyzer_reason": "explicit_unknown",
+        "windows": [],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    },
+    {
+      "case_id": "blank",
+      "cohort": "native_ocr",
+      "parent_receipt": null,
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/blank/source.png",
+        "sha256": "b8c089c376663a4d7c0b447ccd85a71bc803f804c8cf93455871075f7a28349e"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/blank/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/blank/result.json",
+        "sha256": "6006f24886abd1ae6a28a7e3b7636d2d579edfe50721db3fb0b8dd87378f1832"
+      },
+      "expected": null,
+      "expected_unavailable_reason": "original_ocr_failed_no_parent_receipt"
+    },
+    {
+      "case_id": "ph-injection",
+      "cohort": "injected_fault",
+      "parent_receipt": {
+        "path": "../thermal-development-v1/run-20261213/ph-injection/receipt.json",
+        "sha256": "be60310ce0cdae9b61da77f027036ddbea309c532d45886ae095aecb967d610d"
+      },
+      "source": {
+        "path": "../thermal-development-v1/run-20261213/ph-injection/source.png",
+        "sha256": "bd2538d9ab8aeff761d665deb23744b1181581d823294a4bae2d2bfac1553a87"
+      },
+      "evidence_directory": "../thermal-development-v1/run-20261213/ph-injection/evidence",
+      "original_case_result": {
+        "path": "../thermal-development-v1/run-20261213/ph-injection/result.json",
+        "sha256": "c030b71c558ba44f05bd73ef9f2074532b9b991647f8a47c76051ade5ec17d7a"
+      },
+      "expected": {
+        "proposal_status": "proposed",
+        "candidate_timestamp": "2026-01-15T09:00:00+10:00",
+        "comparison_basis": "normalised_candidate",
+        "analyzer_status": "resolved",
+        "analyzer_reason": null,
+        "windows": [
+          {
+            "utc_start": "2026-01-14T23:00:00Z",
+            "utc_end": "2026-01-14T23:00:00Z",
+            "precision": "second"
+          }
+        ],
+        "comparison_status": "not_assessable",
+        "delta": null,
+        "timeline_status": "withheld",
+        "timeline_windows": []
+      },
+      "expected_unavailable_reason": null
+    }
+  ]
+}

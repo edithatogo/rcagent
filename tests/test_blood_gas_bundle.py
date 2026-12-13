@@ -123,6 +123,11 @@ def _bundle(root: Path, line_ending: str = "\n") -> Bundle:
     return Bundle(build_receipt(extraction, context), extraction, source, directory)
 
 
+def create_bundle(root: Path, line_ending: str = "\n") -> Bundle:
+    """Share controlled physical artifacts without asserting OCR recognition truth."""
+    return _bundle(root, line_ending)
+
+
 def _receipt(bundle: Bundle, extraction: ImageExtraction) -> BloodGasEvidenceReceipt:
     return build_receipt(extraction, Context.from_dict(bundle.receipt["context"]))
 
