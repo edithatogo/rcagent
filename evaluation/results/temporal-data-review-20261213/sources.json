@@ -1,0 +1,91 @@
+{
+  "schema_version": "maven-ere-source-review-1.0",
+  "observed_on": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "repository": "THU-KEG/MAVEN-ERE",
+  "revision": "ac81a9711a69f43f55bfbc50b3bb573fd11c64b0",
+  "publisher_release": "1.0",
+  "source_captures": [
+    {
+      "url": "https://raw.githubusercontent.com/THU-KEG/MAVEN-ERE/ac81a9711a69f43f55bfbc50b3bb573fd11c64b0/README.md",
+      "utf8_bytes": 11302,
+      "sha256": "2e62a151dbfabfba853e0783fcdf08070882d949caa6c0355c73387b1c63dad0",
+      "captured_via": "GitHub connector; source text retained outside repository"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/THU-KEG/MAVEN-ERE/ac81a9711a69f43f55bfbc50b3bb573fd11c64b0/LICENSE",
+      "utf8_bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "captured_via": "GitHub connector; source text retained outside repository"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/THU-KEG/MAVEN-ERE/ac81a9711a69f43f55bfbc50b3bb573fd11c64b0/data/download_maven.sh",
+      "utf8_bytes": 100,
+      "sha256": "843c39407e766cd48af70136131758037b3afaaa591cab71b6a7116e1a27b323",
+      "captured_via": "GitHub connector; source text retained outside repository"
+    }
+  ],
+  "papers": [
+    {
+      "url": "https://aclanthology.org/2022.emnlp-main.60/",
+      "doi": "10.18653/v1/2022.emnlp-main.60",
+      "title": "MAVEN-ERE: A Unified Large-scale Dataset for Event Coreference, Temporal, Causal, and Subevent Relation Extraction",
+      "authors": "Xiaozhi Wang et al.",
+      "year": 2022,
+      "rights_evidence": "Ethical Considerations, page 9 / printed page 934: original MAVEN CC-BY-SA 4.0 and Wikipedia CC-BY-SA 3.0, research use and MAVEN authors consent.",
+      "full_paper_bytes_captured": false
+    },
+    {
+      "url": "https://aclanthology.org/2024.findings-emnlp.651/",
+      "doi": "10.18653/v1/2024.findings-emnlp.651",
+      "title": "MAVEN-FACT: A Large-scale Event Factuality Detection Dataset",
+      "authors": "Chunyang Li et al.",
+      "year": 2024,
+      "rights_evidence": "Ethics statement explicitly identifies MAVEN-ERE as GPLv3; underlying MAVEN ED CC-BY-SA 4.0.",
+      "full_paper_bytes_captured": false
+    }
+  ],
+  "licence_layers": {
+    "maven_ere": "GPL-3.0",
+    "underlying_maven": "CC-BY-SA-4.0",
+    "underlying_wikipedia": "CC-BY-SA-3.0"
+  },
+  "licence_scope": "Local research inspection; no raw rows, labels or text redistributed; no compatibility conclusion or blanket relicensing.",
+  "primary_downloads_in_pinned_readme": [
+    "https://cloud.tsinghua.edu.cn/f/a7d1db6c44ea458bb6f0/?dl=1",
+    "https://drive.google.com/file/d/1fxomYO6zPl5DDrDr_HeWFK14s8BpW1z-/view?usp=sharing"
+  ],
+  "preflight_observations": [
+    {
+      "method": "HEAD",
+      "source": "Tsinghua publisher download",
+      "outcome": "HTTP 403"
+    },
+    {
+      "method": "GET, first 32 bytes only",
+      "source": "Tsinghua publisher download",
+      "outcome": "HTTP 200 text/html; Content-Length 7221; HTML prefix, not a dataset archive"
+    },
+    {
+      "method": "GET, first 32 bytes only",
+      "source": "Official alternative Google Drive download",
+      "outcome": "HTTP 200 application/octet-stream; Content-Length 19635238; ZIP prefix"
+    }
+  ],
+  "preflight_timestamps": "Observed before acquisition; exact per-probe wall clocks were not retained.",
+  "other_sources": {
+    "searchright_live_revision_recheck": "444c5199c0887c0259fe47c3d2545b5c6b877d6d",
+    "searchright_change": "No change from existing record; no live provider used.",
+    "third_party_maven_mirror": "MaYiding/MAVEN-ERE metadata was inspected for a possible fallback; no mirrored payload was used."
+  },
+  "script_history": {
+    "acquisition_executed_source": "acquire-executed.py.txt",
+    "acquisition_executed_sha256": "41de0b19d9c18f7ac265002056764a3e75d7c5b342f3b79f3562cbfe01ac0a2a",
+    "current_acquire_py": "Only UTC spelling/import style changed after the observed acquisition; current file not separately executed.",
+    "inspection_source": "inspect_archive.py",
+    "inspection_sha256": "940ee1b874440f3880eab3df4742d3b75456ac0b8c92fa50e3596e4582b8bff5",
+    "inspection_original_execution_filename": "inspect.py",
+    "inspection_rename": "Name changed only to avoid shadowing the Python standard library; file bytes are unchanged.",
+    "pre_execution_style_check": "Ruff initially rejected UTC spelling and a nested with; fixed before inspection. No inspection attempt/output directory existed at that point."
+  }
+}

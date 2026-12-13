@@ -1,0 +1,486 @@
+{
+  "training": [
+    {
+      "case_id": "train-01",
+      "candidate_id": "sha256:0034f1697279a2461794a06866c216125e7b2fc3e3bb6cedc786968799a80303",
+      "value": "2020-01-01T11:00:00Z",
+      "feature_text": " [OTHER_CLOCK]; recorded at [OTHER_CLOCK]; available to [RN B] at [CLOCK]. File exported at [OTHER_CLOCK].",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-12",
+      "candidate_id": "sha256:01ba2a3e4d39e83fd0cbdcbd859118f90c2dcd96480bf5310c7b6e722fffc244",
+      "value": "2020-01-12T09:00:00Z",
+      "feature_text": "Event time = [CLOCK]; recording time = [OTHER_CLOCK];",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-10",
+      "candidate_id": "sha256:16f4c627280d4c786a9adf1c18217eeb9f28f164a3e8a205ae412be13edc5164",
+      "value": "2020-01-10T09:00:00Z",
+      "feature_text": "The event occurred at [CLOCK]; note entry was at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-02",
+      "candidate_id": "sha256:1bb00d64046b7b9e4129793158af35692ffa5e193268debecf2c976103e58f39",
+      "value": "2020-01-02T11:00:00Z",
+      "feature_text": "[OTHER_CLOCK]. Recording time: [OTHER_CLOCK]. Availability time for [RN B]: [CLOCK]. Template revision: [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-12",
+      "candidate_id": "sha256:2d6c7b5882affe057c185f9d1bfcce43cca43dfd24b79ce16714838fc726b90a",
+      "value": "2020-01-12T10:00:00Z",
+      "feature_text": "Event time = [OTHER_CLOCK]; recording time = [CLOCK]; availability time = [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-08",
+      "candidate_id": "sha256:31b988599ac923b939e9685f0d285201be5f8cd95fcab83ac3c8569382535ef8",
+      "value": "2020-01-08T09:00:00Z",
+      "feature_text": "[RN A] did not perform \"transfer\" at [CLOCK]; recorded at [OTHER_CLOCK]; avai",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-01",
+      "candidate_id": "sha256:34b96b8b96e20f15bc00cd56d542acd5a217b1bf81c71b96b2d29a3099b8e24c",
+      "value": "2020-01-01T09:00:00Z",
+      "feature_text": "[Clinician A] performed \"handover\" at [CLOCK]; recorded at [OTHER_CLOCK]; avai",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-09",
+      "candidate_id": "sha256:398ec53c4c48f191960173036fd4b345cef0f4bc7a22d6870fe1f81913894a28",
+      "value": "2020-01-09T10:00:00Z",
+      "feature_text": "[Clinician A] planned \"review\" at [OTHER_CLOCK]; recorded at [CLOCK]; available to [RN B] at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-11",
+      "candidate_id": "sha256:3d4f0c12d06a76b68acbd6bb241ea3523198616652581f8e2a66a8c8bafee34c",
+      "value": "2020-01-11T09:00:00Z",
+      "feature_text": "e available to [RN B] at [OTHER_CLOCK]. The documented event occurred at [CLOCK]. The author recorded it at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-07",
+      "candidate_id": "sha256:3da31b90467124537580a4bbcdc5d513e2be2da7021ff26825ca80d4b849e6c2",
+      "value": "2020-01-07T11:00:00Z",
+      "feature_text": "ation was entered at [OTHER_CLOCK]; the record was released to [RN B] at [CLOCK]. A test clock read [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-12",
+      "candidate_id": "sha256:41865f7b6625381c4c1ddce09a695c0562b9448673bde4b6284d0a983256e7b9",
+      "value": "2020-01-12T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; availability time = [OTHER_CLOCK]. The unrelated sample timestamp is [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-11",
+      "candidate_id": "sha256:4a5b1dde816ea26836a809f54d027523f067e4b007ff9c87c59758da2a457ba9",
+      "value": "2020-01-11T11:00:00Z",
+      "feature_text": "The note became available to [RN B] at [CLOCK]. The documented event occurred at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-04",
+      "candidate_id": "sha256:4e71105833c8a8d98228b8a9bf2594a0d25bbf43bce84b880abefc19ee28c6d2",
+      "value": "2020-01-04T09:00:00Z",
+      "feature_text": "At [CLOCK], [RN A] checked the chart. At [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-06",
+      "candidate_id": "sha256:58ff06bf782667402a34f00134b0de1d6b47713630a62318a6b44facb2012241",
+      "value": "2020-01-06T11:00:00Z",
+      "feature_text": "[OTHER_CLOCK]. Event time: [OTHER_CLOCK]. Availability time for [Clinician B]: [CLOCK]. File metadata time: [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-05",
+      "candidate_id": "sha256:5ef8dd3393db1985772a1adc394c4b2fc6181fb3cfa3d6049fc1ca2e3c4d220e",
+      "value": "2020-01-05T09:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; recorded at [OTHER_CLOCK]; [Clinician A] performed \"review\" at [CLOCK]. A footer was printed at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-10",
+      "candidate_id": "sha256:610a327e719dac64e0da2bb9d76505d72da7831e0d9fb8a4b5c14b06c9aae18f",
+      "value": "2020-01-10T11:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; note entry was at [OTHER_CLOCK]; recipient access began at [CLOCK]. Unrelated file creation: [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-02",
+      "candidate_id": "sha256:65e8a1396879f925cb60838f826135c2e90a226fdf58de421455769a66a1b718",
+      "value": "2020-01-02T10:00:00Z",
+      "feature_text": "Event time: [OTHER_CLOCK]. Recording time: [CLOCK]. Availability time for [RN B]: [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-07",
+      "candidate_id": "sha256:6701397c1735055d7c367788e5bf26ac9b4518f5292945b88a28ee9bbcc14264",
+      "value": "2020-01-07T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; the record was released to [RN B] at [OTHER_CLOCK]. A test clock read [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-07",
+      "candidate_id": "sha256:6fa6c8709c812c3bddabdd5db4e1eeb46e54c7c2d751433f71d668d162b39def",
+      "value": "2020-01-07T10:00:00Z",
+      "feature_text": "The check happened at [OTHER_CLOCK]; documentation was entered at [CLOCK]; the record was released to [RN B] at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-06",
+      "candidate_id": "sha256:74f9f9fce3374cb06715ebf25ae3050ac50d9c9a30d73610fbab41bfbc352459",
+      "value": "2020-01-06T09:00:00Z",
+      "feature_text": "Recording time: [OTHER_CLOCK]. Event time: [CLOCK]. Availability time for [Clinician B]: [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-08",
+      "candidate_id": "sha256:773e05263510bb211bc9fe9fbf0e285bbb9bd425c202b9b58666fce6f0b5c3a3",
+      "value": "2020-01-08T11:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; recorded at [OTHER_CLOCK]; available to [Clinician B] at [CLOCK]. Software build time: [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-05",
+      "candidate_id": "sha256:7c61821a8aeab0cad63a5edee64f07341af7541afc564af51a3aaa7fbd3097ec",
+      "value": "2020-01-05T15:00:00Z",
+      "feature_text": "linician A] performed \"review\" at [OTHER_CLOCK]. A footer was printed at [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-07",
+      "candidate_id": "sha256:7cbf0627be1e99c992873236e3ddc4795e762b350facfea42e9595d056c3c6a0",
+      "value": "2020-01-07T09:00:00Z",
+      "feature_text": "The check happened at [CLOCK]; documentation was entered at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-01",
+      "candidate_id": "sha256:7d02d8ef19b4a8f2e9671dad7e64545a3a2c272e4d807703e739e613ce5bfd1e",
+      "value": "2020-01-01T10:00:00Z",
+      "feature_text": "[Clinician A] performed \"handover\" at [OTHER_CLOCK]; recorded at [CLOCK]; available to [RN B] at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-03",
+      "candidate_id": "sha256:84a4ea53b243027ab56550d480dab723290313cbfc1f9b2fd763add66fbf573d",
+      "value": "2020-01-03T10:00:00Z",
+      "feature_text": "The observation occurred at [OTHER_CLOCK]. The note was recorded at [CLOCK]. It became available to [Clinician B] a",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-06",
+      "candidate_id": "sha256:85360f7977dcaacfa67dbc24efd24959f27c592bdb2db165929291423a0e3e77",
+      "value": "2020-01-06T10:00:00Z",
+      "feature_text": "Recording time: [CLOCK]. Event time: [OTHER_CLOCK]. Avai",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-04",
+      "candidate_id": "sha256:8d77a08648ec684f8b09365034e8dd4ba0f135137f72e8deb784b60d6040477b",
+      "value": "2020-01-04T15:00:00Z",
+      "feature_text": "eck. At [OTHER_CLOCK], [RN B] could access the note. The export date was [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-05",
+      "candidate_id": "sha256:902022c36f8a7cb2d6ad24de6a417a73bc8a76ee1163b425e8d887d8ddadd888",
+      "value": "2020-01-05T10:00:00Z",
+      "feature_text": "Available to [RN B] at [OTHER_CLOCK]; recorded at [CLOCK]; [Clinician A] performed \"review\" at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-06",
+      "candidate_id": "sha256:915df0cedfc75a3fa36993b431e6c481237230425166bfb629cb07d215fcb551",
+      "value": "2020-01-06T15:00:00Z",
+      "feature_text": " Availability time for [Clinician B]: [OTHER_CLOCK]. File metadata time: [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-09",
+      "candidate_id": "sha256:9fe23b1e8277272ed4f6f74b3f55948781699cf1fff07ac4c4fe260769d4fb9e",
+      "value": "2020-01-09T09:00:00Z",
+      "feature_text": "[Clinician A] planned \"review\" at [CLOCK]; recorded at [OTHER_CLOCK]; avai",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-11",
+      "candidate_id": "sha256:a3a3c04e6b9c3eb7929d7f30ec0c350bb15ef8a9dfc704b14dee0aac7ba424a1",
+      "value": "2020-01-11T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]. The author recorded it at [OTHER_CLOCK]. Archive timestamp: [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-08",
+      "candidate_id": "sha256:b7161c4f56e6ad83730c9165be544248edc543197a66fd7da4c6ea53f24ebeb4",
+      "value": "2020-01-08T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; available to [Clinician B] at [OTHER_CLOCK]. Software build time: [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-02",
+      "candidate_id": "sha256:ba538f14742055816df43b1792bfa752c2989634dbb172437b90f3fe478c165d",
+      "value": "2020-01-02T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]. Availability time for [RN B]: [OTHER_CLOCK]. Template revision: [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-12",
+      "candidate_id": "sha256:bb134e67a6c709abf47bf6c26e3cd54ca94644ca14f587cda9d6a6b57c722f4e",
+      "value": "2020-01-12T11:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; recording time = [OTHER_CLOCK]; availability time = [CLOCK]. The unrelated sample timestamp is [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-04",
+      "candidate_id": "sha256:bb2e26532d2d73541f31851bdd6251deb1268ffaad5d996fcc4602559550162e",
+      "value": "2020-01-04T11:00:00Z",
+      "feature_text": "A] checked the chart. At [OTHER_CLOCK], [RN A] documented that check. At [CLOCK], [RN B] could access the note. The expo",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-05",
+      "candidate_id": "sha256:be01163851ca33635d2f42c1884d995c680bf536ba2469a9ffa072f0fdc08ac1",
+      "value": "2020-01-05T11:00:00Z",
+      "feature_text": "Available to [RN B] at [CLOCK]; recorded at [OTHER_CLOCK]; [Cli",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-09",
+      "candidate_id": "sha256:c5231acfa0e5cb4f27b4bf0c7b68594a5511781bdc7db3c4441d384e84fb6267",
+      "value": "2020-01-09T11:00:00Z",
+      "feature_text": " [OTHER_CLOCK]; recorded at [OTHER_CLOCK]; available to [RN B] at [CLOCK]. The archive was created at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    },
+    {
+      "case_id": "train-10",
+      "candidate_id": "sha256:c8925a011b6d5ea3564b25491c143e777117d4769a74870f97b378fa66ccdf40",
+      "value": "2020-01-10T10:00:00Z",
+      "feature_text": "The event occurred at [OTHER_CLOCK]; note entry was at [CLOCK]; recipient access began at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-01",
+      "candidate_id": "sha256:cc576edc211ca80da1c459d830231fc3ca1f67f900ab5ee6e5c821a8e4bfeb14",
+      "value": "2020-01-01T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; available to [RN B] at [OTHER_CLOCK]. File exported at [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-03",
+      "candidate_id": "sha256:cd3621e31bfcfc3f798901349271efe7434d31ad3c51b0c9eed3ef514b4762f0",
+      "value": "2020-01-03T09:00:00Z",
+      "feature_text": "The observation occurred at [CLOCK]. The note was recorded at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-11",
+      "candidate_id": "sha256:d05d4e594dda0b75fb757119e6b477e1cb78a9c3b1fa2b6eea6ab0435194b8e6",
+      "value": "2020-01-11T10:00:00Z",
+      "feature_text": "he documented event occurred at [OTHER_CLOCK]. The author recorded it at [CLOCK]. Archive timestamp: [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-03",
+      "candidate_id": "sha256:d3e0415ea4e6264ea5d1e8b5810fd12144c15d7ab1c00370548d6b4e349b0aeb",
+      "value": "2020-01-03T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]. It became available to [Clinician B] at [OTHER_CLOCK]. Backup ran at [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-09",
+      "candidate_id": "sha256:dc5f7900d2d41a2646e0c4cf56f6db87af7fe68875160a2911a4e88834f0b9d9",
+      "value": "2020-01-09T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; available to [RN B] at [OTHER_CLOCK]. The archive was created at [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-08",
+      "candidate_id": "sha256:de198f5c6acab78bd3807805842b0430937ef1ccdfc70e08bfab298d773a4cc0",
+      "value": "2020-01-08T10:00:00Z",
+      "feature_text": "[RN A] did not perform \"transfer\" at [OTHER_CLOCK]; recorded at [CLOCK]; available to [Clinician B] at [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-10",
+      "candidate_id": "sha256:f21cc9af4a450433ba04d327fdbc22302a9d00351602bd3712c8abf069424b4d",
+      "value": "2020-01-10T15:00:00Z",
+      "feature_text": "[OTHER_CLOCK]; recipient access began at [OTHER_CLOCK]. Unrelated file creation: [CLOCK].",
+      "evidence_ids": [
+        "w20"
+      ],
+      "role": "none"
+    },
+    {
+      "case_id": "train-02",
+      "candidate_id": "sha256:f7d26e6b86b065f68e89a6dfc4bfa2d82877f6f7d4c87a01693cb54bdc135cdc",
+      "value": "2020-01-02T09:00:00Z",
+      "feature_text": "Event time: [CLOCK]. Recording time: [OTHER_CLOCK]. ",
+      "evidence_ids": [
+        "w17"
+      ],
+      "role": "event_time"
+    },
+    {
+      "case_id": "train-04",
+      "candidate_id": "sha256:fe93030ad240d30a0cb0c0731bdef6cfbbce697d5431429c74af141642ae5c76",
+      "value": "2020-01-04T10:00:00Z",
+      "feature_text": "At [OTHER_CLOCK], [RN A] checked the chart. At [CLOCK], [RN A] documented that check. At [OTHER_CLOCK]",
+      "evidence_ids": [
+        "w18"
+      ],
+      "role": "recording_time"
+    },
+    {
+      "case_id": "train-03",
+      "candidate_id": "sha256:ff8ce2121e74a52cb9954ca76bfcafed3f2ee57c20e1c70b6efbd8526d5a9570",
+      "value": "2020-01-03T11:00:00Z",
+      "feature_text": "e was recorded at [OTHER_CLOCK]. It became available to [Clinician B] at [CLOCK]. Backup ran at [OTHER_CLOCK].",
+      "evidence_ids": [
+        "w19"
+      ],
+      "role": "availability_time"
+    }
+  ],
+  "training_fingerprint": "sha256:bab189c3224f219f5303e946e7b64abd9d2febaeb8998eeddb0e8e30be128652",
+  "feature_policy": "clock-context-l80-r40-iso-mask-1.0"
+}

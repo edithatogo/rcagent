@@ -1,0 +1,55 @@
+{
+  "hub_kernels": "Explicitly disabled. Installed hub wrapper falls back to torch implementations when optional FLA/causal-conv1d packages are absent.",
+  "model_inputs": "Text-only prompts; full native multimodal checkpoint loaded. No image/video inference.",
+  "native_architecture": "Qwen3_5ForConditionalGeneration",
+  "network": "Reuses reviewed libseccomp denial of socket/socketpair/connect before model import, with local_files_only and offline flags.",
+  "no_custom_model_repository_code": true,
+  "no_new_runtime_framework": true,
+  "parameter_count_publisher": 873438784,
+  "runtime": {
+    "psutil": "7.2.2",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.23.0"
+  },
+  "scope": "Targeted native loader, CPU fallback and generation configuration source review; not full upstream security qualification.",
+  "source_files": [
+    {
+      "path": "transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "sha256": "1a475c45d900e0bfb06b9b245257d7f3234fd247474fcbd3363b03430e504a68"
+    },
+    {
+      "path": "transformers/models/qwen3_5/configuration_qwen3_5.py",
+      "sha256": "a2a7c5c2f193dec6bbad0c5dcd2536dfba2eba14259814b9dc0438afe01969d9"
+    },
+    {
+      "path": "transformers/integrations/hub_kernels.py",
+      "sha256": "c01d2866d5eca8108280063cac913cb4e3f7f2f42df3329f6896eeb503a896af"
+    },
+    {
+      "path": "transformers/modeling_utils.py",
+      "sha256": "6338da270003bb76177782b73c246111b6589eecc067af0b226c673360bf46f2"
+    },
+    {
+      "path": "transformers/generation/configuration_utils.py",
+      "sha256": "11bb4fbae3c4562442af2286be4a2c33910aefe268a9a340b6a9605a8585af4d"
+    },
+    {
+      "path": "transformers/generation/utils.py",
+      "sha256": "01f7d1d68c9fd501ae12d516df408f3c098215ef53d8d8cbbe8104cab79e94b7"
+    },
+    {
+      "path": "transformers/tokenization_utils_base.py",
+      "sha256": "8adbd82e06b5477a573322603fb68d92cf74c5a366e50cf55fa098b1fb1bb997"
+    },
+    {
+      "path": "transformers/models/auto/tokenization_auto.py",
+      "sha256": "18003acb72e6ad2015a125c202d026e8c72d200f95bf4e8abfa8a919962fa097"
+    },
+    {
+      "path": "torch/__init__.py",
+      "sha256": "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"
+    }
+  ]
+}

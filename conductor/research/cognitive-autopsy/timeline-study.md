@@ -222,3 +222,32 @@ bounded delivery scopes under this study and Track 13 assurance. The initial
 labelled-slot score does not replace span/temporal/clinical metrics above.
 See [document-model roles and evaluation](./document-models.md). Plain-text arms
 remain independent of optional document conversion and visual retrieval.
+
+## Empirical development checkpoint — 13 December 2026
+
+The [current reconciliation](../../reconciliation/20261213-timeline-empirical-pilot.md)
+records actual train-only clock classification, untuned GLiNER extraction,
+compact Qwen generation with initial failures and invalid responses retained,
+paired native/Docling downstream analysis and a labelled public MAVEN-ERE
+relation-typing experiment. These implement parts of CAW05/06/10 and DE06/TC06
+without clinical or unseen-test admission. Exact models, runtime sources,
+references and outcomes are retained in separate bundles. The synthetic
+clock study's unknown overclaims and fixed-hour confounding, and the public
+classifier's lower accuracy than majority, remain explicit negative findings.
+
+The next refinement should first use separately frozen, counterbalanced clock
+values and wording, unrelated-date distractors, conflicting accounts and
+recipient-specific availability. Do not tune thresholds on the consumed twelve
+scoring cases or treat the 09:00/10:00/11:00 pattern as learnt semantics. Fit
+calibration or adaptation only on declared training/calibration families, retain
+a separate evaluation set and compare error cost and coverage against the
+unchanged rules and abstention controls. Medical labels, decision routing,
+embeddings, reranking and clustering retain their own task contracts; adding a
+model type does not itself improve chronology or evidence support.
+
+HDC case-text/annotation inputs and an available approved frontier endpoint
+remain the two data/execution inputs for the intended matched clinical study.
+Existing ethics authority persists. The public temporal slice and invented
+source views permit useful development while those inputs are absent; neither
+substitutes for the clinical family split, historical policy edition or actual
+recipient-availability evidence.

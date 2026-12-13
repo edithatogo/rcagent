@@ -1,0 +1,88 @@
+{
+  "case_id": "conflicting-event",
+  "details": {
+    "mapping": "exact original character spans converted to UTF-8 byte spans; no boundary or clock repair",
+    "raw": {
+      "entities": {
+        "availability_time": [
+          {
+            "confidence": 0.9996393918991089,
+            "end": 212,
+            "start": 192,
+            "text": "2020-01-22T11:00:00Z"
+          }
+        ],
+        "event_time": [
+          {
+            "confidence": 0.9977774024009705,
+            "end": 50,
+            "start": 30,
+            "text": "2020-01-22T09:00:00Z"
+          },
+          {
+            "confidence": 0.9976740479469299,
+            "end": 103,
+            "start": 83,
+            "text": "2020-01-22T15:00:00Z"
+          }
+        ],
+        "recording_time": [
+          {
+            "confidence": 0.9909402132034302,
+            "end": 167,
+            "start": 147,
+            "text": "2020-01-22T10:00:00Z"
+          }
+        ]
+      }
+    },
+    "unmatched_entities": []
+  },
+  "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+  "prediction_seconds": 0.07208579100006318,
+  "process_peak_rss_bytes": 1152204800,
+  "scores": [
+    {
+      "candidate_id": "sha256:36e2ccfe30578db241c8735edd5eb0e485cd2bf299fce0c61c798cb3e2403273",
+      "case_id": "conflicting-event",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.9977774024009705,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    },
+    {
+      "candidate_id": "sha256:46b9f4f1a24b9174903839ff3bf88667d9d22d8be3f49557aff43044b068ff59",
+      "case_id": "conflicting-event",
+      "scores": {
+        "availability_time": 0.9996393918991089,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    },
+    {
+      "candidate_id": "sha256:ec82566de7b5ca3e56529a84e337e8751ac6e8f9f669d3c2d3c657d7370f2519",
+      "case_id": "conflicting-event",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.9976740479469299,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    },
+    {
+      "candidate_id": "sha256:fc111a5ed956cc70e24306337ab302a9e9672abb01d495b61891781af5c63e08",
+      "case_id": "conflicting-event",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.9909402132034302
+      }
+    }
+  ],
+  "status": "completed",
+  "view_fingerprint": "sha256:d1e3c2b82057238c08fac9aa9ff3d8ec83ef4d12b8a62520d09b4270629b88dc"
+}

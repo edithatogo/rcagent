@@ -1,0 +1,17 @@
+{
+  "phase": "independent tokenizer review before model loading/inference and before root freeze",
+  "status": "draft plan rejected before execution",
+  "superseded_plan_fingerprint": "sha256:6ab54029e1876fbf11a6f46fb5a1fbdaddb7814ea07bfebe1c72d7031a0dcdc1",
+  "finding": "Model config EOS248044 and tokenizer chat EOS248046 differ; prior worker hardcoded tokenizer EOS248044 and would reject actual tokenizer.",
+  "primary_source_values": {
+    "config.json text_config.eos_token_id": 248044,
+    "tokenizer_config.json eos_token": "<|im_end|>",
+    "actual_tokenizer_eos_id": 248046,
+    "tokenizer_config.json pad_token": "<|endoftext|>",
+    "actual_tokenizer_pad_id": 248044
+  },
+  "correction": "Freeze stop token set[248044,248046], validate tokenizer EOS248046 and pad248044, decode raw and strip only one terminal accepted token before strict JSON parsing.",
+  "model_loaded": false,
+  "model_inference_performed": false,
+  "previous_checks": "31 parser/provenance probes passed but did not catch the publisher/tokenizer EOS discrepancy."
+}

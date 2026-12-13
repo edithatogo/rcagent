@@ -25,5 +25,11 @@ after final-source checks. The track remains in progress for empirical qualifica
 
 The [13 December follow-up](../../reconciliation/20261213-document-timeline.md)
 closes reusable attempt/timing engineering gaps and records the HDC input recheck.
-The selected DocLayNet slice supplies layout labels only. TC03 and the learned /
-local / frontier portions of TC04–TC06 remain open.
+The selected DocLayNet slice supplies layout labels only. At that engineering checkpoint, TC03 and the learned / local / frontier
+portions of TC04–TC06 remained open.
+
+The [13 December empirical pilot](../../reconciliation/20261213-timeline-empirical-pilot.md)
+adds actual train-only classical, GLiNER and compact Qwen clock runs, complete known/unknown
+error accounting and a labelled public MAVEN-ERE development comparison.
+TC04 and TC06 advance but remain partial. TC03's clinical inputs and TC05's
+available frontier provider are still required; no model is clinically qualified.

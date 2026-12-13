@@ -1,0 +1,55 @@
+{
+  "case_id": "record-only",
+  "details": {
+    "mapping": "exact original character spans converted to UTF-8 byte spans; no boundary or clock repair",
+    "raw": {
+      "entities": {
+        "availability_time": [
+          {
+            "confidence": 0.9708721041679382,
+            "end": 140,
+            "start": 120,
+            "text": "2020-01-24T15:00:00Z"
+          }
+        ],
+        "event_time": [],
+        "recording_time": [
+          {
+            "confidence": 0.9942817687988281,
+            "end": 36,
+            "start": 16,
+            "text": "2020-01-24T10:00:00Z"
+          }
+        ]
+      }
+    },
+    "unmatched_entities": []
+  },
+  "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+  "prediction_seconds": 0.06768738400023722,
+  "process_peak_rss_bytes": 1152204800,
+  "scores": [
+    {
+      "candidate_id": "sha256:64035a29db711dacf4fef4bb1e5776e8f43a3aaabc8061fec774ea9f4dce56f0",
+      "case_id": "record-only",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.9942817687988281
+      }
+    },
+    {
+      "candidate_id": "sha256:a4a60f4c4a83f4ddf779dc6254d430ddc2da2fe47fe1c7bfbe840ae21f5a387b",
+      "case_id": "record-only",
+      "scores": {
+        "availability_time": 0.9708721041679382,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    }
+  ],
+  "status": "completed",
+  "view_fingerprint": "sha256:5d37c450c32f4b328818d7cc50bccb0079ac775c57ca8ab4f197532904d4b9a2"
+}

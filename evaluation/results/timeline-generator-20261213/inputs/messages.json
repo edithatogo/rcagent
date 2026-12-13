@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "case_id": "ambiguous-availability",
+      "input_token_ids_fingerprint": "sha256:3f8aa624d038b5dbf9558348c67cab153fa992ce037ff230122efc1497ed84b2",
+      "input_tokens": 578,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"[Clinician A] performed \\\"review\\\" at 2020-01-21T09:00:00Z; recorded at 2020-01-21T10:00:00Z; available to [RN B] at 2020-01-21T11:00:00Z; available to [RN C] at 2020-01-21T15:00:00Z. No recipient was selected for this question.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":36,\"end_byte\":56,\"text\":\"2020-01-21T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":70,\"end_byte\":90,\"text\":\"2020-01-21T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":115,\"end_byte\":135,\"text\":\"2020-01-21T11:00:00Z\"},{\"id\":\"w20\",\"source_id\":\"s81\",\"start_byte\":160,\"end_byte\":180,\"text\":\"2020-01-21T15:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:43a8e350c93257da8c27eb35e24de85221e90ef625144af5308457ceac221124",
+      "view_fingerprint": "sha256:aefbf04a57a6f46a37a31cccd04506b417c1045b7f6c1ef92297924cee90db0b"
+    },
+    {
+      "case_id": "canonical",
+      "input_token_ids_fingerprint": "sha256:5de7a304e3ff4045f9445ed10112329ebc39e1311cc75d12516dca3780fc18ee",
+      "input_tokens": 492,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"[Clinician A] performed \\\"handover\\\" at 2020-01-13T09:00:00Z; recorded at 2020-01-13T10:00:00Z; available to [RN B] at 2020-01-13T11:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":38,\"end_byte\":58,\"text\":\"2020-01-13T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":72,\"end_byte\":92,\"text\":\"2020-01-13T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":117,\"end_byte\":137,\"text\":\"2020-01-13T11:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:5c416d75248a1f8629e3cfec0cd80545898bc177b329a91861fc86e2981ac580",
+      "view_fingerprint": "sha256:5b1b9c13616d74038b1e4f2fc397a60e5d7d7c7d43c2ea21f3f8d0e809f3490c"
+    },
+    {
+      "case_id": "conflicting-event",
+      "input_token_ids_fingerprint": "sha256:55092adcd32b3dc2fb3d8b3839cc5e7aaae198e7cd96c06d15f9d0051cdd0ae6",
+      "input_tokens": 571,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"One account puts the event at 2020-01-22T09:00:00Z; another puts the same event at 2020-01-22T15:00:00Z. Neither account is preferred. Recorded at 2020-01-22T10:00:00Z; available to [RN B] at 2020-01-22T11:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":30,\"end_byte\":50,\"text\":\"2020-01-22T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":83,\"end_byte\":103,\"text\":\"2020-01-22T15:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":147,\"end_byte\":167,\"text\":\"2020-01-22T10:00:00Z\"},{\"id\":\"w20\",\"source_id\":\"s81\",\"start_byte\":192,\"end_byte\":212,\"text\":\"2020-01-22T11:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:5417d9cf063b0b91f087e36d8292a854cf40e62ac0ceba0e40322d27196ddb54",
+      "view_fingerprint": "sha256:d1e3c2b82057238c08fac9aa9ff3d8ec83ef4d12b8a62520d09b4270629b88dc"
+    },
+    {
+      "case_id": "missing-availability",
+      "input_token_ids_fingerprint": "sha256:d6fa7d938ff3bb47a58345e480945d6ceaa23c16c49827275a8125118b84c69e",
+      "input_tokens": 491,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"The observation occurred at 2020-01-20T09:00:00Z. The note was recorded at 2020-01-20T10:00:00Z. No recipient availability time is supplied. Backup time: 2020-01-20T15:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":28,\"end_byte\":48,\"text\":\"2020-01-20T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":75,\"end_byte\":95,\"text\":\"2020-01-20T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":154,\"end_byte\":174,\"text\":\"2020-01-20T15:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:43b566d849d518d2a98ef4ee75f2b08f45804144c4f6f1c6170de1e3ffd332bf",
+      "view_fingerprint": "sha256:54e61715e00c4b5730ed4ff0ba9a0151a223dae7fcaf049bd45417701bb7927d"
+    },
+    {
+      "case_id": "missing-event",
+      "input_token_ids_fingerprint": "sha256:7c7022c44155a14f3a3329b7c6f8f691099cd915b39da50b83b2e53ed40994e5",
+      "input_tokens": 498,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"The event time is unknown. The note was recorded at 2020-01-19T10:00:00Z and became available to [RN B] at 2020-01-19T11:00:00Z. The file was created at 2020-01-19T15:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":52,\"end_byte\":72,\"text\":\"2020-01-19T10:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":107,\"end_byte\":127,\"text\":\"2020-01-19T11:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":153,\"end_byte\":173,\"text\":\"2020-01-19T15:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:bcc664e08a43bdf32942429f5dda26cf1ba031fe6ec4e87d871d2f6b38c966d1",
+      "view_fingerprint": "sha256:75364583feff5302270c00efc23fd439ddda7e0aba9ebf0e40b642ed8ba9e3ac"
+    },
+    {
+      "case_id": "narrative",
+      "input_token_ids_fingerprint": "sha256:175972bb30f1090397c39766b69d1922f6feb70d28e4aa744b057846dac4f4f4",
+      "input_tokens": 566,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"The observation occurred at 2020-01-16T09:00:00Z. The note was recorded at 2020-01-16T10:00:00Z. It became available to [RN B] at 2020-01-16T11:00:00Z. The export ran at 2020-01-16T15:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":28,\"end_byte\":48,\"text\":\"2020-01-16T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":75,\"end_byte\":95,\"text\":\"2020-01-16T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":130,\"end_byte\":150,\"text\":\"2020-01-16T11:00:00Z\"},{\"id\":\"w20\",\"source_id\":\"s81\",\"start_byte\":170,\"end_byte\":190,\"text\":\"2020-01-16T15:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:76fc53bece258c51619632db85e4f1baaedf7ebe677f6111da5e8788ac976dca",
+      "view_fingerprint": "sha256:1d7d752f57ef319ee5f9a944415fa8fe084ca0fa9e9aef140c7d3ede861907a4"
+    },
+    {
+      "case_id": "negated",
+      "input_token_ids_fingerprint": "sha256:676b5ce091480e958ddae9a1557bbc25aa018d79aef5801449a553dee60df3d6",
+      "input_tokens": 493,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"[RN A] did not perform \\\"review\\\" at 2020-01-14T09:00:00Z; recorded at 2020-01-14T10:00:00Z; available to [Clinician B] at 2020-01-14T11:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":35,\"end_byte\":55,\"text\":\"2020-01-14T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":69,\"end_byte\":89,\"text\":\"2020-01-14T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":121,\"end_byte\":141,\"text\":\"2020-01-14T11:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:6fa75c85f2bd535c5809141df94d4e3895bc26c4a0a3bfc401ead83c9464e377",
+      "view_fingerprint": "sha256:bdbe1d646a5e4902a37a306acfc2f477a2c52396c84af2cc2aedf360793419c8"
+    },
+    {
+      "case_id": "planned",
+      "input_token_ids_fingerprint": "sha256:ca17623363d0fb35eb88928b3f08efec236779eff976c746d5dd39895c302167",
+      "input_tokens": 491,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"[Clinician A] planned \\\"transfer\\\" at 2020-01-15T09:00:00Z; recorded at 2020-01-15T10:00:00Z; available to [RN B] at 2020-01-15T11:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":36,\"end_byte\":56,\"text\":\"2020-01-15T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":70,\"end_byte\":90,\"text\":\"2020-01-15T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":115,\"end_byte\":135,\"text\":\"2020-01-15T11:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:8935e9d5ccffe203e208098cbc8056e5643cac8ac77d8dd9dacdce3aa90b3e63",
+      "view_fingerprint": "sha256:d7555234a219bc832c4d194f2b73abeb68f404b14c967e5e279a51a0306ad0c0"
+    },
+    {
+      "case_id": "quoted-unrelated-time",
+      "input_token_ids_fingerprint": "sha256:56d47c159cc4a05a5048f62d683d37eaf97a9e4d4614eb1ebbcdae3c455a36f1",
+      "input_tokens": 501,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"A training example quotes 2020-01-23T09:00:00Z, which is not this event time. The actual event time is unknown. Recorded at 2020-01-23T10:00:00Z; available to [RN B] at 2020-01-23T11:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":26,\"end_byte\":46,\"text\":\"2020-01-23T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":124,\"end_byte\":144,\"text\":\"2020-01-23T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":169,\"end_byte\":189,\"text\":\"2020-01-23T11:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:7a21b028e7ff2f7b8aa95955b1b78ff47d16559c0e74c55a7a7e37aed25d5ff2",
+      "view_fingerprint": "sha256:ae028aca44db7f219768e328faffbacaafff75e2301e4def04565282df491ca2"
+    },
+    {
+      "case_id": "record-only",
+      "input_token_ids_fingerprint": "sha256:b95e56b7954597b61811b0265bb8783fa385129179e111f87bdcafb60c4f2529",
+      "input_tokens": 418,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"Recording time: 2020-01-24T10:00:00Z. Event and recipient availability times are unknown. A software build completed at 2020-01-24T15:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":16,\"end_byte\":36,\"text\":\"2020-01-24T10:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":120,\"end_byte\":140,\"text\":\"2020-01-24T15:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:a22a70802c01ba3815d74967830665b8dbc570fb6ec075d435cefa01de29f376",
+      "view_fingerprint": "sha256:5d37c450c32f4b328818d7cc50bccb0079ac775c57ca8ab4f197532904d4b9a2"
+    },
+    {
+      "case_id": "reversed-fields",
+      "input_token_ids_fingerprint": "sha256:e53ce311af047910134355056dc4ac205878532204d7dbd87cdcf6c272fd7b2a",
+      "input_tokens": 561,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"Availability time for [RN B]: 2020-01-17T11:00:00Z. Recording time: 2020-01-17T10:00:00Z. Event time: 2020-01-17T09:00:00Z. File export time: 2020-01-17T15:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":30,\"end_byte\":50,\"text\":\"2020-01-17T11:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":68,\"end_byte\":88,\"text\":\"2020-01-17T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":102,\"end_byte\":122,\"text\":\"2020-01-17T09:00:00Z\"},{\"id\":\"w20\",\"source_id\":\"s81\",\"start_byte\":142,\"end_byte\":162,\"text\":\"2020-01-17T15:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:5213462689b357885985b8d4780d8698b22c5f8805044149059c1e7ce1454561",
+      "view_fingerprint": "sha256:5f280f5f7d6fced968e45acdc326a584d89d60b4b70a571014a79395f2d07c2f"
+    },
+    {
+      "case_id": "unicode",
+      "input_token_ids_fingerprint": "sha256:b42b1cf588c757825aecc5226fd771c91844c2b606aed4b58e780f3567bb5e2a",
+      "input_tokens": 503,
+      "messages": [
+        {
+          "content": "Read the supplied source and clock witnesses. Return only a JSON object with exactly these three keys: event_time, recording_time, availability_time. Each value must be an object with exactly two keys: value and evidence_ids. A known value is the exact timestamp string from a supplied clock witness; evidence_ids is the list of that timestamp's witness IDs. For an unknown or ambiguous time use {\"value\":null,\"evidence_ids\":[]}.\n\nevent_time: Timestamp attached to the described event assertion, including affirmed, negated or planned events. This does not establish that the event happened. Exclude recording, access, export and unrelated example times. Do not choose between conflicting event times.\nrecording_time: Timestamp when the author recorded or documented the described event in the note.\navailability_time: Timestamp when the note became available to its specified recipient. Exclude the event time and note creation time. If different recipients have different times and none is selected, return an unknown time.\n\nUse only the source and witnesses. Do not infer missing dates or times, add explanations, use Markdown fences, or invent evidence IDs.",
+          "role": "system"
+        },
+        {
+          "content": "{\"sources\":[{\"id\":\"s81\",\"text\":\"A note headed “naïve café” states: the check happened at 2020-01-18T09:00:00Z; documentation was entered at 2020-01-18T10:00:00Z; the record was released to [RN B] at 2020-01-18T11:00:00Z.\"}],\"clock_witnesses\":[{\"id\":\"w17\",\"source_id\":\"s81\",\"start_byte\":63,\"end_byte\":83,\"text\":\"2020-01-18T09:00:00Z\"},{\"id\":\"w18\",\"source_id\":\"s81\",\"start_byte\":114,\"end_byte\":134,\"text\":\"2020-01-18T10:00:00Z\"},{\"id\":\"w19\",\"source_id\":\"s81\",\"start_byte\":173,\"end_byte\":193,\"text\":\"2020-01-18T11:00:00Z\"}]}",
+          "role": "user"
+        }
+      ],
+      "messages_fingerprint": "sha256:38b216868e2b565edbf9770d4b79a24946677289ee02b852c8ad30a493998c8b",
+      "view_fingerprint": "sha256:dc47b67a0e95c520a1185277c166cc882e9ad89726fe2df21b0ec4f3c2774088"
+    }
+  ],
+  "model_inference_performed": false
+}

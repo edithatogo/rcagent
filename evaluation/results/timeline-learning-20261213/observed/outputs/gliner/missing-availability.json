@@ -1,0 +1,72 @@
+{
+  "case_id": "missing-availability",
+  "details": {
+    "mapping": "exact original character spans converted to UTF-8 byte spans; no boundary or clock repair",
+    "raw": {
+      "entities": {
+        "availability_time": [
+          {
+            "confidence": 0.9922756552696228,
+            "end": 174,
+            "start": 154,
+            "text": "2020-01-20T15:00:00Z"
+          }
+        ],
+        "event_time": [
+          {
+            "confidence": 0.9968430995941162,
+            "end": 48,
+            "start": 28,
+            "text": "2020-01-20T09:00:00Z"
+          }
+        ],
+        "recording_time": [
+          {
+            "confidence": 0.9979497790336609,
+            "end": 95,
+            "start": 75,
+            "text": "2020-01-20T10:00:00Z"
+          }
+        ]
+      }
+    },
+    "unmatched_entities": []
+  },
+  "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+  "prediction_seconds": 0.06370192900067195,
+  "process_peak_rss_bytes": 1152204800,
+  "scores": [
+    {
+      "candidate_id": "sha256:583e650459fe788146ad08dd1b0be311a349705e4e8d9793fd14bcdeee384a4a",
+      "case_id": "missing-availability",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.9979497790336609
+      }
+    },
+    {
+      "candidate_id": "sha256:7c9cce66cab92063b3227cacd446412b3ca7426d2e369f2a46e7bc1527efa3cf",
+      "case_id": "missing-availability",
+      "scores": {
+        "availability_time": 0.0,
+        "event_time": 0.9968430995941162,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    },
+    {
+      "candidate_id": "sha256:abfe6c9ce95faadb4fd41d24af7e879d3f5dec0133c9502cb86bab11f91610e2",
+      "case_id": "missing-availability",
+      "scores": {
+        "availability_time": 0.9922756552696228,
+        "event_time": 0.0,
+        "none": 0.0,
+        "recording_time": 0.0
+      }
+    }
+  ],
+  "status": "completed",
+  "view_fingerprint": "sha256:54e61715e00c4b5730ed4ff0ba9a0151a223dae7fcaf049bd45417701bb7927d"
+}

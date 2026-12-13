@@ -1,0 +1,4242 @@
+{
+  "allowed_runtime_parameter_dtypes": [
+    "torch.bfloat16",
+    "torch.float32"
+  ],
+  "checkpoint": {
+    "bytes": 1746942600,
+    "filename": "model.safetensors-00001-of-00001.safetensors",
+    "publisher_total_elements": 873438784,
+    "safetensors_header_bytes": 59840,
+    "safetensors_header_sha256": "c894b6055113f9d5a9c5c68e703662de8ba27df5a9631b47f10b75ac3fe0b083",
+    "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "tensor_count": 488
+  },
+  "config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "date_basis": "Australia/Brisbane",
+  "declared_on": "2026-12-13",
+  "excluded_checkpoint_element_count": 20452864,
+  "excluded_checkpoint_tensor_count": 15,
+  "excluded_checkpoint_tensors": [
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "mtp.fc.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "mtp.layers.0.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "mtp.layers.0.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "mtp.layers.0.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "mtp.layers.0.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "mtp.layers.0.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "mtp.layers.0.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "mtp.layers.0.self_attn.k_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "mtp.layers.0.self_attn.o_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "mtp.layers.0.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 4194304,
+      "name": "mtp.layers.0.self_attn.q_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "mtp.layers.0.self_attn.v_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "mtp.norm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "mtp.pre_fc_norm_embedding.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "mtp.pre_fc_norm_hidden.weight",
+      "shape": [
+        1024
+      ]
+    }
+  ],
+  "excluded_reason": "The pinned native Transformers class explicitly ignores mtp.* and defines no multi-token-prediction module. Standard autoregressive generation uses the remaining exact parameter set; no MTP/speculative decoding capability is claimed.",
+  "excluded_tensor_profile_fingerprint": "sha256:07ee27eba8e3ae73dd668c8c1cf6ef734c7e75888394c012e28e47c19828b354",
+  "expected_native_parameter_count": 852985920,
+  "expected_native_unique_tensor_count": 473,
+  "native_class": "Qwen3_5ForConditionalGeneration",
+  "native_parameter_profile_fingerprint": "sha256:6dc97f0dc936b7e37fcbf87439481c55fd13a160459b63aa29fdbc8ec9bc0aa0",
+  "native_parameters": [
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 254279680,
+      "name": "model.language_model.embed_tokens.weight",
+      "shape": [
+        248320,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.0.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.0.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.0.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.0.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.0.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.0.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.0.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.0.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.0.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.0.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.0.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.0.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.0.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.1.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.1.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.1.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.1.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.1.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.1.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.1.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.1.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.1.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.1.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.1.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.1.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.1.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.1.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.10.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.10.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.10.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.10.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.10.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.10.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.10.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.10.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.10.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.10.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.10.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.10.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.10.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.10.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.11.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.11.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.11.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.11.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.11.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.11.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.11.self_attn.k_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.11.self_attn.o_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.11.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 4194304,
+      "name": "model.language_model.layers.11.self_attn.q_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.11.self_attn.v_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.12.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.12.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.12.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.12.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.12.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.12.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.12.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.12.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.12.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.12.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.12.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.12.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.12.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.12.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.13.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.13.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.13.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.13.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.13.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.13.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.13.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.13.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.13.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.13.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.13.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.13.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.13.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.13.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.14.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.14.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.14.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.14.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.14.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.14.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.14.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.14.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.14.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.14.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.14.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.14.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.14.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.14.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.15.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.15.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.15.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.15.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.15.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.15.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.15.self_attn.k_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.15.self_attn.o_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.15.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 4194304,
+      "name": "model.language_model.layers.15.self_attn.q_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.15.self_attn.v_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.16.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.16.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.16.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.16.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.16.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.16.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.16.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.16.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.16.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.16.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.16.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.16.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.16.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.16.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.17.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.17.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.17.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.17.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.17.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.17.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.17.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.17.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.17.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.17.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.17.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.17.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.17.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.17.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.18.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.18.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.18.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.18.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.18.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.18.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.18.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.18.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.18.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.18.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.18.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.18.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.18.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.18.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.19.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.19.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.19.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.19.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.19.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.19.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.19.self_attn.k_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.19.self_attn.o_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.19.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 4194304,
+      "name": "model.language_model.layers.19.self_attn.q_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.19.self_attn.v_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.2.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.2.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.2.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.2.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.2.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.2.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.2.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.2.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.2.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.2.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.2.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.2.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.2.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.2.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.20.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.20.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.20.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.20.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.20.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.20.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.20.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.20.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.20.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.20.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.20.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.20.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.20.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.20.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.21.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.21.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.21.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.21.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.21.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.21.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.21.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.21.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.21.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.21.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.21.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.21.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.21.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.21.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.22.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.22.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.22.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.22.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.22.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.22.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.22.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.22.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.22.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.22.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.22.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.22.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.22.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.22.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.23.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.23.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.23.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.23.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.23.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.23.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.23.self_attn.k_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.23.self_attn.o_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.23.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 4194304,
+      "name": "model.language_model.layers.23.self_attn.q_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.23.self_attn.v_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.3.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.3.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.3.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.3.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.3.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.3.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.3.self_attn.k_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.3.self_attn.o_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.3.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 4194304,
+      "name": "model.language_model.layers.3.self_attn.q_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.3.self_attn.v_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.4.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.4.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.4.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.4.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.4.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.4.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.4.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.4.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.4.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.4.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.4.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.4.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.4.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.4.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.5.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.5.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.5.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.5.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.5.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.5.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.5.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.5.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.5.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.5.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.5.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.5.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.5.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.5.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.6.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.6.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.6.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.6.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.6.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.6.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.6.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.6.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.6.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.6.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.6.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.6.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.6.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.6.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.7.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.7.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.7.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.7.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.7.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.7.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.7.self_attn.k_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.7.self_attn.o_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 256,
+      "name": "model.language_model.layers.7.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 4194304,
+      "name": "model.language_model.layers.7.self_attn.q_proj.weight",
+      "shape": [
+        4096,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 524288,
+      "name": "model.language_model.layers.7.self_attn.v_proj.weight",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.8.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.8.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.8.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.8.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.8.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.8.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.8.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.8.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.8.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.8.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.8.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.8.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.8.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.8.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.9.input_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 16,
+      "name": "model.language_model.layers.9.linear_attn.A_log",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 24576,
+      "name": "model.language_model.layers.9.linear_attn.conv1d.weight",
+      "shape": [
+        6144,
+        1,
+        4
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16,
+      "name": "model.language_model.layers.9.linear_attn.dt_bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.9.linear_attn.in_proj_a.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 16384,
+      "name": "model.language_model.layers.9.linear_attn.in_proj_b.weight",
+      "shape": [
+        16,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 6291456,
+      "name": "model.language_model.layers.9.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        6144,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.9.linear_attn.in_proj_z.weight",
+      "shape": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "F32",
+      "elements": 128,
+      "name": "model.language_model.layers.9.linear_attn.norm.weight",
+      "shape": [
+        128
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2097152,
+      "name": "model.language_model.layers.9.linear_attn.out_proj.weight",
+      "shape": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.9.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.9.mlp.gate_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3670016,
+      "name": "model.language_model.layers.9.mlp.up_proj.weight",
+      "shape": [
+        3584,
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.layers.9.post_attention_layernorm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.language_model.norm.weight",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.0.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.0.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.0.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.0.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.0.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.0.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.0.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.0.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.0.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.0.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.0.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.0.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.1.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.1.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.1.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.1.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.1.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.1.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.1.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.1.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.1.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.1.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.1.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.1.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.10.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.10.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.10.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.10.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.10.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.10.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.10.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.10.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.10.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.10.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.10.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.10.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.11.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.11.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.11.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.11.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.11.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.11.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.11.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.11.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.11.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.11.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.11.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.11.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.2.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.2.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.2.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.2.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.2.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.2.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.2.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.2.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.2.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.2.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.2.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.2.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.3.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.3.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.3.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.3.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.3.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.3.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.3.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.3.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.3.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.3.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.3.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.3.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.4.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.4.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.4.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.4.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.4.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.4.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.4.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.4.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.4.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.4.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.4.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.4.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.5.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.5.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.5.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.5.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.5.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.5.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.5.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.5.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.5.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.5.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.5.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.5.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.6.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.6.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.6.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.6.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.6.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.6.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.6.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.6.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.6.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.6.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.6.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.6.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.7.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.7.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.7.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.7.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.7.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.7.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.7.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.7.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.7.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.7.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.7.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.7.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.8.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.8.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.8.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.8.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.8.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.8.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.8.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.8.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.8.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.8.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.8.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.8.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.9.attn.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 589824,
+      "name": "model.visual.blocks.9.attn.proj.weight",
+      "shape": [
+        768,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2304,
+      "name": "model.visual.blocks.9.attn.qkv.bias",
+      "shape": [
+        2304
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.blocks.9.attn.qkv.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.blocks.9.mlp.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.9.mlp.linear_fc1.weight",
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.9.mlp.linear_fc2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 2359296,
+      "name": "model.visual.blocks.9.mlp.linear_fc2.weight",
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.9.norm1.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.9.norm1.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.9.norm2.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.blocks.9.norm2.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3072,
+      "name": "model.visual.merger.linear_fc1.bias",
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 9437184,
+      "name": "model.visual.merger.linear_fc1.weight",
+      "shape": [
+        3072,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1024,
+      "name": "model.visual.merger.linear_fc2.bias",
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 3145728,
+      "name": "model.visual.merger.linear_fc2.weight",
+      "shape": [
+        1024,
+        3072
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.merger.norm.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.merger.norm.weight",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 768,
+      "name": "model.visual.patch_embed.proj.bias",
+      "shape": [
+        768
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1179648,
+      "name": "model.visual.patch_embed.proj.weight",
+      "shape": [
+        768,
+        3,
+        2,
+        16,
+        16
+      ]
+    },
+    {
+      "checkpoint_dtype": "BF16",
+      "elements": 1769472,
+      "name": "model.visual.pos_embed.weight",
+      "shape": [
+        2304,
+        768
+      ]
+    }
+  ],
+  "native_source": {
+    "configuration_path": "transformers/models/qwen3_5/configuration_qwen3_5.py",
+    "configuration_sha256": "a2a7c5c2f193dec6bbad0c5dcd2536dfba2eba14259814b9dc0438afe01969d9",
+    "ignored_unexpected_key_patterns": [
+      "^mtp.*"
+    ],
+    "path": "transformers/models/qwen3_5/modeling_qwen3_5.py",
+    "sha256": "1a475c45d900e0bfb06b9b245257d7f3234fd247474fcbd3363b03430e504a68"
+  },
+  "repo_id": "Qwen/Qwen3.5-0.8B",
+  "required_runtime_device": "cpu",
+  "required_shape_and_name_match": "Every unique named runtime parameter must match exactly one native_parameters row by name, shape and element count. No other missing or extra runtime names are admitted. The tied lm_head alias must reference the same parameter as the language embedding.",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "runtime_versions": {
+    "torch": "2.14.1+cpu",
+    "transformers": "5.23.0"
+  },
+  "schema_version": "qwen-native-load-profile-1.0",
+  "scope": "A strict runtime identity contract for the immutable checkpoint and native loader, not a new checkpoint, quality claim or parameter modification.",
+  "tied_parameter_aliases": {
+    "lm_head.weight": "model.language_model.embed_tokens.weight"
+  }
+}

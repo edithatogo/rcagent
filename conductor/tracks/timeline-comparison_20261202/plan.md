@@ -15,9 +15,41 @@ retain scientific, clinical, policy and operational authority.
 - [ ] TC03: Admit selected HDC/clinical temporal sources, labels and family splits.
 - [~] TC04: Execute rules/classical and qualified encoder/local arms with complete ledgers.
 - [ ] TC05: Execute matched frontier substitutions and separate whole-system ablations.
-- [ ] TC06: Analyse calibration, critical errors, correction time/resources and adaptation value.
+- [~] TC06: Analyse calibration, critical errors, correction time/resources and adaptation value.
 
 ## Receiving and review
+
+The [13 December empirical pilot](../../reconciliation/20261213-timeline-empirical-pilot.md)
+adds a train-only source-bound clock selector, an actual TF-IDF/logistic fit,
+untuned GLiNER2.5 inference and a separate public MAVEN-ERE temporal relation
+experiment. Four clock methods retain all 48 case/arm attempts: classical
+recovers 22 of 29 known clocks with one unknown overclaim; GLiNER recovers 27
+with three unknown overclaims. The fixture is visible authored development,
+with shared wording and fixed-hour confounding; no component is promoted.
+The separately frozen Qwen3.5-0.8B generator extension retains four initial
+native-load failures and a separately reviewed native-identity repair. All twelve
+repaired cases return tokens: four valid responses recover 12 of 29 known slots,
+while eight are invalid. All seven unknown targets fall in invalid cases, so
+zero scored overclaims does not establish safe abstention. The combined ledger
+retains 72 rows across six arms, reusing the original 48 rows without new fits or
+extractor calls. No prompt, model or decoding change followed generated scores.
+
+MAVEN-ERE supplies a scoped first-128-train/first-32-validation admission,
+66,297 training and 12,571 validation positive relation pairs. Gold endpoints,
+orientation and spans are supplied. The fixed classifier improves six-class
+macro F1 over majority while losing accuracy, Brier and log loss. Complete
+confusion, paired document analysis and negative findings are retained in
+[the public-data receipt](../../../evaluation/results/temporal-data-review-20261213/README.md).
+This advances general-domain development without closing TC03's clinical input
+gap. TC06 is partial for error/resource analysis and descriptive calibration
+metrics; acceptable-risk calibration and reviewer correction time remain open.
+
+TC05 still needs an available approved frontier execution endpoint and a pinned
+model/configuration. Keep model-visible source/query evidence identical, retain
+raw requests/responses and failures, and score against the same independent
+references. No frontier call or provider-generated answer is claimed here.
+
+### Earlier engineering checkpoint
 
 The [13 December follow-up](../../reconciliation/20261213-document-timeline.md)
 adds reusable attempt/timing engineering and preserves every exercised child

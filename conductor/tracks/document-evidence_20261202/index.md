@@ -29,3 +29,9 @@ The [13 December follow-up](../../reconciliation/20261213-document-timeline.md)
 adds checked projection of the existing export, exclusive synthetic run records
 and a fully accounted DocLayNet patent training-shard inventory. DE03 and DE04
 remain partial; wider documents, models, devices and clinical use are unqualified.
+
+The [13 December empirical pilot](../../reconciliation/20261213-timeline-empirical-pilot.md)
+adds six paired pages and actual ingestion-loss measurement: 23 known slots
+correct and seven unknown abstentions in original, native and model text.
+DE03/DE04/DE06 remain partial; larger document candidates require a demonstrated
+residual and target-device measurements remain separate.

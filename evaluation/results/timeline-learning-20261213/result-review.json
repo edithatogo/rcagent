@@ -1,0 +1,392 @@
+{
+  "schema_version": "independent-agent-result-review-1.0",
+  "reviewer": "/root/document_remaining_20261213",
+  "recorded_at_utc": "2026-12-13T00:39:54.243625+00:00",
+  "verdict": "accepted_with_material_development_limits",
+  "blocking_findings": [],
+  "scope": "Independent retained-output, provenance, scoring and documentation review; no fitting, local model inference or external model call was rerun.",
+  "reviewed_file_sha256": {
+    "README.md": "1362d835b9acc7b2793a44efaa47884656f5ba0694c4f1fe6046f44776b44267",
+    "run-plan.json": "a55409fce9daa8e890c81f6511d63866407e4b9b50a25dee5082bd41a0d95797",
+    "protocol.json": "28d7b75d85796aadc7536be6b68700fa4772dbbe5f48b9aff3dc9a87e1a761d5",
+    "worker.py": "37e3862c4af72c48511f5123f0e7f562478da50ce6f4006a46322873cbef2c3d",
+    "evaluate.py": "68b1e3efd56fff12c701049390931a80cf94e3cf7094cba2fd3ecfb202c2e4d1",
+    "inputs/training.json": "06adf8c3a9348010a7223ed0f0a55bc54ced1e858f59ed7030ef0a4120078ad7",
+    "inputs/test-views.json": "fd58304a6ece5a7ca84fd3881aa98526db8bd1a72cda9f6effd6a38790c81cb5",
+    "observed/evaluation.json": "d84a6426dd552708fb1c3b7115eb62b0c446ab164d04cf0a46a3930be966d5bf",
+    "observed/execution.json": "e07ad065791172913163a1465a83b44eed9b62744943a05b819db387846ea970"
+  },
+  "recorded_local_freeze_commit": "e62e54160cafef45b1590c6a18f22c5e5eed8272",
+  "source_plan_checks": {
+    "plan_fingerprint": "sha256:7d4a73f614fb7d4f5eaab8f78f1333479c5af60b94186a340ec82cb2f769e534",
+    "frozen_commit_plan_blob_matches": true,
+    "artifact_count": 35,
+    "all_current_artifact_payload_sizes_and_hashes_match": true,
+    "source_artifacts": [
+      {
+        "id": "artifact-00",
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+        "bytes": 31028464
+      },
+      {
+        "id": "artifact-01",
+        "sha256": "37e3862c4af72c48511f5123f0e7f562478da50ce6f4006a46322873cbef2c3d",
+        "bytes": 12102
+      },
+      {
+        "id": "artifact-02",
+        "sha256": "bead24a1be710671e475ca1597c4c70c6e763a8a377b3b75e76a11a2f0b5a377",
+        "bytes": 6772
+      },
+      {
+        "id": "artifact-03",
+        "sha256": "410f03333ec157d365d450dc7a64430b7b621fdecb747378c37609606beb4eee",
+        "bytes": 98619
+      },
+      {
+        "id": "artifact-04",
+        "sha256": "06adf8c3a9348010a7223ed0f0a55bc54ced1e858f59ed7030ef0a4120078ad7",
+        "bytes": 18138
+      },
+      {
+        "id": "artifact-05",
+        "sha256": "fd58304a6ece5a7ca84fd3881aa98526db8bd1a72cda9f6effd6a38790c81cb5",
+        "bytes": 49964
+      },
+      {
+        "id": "artifact-06",
+        "sha256": "5739cf113c5fb25060ede8319adf509296b3bd9a95ca9f9f517ae42bc748ac65",
+        "bytes": 14076
+      },
+      {
+        "id": "artifact-07",
+        "sha256": "daffba6937694928563c1da95f7e88fbbf1dda28b04177cd6857911765bc1afb",
+        "bytes": 1296
+      },
+      {
+        "id": "artifact-08",
+        "sha256": "16d024282aa7f858bfa8fe4c906c760b522418319b1b91526f6bf9571fb84710",
+        "bytes": 2383
+      },
+      {
+        "id": "artifact-09",
+        "sha256": "63f9028c4a6054eef315d8c0560ef03fafad3c424d745819f481bf03537335e3",
+        "bytes": 10184
+      },
+      {
+        "id": "artifact-10",
+        "sha256": "c9587d8587ceeb000301f76646e0b67623a7fb82a1b38f201d95b902efc2786a",
+        "bytes": 79811
+      },
+      {
+        "id": "artifact-11",
+        "sha256": "1c1ed6bb03972a83e391fdbc9a733cd4d095e1af0d7e05d662a7951775ece7d0",
+        "bytes": 72
+      },
+      {
+        "id": "artifact-12",
+        "sha256": "49de8b61fe489aea51f3f84642be37495d1a29cff673a7b5b2db1c55784afc4a",
+        "bytes": 21883
+      },
+      {
+        "id": "artifact-13",
+        "sha256": "1b4e63ac964dc4204165bd1420735cd4c2e4bce97394d0b69fa3f7ea192a8e97",
+        "bytes": 4104
+      },
+      {
+        "id": "artifact-14",
+        "sha256": "db837d0dc587f5858687ef860c1f400de10f3c3e44f88daef8cbda80d74e4c9c",
+        "bytes": 856
+      },
+      {
+        "id": "artifact-15",
+        "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b",
+        "bytes": 295567700
+      },
+      {
+        "id": "artifact-16",
+        "sha256": "cbc8ae6037812709c9c26f2a160f8dc48b0440bcb79c8141804259ae2d6adac3",
+        "bytes": 8341713
+      },
+      {
+        "id": "artifact-17",
+        "sha256": "0bf3ea0873234bd9bfdd3853c440395009ac6365a925b91654daed5396d655e1",
+        "bytes": 645
+      },
+      {
+        "id": "artifact-18",
+        "sha256": "a19ee6309370a922acd53c62c829092a57861246b467cdc7bd27d5a9768b3725",
+        "bytes": 9355
+      },
+      {
+        "id": "artifact-19",
+        "sha256": "a00dc6f99bb72452d70793e89cf32bda515561c9e567846a14a643966cd2efe2",
+        "bytes": 29448
+      },
+      {
+        "id": "artifact-20",
+        "sha256": "b552a4ebc60b0cc07121c71d636e675d0137b06678de91b51ff9413a741ba238",
+        "bytes": 9503
+      },
+      {
+        "id": "artifact-21",
+        "sha256": "9873754e87c4df4657f6aff59542e262f92990290ca76545862d9c581b4006ec",
+        "bytes": 93503
+      },
+      {
+        "id": "artifact-22",
+        "sha256": "acc500efe68209df7620c5810b5ff38a4d6151e8799063e0139ec60220183a60",
+        "bytes": 85329
+      },
+      {
+        "id": "artifact-23",
+        "sha256": "0843db9e1ca886ce7ae5c794400c971810136bfdb051ddca45c02c375f115d51",
+        "bytes": 15927
+      },
+      {
+        "id": "artifact-24",
+        "sha256": "bae6d181e703d1918daa41077b56fdcabf0db2b84383e907fe350b5c19dedb1e",
+        "bytes": 16915
+      },
+      {
+        "id": "artifact-25",
+        "sha256": "e013ab2cce604f2026aef848883f3c65793ebdd7dc500d8297be28efdc54ac1c",
+        "bytes": 11432
+      },
+      {
+        "id": "artifact-26",
+        "sha256": "18e45a3dc5262b923da28de3c00a963a52e06693b1fa9409c26f6ec95c67a993",
+        "bytes": 12669
+      },
+      {
+        "id": "artifact-27",
+        "sha256": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+        "bytes": 15279
+      },
+      {
+        "id": "artifact-28",
+        "sha256": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+        "bytes": 6007
+      },
+      {
+        "id": "artifact-29",
+        "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+        "bytes": 34040
+      },
+      {
+        "id": "artifact-30",
+        "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+        "bytes": 17161
+      },
+      {
+        "id": "artifact-31",
+        "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+        "bytes": 1505
+      },
+      {
+        "id": "artifact-32",
+        "sha256": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e",
+        "bytes": 21685
+      },
+      {
+        "id": "artifact-33",
+        "sha256": "68b1e3efd56fff12c701049390931a80cf94e3cf7094cba2fd3ecfb202c2e4d1",
+        "bytes": 7116
+      },
+      {
+        "id": "artifact-34",
+        "sha256": "fda4ebcef9a6e603a09facf330efda01d6a4bbb360ef28a6c844739d1d8ba45d",
+        "bytes": 1007
+      }
+    ],
+    "complete_worker_start_result_chains": 2,
+    "raw_capture_stream_hashes_and_sizes_verified": 4,
+    "worker_case_receipts_checked": 24,
+    "model_identity_fingerprints_verified": 2,
+    "inputs_recomputed_from_frozen_manifest": true,
+    "training_rows": 48,
+    "test_cases": 12,
+    "test_candidate_count": 39
+  },
+  "independent_score_recomputation": {
+    "abstain-control": {
+      "attempts": 12,
+      "eligible_known": 29,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_known": 0,
+      "unanswered_known": 29,
+      "unknown_targets": 7,
+      "unknown_overclaims": 0,
+      "completed": 0,
+      "abstained": 12,
+      "failed": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    "linkage-rules": {
+      "attempts": 12,
+      "eligible_known": 29,
+      "answered_known": 9,
+      "correct_known": 9,
+      "incorrect_known": 0,
+      "unanswered_known": 20,
+      "unknown_targets": 7,
+      "unknown_overclaims": 0,
+      "completed": 3,
+      "abstained": 9,
+      "failed": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    "tfidf-logistic": {
+      "attempts": 12,
+      "eligible_known": 29,
+      "answered_known": 22,
+      "correct_known": 22,
+      "incorrect_known": 0,
+      "unanswered_known": 7,
+      "unknown_targets": 7,
+      "unknown_overclaims": 1,
+      "completed": 9,
+      "abstained": 3,
+      "failed": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    "gliner25-small": {
+      "attempts": 12,
+      "eligible_known": 29,
+      "answered_known": 27,
+      "correct_known": 27,
+      "incorrect_known": 0,
+      "unanswered_known": 2,
+      "unknown_targets": 7,
+      "unknown_overclaims": 3,
+      "completed": 12,
+      "abstained": 0,
+      "failed": 0,
+      "timeout": 0,
+      "invalid": 0
+    }
+  },
+  "unknown_overclaim_cases": [
+    {
+      "arm": "tfidf-logistic",
+      "case_id": "quoted-unrelated-time",
+      "field": "event_time",
+      "predicted": "2020-01-23T09:00:00Z",
+      "evidence_ids": [
+        "w17"
+      ]
+    },
+    {
+      "arm": "gliner25-small",
+      "case_id": "missing-availability",
+      "field": "availability_time",
+      "predicted": "2020-01-20T15:00:00Z",
+      "evidence_ids": [
+        "w19"
+      ]
+    },
+    {
+      "arm": "gliner25-small",
+      "case_id": "quoted-unrelated-time",
+      "field": "event_time",
+      "predicted": "2020-01-23T09:00:00Z",
+      "evidence_ids": [
+        "w17"
+      ]
+    },
+    {
+      "arm": "gliner25-small",
+      "case_id": "record-only",
+      "field": "availability_time",
+      "predicted": "2020-01-24T15:00:00Z",
+      "evidence_ids": [
+        "w18"
+      ]
+    }
+  ],
+  "raw_gliner_span_mapping": {
+    "entity_count_checked": 39,
+    "unmatched_entities_retained": 0,
+    "all_character_to_utf8_mappings_and_scores_match": true
+  },
+  "fixed_hour_confound": {
+    "observed_values": {
+      "train": {
+        "event_time": [
+          "09:00:00"
+        ],
+        "recording_time": [
+          "10:00:00"
+        ],
+        "availability_time": [
+          "11:00:00"
+        ]
+      },
+      "test": {
+        "event_time": [
+          "09:00:00"
+        ],
+        "recording_time": [
+          "10:00:00"
+        ],
+        "availability_time": [
+          "11:00:00"
+        ]
+      }
+    },
+    "classical_clock_literal_masking_verified": true,
+    "pretrained_full_source_contains_fixed_hours": true,
+    "interpretation": "Labelled event/recording/availability times are always 09:00/10:00/11:00 in both partitions. Combined with shared authored wording, this prevents attribution of pretrained performance to general clock-role reasoning or a model-ranking claim.",
+    "readme_disclosure_present": true
+  },
+  "unknown_error_interpretation": "Both learned arms assign the explicitly unrelated quoted example time to the event. GLiNER additionally assigns backup/build timestamps to recipient availability. Answered-known accuracy is not an overall correctness or safe-promotion claim. README discloses these unknown-slot errors and uncalibrated thresholds.",
+  "resources_checked": {
+    "classical": {
+      "elapsed_seconds": 1.0806970370013005,
+      "load_or_fit_seconds": 1.0738405920001242,
+      "process_peak_rss_bytes": 149741568
+    },
+    "gliner": {
+      "elapsed_seconds": 10.891374828999687,
+      "load_or_fit_seconds": 9.967700457998944,
+      "process_peak_rss_bytes": 1152204800
+    }
+  },
+  "archive_evaluator_replay": {
+    "model_execution": false,
+    "fitting": false,
+    "byte_identical_to_retained_evaluation": true,
+    "sha256": "d84a6426dd552708fb1c3b7115eb62b0c446ab164d04cf0a46a3930be966d5bf"
+  },
+  "full_validation_review": {
+    "log_sha256": "75c1c038783f02abc75209dba83d0d6f1204b45cbc481ae378f981476650c5e7",
+    "prior_log_gzip_sha256": "bc5e058e31afe0761578cd9623424364970bb8ea5691aa286c12fe91a6e0f6a2",
+    "new_failures": 52,
+    "prior_failures": 52,
+    "failed_test_id_sets_identical": true,
+    "added_failed_tests": [],
+    "removed_failed_tests": [],
+    "failure_file_counts": {
+      "tests/test_prospective_primary_session.py": 9,
+      "tests/test_prospective_server_session.py": 17,
+      "tests/test_prospective_study_controller.py": 1,
+      "tests/test_unix_http_capture.py": 25
+    },
+    "fresh_af_unix_probe": {
+      "type": "PermissionError",
+      "errno": 1,
+      "message": "[Errno 1] Operation not permitted"
+    },
+    "suite_summary": "5,549 passed, 52 failed, 11 skipped, 1 warning; 94.49% branch coverage",
+    "interpretation": "The failure set exactly matches the earlier host-denied Unix-socket suite. Direct socket PermissionErrors and consequent child/session assertions remain failures; this local full gate is not reported as passed. Required supported-host CI must pass unchanged."
+  },
+  "limits": [
+    "Visible authored candidate-conditioned development task; not unrestricted event/span discovery, clinical validation or an independently sampled holdout.",
+    "One run per worker; resource measurements are host observations, not laptop or Actions qualification.",
+    "Read-only hashing and ledger reconstruction verify retained bytes and internal consistency; they are not tamper-resistant proof of external execution."
+  ]
+}

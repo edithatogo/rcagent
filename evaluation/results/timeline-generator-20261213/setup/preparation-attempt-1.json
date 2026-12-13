@@ -1,0 +1,28 @@
+{
+  "phase": "tokenizer-only preparation before model load/inference or root freeze",
+  "status": "failed",
+  "error": "TypeError: Object of type BatchEncoding is not JSON serializable",
+  "cause": "Transformers5.23 apply_chat_template defaults to returning BatchEncoding; token IDs were not extracted explicitly.",
+  "prepare_source_sha256": "ca3d8e1b91275383de482c1a2e93e57353d09448fb831417e960af2b78c3347d",
+  "partial_artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "3a1214c0ab141112bcf7fbb2c61f8cebfabb8c93eb892fc64ad48118fe3cdc6a"
+    },
+    {
+      "path": "manifest.fingerprint",
+      "sha256": "49be189f95661a63f7802321a3979b1125117c152fdbf96746b314d2e929c9b7"
+    },
+    {
+      "path": "settings.json",
+      "sha256": "a90bea3cac0158add652de5f2def5041835092db14e57f1e339c7c5297444390"
+    },
+    {
+      "path": "inputs/test-views.json",
+      "sha256": "fd58304a6ece5a7ca84fd3881aa98526db8bd1a72cda9f6effd6a38790c81cb5"
+    }
+  ],
+  "model_loaded": false,
+  "inference_performed": false,
+  "correction": "Select BatchEncoding input_ids explicitly, validate integer list, then bind token IDs."
+}

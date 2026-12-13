@@ -104,3 +104,25 @@ from an LLM-merged answer field. For OmniDocBench pin the dataset head, not the
 README's last-edit commit. Publisher-revised DocLang gold is a separate condition
 from original benchmark gold. None of these labels establishes incident time,
 recipient availability, clinical interpretation or policy applicability.
+
+## Labelled temporal development admission — 13 December 2026
+
+[MAVEN-ERE](https://aclanthology.org/2022.emnlp-main.60/) provides human event,
+coreference, time-expression and temporal/causal/subevent labels. The new
+[actual source inspection and experiment](../../../evaluation/results/temporal-data-review-20261213/README.md)
+uses the first 128 training and 32 validation documents from the author-linked
+1.0 archive, bound by SHA256. Its 66,297 training and 12,571 validation positive
+relation pairs support a six-way, gold-candidate-conditioned classifier.
+No unlabelled pair is treated as negative, and unavailable test relations are
+not used. This is a general-domain development comparison, with no clinical or
+recipient-availability interpretation.
+
+The author repository at `ac81a9711a69f43f55bfbc50b3bb573fd11c64b0`
+provides GPL-3.0 terms. The original paper identifies underlying MAVEN
+CC-BY-SA-4.0 and Wikipedia CC-BY-SA-3.0; the
+[2024 author follow-up](https://aclanthology.org/2024.findings-emnlp.651/)
+also identifies MAVEN-ERE as GPLv3. Exact sources and their different layers are
+retained in the receipt. No raw source text, annotation pairs or feature arrays
+are redistributed here. The [component register](./component-datasets.json)
+records this selected development slice separately from collection admission.
+The original 2026-11-07 metadata-only observation above remains historical.
