@@ -75,7 +75,11 @@ page reader with `text_regions=()`, retaining its 16 MiB input, 100-page,
 12-million-pixel and render-scale bounds. Reject multi-frame PNG before calling
 the shared reader. The crop must be nonempty, within the page and satisfy the
 blood-gas limits of 4 million pixels, a 4096-pixel edge and 8 MiB encoded bytes.
-Retained page PNGs have a separate 40 MiB cap.
+Retained page PNGs have a separate 40 MiB cap. Reject PNGs with any nonopaque
+pixels before the shared reader's RGB conversion can expose otherwise hidden
+colour values; genuinely opaque alpha/palette sources remain supported. Reject
+nonidentity EXIF orientation on source and retained PNGs because this interface
+does not apply display-orientation transforms.
 
 Use a separately versioned strict `DocumentExtractionReceipt` envelope
 (`blood-gas-document-1.0`) around the unchanged blood-gas receipt. Bind the

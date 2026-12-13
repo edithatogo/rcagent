@@ -104,7 +104,9 @@ def _integer(data: JsonObject, field: str) -> int:
     return value
 
 
-def _extraction(source: JsonObject) -> ImageExtraction:
+def extraction_from_source(source: JsonObject) -> ImageExtraction:
+    """Reconstruct strict embedded OCR metadata for semantic or physical replay."""
+    validate_shape(source, "Source")
     raw_lines = source["lines"]
     if not is_array(raw_lines):
         raise ValueError("source lines must be an array")
@@ -165,7 +167,7 @@ def validate_receipt(
     source = require_object(received["source"], context="blood-gas source")
     if expected_source_sha256 is not None and source["source_sha256"] != expected_source_sha256:
         raise ValueError("receipt source differs from independently retained image digest")
-    expected = build_receipt(_extraction(source), Context.from_dict(received["context"]))
+    expected = build_receipt(extraction_from_source(source), Context.from_dict(received["context"]))
     if canonical_bytes(expected) != canonical_bytes(received):
         raise ValueError("receipt differs from deterministic source replay")
     return expected
