@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import struct
 from hashlib import sha256
+from itertools import pairwise
 from statistics import median
 from typing import Literal, TypedDict
 
@@ -105,7 +106,7 @@ def _detect(pixels: bytes, width: int, height: int) -> tuple[GridEvidence | None
     if len(xs) < 5 or len(ys) < 5:
         return None, "insufficient_straight_grid_lines"
     pitch_x = (xs[-1] - xs[0]) / (len(xs) - 1)
-    y_gaps = [second - first for first, second in zip(ys[:-1], ys[1:], strict=True)]
+    y_gaps = [second - first for first, second in pairwise(ys)]
     pitch_y = float(median(y_gaps))
     if (
         not 4 <= pitch_x <= 64

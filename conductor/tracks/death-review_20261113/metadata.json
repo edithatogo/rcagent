@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-12T20:03:13Z",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-13",
   "workstream": "data-models-evaluation",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/126",
@@ -84,12 +84,14 @@
     "head_commit": "d0771fc4670552a4785d2ac56666561379f44eff"
   },
   "latest_reconciliation": {
-    "date": "2026-12-02",
-    "receipt": "../../reconciliation/20261202-document-timeline.md",
-    "nsw_full_text": "PD2026_036 captured and hash-bound in PR225 source register",
+    "date": "2026-12-13",
+    "receipt": "../../reconciliation/20261213-open-pr-integration.md",
+    "machine_receipt": "../../reconciliation/20261213-open-pr-integration.json",
+    "status": "combined_integration_prepared_pending_hosted_receiving",
+    "nsw_full_text": "The 1 December PD2026_036 capture remains historical; the 7 December re-verification gap and NSW/Queensland applicability questions remain open.",
     "scientific_track_complete": false,
-    "profile_implementation_owner": "existing Track14/#126 lane; this increment updates source acquisition status only",
-    "historical_verification_fields": "Initial queued hosted_ci and earlier verification observations are historical; current source delivery/acquisition is recorded here."
+    "profile_implementation_owner": "existing Track 14 / #126 lane; software receiving does not admit an operational death-review profile",
+    "historical_verification_fields": "Earlier preparation receipts, queued CI fields and isolated test observations are historical. The dated receiving reconciliation separates observed execution from pending combined integration."
   },
   "source_question_history": [
     {
@@ -116,7 +118,7 @@
     "pull_request": "https://github.com/edithatogo/rcagent/pull/256",
     "receipt": "../../research/death-review/policy-watch-20261207.json",
     "historical_recovery_receipt": "../../research/death-review/policy-watch-20261207-historical-nsw.json",
-    "status": "review_only_pending_receiving",
+    "status": "source_evidence_reviewed_combined_receiving_pending",
     "blocked_source_tasks": [
       "DR-01",
       "DR-02"
@@ -128,7 +130,8 @@
     ],
     "scientific_track_complete": false,
     "automatic_policy_acceptance": false,
-    "scope": "Source observation and retrieval only. Earlier verification and reconciliation receipts remain historical; no runtime rule or scientific acceptance."
+    "scope": "Source observation and retrieval only. Earlier verification and reconciliation receipts remain historical; no runtime rule or scientific acceptance.",
+    "receiving_receipt": "../../reconciliation/20261213-open-pr-integration.md"
   },
   "adjacent_disclosure_hold": {
     "date": "2026-12-09",
@@ -136,7 +139,7 @@
     "receipt": "../../reconciliation/20261209-nsw-disclosure-hold.json",
     "parent_pull_request": "https://github.com/edithatogo/rcagent/pull/257",
     "parent_commit": "8ec715f1582ed6d9a0f96fb077e5a8aa5a5f3042",
-    "status": "draft_candidate_pending_full_hosted_review_and_receiving",
+    "status": "historical_hosted_validation_observed_combined_receiving_pending",
     "affected_rule": "nsw-clinician-disclosure",
     "activation_status": "pending_source_verification",
     "deadline": null,
@@ -153,14 +156,58 @@
       "DR-11",
       "DR-20",
       "FAW18"
-    ]
+    ],
+    "pending_scope": "Full validation and panel disposition for the combined receiving revision remain owned by the integration PR; the original source-hold execution and the current evidence-integrity review are retained separately.",
+    "receiving_receipt": "../../reconciliation/20261213-open-pr-integration.md"
   },
   "dr11_demonstration": {
-    "status": "draft_consumer_regressions_pending_execution_and_review",
+    "status": "historical_synthetic_execution_confirmed_combined_receiving_pending",
     "receipt": "../../reconciliation/20261209-dr11-synthetic-packet.json",
     "parent_commit": "6c0f80267383c0f37fcdb47d4db1e0ca2e1eede4",
     "fixture": "../../../tests/fixtures/death-review/dr11-packet.json",
     "synthetic_only": true,
+    "operational_authority": false,
+    "clinical_validation": false,
+    "scientific_track_complete": false,
+    "historical_hosted_execution": {
+      "source_pull_request": "https://github.com/edithatogo/rcagent/pull/259",
+      "head": "db9636a35338acc792e9d47fc822be1383fdeab0",
+      "test_merge": "79f46effc6f018f857b844611b561a9cf3fc4965",
+      "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/48100927592",
+      "quality_status": "success",
+      "attempt": 1,
+      "python_job": "https://github.com/edithatogo/rcagent/actions/runs/48100927592/job/147599906906",
+      "collected": 4646,
+      "passed": 4645,
+      "skipped": 1,
+      "branch_coverage_percent": 95.12,
+      "dr11_parameter_instances": 10,
+      "scope": "Historical synthetic consumer and guard execution on the stated test merge; not validation of the new combined integration tree or clinical qualification."
+    },
+    "receiving_receipt": "../../reconciliation/20261213-open-pr-integration.md"
+  },
+  "receiving_reconciliation": {
+    "date": "2026-12-13",
+    "receipt": "../../reconciliation/20261213-open-pr-integration.md",
+    "machine_receipt": "../../reconciliation/20261213-open-pr-integration.json",
+    "source_pull_requests": [
+      256,
+      257,
+      258,
+      259
+    ],
+    "reviewed_cumulative_head": "db9636a35338acc792e9d47fc822be1383fdeab0",
+    "evidence_integrity_review": {
+      "agent_role": "evidence_integrity",
+      "state": "completed",
+      "blocking_findings": 0,
+      "scope": "Per-PR and cumulative source/authority handling, comparator semantics, fixture raw and canonical identities, and preserved historical observations."
+    },
+    "combined_hosted_validation": "pending",
+    "merge": "not_observed",
+    "postmerge_validation": "pending",
+    "outcome_owner": "integration_pull_request",
+    "source_applicability_accepted": false,
     "operational_authority": false,
     "clinical_validation": false,
     "scientific_track_complete": false

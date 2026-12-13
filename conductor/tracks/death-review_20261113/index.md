@@ -1,6 +1,6 @@
 # Track 14: Death review and mortality learning
 
-Status: planning and portable guidance delivered; executable death-review support, clinical performance and operational deployment remain unqualified.
+Status: planning and portable guidance delivered; bounded synthetic consumer/guard execution is observed. Combined receiving, broader death-review support, clinical performance and operational deployment remain unqualified.
 
 - [Specification and acceptance criteria](./spec.md)
 - [Incremental implementation plan](./plan.md)
@@ -25,3 +25,13 @@ Track 12 component with a [separate engineering receipt](../../reconciliation/20
 Its separated scan, waveform, model, contemporaneous-annotation and retrospective
 fields may inform future perinatal packet design. No actual death-review packet,
 clinical interpretation or operational source admission is qualified here.
+
+## Receiving reconciliation — 13 December 2026
+
+The [integration record](../../reconciliation/20261213-open-pr-integration.md)
+and [machine record](../../reconciliation/20261213-open-pr-integration.json)
+link PRs #256–259, historical synthetic DR-11 execution and current
+evidence-integrity review. The integration PR owns the still-pending combined
+hosted checks, final panel disposition, merge and postmerge observations.
+Historical source receipts remain intact; NSW/Queensland source applicability,
+clinical qualification and operational authority remain unresolved.

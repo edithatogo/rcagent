@@ -51,6 +51,12 @@ Track 12 owns CA01–CA12 and CAW01–CAW25 scientific implementation. This trac
 
 ## Synthetic CTG modality increment — 2 December 2026
 
+The [13 December integration record](../../reconciliation/20261213-open-pr-integration.md)
+and [machine record](../../reconciliation/20261213-open-pr-integration.json)
+bind the reviewed CTG stack, source-policy holds, maintenance workflows and
+planning amendment to one protected receiving lane. The integration PR records
+actual hosted and merge outcomes; Checkpoint B remains open.
+
 The [CTG engineering receipt](../../reconciliation/20261202-ctg-evidence.md)
 tracks an optional adapter's source fixity, clock handling, waveform extraction,
 negative receipts and overlay checks. These are D0–D2-related synthetic invariants,
