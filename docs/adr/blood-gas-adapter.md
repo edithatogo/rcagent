@@ -232,3 +232,13 @@ thermal damage and page-crop variation, and authorised reviewer workflow
 evaluation. Multi-slip pages, image-to-original coordinate projection beyond
 the recorded transform, PDF rendering, clinical interpretation and operational
 deployment remain outside this bounded implementation.
+
+## 13 December continuation
+
+PR #233 was received as `c389877e5d8143525df92b2c93f3aa9cab284dc0` with successful
+source and postmerge validation. The user then requested continued implementation.
+The [document/bundle/evaluation decision](./blood-gas-packets-and-evaluation.md)
+extends explicit PNG/PDF page/crop ingestion and physical retained-file verification
+within a new synthetic-only contract. It preserves this receipt version and its
+historical qualification limits; automatic segmentation, clinical use and D3
+numeric admission remain outside the accepted increment.

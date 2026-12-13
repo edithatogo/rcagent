@@ -136,6 +136,15 @@ without claiming a scan, and records actual merge/postmerge observations on
 PR #233. The completed checkbox applies only to this bounded software increment;
 FAW12's broader modality qualification and Checkpoint B remain open.
 
+### Blood-gas continuation — 13 December 2026
+
+- [~] FAW08–10 / FAW12: implement physical evidence-bundle verification, explicit
+  PNG/PDF page/crop lineage and a frozen 14-case actual-OCR development evaluation
+  under the [continuation ADR](../../../docs/adr/blood-gas-packets-and-evaluation.md).
+  Reuse the accepted page reader and existing receipt/clock/arithmetic contracts.
+  Keep every execution and failure in the measurement denominator. Clinical
+  qualification, automatic segmentation and D3 numeric admission stay open.
+
 ## Paper observation chart increment — 2 December 2026
 
 - [~] D0–D5 / Track 14 DR-17: implement and validate the optional deterministic
