@@ -17,10 +17,11 @@
   spec/plan/metadata, this context and the exact source/fixtures needed. Prefer
   20,000 context tokens per bounded lane; do not load unrelated tracks.
 - Integration lane: root, on `feat/blood-gas-clock-review-20261213`, owns shared
-  schemas, CLI, study execution, Conductor reconciliation and merge. Independent
-  input authoring owns only the new controls JSON and paired-replay manifest.
-  One implementation lane may own the new clock-review module and its tests
-  after inputs are frozen. Other modality/PR owners are unchanged.
+  schemas, study runner/execution, Conductor reconciliation and merge. The
+  independent input-authoring lane completed the controls and paired manifest
+  before taking the CLI and study-test lane. A separate implementation lane
+  owns the new clock-review module and its tests; a read-only reviewer checks
+  the contracts and actual outputs. Other modality/PR owners are unchanged.
 - Existing system boundary: the clinical record and laboratory system remain
   authoritative. Reuse `parse_lines`, existing receipt replay, the D2 clock
   interpreter, `clock_check`, canonical hashing and physical bundle verification.
@@ -53,6 +54,9 @@
   continually rewriting frozen study outputs.
 - Rollback: remove only the new envelope, commands and study tooling; retain
   original receipts, frozen artifacts and this increment's historical evidence.
-- Current state: ADR and literal controlled/retained inputs are frozen before
-  production code. Implementation, execution, source review and new receiving
-  gates remain open.
+- Current state: ADR and literal controlled/retained inputs were committed
+  before production code. The new module, strict additive schemas, CLI and
+  paired runner are implemented. Core/CLI tests and independent source review
+  pass; the runner's binding-mismatch metric was corrected during review.
+  Freeze the implementation before the retained execution. Actual outputs,
+  full validation and new receiving gates remain open until recorded.

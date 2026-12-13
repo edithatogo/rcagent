@@ -8,6 +8,12 @@ import sys
 from pathlib import Path
 
 from adapters.blood_gas_evidence.adapter import extract_receipt, read_receipt
+from adapters.blood_gas_evidence.clock_review import (
+    ClockReviewReceipt,
+    build_clock_review,
+    read_clock_review,
+    verify_clock_review,
+)
 from adapters.blood_gas_evidence.contracts import (
     BloodGasEvidenceReceipt,
     Context,
@@ -39,6 +45,18 @@ def _summary(receipt: BloodGasEvidenceReceipt) -> dict[str, object]:
     }
 
 
+def _clock_review_summary(receipt: ClockReviewReceipt) -> dict[str, object]:
+    return {
+        "receipt_sha256": receipt["receipt_sha256"],
+        "parent_receipt_sha256": receipt["blood_gas"]["receipt_sha256"],
+        "proposal_status": receipt["normalisation"]["status"],
+        "comparison_basis": receipt["comparison_basis"],
+        "confidence": receipt["blood_gas"]["confidence"],
+        "review_required": True,
+        "timeline_status": receipt["timeline"]["status"],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -58,6 +76,29 @@ def main(argv: list[str] | None = None) -> int:
         "--source", type=Path, help="Original image for physical bundle verification"
     )
     validate.add_argument(
+        "--evidence-dir", type=Path, help="Retained processed.png and ocr.tsv directory"
+    )
+    review_clock = commands.add_parser(
+        "review-clock", help="Create a separate lexical clock review around a retained receipt"
+    )
+    review_clock.add_argument("parent_receipt", type=Path)
+    review_clock.add_argument("--output", required=True, type=Path)
+    validate_clock = commands.add_parser(
+        "validate-clock-review", help="Replay a clock review, optionally checking physical evidence"
+    )
+    validate_clock.add_argument("review", type=Path)
+    validate_clock.add_argument(
+        "--source-sha256", metavar="HEX", help="Independently retained original crop SHA-256"
+    )
+    validate_clock.add_argument(
+        "--parent-receipt-sha256",
+        metavar="HEX",
+        help="Independently retained canonical parent receipt digest",
+    )
+    validate_clock.add_argument(
+        "--source", type=Path, help="Original crop image for physical bundle verification"
+    )
+    validate_clock.add_argument(
         "--evidence-dir", type=Path, help="Retained processed.png and ocr.tsv directory"
     )
     document = commands.add_parser(
@@ -92,7 +133,38 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
-        if args.command in ("extract", "extract-document"):
+        if args.command == "review-clock":
+            output = Path(args.output)
+            if output.exists() or output.is_symlink():
+                raise ValueError("output already exists; choose a new receipt path")
+            parent_path = Path(args.parent_receipt)
+            if parent_path.is_symlink() or not parent_path.is_file():
+                raise ValueError("parent receipt must be an existing regular file, not a link")
+            review = build_clock_review(read_receipt(parent_path))
+            _write(output, review)
+            summary = _clock_review_summary(review)
+            summary["verification"] = "receipt_only"
+        elif args.command == "validate-clock-review":
+            if (args.source is None) != (args.evidence_dir is None):
+                raise ValueError("physical verification requires both --source and --evidence-dir")
+            review = read_clock_review(
+                Path(args.review),
+                expected_source_sha256=args.source_sha256,
+                expected_parent_receipt_sha256=args.parent_receipt_sha256,
+            )
+            if args.source is not None:
+                review = verify_clock_review(
+                    review,
+                    source_path=Path(args.source),
+                    evidence_directory=Path(args.evidence_dir),
+                    expected_source_sha256=args.source_sha256,
+                    expected_parent_receipt_sha256=args.parent_receipt_sha256,
+                )
+            summary = _clock_review_summary(review)
+            summary["verification"] = (
+                "physical_bundle" if args.source is not None else "receipt_only"
+            )
+        elif args.command in ("extract", "extract-document"):
             context = _context(Path(args.context))
             output = Path(args.output)
             if output.exists() or output.is_symlink():

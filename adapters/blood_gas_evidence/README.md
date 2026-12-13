@@ -142,6 +142,50 @@ deskew can expand the crop canvas, so adding the crop offset is not a valid
 inverse mapping. The caller's selection does not establish that a page contains
 exactly one slip or that every slip in a packet has been found.
 
+## Opt-in, traceable clock review
+
+The separate `blood-gas-clock-review-1.0` envelope can propose removal of OCR
+spaces from a uniquely recognised timestamp. The
+[clock-review ADR](../../docs/adr/blood-gas-clock-review.md) defines the bounded
+`iso-t-ascii-space-1.0` profile. It deletes only literal ASCII spaces when the
+complete result has fixed-width ISO fields and an existing uppercase `T`.
+Every digit, sign and separator is preserved. Unsupported labels, missing
+digits, Unicode whitespace, alternatives and absent/unknown offsets are not
+repaired. Calendar and offset validity still use the existing interpreter.
+
+```bash
+uv run --no-sync python -m adapters.blood_gas_evidence review-clock blood-gas-demo/receipt.json --output blood-gas-demo/clock-review.json
+uv run --no-sync python -m adapters.blood_gas_evidence validate-clock-review blood-gas-demo/clock-review.json
+uv run --no-sync python -m adapters.blood_gas_evidence validate-clock-review blood-gas-demo/clock-review.json --source blood-gas-demo/slip.png --evidence-dir blood-gas-demo/receipt.evidence
+```
+
+The review embeds the complete unchanged parent. Its `normalisation` records
+the original body, exact source span, original box and confidence, proposed
+expression and every deleted space run. Source spans use Unicode code points
+in the original joined transcript; deletion spans are relative to the printed
+timestamp body. The derivative `assessment` omits the original alert's
+`printed_timestamp` field so a candidate cannot be presented as printed evidence.
+`comparison_basis` identifies whether the assessment uses the original receipt
+or a proposed candidate. Existing extraction commands remain unchanged.
+
+A resolved candidate alone cannot establish a usable time. Original OCR
+confidence, note uncertainty, calibration provenance, event role and ambiguity
+gates still apply. The parent observations, physiological checks and confidence
+are unchanged; all reviewed timelines retain empty admitted values and unknown
+recipient availability. In particular, a low-score timestamp may gain a lexical
+candidate while its comparison remains unassessable and its timeline withheld.
+
+The APIs in `clock_review.py` are `build_clock_review`, `validate_clock_review`,
+`read_clock_review` and `verify_clock_review`. Replay rejects changed proposals,
+spans, traces, assessments and parents even if an envelope hash is recomputed.
+Both validation commands/API modes can also bind an independently retained
+source digest and **canonical parent receipt digest** (`receipt_sha256`, not
+the hash of the JSON file bytes). Physical verification requires both the
+original crop and evidence directory; summaries identify `receipt_only` or
+`physical_bundle`. A document's nested `blood_gas` receipt can be reviewed
+through the API, using `crop.png` and its `ocr/` directory for physical replay.
+No OCR engine is invoked by clock review.
+
 ## Frozen OCR development evaluation
 
 The committed [14-case manifest](../../evaluation/blood-gas/thermal-development-v1/manifest.json)
@@ -172,6 +216,31 @@ visible generated variants measure one development layout; they are not
 manufacturer-layout or clinical qualification. A completed evaluation may
 report substantial recognition errors and failed cases.
 
+### Paired replay of retained clocks
+
+The separate [clock-review manifest](../../evaluation/blood-gas/clock-review-development-v1/manifest.json)
+declares literal expected outcomes for all 14 retained cases, including the
+blank slip's unavailable parent. Its inputs were committed before the new
+implementation and replay. The profile and these expectations were designed
+after observing the original OCR results: this is development evidence, not a
+blinded accuracy study or a new OCR run.
+
+```bash
+uv run --no-sync python -m tools.blood_gas_clock_review_probe evaluation/blood-gas/clock-review-development-v1/manifest.json --input-root . --output-dir blood-gas-clock-review-run
+```
+
+The runner checks every declared input hash, parent receipt, original report
+and complete ordered case denominator before creating output. Relative input
+references must remain inside the explicit input root. Available cases undergo
+physical image/TSV verification. Original failures remain unavailable; new
+execution failures remain visible and produce an unsuccessful CLI result.
+Every successful review, original case result and paired result is retained.
+The report separates native and injected cohorts and counts resolved candidate
+clocks, assessable comparisons and candidate bindings separately. It does not
+overwrite or rescore the original OCR evaluation. `runtime.json` records the
+installed implementation, dependency-lock and runtime identities separately
+from the deterministic study digest and case timings.
+
 ## Reading the result
 
 | Field | Meaning |
@@ -195,6 +264,7 @@ duplicated rows and unreadable labels are never silently substituted.
 
 ```bash
 uv run --no-sync python -m pytest tests/test_blood_gas_evidence.py tests/test_blood_gas_imaging.py tests/test_blood_gas_bundle.py tests/test_blood_gas_document.py tests/test_blood_gas_evaluation.py tests/test_blood_gas_cli.py
+uv run --no-sync python -m pytest tests/test_blood_gas_clock_review.py tests/test_blood_gas_clock_review_cli.py tests/test_blood_gas_clock_review_probe.py
 uv run python -m tools.validate_repository
 uv run python -m tools.full_validation
 ```

@@ -1169,6 +1169,1166 @@
           "maxLength": 64
         }
       }
+    },
+    "ClockWhitespaceDeletion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "removed"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 511
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512
+        },
+        "removed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[ ]+$",
+          "not": {
+            "pattern": "[^ ]"
+          }
+        }
+      }
+    },
+    "ClockReviewSourceSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line_index",
+        "char_start",
+        "char_end",
+        "bbox",
+        "ocr_confidence"
+      ],
+      "properties": {
+        "line_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "ocr_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "ClockReviewNormalisation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "status",
+        "printed_timestamp",
+        "candidate_timestamp",
+        "timestamp_line_count",
+        "source_span",
+        "edits",
+        "edit_coordinate_system",
+        "reasons"
+      ],
+      "properties": {
+        "profile": {
+          "const": "iso-t-ascii-space-1.0"
+        },
+        "status": {
+          "enum": [
+            "unchanged",
+            "proposed",
+            "not_applicable",
+            "unavailable"
+          ]
+        },
+        "printed_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timestamp_line_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "source_span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClockReviewSourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "edits": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/ClockWhitespaceDeletion"
+          }
+        },
+        "edit_coordinate_system": {
+          "const": "printed_timestamp_unicode_codepoints"
+        },
+        "reasons": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "ClockReviewAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "note_timestamp",
+        "analyzer_clock",
+        "note_clock",
+        "note_minus_analyzer_seconds",
+        "threshold_seconds",
+        "calibration",
+        "clock_role",
+        "reasons",
+        "clock_skew_proven",
+        "interpreted_timestamp"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "within_threshold",
+            "timestamp_discrepancy",
+            "not_assessable"
+          ]
+        },
+        "note_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "analyzer_clock": {
+          "$ref": "#/$defs/ClockInterpretation"
+        },
+        "note_clock": {
+          "$ref": "#/$defs/ClockInterpretation"
+        },
+        "note_minus_analyzer_seconds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "calibration": {
+          "enum": [
+            "verified",
+            "uncalibrated",
+            "unknown"
+          ]
+        },
+        "clock_role": {
+          "enum": [
+            "analysis",
+            "collection",
+            "print",
+            "unknown"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 64
+        },
+        "clock_skew_proven": {
+          "const": false
+        },
+        "interpreted_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ClockReviewReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "data_class",
+        "interpretation_allowed",
+        "blood_gas",
+        "normalisation",
+        "comparison_basis",
+        "assessment",
+        "timeline",
+        "review_required",
+        "receipt_sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "blood-gas-clock-review-1.0"
+        },
+        "data_class": {
+          "const": "generated_synthetic_only"
+        },
+        "interpretation_allowed": {
+          "const": false
+        },
+        "blood_gas": {
+          "$ref": "#/$defs/BloodGasEvidenceReceipt"
+        },
+        "normalisation": {
+          "$ref": "#/$defs/ClockReviewNormalisation"
+        },
+        "comparison_basis": {
+          "enum": [
+            "original_receipt",
+            "normalised_candidate"
+          ]
+        },
+        "assessment": {
+          "$ref": "#/$defs/ClockReviewAssessment"
+        },
+        "timeline": {
+          "$ref": "#/$defs/TimelineBinding"
+        },
+        "review_required": {
+          "const": true
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "ClockStudyBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analyzer_status",
+        "analyzer_reason",
+        "windows",
+        "comparison_status",
+        "delta",
+        "timeline_status",
+        "timeline_windows"
+      ],
+      "properties": {
+        "analyzer_status": {
+          "enum": [
+            "resolved",
+            "unknown",
+            "invalid",
+            "ambiguous",
+            "unsupported"
+          ]
+        },
+        "analyzer_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "windows": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utc_start",
+              "utc_end",
+              "precision"
+            ],
+            "properties": {
+              "utc_start": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "utc_end": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "precision": {
+                "enum": [
+                  "day",
+                  "minute",
+                  "second"
+                ]
+              }
+            }
+          }
+        },
+        "comparison_status": {
+          "enum": [
+            "within_threshold",
+            "timestamp_discrepancy",
+            "not_assessable"
+          ]
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeline_status": {
+          "enum": [
+            "candidate_bound",
+            "withheld"
+          ]
+        },
+        "timeline_windows": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utc_start",
+              "utc_end",
+              "precision"
+            ],
+            "properties": {
+              "utc_start": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "utc_end": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "precision": {
+                "enum": [
+                  "day",
+                  "minute",
+                  "second"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ClockStudyProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposal_status",
+        "candidate_timestamp",
+        "comparison_basis",
+        "analyzer_status",
+        "analyzer_reason",
+        "windows",
+        "comparison_status",
+        "delta",
+        "timeline_status",
+        "timeline_windows"
+      ],
+      "properties": {
+        "proposal_status": {
+          "enum": [
+            "unchanged",
+            "proposed",
+            "not_applicable",
+            "unavailable"
+          ]
+        },
+        "candidate_timestamp": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparison_basis": {
+          "enum": [
+            "original_receipt",
+            "normalised_candidate"
+          ]
+        },
+        "analyzer_status": {
+          "enum": [
+            "resolved",
+            "unknown",
+            "invalid",
+            "ambiguous",
+            "unsupported"
+          ]
+        },
+        "analyzer_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "windows": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utc_start",
+              "utc_end",
+              "precision"
+            ],
+            "properties": {
+              "utc_start": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "utc_end": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "precision": {
+                "enum": [
+                  "day",
+                  "minute",
+                  "second"
+                ]
+              }
+            }
+          }
+        },
+        "comparison_status": {
+          "enum": [
+            "within_threshold",
+            "timestamp_discrepancy",
+            "not_assessable"
+          ]
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeline_status": {
+          "enum": [
+            "candidate_bound",
+            "withheld"
+          ]
+        },
+        "timeline_windows": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utc_start",
+              "utc_end",
+              "precision"
+            ],
+            "properties": {
+              "utc_start": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "utc_end": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "precision": {
+                "enum": [
+                  "day",
+                  "minute",
+                  "second"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ClockStudyInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "ClockStudyCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "cohort",
+        "parent_receipt",
+        "source",
+        "evidence_directory",
+        "original_case_result",
+        "expected",
+        "expected_unavailable_reason"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "cohort": {
+          "enum": [
+            "native_ocr",
+            "injected_fault"
+          ]
+        },
+        "parent_receipt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClockStudyInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClockStudyInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_directory": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_case_result": {
+          "$ref": "#/$defs/ClockStudyInput"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClockStudyProjection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_unavailable_reason": {
+          "anyOf": [
+            {
+              "const": "original_ocr_failed_no_parent_receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ClockStudyManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "study_id",
+        "profile",
+        "data_class",
+        "qualification",
+        "execution_mode",
+        "base_revision",
+        "controls",
+        "original_manifest",
+        "original_report",
+        "cases"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "blood-gas-clock-study-1.0"
+        },
+        "study_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "profile": {
+          "const": "iso-t-ascii-space-1.0"
+        },
+        "data_class": {
+          "const": "generated_synthetic_only"
+        },
+        "qualification": {
+          "const": "post_observation_development_replay"
+        },
+        "execution_mode": {
+          "const": "retained_receipts_no_ocr"
+        },
+        "base_revision": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 40,
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "controls": {
+          "$ref": "#/$defs/ClockStudyInput"
+        },
+        "original_manifest": {
+          "$ref": "#/$defs/ClockStudyInput"
+        },
+        "original_report": {
+          "$ref": "#/$defs/ClockStudyInput"
+        },
+        "cases": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/ClockStudyCase"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "ClockStudyCaseResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "cohort",
+        "status",
+        "reason",
+        "error_type",
+        "parent_receipt_sha256",
+        "original_case_result_sha256",
+        "review_receipt_sha256",
+        "baseline",
+        "review",
+        "expected_agreement",
+        "physical_verified",
+        "unexpected_candidate_binding"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "cohort": {
+          "enum": [
+            "native_ocr",
+            "injected_fault"
+          ]
+        },
+        "status": {
+          "enum": [
+            "reviewed",
+            "unavailable",
+            "error"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "original_ocr_failed_no_parent_receipt",
+                "review_execution_failed"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent_receipt_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_case_result_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "review_receipt_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClockStudyBaseline"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClockStudyProjection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_agreement": {
+          "type": "boolean"
+        },
+        "physical_verified": {
+          "type": "boolean"
+        },
+        "unexpected_candidate_binding": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ClockStudyMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared_cases",
+        "reviewed_cases",
+        "unavailable_cases",
+        "failed_cases",
+        "expectations_met",
+        "baseline_resolved_clocks",
+        "review_resolved_clocks",
+        "newly_resolved_clocks",
+        "newly_resolved_withheld",
+        "baseline_comparisons",
+        "review_comparisons",
+        "baseline_candidate_bindings",
+        "review_candidate_bindings",
+        "unexpected_candidate_bindings"
+      ],
+      "properties": {
+        "declared_cases": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "reviewed_cases": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "unavailable_cases": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "failed_cases": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "expectations_met": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "baseline_resolved_clocks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "review_resolved_clocks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "newly_resolved_clocks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "newly_resolved_withheld": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "baseline_comparisons": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "review_comparisons": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "baseline_candidate_bindings": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "review_candidate_bindings": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "unexpected_candidate_bindings": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        }
+      }
+    },
+    "ClockStudyInputIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "byte_count"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byte_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8388608
+        }
+      }
+    },
+    "ClockStudyReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "study_id",
+        "profile",
+        "data_class",
+        "qualification",
+        "execution_mode",
+        "clinical_qualification",
+        "interpretation_allowed",
+        "manifest_sha256",
+        "inputs",
+        "cases",
+        "metrics",
+        "receipt_sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "blood-gas-clock-study-result-1.0"
+        },
+        "study_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "profile": {
+          "const": "iso-t-ascii-space-1.0"
+        },
+        "data_class": {
+          "const": "generated_synthetic_only"
+        },
+        "qualification": {
+          "const": "post_observation_development_replay"
+        },
+        "execution_mode": {
+          "const": "retained_receipts_no_ocr"
+        },
+        "clinical_qualification": {
+          "const": false
+        },
+        "interpretation_allowed": {
+          "const": false
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs": {
+          "type": "array",
+          "maxItems": 400,
+          "items": {
+            "$ref": "#/$defs/ClockStudyInputIdentity"
+          }
+        },
+        "cases": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/ClockStudyCaseResult"
+          },
+          "minItems": 1
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "native_ocr",
+            "injected_fault"
+          ],
+          "properties": {
+            "native_ocr": {
+              "$ref": "#/$defs/ClockStudyMetrics"
+            },
+            "injected_fault": {
+              "$ref": "#/$defs/ClockStudyMetrics"
+            }
+          }
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
     }
   }
 }
