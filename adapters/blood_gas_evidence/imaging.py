@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import time
+from collections.abc import Iterator
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
@@ -165,12 +166,17 @@ class ImageExtraction:
         _check_text(self.engine_version, "OCR engine version", 256)
 
 
-def _read_image(path: Path) -> tuple[bytes, Image.Image]:
+def read_source_image(path: Path) -> tuple[bytes, Image.Image]:
+    """Read a bounded source; the caller owns the detached greyscale image."""
     with path.open("rb") as stream:
         raw = stream.read(MAX_SOURCE_BYTES + 1)
     if not raw or len(raw) > MAX_SOURCE_BYTES:
         raise ValueError("source image is empty or exceeds 8 MiB")
-    with Image.open(io.BytesIO(raw)) as opened:
+    try:
+        opened = Image.open(io.BytesIO(raw))
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
+        raise ValueError("image dimensions exceed the bounded single-slip profile") from exc
+    with opened:
         if opened.format not in {"PNG", "JPEG", "TIFF"}:
             raise ValueError("source must be PNG, JPEG or single-frame TIFF")
         _dimensions(opened.width, opened.height)
@@ -215,12 +221,20 @@ def preprocess_image(image: Image.Image) -> tuple[Image.Image, float]:
     return restored, angle
 
 
+def _tsv_rows(text: str) -> Iterator[list[str]]:
+    rows = csv.reader(io.StringIO(text), delimiter="\t", quoting=csv.QUOTE_NONE)
+    try:
+        yield from rows
+    except csv.Error as exc:
+        raise ValueError("OCR TSV fields exceed parser limits or are malformed") from exc
+
+
 def parse_tsv(text: str, *, width: int, height: int) -> tuple[OCRLine, ...]:
     """Require Tesseract's word table and retain verbatim word cells and boxes."""
     _dimensions(width, height)
     if len(text.encode("utf-8")) > MAX_TSV_BYTES:
         raise ValueError("OCR TSV exceeds 2 MiB")
-    rows = csv.reader(io.StringIO(text), delimiter="\t", quoting=csv.QUOTE_NONE)
+    rows = _tsv_rows(text)
     if tuple(next(rows, ())) != _TSV_HEADER:
         raise ValueError("OCR TSV header is unsupported")
     grouped: dict[tuple[int, int, int, int], list[OCRLine]] = {}
@@ -318,14 +332,15 @@ def run_ocr_process(
 def extract_image(path: Path, *, evidence_directory: Path | None = None) -> ImageExtraction:
     """Extract locally; optionally retain exact image/TSV bytes in a fresh directory.
 
-    The default is ephemeral. Retention never overwrites a pre-existing path;
-    a failed write raises rather than returning a successful extraction.
+    The default is ephemeral. Retention never overwrites a pre-existing path.
+    Once bounded TSV output exists, retain both sidecars before parsing; failed
+    parsing leaves an inspectable partial attempt, never a successful extraction.
     """
     if evidence_directory is not None and (
         evidence_directory.exists() or evidence_directory.is_symlink()
     ):
         raise ValueError("OCR evidence directory must be a fresh path")
-    raw, source = _read_image(path)
+    raw, source = read_source_image(path)
     processed, angle = preprocess_image(source)
     executable = shutil.which("tesseract")
     if executable is None:
@@ -361,10 +376,22 @@ def extract_image(path: Path, *, evidence_directory: Path | None = None) -> Imag
         )
         if not tsv_path.is_file():
             raise ValueError("local OCR process did not produce TSV")
-        tsv_bytes = tsv_path.read_bytes()
+        with tsv_path.open("rb") as stream:
+            tsv_bytes = stream.read(MAX_TSV_BYTES + 1)
+        if len(tsv_bytes) > MAX_TSV_BYTES:
+            raise ValueError("OCR TSV exceeds 2 MiB")
+        if evidence_directory is not None:
+            try:
+                evidence_directory.mkdir(mode=0o700, exist_ok=False)
+            except FileExistsError as exc:
+                raise ValueError("OCR evidence directory must be a fresh path") from exc
+            for name, content in (("processed.png", processed_bytes), ("ocr.tsv", tsv_bytes)):
+                with (evidence_directory / name).open("xb") as destination:
+                    if destination.write(content) != len(content):
+                        raise OSError("incomplete OCR evidence write")
         lines = parse_tsv(tsv_bytes.decode("utf-8"), width=processed.width, height=processed.height)
     transcript = "\n".join(line.text for line in lines).encode("utf-8")
-    extraction = ImageExtraction(
+    return ImageExtraction(
         sha256(raw).hexdigest(),
         processed_hash,
         sha256(transcript).hexdigest(),
@@ -377,13 +404,3 @@ def extract_image(path: Path, *, evidence_directory: Path | None = None) -> Imag
         source.height,
         sha256(tsv_bytes).hexdigest(),
     )
-    if evidence_directory is not None:
-        try:
-            evidence_directory.mkdir(mode=0o700, exist_ok=False)
-        except FileExistsError as exc:
-            raise ValueError("OCR evidence directory must be a fresh path") from exc
-        for name, content in (("processed.png", processed_bytes), ("ocr.tsv", tsv_bytes)):
-            with (evidence_directory / name).open("xb") as destination:
-                if destination.write(content) != len(content):
-                    raise OSError("incomplete OCR evidence write")
-    return extraction

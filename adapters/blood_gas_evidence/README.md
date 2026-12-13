@@ -81,11 +81,96 @@ replay to a separately retained image identity. Semantic replay detects
 changed results, provenance inconsistency and conflicting duplicate JSON
 keys; an unkeyed receipt digest is not authentication.
 
+To verify the actual retained files as well, supply **both** the original image
+and evidence directory:
+
+```bash
+uv run --no-sync python -m adapters.blood_gas_evidence validate blood-gas-demo/receipt.json --source blood-gas-demo/slip.png --evidence-dir blood-gas-demo/receipt.evidence
+```
+
+This checks exact source/sidecar byte hashes, replays preprocessing and compares
+decoded processed pixels, deskew geometry and every TSV line's text, score and
+box. It supports the explicitly declared pH-injection parent/child relationship.
+Missing files, unsupported transformations and inconsistent retained data fail;
+requesting only one physical-verification argument is an error. Receipt-only
+replay remains available and is identified as such in the command's summary.
+Neither mode authenticates OCR execution or proves that recognized text matches
+the source image. Physical verification returns the same unverified receipt.
+
 The Python API is `extract_receipt(image_path, context,
 evidence_directory=new_directory)`. Omitting the evidence directory gives an
 ephemeral extraction API; retain sidecars for inspectable evidence. For
 already-produced structured OCR, `build_receipt(extraction, context)` applies
 the same checks. Neither API supplies clinical verification or D3 entitlement.
+
+## Explicit document page and crop
+
+PNG/PDF selection uses the existing bounded spirometry page renderer. Install
+the separately optional PDF dependencies with `--extra blood-gas-pdf`; core
+dependencies remain empty. Select the page, scale and rectangle yourself. For
+example, for an invented packet with a slip at these declared coordinates:
+
+```bash
+uv run --no-sync python -m adapters.blood_gas_evidence extract-document synthetic-packet.pdf --context blood-gas-demo/context.json --page-index 1 --render-scale 2 --crop 120 240 1420 1140 --output blood-gas-demo/document-receipt.json
+uv run --no-sync python -m adapters.blood_gas_evidence validate-document blood-gas-demo/document-receipt.json --source synthetic-packet.pdf --evidence-dir blood-gas-demo/document-receipt.evidence
+```
+
+`--page-index` is zero-based. The rectangle is `(left, top, right, bottom)` in
+the rendered page's pixels, with top-left origin and excluded right/bottom
+edges. PNG requires page zero and scale one. The new `blood-gas-document-1.0`
+envelope binds the original document, renderer/runtime versions, selected page
+and crop, and the unchanged nested `blood-gas-1.0` receipt. The nested source
+hash belongs to `crop.png`, not to the original PDF. Verification takes the
+original document and retained directory explicitly, re-renders the page,
+reconstructs its crop, and verifies the nested OCR bundle.
+
+The fresh evidence directory contains `page.png`, `crop.png`,
+`ocr/processed.png`, and `ocr/ocr.tsv`. A failed extraction retains artifacts
+already produced and emits no successful document receipt. The wrapper rejects
+animated PNGs, nonopaque pixels and nonidentity EXIF orientation. PDF input is
+limited to 16 MiB, 100 pages, render scale 0.25–4 and 12 million pixels per page;
+crop limits match the single-slip adapter. Runtime mismatch is an explicit
+unsupported replay state. Retained PNG byte hashes must match, while replay
+compares decoded pixels so valid alternative compression does not masquerade as
+a changed rendering.
+
+The Python APIs are `extract_document_receipt(...)` and
+`verify_document_receipt(...)` in `adapters.blood_gas_evidence.document`.
+`validate_document_receipt(...)` checks metadata and nested semantics only;
+it is not physical verification. OCR boxes remain in `processed_image_pixels`:
+deskew can expand the crop canvas, so adding the crop offset is not a valid
+inverse mapping. The caller's selection does not establish that a page contains
+exactly one slip or that every slip in a packet has been found.
+
+## Frozen OCR development evaluation
+
+The committed [14-case manifest](../../evaluation/blood-gas/thermal-development-v1/manifest.json)
+contains literal authored expectations, full synthetic contexts, transformation
+recipes and pinned image hashes. The fixture generator authored this set before
+the extraction run. The installable evaluator reads existing files and never
+imports test fixtures or derives truth from its physiological calculations.
+
+```bash
+uv run --no-sync python -m adapters.blood_gas_evidence evaluate evaluation/blood-gas/thermal-development-v1/manifest.json --output blood-gas-development-run
+```
+
+The output directory must be new. Every declared image and oracle is validated
+before OCR starts; all cases execute, including blank/unrelated inputs and
+failed recognition. Each case retains its original image, produced sidecars,
+receipt when available, and score or explicit error. `evaluation.json` records
+complete denominators, missing/duplicate/extra fields, raw-value/unit and
+normalized-value errors, specimen/time/check agreement, useful coverage and
+separate native-OCR and injected-fault cohorts. Undefined ratios are `null`;
+an empty result cannot earn perfect extraction recall. Correct values withheld
+by conservative gates are counted descriptively, without calling every such
+decision an error.
+
+`runtime.json` separately records observed implementation hashes, engine and
+Python/Pillow versions, language-data identity when available and durations.
+Timing observations do not enter the deterministic scoring digest. These
+visible generated variants measure one development layout; they are not
+manufacturer-layout or clinical qualification. A completed evaluation may
+report substantial recognition errors and failed cases.
 
 ## Reading the result
 
@@ -109,7 +194,7 @@ duplicated rows and unreadable labels are never silently substituted.
 ## Validation and limits
 
 ```bash
-uv run --no-sync python -m pytest tests/test_blood_gas_evidence.py tests/test_blood_gas_imaging.py tests/test_blood_gas_cli.py
+uv run --no-sync python -m pytest tests/test_blood_gas_evidence.py tests/test_blood_gas_imaging.py tests/test_blood_gas_bundle.py tests/test_blood_gas_document.py tests/test_blood_gas_evaluation.py tests/test_blood_gas_cli.py
 uv run python -m tools.validate_repository
 uv run python -m tools.full_validation
 ```
@@ -123,9 +208,10 @@ explicitly if the optional Tesseract executable is absent; parser, arithmetic,
 schema and image-preprocessing tests still run.
 
 Inputs are cropped single PNG/JPEG/TIFF slips, at most 8 MiB, 4 million pixels
-and a 4,096-pixel edge. OCR has bounded time/output/line/word limits. PDF
-rasterisation, multiple taped slips on a page, broad vendor-layout support,
-real data, clinical deployment and complete D3 decision-packet integration
-are not qualified by these synthetic tests. Engine version and configuration
+and a 4,096-pixel edge. OCR has bounded time/output/line/word limits. The explicit
+document wrapper adds bounded page/crop selection; automatic detection of
+multiple taped slips, broad vendor-layout support, real data, clinical deployment
+and complete D3 decision-packet integration are not qualified by these synthetic
+tests. Engine version and configuration
 are recorded per receipt; the accompanying execution receipt also records the
 observed Pillow version and English trained-data digest.

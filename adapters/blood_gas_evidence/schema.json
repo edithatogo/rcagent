@@ -956,6 +956,219 @@
           "pattern": "^[0-9a-f]{64}$"
         }
       }
+    },
+    "DocumentExtractionReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "data_class",
+        "interpretation_allowed",
+        "document",
+        "selection",
+        "renderer",
+        "page",
+        "crop",
+        "blood_gas",
+        "review_required",
+        "receipt_sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "blood-gas-document-1.0"
+        },
+        "data_class": {
+          "const": "generated_synthetic_only"
+        },
+        "interpretation_allowed": {
+          "const": false
+        },
+        "document": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sha256",
+            "byte_length",
+            "format"
+          ],
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "byte_length": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16777216
+            },
+            "format": {
+              "enum": [
+                "png",
+                "pdf"
+              ]
+            }
+          }
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "page_index",
+            "render_scale",
+            "crop_bbox",
+            "coordinate_system",
+            "authority"
+          ],
+          "properties": {
+            "page_index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99
+            },
+            "render_scale": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 4
+            },
+            "crop_bbox": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8192
+              }
+            },
+            "coordinate_system": {
+              "const": "rendered_page_pixels_top_left_half_open"
+            },
+            "authority": {
+              "const": "caller_declared"
+            }
+          }
+        },
+        "renderer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wrapper",
+            "pillow",
+            "pypdfium2",
+            "pdfium"
+          ],
+          "properties": {
+            "wrapper": {
+              "const": "blood-gas-page-crop-1.0"
+            },
+            "pillow": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "pypdfium2": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 192
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pdfium": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 192
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sha256",
+            "width",
+            "height",
+            "mode"
+          ],
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8192
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8192
+            },
+            "mode": {
+              "const": "RGB"
+            }
+          }
+        },
+        "crop": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sha256",
+            "width",
+            "height",
+            "mode"
+          ],
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8192
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8192
+            },
+            "mode": {
+              "const": "RGB"
+            }
+          }
+        },
+        "blood_gas": {
+          "$ref": "#/$defs/BloodGasEvidenceReceipt"
+        },
+        "review_required": {
+          "const": true
+        },
+        "receipt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        }
+      }
     }
   }
 }

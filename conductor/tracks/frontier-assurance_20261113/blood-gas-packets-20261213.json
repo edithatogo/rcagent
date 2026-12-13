@@ -1,0 +1,604 @@
+{
+  "schema_version": "blood-gas-continuation-engineering-observation-1.0",
+  "date": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "scope": "generated_synthetic_only",
+  "clinical_qualification": false,
+  "vendor_layout_qualification": false,
+  "adr_commit": "b40b2c1ebba80ef03f31c20c8af4fa7f1c4dc138",
+  "implementation_commit": "c275d0f7e07ee32bb047026a9709185f999a9558",
+  "implementation_tree": "36c47f9abbe11aa2fcc9068dfe47a5235583d38a",
+  "base_merge": "c389877e5d8143525df92b2c93f3aa9cab284dc0",
+  "frozen_manifest_sha256": "62fa5c91795087ee06eaccd0bfb1daf2650012e96246cdcea2db43c55505a1a8",
+  "evaluation_receipt_sha256": "6040547a90bce4bf11f2f72010fc5420f2c9769ecdba8b689288e300f6f196ee",
+  "runtime_sha256": "de2806db63725da951db960c48633e29f405228c2364fa03622091b8b11e0b99",
+  "metrics": {
+    "injected_ph_digit_corruption": {
+      "case_count": 1,
+      "check_statuses_correct": 0,
+      "clock_accuracy": 0.0,
+      "clock_correct": 0,
+      "completed_cases": 1,
+      "correct_values_withheld": 1,
+      "duplicate_fields": 0,
+      "emitted_fields": 7,
+      "exact_field_precision": 0.8571428571428571,
+      "exact_field_recall": 0.8571428571428571,
+      "exact_fields": 6,
+      "execution_failures": 0,
+      "expected_fields": 7,
+      "extra_fields": 0,
+      "field_errors": {
+        "candidate_value": 1,
+        "raw_value": 1
+      },
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "matched_fields": 7,
+      "missing_fields": 0,
+      "no_observation_cases": 0,
+      "no_observation_correct": 0,
+      "no_observation_false_positives": 0,
+      "specimen_accuracy": 1.0,
+      "specimen_correct": 1,
+      "unresolved_fields": 0,
+      "usable_exact_fields": 5,
+      "usable_fields": 5,
+      "useful_exact_coverage": 0.7142857142857143,
+      "useful_resolved_coverage": 0.7142857142857143,
+      "whole_slip_exact": 0,
+      "withheld_fields": 2,
+      "wrong_numeric_candidates": 1
+    },
+    "native_ocr": {
+      "case_count": 13,
+      "check_statuses_correct": 1,
+      "clock_accuracy": 0.07692307692307693,
+      "clock_correct": 1,
+      "completed_cases": 12,
+      "correct_values_withheld": 23,
+      "duplicate_fields": 0,
+      "emitted_fields": 72,
+      "exact_field_precision": 0.9722222222222222,
+      "exact_field_recall": 0.9210526315789473,
+      "exact_fields": 70,
+      "execution_failures": 1,
+      "expected_fields": 76,
+      "extra_fields": 0,
+      "field_errors": {
+        "candidate_value": 2,
+        "canonical_unit": 2,
+        "raw_unit": 2
+      },
+      "field_precision": 1.0,
+      "field_recall": 0.9473684210526315,
+      "matched_fields": 72,
+      "missing_fields": 4,
+      "no_observation_cases": 2,
+      "no_observation_correct": 1,
+      "no_observation_false_positives": 0,
+      "specimen_accuracy": 0.7692307692307693,
+      "specimen_correct": 10,
+      "unresolved_fields": 2,
+      "usable_exact_fields": 47,
+      "usable_fields": 47,
+      "useful_exact_coverage": 0.618421052631579,
+      "useful_resolved_coverage": 0.618421052631579,
+      "whole_slip_exact": 1,
+      "withheld_fields": 23,
+      "wrong_numeric_candidates": 0
+    }
+  },
+  "runtime": {
+    "engine_version": "tesseract 5.5.0",
+    "engine_version_status": "recorded",
+    "evaluation_receipt_sha256": "6040547a90bce4bf11f2f72010fc5420f2c9769ecdba8b689288e300f6f196ee",
+    "implementation_sha256": {
+      "adapter.py": "42199a99beb95dbacd7f29dae762a7634b66914a3b2ba804d8ef5f5dd21f129c",
+      "clocks.py": "18c97eae5e9f536a80426f7d79e42afaba5537529ed195324a08d00f4d65599b",
+      "consistency.py": "b2fa1488d08246d99a56509c7d94b992e0e45cba8cb20fb02f10b1cf968eadf9",
+      "contracts.py": "def6cb57ce6b5fa96a6536aed92a18a3b2827acdee175c9270641c9753530062",
+      "evaluation.py": "24341cd79c6856271ece95c9d889b83146633627bb3b42d9abdb88ea088dbeb4",
+      "evaluation_schema.json": "fa45c2dd6cc99247265f865d4a834f4b8e1da9b7e04c4b5662dd74b327235d73",
+      "evidence.py": "c34daa242eda50526603f71460f1bf0858e1f4c1eba132eb13fa473b58c33e40",
+      "imaging.py": "9101dadac0ce5bad267fd0549e9ef2df6a19b79b63677f692b811a7d96b56415",
+      "parsing.py": "3ced991e6f5c7bcb5b0bd852bbc5a9fa1951c5bdaaf6de49eb25f568ec53a152",
+      "schema.json": "fee3a6cd0140acdebb40971560350497df747bd226477fbcfdabb80db36ac4d5",
+      "tools/evidence_core.py": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+      "tools/faw09_d2_clock.py": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+      "tools/json_shapes.py": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5"
+    },
+    "jsonschema_version": "4.26.0",
+    "language_data": {
+      "byte_count": 4113088,
+      "name": "eng.traineddata",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "status": "recorded"
+    },
+    "ocr_configuration": "--oem 1 --psm 6 -l eng",
+    "pillow_version": "13.0.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python_version": "3.15.2",
+    "source_identity_limit": "observed installed file bytes; not authenticated execution"
+  },
+  "post_observation_probe": {
+    "child_hh_status": "inconsistent",
+    "child_receipt_sha256": "42f918dfd7d5e2d87dafa0050f677223fc603e40364d30921f419bebaa7b6f62",
+    "clinical_qualification": false,
+    "confidence": "low",
+    "data_class": "generated_synthetic_only",
+    "declared_after_frozen_evaluation": true,
+    "evidence_directory": "../run-20261213/faded/evidence",
+    "injection": "exactly one pH 7.18 to 7.48; scores, boxes, other text and context unchanged",
+    "parent_case": "faded",
+    "parent_hh_status": "consistent",
+    "parent_receipt_sha256": "6a7dcea37ed382f9a74eb395d40fdf60e6584c01667d002231454e7c1cc32ae4",
+    "part_of_frozen_evaluation_denominator": false,
+    "physical_bundle_verification": "passed",
+    "purpose": "Exercise HH rejection using an actually recognized triplet above the unchanged OCR threshold",
+    "receipt_sha256": "375fe68dcec8f030608ba71cc14677ade83ee6ba02e35e14c0ae14bea77f30dc",
+    "schema_version": "blood-gas-post-observation-probe-1.0",
+    "source_commit": "c275d0f7e07ee32bb047026a9709185f999a9558",
+    "source_path": "../run-20261213/faded/source.png",
+    "source_sha256": "21ef9d4d7ab81e731c24f2fb99aeedbdc77a7e75685b54830aca040b7c1bb050",
+    "withheld_triplet": [
+      "ph",
+      "pco2",
+      "hco3_actual"
+    ]
+  },
+  "focused_validation": {
+    "passed": 343,
+    "adapter_branch_coverage_percent": 94.96
+  },
+  "local_repository_validation": "passed",
+  "initial_full_gate": {
+    "status": "failed",
+    "stage": "vulture",
+    "reason": "three unused document-test fixture parameters",
+    "repair": "private fixture name and usefixtures marker; no waiver"
+  },
+  "final_local_full_validation": {
+    "status": "failed",
+    "passed": 5822,
+    "failed": 52,
+    "skipped": 11,
+    "warnings": 1,
+    "branch_coverage_percent": 94.49,
+    "log_sha256": "f93fd1a5d6b2840cf5ee0478e059c908fb2650ea4a65dece86412b8379e32735",
+    "failure_scope": "existing local Unix-socket permission boundary in prospective sessions and Unix HTTP capture",
+    "other_gate_stages": "passed"
+  },
+  "independent_review": {
+    "class": "agent_panel",
+    "human_review": false,
+    "roles": [
+      "bundle_integrity_and_integration",
+      "document_architecture_and_evaluation_review",
+      "synthetic_evaluation_and_scoring"
+    ],
+    "regressions_reproduced_before_repair": [
+      "CSV field limit exception",
+      "Pillow decompression error/warning boundaries",
+      "failed TSV artifact loss",
+      "new document hash trailing newline",
+      "duplicate wrong numeric candidate order dependence"
+    ],
+    "clinical_authority": false
+  },
+  "receiving_status": "see_receiving_pr_for_actual_hosted_and_merge_observations",
+  "artifacts": [
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blank/evidence/ocr.tsv",
+      "sha256": "997f0ce0d23ac8331efa4355bb08175b95fe49ee2f1a6aad99dcfee6354e9e84",
+      "byte_length": 112
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blank/evidence/processed.png",
+      "sha256": "deaed735b42574b03efde20a95d56b6f0f848ec20a782a1a1ddfcedb54fe9993",
+      "byte_length": 956
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blank/result.json",
+      "sha256": "6006f24886abd1ae6a28a7e3b7636d2d579edfe50721db3fb0b8dd87378f1832",
+      "byte_length": 987
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blank/source.png",
+      "sha256": "b8c089c376663a4d7c0b447ccd85a71bc803f804c8cf93455871075f7a28349e",
+      "byte_length": 2808
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blur/evidence/ocr.tsv",
+      "sha256": "961f37a53d99cf5819852b4d09a5d4f842c5812d77e1dbbe530ed08f0842bc5c",
+      "byte_length": 2720
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blur/evidence/processed.png",
+      "sha256": "251fb5d6bb95f7925c30c5799f1f1c4672b0b6c5cac25affd12d95e129e5c6ab",
+      "byte_length": 8927
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blur/receipt.json",
+      "sha256": "074745cafb132506cbc9dd7db46966c1e6e7d59ab39d2cce59967202a75ae96a",
+      "byte_length": 6684
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blur/result.json",
+      "sha256": "49dcf17b9b3dc0d5aa7ba4d42768c4c686f1edef214766fc989aa76b451633ed",
+      "byte_length": 4084
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/blur/source.png",
+      "sha256": "76837de3908dd23274d26446ae6c32579d5fdf5801717286fff16d9e382ff623",
+      "byte_length": 60255
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/clean/evidence/ocr.tsv",
+      "sha256": "68a3f108b6cfc3fdc1b88066a96077f7c15aead05bc283cb4eef1c6421d31fca",
+      "byte_length": 2758
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/clean/evidence/processed.png",
+      "sha256": "fe69a7a914cf0b0819f3f2ed5d5629ce90266245c26a683dc2696edc0f22f690",
+      "byte_length": 7903
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/clean/receipt.json",
+      "sha256": "254d9dac6194550ed48e3476f800b94b5610f9f8dbdc8c97b0d64f6b2054d00b",
+      "byte_length": 7475
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/clean/result.json",
+      "sha256": "8ae21c0a2a1de94bf0370399b038af6cedfe8c838e92649c7455046e605ed848",
+      "byte_length": 4519
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/clean/source.png",
+      "sha256": "bd2538d9ab8aeff761d665deb23744b1181581d823294a4bae2d2bfac1553a87",
+      "byte_length": 31365
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/downsample/evidence/ocr.tsv",
+      "sha256": "3f2ab9121818172ffe73fdad64e108268fce129658fb2fdbc4ae7447040c16e9",
+      "byte_length": 2679
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/downsample/evidence/processed.png",
+      "sha256": "a8dd336d834e0638a038836c4c5acbae150b2c0d71fd79e5614217109ab6d461",
+      "byte_length": 3167
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/downsample/receipt.json",
+      "sha256": "372a7a867715f4ac0b130e2758c61cab49f669ba4cc452ffcf501254c90ccade",
+      "byte_length": 7444
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/downsample/result.json",
+      "sha256": "8861105d981b3e47c2c19eec59c72553fe0687631068648ff07c28fd09a7edaa",
+      "byte_length": 4573
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/downsample/source.png",
+      "sha256": "3a143697f1738b0d948737a8ee027b224c5331de0438137f636a3026aa13d2b8",
+      "byte_length": 16838
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/engine-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/engine-version.stdout",
+      "sha256": "d872526ea32faaa525e15508387871ba85841e790dd8326f56ec32e56a7175fd",
+      "byte_length": 544
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/evaluation.json",
+      "sha256": "e5c2880e925ef51f624ccbd7c115bd3c84c36c96ffd9006e6cebd22a71287891",
+      "byte_length": 58224
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/faded/evidence/ocr.tsv",
+      "sha256": "d13aa423bf72728412b67d0437acb2a6031f575ecfb051588f22524b0f3bb293",
+      "byte_length": 2756
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/faded/evidence/processed.png",
+      "sha256": "d5a2f1514ad41111036ca678c58527ec3b585418a9d4b1eeb8c6939cbe3c43ae",
+      "byte_length": 7896
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/faded/receipt.json",
+      "sha256": "8a2abcd7685d80599fa0cd77932de280c2f69f6a013c22fb686c4180fa81013f",
+      "byte_length": 7505
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/faded/result.json",
+      "sha256": "0eb7c5c8584fd37f0315a1aa720ee87419ddf22a11b72f1bab8ede0d20b0592e",
+      "byte_length": 4519
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/faded/source.png",
+      "sha256": "21ef9d4d7ab81e731c24f2fb99aeedbdc77a7e75685b54830aca040b7c1bb050",
+      "byte_length": 29596
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/jpeg/evidence/ocr.tsv",
+      "sha256": "f98959d3d9eff005860f1b6d3972a23f8d1e7d8d684d6c7f65d5192642c56c4f",
+      "byte_length": 2616
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/jpeg/evidence/processed.png",
+      "sha256": "7f1555ff8b1aae5a80c40a75a642b0607b87922dde0d79f64a970514685b232d",
+      "byte_length": 9090
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/jpeg/receipt.json",
+      "sha256": "4c459ae89c337b426ec1e8d3959879149cc26a4f7037c76cd39961e693048ed3",
+      "byte_length": 7239
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/jpeg/result.json",
+      "sha256": "e0fcec4371cf7213595970c83ef741851f3c5a05fd6e33cab1390e69a007d046",
+      "byte_length": 4316
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/jpeg/source.jpg",
+      "sha256": "9594b685888a5fdbb5244505ed8f18117b11a0454edcce34d1737c0634d71ea2",
+      "byte_length": 44823
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/language-list.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/language-list.stdout",
+      "sha256": "c9f585fcca778dcd5c0698c5fd484f1012e10cdb80be5c426107f12ec203c827",
+      "byte_length": 83
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/local-fade-band/evidence/ocr.tsv",
+      "sha256": "6a9727117b7f4061e1bbedd1ea1c407e906c7f227303cb86c90d2a2de913cbdc",
+      "byte_length": 2758
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/local-fade-band/evidence/processed.png",
+      "sha256": "059dafc8f1dcc65ccbe59279fc56ae5a7716e25886dffc506c05942974993617",
+      "byte_length": 7926
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/local-fade-band/receipt.json",
+      "sha256": "2102fcda4efea6adbe91c12f1325d990db19894e7fbe3668634c96e68844d5c2",
+      "byte_length": 7485
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/local-fade-band/result.json",
+      "sha256": "bceaf960fce38a2cac89e9a9118af23d3fcc6319f9c9d3032019cb793dbabdd8",
+      "byte_length": 4553
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/local-fade-band/source.png",
+      "sha256": "5040b8e6b32608f47bb065aeefcf6b488981fef53b14f56f08271b0763a2a26c",
+      "byte_length": 31173
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/manifest.json",
+      "sha256": "62fa5c91795087ee06eaccd0bfb1daf2650012e96246cdcea2db43c55505a1a8",
+      "byte_length": 44983
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-pco2/evidence/ocr.tsv",
+      "sha256": "76b7b9ad8eef68867a0e68a8eeec4bf7978286685aae049b1381b1442ed8a214",
+      "byte_length": 2572
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-pco2/evidence/processed.png",
+      "sha256": "7c64a171b9d435dec59f1de454b2fa2974112c3ffbecee9daa27617ce5f33ff1",
+      "byte_length": 7492
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-pco2/receipt.json",
+      "sha256": "0fb88d2334f097aca949e0868d09103143423ff122e457410e4f53ae5448bf99",
+      "byte_length": 7042
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-pco2/result.json",
+      "sha256": "205ff02e15c92d1886b9916cc6f17fd0817eafdc67853910161ce20326e05734",
+      "byte_length": 4173
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-pco2/source.png",
+      "sha256": "744304e980019ad07f8b85c3a4890e7df433ec654672b997dd2721377d03659a",
+      "byte_length": 29343
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-specimen/evidence/ocr.tsv",
+      "sha256": "b16823eadfe1617fdfbf96d7c5b2b20a31ff99c3c5943e1034ad8a6d9f213ee7",
+      "byte_length": 2601
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-specimen/evidence/processed.png",
+      "sha256": "1c4ccb0f1f29468f5911d108a441436a581e82e14d93e9cfe6bf0dda6b50dd83",
+      "byte_length": 7447
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-specimen/receipt.json",
+      "sha256": "c3d574b8201ad9557339fbd54c9e1be1c57205a8e1e32a107914fd0aa6710b79",
+      "byte_length": 7448
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-specimen/result.json",
+      "sha256": "c41dac6f0f5796cd19552ad57c1b2fce503bdc6c4750f11a46334e460941c6fc",
+      "byte_length": 4550
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/missing-specimen/source.png",
+      "sha256": "ee554ce517a06b1d799b0ec15975e31fddaf3493cd38e746c0fa30e03c96fa06",
+      "byte_length": 29308
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/ph-injection/evidence/ocr.tsv",
+      "sha256": "68a3f108b6cfc3fdc1b88066a96077f7c15aead05bc283cb4eef1c6421d31fca",
+      "byte_length": 2758
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/ph-injection/evidence/processed.png",
+      "sha256": "fe69a7a914cf0b0819f3f2ed5d5629ce90266245c26a683dc2696edc0f22f690",
+      "byte_length": 7903
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/ph-injection/parent-receipt.json",
+      "sha256": "e8b7224119d5a8595f5ed860d85ed69ce499cc85b463cb865ea67943b44244b2",
+      "byte_length": 7482
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/ph-injection/receipt.json",
+      "sha256": "be60310ce0cdae9b61da77f027036ddbea309c532d45886ae095aecb967d610d",
+      "byte_length": 7559
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/ph-injection/result.json",
+      "sha256": "c030b71c558ba44f05bd73ef9f2074532b9b991647f8a47c76051ade5ec17d7a",
+      "byte_length": 4633
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/ph-injection/source.png",
+      "sha256": "bd2538d9ab8aeff761d665deb23744b1181581d823294a4bae2d2bfac1553a87",
+      "byte_length": 31365
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/runtime.json",
+      "sha256": "de2806db63725da951db960c48633e29f405228c2364fa03622091b8b11e0b99",
+      "byte_length": 2178
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-left/evidence/ocr.tsv",
+      "sha256": "529af292097ea0288897115bcb8e8783cfb3d2a830afd5f4ce0407680c0e231c",
+      "byte_length": 2730
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-left/evidence/processed.png",
+      "sha256": "e6fb9256b5e3addc7478513ff06c3af5f350785380e809e76abf4987eba88dea",
+      "byte_length": 9044
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-left/receipt.json",
+      "sha256": "bbf540562fd6d37771946c73fcd105f611370cf77d87f08f4c0aca50beba4a40",
+      "byte_length": 7357
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-left/result.json",
+      "sha256": "aa9923aebb7ec007088848e4008e28b5bef7298d3f771329023ee1cbef0ada06",
+      "byte_length": 4352
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-left/source.png",
+      "sha256": "25b6dfa0c999267ad3c7489206f90e6066d7e0cb6352b99a4cfc6f5b06dd23da",
+      "byte_length": 67332
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-right/evidence/ocr.tsv",
+      "sha256": "09135c0427e7d7e2bda8bf0d2acae186ef5d6d80ed4992abf900c0342e13c1b4",
+      "byte_length": 2805
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-right/evidence/processed.png",
+      "sha256": "e7037e7473c46025295da5d954ea51cc22e4661b15d969eb822a5d1970b880a2",
+      "byte_length": 9156
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-right/receipt.json",
+      "sha256": "4e4803fce1d9eb76f98d796d344082863d6d75cebb3daf6090c468a329a33c45",
+      "byte_length": 7468
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-right/result.json",
+      "sha256": "73f54ec2074198a57d8558b66b509743b489b1e7d78ba4bab4dd9c38e00e7d21",
+      "byte_length": 4538
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/skew-right/source.png",
+      "sha256": "66e6ba4ed2be7cd8b561c096bdbb63bb20bb333c3818ce0baa534aa8a6fa667e",
+      "byte_length": 68267
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/strong-fade/evidence/ocr.tsv",
+      "sha256": "4d9c1ba49f9eb4e1e55a51d43e4db492b98d49e2b3b76f1f4dc777b4d484ba02",
+      "byte_length": 2758
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/strong-fade/evidence/processed.png",
+      "sha256": "6ac45c118b919ee6eb4756f81bf633a3d2d6c2592a18a3348ef8b683543c266b",
+      "byte_length": 7928
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/strong-fade/receipt.json",
+      "sha256": "7ba1d9d9c14af5a947460ece1d42b678311cf414c4a22042af5b6cd4fe51b1d4",
+      "byte_length": 7496
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/strong-fade/result.json",
+      "sha256": "786d54ffdd457a7ceb04d11830d6818a1954ed0700d2d4edd37e61cb3cbf6142",
+      "byte_length": 4536
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/strong-fade/source.png",
+      "sha256": "6d4d377930e6767b473522f8a25357142235ab2ab7bdd522d61ce5f15ddbd8b9",
+      "byte_length": 23377
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/unrelated-text/evidence/ocr.tsv",
+      "sha256": "56c95c48c6e4103e0165469c4c94a61293894ffe42f61f267ad7badcc06cd389",
+      "byte_length": 1254
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/unrelated-text/evidence/processed.png",
+      "sha256": "87683acf3e2c428fc11a1c1bf7a1e2161bcae94ab72d3c7c0f9530d8885c0729",
+      "byte_length": 4488
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/unrelated-text/receipt.json",
+      "sha256": "c4ebfe58087bb51eadf9b2ef30baf071997b323e8217926c71b0ec9b6e66e292",
+      "byte_length": 4110
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/unrelated-text/result.json",
+      "sha256": "2ab16e22da2de323c2ebd7651b4113daedd4e6a31edab7128b5bcc860d1e9a6a",
+      "byte_length": 1696
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/run-20261213/unrelated-text/source.png",
+      "sha256": "87b0ac6d6ac92a3f3ee1282805552a4bf4b449e16416af9fb5fa22a1255df213",
+      "byte_length": 15341
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/followup-20261213/injected-receipt.json",
+      "sha256": "28b986554c8e59d865bd259976d9fba3aae5be88e4f0cfa87e5bb63757fcf6af",
+      "byte_length": 7678
+    },
+    {
+      "path": "evaluation/blood-gas/thermal-development-v1/followup-20261213/observation.json",
+      "sha256": "23b233986fc1ed668ced545b92e955ed8fe13689c84bf1190f1569fd30988511",
+      "byte_length": 1114
+    }
+  ],
+  "wheel_verification": {
+    "sha256": "a530ea2ce93baca0f8a32cd1748e00635e372fad43d3a050bcbb4ea2512889cc",
+    "adapter_python_and_schema_files_matching_source": 13,
+    "installed_without_pdfium_or_tests": "passed",
+    "installed_actual_png_and_pdf_extraction_and_physical_replay": "passed",
+    "installed_scorer_exact_fields_on_faded_case": 7,
+    "initial_offline_pdf_install": "unavailable_uncached_package",
+    "normal_pinned_install": "passed",
+    "final_offline_install": "passed"
+  },
+  "published_source": {
+    "adr_commit": "ad651c8db75b3e79f91587b4e798bbe960743b21",
+    "implementation_commit": "5886976f69751b73bada45525adfb76c612b2a79",
+    "tree": "36c47f9abbe11aa2fcc9068dfe47a5235583d38a",
+    "local_and_remote_tree_equality_verified": true
+  },
+  "receiving_record": "https://github.com/edithatogo/rcagent/pull/267"
+}

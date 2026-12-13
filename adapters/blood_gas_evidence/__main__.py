@@ -1,4 +1,4 @@
-"""Local synthetic-only blood-gas extraction and receipt replay."""
+"""Local synthetic-only blood-gas extraction, physical verification and evaluation."""
 
 from __future__ import annotations
 
@@ -8,7 +8,35 @@ import sys
 from pathlib import Path
 
 from adapters.blood_gas_evidence.adapter import extract_receipt, read_receipt
-from adapters.blood_gas_evidence.contracts import Context, strict_json_loads
+from adapters.blood_gas_evidence.contracts import (
+    BloodGasEvidenceReceipt,
+    Context,
+    strict_json_loads,
+)
+from adapters.blood_gas_evidence.document import extract_document_receipt, read_document_receipt
+from adapters.blood_gas_evidence.evidence import verify_evidence_bundle
+
+
+def _context(path: Path) -> Context:
+    with path.open("rb") as stream:
+        encoded = stream.read(16_385)
+    if len(encoded) > 16_384:
+        raise ValueError("context exceeds 16 KiB")
+    return Context.from_dict(strict_json_loads(encoded))
+
+
+def _write(path: Path, value: object) -> None:
+    with path.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+
+
+def _summary(receipt: BloodGasEvidenceReceipt) -> dict[str, object]:
+    return {
+        "receipt_sha256": receipt["receipt_sha256"],
+        "confidence": receipt["confidence"],
+        "review_required": True,
+        "timeline_status": receipt["timeline"]["status"],
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,42 +54,109 @@ def main(argv: list[str] | None = None) -> int:
     validate = commands.add_parser("validate", help="Recompute a retained receipt")
     validate.add_argument("receipt", type=Path)
     validate.add_argument("--source-sha256", help="Independently retained original image SHA-256")
+    validate.add_argument(
+        "--source", type=Path, help="Original image for physical bundle verification"
+    )
+    validate.add_argument(
+        "--evidence-dir", type=Path, help="Retained processed.png and ocr.tsv directory"
+    )
+    document = commands.add_parser(
+        "extract-document", help="Extract one explicitly selected PNG/PDF crop"
+    )
+    document.add_argument("document", type=Path)
+    document.add_argument("--context", required=True, type=Path)
+    document.add_argument("--page-index", required=True, type=int, help="Zero-based page index")
+    document.add_argument("--render-scale", required=True, type=float)
+    document.add_argument(
+        "--crop", required=True, nargs=4, type=int, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM")
+    )
+    document.add_argument("--output", required=True, type=Path)
+    document.add_argument(
+        "--evidence-dir", type=Path, help="New directory for page, crop and OCR sidecars"
+    )
+    verify_document = commands.add_parser(
+        "validate-document", help="Verify a document receipt against actual files"
+    )
+    verify_document.add_argument("receipt", type=Path)
+    verify_document.add_argument("--source", required=True, type=Path)
+    verify_document.add_argument("--evidence-dir", required=True, type=Path)
+    verify_document.add_argument(
+        "--source-sha256", help="Independently retained original document SHA-256"
+    )
+    evaluate = commands.add_parser(
+        "evaluate", help="Execute every case in a frozen synthetic OCR manifest"
+    )
+    evaluate.add_argument("manifest", type=Path)
+    evaluate.add_argument(
+        "--output", required=True, type=Path, help="New directory for all executions and scores"
+    )
     args = parser.parse_args(argv)
     try:
-        if args.command == "extract":
-            context_path = Path(args.context)
-            with context_path.open("rb") as stream:
-                encoded = stream.read(16_385)
-            if len(encoded) > 16_384:
-                raise ValueError("context exceeds 16 KiB")
-            context = Context.from_dict(strict_json_loads(encoded))
+        if args.command in ("extract", "extract-document"):
+            context = _context(Path(args.context))
             output = Path(args.output)
-            if output.exists():
+            if output.exists() or output.is_symlink():
                 raise ValueError("output already exists; choose a new receipt path")
             evidence_directory = (
                 Path(args.evidence_dir)
                 if args.evidence_dir is not None
                 else output.with_suffix(".evidence")
             )
-            receipt = extract_receipt(
-                Path(args.image), context, evidence_directory=evidence_directory
-            )
-            with output.open("x", encoding="utf-8") as stream:
-                stream.write(
-                    json.dumps(receipt, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+            if args.command == "extract-document":
+                selected = extract_document_receipt(
+                    Path(args.document),
+                    context,
+                    page_index=args.page_index,
+                    render_scale=args.render_scale,
+                    crop_bbox=(args.crop[0], args.crop[1], args.crop[2], args.crop[3]),
+                    evidence_directory=evidence_directory,
                 )
-        else:
+                _write(output, selected)
+                summary = _summary(selected["blood_gas"])
+                summary["document_receipt_sha256"] = selected["receipt_sha256"]
+            else:
+                receipt = extract_receipt(
+                    Path(args.image), context, evidence_directory=evidence_directory
+                )
+                _write(output, receipt)
+                summary = _summary(receipt)
+        elif args.command == "validate":
+            if (args.source is None) != (args.evidence_dir is None):
+                raise ValueError("physical verification requires both --source and --evidence-dir")
             receipt = read_receipt(Path(args.receipt), expected_source_sha256=args.source_sha256)
-        print(
-            json.dumps(
-                {
-                    "receipt_sha256": receipt["receipt_sha256"],
-                    "confidence": receipt["confidence"],
-                    "review_required": True,
-                    "timeline_status": receipt["timeline"]["status"],
-                }
+            if args.source is not None:
+                receipt = verify_evidence_bundle(
+                    receipt,
+                    source_path=Path(args.source),
+                    evidence_directory=Path(args.evidence_dir),
+                    expected_source_sha256=args.source_sha256,
+                )
+            summary = _summary(receipt)
+            summary["verification"] = (
+                "physical_bundle" if args.source is not None else "receipt_only"
             )
-        )
+        elif args.command == "validate-document":
+            selected = read_document_receipt(
+                Path(args.receipt),
+                source_path=Path(args.source),
+                evidence_directory=Path(args.evidence_dir),
+                expected_document_sha256=args.source_sha256,
+            )
+            summary = _summary(selected["blood_gas"])
+            summary["document_receipt_sha256"] = selected["receipt_sha256"]
+            summary["verification"] = "document_page_crop_and_ocr"
+        else:
+            from adapters.blood_gas_evidence.evaluation import run_evaluation
+
+            report = run_evaluation(Path(args.manifest), Path(args.output))
+            summary = {
+                "output_directory": str(args.output),
+                "evaluation_id": report["evaluation_id"],
+                "evaluation_receipt_sha256": report["receipt_sha256"],
+                "metrics": report["metrics"],
+                "clinical_qualification": False,
+            }
+        print(json.dumps(summary, allow_nan=False))
     except (OSError, ValueError) as error:
         parser.error(str(error))
     return 0

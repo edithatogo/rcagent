@@ -18,6 +18,28 @@
 
 Canonical task records: [Track 13](../tracks/frontier-assurance_20261113/index.md), [Track 12](../tracks/cognitive-autopsy_20261107/index.md), [Track 14](../tracks/death-review_20261113/index.md).
 
+## Blood-gas receiving and continuation — 13 December 2026
+
+The original synthetic adapter is received through [PR #233](https://github.com/edithatogo/rcagent/pull/233),
+source `169a042b2e83f696b5b2c5649f6374a9480d1ff6`, merged as
+`c389877e5d8143525df92b2c93f3aa9cab284dc0` with the identical tested tree
+`9e9f07de2208213242b85a00360ba2a14e3a4b70`. Final receiving Quality49043194716
+and postmerge Quality49044962518 each passed all nine logical jobs; the latter
+preserves the cancelled profiling attempt and successful narrow retry.
+Postmerge conformance49044962508 passed. Earlier local socket-denied failures
+and historical hosted failures remain separately recorded. Offline AI was
+unexecuted and non-required under the observed ruleset; infrastructure issue
+[repository-standards#180](https://github.com/edithatogo/repository-standards/issues/180)
+remains outside this adapter increment.
+
+The user's subsequent instruction to continue implementation authorizes the
+[bounded continuation](../../docs/adr/blood-gas-packets-and-evaluation.md):
+physical evidence verification, caller-selected PNG/PDF page/crop envelopes,
+and a frozen 14-case actual OCR development evaluation. It preserves existing
+`blood-gas-1.0` semantics, candidate-only timeline binding and empty admitted
+values. Current work and evidence are tracked in Track 13 metadata/plan; clinical
+and manufacturer-layout qualification and full D3 admission remain open.
+
 ## D1 assignment — 16 November 2026 (history)
 
 Dylan subsequently instructed this conversation to implement D1, open a PR, check Actions and merge. The [D1 contract](../tracks/frontier-assurance_20261113/faw08-d1-contract.md) defines this new bounded authority, paths, input grammar, reuse and acceptance. Base `d11548357baba6a1e20163139a366c6367a05432` includes D0 and the later ty/lock update. FAW08 is active; D2 and later stages remain planned. The D0-specific authority and acceptance above remain historical records. No other active PR ownership transfers.
