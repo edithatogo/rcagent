@@ -54,7 +54,8 @@ qualification and learned local/frontier comparisons remained open. Existing
 historical receipts are retained.
 
 The [13 December empirical pilot](./reconciliation/20261213-timeline-empirical-pilot.md)
-adds actual train-only clock learning, a pinned small pretrained extractor,
+adds actual train-only clock learning, a pinned small pretrained extractor and
+a compact generator with initial failures and invalid outputs retained,
 paired native/Docling ingestion-loss measurements and a labelled MAVEN-ERE
 development comparison. All attempted cases, unknown overclaims and the
 classical model's negative accuracy comparison are retained. Tracks 19/20 remain

@@ -18,8 +18,9 @@
       116,
       125
     ],
-    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/265",
-    "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/235"
+    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/266",
+    "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/265",
+    "source_receiving_semantics": "Associated PR; inspect live native checks and merge state. This source snapshot does not predict receiving."
   },
   "baseline": {
     "branch": "master",
@@ -36,7 +37,7 @@
       "current_increment": "synthetic-only adapter and public metadata",
       "model_execution": false
     },
-    "model_scope": "Six new Docling 500M page calls and twelve GLiNER clock calls; compact Qwen generator is separately frozen before execution. Two train-only classical fits use synthetic clocks and public MAVEN-ERE respectively.",
+    "model_scope": "Six new Docling 500M page calls, twelve GLiNER clock calls and twelve Qwen3.5-0.8B generation calls. Four initial Qwen native-load failures remain separate; the repaired native identity was independently frozen without prompt/model/decoding changes. Two train-only classical fits use synthetic clocks and public MAVEN-ERE.",
     "previous_increment_20261202": {
       "current_increment": "invented native-PDF extraction and one pinned CPU model feasibility attempt",
       "model_execution": true,
@@ -146,11 +147,12 @@
       "temporal_reference_scope": "Public general-domain selected development only; HDC/clinical source input remains missing.",
       "source_qualification": "Visible synthetic and general-domain development; no independent clinical or unseen test claim.",
       "focused_new_core_tests_passed": 77,
-      "full_local_validation": "5549 passed, 52 failed, 11 skipped; same host AF_UNIX failures as prior increment; 94.49% branch-enabled coverage; all static/governance gates and seven deterministic cases passed.",
-      "receiving_authority": "Associated GitHub PR exact-head checks and merge, recorded separately from this source snapshot.",
+      "full_local_validation": "5710 passed, 52 failed, 11 skipped; same AF_UNIX host failures before and after master integration; 94.52% combined coverage with branches enabled; all static/governance gates and seven deterministic cases passed.",
+      "receiving_authority": "https://github.com/edithatogo/rcagent/pull/266",
       "historical_receipts_preserved": true,
       "receipt": "conductor/reconciliation/20261213-timeline-empirical-pilot.md",
-      "focused_new_core_branch_enabled_coverage_percent": 98.52
+      "focused_new_core_branch_enabled_coverage_percent": 98.52,
+      "integrated_master_commit": "c389877e5d8143525df92b2c93f3aa9cab284dc0"
     },
     "received_engineering_20261213": {
       "date": "2026-12-13",

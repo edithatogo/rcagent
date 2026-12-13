@@ -227,6 +227,7 @@ remain independent of optional document conversion and visual retrieval.
 
 The [current reconciliation](../../reconciliation/20261213-timeline-empirical-pilot.md)
 records actual train-only clock classification, untuned GLiNER extraction,
+compact Qwen generation with initial failures and invalid responses retained,
 paired native/Docling downstream analysis and a labelled public MAVEN-ERE
 relation-typing experiment. These implement parts of CAW05/06/10 and DE06/TC06
 without clinical or unseen-test admission. Exact models, runtime sources,

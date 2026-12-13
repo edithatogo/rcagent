@@ -26,8 +26,13 @@ experiment. Four clock methods retain all 48 case/arm attempts: classical
 recovers 22 of 29 known clocks with one unknown overclaim; GLiNER recovers 27
 with three unknown overclaims. The fixture is visible authored development,
 with shared wording and fixed-hour confounding; no component is promoted.
-A separately frozen compact-generator extension is recorded in the same
-reconciliation when its actual outcomes are available.
+The separately frozen Qwen3.5-0.8B generator extension retains four initial
+native-load failures and a separately reviewed native-identity repair. All twelve
+repaired cases return tokens: four valid responses recover 12 of 29 known slots,
+while eight are invalid. All seven unknown targets fall in invalid cases, so
+zero scored overclaims does not establish safe abstention. The combined ledger
+retains 72 rows across six arms, reusing the original 48 rows without new fits or
+extractor calls. No prompt, model or decoding change followed generated scores.
 
 MAVEN-ERE supplies a scoped first-128-train/first-32-validation admission,
 66,297 training and 12,571 validation positive relation pairs. Gold endpoints,

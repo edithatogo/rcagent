@@ -1,7 +1,9 @@
 # Document and timeline empirical pilot — 13 December 2026
 
 This increment extends Tracks 19 and 20 from the received engineering work in
-PR #265 at `5759167dfb2c7c2e01ffce479dd17872debe2965`. It executes bounded
+PR #265 at `5759167dfb2c7c2e01ffce479dd17872debe2965`.
+Its associated receiving PR is [#266](https://github.com/edithatogo/rcagent/pull/266);
+that live PR records final source checks and normal merge separately. It executes bounded
 public/synthetic development experiments, records negative findings and preserves
 every earlier protocol and result. Track 12 retains scientific ownership and
 Track 13 retains assurance; no parallel study platform or clinical acceptance
@@ -62,6 +64,48 @@ reproduced a missing-worker `capture:null` evaluator failure before inference.
 The final evaluator retains all failed cases and validates each completed case
 before aggregate scoring. The negative probe is an engineering check and is not
 counted as a model attempt.
+
+## Compact local generator and retained runtime repair
+
+The [generator bundle](../../evaluation/results/timeline-generator-20261213/README.md)
+adds Qwen3.5-0.8B at exact revision `2fc06364715b967f1860aea9cf38778875588b17`
+to the unchanged twelve source/query views. This extension was designed after
+the earlier four-arm result and is explicitly exploratory. Both the first
+execution and its runtime repair were frozen locally and published as identical
+Git trees before their respective attempts.
+
+All four original processes failed after native loading and before case
+generation. The checkpoint's 873,438,784 elements include 15 auxiliary MTP tensors
+with 20,452,864 elements that the pinned native loader intentionally excludes.
+Independent meta-only construction verified the remaining 473 named tensors,
+shapes and tied head. The versioned repair checks this exact 852,985,920-parameter
+native profile while retaining CPU/dtype constraints; it does not simply remove
+the original guard. Prompt, weights, token IDs, decoding and budgets are unchanged.
+The initial controller-directory setup error is also retained separately.
+
+The four repaired processes produced **12 observed generation starts and 12
+returned token sequences**, totalling 1,426 output tokens. Four responses passed
+the frozen admission, recovering **12 of 29 known slots**. Seventeen known slots
+remain unanswered. Eight responses were invalid: one exhausted the 192-token
+budget without EOS, three had malformed role payloads, and four supplied invalid
+or unsupported evidence. All seven unknown targets occur in those invalid cases;
+**zero admitted overclaims is not safe-abstention evidence**. No generated output
+was repaired, and no prompt/model/decoding setting was tuned after scores.
+
+The combined ledger contains **72 rows**: the original 48 four-arm rows, twelve
+initial generator failures and twelve repaired generator attempts. There are
+eight observed generator processes and 24 generator case slots across the two
+plans. Reusing earlier rows does not count as rerunning their fit or inference.
+The original five-arm failure evaluation remains unchanged.
+
+CPU BF16/eager generation took 5.340–16.324 seconds per case, median 9.355 seconds,
+and maximum observed process RSS was 2,658,029,568 bytes (about 2.48 GiB). These are
+container observations, not laptop or Actions qualification. The generated
+responses demonstrate executable local inference, while the invalid outputs and
+visible/fixed-hour fixture prevent qualification or a general model ranking.
+The [frontier handoff](../../evaluation/results/timeline-empirical-pilot-20261213/frontier-handoff.md)
+provides exact same-evidence messages and bounded execution requirements once an
+approved provider and pinned model are available; no frontier call is claimed.
 
 ## Labelled public temporal data
 
@@ -137,7 +181,7 @@ substituting publisher benchmark claims for measured incident performance.
 | DE05 | Conditional, no challenger run | A demonstrated residual on a separately frozen challenge set |
 | DE06 | Partial: actual paired ingestion-loss/resource analysis | Representative inputs and laptop/Actions measurements |
 | TC03 | Clinical source input still missing | Exact intended HDC case-text/annotation bundle; existing ethics is not requested again |
-| TC04 | Partial: real classical/GLiNER development plus public temporal labels | Counterbalanced source families, broader roles and qualified local components |
+| TC04 | Partial: real classical/GLiNER/compact-generator development plus public temporal labels | Counterbalanced source families, broader roles and qualified local components |
 | TC05 | Unexecuted frontier comparison | Available approved provider, pinned model/configuration and bounded resource terms |
 | TC06 | Partial: complete errors, descriptive calibration and resources | Held-out risk thresholds, reviewer correction time and prospective adaptation decision |
 
@@ -150,16 +194,22 @@ The SearchRight source revision remains `444c5199c0887c0259fe47c3d2545b5c6b877d6
 its observed facade rejects live/network execution and no callable service is
 available. The existing weekly official-source watch and explicit web/fetch
 fallback remain the route for policy updates. A stored SearchRight plan is not
-an executed search. Track 14 and the active policy work retain source-edition
+an executed search. A [read-only operational recheck](../../evaluation/results/timeline-empirical-pilot-20261213/policy-watch-recheck.json)
+confirms that the existing watch is enabled for Mondays at 08:00 Australia/Brisbane,
+with the next scheduled run on 14 December 2026. Its 7 December run completed
+and retained source-verification discrepancies; this metadata check does not
+resolve those policy questions. Track 14 and the active policy work retain source-edition
 and applicability ownership; this increment does not merge their separate drafts.
 
 ## Validation, review and receiving
 
-The [validation receipt](../../evaluation/results/timeline-empirical-pilot-20261213/validation.json)
-retains the complete compressed local log. Ruff, formatting, ty, strict
+The [integrated validation receipt](../../evaluation/results/timeline-empirical-pilot-20261213/integrated-validation.json)
+retains the complete compressed local log after merging the separately received
+blood-gas PR #233 at `c389877e5d8143525df92b2c93f3aa9cab284dc0`.
+The earlier 5,549-pass validation and its original log remain separate artifacts. Ruff, formatting, ty, strict
 basedpyright with zero allowances, Bandit, Vulture, governance and seven regression
-cases passed. The full suite ended with **5,549 passed, 52 failed, 11 skipped**
-and **94.49% coverage with branches enabled**. Independent comparison confirms
+cases passed. The full suite ended with **5,710 passed, 52 failed, 11 skipped**
+and **94.52% combined coverage with branches enabled**. Independent comparison confirms
 the same 52 failing test IDs as the previous increment; a standalone AF_UNIX
 creation again fails with EPERM on this host. No test, baseline, gate or coverage
 threshold was weakened. Hosted source checks must pass before merge.

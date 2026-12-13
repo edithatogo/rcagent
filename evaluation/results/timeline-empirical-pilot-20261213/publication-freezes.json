@@ -2,7 +2,7 @@
   "schema_version": "timeline-empirical-publication-1.0",
   "date": "2026-12-13",
   "date_basis": "Australia/Brisbane",
-  "scope": "Local pre-execution history published as exact Git trees; remote commit IDs differ because the connector creates commit metadata. Publication is separate from original execution chronology.",
+  "scope": "Local frozen source and subsequent development history published as exact Git trees. Remote commit IDs differ because the connector creates commit metadata; publication is separate from original execution chronology.",
   "commits": [
     {
       "local": "e1da9cf5b3576669ab8e4c338816f063caa833e1",
@@ -80,7 +80,32 @@
       "tree": "1d55f8b72966ed78c00181ea2ded5a893baab18a",
       "local_parent": "e62e54160cafef45b1590c6a18f22c5e5eed8272",
       "published_parent": "b85f44e9a9a131e8d871c4fe3930080125f89854"
+    },
+    {
+      "local": "636e108d7bc32e2f61349b917c8bcd5d36955002",
+      "published": "7c55c186d8bef638770c4aeab73f5518a922e3a8",
+      "tree": "2f684ff7dbaa3a2aff38de336f84f0339d12529d",
+      "local_parent": "734b00cafd24b6fc18d26512f800491ad521a406",
+      "published_parent": "d4c14bdcdc138a8d976e50169adfa2013bdfef11"
+    },
+    {
+      "local": "6450cb37b6038e40f123330fa6dd785e5edfa3c7",
+      "published": "390965c1188f0417d387c80ebb9083165c0b6c39",
+      "tree": "713371009f6c00444c1e2d813779f9034a38c9bb",
+      "local_parent": "636e108d7bc32e2f61349b917c8bcd5d36955002",
+      "published_parent": "7c55c186d8bef638770c4aeab73f5518a922e3a8",
+      "additional_parents": [
+        "c389877e5d8143525df92b2c93f3aa9cab284dc0"
+      ]
+    },
+    {
+      "local": "931f9cdac8bc49715e7987ef8c051805ff5d572e",
+      "published": "0c879c981164eb5adbc4082b0555c800ed1f8e95",
+      "tree": "8b5bde64a0e7bff27d84b0381b058e7e17f0653a",
+      "local_parent": "6450cb37b6038e40f123330fa6dd785e5edfa3c7",
+      "published_parent": "390965c1188f0417d387c80ebb9083165c0b6c39"
     }
   ],
-  "generator_publication_before_execution": true
+  "generator_publication_before_execution": true,
+  "generator_repair_publication_before_execution": true
 }

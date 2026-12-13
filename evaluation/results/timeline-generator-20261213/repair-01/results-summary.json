@@ -1,0 +1,170 @@
+{
+  "schema_version": "timeline-generator-outcome-summary-1.0",
+  "date": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "evaluation_sha256": "aa0dbbeadd7ca7e593672ef27a7597ba3754dfb9d04a125739a1ed259ce11557",
+  "initial_evaluation_sha256": "edde0ca959af9683b41fd066286a55b64f003a7d6878e31e3d41910615352442",
+  "initial_plan_fingerprint": "sha256:fbde4ac3c9d28e5cd6db9ef09396e343e97973b100bf65d47ed77f3f57d625a4",
+  "repair_plan_fingerprint": "sha256:46ed6fc3e6939c6285efb239d3e7915a2e1c56b34c896c20b19245baaeacb475",
+  "manifest_fingerprint": "sha256:83096b9c3dd0e58618a9fa79f1e071733f15e203aa7f6221b34cfd6fe25a984d",
+  "case_arm_ledger_rows": 72,
+  "original_four_method_rows": 48,
+  "initial_generator_process_failures": 4,
+  "initial_generator_case_failures": 12,
+  "repaired_process_invocations": 4,
+  "repaired_generation_calls_started": 12,
+  "repaired_generate_returns_retained": 12,
+  "generator_process_invocations_across_plans": 8,
+  "generator_case_slots_across_plans": 24,
+  "repaired_case_states": {
+    "invalid": 8,
+    "completed": 4
+  },
+  "repaired_invalid_reasons": {
+    "ValueError: generation reached token budget without terminal EOS": 1,
+    "ValueError: evidence IDs are invalid or unsupported": 4,
+    "ValueError: role payload has invalid shape": 3
+  },
+  "scores": {
+    "abstain-control": {
+      "eligible_known": 29,
+      "answered_known": 0,
+      "correct_known": 0,
+      "unanswered_known": 29,
+      "unknown_targets": 7,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null,
+      "states": {
+        "abstained": 12,
+        "completed": 0,
+        "failed": 0,
+        "invalid": 0,
+        "timeout": 0
+      }
+    },
+    "gliner25-small": {
+      "eligible_known": 29,
+      "answered_known": 27,
+      "correct_known": 27,
+      "unanswered_known": 2,
+      "unknown_targets": 7,
+      "unknown_overclaims": 3,
+      "coverage": 0.9310344827586207,
+      "accuracy_full_denominator": 0.9310344827586207,
+      "accuracy_answered_only": 1.0,
+      "states": {
+        "abstained": 0,
+        "completed": 12,
+        "failed": 0,
+        "invalid": 0,
+        "timeout": 0
+      }
+    },
+    "linkage-rules": {
+      "eligible_known": 29,
+      "answered_known": 9,
+      "correct_known": 9,
+      "unanswered_known": 20,
+      "unknown_targets": 7,
+      "unknown_overclaims": 0,
+      "coverage": 0.3103448275862069,
+      "accuracy_full_denominator": 0.3103448275862069,
+      "accuracy_answered_only": 1.0,
+      "states": {
+        "abstained": 9,
+        "completed": 3,
+        "failed": 0,
+        "invalid": 0,
+        "timeout": 0
+      }
+    },
+    "qwen35-08b-generator": {
+      "eligible_known": 29,
+      "answered_known": 0,
+      "correct_known": 0,
+      "unanswered_known": 29,
+      "unknown_targets": 7,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null,
+      "states": {
+        "abstained": 0,
+        "completed": 0,
+        "failed": 12,
+        "invalid": 0,
+        "timeout": 0
+      }
+    },
+    "qwen35-08b-generator-native-v2": {
+      "eligible_known": 29,
+      "answered_known": 12,
+      "correct_known": 12,
+      "unanswered_known": 17,
+      "unknown_targets": 7,
+      "unknown_overclaims": 0,
+      "coverage": 0.41379310344827586,
+      "accuracy_full_denominator": 0.41379310344827586,
+      "accuracy_answered_only": 1.0,
+      "states": {
+        "abstained": 0,
+        "completed": 4,
+        "failed": 0,
+        "invalid": 8,
+        "timeout": 0
+      }
+    },
+    "tfidf-logistic": {
+      "eligible_known": 29,
+      "answered_known": 22,
+      "correct_known": 22,
+      "unanswered_known": 7,
+      "unknown_targets": 7,
+      "unknown_overclaims": 1,
+      "coverage": 0.7586206896551724,
+      "accuracy_full_denominator": 0.7586206896551724,
+      "accuracy_answered_only": 1.0,
+      "states": {
+        "abstained": 3,
+        "completed": 9,
+        "failed": 0,
+        "invalid": 0,
+        "timeout": 0
+      }
+    }
+  },
+  "invalid_unknown_targets": 7,
+  "unknown_interpretation": "All seven unknown reference slots occurred in invalid cases; zero admitted overclaims is not safe abstention evidence.",
+  "runtime": {
+    "device": "CPU",
+    "torch_threads": 4,
+    "host": "AMD EPYC 9V45 96-Core Processor",
+    "parameter_dtype": "bfloat16",
+    "native_parameter_count": 852985920,
+    "native_unique_parameter_tensors": 473,
+    "excluded_mtp_checkpoint_elements": 20452864,
+    "peak_process_rss_bytes": 2658029568,
+    "peak_process_rss_GiB": 2.475482940673828,
+    "generation_seconds_min": 5.339846584000043,
+    "generation_seconds_max": 16.323511473001417,
+    "generation_seconds_median": 9.354503866499726,
+    "generation_seconds_total": 113.91030014599892,
+    "generated_tokens_total": 1426,
+    "batch_total_seconds": [
+      44.51484138900014,
+      30.18003304800004,
+      30.684602796000036,
+      27.540084694001052
+    ],
+    "hard_memory_containment": false
+  },
+  "decision": "Retain as an actual untuned local-generator negative development baseline. Do not qualify its timeline outputs, abstention or clinical performance from this fixture.",
+  "limits": [
+    "Visible synthetic source-clock selection, not clinical event discovery.",
+    "Fixed role-hour values and authored wording confound generalisation.",
+    "Exploratory extension followed by a separately frozen loader-identity repair; original failures are preserved.",
+    "No frontier, consumer-laptop, hosted-Actions or independent-family qualification."
+  ]
+}

@@ -18,8 +18,9 @@
       116,
       125
     ],
-    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/265",
-    "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/235"
+    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/266",
+    "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/265",
+    "source_receiving_semantics": "Associated PR; inspect live native checks and merge state. This source snapshot does not predict receiving."
   },
   "baseline": {
     "branch": "master",
@@ -36,7 +37,7 @@
       "current_increment": "synthetic-only adapter and public metadata",
       "model_execution": false
     },
-    "model_scope": "Six new Docling 500M page calls and twelve GLiNER clock calls; compact Qwen generator is separately frozen before execution. Two train-only classical fits use synthetic clocks and public MAVEN-ERE respectively.",
+    "model_scope": "Six new Docling 500M page calls, twelve GLiNER clock calls and twelve Qwen3.5-0.8B generation calls. Four initial Qwen native-load failures remain separate; the repaired native identity was independently frozen without prompt/model/decoding changes. Two train-only classical fits use synthetic clocks and public MAVEN-ERE.",
     "previous_increment_20261202": {
       "current_increment": "actual deterministic rules and abstention-control execution on frozen invented references",
       "model_execution": false,
@@ -82,7 +83,7 @@
   ],
   "dependency_semantics": "Only consumed artifact contracts gate a phase. Plain-text/rules comparisons do not depend on complete document/model qualification.",
   "verification": {
-    "model_runs": 12,
+    "model_runs": 24,
     "real_cases_processed": 0,
     "qualified_capabilities": 0,
     "clinical_validation": "not_performed",
@@ -143,11 +144,11 @@
     "current_increment": {
       "date": "2026-12-13",
       "baseline_commit": "5759167dfb2c7c2e01ffce479dd17872debe2965",
-      "new_pretrained_model_calls": 12,
+      "new_pretrained_model_calls": 24,
       "new_statistical_fits": 2,
       "native_page_attempts": 0,
       "strict_postprocess_attempts": 0,
-      "timeline_case_arm_attempts": 48,
+      "timeline_case_arm_attempts": 72,
       "document_downstream_case_conditions": 0,
       "real_clinical_cases_processed": 0,
       "qualified_capabilities": 0,
@@ -156,11 +157,20 @@
       "temporal_reference_scope": "Public general-domain selected development only; HDC/clinical source input remains missing.",
       "source_qualification": "Visible synthetic and general-domain development; no independent clinical or unseen test claim.",
       "focused_new_core_tests_passed": 77,
-      "full_local_validation": "5549 passed, 52 failed, 11 skipped; same host AF_UNIX failures as prior increment; 94.49% branch-enabled coverage; all static/governance gates and seven deterministic cases passed.",
-      "receiving_authority": "Associated GitHub PR exact-head checks and merge, recorded separately from this source snapshot.",
+      "full_local_validation": "5710 passed, 52 failed, 11 skipped; same AF_UNIX host failures before and after master integration; 94.52% combined coverage with branches enabled; all static/governance gates and seven deterministic cases passed.",
+      "receiving_authority": "https://github.com/edithatogo/rcagent/pull/266",
       "historical_receipts_preserved": true,
       "receipt": "conductor/reconciliation/20261213-timeline-empirical-pilot.md",
-      "focused_new_core_branch_enabled_coverage_percent": 98.52
+      "focused_new_core_branch_enabled_coverage_percent": 98.52,
+      "integrated_master_commit": "c389877e5d8143525df92b2c93f3aa9cab284dc0",
+      "generator_process_attempts": 8,
+      "generator_case_slots_across_plans": 24,
+      "generator_initial_failed_case_slots": 12,
+      "generator_generation_calls_started": 12,
+      "generator_returned_sequences": 12,
+      "generator_admitted_completed_cases": 4,
+      "generator_invalid_cases": 8,
+      "historical_attempt_rows_reused_without_rerunning": 48
     },
     "received_engineering_20261213": {
       "date": "2026-12-13",

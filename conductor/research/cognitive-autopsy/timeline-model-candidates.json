@@ -910,6 +910,96 @@
       "inference_performed": false,
       "weights_downloaded": false,
       "actual_device_metrics": null
+    },
+    {
+      "candidate_id": "qwen35_08b_generator",
+      "priority": "P0_bounded_compact_generator_development",
+      "repo_id": "Qwen/Qwen3.5-0.8B",
+      "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task_roles": [
+        "compact source-witness-conditioned clock generation comparator"
+      ],
+      "parameters": {
+        "card_label": "0.8B",
+        "publisher_checkpoint_elements": 873438784,
+        "native_autoregressive_parameters": 852985920,
+        "native_unique_named_tensors": 473,
+        "excluded_mtp_tensors": 15,
+        "excluded_mtp_elements": 20452864,
+        "active_vs_total": "Dense multimodal checkpoint; text-only generation still loads the native vision components. Pinned native Transformers loader excludes auxiliary MTP tensors and ties LM head to the language embedding."
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "Pinned official publisher card/API and licence payload",
+        "rights_review_status": "Public local development source review; no clinical admission or compatibility claim."
+      },
+      "native_format": "BF16 safetensors; Qwen3_5ForConditionalGeneration in Transformers 5.23.0",
+      "observed_artifacts": [
+        {
+          "repo_id": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "filename": "model.safetensors-00001-of-00001.safetensors",
+          "size_bytes": 1746942600,
+          "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+          "published_lfs_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+          "checksum_status": "pinned_payload_downloaded_and_locally_verified_20261213"
+        }
+      ],
+      "runtime_notes": [
+        "Native CPU BF16/eager, torch 2.14.1+cpu, four intra-op and one inter-op threads; no custom model code, Hub kernels, quantisation, compile or speculative MTP decoding.",
+        "Full native names/shapes/count, tied alias, CPU device and BF16/FP32 parameter dtypes checked against a separately reviewed profile.",
+        "Nonthinking greedy generation, 192 output-token cap, 2048 input-token cap, explicit publisher/chat EOS identities; no JSON repair.",
+        "Four sequential three-case repaired processes, each with 120-second timeout and sampled 4.5 GiB RSS guard. Sampled monitoring is not hard memory containment."
+      ],
+      "evidence_limits": [
+        "Visible invented development with supplied clock witnesses, shared wording and fixed role/hour confounding.",
+        "Eight of twelve generated responses fail the frozen admission. All seven unknown reference targets occur in invalid cases, so zero admitted overclaims is not safe abstention.",
+        "Four original native-load failures and twelve failed case slots remain in a distinct arm; repair changes only native identity/setup/call accounting, not prompt/model/decoding.",
+        "No clinical, independent-family, frontier, laptop, hosted-Actions or supported-runtime qualification."
+      ],
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/README.md",
+        "https://huggingface.co/api/models/Qwen/Qwen3.5-0.8B/revision/2fc06364715b967f1860aea9cf38778875588b17"
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": true,
+      "weights_downloaded": true,
+      "actual_device_metrics": {
+        "scope": "Twelve invented supplied-witness clock cases; four initial load failures and four repaired Linux CPU processes retained.",
+        "runtime": "Python 3.12.16; Transformers 5.23.0; torch 2.14.1+cpu; BF16/eager",
+        "initial_failed_processes": 4,
+        "initial_failed_case_slots": 12,
+        "repaired_processes": 4,
+        "generation_calls_started": 12,
+        "returned_token_sequences": 12,
+        "generation_tokens_total": 1426,
+        "admitted_completed_cases": 4,
+        "invalid_cases": 8,
+        "invalid_reasons": {
+          "token_cap_no_eos": 1,
+          "malformed_role_payload": 3,
+          "invalid_or_unsupported_evidence": 4
+        },
+        "known_slots_correct": 12,
+        "known_slots": 29,
+        "known_slots_unanswered": 17,
+        "admitted_known_wrong": 0,
+        "unknown_targets_in_invalid_cases": 7,
+        "unknown_slots": 7,
+        "scored_unknown_overclaims": 0,
+        "safe_abstention_measured": false,
+        "generation_seconds_min": 5.33985,
+        "generation_seconds_median": 9.3545,
+        "generation_seconds_max": 16.32351,
+        "generation_seconds_total": 113.9103,
+        "rusage_peak_rss_bytes": 2658029568,
+        "runtime_supported": false,
+        "consumer_laptop_measured": false,
+        "github_actions_model_run": false,
+        "receipt": "evaluation/results/timeline-generator-20261213/repair-01/observed/evaluation.json",
+        "native_profile": "evaluation/results/timeline-generator-20261213/repair-01/native-load-profile.json"
+      },
+      "observed_on": "2026-12-13"
     }
   ],
   "document_candidate_observation": {
@@ -920,7 +1010,7 @@
     "weights_downloaded": false
   },
   "updated_on": "2026-12-13",
-  "update_scope": "Preserve historical candidate metadata and first 500M observation; add actual six-page Docling ingestion and 12-case untuned GLiNER clock extraction with measured container resources. No qualified models.",
+  "update_scope": "Preserve historical metadata and execution; add actual paired six-page Docling, twelve GLiNER clock calls and twelve compact Qwen generations with all initial native-load failures retained. All models remain unqualified.",
   "document_execution_observation": {
     "date": "2026-12-02",
     "date_basis": "Australia/Brisbane",

@@ -29,7 +29,7 @@ The selected DocLayNet slice supplies layout labels only. At that engineering ch
 portions of TC04–TC06 remained open.
 
 The [13 December empirical pilot](../../reconciliation/20261213-timeline-empirical-pilot.md)
-adds actual train-only classical and GLiNER clock runs, complete known/unknown
+adds actual train-only classical, GLiNER and compact Qwen clock runs, complete known/unknown
 error accounting and a labelled public MAVEN-ERE development comparison.
 TC04 and TC06 advance but remain partial. TC03's clinical inputs and TC05's
 available frontier provider are still required; no model is clinically qualified.
