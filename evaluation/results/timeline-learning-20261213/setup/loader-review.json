@@ -1,0 +1,28 @@
+{
+  "review_scope": "Exact AutoExtractor boundary dispatch, pinned local config/tokenizer/safetensors loading, no custom model repository code, half-open character spans; source review is not full upstream security qualification.",
+  "files": [
+    {
+      "path": "gliner2/auto.py",
+      "sha256": "a19ee6309370a922acd53c62c829092a57861246b467cdc7bd27d5a9768b3725"
+    },
+    {
+      "path": "gliner2/models/base.py",
+      "sha256": "a00dc6f99bb72452d70793e89cf32bda515561c9e567846a14a643966cd2efe2"
+    },
+    {
+      "path": "gliner2/models/loading.py",
+      "sha256": "b552a4ebc60b0cc07121c71d636e675d0137b06678de91b51ff9413a741ba238"
+    },
+    {
+      "path": "gliner2/models/boundary/model.py",
+      "sha256": "9873754e87c4df4657f6aff59542e262f92990290ca76545862d9c581b4006ec"
+    },
+    {
+      "path": "gliner2/inference/runtime.py",
+      "sha256": "acc500efe68209df7620c5810b5ff38a4d6151e8799063e0139ec60220183a60"
+    }
+  ],
+  "primary_model_card": "https://huggingface.co/fastino/gliner2.5-small-v1/blob/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b/README.md",
+  "runtime": "gliner2 2.2.0; Transformers 5.23.0; CPU torch 2.14.1+cpu",
+  "network": "worker invokes previously reviewed kernel-seccomp deny for socket/socketpair/connect; local_files_only and telemetry flags also set"
+}
