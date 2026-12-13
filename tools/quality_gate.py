@@ -185,6 +185,7 @@ def run_security_scan(root: Path) -> int:
                 "bandit",
                 "-r",
                 "tools",
+                "adapters/blood_gas_evidence",
                 "adapters/cxr_evidence",
                 "adapters/obs_chart_evidence",
                 "adapters/spirometry_evidence",

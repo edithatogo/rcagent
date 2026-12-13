@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "kind": "blood_gas_hosted_observation_and_receiving_handoff",
+  "observed_at_utc": "2026-12-01T22:42:58Z",
+  "status": "initial_hosted_failure_repaired_awaiting_corrected_head_checks",
+  "pull_request": 233,
+  "receiving_gate_record": "https://github.com/edithatogo/rcagent/pull/233",
+  "original_local_receipt": "./blood-gas-20261202.md",
+  "base_sha": "341b35780e42bfa109346b0164b3c643bc86b42b",
+  "initial_hosted_head": "5b0b1b71613520f04f1659c995b38db981ae1b80",
+  "initial_tested_merge": "85ae4321d2134fafc4cd982b903279e247c37a5a",
+  "initial_tested_tree": "4cdee7d22bcea92f81261905af94cf4d8113e386",
+  "quality": {
+    "run_id": 46760936359,
+    "attempt": 1,
+    "conclusion": "failure",
+    "completed_at_utc": "2026-12-01T22:39:30Z",
+    "jobs": [
+      {"id": 143049022852, "name": "Python validation (3.15.2)", "conclusion": "success", "passed": 4252, "failed": 0, "skipped": 1, "branch_enabled_coverage_percent": 94.97},
+      {"id": 143049022742, "name": "Python validation (3.11)", "conclusion": "success", "passed": 4252, "failed": 0, "skipped": 1, "branch_enabled_coverage_percent": 94.97},
+      {"id": 143049022701, "name": "validate (macos-latest)", "conclusion": "success", "passed": 4252, "failed": 0, "skipped": 1, "branch_enabled_coverage_percent": 94.99},
+      {"id": 143049022772, "name": "validate (windows-latest)", "conclusion": "failure", "passed": 3990, "failed": 1, "skipped": 262, "coverage_rounded_display_percent": 90, "coverage_floor": "existing_deferral_to_combined_matrix"},
+      {"id": 143049022970, "name": "Release boundary mutation gate", "conclusion": "success", "unmodified_tests_passed": 15, "mutants_killed": 24, "mutants_total": 24, "excluded_verdicts": 0},
+      {"id": 143049022204, "name": "Synthetic CPU and memory profile", "conclusion": "success", "synthetic_round_trips": 300},
+      {"id": 143049022694, "name": "Prose lint (Vale)", "conclusion": "success"},
+      {"id": 143052745495, "name": "Complete matrix branch coverage", "conclusion": "skipped"},
+      {"id": 143052743919, "name": "validate (ubuntu-latest)", "conclusion": "failure"}
+    ],
+    "hosted_actual_tesseract_execution": false,
+    "linux_macos_optional_ocr_skips_per_run": 1
+  },
+  "fixture_repair": {
+    "failed_node": "tests/test_blood_gas_imaging.py::test_engine_contract_and_hashes_with_controlled_process_output[]",
+    "cause": "Text-mode fixture output translated LF to CRLF on Windows; production correctly hashed received bytes",
+    "lf_sha256": "8d03a86a880527ffa0c7cd4beb4130b4ec97ef0206e2dee673787fefbaf0c89b",
+    "crlf_sha256": "6e15a7b784666a587f72f78c323ebc880d3b8487da81e1e871c12519d44756d8",
+    "repair": "Write explicit UTF-8 bytes; assert exact retention for both LF and CRLF while retaining all existing failure cases",
+    "local_commit": "20b7f3fba8194461d804189ca65c07790e4145d0",
+    "remote_commit": "8914cda4c9cd15f9bf887ea8352b931e6a57b4ce",
+    "identical_tree": "49b949cbb90647a6ddb6bb1332f0dc3031f971bd",
+    "reviewed_file_sha256": "a33295c0352fe054380bb6a692a9664c4135521a0cce567a52b47c2db9670b4a",
+    "local_adapter_and_gate_selection_passed": 224,
+    "independent_focused_cases_passed": 5,
+    "required_review_findings": 0,
+    "production_code_changed": false,
+    "workflow_or_threshold_changed": false
+  },
+  "other_initial_head_workflows": [
+    {"name": "Dependency Review", "run_id": 46760936402, "conclusion": "success"},
+    {"name": "Privacy and secrets", "run_id": 46760936605, "conclusion": "success"},
+    {"name": "Synthetic input properties", "run_id": 46760936492, "conclusion": "success"},
+    {"name": "OpenGrep SAST pilot", "run_id": 46760937734, "conclusion": "success", "scope": "existing_tools_only"},
+    {"name": "Mermaid diagram extensions", "run_id": 46760936397, "conclusion": "success"},
+    {"name": "Agent Skill Conformance", "run_id": 46760936418, "conclusion": "success"},
+    {"name": "Offline AI security", "run_id": 46760937728, "job_id": 143049027901, "status": "queued", "conclusion": null, "labels": ["self-hosted", "linux", "x64", "ai-security-offline"], "runner_id": 0, "runner_name": ""}
+  ],
+  "receiving": {
+    "merge_owner": "existing_user_integrator",
+    "automatic_merge": false,
+    "current_head_results_location": "PR233 receiving section and linked exact-head runs",
+    "sibling_prs_observed": [
+      {"number": 230, "head": "b363906d6f669fc09d63db1df90fb07f8fa4dcf4"},
+      {"number": 231, "head": "3c9eb72b88d0580359fec3bf51e0101330918d29"}
+    ],
+    "shared_files": ["pyproject.toml", "uv.lock", "tools/full_validation.py", "tools/quality_gate.py", "tools/coverage_inputs.py", "tests/test_full_validation.py", "tests/test_quality_gate.py", "tests/test_coverage_inputs.py"],
+    "required_reconciliation": ["Preserve all optional extras and test dependencies; regenerate the combined lock", "Cover every included adapter in strict quality commands and assertions", "Reconcile coverage measurement and admission while retaining intended exclusions and all matrix/floor checks", "Preserve separate Conductor additions and existing scientific ownership"],
+    "actual_three_way_conflict_test_performed": false
+  },
+  "qualification": {
+    "data_class": "generated_synthetic_only",
+    "clinical_validation": false,
+    "qualified_capabilities": 0,
+    "full_d3_admission": false,
+    "checkpoint_b_closed": false,
+    "track_13_closed": false
+  }
+}

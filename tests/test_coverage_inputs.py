@@ -57,9 +57,21 @@ def test_all_required_branch_inputs_are_retained(
     assert "all 4 required matrix members" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("prefix", ["adapters/obs_chart_evidence", "adapters/other_adapter"])
-def test_only_observation_adapter_is_added_to_validated_source_scope(
-    matrix: tuple[Path, Path], prefix: str
+@pytest.mark.parametrize(
+    ("prefix", "admitted"),
+    [
+        ("adapters/blood_gas_evidence", True),
+        ("adapters/cxr_evidence", True),
+        ("adapters/obs_chart_evidence", True),
+        ("adapters/spirometry_evidence", True),
+        ("adapters/other_adapter", False),
+        ("adapters/blood_gas_evidence_unreviewed", False),
+        ("adapters/nested/blood_gas_evidence", False),
+        ("adapters", False),
+    ],
+)
+def test_only_validated_adapters_are_added_to_source_scope(
+    matrix: tuple[Path, Path], prefix: str, admitted: bool
 ) -> None:
     repository, directory = matrix
     source = repository / prefix / "sample.py"
@@ -68,7 +80,7 @@ def test_only_observation_adapter_is_added_to_validated_source_scope(
     path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
     path.unlink()
     write_data(path, filename=f"{prefix}/sample.py")
-    if prefix == "adapters/obs_chart_evidence":
+    if admitted:
         assert len(validate_inputs(directory, repository=repository)) == 4
     else:
         with pytest.raises(ValueError, match="outside the current quality scope"):
@@ -190,6 +202,22 @@ def test_cxr_adapter_measurements_are_included_in_matrix_coverage(
 def test_missing_input_directory_cannot_pass(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="directory is missing"):
         validate_inputs(tmp_path / "missing", repository=tmp_path)
+
+
+def test_adapter_branch_coverage_is_admitted_without_weakening_matrix(
+    matrix: tuple[Path, Path],
+) -> None:
+    repository, directory = matrix
+    adapter = repository / "adapters/blood_gas_evidence/example.py"
+    adapter.parent.mkdir(parents=True)
+    adapter.write_text("flag = True\nif flag:\n    result = 1\nelse:\n    result = 2\n")
+    path = directory / min(MATRIX_ARTIFACTS) / ".coverage"
+    path.unlink()
+    write_data(path, filename=r"adapters\blood_gas_evidence\example.py")
+    assert len(validate_inputs(directory, repository=repository)) == 4
+    adapter.unlink()
+    with pytest.raises(ValueError, match="outside the current quality scope"):
+        validate_inputs(directory, repository=repository)
 
 
 @pytest.mark.parametrize("cover_other_branch", [False, True])
