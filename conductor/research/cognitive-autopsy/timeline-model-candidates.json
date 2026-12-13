@@ -47,7 +47,8 @@
       "parameters": {
         "card_label": "74M",
         "hub_total_rounded": "73.9M",
-        "active_vs_total": "dense encoder; no MoE claim"
+        "active_vs_total": "dense encoder; no MoE claim",
+        "observed_parameter_count": 73881879
       },
       "license": {
         "id": "apache-2.0",
@@ -61,7 +62,9 @@
           "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
           "filename": "model.safetensors",
           "size_bytes": 295567700,
-          "sha256": null
+          "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b",
+          "published_lfs_sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b",
+          "checksum_status": "pinned_payload_downloaded_and_locally_verified_20261213"
         }
       ],
       "runtime_notes": [
@@ -79,9 +82,43 @@
         "https://huggingface.co/fastino/gliner2.5-small-v1/commit/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b"
       ],
       "status": "candidate_unqualified",
-      "inference_performed": false,
-      "weights_downloaded": false,
-      "actual_device_metrics": null
+      "inference_performed": true,
+      "weights_downloaded": true,
+      "actual_device_metrics": {
+        "scope": "12 visible invented clock-role development cases; supplied clock witnesses; one Linux CPU container process",
+        "runtime": "Python 3.12.16; gliner2 2.2.0 AutoExtractor/BoundaryExtractor; transformers 5.23.0; torch 2.14.1+cpu",
+        "dtype": "float32",
+        "quantisation": "none",
+        "threads": 4,
+        "interop_threads": 1,
+        "threshold": 0.5,
+        "max_len": 4096,
+        "case_inference_calls": 12,
+        "worker_processes": 1,
+        "all_case_computations_completed": true,
+        "elapsed_seconds": 10.891374828999687,
+        "verify_import_load_seconds": 9.967700457998944,
+        "rusage_peak_rss_bytes": 1152204800,
+        "known_slots_correct": 27,
+        "known_slots": 29,
+        "unknown_slots_answered": 3,
+        "unknown_slots": 7,
+        "runtime_supported": false,
+        "consumer_laptop_measured": false,
+        "github_actions_model_run": false,
+        "receipt": "evaluation/results/timeline-learning-20261213/observed/evaluation.json",
+        "model_fingerprint": "sha256:911d5b8b18ca2d58b7289254d4e9e531b8c23436a146cb0d024f4fb097045316",
+        "limitations": [
+          "Visible authored development, shared wording and fixed clock-role hour confounding.",
+          "No temporal clinical gold, calibrated confidence, fine-tuning or device qualification.",
+          "Three unknown-clock overclaims prevent a safety/acceptance claim from conditional known-slot accuracy."
+        ]
+      },
+      "previous_metadata_only_observation": {
+        "inference_performed": false,
+        "weights_downloaded": false,
+        "actual_device_metrics": null
+      }
     },
     {
       "candidate_id": "qwen3_embedding_06b",
@@ -113,7 +150,7 @@
         }
       ],
       "runtime_notes": [
-        "32K advertised context; embedding dimension selectable 32\u20131024. Bound windows to timeline evidence units rather than advertised maximum.",
+        "32K advertised context; embedding dimension selectable 32–1024. Bound windows to timeline evidence units rather than advertised maximum.",
         "Quantized/ONNX conversion is a separate artifact and must have a separate digest and parity result; none selected here."
       ],
       "evidence_limits": [
@@ -644,7 +681,46 @@
           "DocLang source-pixel geometry and downstream timeline loss remain unqualified"
         ]
       },
-      "synthetic_feasibility_receipt": "conductor/reconciliation/20261202-execution-followup.md"
+      "synthetic_feasibility_receipt": "conductor/reconciliation/20261202-execution-followup.md",
+      "additional_execution_observations": [
+        {
+          "date": "2026-12-13",
+          "scope": "six visible invented one-page documents in one authored style family",
+          "runtime": "Python 3.12.16; transformers 5.23.0; torch 2.14.1+cpu; FP32/eager; four intra-op and one inter-op threads",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "processor": "forced coarse single 512x512 tile; original full page without crop/rotation/pad",
+          "model_page_attempts": 6,
+          "all_eos": true,
+          "generation_seconds_range": [
+            4.147234613999899,
+            10.441344003000268
+          ],
+          "producer_wall_seconds_range": [
+            9.63163498600079,
+            17.65058495499943
+          ],
+          "peak_rss_bytes_max": 3851603968,
+          "known_slots_correct": 23,
+          "known_slots": 23,
+          "unknown_slots_answered": 0,
+          "unknown_slots": 7,
+          "known_slot_loss_from_original": 0,
+          "exact_reconstructed_paragraphs": 6,
+          "reference_characters": 621,
+          "character_edits": 0,
+          "runtime_supported": false,
+          "consumer_laptop_measured": false,
+          "github_actions_model_run": false,
+          "receipt": "evaluation/results/document-timeline-pilot-20261213/observed/execution-summary.json",
+          "limitations": [
+            "One easy authored style family, visible references, single trials and warm file caches.",
+            "No observed residual on this fixture; no conclusion about complex tables, scans, handwriting or clinical documents."
+          ]
+        }
+      ]
     },
     {
       "candidate_id": "granite_docling_v2_2b",
@@ -843,8 +919,8 @@
     "source_payloads": "public model metadata only",
     "weights_downloaded": false
   },
-  "updated_on": "2026-12-02",
-  "update_scope": "Prior candidate metadata preserved; pinned 500M payload verification and one invented-page CPU feasibility run added on 2 December 2026 Australia/Brisbane. All candidates remain unqualified.",
+  "updated_on": "2026-12-13",
+  "update_scope": "Preserve historical candidate metadata and first 500M observation; add actual six-page Docling ingestion and 12-case untuned GLiNER clock extraction with measured container resources. No qualified models.",
   "document_execution_observation": {
     "date": "2026-12-02",
     "date_basis": "Australia/Brisbane",
@@ -853,5 +929,9 @@
     "source_payloads": "public pinned model artifacts and invented source page",
     "prior_metadata_only_observation_preserved": true,
     "qualified_model_ids": []
+  },
+  "previous_register_update_20261202": {
+    "updated_on": "2026-12-02",
+    "update_scope": "Prior candidate metadata preserved; pinned 500M payload verification and one invented-page CPU feasibility run added on 2 December 2026 Australia/Brisbane. All candidates remain unqualified."
   }
 }

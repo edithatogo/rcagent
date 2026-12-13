@@ -15,9 +15,26 @@ retain scientific, clinical, policy and operational authority.
 - [~] DE03: Qualify exact Docling 500M runtime/artefacts on invented pages; compare native text first.
 - [~] DE04: Admit layout/table/retrieval datasets and audit training/split overlap.
 - [ ] DE05: Measure 2B challenger, targeted Vision and visual retrieval only for residual errors.
-- [ ] DE06: Measure ingestion-induced timeline loss and actual laptop/Actions resources.
+- [~] DE06: Measure ingestion-induced timeline loss and actual laptop/Actions resources.
 
 ## Receiving and review
+
+The [13 December empirical pilot](../../reconciliation/20261213-timeline-empirical-pilot.md)
+adds six original/native/Docling paired pages, six actual 500M generations and
+six strict postprocessing attempts. All three text conditions recover 23 of 23
+known slots and abstain on seven unknowns, with zero ingestion-induced loss on
+this one easy authored style family. DE06 advances to partial because this is
+an actual downstream comparison; broader errors and repeated laptop/Actions
+resource measurements remain open. The independent replay verifies source
+identities, output hashes and exact supporting spans.
+
+The [complete document result](../../../evaluation/results/document-timeline-pilot-20261213/README.md)
+records measured container memory and timing. DE05 remains conditional: this
+fixture demonstrates no residual that would justify running 2B, Vision 5.0 or
+visual retrieval. Freeze a separate difficult-document challenge before adding
+those candidates; do not tune on this visible result or infer clinical accuracy.
+
+### Earlier engineering checkpoint
 
 The [13 December follow-up](../../reconciliation/20261213-document-timeline.md)
 implements the reviewed flat-page DocLang projection and a reusable exclusive

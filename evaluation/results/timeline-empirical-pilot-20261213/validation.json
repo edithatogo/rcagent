@@ -1,0 +1,40 @@
+{
+  "schema_version": "timeline-empirical-validation-1.0",
+  "date": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "command": "uv sync --locked --extra validate --extra test --extra lint --extra assurance; uv run --no-sync python -m tools.full_validation",
+  "exit_code": 1,
+  "passed": 5549,
+  "failed": 52,
+  "skipped": 11,
+  "warning_count": 1,
+  "branch_enabled_total_coverage_percent": 94.49,
+  "coverage_counts": {
+    "version": "7.15.2",
+    "timestamp": "1797122067970",
+    "lines-valid": "21116",
+    "lines-covered": "20208",
+    "line-rate": "0.957",
+    "branches-valid": "8046",
+    "branches-covered": "7348",
+    "branch-rate": "0.9132",
+    "complexity": "0"
+  },
+  "focused_new_core_tests_passed": 77,
+  "focused_new_core_branch_enabled_coverage_percent": 98.52,
+  "passed_gates": [
+    "Ruff correctness and formatting",
+    "ty",
+    "basedpyright strict: zero diagnostics and no baseline growth",
+    "Bandit reviewed baseline",
+    "Vulture",
+    "gremlin and repository governance validation",
+    "benchmark registry and seven regression cases"
+  ],
+  "failure_scope": "52 test IDs identical to previous engineering increment; host denies AF_UNIX socket creation with EPERM; no checks or coverage gates changed.",
+  "raw_log_sha256": "75c1c038783f02abc75209dba83d0d6f1204b45cbc481ae378f981476650c5e7",
+  "compressed_log_sha256": "103c309f101b0279b030e26e3eded30bf9a9e2345d16c94fa85225ceb31c2e03",
+  "software_source_sha256": "0843db9e1ca886ce7ae5c794400c971810136bfdb051ddca45c02c375f115d51",
+  "test_source_sha256": "491ea6fc04f34480b8d6ac248643e2a7b35aba358ab100fc6c8d80ffde22615e",
+  "hosted_validation": "To be independently verified at source head and receiving merge through GitHub Actions."
+}

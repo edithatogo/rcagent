@@ -1,0 +1,487 @@
+{
+  "schema_version": "timeline-empirical-pilot-1.0",
+  "date": "2026-12-13",
+  "date_basis": "Australia/Brisbane",
+  "tracks": [
+    19,
+    20
+  ],
+  "baseline_commit": "5759167dfb2c7c2e01ffce479dd17872debe2965",
+  "source_pr": null,
+  "receiving_authority": "Live native PR state, final source checks and merge; this source snapshot does not predict receiving.",
+  "frozen_local_commits": {
+    "context": "e1da9cf",
+    "literal_clock_references": "894d074",
+    "maven_classical_plan": "ec439c5",
+    "document_final_source_plan": "1720b9912b3a114c8f071d0b6c6674a3d316e70f",
+    "document_strict_postprocess_plan": "0596d523d28ad0d2388a96375ca6cd9f4923cebf",
+    "learning_final_plan": "e62e541",
+    "generator_final_plan": "734b00cafd24b6fc18d26512f800491ad521a406"
+  },
+  "artifacts_sha256": {
+    "tools/timeline_learning.py": "0843db9e1ca886ce7ae5c794400c971810136bfdb051ddca45c02c375f115d51",
+    "tests/test_timeline_learning.py": "491ea6fc04f34480b8d6ac248643e2a7b35aba358ab100fc6c8d80ffde22615e",
+    "tests/fixtures/timeline-learning/design.json": "460876bf4fcbba5df93d81a38e56caf927039540b71cd56d7f011e738c7fbaa9",
+    "tests/fixtures/timeline-learning/manifest.json": "c9587d8587ceeb000301f76646e0b67623a7fb82a1b38f201d95b902efc2786a",
+    "evaluation/results/timeline-learning-20261213/run-plan.json": "a55409fce9daa8e890c81f6511d63866407e4b9b50a25dee5082bd41a0d95797",
+    "evaluation/results/timeline-learning-20261213/observed/evaluation.json": "d84a6426dd552708fb1c3b7115eb62b0c446ab164d04cf0a46a3930be966d5bf",
+    "evaluation/results/timeline-learning-20261213/review.json": "f0694664fb26b6601ea7f4aecef7f347522996ac03675f7fe558a7418cadae96",
+    "evaluation/results/timeline-learning-20261213/result-review.json": "7b65144992f8ebb12675618f1182e738ff48a03deafa05ee98351df3540b0edb",
+    "evaluation/results/document-timeline-pilot-20261213/run-plan.json": "7578ba3c9b083b19bece01eb3f4070ceb19bc8e7efcf1760d9efa87c0657b4da",
+    "evaluation/results/document-timeline-pilot-20261213/observed/evaluation.json": "76d5679509431fa6be8178acb1b6b482c8e95dfb7ed0555e2936e6a50b7cf4f4",
+    "evaluation/results/document-timeline-pilot-20261213/observed/execution-summary.json": "11a79974c6c4187cb0a40c3a9b14836dd9f403bef843d7aa56ebe4c4e99db406",
+    "evaluation/results/document-timeline-pilot-20261213/review-final.json": "4069a96843c806c8734d174dd969baa6b636076e5ea7772dfe6fe448ed717998",
+    "evaluation/results/temporal-data-review-20261213/inspection-plan.json": "6ed728214c9d2a80dce867ed684f1138dbc3e9fb09a7ec006486233af9746876",
+    "evaluation/results/temporal-data-review-20261213/classical-plan.json": "6ee48a5891935c34e89a8813280f1a5ca3bb4c1996efb757b4b85965fbe912f0",
+    "evaluation/results/temporal-data-review-20261213/observed/summary.json": "c3f71b38b255d702e7e2979643b35a8adc2c65c4adf6d9a712ea14972fe8c956",
+    "evaluation/results/temporal-data-review-20261213/classical-observed/summary.json": "95e3972cfdfcb60b54b375aa38b04cbce3707c0384f9dc52cca5ed9e96910bd6",
+    "evaluation/results/temporal-data-review-20261213/review-final.json": "2cfbd38b7f6c1b791fdacfbaadbf6fc43cff720a467a2e73e108bd56d3fe0a19",
+    "evaluation/results/timeline-empirical-pilot-20261213/validation.json": "d3cd7acf5751bdaea8995d1e68bf4cea4eca346869a019b857a93b3341b0c082",
+    "evaluation/results/document-timeline-pilot-20261213/post-run-plan.json": "977ea54c1eb272cb5f716a1dff8e6423c59577196b990e740780a8ba7f405416",
+    "evaluation/results/timeline-empirical-pilot-20261213/publication-freezes.json": "3ebca43d4a9f236c730beae7d281257c3b2f5196e0027d3214ce4e5dc3661367",
+    "evaluation/results/document-timeline-pilot-20261213/SHA256SUMS": "e71c2d8b90f9e42c0da468b34aba281d01291b7e0708c9f604baeefaa0590563",
+    "evaluation/results/temporal-data-review-20261213/SHA256SUMS": "eba82cff6b7d0162bae6ef61ada303a681bef363ccdca4a3b55bb9748154dcfc",
+    "evaluation/results/timeline-learning-20261213/SHA256SUMS": "626607b2c3d6fd7e9add4d726741b3426086e4130688af0c1f1563d12c037dcc",
+    "evaluation/results/timeline-empirical-pilot-20261213/conductor-review.json": "98efa2a555e93e4e0958ece7a73b30caa00b62daf842e5e2734e956ec42d6ea3"
+  },
+  "clock_learning": {
+    "train_cases": 12,
+    "training_candidate_clocks": 48,
+    "scoring_cases": 12,
+    "scoring_candidate_clocks": 39,
+    "scored_case_arm_attempts": 48,
+    "expected_case_arm_attempts": 48,
+    "worker_processes": 2,
+    "pretrained_inference_calls": 12,
+    "statistical_fits": 1,
+    "known_slots_per_arm": 29,
+    "unknown_slots_per_arm": 7,
+    "scores": {
+      "abstain-control": {
+        "eligible_known": 29,
+        "answered_known": 0,
+        "correct_known": 0,
+        "unanswered_known": 29,
+        "unknown_targets": 7,
+        "unknown_overclaims": 0,
+        "coverage": 0.0,
+        "accuracy_full_denominator": 0.0,
+        "accuracy_answered_only": null,
+        "attempts": 12,
+        "states": {
+          "completed": 0,
+          "failed": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "abstained": 12
+        },
+        "fields": {
+          "actor": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "assertion": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "event_time": {
+            "eligible_known": 8,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 8,
+            "unknown_targets": 4,
+            "unknown_overclaims": 0,
+            "coverage": 0.0,
+            "accuracy_full_denominator": 0.0,
+            "accuracy_answered_only": null
+          },
+          "recording_time": {
+            "eligible_known": 12,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 12,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": 0.0,
+            "accuracy_full_denominator": 0.0,
+            "accuracy_answered_only": null
+          },
+          "availability_time": {
+            "eligible_known": 9,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 9,
+            "unknown_targets": 3,
+            "unknown_overclaims": 0,
+            "coverage": 0.0,
+            "accuracy_full_denominator": 0.0,
+            "accuracy_answered_only": null
+          },
+          "order": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          }
+        }
+      },
+      "gliner25-small": {
+        "eligible_known": 29,
+        "answered_known": 27,
+        "correct_known": 27,
+        "unanswered_known": 2,
+        "unknown_targets": 7,
+        "unknown_overclaims": 3,
+        "coverage": 0.9310344827586207,
+        "accuracy_full_denominator": 0.9310344827586207,
+        "accuracy_answered_only": 1.0,
+        "attempts": 12,
+        "states": {
+          "completed": 12,
+          "failed": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "abstained": 0
+        },
+        "fields": {
+          "actor": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "assertion": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "event_time": {
+            "eligible_known": 8,
+            "answered_known": 8,
+            "correct_known": 8,
+            "unanswered_known": 0,
+            "unknown_targets": 4,
+            "unknown_overclaims": 1,
+            "coverage": 1.0,
+            "accuracy_full_denominator": 1.0,
+            "accuracy_answered_only": 1.0
+          },
+          "recording_time": {
+            "eligible_known": 12,
+            "answered_known": 12,
+            "correct_known": 12,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": 1.0,
+            "accuracy_full_denominator": 1.0,
+            "accuracy_answered_only": 1.0
+          },
+          "availability_time": {
+            "eligible_known": 9,
+            "answered_known": 7,
+            "correct_known": 7,
+            "unanswered_known": 2,
+            "unknown_targets": 3,
+            "unknown_overclaims": 2,
+            "coverage": 0.7777777777777778,
+            "accuracy_full_denominator": 0.7777777777777778,
+            "accuracy_answered_only": 1.0
+          },
+          "order": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          }
+        }
+      },
+      "linkage-rules": {
+        "eligible_known": 29,
+        "answered_known": 9,
+        "correct_known": 9,
+        "unanswered_known": 20,
+        "unknown_targets": 7,
+        "unknown_overclaims": 0,
+        "coverage": 0.3103448275862069,
+        "accuracy_full_denominator": 0.3103448275862069,
+        "accuracy_answered_only": 1.0,
+        "attempts": 12,
+        "states": {
+          "completed": 3,
+          "failed": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "abstained": 9
+        },
+        "fields": {
+          "actor": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "assertion": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "event_time": {
+            "eligible_known": 8,
+            "answered_known": 3,
+            "correct_known": 3,
+            "unanswered_known": 5,
+            "unknown_targets": 4,
+            "unknown_overclaims": 0,
+            "coverage": 0.375,
+            "accuracy_full_denominator": 0.375,
+            "accuracy_answered_only": 1.0
+          },
+          "recording_time": {
+            "eligible_known": 12,
+            "answered_known": 3,
+            "correct_known": 3,
+            "unanswered_known": 9,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": 0.25,
+            "accuracy_full_denominator": 0.25,
+            "accuracy_answered_only": 1.0
+          },
+          "availability_time": {
+            "eligible_known": 9,
+            "answered_known": 3,
+            "correct_known": 3,
+            "unanswered_known": 6,
+            "unknown_targets": 3,
+            "unknown_overclaims": 0,
+            "coverage": 0.3333333333333333,
+            "accuracy_full_denominator": 0.3333333333333333,
+            "accuracy_answered_only": 1.0
+          },
+          "order": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          }
+        }
+      },
+      "tfidf-logistic": {
+        "eligible_known": 29,
+        "answered_known": 22,
+        "correct_known": 22,
+        "unanswered_known": 7,
+        "unknown_targets": 7,
+        "unknown_overclaims": 1,
+        "coverage": 0.7586206896551724,
+        "accuracy_full_denominator": 0.7586206896551724,
+        "accuracy_answered_only": 1.0,
+        "attempts": 12,
+        "states": {
+          "completed": 9,
+          "failed": 0,
+          "timeout": 0,
+          "invalid": 0,
+          "abstained": 3
+        },
+        "fields": {
+          "actor": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "assertion": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          },
+          "event_time": {
+            "eligible_known": 8,
+            "answered_known": 6,
+            "correct_known": 6,
+            "unanswered_known": 2,
+            "unknown_targets": 4,
+            "unknown_overclaims": 1,
+            "coverage": 0.75,
+            "accuracy_full_denominator": 0.75,
+            "accuracy_answered_only": 1.0
+          },
+          "recording_time": {
+            "eligible_known": 12,
+            "answered_known": 9,
+            "correct_known": 9,
+            "unanswered_known": 3,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": 0.75,
+            "accuracy_full_denominator": 0.75,
+            "accuracy_answered_only": 1.0
+          },
+          "availability_time": {
+            "eligible_known": 9,
+            "answered_known": 7,
+            "correct_known": 7,
+            "unanswered_known": 2,
+            "unknown_targets": 3,
+            "unknown_overclaims": 0,
+            "coverage": 0.7777777777777778,
+            "accuracy_full_denominator": 0.7777777777777778,
+            "accuracy_answered_only": 1.0
+          },
+          "order": {
+            "eligible_known": 0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "unanswered_known": 0,
+            "unknown_targets": 0,
+            "unknown_overclaims": 0,
+            "coverage": null,
+            "accuracy_full_denominator": null,
+            "accuracy_answered_only": null
+          }
+        }
+      }
+    },
+    "generalisation_claim": false,
+    "fixed_hour_confound_disclosed": true,
+    "model_tuning_or_inference_retry_after_result": false
+  },
+  "maven_ere": {
+    "all_partition_metadata_documents": 4480,
+    "selected_train_documents": 128,
+    "selected_validation_documents": 32,
+    "train_positive_temporal_pairs": 66297,
+    "validation_positive_temporal_pairs": 12571,
+    "gold_endpoints_and_orientation_supplied": true,
+    "full_collection_admitted": false,
+    "development_slice_admitted": true,
+    "clinical_data": false,
+    "statistical_fits": 1,
+    "model_tuning_after_result": false,
+    "accuracy_and_macro_f1": {
+      "tfidf_logistic_balanced": {
+        "accuracy_all_candidates": 0.8381194813459549,
+        "macro_f1_six_labels": 0.22445764405614255,
+        "coverage": 1.0
+      },
+      "training_majority_prior": {
+        "accuracy_all_candidates": 0.9043831039694535,
+        "macro_f1_six_labels": 0.15829852408799777,
+        "coverage": 1.0
+      },
+      "source_order_before_else_abstain": {
+        "accuracy_all_candidates": 0.7709012807254793,
+        "macro_f1_six_labels": 0.14704052680291926,
+        "coverage": 0.8432105639964999
+      }
+    }
+  },
+  "document_ingestion": {
+    "source_pages": 6,
+    "authored_style_families": 1,
+    "native_attempts": 6,
+    "model_generation_attempts": 6,
+    "strict_postprocessing_attempts": 6,
+    "case_conditions_scored": 18,
+    "reference_characters_per_arm": 621,
+    "known_slots_per_arm": 23,
+    "unknown_slots_per_arm": 7,
+    "known_recovered_each_arm": 23,
+    "unknown_abstentions_each_arm": 7,
+    "character_edits_each_extracted_arm": 0,
+    "observed_known_slot_ingestion_loss": 0,
+    "inference_retries": 0,
+    "larger_document_candidates_executed": false
+  },
+  "qualified_capabilities": 0,
+  "clinical_cases_processed": 0,
+  "frontier_calls": 0,
+  "consumer_laptop_measured": false,
+  "github_actions_model_inference": false,
+  "work_package_state": {
+    "DE03": "partial: six actual 500M page calls and strict derivatives",
+    "DE04": "partial: earlier DocLayNet selected development slice retained",
+    "DE05": "conditional on demonstrated residual; not run",
+    "DE06": "partial: paired ingestion loss and container resources",
+    "TC03": "intended HDC case-text/temporal annotation bundle still missing; no ethics reapproval requested",
+    "TC04": "partial: actual train-only classical and untuned GLiNER; public temporal development",
+    "TC05": "frontier execution endpoint/model unavailable",
+    "TC06": "partial: errors, diagnostic calibration and resources; clinical risk/reviewer correction time remain open"
+  },
+  "historical_results_unchanged": [
+    "evaluation/results/timeline-execution-20261202",
+    "evaluation/results/native-document-20261202",
+    "evaluation/results/granite-docling-500m-20261202",
+    "evaluation/results/document-timeline-followup-20261213",
+    "evaluation/results/doclaynet-development-20261213"
+  ],
+  "source_watch": {
+    "searchright_revision": "444c5199c0887c0259fe47c3d2545b5c6b877d6d",
+    "live_searchright_executed": false,
+    "fallback": "Explicit public web/fetch; existing weekly source watch and Track14 policy ownership preserved."
+  }
+}

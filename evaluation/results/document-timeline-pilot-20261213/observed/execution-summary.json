@@ -1,0 +1,294 @@
+{
+  "schema_version": "document-timeline-pilot-execution-1.0",
+  "freeze_commit": "1720b9912b3a114c8f071d0b6c6674a3d316e70f",
+  "post_freeze_commit": "0596d523d28ad0d2388a96375ca6cd9f4923cebf",
+  "run_plan_fingerprint": "sha256:0c422da344ba2eb685e2c8a16b0e7b6c63119fa5c90859e7c8399616756e71ac",
+  "post_plan_fingerprint": "sha256:2c461a4f1b39675b975683a1f331eabf14abff31d6e94754f9dc99affa36b060",
+  "native_attempts": 6,
+  "model_attempts": 6,
+  "post_attempts": 6,
+  "all_attempt_outcomes_retained": true,
+  "all_model_eos": true,
+  "all_post_completed": true,
+  "model_generated_tokens": [
+    82,
+    91,
+    45,
+    109,
+    42,
+    72
+  ],
+  "model_generation_seconds": [
+    7.206224958999883,
+    8.64702268399924,
+    4.771748002000095,
+    10.441344003000268,
+    4.147234613999899,
+    7.308927112000674
+  ],
+  "model_wall_seconds": [
+    12.687036989998887,
+    17.65058495499943,
+    10.355912504999651,
+    16.07736412899976,
+    9.63163498600079,
+    12.790729042999374
+  ],
+  "model_peak_rss_bytes": [
+    3849916416,
+    3837829120,
+    3851603968,
+    3847991296,
+    3847909376,
+    3850125312
+  ],
+  "native_wall_seconds": [
+    0.03496009800073807,
+    0.0262326629999734,
+    0.028331063000223367,
+    0.030756145999475848,
+    0.02857466800014663,
+    0.021277492998706293
+  ],
+  "native_peak_rss_bytes": [
+    32313344,
+    33984512,
+    35885056,
+    35749888,
+    35889152,
+    35471360
+  ],
+  "evaluation_sha256": "76d5679509431fa6be8178acb1b6b482c8e95dfb7ed0555e2936e6a50b7cf4f4",
+  "evaluation_summary": {
+    "original-text": {
+      "eligible_cases": 6,
+      "known_slots": 23,
+      "unknown_slots": 7,
+      "parsed_cases": 6,
+      "exact_transcription_cases": 6,
+      "character_edits": 0,
+      "measured_reference_characters": 621,
+      "known_correct": 23,
+      "unknown_abstained": 7,
+      "known_recovery_loss_from_original": 0
+    },
+    "native-pdfium": {
+      "eligible_cases": 6,
+      "known_slots": 23,
+      "unknown_slots": 7,
+      "parsed_cases": 6,
+      "exact_transcription_cases": 6,
+      "character_edits": 0,
+      "measured_reference_characters": 621,
+      "known_correct": 23,
+      "unknown_abstained": 7,
+      "known_recovery_loss_from_original": 0
+    },
+    "docling-500m": {
+      "eligible_cases": 6,
+      "known_slots": 23,
+      "unknown_slots": 7,
+      "parsed_cases": 6,
+      "exact_transcription_cases": 6,
+      "character_edits": 0,
+      "measured_reference_characters": 621,
+      "known_correct": 23,
+      "unknown_abstained": 7,
+      "known_recovery_loss_from_original": 0
+    }
+  },
+  "residual_errors_on_this_fixture": 0,
+  "justification_for_2b_or_vision_or_visual_retrieval": "No error gap observed on these six visible easy pages; larger/visual challenger not invoked. This does not establish no gap on real or difficult documents.",
+  "hardware_scope": "Current Linux CPU container only, no consumer-laptop/Actions qualification.",
+  "model_output_tuning": false,
+  "inference_reruns": 0,
+  "commit_scope": "Local development commit identities at execution; receiving/published equivalence is recorded by integration separately.",
+  "measurements_by_attempt": [
+    {
+      "attempt_id": "infer-affirmed-clocks",
+      "mode": "infer",
+      "status": "generation_completed",
+      "wall_seconds": 17.65058495499943,
+      "peak_rss_bytes": 3837829120,
+      "cpu_user_seconds": 35.806886,
+      "cpu_system_seconds": 4.251229,
+      "generated_tokens": 91,
+      "generation_seconds": 8.64702268399924,
+      "ended_with_eos": true,
+      "hit_output_budget": false
+    },
+    {
+      "attempt_id": "infer-negated-event",
+      "mode": "infer",
+      "status": "generation_completed",
+      "wall_seconds": 9.63163498600079,
+      "peak_rss_bytes": 3847909376,
+      "cpu_user_seconds": 19.140764,
+      "cpu_system_seconds": 3.967527,
+      "generated_tokens": 42,
+      "generation_seconds": 4.147234613999899,
+      "ended_with_eos": true,
+      "hit_output_budget": false
+    },
+    {
+      "attempt_id": "infer-recording-only",
+      "mode": "infer",
+      "status": "generation_completed",
+      "wall_seconds": 12.790729042999374,
+      "peak_rss_bytes": 3850125312,
+      "cpu_user_seconds": 29.752563,
+      "cpu_system_seconds": 4.125876,
+      "generated_tokens": 72,
+      "generation_seconds": 7.308927112000674,
+      "ended_with_eos": true,
+      "hit_output_budget": false
+    },
+    {
+      "attempt_id": "infer-two-column",
+      "mode": "infer",
+      "status": "generation_completed",
+      "wall_seconds": 16.07736412899976,
+      "peak_rss_bytes": 3847991296,
+      "cpu_user_seconds": 39.623461,
+      "cpu_system_seconds": 4.914682,
+      "generated_tokens": 109,
+      "generation_seconds": 10.441344003000268,
+      "ended_with_eos": true,
+      "hit_output_budget": false
+    },
+    {
+      "attempt_id": "infer-uncertain-clock",
+      "mode": "infer",
+      "status": "generation_completed",
+      "wall_seconds": 12.687036989998887,
+      "peak_rss_bytes": 3849916416,
+      "cpu_user_seconds": 29.746598,
+      "cpu_system_seconds": 3.887957,
+      "generated_tokens": 82,
+      "generation_seconds": 7.206224958999883,
+      "ended_with_eos": true,
+      "hit_output_budget": false
+    },
+    {
+      "attempt_id": "infer-unicode-planned",
+      "mode": "infer",
+      "status": "generation_completed",
+      "wall_seconds": 10.355912504999651,
+      "peak_rss_bytes": 3851603968,
+      "cpu_user_seconds": 21.4905,
+      "cpu_system_seconds": 4.5673449999999995,
+      "generated_tokens": 45,
+      "generation_seconds": 4.771748002000095,
+      "ended_with_eos": true,
+      "hit_output_budget": false
+    },
+    {
+      "attempt_id": "native-affirmed-clocks",
+      "mode": "native",
+      "status": "native_extraction_completed",
+      "wall_seconds": 0.03496009800073807,
+      "peak_rss_bytes": 32313344,
+      "cpu_user_seconds": 0.039682999999999996,
+      "cpu_system_seconds": 0.038706
+    },
+    {
+      "attempt_id": "native-negated-event",
+      "mode": "native",
+      "status": "native_extraction_completed",
+      "wall_seconds": 0.0262326629999734,
+      "peak_rss_bytes": 33984512,
+      "cpu_user_seconds": 0.043121,
+      "cpu_system_seconds": 0.011606
+    },
+    {
+      "attempt_id": "native-recording-only",
+      "mode": "native",
+      "status": "native_extraction_completed",
+      "wall_seconds": 0.021277492998706293,
+      "peak_rss_bytes": 35471360,
+      "cpu_user_seconds": 0.037977,
+      "cpu_system_seconds": 0.011505
+    },
+    {
+      "attempt_id": "native-two-column",
+      "mode": "native",
+      "status": "native_extraction_completed",
+      "wall_seconds": 0.02857466800014663,
+      "peak_rss_bytes": 35889152,
+      "cpu_user_seconds": 0.042447,
+      "cpu_system_seconds": 0.01849
+    },
+    {
+      "attempt_id": "native-uncertain-clock",
+      "mode": "native",
+      "status": "native_extraction_completed",
+      "wall_seconds": 0.030756145999475848,
+      "peak_rss_bytes": 35749888,
+      "cpu_user_seconds": 0.050145999999999996,
+      "cpu_system_seconds": 0.017072
+    },
+    {
+      "attempt_id": "native-unicode-planned",
+      "mode": "native",
+      "status": "native_extraction_completed",
+      "wall_seconds": 0.028331063000223367,
+      "peak_rss_bytes": 35885056,
+      "cpu_user_seconds": 0.062445999999999995,
+      "cpu_system_seconds": 0.008601
+    },
+    {
+      "attempt_id": "post-affirmed-clocks",
+      "mode": "post",
+      "status": "upstream_deserialization_completed",
+      "wall_seconds": 1.4673906980005995,
+      "peak_rss_bytes": 106647552,
+      "cpu_user_seconds": 1.5391460000000001,
+      "cpu_system_seconds": 0.140845
+    },
+    {
+      "attempt_id": "post-negated-event",
+      "mode": "post",
+      "status": "upstream_deserialization_completed",
+      "wall_seconds": 0.45828768799947284,
+      "peak_rss_bytes": 99983360,
+      "cpu_user_seconds": 0.73419,
+      "cpu_system_seconds": 0.072947
+    },
+    {
+      "attempt_id": "post-recording-only",
+      "mode": "post",
+      "status": "upstream_deserialization_completed",
+      "wall_seconds": 0.542290186000173,
+      "peak_rss_bytes": 99684352,
+      "cpu_user_seconds": 0.691816,
+      "cpu_system_seconds": 0.208291
+    },
+    {
+      "attempt_id": "post-two-column",
+      "mode": "post",
+      "status": "upstream_deserialization_completed",
+      "wall_seconds": 0.35962984600155323,
+      "peak_rss_bytes": 99975168,
+      "cpu_user_seconds": 0.6733009999999999,
+      "cpu_system_seconds": 0.03222
+    },
+    {
+      "attempt_id": "post-uncertain-clock",
+      "mode": "post",
+      "status": "upstream_deserialization_completed",
+      "wall_seconds": 0.40478454799995234,
+      "peak_rss_bytes": 100003840,
+      "cpu_user_seconds": 0.726995,
+      "cpu_system_seconds": 0.031617
+    },
+    {
+      "attempt_id": "post-unicode-planned",
+      "mode": "post",
+      "status": "upstream_deserialization_completed",
+      "wall_seconds": 0.45183617799921194,
+      "peak_rss_bytes": 99889152,
+      "cpu_user_seconds": 0.659536,
+      "cpu_system_seconds": 0.1399
+    }
+  ]
+}
