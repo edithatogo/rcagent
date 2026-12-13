@@ -16,7 +16,7 @@ from pathlib import Path
 
 from tools.autonomy_harness import freshness_status
 from tools.evidence_core import fingerprint
-from tools.json_shapes import JsonObject, is_array, require_object
+from tools.json_shapes import JsonObject, is_array, is_object, require_object
 
 MAX_BYTES = 1_048_576
 MAX_SOURCES = 64
@@ -29,14 +29,25 @@ CHANGE_FIELDS = (
     "retrieval_status",
     "retrieval_method",
     "replaces",
+    "supersedes",
     "verified_locators",
     "urls",
     "document_id",
     "publication_date",
+    "publication_date_basis",
     "effective_date",
+    "header_effective_date",
+    "approval_block_effective_date",
     "review_date",
+    "review_date_basis",
+    "date_precision",
+    "edition_month",
     "version",
+    "version_history_date",
+    "last_updated",
+    "resource_listing_date",
     "observed_status",
+    "status_basis",
     "authority",
     "byte_capture_sha256",
     "uncertainty",
@@ -90,6 +101,14 @@ def _rows(value: object) -> dict[str, JsonObject]:
     return result
 
 
+def _historical_copy_metadata(value: object) -> object:
+    # Re-observing the same historical copy is not itself a metadata change.
+    # The complete input, including its clocks, remains fingerprinted below.
+    if is_object(value):
+        return {key: item for key, item in value.items() if key != "observed_at"}
+    return value
+
+
 def compare_sources(
     previous: object, current: object, *, now: datetime, max_age_days: int = 14
 ) -> JsonObject:
@@ -109,6 +128,8 @@ def compare_sources(
                     "status": "missing_observation",
                     "changed_fields": [],
                     "requires_review": True,
+                    "retrieval_gap": True,
+                    "new_review_candidate": True,
                 }
             )
             continue
@@ -121,8 +142,20 @@ def compare_sources(
         changed = [
             field for field in CHANGE_FIELDS if old is not None and old.get(field) != new.get(field)
         ]
-        unavailable = new.get("retrieval_status") in ("unavailable", "failed", "blocked")
+        retrieval_status = new.get("retrieval_status")
+        unavailable = retrieval_status in ("unavailable", "failed", "blocked")
+        retrieval_gap = (
+            unavailable
+            or retrieval_status == "metadata_only"
+            or (
+                retrieval_status == "full_text" and new.get("full_policy_text_verified") is not True
+            )
+        )
         if old is not None:
+            old_copy = _historical_copy_metadata(old.get("historical_host_copy"))
+            new_copy = _historical_copy_metadata(new.get("historical_host_copy"))
+            if old_copy != new_copy:
+                changed.append("historical_host_copy")
             old_timestamp = old["retrieved_at"]
             if not isinstance(old_timestamp, str):
                 raise ValueError("retrieved_at must be an aware ISO timestamp")
@@ -135,6 +168,8 @@ def compare_sources(
             if old is None
             else "changed"
             if changed
+            else "incomplete_observation"
+            if retrieval_gap
             else "unchanged_observation"
         )
         observations.append(
@@ -144,6 +179,8 @@ def compare_sources(
                 "freshness": age,
                 "changed_fields": changed,
                 "requires_review": status != "unchanged_observation" or age == "stale",
+                "retrieval_gap": retrieval_gap,
+                "new_review_candidate": old is None or bool(changed),
                 "capture_hashes_compared": old is not None
                 and old.get("byte_capture_sha256") is not None
                 and new.get("byte_capture_sha256") is not None,
@@ -151,16 +188,21 @@ def compare_sources(
             }
         )
     return {
-        "schema_version": "policy-watch-1.0",
+        "schema_version": "policy-watch-1.1",
         "acquisition_performed": False,
         "checked_at": now.isoformat(),
         "previous_fingerprint": fingerprint(previous),
         "current_fingerprint": fingerprint(current),
         "observations": observations,
         "requires_review": any(row["requires_review"] is True for row in observations),
+        "has_new_review_candidates": any(
+            row["new_review_candidate"] is True for row in observations
+        ),
         "automatic_policy_acceptance": False,
         "limitations": [
             "Unchanged observations do not prove source currentness.",
+            "Repeated retrieval gaps remain reviewable without becoming new review candidates.",
+            "New review candidates are observation changes, not verified material policy changes.",
             "Byte changes can be presentational; inspect the actual policy difference.",
             "Retrieve official indexes as well as known URLs to discover replacements.",
             "Retain the incident-time policy edition separately from current guidance.",

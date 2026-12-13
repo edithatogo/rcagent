@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "bounded_nonoperational_jurisdiction_source_hold_candidate",
+  "local_date": "2026-12-09",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "base": {
+    "parent_pr": 257,
+    "parent_commit": "8ec715f1582ed6d9a0f96fb077e5a8aa5a5f3042",
+    "parent_tree": "65392df44720c021c4a10743b06bf26e61b8432f",
+    "source_pr": 256,
+    "source_pr_head": "3822fc7a139de6b20a86f4700fe35ee9493da1dd",
+    "registry_blob": "833be88b171d282ba4f5aeea847af002b5998706",
+    "original_tests_blob": "4afdce161a7ce6c6ee386d60befd057429b3824f"
+  },
+  "proposal": {
+    "issue_comment": "https://github.com/edithatogo/rcagent/issues/126#issuecomment-7521102666",
+    "canonical_patch_sha256": "3dedbbb3f27c68da6e8f61780e542975bbb351517855b51a9241e9fdf80ec4a0",
+    "prior_owner_receipt_sha256": "32ecdfc8c3e98ebd36bbeb2f96c739c88149202525b8a12c541d65ea3bc34819",
+    "observation_clock_utc": "2026-12-08T14:54:03Z",
+    "patch_preconditions_passed": true,
+    "exact_patch_applied": true
+  },
+  "source_observations": {
+    "nsw_open_disclosure": {
+      "document_id": "PD2026_053",
+      "publication_date": "2026-11-09",
+      "publication_basis": "CEC implementation guidance",
+      "urls": [
+        "https://cec.health.nsw.gov.au/incident-management/open-disclosure/updates",
+        "https://cec.health.nsw.gov.au/incident-management/open-disclosure",
+        "https://www1.health.nsw.gov.au/pds/Pages/doc.aspx?dn=PD2026_053",
+        "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_053.pdf",
+        "https://www1.health.nsw.gov.au/pds/historicaldata/allitems.aspx?p_id=850&paged=true&pagedprev=true&pagefirstrow=501&view=%7Bfd1f48dd-ac2a-42bf-8b84-e3c64be4cb5e%7D"
+      ],
+      "access": "issuer guidance and indexed lineage metadata; complete directive PDF unavailable; no source bytes",
+      "full_text_verified": false,
+      "effective_arrangements": null,
+      "review_date": null,
+      "byte_sha256": null,
+      "exact_formal_replacement_statement_verified": false,
+      "operational_timing_verified": false,
+      "roles_verified": false,
+      "authority": "unresolved; responsible authorised service/human"
+    },
+    "nsw_incident_historical_capture": {
+      "document_id": "PD2020_047",
+      "reported_capture_time": "2026-08-29T00:54:13Z",
+      "reported_byte_count": 1282397,
+      "reported_sha256": "206514440bf425ccb5fc0dc1743ea546f8b81d89f5007e27db4f988795d5d560",
+      "cover": {
+        "publication": "2020-12-14",
+        "review": "2026-06-14",
+        "status": "Review"
+      },
+      "repository_receipt": "conductor/archive/nsw-health-jurisdiction-pack_20260731/evidence/fit-gap-and-source-verification-20260829.md",
+      "decision": "conductor/decisions/20260829-001-active-under-review-pd2020-047.md",
+      "raw_bytes_recovered_this_run": false,
+      "alternate_copy_equivalence_verified": false
+    },
+    "qld_notification_cross_reference": {
+      "clinical_incident_guideline": "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management",
+      "section_3_1_3_label": "QH-HSDGDL-032-4",
+      "section_4_related_label": "QH-HSDGDL-033-3:2014",
+      "index": "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives",
+      "notification_guideline": "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/patient-safety-notification-system",
+      "identifier": "QH-HSDGDL-032-3:2013",
+      "effective_date": "2024-03-01",
+      "review_date": "2027-03-01",
+      "disposition": "Additional unresolved reference discrepancy. No change to Queensland authority, rules or clinical thresholds."
+    }
+  },
+  "validation": {
+    "runtime": "Isolated Linux Python 3.13.5; pytest 9.0.2, jsonschema 4.26.0; not the locked full repository",
+    "exact_local_git_blobs": {
+      "conductor/jurisdictions/registry.json": "833be88b171d282ba4f5aeea847af002b5998706",
+      "tools/jurisdiction_pack.py": "73a0523e368b542636b530312b28c47e52558397",
+      "tools/json_shapes.py": "28e4f7f93deb7ebbdd806e9d37c547d385f99740",
+      "tests/test_jurisdiction_pack.py": "4afdce161a7ce6c6ee386d60befd057429b3824f",
+      "conductor/schemas/safety-work.schema.json": "d7f6c2c2f2ecf0f604aa96679db07ef2682cd253"
+    },
+    "canonical_schema": {
+      "original_git_blob": "dfbe985199e7cf64496f337a28a9f80102211ca0",
+      "local_transcribed_git_blob": "2ae10bf2dda9c964509f90c7d23b8b9ccdde3f9e",
+      "canonical_sha256": "3c6c6fdfc9fa218379f09c680ce95fd3270680ce24e192300446e4bd68ec5bad",
+      "canonical_match": true,
+      "byte_identical": false
+    },
+    "dependency_slices": {
+      "evidence_core": {
+        "pinned_blob": "e2e6b61d5217b30023f48009e98c30b578a63b36",
+        "local_slice_blob": "c600d8594bbe5c6f48a26ccad2cf2e2e49cdb589",
+        "functions_or_values": [
+          "TRANSITIONS",
+          "SCHEMA_PATH"
+        ]
+      },
+      "test_helpers": {
+        "pinned_blob": "bc4083cf3f2527ab171af487ed72763c5f183041",
+        "local_slice_blob": "4d87ec1cd1b0c8570690e95a7382497a0ad2bebf",
+        "functions_or_values": [
+          "ObjectMap",
+          "mapping",
+          "sequence",
+          "text_value"
+        ]
+      },
+      "limitation": "Verbatim required transition table, schema path and fixture helpers with minimal imports; not full reconstructed modules."
+    },
+    "commands": [
+      {
+        "command": "python -m tools.jurisdiction_pack validate",
+        "baseline_exit": 0,
+        "candidate_exit": 0
+      },
+      {
+        "command": "python -m pytest -q tests/test_jurisdiction_pack.py",
+        "baseline_passed": 43,
+        "baseline_failed": 0,
+        "red_passed": 43,
+        "red_failed": 6,
+        "red_exit": 1,
+        "green_passed": 49,
+        "green_failed": 0,
+        "green_exit": 0,
+        "red_log_sha256": "6d4c0fdd52deafd8c818181315c0760b5df5b91b4644468948782e36cfb52db1",
+        "green_log_sha256": "8b72c26b6ab26abe2ba6a9ae4e541f7e9dc28b22945aabcc0b9e397c05d320b6",
+        "post_formatting_replay_passed": 49
+      },
+      {
+        "command": "python -m tools.jurisdiction_pack drift baseline-registry.json conductor/jurisdictions/registry.json",
+        "exit": 2,
+        "meaning": "review required (expected)",
+        "output_sha256": "c42c321063a323c6390287dcea2de28a5be93c881674b1a7f224aaf019e3f5e5",
+        "result": {
+          "affected_rule_ids": [
+            "nsw-clinician-disclosure"
+          ],
+          "behaviour_updated": false,
+          "changes": [
+            {
+              "change_class": "guidance",
+              "changed_fields": [
+                "source_added"
+              ],
+              "source_id": "nsw-cec-open-disclosure-transition-2026"
+            },
+            {
+              "change_class": "breaking",
+              "changed_fields": [
+                "limitations",
+                "status"
+              ],
+              "source_id": "nsw-pd2023-034"
+            },
+            {
+              "change_class": "guidance",
+              "changed_fields": [
+                "source_added"
+              ],
+              "source_id": "nsw-pd2026-053"
+            }
+          ],
+          "receipt_status": "invalidated_pending_human_review",
+          "status": "review_required"
+        }
+      }
+    ],
+    "tested_candidate_files": [
+      {
+        "path": "conductor/jurisdictions/registry.json",
+        "git_blob": "ae0a844c4aea778b4bb902a3f73e5ab001103be2",
+        "bytes": 35740,
+        "sha256": "7b210cf84700e7d9bf25e34610edd9c09e0cf54be2b50d39cafd545fd5bd2f1c"
+      },
+      {
+        "path": "tests/test_jurisdiction_pack.py",
+        "git_blob": "b46ea7a42d87f10d709e74831670c56fb95046ba",
+        "bytes": 21043,
+        "sha256": "52688c7be51f80f6d6327cc22149bc46750973f49b2eb17e07d446e61b6bd016"
+      }
+    ],
+    "retargeted_regressions": [
+      "test_material_drift_opens_review_and_invalidates_receipts_without_changing_behaviour",
+      "test_jurisdiction_cli_validate_due_and_drift_paths"
+    ],
+    "six_new_cases": "One transition contract; two owner-approval activation variants; legacy deadline and blank uncertainty rejection; active historical source rejection; detached historical-to-current receipt invalidation.",
+    "preservation": {
+      "source_count_before": 20,
+      "source_count_after": 22,
+      "rule_count": 12,
+      "artefact_count": 4,
+      "changed_existing_sources": [
+        "nsw-pd2023-034"
+      ],
+      "changed_rules": [
+        "nsw-clinician-disclosure"
+      ],
+      "changed_artefacts": [
+        "nsw-open-disclosure-record"
+      ],
+      "all_other_rules_unchanged": true,
+      "all_packs_unchanged": true,
+      "legacy_hash_and_clock_retained": true,
+      "human_review_and_safeguards_retained": true,
+      "prior_policy_watch_26_row_register_unchanged": true,
+      "production_validator_unchanged": true
+    },
+    "full_locked_local_suite": "not run; incomplete checkout and dependency slices",
+    "pinned_ruff_and_typing": "not run locally; hosted gates required",
+    "independent_agent_panel": "not performed"
+  },
+  "scope": {
+    "candidate_only": true,
+    "registry_mapping_change": "One proposed software hold on the existing stale NSW mapping; not operational deployment or a decision to delay actual disclosure.",
+    "master_changed": false,
+    "merge_performed": false,
+    "policy_applicability_accepted": false,
+    "clinical_thresholds_changed": false,
+    "automatic_policy_acceptance": false,
+    "clinical_data_used": false,
+    "restricted_source_bytes_copied": false,
+    "scheduled_watch_changed": false,
+    "security_gate_relaxed": false
+  },
+  "integration": {
+    "receiving_order": [
+      256,
+      257,
+      "this child candidate"
+    ],
+    "previous_pr_heads_unchanged": true,
+    "work_packages_open": [
+      "DR-01",
+      "DR-02",
+      "DR-11",
+      "DR-20",
+      "FAW18"
+    ],
+    "remaining": [
+      "Fresh exact-head hosted full Quality and security checks for child",
+      "Qualified isolated runner: edithatogo/repository-standards#180",
+      "Independent agent-panel review",
+      "PD2026_053 and other unresolved source/effective/applicability evidence",
+      "Full DR-11 packet demonstration",
+      "Protected receiving-tree qualification and explicitly authorised merge"
+    ],
+    "rollback": "Do not restore an unverified executable deadline as a routine rollback; preserve the prior historical mapping as evidence. Reassess any reversal under the existing source-verification and authorised-human gates."
+  }
+}

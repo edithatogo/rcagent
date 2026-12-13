@@ -24,8 +24,8 @@ DR-13–21 retain their separate study/practice acceptance criteria, with R09/R1
 adding source-qualified rubric and workflow-comparison detail. No source gap or
 runtime qualification is closed by this planning incorporation.
 
-- [ ] DR-01: obtain the complete current PD2026_036 policy through an available authorised source; verify effective arrangements, replacement status, changed deadlines and current resources. Preserve the 2020/2026 transition record.
-- [ ] DR-02: resolve QH-HSDGDL-032-2 effective-date metadata conflict; obtain the applicable HHS mortality/M&M instrument and current NSW screening tool/version where needed. Do not stall generic synthetic work on these route-specific gaps.
+- [!] DR-01: obtain or reverify the complete current PD2026_036 policy through an available authorised source; verify effective arrangements, replacement status, changed deadlines and current resources. The 1 December full-text capture is preserved; 7 December current-PDF retrieval failed. An official SESLHD historical PD2020_047 text copy is now identified, but its cover differs from central indexed metadata. Preserve the 2020/2026 transition; exact incident-time edition and applicability remain unresolved. See [watch receipt](../../research/death-review/policy-watch-20261207.json) and [historical recovery](../../research/death-review/policy-watch-20261207-historical-nsw.json).
+- [!] DR-02: resolve QH-HSDGDL-032-2 effective-date and authorising-directive identifier conflicts; obtain the applicable HHS mortality/M&M instrument and current NSW screening tool/version where needed. These external source and local-authority gaps remain open. Do not stall generic synthetic work on these route-specific gaps.
 - [ ] DR-03: confirm current specialty destinations, including the NSW CHASM transition and perinatal committee references; mark unresolved specialty routes rather than silently use an obsolete destination.
 - [ ] DR-04: extend existing evidence/time/action models with the smallest review-packet fields and authority states; freeze schema/version and synthetic fixtures before implementation.
 - [ ] Checkpoint: agent review of source applicability, contract completeness and unknown states; record a bounded source-admission receipt. No legal/deadline rule enabled with incomplete authority.
@@ -42,7 +42,7 @@ runtime qualification is closed by this planning incorporation.
 
 - [ ] DR-09: assemble an evidence packet covering care trajectory, deterioration, transfers, resuscitation/goals, symptom care, missing records, family concerns, culture/access and competing explanations.
 - [ ] DR-10: implement independent source-support verification and schema rejection; separate care quality, causal hypotheses, preventability questions and authorised findings.
-- [ ] DR-11: demonstrate concurrent mortality/incident/coronial/specialty questions, an unavailable policy, a superseded policy and protected-process uncertainty. Do not compute an authoritative reportability verdict.
+- [~] DR-11: executable synthetic consumer fixture prepared for concurrent mortality/incident/coronial/specialty questions, unavailable and superseded policy states and protected-process uncertainty; see [bounded fixture receipt](../../reconciliation/20261209-dr11-synthetic-packet.json). Execution and review gates remain open. Do not compute an authoritative reportability verdict.
 - [ ] DR-12: generate an original M&M discussion outline and action register with evidence, human owner/acceptance, outcome and balancing measures.
 - [ ] Checkpoint: inspect all synthetic assertions against sources; preserve disagreement, absent family voice and unsupported conclusions. Archive correction burden and unresolved questions.
 
@@ -68,6 +68,16 @@ runtime qualification is closed by this planning incorporation.
 - [ ] DR-22: evaluate action completion, actual effects, balancing harms and patient/family relevance over a defined follow-up; do not infer improved outcomes from a well-written report.
 - [ ] DR-23: pursue beyond-frontier hypotheses only after earlier gates: temporally constrained evidence graphs, uncertainty-aware evidence acquisition and prospective learning-effectiveness comparison. Keep claims proportional to results.
 - [ ] Checkpoint: final agent engineering review, actual evidence reconciliation and operational scope handoff; publish only artefacts whose disclosure is authorised.
+
+## 7 December policy-source reconciliation
+
+The [dated source observations](../../research/death-review/policy-watch-20261207.json) and [historical copy recovery](../../research/death-review/policy-watch-20261207-historical-nsw.json) document the bounded source progress for DR-01/02 and the inputs to DR-11/20 and FAW18. Source acquisition is not applicability acceptance. DR-11's unavailable/superseded-policy demonstration and DR-20's operational authority checks remain open; no deadline computation or clinical qualification is added. PR #256 carries the review-only evidence; the active timeline Q&A PR #239 is not modified.
+
+## 9 December adjacent disclosure-source hold
+
+The [bounded candidate and validation receipt](../../reconciliation/20261209-nsw-disclosure-hold.json) records PD2026_053 as an unavailable revised directive and CEC guidance as advisory. The candidate registry suspends only the historical NSW disclosure mapping through the existing source-verification state, with no executable deadline and unchanged human-review and participation safeguards. The exact prior registry and patch remain traceable to the [proposal on #126](https://github.com/edithatogo/rcagent/issues/126#issuecomment-7521102666). Local isolated jurisdiction validation and 49 focused tests passed; full locked hosted validation, independent review and protected receiving remain pending. This is a non-operational draft child of #257/#256, not a new policy or a clinical decision. Continue timely authorised disclosure and escalation independently of the software hold.
+
+DR-01/02 and DR-20 retain the NSW and Queensland source/authority gaps. DR-11 remains open for the actual concurrent-route packet demonstration; this test increment qualifies only the bounded jurisdiction source-hold contract, not the death-review profile. Preserve the earlier Track 14 verification and scientific status. The additional historical NSW fingerprint and Queensland notification-identifier conflict are linked in the receipt; no new policy deadline is derived.
 
 ## Execution and rollback
 

@@ -27,7 +27,7 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 
 from tests.prospective_fixture_types import ObjectMap, mapping, sequence, text_value
-from tools import heaps
+from tools import heaps, jurisdiction_pack
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests/fixtures/heaps"
@@ -1909,3 +1909,162 @@ def test_cli_filesystem_boundaries_return_structured_failure(
     assert observed["errors"]
     assert observed["output_files"] == []
     assert not output.exists()
+
+
+def _dr11_inputs() -> tuple[Inputs, ObjectMap]:
+    fixture = _read(ROOT / "tests/fixtures/death-review/dr11-packet.json")
+    artifacts = {
+        path: text_value(payload).encode("utf-8")
+        for path, payload in mapping(fixture["artifacts"]).items()
+    }
+    return Inputs(_json(fixture["case"]), _json(fixture["profile"]), artifacts), fixture
+
+
+def test_dr11_concurrent_death_review_questions_and_policy_gaps() -> None:
+    inputs, fixture = _dr11_inputs()
+    result = inputs.run()
+    assert result.preparation_disposition == "prepare_draft", result.errors
+    assert result.review_disposition == "not_established"
+    status = _status(result)
+    oracle = mapping(fixture["oracle"])
+    for key in ("source_check", "actual_authority", "clinical_review", "submission"):
+        assert status[key] == oracle[key]
+    assert status["structural_check"] == "passed"
+    assert status["template_mapping"] == "unavailable"
+    case = _parsed(result.files["case.json"])
+    profile = _parsed(result.files["profile.json"])
+    assert case == _parsed(inputs.case)
+    assert profile == _parsed(inputs.profile)
+    assert len(_rows(case["statements"])) == oracle["expected_case_statement_count"]
+    assert case["events"] == []
+    assert case["actions"] == []
+    assert case["referrals"] == []
+    report = _report(result)
+    assert text_value(_rows(case["statements"])[0]["text"]) in report
+    questions = _rows(profile["open_route_questions"])
+    assert [row["route"] for row in questions] == oracle["route_ids"]
+    assert len(questions) == 7
+    for row in questions:
+        assert row["state"] == "open"
+        assert text_value(row["route"]) in report
+        assert text_value(row["question"]) in report
+    snapshots = {text_value(row["snapshot_id"]): row for row in _rows(profile["source_snapshots"])}
+    current = snapshots[text_value(oracle["current_snapshot_id"])]
+    historical = snapshots[text_value(oracle["historical_snapshot_id"])]
+    assert current["state"] == "unavailable"
+    assert current["raw_sha256"] is None
+    assert current["applicability"] == "unresolved"
+    assert historical["state"] == "available"
+    assert historical["applicability"] == "superseded"
+    assert text_value(current["snapshot_id"]) in report
+    assert text_value(historical["snapshot_id"]) in report
+    assert "superseded" in report
+    assert mapping(profile["applicability"])["protection_status"] == "not_established"
+    for deadline in _rows(profile["deadlines"]):
+        assert deadline["state"] == "unresolved"
+        assert deadline["offset"] is None
+        assert mapping(deadline["due"])["value"] is None
+        assert text_value(mapping(deadline["due"])["uncertainty"]) in report
+    assert len(_rows(profile["deadlines"])) == oracle["unresolved_deadline_count"]
+    assert "2030-01-08T00:00:00Z" not in report
+    chronology = _rows(profile["chronology"])[0]
+    for field in ("event_time", "document_time", "available_time"):
+        assert mapping(chronology[field])["state"] == "unknown"
+        assert mapping(chronology[field])["value"] is None
+    manifest = _parsed(result.files["manifest.json"])
+    captured = _rows(mapping(manifest["components"])["sources"])
+    assert {text_value(row["path"]) for row in captured} == set(inputs.artifacts)
+    for path, payload in inputs.artifacts.items():
+        assert result.files[path] == payload
+
+
+@pytest.mark.parametrize(
+    "snapshot_id",
+    [
+        "syn-snapshot-clock",
+        "syn-snapshot-dr11-current-policy",
+        "syn-snapshot-dr11-historical-policy",
+    ],
+)
+def test_dr11_only_admitted_synthetic_source_can_supply_training_target(snapshot_id: str) -> None:
+    inputs, fixture = _dr11_inputs()
+    profile = _parsed(inputs.profile)
+    control = mapping(fixture["control"])
+    mapping(profile["clocks"])["awareness"] = deepcopy(control["awareness"])
+    deadline = deepcopy(mapping(control["deadline"]))
+    deadline["source_snapshot_id"] = snapshot_id
+    profile["deadlines"] = [deadline]
+    result = replace(inputs, profile=_json(profile)).run()
+    if snapshot_id == "syn-snapshot-clock":
+        assert result.preparation_disposition == "prepare_draft", result.errors
+        assert _status(result)["actual_authority"] == "unverified"
+        assert _status(result)["submission"] == "not_submitted"
+    else:
+        assert result.preparation_disposition == "reject_input"
+        assert any(
+            "obligation source/version/applicability is unresolved" in error
+            for error in result.errors
+        )
+        assert result.files == {}
+
+
+@pytest.mark.parametrize("defect", ["protection", "reference"])
+def test_dr11_rejects_unestablished_protection_and_unbound_route(defect: str) -> None:
+    inputs, _ = _dr11_inputs()
+    profile = _parsed(inputs.profile)
+    if defect == "protection":
+        mapping(profile["applicability"])["protection_status"] = "established"
+        expected = "applicability.protection_status"
+    else:
+        _rows(profile["open_route_questions"])[0]["references"] = [
+            {"kind": "reported_account", "id": "syn-dr11-missing-statement"}
+        ]
+        expected = "reference.unresolved"
+    result = replace(inputs, profile=_json(profile)).run()
+    assert result.preparation_disposition == "reject_input"
+    assert any(expected in error for error in result.errors)
+    assert result.files == {}
+
+
+@pytest.mark.parametrize(
+    ("rule_id", "source_id"),
+    [
+        ("nsw-notify-ims", "nsw-pd2026-036"),
+        ("nsw-serious-review", "nsw-pd2026-036"),
+        ("nsw-clinician-disclosure", "nsw-pd2026-053"),
+    ],
+)
+def test_dr11_actual_jurisdiction_guard_withholds_unavailable_source(
+    rule_id: str, source_id: str
+) -> None:
+    registry = jurisdiction_pack.load_registry()
+    assert jurisdiction_pack.validate_registry(registry) == []
+    rule = next(rule for rule in _rows(registry["rules"]) if rule["rule_id"] == rule_id)
+    assert rule["activation_status"] == "pending_source_verification"
+    assert mapping(rule["workflow"])["deadline"] is None
+    assert source_id in sequence(rule["source_ids"])
+    rule.update(
+        activation_status="active",
+        decision_id="synthetic-owner-approval",
+        decision_status="approved",
+    )
+    errors = jurisdiction_pack.validate_registry(registry)
+    assert any(
+        rule_id in error and "cannot depend on unavailable source" in error for error in errors
+    )
+
+
+def test_dr11_jurisdiction_rejects_synthetic_superseded_policy_promotion() -> None:
+    registry = jurisdiction_pack.load_registry()
+    rule = next(rule for rule in _rows(registry["rules"]) if rule["rule_id"] == "nsw-notify-ims")
+    historical = next(
+        source for source in _rows(registry["sources"]) if source["source_id"] == "nsw-pd2020-047"
+    )
+    # Counterexample only: the actual registry retains the historical access state.
+    historical["status"] = "superseded"
+    rule.update(source_ids=["nsw-pd2020-047"], activation_status="active")
+    errors = jurisdiction_pack.validate_registry(registry)
+    assert any(
+        "nsw-notify-ims" in error and "cannot depend on superseded source" in error
+        for error in errors
+    )
