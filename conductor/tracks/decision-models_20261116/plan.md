@@ -235,3 +235,19 @@ combination. These candidates are source-inspected only, with no build,
 benchmark or repository dependency added. Exact pins, observed limits and
 decisive tests are recorded in the
 [capability follow-up](../../reconciliation/20261214-neurosymbolic-reuse.md#prospective-capability-follow-up).
+
+## Additive DM02 explanation continuation
+
+- [x] Reuse the shared Rust explanation contract at the existing result-validation
+  seam; preserve v1 output and the frozen Python disposition oracle.
+- [x] Add an explicit advisory report and bounded, immutable hypothetical
+  comparison with visible assumptions and no action authority.
+- [x] Complete native parity, focused checks, the strict full local gate attempt
+  and two agent reviews; retain the exact failures in the context-pack receipt.
+- [ ] Pass supported hosted checks and record the consumer receiving revision
+  separately from the already received shared provider.
+
+The [bounded context pack](../../context-packs/dm02-explanations.md) owns this
+increment. The subsequent central Lemmalog experiment rejected default incremental
+source provenance; no such backend is introduced. DM02.3's remaining mappings,
+model admission and operational qualification retain their existing boundaries.

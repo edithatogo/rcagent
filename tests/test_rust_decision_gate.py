@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import pytest
 
-from tools.rust_decision_gate import RustGate, verify_rust_gate
+from tools.rust_decision_gate import RustGate, RustGateError, explain_rust_gate, verify_rust_gate
 
 FLAGS = (False, False, False, False, True, True, False, False)
 
@@ -117,3 +117,39 @@ class TestRustDecisionGate:
             ):
                 with patch("tools.rust_decision_gate.subprocess.run", side_effect=error):
                     assert verify_rust_gate(gate, FLAGS, "candidate_for_review") == expected
+
+
+@pytest.mark.parametrize(
+    "output",
+    [
+        b"evidence-gate-explanation.v1\tcandidate_for_review\treview_candidate",
+        b"evidence-gate-explanation.v1\tcandidate_for_review\treview_candidate\n\n",
+        b"evidence-gate-explanation.v1\tcandidate_for_review\treview_candidate\r\n",
+        b"evidence-gate-explanation.v1\tcandidate_for_review\t\xff\n",
+        b"evidence-gate-explanation.v2\tcandidate_for_review\treview_candidate\n",
+        b"evidence-gate-explanation.v1\tcandidate_for_review\treview_candidate\textra\n",
+        b"evidence-gate-explanation.v1\tcandidate_for_review\t\n",
+        b"evidence-gate-explanation.v1\tcandidate_for_review\treview_candidate,review_candidate\n",
+        b"evidence-gate-explanation.v1\tabstain\tprivacy_veto,uncertain\n",
+        b"evidence-gate-explanation.v1\tabstain\tauthority_veto,privacy_veto\n",
+        b"evidence-gate-explanation.v1\tabstain\tunknown_reason\n",
+        b"evidence-gate-explanation.v1\tapproved\treview_candidate\n",
+        b"x" * 512 + b"\n",
+    ],
+)
+def test_explanation_closed_grammar_rejects_malformed_output(output: bytes, tmp_path: Path) -> None:
+    executable = tmp_path / "synthetic-gate"
+    executable.write_bytes(b"synthetic executable identity")
+    gate = RustGate(executable, sha256(executable.read_bytes()).hexdigest())
+    result = subprocess.CompletedProcess([str(executable)], 0, output, b"")
+    with (
+        patch("tools.rust_decision_gate.subprocess.run", return_value=result),
+        pytest.raises(RustGateError, match=r"^policy.rust_gate_output$"),
+    ):
+        explain_rust_gate(gate, FLAGS, "candidate_for_review")
+
+
+def test_explanation_requires_the_selected_binary_without_fallback(tmp_path: Path) -> None:
+    gate = RustGate(tmp_path / "missing-gate", "0" * 64)
+    with pytest.raises(RustGateError, match=r"^policy.rust_gate_identity$"):
+        explain_rust_gate(gate, FLAGS, "candidate_for_review")

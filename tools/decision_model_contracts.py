@@ -24,7 +24,7 @@ from jsonschema.exceptions import ValidationError
 from tools.evidence_core import fingerprint
 from tools.evidence_ports import Operation, OperationResult
 from tools.json_shapes import JsonObject, is_array, is_object, object_rows, require_object
-from tools.rust_decision_gate import RustGate, verify_rust_gate
+from tools.rust_decision_gate import RustGate, RustGateError, explain_rust_gate, verify_rust_gate
 
 SCHEMA_PATH = Path(__file__).parents[1] / "conductor/schemas/decision-models-0.1.schema.json"
 SCHEMA_VERSION = "decision-models/0.1"
@@ -43,6 +43,16 @@ RESULT_STATUSES = frozenset(
         "unavailable",
         "error",
     }
+)
+_GATE_FIELDS = (
+    "hard_review",
+    "source_conflict",
+    "privacy_veto",
+    "authority_veto",
+    "all_required_valid",
+    "calibrated",
+    "uncertain",
+    "eligible_continue",
 )
 
 MessageKind: TypeAlias = Literal["request", "result", "capability"]
@@ -591,15 +601,40 @@ def gate_disposition(
     return "continue_bounded_step" if eligible_continue else "candidate_for_review"
 
 
-def validate_result(
-    result: object, request: object, context: ContractContext, capability: object
-) -> list[str]:
-    """Validate exact response binding, primitive semantics and fail-closed policy."""
+@dataclass(frozen=True, slots=True)
+class _ResultInspection:
+    errors: list[str]
+    flags: tuple[bool, ...] | None = None
+    expected_disposition: str | None = None
+
+
+def _oracle_disposition(flags: tuple[bool, ...]) -> str:
+    return gate_disposition(
+        hard_review=flags[0],
+        source_conflict=flags[1],
+        privacy_veto=flags[2],
+        authority_veto=flags[3],
+        all_required_valid=flags[4],
+        calibrated=flags[5],
+        uncertain=flags[6],
+        eligible_continue=flags[7],
+    )
+
+
+def _inspect_result(
+    result: object,
+    request: object,
+    context: ContractContext,
+    capability: object,
+    *,
+    native_check: bool,
+) -> _ResultInspection:
+    """One validation path supplies both the v1 validator and explicit explanations."""
 
     errors = _schema_errors(result, "result")
     errors.extend(validate_request(request, context, capability))
     if errors:
-        return errors
+        return _ResultInspection(errors)
     res = require_object(result, context="result")
     req = require_object(request, context="request")
     cap = require_object(capability, context="capability")
@@ -674,35 +709,121 @@ def validate_result(
         )
     )
     all_required_valid = not errors and res["status"] == "ok"
-    expected_disposition = gate_disposition(
-        hard_review=context.hard_review,
-        source_conflict=context.source_conflict,
-        privacy_veto=context.privacy_veto,
-        authority_veto=context.authority_veto,
-        all_required_valid=all_required_valid,
-        calibrated=calibrated_ok,
-        eligible_continue=context.eligible_continue,
+    flags = (
+        context.hard_review,
+        context.source_conflict,
+        context.privacy_veto,
+        context.authority_veto,
+        all_required_valid,
+        calibrated_ok,
+        False,
+        context.eligible_continue,
     )
-    if context.rust_gate is not None:
-        native_error = verify_rust_gate(
-            context.rust_gate,
-            (
-                context.hard_review,
-                context.source_conflict,
-                context.privacy_veto,
-                context.authority_veto,
-                all_required_valid,
-                calibrated_ok,
-                False,
-                context.eligible_continue,
-            ),
-            expected_disposition,
-        )
+    expected_disposition = _oracle_disposition(flags)
+    if native_check and context.rust_gate is not None:
+        native_error = verify_rust_gate(context.rust_gate, flags, expected_disposition)
         if native_error is not None:
             errors.append(native_error)
     if policy["disposition"] != expected_disposition:
         errors.append("policy.disposition_override")
-    return sorted(set(errors))
+    return _ResultInspection(sorted(set(errors)), flags, expected_disposition)
+
+
+def validate_result(
+    result: object, request: object, context: ContractContext, capability: object
+) -> list[str]:
+    """Validate exact response binding, primitive semantics and fail-closed policy."""
+    return _inspect_result(result, request, context, capability, native_check=True).errors
+
+
+def explain_result(
+    result: object,
+    request: object,
+    context: ContractContext,
+    capability: object,
+    *,
+    hypothetical_changes: object = None,
+) -> JsonObject:
+    """Explain checked policy facts, optionally comparing one explicit what-if.
+
+    A trusted broker must select a qualified native gate. The original validator
+    and frozen Python policy remain authoritative for validation and parity.
+    At most eight Boolean edits and two native assessments are permitted. These
+    edits are hypotheses, not evidence repairs, source truth or action approval;
+    no accepted result, context, permission or stored state is changed.
+    """
+    inspection = _inspect_result(result, request, context, capability, native_check=False)
+    errors: list[str] = []
+    report: JsonObject = {
+        "schema_version": "rcagent-dm02-explanation.v1",
+        "authorises_action": False,
+        "hypothetical_applied": False,
+        "validation_errors": inspection.errors,
+        "explanation_errors": errors,
+        "baseline": None,
+        "hypothetical": None,
+    }
+    changes: JsonObject | None = None
+    if hypothetical_changes is not None:
+        if (
+            not is_object(hypothetical_changes)
+            or len(hypothetical_changes) > len(_GATE_FIELDS)
+            or any(
+                key not in _GATE_FIELDS or type(value) is not bool
+                for key, value in hypothetical_changes.items()
+            )
+        ):
+            errors.append("policy.hypothetical_input")
+            return report
+        changes = hypothetical_changes
+    if inspection.flags is None or inspection.expected_disposition is None:
+        return report
+    if context.rust_gate is None:
+        errors.append("policy.rust_gate_required")
+        return report
+    flags = inspection.flags
+    try:
+        baseline = explain_rust_gate(context.rust_gate, flags, inspection.expected_disposition)
+    except RustGateError as exc:
+        errors.append(str(exc))
+        return report
+    report["baseline"] = {
+        "binding": {
+            "task_spec_hash": context.task_spec_hash,
+            "view_hash": context.view_hash,
+            "source_manifest_hash": context.source_manifest_hash,
+            "policy_hash": context.policy_hash,
+        },
+        "inputs": dict(zip(_GATE_FIELDS, flags, strict=True)),
+        "assessment": baseline.as_json(),
+    }
+    if changes is None:
+        return report
+    alternate_flags = tuple(
+        bool(changes.get(field, flag)) for field, flag in zip(_GATE_FIELDS, flags, strict=True)
+    )
+    try:
+        alternate = (
+            baseline
+            if alternate_flags == flags
+            else explain_rust_gate(
+                context.rust_gate, alternate_flags, _oracle_disposition(alternate_flags)
+            )
+        )
+    except RustGateError as exc:
+        errors.append("hypothetical." + str(exc))
+        return report
+    report["hypothetical"] = {
+        "hypothetical": True,
+        "inputs": dict(zip(_GATE_FIELDS, alternate_flags, strict=True)),
+        "changes": [
+            {"field": field, "before": before, "after": after}
+            for field, before, after in zip(_GATE_FIELDS, flags, alternate_flags, strict=True)
+            if before != after
+        ],
+        "assessment": alternate.as_json(),
+    }
+    return report
 
 
 def idempotency_identity(request: object) -> str:

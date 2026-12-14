@@ -7,6 +7,7 @@ from hashlib import sha256
 
 import pytest
 
+from tools import faw10_d3_decision_view as decision_view
 from tools.evidence_core import canonical_bytes, fingerprint
 from tools.faw10_d3_decision_view import (
     assemble_decision_packet,
@@ -193,6 +194,68 @@ def test_future_result_hidden_across_all_surfaces() -> None:
     )
 
 
+def test_scoped_explanation_binds_only_visible_source_version_and_known_times() -> None:
+    raw = case_input()
+    packet = assemble_decision_packet(raw)
+    original = deepcopy((raw, packet))
+    report = decision_view.explain_decision_evidence(raw, packet, "early")
+    assert report["schema_version"] == "faw10-d3-explanation-1.0"
+    assert report["view_fingerprint"] == packet["view_fingerprint"]
+    assert report["authorises_action"] is False
+    assert report["status"] == "visible"
+    binding = require_object(report["source_binding"], context="source binding")
+    assert binding["source_id"] == "a"
+    assert binding["source_version"] == 1
+    assert binding["source_sha256"] == packet["events"][0]["evidence"]["source_sha256"]
+    clocks = require_object(report["clocks"], context="clock summaries")
+    assert (
+        require_object(clocks["availability"], context="availability")["latest_possible_utc"]
+        == "2026-11-17T09:00:00Z"
+    )
+    assert report["reason_codes"] == [
+        "source_version_entitled_at_cutoff",
+        "recipient_availability_before_cutoff",
+        "recording_time_before_cutoff",
+        "event_time_before_cutoff",
+    ]
+    assert report["source_entitlement_basis"] == "caller-declared-not-delivery-proof"
+    assert "Later test result" not in str(report)
+    assert "early-b" not in str(report)
+    assert (raw, packet) == original
+
+
+def test_scoped_explanation_does_not_distinguish_absent_future_or_other_actor_data() -> None:
+    raw = case_input()
+    packet = assemble_decision_packet(raw)
+    absent = decision_view.explain_decision_evidence(raw, packet, "never-present")
+    future = decision_view.explain_decision_evidence(raw, packet, "late")
+    assert future == absent
+    assert future["status"] == "not_in_decision_view"
+    assert future["source_binding"] is None
+    assert future["clocks"] is None
+    assert "late" not in str(future)
+    assert "never-present" not in str(future)
+    raw["recipient_id"] = "rn-b"
+    other_packet = assemble_decision_packet(raw)
+    assert (
+        decision_view.explain_decision_evidence(raw, other_packet, "early")["status"]
+        == "not_in_decision_view"
+    )
+
+
+def test_scoped_explanation_replays_before_exposing_source_or_clock_details() -> None:
+    raw = case_input()
+    packet = assemble_decision_packet(raw)
+    forged = deepcopy(packet)
+    forged["recipient_id"] = "rn-b"
+    with pytest.raises(ValueError, match=r"^invalid or unbound decision packet$"):
+        decision_view.explain_decision_evidence(raw, forged, "early")
+    timeline = require_object(raw["timeline"], context="timeline")
+    _rows(timeline["sources"])[1]["fingerprint"] = "sha256:" + "0" * 64
+    with pytest.raises(ValueError, match=r"^invalid or unbound decision packet$"):
+        decision_view.explain_decision_evidence(raw, packet, "early")
+
+
 def test_later_cutoff_reveals_only_then_entitled_result() -> None:
     raw = case_input()
     raw["cutoff_utc"] = "2026-11-17T13:00:00Z"
@@ -278,7 +341,9 @@ def test_future_outcome_mutation_does_not_change_earlier_packet() -> None:
 
 def test_future_source_amendment_does_not_rewrite_prior_knowledge() -> None:
     raw = case_input()
-    baseline = canonical_bytes(assemble_decision_packet(raw))
+    packet = assemble_decision_packet(raw)
+    baseline = canonical_bytes(packet)
+    explanation = decision_view.explain_decision_evidence(raw, packet, "early")
     timeline = require_object(raw["timeline"], context="timeline")
     correction = "Corrected availability: 2026-11-17T13:00:00Z"
     _append(timeline, "sources", _source("synthetic-decision-case", "a", correction, 2))
@@ -317,7 +382,60 @@ def test_future_source_amendment_does_not_rewrite_prior_knowledge() -> None:
             "first_available_utc": "2026-11-17T13:00:00Z",
         },
     )
-    assert canonical_bytes(assemble_decision_packet(raw)) == baseline
+    revised_packet = assemble_decision_packet(raw)
+    assert canonical_bytes(revised_packet) == baseline
+    assert decision_view.explain_decision_evidence(raw, revised_packet, "early") == explanation
+
+
+def test_scoped_explanation_retains_unknown_occurrence_and_absent_recording() -> None:
+    raw = case_input()
+    timeline = require_object(raw["timeline"], context="timeline")
+    timeline["clocks"] = [
+        row for row in _rows(timeline["clocks"]) if row["id"] not in {"early-time", "early-record"}
+    ]
+    packet = assemble_decision_packet(raw)
+    report = decision_view.explain_decision_evidence(raw, packet, "early")
+    assert report["status"] == "visible"
+    clocks = require_object(report["clocks"], context="clock summaries")
+    assert clocks["event"] == {"status": "unknown", "latest_possible_utc": None}
+    assert report["reason_codes"] == [
+        "source_version_entitled_at_cutoff",
+        "recipient_availability_before_cutoff",
+        "recording_time_not_asserted",
+        "event_time_unknown_non_outcome",
+    ]
+    _rows(raw["labels"])[0].update({"kind": "outcome", "speaker_role": None})
+    outcome_packet = assemble_decision_packet(raw)
+    assert (
+        decision_view.explain_decision_evidence(raw, outcome_packet, "early")["status"]
+        == "not_in_decision_view"
+    )
+
+
+def test_scoped_explanation_preserves_conflicting_clock_instead_of_picking_time() -> None:
+    raw = case_input()
+    timeline = require_object(raw["timeline"], context="timeline")
+    source = _rows(timeline["sources"])[0]
+    text = source["content"]
+    assert isinstance(text, str)
+    _append(
+        timeline,
+        "clocks",
+        {
+            "id": "competing-early-time",
+            "event_id": "early",
+            "kind": "event",
+            "recipient_id": None,
+            "evidence": _span("synthetic-decision-case", "a", text, "2026-11-17T08:20:00Z"),
+        },
+    )
+    packet = assemble_decision_packet(raw)
+    report = decision_view.explain_decision_evidence(raw, packet, "early")
+    clocks = require_object(report["clocks"], context="clock summaries")
+    assert clocks["event"] == {
+        "status": "conflicting",
+        "latest_possible_utc": "2026-11-17T08:20:00Z",
+    }
 
 
 @pytest.mark.parametrize(

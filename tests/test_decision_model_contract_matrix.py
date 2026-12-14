@@ -7,7 +7,9 @@ software-contract checks only; no model, patient case or clinical authority.
 from __future__ import annotations
 
 import json
+import subprocess
 from collections.abc import Iterable
+from copy import deepcopy
 from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
@@ -1166,3 +1168,239 @@ def test_review_empty_exclusive_prediction_requires_explicit_abstention() -> Non
     res["status"] = "abstained"
     policy["disposition"] = "abstain"
     assert dm.validate_result(res, req, ctx, cap) == []
+
+
+def _explanation_context(
+    context: dm.ContractContext,
+    directory: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    outputs: dict[str, bytes],
+) -> tuple[dm.ContractContext, list[str]]:
+    executable = directory / "synthetic-explanation-gate"
+    executable.write_bytes(b"synthetic broker-selected identity")
+    calls: list[str] = []
+
+    def process(
+        argv: list[str],
+        *,
+        capture_output: bool,
+        check: bool,
+        timeout: float,
+        env: dict[str, str],
+        stdin: int,
+    ) -> subprocess.CompletedProcess[bytes]:
+        assert argv[:2] == [str(executable), "rcagent-dm02-explain-v1"]
+        assert len(argv) == 3
+        assert len(argv[2]) == 8
+        assert set(argv[2]) <= {"0", "1"}
+        assert capture_output
+        assert not check
+        assert timeout == 2.0
+        assert env == {}
+        assert stdin == subprocess.DEVNULL
+        calls.append(argv[2])
+        return subprocess.CompletedProcess(argv, 0, outputs[argv[2]], b"")
+
+    monkeypatch.setattr("tools.rust_decision_gate.subprocess.run", process)
+    gate = RustGate(executable, sha256(executable.read_bytes()).hexdigest())
+    return replace(context, rust_gate=gate), calls
+
+
+def test_explanation_what_if_is_separate_bounded_and_read_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, res, cap, ctx = _sample()
+    ctx = replace(ctx, source_conflict=True)
+    _obj(res["policy"])["disposition"] = "escalate"
+    ctx, calls = _explanation_context(
+        ctx,
+        tmp_path,
+        monkeypatch,
+        {
+            "01001100": b"evidence-gate-explanation.v1\tescalate\tsource_conflict\n",
+            "00001101": b"evidence-gate-explanation.v1\tcontinue_bounded_step\teligible_continue\n",
+        },
+    )
+    original = deepcopy((req, res, cap))
+    report = dm.explain_result(
+        res,
+        req,
+        ctx,
+        cap,
+        hypothetical_changes={"eligible_continue": True, "source_conflict": False},
+    )
+    assert report["schema_version"] == "rcagent-dm02-explanation.v1"
+    assert report["authorises_action"] is False
+    assert report["hypothetical_applied"] is False
+    assert report["validation_errors"] == []
+    assert report["explanation_errors"] == []
+    baseline = _obj(report["baseline"])
+    hypothetical = _obj(report["hypothetical"])
+    assert _obj(baseline["binding"]) == {
+        "task_spec_hash": ctx.task_spec_hash,
+        "view_hash": ctx.view_hash,
+        "source_manifest_hash": ctx.source_manifest_hash,
+        "policy_hash": ctx.policy_hash,
+    }
+    assert _obj(baseline["assessment"])["reasons"] == ["source_conflict"]
+    assert _obj(hypothetical["assessment"])["disposition"] == "continue_bounded_step"
+    assert hypothetical["changes"] == [
+        {"field": "source_conflict", "before": True, "after": False},
+        {"field": "eligible_continue", "before": False, "after": True},
+    ]
+    assert hypothetical["hypothetical"] is True
+    assert calls == ["01001100", "00001101"]
+    assert (req, res, cap) == original
+    assert ctx.source_conflict
+    assert not ctx.eligible_continue
+
+
+def test_explanation_veto_reason_does_not_erase_other_conditions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, res, cap, ctx = _sample()
+    ctx = replace(ctx, source_conflict=True)
+    _obj(res["policy"])["disposition"] = "escalate"
+    ctx, calls = _explanation_context(
+        ctx,
+        tmp_path,
+        monkeypatch,
+        {
+            "01001100": b"evidence-gate-explanation.v1\tescalate\tsource_conflict\n",
+            "01101100": b"evidence-gate-explanation.v1\tabstain\tprivacy_veto\n",
+        },
+    )
+    report = dm.explain_result(res, req, ctx, cap, hypothetical_changes={"privacy_veto": True})
+    hypothetical = _obj(report["hypothetical"])
+    assert _obj(hypothetical["inputs"])["source_conflict"] is True
+    assert _obj(hypothetical["assessment"])["reasons"] == ["privacy_veto"]
+    assert _obj(hypothetical["assessment"])["reason_scope"] == "selected_precedence_tier"
+    assert calls == ["01001100", "01101100"]
+
+
+@pytest.mark.parametrize("veto", ["privacy_veto", "authority_veto"])
+def test_explanation_actual_admission_veto_never_executes_or_runs_hypotheses(
+    veto: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, res, cap, ctx = _sample()
+    ctx = replace(ctx, privacy_veto=veto == "privacy_veto", authority_veto=veto == "authority_veto")
+    ctx, calls = _explanation_context(ctx, tmp_path, monkeypatch, {})
+    report = dm.explain_result(res, req, ctx, cap, hypothetical_changes={veto: False})
+    assert "authority.hard_veto" in _array(report["validation_errors"])
+    assert report["baseline"] is None
+    assert report["hypothetical"] is None
+    assert calls == []
+
+
+def test_explanation_preserves_unavailable_answer_as_invalid_evidence(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, res, cap, ctx = _sample()
+    _answer(res).update({"status": "abstained", "output": None})
+    res["status"] = "abstained"
+    _obj(res["policy"])["disposition"] = "abstain"
+    ctx, calls = _explanation_context(
+        ctx,
+        tmp_path,
+        monkeypatch,
+        {"00000100": b"evidence-gate-explanation.v1\tabstain\trequired_evidence_invalid\n"},
+    )
+    report = dm.explain_result(res, req, ctx, cap)
+    baseline = _obj(report["baseline"])
+    assert report["validation_errors"] == []
+    assert _obj(baseline["inputs"])["all_required_valid"] is False
+    assert _obj(baseline["assessment"])["reasons"] == ["required_evidence_invalid"]
+    assert calls == ["00000100"]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        [],
+        {"unknown": True},
+        {"privacy_veto": 0},
+        {"uncertain": None},
+        {str(i): False for i in range(9)},
+    ],
+)
+def test_explanation_rejects_unbounded_or_non_boolean_hypotheses_before_execution(
+    changes: object, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, res, cap, ctx = _sample()
+    ctx, calls = _explanation_context(ctx, tmp_path, monkeypatch, {})
+    report = dm.explain_result(res, req, ctx, cap, hypothetical_changes=changes)
+    assert report["explanation_errors"] == ["policy.hypothetical_input"]
+    assert report["baseline"] is None
+    assert report["hypothetical"] is None
+    assert calls == []
+
+
+def test_explanation_missing_gate_is_explicit_without_changing_default_validation() -> None:
+    req, res, cap, ctx = _sample()
+    assert dm.validate_result(res, req, ctx, cap) == []
+    report = dm.explain_result(res, req, ctx, cap)
+    assert report["explanation_errors"] == ["policy.rust_gate_required"]
+    assert report["baseline"] is None
+
+
+def test_explanation_invalid_binding_never_executes_or_echoes_provider_data(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, _, cap, ctx = _sample()
+    ctx, calls = _explanation_context(ctx, tmp_path, monkeypatch, {})
+    report = dm.explain_result({"SYNTHETIC_PRIVATE_CANARY": "private"}, req, ctx, cap)
+    assert report["validation_errors"]
+    assert report["baseline"] is None
+    assert calls == []
+    assert "SYNTHETIC_PRIVATE_CANARY" not in str(report)
+
+
+def test_explanation_noop_reuses_assessment_without_mutable_aliases(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, res, cap, ctx = _sample()
+    ctx, calls = _explanation_context(
+        ctx,
+        tmp_path,
+        monkeypatch,
+        {"00001100": b"evidence-gate-explanation.v1\tcandidate_for_review\treview_candidate\n"},
+    )
+    report = dm.explain_result(res, req, ctx, cap, hypothetical_changes={})
+    baseline = _obj(report["baseline"])
+    hypothetical = _obj(report["hypothetical"])
+    assert calls == ["00001100"]
+    assert hypothetical["changes"] == []
+    _array(_obj(hypothetical["assessment"])["reasons"]).append("synthetic mutation")
+    assert _obj(baseline["assessment"])["reasons"] == ["review_candidate"]
+
+
+def test_explanation_hypothetical_disagreement_does_not_replace_baseline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, res, cap, ctx = _sample()
+    ctx, calls = _explanation_context(
+        ctx,
+        tmp_path,
+        monkeypatch,
+        {
+            "00001100": b"evidence-gate-explanation.v1\tcandidate_for_review\treview_candidate\n",
+            "00001101": b"evidence-gate-explanation.v1\tabstain\tuncertain\n",
+        },
+    )
+    report = dm.explain_result(res, req, ctx, cap, hypothetical_changes={"eligible_continue": True})
+    assert report["explanation_errors"] == ["hypothetical.policy.rust_gate_disagreement"]
+    assert _obj(_obj(report["baseline"])["assessment"])["disposition"] == "candidate_for_review"
+    assert report["hypothetical"] is None
+    assert calls == ["00001100", "00001101"]
+
+
+def test_explanation_native_failure_does_not_acquire_a_python_explanation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    req, res, cap, ctx = _sample()
+    ctx, calls = _explanation_context(ctx, tmp_path, monkeypatch, {"00001100": b"garbage\n"})
+    report = dm.explain_result(res, req, ctx, cap, hypothetical_changes={"eligible_continue": True})
+    assert report["explanation_errors"] == ["policy.rust_gate_output"]
+    assert report["baseline"] is None
+    assert report["hypothetical"] is None
+    assert calls == ["00001100"]

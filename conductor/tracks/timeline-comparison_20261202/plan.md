@@ -131,3 +131,15 @@ window API alone does not implement this application's bitemporal contract.
 Retraction, proof completeness and unsupported-mode behavior must pass the
 same frozen fixtures before any matched learned comparison. This remains
 source-inspected planning under Track 12/13/20, not a new native experiment.
+
+## Scoped decision-view explanation continuation
+
+- [x] Add a read-only explanation to the existing D3 recipient/cutoff replay path,
+  showing only visible source-version and clock bindings.
+- [x] Verify replay binding, future/revision noninterference and generic absent-view
+  responses with synthetic tests; preserve the existing packet and filtering rules.
+- [ ] Record supported hosted qualification and consumer receiving evidence.
+
+The [shared context pack](../../context-packs/dm02-explanations.md) coordinates
+this small read API with DM02 explanations. It does not add a temporal engine,
+broaden a recipient view, or qualify a learned/clinical timeline capability.
