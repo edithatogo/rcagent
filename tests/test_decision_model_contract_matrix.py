@@ -233,7 +233,7 @@ def test_optional_rust_gate_receives_trusted_policy_flags(
         return native_error
 
     monkeypatch.setattr(dm, "verify_rust_gate", verify)
-    expected_errors = [] if native_error is None else [native_error]
+    expected_errors: list[str] = [] if native_error is None else [native_error]
     assert dm.validate_result(result, request, context, capability) == expected_errors
     assert calls == [(False, True, False, False, True, True, False, True)]
 

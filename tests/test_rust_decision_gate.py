@@ -6,15 +6,17 @@ import subprocess
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest import TestCase
+from typing import cast
 from unittest.mock import patch
+
+import pytest
 
 from tools.rust_decision_gate import RustGate, verify_rust_gate
 
 FLAGS = (False, False, False, False, True, True, False, False)
 
 
-class TestRustDecisionGate(TestCase):
+class TestRustDecisionGate:
     def test_matching_output_sends_only_checked_flags(self) -> None:
         with TemporaryDirectory() as directory:
             executable = Path(directory) / "synthetic-gate"
@@ -31,8 +33,11 @@ class TestRustDecisionGate(TestCase):
                 stdin: int,
             ) -> subprocess.CompletedProcess[bytes]:
                 assert argv == [str(executable), "rcagent-dm02-gate-v1", "00001100"]
-                assert capture_output is True and check is False and timeout == 2.0
-                assert env == {} and stdin == subprocess.DEVNULL
+                assert capture_output is True
+                assert check is False
+                assert timeout == 2.0
+                assert env == {}
+                assert stdin == subprocess.DEVNULL
                 return subprocess.CompletedProcess(argv, 0, b"candidate_for_review\n", b"")
 
             with patch("tools.rust_decision_gate.subprocess.run", new=process):
@@ -44,27 +49,45 @@ class TestRustDecisionGate(TestCase):
             executable.write_bytes(b"wrong executable")
             gate = RustGate(executable, "0" * 64)
             with patch("tools.rust_decision_gate.subprocess.run", side_effect=AssertionError):
-                assert verify_rust_gate(gate, FLAGS, "candidate_for_review") == "policy.rust_gate_identity"
+                diagnostic = verify_rust_gate(gate, FLAGS, "candidate_for_review")
+                assert diagnostic == "policy.rust_gate_identity"
 
     def test_missing_binary_never_falls_back(self) -> None:
         with TemporaryDirectory() as directory:
             gate = RustGate(Path(directory) / "missing", "0" * 64)
-            assert verify_rust_gate(gate, FLAGS, "candidate_for_review") == "policy.rust_gate_identity"
+            diagnostic = verify_rust_gate(gate, FLAGS, "candidate_for_review")
+            assert diagnostic == "policy.rust_gate_identity"
 
-    def test_missing_or_extra_flags_are_rejected(self) -> None:
+    def test_missing_extra_or_non_boolean_flags_are_rejected(self) -> None:
         with TemporaryDirectory() as directory:
             gate = RustGate(Path(directory) / "missing", "0" * 64)
-            for flags in (FLAGS[:-1], (*FLAGS, False)):
-                assert verify_rust_gate(gate, flags, "candidate_for_review") == "policy.rust_gate_input"
+            invalid_type = cast(tuple[bool, ...], (1, *FLAGS[1:]))
+            for flags in (FLAGS[:-1], (*FLAGS, False), invalid_type):
+                diagnostic = verify_rust_gate(gate, flags, "candidate_for_review")
+                assert diagnostic == "policy.rust_gate_input"
 
     def test_invalid_configuration_is_rejected(self) -> None:
         for executable, digest in ((Path("relative"), "0" * 64), (Path.cwd(), "bad")):
-            try:
+            with pytest.raises(
+                ValueError, match="^Rust gate requires an absolute path and SHA-256$"
+            ):
                 RustGate(executable, digest)
-            except ValueError as error:
-                assert str(error) == "Rust gate requires an absolute path and SHA-256"
-            else:
-                raise AssertionError("invalid configuration was accepted")
+
+    def test_unreadable_binary_never_executes(self) -> None:
+        with TemporaryDirectory() as directory:
+            executable = Path(directory) / "synthetic-gate"
+            executable.write_bytes(b"synthetic executable identity")
+            gate = RustGate(executable, sha256(executable.read_bytes()).hexdigest())
+            with patch("pathlib.Path.open", side_effect=PermissionError("unreadable")):
+                diagnostic = verify_rust_gate(gate, FLAGS, "candidate_for_review")
+                assert diagnostic == "policy.rust_gate_identity"
+
+    def test_symlink_is_not_a_pinned_binary(self) -> None:
+        with TemporaryDirectory() as directory:
+            gate = RustGate(Path(directory) / "symlink", "0" * 64)
+            with patch("pathlib.Path.is_symlink", return_value=True):
+                diagnostic = verify_rust_gate(gate, FLAGS, "candidate_for_review")
+                assert diagnostic == "policy.rust_gate_identity"
 
     def test_failure_output_and_disagreement_are_distinct(self) -> None:
         cases = (

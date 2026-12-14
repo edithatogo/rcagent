@@ -77,7 +77,14 @@ mod tests {
 
     #[test]
     fn malformed_flags_never_acquire_defaults() {
-        for value in ["", "0000110", "000011000", "0000true", "0000110x", "０000110"] {
+        for value in [
+            "",
+            "0000110",
+            "000011000",
+            "0000true",
+            "0000110x",
+            "０000110",
+        ] {
             assert!(parse_flags(value).is_none());
         }
     }
