@@ -65,7 +65,7 @@ jobs:
           cargo test --locked
           cargo build --locked
 
-      - name: Compare all 256 inputs with the frozen Python oracle
+      - name: Compare both protocols over 256 inputs and independent reason cases
         env:
           PYTHONPATH: .
         run: |

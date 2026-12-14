@@ -471,6 +471,73 @@ def retrieve_decision_evidence(case: object, packet: object, query: object) -> l
     ]
 
 
+def _clock_explanation(clock: ClockSummary) -> JsonObject:
+    windows = clock["windows"]
+    return {
+        "status": clock["status"],
+        "latest_possible_utc": max(window["end"] for window in windows) if windows else None,
+    }
+
+
+def explain_decision_evidence(case: object, packet: object, event_id: object) -> JsonObject:
+    """Explain membership using only the replayed recipient/cutoff decision view.
+
+    This reports declared source-version entitlement and clock bounds, not proof
+    of delivery, comprehension or clinical truth. Missing, future and unentitled
+    events share one answer; neither hidden identity nor exclusion reason escapes.
+    """
+    expected = _replayed(case, packet)
+    identity = _text(event_id, "event_id")
+    report: JsonObject = {
+        "schema_version": "faw10-d3-explanation-1.0",
+        "view_fingerprint": expected["view_fingerprint"],
+        "recipient_id": expected["recipient_id"],
+        "cutoff_utc": expected["cutoff_utc"],
+        "authorises_action": False,
+        "source_entitlement_basis": expected["source_entitlement_basis"],
+        "event_labels_basis": expected["event_labels_basis"],
+        "status": "not_in_decision_view",
+        "source_binding": None,
+        "clocks": None,
+        "reason_codes": ["not_in_decision_view"],
+    }
+    event = next((event for event in expected["events"] if event["event_id"] == identity), None)
+    if event is None:
+        return report
+    evidence = event["evidence"]
+    report.update(
+        {
+            "status": "visible",
+            "event_id": event["event_id"],
+            "binding_id": event["binding_id"],
+            "source_binding": {
+                "source_id": evidence["source_id"],
+                "source_version": evidence["source_version"],
+                "source_sha256": evidence["source_sha256"],
+                "coordinate_system": evidence["coordinate_system"],
+                "start_byte": evidence["start_byte"],
+                "end_byte": evidence["end_byte"],
+            },
+            "clocks": {
+                "availability": _clock_explanation(event["availability"]),
+                "recording": _clock_explanation(event["recording_time"]),
+                "event": _clock_explanation(event["event_time"]),
+            },
+            "reason_codes": [
+                "source_version_entitled_at_cutoff",
+                "recipient_availability_before_cutoff",
+                "recording_time_before_cutoff"
+                if event["recording_time"]["active_assertion_ids"]
+                else "recording_time_not_asserted",
+                "event_time_before_cutoff"
+                if event["event_time"]["windows"] is not None
+                else "event_time_unknown_non_outcome",
+            ],
+        }
+    )
+    return report
+
+
 def verify_decision_claim(
     case: object, packet: object, event_id: object, statement: object
 ) -> bool:

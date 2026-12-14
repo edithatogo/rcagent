@@ -1,11 +1,49 @@
 #![forbid(unsafe_code)]
 
-use evidence_gate::{gate_disposition, GateInput};
+use evidence_gate::{
+    explain_disposition, gate_disposition, GateInput, EXPLANATION_CONTRACT_VERSION,
+};
 use std::env;
 use std::io::{self, Write};
 use std::process::ExitCode;
 
 const PROTOCOL: &str = "rcagent-dm02-gate-v1";
+const EXPLANATION_PROTOCOL: &str = "rcagent-dm02-explain-v1";
+
+#[derive(Debug, PartialEq, Eq)]
+enum Protocol {
+    Disposition,
+    Explanation,
+}
+
+fn parse_protocol(value: &str) -> Option<Protocol> {
+    match value {
+        PROTOCOL => Some(Protocol::Disposition),
+        EXPLANATION_PROTOCOL => Some(Protocol::Explanation),
+        _ => None,
+    }
+}
+
+fn format_result(protocol: Protocol, input: GateInput) -> String {
+    match protocol {
+        Protocol::Disposition => gate_disposition(input).as_str().to_owned(),
+        Protocol::Explanation => {
+            let assessment = explain_disposition(input);
+            let reasons = assessment
+                .reasons
+                .iter()
+                .map(|reason| reason.as_str())
+                .collect::<Vec<_>>()
+                .join(",");
+            format!(
+                "{}\t{}\t{}",
+                EXPLANATION_CONTRACT_VERSION,
+                assessment.disposition.as_str(),
+                reasons
+            )
+        }
+    }
+}
 
 fn parse_flags(value: &str) -> Option<GateInput> {
     let bytes = value.as_bytes();
@@ -26,14 +64,20 @@ fn parse_flags(value: &str) -> Option<GateInput> {
 
 fn main() -> ExitCode {
     let mut arguments = env::args_os().skip(1);
-    let protocol = arguments.next();
+    let protocol = arguments
+        .next()
+        .as_deref()
+        .and_then(|value| value.to_str())
+        .and_then(parse_protocol);
     let flags = arguments.next();
-    if protocol.as_deref().and_then(|value| value.to_str()) != Some(PROTOCOL)
-        || arguments.next().is_some()
-    {
+    if arguments.next().is_some() {
         eprintln!("expected rcagent-dm02-gate-v1 and exactly eight Boolean bits");
         return ExitCode::from(2);
     }
+    let Some(protocol) = protocol else {
+        eprintln!("expected rcagent-dm02-gate-v1 and exactly eight Boolean bits");
+        return ExitCode::from(2);
+    };
     let Some(input) = flags
         .as_deref()
         .and_then(|value| value.to_str())
@@ -42,7 +86,7 @@ fn main() -> ExitCode {
         eprintln!("expected rcagent-dm02-gate-v1 and exactly eight Boolean bits");
         return ExitCode::from(2);
     };
-    match writeln!(io::stdout().lock(), "{}", gate_disposition(input).as_str()) {
+    match writeln!(io::stdout().lock(), "{}", format_result(protocol, input)) {
         Ok(()) => ExitCode::SUCCESS,
         Err(_) => ExitCode::FAILURE,
     }
@@ -50,7 +94,28 @@ fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
-    use super::parse_flags;
+    use super::{format_result, parse_flags, parse_protocol, Protocol};
+
+    #[test]
+    fn explanation_is_an_explicit_versioned_route() {
+        assert_eq!(
+            parse_protocol("rcagent-dm02-gate-v1"),
+            Some(Protocol::Disposition)
+        );
+        assert_eq!(
+            parse_protocol("rcagent-dm02-explain-v1"),
+            Some(Protocol::Explanation)
+        );
+        for unknown in ["", "explain", "rcagent-dm02-gate-v2"] {
+            assert!(parse_protocol(unknown).is_none());
+        }
+        let input = parse_flags("11111111").unwrap();
+        assert_eq!(format_result(Protocol::Disposition, input), "abstain");
+        assert_eq!(
+            format_result(Protocol::Explanation, input),
+            "evidence-gate-explanation.v1\tabstain\tprivacy_veto,authority_veto"
+        );
+    }
 
     #[test]
     fn each_position_has_one_explicit_meaning() {
