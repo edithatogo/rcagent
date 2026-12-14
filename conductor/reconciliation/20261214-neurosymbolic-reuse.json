@@ -8,7 +8,7 @@
   "related_owners": ["Track 12 science", "Track 20 timeline comparison"],
   "provider": {
     "repository": "edithatogo/repository-standards",
-    "revision": "690b81aabd23c0cfd99ef2b3a230807ac207e5e7",
+    "revision": "45a7726d06d90de487e44ddbb58e6aaf170e8928",
     "crate": "evidence-gate",
     "version": "0.1.0",
     "contract": "evidence-gate.v1"
@@ -19,11 +19,36 @@
     "source_sha256": "171f198b334bdf54f510e9131362620503669c67e0b0e5694cd211751b38d8e0"
   },
   "local_observations": {
+    "source_revision": "a2b45cd29f06eb9dff4be67f837da29c53229a0d",
     "python_version": "3.12.16",
     "command": "python -m unittest discover -s tests -p test_rust_decision_gate.py -v",
     "tests_passed": 7,
     "native_execution": false,
     "full_locked_validation": "unavailable"
+  },
+  "intermediate_hosted_observations": [
+    {
+      "source_revision": "39d03700ce4c70a48174980f0bb1c177e7513528",
+      "provider_revision": "690b81aabd23c0cfd99ef2b3a230807ac207e5e7",
+      "run_url": "https://github.com/edithatogo/rcagent/actions/runs/49298491849",
+      "native_result": "passed",
+      "rust_parser_tests_passed": 2,
+      "native_boolean_cases_passed": 256,
+      "python_quality_result": "failed_test_regex_style",
+      "artifact_id": 16757030246,
+      "artifact_sha256": "9d11a413c5728bddfdd46735646cefda42f419c7b557e7866ea51a8da823cd51"
+    }
+  ],
+  "focused_local_followup": {
+    "python_version": "3.14.5",
+    "dependency_scope": "declared_top_level_pins_not_full_project_lock",
+    "command": "python -m pytest tests/test_rust_decision_gate.py tests/test_decision_model_contract_matrix.py -q",
+    "tests_passed": 136,
+    "ruff_version": "0.17.4",
+    "ty_version": "0.0.108",
+    "basedpyright_version": "1.40.2",
+    "changed_python_lint_and_typing": "passed",
+    "native_execution": false
   },
   "hosted_requirements": {
     "workflow": ".github/workflows/rust-decision-gate.yml",

@@ -212,3 +212,26 @@ Privacy/authority vetoes, source conflicts, missing evidence, calibration and
 bounded continuation keep their existing precedence. Future uncertainty,
 temporal and entailment backends require explicit source/rule/runtime bindings,
 truth-status preservation and exact-revision conformance before selection.
+
+### Prospective relational reasoning and proof receipts
+
+Extend the existing evidence contract only when a task needs multi-step
+source-bound derivation or retraction. A bounded challenger should derive a
+claim from two independent supports, retract each separately and then both,
+and preserve the rule, source/view, observation status and receipt identity at
+every step. Negative and unobserved premises must stay distinct; inconsistent
+sources must retain both supports and trigger review. Reject stale conclusions,
+unexplained duplicate-source merges, silent proof truncation and timeout-as-false.
+The benefit to establish is fewer stale or unsupported claims than the current
+bounded implementation, with exact replay and acceptable measured cost.
+
+For that demonstrated requirement, compare one native challenger with the
+current rules: Lemmalog's Boolean derivation path, or Kolibrie core if the task
+actually needs RDF terms and stream windows. Keep source receipts authoritative
+and disable optional model features. Neither replaces DM02's final gate or
+qualifies source truth. Do not rely on Lemmalog's default confidence/aggregate
+annotations, and do not request Kolibrie's unsupported cross-window DRed proof
+combination. These candidates are source-inspected only, with no build,
+benchmark or repository dependency added. Exact pins, observed limits and
+decisive tests are recorded in the
+[capability follow-up](../../reconciliation/20261214-neurosymbolic-reuse.md#prospective-capability-follow-up).

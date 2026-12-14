@@ -49,7 +49,7 @@ def main() -> None:
                 "binary_sha256": binary_hash,
                 "oracle_source_sha256": oracle_hash,
                 "oracle_revision": "379669bbe71495bae9542cd4afa04dbd3edf7afc",
-                "policy_provider_revision": "690b81aabd23c0cfd99ef2b3a230807ac207e5e7",
+                "policy_provider_revision": "45a7726d06d90de487e44ddbb58e6aaf170e8928",
                 "policy_contract": "evidence-gate.v1",
                 "python": sys.version,
                 "source_truth_verified": False,

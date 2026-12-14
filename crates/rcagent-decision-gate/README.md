@@ -1,7 +1,7 @@
 # Optional DM02 Rust gate
 
 This executable adapts the shared, dependency-free
-[`evidence-gate` policy](https://github.com/edithatogo/repository-standards/tree/690b81aabd23c0cfd99ef2b3a230807ac207e5e7/crates/evidence-gate)
+[`evidence-gate` policy](https://github.com/edithatogo/repository-standards/tree/45a7726d06d90de487e44ddbb58e6aaf170e8928/crates/evidence-gate)
 to rcagent's existing DM02 result validator. Cargo pins that complete revision.
 It implements no model, solver, evidence parser or second result validator.
 The existing Python gate remains an independent, frozen comparison oracle.

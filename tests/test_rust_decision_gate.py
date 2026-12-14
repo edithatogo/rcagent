@@ -69,7 +69,7 @@ class TestRustDecisionGate:
     def test_invalid_configuration_is_rejected(self) -> None:
         for executable, digest in ((Path("relative"), "0" * 64), (Path.cwd(), "bad")):
             with pytest.raises(
-                ValueError, match="^Rust gate requires an absolute path and SHA-256$"
+                ValueError, match=r"^Rust gate requires an absolute path and SHA-256$"
             ):
                 RustGate(executable, digest)
 
