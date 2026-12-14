@@ -24,6 +24,7 @@ from jsonschema.exceptions import ValidationError
 from tools.evidence_core import fingerprint
 from tools.evidence_ports import Operation, OperationResult
 from tools.json_shapes import JsonObject, is_array, is_object, object_rows, require_object
+from tools.rust_decision_gate import RustGate, verify_rust_gate
 
 SCHEMA_PATH = Path(__file__).parents[1] / "conductor/schemas/decision-models-0.1.schema.json"
 SCHEMA_VERSION = "decision-models/0.1"
@@ -123,6 +124,7 @@ class ContractContext:
     trusted_candidate_sets: Mapping[str, str] = field(default_factory=dict[str, str])
     trusted_rubrics: Mapping[str, str] = field(default_factory=dict[str, str])
     trusted_fields: frozenset[str] = frozenset()
+    rust_gate: RustGate | None = None
 
 
 def _unique_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -671,15 +673,33 @@ def validate_result(
             for a in answers
         )
     )
+    all_required_valid = not errors and res["status"] == "ok"
     expected_disposition = gate_disposition(
         hard_review=context.hard_review,
         source_conflict=context.source_conflict,
         privacy_veto=context.privacy_veto,
         authority_veto=context.authority_veto,
-        all_required_valid=not errors and res["status"] == "ok",
+        all_required_valid=all_required_valid,
         calibrated=calibrated_ok,
         eligible_continue=context.eligible_continue,
     )
+    if context.rust_gate is not None:
+        native_error = verify_rust_gate(
+            context.rust_gate,
+            (
+                context.hard_review,
+                context.source_conflict,
+                context.privacy_veto,
+                context.authority_veto,
+                all_required_valid,
+                calibrated_ok,
+                False,
+                context.eligible_continue,
+            ),
+            expected_disposition,
+        )
+        if native_error is not None:
+            errors.append(native_error)
     if policy["disposition"] != expected_disposition:
         errors.append("policy.disposition_override")
     return sorted(set(errors))

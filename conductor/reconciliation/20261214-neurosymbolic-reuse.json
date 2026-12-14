@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-14",
+  "repository": "edithatogo/rcagent",
+  "base_revision": "379669bbe71495bae9542cd4afa04dbd3edf7afc",
+  "archived_at_start": false,
+  "scope": "optional_dm02_native_parity_guard",
+  "owners": ["Track 13 assurance", "Track 17 decision models"],
+  "related_owners": ["Track 12 science", "Track 20 timeline comparison"],
+  "provider": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "690b81aabd23c0cfd99ef2b3a230807ac207e5e7",
+    "crate": "evidence-gate",
+    "version": "0.1.0",
+    "contract": "evidence-gate.v1"
+  },
+  "oracle": {
+    "path": "tools/decision_model_contracts.py",
+    "function": "gate_disposition",
+    "source_sha256": "171f198b334bdf54f510e9131362620503669c67e0b0e5694cd211751b38d8e0"
+  },
+  "local_observations": {
+    "python_version": "3.12.16",
+    "command": "python -m unittest discover -s tests -p test_rust_decision_gate.py -v",
+    "tests_passed": 7,
+    "native_execution": false,
+    "full_locked_validation": "unavailable"
+  },
+  "hosted_requirements": {
+    "workflow": ".github/workflows/rust-decision-gate.yml",
+    "toolchain": "1.100.1",
+    "platform": "Linux x64",
+    "boolean_cases": 256,
+    "source_msrv": "1.74",
+    "msrv_tested": false,
+    "native_result": "pending_exact_head_evidence",
+    "python_quality_result": "pending_exact_head_evidence"
+  },
+  "model_executed": false,
+  "source_truth_verified": false,
+  "clinical_qualification": false,
+  "default_runtime_changed": false,
+  "rollback": "Remove trusted broker opt-in configuration; retain failure and historical receipts."
+}

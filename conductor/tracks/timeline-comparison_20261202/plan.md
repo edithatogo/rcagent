@@ -94,3 +94,21 @@ gates, Codecov patch coverage, and applicable privacy/security checks. Its
 [receiving record](../../reconciliation/20261202-execution-followup.md) preserves
 local failures, intermediate patch-gate failure and empirical limits. The source
 feature branch and clean implementation worktrees have been pruned.
+
+## 14 December 2026 — reuse and robustness follow-up
+
+The [shared Rust policy increment](../../reconciliation/20261214-neurosymbolic-reuse.md)
+belongs to DM02 and does not retrofit the learned timeline experiments or alter
+their receipts. Track 20 retains the source-bound event/time/availability
+contract and the existing rules/encoder/generative comparison. Unknown,
+negative, unavailable and conflicting evidence remain distinguishable; all
+unknown overclaims and invalid generated cases remain in their denominators.
+
+Keep Python `graphlib` for the present DAG check and the small audited temporal
+domain rules. Add a maintained solver only if a specified interval/partial-order
+case exceeds those rules and exact-revision tests show improved handling of
+inconsistency, incomplete time and solver `unknown`. Prefer a qualified Rust
+adapter for new reusable deterministic work; retained Python packages must have
+a concrete model/data integration role. A future shared-gate consumer requires
+its own source/view binding and parity receipt before joining the matched
+experiment. No new model call, metric or component admission is recorded here.

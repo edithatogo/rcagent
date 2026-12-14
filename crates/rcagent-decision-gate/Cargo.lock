@@ -1,0 +1,14 @@
+# Pinned dependency graph; cargo --locked in CI verifies this source receipt.
+version = 3
+
+[[package]]
+name = "evidence-gate"
+version = "0.1.0"
+source = "git+https://github.com/edithatogo/repository-standards?rev=690b81aabd23c0cfd99ef2b3a230807ac207e5e7#690b81aabd23c0cfd99ef2b3a230807ac207e5e7"
+
+[[package]]
+name = "rcagent-decision-gate"
+version = "0.1.0"
+dependencies = [
+ "evidence-gate",
+]

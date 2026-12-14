@@ -1,0 +1,82 @@
+name: Optional Rust decision gate
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/rust-decision-gate.yml"
+      - "crates/rcagent-decision-gate/**"
+      - "tools/decision_model_contracts.py"
+      - "tools/rust_decision_gate.py"
+      - "tests/test_decision_model_contract_matrix.py"
+      - "tests/test_rust_decision_gate.py"
+      - "conductor/schemas/decision-models-0.1.schema.json"
+      - "pyproject.toml"
+      - "uv.lock"
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/rust-decision-gate.yml"
+      - "crates/rcagent-decision-gate/**"
+      - "tools/decision_model_contracts.py"
+      - "tools/rust_decision_gate.py"
+      - "tests/test_decision_model_contract_matrix.py"
+      - "tests/test_rust_decision_gate.py"
+      - "conductor/schemas/decision-models-0.1.schema.json"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  parity:
+    name: Native DM02 parity (Linux x64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Install existing locked validation dependencies
+        run: |
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          uv sync --locked --extra validate
+
+      - name: Check and compile the pinned shared policy
+        working-directory: crates/rcagent-decision-gate
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          cargo build --locked
+
+      - name: Compare all 256 inputs with the frozen Python oracle
+        env:
+          PYTHONPATH: .
+        run: |
+          mkdir -p quality-artifacts/rust-decision-gate
+          rustc -Vv > quality-artifacts/rust-decision-gate/compiler.txt
+          uv run --no-sync python crates/rcagent-decision-gate/tests/check_dm02_parity.py crates/rcagent-decision-gate/target/debug/rcagent-decision-gate > quality-artifacts/rust-decision-gate/parity.json
+
+      - name: Preserve synthetic software evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rust-decision-gate-parity
+          path: quality-artifacts/rust-decision-gate/
+          if-no-files-found: error
+          retention-days: 14

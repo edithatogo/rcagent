@@ -1,6 +1,6 @@
 # ADR 0013: Assess selective Rust adoption for evidence integrity and local execution
 
-- Status: recommended bounded spike; no Rust migration implemented or runtime qualified
+- Status: bounded optional Rust spike in source; qualification tracked separately
 - Date: 2026-11-13
 - Owners: Track 13 assurance and Track 12 component contracts
 - Scope: memory/resource control, typed deterministic boundaries, local worker and reuse
@@ -38,7 +38,25 @@ If adopted, require rustfmt, clippy with warnings denied, cargo test, proptest, 
 
 Version the contract independently of language. Keep Python as the parity oracle during the spike; do not silently fall back across a privacy boundary. Feature-disable or remove the Rust adapter if parity/resource/security gates fail. A full rewrite or new distribution surface is a later evidence-backed decision, not implied by this ADR.
 
-## Sources
+## 14 December 2026 implementation amendment
+
+The owner's Rust-first direction selects a small reusable deterministic policy
+boundary. [`crates/rcagent-decision-gate`](../../crates/rcagent-decision-gate/README.md)
+consumes the shared `evidence-gate` crate from repository-standards at an exact
+revision. Necessary Python glue integrates it into the existing DM02 validator;
+there is no new model, result validator, FFI framework or generic rule engine.
+The original Python disposition function remains byte-identical as an
+independent oracle. Opt-in native failures reject the result without fallback.
+
+This is source implementation of the bounded spike, not completion of the
+performance, device, deployment or clinical gates above. The native lane checks
+all 256 Boolean inputs on Rust 1.100.1/Linux x64; actual results belong to its
+exact-head receipt. Keep existing Python model adapters and domain invariants
+until an equivalent qualified Rust/upstream component satisfies their contract.
+The [reconciliation](../reconciliation/20261214-neurosymbolic-reuse.md) records
+ownership, qualification limits and the remaining reuse decisions.
+
+## Original assessment sources
 
 - S1: Rust Book, What is Ownership?, checked 13 November 2026: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
 - S2: Rust Book, Unsafe Rust: https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html

@@ -194,3 +194,21 @@ of newly admitted models. No new egress, spend or model inference authorized.
 
 This is a prospective Conductor amendment; no new completion tick, API
 call, fixture output, credential, charge, or clinical capability claim.
+
+## 14 December 2026 — optional shared Rust policy consumer
+
+The owner's Rust-first reuse direction adds a bounded DM02 implementation at
+the existing `validate_result` seam. A broker-selected, digest-checked local
+binary consumes the shared repository-standards `evidence-gate` crate. Source
+and identity validation stay in their current owner; only eight trusted facts
+cross the boundary. Native failure or disagreement invalidates the result.
+The original Python gate is a frozen independent oracle, with all 256 Boolean
+inputs compared by the native CI lane. The
+[reconciliation](../../reconciliation/20261214-neurosymbolic-reuse.md) separates
+source completion, actual CI evidence and deployment qualification.
+
+This does not complete DM02.3's other shared mappings or admit DM03/04 models.
+Privacy/authority vetoes, source conflicts, missing evidence, calibration and
+bounded continuation keep their existing precedence. Future uncertainty,
+temporal and entailment backends require explicit source/rule/runtime bindings,
+truth-status preservation and exact-revision conformance before selection.
