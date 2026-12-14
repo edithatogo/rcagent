@@ -63,6 +63,13 @@ in progress for broader clinical, frontier and target-device qualification.
 
 ## Execution Records
 
+The [14 December neurosymbolic reuse increment](./reconciliation/20261214-neurosymbolic-reuse.md)
+adds an opt-in Rust consumer at the existing DM02 policy seam. The shared
+policy comes from repository-standards; Python retains source/identity checks
+and an unchanged comparison oracle. Source integration, exact-head native
+parity and clinical qualification remain separate states. Broader temporal
+reasoning and solver selection stay with the existing Track 12/13/17/20 owners.
+
 The [13 December open-PR integration](./reconciliation/20261213-open-pr-integration.md)
 and [machine record](./reconciliation/20261213-open-pr-integration.json) reconcile
 the remaining CTG, policy/death-review, maintenance and decision-model PRs into
@@ -107,3 +114,4 @@ The [SAGO reference continuation](./reconciliation/20261202-obs-chart-reference.
 records the completed adapter merge and a separate exact-source blank-form
 structure probe. Reference structure, synthetic marks and clinical handwriting
 retain distinct acceptance evidence.
+

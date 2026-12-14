@@ -94,3 +94,40 @@ gates, Codecov patch coverage, and applicable privacy/security checks. Its
 [receiving record](../../reconciliation/20261202-execution-followup.md) preserves
 local failures, intermediate patch-gate failure and empirical limits. The source
 feature branch and clean implementation worktrees have been pruned.
+
+## 14 December 2026 — reuse and robustness follow-up
+
+The [shared Rust policy increment](../../reconciliation/20261214-neurosymbolic-reuse.md)
+belongs to DM02 and does not retrofit the learned timeline experiments or alter
+their receipts. Track 20 retains the source-bound event/time/availability
+contract and the existing rules/encoder/generative comparison. Unknown,
+negative, unavailable and conflicting evidence remain distinguishable; all
+unknown overclaims and invalid generated cases remain in their denominators.
+
+Keep Python `graphlib` for the present DAG check and the small audited temporal
+domain rules. Add a maintained solver only if a specified interval/partial-order
+case exceeds those rules and exact-revision tests show improved handling of
+inconsistency, incomplete time and solver `unknown`. Prefer a qualified Rust
+adapter for new reusable deterministic work; retained Python packages must have
+a concrete model/data integration role. A future shared-gate consumer requires
+its own source/view binding and parity receipt before joining the matched
+experiment. No new model call, metric or component admission is recorded here.
+
+### Prospective known-at and effective-time reasoning
+
+A future bounded temporal challenger must distinguish when an event is said to
+have occurred from when its evidence became available. Test a late-arriving
+correction that changes a retrospective timeline without rewriting the earlier
+decision-time packet; source retraction; overlapping and uncertain intervals;
+an absent timestamp versus an explicit negative; two conflicting source clocks;
+and expiration followed by insertion. Preserve case/view/source and both time
+axes in every derived claim and proof receipt. Measure stale conclusions,
+future-information leakage and unknown overclaims against the current rules.
+
+Use existing `graphlib` and domain validators for the present cases. If scoped
+relational updates become necessary, compare a Boolean Lemmalog challenger;
+select Kolibrie core instead only for an actual RDF/window requirement. Its
+window API alone does not implement this application's bitemporal contract.
+Retraction, proof completeness and unsupported-mode behavior must pass the
+same frozen fixtures before any matched learned comparison. This remains
+source-inspected planning under Track 12/13/20, not a new native experiment.

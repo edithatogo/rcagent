@@ -206,3 +206,16 @@ Every public release or registry submission is an owner decision. No credentials
 ## Cognitive-autopsy component research: reuse candidates
 
 The 2026-11-07 refinement chooses thin optional adapters for conventional spaCy/medspaCy and scikit-learn baselines, upstream Rust4PM process analysis, existing local JSON Schema/SQLite checks, and sibling citation/search contracts. PM4Py and PROVED remain optional comparisons with distinct licence/maintenance constraints. No packages were installed or runtime dependencies changed by this plan. Pin exact compatible revisions during implementation, demonstrate parity before deleting duplicate generic code, and retain clinical provenance/availability invariants. See [verification and reuse](./research/cognitive-autopsy/verification-and-reuse.md).
+
+## Rust-first deterministic reuse — 14 December 2026
+
+New reusable deterministic policy work starts in Rust. The optional
+[DM02 consumer](../crates/rcagent-decision-gate/README.md) depends on the shared
+repository-standards `evidence-gate` crate at a complete Git revision. Existing
+Python source/schema validators and model packages remain necessary adapters;
+the Python policy remains an independent parity oracle during qualification.
+No solver, Python package, FFI package or model runtime is added. Native Rust
+1.100.1/Linux x64 parity, the ordinary Python Quality gate and empirical
+qualification have separate evidence. Broader Rust reuse is conditional on
+the exact contract and measured benefit recorded in
+[the implementation reconciliation](./reconciliation/20261214-neurosymbolic-reuse.md).

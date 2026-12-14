@@ -22,6 +22,7 @@ from jsonschema.exceptions import ValidationError
 from tools import decision_model_contracts as dm
 from tools.evidence_core import fingerprint
 from tools.json_shapes import JsonObject, is_array, require_object
+from tools.rust_decision_gate import RustGate
 
 
 class SchemaValidator(Protocol):
@@ -207,6 +208,34 @@ def _set_question(
     answer["kind"] = question["kind"]
     answer["output"] = output
     return replace(context, questions={str(question["question_id"]): str(question["kind"])})
+
+
+def test_optional_rust_gate_missing_binary_invalidates_result(tmp_path: Path) -> None:
+    request, result, capability, context = _sample()
+    context = replace(context, rust_gate=RustGate(tmp_path / "missing", "0" * 64))
+    assert dm.validate_result(result, request, context, capability) == ["policy.rust_gate_identity"]
+
+
+@pytest.mark.parametrize("native_error", [None, "policy.rust_gate_disagreement"])
+def test_optional_rust_gate_receives_trusted_policy_flags(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, native_error: str | None
+) -> None:
+    request, result, capability, context = _sample()
+    gate = RustGate(tmp_path / "synthetic-gate", "0" * 64)
+    context = replace(context, rust_gate=gate, source_conflict=True, eligible_continue=True)
+    _obj(result["policy"])["disposition"] = "escalate"
+    calls: list[tuple[bool, ...]] = []
+
+    def verify(configured: RustGate, flags: tuple[bool, ...], expected: str) -> str | None:
+        assert configured is gate
+        assert expected == "escalate"
+        calls.append(flags)
+        return native_error
+
+    monkeypatch.setattr(dm, "verify_rust_gate", verify)
+    expected_errors: list[str] = [] if native_error is None else [native_error]
+    assert dm.validate_result(result, request, context, capability) == expected_errors
+    assert calls == [(False, True, False, False, True, True, False, True)]
 
 
 def _common_question(context: dm.ContractContext, kind: str) -> JsonObject:
