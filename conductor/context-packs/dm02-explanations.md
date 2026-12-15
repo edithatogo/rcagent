@@ -344,3 +344,57 @@ by [central #460](https://github.com/edithatogo/repository-standards/issues/460)
 Those consumer checks are pending at this source checkpoint. No runner
 registration, credential, paid service or downloaded-image execution on an
 owner device is introduced.
+
+
+## Hosted profile withdrawal and bounded console repair — 15 December 2026
+
+The preceding hosted section records the attempted caller at PR #277 source
+`67ba1f9aba9ba2a4cae9b2ad9c7deaa557cca200`, not an accepted consumer cutover.
+Both actual source runs failed: [PR 49467052384](https://github.com/edithatogo/rcagent/actions/runs/49467052384)
+and [feature push 49467041487](https://github.com/edithatogo/rcagent/actions/runs/49467041487).
+They passed image controls and vulnerability review, then stopped at
+`hosted-sast/opengrep-findings`. The later consumer scanner-model check was not
+reached and no successful consumer receipt exists.
+
+An exact hash-verified Opengrep 2.0.0 replay with unchanged policy R covered
+467 of 467 non-Rust parent-index targets, with zero scanner errors and 30 findings
+in 24 files. Every affected file was byte-identical in base `36a0a47c` and the
+submitted source. This is pre-existing source behavior, not a blanket waiver or
+an observed data breach. Review separates raw-content console branches, bounded
+hash/count/status projections, broad `.text` matches and immutable research
+helpers. The latter retain their original source/checksum/run-plan identities.
+
+The unqualified caller is withdrawn, restoring the exact workflow bytes from
+`36a0a47c`, including provider `36362fa872e4ce747266a6e795fcefa3dd343f67`, triggers,
+job identity, read-only permissions and enforcement setting. The old optional
+self-hosted job remains incomplete. No scanner rule, ignore, admission, branch
+protection or required-check name changes. Existing pilot/advisory scans do not
+substitute for the failed whole-source profile. Central #460 records this concrete
+remaining control, as its original acceptance contract permits.
+
+The current engineering source also repairs a narrow console boundary in
+`tools/local_execution_probe.py`: `--receipt` is required before any probe call,
+the exclusive local file requests POSIX mode 0600, and stdout keeps only the
+existing status, receipt digest and `study_unlocked: false` projection. Raw stdout,
+loader diagnostics and local paths stay in the explicit receipt. The underlying
+probe, pins, source verification and prospective-freeze membership are unchanged.
+The [current runtime note](darwin-runtime-profile-20260830.md#current-console-boundary--15-december-2026)
+separates this repair from consumed historical study sources and results.
+
+Three focused controls failed before the repair, including missing-destination
+execution in both modes and permissive POSIX receipt mode. The repaired probe,
+prospective-freeze and Darwin-profile suites passed 125 tests using synthetic
+subprocesses only. Current full validation, final-source privacy, independent
+review and hosted/receiving checks remain required. The previous source's successful
+three-target native archive and four installed-wheel jobs remain exact historical
+evidence and do not predeclare the next source's checks.
+
+The unfrozen Sax source-acquisition helper also keeps detailed exception text in
+its existing local manifest and emits only the fixed `acquisition_failed` code
+on failure. Successful filenames/digests, all retries, file validation and exit
+codes are preserved. A synthetic multiline exception first failed the console
+regression; the repaired helper and its existing acquisition suite passed seven
+tests with network calls mocked. The eleven reviewed frozen evaluation helpers
+and their ten distinct checksum/run-plan files remain byte-identical to the
+attempted source. This narrow repair neither waives the other findings nor
+executes a source acquisition or scientific study.

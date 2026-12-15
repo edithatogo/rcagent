@@ -122,8 +122,9 @@ def main() -> int:
     args = parser.parse_args()
     records = acquire(args.output_dir)
     for record in records:
+        # Detailed exceptions stay in the local manifest, not public console output.
         print(f"{record['status']}: {record['filename']}: "
-              f"{record.get('sha256', record.get('error', ''))}")
+              f"{record.get('sha256', 'acquisition_failed')}")
     return 1 if any(r["status"] != "downloaded" for r in records) else 0
 
 

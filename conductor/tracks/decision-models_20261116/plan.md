@@ -305,3 +305,27 @@ authority checks remain unchanged. The implementation owner does not change
 security workflows; any separately allocated integration seam is recorded by
 its existing owner. The [context receipt](../../context-packs/dm02-explanations.md)
 separates actual local evidence from pending hosted acceptance.
+
+
+### Current scanner qualification outcome and console repair
+
+The actual attempted hosted caller at `67ba1f9a` failed both source scans at
+`hosted-sast/opengrep-findings`. The exact native diagnostic recovered 30 findings
+in 24 unchanged base files; frozen research helpers and current output contracts
+require separate treatment. Restore the exact previous caller and retain this
+concrete remaining control under #125/#207 and central #460. The queued optional
+self-hosted check is still incomplete. Neither passing pilot scans nor reviewed
+semantic explanations waive the failed whole-source profile.
+
+The same engineering package requires an explicit local receipt before the
+current capability probe runs, retaining only its existing closed console
+projection. The current runtime owner / #1 preserves historical freeze sources,
+protocols and results. No runtime/model admission or source-pin bypass follows.
+Fresh required source, privacy, review, native/Quality and receiving evidence
+remains necessary for this revised package.
+
+The unfrozen Sax downloader suppresses raw exception text from console output
+while retaining the original local manifest diagnostics, retries and verified
+success digests. Its synthetic regression and existing helper tests pass; frozen
+evaluation sources/checksums/plans remain unchanged. This repair does not admit
+the remaining hosted-scanner findings.

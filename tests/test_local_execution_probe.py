@@ -236,7 +236,8 @@ def test_profiled_cli_local_receipt_only(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     root, runtime, _ = admitted
-    install_process(monkeypatch, err=profiled)
+    output = b"synthetic captured output marker"
+    install_process(monkeypatch, out=output, err=profiled)
     path = tmp_path / "receipt.json"
     args = [
         "--model-root",
@@ -249,9 +250,18 @@ def test_profiled_cli_local_receipt_only(
     ]
     assert probe.main(args) == 0
     data = path.read_bytes()
-    summary = json.loads(capsys.readouterr().out)
+    console = capsys.readouterr()
+    summary = json.loads(console.out)
+    assert set(summary) == {"status", "receipt_sha256", "study_unlocked"}
     assert summary["receipt_sha256"] == hashlib.sha256(data).hexdigest()
     assert "raw_stderr_base64" not in summary
+    assert base64.b64encode(output).decode("ascii") not in console.out
+    assert "/synthetic-darwin/private-runtime" not in console.out
+    assert console.err == ""
+    assert base64.b64decode(json.loads(data)["stdout_base64"]) == output
+    assert base64.b64decode(json.loads(data)["dependency_profile"]["raw_stderr_base64"]) == profiled
+    if os.name != "nt":
+        assert path.stat().st_mode & 0o777 == 0o600
 
     def no_rerun(*_args: object, **_kwargs: object) -> Never:
         pytest.fail("no rerun")
@@ -259,6 +269,29 @@ def test_profiled_cli_local_receipt_only(
     monkeypatch.setattr(probe, "run_probe", no_rerun)
     assert probe.main(args) == 1
     assert path.read_bytes() == data
+
+
+@pytest.mark.parametrize("dependency_profile", [False, True])
+def test_cli_requires_receipt_before_execution(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    dependency_profile: bool,
+) -> None:
+    def forbidden(*_args: object, **_kwargs: object) -> Never:
+        pytest.fail("missing receipt destination must reject before model execution")
+
+    monkeypatch.setattr(probe, "run_probe", forbidden)
+    args = ["--model-root", str(tmp_path / "private-models")]
+    if dependency_profile:
+        args.append("--dependency-profile")
+    with pytest.raises(SystemExit) as error:
+        probe.main(args)
+    assert error.value.code == 2
+    console = capsys.readouterr()
+    assert console.out == ""
+    assert "--receipt" in console.err
+    assert str(tmp_path) not in console.err
 
 
 def test_cli_unwritable_receipt_fails(
@@ -494,14 +527,29 @@ def test_postrun_drift_fails(
 
 
 def test_cli_success_and_error(
-    admitted: Admitted, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    admitted: Admitted,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
 ) -> None:
     root, runtime, _ = admitted
     install_process(monkeypatch)
-    assert probe.main(["--model-root", str(root), "--runtime-path", str(runtime)]) == 0
+    assert (
+        probe.main(
+            [
+                "--model-root",
+                str(root),
+                "--runtime-path",
+                str(runtime),
+                "--receipt",
+                str(tmp_path / "success.json"),
+            ]
+        )
+        == 0
+    )
     assert json.loads(capsys.readouterr().out)["study_unlocked"] is False
     runtime.unlink()
-    assert probe.main(["--model-root", str(root)]) == 1
+    assert probe.main(["--model-root", str(root), "--receipt", str(tmp_path / "failure.json")]) == 1
     assert json.loads(capsys.readouterr().out)["status"] == "admission_failed"
     with pytest.raises(SystemExit) as exc:
         probe.main([])
