@@ -188,3 +188,31 @@ The strict local gate remains failed; no tests, skips or assertions were changed
 to accept this host. The submitted and receiving source still require the
 ordinary supported-host checks and all three actual native parity jobs. A
 successful local Linux run does not establish macOS or Windows qualification.
+
+### First hosted attempt and Windows checkout correction
+
+[PR #276](https://github.com/edithatogo/rcagent/pull/276), submitted head
+`e698b127c588be431f62caaae0cdff33858cb95e`, triggered
+[native run 49442185138](https://github.com/edithatogo/rcagent/actions/runs/49442185138).
+Linux and macOS parity passed. Windows
+[job 152194151287](https://github.com/edithatogo/rcagent/actions/runs/49442185138/job/152194151287)
+failed during the pinned provider checkout with libgit2's `path too long` error,
+before compiling the native gate or invoking either protocol. The failing path
+was 264 characters under the default `C:/Users/runneradmin/.cargo`, inside the
+provider's recursively fetched `publishing/arxiv/.repo-tools/sourceright`
+submodule. This is a retained failed attempt, not Windows parity evidence.
+
+The existing Windows job now enables Git's supported `core.longpaths` setting
+and uses the documented `CARGO_HOME` override at `C:/cargo` before the locked
+native checks. That shortens the observed failing path to 245 characters.
+See [Git for Windows long-path guidance](https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html)
+and [Cargo home documentation](https://doc.rust-lang.org/cargo/guide/cargo-home.html).
+This changes only the disposable Windows checkout environment. The provider
+revision, Cargo lock, recursive submodule retrieval, compiler, build/test/parity
+commands and all other target jobs remain unchanged. No dependency is copied,
+vendored or bypassed.
+
+Workflow parsing and `git diff --check` qualify this bounded source edit only.
+The local Linux full suite is not repeated for a Windows checkout-path repair;
+the next actual Windows build and adapter parity run is decisive. All target
+checks on the updated submitted and receiving source remain required.

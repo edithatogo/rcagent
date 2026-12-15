@@ -70,6 +70,12 @@ jobs:
           python -m pip install --disable-pip-version-check uv==0.13.8
           uv sync --locked --extra validate
 
+      - name: Prepare Windows dependency paths
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.longpaths true
+          echo "CARGO_HOME=C:/cargo" >> "$GITHUB_ENV"
+
       - name: Check and compile the pinned shared policy
         working-directory: crates/rcagent-decision-gate
         run: |
