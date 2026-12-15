@@ -127,15 +127,26 @@ existing locked `validate` extra, run:
 PYTHONPATH=. uv run --no-sync python crates/rcagent-decision-gate/tests/check_dm02_parity.py crates/rcagent-decision-gate/target/debug/rcagent-decision-gate
 ```
 
-The dedicated workflow uses Rust 1.100.1 on Linux x64 and compares every one of
-the 256 Boolean inputs through both protocols with the unchanged Python function at rcagent revision
-`379669bbe71495bae9542cd4afa04dbd3edf7afc`. It records the binary, oracle and
-provider identities and checks 12 independently authored reason cases, including
-competing lower-priority conditions. Rust unit tests cover explicit protocol
-selection, positional parsing and malformed inputs. The ordinary Quality
-workflow still owns Python contract, typing,
-security and coverage gates. A source declaration of Rust 1.74 is not an MSRV
-test result; other native platforms, performance and deployment are unqualified.
+On Windows, pass the executable's `.exe` suffix. The dedicated workflow builds
+with Rust 1.100.1 on each actual hosted Linux, macOS and Windows runner and uses
+this same checker and production subprocess adapter. Every target must compare
+all 256 Boolean inputs through both protocols with the unchanged Python function
+at rcagent revision `379669bbe71495bae9542cd4afa04dbd3edf7afc` and pass the 12
+independently authored reason cases, including competing lower-priority
+conditions. Rust unit tests also cover explicit protocol selection, positional
+parsing and malformed inputs. A failure on one target does not cancel the others.
+
+Each `rust-decision-gate-parity-<OS>-<architecture>` artifact contains `compiler.txt`
+with the actual compiler/host triple and `parity.json` with observed operating
+system, machine, Python, binary, oracle and provider identities. Keep the artifact
+with its exact workflow run and source revision. A matrix label is not a receipt:
+only a successful execution qualifies its observed host target. Other hardware,
+installation/distribution and actual user devices require their own evidence.
+The context pack records completed and pending target qualification separately.
+
+The ordinary Quality workflow still owns Python contract, typing, security and
+coverage gates. A source declaration of Rust 1.74 is not an MSRV test result;
+performance, model, clinical and operational deployment remain unqualified.
 
 The [original reconciliation](../../conductor/reconciliation/20261214-neurosymbolic-reuse.md)
 and [explanation continuation](../../conductor/context-packs/dm02-explanations.md)

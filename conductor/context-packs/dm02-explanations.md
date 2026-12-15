@@ -58,8 +58,8 @@ repository-standards remains in force; this increment adds no reasoning engine.
   native failure/disagreement, mutation resistance and hidden/future revisions.
 - [x] Run the locked focused and full quality checks and independent agent
   review; retain the local failures below without weakening tests or gates.
-- [ ] Pass supported hosted checks, publish the consumer and record its receiving
-  revision. Local qualification does not establish a hosted/merged state.
+- [x] Pass supported hosted checks, publish the consumer and record its receiving
+  revision. The receiving reconciliation below supplies the hosted evidence.
 
 ### Local execution receipt (14 December 2026)
 
@@ -100,3 +100,91 @@ receipts. Source declarations do not qualify other toolchains or deployment.
 Rollback removes only the additive read APIs and explanation protocol, or the
 broker can withdraw its optional native configuration. Existing validation,
 source gates, old wire receipts and historical studies remain authoritative.
+
+
+## Received explanation increment — 15 December 2026
+
+[PR #275](https://github.com/edithatogo/rcagent/pull/275) received qualified head
+`94ef16ce6ffeaf4178677bacfa16ed12c0a0f76a` as
+`4208e77be9eb0a23b2c4d6e0123f5b0d43b6d1b7`. Its receiving tree
+`1868b8c5e52e96af3fab236d5fa21318d759e2a1` matches the reviewed tree.
+All eight ordinary receiving push workflows passed, including
+[Quality](https://github.com/edithatogo/rcagent/actions/runs/49405395467),
+[Linux native parity](https://github.com/edithatogo/rcagent/actions/runs/49405395554),
+[privacy](https://github.com/edithatogo/rcagent/actions/runs/49405395389) and
+[skill conformance](https://github.com/edithatogo/rcagent/actions/runs/49405395258).
+The full supported-host matrix resolved the recorded local socket failures
+without relaxing tests. [Central work package #451](https://github.com/edithatogo/repository-standards/issues/451)
+retains exact test totals and the broader receipt. These are software checks;
+model, clinical, deployment and other native-target qualification remain separate.
+
+The [offline AI run](https://github.com/edithatogo/rcagent/actions/runs/49405396524)
+remains queued. Its only job has no assigned runner and requests
+`self-hosted`, `linux`, `x64`, `ai-security-offline`. The pinned reusable workflow
+requires a preconfigured digest-selected Docker image and network-disabled
+execution. `enforce_ai: false` does not remove these prerequisites. This is not
+completed security evidence and is not repaired by changing runner labels,
+enabling hosted inference or weakening the existing policy.
+
+## Native target continuation — 15 December 2026
+
+[Central continuation #458](https://github.com/edithatogo/repository-standards/issues/458)
+tracks the exact submitted/receiving revisions and portfolio receipt for this work.
+
+- Base: received `master` at `4208e77be9eb0a23b2c4d6e0123f5b0d43b6d1b7`.
+- Owner: the existing Track 17 DM02 native policy boundary, with Track 13
+  assurance and the current portfolio integrator.
+- Scope: qualify actual hosted Linux, macOS and Windows native builds through
+  the existing Rust adapter and parity checker. Use only the same eight-bit
+  synthetic inputs; no model, case text or private source is involved.
+- Reuse: keep Rust 1.100.1, the Cargo lock/provider pin, frozen Python oracle,
+  both wire protocols and ordinary runtime defaults. Extend the existing CI
+  job to a three-platform matrix, with a platform-specific executable suffix
+  and separately named compiler/parity artifacts. Do not copy the gate or
+  create another inference or qualification framework.
+- Allocation: native workflow, existing parity checker/crate guide, this
+  context pack and the Track 17 plan. Dependency PRs #270–273 retain their
+  own files and scope. The offline-security workflow remains unchanged.
+- Acceptance: all 256 input combinations through both native protocols and
+  the 12 independently authored explanation cases must pass on each actual
+  host. Capture the observed platform/architecture, compiler and binary
+  identity; a matrix label alone does not qualify a target.
+- Limits: the observed hosted architectures do not qualify other hardware,
+  installation/distribution, actual user devices, performance, clinical use
+  or operational deployment. A missing or failing target remains unqualified.
+- Rollback: withdraw the matrix extension and retain the prior Linux evidence;
+  the broker can disable its optional native configuration independently.
+
+### Continuation state
+
+- [x] Extend the existing native workflow and source-bound receipt to all three
+  hosted operating systems; retain actual adapter execution and all failures.
+- [x] Run the existing strict local gate and actual native adapter parity;
+  retain the local failures and their narrower recovery below.
+- [ ] Complete independent review and qualify the exact submitted source and
+  receiving commit on the three hosted targets.
+
+### Local continuation receipt
+
+The changed workflow parses with the existing YAML dependency. The three matrix
+entries retain the pinned actions/toolchains, use Bash consistently and select
+the `.exe` executable only on Windows. The checker change adds only observed
+operating-system and machine identities to its existing successful receipt.
+Its explicit Ruff check and format check pass. Production Python/Rust code,
+the oracle, both wire protocols, Cargo/uv locks and the offline-security
+workflow have no diff from the received base.
+
+| Check | Observed result |
+| --- | --- |
+| Native Linux build | Rust 1.100.1, `x86_64-unknown-linux-gnu`; formatting, Clippy with warnings denied, 3 unit tests and locked build passed |
+| Actual adapter parity | 256 disposition and 256 explanation comparisons passed, with all 12 independent reason fixtures |
+| Receipt identity | `operating_system: Linux`, `machine: x86_64`; CPython 3.15.2; binary SHA-256 `88595f29b270c914df1d0adbda2eb4d666165124600add4a6217acb82b010ffc` |
+| Full Python gate before pytest | Ruff, formatting, ty, strict Basedpyright, zero-debt/security, Vulture, gremlin-policy, repository governance and all 7 regression fixtures passed |
+| Full pytest attempt | 6,543 collected: 6,479 passed, 11 skipped, 53 failed; branch-inclusive coverage 94.65%, above the unchanged 90% floor |
+| Historical-object recovery | Fetching exact historical commit `e6c1453d68b562829b99f40b925de6d287496601` with trusted TLS and rerunning the one affected study-input test passed |
+| Remaining local execution limit | The other 52 failures are in unchanged socket/session tests. A direct probe reproduced `AF_UNIX` creation failing with `PermissionError`/`EPERM`, while `AF_INET` creation succeeded |
+
+The strict local gate remains failed; no tests, skips or assertions were changed
+to accept this host. The submitted and receiving source still require the
+ordinary supported-host checks and all three actual native parity jobs. A
+successful local Linux run does not establish macOS or Windows qualification.

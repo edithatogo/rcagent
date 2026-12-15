@@ -244,10 +244,29 @@ decisive tests are recorded in the
   comparison with visible assumptions and no action authority.
 - [x] Complete native parity, focused checks, the strict full local gate attempt
   and two agent reviews; retain the exact failures in the context-pack receipt.
-- [ ] Pass supported hosted checks and record the consumer receiving revision
-  separately from the already received shared provider.
+- [x] Pass supported hosted checks and record the consumer receiving revision
+  separately from the already received shared provider: PR #275 received at
+  `4208e77be9eb0a23b2c4d6e0123f5b0d43b6d1b7`, with the eight ordinary receiving
+  workflows passing. The context-pack receiving section retains exact links.
 
 The [bounded context pack](../../context-packs/dm02-explanations.md) owns this
 increment. The subsequent central Lemmalog experiment rejected default incremental
 source provenance; no such backend is introduced. DM02.3's remaining mappings,
 model admission and operational qualification retain their existing boundaries.
+
+
+## Native target qualification continuation — 15 December 2026
+
+The existing [DM02 context pack](../../context-packs/dm02-explanations.md#native-target-continuation--15-december-2026)
+owns a bounded three-platform extension of the current native parity workflow.
+All 256 combinations in both protocols and the 12 independent reason cases
+must execute against a real compiled binary on each hosted Linux/macOS/Windows
+runner, with observed architecture/compiler/binary identities. Preserve the
+provider pin, frozen oracle, default Python path and all existing failure rules.
+
+- [x] Extend the existing workflow and parity receipt without another harness.
+- [ ] Qualify the exact head and receiving commit on the three actual hosts;
+  retain unqualified targets and any failures explicitly.
+
+This does not resolve DM02.3 shared mappings, admit models, deploy a binary to
+an owner's device, or supply the missing offline AI runner/image prerequisite.
