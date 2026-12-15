@@ -35,9 +35,22 @@ concurrency:
 
 jobs:
   parity:
-    name: Native DM02 parity (Linux x64)
-    runs-on: ubuntu-latest
+    name: Native DM02 parity (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            executable: rcagent-decision-gate
+          - os: macos-latest
+            executable: rcagent-decision-gate
+          - os: windows-latest
+            executable: rcagent-decision-gate.exe
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -57,6 +70,12 @@ jobs:
           python -m pip install --disable-pip-version-check uv==0.13.8
           uv sync --locked --extra validate
 
+      - name: Prepare Windows dependency paths
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.longpaths true
+          echo "CARGO_HOME=C:/cargo" >> "$GITHUB_ENV"
+
       - name: Check and compile the pinned shared policy
         working-directory: crates/rcagent-decision-gate
         run: |
@@ -71,12 +90,12 @@ jobs:
         run: |
           mkdir -p quality-artifacts/rust-decision-gate
           rustc -Vv > quality-artifacts/rust-decision-gate/compiler.txt
-          uv run --no-sync python crates/rcagent-decision-gate/tests/check_dm02_parity.py crates/rcagent-decision-gate/target/debug/rcagent-decision-gate > quality-artifacts/rust-decision-gate/parity.json
+          uv run --no-sync python crates/rcagent-decision-gate/tests/check_dm02_parity.py crates/rcagent-decision-gate/target/debug/${{ matrix.executable }} > quality-artifacts/rust-decision-gate/parity.json
 
       - name: Preserve synthetic software evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: rust-decision-gate-parity
+          name: rust-decision-gate-parity-${{ runner.os }}-${{ runner.arch }}
           path: quality-artifacts/rust-decision-gate/
           if-no-files-found: error
           retention-days: 14

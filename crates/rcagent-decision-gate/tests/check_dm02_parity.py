@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import inspect
 import json
+import platform
 import sys
 from hashlib import file_digest, sha256
 from itertools import product
@@ -82,6 +83,8 @@ def main() -> None:
                 "policy_provider_revision": "0de3d897364a89a327e19085e9a33e0cc588f3ec",
                 "policy_contract": "evidence-gate.v1",
                 "explanation_contract": EXPLANATION_CONTRACT,
+                "operating_system": platform.system(),
+                "machine": platform.machine(),
                 "python": sys.version,
                 "source_truth_verified": False,
                 "clinical_qualification": False,
