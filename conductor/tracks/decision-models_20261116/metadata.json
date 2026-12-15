@@ -4,9 +4,9 @@
   "type": "research",
   "status": "in_progress",
   "created_at": "2026-11-16",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-15",
   "date_basis": "requested_client_date_Australia_Brisbane",
-  "description": "DM01 and isolated DM02 contracts are merged; actual model/runtime qualification and shared production-registry receiving agreement remain open.",
+  "description": "Received DM02 contracts and native target qualification are extended with allocated model-free shared mappings and package resources; model/runtime and production-registry admission remain separate.",
   "workstream": "data-models-evaluation",
   "repositories": [
     "edithatogo/rcagent"
@@ -44,16 +44,16 @@
     "reconciliation": "../../reconciliation/20261130-issues.md"
   },
   "authorisation": {
-    "date": "2026-11-30",
+    "date": "2026-12-15",
     "date_basis": "Australia/Brisbane",
-    "instruction": "Reconcile the conductor tracks and these github issues, then start implementing the tracks one by one.",
-    "current_scope": "reconciliation_and_sequential_reversible_in_scope_implementation",
-    "implementation": "ready_bounded_packages_with_existing_PR_owners_preserved",
+    "instruction": "Complete any remaining work.",
+    "current_scope": "allocated_model_free_DM02_mappings_and_existing_wheel_native_package_boundaries",
+    "implementation": "Track13_17_existing_integrator_allocation_recorded_20261215",
     "model_execution": false,
     "dependency_installation": "existing_locked_quality_environment_only",
     "deployment": false,
     "merge": "existing_shared_integrator_and_applicable_explicit_merge_authority_preserved",
-    "shared_contract_acceptance": "existing_coordinator_retained"
+    "shared_contract_acceptance": "current_integrator_accepts_nonexecuting_mapping_semantics_source_receiving_pending"
   },
   "owners": {
     "shared_integration": "6af6164f-cf84-8321-9f96-8b7d685aabe5",
@@ -87,7 +87,7 @@
       "depends_on": [
         "DM01"
       ],
-      "status": "isolated_contracts_merged_shared_mapping_open"
+      "status": "model_free_shared_mapping_implementation_qualification_in_progress"
     },
     {
       "id": "DM03",
@@ -172,10 +172,10 @@
     }
   ],
   "decision_gates": [
-    "Shared-contract and file-allocation receiving agreement with the existing coordinator",
+    "Current Track13/17 model-free mapping allocation is accepted; exact source review and qualified receiving remain required",
     "Only genuinely new data, rights, licence, egress, spend, deployment or residual-risk scope beyond established authority",
     "DM03 and later packages remain outside the current named DM02 increment",
-    "Shared production-contract and registry mapping acceptance remains with the existing coordinator; an isolated companion merge cannot supply this acceptance"
+    "Production runtime/registry admission remains separate; model-free shared mapping cannot supply it"
   ],
   "verification": {
     "status": "isolated_DM01_DM02_source_received",
@@ -204,6 +204,18 @@
       "date": "2026-11-17",
       "scope": "DM02_versioned_companion_schemas_synthetic_contract_tests_receiving_map_review_checks_merge",
       "evidence": "./dm02/contract-mapping.md"
+    },
+    {
+      "date": "2026-11-30",
+      "date_basis": "Australia/Brisbane",
+      "instruction": "Reconcile the conductor tracks and these github issues, then start implementing the tracks one by one.",
+      "current_scope": "reconciliation_and_sequential_reversible_in_scope_implementation",
+      "implementation": "ready_bounded_packages_with_existing_PR_owners_preserved",
+      "model_execution": false,
+      "dependency_installation": "existing_locked_quality_environment_only",
+      "deployment": false,
+      "merge": "existing_shared_integrator_and_applicable_explicit_merge_authority_preserved",
+      "shared_contract_acceptance": "existing_coordinator_retained"
     }
   ],
   "planning_verification": {
@@ -254,17 +266,24 @@
   },
   "track_number": 17,
   "latest_reconciliation": {
-    "date": "2026-12-02",
-    "dm01_pr": 147,
-    "dm01_merged": true,
-    "dm02_pr": 153,
-    "dm02_source": "fea62f2dadb189a639d5644ee959e49be4cc1f01",
-    "dm02_merge": "5cd9f558220fd4a5e9c41502f290b0ee9431b9de",
-    "dm02_isolated_contracts_received": true,
+    "date": "2026-12-15",
+    "base_pr": 276,
+    "base_merge": "36a0a47c6e89b30abd884eb75d412acc0d6ae0b0",
+    "base_tree": "53df2b44c4e5ab3a3206be4e003184ad322ca959",
+    "native_receiving_run": 49446794339,
+    "native_observed_targets": [
+      "Linux x86_64",
+      "macOS arm64",
+      "Windows x86_64"
+    ],
+    "ordinary_receiving_workflows_passed": 8,
+    "model_free_mapping_semantics_accepted": true,
+    "continuation_receiving": "pending",
     "shared_production_mapping_accepted": false,
     "model_qualification": false,
-    "receipt": "../../reconciliation/20261202-document-timeline.md",
-    "historical_verification_fields": "Dated initial observations retained; current reconciliation records actual isolated merge only."
+    "receipt": "../../context-packs/dm02-explanations.md",
+    "coordination_issue": "https://github.com/edithatogo/repository-standards/issues/460",
+    "historical_verification_fields": "Earlier source/authorisation/receiving observations remain dated historical receipts; the new model-free mapping allocation is not backdated."
   },
   "historical_authorisation": {
     "date": "2026-11-17",
@@ -287,7 +306,7 @@
     "python_module": "../../../tools/decision_model_contracts.py",
     "synthetic_matrix": "../../../tests/test_decision_model_contract_matrix.py",
     "coordinator_handoff": "https://github.com/edithatogo/rcagent/issues/125#issuecomment-6943868352",
-    "shared_receiving_state": "requested_not_yet_accepted",
+    "shared_receiving_state": "model_free_mapping_allocated_qualified_receiving_pending",
     "source_state": "isolated_source_merged_PR153",
     "runtime_models_executed": 0,
     "clinical_cases_processed": 0,
@@ -296,7 +315,49 @@
     "previous_reviewed_head": "83faa9004724b45c31d23c24c9a3ee0fc4226c7e",
     "review_state": "final_source_received_with_existing_limits",
     "final_source_head": "fea62f2dadb189a639d5644ee959e49be4cc1f01",
-    "merge_commit": "5cd9f558220fd4a5e9c41502f290b0ee9431b9de"
+    "merge_commit": "5cd9f558220fd4a5e9c41502f290b0ee9431b9de",
+    "mapping_continuation": {
+      "date": "2026-12-15",
+      "base_commit": "36a0a47c6e89b30abd884eb75d412acc0d6ae0b0",
+      "allocation": "./dm02/contract-mapping.md#current-allocation--15-december-2026",
+      "scope": [
+        "shared_operation_result_mappings",
+        "two_canonical_wheel_resources",
+        "existing_native_CI_archive_roundtrip"
+      ],
+      "semantics_accepted": true,
+      "source_receiving": "pending",
+      "provider_dispatch": false,
+      "runtime_registration": false,
+      "model_execution": false,
+      "deployment": false,
+      "verification": {
+        "focused_red": {
+          "failed": 27,
+          "deselected": 142,
+          "wheel_failure": "FileNotFoundError_for_installed_canonical_DM02_schema"
+        },
+        "focused_green": {
+          "passed": 27,
+          "deselected": 142
+        },
+        "affected_suite_passed": 250,
+        "local_full_gate": {
+          "exit_code": 1,
+          "passed": 6507,
+          "skipped": 11,
+          "failed": 52,
+          "branch_coverage_percent": 94.66,
+          "seconds": 157.96,
+          "limit": "unchanged_AF_UNIX_socket_session_tests_EPERM"
+        },
+        "native_local_archive_roundtrip": "passed_same_binary_256_disposition_256_explanation_12_reason_cases",
+        "source_review": "integrator_read_only_uncommitted_ten_file_package_no_blocking_findings",
+        "submitted_hosted": "pending",
+        "receiving_hosted": "pending",
+        "receipt": "../../context-packs/dm02-explanations.md"
+      }
+    }
   },
   "reconciliation_history": [
     {
@@ -309,6 +370,19 @@
       "dm02_accepted": false,
       "model_qualification": false,
       "historical_verification_fields": "Retained as dated publication observations; this current reconciliation supersedes their pending DM01 delivery state."
+    },
+    {
+      "date": "2026-12-02",
+      "dm01_pr": 147,
+      "dm01_merged": true,
+      "dm02_pr": 153,
+      "dm02_source": "fea62f2dadb189a639d5644ee959e49be4cc1f01",
+      "dm02_merge": "5cd9f558220fd4a5e9c41502f290b0ee9431b9de",
+      "dm02_isolated_contracts_received": true,
+      "shared_production_mapping_accepted": false,
+      "model_qualification": false,
+      "receipt": "../../reconciliation/20261202-document-timeline.md",
+      "historical_verification_fields": "Dated initial observations retained; current reconciliation records actual isolated merge only."
     }
   ],
   "historical_verification": {

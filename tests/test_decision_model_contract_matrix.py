@@ -23,6 +23,7 @@ from jsonschema.exceptions import ValidationError
 
 from tools import decision_model_contracts as dm
 from tools.evidence_core import fingerprint
+from tools.evidence_ports import Operation
 from tools.json_shapes import JsonObject, is_array, require_object
 from tools.rust_decision_gate import RustGate
 
@@ -195,6 +196,167 @@ def _sample() -> tuple[JsonObject, JsonObject, JsonObject, dm.ContractContext]:
         },
     }
     return request, result, capability, context
+
+
+@pytest.mark.parametrize(
+    ("status", "shared_status"),
+    [
+        ("ok", "succeeded"),
+        ("abstained", "rejected"),
+        ("unsupported", "unavailable"),
+        ("invalid_input", "rejected"),
+        ("invalid_output", "failed"),
+        ("timeout", "timeout"),
+        ("cancelled", "rejected"),
+        ("unavailable", "unavailable"),
+        ("error", "failed"),
+    ],
+)
+def test_shared_result_mapping_preserves_advisory_status_without_retry(
+    status: str, shared_status: str
+) -> None:
+    request, result, capability, context = _sample()
+    operation = Operation("synthetic-evaluate", 30.0, "key-1", "fully_local")
+    if status != "ok":
+        result["status"] = status
+        _answer(result).update({"status": status, "output": None})
+        _obj(result["policy"])["disposition"] = "abstain"
+    original = deepcopy(result)
+    mapped = dm.map_operation_result(operation, result, request, context, capability)
+    assert mapped.status == shared_status
+    assert mapped.payload == original
+    assert mapped.payload["authority_label"] == "advisory_candidate"
+    assert not mapped.retryable
+    assert mapped.diagnostic == (None if status == "ok" else f"decision_model.{status}")
+    _obj(mapped.payload["policy"])["disposition"] = "changed-by-caller"
+    assert result == original
+    assert dm.runtime_route_eligible(capability, {"models": []}) is False
+
+
+@pytest.mark.parametrize(
+    ("operation", "diagnostic"),
+    [
+        (Operation("other", 30, "key-1", "fully_local"), "operation.operation_id"),
+        (Operation("synthetic-evaluate", 30, "other", "fully_local"), "operation.idempotency_key"),
+        (Operation("synthetic-evaluate", 29, "key-1", "fully_local"), "operation.timeout_seconds"),
+        (
+            Operation("synthetic-evaluate", float("nan"), "key-1", "fully_local"),
+            "operation.timeout_seconds",
+        ),
+        (
+            Operation("synthetic-evaluate", float("inf"), "key-1", "fully_local"),
+            "operation.timeout_seconds",
+        ),
+        (
+            Operation("synthetic-evaluate", True, "key-1", "fully_local"),
+            "operation.timeout_seconds",
+        ),
+        (Operation("synthetic-evaluate", 30, "key-1", "public_remote"), "operation.privacy_mode"),
+    ],
+)
+def test_shared_operation_mismatch_is_rejected_before_native_assessment(
+    operation: Operation, diagnostic: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    request, result, capability, context = _sample()
+    if operation.timeout_seconds is True:
+        _obj(request["operation"])["timeout_seconds"] = 1
+    context = replace(context, rust_gate=RustGate(tmp_path / "not-called", "0" * 64))
+
+    def unexpected(*args: object) -> None:
+        pytest.fail("invalid operation reached the native gate")
+
+    monkeypatch.setattr(dm, "verify_rust_gate", unexpected)
+    assert dm.validate_operation_request(operation, request, context, capability) == [diagnostic]
+    mapped = dm.map_operation_result(operation, result, request, context, capability)
+    assert (mapped.status, mapped.payload, mapped.retryable, mapped.diagnostic) == (
+        "rejected",
+        {},
+        False,
+        "decision_model.invalid_request",
+    )
+
+
+@pytest.mark.parametrize(
+    "veto", ["privacy_veto", "authority_veto", "expired", "changed_capability"]
+)
+def test_shared_mapping_reuses_request_vetoes(
+    veto: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    request, result, capability, context = _sample()
+    operation = Operation("synthetic-evaluate", 30, "key-1", "fully_local")
+    context = replace(context, rust_gate=RustGate(tmp_path / "not-called", "0" * 64))
+    if veto == "privacy_veto":
+        context = replace(context, privacy_veto=True)
+    elif veto == "authority_veto":
+        context = replace(context, authority_veto=True)
+    elif veto == "expired":
+        context = replace(context, now_monotonic_ns=10_000_000_000)
+    else:
+        capability["runtime_revision"] = "unreceived-revision"
+
+    def unexpected(*args: object) -> None:
+        pytest.fail("inadmissible request reached the native gate")
+
+    monkeypatch.setattr(dm, "verify_rust_gate", unexpected)
+    assert dm.validate_operation_request(operation, request, context, capability)
+    mapped = dm.map_operation_result(operation, result, request, context, capability)
+    assert mapped.status == "rejected"
+    assert mapped.payload == {}
+    assert mapped.diagnostic == "decision_model.invalid_request"
+
+
+@pytest.mark.parametrize("violation", ["shape", "identity", "policy", "authority"])
+def test_shared_mapping_discards_invalid_results_before_native_assessment(
+    violation: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    request, result, capability, context = _sample()
+    operation = Operation("synthetic-evaluate", 30, "key-1", "fully_local")
+    context = replace(context, rust_gate=RustGate(tmp_path / "not-called", "0" * 64))
+    if violation == "shape":
+        result["status"] = "unexpected-private-text"
+    elif violation == "identity":
+        result["request_id"] = "unexpected-private-text"
+    elif violation == "policy":
+        _obj(result["policy"])["disposition"] = "continue_bounded_step"
+    else:
+        result["authority_label"] = "approved"
+
+    def unexpected(*args: object) -> None:
+        pytest.fail("invalid result reached the native gate")
+
+    monkeypatch.setattr(dm, "verify_rust_gate", unexpected)
+    mapped = dm.map_operation_result(operation, result, request, context, capability)
+    assert (mapped.status, mapped.payload, mapped.retryable, mapped.diagnostic) == (
+        "failed",
+        {},
+        False,
+        "decision_model.invalid_result",
+    )
+
+
+@pytest.mark.parametrize("native_error", [None, "policy.rust_gate_disagreement"])
+def test_shared_mapping_checks_the_configured_native_gate_once(
+    native_error: str | None, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    request, result, capability, context = _sample()
+    operation = Operation("synthetic-evaluate", 30, "key-1", "fully_local")
+    gate = RustGate(tmp_path / "synthetic-gate", "0" * 64)
+    context = replace(context, rust_gate=gate, source_conflict=True)
+    _obj(result["policy"])["disposition"] = "escalate"
+    calls: list[tuple[bool, ...]] = []
+
+    def verify(configured: RustGate, flags: tuple[bool, ...], expected: str) -> str | None:
+        assert configured is gate
+        assert expected == "escalate"
+        calls.append(flags)
+        return native_error
+
+    monkeypatch.setattr(dm, "verify_rust_gate", verify)
+    mapped = dm.map_operation_result(operation, result, request, context, capability)
+    assert calls == [(False, True, False, False, True, True, False, False)]
+    assert mapped.status == ("succeeded" if native_error is None else "failed")
+    assert mapped.payload == (result if native_error is None else {})
+    assert not mapped.retryable
 
 
 def _set_question(

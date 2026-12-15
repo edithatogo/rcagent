@@ -161,7 +161,7 @@ tracks the exact submitted/receiving revisions and portfolio receipt for this wo
   hosted operating systems; retain actual adapter execution and all failures.
 - [x] Run the existing strict local gate and actual native adapter parity;
   retain the local failures and their narrower recovery below.
-- [ ] Complete independent review and qualify the exact submitted source and
+- [x] Complete independent review and qualify the exact submitted source and
   receiving commit on the three hosted targets.
 
 ### Local continuation receipt
@@ -216,3 +216,131 @@ Workflow parsing and `git diff --check` qualify this bounded source edit only.
 The local Linux full suite is not repeated for a Windows checkout-path repair;
 the next actual Windows build and adapter parity run is decisive. All target
 checks on the updated submitted and receiving source remain required.
+
+### Received native target qualification
+
+The following observed results supersede the pending qualification state at
+the earlier checkpoints, while retaining their original failed attempts.
+The corrected PR #276 head `4863a9c64277747128e4376f29bc39be65d510ed`
+passed all three native targets in
+[run 49443056131](https://github.com/edithatogo/rcagent/actions/runs/49443056131).
+The first corrected-head macOS Quality attempt retained one process-stop failure
+(6,523 passes, 19 skips, 94.72% coverage): a killed child was not reaped within
+the unchanged test's `cleanup_grace=0.1`. One targeted retry passed all 28
+process-stop tests and the suite (6,524 passes, 19 skips, 94.72%); no assertion,
+timeout or implementation changed. The
+[combined coverage gate](https://github.com/edithatogo/rcagent/actions/runs/49443056118/job/152207844477)
+accepted all four inputs and passed the 90% floor, displaying 95% coverage.
+
+[PR #276](https://github.com/edithatogo/rcagent/pull/276) received normally at
+`36a0a47c6e89b30abd884eb75d412acc0d6ae0b0`, tree
+`53df2b44c4e5ab3a3206be4e003184ad322ca959`.
+[Receiving native run 49446794339](https://github.com/edithatogo/rcagent/actions/runs/49446794339)
+passed Linux x86_64, macOS arm64 and Windows x86_64, with both 256-case
+protocols and all 12 reason fixtures. All eight ordinary receiving workflows
+passed, including [Quality](https://github.com/edithatogo/rcagent/actions/runs/49446794182)
+and [Agent Skill Conformance](https://github.com/edithatogo/rcagent/actions/runs/49446794243).
+Quality passed its four-input combined gate and all 24 release mutants were
+killed. The
+[central immutable receipt](https://github.com/edithatogo/repository-standards/blob/43733316ea9aeca0e4226be31c7ddca5e1747589/conductor/tracks/frontier_06_agent_assurance_20261113/reasoning-qualification-20261215.md#rcagent-native-target-qualification)
+retains exact metrics and all eight successful native target ZIPs. The submitted
+and receiving Windows binary hashes differ and are recorded independently;
+this is target parity, not a bit-reproducible-build claim.
+
+## Shared mapping and package continuation — 15 December 2026
+
+The user's **“Complete any remaining work”** instruction and the current
+Track 13/17 integrator allocate the three source seams documented in
+[the existing mapping](../tracks/decision-models_20261116/dm02/contract-mapping.md#current-allocation--15-december-2026).
+[Central #460](https://github.com/edithatogo/repository-standards/issues/460)
+owns the portfolio receiving record. Base: received `36a0a47c` above.
+
+The package adds pure shared-operation/result mapping, includes only the two
+canonical schema resources in the existing wheel, and retains the exact tested
+native binary through the existing three-platform job. The original validators,
+ports, descriptive registry/cache mappings, native checker, provider, oracle,
+wire protocols and default runtime are reused. The mapping is nonexecuting and
+does not register `DecisionModelPort`, retry a provider or promote a model.
+
+### Local boundary evidence
+
+- Before implementation, the new focused controls failed 27 cases: 26 absent
+  shared-mapping cases and one actual installed-wheel validation failure.
+- The wheel built and installed successfully outside the checkout, then
+  isolated Python raised `FileNotFoundError` for the installed
+  `conductor/schemas/decision-models-0.1.schema.json`. The follow-up RED isolated
+  that single failure. Adding the exact two resources through Hatch's existing
+  `force-include` fixed it without schema, dependency or lock changes.
+- The same focused selection then passed 27 cases with 142 deselected.
+  The complete affected contract, port, runtime, native-adapter and installed-wheel
+  files passed 250 tests. Ruff, ty and strict Basedpyright passed; zero allowances.
+- The actual local Linux Rust 1.100.1 workflow commands passed formatting,
+  Clippy, all three native tests and the locked build. The original native
+  parity check passed, then the standard-library tar archive was extracted,
+  every member compared with its source bytes and the same checker executed
+  again through the real subprocess adapter. Both receipts matched exactly.
+- The required `uv sync --locked --extra validate --extra test --extra lint
+  --extra assurance` succeeded. `uv run --no-sync python -m tools.full_validation`
+  then passed Ruff/formatting, ty, strict Basedpyright, zero-debt/security,
+  Vulture, gremlin-policy, repository governance and all seven regression
+  benchmarks, but exited 1 at pytest: **6,507 passed, 11 skipped, 52 failed**
+  in 157.96 seconds. Branch-inclusive coverage was **94.66%**, above the
+  unchanged 90% floor. All newly added tests passed in this full attempt.
+- The 52 failures remain in unchanged socket/session files: primary session
+  (9), server session (17), study controller (1), and Unix HTTP capture (25).
+  A direct probe again reproduced `AF_UNIX` creation raising
+  `PermissionError`/`errno=1`, while `AF_INET` creation succeeded. No assertion,
+  test selection, timeout, skip or runtime fallback was changed for this host.
+- The integrator's read-only review of the ten-file uncommitted source package
+  found no blocking issue. This is source review, not an exact published-head
+  or receiving CI result. No commit or remote mutation was made by the source
+  implementation owner.
+
+The new native package contains the tested debug executable, compiler/parity
+receipts, actual checkout commit/tree and standard `SHA256SUMS`; the artifact
+also records the archive digest and round-trip parity. It is a finite-retention
+CI archive, without an installer, signing, automatic enablement or device claim.
+The strict local gate remains failed for the recorded execution limitation.
+Supported-host submitted/receiving CI and actual macOS/Windows archive round
+trips remain pending for this new increment. Prior PR #276
+target evidence does not qualify these new workflow steps. The local package
+exercise is from an uncommitted worktree, not a published receiving revision.
+
+
+## Hosted offline scanner continuation — 15 December 2026
+
+The existing caller now selects the fixed, reviewed hosted profile received
+through [repository-standards PR #462](https://github.com/edithatogo/repository-standards/pull/462)
+at `57361753585f606546b32b3c3d5d300578686871`. Its received tree is exactly
+`206230bb52d86953ed1c4c68a51a814283a6f8cf`, qualified by
+[image run 49464783672](https://github.com/edithatogo/repository-standards/actions/runs/49464783672).
+The actual policy selector resolves the received parent
+`1de3e2df249ea8971145324b2a22b7e7e9b9740a`; no current-main or moving branch
+is consumed. This dated continuation supersedes the earlier unchanged-caller
+checkpoint, preserving the queued self-hosted attempts as incomplete evidence.
+
+The provider explicitly selects rcagent's immutable consumer policy
+`b5a12d0e53467b553d813e224a0b14ef080d9327` and the reviewed image producer
+`bd1f5ef0168cb303d0ebaa2f1aeedad05a94bf0d`. The caller retains read-only
+permissions, its existing triggers and `enforce_ai: false`, and explicitly
+requires hosted execution and the scanner-model check. Full-history and changed
+range scans, SAST, actual scanner-model execution, all eight image controls,
+network-disabled/read-only/unprivileged scanning and byte-bound vulnerability
+review remain required. The fixed producer's three findings were verified
+backports with zero ignored findings. The separately collected generic image
+has 218 findings pending review and is not the rcagent-selected image.
+
+The consumer policy adds only the exact already-reviewed non-secret filename
+fingerprint from rcagent's history; it does not disable a secret rule or replace
+the current repository policy with a historical tree. The shared profile rejects
+unknown repositories, fork PRs, disabled model verification and an rcagent
+enforcement-mode change. This scanner-model verification grants no application
+model, registry, runtime, clinical or deployment admission.
+
+Provider qualification does not supply a consumer scan. The current rcagent
+submitted source and its receiving commit must each pass the hosted scanner and
+all ordinary required checks, with their exact source/image receipts retained
+by [central #460](https://github.com/edithatogo/repository-standards/issues/460).
+Those consumer checks are pending at this source checkpoint. No runner
+registration, credential, paid service or downloaded-image execution on an
+owner device is introduced.

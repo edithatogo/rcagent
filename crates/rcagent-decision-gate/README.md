@@ -138,10 +138,26 @@ parsing and malformed inputs. A failure on one target does not cancel the others
 
 Each `rust-decision-gate-parity-<OS>-<architecture>` artifact contains `compiler.txt`
 with the actual compiler/host triple and `parity.json` with observed operating
-system, machine, Python, binary, oracle and provider identities. Keep the artifact
-with its exact workflow run and source revision. A matrix label is not a receipt:
-only a successful execution qualifies its observed host target. Other hardware,
-installation/distribution and actual user devices require their own evidence.
+system, machine, Python, binary, oracle and provider identities. It also retains
+the exact tested debug executable in `native.tar.gz`, with those two receipts,
+`checkout.txt` (actual checkout commit and tree, one per line) and the standard
+member digest list `SHA256SUMS`. The executable digest must equal the existing
+parity receipt before archiving; `native.tar.gz.sha256` identifies the archive.
+The standard tar format preserves its executable mode across artifact storage.
+
+The same job extracts the archive with Python's standard-library data filter,
+checks every member against its original bytes and runs this same parity checker
+through the production adapter again. `roundtrip-parity.json` must equal the
+original receipt, including binary identity, all 256 cases in both protocols
+and the 12 independent reason cases. No alternative binary or checker is used.
+
+Keep the artifact with its exact workflow run and source revision. The archive
+is a finite-retention CI package, not a signed release or automatic installer.
+A trusted broker still supplies its own explicit path and independently checked
+digest; downloading the package never changes runtime defaults. A matrix label
+is not a receipt: only successful execution qualifies its observed host target.
+Other hardware, installation on user devices and distribution rights require
+their own evidence.
 The context pack records completed and pending target qualification separately.
 
 The ordinary Quality workflow still owns Python contract, typing, security and

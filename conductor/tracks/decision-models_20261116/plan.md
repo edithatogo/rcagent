@@ -57,7 +57,7 @@ DM01 acceptance: [context and receiving map](./dm01/context-pack.md), [source ad
 
 - [~] **DM02.1 — Complete request/output schemas.** Convert the documented primitive/envelope design into versioned JSON Schema and checked Python types in coordinator-allocated files. Freeze provider-native versus canonical semantics, status/error precedence, source/view/hash domains, limits, calibration and thresholds. Keep Pydantic optional and avoid changing canonical safety-work records without receiving agreement.
 - [~] **DM02.2 — Write independent contract fixtures first.** Cover C01–C42 in the contract appendix, including missing versus null, `found` just below/equal/above 0.5, exclusive/multi-label probabilities, score direction, unit/date/box validation, unsupported runtime features, timeouts and privacy/authority vetoes. Add Hypothesis combinations that exercise real boundary risks.
-- [!] **DM02.3 — Agree shared mappings and rollback.** Obtain coordinator acceptance of ports, statuses, registry mapping, paths and exact existing validators to consume; supply proposed changes through that owner. Define backwards compatibility, invalidation and adapter-disable behaviour. Do not treat document existence as interface acceptance.
+- [~] **DM02.3 — Agree shared mappings and rollback.** The current Track 13/17 integrator allocated and accepted the bounded model-free operation/status mapping on 15 December 2026; see the [current allocation and semantics](./dm02/contract-mapping.md#current-allocation--15-december-2026). Source verification and qualified receiving remain in progress. Production runtime/registry admission is separate; do not infer it from a mapped result or document.
 - [~] **Checkpoint A2.** Validate schemas against independent valid/invalid examples, JSON/links and the dependency graph; review complete error and missing-value behaviour. Run affected existing evidence/port/privacy tests and the applicable full gate. Record exact source bytes, commands, failures and acceptance before parallel implementation.
 
 ## Phase B: Build the smallest measurable text comparison
@@ -265,8 +265,43 @@ runner, with observed architecture/compiler/binary identities. Preserve the
 provider pin, frozen oracle, default Python path and all existing failure rules.
 
 - [x] Extend the existing workflow and parity receipt without another harness.
-- [ ] Qualify the exact head and receiving commit on the three actual hosts;
-  retain unqualified targets and any failures explicitly.
+- [x] Qualify the exact head and receiving commit on the three actual hosts:
+  PR #276 received at `36a0a47c6e89b30abd884eb75d412acc0d6ae0b0`;
+  [receiving native run](https://github.com/edithatogo/rcagent/actions/runs/49446794339)
+  passed Linux x86_64, macOS arm64 and Windows x86_64. The context receipt retains
+  the failed Windows attempt and one failed macOS Quality attempt separately.
 
 This does not resolve DM02.3 shared mappings, admit models, deploy a binary to
 an owner's device, or supply the missing offline AI runner/image prerequisite.
+
+## Shared mapping and package continuation — 15 December 2026
+
+The current instruction **“Complete any remaining work”** and the existing
+Track 13 integrator allocate this bounded source package through Track 17 DM02.
+[Central #460](https://github.com/edithatogo/repository-standards/issues/460)
+tracks receiving evidence; the existing rcagent issues #125/#207 retain their
+ownership. The [allocation](./dm02/contract-mapping.md#current-allocation--15-december-2026)
+is current and does not backdate the earlier shared receiving request.
+
+- [x] Record the owned paths, nine result-status mappings, operation binding,
+  descriptive registry semantics, compatibility/invalidation and rollback.
+- [x] Demonstrate RED then GREEN for the shared-operation boundary and an actual
+  installed wheel missing canonical schemas; preserve the exact failure class.
+- [x] Package the tested native executable with the existing compiler/parity
+  receipts, standard member checksums and actual checkout identity; extract
+  and repeat the same native checker locally.
+- [x] Attempt the complete strict local source gate and retain its failure:
+  6,507 passed, 11 skipped, 52 unchanged socket/session failures, 94.66% branch
+  coverage; direct AF_UNIX creation still fails with EPERM. No gate was weakened.
+- [x] Complete the integrator's read-only source review of this uncommitted
+  ten-file package, with no blocking finding.
+- [ ] Qualify the exact submitted and receiving revisions on supported hosted
+  checks, including all three native archive round trips.
+
+No provider dispatch, runtime registration, model loading, safety-work migration,
+automatic retry, deployment or new inference framework belongs to this package.
+The Python default, frozen policy oracle, provider pin and existing source/model
+authority checks remain unchanged. The implementation owner does not change
+security workflows; any separately allocated integration seam is recorded by
+its existing owner. The [context receipt](../../context-packs/dm02-explanations.md)
+separates actual local evidence from pending hosted acceptance.
