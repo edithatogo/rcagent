@@ -42,3 +42,28 @@ failures before advancing. Freshness expires on any pinned byte/loader/profile
 change. Rollback only the new helper, optional integration and records; retain
 historical evidence and old study locks. Next phase: frozen prospective protocol
 and semantic transitions, under existing decision 20260830-002.
+
+
+## Current console boundary — 15 December 2026
+
+The current engineering follow-up under existing eval-blocker-remediation / #1,
+Track 13 / #125 and [portfolio #460](https://github.com/edithatogo/repository-standards/issues/460)
+requires an explicit `--receipt` before `tools.local_execution_probe` executes.
+The CLI retains raw capture only in its exclusively created local receipt and
+prints the existing closed status/digest/non-admission projection. New files
+request POSIX mode 0600; this does not attest Windows filesystem ACLs or make an
+arbitrary destination suitable for publication. Existing-file and write-failure
+handling remain closed, with no raw exception or capture printed.
+
+This repairs the previous optional-destination branch that printed the full
+receipt, including base64 stdout and optional loader diagnostics/local paths.
+Synthetic regressions prove rejection before execution, complete local evidence,
+closed console fields and retained no-overwrite behavior. No actual model is run.
+The underlying probe captures its changed adapter hash dynamically; prospective
+freeze membership and exact-source checks remain intact. The external Bandit
+baseline, Darwin server source closure, runtime/model/registry pins and historical
+study declarations/results are unchanged. A current CLI repair does not reopen
+or requalify the consumed August protocol.
+
+The [DM02 integration record](dm02-explanations.md#hosted-profile-withdrawal-and-bounded-console-repair--15-december-2026)
+retains the failed whole-source scanner attempt and its separate remaining control.

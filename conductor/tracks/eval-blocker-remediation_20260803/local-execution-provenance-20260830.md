@@ -89,3 +89,15 @@ This probe makes no model recommendation, clinical, policy, legal, regulatory,
 employment, cultural-safety, organisational or deployment validation claim.
 Agent review is not independent human agreement. Retain the old preflight
 locks if the new adapter or receipt is rolled back.
+
+
+## Current CLI addendum — 15 December 2026
+
+The August command and execution records above are historical. The current
+engineering CLI requires an explicit `--receipt /absolute/local/receipt.json`
+before probe execution. It exclusively creates that file, requests mode 0600 on
+POSIX, and prints only status, receipt digest and `study_unlocked: false`.
+The complete raw capture remains in the chosen local receipt for inspection.
+See the [current boundary record](../../context-packs/darwin-runtime-profile-20260830.md#current-console-boundary--15-december-2026).
+This is a console-safety repair under the existing owner; it changes no prior
+source hash, protocol, outcome, runtime/model pin or permission to execute a model.

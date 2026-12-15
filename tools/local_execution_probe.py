@@ -344,33 +344,36 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model-root", type=Path, required=True)
     parser.add_argument("--runtime-path", type=Path)
     parser.add_argument("--dependency-profile", action="store_true")
-    parser.add_argument("--receipt", type=Path)
+    parser.add_argument(
+        "--receipt",
+        type=Path,
+        required=True,
+        help="New local file for the raw capture; console output contains metadata only.",
+    )
     args = parser.parse_args(argv)
-    if args.receipt and (args.receipt.exists() or args.receipt.is_symlink()):
+    if args.receipt.exists() or args.receipt.is_symlink():
         print(json.dumps({"status": "receipt_exists", "study_unlocked": False}))
         return 1
     result = run_probe(
         args.model_root, args.runtime_path, dependency_profile=args.dependency_profile
     )
     data = json.dumps(result, indent=2, sort_keys=True) + "\n"
-    if args.receipt:
-        try:
-            with args.receipt.open("xb") as stream:
-                stream.write(data.encode("utf-8"))
-        except OSError:
-            print(json.dumps({"status": "receipt_write_failed", "study_unlocked": False}))
-            return 1
-        print(
-            json.dumps(
-                {
-                    "status": result["status"],
-                    "receipt_sha256": hashlib.sha256(data.encode()).hexdigest(),
-                    "study_unlocked": False,
-                }
-            )
+    try:
+        descriptor = os.open(args.receipt, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(data.encode("utf-8"))
+    except OSError:
+        print(json.dumps({"status": "receipt_write_failed", "study_unlocked": False}))
+        return 1
+    print(
+        json.dumps(
+            {
+                "status": result["status"],
+                "receipt_sha256": hashlib.sha256(data.encode()).hexdigest(),
+                "study_unlocked": False,
+            }
         )
-    else:
-        print(data, end="")
+    )
     return 0 if result["status"] == "process_completed" else 1
 
 

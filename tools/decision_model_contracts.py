@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Iterable, Mapping, Sequence
+from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import date
 from functools import lru_cache
@@ -31,19 +32,18 @@ SCHEMA_VERSION = "decision-models/0.1"
 MAX_WIRE_BYTES = 262_144
 PROBABILITY_TOLERANCE = 1e-6
 DISPOSITIONS = frozenset({"candidate_for_review", "continue_bounded_step", "escalate", "abstain"})
-RESULT_STATUSES = frozenset(
-    {
-        "ok",
-        "abstained",
-        "unsupported",
-        "invalid_input",
-        "invalid_output",
-        "timeout",
-        "cancelled",
-        "unavailable",
-        "error",
-    }
-)
+_OPERATION_STATUSES = {
+    "ok": "succeeded",
+    "abstained": "rejected",
+    "unsupported": "unavailable",
+    "invalid_input": "rejected",
+    "invalid_output": "failed",
+    "timeout": "timeout",
+    "cancelled": "rejected",
+    "unavailable": "unavailable",
+    "error": "failed",
+}
+RESULT_STATUSES = frozenset(_OPERATION_STATUSES)
 _GATE_FIELDS = (
     "hard_review",
     "source_conflict",
@@ -734,6 +734,55 @@ def validate_result(
 ) -> list[str]:
     """Validate exact response binding, primitive semantics and fail-closed policy."""
     return _inspect_result(result, request, context, capability, native_check=True).errors
+
+
+def validate_operation_request(
+    operation: Operation, request: object, context: ContractContext, capability: object
+) -> list[str]:
+    """Bind the existing shared operation to an otherwise admissible DM02 request."""
+    errors = validate_request(request, context, capability)
+    if errors:
+        return errors
+    req = require_object(request, context="request")
+    wire = require_object(req["operation"], context="operation")
+    for field_name, actual in (
+        ("operation_id", operation.operation_id),
+        ("idempotency_key", operation.idempotency_key),
+        ("timeout_seconds", _number(operation.timeout_seconds)),
+    ):
+        if actual != wire[field_name]:
+            errors.append(f"operation.{field_name}")
+    if operation.privacy_mode != req["privacy_mode"]:
+        errors.append("operation.privacy_mode")
+    return errors
+
+
+def map_operation_result(
+    operation: Operation,
+    result: object,
+    request: object,
+    context: ContractContext,
+    capability: object,
+) -> OperationResult:
+    """Map checked advisory output without dispatch, registration or retry authority.
+
+    A shared success means a valid result envelope, never policy approval. The
+    copied canonical payload retains its original status and policy disposition.
+    Rejected bindings expose no provider values and never reach the native gate.
+    """
+    if validate_operation_request(operation, request, context, capability):
+        return OperationResult("rejected", {}, diagnostic="decision_model.invalid_request")
+    if _inspect_result(result, request, context, capability, native_check=False).errors:
+        return OperationResult("failed", {}, diagnostic="decision_model.invalid_result")
+    if context.rust_gate is not None and validate_result(result, request, context, capability):
+        return OperationResult("failed", {}, diagnostic="decision_model.invalid_result")
+    payload = deepcopy(require_object(result, context="result"))
+    status = str(payload["status"])
+    return OperationResult(
+        _OPERATION_STATUSES[status],
+        payload,
+        diagnostic=None if status == "ok" else f"decision_model.{status}",
+    )
 
 
 def explain_result(

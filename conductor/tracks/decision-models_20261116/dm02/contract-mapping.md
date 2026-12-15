@@ -2,6 +2,92 @@
 
 Date: 17 November 2026, Australia/Brisbane.
 
+## Current allocation — 15 December 2026
+
+The user's current instruction, **“Complete any remaining work”**, authorises
+this reversible continuation. The current portfolio integrator has allocated
+the following package to the existing Track 13 integration and Track 17 DM02
+lane, based on received PR #276 at
+`36a0a47c6e89b30abd884eb75d412acc0d6ae0b0`. This is a new allocation;
+the November receiving request below remains historical and is not backdated.
+Portfolio receiving evidence is tracked in
+[central continuation #460](https://github.com/edithatogo/repository-standards/issues/460),
+alongside the existing rcagent Track 13/17 issues #125 and #207.
+
+- Implement pure shared-operation/result mappings in
+  `tools/decision_model_contracts.py` with independent cases in the existing
+  contract matrix. Reuse `Operation`, `OperationResult`, `validate_request`,
+  `validate_result`, `registry_compatibility` and `idempotency_identity`.
+- Include only the canonical DM02 and safety-work schemas in the existing
+  Hatch wheel; add an installed-wheel regression. Dependency PRs #271/#273
+  retain their version and lock changes; this package owns only the resource
+  stanza in `pyproject.toml`.
+- Retain the tested native executable and matching evidence through the
+  existing three-platform workflow, then extract it and repeat the existing
+  parity check. This is CI artifact qualification, not an installer or release.
+- Maintain this mapping, the current plan/metadata and the DM02 context receipt.
+  The integrator owns remote publication and receiving reconciliation. Shared
+  ports, runtime registry/admission, canonical schemas and security workflows
+  remain outside this implementation allocation.
+
+The integrator accepted the following model-free mapping semantics on this
+date; the implementation and its receiving evidence remain under review.
+`runtime_route_eligible` remains false; no provider dispatch, model execution,
+clinical authority, device deployment or production-registry promotion follows
+from this allocation. Reverting these opt-in additions leaves existing callers
+and the default Python policy path unchanged.
+
+### Accepted operation and status semantics
+
+`validate_operation_request` first consumes the existing `validate_request`
+checks, including trusted context, capability identity and deadline. It then
+requires exact shared/wire operation ID, idempotency key, finite numeric timeout
+and privacy-mode agreement. It does not extend a deadline or infer permission.
+
+`map_operation_result` consumes that binding and the existing result-inspection
+path before any optional native check. A rejected request returns an empty
+payload with `decision_model.invalid_request`; an invalid result or failed
+configured native check returns an empty payload with
+`decision_model.invalid_result`. Diagnostics do not echo provider values.
+
+| Canonical DM02 status | Shared `OperationResult.status` |
+| --- | --- |
+| `ok` | `succeeded` |
+| `abstained` | `rejected` |
+| `unsupported` | `unavailable` |
+| `invalid_input` | `rejected` |
+| `invalid_output` | `failed` |
+| `timeout` | `timeout` |
+| `cancelled` | `rejected` |
+| `unavailable` | `unavailable` |
+| `error` | `failed` |
+
+Every valid mapping retains a copied canonical result in `payload`, including
+the original nine-way status, `advisory_candidate` authority and policy
+disposition. The non-`ok` diagnostic is `decision_model.<original-status>`.
+Thus `abstained` and `cancelled` remain distinguishable and do not assert a new
+policy rejection; `succeeded` can carry `escalate` or `abstain` and never means
+an action was approved. All mappings set `retryable=false`: this package owns
+neither transport nor a retry budget. `DecisionModelPort` still has no provider
+implementation or registration.
+
+The existing `registry_compatibility` table below is the accepted descriptive
+mapping. The existing `idempotency_identity` binds the key to task, case, view,
+sources, privacy, capability and questions; there is no new cache or registry.
+Changed bindings require fresh validation and identity. Existing runtime
+registry/discovery validators and `route_request` retain their own nonexecuting
+eligibility boundary. No model capability is promoted by this mapping.
+
+The installed-wheel regression uses the existing Hatch build backend and uv
+to build/install outside the checkout, then runs isolated Python against the
+installed modules. Only the exact canonical DM02 and safety-work schema bytes
+are added to the wheel. This establishes those validation-resource paths,
+not packaging qualification for every other tool in the repository.
+
+The following sections retain the original 17 November contract baseline.
+The new dated allocation above supersedes only its pending model-free shared
+mapping portion; production registry/runtime admission remains separate.
+
 ## Authority and exact scope
 
 The user authorised DM02 implementation, PR checks and merge. DM01's
