@@ -68,7 +68,12 @@ def test_colab_preflight_is_manual_opt_in_and_credential_free() -> None:
         "submodules": False,
         "fetch-depth": 1,
     }
-    assert steps[2]["with"] == {"python-version": "3.12"}
+    python_setup = require_object(steps[2]["with"], context="Python setup")
+    assert set(python_setup) == {"python-version"}
+    python_version = python_setup["python-version"]
+    assert isinstance(python_version, str)
+    # Permit stable patch pins from Renovate within the qualified Python minor.
+    assert re.fullmatch(r"3\.12(?:\.(?:0|[1-9][0-9]*))?", python_version)
     assert steps[3]["working-directory"] == "colab-qualification"
     assert steps[3]["shell"] == "bash"
     assert steps[3]["run"] == "\n".join(
