@@ -120,3 +120,38 @@ keep its existing runner and residual-risk gates. Do not infer activation,
 clinical applicability, model qualification, source/issue writes or
 operational acceptance from these local tests. Roll back by reverting
 only this bounded maintenance increment; retain historical receipts.
+
+## 2026-12-16 observer wakeup correction
+
+This FA-MC01 continuation changes only the conflict observer caller, its
+existing contract test and this receipt. It follows the central caller's
+completed-native-CI pattern. The observer now subscribes explicitly to
+`Quality` and `Pull request integration plan`; it no longer subscribes to
+every workflow or directly to `pull_request_target`. Both names match
+the current native workflow definitions. Master pushes, daily catch-up
+and manual dispatch remain available. PR metadata-only changes without
+a subsequent native run are picked up by catch-up or manual observation.
+
+Keep the existing immutable central revision and matching input,
+read-only permissions, serial concurrency and observer loop guard. This
+change reduces redundant observer wakeups; receiving run volume and
+useful outcomes still need measurement after integration. It does not
+qualify an agent runtime or repair the unavailable offline runner.
+
+The existing contract test now rejects direct PR triggers, wildcard,
+empty, duplicate, unknown and observer-self subscriptions. It also
+requires the native Quality wakeup. Directly invoking all three existing
+test functions with their normal Python assertions failed on the old
+caller and passed on the new caller. This ran on CPython 3.12.16 and
+3.13.5; the latter used PyYAML 6.0.2. The local environment has no pytest,
+so this was a focused assertion run, not the locked pytest/full-validation
+suite. RED log SHA-256
+`5cc31c188c476783f21f351518259b129f11cfc0e69e929e92cc1070c0e74cee`;
+GREEN log SHA-256
+`2405a947b605c3860fc4ed0567659d47ea9f8ac885ac64a53818c55af80f2299`.
+
+Existing open PRs were checked for path overlap before editing; none
+owned these three paths. Required native checks, current-head review
+and receiving-master observation remain integration gates. No hosted
+success, runner restoration or completed autonomous repair is claimed
+by this local receipt.

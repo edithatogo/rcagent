@@ -1,12 +1,11 @@
 name: Merge conflict reconciliation
 
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers] Read-only observer; central source only; no PR execution or inherited secrets.
-    types: [opened, reopened, synchronize, edited, closed, ready_for_review, converted_to_draft, labeled, unlabeled]
+  # Completed native CI wakes the trusted observer.
   push:
     branches: ["master"]
   workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; no triggering-run artifacts, code or success-based authority.
-    workflows: ['*']
+    workflows: ['Quality', 'Pull request integration plan']
     types: [completed]
   workflow_dispatch:
   schedule:
