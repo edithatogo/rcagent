@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from tools.json_shapes import JsonObject, object_rows, require_object
+from tools.json_shapes import JsonObject, is_array, object_rows, require_object
 
 WORKFLOWS = Path(__file__).parents[1] / ".github/workflows"
 STANDARDS = "32e2544bd6097713662168dd97ba19c784e5bde0"
@@ -150,7 +150,22 @@ def test_maintenance_plan_reuses_pinned_central_code_without_write_authority() -
 def test_conflict_observer_keeps_completed_only_wakeup_and_read_only_pin() -> None:
     workflow = _workflow("merge-conflict-reconcile.yml")
     triggers = require_object(workflow["on"], context="triggers")
-    assert require_object(triggers["workflow_run"], context="wakeup")["types"] == ["completed"]
+    assert not {"pull_request", "pull_request_target"} & triggers.keys()
+    wakeup = require_object(triggers["workflow_run"], context="wakeup")
+    assert wakeup["types"] == ["completed"]
+    subscriptions = wakeup["workflows"]
+    assert is_array(subscriptions)
+    names = [name for name in subscriptions if isinstance(name, str)]
+    assert names and len(set(names)) == len(subscriptions)
+    assert "Quality" in names
+    assert all(not any(character in name for character in "*?[]") for name in names)
+    available = {_workflow(path.name).get("name") for path in WORKFLOWS.glob("*.yml")}
+    assert set(names) <= available
+    assert not {
+        "Merge conflict reconciliation",
+        "Estate merge conflict reconciliation",
+        "Reusable merge conflict reconciliation",
+    } & set(names)
     assert workflow["permissions"] == {"contents": "read", "pull-requests": "read"}
     job = _job(workflow, "reconcile")
     assert set(job) == {"if", "uses", "with"}
