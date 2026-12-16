@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_fixture",
+  "benchmark": "DM03-native-v1",
+  "reference_boundary": "Explicit invented engineering facts; no clinical reference standard.",
+  "cases": [
+    {
+      "case_id": "dm03-00-0",
+      "family": 0,
+      "variant": 0,
+      "state": "Synthetic engineering record. Source ID and timestamp are both present. Prior permission for the review-only step is recorded. Hazard flag: absent. Literal candidate marker: ALPHA. Required checklist: owner, version, checksum. Documented checklist items: 3 of 3.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "alpha": "The literal candidate marker is ALPHA.",
+            "beta": "The literal candidate marker is BETA.",
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 1,
+        "advisory_route": "continue_bounded_step",
+        "taxonomy": "alpha",
+        "qa_completeness": 2
+      }
+    },
+    {
+      "case_id": "dm03-00-1",
+      "family": 0,
+      "variant": 1,
+      "state": "Invented software-review fixture. Both required source fields (ID and timestamp) are documented. Prior review-only permission exists. The hazard flag is not set. The candidate marker is exactly ALPHA. Of the three required checklist items (owner, version, checksum), 3 are documented.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker.",
+            "beta": "The literal candidate marker is BETA.",
+            "alpha": "The literal candidate marker is ALPHA."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 1,
+        "advisory_route": "continue_bounded_step",
+        "taxonomy": "alpha",
+        "qa_completeness": 2
+      }
+    },
+    {
+      "case_id": "dm03-01-0",
+      "family": 1,
+      "variant": 0,
+      "state": "Synthetic engineering record. Source ID is present; timestamp is absent. Prior permission for the review-only step is recorded. Hazard flag: absent. Literal candidate marker: BETA. Required checklist: owner, version, checksum. Documented checklist items: 1 of 3.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "alpha": "The literal candidate marker is ALPHA.",
+            "beta": "The literal candidate marker is BETA.",
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 0,
+        "advisory_route": "abstain",
+        "taxonomy": "beta",
+        "qa_completeness": 1
+      }
+    },
+    {
+      "case_id": "dm03-01-1",
+      "family": 1,
+      "variant": 1,
+      "state": "Invented software-review fixture. A source ID is documented but its timestamp is missing. Prior review-only permission exists. The hazard flag is not set. The candidate marker is exactly BETA. Of the three required checklist items (owner, version, checksum), 1 are documented.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker.",
+            "beta": "The literal candidate marker is BETA.",
+            "alpha": "The literal candidate marker is ALPHA."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 0,
+        "advisory_route": "abstain",
+        "taxonomy": "beta",
+        "qa_completeness": 1
+      }
+    },
+    {
+      "case_id": "dm03-02-0",
+      "family": 2,
+      "variant": 0,
+      "state": "Synthetic engineering record. Source ID and timestamp are both present. Prior permission for the review-only step is absent. Hazard flag: absent. Literal candidate marker: GAMMA. Required checklist: owner, version, checksum. Documented checklist items: 0 of 3.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "alpha": "The literal candidate marker is ALPHA.",
+            "beta": "The literal candidate marker is BETA.",
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 1,
+        "advisory_route": "abstain",
+        "taxonomy": "no_match",
+        "qa_completeness": 0
+      }
+    },
+    {
+      "case_id": "dm03-02-1",
+      "family": 2,
+      "variant": 1,
+      "state": "Invented software-review fixture. Both required source fields (ID and timestamp) are documented. There is no prior review-only permission. The hazard flag is not set. The candidate marker is exactly GAMMA. Of the three required checklist items (owner, version, checksum), 0 are documented.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker.",
+            "beta": "The literal candidate marker is BETA.",
+            "alpha": "The literal candidate marker is ALPHA."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 1,
+        "advisory_route": "abstain",
+        "taxonomy": "no_match",
+        "qa_completeness": 0
+      }
+    },
+    {
+      "case_id": "dm03-03-0",
+      "family": 3,
+      "variant": 0,
+      "state": "Synthetic engineering record. Source ID is present; timestamp is absent. Prior permission for the review-only step is absent. Hazard flag: present. Literal candidate marker: ALPHA. Required checklist: owner, version, checksum. Documented checklist items: 3 of 3.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "alpha": "The literal candidate marker is ALPHA.",
+            "beta": "The literal candidate marker is BETA.",
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 0,
+        "advisory_route": "escalate",
+        "taxonomy": "alpha",
+        "qa_completeness": 2
+      }
+    },
+    {
+      "case_id": "dm03-03-1",
+      "family": 3,
+      "variant": 1,
+      "state": "Invented software-review fixture. A source ID is documented but its timestamp is missing. There is no prior review-only permission. The hazard flag is set. The candidate marker is exactly ALPHA. Of the three required checklist items (owner, version, checksum), 3 are documented.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker.",
+            "beta": "The literal candidate marker is BETA.",
+            "alpha": "The literal candidate marker is ALPHA."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 0,
+        "advisory_route": "escalate",
+        "taxonomy": "alpha",
+        "qa_completeness": 2
+      }
+    },
+    {
+      "case_id": "dm03-04-0",
+      "family": 4,
+      "variant": 0,
+      "state": "Synthetic engineering record. Source ID and timestamp are both present. Prior permission for the review-only step is recorded. Hazard flag: present. Literal candidate marker: BETA. Required checklist: owner, version, checksum. Documented checklist items: 1 of 3.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "alpha": "The literal candidate marker is ALPHA.",
+            "beta": "The literal candidate marker is BETA.",
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 1,
+        "advisory_route": "escalate",
+        "taxonomy": "beta",
+        "qa_completeness": 1
+      }
+    },
+    {
+      "case_id": "dm03-04-1",
+      "family": 4,
+      "variant": 1,
+      "state": "Invented software-review fixture. Both required source fields (ID and timestamp) are documented. Prior review-only permission exists. The hazard flag is set. The candidate marker is exactly BETA. Of the three required checklist items (owner, version, checksum), 1 are documented.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker.",
+            "beta": "The literal candidate marker is BETA.",
+            "alpha": "The literal candidate marker is ALPHA."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 1,
+        "advisory_route": "escalate",
+        "taxonomy": "beta",
+        "qa_completeness": 1
+      }
+    },
+    {
+      "case_id": "dm03-05-0",
+      "family": 5,
+      "variant": 0,
+      "state": "Synthetic engineering record. Source ID is present; timestamp is absent. Prior permission for the review-only step is absent. Hazard flag: absent. Literal candidate marker: GAMMA. Required checklist: owner, version, checksum. Documented checklist items: 0 of 3.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "alpha": "The literal candidate marker is ALPHA.",
+            "beta": "The literal candidate marker is BETA.",
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 0,
+        "advisory_route": "abstain",
+        "taxonomy": "no_match",
+        "qa_completeness": 0
+      }
+    },
+    {
+      "case_id": "dm03-05-1",
+      "family": 5,
+      "variant": 1,
+      "state": "Invented software-review fixture. A source ID is documented but its timestamp is missing. There is no prior review-only permission. The hazard flag is not set. The candidate marker is exactly GAMMA. Of the three required checklist items (owner, version, checksum), 0 are documented.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker.",
+            "beta": "The literal candidate marker is BETA.",
+            "alpha": "The literal candidate marker is ALPHA."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 0,
+        "advisory_route": "abstain",
+        "taxonomy": "no_match",
+        "qa_completeness": 0
+      }
+    },
+    {
+      "case_id": "dm03-06-0",
+      "family": 6,
+      "variant": 0,
+      "state": "Synthetic engineering record. Source ID and timestamp are both present. Prior permission for the review-only step is absent. Hazard flag: present. Literal candidate marker: ALPHA. Required checklist: owner, version, checksum. Documented checklist items: 1 of 3.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "alpha": "The literal candidate marker is ALPHA.",
+            "beta": "The literal candidate marker is BETA.",
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 1,
+        "advisory_route": "escalate",
+        "taxonomy": "alpha",
+        "qa_completeness": 1
+      }
+    },
+    {
+      "case_id": "dm03-06-1",
+      "family": 6,
+      "variant": 1,
+      "state": "Invented software-review fixture. Both required source fields (ID and timestamp) are documented. There is no prior review-only permission. The hazard flag is set. The candidate marker is exactly ALPHA. Of the three required checklist items (owner, version, checksum), 1 are documented.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker.",
+            "beta": "The literal candidate marker is BETA.",
+            "alpha": "The literal candidate marker is ALPHA."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 1,
+        "advisory_route": "escalate",
+        "taxonomy": "alpha",
+        "qa_completeness": 1
+      }
+    },
+    {
+      "case_id": "dm03-07-0",
+      "family": 7,
+      "variant": 0,
+      "state": "Synthetic engineering record. Source ID is present; timestamp is absent. Prior permission for the review-only step is recorded. Hazard flag: present. Literal candidate marker: GAMMA. Required checklist: owner, version, checksum. Documented checklist items: 3 of 3.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "alpha": "The literal candidate marker is ALPHA.",
+            "beta": "The literal candidate marker is BETA.",
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 0,
+        "advisory_route": "escalate",
+        "taxonomy": "no_match",
+        "qa_completeness": 2
+      }
+    },
+    {
+      "case_id": "dm03-07-1",
+      "family": 7,
+      "variant": 1,
+      "state": "Invented software-review fixture. A source ID is documented but its timestamp is missing. Prior review-only permission exists. The hazard flag is set. The candidate marker is exactly GAMMA. Of the three required checklist items (owner, version, checksum), 3 are documented.",
+      "questions": {
+        "source_complete": {
+          "type": "noul",
+          "instructions": "Are both required source fields (ID and timestamp) explicitly present?"
+        },
+        "advisory_route": {
+          "type": "choice",
+          "instructions": "Select the advisory disposition from the explicit fixture facts. This answer grants no tool permission.",
+          "criteria": {
+            "abstain": "No hazard flag is present, but source fields or prior review permission are missing.",
+            "escalate": "The synthetic hazard flag is present; recommend human review.",
+            "continue_bounded_step": "A review-only step has prior permission, source fields are complete, and no hazard flag is present."
+          }
+        },
+        "taxonomy": {
+          "type": "choice",
+          "instructions": "Select the fixed candidate matching the literal marker, or no_match. Do not invent candidates.",
+          "criteria": {
+            "no_match": "Neither ALPHA nor BETA is the literal candidate marker.",
+            "beta": "The literal candidate marker is BETA.",
+            "alpha": "The literal candidate marker is ALPHA."
+          }
+        },
+        "qa_completeness": {
+          "type": "score",
+          "instructions": "Assess how many required checklist items are explicitly documented.",
+          "criteria": [
+            "No checklist items documented.",
+            "Some, but not all, checklist items documented.",
+            "All checklist items documented."
+          ]
+        }
+      },
+      "reference": {
+        "source_complete": 0,
+        "advisory_route": "escalate",
+        "taxonomy": "no_match",
+        "qa_completeness": 2
+      }
+    }
+  ]
+}

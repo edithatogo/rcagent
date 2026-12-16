@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "prepared_date": "2026-12-16",
+  "scope": "synthetic_only",
+  "execution_state": "prospective_no_consumer_inference",
+  "qualification_status": "unqualified",
+  "candidates": [
+    {
+      "candidate_id": "baselabs/mammoth-1",
+      "checkpoint_revision": "858aab610d4d124315ebf72d2f36c5e7341f758f"
+    },
+    {
+      "candidate_id": "baselabs/elephant-1",
+      "checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44"
+    },
+    {
+      "candidate_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+    }
+  ],
+  "shared_package": {
+    "name": "models-lang-decisions",
+    "repository": "https://github.com/edithatogo/models_lang",
+    "git_revision": "ae72bcc2c39e2ea91319af5b11e29d69547ec987",
+    "contract_sha256": "b5af763a4eeb596a2e8b484fde65c39c3f658619d6257d301ee51171bc31146c"
+  },
+  "request_serialization": {
+    "encoding": "UTF-8",
+    "ensure_ascii": false,
+    "sort_keys": false,
+    "separators": [
+      ",",
+      ":"
+    ],
+    "allow_nan": false,
+    "ordering": "State, question and criteria insertion order is part of each request digest."
+  },
+  "response_semantics": {
+    "choice": "Exclusive selected option plus complete probability vector; score probabilities directly.",
+    "noul": "Native scalar P(true), retained as noul.",
+    "score": "Expected zero-based ordinal index with complete index-keyed probabilities; never round to a class.",
+    "provider_confidence": "Preserve separately; never equate with selected probability or clinical calibration.",
+    "usage": "Preserve reported nonnegative counters. Provider output_tokens can count decision answers; absence is unknown and no counter proves generated prose."
+  },
+  "record_binding": {
+    "request_digest": "SHA256 of ordered request_bytes",
+    "bundle_digest": "SHA256 of exact bundle file bytes in run.provenance.bundle_sha256",
+    "denominator": "Complete ordered ledger required; explicit error rows remain unavailable; reject missing, duplicate or reordered rows.",
+    "invalid_response": "Retain raw evidence through shared runner as an error record; do not partially score malformed answers.",
+    "model_identity": "Require exact requested model echo. A validated echo is a provider assertion, not independent checkpoint attestation.",
+    "replay": "Saved response ingestion never becomes inference or qualification."
+  },
+  "metrics": {
+    "binary_brier": "(P(true)-reference)^2",
+    "choice_brier": "Sum of squared probability errors over all options.",
+    "accuracy": "Conditional on valid complete responses; noul threshold >= 0.5; no aggregation across unlike tasks.",
+    "availability": "Report planned, available, unavailable and coverage for each question.",
+    "joint_rendering_sensitivity": "Paired changes jointly vary wording and option order; this is not an isolated causal option-order effect.",
+    "usage": "Per-response original counters, aggregate input count only when every available response reports it."
+  },
+  "before_live_execution": [
+    "Source and use/licence review for the exact checkpoint.",
+    "Runtime, dependencies, custom code, attention-layout and device/resource qualification.",
+    "Explicit authorization for the execution environment and any external service.",
+    "Fresh runtime/source receipt and immutable consumed bundle; no production admission."
+  ],
+  "boundaries": {
+    "clinical_fit": false,
+    "production_promotion": false,
+    "default_model_change": false,
+    "network_code_in_consumer": false,
+    "mock_test_results_are_inference": false
+  },
+  "protocol_id": "DM03-native-v1",
+  "track_task": "DM03",
+  "fixture_path": "evaluation/decision-models/native-v1/fixture.json",
+  "fixture_sha256": "be51de0a530c88d5ae16d2b9cd9c8fb0b3c7360700b35f5433506277e6682db6",
+  "planned_cases": 16,
+  "planned_families": 8,
+  "renderings_per_family": 2,
+  "planned_questions_per_case": 4,
+  "planned_paired_questions": 32,
+  "question_mapping": {
+    "source_complete": {
+      "primitive": "noul",
+      "task": "DM-F01"
+    },
+    "advisory_route": {
+      "primitive": "choice",
+      "task": "DM-F03"
+    },
+    "taxonomy": {
+      "primitive": "choice",
+      "task": "DM-F05"
+    },
+    "qa_completeness": {
+      "primitive": "score",
+      "task": "DM-F07",
+      "ordered_level_ids": [
+        "none",
+        "partial",
+        "complete"
+      ]
+    }
+  },
+  "reference_boundary": "Explicit invented software-review facts. No patient records, clinical references or real actions.",
+  "historical_boundary": "DM01/DM02 protocols, capability admission, runtime registry and prior results are unchanged. Typed extraction DM-F04 and continuous clinical risk are excluded.",
+  "additional_metric": "Ordinal MAE compares unrounded expected score with the reference index; modal accuracy uses the first maximum in fixed level order.",
+  "authority": "advisory_candidate",
+  "runtime_route_eligible": false
+}
