@@ -432,6 +432,11 @@ wheels = [
 ]
 
 [[package]]
+name = "models-lang-decisions"
+version = "0.1.0"
+source = { git = "https://github.com/edithatogo/models_lang.git?rev=ae72bcc2c39e2ea91319af5b11e29d69547ec987#ae72bcc2c39e2ea91319af5b11e29d69547ec987" }
+
+[[package]]
 name = "nodejs-wheel-binaries"
 version = "24.19.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1189,6 +1194,9 @@ cxr = [
     { name = "pillow" },
     { name = "pydicom" },
 ]
+decision-trials = [
+    { name = "models-lang-decisions" },
+]
 lint = [
     { name = "basedpyright" },
     { name = "ruff" },
@@ -1215,6 +1223,7 @@ spirometry = [
 ]
 test = [
     { name = "hypothesis" },
+    { name = "models-lang-decisions" },
     { name = "numpy" },
     { name = "opencv-python-headless" },
     { name = "pillow" },
@@ -1243,6 +1252,8 @@ requires-dist = [
     { name = "jsonschema", marker = "extra == 'blood-gas-pdf'", specifier = "==4.26.0" },
     { name = "jsonschema", marker = "extra == 'cxr'", specifier = "==4.26.0" },
     { name = "jsonschema", marker = "extra == 'validate'", specifier = "==4.26.0" },
+    { name = "models-lang-decisions", marker = "extra == 'decision-trials'", git = "https://github.com/edithatogo/models_lang.git?rev=ae72bcc2c39e2ea91319af5b11e29d69547ec987" },
+    { name = "models-lang-decisions", marker = "extra == 'test'", git = "https://github.com/edithatogo/models_lang.git?rev=ae72bcc2c39e2ea91319af5b11e29d69547ec987" },
     { name = "numpy", marker = "extra == 'obs-chart'", specifier = "==2.4.6" },
     { name = "numpy", marker = "extra == 'obs-chart-reference'", specifier = ">=2,<3" },
     { name = "numpy", marker = "extra == 'test'", specifier = "==2.4.6" },
@@ -1274,7 +1285,7 @@ requires-dist = [
     { name = "tzdata", marker = "extra == 'test'", specifier = "==2026.6" },
     { name = "vulture", marker = "extra == 'assurance'", specifier = "==2.16" },
 ]
-provides-extras = ["ctg-evidence", "validate", "lint", "test", "blood-gas", "blood-gas-pdf", "cxr", "obs-chart", "obs-chart-reference", "spirometry", "assurance", "profile"]
+provides-extras = ["ctg-evidence", "validate", "lint", "test", "blood-gas", "blood-gas-pdf", "cxr", "obs-chart", "obs-chart-reference", "spirometry", "assurance", "profile", "decision-trials"]
 
 [package.metadata.requires-dev]
 conformance = [{ name = "skills-ref", git = "https://github.com/agentskills/agentskills.git?subdirectory=skills-ref&rev=69ef37e9424c0a7ea9dd2293b559e43ec8176379" }]
