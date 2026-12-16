@@ -1,0 +1,41 @@
+{
+  "schema_version": "cognitive-autopsy-agent-review-1.0",
+  "date": "2026-12-16",
+  "reviewer_class": "independent coding agent with inherited project context",
+  "skills_applied": [
+    "engineering-suite-ponytail:entry-ponytail",
+    "engineering-suite-ponytail:ponytail",
+    "engineering-suite-ponytail:ponytail-review",
+    "conductor-implement",
+    "conductor-review"
+  ],
+  "review_scope": "bounded comparison, dataset adapter, registered source identities, receipts and authored fixture replay",
+  "source_sha256": {
+    "tools/cognitive_autopsy_comparison.py": "aa7ccdb729afaf65088b23dbb24fa38c9f72891919828af2e364a04fdd6ccaec",
+    "tests/test_cognitive_autopsy_comparison.py": "41f9cec51b59c6edcbfd753c13d2e2426c1e2c41ebaf4dda03988a009a2a97d5",
+    "tools/cognitive_autopsy_datasets.py": "f054f2b487c28f84f839fc938eb09b151988a73b6bb4903f824661bf4e496ef9",
+    "tests/test_cognitive_autopsy_datasets.py": "0cf7f0fb507937f6bcee47e0f47ce2d4914096c5b0194d270727cb0b94f5b79a"
+  },
+  "findings": [
+    {
+      "id": "CA-20261216-01",
+      "severity": "P2",
+      "finding": "Unicode line separators inside valid JSON strings were treated as record boundaries.",
+      "resolution": "Split physical LF records; preserve U+0085/U+2028/U+2029 inside values and support CRLF.",
+      "status": "resolved_and_independently_verified"
+    },
+    {
+      "id": "CA-20261216-02",
+      "severity": "P2",
+      "finding": "A malformed finite-float answer aborted the complete batch before per-case failure accounting.",
+      "resolution": "Bound finite JSON floats, then classify invalid order values per case; four two-case regressions preserve valid siblings and full denominators.",
+      "status": "resolved_and_independently_verified"
+    }
+  ],
+  "independent_focused_tests_passed": 110,
+  "open_blocking_findings": [],
+  "reuse_assessment": "Existing D2/D3 inference and source controls reused; no added reasoner, runtime or package dependency.",
+  "claim_review": "Fixture predictions remain labelled; source entitlements are declarations; receipts do not establish neural execution, clinical truth or clinician comprehension.",
+  "hosted_gate_qualification": false,
+  "human_or_clinical_review": false
+}

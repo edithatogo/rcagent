@@ -1,0 +1,24 @@
+{
+  "schema_version": "cognitive-autopsy-neural-feasibility-1.0",
+  "date": "2026-12-16",
+  "inspection_only": true,
+  "new_model_executions": 0,
+  "downloads_in_this_inspection": 0,
+  "packages_absent_in_project_and_primary_runtime": [
+    "torch",
+    "transformers",
+    "tokenizers",
+    "safetensors",
+    "huggingface_hub",
+    "accelerate",
+    "sentencepiece"
+  ],
+  "model_cache_or_checkpoint_present": false,
+  "historical_model": "Qwen/Qwen3.5-0.8B",
+  "historical_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "historical_bundle_bytes": 1769978895,
+  "historical_source_register": "evaluation/results/timeline-generator-20261213/sources.json",
+  "task_mismatch": "Historical worker returns event/recording/availability clocks; new task returns pair-order answers.",
+  "remaining_work": "Reacquire pinned model/runtime, adapt existing guarded worker to a separately frozen D3 prompt/parser, validate token bounds and execute a new complete attempt ledger. Preserve prior frozen worker/results.",
+  "interpretation": "This increment delivers runnable comparison and ingestion controls, not a fresh neural performance study."
+}
