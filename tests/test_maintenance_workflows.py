@@ -180,4 +180,3 @@ def test_conflict_observer_keeps_completed_only_wakeup_and_read_only_pin() -> No
     guard = job["if"]
     assert isinstance(guard, str)
     assert "github.event.workflow_run.name != 'Merge conflict reconciliation'" in guard
-
