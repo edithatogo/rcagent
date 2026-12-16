@@ -289,3 +289,12 @@ def test_cli_roundtrip_and_fixed_failure_paths(
     run_path.write_text('{"schema_version":1,"schema_version":1}', encoding="utf-8")
     assert native.main(["score", str(bundle_path), str(run_path)]) == 2
     assert "duplicate_key" in capsys.readouterr().err
+
+
+def test_successful_record_may_omit_optional_error_field() -> None:
+    bundle = native.build_bundle(MODEL)
+    run = mock_run(bundle)
+    del rows(run["records"])[0]["error"]
+    result = native.score_run(native.bundle_bytes(bundle), run)
+    assert result["available"] == 16
+    assert rows(result["cases"])[0]["error"] is None

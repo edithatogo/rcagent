@@ -190,7 +190,7 @@ def score_run(raw_bundle: bytes, run: Mapping[str, object], root: Path = ROOT) -
         report: dict[str, object] = {
             "case_id": case["case_id"],
             "status": record["status"],
-            "error": record["error"],
+            "error": record.get("error"),
             "answers": None,
             "raw_response_object_sha256": None,
             "usage": None,
