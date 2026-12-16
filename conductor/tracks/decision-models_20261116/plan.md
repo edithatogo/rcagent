@@ -348,3 +348,19 @@ protocol must freeze those semantics before any comparison. Source registration
 does not admit inference or demonstrate task performance. DM01 frozen files,
 existing task states and the production runtime registry are unchanged. No model
 weights, model execution, hosted processing or clinical qualification is included.
+
+
+## 16 December 2026 - DM03 prospective native replay adapter
+
+[Native v1 protocol and commands](./dm03-native-v1/README.md) bind the three
+registered candidates to 16 invented engineering cases for DM-F01, DM-F03,
+DM-F05 and DM-F07. The offline consumer reuses the immutable shared native
+contract, retains confidence separately, preserves noul and unrounded ordinal
+score, and maps validated answers to existing DM02 primitive shapes.
+
+The new freeze binds adapter, protocol, fixture, dependency and lockfile bytes.
+Complete saved ledgers retain explicit unavailable cases; replay does not become
+inference or qualification. Historical DM01/DM02 artifacts and the runtime
+registry remain unchanged. Typed extraction and continuous clinical risk are
+excluded. Authored-vector tests and exact-head CI are software evidence only;
+no consumer model run, action permission or production admission is recorded.

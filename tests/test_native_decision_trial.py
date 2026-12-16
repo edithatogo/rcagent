@@ -26,9 +26,7 @@ def rows(value: object) -> list[dict[str, object]]:
     return [obj(item) for item in cast("list[object]", value)]
 
 
-def mock_run(
-    bundle: dict[str, object], unavailable: Sequence[int] = ()
-) -> dict[str, object]:
+def mock_run(bundle: dict[str, object], unavailable: Sequence[int] = ()) -> dict[str, object]:
     records: list[dict[str, object]] = []
     entries = rows(bundle["requests"])
     cases = rows(native.load_fixture()["cases"])
@@ -51,7 +49,9 @@ def mock_run(
                 if question["type"] == "noul":
                     answers[key] = {"type": "noul", "noul": 0.8 if target else 0.2}
                 elif question["type"] == "score":
-                    probabilities = {str(level): 0.8 if level == target else 0.1 for level in range(3)}
+                    probabilities = {
+                        str(level): 0.8 if level == target else 0.1 for level in range(3)
+                    }
                     answers[key] = {
                         "type": "score",
                         "score": sum(level * probabilities[str(level)] for level in range(3)),
@@ -128,7 +128,9 @@ def test_native_primitive_mapping_preserves_confidence_and_expected_score() -> N
     metrics = obj(result["questions"])
     assert obj(metrics["source_complete"])["mean_brier"] == pytest.approx(0.04)
     assert obj(metrics["qa_completeness"])["mean_brier"] == pytest.approx(0.06)
-    assert obj(metrics["qa_completeness"])["mean_absolute_expected_score_error"] == pytest.approx(0.1875)
+    assert obj(metrics["qa_completeness"])["mean_absolute_expected_score_error"] == pytest.approx(
+        0.1875
+    )
     assert result["authority"] == "advisory_candidate"
     assert result["runtime_route_eligible"] is False
     assert historical.runtime_route_eligible({}, {}) is False
@@ -234,7 +236,9 @@ def test_all_candidates_and_primitive_types_are_explicit() -> None:
             request = obj(entry["request"])
             assert set(request) == {"model", "state", "questions"}
             assert {obj(q)["type"] for q in obj(request["questions"]).values()} == {
-                "choice", "noul", "score"
+                "choice",
+                "noul",
+                "score",
             }
     with pytest.raises(ValueError, match="candidate_not_in_frozen_protocol"):
         native.build_bundle("unregistered/model")
