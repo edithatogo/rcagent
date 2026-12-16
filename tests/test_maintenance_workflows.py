@@ -156,7 +156,8 @@ def test_conflict_observer_keeps_completed_only_wakeup_and_read_only_pin() -> No
     subscriptions = wakeup["workflows"]
     assert is_array(subscriptions)
     names = [name for name in subscriptions if isinstance(name, str)]
-    assert names and len(set(names)) == len(subscriptions)
+    assert names
+    assert len(set(names)) == len(subscriptions)
     assert "Quality" in names
     assert all(not any(character in name for character in "*?[]") for name in names)
     available = {_workflow(path.name).get("name") for path in WORKFLOWS.glob("*.yml")}
@@ -179,3 +180,4 @@ def test_conflict_observer_keeps_completed_only_wakeup_and_read_only_pin() -> No
     guard = job["if"]
     assert isinstance(guard, str)
     assert "github.event.workflow_run.name != 'Merge conflict reconciliation'" in guard
+
