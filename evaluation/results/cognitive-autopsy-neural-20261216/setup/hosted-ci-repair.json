@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "recorded_on": "2026-12-16",
+  "date_basis": "Australia/Brisbane",
+  "scope": "hosted_receiving_workflow_repair",
+  "source_head": "8ea0b4429f832f2ca170fa8c533bc006bdc7c7d0",
+  "pull_request": "https://github.com/edithatogo/rcagent/pull/279",
+  "observed_failure": {
+    "workflow_run": "https://github.com/edithatogo/rcagent/actions/runs/49745750742",
+    "job": "https://github.com/edithatogo/rcagent/actions/runs/49745750742/job/153244873908",
+    "name": "Synthetic CPU and memory profile",
+    "conclusion": "cancelled",
+    "cause": "Five-minute job timeout after source dependency builds consumed 4m23s.",
+    "python": "3.15.2",
+    "source_builds": [
+      "numpy==2.4.6",
+      "scalene==2.4.0"
+    ],
+    "workload_iterations_reported": 300,
+    "workload_wall_seconds_reported": 20.845693,
+    "measurement_validator_executed": false,
+    "profile_artifact_uploaded": false,
+    "accepted_profile": false,
+    "log_excerpt": [
+      "2026-12-16T07:39:54.1525787Z Using CPython 3.15.2 interpreter at: /opt/hostedtoolcache/Python/3.15.2/x64/bin/python3",
+      "2026-12-16T07:39:54.9541869Z    Building scalene==2.4.0",
+      "2026-12-16T07:39:55.4319101Z    Building numpy==2.4.6",
+      "2026-12-16T07:40:58.8526445Z       Built scalene==2.4.0",
+      "2026-12-16T07:44:17.4171349Z       Built numpy==2.4.6",
+      "2026-12-16T07:44:17.5024175Z Prepared 23 packages in 4m 23s",
+      "2026-12-16T07:44:17.5489066Z Installed 23 packages in 45ms",
+      "2026-12-16T07:44:41.3723354Z Scalene: profile saved to quality-artifacts/scalene-profile.json",
+      "2026-12-16T07:44:41.3755160Z {\"data_class\": \"synthetic\", \"fixture_sha256\": \"sha256:25f159bebf270234e21ba3bba6efd13a6bf522157eb323cacef4511b53345f88\", \"iterations\": 300, \"schema_version\": \"1.0\", \"wall_seconds\": 20.845693, \"workload\": \"schema-validation-and-provenance-round-trip\"}",
+      "2026-12-16T07:44:41.5127374Z ##[error]The operation was canceled."
+    ]
+  },
+  "repair": {
+    "path": ".github/workflows/quality.yml",
+    "job": "profile",
+    "python_before": "3.15.2",
+    "python_after": "3.12",
+    "rationale": "Align the profile runtime with CONSTRAINTS.md and existing locked manylinux x86_64 CPython 3.12 wheels for NumPy and Scalene.",
+    "locked_wheel_filenames": [
+      "numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "scalene-2.4.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl"
+    ],
+    "job_timeout_minutes_unchanged": 5,
+    "project_dependencies_and_lock_unchanged": true,
+    "full_validation_matrix_unchanged": true,
+    "workload_and_measurement_gate_unchanged": true,
+    "mutation_and_coverage_gates_unchanged": true,
+    "no_model_reexecution": true
+  },
+  "independent_review": {
+    "reviewer": "separate coding agent",
+    "recommendation": "Apply the single profiling-job runtime correction; retain the failed attempt and require final-head hosted gates.",
+    "previous_successful_profile_job": "https://github.com/edithatogo/rcagent/actions/runs/49735052514/job/153210030664",
+    "previous_dependency_preparation": "3m16s",
+    "previous_same_locked_source_builds": true,
+    "remaining_review_findings": 0
+  },
+  "receiving_acceptance": "Pending final-head hosted checks; final receipt belongs in PR #279.",
+  "frozen_experiment_boundary_check": {
+    "manifest_entries": 55,
+    "changed_tracked_paths": [
+      ".github/workflows/quality.yml",
+      "evaluation/results/cognitive-autopsy-neural-20261216/README.md"
+    ],
+    "frozen_path_intersection": [],
+    "prior_complete_content_review": "post-execution-review.json",
+    "additional_full_artifact_rehash": "interrupted_without_new_content_attestation; not required for this workflow-only repair",
+    "no_model_reexecution": true
+  },
+  "local_validation": {
+    "repository_governance": "passed",
+    "git_diff_check": "passed",
+    "new_production_python_changes": false
+  },
+  "initial_python311_failure": {
+    "job": "https://github.com/edithatogo/rcagent/actions/runs/49745750742/job/153244874457",
+    "result": {
+      "failed": 1,
+      "passed": 6812,
+      "coverage_percent": 95.31
+    },
+    "test": "tests/test_prospective_native_prerequisites.py::test_each_fixed_source_drift_rejected[tools/prospective_runner_contract.py]",
+    "expected_error": "freeze_bytes_mismatch",
+    "observed_error": "git_unavailable",
+    "established_cause_boundary": "Unchanged Git helper raised after OSError or subprocess.TimeoutExpired; the hosted regex assertion does not expose which.",
+    "exact_root_cause": "unresolved",
+    "guard_timeout_seconds_unchanged": 10,
+    "focused_reproduction": {
+      "python": "3.12.16",
+      "tests_passed": 35,
+      "wall_seconds": 12.17,
+      "git_helper_calls": 511,
+      "max_observed_git_call_seconds": 0.186,
+      "python311_parity_claimed": false
+    },
+    "relevant_sources_and_tests_unchanged_from_master": true,
+    "no_accepted_error_or_timeout_change": true,
+    "receiving_action": "Require the normal full Python 3.11 suite on the new profile-repair head; no separate old-head rerun."
+  }
+}

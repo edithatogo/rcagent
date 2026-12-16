@@ -123,6 +123,22 @@ security, repository contracts and seven deterministic benchmark cases.
 The initial one-decorator formatting failure and its correction are retained.
 Hosted full-matrix checks remain a separate receiving requirement.
 
+The first hosted profiling job exhausted its five-minute budget after compiling
+NumPy and Scalene for Python 3.15.2. Its workload finished, but the measurement
+validator and artifact upload did not run, so that attempt is not a passing
+profile. The [receiving repair](setup/hosted-ci-repair.json) restores only this
+job to the Python 3.12 runtime already specified in `CONSTRAINTS.md`, for which
+the unchanged lock contains binary wheels. The full validation matrix, workload,
+measurement requirements and five-minute profile budget remain unchanged.
+The frozen model experiment is unaffected; final hosted acceptance is recorded
+in [PR #279](https://github.com/edithatogo/rcagent/pull/279).
+
+The initial Python 3.11 suite also reported `git_unavailable` before an existing
+source-drift assertion. The unchanged Git guard fails closed on an OS error or
+timeout; the hosted assertion did not expose which occurred. A focused local
+Python 3.12 reproduction passed all 35 tests. No guard, accepted error or timeout
+was changed; the final-head Python 3.11 full suite remains required.
+
 ## HDC source correction
 
 The [metadata-only inventory review](setup/hdc-inventory.json) found no admitted
