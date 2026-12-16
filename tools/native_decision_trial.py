@@ -59,7 +59,13 @@ def _verify_freeze(root: Path) -> None:
             raise ValueError("frozen_input_changed")
     if _digest(Path(__file__).read_bytes()) != files[ADAPTER]:
         raise ValueError("installed_adapter_mismatch")
-    if _digest(Path(shared.__file__).read_bytes()) != frozen["shared_contract_sha256"]:
+    # Only the two reviewed Git checkout artifacts are accepted; do not normalise
+    # source text or any frozen protocol, fixture, bundle or request bytes.
+    shared_contract_hashes = (
+        frozen["shared_contract_sha256"],
+        frozen["shared_contract_crlf_sha256"],
+    )
+    if _digest(Path(shared.__file__).read_bytes()) not in shared_contract_hashes:
         raise ValueError("installed_shared_contract_mismatch")
 
 

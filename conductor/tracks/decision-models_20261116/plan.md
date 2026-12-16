@@ -364,3 +364,10 @@ inference or qualification. Historical DM01/DM02 artifacts and the runtime
 registry remain unchanged. Typed extraction and continuous clinical risk are
 excluded. Authored-vector tests and exact-head CI are software evidence only;
 no consumer model run, action permission or production admission is recorded.
+
+The Windows receiving correction retains exact raw source verification while
+declaring the pinned shared contract's two known LF/CRLF installation hashes.
+The [source artifact receipt](./dm03-native-v1/README.md#source-artifact-compatibility)
+records the Git checkout/wheel reproduction, failing controls and both passing
+installation variants. Protocol, fixture and request bytes remain unchanged;
+exact-head cross-platform CI and integration remain pending.

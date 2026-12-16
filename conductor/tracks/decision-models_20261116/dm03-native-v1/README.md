@@ -10,6 +10,43 @@ The adapter preserves complete probabilities, native scalar noul, unrounded expe
 
 The installed shared contract, adapter, dependency declaration, lockfile, protocol and fixture must match frozen-inputs.json. The shared package is pinned to an immutable source revision. Native token counters are retained; a provider output_tokens counter is not evidence of generated prose.
 
+### Source artifact compatibility
+
+The pinned [shared source revision](https://github.com/edithatogo/models_lang/commit/ae72bcc2c39e2ea91319af5b11e29d69547ec987)
+has no Git attributes enforcing LF checkout. Git with `core.autocrlf=true`
+checks out its `contract.py` using CRLF; the source wheel preserves those bytes.
+The freeze therefore lists exactly two reviewed raw SHA-256 values for that
+single installed module:
+
+| Artifact | Frozen field | SHA-256 |
+|---|---|---|
+| Canonical Git blob / LF installation | `shared_contract_sha256` | `b5af763a4eeb596a2e8b484fde65c39c3f658619d6257d301ee51171bc31146c` |
+| Exact CRLF checkout / installation | `shared_contract_crlf_sha256` | `780d6c67b935dcd6df6fba4555b2b3607819d22d0a69aedc71f84a540f5f4d3e` |
+
+Production verification hashes the installed raw bytes and accepts only those
+two values. Mixed endings, bare CR and changed content are rejected. No input
+normalisation was added: protocol, fixture, adapter, dependency/lock, bundle and
+order-sensitive request hashes remain exact. Protocol and fixture bytes are
+unchanged by this pre-consumption software correction.
+
+Track 17 owns this compatibility allowance. Reassess both hashes on every
+shared-package revision change; remove the CRLF alternative when a reviewed
+upstream packaging/checkout contract guarantees canonical LF bytes and the
+cross-platform receiving tests prove it.
+
+The 16 December reproduction used a separate `core.autocrlf=true` checkout of
+the exact revision and an actual wheel build with
+`python -m pip wheel --no-index --no-deps --no-build-isolation`.
+All 284 canonical LF characters became CRLF; checkout, wheel member and installed
+module retained the exact alternative hash above. Before the correction, all
+15 native consumer tests failed with `installed_shared_contract_mismatch` when
+using that installed wheel. The new LF/CRLF regression first reported one pass
+and one failure. After correction, all 23 native consumer tests passed against
+both the LF installation and the installed CRLF wheel. They include content and
+mixed-ending rejection, unchanged protocol/fixture byte rejection and the
+existing raw bundle/request-order binding. This is a Linux reproduction of the
+Git/build transformation; final native Windows receiving remains a hosted gate.
+
 ## Offline commands
 
 Run from this checkout:
@@ -35,3 +72,12 @@ Per-question metrics retain all planned cases, report conditional Brier/accuracy
 ## Evidence and admission
 
 Authored probability vectors in the tests verify engineering behavior only. No synthetic score qualifies a model, changes default routing, permits an action or supports a clinical claim. Before native execution, retain the exact source, runtime, attention-layout, device/resource and use/licence admission evidence required by the track. Keep future consumed bundles and runs immutable; changes after first native consumption require a new protocol version. Current pre-consumption software corrections must regenerate this snapshot and pass CI.
+
+The affected native/DM02 contract and matrix suite passed 193 tests against the
+installed CRLF wheel. Ruff lint/format, ty, Bandit, Vulture and repository
+validation passed. Local basedpyright checking was killed (exit 247; a direct
+bounded Node attempt exited 137), with no diagnostics; no local strict-type
+pass is claimed. After the temporary filesystem reset, this five-file
+correction was reconstructed from the exact PR source and recorded edits.
+The adapter SHA-256 matched the tested value before publication. Exact-head
+hosted strict typing, platform tests and coverage remain required.

@@ -26,6 +26,64 @@ def rows(value: object) -> list[dict[str, object]]:
     return [obj(item) for item in cast("list[object]", value)]
 
 
+@pytest.fixture
+def shared_contract_lf() -> bytes:
+    """Construct known source variants without normalising production inputs."""
+    canonical = Path(shared.__file__).read_bytes().replace(b"\r\n", b"\n")
+    frozen = shared.decode_object((native.ROOT / native.FROZEN).read_bytes())
+    assert hashlib.sha256(canonical).hexdigest() == frozen["shared_contract_sha256"]
+    return canonical
+
+
+@pytest.mark.parametrize("line_ending", [b"\n", b"\r\n"], ids=["lf", "crlf"])
+def test_shared_contract_accepts_exact_checkout_artifacts(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    shared_contract_lf: bytes,
+    line_ending: bytes,
+) -> None:
+    expected = native.bundle_bytes(native.build_bundle(MODEL))
+    source = tmp_path / "contract.py"
+    source.write_bytes(shared_contract_lf.replace(b"\n", line_ending))
+    monkeypatch.setattr(shared, "__file__", str(source))
+    assert native.bundle_bytes(native.build_bundle(MODEL)) == expected
+
+
+@pytest.mark.parametrize("mutation", ["mixed", "bare_cr", "changed_lf", "changed_crlf"])
+def test_shared_contract_rejects_unreviewed_bytes(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    shared_contract_lf: bytes,
+    mutation: str,
+) -> None:
+    variants = {
+        "mixed": shared_contract_lf.replace(b"\n", b"\r\n", 1),
+        "bare_cr": shared_contract_lf.replace(b"\n", b"\r"),
+        "changed_lf": shared_contract_lf + b"# unreviewed\n",
+        "changed_crlf": shared_contract_lf.replace(b"\n", b"\r\n") + b"# unreviewed\r\n",
+    }
+    source = tmp_path / "contract.py"
+    source.write_bytes(variants[mutation])
+    monkeypatch.setattr(shared, "__file__", str(source))
+    with pytest.raises(ValueError, match=r"^installed_shared_contract_mismatch$"):
+        native.build_bundle(MODEL)
+
+
+@pytest.mark.parametrize("relative", [native.PROTOCOL, native.FIXTURE])
+def test_trial_input_newline_conversion_is_still_rejected(tmp_path: Path, relative: str) -> None:
+    for source in (*native.FROZEN_FILES, native.FROZEN):
+        target = tmp_path / source
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((native.ROOT / source).read_bytes())
+    target = tmp_path / relative
+    original = target.read_bytes()
+    converted = original.replace(b"\n", b"\r\n")
+    assert converted != original
+    target.write_bytes(converted)
+    with pytest.raises(ValueError, match=r"^frozen_input_changed$"):
+        native.build_bundle(MODEL, tmp_path)
+
+
 def mock_run(bundle: dict[str, object], unavailable: Sequence[int] = ()) -> dict[str, object]:
     records: list[dict[str, object]] = []
     entries = rows(bundle["requests"])
