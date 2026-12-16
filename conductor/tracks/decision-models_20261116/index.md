@@ -7,6 +7,7 @@ Status: **track in progress; DM01 merged (#147), DM02 opt-in model-free contract
 - [Implementation and verification plan](./plan.md)
 - [Metadata](./metadata.json)
 - [Primary-source register](./sources.md)
+- [16 December prospective decision trial queue](./trial-candidates-20261216.json)
 - [Planning evidence and integration handoff](./planning-evidence.md)
 - [DM01 bounded context and receiving map](./dm01/context-pack.md)
 - [DM01 source-admission receipt](./dm01/source-admission.md) and [candidate manifest](./dm01/candidate-admission.json)

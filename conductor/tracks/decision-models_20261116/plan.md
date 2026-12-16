@@ -329,3 +329,22 @@ while retaining the original local manifest diagnostics, retries and verified
 success digests. Its synthetic regression and existing helper tests pass; frozen
 evaluation sources/checksums/plans remain unchanged. This repair does not admit
 the remaining hosted-scanner findings.
+
+## 16 December 2026 — prospective specialist decision candidates
+
+The [machine-readable trial queue](./trial-candidates-20261216.json) registers
+Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B BF16 with immutable
+publisher checkpoint revisions and the shared `models_lang` catalogue. These
+are text-only candidates for DM-F01 completeness, DM-F03 advisory routing,
+DM-F05 fixed-candidate reranking and DM-F07 separate QA rubrics. Their native
+`noul`, `choice` and ordinal `score` primitives do not supply the typed
+text/number/date extraction required by DM-F04.
+
+DM03 retains native adapter and device admission, DM04 retains matched fixtures
+and deterministic baselines, and DM08 retains calibration and abstention. The
+queue records the publisher attention/runtime requirements and the distinction
+between native confidence and selected-option probability. A prospective
+protocol must freeze those semantics before any comparison. Source registration
+does not admit inference or demonstrate task performance. DM01 frozen files,
+existing task states and the production runtime registry are unchanged. No model
+weights, model execution, hosted processing or clinical qualification is included.
