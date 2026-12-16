@@ -1,0 +1,70 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_ascii_deletion_conserves_characters_and_confidence_gates _________
+  + Exception Group Traceback (most recent call last):
+  |   File "/workspace/scratch/abdfe2826e84/rcagent/tests/test_blood_gas_clock_review.py", line 240, in test_ascii_deletion_conserves_characters_and_confidence_gates
+  |     @given(
+  |             
+  | hypothesis.errors.FlakyFailure: Hypothesis test_ascii_deletion_conserves_characters_and_confidence_gates(spaces=[2, 2, 3, 0, 3, 3, 0, 0, 0, 1, 2, 1, 2, 1, 3, 2, 0, 2, 0, 2, 3, 3, 2, 3], score=2.2250738585e-313) produces unreliable results: Failed on the first call but did not on a subsequent one (1 sub-exception)
+  | Failing test case: test_ascii_deletion_conserves_characters_and_confidence_gates(
+  |     spaces=[2,
+  |      2,
+  |      3,
+  |      0,
+  |      3,
+  |      3,
+  |      0,
+  |      0,
+  |      0,
+  |      1,
+  |      2,
+  |      1,
+  |      2,
+  |      1,
+  |      3,
+  |      2,
+  |      0,
+  |      2,
+  |      0,
+  |      2,
+  |      3,
+  |      3,
+  |      2,
+  |      3],
+  |     score=2.2250738585e-313,
+  | )
+  | Unreliable test timings! On an initial run, this test took 374.66ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 116.79 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/workspace/scratch/abdfe2826e84/rcagent/tests/test_blood_gas_clock_review.py", line 240, in test_ascii_deletion_conserves_characters_and_confidence_gates
+    |     @given(
+    |             
+    |   File "/workspace/scratch/abdfe2826e84/rcagent/.venv/lib/python3.12/site-packages/hypothesis/core.py", line 1045, in test
+    |     raise DeadlineExceeded(
+    | hypothesis.errors.DeadlineExceeded: Test took 374.66ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+    +------------------------------------
+============================ Hypothesis Statistics =============================
+tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates:
+
+  - during reuse phase (0.23 seconds):
+    - Typical runtimes: ~ 206ms, of which ~ 27ms in data generation
+    - 1 passing, 0 failing, and 0 invalid test cases
+
+  - during generate phase (4.92 seconds):
+    - Typical runtimes: ~ 68-251 ms, of which ~ 0-4 ms in data generation
+    - 39 passing, 1 failing, and 1 invalid test cases
+    - Found 1 distinct error in this phase
+
+  - during shrink phase (0.10 seconds):
+    - Typical runtimes: ~ 94ms, of which ~ 1ms in data generation
+    - 1 passing, 0 failing, and 0 invalid test cases
+    - Tried 1 shrinks of which 0 were successful
+
+  - Stopped because test was flaky
+
+
+=========================== short test summary info ============================
+FAILED tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates
+1 failed in 8.98s
+/workspace/scratch/abdfe2826e84/rcagent/.venv/lib/python3.12/site-packages/coverage/inorout.py:561: CoverageWarning: Module adapters.obs_chart_evidence was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.2/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")

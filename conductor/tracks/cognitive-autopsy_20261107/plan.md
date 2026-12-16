@@ -1,5 +1,24 @@
 # Cognitive autopsy implementation plan
 
+## Owner-requested inference and dataset increment — 16 December 2026
+
+The [bounded context](../../context-packs/cognitive-autopsy-neurosymbolic-20261216.md)
+records the fit-gap decision, source boundary and ownership. This advances
+CAW01–03/08/10/11/21 within the existing track; the full HDC study remains open.
+
+- [x] Add the matched D3-scoped rules / supplied-prediction / checked-prediction
+  comparison, preserving unknown answers, source bindings and complete attempt
+  denominators. Reuse existing temporal inference rather than adding a reasoner.
+- [x] Pin relevant Hugging Face candidates and implement a bounded local MedEinst
+  training-pair adapter with separated predictor inputs and scorer labels.
+- [x] Freeze and execute an authored synthetic engineering comparison and public
+  training-slice ingestion exercise, distinct from neural and clinical evaluation.
+- [x] Complete independent Ponytail and Conductor review and repair all three P2
+  findings; all 119 focused tests pass with 99.04% statement/branch coverage.
+- [~] Complete the final receiving repository gates and normal PR integration.
+  [Execution and source receipts](../../../evaluation/results/cognitive-autopsy-neurosymbolic-20261216/README.md)
+  distinguish authored fixtures, public ingestion and current native checks.
+
 ## Owner-requested spirometry extension — 2 December 2026
 
 - [x] Implement and independently agent-review the optional, synthetic-only

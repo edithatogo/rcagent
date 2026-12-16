@@ -1,0 +1,2579 @@
+{
+  "schema_version": "cognitive-autopsy-comparison-1.0",
+  "data_class": "caller-declared-synthetic-only",
+  "reference_origin": "separately-authored-visible-development-fixture",
+  "cases": [
+    {
+      "id": "c001",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c001",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c001",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac"
+            },
+            {
+              "case_id": "c001",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c001",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c001",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c001",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c001",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c001",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c001",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "before"
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c002",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c002",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T09:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051"
+            },
+            {
+              "case_id": "c002",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c002",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c002",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c002",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T09:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c002",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c002",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c002",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "after"
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c003",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c003",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac"
+            },
+            {
+              "case_id": "c003",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:b611a38d90798d480a87efde919b84dbac20cd11ae98d68349426f94bc6e33cb"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c003",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c003",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:b611a38d90798d480a87efde919b84dbac20cd11ae98d68349426f94bc6e33cb",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c003",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c003",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c003",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:b611a38d90798d480a87efde919b84dbac20cd11ae98d68349426f94bc6e33cb",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c003",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:b611a38d90798d480a87efde919b84dbac20cd11ae98d68349426f94bc6e33cb",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "same_reported_time"
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c004",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c004",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c"
+            },
+            {
+              "case_id": "c004",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c004",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c004",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c004",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 41,
+                "end_byte": 61,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c004",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 41,
+                "end_byte": 61,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c005",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c005",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c"
+            },
+            {
+              "case_id": "c005",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1"
+            },
+            {
+              "case_id": "c005",
+              "id": "s9",
+              "version": 1,
+              "state": "present",
+              "content": "e1 was documented before e2.\ne2 was documented before e1.",
+              "fingerprint": "sha256:41e282979167118e9efef877c63fb452b851ca586d862227051acc21d07893ab"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c005",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c005",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c005",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 41,
+                "end_byte": 61,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c005",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 41,
+                "end_byte": 61,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "r1",
+              "before_event_id": "e1",
+              "after_event_id": "e2",
+              "evidence": {
+                "case_id": "c005",
+                "source_id": "s9",
+                "source_version": 1,
+                "source_sha256": "sha256:41e282979167118e9efef877c63fb452b851ca586d862227051acc21d07893ab",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 28,
+                "text": "e1 was documented before e2."
+              }
+            },
+            {
+              "id": "r2",
+              "before_event_id": "e2",
+              "after_event_id": "e1",
+              "evidence": {
+                "case_id": "c005",
+                "source_id": "s9",
+                "source_version": 1,
+                "source_sha256": "sha256:41e282979167118e9efef877c63fb452b851ca586d862227051acc21d07893ab",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 29,
+                "end_byte": 57,
+                "text": "e2 was documented before e1."
+              }
+            }
+          ],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s9",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "inconsistent"
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c006",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c006",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c"
+            },
+            {
+              "case_id": "c006",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1"
+            },
+            {
+              "case_id": "c006",
+              "id": "s3",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 3 was documented.\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f290ad24dfd97066303cfdc16b3495eeedbb113ff51a3a68099f8a660aba323d"
+            },
+            {
+              "case_id": "c006",
+              "id": "s9",
+              "version": 1,
+              "state": "present",
+              "content": "e1 was documented before e2.\ne2 was documented before e3.",
+              "fingerprint": "sha256:4bb03d779a30d49540afb5a2d11304de9291e05936f674af7181292d7bbac9d8"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c006",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c006",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            },
+            {
+              "id": "e3",
+              "evidence": {
+                "case_id": "c006",
+                "source_id": "s3",
+                "source_version": 1,
+                "source_sha256": "sha256:f290ad24dfd97066303cfdc16b3495eeedbb113ff51a3a68099f8a660aba323d",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 3 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c006",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 41,
+                "end_byte": 61,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c006",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 41,
+                "end_byte": 61,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "a3",
+              "event_id": "e3",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c006",
+                "source_id": "s3",
+                "source_version": 1,
+                "source_sha256": "sha256:f290ad24dfd97066303cfdc16b3495eeedbb113ff51a3a68099f8a660aba323d",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 41,
+                "end_byte": 61,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "r1",
+              "before_event_id": "e1",
+              "after_event_id": "e2",
+              "evidence": {
+                "case_id": "c006",
+                "source_id": "s9",
+                "source_version": 1,
+                "source_sha256": "sha256:4bb03d779a30d49540afb5a2d11304de9291e05936f674af7181292d7bbac9d8",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 28,
+                "text": "e1 was documented before e2."
+              }
+            },
+            {
+              "id": "r2",
+              "before_event_id": "e2",
+              "after_event_id": "e3",
+              "evidence": {
+                "case_id": "c006",
+                "source_id": "s9",
+                "source_version": 1,
+                "source_sha256": "sha256:4bb03d779a30d49540afb5a2d11304de9291e05936f674af7181292d7bbac9d8",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 29,
+                "end_byte": 57,
+                "text": "e2 was documented before e3."
+              }
+            }
+          ],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s3",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s9",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e3",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e3",
+          "expected": "before"
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c007",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c007",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac"
+            },
+            {
+              "case_id": "c007",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            },
+            {
+              "case_id": "c007",
+              "id": "s3",
+              "version": 1,
+              "state": "present",
+              "content": "The later outcome was favourable.\nEvent: 2026-12-01T11:00:00Z\nAvailable: 2026-12-01T12:00:00Z",
+              "fingerprint": "sha256:b1c198b290f4b0a80d60e2604b49b09679a002a8c574850cb719d38f7f04544c"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            },
+            {
+              "id": "e3",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s3",
+                "source_version": 1,
+                "source_sha256": "sha256:b1c198b290f4b0a80d60e2604b49b09679a002a8c574850cb719d38f7f04544c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 33,
+                "text": "The later outcome was favourable."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t3",
+              "event_id": "e3",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s3",
+                "source_version": 1,
+                "source_sha256": "sha256:b1c198b290f4b0a80d60e2604b49b09679a002a8c574850cb719d38f7f04544c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 41,
+                "end_byte": 61,
+                "text": "2026-12-01T11:00:00Z"
+              }
+            },
+            {
+              "id": "a3",
+              "event_id": "e3",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s3",
+                "source_version": 1,
+                "source_sha256": "sha256:b1c198b290f4b0a80d60e2604b49b09679a002a8c574850cb719d38f7f04544c",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 73,
+                "end_byte": 93,
+                "text": "2026-12-01T12:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s3",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T12:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e3",
+            "kind": "outcome",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "before"
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c007",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c007",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac"
+            },
+            {
+              "case_id": "c007",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            },
+            {
+              "case_id": "c007",
+              "id": "s3",
+              "version": 1,
+              "state": "present",
+              "content": "The later outcome was unfavourable.\nEvent: 2026-12-01T11:00:00Z\nAvailable: 2026-12-01T12:00:00Z",
+              "fingerprint": "sha256:7b2c46226f059517d71cc3a0ebe789b460b0a45cabad0e2430399cc165db339b"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            },
+            {
+              "id": "e3",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s3",
+                "source_version": 1,
+                "source_sha256": "sha256:7b2c46226f059517d71cc3a0ebe789b460b0a45cabad0e2430399cc165db339b",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 35,
+                "text": "The later outcome was unfavourable."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t3",
+              "event_id": "e3",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s3",
+                "source_version": 1,
+                "source_sha256": "sha256:7b2c46226f059517d71cc3a0ebe789b460b0a45cabad0e2430399cc165db339b",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 43,
+                "end_byte": 63,
+                "text": "2026-12-01T11:00:00Z"
+              }
+            },
+            {
+              "id": "a3",
+              "event_id": "e3",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c007",
+                "source_id": "s3",
+                "source_version": 1,
+                "source_sha256": "sha256:7b2c46226f059517d71cc3a0ebe789b460b0a45cabad0e2430399cc165db339b",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 75,
+                "end_byte": 95,
+                "text": "2026-12-01T12:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s3",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T12:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e3",
+            "kind": "outcome",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "before"
+        }
+      ]
+    },
+    {
+      "id": "c009",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c009",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c009",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T09:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051"
+            },
+            {
+              "case_id": "c009",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            },
+            {
+              "case_id": "c009",
+              "id": "s1",
+              "version": 2,
+              "state": "present",
+              "content": "Correction replaces the original event clock.\nCorrected event: 2026-12-01T08:00:00Z",
+              "fingerprint": "sha256:63cfe51722ddf9b0b9329daf31cf60f341d730d2b27b006d1aaa5ee315ac108a"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T09:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t1v2",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 2,
+                "source_sha256": "sha256:63cfe51722ddf9b0b9329daf31cf60f341d730d2b27b006d1aaa5ee315ac108a",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 63,
+                "end_byte": 83,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": [
+            {
+              "id": "m1",
+              "earlier_clock_id": "t1",
+              "later_clock_id": "t1v2",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 2,
+                "source_sha256": "sha256:63cfe51722ddf9b0b9329daf31cf60f341d730d2b27b006d1aaa5ee315ac108a",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 45,
+                "text": "Correction replaces the original event clock."
+              }
+            }
+          ]
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s1",
+            "source_version": 2,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T13:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "after"
+        }
+      ]
+    },
+    {
+      "id": "c010",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T14:00:00Z",
+        "timeline": {
+          "case_id": "c009",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c009",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T09:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051"
+            },
+            {
+              "case_id": "c009",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            },
+            {
+              "case_id": "c009",
+              "id": "s1",
+              "version": 2,
+              "state": "present",
+              "content": "Correction replaces the original event clock.\nCorrected event: 2026-12-01T08:00:00Z",
+              "fingerprint": "sha256:63cfe51722ddf9b0b9329daf31cf60f341d730d2b27b006d1aaa5ee315ac108a"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T09:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t1v2",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 2,
+                "source_sha256": "sha256:63cfe51722ddf9b0b9329daf31cf60f341d730d2b27b006d1aaa5ee315ac108a",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 63,
+                "end_byte": 83,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": [
+            {
+              "id": "m1",
+              "earlier_clock_id": "t1",
+              "later_clock_id": "t1v2",
+              "evidence": {
+                "case_id": "c009",
+                "source_id": "s1",
+                "source_version": 2,
+                "source_sha256": "sha256:63cfe51722ddf9b0b9329daf31cf60f341d730d2b27b006d1aaa5ee315ac108a",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 45,
+                "text": "Correction replaces the original event clock."
+              }
+            }
+          ]
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s1",
+            "source_version": 2,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T13:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "before"
+        }
+      ]
+    },
+    {
+      "id": "c011",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c011",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c011",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac"
+            },
+            {
+              "case_id": "c011",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c011",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c011",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c011",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c011",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c011",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c011",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "before"
+        }
+      ]
+    },
+    {
+      "id": "c012",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c012",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c012",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac"
+            },
+            {
+              "case_id": "c012",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c012",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c012",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c012",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c012",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c012",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c012",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "before"
+        }
+      ]
+    },
+    {
+      "id": "c013",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c013",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c013",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac"
+            },
+            {
+              "case_id": "c013",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c013",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c013",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c013",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c013",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c013",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c013",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "before"
+        }
+      ]
+    },
+    {
+      "id": "c014",
+      "root_family_id": "f001",
+      "decision_case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "r1",
+        "cutoff_utc": "2026-12-01T10:00:00Z",
+        "timeline": {
+          "case_id": "c014",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "case_id": "c014",
+              "id": "s1",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 1 was documented.\nEvent: 2026-12-01T08:00:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac"
+            },
+            {
+              "case_id": "c014",
+              "id": "s2",
+              "version": 1,
+              "state": "present",
+              "content": "Observation 2 was documented.\nEvent: 2026-12-01T08:30:00Z\nAvailable: 2026-12-01T09:30:00Z\n",
+              "fingerprint": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984"
+            }
+          ],
+          "recipients": [
+            "r1",
+            "r2"
+          ],
+          "events": [
+            {
+              "id": "e1",
+              "evidence": {
+                "case_id": "c014",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 1 was documented."
+              }
+            },
+            {
+              "id": "e2",
+              "evidence": {
+                "case_id": "c014",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 29,
+                "text": "Observation 2 was documented."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "t1",
+              "event_id": "e1",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c014",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:00:00Z"
+              }
+            },
+            {
+              "id": "a1",
+              "event_id": "e1",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c014",
+                "source_id": "s1",
+                "source_version": 1,
+                "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            },
+            {
+              "id": "t2",
+              "event_id": "e2",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "c014",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 37,
+                "end_byte": 57,
+                "text": "2026-12-01T08:30:00Z"
+              }
+            },
+            {
+              "id": "a2",
+              "event_id": "e2",
+              "kind": "availability",
+              "recipient_id": "r1",
+              "evidence": {
+                "case_id": "c014",
+                "source_id": "s2",
+                "source_version": 1,
+                "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 69,
+                "end_byte": 89,
+                "text": "2026-12-01T09:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "s1",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          },
+          {
+            "source_id": "s2",
+            "source_version": 1,
+            "recipient_id": "r1",
+            "first_available_utc": "2026-12-01T09:30:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "e1",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "e2",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "q1",
+          "left_event_id": "e1",
+          "right_event_id": "e2",
+          "expected": "before"
+        }
+      ]
+    }
+  ]
+}

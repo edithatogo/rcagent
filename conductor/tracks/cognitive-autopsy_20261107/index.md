@@ -1,6 +1,6 @@
 # Track 12: Cognitive autopsy
 
-Status: planned research and implementation; no model or clinical capability is qualified by this track's creation.
+Status: research in progress with bounded component implementation; no model or clinical capability is qualified by this track's creation.
 
 [Track 13](../frontier-assurance_20261113/index.md) supplies defect remediation, strict engineering and D0–D8 demonstrations; [Track 14](../death-review_20261113/index.md) composes death reviews. This track retains CA01–CA12 / CAW01–CAW25 ownership. The [8 November model note](../local-model-cognitive-autopsy_20261108/index.md) is a candidate input, not a duplicate programme or admitted model list.
 
@@ -21,6 +21,7 @@ Status: planned research and implementation; no model or clinical capability is 
 - [Agent context pack](../../context-packs/cognitive-autopsy.md)
 - [Owner scope record](../../decisions/20261107-001-cognitive-autopsy-programme.md)
 - [GitHub issue 116](https://github.com/edithatogo/rcagent/issues/116)
+- [16 December inference and dataset increment](../../context-packs/cognitive-autopsy-neurosymbolic-20261216.md)
 
 - [Planning verification receipt](./planning-evidence.md)
 

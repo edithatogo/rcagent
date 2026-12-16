@@ -1,0 +1,28 @@
+{
+  "schema_version": "cognitive-autopsy-preliminary-full-gate-1.0",
+  "date": "2026-12-16",
+  "command": "uv run --no-sync python -m tools.full_validation",
+  "exit_code": 130,
+  "complete": false,
+  "qualified": false,
+  "collected_items": 6671,
+  "scope": "started before final regressions and comparison repairs; intentionally interrupted after a final-head hosted Linux gate completed",
+  "completed_before_pytest": [
+    "ruff lint",
+    "ruff format",
+    "ty",
+    "strict basedpyright",
+    "typing baseline",
+    "security gate",
+    "vulture",
+    "mutation contract",
+    "repository validation",
+    "benchmark validation",
+    "seven-case deterministic regression"
+  ],
+  "observed_failure_location": "tests/test_blood_gas_clock_review.py; separate exact targeted timing controls retained",
+  "full_failure_traceback_available": false,
+  "log": "full-validation-incomplete.txt",
+  "log_sha256": "021db51cd6115bc7dc9f14fb68b2e92fca53d584194736ea66c7e5108499c145",
+  "acceptance": "Use native full-suite checks on the final receiving commit; this partial run does not establish repository-wide acceptance."
+}

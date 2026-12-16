@@ -1,0 +1,21 @@
+{
+  "schema_version": "cognitive-autopsy-focused-validation-1.0",
+  "date": "2026-12-16",
+  "python": "3.12.16",
+  "source_sha256": {
+    "tools/cognitive_autopsy_comparison.py": "aa7ccdb729afaf65088b23dbb24fa38c9f72891919828af2e364a04fdd6ccaec",
+    "tests/test_cognitive_autopsy_comparison.py": "41f9cec51b59c6edcbfd753c13d2e2426c1e2c41ebaf4dda03988a009a2a97d5",
+    "tools/cognitive_autopsy_datasets.py": "f054f2b487c28f84f839fc938eb09b151988a73b6bb4903f824661bf4e496ef9",
+    "tests/test_cognitive_autopsy_datasets.py": "0cf7f0fb507937f6bcee47e0f47ce2d4914096c5b0194d270727cb0b94f5b79a"
+  },
+  "command": "pytest tests/test_cognitive_autopsy_comparison.py tests/test_cognitive_autopsy_datasets.py --cov=tools.cognitive_autopsy_comparison --cov=tools.cognitive_autopsy_datasets --cov-branch --cov-report=term-missing --cov-fail-under=90",
+  "exit_code": 0,
+  "tests_passed": 110,
+  "statement_and_branch_coverage_percent": 99.04,
+  "log_sha256": "e9e51ad3a9aa9f3d153da20314c7bee9c51448185e0d2035aa298dc504e6702d",
+  "comparison_tests": 71,
+  "dataset_tests": 39,
+  "changed_file_ruff_ty_basedpyright": "passed by implementation lanes; independently reviewed",
+  "whole_repository_gate": "separate from these focused results; native receiving checks are authoritative",
+  "log_path": "focused-validation.txt"
+}

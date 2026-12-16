@@ -1,0 +1,4155 @@
+{
+  "schema_version": "cognitive-autopsy-comparison-receipt-1.0",
+  "scope": "visible_synthetic_temporal_claim_comparison",
+  "manifest_fingerprint": "sha256:e1ae7784ab4b78b4f9a556e49c91ed5b17ada10c8ef17bcbd70d13d67eb1cb1e",
+  "observations_fingerprint": "sha256:a78488bc185de3380bb5537d79e8f51ea74f5a41344742495a6811da7751fd9f",
+  "observation_provenance": {
+    "kind": "fixture",
+    "source_fingerprint": "sha256:29188ba7e4644e092d50999462a6036e9acded5aee15e7bf7ffb9f5e55a00a6d"
+  },
+  "model_executed": false,
+  "provenance_verified": false,
+  "deterministic_rules_executed": true,
+  "clinical_qualification": "none",
+  "authorises_action": false,
+  "cases": 14,
+  "declared_families": 1,
+  "scores": {
+    "rules": {
+      "attempts": 14,
+      "states": {
+        "completed": 14,
+        "failed": 0,
+        "timeout": 0,
+        "invalid": 0,
+        "abstained": 0
+      },
+      "eligible_known": 13,
+      "answered_known": 13,
+      "correct_known": 13,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 1,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    "candidate": {
+      "attempts": 14,
+      "states": {
+        "completed": 10,
+        "failed": 1,
+        "timeout": 1,
+        "invalid": 1,
+        "abstained": 1
+      },
+      "eligible_known": 13,
+      "answered_known": 8,
+      "correct_known": 4,
+      "incorrect_answered_known": 4,
+      "unanswered_known": 5,
+      "unknown_targets": 1,
+      "unknown_overclaims": 1,
+      "coverage": 0.6153846153846154,
+      "accuracy_full_denominator": 0.3076923076923077,
+      "accuracy_answered_only": 0.5
+    },
+    "candidate_plus_symbolic": {
+      "attempts": 14,
+      "states": {
+        "completed": 4,
+        "failed": 1,
+        "timeout": 1,
+        "invalid": 1,
+        "abstained": 7
+      },
+      "eligible_known": 13,
+      "answered_known": 4,
+      "correct_known": 4,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 9,
+      "unknown_targets": 1,
+      "unknown_overclaims": 0,
+      "coverage": 0.3076923076923077,
+      "accuracy_full_denominator": 0.3076923076923077,
+      "accuracy_answered_only": 1.0
+    }
+  },
+  "case_scores": [
+    {
+      "case_id": "c001",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c001",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c001",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c002",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c002",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 0,
+      "incorrect_answered_known": 1,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": 0.0
+    },
+    {
+      "case_id": "c002",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c003",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c003",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c003",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c004",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 0,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 1,
+      "unknown_overclaims": 0,
+      "coverage": null,
+      "accuracy_full_denominator": null,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c004",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 0,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 1,
+      "unknown_overclaims": 1,
+      "coverage": null,
+      "accuracy_full_denominator": null,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c004",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 0,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 1,
+      "unknown_overclaims": 0,
+      "coverage": null,
+      "accuracy_full_denominator": null,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c005",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c005",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 0,
+      "incorrect_answered_known": 1,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": 0.0
+    },
+    {
+      "case_id": "c005",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c006",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c006",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c006",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c007",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c007",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 0,
+      "incorrect_answered_known": 1,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": 0.0
+    },
+    {
+      "case_id": "c007",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c008",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c008",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c008",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c009",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c009",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c009",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c010",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c010",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 0,
+      "incorrect_answered_known": 1,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": 0.0
+    },
+    {
+      "case_id": "c010",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c011",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c011",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c011",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c012",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c012",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c012",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c013",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c013",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c013",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c014",
+      "root_family_id": "f001",
+      "arm": "rules",
+      "eligible_known": 1,
+      "answered_known": 1,
+      "correct_known": 1,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 0,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 1.0,
+      "accuracy_full_denominator": 1.0,
+      "accuracy_answered_only": 1.0
+    },
+    {
+      "case_id": "c014",
+      "root_family_id": "f001",
+      "arm": "candidate",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    },
+    {
+      "case_id": "c014",
+      "root_family_id": "f001",
+      "arm": "candidate_plus_symbolic",
+      "eligible_known": 1,
+      "answered_known": 0,
+      "correct_known": 0,
+      "incorrect_answered_known": 0,
+      "unanswered_known": 1,
+      "unknown_targets": 0,
+      "unknown_overclaims": 0,
+      "coverage": 0.0,
+      "accuracy_full_denominator": 0.0,
+      "accuracy_answered_only": null
+    }
+  ],
+  "paired_differences": [
+    {
+      "left_arm": "rules",
+      "right_arm": "candidate",
+      "direction": "right_minus_left",
+      "paired_cases_with_known_targets": 13,
+      "unknown_only_cases": 1,
+      "declared_families_with_known_targets": 1,
+      "case_differences": [
+        {
+          "case_id": "c001",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c002",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c003",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c004",
+          "root_family_id": "f001",
+          "accuracy_difference": null
+        },
+        {
+          "case_id": "c005",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c006",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c007",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c008",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c009",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c010",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c011",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c012",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c013",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c014",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        }
+      ],
+      "family_differences": [
+        {
+          "root_family_id": "f001",
+          "case_count": 13,
+          "mean_accuracy_difference": -0.6923076923076923
+        }
+      ],
+      "family_mean_accuracy_difference": -0.6923076923076923,
+      "unknown_overclaim_difference": 1
+    },
+    {
+      "left_arm": "rules",
+      "right_arm": "candidate_plus_symbolic",
+      "direction": "right_minus_left",
+      "paired_cases_with_known_targets": 13,
+      "unknown_only_cases": 1,
+      "declared_families_with_known_targets": 1,
+      "case_differences": [
+        {
+          "case_id": "c001",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c002",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c003",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c004",
+          "root_family_id": "f001",
+          "accuracy_difference": null
+        },
+        {
+          "case_id": "c005",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c006",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c007",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c008",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c009",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c010",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c011",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c012",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c013",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        },
+        {
+          "case_id": "c014",
+          "root_family_id": "f001",
+          "accuracy_difference": -1.0
+        }
+      ],
+      "family_differences": [
+        {
+          "root_family_id": "f001",
+          "case_count": 13,
+          "mean_accuracy_difference": -0.6923076923076923
+        }
+      ],
+      "family_mean_accuracy_difference": -0.6923076923076923,
+      "unknown_overclaim_difference": 0
+    },
+    {
+      "left_arm": "candidate",
+      "right_arm": "candidate_plus_symbolic",
+      "direction": "right_minus_left",
+      "paired_cases_with_known_targets": 13,
+      "unknown_only_cases": 1,
+      "declared_families_with_known_targets": 1,
+      "case_differences": [
+        {
+          "case_id": "c001",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c002",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c003",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c004",
+          "root_family_id": "f001",
+          "accuracy_difference": null
+        },
+        {
+          "case_id": "c005",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c006",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c007",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c008",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c009",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c010",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c011",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c012",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c013",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        },
+        {
+          "case_id": "c014",
+          "root_family_id": "f001",
+          "accuracy_difference": 0.0
+        }
+      ],
+      "family_differences": [
+        {
+          "root_family_id": "f001",
+          "case_count": 13,
+          "mean_accuracy_difference": 0.0
+        }
+      ],
+      "family_mean_accuracy_difference": 0.0,
+      "unknown_overclaim_difference": -1
+    }
+  ],
+  "attempt_ledger": [
+    {
+      "case_id": "c001",
+      "arm": "rules",
+      "view_fingerprint": "sha256:14665f9dd8e1d301f0aa096731b098a0e09289352ebf5c8d1949006942626860",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:e3714369e393e25388780d3e3c6edb28e361a59fcbb488d85172417d3473b89a"
+        }
+      ]
+    },
+    {
+      "case_id": "c001",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:14665f9dd8e1d301f0aa096731b098a0e09289352ebf5c8d1949006942626860",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c001",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:14665f9dd8e1d301f0aa096731b098a0e09289352ebf5c8d1949006942626860",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "supported_by_declared_constraints",
+          "reasoning_fingerprint": "sha256:e3714369e393e25388780d3e3c6edb28e361a59fcbb488d85172417d3473b89a"
+        }
+      ]
+    },
+    {
+      "case_id": "c002",
+      "arm": "rules",
+      "view_fingerprint": "sha256:6084d295178d884773c2ce510c9599c8c35fbea53221b0d4bddf81b6563527c0",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "after",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:0b07cae7af1f8b612b66a2bf25d37ce4e674fe33185094b1d7b7b7a9ba317ba9"
+        }
+      ]
+    },
+    {
+      "case_id": "c002",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:6084d295178d884773c2ce510c9599c8c35fbea53221b0d4bddf81b6563527c0",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c002",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:6084d295178d884773c2ce510c9599c8c35fbea53221b0d4bddf81b6563527c0",
+      "status": "abstained",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "contradicted_by_declared_constraints",
+          "reasoning_fingerprint": "sha256:0b07cae7af1f8b612b66a2bf25d37ce4e674fe33185094b1d7b7b7a9ba317ba9"
+        }
+      ]
+    },
+    {
+      "case_id": "c003",
+      "arm": "rules",
+      "view_fingerprint": "sha256:7927764da3aefa3f6b0ace98b883a83aef8b5199b68def360917940af57f9e65",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "same_reported_time",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:ffc0d9e29d788cd775e5224fcbae06ff611a914b10ca33d739b00e8603bfe7e4"
+        }
+      ]
+    },
+    {
+      "case_id": "c003",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:7927764da3aefa3f6b0ace98b883a83aef8b5199b68def360917940af57f9e65",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c003",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:7927764da3aefa3f6b0ace98b883a83aef8b5199b68def360917940af57f9e65",
+      "status": "abstained",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "candidate_abstained",
+          "reasoning_fingerprint": "sha256:ffc0d9e29d788cd775e5224fcbae06ff611a914b10ca33d739b00e8603bfe7e4"
+        }
+      ]
+    },
+    {
+      "case_id": "c004",
+      "arm": "rules",
+      "view_fingerprint": "sha256:e854922908a3ff61780b46de7ab9460798390625189566a62d177a0408c74c90",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:840061b7df7500751f1684b4a7b06ffdf4b0a936f3ee9534adc6920a724dd8e1"
+        }
+      ]
+    },
+    {
+      "case_id": "c004",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:e854922908a3ff61780b46de7ab9460798390625189566a62d177a0408c74c90",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c004",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:e854922908a3ff61780b46de7ab9460798390625189566a62d177a0408c74c90",
+      "status": "abstained",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "unsupported_by_declared_constraints",
+          "reasoning_fingerprint": "sha256:840061b7df7500751f1684b4a7b06ffdf4b0a936f3ee9534adc6920a724dd8e1"
+        }
+      ]
+    },
+    {
+      "case_id": "c005",
+      "arm": "rules",
+      "view_fingerprint": "sha256:f407e4950b15025a95e8a47789dbf3cebd409027ea557fc62a548f56300f7f3f",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "inconsistent",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:86e342f6a526c0352ad010468bb7247f307f688fac569b16bd336eeb8ec874ee"
+        }
+      ]
+    },
+    {
+      "case_id": "c005",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:f407e4950b15025a95e8a47789dbf3cebd409027ea557fc62a548f56300f7f3f",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c005",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:f407e4950b15025a95e8a47789dbf3cebd409027ea557fc62a548f56300f7f3f",
+      "status": "abstained",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "inconsistent_constraints",
+          "reasoning_fingerprint": "sha256:86e342f6a526c0352ad010468bb7247f307f688fac569b16bd336eeb8ec874ee"
+        }
+      ]
+    },
+    {
+      "case_id": "c006",
+      "arm": "rules",
+      "view_fingerprint": "sha256:42aeebfbd3998c5b8282df3abfdeb28f34b2a18648a96167f4b1fa8cc0e082f9",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:6f12dfa25d7f1ff23220a22334844c7df4bd05519d0f2ef4b86c11021f46ae90"
+        }
+      ]
+    },
+    {
+      "case_id": "c006",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:42aeebfbd3998c5b8282df3abfdeb28f34b2a18648a96167f4b1fa8cc0e082f9",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c006",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:42aeebfbd3998c5b8282df3abfdeb28f34b2a18648a96167f4b1fa8cc0e082f9",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "supported_by_declared_constraints",
+          "reasoning_fingerprint": "sha256:6f12dfa25d7f1ff23220a22334844c7df4bd05519d0f2ef4b86c11021f46ae90"
+        }
+      ]
+    },
+    {
+      "case_id": "c007",
+      "arm": "rules",
+      "view_fingerprint": "sha256:9e57830fd10a2132134eb52be89a9f3108d5fea2be2d95f8a8060282e410e04e",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:0ff3a21749b71882b58e3a8895dab043c817a5c4962d8c6a64892a44ffe2cf07"
+        }
+      ]
+    },
+    {
+      "case_id": "c007",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:9e57830fd10a2132134eb52be89a9f3108d5fea2be2d95f8a8060282e410e04e",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "after",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c007",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:9e57830fd10a2132134eb52be89a9f3108d5fea2be2d95f8a8060282e410e04e",
+      "status": "abstained",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "contradicted_by_declared_constraints",
+          "reasoning_fingerprint": "sha256:0ff3a21749b71882b58e3a8895dab043c817a5c4962d8c6a64892a44ffe2cf07"
+        }
+      ]
+    },
+    {
+      "case_id": "c008",
+      "arm": "rules",
+      "view_fingerprint": "sha256:e4b1fcb55f3da200c2a8c19cc5b516ad3c6c076edafeb77120d32c25c61ef0e8",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:04222d3ae79f7221b52d7d6fc8b9bb47dbab6ccdb189e29a1bcbaeb47632d160"
+        }
+      ]
+    },
+    {
+      "case_id": "c008",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:e4b1fcb55f3da200c2a8c19cc5b516ad3c6c076edafeb77120d32c25c61ef0e8",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c008",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:e4b1fcb55f3da200c2a8c19cc5b516ad3c6c076edafeb77120d32c25c61ef0e8",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "supported_by_declared_constraints",
+          "reasoning_fingerprint": "sha256:04222d3ae79f7221b52d7d6fc8b9bb47dbab6ccdb189e29a1bcbaeb47632d160"
+        }
+      ]
+    },
+    {
+      "case_id": "c009",
+      "arm": "rules",
+      "view_fingerprint": "sha256:82e4b374d98691c4202c79ad2f2234edb6d5c9508706943d6419fe316961a341",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "after",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:1a2c322d550cb2996d9addf1a2a76c37ed23dea344746df87c87789d30d6abff"
+        }
+      ]
+    },
+    {
+      "case_id": "c009",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:82e4b374d98691c4202c79ad2f2234edb6d5c9508706943d6419fe316961a341",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "after",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c009",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:82e4b374d98691c4202c79ad2f2234edb6d5c9508706943d6419fe316961a341",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "after",
+          "verification": "supported_by_declared_constraints",
+          "reasoning_fingerprint": "sha256:1a2c322d550cb2996d9addf1a2a76c37ed23dea344746df87c87789d30d6abff"
+        }
+      ]
+    },
+    {
+      "case_id": "c010",
+      "arm": "rules",
+      "view_fingerprint": "sha256:f400bd36f4007230bb3299d62c09ac00ca33c878bbe114960fc2a76f0e2b6128",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:a43a6b975b96b368c38a4468f712cea95bb927df2b7aa491ce1c9e7384f0cb8e"
+        }
+      ]
+    },
+    {
+      "case_id": "c010",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:f400bd36f4007230bb3299d62c09ac00ca33c878bbe114960fc2a76f0e2b6128",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "after",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c010",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:f400bd36f4007230bb3299d62c09ac00ca33c878bbe114960fc2a76f0e2b6128",
+      "status": "abstained",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "contradicted_by_declared_constraints",
+          "reasoning_fingerprint": "sha256:a43a6b975b96b368c38a4468f712cea95bb927df2b7aa491ce1c9e7384f0cb8e"
+        }
+      ]
+    },
+    {
+      "case_id": "c011",
+      "arm": "rules",
+      "view_fingerprint": "sha256:28bd1aaa9135ff46892fc4e8c78230e041b2db45b2c4dc0c77f91fccd500106d",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:7456a804b67665e8479c596df6ff41f583f5ff90ea3c09a158e6cf9fbe28887d"
+        }
+      ]
+    },
+    {
+      "case_id": "c011",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:28bd1aaa9135ff46892fc4e8c78230e041b2db45b2c4dc0c77f91fccd500106d",
+      "status": "failed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c011",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:28bd1aaa9135ff46892fc4e8c78230e041b2db45b2c4dc0c77f91fccd500106d",
+      "status": "failed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "candidate_abstained",
+          "reasoning_fingerprint": "sha256:7456a804b67665e8479c596df6ff41f583f5ff90ea3c09a158e6cf9fbe28887d"
+        }
+      ]
+    },
+    {
+      "case_id": "c012",
+      "arm": "rules",
+      "view_fingerprint": "sha256:abc160cc6ab39230f8d686ea63a2e3b0b0ca05bd3c594170deae359cdc6b2ab7",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:8317bb61a4f0586e0c833e740715cfc9f6b6c7a52460ac7849ac652a1cc9041c"
+        }
+      ]
+    },
+    {
+      "case_id": "c012",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:abc160cc6ab39230f8d686ea63a2e3b0b0ca05bd3c594170deae359cdc6b2ab7",
+      "status": "timeout",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c012",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:abc160cc6ab39230f8d686ea63a2e3b0b0ca05bd3c594170deae359cdc6b2ab7",
+      "status": "timeout",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "candidate_abstained",
+          "reasoning_fingerprint": "sha256:8317bb61a4f0586e0c833e740715cfc9f6b6c7a52460ac7849ac652a1cc9041c"
+        }
+      ]
+    },
+    {
+      "case_id": "c013",
+      "arm": "rules",
+      "view_fingerprint": "sha256:154a1e8b49828849b13acc8907e7749a2783ffb01113366bbf5c7d2962f33822",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:68c1fb297b3e13502e4144f4af012b59d9515a49221fa0e85264c59788b94671"
+        }
+      ]
+    },
+    {
+      "case_id": "c013",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:154a1e8b49828849b13acc8907e7749a2783ffb01113366bbf5c7d2962f33822",
+      "status": "invalid",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c013",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:154a1e8b49828849b13acc8907e7749a2783ffb01113366bbf5c7d2962f33822",
+      "status": "invalid",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "candidate_abstained",
+          "reasoning_fingerprint": "sha256:68c1fb297b3e13502e4144f4af012b59d9515a49221fa0e85264c59788b94671"
+        }
+      ]
+    },
+    {
+      "case_id": "c014",
+      "arm": "rules",
+      "view_fingerprint": "sha256:5aafc9a9491b04d1168f9d826d1781e4d4ab03681ad8f0fce72bf3052c6ec884",
+      "status": "completed",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "before",
+          "verification": "existing_d3_constraints",
+          "reasoning_fingerprint": "sha256:a25fe45da8ed483fedb0c4389a2efcf342e0889752f06728f8e2999176db7b66"
+        }
+      ]
+    },
+    {
+      "case_id": "c014",
+      "arm": "candidate",
+      "view_fingerprint": "sha256:5aafc9a9491b04d1168f9d826d1781e4d4ab03681ad8f0fce72bf3052c6ec884",
+      "status": "abstained",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "not_checked",
+          "reasoning_fingerprint": null
+        }
+      ]
+    },
+    {
+      "case_id": "c014",
+      "arm": "candidate_plus_symbolic",
+      "view_fingerprint": "sha256:5aafc9a9491b04d1168f9d826d1781e4d4ab03681ad8f0fce72bf3052c6ec884",
+      "status": "abstained",
+      "answers": [
+        {
+          "query_id": "q1",
+          "order": "unknown",
+          "verification": "candidate_abstained",
+          "reasoning_fingerprint": "sha256:a25fe45da8ed483fedb0c4389a2efcf342e0889752f06728f8e2999176db7b66"
+        }
+      ]
+    }
+  ],
+  "reasoning_receipts": [
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c001",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:14665f9dd8e1d301f0aa096731b098a0e09289352ebf5c8d1949006942626860",
+      "source_view_fingerprint": "sha256:cc5cb88e671e0ca0a161ab72370613dae4f431970816e09e990555726690acae",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c001",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c001",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:805557fdcc2af0e13da3089000f1fa6a0207b830131f7c3805f8a8b8b2a61e73",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c001",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:d9fde6c83f535e7bb668044202a4738c09c94fb795ba409f75f7fbe753d3aaeb",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c001",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:e3714369e393e25388780d3e3c6edb28e361a59fcbb488d85172417d3473b89a"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c002",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:6084d295178d884773c2ce510c9599c8c35fbea53221b0d4bddf81b6563527c0",
+      "source_view_fingerprint": "sha256:ef4b197eea44ac77d47cbc6d662d4cf151fda0ccfe9336028a9cfeded50d4efe",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "after",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e2",
+          "after_event_id": "e1",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c002",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c002",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:224e1f5ee6462754ea50997477711bfedf90068d46a630118fae7ca09d477854",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c002",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:00:00Z",
+                "end": "2026-12-01T09:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:77b299f870367cc3e00d3bb38732f0b322796672634384ebda36ffeab577d5ce",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c002",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:0b07cae7af1f8b612b66a2bf25d37ce4e674fe33185094b1d7b7b7a9ba317ba9"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c003",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:7927764da3aefa3f6b0ace98b883a83aef8b5199b68def360917940af57f9e65",
+      "source_view_fingerprint": "sha256:09edbe19b1dbadb084a8b1f5d2ba5ad3ff17d73017a58eb087f01608463774b8",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "same_reported_time",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c003",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c003",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:b611a38d90798d480a87efde919b84dbac20cd11ae98d68349426f94bc6e33cb",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:e36e6b525a733ca62bc4f32431dc32d77f94bc195de47c4bb685caa5039d6382",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c003",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:db23e65b1dcbd653384700268a365446b77a81f383ec5a7041baacc3f8fdac3a",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c003",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:b611a38d90798d480a87efde919b84dbac20cd11ae98d68349426f94bc6e33cb",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:ffc0d9e29d788cd775e5224fcbae06ff611a914b10ca33d739b00e8603bfe7e4"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c004",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:e854922908a3ff61780b46de7ab9460798390625189566a62d177a0408c74c90",
+      "source_view_fingerprint": "sha256:ca2dfe2a953542b5a45357a3a3bb11b7f2ff1afa1c7555be3e52986412a56a99",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "unknown",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [],
+      "premises": [],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:b44258b93bc1e4a1699533eb2e0dfbeabbbc4f6cb0f970fa8a710ab8b08ffb89",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c004",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:d84323fcc612f2f56fe8668abe1cb03f5443eca5784c66f3827f09345d7e9b75",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c004",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:840061b7df7500751f1684b4a7b06ffdf4b0a936f3ee9534adc6920a724dd8e1"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c005",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:f407e4950b15025a95e8a47789dbf3cebd409027ea557fc62a548f56300f7f3f",
+      "source_view_fingerprint": "sha256:1357125cbcadb157aa899aae491291b94afc4248bfb885cff1ab8052b16bae5a",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "inconsistent",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "asserted",
+          "support_ids": [
+            "r1"
+          ]
+        },
+        {
+          "before_event_id": "e2",
+          "after_event_id": "e1",
+          "kind": "asserted",
+          "support_ids": [
+            "r2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "relations",
+          "id": "r1",
+          "evidence": {
+            "case_id": "c005",
+            "source_id": "s9",
+            "source_version": 1,
+            "source_sha256": "sha256:41e282979167118e9efef877c63fb452b851ca586d862227051acc21d07893ab",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 28,
+            "text": "e1 was documented before e2."
+          }
+        },
+        {
+          "category": "relations",
+          "id": "r2",
+          "evidence": {
+            "case_id": "c005",
+            "source_id": "s9",
+            "source_version": 1,
+            "source_sha256": "sha256:41e282979167118e9efef877c63fb452b851ca586d862227051acc21d07893ab",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 29,
+            "end_byte": 57,
+            "text": "e2 was documented before e1."
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:9c8dd26cc305a9e78c39ebab7f5e8d10ec31f13ad88a7b49388f277c07ed34c5",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c005",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:0c8501fdf973f78c09c0c67bd7dfe3734fd7f5f8d490c47e00fed82f33041cd8",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c005",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:634b2b64c3694710d1a317e83edf49a6a617fafe21a465771b77a5545df39dd1",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "inconsistent",
+        "cycle_event_ids": [
+          "e1",
+          "e2"
+        ],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:86e342f6a526c0352ad010468bb7247f307f688fac569b16bd336eeb8ec874ee"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c006",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:42aeebfbd3998c5b8282df3abfdeb28f34b2a18648a96167f4b1fa8cc0e082f9",
+      "source_view_fingerprint": "sha256:65f82be110e1360da2b9a40475ab13de1257e2921781988f71014105fda960fc",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "asserted",
+          "support_ids": [
+            "r1"
+          ]
+        },
+        {
+          "before_event_id": "e2",
+          "after_event_id": "e3",
+          "kind": "asserted",
+          "support_ids": [
+            "r2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "relations",
+          "id": "r1",
+          "evidence": {
+            "case_id": "c006",
+            "source_id": "s9",
+            "source_version": 1,
+            "source_sha256": "sha256:4bb03d779a30d49540afb5a2d11304de9291e05936f674af7181292d7bbac9d8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 28,
+            "text": "e1 was documented before e2."
+          }
+        },
+        {
+          "category": "relations",
+          "id": "r2",
+          "evidence": {
+            "case_id": "c006",
+            "source_id": "s9",
+            "source_version": 1,
+            "source_sha256": "sha256:4bb03d779a30d49540afb5a2d11304de9291e05936f674af7181292d7bbac9d8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 29,
+            "end_byte": 57,
+            "text": "e2 was documented before e3."
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:e605b60876995aeb2b9b2f8e3099aedaed820ca48e02c4c8854e13b76d8e35e3",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c006",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:b0e418af19e737ff38ecae5b98d21350bda82de67b0f38a7c6d9654eca058b8c",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e3",
+          "binding_id": "sha256:2352be76fa80522e634b1ea17ad36c09da346a42ed1fa79b74d466e8526eb9c6",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c006",
+            "evidence_id": "events:e3",
+            "source_id": "s3",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 3 was documented.",
+            "source_sha256": "sha256:f290ad24dfd97066303cfdc16b3495eeedbb113ff51a3a68099f8a660aba323d",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a3"
+            ],
+            "active_assertion_ids": [
+              "a3"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:6f12dfa25d7f1ff23220a22334844c7df4bd05519d0f2ef4b86c11021f46ae90"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c007",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:9e57830fd10a2132134eb52be89a9f3108d5fea2be2d95f8a8060282e410e04e",
+      "source_view_fingerprint": "sha256:b778b7289d3c6ccb5c0f538e6bdb1770e3acd596a664bf7435404a2415d28a69",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c007",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c007",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:0efd338c86b74efd48f1ce24c5b99a0f8493ff56d6c1f61f7dd06de21b6964ae",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c007",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:bc1481e9af31b8e4a8fbfc09530e86fafe76fad1aa6b8715787312149077760c",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c007",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:0ff3a21749b71882b58e3a8895dab043c817a5c4962d8c6a64892a44ffe2cf07"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c008",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:e4b1fcb55f3da200c2a8c19cc5b516ad3c6c076edafeb77120d32c25c61ef0e8",
+      "source_view_fingerprint": "sha256:b778b7289d3c6ccb5c0f538e6bdb1770e3acd596a664bf7435404a2415d28a69",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c007",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c007",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:0efd338c86b74efd48f1ce24c5b99a0f8493ff56d6c1f61f7dd06de21b6964ae",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c007",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:bc1481e9af31b8e4a8fbfc09530e86fafe76fad1aa6b8715787312149077760c",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c007",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:04222d3ae79f7221b52d7d6fc8b9bb47dbab6ccdb189e29a1bcbaeb47632d160"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c009",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:82e4b374d98691c4202c79ad2f2234edb6d5c9508706943d6419fe316961a341",
+      "source_view_fingerprint": "sha256:7083d97e949a0bc4c11989e7b85e349e10fc0202529c9696816a488e32e294cb",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "after",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e2",
+          "after_event_id": "e1",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c009",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c009",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:1b66af555575736d032c30db9646959c258665b34c3ff247a0d1dd5035a88e52",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c009",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:00:00Z",
+                "end": "2026-12-01T09:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:267abea0e9f052d8c938cee586732d1b37a09649e4cb068f0e45c8e2730fbcb7",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c009",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:1a2c322d550cb2996d9addf1a2a76c37ed23dea344746df87c87789d30d6abff"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c010",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:f400bd36f4007230bb3299d62c09ac00ca33c878bbe114960fc2a76f0e2b6128",
+      "source_view_fingerprint": "sha256:e678ccffa40a986725f804b509ce29023a0b3ea0f8203e44d3cc07d4f55ef6b3",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T14:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "interval",
+          "support_ids": [
+            "t1v2",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1v2",
+          "evidence": {
+            "case_id": "c009",
+            "source_id": "s1",
+            "source_version": 2,
+            "source_sha256": "sha256:63cfe51722ddf9b0b9329daf31cf60f341d730d2b27b006d1aaa5ee315ac108a",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 63,
+            "end_byte": 83,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c009",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:1b66af555575736d032c30db9646959c258665b34c3ff247a0d1dd5035a88e52",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c009",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:ee8044cd227ce1e68c29b1c5cf97f90670fa0aec105391e0b33fb71029a41051",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1",
+              "t1v2"
+            ],
+            "active_assertion_ids": [
+              "t1v2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:267abea0e9f052d8c938cee586732d1b37a09649e4cb068f0e45c8e2730fbcb7",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c009",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:a43a6b975b96b368c38a4468f712cea95bb927df2b7aa491ce1c9e7384f0cb8e"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c011",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:28bd1aaa9135ff46892fc4e8c78230e041b2db45b2c4dc0c77f91fccd500106d",
+      "source_view_fingerprint": "sha256:f06062876e2e9f2ad1c4228aaf51266d358d1da551f2fd99cd2faf15ccaed56c",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c011",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c011",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:2650c2eae94d72c901ee1327fd6b526499bbaea3002ef5f922a5617167c8e016",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c011",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:6b42a1d61f7576ca74d3d8876ca298b5cf1b3928aead4ed477fbc4b2f4b465a6",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c011",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:7456a804b67665e8479c596df6ff41f583f5ff90ea3c09a158e6cf9fbe28887d"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c012",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:abc160cc6ab39230f8d686ea63a2e3b0b0ca05bd3c594170deae359cdc6b2ab7",
+      "source_view_fingerprint": "sha256:94a15fd5e16f71161ef8056906934b83ab43e5ff34a80feb471a8fc0a3369140",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c012",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c012",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:d2dae11ae9d955a2b696ac90b5346b5e263183412445e3a1aab3fe90b6192bea",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c012",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:be72ec118f1099abc16529af503e9f5244bdafa534671bc51ce8de69e27bab28",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c012",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:8317bb61a4f0586e0c833e740715cfc9f6b6c7a52460ac7849ac652a1cc9041c"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c013",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:154a1e8b49828849b13acc8907e7749a2783ffb01113366bbf5c7d2962f33822",
+      "source_view_fingerprint": "sha256:4e81d1c478177cc7e39a9b9bd68ec6cd3fc2fdab91bbe3c2e07df65b363dc58d",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c013",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c013",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:ae558431b863ead92062316a824fd77c53e322f842f86b0cc3685f20da0a4579",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c013",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:13ff9fd9af280975fee701e42a36be8a9d836799e0d6fbd1ee571db73f80c859",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c013",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:68c1fb297b3e13502e4144f4af012b59d9515a49221fa0e85264c59788b94671"
+    },
+    {
+      "schema_version": "cognitive-autopsy-reasoning-1.0",
+      "case_id": "c014",
+      "query_id": "q1",
+      "view_fingerprint": "sha256:5aafc9a9491b04d1168f9d826d1781e4d4ab03681ad8f0fce72bf3052c6ec884",
+      "source_view_fingerprint": "sha256:6940b521f1335a9dcdeedb30caef1e8473eb8e0cf04a11c0ca775082926a19bd",
+      "recipient_id": "r1",
+      "cutoff_utc": "2026-12-01T10:00:00Z",
+      "rule_version": "faw09-d2-rules-1.0",
+      "decision_rule_version": "faw10-d3-rules-1.0",
+      "order": "before",
+      "proof_scope": "existing_d3_visible_constraints_only",
+      "edges": [
+        {
+          "before_event_id": "e1",
+          "after_event_id": "e2",
+          "kind": "interval",
+          "support_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      ],
+      "premises": [
+        {
+          "category": "clocks",
+          "id": "t1",
+          "evidence": {
+            "case_id": "c014",
+            "source_id": "s1",
+            "source_version": 1,
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:00:00Z"
+          }
+        },
+        {
+          "category": "clocks",
+          "id": "t2",
+          "evidence": {
+            "case_id": "c014",
+            "source_id": "s2",
+            "source_version": 1,
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 37,
+            "end_byte": 57,
+            "text": "2026-12-01T08:30:00Z"
+          }
+        }
+      ],
+      "endpoints": [
+        {
+          "event_id": "e1",
+          "binding_id": "sha256:ad00320175b138ee3f94068596ecf52d65f97e117af26fd9695265598b486ec8",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c014",
+            "evidence_id": "events:e1",
+            "source_id": "s1",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 1 was documented.",
+            "source_sha256": "sha256:8aec937b6c6a343a191852e1cd2a7f65211357ba74b01f77e9382912136594ac",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t1"
+            ],
+            "active_assertion_ids": [
+              "t1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:00:00Z",
+                "end": "2026-12-01T08:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a1"
+            ],
+            "active_assertion_ids": [
+              "a1"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "event_id": "e2",
+          "binding_id": "sha256:ab2a7992a9afa19d4c22ee5675ad34ce325ef7c746aebb559d08053bfccb5364",
+          "kind": "observation",
+          "speaker_role": null,
+          "evidence": {
+            "case_id": "c014",
+            "evidence_id": "events:e2",
+            "source_id": "s2",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 29,
+            "text": "Observation 2 was documented.",
+            "source_sha256": "sha256:f4e72938fe0366424f1d4ec7992244c32b77fba73dbbe900c115f2745e562984",
+            "verified": true
+          },
+          "event_time": {
+            "assertion_ids": [
+              "t2"
+            ],
+            "active_assertion_ids": [
+              "t2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T08:30:00Z",
+                "end": "2026-12-01T08:30:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": {
+            "assertion_ids": [
+              "a2"
+            ],
+            "active_assertion_ids": [
+              "a2"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-01T09:30:00Z",
+                "end": "2026-12-01T09:30:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "source_entitlement_basis": "caller-declared-not-delivery-proof",
+      "authorises_action": false,
+      "semantic_or_clinical_truth_verified": false,
+      "receipt_fingerprint": "sha256:a25fe45da8ed483fedb0c4389a2efcf342e0889752f06728f8e2999176db7b66"
+    }
+  ],
+  "confidence_intervals": null,
+  "limitations": [
+    "Synthetic, separately authored visible development references; no held-out or clinical claim.",
+    "Candidate outputs are supplied, fixture or replay claims; this adapter executes no neural model.",
+    "Declared constraints and source entitlements do not prove semantic truth, delivery or comprehension.",
+    "Family IDs are caller declarations with shared case/source checks, not demonstrated independence.",
+    "Unknown targets receive no accuracy reward; unknown-only cases remain in the attempt ledger.",
+    "The symbolic arm checks supplied candidates and abstains; it does not repair or rescue failed attempts."
+  ],
+  "receipt_fingerprint": "sha256:22c18599b624d6f0008cd0074b4d7611c6c90d4c5a50a5a1d1f91cd7de09ffa6"
+}

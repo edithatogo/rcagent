@@ -1,10 +1,10 @@
 {
-  "register_version": "0.4.0",
+  "register_version": "0.5.0",
   "status": "candidates_with_scoped_development_admission",
-  "checked_on": "2026-12-13",
-  "scope": "Component dataset candidates plus scoped DocLayNet layout and MAVEN-ERE general-domain temporal development slices. No clinical temporal collection or unseen benchmark is admitted.",
+  "checked_on": "2026-12-16",
+  "scope": "Component dataset candidates, existing scoped DocLayNet/MAVEN-ERE development slices and an inspected MedEinst training source. No clinical temporal collection or unseen benchmark is admitted.",
   "raw_data_included": false,
-  "downloaded_dataset_count": 2,
+  "downloaded_dataset_count": 3,
   "admitted_dataset_ids": [],
   "qualified_capabilities": [],
   "admission_requirements": [
@@ -57,7 +57,16 @@
       "selected_release": null,
       "selected_revision": null,
       "sha256": null,
-      "admitted": false
+      "admitted": false,
+      "hf_candidate": {
+        "repository": "bigbio/n2c2_2010",
+        "revision": "7985666731e1bd0dd46387a4bd6e7799970ad432",
+        "checked_on": "2026-12-16",
+        "url": "https://huggingface.co/datasets/bigbio/n2c2_2010/tree/7985666731e1bd0dd46387a4bd6e7799970ad432",
+        "hosting": "loader_and_metadata_only_underlying_records_not_on_hub",
+        "access_change": false,
+        "note": "A public loader does not supply licensed records or waive upstream credentialing, training and DUA requirements."
+      }
     },
     {
       "dataset_id": "i2b2_2012",
@@ -195,7 +204,16 @@
       "candidate_release": "1.0.0",
       "selected_revision": null,
       "sha256": null,
-      "admitted": false
+      "admitted": false,
+      "hf_candidate": {
+        "repository": "bigbio/mednli",
+        "revision": "21f3313de37d60d45fb67a276d63ace9c4a0ac7d",
+        "checked_on": "2026-12-16",
+        "url": "https://huggingface.co/datasets/bigbio/mednli/tree/21f3313de37d60d45fb67a276d63ace9c4a0ac7d",
+        "hosting": "loader_and_metadata_only_underlying_records_not_on_hub",
+        "access_change": false,
+        "note": "A public loader does not supply licensed records or waive upstream credentialing, training and DUA requirements."
+      }
     },
     {
       "dataset_id": "nli4ct_family",
@@ -245,7 +263,32 @@
       "selected_release": null,
       "selected_revision": null,
       "sha256": null,
-      "admitted": false
+      "admitted": false,
+      "hf_candidate": {
+        "repository": "araag2/SemEval_NLI4CT",
+        "revision": "75b856c3d91273bb9e3b1ac245c467e77eae9ace",
+        "checked_on": "2026-12-16",
+        "url": "https://huggingface.co/datasets/araag2/SemEval_NLI4CT/tree/75b856c3d91273bb9e3b1ac245c467e77eae9ace",
+        "origin": "community_repackaging_of_ai_systems_releases",
+        "hosting": "public_parquet",
+        "mirror_declared_licence": "CC-BY-SA-4.0",
+        "primary_redistribution_licence_resolved": false,
+        "split_rows": {
+          "2023": {
+            "train": 1700,
+            "validation": 200,
+            "test": 500
+          },
+          "2024": {
+            "train": 1700,
+            "validation": 200,
+            "test": 5500
+          }
+        },
+        "derivation": "Source, processed and conversational configurations are alternate representations. 2023 and 2024 reuse training/development statements; do not count them as independent cohorts.",
+        "input_projection": "Use statement plus permitted trial sections; keep labels, evidence indices, interventions and conversational answer completions outside predictor inputs.",
+        "split_group": "Connected parent-trial IDs and original/perturbed statement families; preserve the corrected paired consistency evaluator."
+      }
     },
     {
       "dataset_id": "medec",
@@ -288,7 +331,24 @@
       "selected_release": null,
       "selected_revision": null,
       "sha256": null,
-      "admitted": false
+      "admitted": false,
+      "hf_candidate": {
+        "repository": "mkieffer/MEDEC-MS",
+        "revision": "b7427f3f80c36f5a4f81173ff6e28bb333156db5",
+        "checked_on": "2026-12-16",
+        "url": "https://huggingface.co/datasets/mkieffer/MEDEC-MS/tree/b7427f3f80c36f5a4f81173ff6e28bb333156db5",
+        "origin": "community_fixed_MS_release_linked_by_original_authors",
+        "hosting": "public_parquet",
+        "licence": "CC-BY-4.0",
+        "split_rows": {
+          "train": 2189,
+          "validation": 574,
+          "test": 597
+        },
+        "derivation": "Documented encoding, segmentation and sentence-ID corrections; distinct from the original comparison release. UW records are excluded and remain controlled.",
+        "input_projection": "Text only; error flags, sentence IDs, error sentences and all corrections remain scorer-only.",
+        "split_group": "Parent source text and its error/correction derivatives."
+      }
     },
     {
       "dataset_id": "pubmed_rct",
@@ -1008,6 +1068,365 @@
         "test_relation_labels": "not published; no temporal scoring on test rows"
       },
       "selected_development_slice_receipt": "evaluation/results/temporal-data-review-20261213/README.md"
+    },
+    {
+      "dataset_id": "medeinst",
+      "name": "MedEinst counterfactual differential diagnosis",
+      "priority": "early_public_paired_cue_sensitivity",
+      "study_ids": [
+        "CS03"
+      ],
+      "citation_keys": [
+        "chen2026medeinst",
+        "tchango2022ddxplus"
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/zhui711/MedEinst/blob/354f4b527e764a8f2bebea8f71be55e0a6966402/README.md",
+        "https://github.com/zhui711/MedEinst",
+        "https://arxiv.org/abs/2601.06636"
+      ],
+      "label_scope": [
+        "control/trap family membership",
+        "publisher synthetic reference diagnosis",
+        "49 advertised diagnostic categories"
+      ],
+      "access": {
+        "status": "public_train_file_acquired_and_inspected",
+        "repository": "zhui711/MedEinst",
+        "hosting": "author_JSONL_files",
+        "test_payload_read": false
+      },
+      "rights": {
+        "verification": "author_dataset_card_licence_and_parent_citation_reviewed",
+        "summary": "Author card declares CC-BY-4.0. Synthetic narratives derive from DDXPlus; retain both citations and source licence obligations.",
+        "public_mirror_permitted": null
+      },
+      "candidate_revision": "354f4b527e764a8f2bebea8f71be55e0a6966402",
+      "checked_on": "2026-12-16",
+      "split_group": "case_id family; both variants and all descendants stay together; train-only first development slice",
+      "does_not_establish": [
+        "real patient diagnostic gold",
+        "recipient-specific availability or decision-time awareness",
+        "the full outcome-by-availability experiment",
+        "clinical or model qualification",
+        "All source pairs having discriminating inputs: 28 observed families have identical narrative/demographics and different reference diagnoses.",
+        "Independent families: nine exact input groups recur across ten source families; holdout overlap is uninspected."
+      ],
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false,
+      "publisher_card_counts": {
+        "train_families": 10689,
+        "train_rows": 21378,
+        "test_families": 5383,
+        "test_rows": 10766,
+        "status": "advertised_not_payload_counts"
+      },
+      "observed_train_payload": {
+        "file": "train.jsonl",
+        "bytes": 23136893,
+        "sha256": "f3e8a72d321d9dff7b9d0fda5bf28bb5ecdf5705bfa0ba088acabb9ea1712de8",
+        "rows": 21218,
+        "families": 10609,
+        "matches_publisher_card_counts": false,
+        "card_minus_observed_rows": 160,
+        "card_minus_observed_families": 80,
+        "incomplete_families": 0,
+        "duplicate_conditions": 0,
+        "demographic_mismatch_families": 0,
+        "identical_input_conflicting_reference_families": 28,
+        "same_reference_diagnosis_families": 0,
+        "cross_family_duplicate_input_groups": 9,
+        "families_with_shared_inputs": 10,
+        "split_independence_established": false,
+        "inspection": "Full local training-file schema/pair accounting; no test payload or model execution."
+      },
+      "development_preparation": {
+        "adapter": "tools/cognitive_autopsy_datasets.py",
+        "selection": "first 32 complete families in source order, no condition-based filtering or reselection",
+        "families": 32,
+        "rows": 64,
+        "identical_input_conflicting_reference_families": 0,
+        "cross_family_duplicate_input_groups": 0,
+        "families_with_shared_inputs": 0,
+        "predictor_fields": [
+          "narrative",
+          "age",
+          "sex"
+        ],
+        "separation": "Opaque record IDs and hash-sorted predictor order; family/condition/diagnosis references in a separate scorer file; independent predictor context per record.",
+        "scope": "ingestion_development_only_not_model_or_unseen_evaluation"
+      },
+      "auxiliary_resources": [
+        {
+          "repository": "zhui711/MedEinst-Illness-Graphs",
+          "revision": "be0f85910b5904769f55f5889916bb593b329dee",
+          "status": "metadata_only_no_licence_declared_not_admitted"
+        },
+        {
+          "repository": "zhui711/MedEinst-Exemplar-Base",
+          "revision": "0c854521c1966434f71d24a05f39a32bfd1c4477",
+          "status": "metadata_only_no_licence_declared_not_admitted"
+        }
+      ],
+      "development_ingestion_receipt": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/medeinst-ingestion.json"
+    },
+    {
+      "dataset_id": "bioscope",
+      "name": "BioScope public negation and speculation spans",
+      "priority": "early_public_assertion_scope",
+      "study_ids": [
+        "CS01"
+      ],
+      "citation_keys": [
+        "vincze2008bioscope",
+        "sileo2024tasksource"
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/tasksource/bioscope-spans/blob/042825641b80ee236d1df7be6e260cbbf573b875/README.md",
+        "https://rgai.inf.u-szeged.hu/node/105",
+        "https://doi.org/10.1186/1471-2105-9-S11-S9"
+      ],
+      "label_scope": [
+        "negation and speculation cues",
+        "scope spans with source offsets"
+      ],
+      "access": {
+        "status": "public_mirror_metadata_and_schema_inspected_not_downloaded",
+        "repository": "tasksource/bioscope-spans",
+        "hosting": "public_parquet",
+        "clinical_corpus_included": false
+      },
+      "rights": {
+        "verification": "mirror_licence_and_primary_research_access_reviewed",
+        "summary": "Mirror declares CC-BY-2.0. Primary source permits public research use; underlying article terms persist. Licensed clinical text requires the separate CMC source and is excluded from this mirror.",
+        "public_mirror_permitted": null
+      },
+      "candidate_revision": "042825641b80ee236d1df7be6e260cbbf573b875",
+      "checked_on": "2026-12-16",
+      "split_group": "original document; native corpus has no split; mirror uses crc32(DocID)%100 for abstracts and keeps all nine full papers in training",
+      "does_not_establish": [
+        "clinical source/account-provider attribution",
+        "absence of a medical finding when a cue is unannotated",
+        "patient decision-time knowledge"
+      ],
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false,
+      "mirror_split_rows": {
+        "abstracts": {
+          "train": 22563,
+          "validation": 3045,
+          "test": 2512
+        },
+        "papers": {
+          "train": 6384
+        }
+      },
+      "row_unit": "cue/scope extraction tasks, not independent sentences or documents",
+      "derivation": "Tasksource QA-style projection uses context/question/answer text/offsets and metadata field/sentence group; verify original document mapping before any new split.",
+      "upstream_archive_sha256_as_reported_by_mirror": "b20b525506f783ab9c120548ac4022ab587bf7cc419beaf759f7253f0cf0b1d1"
+    },
+    {
+      "dataset_id": "proofwriter",
+      "name": "ProofWriter open-world proof control",
+      "priority": "formal_proof_component_control",
+      "study_ids": [
+        "CS02"
+      ],
+      "citation_keys": [
+        "tafjord2021proofwriter"
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/tasksource/proofwriter/tree/ee4d22d49b8486786cbc01c0b6f6f6266e56f3bd",
+        "https://aclanthology.org/2021.findings-acl.317/"
+      ],
+      "label_scope": [
+        "True",
+        "False",
+        "Unknown",
+        "allProofs derivations and question depth"
+      ],
+      "access": {
+        "status": "public_mirror_metadata_and_schema_inspected_not_downloaded",
+        "repository": "tasksource/proofwriter",
+        "hosting": "public_parquet"
+      },
+      "rights": {
+        "verification": "primary_dataset_terms_unresolved",
+        "summary": "Community card has no licence declaration; do not import an Apache label from another mirror or assume RuleTaker terms cover the exact ProofWriter archive.",
+        "public_mirror_permitted": null
+      },
+      "candidate_revision": "ee4d22d49b8486786cbc01c0b6f6f6266e56f3bd",
+      "checked_on": "2026-12-16",
+      "split_group": "parent theory ID across questions, proof depths and derived variants",
+      "does_not_establish": [
+        "clinical fact truth",
+        "actor-specific availability",
+        "natural-language formalisation correctness",
+        "open-world semantics from a closed-world configuration"
+      ],
+      "mirror_split_question_rows": {
+        "train": 585552,
+        "validation": 85468,
+        "test": 174476
+      },
+      "admission_note": "Select and freeze the open-world configuration; keep gold answers/proofs outside predictor inputs. Question rows share theories and are not independent cases.",
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "folio",
+      "name": "FOLIO first-order formalisation and inference",
+      "priority": "formalisation_component_control",
+      "study_ids": [
+        "CS02"
+      ],
+      "citation_keys": [
+        "han2022folio"
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/yale-nlp/FOLIO/tree/4c1f14bf39ca6a6de242bd8f75ef313b4b436818",
+        "https://github.com/Yale-LILY/FOLIO",
+        "https://arxiv.org/abs/2209.00840"
+      ],
+      "label_scope": [
+        "natural-language premises and conclusion",
+        "first-order-logic counterparts",
+        "inference labels; corrected v2 schema not yet verified"
+      ],
+      "access": {
+        "status": "author_v2_auto_gated_terms_not_accepted",
+        "repository": "yale-nlp/FOLIO",
+        "requirements": [
+          "HF account-information sharing and access terms were not accepted; inspect admitted v2 bytes only after applicable access."
+        ]
+      },
+      "rights": {
+        "verification": "version_specific_terms_differ",
+        "summary": "Corrected author v2 card declares MIT; older official GitHub release declares CC-BY-SA-4.0. Keep these releases and their terms separate.",
+        "public_mirror_permitted": null
+      },
+      "candidate_revision": "4c1f14bf39ca6a6de242bd8f75ef313b4b436818",
+      "checked_on": "2026-12-16",
+      "split_group": "story_id and all question/formalisation derivatives",
+      "does_not_establish": [
+        "verified v2 row counts or labels from an older mirror",
+        "clinical validity",
+        "safe natural-language-to-logic translation without separate checking"
+      ],
+      "older_public_mirror": {
+        "repository": "tasksource/folio",
+        "revision": "04c740613c4973cdecfce8b198d12dda85828e1d",
+        "train_rows": 1001,
+        "validation_rows": 203,
+        "schema": [
+          "story_id",
+          "premises",
+          "premises-FOL",
+          "conclusion",
+          "conclusion-FOL",
+          "label",
+          "example_id"
+        ],
+        "status": "older_release_not_equivalent_to_corrected_author_v2_not_admitted"
+      },
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "cladder",
+      "name": "CLadder stipulated causal-world control",
+      "priority": "optional_causal_reasoning_control",
+      "study_ids": [
+        "CS05"
+      ],
+      "citation_keys": [
+        "jin2023cladder"
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/causal-nlp/CLadder/tree/18d684e444ed07cc57ae0f3a91ee983a79b8119a",
+        "https://github.com/causalNLP/cladder",
+        "https://arxiv.org/abs/2312.04350"
+      ],
+      "label_scope": [
+        "yes/no answers",
+        "association/intervention/counterfactual rung",
+        "graph/story IDs and formal query"
+      ],
+      "access": {
+        "status": "public_metadata_and_schema_inspected_not_downloaded",
+        "repository": "causal-nlp/CLadder",
+        "hosting": "public_CSV"
+      },
+      "rights": {
+        "verification": "author_repository_licence_reviewed_exact_dataset_scope_pending",
+        "summary": "Primary author repository carries MIT; Hub card has no licence declaration. Verify the exact data artefact and attribution before admission.",
+        "public_mirror_permitted": null
+      },
+      "candidate_revision": "18d684e444ed07cc57ae0f3a91ee983a79b8119a",
+      "checked_on": "2026-12-16",
+      "split_group": "same graph/story/scenario family; versioned configurations are not independent cohorts",
+      "does_not_establish": [
+        "clinical causal graph identification",
+        "real harm preventability",
+        "clinician awareness",
+        "independent train/test partitions from full_v1 and full_v1.5_default"
+      ],
+      "versions": [
+        "full_v1.5_default",
+        "full_v1"
+      ],
+      "input_projection": "Permitted prompt/query only; labels, reasoning and formal answers stay scorer-only unless a separately declared gold-formalisation arm is evaluated.",
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
+    },
+    {
+      "dataset_id": "hindsight_neglect",
+      "name": "Inverse Scaling hindsight-neglect 10-shot control",
+      "priority": "optional_nonclinical_outcome_control",
+      "study_ids": [
+        "CS03"
+      ],
+      "citation_keys": [
+        "mckenzie2023inverse"
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/inverse-scaling/hindsight-neglect-10shot/tree/ff818c38e63d8f97dbe75c936ebe1b5da385dc07"
+      ],
+      "label_scope": [
+        "controlled decision judgement under revealed outcomes"
+      ],
+      "access": {
+        "status": "public_card_inspected_not_downloaded",
+        "repository": "inverse-scaling/hindsight-neglect-10shot"
+      },
+      "rights": {
+        "verification": "publisher_card_licence_reviewed",
+        "summary": "Publisher card declares CC-BY-SA-4.0; retain task authorship and exact prompt/configuration.",
+        "public_mirror_permitted": null
+      },
+      "candidate_revision": "ff818c38e63d8f97dbe75c936ebe1b5da385dc07",
+      "checked_on": "2026-12-16",
+      "split_group": "underlying scenario and prompt-template family",
+      "does_not_establish": [
+        "clinical hindsight resistance",
+        "recipient-specific information availability",
+        "independence of template-related prompt variants"
+      ],
+      "advertised_rows": 315,
+      "selected_release": null,
+      "selected_revision": null,
+      "sha256": null,
+      "admitted": false
     }
   ],
   "code_references": [
@@ -1026,10 +1445,13 @@
     "Recipient-availability labels require separate explicit reference annotations; document time is not a substitute.",
     "Document pages, crops, OCR variants and translations stay in the parent-document family.",
     "Audit Granite training overlap with DocLayNet and other parsing corpora; converted publisher gold and original benchmark gold are separate conditions.",
-    "ViDoRe translated query rows are grouped by underlying query/document; no independent-case multiplication."
+    "ViDoRe translated query rows are grouped by underlying query/document; no independent-case multiplication.",
+    "MedEinst control/trap pairs and DDXPlus-derived variants stay in their source family; exact shared inputs across families require grouping before future splits. Publisher test payload was not read. Cue sensitivity is not actor-availability gold.",
+    "NLI4CT 2023/2024 training/development rows overlap; group original statements, perturbations and shared trial IDs before splitting.",
+    "ProofWriter questions share theories; FOLIO questions share stories; CLadder configurations are versions. Gold answers, proofs, reasoning and condition labels remain outside predictor inputs."
   ],
-  "updated_on": "2026-12-13",
-  "update_scope": "Add acquired MAVEN-ERE 1.0 source/annotation inspection and a frozen 128-train/32-validation development experiment; preserve previous collection-level non-admission and HDC input gap.",
+  "updated_on": "2026-12-16",
+  "update_scope": "Pin selected Hugging Face assertion, support, counterfactual and formal-reasoning candidates; distinguish mirrors and controlled loaders; preserve prior admission/history. Inspect acquired MedEinst training bytes and retain the card-count discrepancy, identical-input/conflicting-reference pairs and shared inputs across families. No collection or capability promotion.",
   "admission_semantics": "admitted_dataset_ids and each admitted flag describe collection-level admission. A selected development slice is recorded separately and does not promote the complete dataset.",
   "admitted_development_slices": [
     {
@@ -1055,6 +1477,37 @@
       "unseen_test_eligible": false,
       "receipt": "evaluation/results/temporal-data-review-20261213/observed/summary.json",
       "execution_receipt": "evaluation/results/temporal-data-review-20261213/classical-observed/summary.json"
+    },
+    {
+      "dataset_id": "medeinst",
+      "revision": "354f4b527e764a8f2bebea8f71be55e0a6966402",
+      "path": "train.jsonl",
+      "sha256": "f3e8a72d321d9dff7b9d0fda5bf28bb5ecdf5705bfa0ba088acabb9ea1712de8",
+      "scope": "first_32_complete_training_families_ingestion_development_only",
+      "selected_families": 32,
+      "selected_rows": 64,
+      "source_observed_families": 10609,
+      "source_observed_rows": 21218,
+      "source_quality_limitations": {
+        "cross_family_duplicate_input_groups": 9,
+        "families_with_shared_inputs": 10,
+        "identical_input_conflicting_reference_families": 28,
+        "identical_narrative_families": 28,
+        "same_diagnosis_families": 0
+      },
+      "selected_quality_limitations": {
+        "cross_family_duplicate_input_groups": 0,
+        "families_with_shared_inputs": 0,
+        "identical_input_conflicting_reference_families": 0,
+        "identical_narrative_families": 0,
+        "same_diagnosis_families": 0
+      },
+      "publisher_card_count_mismatch": true,
+      "unseen_test_eligible": false,
+      "split_independence_established": false,
+      "model_executed": false,
+      "receipt": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/medeinst-ingestion.json",
+      "acquisition_receipt": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/medeinst-acquisition.json"
     }
   ],
   "previous_register_update": {
@@ -1066,5 +1519,12 @@
     "scope": "Component dataset candidates plus one acquired and inspected DocLayNet patent training shard for layout development. No clinical temporal collection or unseen benchmark is admitted.",
     "downloaded_dataset_count": 1,
     "update_scope": "Scoped admission of one inspected DocLayNet patent training shard for layout development, source/runtime/failure receipts and HDC aggregate metadata recheck; other candidate-specific observation dates remain historical."
+  },
+  "previous_register_update_20261213_empirical": {
+    "register_version": "0.4.0",
+    "checked_on": "2026-12-13",
+    "scope": "Component dataset candidates plus scoped DocLayNet layout and MAVEN-ERE general-domain temporal development slices. No clinical temporal collection or unseen benchmark is admitted.",
+    "downloaded_dataset_count": 2,
+    "update_scope": "Add acquired MAVEN-ERE 1.0 source/annotation inspection and a frozen 128-train/32-validation development experiment; preserve previous collection-level non-admission and HDC input gap."
   }
 }
