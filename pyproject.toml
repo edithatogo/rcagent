@@ -26,6 +26,7 @@ lint = [
   "types-pyyaml==6.0.12.20261111",
 ]
 test = [
+  "models-lang-decisions @ git+https://github.com/edithatogo/models_lang.git@d3e55e7d641e636893ffbe14d5249ab6fbd3c41f",
   "hypothesis==6.170.28",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
@@ -74,6 +75,13 @@ assurance = [
 profile = [
   "scalene==2.4.0 ; python_full_version != '3.11.0' and (sys_platform == 'darwin' or sys_platform == 'linux')",
 ]
+
+decision-trials = [
+  "models-lang-decisions @ git+https://github.com/edithatogo/models_lang.git@d3e55e7d641e636893ffbe14d5249ab6fbd3c41f",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 # Preserve the adapter namespace without packaging unrelated client adapters.
