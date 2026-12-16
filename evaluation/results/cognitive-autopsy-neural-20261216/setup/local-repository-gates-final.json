@@ -1,0 +1,138 @@
+{
+  "scope": "Eleven existing non-pytest commands from tools.full_validation.CHECKS; required hosted full matrix separate.",
+  "prior_failure": "local-repository-gates.json: formatter required one multiline test decorator; corrected with pinned formatter, no semantic change.",
+  "results": [
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "tools",
+        "tests",
+        "adapters/blood_gas_evidence",
+        "adapters/ctg_evidence",
+        "adapters/cxr_evidence",
+        "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence"
+      ],
+      "exit_code": 0,
+      "seconds": 0.08606027499990887
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "tools",
+        "tests",
+        "adapters/blood_gas_evidence",
+        "adapters/ctg_evidence",
+        "adapters/cxr_evidence",
+        "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence"
+      ],
+      "exit_code": 0,
+      "seconds": 0.07482874500055914
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "ty",
+        "check",
+        "tools",
+        "tests",
+        "adapters/blood_gas_evidence",
+        "adapters/ctg_evidence",
+        "adapters/cxr_evidence",
+        "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence"
+      ],
+      "exit_code": 0,
+      "seconds": 2.00731799300047
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "basedpyright",
+        "--baselinemode=discard"
+      ],
+      "exit_code": 0,
+      "seconds": 73.24843966200024
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "tools.quality_gate",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "seconds": 0.17690307599968946
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "tools.quality_gate",
+        "security"
+      ],
+      "exit_code": 0,
+      "seconds": 10.921232594000685
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "vulture"
+      ],
+      "exit_code": 0,
+      "seconds": 7.165737838000496
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "tools.check_gremlins",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 4.26474752500053
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "tools.validate_repository"
+      ],
+      "exit_code": 0,
+      "seconds": 0.08901698799945734
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "tools.benchmark_harness",
+        "validate"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21797599099954823
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "tools.benchmark_harness",
+        "run",
+        "--suite",
+        "regression"
+      ],
+      "exit_code": 0,
+      "seconds": 0.18058151900004304
+    }
+  ]
+}

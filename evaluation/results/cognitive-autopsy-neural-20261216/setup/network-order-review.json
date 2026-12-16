@@ -1,0 +1,44 @@
+{
+  "schema_version": "cognitive-autopsy-network-order-review-1.0",
+  "checked_on": "2026-12-16",
+  "reviewer_class": "coding_agent",
+  "finding": "The historical native worker starts its RSS watchdog before installing a seccomp filter without thread synchronisation. A pre-existing thread retains permission to create network sockets.",
+  "historical_sources": [
+    {
+      "path": "evaluation/results/timeline-generator-20261213/worker-native-v2.py",
+      "sha256": "ec8c95662172beab10a2143ad27008744eaec0eb3547544bcc513f1d5fe29c47"
+    },
+    {
+      "path": "evaluation/results/granite-docling-500m-20261202/experiment.py",
+      "sha256": "63f9028c4a6054eef315d8c0560ef03fafad3c424d745819f481bf03537335e3"
+    }
+  ],
+  "reproduction": {
+    "working_directory": "repository root",
+    "command": "python - <<'PY'\nimport importlib.util\nimport json\nimport socket\nimport threading\nfrom pathlib import Path\nsource = Path('evaluation/results/granite-docling-500m-20261202/experiment.py').resolve()\nspec = importlib.util.spec_from_file_location('network_guard_review', source)\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\nready = threading.Event()\nattempt = threading.Event()\nresult = {}\ndef probe():\n    ready.set()\n    attempt.wait()\n    try:\n        candidate = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    except PermissionError:\n        result['preexisting_thread_socket_creation'] = 'EPERM'\n    else:\n        candidate.close()\n        result['preexisting_thread_socket_creation'] = 'allowed_without_connect'\nworker = threading.Thread(target=probe)\nworker.start()\nready.wait()\nresult['main_thread_guard'] = module.deny_new_network_sockets()\nattempt.set()\nworker.join(timeout=1)\nprint(json.dumps(result, sort_keys=True))\nPY",
+    "exit_code": 0,
+    "stdout": "{\"main_thread_guard\": {\"denied_syscalls\": [\"socket\", \"socketpair\", \"connect\"], \"inherited_socket_fds\": \"none passed by supervisor\", \"ipv4_and_ipv6_creation_probe\": \"EPERM\", \"mechanism\": \"kernel-seccomp\"}, \"preexisting_thread_socket_creation\": \"allowed_without_connect\"}\n",
+    "network_connect_attempts": 0,
+    "network_traffic_sent": false,
+    "model_executed": false,
+    "clinical_data_used": false
+  },
+  "required_fresh_path_repair": "The new wrapper must install the same reviewed socket/socketpair/connect filter before invoking the historical worker main function. The subsequently created watchdog and model threads then inherit that filter. Keep the historical source bytes unchanged.",
+  "repair_verification": {
+    "status": "verified_for_new_wrapper",
+    "command": "uv run --no-sync pytest -q tests/test_cognitive_autopsy_generation.py -k 'worker_installs_kernel_filter or prepared_roster_and_runtime_settings or source_text_cannot_change or masked_outcome' -o addopts=''",
+    "selected_tests_passed": 15,
+    "wrapper_probe_cases_passed": 2,
+    "wrapper_sha256": "9d06c81f53f4cc732e668c1200fa604d7fcac0a280ef377db7e2dbc9ad0230ee",
+    "observations": [
+      "The first thread created by the wrapper stub worker receives EPERM for IPv4 and IPv6 socket creation.",
+      "A pre-existing thread causes wrapper rejection before model import."
+    ],
+    "model_calls": 0,
+    "historical_sources_unchanged": true
+  },
+  "limits": [
+    "This checks socket-creation ordering; it does not prove a complete process sandbox or inspect all inherited file descriptors.",
+    "No historical result is relabelled or silently requalified by the new wrapper repair."
+  ]
+}

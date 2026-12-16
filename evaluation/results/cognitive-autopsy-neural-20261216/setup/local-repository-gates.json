@@ -1,0 +1,40 @@
+{
+  "scope": "Eleven existing non-pytest commands from tools.full_validation.CHECKS; hosted full matrix remains separately required.",
+  "results": [
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "tools",
+        "tests",
+        "adapters/blood_gas_evidence",
+        "adapters/ctg_evidence",
+        "adapters/cxr_evidence",
+        "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence"
+      ],
+      "exit_code": 0,
+      "seconds": 0.13658483300059743
+    },
+    {
+      "command": [
+        "/workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "tools",
+        "tests",
+        "adapters/blood_gas_evidence",
+        "adapters/ctg_evidence",
+        "adapters/cxr_evidence",
+        "adapters/obs_chart_evidence",
+        "adapters/spirometry_evidence"
+      ],
+      "exit_code": 1,
+      "seconds": 0.0990367510003125
+    }
+  ]
+}

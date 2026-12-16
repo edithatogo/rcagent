@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.6.0
+rootdir: /workspace/scratch/abdfe2826e84/rcagent
+configfile: pyproject.toml
+plugins: gremlins-1.13.2, hypothesis-6.170.28, cov-7.1.0
+collected 239 items
+
+tests/test_cognitive_autopsy_generation.py ............................. [ 12%]
+........................................................................ [ 42%]
+...................                                                      [ 50%]
+tests/test_cognitive_autopsy_comparison.py ............................. [ 62%]
+...................................................                      [ 83%]
+tests/test_cognitive_autopsy_datasets.py ............................... [ 96%]
+........                                                                 [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                    Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------
+tools/cognitive_autopsy_comparison.py     286      2    114      2    99%   61, 242
+tools/cognitive_autopsy_datasets.py       176      1     48      1    99%   316
+-----------------------------------------------------------------------------------
+TOTAL                                     671      3    240      3    99%
+
+1 file skipped due to complete coverage.
+Coverage JSON written to file evaluation/results/cognitive-autopsy-neural-20261216/setup/focused-coverage.json
+Required test coverage of 90.0% reached. Total coverage: 99.34%
+============================= 239 passed in 7.19s ==============================

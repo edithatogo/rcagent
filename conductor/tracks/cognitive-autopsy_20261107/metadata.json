@@ -67,7 +67,7 @@
   "date_basis": "Australia/Brisbane",
   "bounded_inference_increment": {
     "date": "2026-12-16",
-    "status": "implemented_reviewed_awaiting_receiving_checks",
+    "status": "merged_receiving_verified",
     "source_base": "ab23efb92ca988519341071470bd84dbf8fecaf0",
     "context": "../../context-packs/cognitive-autopsy-neurosymbolic-20261216.md",
     "work_packages": [
@@ -90,6 +90,41 @@
     "authored_scenario_slots": 14,
     "authored_template_families": 1,
     "public_training_pairs_ingested": 32,
-    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/278"
+    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/278",
+    "receiving_commit": "4a75783e07dcca0cce030794386de2d88b5c92e4",
+    "receiving_payload": "27fd34e0c37f569b3ed164fe822c31eea2aaeb52",
+    "receiving_tree": "1458bae4ea4e4985571786ec78f26139938a3a80",
+    "receiving_completion_record": "https://github.com/edithatogo/rcagent/pull/278"
+  },
+  "local_inference_continuation": {
+    "date": "2026-12-16",
+    "status": "executed_negative_candidate_pending_receiving",
+    "source_base": "4a75783e07dcca0cce030794386de2d88b5c92e4",
+    "context": "../../context-packs/cognitive-autopsy-neural-20261216.md",
+    "work_packages": [
+      "CAW01",
+      "CAW08",
+      "CAW10",
+      "CAW11",
+      "CAW12",
+      "CAW21"
+    ],
+    "model_execution_performed": true,
+    "qualified_models": [],
+    "clinical_capability_qualified": false,
+    "historical_results_unchanged": true,
+    "hdc_inventory_receipt": "../../../evaluation/results/cognitive-autopsy-neural-20261216/setup/hdc-inventory.json",
+    "planned_case_slots": 14,
+    "observed_process_invocations": 5,
+    "generation_calls_started": 5,
+    "generate_returns_retained": 5,
+    "failed_case_slots": 9,
+    "invalid_case_slots": 5,
+    "completed_case_slots": 0,
+    "focused_tests_passed": 239,
+    "receiving_non_pytest_gates_passed": 11,
+    "run_plan_fingerprint": "sha256:36a91ba90f77385ba187194b10ae1a5d1a21c98be814a2de6498795481471d23",
+    "execution_receipt": "../../../evaluation/results/cognitive-autopsy-neural-20261216/observed/receipt.json",
+    "interpretation": "The pinned model/runtime executed but produced no valid answers; no model or clinical qualification. Source integration and hosted receiving checks remain distinct."
   }
 }

@@ -1,0 +1,589 @@
+{
+  "schema_version": "cognitive-autopsy-neural-post-execution-review-1.0",
+  "checked_on": "2026-12-16",
+  "date_basis": "Australia/Brisbane",
+  "reviewer_class": "separate_coding_agent",
+  "status": "negative_result_verified_no_open_review_findings",
+  "run_plan_fingerprint": "sha256:36a91ba90f77385ba187194b10ae1a5d1a21c98be814a2de6498795481471d23",
+  "scope": "Independent read-only verification of frozen inputs, actual retained process and generation receipts, exact token decoding, scoring and network-control evidence; no generation or source changes.",
+  "counts": {
+    "planned_case_slots": 14,
+    "authored_template_families": 1,
+    "planned_worker_processes": 5,
+    "observed_process_invocations": 5,
+    "preload_memory_gate_failures": 3,
+    "case_slots_failed_before_model_load": 9,
+    "native_model_loads_observed": 2,
+    "bound_generation_calls_started": 5,
+    "exact_token_returns_retained": 5,
+    "case_states": {
+      "completed": 0,
+      "invalid": 5,
+      "failed": 9,
+      "timeout": 0,
+      "abstained": 0
+    },
+    "clinical_cases": 0
+  },
+  "artifact_and_receipt_checks": {
+    "artifact_count": 55,
+    "artifacts_unchanged": true,
+    "original_and_retained_tree_file_count": 47,
+    "tree_bytes_equal": true,
+    "original_and_retained_inspections_equal": true,
+    "frozen_inputs_and_projection_valid": true,
+    "supervisor_and_record_hash_bindings_valid": true,
+    "comparison_recomputed_exactly": true,
+    "all_receipt_fingerprints_valid": true,
+    "roster_retained": 14,
+    "unchanged_reviewed_source_files": 7,
+    "batch_summary": [
+      {
+        "batch": 0,
+        "process_disposition": "failed",
+        "process_returncode": 1,
+        "worker_summary_status": "failed",
+        "case_slots": 3,
+        "loaded_model": false,
+        "preload_memory_gate": true
+      },
+      {
+        "batch": 1,
+        "process_disposition": "failed",
+        "process_returncode": 1,
+        "worker_summary_status": "failed",
+        "case_slots": 3,
+        "loaded_model": false,
+        "preload_memory_gate": true
+      },
+      {
+        "batch": 2,
+        "process_disposition": "failed",
+        "process_returncode": 1,
+        "worker_summary_status": "failed",
+        "case_slots": 3,
+        "loaded_model": false,
+        "preload_memory_gate": true
+      },
+      {
+        "batch": 3,
+        "process_disposition": "captured",
+        "process_returncode": 0,
+        "worker_summary_status": "completed",
+        "case_slots": 3,
+        "loaded_model": true,
+        "preload_memory_gate": false
+      },
+      {
+        "batch": 4,
+        "process_disposition": "captured",
+        "process_returncode": 0,
+        "worker_summary_status": "completed",
+        "case_slots": 2,
+        "loaded_model": true,
+        "preload_memory_gate": false
+      }
+    ],
+    "network_controls": [
+      {
+        "batch": 0,
+        "receipt_sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336",
+        "single_initial_thread": true,
+        "filter_before_worker_threads": true,
+        "ipv4_ipv6_creation": "EPERM"
+      },
+      {
+        "batch": 1,
+        "receipt_sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336",
+        "single_initial_thread": true,
+        "filter_before_worker_threads": true,
+        "ipv4_ipv6_creation": "EPERM"
+      },
+      {
+        "batch": 2,
+        "receipt_sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336",
+        "single_initial_thread": true,
+        "filter_before_worker_threads": true,
+        "ipv4_ipv6_creation": "EPERM"
+      },
+      {
+        "batch": 3,
+        "receipt_sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336",
+        "single_initial_thread": true,
+        "filter_before_worker_threads": true,
+        "ipv4_ipv6_creation": "EPERM"
+      },
+      {
+        "batch": 4,
+        "receipt_sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336",
+        "single_initial_thread": true,
+        "filter_before_worker_threads": true,
+        "ipv4_ipv6_creation": "EPERM"
+      }
+    ],
+    "scores": {
+      "candidate": {
+        "accuracy_answered_only": null,
+        "accuracy_full_denominator": 0,
+        "answered_known": 0,
+        "attempts": 14,
+        "correct_known": 0,
+        "coverage": 0,
+        "eligible_known": 13,
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 9,
+          "invalid": 5,
+          "timeout": 0
+        },
+        "unanswered_known": 13,
+        "unknown_overclaims": 0,
+        "unknown_targets": 1
+      },
+      "candidate_plus_symbolic": {
+        "accuracy_answered_only": null,
+        "accuracy_full_denominator": 0,
+        "answered_known": 0,
+        "attempts": 14,
+        "correct_known": 0,
+        "coverage": 0,
+        "eligible_known": 13,
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 9,
+          "invalid": 5,
+          "timeout": 0
+        },
+        "unanswered_known": 13,
+        "unknown_overclaims": 0,
+        "unknown_targets": 1
+      },
+      "rules": {
+        "accuracy_answered_only": 1,
+        "accuracy_full_denominator": 1,
+        "answered_known": 13,
+        "attempts": 14,
+        "correct_known": 13,
+        "coverage": 1,
+        "eligible_known": 13,
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 14,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "unanswered_known": 0,
+        "unknown_overclaims": 0,
+        "unknown_targets": 1
+      }
+    },
+    "fingerprints": {
+      "manifest_fingerprint": "sha256:e1ae7784ab4b78b4f9a556e49c91ed5b17ada10c8ef17bcbd70d13d67eb1cb1e",
+      "execution_evidence_fingerprint": "sha256:698e4c44a470d02d3e1a2b428811359b3aa980a409a473f632d780da9973bc55",
+      "observations_fingerprint": "sha256:75065f3dfef080be5c54c5e360c499efce0184a43f6a79b0fbc60e280c791a84",
+      "evaluation_fingerprint": "sha256:1214febb787d21c7a3fd0f282f189ca7b91f6bd35855d60303cf32b80c67ab51"
+    },
+    "receipt_files": [
+      {
+        "path": "observed/receipt.json",
+        "bytes": 1592,
+        "sha256": "213a809a452dedc9c81af21ca10044a48ed28543dc6eaa602a91a648fe7ce4f0"
+      },
+      {
+        "path": "observed/execution-evidence.json",
+        "bytes": 26476,
+        "sha256": "91b226775e91a8e18e773a59dcfbe781c5a8f28391ef4f1a57a385bade8922a7"
+      },
+      {
+        "path": "observed/observations.json",
+        "bytes": 2823,
+        "sha256": "982a0d9357c9f739e22eda5bb27a80578eb1b19af8da27d93ad863095b100671"
+      },
+      {
+        "path": "observed/evaluation.json",
+        "bytes": 124745,
+        "sha256": "6ac1316766a353155cb612913e72e7116e89aa297981302b764c43bb8b71ffeb"
+      }
+    ],
+    "retained_run_inventory_sha256": "sha256:679beb8c0c9f37b576dc6aeb3196c53977c66d5f415071a7e6541e28d6f27d28",
+    "retained_run_inventory": [
+      {
+        "path": "outputs/batch-0-network.json",
+        "bytes": 340,
+        "sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336"
+      },
+      {
+        "path": "outputs/batch-0/started.json",
+        "bytes": 394,
+        "sha256": "859df2d37b45f523240ce74d69d4eef9073ad12ad553cb163745bb166ced6f20"
+      },
+      {
+        "path": "outputs/batch-0/summary.json",
+        "bytes": 260,
+        "sha256": "e172c3a01d30cd79b4ecb894989f631429f66d188c529fc541b38f635cd4a618"
+      },
+      {
+        "path": "outputs/batch-1-network.json",
+        "bytes": 340,
+        "sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336"
+      },
+      {
+        "path": "outputs/batch-1/started.json",
+        "bytes": 394,
+        "sha256": "b14ef36979b7c87cd229a295a9b2b5055b7547c40a86b5676229d2bf3a4fd2fc"
+      },
+      {
+        "path": "outputs/batch-1/summary.json",
+        "bytes": 259,
+        "sha256": "3300aed4a27f21c659fad316afd462c16fcf2a4a801cc62b683dd300c0577912"
+      },
+      {
+        "path": "outputs/batch-2-network.json",
+        "bytes": 340,
+        "sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336"
+      },
+      {
+        "path": "outputs/batch-2/started.json",
+        "bytes": 394,
+        "sha256": "474b7d8905dd33bc6caf973a0462ca1f9020c1a68f466ebf180b59ba2cb69919"
+      },
+      {
+        "path": "outputs/batch-2/summary.json",
+        "bytes": 259,
+        "sha256": "4c321a6b464a64e3016af17e9dac17c1ce4a63c226b0dd707f3615a73314e34b"
+      },
+      {
+        "path": "outputs/batch-3-network.json",
+        "bytes": 340,
+        "sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336"
+      },
+      {
+        "path": "outputs/batch-3/c010.generation-started.json",
+        "bytes": 472,
+        "sha256": "afdc58d82777417c97897e973a34c8bce66e2731a48f8d3c0d65f0e31c6aca12"
+      },
+      {
+        "path": "outputs/batch-3/c010.json",
+        "bytes": 1117,
+        "sha256": "92e8b82a2e42ca6f3972330bb650c42db21ce16e9dff7e3e319dabddb86dba8f"
+      },
+      {
+        "path": "outputs/batch-3/c010.started.json",
+        "bytes": 420,
+        "sha256": "dd463327c624a4c59aef694fb957154a9e0e7eb3e9806c4b473fbebf678ed140"
+      },
+      {
+        "path": "outputs/batch-3/c011.generation-started.json",
+        "bytes": 472,
+        "sha256": "380eafad5721e89705d0debae98f626828d689aa4b036669b4d1d670f9c55543"
+      },
+      {
+        "path": "outputs/batch-3/c011.json",
+        "bytes": 1115,
+        "sha256": "24eea1035acd57f5a488b366b16d31cc3bfaf73d00f17394a9325e10fa6cdd6f"
+      },
+      {
+        "path": "outputs/batch-3/c011.started.json",
+        "bytes": 420,
+        "sha256": "367cc07cbeb66bfaf79a828debc32a28ca9140d965be3c7067b4caaeb89ebc33"
+      },
+      {
+        "path": "outputs/batch-3/c012.generation-started.json",
+        "bytes": 472,
+        "sha256": "b83110180e06f1551eb551f3b01d1cc482e9c900dca8009920d0add34ff49d49"
+      },
+      {
+        "path": "outputs/batch-3/c012.json",
+        "bytes": 1117,
+        "sha256": "6ce56bc2c1fbca4fd3258c6f5d096d125f8327d6c957fd8eb84b77acd70d07e9"
+      },
+      {
+        "path": "outputs/batch-3/c012.started.json",
+        "bytes": 420,
+        "sha256": "499ce8da92e84916ced306780eb7c7cb5d76352b13d069b64f592ce03daaa1f3"
+      },
+      {
+        "path": "outputs/batch-3/loading-info.json",
+        "bytes": 95,
+        "sha256": "68248f5df4a5083ca8b281235bdf62f7e907c54bf5a09a917a711be2801d1e01"
+      },
+      {
+        "path": "outputs/batch-3/model.json",
+        "bytes": 5238,
+        "sha256": "e964531b6ee8bd1eabf7abcb1a6e0eaa6dd838868375a8aad51432de09925de0"
+      },
+      {
+        "path": "outputs/batch-3/native-load-observation.json",
+        "bytes": 98585,
+        "sha256": "9585d5a85711e9255554cc59404f036cdf933ee9836ea6d5f389bf61900e749c"
+      },
+      {
+        "path": "outputs/batch-3/started.json",
+        "bytes": 394,
+        "sha256": "fafcaf80f9aff769bf76baab02205df2c5fb36678680dc0c4c7789a368179e90"
+      },
+      {
+        "path": "outputs/batch-3/summary.json",
+        "bytes": 545,
+        "sha256": "e1d35d95e1b9df8137ede0093bf9aa0806236a8c46f5d2b3bedcdf1abc33578f"
+      },
+      {
+        "path": "outputs/batch-4-network.json",
+        "bytes": 340,
+        "sha256": "b4801fca26f27acd7b6d5918ad6b22b0f89b2d6d06d18545860bc79ee6528336"
+      },
+      {
+        "path": "outputs/batch-4/c013.generation-started.json",
+        "bytes": 472,
+        "sha256": "a69307e268a2f04854ba44a5f37221546bc7348f8cc9dd8bf5c7f4584f608579"
+      },
+      {
+        "path": "outputs/batch-4/c013.json",
+        "bytes": 1117,
+        "sha256": "79faabb24f7beaaec0a0f74a778a17c3fdd2e33187322ab1a31479f26b58d6dd"
+      },
+      {
+        "path": "outputs/batch-4/c013.started.json",
+        "bytes": 420,
+        "sha256": "c29386d945a52ddbc707e69e9dc0c5186e739ca2aaf79fdfa69445aaad2c35f7"
+      },
+      {
+        "path": "outputs/batch-4/c014.generation-started.json",
+        "bytes": 472,
+        "sha256": "9757cecd75fc14732bf445434d799a0433045439d3d9b8d950e5f7224f1e0000"
+      },
+      {
+        "path": "outputs/batch-4/c014.json",
+        "bytes": 1117,
+        "sha256": "16595159becc3469409f1e49e069c75c434db729b095dababe197e2bf8296371"
+      },
+      {
+        "path": "outputs/batch-4/c014.started.json",
+        "bytes": 420,
+        "sha256": "3bc4d2bcb0990863368be1ff63925543d7561ab4c80f15f8899692c9ded9e61d"
+      },
+      {
+        "path": "outputs/batch-4/loading-info.json",
+        "bytes": 95,
+        "sha256": "68248f5df4a5083ca8b281235bdf62f7e907c54bf5a09a917a711be2801d1e01"
+      },
+      {
+        "path": "outputs/batch-4/model.json",
+        "bytes": 5238,
+        "sha256": "e964531b6ee8bd1eabf7abcb1a6e0eaa6dd838868375a8aad51432de09925de0"
+      },
+      {
+        "path": "outputs/batch-4/native-load-observation.json",
+        "bytes": 98585,
+        "sha256": "9585d5a85711e9255554cc59404f036cdf933ee9836ea6d5f389bf61900e749c"
+      },
+      {
+        "path": "outputs/batch-4/started.json",
+        "bytes": 382,
+        "sha256": "b2299781a1cb0d84addbddc0eb817051f22354498d8678b628009e1a3a7c47a1"
+      },
+      {
+        "path": "outputs/batch-4/summary.json",
+        "bytes": 472,
+        "sha256": "76f9b24d6978a85d37268ceaee927fff9ab89ef1b1e69cce8a1e2fe7de1ec16b"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-0.result.json",
+        "bytes": 2985,
+        "sha256": "e9265927d7c329f5807544e992ad7ca0983bfdbc325a893c4476ab46152bd7ab"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-0.started.json",
+        "bytes": 170,
+        "sha256": "4e6f4c00a4b3ab8fae686ee672e6893c82c8783aaff0b3d069a5b0f8826f6ec7"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-1.result.json",
+        "bytes": 2987,
+        "sha256": "ddd5df047c4beaf34989e32e1f4d7420b7c808db3f7124b516d0c8c06e035685"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-1.started.json",
+        "bytes": 170,
+        "sha256": "7ad03b64259b43aca5c3c8bd577ef506b31dd582d4351f6a24c628b8121cc15d"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-2.result.json",
+        "bytes": 2987,
+        "sha256": "27bb40c4c33bee4fe7cc2b812a31f75936a5dbea260e8297a783c279f40fd61e"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-2.started.json",
+        "bytes": 170,
+        "sha256": "3bc02f625c50917398060b81f40c08172bf73307f45106cde2ef4801ef2a2d55"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-3.result.json",
+        "bytes": 3608,
+        "sha256": "7e7ec9ac0b7c70d60cacf2ba8bbfad6c99314b7d2120bbb324c3818cad44ecda"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-3.started.json",
+        "bytes": 170,
+        "sha256": "ffe1dd1dccb46ff06d36ec008ec14ba41d57162b7bbc130d0ea1bd71c3fd61d1"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-4.result.json",
+        "bytes": 3516,
+        "sha256": "4522c2859b98fbec0c0070618cd4726b9514f74808329d0a01d10d52c1cdc116"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/cognitive-generator-4.started.json",
+        "bytes": 170,
+        "sha256": "71c9935b2abe8ea0e377b95738b224fa57f7295fcac313c5c884463970a2c028"
+      },
+      {
+        "path": "runs/cognitive-autopsy-neural-20261216/plan.json",
+        "bytes": 23513,
+        "sha256": "8bb36524b256424224701d2d4a064f9726d0a90a230136ef64ddfe2cfd5e24cc"
+      }
+    ],
+    "reviewer_model_calls": 0
+  },
+  "token_and_identity_replay": {
+    "reviewer_socket_filter": {
+      "mechanism": "kernel-seccomp",
+      "denied_syscalls": [
+        "socket",
+        "socketpair",
+        "connect"
+      ],
+      "ipv4_and_ipv6_creation_probe": "EPERM",
+      "inherited_socket_fds": "none passed by supervisor"
+    },
+    "prepared_input_token_replays": 14,
+    "loaded_model_identity_receipts_verified": 2,
+    "retained_return_token_replays": 5,
+    "cases": [
+      {
+        "case_id": "c010",
+        "native_model_valid": true,
+        "call_binding_valid": true,
+        "exact_token_replay_valid": true,
+        "raw_payload": "{\"query_id\": \"q1\"}",
+        "generated_token_count_including_eos": 9,
+        "payload_token_count": 8,
+        "terminal_eos_id": 248046,
+        "frozen_parser_rejects": true,
+        "admitted_status": "invalid"
+      },
+      {
+        "case_id": "c011",
+        "native_model_valid": true,
+        "call_binding_valid": true,
+        "exact_token_replay_valid": true,
+        "raw_payload": "{\"query_id\": \"q1\"}",
+        "generated_token_count_including_eos": 9,
+        "payload_token_count": 8,
+        "terminal_eos_id": 248046,
+        "frozen_parser_rejects": true,
+        "admitted_status": "invalid"
+      },
+      {
+        "case_id": "c012",
+        "native_model_valid": true,
+        "call_binding_valid": true,
+        "exact_token_replay_valid": true,
+        "raw_payload": "{\"query_id\": \"q1\"}",
+        "generated_token_count_including_eos": 9,
+        "payload_token_count": 8,
+        "terminal_eos_id": 248046,
+        "frozen_parser_rejects": true,
+        "admitted_status": "invalid"
+      },
+      {
+        "case_id": "c013",
+        "native_model_valid": true,
+        "call_binding_valid": true,
+        "exact_token_replay_valid": true,
+        "raw_payload": "{\"query_id\": \"q1\"}",
+        "generated_token_count_including_eos": 9,
+        "payload_token_count": 8,
+        "terminal_eos_id": 248046,
+        "frozen_parser_rejects": true,
+        "admitted_status": "invalid"
+      },
+      {
+        "case_id": "c014",
+        "native_model_valid": true,
+        "call_binding_valid": true,
+        "exact_token_replay_valid": true,
+        "raw_payload": "{\"query_id\": \"q1\"}",
+        "generated_token_count_including_eos": 9,
+        "payload_token_count": 8,
+        "terminal_eos_id": 248046,
+        "frozen_parser_rejects": true,
+        "admitted_status": "invalid"
+      }
+    ],
+    "reviewer_model_loads": 0,
+    "reviewer_model_calls": 0,
+    "review_helper_shape_diagnostic": {
+      "without_explicit_return_dict_type": "BatchEncoding",
+      "default_equals_frozen_token_list": false
+    },
+    "runtime_python": "/home/agent/.codex/skills/remote-skills/.tmp/rcagent-cognitive-autopsy-neural-20261216-au88qiep/runtime/bin/python"
+  },
+  "interpretation": {
+    "execution_result": "The frozen candidate produced no admissible temporal answers. Preserve the result as a negative development experiment.",
+    "output_contract": "Each retained payload is exactly {\"query_id\": \"q1\"}. It lacks the answers envelope and order. The strict frozen parser correctly rejects it.",
+    "token_count_convention": "Each response has eight payload tokens and one terminal EOS token, nine generated tokens in total. This is not token-budget truncation.",
+    "process_vs_case_completion": "The two model-loading processes completed their loops with exit code zero while all five case outputs remained invalid. Process completion is not candidate-answer completion.",
+    "metrics": "Rules match 13 of 13 authored determinate targets and leave one target unknown. Both neural arms have zero admitted known answers out of 13 eligible targets; all 14 case slots remain in their attempt ledgers. Answered-only accuracy is undefined.",
+    "neuro_symbolic_inference": "No neural claim reached symbolic verification, so this run supplies no measured neural contribution or incremental verifier benefit. It does not test whether a valid neural claim would be retained or rejected.",
+    "hidden_outcome_control": "The hidden-outcome pair has identical frozen messages, but both slots failed before model loading. Only input invariance is demonstrated; generated-output invariance is unmeasured.",
+    "amendment_control": "The admitted-amendment pair has different frozen messages. One slot failed before loading and the other returned an invalid response, so model sensitivity to the amendment is unmeasured.",
+    "unknown_overclaims": "Zero overclaims cannot establish safe abstention: the unknown-target slot failed before model loading, and the remaining returned answers were invalid.",
+    "comparison_metadata": "The generic comparison API correctly retains model_executed=false and provenance_verified=false because it does not authenticate execution. The separate execution ledger and exact-replay review establish the narrower local execution evidence.",
+    "network_controls": "All five batch receipts report a single initial kernel thread, seccomp installed before worker threads, and IPv4/IPv6 creation probes returning EPERM. Wrapper source and earlier real subprocess inheritance probes remain bound. No packet-capture or general process-sandbox claim follows.",
+    "qualification": "Candidate remains unqualified for this task; no model or clinical qualification is granted."
+  },
+  "limitations": [
+    "Fourteen development scenarios share one authored template family. References were previously visible. No held-out, independent-family or clinical accuracy estimate is supported.",
+    "Nine slots did not reach model loading. The five returned payloads are invalid. Coverage and full-denominator scores report this mixed execution failure; they do not measure intrinsic reasoning accuracy.",
+    "Structured D3-visible events and relations are supplied. Raw clinical-document discovery, semantic entailment, clinician awareness, cognitive state, causality and culpability remain untested.",
+    "Local file and token bindings detect mismatched artifacts and records but are not tamper-resistant attestation or proof against a malicious host.",
+    "Socket denial is inherited from a per-thread filter installed before other threads. Existing standard descriptors, filesystem access and process descendants are not a general containment guarantee.",
+    "Memory is sampled with a pre-load available-memory gate. Hard memory containment and target-device performance are not qualified.",
+    "The 55 execution artifacts and all 47 copied output/run files match at review. The formatting-only test change is separately covered by formatting-review-addendum.json and is not an execution artifact.",
+    "No clinical dataset content was used. The exact HDC case-text and temporal-annotation snapshot remains unresolved; existing ethics scope is unchanged.",
+    "Hosted full repository receiving checks remain separate from this result review."
+  ],
+  "review_method": {
+    "file_and_score_check_exit_code": 0,
+    "token_and_identity_check_exit_code": 0,
+    "checks": [
+      "tools.document_run._plan and _verify_artifacts validate all 55 frozen artifacts after execution.",
+      "Original and retained process inspections agree, every copied file has equal bytes, and supervisor/result plus case/call hashes agree.",
+      "All fingerprints are recomputed; compare_cognitive_autopsy exactly reproduces the retained evaluation from the frozen manifest and observations.",
+      "Every one of the 14 frozen input token arrays is recreated with the exact local tokenizer and explicit return_dict=True.",
+      "Both native-model identity receipts and all five case/call/model/message bindings pass unchanged evaluator checks.",
+      "All five raw and EOS-stripped token decodes match retained text exactly, and the frozen strict parser rejects each incomplete payload.",
+      "Worker socket-control receipts and unchanged wrapper ordering are consistent with the retained real subprocess network tests."
+    ],
+    "review_helper_correction": {
+      "initial_exit_code": 1,
+      "initial_error": "AssertionError before case-return replay: the reviewer helper compared a BatchEncoding returned by the tokenizer with a list.",
+      "receiving_correction": "Matched the already-frozen preparation API by using explicit return_dict=True and selecting input_ids; all 14 arrays and all five output decodes then matched.",
+      "frozen_or_product_source_change": false,
+      "model_retry": false
+    }
+  },
+  "model_loads_by_reviewer": 0,
+  "model_calls_by_reviewer": 0,
+  "clinical_data_read": false,
+  "source_or_frozen_artifact_mutations_by_reviewer": 0,
+  "qualified_models": [],
+  "clinical_qualification": "none"
+}

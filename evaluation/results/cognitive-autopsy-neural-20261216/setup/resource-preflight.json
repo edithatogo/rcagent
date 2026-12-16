@@ -1,0 +1,51 @@
+{
+  "schema_version": "cognitive-autopsy-resource-inspection-1.0",
+  "date": "2026-12-16",
+  "date_basis": "Australia/Brisbane",
+  "host_platform": "Linux 6.18.64",
+  "visible_cpu_count": 9,
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "avx512_bf16_flag_present": true,
+  "host_memory_snapshot": [
+    "MemTotal:       10206444 kB",
+    "MemAvailable:    5977080 kB"
+  ],
+  "mounts": {
+    "/workspace": {
+      "free_bytes": 690630656,
+      "read_only": false
+    },
+    "/workspace/library-files": {
+      "free_bytes": 19866902528,
+      "read_only": false
+    },
+    "/usr": {
+      "free_bytes": 64125456384,
+      "read_only": true
+    },
+    "/tmp": {
+      "free_bytes": 5135572992,
+      "read_only": false
+    },
+    "/home/agent/.codex/skills": {
+      "free_bytes": 19737063424,
+      "read_only": true
+    }
+  },
+  "cgroup_memory_limit_available": false,
+  "model_execution": false,
+  "acquisition_started": false,
+  "acquire_script_sha256": "0526027cc05b439947b26ebe9fe3a1dbd47f12c24c440dee94a2f5c127670b86",
+  "historical_lock_sha256": "410f03333ec157d365d450dc7a64430b7b621fdecb747378c37609606beb4eee",
+  "storage_probes": [
+    {
+      "directory": "/usr/local/share",
+      "method": "tempfile.mkdtemp private task directory",
+      "status": "failed",
+      "errno": 30,
+      "reason": "Read-only file system",
+      "created": false
+    }
+  ],
+  "observation": "Original workspace lost free capacity during read-only inspection. The larger physical /usr and skills mounts are read-only; Library mount is outside the temporary acquisition lane. Tmpfs weights would reduce current available memory below the existing 4 GiB loading gate. No data or artifacts from another task were removed."
+}

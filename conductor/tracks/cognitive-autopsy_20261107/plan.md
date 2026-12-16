@@ -1,5 +1,36 @@
 # Cognitive autopsy implementation plan
 
+## Owner-requested local inference continuation — 16 December 2026
+
+The owner requested continued implementation after the inference and dataset
+increment merged in [PR #278](https://github.com/edithatogo/rcagent/pull/278).
+The [new bounded context](../../context-packs/cognitive-autopsy-neural-20261216.md)
+defines this continuation. It reuses the existing local process runner and
+native model loader for a separately frozen D3 pair-order task.
+
+- [x] Implement and independently review a reference-free prompt, strict response
+  parser and thin adapter around the existing guarded native worker.
+- [x] Reacquire the pinned public checkpoint/runtime in a separate temporary
+  workspace; retain exact source, runtime, resource and acquisition evidence.
+- [x] Freeze prompts, token budgets, source hashes, process attempts and scorer
+  protocol before any new model call. Reuse all 14 visible authored development
+  scenarios in their one template family; preserve every failure and abstention.
+- [x] Execute the frozen study when the admitted local runtime is available,
+  replay raw token outputs and compare rules, neural candidates and checked
+  candidates without tuning on outcomes or claiming held-out qualification.
+  [Observed evidence](../../../evaluation/results/cognitive-autopsy-neural-20261216/README.md):
+  five processes invoked; nine slots failed the unchanged pre-load memory gate;
+  five bound model responses returned but omitted required answers and were
+  invalid. All 14 slots remain in the denominator; no candidate is qualified.
+- [x] Recheck the HDC source inventory through public/authorised metadata while
+  preserving the existing ethics decision and private-content boundary.
+  The historical count of two HDC records is bound to synthetic parser-fixture
+  bytes; it does not resolve the actual case-text and annotation dependency.
+- [~] Complete independent review, strict receiving checks and normal PR
+  integration; leave broader HDC, clinical and target-device studies open.
+  The 239 focused tests and all 11 existing non-pytest repository gates pass;
+  final-head hosted checks and integration remain separate receiving evidence.
+
 ## Owner-requested inference and dataset increment — 16 December 2026
 
 The [bounded context](../../context-packs/cognitive-autopsy-neurosymbolic-20261216.md)
@@ -15,7 +46,11 @@ CAW01–03/08/10/11/21 within the existing track; the full HDC study remains ope
   training-slice ingestion exercise, distinct from neural and clinical evaluation.
 - [x] Complete independent Ponytail and Conductor review and repair all three P2
   findings; all 119 focused tests pass with 99.04% statement/branch coverage.
-- [~] Complete the final receiving repository gates and normal PR integration.
+- [x] Complete the final receiving repository gates and normal PR integration.
+  [PR #278](https://github.com/edithatogo/rcagent/pull/278) merged as
+  `4a75783e07dcca0cce030794386de2d88b5c92e4`; its receiving completion record
+  verifies the reviewed tree and required Quality matrix. This supersedes the
+  pending receiving snapshot in the original source receipt.
   [Execution and source receipts](../../../evaluation/results/cognitive-autopsy-neurosymbolic-20261216/README.md)
   distinguish authored fixtures, public ingestion and current native checks.
 

@@ -1,5 +1,5 @@
 {
-  "register_version": "0.5.0",
+  "register_version": "0.5.1",
   "status": "candidates_with_scoped_development_admission",
   "checked_on": "2026-12-16",
   "scope": "Component dataset candidates, existing scoped DocLayNet/MAVEN-ERE development slices and an inspected MedEinst training source. No clinical temporal collection or unseen benchmark is admitted.",
@@ -529,7 +529,9 @@
       ],
       "source_urls": [
         "https://huggingface.co/datasets/edithatogo/corpus-cases-medilegal-nz/blob/3f28e54c743539bad93a41cb99129f42dbcf8f35/README.md",
-        "https://github.com/edithatogo/corpus-cases-medilegal-nz/blob/52c30468f692a6337a549c09e00f1caff2efaa75/src/corpus_cases_medilegal_nz/sources/hdc.py"
+        "https://github.com/edithatogo/corpus-cases-medilegal-nz/blob/52c30468f692a6337a549c09e00f1caff2efaa75/src/corpus_cases_medilegal_nz/sources/hdc.py",
+        "https://huggingface.co/datasets/edithatogo/corpus-cases-medilegal-nz/blob/3f28e54c743539bad93a41cb99129f42dbcf8f35/releases/2026.08.0/manifests/source_completeness.json",
+        "https://github.com/edithatogo/corpus-cases-medilegal-nz/blob/52c30468f692a6337a549c09e00f1caff2efaa75/tests/fixtures/sources/fixture_manifest.json"
       ],
       "label_scope": [
         "No incident-timeline gold labels verified; current exposed configs are coronial metadata/aggregates"
@@ -555,6 +557,25 @@
       "admitted": false,
       "evaluation_unit_status": "No case-level evaluation units admitted from the observed aggregate/index configs.",
       "latest_metadata_review": {
+        "checked_on": "2026-12-16",
+        "revision": "3f28e54c743539bad93a41cb99129f42dbcf8f35",
+        "repository_files": 108,
+        "case_text_or_temporal_annotation_bundle_found": false,
+        "clinical_rows_read": 0,
+        "observed_configs": "100 annual aggregate observations, 50 historical RIS aggregate observations, 7 latest justice aggregate observations; metadata counts only",
+        "remaining_input": "Location of intended HDC case-text and temporal annotation bundle; existing ethics approval is not requested again.",
+        "repository_entries": 123,
+        "repository_directories": 15,
+        "review_receipt": "../../../evaluation/results/cognitive-autopsy-neural-20261216/setup/hdc-inventory.json",
+        "owner_datasets_listed": 115,
+        "owner_dataset_listing_complete": true,
+        "source_repository_revision": "52c30468f692a6337a549c09e00f1caff2efaa75",
+        "historical_hdc_count_status": "The August2026 count of2 and historical_backfill_complete claim use synthetic parser-listing bytes; not real HDC acquisition/completeness evidence.",
+        "historical_hdc_raw_asset_sha256": "11c6909070a4b1c72c2ca52fe08d1899f7ada7346cc6da9139fd33f2b84aa2d9",
+        "synthetic_fixture_sha256_matches_release_asset": true,
+        "additional_usable_hdc_snapshot_found": false
+      },
+      "previous_metadata_review_20261213": {
         "checked_on": "2026-12-13",
         "revision": "3f28e54c743539bad93a41cb99129f42dbcf8f35",
         "repository_files": 108,
@@ -1451,7 +1472,7 @@
     "ProofWriter questions share theories; FOLIO questions share stories; CLadder configurations are versions. Gold answers, proofs, reasoning and condition labels remain outside predictor inputs."
   ],
   "updated_on": "2026-12-16",
-  "update_scope": "Pin selected Hugging Face assertion, support, counterfactual and formal-reasoning candidates; distinguish mirrors and controlled loaders; preserve prior admission/history. Inspect acquired MedEinst training bytes and retain the card-count discrepancy, identical-input/conflicting-reference pairs and shared inputs across families. No collection or capability promotion.",
+  "update_scope": "Pin selected Hugging Face assertion, support, counterfactual and formal-reasoning candidates; distinguish mirrors and controlled loaders; preserve prior admission/history. Inspect acquired MedEinst training bytes and retain the card-count discrepancy, identical-input/conflicting-reference pairs and shared inputs across families. No collection or capability promotion. The local-inference continuation rechecks the HDC inventory and records that historical completeness counts are bound to synthetic parser fixtures; no additional HDC data are admitted.",
   "admission_semantics": "admitted_dataset_ids and each admitted flag describe collection-level admission. A selected development slice is recorded separately and does not promote the complete dataset.",
   "admitted_development_slices": [
     {

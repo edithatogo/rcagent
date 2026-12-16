@@ -1,0 +1,12 @@
+{
+  "denied_syscalls": [
+    "socket",
+    "socketpair",
+    "connect"
+  ],
+  "inherited_socket_fds": "supervisor closes non-standard descriptors; not a general inherited-FD sandbox",
+  "initial_kernel_thread_count": 1,
+  "installed_before_worker_threads": true,
+  "ipv4_and_ipv6_creation_probe": "EPERM",
+  "mechanism": "kernel-seccomp"
+}

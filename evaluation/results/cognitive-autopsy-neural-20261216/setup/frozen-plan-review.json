@@ -1,0 +1,53 @@
+{
+  "schema_version": "cognitive-autopsy-neural-frozen-review-1.0",
+  "checked_on": "2026-12-16",
+  "reviewer_class": "separate_coding_agent",
+  "status": "ready_for_the_declared_bounded_synthetic_execution",
+  "run_plan_fingerprint": "sha256:36a91ba90f77385ba187194b10ae1a5d1a21c98be814a2de6498795481471d23",
+  "source_review_receipt": "pre-execution-review.json",
+  "source_review_receipt_sha256": "8e6074c930a90672f2009aa655849c29aba9582eef2843639083524bc8b04b46",
+  "verification": {
+    "process_plan_validated_by": "tools.document_run._plan",
+    "artifacts_verified_by": "tools.document_run._verify_artifacts",
+    "artifact_count": 55,
+    "artifact_size_and_sha256_checks_passed": true,
+    "reviewed_source_and_test_files": 8,
+    "all_eight_source_hashes_match_the_preexecution_review": true,
+    "prepared_generation_validation_passed": true,
+    "worker_inputs_equal_the_manifest_D3_projection": true,
+    "case_slots": 14,
+    "authored_template_families": 1,
+    "minimum_input_tokens": 626,
+    "maximum_input_tokens": 815,
+    "input_token_limit": 2048,
+    "input_truncation": false,
+    "hidden_outcome_messages_identical": true,
+    "admitted_amendment_changes_messages": true,
+    "planned_worker_processes": 5,
+    "maximum_cases_per_process": 3,
+    "batch_roster": [
+      ["c001", "c002", "c003"],
+      ["c004", "c005", "c006"],
+      ["c007", "c008", "c009"],
+      ["c010", "c011", "c012"],
+      ["c013", "c014"]
+    ],
+    "every_process_argv_matches_its_batch_and_frozen_input_files": true,
+    "scorer_manifest_is_passed_to_worker": false,
+    "process_timeout_seconds": 120,
+    "process_output_limit_bytes": 262144,
+    "offline_and_disabled_telemetry_environment_verified": true,
+    "network_filter_before_threads": "Repaired wrapper and two real subprocess inheritance/rejection probes are bound by the source review.",
+    "execution_directories_empty_at_review": true,
+    "generation_outputs_present_at_review": false,
+    "model_calls_by_reviewer": 0,
+    "verification_command_exit_code": 0
+  },
+  "scope_limits": [
+    "This approves source and frozen-plan readiness only; model outputs and full repository receiving checks do not yet exist in this receipt.",
+    "The references are previously visible development fixtures, not a held-out or independent clinical sample.",
+    "The scorer manifest remains accessible to the surrounding local filesystem; excluding it from worker arguments and messages is not a filesystem sandbox claim.",
+    "The declared five processes may execute once. Failed, invalid, timed-out and missing cases must remain in the fourteen-slot denominator.",
+    "Clinical data admission, clinical qualification and target-device performance remain outside this review."
+  ]
+}
