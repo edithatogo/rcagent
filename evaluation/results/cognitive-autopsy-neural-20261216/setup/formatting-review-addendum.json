@@ -1,0 +1,22 @@
+{
+  "schema_version": "cognitive-autopsy-review-formatting-addendum-1.0",
+  "checked_on": "2026-12-16",
+  "reviewer_class": "separate_coding_agent",
+  "status": "semantic_neutrality_verified",
+  "test_path": "tests/test_cognitive_autopsy_generation.py",
+  "reviewed_test_sha256": "78869b946da68f30add3c94116563b12e1326ddb7341215764a342a4ebd7fbbb",
+  "receiving_test_sha256": "b0915d088861a04e3761fe99906605faa4e9faef28977e09373bbf6cd5cbf45a",
+  "change": "Line wrapping and trailing comma on test_relations_cannot_reference_missing_events_or_hide_labels parametrize decorator.",
+  "before_decorator": "pytest.mark.parametrize(\n    (\"field\", \"value\"), [(\"before_event_id\", \"e9\"), (\"after_event_id\", \"e1\"), (\"expected\", \"hidden\")]\n)",
+  "after_decorator": "pytest.mark.parametrize(\n    (\"field\", \"value\"),\n    [(\"before_event_id\", \"e9\"), (\"after_event_id\", \"e1\"), (\"expected\", \"hidden\")],\n)",
+  "reconstructing_before_from_receiving_bytes_matches_reviewed_sha256": true,
+  "python_ast_equal_ignoring_locations": true,
+  "test_is_a_frozen_execution_artifact": false,
+  "other_reviewed_source_hashes_unchanged": 7,
+  "frozen_plan_fingerprint": "sha256:36a91ba90f77385ba187194b10ae1a5d1a21c98be814a2de6498795481471d23",
+  "original_formatting_failure_receipt": "local-repository-gates.json",
+  "receiving_repository_gate_receipt": "local-repository-gates-final.json",
+  "source_or_frozen_artifact_mutations_by_reviewer": 0,
+  "model_execution_or_retry_by_reviewer": false,
+  "interpretation": "The test formatting correction changes no test semantics, prediction source, frozen prompts, model execution plan or reference labels. The historical review remains evidence for its original test bytes; this addendum binds the receiving bytes."
+}

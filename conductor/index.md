@@ -93,6 +93,14 @@ When these disagree, preserve the conflict and reconcile it before claiming comp
 
 [Track 12](./tracks/cognitive-autopsy_20261107/index.md) coordinates the HDC programme, local-model component evaluation, conditional adaptation and source-corpus integration. This is planned work, with no qualified model implied.
 
+The [16 December local inference continuation](./context-packs/cognitive-autopsy-neural-20261216.md)
+adds an executed, frozen D3 temporal-generation path. Its
+[observed evidence](../evaluation/results/cognitive-autopsy-neural-20261216/README.md)
+retains nine memory-gate failures and five invalid model responses across all
+14 authored development slots. No model is qualified. The HDC inventory recheck
+also identifies synthetic-fixture provenance behind historical completeness
+claims; the actual case-text and annotation dependency remains open.
+
 ## Current assurance and demonstration programme
 
 - [Track 13 — frontier assurance](./tracks/frontier-assurance_20261113/index.md), [#125](https://github.com/edithatogo/rcagent/issues/125): repair evidence/export/template defects, strengthen CI, then demonstrate source-linked extraction, timelines and decision-time packets before comparative model research.

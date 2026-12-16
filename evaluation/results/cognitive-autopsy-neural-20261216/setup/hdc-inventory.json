@@ -1,0 +1,85 @@
+{
+  "schema_version": "cognitive-autopsy-hdc-metadata-review-1.0",
+  "checked_on": "2026-12-16",
+  "date_basis": "Australia/Brisbane",
+  "scope": "Read-only metadata and source-code fixture provenance; no clinical case records read or downloaded.",
+  "reviewer_class": "coding_agent",
+  "owner_dataset_listing": {
+    "owner": "edithatogo",
+    "pages": 2,
+    "datasets_returned": 115,
+    "has_more": false,
+    "additional_hdc_text_or_annotation_dataset_identified": false
+  },
+  "canonical_hub": {
+    "repo_id": "edithatogo/corpus-cases-medilegal-nz",
+    "revision": "3f28e54c743539bad93a41cb99129f42dbcf8f35",
+    "visibility": "public",
+    "gated": false,
+    "repository_entries": 123,
+    "repository_files": 108,
+    "repository_directories": 15,
+    "listing_complete": true,
+    "observed_configs": [
+      "annual-edition-observations",
+      "historical-ris-observations",
+      "latest-justice-observations"
+    ],
+    "payload_scope": "Coronial aggregate observations and index metadata, plus historical release metadata; no HDC case-text or temporal-annotation payload found in the complete tree.",
+    "rights_status": "source_specific_review_required",
+    "source_urls": [
+      "https://huggingface.co/datasets/edithatogo/corpus-cases-medilegal-nz/blob/3f28e54c743539bad93a41cb99129f42dbcf8f35/README.md",
+      "https://huggingface.co/datasets/edithatogo/corpus-cases-medilegal-nz/blob/3f28e54c743539bad93a41cb99129f42dbcf8f35/RIGHTS.md"
+    ]
+  },
+  "origin_repository": {
+    "repo_id": "edithatogo/corpus-cases-medilegal-nz",
+    "revision": "52c30468f692a6337a549c09e00f1caff2efaa75",
+    "repository_entries": 449,
+    "repository_files": 358,
+    "repository_directories": 90,
+    "repository_gitlinks": 1,
+    "listing_complete": true,
+    "hdc_case_text_or_annotation_payload_found": false,
+    "observed_hdc_assets": "HDC ingestion source/configuration and synthetic parser fixtures. The README's active-source description is not proof of a collected corpus."
+  },
+  "historical_hdc_provenance_conflict": {
+    "release": "2026.08.0",
+    "reported_record_count": 2,
+    "reported_maturity_stage": "historical_backfill_complete",
+    "reported_raw_asset_sha256": "11c6909070a4b1c72c2ca52fe08d1899f7ada7346cc6da9139fd33f2b84aa2d9",
+    "synthetic_fixture_bytes": 878,
+    "synthetic_fixture_sha256_observed": "11c6909070a4b1c72c2ca52fe08d1899f7ada7346cc6da9139fd33f2b84aa2d9",
+    "hashes_equal": true,
+    "fixture_git_blob": "1a96e89d7028dbdecef6b1033b56e64aaa59c15b",
+    "fixture_declaration_git_blob": "4b6bdd5f380d9df96c3c479fd64aebf3a3a6ba08",
+    "interpretation": "The release HDC count and maturity claim are bound to the synthetic parser-listing bytes. They do not establish acquisition or completeness of real HDC cases.",
+    "source_urls": [
+      "https://huggingface.co/datasets/edithatogo/corpus-cases-medilegal-nz/blob/3f28e54c743539bad93a41cb99129f42dbcf8f35/releases/2026.08.0/manifests/source_completeness.json",
+      "https://huggingface.co/datasets/edithatogo/corpus-cases-medilegal-nz/blob/3f28e54c743539bad93a41cb99129f42dbcf8f35/releases/2026.08.0/manifests/source_maturity.json",
+      "https://github.com/edithatogo/corpus-cases-medilegal-nz/blob/52c30468f692a6337a549c09e00f1caff2efaa75/tests/fixtures/sources/hdc/listing.html",
+      "https://github.com/edithatogo/corpus-cases-medilegal-nz/blob/52c30468f692a6337a549c09e00f1caff2efaa75/tests/fixtures/sources/fixture_manifest.json"
+    ]
+  },
+  "private_backup_metadata_only": {
+    "inspection": "Owner-accessible backup metadata inspected; no HDC or temporal-annotation paths located.",
+    "private_contents_read": false,
+    "scope_inferred_from_paths_only": true,
+    "private_inventory_details_retained_in_this_receipt": false
+  },
+  "ethics": {
+    "status": "existing_approval_confirmed_by_owner",
+    "new_approval_requested": false,
+    "scope_extended": false
+  },
+  "clinical_rows_read": 0,
+  "private_dataset_downloads": 0,
+  "source_dataset_mutations": 0,
+  "case_evaluation_units_admitted": 0,
+  "remaining_input": "An exact HDC case-text snapshot with source identities, permitted local processing, case-family grouping and the required temporal/availability annotations. Existing ethics approval is not the missing dependency.",
+  "limits": [
+    "A complete repository tree establishes the files exposed at that revision, not the existence or absence of unpublished local copies.",
+    "Private backup contents were not read; its recorded scope is inferred only from metadata paths.",
+    "Historical metadata and documentation claims are preserved as conflicts rather than promoted to empirical evidence."
+  ]
+}

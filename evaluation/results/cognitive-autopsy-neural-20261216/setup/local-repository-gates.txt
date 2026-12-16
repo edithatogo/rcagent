@@ -1,0 +1,14 @@
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m ruff check tools tests adapters/blood_gas_evidence adapters/ctg_evidence adapters/cxr_evidence adapters/obs_chart_evidence adapters/spirometry_evidence
+All checks passed!
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m ruff format --check tools tests adapters/blood_gas_evidence adapters/ctg_evidence adapters/cxr_evidence adapters/obs_chart_evidence adapters/spirometry_evidence
+unformatted: File would be reformatted
+   --> tests/test_cognitive_autopsy_generation.py:300:24
+    |
+299 | @pytest.mark.parametrize(
+    -     ("field", "value"), [("before_event_id", "e9"), ("after_event_id", "e1"), ("expected", "hidden")]
+300 +     ("field", "value"),
+301 +     [("before_event_id", "e9"), ("after_event_id", "e1"), ("expected", "hidden")],
+302 | )
+    |
+
+1 file would be reformatted, 345 files already formatted

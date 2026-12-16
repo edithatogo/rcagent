@@ -1,0 +1,768 @@
+{
+  "batch_ledger": [
+    {
+      "batch": 0,
+      "execution_verified": true,
+      "model_identity": null,
+      "model_identity_valid": false,
+      "native_load_observation_sha256": null,
+      "receipt_errors": {
+        "model": "missing",
+        "native": "missing",
+        "process": null,
+        "summary": null
+      },
+      "summary": {
+        "batch": 0,
+        "case_ids": [
+          "c001",
+          "c002",
+          "c003"
+        ],
+        "cases": [],
+        "error": "ValueError: insufficient host memory before model loading",
+        "process_peak_rss_bytes": 377147392,
+        "status": "failed",
+        "total_seconds": 12.551387611000791
+      },
+      "supervisor": {
+        "attempt_id": "cognitive-generator-0",
+        "disposition": "failed",
+        "execution_observed": true,
+        "result_sha256": "sha256:a4f1ea4d87e23b26cdbbe83035303a9b44bae51447786b0999822561ca5e642b"
+      }
+    },
+    {
+      "batch": 1,
+      "execution_verified": true,
+      "model_identity": null,
+      "model_identity_valid": false,
+      "native_load_observation_sha256": null,
+      "receipt_errors": {
+        "model": "missing",
+        "native": "missing",
+        "process": null,
+        "summary": null
+      },
+      "summary": {
+        "batch": 1,
+        "case_ids": [
+          "c004",
+          "c005",
+          "c006"
+        ],
+        "cases": [],
+        "error": "ValueError: insufficient host memory before model loading",
+        "process_peak_rss_bytes": 376500224,
+        "status": "failed",
+        "total_seconds": 9.856404621000365
+      },
+      "supervisor": {
+        "attempt_id": "cognitive-generator-1",
+        "disposition": "failed",
+        "execution_observed": true,
+        "result_sha256": "sha256:b503427a43ef8a059b979edda2c2f0125da02c4f94bec39e529fe4cf6c73d05f"
+      }
+    },
+    {
+      "batch": 2,
+      "execution_verified": true,
+      "model_identity": null,
+      "model_identity_valid": false,
+      "native_load_observation_sha256": null,
+      "receipt_errors": {
+        "model": "missing",
+        "native": "missing",
+        "process": null,
+        "summary": null
+      },
+      "summary": {
+        "batch": 2,
+        "case_ids": [
+          "c007",
+          "c008",
+          "c009"
+        ],
+        "cases": [],
+        "error": "ValueError: insufficient host memory before model loading",
+        "process_peak_rss_bytes": 377724928,
+        "status": "failed",
+        "total_seconds": 8.481503624999277
+      },
+      "supervisor": {
+        "attempt_id": "cognitive-generator-2",
+        "disposition": "failed",
+        "execution_observed": true,
+        "result_sha256": "sha256:e34cd7c6115855be7b92e4b80fdd5cf4df112f01e2853e7e2fefedc1ecc7a630"
+      }
+    },
+    {
+      "batch": 3,
+      "execution_verified": true,
+      "model_identity": {
+        "arm_id": "qwen35-08b-cognitive-temporal-v1",
+        "artifacts": [
+          {
+            "bytes": 11544,
+            "filename": "LICENSE",
+            "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+          },
+          {
+            "bytes": 61705,
+            "filename": "README.md",
+            "sha256": "87a163af54f32fa608a0f8d3ac67945c53dd2b4a7c96740b3d7fdc28e8458864"
+          },
+          {
+            "bytes": 7755,
+            "filename": "chat_template.jinja",
+            "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+          },
+          {
+            "bytes": 2907,
+            "filename": "config.json",
+            "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+          },
+          {
+            "bytes": 3353259,
+            "filename": "merges.txt",
+            "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+          },
+          {
+            "bytes": 1746942600,
+            "filename": "model.safetensors-00001-of-00001.safetensors",
+            "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+          },
+          {
+            "bytes": 50900,
+            "filename": "model.safetensors.index.json",
+            "sha256": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e"
+          },
+          {
+            "bytes": 390,
+            "filename": "preprocessor_config.json",
+            "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+          },
+          {
+            "bytes": 12807982,
+            "filename": "tokenizer.json",
+            "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+          },
+          {
+            "bytes": 16709,
+            "filename": "tokenizer_config.json",
+            "sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+          },
+          {
+            "bytes": 385,
+            "filename": "video_preprocessor_config.json",
+            "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+          },
+          {
+            "bytes": 6722759,
+            "filename": "vocab.json",
+            "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+          }
+        ],
+        "attn_implementation": "eager",
+        "class": "Qwen3_5ForConditionalGeneration",
+        "device": "cpu",
+        "excluded_native_mtp_elements": 20452864,
+        "generation_config": {
+          "_from_model_config": null,
+          "assistant_confidence_threshold": null,
+          "assistant_early_exit": null,
+          "assistant_ensemble_weight": null,
+          "assistant_lookbehind": null,
+          "bad_words_ids": null,
+          "begin_suppress_tokens": null,
+          "bos_token_id": null,
+          "cache_config": null,
+          "cache_implementation": null,
+          "compile_config": null,
+          "constraints": null,
+          "continuous_batching_config": null,
+          "decoder_start_token_id": null,
+          "disable_compile": true,
+          "diversity_penalty": null,
+          "do_sample": false,
+          "dola_layers": null,
+          "early_stopping": null,
+          "encoder_no_repeat_ngram_size": null,
+          "encoder_repetition_penalty": null,
+          "eos_token_id": [
+            248044,
+            248046
+          ],
+          "epsilon_cutoff": null,
+          "eta_cutoff": null,
+          "exponential_decay_length_penalty": null,
+          "force_words_ids": null,
+          "forced_bos_token_id": null,
+          "forced_eos_token_id": null,
+          "guidance_scale": null,
+          "is_assistant": null,
+          "length_penalty": null,
+          "low_memory": null,
+          "max_cache_len": null,
+          "max_length": null,
+          "max_matching_ngram_size": null,
+          "max_new_tokens": 192,
+          "max_time": null,
+          "min_length": null,
+          "min_new_tokens": null,
+          "min_p": null,
+          "no_repeat_ngram_size": null,
+          "num_assistant_tokens": null,
+          "num_assistant_tokens_schedule": null,
+          "num_beam_groups": null,
+          "num_beams": 1,
+          "num_return_sequences": 1,
+          "output_attentions": null,
+          "output_hidden_states": null,
+          "output_logits": null,
+          "output_scores": null,
+          "pad_token_id": 248044,
+          "penalty_alpha": null,
+          "prefill_chunk_size": null,
+          "prompt_lookup_num_tokens": null,
+          "remove_invalid_values": null,
+          "renormalize_logits": null,
+          "repetition_penalty": null,
+          "return_dict_in_generate": null,
+          "sequence_bias": null,
+          "speculation_type": null,
+          "stop_strings": null,
+          "suppress_tokens": null,
+          "target_lookbehind": null,
+          "temperature": null,
+          "token_healing": null,
+          "top_h": null,
+          "top_k": null,
+          "top_p": null,
+          "transformers_version": "5.23.0",
+          "typical_p": null,
+          "use_cache": true,
+          "use_mtp": null,
+          "watermarking_config": null
+        },
+        "model_fingerprint": "sha256:04fbee1091d3a39e98e86a325febbe55cef271769307a641b567b69501232469",
+        "native_load_observation_sha256": "9585d5a85711e9255554cc59404f036cdf933ee9836ea6d5f389bf61900e749c",
+        "native_profile_sha256": "f0a9cf2e2686fee562de19a154eb074dc929070350a9d46ce607f08128568272",
+        "parameter_count": 852985920,
+        "parameter_dtypes": {
+          "torch.bfloat16": 852985920
+        },
+        "publisher_checkpoint_elements": 873438784,
+        "quantisation": "none",
+        "repo_id": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "runtime": {
+          "psutil": "7.2.2",
+          "safetensors": "0.8.0",
+          "tokenizers": "0.23.3",
+          "torch": "2.14.1+cpu",
+          "transformers": "5.23.0"
+        },
+        "settings_sha256": "a7e1dc230d280c61abe5b2fea2afe5a7b5934b71d56dd0b2369e7c102590c772",
+        "training_performed": false,
+        "use_kernels": false,
+        "vision_input": false
+      },
+      "model_identity_valid": true,
+      "native_load_observation_sha256": "9585d5a85711e9255554cc59404f036cdf933ee9836ea6d5f389bf61900e749c",
+      "receipt_errors": {
+        "model": null,
+        "native": null,
+        "process": null,
+        "summary": null
+      },
+      "summary": {
+        "batch": 3,
+        "case_ids": [
+          "c010",
+          "c011",
+          "c012"
+        ],
+        "cases": [
+          {
+            "case_id": "c010",
+            "status": "invalid"
+          },
+          {
+            "case_id": "c011",
+            "status": "invalid"
+          },
+          {
+            "case_id": "c012",
+            "status": "invalid"
+          }
+        ],
+        "loading_seconds": 1.7624621570003,
+        "model_fingerprint": "sha256:04fbee1091d3a39e98e86a325febbe55cef271769307a641b567b69501232469",
+        "model_loaded": true,
+        "process_peak_rss_bytes": 2275524608,
+        "status": "completed",
+        "total_seconds": 51.27553847699983
+      },
+      "supervisor": {
+        "attempt_id": "cognitive-generator-3",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:3fe1331cf1b0a7d43ce520dd15fbcbc0489ac213c129861e0c96eacf1505845c"
+      }
+    },
+    {
+      "batch": 4,
+      "execution_verified": true,
+      "model_identity": {
+        "arm_id": "qwen35-08b-cognitive-temporal-v1",
+        "artifacts": [
+          {
+            "bytes": 11544,
+            "filename": "LICENSE",
+            "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+          },
+          {
+            "bytes": 61705,
+            "filename": "README.md",
+            "sha256": "87a163af54f32fa608a0f8d3ac67945c53dd2b4a7c96740b3d7fdc28e8458864"
+          },
+          {
+            "bytes": 7755,
+            "filename": "chat_template.jinja",
+            "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+          },
+          {
+            "bytes": 2907,
+            "filename": "config.json",
+            "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+          },
+          {
+            "bytes": 3353259,
+            "filename": "merges.txt",
+            "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+          },
+          {
+            "bytes": 1746942600,
+            "filename": "model.safetensors-00001-of-00001.safetensors",
+            "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+          },
+          {
+            "bytes": 50900,
+            "filename": "model.safetensors.index.json",
+            "sha256": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e"
+          },
+          {
+            "bytes": 390,
+            "filename": "preprocessor_config.json",
+            "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+          },
+          {
+            "bytes": 12807982,
+            "filename": "tokenizer.json",
+            "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+          },
+          {
+            "bytes": 16709,
+            "filename": "tokenizer_config.json",
+            "sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+          },
+          {
+            "bytes": 385,
+            "filename": "video_preprocessor_config.json",
+            "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+          },
+          {
+            "bytes": 6722759,
+            "filename": "vocab.json",
+            "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+          }
+        ],
+        "attn_implementation": "eager",
+        "class": "Qwen3_5ForConditionalGeneration",
+        "device": "cpu",
+        "excluded_native_mtp_elements": 20452864,
+        "generation_config": {
+          "_from_model_config": null,
+          "assistant_confidence_threshold": null,
+          "assistant_early_exit": null,
+          "assistant_ensemble_weight": null,
+          "assistant_lookbehind": null,
+          "bad_words_ids": null,
+          "begin_suppress_tokens": null,
+          "bos_token_id": null,
+          "cache_config": null,
+          "cache_implementation": null,
+          "compile_config": null,
+          "constraints": null,
+          "continuous_batching_config": null,
+          "decoder_start_token_id": null,
+          "disable_compile": true,
+          "diversity_penalty": null,
+          "do_sample": false,
+          "dola_layers": null,
+          "early_stopping": null,
+          "encoder_no_repeat_ngram_size": null,
+          "encoder_repetition_penalty": null,
+          "eos_token_id": [
+            248044,
+            248046
+          ],
+          "epsilon_cutoff": null,
+          "eta_cutoff": null,
+          "exponential_decay_length_penalty": null,
+          "force_words_ids": null,
+          "forced_bos_token_id": null,
+          "forced_eos_token_id": null,
+          "guidance_scale": null,
+          "is_assistant": null,
+          "length_penalty": null,
+          "low_memory": null,
+          "max_cache_len": null,
+          "max_length": null,
+          "max_matching_ngram_size": null,
+          "max_new_tokens": 192,
+          "max_time": null,
+          "min_length": null,
+          "min_new_tokens": null,
+          "min_p": null,
+          "no_repeat_ngram_size": null,
+          "num_assistant_tokens": null,
+          "num_assistant_tokens_schedule": null,
+          "num_beam_groups": null,
+          "num_beams": 1,
+          "num_return_sequences": 1,
+          "output_attentions": null,
+          "output_hidden_states": null,
+          "output_logits": null,
+          "output_scores": null,
+          "pad_token_id": 248044,
+          "penalty_alpha": null,
+          "prefill_chunk_size": null,
+          "prompt_lookup_num_tokens": null,
+          "remove_invalid_values": null,
+          "renormalize_logits": null,
+          "repetition_penalty": null,
+          "return_dict_in_generate": null,
+          "sequence_bias": null,
+          "speculation_type": null,
+          "stop_strings": null,
+          "suppress_tokens": null,
+          "target_lookbehind": null,
+          "temperature": null,
+          "token_healing": null,
+          "top_h": null,
+          "top_k": null,
+          "top_p": null,
+          "transformers_version": "5.23.0",
+          "typical_p": null,
+          "use_cache": true,
+          "use_mtp": null,
+          "watermarking_config": null
+        },
+        "model_fingerprint": "sha256:04fbee1091d3a39e98e86a325febbe55cef271769307a641b567b69501232469",
+        "native_load_observation_sha256": "9585d5a85711e9255554cc59404f036cdf933ee9836ea6d5f389bf61900e749c",
+        "native_profile_sha256": "f0a9cf2e2686fee562de19a154eb074dc929070350a9d46ce607f08128568272",
+        "parameter_count": 852985920,
+        "parameter_dtypes": {
+          "torch.bfloat16": 852985920
+        },
+        "publisher_checkpoint_elements": 873438784,
+        "quantisation": "none",
+        "repo_id": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "runtime": {
+          "psutil": "7.2.2",
+          "safetensors": "0.8.0",
+          "tokenizers": "0.23.3",
+          "torch": "2.14.1+cpu",
+          "transformers": "5.23.0"
+        },
+        "settings_sha256": "a7e1dc230d280c61abe5b2fea2afe5a7b5934b71d56dd0b2369e7c102590c772",
+        "training_performed": false,
+        "use_kernels": false,
+        "vision_input": false
+      },
+      "model_identity_valid": true,
+      "native_load_observation_sha256": "9585d5a85711e9255554cc59404f036cdf933ee9836ea6d5f389bf61900e749c",
+      "receipt_errors": {
+        "model": null,
+        "native": null,
+        "process": null,
+        "summary": null
+      },
+      "summary": {
+        "batch": 4,
+        "case_ids": [
+          "c013",
+          "c014"
+        ],
+        "cases": [
+          {
+            "case_id": "c013",
+            "status": "invalid"
+          },
+          {
+            "case_id": "c014",
+            "status": "invalid"
+          }
+        ],
+        "loading_seconds": 2.7182487969994327,
+        "model_fingerprint": "sha256:04fbee1091d3a39e98e86a325febbe55cef271769307a641b567b69501232469",
+        "model_loaded": true,
+        "process_peak_rss_bytes": 2283941888,
+        "status": "completed",
+        "total_seconds": 37.32508037400021
+      },
+      "supervisor": {
+        "attempt_id": "cognitive-generator-4",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:9b5a4b9d9c21ed02924593c5e43778c577b8e6d513565d2d2023899fd706ecbb"
+      }
+    }
+  ],
+  "case_ledger": [
+    {
+      "batch": 0,
+      "case_id": "c001",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 0,
+      "case_id": "c002",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 0,
+      "case_id": "c003",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 1,
+      "case_id": "c004",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 1,
+      "case_id": "c005",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 1,
+      "case_id": "c006",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 2,
+      "case_id": "c007",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 2,
+      "case_id": "c008",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 2,
+      "case_id": "c009",
+      "generate_return_retained": false,
+      "generated_tokens": null,
+      "generation_call_started": false,
+      "generation_seconds": null,
+      "generation_start_error": "missing",
+      "generation_start_sha256": null,
+      "process_peak_rss_bytes": null,
+      "reason": "missing_worker_case_receipt",
+      "status": "failed",
+      "worker_case_sha256": null
+    },
+    {
+      "batch": 3,
+      "case_id": "c010",
+      "generate_return_retained": true,
+      "generated_tokens": 9,
+      "generation_call_started": true,
+      "generation_seconds": 12.276777480999954,
+      "generation_start_error": null,
+      "generation_start_sha256": "afdc58d82777417c97897e973a34c8bce66e2731a48f8d3c0d65f0e31c6aca12",
+      "process_peak_rss_bytes": 2177101824,
+      "reason": "ValueError: invalid or unbound cognitive autopsy generation",
+      "status": "invalid",
+      "worker_case_sha256": "92e8b82a2e42ca6f3972330bb650c42db21ce16e9dff7e3e319dabddb86dba8f"
+    },
+    {
+      "batch": 3,
+      "case_id": "c011",
+      "generate_return_retained": true,
+      "generated_tokens": 9,
+      "generation_call_started": true,
+      "generation_seconds": 12.7739797309996,
+      "generation_start_error": null,
+      "generation_start_sha256": "380eafad5721e89705d0debae98f626828d689aa4b036669b4d1d670f9c55543",
+      "process_peak_rss_bytes": 2275524608,
+      "reason": "ValueError: invalid or unbound cognitive autopsy generation",
+      "status": "invalid",
+      "worker_case_sha256": "24eea1035acd57f5a488b366b16d31cc3bfaf73d00f17394a9325e10fa6cdd6f"
+    },
+    {
+      "batch": 3,
+      "case_id": "c012",
+      "generate_return_retained": true,
+      "generated_tokens": 9,
+      "generation_call_started": true,
+      "generation_seconds": 12.347885774000133,
+      "generation_start_error": null,
+      "generation_start_sha256": "b83110180e06f1551eb551f3b01d1cc482e9c900dca8009920d0add34ff49d49",
+      "process_peak_rss_bytes": 2275524608,
+      "reason": "ValueError: invalid or unbound cognitive autopsy generation",
+      "status": "invalid",
+      "worker_case_sha256": "6ce56bc2c1fbca4fd3258c6f5d096d125f8327d6c957fd8eb84b77acd70d07e9"
+    },
+    {
+      "batch": 4,
+      "case_id": "c013",
+      "generate_return_retained": true,
+      "generated_tokens": 9,
+      "generation_call_started": true,
+      "generation_seconds": 11.983013820999986,
+      "generation_start_error": null,
+      "generation_start_sha256": "a69307e268a2f04854ba44a5f37221546bc7348f8cc9dd8bf5c7f4584f608579",
+      "process_peak_rss_bytes": 2212626432,
+      "reason": "ValueError: invalid or unbound cognitive autopsy generation",
+      "status": "invalid",
+      "worker_case_sha256": "79faabb24f7beaaec0a0f74a778a17c3fdd2e33187322ab1a31479f26b58d6dd"
+    },
+    {
+      "batch": 4,
+      "case_id": "c014",
+      "generate_return_retained": true,
+      "generated_tokens": 9,
+      "generation_call_started": true,
+      "generation_seconds": 13.543469059000017,
+      "generation_start_error": null,
+      "generation_start_sha256": "9757cecd75fc14732bf445434d799a0433045439d3d9b8d950e5f7224f1e0000",
+      "process_peak_rss_bytes": 2283941888,
+      "reason": "ValueError: invalid or unbound cognitive autopsy generation",
+      "status": "invalid",
+      "worker_case_sha256": "16595159becc3469409f1e49e069c75c434db729b095dababe197e2bf8296371"
+    }
+  ],
+  "run_inspection": {
+    "all_results_retained": true,
+    "attempts": [
+      {
+        "attempt_id": "cognitive-generator-0",
+        "disposition": "failed",
+        "execution_observed": true,
+        "result_sha256": "sha256:a4f1ea4d87e23b26cdbbe83035303a9b44bae51447786b0999822561ca5e642b"
+      },
+      {
+        "attempt_id": "cognitive-generator-1",
+        "disposition": "failed",
+        "execution_observed": true,
+        "result_sha256": "sha256:b503427a43ef8a059b979edda2c2f0125da02c4f94bec39e529fe4cf6c73d05f"
+      },
+      {
+        "attempt_id": "cognitive-generator-2",
+        "disposition": "failed",
+        "execution_observed": true,
+        "result_sha256": "sha256:e34cd7c6115855be7b92e4b80fdd5cf4df112f01e2853e7e2fefedc1ecc7a630"
+      },
+      {
+        "attempt_id": "cognitive-generator-3",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:3fe1331cf1b0a7d43ce520dd15fbcbc0489ac213c129861e0c96eacf1505845c"
+      },
+      {
+        "attempt_id": "cognitive-generator-4",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:9b5a4b9d9c21ed02924593c5e43778c577b8e6d513565d2d2023899fd706ecbb"
+      }
+    ],
+    "clinical_qualification": "none",
+    "descendant_containment_verified": false,
+    "expected_attempts": 5,
+    "hard_memory_limit_enforced": false,
+    "model_identity_verified": false,
+    "network_isolation_verified": false,
+    "plan_fingerprint": "sha256:36a91ba90f77385ba187194b10ae1a5d1a21c98be814a2de6498795481471d23",
+    "run_id": "cognitive-autopsy-neural-20261216",
+    "schema_version": "document-run-inspection-1.0"
+  },
+  "run_plan_fingerprint": "sha256:36a91ba90f77385ba187194b10ae1a5d1a21c98be814a2de6498795481471d23"
+}

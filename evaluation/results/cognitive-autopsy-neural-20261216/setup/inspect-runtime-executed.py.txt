@@ -1,0 +1,52 @@
+from __future__ import annotations
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import sys
+
+repo = Path("/workspace/scratch/abdfe2826e84/rcagent")
+work = Path("/workspace/scratch/abdfe2826e84/data/cognitive-autopsy-neural-20261216")
+setup = repo / "evaluation/results/cognitive-autopsy-neural-20261216/setup"
+expected_sources = json.loads((repo / "evaluation/results/timeline-generator-20261213/setup/loader-review.json").read_text())
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def normalise(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+package_rows = sorted([{"name": d.metadata["Name"], "version": d.version} for d in importlib.metadata.distributions()], key=lambda row: normalise(row["name"]))
+versions = {normalise(row["name"]): row["version"] for row in package_rows}
+expected = {}
+for line in (work / "requirements.lock").read_text().splitlines():
+    if not line or line[0] in " #":
+        continue
+    spec = line.strip().removesuffix(chr(92)).rstrip()
+    if "==" in spec:
+        name, version = spec.split("==", 1)
+        expected[normalise(name)] = version
+    elif spec.startswith("torch @ "):
+        expected["torch"] = "2.14.1+cpu"
+    else:
+        raise ValueError("Unrecognised pinned requirement")
+if versions != expected:
+    raise ValueError("Installed distribution set differs from frozen minimal requirements")
+observed_sources = []
+for row in expected_sources["source_files"]:
+    package = row["path"].split("/", 1)[0]
+    dist = importlib.metadata.distribution(package)
+    path = Path(dist.locate_file(row["path"]))
+    actual = sha(path)
+    observed_sources.append({"path": row["path"], "sha256": actual, "historical_sha256": row["sha256"], "matches": actual == row["sha256"]})
+if not all(row["matches"] for row in observed_sources):
+    raise ValueError("Installed native loading/generation sources differ from reviewed historical pins")
+record = {"schema_version": "cognitive-autopsy-runtime-inventory-1.0", "date": "2026-12-16", "date_basis": "Australia/Brisbane", "python": sys.version, "executable": sys.executable, "platform": platform.platform(), "packages": package_rows, "installed_distribution_set_matches_minimal_lock": True, "requirements_sha256": sha(work / "requirements.lock"), "historical_constraint_path": "evaluation/results/timeline-learning-20261213/requirements.lock", "historical_constraint_sha256": sha(repo / "evaluation/results/timeline-learning-20261213/requirements.lock"), "required_worker_runtime": {name: versions[normalise(name)] for name in ("torch", "transformers", "tokenizers", "safetensors", "psutil")}, "reviewed_source_hashes": observed_sources, "native_model_loaded": False, "model_execution": False, "optional_training_encoder_and_classical_dependencies_installed": False, "purpose": "Reacquired exact historical CPU generator pins and minimal import dependency closure; native-load/profile/task execution remains a separate frozen run."}
+with (setup / "runtime-inventory.json").open("x") as f:
+    json.dump(record, f, indent=2)
+    f.write("\n")
+print(json.dumps({"packages": len(package_rows), "native_sources_matched": len(observed_sources), "python": sys.version.split()[0], "model_execution": False}))

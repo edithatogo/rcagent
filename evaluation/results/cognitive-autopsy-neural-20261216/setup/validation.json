@@ -1,0 +1,47 @@
+{
+  "schema_version": "cognitive-autopsy-runtime-setup-validation-1.0",
+  "date": "2026-12-16",
+  "model_execution": false,
+  "model_loaded": false,
+  "commands": [
+    {
+      "purpose": "Generate hash-locked minimal runtime with historical full lock constraints",
+      "exit_code": 0
+    },
+    {
+      "purpose": "Install five direct runtime pins and dependencies",
+      "exit_code": 0,
+      "evidence": "runtime-install-initial.txt"
+    },
+    {
+      "purpose": "Add the historical jsonschema import dependency and pinned closure",
+      "exit_code": 0,
+      "evidence": "runtime-install-evidence-core.txt"
+    },
+    {
+      "purpose": "Inventory helper initial launch",
+      "exit_code": 1,
+      "error": "SyntaxError: unterminated string literal in local helper string escaping",
+      "evidence": "runtime-inspection-initial.txt",
+      "affected_data_or_execution": false
+    },
+    {
+      "purpose": "Inventory helper after local string-escaping correction",
+      "exit_code": 0,
+      "evidence": "runtime-inspection-fixed.txt",
+      "matched_distribution_count": 44,
+      "matched_native_source_count": 9
+    },
+    {
+      "purpose": "Native framework and evidence-core imports under reused socket denial",
+      "exit_code": 0,
+      "evidence": "import-preflight.json"
+    }
+  ],
+  "standalone_runtime": true,
+  "project_dependencies_changed": false,
+  "core_model_pins_changed": false,
+  "optional_training_encoder_and_classical_dependencies_installed": false,
+  "lock_sha256": "e4e2ee1ab6491f7be8cca5d0e169b7516885b1843278ca23b5f73ea15bac5a62",
+  "setup_helpers": "Preparation only. The scoped worker, prompt, parser, run plan, token preflight and model inference remain owned by the integration/adapter lanes."
+}

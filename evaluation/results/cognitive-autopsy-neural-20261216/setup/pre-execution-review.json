@@ -1,0 +1,159 @@
+{
+  "schema_version": "cognitive-autopsy-neural-agent-review-1.0",
+  "checked_on": "2026-12-16",
+  "source_base": "4a75783e07dcca0cce030794386de2d88b5c92e4",
+  "status": "reported_findings_repaired_and_preexecution_source_review_complete",
+  "reviewer_class": "separate_coding_agent",
+  "reviewer_context": "Inherited project/conversation context; read-only implementation review except review receipts. Not blind independent human or clinical review.",
+  "scope": [
+    "tools/cognitive_autopsy_generation.py",
+    "tests/test_cognitive_autopsy_generation.py",
+    "evaluation/results/cognitive-autopsy-neural-20261216/study.py",
+    "evaluation/results/cognitive-autopsy-neural-20261216/prepare.py",
+    "evaluation/results/cognitive-autopsy-neural-20261216/execute.py",
+    "evaluation/results/cognitive-autopsy-neural-20261216/evaluate.py",
+    "evaluation/results/cognitive-autopsy-neural-20261216/replay_check.py",
+    "evaluation/results/cognitive-autopsy-neural-20261216/worker.py"
+  ],
+  "findings": [
+    {
+      "id": "CA-NET-01",
+      "priority": "P2",
+      "problem": "The historical worker starts its RSS watchdog before a per-thread seccomp filter without thread synchronisation.",
+      "reproduced": true,
+      "negative_evidence": "network-order-review.json",
+      "repair": "The new single-threaded wrapper installs the hash-pinned filter before tools/model imports and before calling the unchanged historical worker.",
+      "verification": "Real wrapper subprocess probes confirm IPv4/IPv6 EPERM in its first subsequently created thread, and rejection before model import when a pre-existing thread exists.",
+      "status": "closed"
+    },
+    {
+      "id": "CA-REC-01",
+      "priority": "P2",
+      "problem": "model_matches accepted retained generation settings that contradicted the frozen decoding contract.",
+      "reproduced": true,
+      "reproduction": "Change generation_config.do_sample to true and max_new_tokens to 4096 in the replay_check positive-control model, then recompute model_fingerprint.",
+      "observed_before_repair": {
+        "control_model_valid": true,
+        "altered_generation_config_model_valid": true,
+        "model_calls": 0,
+        "exit_code": 0
+      },
+      "repair": "Compare the complete retained generation configuration with the unchanged historical native configuration, now bound in the artifact list.",
+      "verification": "Repaired source inspected; replay_check mutated decoding-config regression passes.",
+      "status": "closed"
+    },
+    {
+      "id": "CA-REC-02",
+      "priority": "P2",
+      "problem": "Return counting omitted returned-record case/model/message binding, and completed acceptance did not require a retained generation-return marker.",
+      "reproduced": true,
+      "reproduction": "Change only case_id in the authored completed record: historical admit_case returned invalid while return_replays stayed true. Change generation_returned to false: historical admit_case stayed completed while return_replays was false.",
+      "observed_before_repair": {
+        "wrong_case_state": "invalid",
+        "wrong_case_return_replays": true,
+        "false_return_marker_case_state": "completed",
+        "false_return_marker_answers_accepted": 1,
+        "false_return_marker_replays": false,
+        "model_calls": 0,
+        "exit_code": 0
+      },
+      "repair": "Return replay now binds case, view, harness, model and message to the verified call. Completed answers require verified call start and retained return. Authentic malformed/token-capped returns remain separately countable.",
+      "verification": "Completed-admission guard inspected; wrong-case, wrong-view and missing/false return-marker regressions pass.",
+      "status": "closed"
+    },
+    {
+      "id": "CA-TEST-01",
+      "priority": "P2",
+      "problem": "The new string-boundary Hypothesis test rebuilt all fourteen D3 cases per generated example and exceeded its default deadline during concurrent validation.",
+      "reproduced": true,
+      "observed_before_repair": {
+        "case_escaped": "6\\U000ae10a",
+        "initial_milliseconds": 333.28,
+        "replay_milliseconds": 76.87,
+        "deadline_milliseconds": 200,
+        "failure": "FlakyFailure/DeadlineExceeded; no semantic assertion failure",
+        "selected_test_result": "1 failed, 14 passed, 105 deselected in 12.37s"
+      },
+      "repair": "Cache the immutable admitted fixture once and deepcopy per test; retain default deadline, generated-input domain, and both observed timing examples as explicit Hypothesis examples.",
+      "verification": "All fifteen selected checks pass independently, including the property and both kernel-thread probes.",
+      "status": "closed"
+    }
+  ],
+  "source_snapshot": [
+    {
+      "path": "tools/cognitive_autopsy_generation.py",
+      "bytes": 16750,
+      "sha256": "01a3b917363b884d2b6a002efa648256dc802c3246ce942c69af406162965281"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_generation.py",
+      "bytes": 19917,
+      "sha256": "78869b946da68f30add3c94116563b12e1326ddb7341215764a342a4ebd7fbbb"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/study.py",
+      "bytes": 1315,
+      "sha256": "d7e2965ae446ad9bee1b90b4a9bd0c139e7d11047184f06337beb9ed28be97de"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/prepare.py",
+      "bytes": 12219,
+      "sha256": "2c9b66f8d3dc95ff44c5f1f9a830cf5a9056f77130d5d6d17922109c0ba8609b"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/execute.py",
+      "bytes": 871,
+      "sha256": "9657d6b81ecb0897bbc3299e985919c4f9229cff705e137d90ce8b90f3b53626"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/evaluate.py",
+      "bytes": 14949,
+      "sha256": "47addb49dbffe56e7ab4277b2c8c2dcee6dd15c13a30615972702719f31163ae"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/replay_check.py",
+      "bytes": 6456,
+      "sha256": "9d13142ff323f90983cc2b525fe4df1f3d80ebcbc810c112f2bdeedd600563ee"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/worker.py",
+      "bytes": 5037,
+      "sha256": "9d06c81f53f4cc732e668c1200fa604d7fcac0a280ef377db7e2dbc9ad0230ee"
+    }
+  ],
+  "source_review_observations": [
+    "Prompt projection contains D3-visible source spans, clock summaries, asserted temporal edges, recipient/cutoff and query endpoints; reference, family and whole-manifest fields are excluded.",
+    "Case IDs used in output filenames are bounded safe stems; the parser rejects duplicate/unknown/missing queries, extra fields, nonfinite values and partial or repaired output.",
+    "All fourteen development slots stay in one authored template family. Previously injected failure states are replaced only by fresh observed worker status.",
+    "The unchanged historical worker/replay helper are reused by explicit arm/parser injection; the fresh path separately binds model/runtime/parameters/token evidence.",
+    "The hidden-outcome prompts are identical and the admitted-amendment pair changes prompts before execution; these are engineering controls, not independent clinical validation.",
+    "The document supervisor preserves planned processes and failed/missing/timed-out cases; source-bound local receipts are not tamper-resistant attestation or a complete process sandbox."
+  ],
+  "validation": [
+    {
+      "command": "uv run --no-sync pytest -q tests/test_cognitive_autopsy_generation.py -k 'worker_installs_kernel_filter or prepared_roster_and_runtime_settings or source_text_cannot_change or masked_outcome' -o addopts=''",
+      "initial_exit_code": 1,
+      "initial_result": "1 failed, 14 passed, 105 deselected; timing-only Hypothesis failure preserved as CA-TEST-01",
+      "receiving_exit_code": 0,
+      "receiving_result": "15 passed, 105 deselected in 1.83s"
+    },
+    {
+      "command": "uv run --no-sync python evaluation/results/cognitive-autopsy-neural-20261216/replay_check.py",
+      "exit_code": 0,
+      "result": {
+        "receipt_fault_checks_passed": true,
+        "model_calls": 0,
+        "fixture_origin": "authored receipts plus historical metadata; no new execution claim"
+      }
+    }
+  ],
+  "clinical_data_read": false,
+  "model_calls_by_reviewer": 0,
+  "clinical_qualification": "none",
+  "remaining_gates": [
+    "Token and artifact preflight before first model call; reject overlong inputs without truncation.",
+    "Verify final frozen plan/source hashes against this snapshot.",
+    "Execute the declared complete study once, retaining invalid outputs and failures.",
+    "Full repository and hosted receiving checks remain separate."
+  ]
+}

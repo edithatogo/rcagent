@@ -1,0 +1,27 @@
+{
+  "schema_version": "cognitive-autopsy-native-import-preflight-1.0",
+  "date": "2026-12-16",
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "cuda": null,
+  "torch": "2.14.1+cpu",
+  "native_classes": [
+    "AutoTokenizer",
+    "GenerationConfig",
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "evidence_core_imported": true,
+  "native_model_loaded": false,
+  "model_execution": false,
+  "interpretation": "Native runtime imports and existing new-socket denial probes pass; no checkpoint or prompt loaded. This is preparation only.",
+  "inherited_descriptor_audit_performed": false,
+  "network_scope": "The reused helper denies and probes new socket creation. Its inherited_socket_fds text is the historical supervisor assumption, not an independent descriptor audit in this preparation process."
+}

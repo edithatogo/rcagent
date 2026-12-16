@@ -22,6 +22,7 @@ Status: research in progress with bounded component implementation; no model or 
 - [Owner scope record](../../decisions/20261107-001-cognitive-autopsy-programme.md)
 - [GitHub issue 116](https://github.com/edithatogo/rcagent/issues/116)
 - [16 December inference and dataset increment](../../context-packs/cognitive-autopsy-neurosymbolic-20261216.md)
+- [16 December local inference continuation](../../context-packs/cognitive-autopsy-neural-20261216.md)
 
 - [Planning verification receipt](./planning-evidence.md)
 
