@@ -133,10 +133,6 @@ def _prepare(manifest: object, expected: object) -> list[_Case]:
         if families.setdefault(packet["case_id"], family) != family:
             raise ValueError(_ERROR)
         events = {event["event_id"]: event for event in packet["events"]}
-        for event in events.values():
-            digest = event["evidence"]["source_sha256"]
-            if source_families.setdefault(digest, family) != family:
-                raise ValueError(_ERROR)
         queries: dict[str, _Query] = {}
         for item_query in _rows(row["queries"]):
             query = _object(item_query, {"id", "left_event_id", "right_event_id", "expected"})
@@ -159,6 +155,21 @@ def _prepare(manifest: object, expected: object) -> list[_Case]:
             if edge["kind"] == "asserted"
             for support in edge["support_ids"]
         }
+        visible_clock_ids = {
+            identity
+            for event in events.values()
+            for clock in (event["event_time"], event["recording_time"], event["availability"])
+            for identity in clock["assertion_ids"]
+        }
+        visible_source_hashes = {event["evidence"]["source_sha256"] for event in events.values()}
+        visible_source_hashes.update(
+            _digest(_object(premises[category, identity]["evidence"])["source_sha256"])
+            for category, ids in (("clocks", visible_clock_ids), ("relations", asserted_ids))
+            for identity in ids
+        )
+        for digest in visible_source_hashes:
+            if source_families.setdefault(digest, family) != family:
+                raise ValueError(_ERROR)
         ordered = tuple(queries[qid] for qid in sorted(queries))
         producer: JsonObject = {
             "schema_version": "cognitive-autopsy-input-1.0",

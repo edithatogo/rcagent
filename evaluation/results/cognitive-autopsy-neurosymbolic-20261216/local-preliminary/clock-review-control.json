@@ -1,0 +1,78 @@
+{
+  "schema_version": "cognitive-autopsy-local-baseline-control-1.0",
+  "date": "2026-12-16",
+  "base": "ab23efb92ca988519341071470bd84dbf8fecaf0",
+  "head": "d1a755e71589b6584a2cdad0c8a563304c6e848e",
+  "test": "tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates",
+  "head_exception": "FlakyFailure / DeadlineExceeded",
+  "head_observed_ms": [
+    374.66,
+    116.79
+  ],
+  "base_exception": "DeadlineExceeded with flaky statistics",
+  "base_observed_ms": 246.55,
+  "unchanged_deadline_ms": 200,
+  "semantic_assertion_failures_in_targeted_runs": false,
+  "source_identity_comparison": [
+    {
+      "path": "adapters/blood_gas_evidence",
+      "base_git_object": "7bc24689ed4df9f71fb44eacc004805fe263e9b9",
+      "head_git_object": "7bc24689ed4df9f71fb44eacc004805fe263e9b9",
+      "identical": true
+    },
+    {
+      "path": "tests/test_blood_gas_clock_review.py",
+      "base_git_object": "92d7a2d4e8c2e96740ed9dacbea06e8265905bfe",
+      "head_git_object": "92d7a2d4e8c2e96740ed9dacbea06e8265905bfe",
+      "identical": true
+    },
+    {
+      "path": "tests/fixtures",
+      "base_git_object": "fdbcbb857dfb9e4cdaf9b5c933d611e89126ed8e",
+      "head_git_object": "fdbcbb857dfb9e4cdaf9b5c933d611e89126ed8e",
+      "identical": true
+    },
+    {
+      "path": "tools/evidence_core.py",
+      "base_git_object": "e2e6b61d5217b30023f48009e98c30b578a63b36",
+      "head_git_object": "e2e6b61d5217b30023f48009e98c30b578a63b36",
+      "identical": true
+    },
+    {
+      "path": "tools/faw09_d2_clock.py",
+      "base_git_object": "7c29b3a6e0ce2dbe1fd75ccbe869f7aaab1a435b",
+      "head_git_object": "7c29b3a6e0ce2dbe1fd75ccbe869f7aaab1a435b",
+      "identical": true
+    },
+    {
+      "path": "tools/json_shapes.py",
+      "base_git_object": "28e4f7f93deb7ebbdd806e9d37c547d385f99740",
+      "head_git_object": "28e4f7f93deb7ebbdd806e9d37c547d385f99740",
+      "identical": true
+    },
+    {
+      "path": "pyproject.toml",
+      "base_git_object": "c38ec858d3366d988ea8556b3b3a1aba903c285d",
+      "head_git_object": "c38ec858d3366d988ea8556b3b3a1aba903c285d",
+      "identical": true
+    },
+    {
+      "path": "uv.lock",
+      "base_git_object": "43e65dc8f02f9481758eb2d888b76d53eccf2d72",
+      "head_git_object": "43e65dc8f02f9481758eb2d888b76d53eccf2d72",
+      "identical": true
+    }
+  ],
+  "logs": {
+    "head": {
+      "path": "clock-review-targeted-head.txt",
+      "sha256": "6369978a33c89cb2448adc3e9b7cc24f1c6a99480727ab05787191afdea212ea"
+    },
+    "base": {
+      "path": "clock-review-targeted-base.txt",
+      "sha256": "cf6fc4831449da6c796ef9887f24401a077b285f98d513b3ed65a762b1766528"
+    }
+  },
+  "gates_or_tests_changed": false,
+  "interpretation": "The targeted failure is timing-sensitive and reproduces on untouched base under this local covered execution. The preliminary whole-suite traceback and final hosted head checks remain separate evidence."
+}

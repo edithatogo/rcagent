@@ -756,3 +756,155 @@ def test_manifest_case_and_visible_query_rosters_are_admitted_before_scoring(mut
         manifest["cases"] = [deepcopy(row) for _ in range(33)]
     with pytest.raises(ValueError, match=r"^invalid or inadmissible cognitive autopsy comparison$"):
         inputs(manifest)
+
+
+def separate_cases_with_auxiliary(category: str, visibility: str = "visible") -> JsonObject:
+    manifest = fixture()
+    manifest["cases"] = []
+    for prefix in ("first", "second"):
+        raw = decision(fixture())
+        timeline = obj(raw["timeline"])
+        for key in ("sources", "events", "clocks", "relations", "amendments"):
+            timeline[key] = []
+        raw["entitlements"], raw["labels"] = [], []
+        left, right = prefix + "-a", prefix + "-b"
+        add_event(raw, left)
+        add_event(raw, right)
+        sid: str | None = None
+        if category == "clock":
+            unique_time = "2026-12-16T08:15:00Z" if prefix == "first" else "2026-12-16T08:45:00Z"
+            add_event_clock(
+                raw,
+                left,
+                unique_time
+                if visibility in ("unique", "future-version")
+                else "2026-12-16T08:00:00Z",
+            )
+            sid = left + "-time-source"
+            if visibility in ("superseded", "future-version"):
+                add_event_clock(
+                    raw,
+                    left,
+                    unique_time if visibility == "superseded" else "2026-12-16T08:00:00Z",
+                    2,
+                )
+            if visibility == "future-version":
+                rows(raw["entitlements"])[-1]["first_available_utc"] = "2026-12-16T11:00:00Z"
+            if visibility == "other-recipient":
+                array(timeline["recipients"]).append("[Other recipient]")
+                clock = rows(timeline["clocks"])[-1]
+                clock["kind"], clock["recipient_id"] = "availability", "[Other recipient]"
+        elif category == "relation":
+            sid = prefix + "-relation"
+            add_relation(raw, sid, left, right)
+            shared = "The first listed event preceded the second listed event."
+            array(timeline["sources"])[-1] = source(sid, shared)
+            rows(timeline["relations"])[-1]["evidence"] = span(sid, shared, shared)
+        if sid is not None and visibility in ("future", "unknown-entitlement"):
+            for entitlement in rows(raw["entitlements"]):
+                if entitlement["source_id"] == sid:
+                    entitlement["first_available_utc"] = (
+                        "2026-12-16T11:00:00Z" if visibility == "future" else None
+                    )
+        timeline["case_id"] = prefix + "-case"
+        for row in rows(timeline["sources"]):
+            row["case_id"] = timeline["case_id"]
+        for key in ("events", "clocks", "relations", "amendments"):
+            for row in rows(timeline[key]):
+                obj(row["evidence"])["case_id"] = timeline["case_id"]
+        array(manifest["cases"]).append(
+            {
+                "id": prefix + "-snapshot",
+                "root_family_id": prefix + "-family",
+                "decision_case": raw,
+                "queries": [
+                    {
+                        "id": "order",
+                        "left_event_id": left,
+                        "right_event_id": right,
+                        "expected": "before"
+                        if category == "relation" and visibility == "visible"
+                        else "unknown",
+                    }
+                ],
+            }
+        )
+    return manifest
+
+
+@pytest.mark.parametrize("category", ["clock", "relation"])
+def test_shared_visible_auxiliary_sources_cannot_be_claimed_as_separate_families(
+    category: str,
+) -> None:
+    manifest = separate_cases_with_auxiliary(category)
+    first, second = rows(manifest["cases"])
+    first_timeline = obj(obj(first["decision_case"])["timeline"])
+    second_timeline = obj(obj(second["decision_case"])["timeline"])
+    assert first_timeline["case_id"] != second_timeline["case_id"]
+    first_event_hashes = {
+        obj(row["evidence"])["source_sha256"] for row in rows(first_timeline["events"])
+    }
+    second_event_hashes = {
+        obj(row["evidence"])["source_sha256"] for row in rows(second_timeline["events"])
+    }
+    assert first_event_hashes.isdisjoint(second_event_hashes)
+    assert (
+        rows(first_timeline["sources"])[-1]["fingerprint"]
+        == rows(second_timeline["sources"])[-1]["fingerprint"]
+    )
+    with pytest.raises(ValueError, match=r"^invalid or inadmissible cognitive autopsy comparison$"):
+        inputs(manifest)
+    second["root_family_id"] = first["root_family_id"]
+    receipt = run(manifest)
+    assert receipt["cases"] == 2
+    assert receipt["declared_families"] == 1
+
+
+@pytest.mark.parametrize(
+    ("category", "visibility"),
+    [
+        ("clock", "future"),
+        ("clock", "unknown-entitlement"),
+        ("clock", "other-recipient"),
+        ("relation", "future"),
+        ("relation", "unknown-entitlement"),
+    ],
+)
+def test_excluded_auxiliary_sources_do_not_merge_families_or_change_visible_results(
+    category: str, visibility: str
+) -> None:
+    baseline = separate_cases_with_auxiliary("none")
+    excluded = separate_cases_with_auxiliary(category, visibility)
+    assert inputs(excluded) == inputs(baseline)
+    before, after = run(baseline), run(excluded, observations(baseline))
+    assert before["declared_families"] == after["declared_families"] == 2
+    assert before["scores"] == after["scores"]
+    assert before["paired_differences"] == after["paired_differences"]
+    assert before["reasoning_receipts"] == after["reasoning_receipts"]
+
+
+def test_admitted_superseded_clock_sources_still_bind_declared_families() -> None:
+    manifest = separate_cases_with_auxiliary("clock", "superseded")
+    with pytest.raises(ValueError, match=r"^invalid or inadmissible cognitive autopsy comparison$"):
+        inputs(manifest)
+    first, second = rows(manifest["cases"])
+    second["root_family_id"] = first["root_family_id"]
+    for view in inputs(manifest):
+        event = rows(view["events"])[0]
+        clock = obj(event["event_time"])
+        assert clock["assertion_ids"] == [
+            str(event["event_id"]) + "-time-v1",
+            str(event["event_id"]) + "-time-v2",
+        ]
+        assert clock["active_assertion_ids"] == [str(event["event_id"]) + "-time-v2"]
+    assert run(manifest)["declared_families"] == 1
+
+
+def test_future_shared_replacement_does_not_bind_otherwise_distinct_families() -> None:
+    baseline = separate_cases_with_auxiliary("clock", "unique")
+    future = separate_cases_with_auxiliary("clock", "future-version")
+    assert inputs(future) == inputs(baseline)
+    before, after = run(baseline), run(future, observations(baseline))
+    assert before["declared_families"] == after["declared_families"] == 2
+    assert before["reasoning_receipts"] == after["reasoning_receipts"]
+    assert before["paired_differences"] == after["paired_differences"]

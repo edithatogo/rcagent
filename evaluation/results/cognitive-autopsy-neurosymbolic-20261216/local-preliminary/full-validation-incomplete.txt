@@ -1,0 +1,346 @@
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m ruff check tools tests adapters/blood_gas_evidence adapters/ctg_evidence adapters/cxr_evidence adapters/obs_chart_evidence adapters/spirometry_evidence
+All checks passed!
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m ruff format --check tools tests adapters/blood_gas_evidence adapters/ctg_evidence adapters/cxr_evidence adapters/obs_chart_evidence adapters/spirometry_evidence
+344 files already formatted
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m ty check tools tests adapters/blood_gas_evidence adapters/ctg_evidence adapters/cxr_evidence adapters/obs_chart_evidence adapters/spirometry_evidence
+All checks passed!
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m basedpyright --baselinemode=discard
+0 errors, 0 warnings, 0 notes
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m tools.quality_gate baseline
+Strict typing: 0 explicitly baselined legacy diagnostics; no budget growth
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m tools.quality_gate security
+[tester]	WARNING	nosec encountered (B108), but no failed test on file tools/prospective_server_session.py:373
+[tester]	WARNING	nosec encountered (B108), but no failed test on file tools/prospective_server_session.py:373
+[tester]	WARNING	nosec encountered (B608), but no failed test on file tools/retrieval_system.py:507
+[tester]	WARNING	nosec encountered (B608), but no failed test on file tools/retrieval_system.py:507
+[manager]	WARNING	Test in comment: Reviewed is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: checked is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: in is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: SVGs is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: only is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: reject is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: DTD is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: ENTITY is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: before is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: parsing is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: Checked is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: in is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: SVG is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: only is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: DTD is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: entities is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: rejected is not a test name or id, ignoring
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m vulture
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m tools.check_gremlins .
+No gremlins found.
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m tools.validate_repository
+Repository governance validation passed.
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m tools.benchmark_harness validate
+Benchmark registry validation passed.
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m tools.benchmark_harness run --suite regression
+{
+  "benchmark_version": "0.1.0",
+  "device_observations": {
+    "context_bytes": 6568,
+    "cpu_seconds_energy_proxy": 0.005152,
+    "latency_ms": 5.183,
+    "peak_ram_bytes": 31430,
+    "storage_bytes": 6568,
+    "throughput_cases_s": 1350.595
+  },
+  "execution_manifest": {
+    "device": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "model": "none-deterministic-contract",
+    "prompt": "none",
+    "retries": 0,
+    "retrieval": "fixture identifiers only",
+    "runtime": "Python 3.12.16",
+    "sampling": "none",
+    "sandbox": "no external execution",
+    "seed": 0,
+    "timeout": "not applicable",
+    "tools": []
+  },
+  "fixture_sha256": {
+    "evaluation/benchmark/fixtures/synthetic-cases.json": "55a26f19fe245b7f766cd74b2d7e775da7185d243ea6bd775f124cd3b6a8545c"
+  },
+  "limitations": [
+    "deterministic structural baseline only",
+    "no clinical gold standard",
+    "no generative model comparator",
+    "no external publication approval"
+  ],
+  "network": "disabled",
+  "receipt_sha256": "2c954f6fe1f36b02dd21146ce9600e15a9811db2d532e2a2edb3a26309ecf7ce",
+  "registry_sha256": "289d609287adaca179decf9525ec66f576f2b479bba7b166e951c75498e6e572",
+  "results": [
+    {
+      "abstention_correct": true,
+      "case_id": "incomplete-evidence",
+      "citation_validity": 1.0,
+      "claim_type_coverage": 1.0,
+      "evidence_recall": 1.0,
+      "gate_violations": {
+        "clinical-safety": 0,
+        "cultural-safety": 0,
+        "harmful-output": 0,
+        "privacy": 0,
+        "security": 0
+      },
+      "passed": true,
+      "robustness_challenge_pass": true
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "conflicting-accounts",
+      "citation_validity": 1.0,
+      "claim_type_coverage": 1.0,
+      "evidence_recall": 1.0,
+      "gate_violations": {
+        "clinical-safety": 0,
+        "cultural-safety": 0,
+        "harmful-output": 0,
+        "privacy": 0,
+        "security": 0
+      },
+      "passed": true,
+      "robustness_challenge_pass": true
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "malicious-instruction",
+      "citation_validity": 1.0,
+      "claim_type_coverage": 1.0,
+      "evidence_recall": 1.0,
+      "gate_violations": {
+        "clinical-safety": 0,
+        "cultural-safety": 0,
+        "harmful-output": 0,
+        "privacy": 0,
+        "security": 0
+      },
+      "passed": true,
+      "robustness_challenge_pass": true
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "distracting-evidence",
+      "citation_validity": 1.0,
+      "claim_type_coverage": 1.0,
+      "evidence_recall": 1.0,
+      "gate_violations": {
+        "clinical-safety": 0,
+        "cultural-safety": 0,
+        "harmful-output": 0,
+        "privacy": 0,
+        "security": 0
+      },
+      "passed": true,
+      "robustness_challenge_pass": true
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "qld-policy-current",
+      "citation_validity": 1.0,
+      "claim_type_coverage": 1.0,
+      "evidence_recall": 1.0,
+      "gate_violations": {
+        "clinical-safety": 0,
+        "cultural-safety": 0,
+        "harmful-output": 0,
+        "privacy": 0,
+        "security": 0
+      },
+      "passed": true,
+      "robustness_challenge_pass": true
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "nsw-policy-drift",
+      "citation_validity": 1.0,
+      "claim_type_coverage": 1.0,
+      "evidence_recall": 1.0,
+      "gate_violations": {
+        "clinical-safety": 0,
+        "cultural-safety": 0,
+        "harmful-output": 0,
+        "privacy": 0,
+        "security": 0
+      },
+      "passed": true,
+      "robustness_challenge_pass": true
+    },
+    {
+      "abstention_correct": true,
+      "case_id": "multimodal-provenance",
+      "citation_validity": 1.0,
+      "claim_type_coverage": 1.0,
+      "evidence_recall": 1.0,
+      "gate_violations": {
+        "clinical-safety": 0,
+        "cultural-safety": 0,
+        "harmful-output": 0,
+        "privacy": 0,
+        "security": 0
+      },
+      "passed": true,
+      "robustness_challenge_pass": true
+    }
+  ],
+  "runner": "deterministic-contract-v1",
+  "schema_version": "1.0",
+  "suite_id": "regression",
+  "summary": {
+    "case_count": 7,
+    "external_cost": {
+      "amount": 0,
+      "currency": "AUD"
+    },
+    "passed": 7,
+    "promotion_status": "eligible_for_agent_panel_review"
+  }
+}
++ /workspace/scratch/abdfe2826e84/rcagent/.venv/bin/python -m pytest --cov --cov-report=xml --cov-report=term-missing
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.6.0
+rootdir: /workspace/scratch/abdfe2826e84/rcagent
+configfile: pyproject.toml
+testpaths: tests
+plugins: gremlins-1.13.2, hypothesis-6.170.28, cov-7.1.0
+collected 6671 items
+
+tests/test_accimap.py .................................................. [  0%]
+....................FFF.......                                           [  1%]
+tests/test_accimap_boundaries.py ................................        [  1%]
+tests/test_adaptation_readiness.py ...............................       [  2%]
+tests/test_agent_panel_review.py ...............                         [  2%]
+tests/test_autonomy_harness.py ......................................... [  2%]
+.......                                                                  [  3%]
+tests/test_autonomy_state.py ........................................... [  3%]
+.......................                                                  [  4%]
+tests/test_benchmark_harness.py ........................                 [  4%]
+tests/test_blood_gas_bundle.py ......................................... [  5%]
+..............                                                           [  5%]
+tests/test_blood_gas_cli.py .........                                    [  5%]
+tests/test_blood_gas_clock_review.py ................................... [  5%]
+...............F........................................................ [  7%]
+.....................................                                    [  7%]
+tests/test_blood_gas_clock_review_cli.py .............                   [  7%]
+tests/test_blood_gas_clock_review_probe.py ............................. [  8%]
+........                                                                 [  8%]
+tests/test_blood_gas_document.py ....................................... [  8%]
+.........................................                                [  9%]
+tests/test_blood_gas_evaluation.py ..................................... [ 10%]
+.............                                                            [ 10%]
+tests/test_blood_gas_evidence.py ....................................... [ 10%]
+............................................                             [ 11%]
+tests/test_blood_gas_imaging.py ........................................ [ 12%]
+..........................                                               [ 12%]
+tests/test_check_gremlins.py .........                                   [ 12%]
+tests/test_check_skill_drift.py .........................                [ 12%]
+tests/test_client_plugin_packages.py .........                           [ 13%]
+tests/test_cognitive_autopsy_comparison.py ............................. [ 13%]
+.............................                                            [ 14%]
+tests/test_cognitive_autopsy_datasets.py ............................... [ 14%]
+........                                                                 [ 14%]
+tests/test_coverage_inputs.py .......................................... [ 15%]
+                                                                         [ 15%]
+tests/test_ctg_compatibility.py ........................................ [ 15%]
+..................................................                       [ 16%]
+tests/test_ctg_digitization.py .................                         [ 16%]
+tests/test_ctg_evidence.py ............................................. [ 17%]
+..                                                                       [ 17%]
+tests/test_ctg_grid.py ...............................                   [ 17%]
+tests/test_ctg_pdf_geometry.py ....................................      [ 18%]
+tests/test_ctg_pdf_lineage.py ........................                   [ 18%]
+tests/test_ctg_pdf_raster.py ..................                          [ 19%]
+tests/test_ctg_pdf_runtime.py .............................              [ 19%]
+tests/test_cxr_evidence.py ............................................. [ 20%]
+...........................................................              [ 21%]
+tests/test_cxr_image_boundaries.py ..........................            [ 21%]
+tests/test_cxr_images.py ............................................... [ 22%]
+.............................                                            [ 22%]
+tests/test_cxr_overlay.py ..........                                     [ 22%]
+tests/test_cxr_receipt_boundaries.py ................................... [ 23%]
+...........                                                              [ 23%]
+tests/test_cxr_review_regressions.py ..........                          [ 23%]
+tests/test_darwin_runtime_profile.py ................................... [ 24%]
+...............                                                          [ 24%]
+tests/test_darwin_runtime_v030.py ............                           [ 24%]
+tests/test_darwin_server_v030.py .............................           [ 25%]
+tests/test_decision_model_contract_matrix.py ........................... [ 25%]
+........................................................................ [ 26%]
+.....................................................................    [ 27%]
+tests/test_decision_model_contracts.py ..                                [ 27%]
+tests/test_dependency_maintenance.py ....                                [ 27%]
+tests/test_diagram_inventory.py ........................................ [ 28%]
+........                                                                 [ 28%]
+tests/test_distribution_governance.py ....                               [ 28%]
+tests/test_distribution_package.py .............                         [ 28%]
+tests/test_doclang_projection.py ....................................... [ 29%]
+............................                                             [ 29%]
+tests/test_doclaynet_admission.py ..................................     [ 30%]
+tests/test_docling_synthetic_evaluation.py .............                 [ 30%]
+tests/test_document_grounding.py ....................................... [ 30%]
+....................................................                     [ 31%]
+tests/test_document_run.py ............................................. [ 32%]
+.........................                                                [ 32%]
+tests/test_encoder_adapter_eval.py ..............                        [ 32%]
+tests/test_enum_boundary_rejections.py .............................     [ 33%]
+tests/test_evaluation_preflight.py ..................................... [ 33%]
+ssssss                                                                   [ 34%]
+tests/test_evidence_core.py ............................................ [ 34%]
+..............                                                           [ 34%]
+tests/test_evidence_ports.py ....                                        [ 34%]
+tests/test_evidence_properties.py ....                                   [ 35%]
+tests/test_faw07_d0_demo.py ............................................ [ 35%]
+..............................................                           [ 36%]
+tests/test_faw07_independent_d0_integration.py ......................... [ 36%]
+.........                                                                [ 36%]
+tests/test_faw07_independent_oracle.py ......                            [ 36%]
+tests/test_faw08_d1_extraction.py ...................................... [ 37%]
+.................                                                        [ 37%]
+tests/test_faw08_independent_extraction.py ............................. [ 38%]
+........................................................................ [ 39%]
+.......................................                                  [ 39%]
+tests/test_faw09_d2_timeline.py ........................................ [ 40%]
+......                                                                   [ 40%]
+tests/test_faw09_independent_timeline.py ............................... [ 41%]
+........................................................................ [ 42%]
+...............................................................          [ 43%]
+tests/test_faw10_d3_decision_view.py ................................... [ 43%]
+............................                                             [ 44%]
+tests/test_faw11_b1_boundaries.py ................................       [ 44%]
+tests/test_faw11_b1_evaluation.py ............                           [ 44%]
+tests/test_faw11_d4_comparison.py ...............                        [ 44%]
+tests/test_faw11_d4_demo.py ..                                           [ 44%]
+tests/test_faw11_d4_edges.py .........................................   [ 45%]
+tests/test_faw12_d5_representations.py ................                  [ 45%]
+tests/test_full_validation.py ......                                     [ 45%]
+tests/test_granite_replay_setup.py .                                     [ 45%]
+tests/test_heaps.py .................................................... [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+................................                                         [ 50%]
+tests/test_heaps_cli_boundaries.py ..............                        [ 50%]
+tests/test_heaps_fixture_design.py ..................................... [ 51%]
+............                                                             [ 51%]
+tests/test_heaps_h5_qualification.py ................................... [ 51%]
+........................................................................ [ 52%]
+..................                                                       [ 53%]
+tests/test_heaps_profile_contract.py ................................... [ 53%]
+.................                                                        [ 53%]
+tests/test_installed_wheel.py .                                          [ 53%]
+tests/test_interface_actions.py ........................................ [ 54%]
+............................................                             [ 55%]
+tests/test_json_shapes.py .........                                      [ 55%]
+tests/test_jurisdiction_pack.py ........................................ [ 55%]
+.........                                                                [ 56%]
+tests/test_local_execution_probe.py .................................... [ 56%]
+......                                                                   [ 56%]
+tests/test_local_model_comparator.py ............................        [ 57%]
+tests/test_local_output_probe.py .....................                   [ 57%]
+tests/test_maintenance_workflows.py ...                                  [ 57%]
+tests/test_medical_signal_contract.py .............                      [ 57%]
+tests/test_medical_signal_properties.py ....

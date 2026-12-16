@@ -47,7 +47,7 @@ and abstained attempts remain in all 14 case denominators. No accuracy gain for
 an actual model or independent clinical population follows from these fixtures.
 
 The outcome-pair source view remained identical. The correction changed the
-visible view only once its source version became available. The `observed-final/`
+visible view only once its source version became available. The `observed-receiving/`
 receipt binds the post-review execution to exact source hashes. Earlier unexecuted freezes and
 the shared-source family rejection are preserved under `preflight/`: grouping
 was corrected before the first candidate comparison, without changing source
@@ -103,10 +103,14 @@ the full repository gate or hosted receiving checks.
 
 ## Review and remaining empirical work
 
-The independent Ponytail/Conductor review found two P2 defects, both repaired:
-Unicode JSONL boundaries and finite-float failure accounting. The final 110
-focused tests pass with 99.04% combined statement/branch coverage. See
-`review.json` and `focused-validation.json`. Whole-repository and hosted receiving
+The initial independent Ponytail/Conductor review found two P2 defects, both repaired:
+Unicode JSONL boundaries and finite-float failure accounting. The initial 110
+focused tests passed; their receipt is retained in `focused-validation.json`.
+GitHub review identified a third P2: shared visible clock-only or relation-only
+sources could escape the family guard. That correction was independently
+reproduced and reviewed. The receiving source passes 119 focused tests with
+99.04% combined statement/branch coverage; see `review-followup.json` and
+`receiving-focused-validation.json`. Whole-repository and hosted receiving
 results remain separate gates.
 
 The candidate register adds or refines MedEinst, BioScope, ProofWriter, FOLIO,
@@ -118,3 +122,12 @@ model cache are absent here, as recorded in `model-execution-feasibility.json`.
 The exact HDC case-text and annotation snapshot, independent grouped evaluation,
 semantic claim support and clinical qualification remain open under the existing
 Track 12 work packages. Existing HDC ethics authorisation is unchanged.
+
+The preliminary local full gate was intentionally interrupted after the initial
+hosted Linux head passed 6,684 tests at 95.28% coverage. It had begun before the
+final tests and repairs, so it is not receiving acceptance. Its blood-gas timing
+failure was reproduced on both the working head and untouched base without a
+semantic assertion failure or any change to deadlines. The exact logs and source
+identity checks are retained in `local-preliminary/`. `hosted-initial-head.json`
+records native checks before the family repair; subsequent heads require their
+own native checks.

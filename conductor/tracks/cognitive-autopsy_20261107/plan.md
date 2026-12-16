@@ -13,8 +13,8 @@ CAW01–03/08/10/11/21 within the existing track; the full HDC study remains ope
   training-pair adapter with separated predictor inputs and scorer labels.
 - [x] Freeze and execute an authored synthetic engineering comparison and public
   training-slice ingestion exercise, distinct from neural and clinical evaluation.
-- [x] Complete independent Ponytail and Conductor review and repair both P2
-  findings; all 110 focused tests pass with 99.04% statement/branch coverage.
+- [x] Complete independent Ponytail and Conductor review and repair all three P2
+  findings; all 119 focused tests pass with 99.04% statement/branch coverage.
 - [~] Complete the final receiving repository gates and normal PR integration.
   [Execution and source receipts](../../../evaluation/results/cognitive-autopsy-neurosymbolic-20261216/README.md)
   distinguish authored fixtures, public ingestion and current native checks.

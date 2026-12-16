@@ -1,0 +1,25 @@
+{
+  "schema_version": "cognitive-autopsy-review-followup-1.0",
+  "date": "2026-12-16",
+  "initial_review": "review.json",
+  "finding_url": "https://github.com/edithatogo/rcagent/pull/278#discussion_r4941615478",
+  "finding_id": "CA-20261216-03",
+  "severity": "P2",
+  "finding": "Family guard covered event sources but omitted visible clock-only and relation-only premise sources.",
+  "resolution": "Bind family identity to visible event sources, all clock assertions in D3-visible event/recording/recipient-availability summaries, and D3-visible asserted-relation supports.",
+  "visibility_boundary": "Exclude future/unentitled versions, other-recipient clocks and premises attached only to hidden events; include superseded clock history that remains admitted.",
+  "independent_reproduction": "Old shared-clock-only and shared-relation-only escapes reproduced before correction; corrected guard and exclusion invariants independently verified.",
+  "tests_passed": 119,
+  "comparison_tests": 80,
+  "dataset_tests": 39,
+  "source_sha256": {
+    "tools/cognitive_autopsy_comparison.py": "087ae208d7daf00ea79b5be1607cb2e781332033475fb2a60b74498766d129d3",
+    "tests/test_cognitive_autopsy_comparison.py": "11508333b4eb970ca4848a49f2b8831f4bafc58c3f299527cff63aa20836dfc8",
+    "tools/cognitive_autopsy_datasets.py": "f054f2b487c28f84f839fc938eb09b151988a73b6bb4903f824661bf4e496ef9",
+    "tests/test_cognitive_autopsy_datasets.py": "0cf7f0fb507937f6bcee47e0f47ce2d4914096c5b0194d270727cb0b94f5b79a"
+  },
+  "status": "resolved_and_independently_verified",
+  "open_blocking_findings": [],
+  "reviewer_class": "independent coding agent with inherited project context",
+  "hosted_gate_qualification": false
+}

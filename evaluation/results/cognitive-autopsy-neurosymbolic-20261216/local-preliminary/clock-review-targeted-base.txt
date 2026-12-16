@@ -1,0 +1,105 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_ascii_deletion_conserves_characters_and_confidence_gates _________
+
+    @settings(max_examples=40)
+>   @given(
+            
+        spaces=st.lists(st.integers(min_value=0, max_value=3), min_size=24, max_size=24),
+        score=st.floats(min_value=0, max_value=100, allow_nan=False, allow_infinity=False),
+    )
+
+tests/test_blood_gas_clock_review.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ([1, 2, 2, 2, 3, 3, ...], 0.0307), kwargs = {}
+
+    @proxies(self.test)
+    def test(*args, **kwargs):
+        context = current_build_context()
+        data, is_final = context.data, context.is_final
+        arg_drawtime = math.fsum(data.draw_times.values())
+        arg_stateful = math.fsum(data._stateful_run_times.values())
+        arg_gctime = gc_cumulative_time()
+        with unwrap_markers_from_group(), ensure_free_stackframes():
+            start = time.perf_counter()
+            try:
+                result = self.test(*args, **kwargs)
+            finally:
+                finish = time.perf_counter()
+                in_drawtime = math.fsum(data.draw_times.values()) - arg_drawtime
+                in_stateful = (
+                    math.fsum(data._stateful_run_times.values()) - arg_stateful
+                )
+                in_gctime = gc_cumulative_time() - arg_gctime
+                runtime = finish - start - in_drawtime - in_stateful - in_gctime
+                self._timing_features = {
+                    "execute:test": runtime,
+                    "overall:gc": in_gctime,
+                    **data.draw_times,
+                    **data._stateful_run_times,
+                }
+    
+        if (
+            (current_deadline := self.settings.deadline) is not None
+            # we disable the deadline check under concurrent threads, since
+            # cpython may switch away from a thread for arbitrarily long.
+            and not self.thread_overlap.get(threading.get_ident(), False)
+        ):
+            if not is_final:
+                current_deadline = (current_deadline // 4) * 5
+            if runtime >= current_deadline.total_seconds():
+>               raise DeadlineExceeded(
+                    datetime.timedelta(seconds=runtime), self.settings.deadline
+                )
+E               hypothesis.errors.DeadlineExceeded: Test took 246.55ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+E               Failing test case: test_ascii_deletion_conserves_characters_and_confidence_gates(
+E                   spaces=[1,
+E                    2,
+E                    2,
+E                    2,
+E                    3,
+E                    3,
+E                    0,
+E                    0,
+E                    0,
+E                    2,
+E                    1,
+E                    0,
+E                    0,
+E                    0,
+E                    0,
+E                    0,
+E                    0,
+E                    1,
+E                    0,
+E                    0,
+E                    2,
+E                    2,
+E                    3,
+E                    2],
+E                   score=0.0307,
+E               )
+
+../rcagent/.venv/lib/python3.12/site-packages/hypothesis/core.py:1045: DeadlineExceeded
+============================ Hypothesis Statistics =============================
+tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates:
+
+  - during generate phase (3.58 seconds):
+    - Typical runtimes: ~ 84-258 ms, of which ~ 1-16 ms in data generation
+    - 22 passing, 2 failing, and 0 invalid test cases
+    - Found 1 distinct error in this phase
+
+  - during shrink phase (0.24 seconds):
+    - Typical runtimes: ~ 230ms, of which < 1ms in data generation
+    - 1 passing, 0 failing, and 0 invalid test cases
+    - Tried 1 shrinks of which 0 were successful
+
+  - Stopped because test was flaky
+
+
+=========================== short test summary info ============================
+FAILED tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates
+1 failed in 7.24s
+/workspace/scratch/abdfe2826e84/rcagent/.venv/lib/python3.12/site-packages/coverage/inorout.py:561: CoverageWarning: Module adapters.obs_chart_evidence was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.2/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
