@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-16",
+  "track_id": "decision-models_20261116",
+  "status": "queued_for_qualification",
+  "execution_enabled": false,
+  "model_runs": 0,
+  "catalogue_reference": {
+    "repository": "edithatogo/models_lang",
+    "revision": "6282148d545656a55f91b1c610e31f6bec6339fb",
+    "catalogue": "catalog/candidates.json",
+    "trial_queue": "catalog/decision-trials.json",
+    "url": "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/decision-trials.json",
+    "purpose": "Shared source and runtime inventory. Consumer task admission and empirical qualification remain local."
+  },
+  "pipeline": {
+    "adapter_admission": "DM03",
+    "fixture_and_baseline": "DM04",
+    "calibration_and_abstention": "DM08",
+    "contract": "conductor/tracks/decision-models_20261116/contracts.md",
+    "boundary": "tools/decision_model_contracts.py",
+    "production_registry": "evaluation/runtime-lab/registry.json",
+    "production_registry_changed": false,
+    "historical_dm01_protocol_changed": false,
+    "prospective_protocol_status": "not_frozen"
+  },
+  "task_mapping": [
+    {
+      "requirement": "DM-F01",
+      "trial": "Synthetic statement completeness",
+      "decision_types": [
+        "noul"
+      ]
+    },
+    {
+      "requirement": "DM-F03",
+      "trial": "One permitted advisory route with unknown/none options",
+      "decision_types": [
+        "choice"
+      ]
+    },
+    {
+      "requirement": "DM-F05",
+      "trial": "Rerank a frozen rights-cleared candidate set with NIL/insufficient paths",
+      "decision_types": [
+        "choice"
+      ]
+    },
+    {
+      "requirement": "DM-F07",
+      "trial": "Separate evidence-linkage and action-QA rubrics",
+      "decision_types": [
+        "noul",
+        "score"
+      ]
+    }
+  ],
+  "scope": {
+    "allowed_data_classes": [
+      "synthetic",
+      "public_rights_cleared"
+    ],
+    "input_modality": "text",
+    "excluded": [
+      "typed_text_number_date_extraction",
+      "continuous_risk_prediction",
+      "multimodal_trial",
+      "clinical_or_legal_decision_authority"
+    ],
+    "comparison": "Retain deterministic and existing eligible baselines on matched state, named questions, options and source-disjoint partitions. No change to a consumed protocol."
+  },
+  "wire_contract": {
+    "protocol": "systemone-decisions",
+    "http_path": "/v1/systemone",
+    "request_shape": "state plus named questions; model identifier depends on the selected runtime",
+    "noul": "Preserve the native P(true) scalar. Do not replace the task with a binary choice without a separately versioned comparison.",
+    "choice": "Preserve the full label-to-probability mapping, selected label, candidate order and explicit unknown/abstention options.",
+    "score": "An expected zero-based ordinal index with an index-string probability mapping; it is not a continuous risk prediction or typed numeric extraction.",
+    "confidence": "Retain native provider confidence separately from selected-option probability. Derive probabilistic metrics from the probability vector or noul scalar; calibration is unmeasured.",
+    "endpoint_compatibility": "A selected System One adapter must be qualified. SGLang /v1/decisions uses a different schema; these HF IDs have no verified OpenRouter mapping.",
+    "sources": [
+      "https://github.com/OmniJev/OneJev/blob/81ce62f1597c91e46767d4d02d6ac2e18534fe94/qev/schema.py",
+      "https://github.com/huggingface/transformers/blob/v5.23.0/src/transformers/decision/template_utils.py"
+    ]
+  },
+  "required_before_inference": [
+    "Verify the exact local weights and source/dependency hashes, applicable licences and runtime implementation before inference.",
+    "Use the publisher OneJev commit and checkpoint serve.patch for Mammoth/Elephant block-bidirectional attention; generic Qwen chat serving is not equivalent.",
+    "Review Nemotron custom model code and pin the native decision runtime. Record state_sees_own_question; test alternative attention layouts as separate conditions.",
+    "Qualify target-device memory, isolation, input limits, timeouts and failure handling without silently truncating task evidence.",
+    "Freeze a prospective task/probability adapter, fixture, baselines and request hashes; retain unavailable and malformed cases in denominators.",
+    "Keep hosted processing separately opt-in. Mutable Baseten aliases do not establish execution of the pinned local checkpoint.",
+    "Measure task-specific accuracy, calibration, abstention, severe errors, latency and memory before any promotion."
+  ],
+  "candidates": [
+    {
+      "hf_model_id": "baselabs/mammoth-1",
+      "revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+      "precision": "bf16",
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/README.md",
+      "licence_expression": "MIT AND Apache-2.0",
+      "licence_sources": [
+        "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/LICENSE",
+        "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/NOTICE"
+      ],
+      "supported_decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "trial_modality": "text",
+      "status": "queued_for_qualification",
+      "model_qualified": false,
+      "execution_enabled": false,
+      "runtime_admission": "pending_native_adapter_and_device_qualification",
+      "runtime_source": "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json"
+    },
+    {
+      "hf_model_id": "baselabs/elephant-1",
+      "revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "precision": "bf16",
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/README.md",
+      "licence_expression": "MIT AND Apache-2.0",
+      "licence_sources": [
+        "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/LICENSE",
+        "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/NOTICE"
+      ],
+      "supported_decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "trial_modality": "text",
+      "status": "queued_for_qualification",
+      "model_qualified": false,
+      "execution_enabled": false,
+      "runtime_admission": "pending_native_adapter_and_device_qualification",
+      "runtime_source": "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json"
+    },
+    {
+      "hf_model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "precision": "bf16",
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+      "licence_expression": "OpenMDW-1.1",
+      "licence_sources": [
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/LICENSE",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/NOTICE"
+      ],
+      "supported_decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "trial_modality": "text",
+      "status": "queued_for_qualification",
+      "model_qualified": false,
+      "execution_enabled": false,
+      "runtime_admission": "pending_native_adapter_and_device_qualification",
+      "runtime_source": "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json"
+    }
+  ]
+}
