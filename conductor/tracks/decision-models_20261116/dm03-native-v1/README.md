@@ -47,9 +47,32 @@ mixed-ending rejection, unchanged protocol/fixture byte rejection and the
 existing raw bundle/request-order binding. This is a Linux reproduction of the
 Git/build transformation; final native Windows receiving remains a hosted gate.
 
+## Current execution policy — 16 December 2026
+
+The current Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B task uses
+**only free public runners**, under the
+[shared execution policy](https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md).
+Run export, preflight and replay checks on this public repository's standard
+GitHub-hosted CPU workflow. Native observations require the separately bounded
+free public operator admitted by that policy; the generic shared recorder's
+loopback live mode is not this task's dispatch route. Centrally retained public
+ZeroGPU observations remain separate from this consumer's results.
+
+If suitable free GPU hardware, memory or quota is unavailable, retain a deferred
+outcome with the exact candidate/checkpoint, source, protocol, fixture and
+request identities, the planned case denominator and the resource/quota reason.
+Preserve actual partial responses and failures; distinguish unattempted calls
+from calls whose outcome is unknown. Do not label deferred or replay evidence
+as fresh inference. There is no fallback to paid Jobs, larger billed runners,
+paid provider aliases, private/self-hosted runners or local model execution.
+
+This is a current orchestration restriction. Existing frozen protocols, fixtures,
+request hashes, shared contract pins and historical experiments remain intact.
+Source, rights, runtime and task-qualification gates still apply.
+
 ## Offline commands
 
-Run from this checkout:
+The following offline steps run in the standard public CI checkout:
 
 ~~~sh
 uv sync --locked --extra decision-trials

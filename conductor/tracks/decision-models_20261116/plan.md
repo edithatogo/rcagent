@@ -371,3 +371,23 @@ The [source artifact receipt](./dm03-native-v1/README.md#source-artifact-compati
 records the Git checkout/wheel reproduction, failing controls and both passing
 installation variants. Protocol, fixture and request bytes remain unchanged;
 exact-head cross-platform CI and integration remain pending.
+
+## 16 December 2026 — free public runner restriction for the three new candidates
+
+The [current execution policy](https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md)
+limits Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B trials to free public
+runners. This supersedes earlier local-runtime or separately budgeted execution
+assumptions for these three current trials only. The prepared paid A100 plan is
+cancelled; it records no launched Job.
+
+Use the existing public standard CPU CI for offline checks. Native observations
+belong to the separately bounded free public operator under the shared policy.
+If hardware, memory or quota is unavailable, record a deferred outcome with
+immutable identities and full planned denominators; retain partial responses,
+errors and unknown outcomes without paid/local fallback. Software checks,
+preflight and replay remain separate from new inference and qualification.
+
+The DM03 consumer remains offline; its 16-case freeze, shared contract pin,
+historical DM01/DM02 evidence and production registry are preserved.
+See the native trial README for the receiving boundary. This restriction does
+not change unrelated workflows or historical experiments.
