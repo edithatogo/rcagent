@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-12T20:10:44Z",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-18T10:38:44+00:00",
   "workstream": "foundation-governance",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/125",
@@ -471,6 +471,121 @@
       "local_full_validation": "6093 passed;52 existing socket-permission failures;11 skipped;94.58%coverage",
       "receiving_record": "https://github.com/edithatogo/rcagent/pull/268",
       "receiving_and_postmerge_evidence": "recorded on receiving PR for exact final head; not inferred from source checkbox"
+    }
+  },
+  "codecov_publication_20261218": {
+    "status": "hosted_windows_path_repair_source_candidate_pending_qualification",
+    "parent_issue": "https://github.com/edithatogo/repository-standards/issues/3",
+    "record": "./codecov-publication-20261218.md",
+    "observed_existing_master": "d3dfea5cb687b0415a258e933d57f97849bd468d",
+    "existing_qualification": "held_native_provider_partial_state_and_export_mismatch",
+    "measurement_change": "existing single Linux lane to required four-lane combined branch coverage",
+    "capture_native_commands_and_90_percent_floors_preserved": true,
+    "historical_report_preserved": true,
+    "dependency_pr_273_paths_unchanged": true,
+    "source_review": "initial_and_sast_successor_reviews_approved_windows_path_delta_review_pending",
+    "hosted_receiving_qualification": "pending",
+    "estate_acceptance_count_change": 0,
+    "clinical_model_and_operational_qualification_changed": false,
+    "local_validation": {
+      "initial_full_run": {
+        "source": "e48608518cc15f3ecc04406a39e8f44f4584b7d2",
+        "exit_code": 1,
+        "passed": 6843,
+        "skipped": 11,
+        "failed": 52,
+        "coverage_percent": 93.98,
+        "limitation": "AF_UNIX transport/session failures; not a successor full-run pass"
+      },
+      "focused_exporter_measurement": {
+        "tests_passed": 121,
+        "statements": 203,
+        "positive_hit_lines": 198,
+        "full_hit_lines": 193,
+        "partial_lines": 5,
+        "missed_lines": 5,
+        "covered_branch_edges": 85,
+        "branch_edges": 90,
+        "combined_coverage_percent": 96.59,
+        "full_hit_line_percent": 95.07,
+        "synthetic_fixture_data_present": false,
+        "provider_status_inferred": false
+      },
+      "mutation": "16 baseline tests passed; unchanged two-worker invocation failed at AF_UNIX forkserver creation; no score claimed",
+      "profile": "300 real synthetic round-trips; unchanged native command and measurement gate passed",
+      "official_skill_conformance": "passed pinned validator 69ef37e9424c0a7ea9dd2293b559e43ec8176379",
+      "full_supported_hosted_matrix": "pending",
+      "original_failed_attempts_preserved": true
+    },
+    "hosted_scan_followup": {
+      "pull_request": 285,
+      "initial_remote_head": "f8e9607430575796da48f67710acc6f2251a29b0",
+      "initial_reviewed_tree": "3a97e3267d37784a012fc5a09f8b31c81926b1b7",
+      "failed_job": 155061262585,
+      "hosted_scanned_files": 100,
+      "hosted_findings": 1,
+      "hosted_analysis_errors": 0,
+      "local_reproducer_rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "hosted_rule_bytes_identical_to_local": "not_established_floating_selector_and_unretained_hosted_json",
+      "source_repair": "compare source bytes directly with recorded Git blob through existing cat-file helper",
+      "suppression_or_gate_change": false,
+      "successor_local_scan": {
+        "files": 100,
+        "findings": 0,
+        "analysis_errors": 0,
+        "exit_code": 0
+      },
+      "successor_focused": {
+        "passed": 122,
+        "statements": 202,
+        "positive_hit_lines": 197,
+        "full_hit_lines": 192,
+        "partial_lines": 5,
+        "missed_lines": 5,
+        "covered_branch_edges": 85,
+        "branch_edges": 90,
+        "combined_coverage_percent": 96.58,
+        "full_hit_line_percent": 95.05,
+        "configured_90_percent_floor_unchanged": true
+      },
+      "successor_hosted_and_receiving_qualification": "pending",
+      "original_failed_and_measured_receipts_preserved": true
+    },
+    "windows_path_followup": {
+      "original_remote_head": "f8e9607430575796da48f67710acc6f2251a29b0",
+      "original_windows_run": 50273424818,
+      "original_windows_job": 155061261214,
+      "original_test_result": {
+        "failed": 60,
+        "passed": 6528,
+        "skipped": 337,
+        "failure_scope": "tests/test_coverage_report.py"
+      },
+      "historical_windows_raw_json_and_database": "not_retained_keys_unobserved",
+      "supplier": "coverage.py7.15.2 relative_filename and PythonFileReporter relative_filename",
+      "local_reproduction": "supplier Windows path operations applied to real Linux fixture JSON; all measurements and non-file metadata unchanged",
+      "red": {
+        "failed": 1,
+        "passed": 9
+      },
+      "repair": "strict native relative-path admission to canonical Git paths; no aliases, absolute, drive, UNC, traversal or mixed syntax",
+      "git_source_configuration_database_and_branch_checks_preserved": true,
+      "native_commands_scopes_floors_and_workflow_unchanged": true,
+      "focused": {
+        "passed": 132,
+        "statements": 220,
+        "positive_hit_lines": 215,
+        "full_hit_lines": 210,
+        "partial_lines": 5,
+        "missed_lines": 5,
+        "covered_branch_edges": 93,
+        "branch_edges": 98,
+        "combined_coverage_percent": 96.86,
+        "full_hit_line_percent": 95.45,
+        "configured_90_percent_floor_unchanged": true
+      },
+      "actual_hosted_windows_and_receiving_qualification": "pending",
+      "estate_acceptance_count_change": 0
     }
   }
 }

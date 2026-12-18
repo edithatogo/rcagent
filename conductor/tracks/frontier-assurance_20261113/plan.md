@@ -1,5 +1,27 @@
 # Frontier assurance implementation plan
 
+## Codecov publication integrity — 18 December 2026
+
+- [x] Reconcile the existing master report against actual native execution,
+  OIDC logs, the provider-retained payload and exact Git source. The report is
+  held: three partial lines became full hits and the multi-root XML export lost
+  unambiguous source coverage. Preserve the historical research JSON and receipt.
+- [x] Add source/database-bound canonical export and an isolated publisher for
+  the existing required four-lane combined measurement, retaining all native
+  commands, matrix inputs and 90% floors. Keep PR #273 dependency files separate.
+- [ ] Complete source/full native validation and three-role agent review of the
+  exact candidate, retaining unavailable checks and failed attempts. Local
+  focused measurement passes 121 tests and the unchanged 90% floor; the original
+  full run and mutation invocation retain their AF_UNIX failures. Supported
+  hosted native acceptance remains pending.
+- [ ] Observe exact-head and receiving-master native checks, the intended single
+  artifact/upload, matching processed source/line/partial states and the genuine
+  provider-issued status before adding an estate qualification receipt.
+
+See [the bounded engineering record](./codecov-publication-20261218.md).
+This change does not qualify native model execution, clinical use, a research
+study or any other open Track 12/13/14 requirement.
+
 Continue automatically through ready tasks, review and bounded rework. Do not ask for routine approval. Record the recommendation and supporting evidence; the safe default is a bounded synthetic/local result with unqualified capabilities withheld. No failure authorises relaxing a gate or reusing a contaminated holdout.
 ## Repository-review incorporation — 16 November 2026
 
@@ -182,3 +204,28 @@ postmerge checks. Queued Offline AI remains separately unexecuted.
   The [bounded receiving record](../../reconciliation/20261202-obs-chart.md)
   owns actual verification and limitations; this does not close FAW12/D5 or
   clinical qualification.
+
+### Codecov hosted scan follow-up — 18 December 2026
+
+- [x] Preserve PR #285's initial hosted SAST failure and reproduce the single
+  finding with the verified pinned engine. Replace manual Git-identity hashing
+  with direct recorded-blob byte comparison; retain all security and coverage
+  gates. The actual focused successor suite passes 122 tests and the scan
+  covers 100 tool files with zero findings/errors.
+- [ ] Complete successor three-role source review and supported hosted gates,
+  then verify the actual single provider upload and exact receiving-master
+  evidence before adding a qualified scope. See the
+  [additive repair record](./codecov-publication-20261218.md#hosted-scan-follow-up--18-december-2026).
+
+### Codecov Windows path qualification — 18 December 2026
+
+- [x] Preserve the actual hosted Windows failure and unavailable raw-artifact
+  limit; reproduce the path-inventory rejection using the pinned supplier's
+  Windows path operations. Admit only unambiguous native relative names before
+  the unchanged Git/source/database validation. The focused 132-test suite
+  passes the existing 90% coverage floor; no native gate or platform is skipped.
+- [ ] Complete the fresh three-role successor review and actual hosted Windows
+  and full native checks, then obtain exact provider and receiving-master
+  qualification. The local Windows-shaped fixture is an emulation, not a
+  substitute for that supported-host result. See the
+  [bounded evidence update](./codecov-publication-20261218.md#windows-report-path-follow-up--18-december-2026).
