@@ -200,3 +200,68 @@ failing emulation and successful local measurement remain separate receipts.
 Fresh supported hosted Windows, the complete native matrix and exact
 provider/receiving-master qualification remain required. No gate, platform lane,
 source scope, clinical/model claim or estate acceptance count changes here.
+
+
+## Receiving-master acceptance and default-branch follow-up — 18 December 2026
+
+[PR #285](https://github.com/edithatogo/rcagent/pull/285) is received through the
+ordinary protected merge as `cdf61824ffb6476a45c622a66e485c857fc134ac`, preserving
+the reviewed tree `dd1503fd7a6fa75dab6e31739cebde877ff64de3`.
+[Receiving Quality run 50282909968](https://github.com/edithatogo/rcagent/actions/runs/50282909968)
+passed all ten jobs. Linux Python 3.11 and 3.15 each passed 6,936 tests; macOS
+passed 6,915 with 21 skips, and Windows passed 6,599 with 337 skips. These are
+repeated platform measurements, not a sum of unique tests. The required union of
+all four native branch databases measured 95.35745857929108% against the unchanged
+90% combined floor.
+
+The exact two-member publication artifact, ID `17221392191`, contains the
+source-bound report and receipt. Its XML SHA-256 is
+`cfd2a0fd6ea800d411ad7efc79218a5f2711cbff145f613664aed91623a48896`.
+The provider's single retained report is byte-identical, with an empty network
+inventory. All 150 configured Git modules are represented in the source
+inventory; three have no executable lines, leaving 147 provider files. Of
+25,585 lines, 23,987 are fully covered, 707 partly covered and 891 missed. The
+provider's 93.75% full-line result is distinct from native combined line/branch
+coverage. Its 4,741 branch positions are distinct from 9,482 native branch edges.
+The genuine `codecov[bot]` status, ID `61979123387`, is successful on this exact
+master revision; its 95.45% patch result is a separate diff measurement.
+[The processed report](https://app.codecov.io/gh/edithatogo/rcagent/commit/cdf61824ffb6476a45c622a66e485c857fc134ac)
+provides the provider-side result.
+
+The owner-retained canonical receipt has SHA-256
+`58f01e0913cc69078686faf4756ae230e3cee38cef0d897d6e1bf10293d83f24`;
+its independent review has SHA-256
+`32316123a2eea8ba9e565b24331bbf856528963aa99b15ad22284425f1ce8b8f`.
+The final PR head and tested merge had no observed genuine provider status;
+that cause remains unknown. Receiving success does not retroactively qualify
+the PR status. The dedicated Offline AI job was queued and unexecuted, outside
+the four observed required contexts. No completed scan or all-checks-green
+claim is made for it. The old mixed report, local socket-denied failures and
+both hosted Windows failures above remain preserved.
+
+### Observed default-branch discrepancy
+
+A later read-only observation found the provider repository API declaring
+`branch: main`, `active: true` and `activated: true`, with no default totals,
+while Git's actual default is `master`. The authenticated repository listing
+separately displayed `Deactivated`. The observation receipt has SHA-256
+`73a06ed8b54cdf67a184b47d7150cf17dab9c270cc7e38171c4dc0b01e06384f`.
+This discrepancy does not invalidate the exact processed master report above,
+and its cause has not been established.
+
+[Codecov's documented default-branch setting](https://docs.codecov.com/docs/codecov-yaml#default-branch)
+allows the repository YAML to select the branch used for cached configuration
+and initial dashboard display. This bounded successor adds `codecov.branch:
+master`. All other Codecov settings, workflows, native commands, scopes, floors,
+permissions, dependencies and protections remain unchanged. It reconciles this
+existing Track 13 evidence without creating another rollout owner. PR #273 keeps
+ownership of `pyproject.toml` and `uv.lock`; PR #286 owns its separate workflow
+pin update.
+
+Configuration validation and the three-role review precede publication. Actual
+supported hosted checks and ordinary protected merge are required, followed by
+fresh observations of the receiving report and provider default. The declaration
+is not evidence that the UI mismatch is repaired. It adds no newly qualified
+estate scope and no model, clinical, research, release or deployment acceptance.
+Rollback removes the single `codecov.branch` key; the dated receiving evidence
+and historical negative observations remain retained.
