@@ -216,3 +216,16 @@ postmerge checks. Queued Offline AI remains separately unexecuted.
   then verify the actual single provider upload and exact receiving-master
   evidence before adding a qualified scope. See the
   [additive repair record](./codecov-publication-20261218.md#hosted-scan-follow-up--18-december-2026).
+
+### Codecov Windows path qualification — 18 December 2026
+
+- [x] Preserve the actual hosted Windows failure and unavailable raw-artifact
+  limit; reproduce the path-inventory rejection using the pinned supplier's
+  Windows path operations. Admit only unambiguous native relative names before
+  the unchanged Git/source/database validation. The focused 132-test suite
+  passes the existing 90% coverage floor; no native gate or platform is skipped.
+- [ ] Complete the fresh three-role successor review and actual hosted Windows
+  and full native checks, then obtain exact provider and receiving-master
+  qualification. The local Windows-shaped fixture is an emulation, not a
+  substitute for that supported-host result. See the
+  [bounded evidence update](./codecov-publication-20261218.md#windows-report-path-follow-up--18-december-2026).

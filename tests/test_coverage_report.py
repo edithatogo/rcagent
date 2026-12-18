@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import ntpath
 import os
 import shutil
 import subprocess
@@ -12,13 +13,15 @@ import sys
 from collections.abc import Generator
 from contextlib import contextmanager, redirect_stdout
 from io import StringIO
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+from types import SimpleNamespace
 from typing import cast
 from xml.etree import ElementTree as ET
 
 import pytest
 import yaml
 from coverage import Coverage, CoverageData
+from coverage import files as coverage_files
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -106,8 +109,7 @@ def repository(measured: Path, tmp_path: Path) -> Path:
 
 
 def _load(repository: Path) -> dict[str, object]:
-    value: object = json.loads((repository / "raw.json").read_text())
-    return _object(value)
+    return _object(coverage_report.read_report(repository / "raw.json"))
 
 
 def _export(repository: Path, *, commit: str | None = None) -> subprocess.CompletedProcess[str]:
@@ -231,6 +233,76 @@ def test_historical_decoy_cannot_supply_missing_branches(repository: Path) -> No
         "coverage.xml",
         "receipt.json",
     ]
+
+
+def test_native_windows_report_paths_preserve_source_and_measurements(
+    repository: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Emulate pinned coverage's native Windows names, not a Windows test run."""
+    report = _load(repository)
+    revision = _run(repository, "git", "rev-parse", "HEAD").strip()
+    with _analysis_directory(repository):
+        expected_xml, expected_receipt = coverage_report.normalise(
+            report, repository=repository, commit=revision
+        )
+    windows = copy.deepcopy(report)
+    files = _object(windows["files"])
+    prefix = "C:\\measured-source\\"
+    with monkeypatch.context() as context:
+        # Invoke the supplier implementation with its Windows path operations.
+        # Replacing only this module's os reference leaves the host os intact.
+        context.setattr(coverage_files, "os", SimpleNamespace(path=ntpath))
+        context.setattr(coverage_files, "RELATIVE_DIR", ntpath.normcase(prefix))
+        native_files = {
+            coverage_files.relative_filename(str(PureWindowsPath(prefix) / name)): value
+            for name, value in files.items()
+        }
+    assert set(native_files) == {name.replace("/", "\\") for name in files}
+    windows["files"] = native_files
+    _write(repository, windows)
+    result = _export(repository)
+    assert result.returncode == 0, result.stderr
+    assert (repository / "artifact/coverage.xml").read_bytes() == expected_xml
+    assert json.loads((repository / "artifact/receipt.json").read_text()) == expected_receipt
+    assert set(
+        _object(_object(coverage_report.read_report(repository / "raw.json"))["files"])
+    ) == set(files)
+    with _analysis_directory(repository):
+        actual_xml, actual_receipt = coverage_report.normalise(
+            windows, repository=repository, commit=revision
+        )
+    assert actual_xml == expected_xml
+    assert actual_receipt == expected_receipt
+    assert set(_object(windows["files"])) == set(native_files)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "C:\\tools\\model.py",
+        "C:tools\\model.py",
+        "\\tools\\model.py",
+        "\\\\server\\share\\tools\\model.py",
+        "tools\\..\\model.py",
+        "tools\\.\\model.py",
+        "tools\\\\model.py",
+        "tools/model.py:stream",
+    ],
+)
+def test_rejects_noncanonical_windows_paths(repository: Path, name: str) -> None:
+    report = _load(repository)
+    files = _object(report["files"])
+    files[name] = files.pop(SOURCE_PATHS[0])
+    _write(repository, report)
+    _reject(repository, "complete tracked source inventory")
+
+
+def test_rejects_duplicate_cross_platform_source_aliases(repository: Path) -> None:
+    report = _load(repository)
+    files = _object(report["files"])
+    files["tools\\model.py"] = copy.deepcopy(files[SOURCE_PATHS[0]])
+    _write(repository, report)
+    _reject(repository, "complete tracked source inventory")
 
 
 def test_real_protocol_eof_exclusion_is_not_an_executable_line(repository: Path) -> None:

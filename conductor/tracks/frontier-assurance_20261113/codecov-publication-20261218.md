@@ -159,3 +159,44 @@ The original 121-test measurement, original source review and failed hosted
 scan remain historical evidence. Successor review, supported hosted gates,
 provider/source correspondence and receiving-master qualification are still
 required. No failed run is relabelled and no estate count is added here.
+
+## Windows report-path follow-up — 18 December 2026
+
+The original PR #285
+[Windows validation job](https://github.com/edithatogo/rcagent/actions/runs/50273424818/job/155061261214)
+completed with 60 failures, 6,528 passes and 337 skips. All 60 failures were in
+the new exporter test file. The first positive export rejected the source-file
+inventory, and several mutation tests raised `KeyError` for POSIX fixture keys.
+The Windows JSON and database were not retained: the retention step was skipped,
+and the available run artifacts contain the other lanes. The historical raw
+Windows keys therefore remain unobserved.
+
+Pinned coverage.py 7.15.2's `relative_filename` implementation removes the
+working-directory prefix while preserving the native separator, and its Python
+JSON reporter returns that name unchanged. A bounded test invoked that actual
+supplier function with Windows `ntpath` operations and an isolated relative
+directory. It changed only the existing real fixture's JSON path representation;
+all measurements and non-file metadata remained identical. The predecessor then
+reproduced the inventory rejection: one failed test and nine passing negative
+controls. This is supplier-backed Linux emulation, not an observed Windows run
+or proof of the unavailable historical path bytes.
+
+The repair admits a single unambiguous native relative-path syntax, then maps it
+to Git's POSIX paths before validation. Absolute, drive-relative, rooted, UNC,
+traversal, noncanonical, mixed-syntax and duplicate-alias paths remain rejected.
+The public JSON reader and direct normalisation API apply the same admission;
+test mutations use that reader to address canonical keys on every host.
+Source/configuration Git-blob checks, database correspondence, statement and
+branch validation, complete source inventory and the single isolated publisher
+remain unchanged. The valid Windows-shaped fixture produces byte-identical XML
+and the same receipt as its POSIX representation.
+
+The focused exporter/publication/combination suite passes 132 tests under the
+unchanged 90% floor. Actual exporter measurement is 220 statements: 210 full
+hits, five partials and five misses, with 93 of 98 branch edges covered.
+The combined metric is 96.86%; the full-hit line fraction is 95.45%.
+The original hosted Windows failure, unavailable historical raw artifacts,
+failing emulation and successful local measurement remain separate receipts.
+Fresh supported hosted Windows, the complete native matrix and exact
+provider/receiving-master qualification remain required. No gate, platform lane,
+source scope, clinical/model claim or estate acceptance count changes here.

@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-12T20:10:44Z",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-18T10:38:44+00:00",
   "workstream": "foundation-governance",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/125",
@@ -474,7 +474,7 @@
     }
   },
   "codecov_publication_20261218": {
-    "status": "hosted_sast_repair_source_candidate_pending_qualification",
+    "status": "hosted_windows_path_repair_source_candidate_pending_qualification",
     "parent_issue": "https://github.com/edithatogo/repository-standards/issues/3",
     "record": "./codecov-publication-20261218.md",
     "observed_existing_master": "d3dfea5cb687b0415a258e933d57f97849bd468d",
@@ -483,7 +483,7 @@
     "capture_native_commands_and_90_percent_floors_preserved": true,
     "historical_report_preserved": true,
     "dependency_pr_273_paths_unchanged": true,
-    "source_review": "initial_exact_tree_three_roles_approved_successor_delta_review_pending",
+    "source_review": "initial_and_sast_successor_reviews_approved_windows_path_delta_review_pending",
     "hosted_receiving_qualification": "pending",
     "estate_acceptance_count_change": 0,
     "clinical_model_and_operational_qualification_changed": false,
@@ -550,6 +550,42 @@
       },
       "successor_hosted_and_receiving_qualification": "pending",
       "original_failed_and_measured_receipts_preserved": true
+    },
+    "windows_path_followup": {
+      "original_remote_head": "f8e9607430575796da48f67710acc6f2251a29b0",
+      "original_windows_run": 50273424818,
+      "original_windows_job": 155061261214,
+      "original_test_result": {
+        "failed": 60,
+        "passed": 6528,
+        "skipped": 337,
+        "failure_scope": "tests/test_coverage_report.py"
+      },
+      "historical_windows_raw_json_and_database": "not_retained_keys_unobserved",
+      "supplier": "coverage.py7.15.2 relative_filename and PythonFileReporter relative_filename",
+      "local_reproduction": "supplier Windows path operations applied to real Linux fixture JSON; all measurements and non-file metadata unchanged",
+      "red": {
+        "failed": 1,
+        "passed": 9
+      },
+      "repair": "strict native relative-path admission to canonical Git paths; no aliases, absolute, drive, UNC, traversal or mixed syntax",
+      "git_source_configuration_database_and_branch_checks_preserved": true,
+      "native_commands_scopes_floors_and_workflow_unchanged": true,
+      "focused": {
+        "passed": 132,
+        "statements": 220,
+        "positive_hit_lines": 215,
+        "full_hit_lines": 210,
+        "partial_lines": 5,
+        "missed_lines": 5,
+        "covered_branch_edges": 93,
+        "branch_edges": 98,
+        "combined_coverage_percent": 96.86,
+        "full_hit_line_percent": 95.45,
+        "configured_90_percent_floor_unchanged": true
+      },
+      "actual_hosted_windows_and_receiving_qualification": "pending",
+      "estate_acceptance_count_change": 0
     }
   }
 }

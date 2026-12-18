@@ -8,7 +8,7 @@ import json
 import re
 import subprocess
 from collections import Counter
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import cast
 from xml.etree import ElementTree as ET  # nosec B405 # Output-only XML construction; no XML parsing.
 
@@ -53,8 +53,41 @@ def _constant(value: str) -> object:
     raise ValueError(f"non-finite JSON number: {value}")
 
 
+def _report_files(value: object) -> dict[str, object]:
+    """Map one canonical native path syntax to Git paths without aliases."""
+    files = _object(value, "files")
+    result: dict[str, object] = {}
+    styles: set[bool] = set()
+    for name, measurement in files.items():
+        windows = "\\" in name
+        path = PureWindowsPath(name) if windows else PurePosixPath(name)
+        if (
+            path.root
+            or path.drive
+            or ".." in path.parts
+            or str(path) != name
+            or ":" in name
+            or (windows and "/" in name)
+        ):
+            raise ValueError(
+                "report files differ from the complete tracked source inventory: invalid path"
+            )
+        canonical = path.as_posix()
+        if canonical in result:
+            raise ValueError(
+                "report files differ from the complete tracked source inventory: duplicate path alias"
+            )
+        result[canonical] = measurement
+        styles.add(windows)
+    if len(styles) > 1:
+        raise ValueError(
+            "report files differ from the complete tracked source inventory: mixed path syntax"
+        )
+    return result
+
+
 def read_report(path: Path) -> object:
-    """Read bounded JSON without duplicate keys or non-finite counters."""
+    """Read bounded JSON and canonicalize unambiguous native report paths."""
     if path.is_symlink() or not path.is_file():
         raise ValueError("report must be a regular file")
     if not 0 < path.stat().st_size <= MAX_REPORT_BYTES:
@@ -62,7 +95,8 @@ def read_report(path: Path) -> object:
     result: object = json.loads(
         path.read_text(encoding="utf-8"), object_pairs_hook=_pairs, parse_constant=_constant
     )
-    return result
+    document = _object(result, "coverage report")
+    return {**document, "files": _report_files(document.get("files"))}
 
 
 def _git(repository: Path, *arguments: str) -> bytes:
@@ -158,7 +192,7 @@ def normalise(value: object, *, repository: Path, commit: str) -> tuple[bytes, d
     version = meta.get("version")
     if not isinstance(version, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}", version):
         raise ValueError("coverage version is invalid")
-    files = _object(document.get("files"), "files")
+    files = _report_files(document.get("files"))
     inventory = _inventory(repository, commit)
     if files.keys() != inventory.keys():
         raise ValueError("report files differ from the complete tracked source inventory")
