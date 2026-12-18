@@ -1,5 +1,24 @@
 # Frontier assurance implementation plan
 
+## Current Codecov receiving result and branch alignment — 18 December 2026
+
+- [x] Receive PR #285 through the ordinary protected merge at
+  `cdf61824ffb6476a45c622a66e485c857fc134ac`, with the reviewed source tree
+  unchanged. The complete supported four-lane native run, combined measurement,
+  single retained upload, processed report and genuine receiving-master status
+  qualify the recorded Python scope. Three-role source review is complete.
+- [x] Preserve the initial local socket failures, both hosted Windows failures,
+  original SAST finding, old held report, PR provider-status gap and queued
+  Offline AI check as distinct observations. The earlier preparation checklists
+  below remain dated snapshots; they do not reverse this receiving result.
+- [ ] Align the provider default with Git's `master` through the documented
+  `codecov.branch` key. Validate the configuration and fresh hosted candidate,
+  then observe the actual receiving report and provider default after ordinary
+  merge. A source declaration alone does not prove a dashboard repair.
+
+See the [receiving evidence and bounded follow-up](./codecov-publication-20261218.md#receiving-master-acceptance-and-default-branch-follow-up--18-december-2026).
+This follow-up adds no estate scope and leaves Track 13 in progress.
+
 ## Codecov publication integrity — 18 December 2026
 
 - [x] Reconcile the existing master report against actual native execution,
