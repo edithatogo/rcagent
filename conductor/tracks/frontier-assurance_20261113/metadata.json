@@ -472,5 +472,50 @@
       "receiving_record": "https://github.com/edithatogo/rcagent/pull/268",
       "receiving_and_postmerge_evidence": "recorded on receiving PR for exact final head; not inferred from source checkbox"
     }
+  },
+  "codecov_publication_20261218": {
+    "status": "source_candidate_receiving_qualification_pending",
+    "parent_issue": "https://github.com/edithatogo/repository-standards/issues/3",
+    "record": "./codecov-publication-20261218.md",
+    "observed_existing_master": "d3dfea5cb687b0415a258e933d57f97849bd468d",
+    "existing_qualification": "held_native_provider_partial_state_and_export_mismatch",
+    "measurement_change": "existing single Linux lane to required four-lane combined branch coverage",
+    "capture_native_commands_and_90_percent_floors_preserved": true,
+    "historical_report_preserved": true,
+    "dependency_pr_273_paths_unchanged": true,
+    "source_review": "frozen_candidate_three_role_review_required_before_publication",
+    "hosted_receiving_qualification": "pending",
+    "estate_acceptance_count_change": 0,
+    "clinical_model_and_operational_qualification_changed": false,
+    "local_validation": {
+      "initial_full_run": {
+        "source": "e48608518cc15f3ecc04406a39e8f44f4584b7d2",
+        "exit_code": 1,
+        "passed": 6843,
+        "skipped": 11,
+        "failed": 52,
+        "coverage_percent": 93.98,
+        "limitation": "AF_UNIX transport/session failures; not a successor full-run pass"
+      },
+      "focused_exporter_measurement": {
+        "tests_passed": 121,
+        "statements": 203,
+        "positive_hit_lines": 198,
+        "full_hit_lines": 193,
+        "partial_lines": 5,
+        "missed_lines": 5,
+        "covered_branch_edges": 85,
+        "branch_edges": 90,
+        "combined_coverage_percent": 96.59,
+        "full_hit_line_percent": 95.07,
+        "synthetic_fixture_data_present": false,
+        "provider_status_inferred": false
+      },
+      "mutation": "16 baseline tests passed; unchanged two-worker invocation failed at AF_UNIX forkserver creation; no score claimed",
+      "profile": "300 real synthetic round-trips; unchanged native command and measurement gate passed",
+      "official_skill_conformance": "passed pinned validator 69ef37e9424c0a7ea9dd2293b559e43ec8176379",
+      "full_supported_hosted_matrix": "pending",
+      "original_failed_attempts_preserved": true
+    }
   }
 }

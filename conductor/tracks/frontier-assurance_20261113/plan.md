@@ -1,5 +1,27 @@
 # Frontier assurance implementation plan
 
+## Codecov publication integrity — 18 December 2026
+
+- [x] Reconcile the existing master report against actual native execution,
+  OIDC logs, the provider-retained payload and exact Git source. The report is
+  held: three partial lines became full hits and the multi-root XML export lost
+  unambiguous source coverage. Preserve the historical research JSON and receipt.
+- [x] Add source/database-bound canonical export and an isolated publisher for
+  the existing required four-lane combined measurement, retaining all native
+  commands, matrix inputs and 90% floors. Keep PR #273 dependency files separate.
+- [ ] Complete source/full native validation and three-role agent review of the
+  exact candidate, retaining unavailable checks and failed attempts. Local
+  focused measurement passes 121 tests and the unchanged 90% floor; the original
+  full run and mutation invocation retain their AF_UNIX failures. Supported
+  hosted native acceptance remains pending.
+- [ ] Observe exact-head and receiving-master native checks, the intended single
+  artifact/upload, matching processed source/line/partial states and the genuine
+  provider-issued status before adding an estate qualification receipt.
+
+See [the bounded engineering record](./codecov-publication-20261218.md).
+This change does not qualify native model execution, clinical use, a research
+study or any other open Track 12/13/14 requirement.
+
 Continue automatically through ready tasks, review and bounded rework. Do not ask for routine approval. Record the recommendation and supporting evidence; the safe default is a bounded synthetic/local result with unqualified capabilities withheld. No failure authorises relaxing a gate or reusing a contaminated holdout.
 ## Repository-review incorporation — 16 November 2026
 

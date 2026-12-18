@@ -33,7 +33,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
-      id-token: write
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -142,20 +141,15 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload coverage to Codecov
-        if: runner.os == 'Linux' && matrix.python == '3.15.2'
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          files: coverage.xml
-          fail_ci_if_error: false
-          use_oidc: true
-          verbose: true
-
   coverage:
     name: Complete matrix branch coverage
     needs: [validate]
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      source-sha: ${{ steps.qualified-report.outputs.source-sha }}
+      report-sha256: ${{ steps.qualified-report.outputs.report-sha256 }}
+      artifact-id: ${{ steps.publish-report.outputs.artifact-id }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -188,6 +182,193 @@ jobs:
           path: coverage-combined.xml
           if-no-files-found: error
           retention-days: 14
+      - name: Export verified complete matrix coverage
+        id: qualified-report
+        shell: bash
+        env:
+          REPORT_DIRECTORY: ${{ runner.temp }}/rcagent-source-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          source_sha=$(git rev-parse HEAD)
+          uv run --no-sync python -m coverage json -o "$RUNNER_TEMP/rcagent-combined-coverage.json"
+          uv run --no-sync python -m tools.coverage_report --input "$RUNNER_TEMP/rcagent-combined-coverage.json" --source-sha "$source_sha" --output "$REPORT_DIRECTORY"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          directory = Path(os.environ["REPORT_DIRECTORY"])
+          receipt = json.loads((directory / "receipt.json").read_text())
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"source-sha={receipt['source_sha']}\n")
+              output.write(f"report-sha256={receipt['report']['sha256']}\n")
+              output.write(f"directory={directory}\n")
+          PY
+      - name: Retain the one verified publication artifact
+        id: publish-report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-python-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.qualified-report.outputs.directory }}
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-coverage:
+    name: Publish verified Python matrix coverage
+    needs: [coverage]
+    if: ${{ github.event_name != 'pull_request' || (github.event.pull_request.head.repo.fork == false && github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.coverage.outputs.artifact-id }}
+          path: ${{ runner.temp }}/rcagent-received-coverage
+          digest-mismatch: error
+      - name: Verify the data-only publication artifact
+        id: verified
+        shell: bash
+        env:
+          ARTIFACT_DIRECTORY: ${{ runner.temp }}/rcagent-received-coverage
+          EMPTY_WORKING_DIRECTORY: ${{ runner.temp }}/rcagent-empty-publisher
+          EXPECTED_SOURCE_SHA: ${{ needs.coverage.outputs.source-sha }}
+          EXPECTED_REPORT_SHA256: ${{ needs.coverage.outputs.report-sha256 }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path, PurePosixPath
+          from xml.etree import ElementTree as ET
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def integer(value):
+              require(type(value) is int and 0 <= value <= 2**63 - 1, "invalid receipt counter")
+              return value
+
+          def xml_integer(value):
+              require(isinstance(value, str) and re.fullmatch(r"0|[1-9][0-9]*", value), "invalid XML counter")
+              return integer(int(value))
+
+          def pairs(items):
+              result = {}
+              for key, value in items:
+                  require(key not in result, "duplicate receipt key")
+                  result[key] = value
+              return result
+
+          directory = Path(os.environ["ARTIFACT_DIRECTORY"])
+          require(directory.is_dir() and not directory.is_symlink(), "invalid artifact directory")
+          require({p.name for p in directory.iterdir()} == {"coverage.xml", "receipt.json"}, "unexpected artifact files")
+          for path in directory.iterdir():
+              require(path.is_file() and not path.is_symlink(), "artifact must contain regular files")
+          report_path = directory / "coverage.xml"
+          receipt_path = directory / "receipt.json"
+          require(0 < report_path.stat().st_size <= 32 * 1024 * 1024, "invalid report size")
+          require(0 < receipt_path.stat().st_size <= 1024 * 1024, "invalid receipt size")
+          report = report_path.read_bytes()
+          receipt = json.loads(receipt_path.read_text(), object_pairs_hook=pairs)
+          require(isinstance(receipt, dict) and type(receipt.get("schema_version")) is int and receipt["schema_version"] == 1, "invalid receipt schema")
+          source_sha = os.environ["EXPECTED_SOURCE_SHA"]
+          expected_digest = os.environ["EXPECTED_REPORT_SHA256"]
+          require(re.fullmatch(r"[0-9a-f]{40}", source_sha), "invalid expected revision")
+          require(re.fullmatch(r"[0-9a-f]{64}", expected_digest), "invalid expected report digest")
+          require(receipt.get("source_sha") == source_sha, "wrong source revision")
+          require(receipt.get("measurement") == "required_matrix_python_branch_coverage", "wrong measurement")
+          report_receipt = receipt.get("report")
+          require(isinstance(report_receipt, dict), "invalid report receipt")
+          require(report_receipt.get("file") == "coverage.xml", "wrong report name")
+          require(report_receipt.get("sha256") == expected_digest == hashlib.sha256(report).hexdigest(), "report digest mismatch")
+          require(integer(report_receipt.get("bytes")) == len(report), "report size mismatch")
+          for key, pattern in (("combined_database_sha256", r"[0-9a-f]{64}"), ("configuration_git_blob_sha", r"[0-9a-f]{40}"), ("configuration_sha256", r"[0-9a-f]{64}")):
+              require(isinstance(receipt.get(key), str) and re.fullmatch(pattern, receipt[key]), "invalid measurement identity")
+          roots = ("tools/", "adapters/blood_gas_evidence/", "adapters/ctg_evidence/", "adapters/cxr_evidence/", "adapters/obs_chart_evidence/", "adapters/spirometry_evidence/")
+          sources = receipt.get("source_files")
+          require(isinstance(sources, list) and sources, "empty source inventory")
+          inventory = {}
+          for item in sources:
+              require(isinstance(item, dict), "invalid source entry")
+              name = item.get("path")
+              require(isinstance(name, str) and name.startswith(roots) and name.endswith(".py"), "out-of-scope source")
+              path = PurePosixPath(name)
+              require(not path.is_absolute() and ".." not in path.parts and str(path) == name and "\\" not in name, "invalid source path")
+              require(name not in inventory, "duplicate source")
+              require(isinstance(item.get("git_blob_sha"), str) and re.fullmatch(r"[0-9a-f]{40}", item["git_blob_sha"]), "invalid source blob")
+              require(isinstance(item.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", item["sha256"]), "invalid source hash")
+              require(integer(item.get("executable_lines")) <= integer(item.get("source_lines")), "invalid source counts")
+              inventory[name] = item
+          require(b"<!DOCTYPE" not in report.upper() and b"<!ENTITY" not in report.upper(), "XML declarations are forbidden")
+          root = ET.fromstring(report)
+          require(root.tag == "coverage", "invalid report root")
+          require([p.text for p in root.findall("./sources/source")] == ["."], "unexpected report source root")
+          require(root.get("version") == receipt.get("coverage_version"), "coverage version mismatch")
+          observed = set()
+          totals = {"files": 0, "num_statements": 0, "covered_lines": 0, "num_branches": 0, "covered_branches": 0}
+          for element in root.findall(".//class"):
+              name = element.get("filename")
+              require(name in inventory and name not in observed, "unexpected or duplicate reported source")
+              observed.add(name)
+              numbers = set()
+              for line in element.findall("./lines/line"):
+                  number = xml_integer(line.get("number"))
+                  hits = xml_integer(line.get("hits"))
+                  require(0 < number <= inventory[name]["source_lines"] and number not in numbers and hits <= 1, "invalid measured line")
+                  numbers.add(number)
+                  totals["num_statements"] += 1
+                  totals["covered_lines"] += hits
+                  if line.get("branch") is not None:
+                      require(line.get("branch") == "true", "invalid branch marker")
+                      value = line.get("condition-coverage", "")
+                      match = re.fullmatch(r"([0-9]+)% \(([0-9]+)/([0-9]+)\)", value)
+                      require(match is not None, "invalid branch coverage")
+                      percent, covered, count = map(int, match.groups())
+                      require(0 <= covered <= count and count > 0 and percent == 100 * covered // count, "invalid branch counters")
+                      require(hits > 0 or covered == 0, "branch execution conflicts with line")
+                      totals["num_branches"] += count
+                      totals["covered_branches"] += covered
+              require(len(numbers) == inventory[name]["executable_lines"], "source line count mismatch")
+              totals["files"] += 1
+          require(observed == inventory.keys(), "omitted source file")
+          require(totals["num_statements"] > 0 and totals["covered_lines"] > 0 and totals["num_branches"] > 0, "empty source measurement")
+          summary = receipt.get("totals")
+          require(isinstance(summary, dict), "invalid coverage totals")
+          for key, value in totals.items():
+              require(integer(summary.get(key)) == value, "coverage totals mismatch")
+          require(integer(summary.get("missing_lines")) == totals["num_statements"] - totals["covered_lines"], "missing-line total mismatch")
+          require(integer(summary.get("missing_branches")) == totals["num_branches"] - totals["covered_branches"], "missing-branch total mismatch")
+          for attribute, key in (("lines-valid", "num_statements"), ("lines-covered", "covered_lines"), ("branches-valid", "num_branches"), ("branches-covered", "covered_branches")):
+              require(xml_integer(root.get(attribute)) == totals[key], "XML total mismatch")
+          working = Path(os.environ["EMPTY_WORKING_DIRECTORY"])
+          working.mkdir()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"report-path={report_path.resolve()}\n")
+              output.write(f"working-directory={working.resolve()}\n")
+          PY
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: ${{ steps.verified.outputs.report-path }}
+          directory: ${{ steps.verified.outputs.working-directory }}
+          working-directory: ${{ steps.verified.outputs.working-directory }}
+          use_oidc: true
+          version: v11.3.2
+          disable_search: true
+          disable_file_fixes: true
+          plugins: noop
+          fail_ci_if_error: true
+          disable_safe_directory: true
+          disable_telem: true
+          cleanup: true
+          override_commit: ${{ needs.coverage.outputs.source-sha }}
+          override_branch: ${{ github.head_ref || github.ref_name }}
+          override_pr: ${{ github.event.pull_request.number || '' }}
+          slug: ${{ github.repository }}
 
   mutation:
     name: Release boundary mutation gate
