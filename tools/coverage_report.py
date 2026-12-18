@@ -101,10 +101,7 @@ def _source(repository: Path, name: str, blob: str) -> tuple[bytes, int]:
     if local.is_symlink() or not local.is_file() or local.resolve() != local:
         raise ValueError("source path is not a contained regular file")
     raw = local.read_bytes()
-    identity = hashlib.sha1(
-        b"blob " + str(len(raw)).encode() + b"\0" + raw, usedforsecurity=False
-    ).hexdigest()
-    if identity != blob:
+    if raw != _git(repository, "cat-file", "blob", blob):
         raise ValueError("source bytes differ from tested Git tree")
     return raw, len(raw.decode("utf-8").splitlines())
 

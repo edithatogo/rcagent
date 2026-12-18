@@ -474,7 +474,7 @@
     }
   },
   "codecov_publication_20261218": {
-    "status": "source_candidate_receiving_qualification_pending",
+    "status": "hosted_sast_repair_source_candidate_pending_qualification",
     "parent_issue": "https://github.com/edithatogo/repository-standards/issues/3",
     "record": "./codecov-publication-20261218.md",
     "observed_existing_master": "d3dfea5cb687b0415a258e933d57f97849bd468d",
@@ -483,7 +483,7 @@
     "capture_native_commands_and_90_percent_floors_preserved": true,
     "historical_report_preserved": true,
     "dependency_pr_273_paths_unchanged": true,
-    "source_review": "frozen_candidate_three_role_review_required_before_publication",
+    "source_review": "initial_exact_tree_three_roles_approved_successor_delta_review_pending",
     "hosted_receiving_qualification": "pending",
     "estate_acceptance_count_change": 0,
     "clinical_model_and_operational_qualification_changed": false,
@@ -516,6 +516,40 @@
       "official_skill_conformance": "passed pinned validator 69ef37e9424c0a7ea9dd2293b559e43ec8176379",
       "full_supported_hosted_matrix": "pending",
       "original_failed_attempts_preserved": true
+    },
+    "hosted_scan_followup": {
+      "pull_request": 285,
+      "initial_remote_head": "f8e9607430575796da48f67710acc6f2251a29b0",
+      "initial_reviewed_tree": "3a97e3267d37784a012fc5a09f8b31c81926b1b7",
+      "failed_job": 155061262585,
+      "hosted_scanned_files": 100,
+      "hosted_findings": 1,
+      "hosted_analysis_errors": 0,
+      "local_reproducer_rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "hosted_rule_bytes_identical_to_local": "not_established_floating_selector_and_unretained_hosted_json",
+      "source_repair": "compare source bytes directly with recorded Git blob through existing cat-file helper",
+      "suppression_or_gate_change": false,
+      "successor_local_scan": {
+        "files": 100,
+        "findings": 0,
+        "analysis_errors": 0,
+        "exit_code": 0
+      },
+      "successor_focused": {
+        "passed": 122,
+        "statements": 202,
+        "positive_hit_lines": 197,
+        "full_hit_lines": 192,
+        "partial_lines": 5,
+        "missed_lines": 5,
+        "covered_branch_edges": 85,
+        "branch_edges": 90,
+        "combined_coverage_percent": 96.58,
+        "full_hit_line_percent": 95.05,
+        "configured_90_percent_floor_unchanged": true
+      },
+      "successor_hosted_and_receiving_qualification": "pending",
+      "original_failed_and_measured_receipts_preserved": true
     }
   }
 }

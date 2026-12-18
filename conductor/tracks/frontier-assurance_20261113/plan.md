@@ -204,3 +204,15 @@ postmerge checks. Queued Offline AI remains separately unexecuted.
   The [bounded receiving record](../../reconciliation/20261202-obs-chart.md)
   owns actual verification and limitations; this does not close FAW12/D5 or
   clinical qualification.
+
+### Codecov hosted scan follow-up — 18 December 2026
+
+- [x] Preserve PR #285's initial hosted SAST failure and reproduce the single
+  finding with the verified pinned engine. Replace manual Git-identity hashing
+  with direct recorded-blob byte comparison; retain all security and coverage
+  gates. The actual focused successor suite passes 122 tests and the scan
+  covers 100 tool files with zero findings/errors.
+- [ ] Complete successor three-role source review and supported hosted gates,
+  then verify the actual single provider upload and exact receiving-master
+  evidence before adding a qualified scope. See the
+  [additive repair record](./codecov-publication-20261218.md#hosted-scan-follow-up--18-december-2026).

@@ -117,3 +117,45 @@ initial full run is not relabeled as a successful successor run.
 This is software engineering coverage only. It supplies no clinical, legal,
 operational, dataset, model, device or whole-track qualification, and does not
 alter the frozen native consumer's research admission or execution state.
+
+## Hosted scan follow-up — 18 December 2026
+
+The initial exact reviewed tree `3a97e3267d37784a012fc5a09f8b31c81926b1b7`
+was published as [draft PR #285](https://github.com/edithatogo/rcagent/pull/285),
+head `f8e9607430575796da48f67710acc6f2251a29b0`. The hosted
+[OpenGrep job](https://github.com/edithatogo/rcagent/actions/runs/50273425478/job/155061262585)
+failed with one finding among 100 scanned tool files and zero analysis errors.
+Its runner-local JSON was not retained as an artifact, so its exact rule was not
+visible in that job log. The workflow and scan scope were unchanged from master.
+
+A local reproduction with the same verified OpenGrep 1.33.1 binary and current
+`p/python` WARNING selector returned one finding at the new exporter's manual
+SHA-1 calculation of Git blob identities. The selector is floating, so this is
+not a claim that the hosted and local rule files are byte-identical. A pre-existing
+cached executable had a different digest and was rejected before execution;
+the reproducer used the supplier binary matching the hosted workflow's checksum.
+
+The successor compares the measured source bytes directly with the recorded
+Git blob using the existing bounded `git cat-file blob` helper. It removes the
+manual hash construction and does not add a suppression, change scanner rules,
+change coverage floors or change the native producer. Report and database
+integrity still use SHA-256. The unchanged source tests and a new line-ending
+filter control verify that Git checkout conversion cannot conceal byte changes.
+
+Actual successor validation:
+
+- OpenGrep: 100 files scanned, zero findings and zero analysis errors; exit 0.
+- Focused exporter/publication/combination suite: 122 passed under the ordinary
+  coverage database and unchanged 90% floor.
+- Exporter: 197 positive-hit statements out of 202, comprising 192 full hits,
+  five partials and five misses; 85 of 90 branch edges covered. The combined
+  metric is 96.58%; the full-hit line fraction is 95.05%.
+- The production file SHA-256 is
+  `7fd34e77c15dedb7484e2e4a56ae8d1287b41425f61f15311e32b4c0776357dd`.
+  The new focused log SHA-256 is
+  `7664dc07f096fb48551ec937109617f91ad616e9b4cdeec9c743a65d28ed950b`.
+
+The original 121-test measurement, original source review and failed hosted
+scan remain historical evidence. Successor review, supported hosted gates,
+provider/source correspondence and receiving-master qualification are still
+required. No failed run is relabelled and no estate count is added here.

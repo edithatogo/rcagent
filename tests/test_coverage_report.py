@@ -333,6 +333,19 @@ def test_rejects_modified_source(repository: Path) -> None:
     _reject(repository, "source bytes differ")
 
 
+def test_rejects_line_ending_changes_under_git_filters(repository: Path) -> None:
+    """Git checkout filters must not conceal changes to measured source bytes."""
+    path = repository / SOURCE_PATHS[0]
+    original = path.read_bytes()
+    changed = original.replace(b"\r\n", b"\n")
+    if changed == original:
+        changed = original.replace(b"\n", b"\r\n")
+    assert changed != original
+    path.write_bytes(changed)
+    _run(repository, "git", "config", "core.autocrlf", "true")
+    _reject(repository, "source bytes differ")
+
+
 def test_rejects_source_symlink(repository: Path) -> None:
     path = repository / SOURCE_PATHS[0]
     path.unlink()
