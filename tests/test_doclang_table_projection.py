@@ -204,6 +204,24 @@ def test_cell_locations_are_only_supplied_locations() -> None:
         "nonliteral",
         "cell_outside_table",
         "boolean_offset",
+        "row_span",
+        "flag_type",
+        "no_provenance",
+        "table_page",
+        "table_span_start",
+        "table_span_end",
+        "grid_rows",
+        "grid_cols",
+        "blank_table",
+        "table_identity",
+        "table_parent",
+        "table_layer",
+        "table_label",
+        "grid_budget",
+        "grid_boolean",
+        "outside_top",
+        "outside_right",
+        "outside_bottom",
     ],
 )
 def test_ambiguous_or_unsupported_tables_reject(mutation: str) -> None:
@@ -237,8 +255,45 @@ def test_ambiguous_or_unsupported_tables_reject(mutation: str) -> None:
         _table(document)["annotations"] = [{"kind": "description", "text": "inferred"}]
     elif mutation == "cell_outside_table":
         first["bbox"] = {"l": 0, "t": 0, "r": 20, "b": 30, "coord_origin": "TOPLEFT"}
-    else:
+    elif mutation == "boolean_offset":
         first["start_row_offset_idx"] = False
+    elif mutation == "row_span":
+        first["row_span"] = 2
+    elif mutation == "flag_type":
+        first["column_header"] = 1
+    elif mutation == "no_provenance":
+        _table(document)["prov"] = []
+    elif mutation == "table_page":
+        require_object(_rows(_table(document)["prov"])[0], context="prov")["page_no"] = 2
+    elif mutation in ("table_span_start", "table_span_end"):
+        require_object(_rows(_table(document)["prov"])[0], context="prov")["charspan"] = (
+            [1, 0] if mutation == "table_span_start" else [0, 1]
+        )
+    elif mutation == "grid_rows":
+        _rows(data["grid"]).pop()
+    elif mutation == "grid_cols":
+        _rows(_rows(data["grid"])[0]).pop()
+    elif mutation == "blank_table":
+        for value in cells:
+            require_object(value, context="cell")["text"] = ""
+    elif mutation == "table_identity":
+        _table(document)["self_ref"] = "#/tables/1"
+    elif mutation == "table_parent":
+        _table(document)["parent"] = {"$ref": "#/groups/0"}
+    elif mutation == "table_layer":
+        _table(document)["content_layer"] = "furniture"
+    elif mutation == "table_label":
+        _table(document)["label"] = "picture"
+    elif mutation == "grid_budget":
+        data.update(num_rows=8, num_cols=9)
+    elif mutation == "grid_boolean":
+        require_object(_rows(_rows(data["grid"])[0])[0], context="cell")["column_header"] = 1
+    else:
+        box: JsonObject = {"l": 10, "t": 20, "r": 500, "b": 300, "coord_origin": "TOPLEFT"}
+        box[{"outside_top": "t", "outside_right": "r", "outside_bottom": "b"}[mutation]] = (
+            {"outside_top": 19, "outside_right": 501, "outside_bottom": 301}[mutation]
+        )
+        first["bbox"] = box
     with pytest.raises(ValueError, match=f"^{projection.ERROR}$"):
         _project(document)
 
@@ -257,3 +312,62 @@ def test_spanned_cell_is_not_repeated_in_derived_text() -> None:
     assert result["derived_text"].startswith("Merged header\t\tUnit\tRecorded\n")
     table = require_object(_rows(result.get("tables"))[0], context="table")
     assert len(_rows(table["cells"])) == 11 and table["grid_slots"] == 12
+
+def test_mixed_body_order_preserves_global_cell_offsets() -> None:
+    document = _document()
+    document["texts"] = [
+        {
+            "self_ref": "#/texts/0",
+            "parent": {"$ref": "#/body"},
+            "children": [],
+            "content_layer": "body",
+            "label": "text",
+            "prov": [
+                {
+                    "page_no": 1,
+                    "bbox": {"l": 10, "t": 2, "r": 40, "b": 10, "coord_origin": "TOPLEFT"},
+                    "charspan": [0, 6],
+                }
+            ],
+            "orig": "Before",
+            "text": "Before",
+        }
+    ]
+    body = require_object(document["body"], context="body")
+    body["children"] = [{"$ref": "#/texts/0"}, {"$ref": "#/tables/0"}]
+    result = _project(document)
+    table = require_object(_rows(result.get("tables"))[0], context="table")
+    first = require_object(_rows(table["cells"])[0], context="cell")
+    assert result["derived_text"].startswith("Before\nPerson\t")
+    assert table["start_byte"] == first["start_byte"] == 7
+    body["children"] = [{"$ref": "#/tables/0"}, {"$ref": "#/texts/0"}]
+    reversed_result = _project(document)
+    reversed_table = require_object(_rows(reversed_result.get("tables"))[0], context="table")
+    assert reversed_result["derived_text"].endswith("\nBefore")
+    assert reversed_table["start_byte"] == 0
+
+
+def test_raw_cell_permutation_keeps_grid_order_and_original_references() -> None:
+    document = _document()
+    expected = _project(document)["derived_text"]
+    _rows(_data(document)["table_cells"]).reverse()
+    result = _project(document)
+    assert result["derived_text"] == expected
+    table = require_object(_rows(result.get("tables"))[0], context="table")
+    first = require_object(_rows(table["cells"])[0], context="cell")
+    assert first["source_ref"] == "#/tables/0/data/table_cells/11"
+
+
+@pytest.mark.parametrize("text", ["µg", "e\u0301", "line\nbreak", "inside\ttab"])
+def test_literal_cell_text_is_not_repaired(text: str) -> None:
+    document = _document()
+    data = _data(document)
+    cell = require_object(_rows(data["table_cells"])[6], context="cell")
+    cell["text"] = text
+    _rows(_rows(data["grid"])[1])[2] = copy.deepcopy(cell)
+    result = _project(document)
+    table = require_object(_rows(result.get("tables"))[0], context="table")
+    projected = require_object(_rows(table["cells"])[6], context="cell")
+    start, end = projected["start_byte"], projected["end_byte"]
+    assert isinstance(start, int) and isinstance(end, int)
+    assert result["derived_text"].encode()[start:end].decode() == text

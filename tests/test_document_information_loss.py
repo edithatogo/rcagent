@@ -95,8 +95,8 @@ def test_duplicate_reference_occurrences_keep_their_multiplicity() -> None:
     assert _metric(result, "quantity_value")["lost"] == 1
 
 
-FIRST = '[RN A] performed "first" at 2024-04-14T09:00Z.'
-SECOND = '[RN A] performed "second" at 2024-04-14T10:00Z.'
+FIRST = '[RN A] performed "first" at 2024-04-14T09:00+00:00.'
+SECOND = '[RN A] performed "second" at 2024-04-14T10:00+00:00.'
 
 
 def test_reordering_source_lines_does_not_change_event_chronology() -> None:
@@ -171,7 +171,8 @@ def test_multibyte_derivative_has_fresh_verified_spans() -> None:
     observation = require_object(observations[0], context="observation")
     raw = original.replace("Café", "Cafe").encode()
     start, end = observation["start_byte"], observation["end_byte"]
-    assert isinstance(start, int) and isinstance(end, int)
+    assert isinstance(start, int)
+    assert isinstance(end, int)
     assert raw[start:end].decode() == observation["text"]
 
 
@@ -208,3 +209,59 @@ def test_missing_completed_output_rejects_inconsistent_status() -> None:
             derived_sha256=None,
             case_id="synthetic",
         )
+
+
+def test_z_suffix_is_outside_d1_clock_recognition_and_is_not_silently_repaired() -> None:
+    text = FIRST.replace("+00:00", "Z") + "\n" + SECOND.replace("+00:00", "Z")
+    result = _compare(text, text, chronology=True)
+    assert _metric(result, "clock")["reference"] == 0
+    assert _metric(result, "clock")["retention_fraction"] is None
+    assert _row(result, "chronology")["retained_pairs"] == 1
+
+
+def test_unknown_chronology_becoming_known_is_a_certainty_change() -> None:
+    original = FIRST.replace("2024-04-14T09:00+00:00", "unknown") + "\n" + SECOND
+    result = _compare(original, FIRST + "\n" + SECOND, chronology=True)
+    assert _row(result, "chronology")["certainty_changes"] == 1
+    assert _row(result, "chronology")["lost_pairs"] == 1
+
+
+def test_absent_and_duplicate_derivative_timeline_preserve_pair_denominator() -> None:
+    original = FIRST + "\n" + SECOND
+    absent = _row(_compare(original, None, status="missing", chronology=True), "chronology")
+    assert absent["status"] == "derived_unavailable"
+    assert absent["lost_pairs"] == 1
+    ambiguous = _row(_compare(original, FIRST + "\n" + FIRST, chronology=True), "chronology")
+    assert ambiguous["status"] == "derived_identity_ambiguous"
+    assert ambiguous["unscorable_pairs"] == 1
+
+
+def test_no_reference_timeline_pairs_does_not_claim_chronological_accuracy() -> None:
+    result = _compare("Administrative checklist completed.", FIRST, chronology=True)
+    assert _row(result, "chronology")["status"] == "no_reference_pairs"
+    assert _row(result, "chronology")["reference_pairs"] == 0
+
+
+def test_linkage_rejection_is_retained_as_unavailable_with_reference_pairs() -> None:
+    result = _compare(FIRST + "\n" + SECOND, "\n".join([FIRST] * 17), chronology=True)
+    assert _row(result, "chronology")["status"] == "derived_unavailable"
+    assert _row(result, "chronology")["lost_pairs"] == 1
+
+
+@pytest.mark.parametrize("raw", [b"", b"\xff", b"x" * 65_537, bytearray(b"text")])
+def test_invalid_reference_bytes_reject(raw: object) -> None:
+    expected = sha256(raw).hexdigest() if isinstance(raw, (bytes, bytearray)) else ""
+    with pytest.raises(ValueError, match="invalid synthetic document comparison"):
+        compare_document_text(
+            raw,
+            None,
+            reference_sha256=expected,
+            derived_sha256=None,
+            case_id="synthetic",
+            extraction_status="missing",
+        )
+
+
+def test_missing_status_with_supplied_text_rejects() -> None:
+    with pytest.raises(ValueError, match="invalid synthetic document comparison"):
+        _compare("Pulse was 90 bpm.", "Pulse was 90 bpm.", status="missing")
