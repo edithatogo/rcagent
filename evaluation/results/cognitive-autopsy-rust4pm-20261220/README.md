@@ -35,7 +35,11 @@ from these focused results.
   path is environment-specific; use the identical artifact hash when adapting it.
 - upstream-reference-LICENSE-MIT.txt: the complete licence for the model-topology
   adaptation. No upstream binary, dataset or nonpublic source is redistributed.
-- panel/: separately attributed three-role agent reviews, once completed.
+- panel/: unchanged acceptance, evidence-integrity and safety/privacy agent
+  reviews, all complete with no unresolved finding at the listed source/test
+  bytes. Acceptance independently reran the 38 focused tests; no reviewer reran
+  the native controls. The evidence-integrity reviewer independently recomputed
+  the source/fixture identities and all six result/projection/receipt bindings.
 
 ## Runtime
 
