@@ -381,6 +381,17 @@ def audit_rows(values):
         "unique_identifiers": len({row["Text ID"] for row in rows}),
         "error_flag_counts": dict(flags),
         "error_type_counts": dict(types),
+        "clean_reference_field_patterns": {
+            source: {
+                "NA": sum(row[target] == "NA" for row in rows if row["Error Flag"] == "0"),
+                "NA.": sum(row[target] == "NA." for row in rows if row["Error Flag"] == "0"),
+                "other": sum(
+                    row[target] not in {"NA", "NA."} for row in rows if row["Error Flag"] == "0"
+                ),
+            }
+            for source, target in zip(COLUMNS, PRIOR_COLUMNS, strict=True)
+            if source in {"error_type", "error_sentence", "corrected_sentence", "corrected_text"}
+        },
         "checks": dict(counts),
         "exact_predictor_duplicate_groups": len(duplicate_groups),
         "rows_in_exact_predictor_duplicate_groups": sum(

@@ -1,0 +1,94 @@
+{
+  "schema_version": "track12-research-audit-validation-1.0",
+  "date": "2026-12-20",
+  "source_blobs": {
+    "audit_fixed_ms_train.py": {
+      "git_blob_sha": "9d5b30071f3c1b1f07bb6a4a3e22d279cfddd053",
+      "sha256": "67d8b1f11c25d62932930608fcc77ee17028f0bf7c3283e0a4956294713750b0"
+    },
+    "test_audit_fixed_ms_train.py": {
+      "git_blob_sha": "90853534df5c4c20c32f6e52ac7be3f180f8a0af",
+      "sha256": "fbd1ed9d8aae364e9f14bdd3b76399152e2215e63243572ed3e204b5891c7c7d"
+    }
+  },
+  "test_first_commit": "b20ae636c9a8abdd7de5b6836109a05014237ba9",
+  "missing_module_red": {
+    "chunk_id": "838ed1",
+    "wall_time_seconds": 0.147911301,
+    "exit_code": 1,
+    "original_token_count": 236,
+    "output": "test_audit_fixed_ms_train (unittest.loader._FailedTest.test_audit_fixed_ms_train) ... ERROR\n\n======================================================================\nERROR: test_audit_fixed_ms_train (unittest.loader._FailedTest.test_audit_fixed_ms_train)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_audit_fixed_ms_train\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rcagent-medec-fixed-audit/test_audit_fixed_ms_train.py\", line 14, in <module>\n    import audit_fixed_ms_train as audit\nModuleNotFoundError: No module named 'audit_fixed_ms_train'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+  },
+  "clean_convention_red": {
+    "chunk_id": "366862",
+    "wall_time_seconds": 0.597988511,
+    "exit_code": 1,
+    "original_token_count": 491,
+    "output": ".F\n=================================== FAILURES ===================================\n____ AuditTests.test_clean_reference_conventions_are_counted_without_repair ____\n\nself = <test_audit_fixed_ms_train.AuditTests testMethod=test_clean_reference_conventions_are_counted_without_repair>\n\n    def test_clean_reference_conventions_are_counted_without_repair(self) -> None:\n        item = row()\n        item[\"error_sentence\"] = \"NA.\"\n        item[\"corrected_sentence\"] = \"NA.\"\n        item[\"corrected_text\"] = \"unrecognised synthetic marker\"\n        before = json.dumps(item, sort_keys=True)\n        result, inventory = audit.audit_rows([item])\n        assert result[\"checks\"][\"clean_reference_sentinel_rows\"] == 0\n>       assert result[\"clean_reference_field_patterns\"][\"error_type\"] == {\"NA\": 1, \"NA.\": 0, \"other\": 0}\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'clean_reference_field_patterns'\n\ntest_audit_fixed_ms_train.py:142: KeyError\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_audit_fixed_ms_train.py::AuditTests::test_clean_reference_conventions_are_counted_without_repair\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed, 1 warning in 0.18s\n"
+  },
+  "final_results": {
+    "tests": {
+      "chunk_id": "294483",
+      "wall_time_seconds": 0.703080274,
+      "exit_code": 0,
+      "original_token_count": 203,
+      "output": ".........                                                            [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n9 passed, 1 warning, 4 subtests passed in 0.18s\n"
+    },
+    "tests_optimized": {
+      "chunk_id": "6687a7",
+      "wall_time_seconds": 0.000027951,
+      "exit_code": 0,
+      "original_token_count": 313,
+      "output": ".........                                                            [100%]\n=============================== warnings summary ===============================\n../../workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1508\n  /workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1508: PytestConfigWarning: assertions not in test modules or plugins will be ignored because assert statements are not executed by the underlying Python interpreter (are you using python -O?)\n  \n    self._warn_about_missing_assertion(mode)\n\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n9 passed, 2 warnings, 4 subtests passed in 0.83s\n"
+    },
+    "ruff": {
+      "chunk_id": "430aa1",
+      "wall_time_seconds": 0.000041118,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    "format": {
+      "chunk_id": "d3fd8a",
+      "wall_time_seconds": 0.000100475,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "2 files already formatted\n"
+    },
+    "ty": {
+      "chunk_id": "ac542b",
+      "wall_time_seconds": 0.160942055,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    "bandit": {
+      "chunk_id": "3cd513",
+      "wall_time_seconds": 0.236197138,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "vulture": {
+      "chunk_id": "60a408",
+      "wall_time_seconds": 0.0232118,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "commands": {
+    "tests": "python -m pytest -q -p no:cacheprovider test_audit_fixed_ms_train.py",
+    "tests_optimized": "python -O -m pytest -q -p no:cacheprovider test_audit_fixed_ms_train.py",
+    "ruff": "ruff check --config <unchanged base pyproject.toml> audit_fixed_ms_train.py test_audit_fixed_ms_train.py",
+    "format": "ruff format --check --config <unchanged base pyproject.toml> audit_fixed_ms_train.py test_audit_fixed_ms_train.py",
+    "ty": "PYTHONPATH=<temporary pyarrow site> ty check --python <existing pytest venv python> audit_fixed_ms_train.py test_audit_fixed_ms_train.py",
+    "bandit": "bandit -q audit_fixed_ms_train.py",
+    "vulture": "vulture audit_fixed_ms_train.py test_audit_fixed_ms_train.py --min-confidence 100"
+  },
+  "initial_findings": {
+    "ruff": "Inherited lambda style and unittest assertions were converted to functions and the existing pytest conventions; final scope passes unchanged configuration.",
+    "ty": "Initial wrong Python environment could not find pytest; the correct existing venv was selected. BytesIO.read override accepts int|None as required; no suppression was added."
+  },
+  "scope": "Nine synthetic guard/accounting tests plus four parameter subtests; exact complete training audit separately retained. Research artifact lies outside repository basedpyright include roots; no strict/full repository/current-head hosted pass is claimed."
+}

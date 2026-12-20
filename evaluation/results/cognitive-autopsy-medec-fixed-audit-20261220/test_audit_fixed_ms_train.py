@@ -139,9 +139,21 @@ class AuditTests(unittest.TestCase):
         before = json.dumps(item, sort_keys=True)
         result, inventory = audit.audit_rows([item])
         assert result["checks"]["clean_reference_sentinel_rows"] == 0
-        assert result["clean_reference_field_patterns"]["error_type"] == {"NA": 1, "NA.": 0, "other": 0}
-        assert result["clean_reference_field_patterns"]["error_sentence"] == {"NA": 0, "NA.": 1, "other": 0}
-        assert result["clean_reference_field_patterns"]["corrected_text"] == {"NA": 0, "NA.": 0, "other": 1}
+        assert result["clean_reference_field_patterns"]["error_type"] == {
+            "NA": 1,
+            "NA.": 0,
+            "other": 0,
+        }
+        assert result["clean_reference_field_patterns"]["error_sentence"] == {
+            "NA": 0,
+            "NA.": 1,
+            "other": 0,
+        }
+        assert result["clean_reference_field_patterns"]["corrected_text"] == {
+            "NA": 0,
+            "NA.": 0,
+            "other": 1,
+        }
         assert len(inventory) == 1
         assert json.dumps(item, sort_keys=True) == before
         assert "unrecognised synthetic marker" not in json.dumps([result, inventory])

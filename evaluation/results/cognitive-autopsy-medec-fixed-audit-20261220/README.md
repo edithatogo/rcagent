@@ -1,0 +1,40 @@
+# Corrected MEDEC-MS training acquisition and audit
+
+The exact public corrected-format training payload at `mkieffer/MEDEC-MS@b7427f3f80c36f5a4f81173ff6e28bb333156db5` was acquired and verified: **1,895,954 bytes**, SHA-256 `6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34`. All **2,189 rows** are retained. Raw narratives and references remain in private local scratch; only code, aggregate counts and complete inventory fingerprints are published.
+
+This is a distinct corrected-format condition. The [original authors' pinned README](https://github.com/abachaa/MEDEC/blob/e9173f861b39706946b6a127394992c00535b1e3/README.md) recommends their original release for comparison with published results and separately links the corrected mirror. Public MS access and CC-BY-4.0 do not grant controlled UW access; no UW payload was requested. Attribution: Ben Abacha et al., *MEDEC: A Benchmark for Medical Error Detection and Correction in Clinical Notes*, Findings of ACL 2025, pp.22539–22550; corrected-format mirror by Max Kieffer.
+
+## Observed comparison
+
+The original values below come from the retained [PR #300 receipt](https://github.com/edithatogo/rcagent/blob/70b0355d10b51ef6ce3bd9892888e1392a78481b/evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train.json). Its CSV audit was not rerun. Equal aggregate counts do not prove row-level identity or reference equivalence.
+
+| Check | Original-author training | Corrected-format training |
+| --- | ---: | ---: |
+| All rows / error / clean | 2,189 / 1,219 / 970 | 2,189 / 1,219 / 970 |
+| Noncontiguous numbering rows | 2 | 0 |
+| Rows with nonnumbered continuation lines | 336 | 0 |
+| Exact one-replacement reconstruction mismatches | 180 | 7 |
+| Mismatches remaining after recorded whitespace/NFKC check | 13 | 6 |
+| Corrected sentence absent from corrected text | 0 | 2 |
+| Reference-masked candidate pairs | 460 | 495 |
+| Candidate components | 1,729 | 1,694 |
+
+The corrected release also changes the clean-reference convention: all 970 clean rows use `NA.` in the error and corrected sentence fields. Corrected text is `NA` for 969 rows and an unclassified other value for one. The inherited original all-`NA` sentinel check is therefore zero; that result describes formatting, not medical incorrectness. No reference was repaired and no row was removed.
+
+All exact predictor hashes remain distinct. Reference-masked context matching nevertheless finds 495 candidate pairs, plus 1,199 singletons. These are curation candidates, not authoritative MedQA parent families or evidence of split independence.
+
+## Reproduction and validation
+
+The dataset-specific script adapts the prior original-author audit's deterministic checks, uses the declared pipe grammar and preserves every native row in a private digest inventory. It verifies the complete pinned bytes before parsing and after auditing, enforces expected primitive schema and bounded rows/strings, and uses the standard library for scoring and candidate components. Official PyArrow 26.0.1 was temporarily installed outside the repository to read Parquet; its exact wheel hash and Apache-2.0 metadata are retained. No project dependency or general ingestion framework is added.
+
+`tests-first-red.json` records the missing-module failure; `clean-convention-red.json` records the later missing-count failure. Final **9 tests and 4 parameter subtests pass**, both normally and under Python `-O`. Ruff check/format, ty, Bandit and Vulture pass. The final complete `-O` audit returned zero in **1.130349 seconds**, with unchanged source bytes and the same complete inventory hash as the initial full audit. Exact outputs and source hashes are in `validation.json` and `medec-fixed-ms-train.json`. The repository's strict include roots do not cover this research artifact; no strict/full repository or hosted pass is claimed.
+
+A reproducible invocation after obtaining the exact public file is:
+
+```sh
+PYTHONPATH=/absolute/temporary/pyarrow-site python -O audit_fixed_ms_train.py /absolute/private/train.parquet
+```
+
+## Admission boundary
+
+Acquisition and aggregate ingestion audit are complete. Collection/evaluation admission remains held for the retained correction/reference anomalies, explicit clean-sentinel policy, authoritative family mapping, and train/development/test independence. No held-out payload, model call, clinical deployment, ethics change or protected frozen study was involved. Binary medical-error references are not three-way semantic-support gold labels. Three-role review and current-head receiving are separate gates.
