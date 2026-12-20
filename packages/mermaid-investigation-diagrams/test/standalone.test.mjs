@@ -74,6 +74,22 @@ test('standalone SVG retains local marker fragments and literal evidence without
  assert.match(doc.querySelector('desc').textContent,/https:\/\/example.org\/evidence/);
 });
 
+test('standalone SVG admits the pinned native renderer text styles without changing text',()=>{
+ const doc=documentFor('<text font-style="normal"><tspan><tspan class="text-inner-tspan" font-style="normal" font-weight="normal">Supplied account:</tspan><tspan class="text-inner-tspan" font-style="italic" font-weight="normal"> unresolved</tspan></tspan></text>');
+ const before=new dom.window.XMLSerializer().serializeToString(doc);
+ assertStandaloneSvg(doc);
+ assert.equal(doc.querySelector('text').textContent,'Supplied account: unresolved');
+ assert.deepEqual([...doc.querySelectorAll('.text-inner-tspan')].map(n=>n.getAttribute('font-style')),['normal','italic']);
+ assert.equal(new dom.window.XMLSerializer().serializeToString(doc),before);
+});
+
+test('native text-style admission remains limited to supported values and text elements',()=>{
+ for(const body of ['<text font-style="bold">Account</text>','<tspan font-style="oblique">Account</tspan>','<rect font-style="italic"/>']) {
+  assert.throws(()=>assertStandaloneSvg(documentFor(body)),/unsupported font-style declaration/);
+ }
+ assert.throws(()=>assertStandaloneSvg(documentFor('<text unsupported-presentation="normal">Account</text>')),/unsupported attribute: unsupported-presentation/);
+});
+
 test('actual Mermaid output from both themes passes the supplied standalone boundary for every extension',async()=>{
  const examples=new URL('../examples/',import.meta.url);
  const names=(await readdir(examples)).filter(name=>name.endsWith('.mmd')).sort();
