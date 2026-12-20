@@ -1,0 +1,16 @@
+env -u PYTHONPATH /workspace/scratch/51363720efb5/venv/bin/python - <<'PY'
+import hashlib,json,time
+from pathlib import Path
+from tools.cognitive_autopsy_rust4pm import align_synthetic_trace
+from tools.evidence_core import fingerprint
+data=json.loads(Path('tests/fixtures/cognitive_autopsy_rust4pm_controls.json').read_text())
+control=next(x for x in data['controls'] if x['attempt_id']=='runtime-unavailable')
+started=time.perf_counter()
+report=align_synthetic_trace(data['case'],data['manifest'],expected_fingerprint=fingerprint(data['manifest']),attempt_id=control['attempt_id'],max_states=control['max_states'])
+elapsed=time.perf_counter()-started
+out={'control':control,'expectation_met':report['status']=='runtime_unavailable' and report['engine_attempt_count']==0,'elapsed_seconds':elapsed,'receipt':report,'environment_profile':'existing-interpreter-without-optional-wheel-path','adapter_sha256':hashlib.sha256(Path('tools/cognitive_autopsy_rust4pm.py').read_bytes()).hexdigest()}
+Path('/tmp/caw17-unavailable-initial.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')
+print(json.dumps({'status':report['status'],'planned':report['planned_trace_count'],'native_calls':report['engine_attempt_count'],'seconds':elapsed,'expectation_met':out['expectation_met'],'receipt':'/tmp/caw17-unavailable-initial.json'}))
+if not out['expectation_met']:
+    raise SystemExit(1)
+PY

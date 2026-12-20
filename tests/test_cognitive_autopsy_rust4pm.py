@@ -59,9 +59,7 @@ class FakeNative:
         self.result: object = json.dumps(NATIVE_RESULT)
         self.failure: Exception | None = None
 
-    def call_binding(
-        self, name: str, arguments: str, threads: int, progress: object
-    ) -> object:
+    def call_binding(self, name: str, arguments: str, threads: int, progress: object) -> object:
         self.calls.append((name, arguments, threads, progress))
         if self.failure is not None:
             raise self.failure
@@ -75,7 +73,11 @@ def native(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> FakeNative:
     fake = FakeNative(binary)
     monkeypatch.setattr(adapter, "NATIVE_SIZE", binary.stat().st_size)
     monkeypatch.setattr(adapter, "NATIVE_SHA256", sha256(binary.read_bytes()).hexdigest())
-    monkeypatch.setattr(adapter, "import_module", lambda _name: fake)
+
+    def load_fake(_name: str) -> FakeNative:
+        return fake
+
+    monkeypatch.setattr(adapter, "import_module", load_fake)
     return fake
 
 
@@ -98,14 +100,20 @@ def test_binds_all_visible_evidence_and_only_sends_ordered_activities(native: Fa
     assert request["trace"] == ["a", "b", "e"]
     assert request["net"] == adapter.synthetic_reference()
     assert set(request) == {"net", "trace", "options"}
-    assert threads == 1 and progress is None
-    assert "trace-case" not in raw and "reviewer" not in raw
+    assert threads == 1
+    assert progress is None
+    assert "trace-case" not in raw
+    assert "reviewer" not in raw
     assert obj(request["options"]) == {
         "cost_fn": {
-            "model_move_cost": 1, "log_move_cost": 1,
-            "sync_move_cost": 0, "silent_move_cost": 0,
+            "model_move_cost": 1,
+            "log_move_cost": 1,
+            "sync_move_cost": 0,
+            "silent_move_cost": 0,
         },
-        "max_states": 10_000, "max_memory_mib": 16, "retry_out_of_memory": False,
+        "max_states": 10_000,
+        "max_memory_mib": 16,
+        "retry_out_of_memory": False,
     }
     assert report["receipt_fingerprint"] == fingerprint(
         {k: v for k, v in report.items() if k != "receipt_fingerprint"}
@@ -122,8 +130,14 @@ def test_reference_is_copied_and_matches_published_handmade_topology() -> None:
     transitions = model["transitions"]
     assert is_array(transitions)
     assert [(obj(t)["name"], obj(t)["label"]) for t in transitions] == [
-        ("ta", "a"), ("tb", "b"), ("tc", "c"), ("skip1", None),
-        ("td", "d"), ("skip2", None), ("loop", None), ("te", "e"),
+        ("ta", "a"),
+        ("tb", "b"),
+        ("tc", "c"),
+        ("skip1", None),
+        ("td", "d"),
+        ("skip2", None),
+        ("loop", None),
+        ("te", "e"),
     ]
     assert obj(transitions[6])["inputs"] == [[3, 1]]
     assert obj(transitions[6])["outputs"] == [[1, 1]]
@@ -154,7 +168,8 @@ def fresh_manifest(case: JsonObject) -> JsonObject:
         "source_view_fingerprint": packet["view_fingerprint"],
         "annotations": [
             {
-                "event_id": e["event_id"], "event_binding_id": e["binding_id"],
+                "event_id": e["event_id"],
+                "event_binding_id": e["binding_id"],
                 "occurrence": "asserted_occurrence",
                 "candidate_activities": [{"e0": "a", "e1": "b", "e2": "e"}[e["event_id"]]],
             }
@@ -195,17 +210,20 @@ def test_stale_binding_is_opaque_and_keeps_planned_denominator(native: FakeNativ
 @pytest.mark.parametrize("states", [True, 0, -1, 10_001, "100"])
 def test_resource_profile_rejects_unbounded_or_wrong_limits(states: object) -> None:
     case, manifest = fixture()
-    with pytest.raises(ValueError, match="^invalid synthetic alignment attempt$"):
+    with pytest.raises(ValueError, match=r"^invalid synthetic alignment attempt$"):
         adapter.align_synthetic_trace(
-            case, manifest, expected_fingerprint=fingerprint(manifest),
-            attempt_id="bad-limits", max_states=states,
+            case,
+            manifest,
+            expected_fingerprint=fingerprint(manifest),
+            attempt_id="bad-limits",
+            max_states=states,
         )
 
 
 @pytest.mark.parametrize("identifier", ["", "x" * 129, 42])
 def test_attempt_identity_must_be_bounded(identifier: object) -> None:
     case, manifest = fixture()
-    with pytest.raises(ValueError, match="^invalid synthetic alignment attempt$"):
+    with pytest.raises(ValueError, match=r"^invalid synthetic alignment attempt$"):
         adapter.align_synthetic_trace(
             case, manifest, expected_fingerprint=fingerprint(manifest), attempt_id=identifier
         )
@@ -242,10 +260,16 @@ def test_mismatched_runtime_never_calls(
     elif failure == "path":
         native.__file__ = "/missing/PRIVATE_SENTINEL"
     else:
-        monkeypatch.setattr(adapter, "import_module", lambda _name: SimpleNamespace(
-            __version__="0.7.1", __variant__="default", __file__=native.__file__,
-            call_binding=None,
-        ))
+
+        def broken(_name: str) -> SimpleNamespace:
+            return SimpleNamespace(
+                __version__="0.7.1",
+                __variant__="default",
+                __file__=native.__file__,
+                call_binding=None,
+            )
+
+        monkeypatch.setattr(adapter, "import_module", broken)
     case, manifest = fixture()
     report = run(case, manifest)
     assert report["status"] == "runtime_mismatch"
@@ -270,14 +294,18 @@ def test_native_failures_stay_in_denominator(
     report = run(case, manifest)
     assert report["status"] == status
     assert report["planned_trace_count"] == report["engine_attempt_count"] == 1
-    assert report["aligned_trace_count"] == 0 and report["native_result"] is None
+    assert report["aligned_trace_count"] == 0
+    assert report["native_result"] is None
     assert "PRIVATE_SENTINEL" not in json.dumps(report)
 
 
 @pytest.mark.parametrize(
     "bad_result",
     [
-        None, "not-json", "x" * 65_537, "[]",
+        None,
+        "not-json",
+        "x" * 65_537,
+        "[]",
         '{"cost":true,"states_visited":4,"moves":[]}',
         '{"cost":-1,"states_visited":4,"moves":[]}',
         '{"cost":0,"states_visited":-1,"moves":[]}',
@@ -285,14 +313,13 @@ def test_native_failures_stay_in_denominator(
         '{"cost":0,"states_visited":4,"moves":{},"extra":"PRIVATE_SENTINEL"}',
     ],
 )
-def test_malformed_native_results_are_not_success(
-    bad_result: object, native: FakeNative
-) -> None:
+def test_malformed_native_results_are_not_success(bad_result: object, native: FakeNative) -> None:
     native.result = bad_result
     case, manifest = fixture()
     report = run(case, manifest)
     assert report["status"] == "invalid_engine_result"
-    assert report["engine_attempt_count"] == 1 and report["aligned_trace_count"] == 0
+    assert report["engine_attempt_count"] == 1
+    assert report["aligned_trace_count"] == 0
     assert report["native_result"] is None
     assert "PRIVATE_SENTINEL" not in json.dumps(report)
 
@@ -323,16 +350,19 @@ def test_positive_cost_is_deviation_from_this_model_only(native: FakeNative) -> 
     annotations = manifest["annotations"]
     assert is_array(annotations)
     obj(annotations[1])["candidate_activities"] = ["z"]
-    native.result = json.dumps({
-        "cost": 1, "states_visited": 4,
-        "moves": [
-            {"SyncMove": {"transition": 0, "trace_event_index": 0, "label": "a"}},
-            {"LogMove": {"trace_event_index": 1}},
-            {"ModelMove": {"transition": 3}},
-            {"ModelMove": {"transition": 5}},
-            {"SyncMove": {"transition": 7, "trace_event_index": 2, "label": "e"}},
-        ],
-    })
+    native.result = json.dumps(
+        {
+            "cost": 1,
+            "states_visited": 4,
+            "moves": [
+                {"SyncMove": {"transition": 0, "trace_event_index": 0, "label": "a"}},
+                {"LogMove": {"trace_event_index": 1}},
+                {"ModelMove": {"transition": 3}},
+                {"ModelMove": {"transition": 5}},
+                {"SyncMove": {"transition": 7, "trace_event_index": 2, "label": "e"}},
+            ],
+        }
+    )
     report = run(case, manifest)
     assert report["status"] == "aligned"
     assert obj(report["native_result"])["cost"] == 1
