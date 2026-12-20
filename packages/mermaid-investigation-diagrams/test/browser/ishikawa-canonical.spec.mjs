@@ -103,7 +103,7 @@ for (const theme of ['default','dark']) test('Ishikawa native candidate and expl
     const descriptionId = await svg.getAttribute('aria-describedby');
     await expect(svg.locator('desc[id="'+descriptionId+'"]')).toContainText(view.reading_json);
     await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
-    await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(view.reading,null,2));
+    await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(JSON.parse(view.reading_json), null, 2));
     for (const limitation of view.limitations) await expect(page.locator('#reading-alternative')).toContainText(limitation);
     if (name === 'ishikawa.json') {
       await expect(svg.locator('.ishikawa')).toHaveCount(1);

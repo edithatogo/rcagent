@@ -43,7 +43,7 @@ for (const { filename, view } of fixtures) for (const theme of ['default', 'dark
       .toEqual(view.reading.relationships.map(e => normalise(e.meaning)).sort());
     expect(JSON.parse(await svg.locator('desc[data-canonical-view]').textContent())).toEqual(view);
     await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
-    await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(view.reading, null, 2));
+    await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(JSON.parse(view.reading_json), null, 2));
     for (const limitation of view.limitations) await expect(page.locator('#reading-alternative')).toContainText(limitation);
     for (let step = 0; step < 4; step++) await page.keyboard.press('Tab');
     await expect(page.locator('#diagram-viewport')).toBeFocused();
