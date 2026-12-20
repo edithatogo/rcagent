@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "reviewer": {
+    "class": "agent",
+    "identity": "/root/scoring",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false
+  },
+  "findings": [],
+  "disagreement": [],
+  "reviewer_runtime": false,
+  "limitations": [
+    "Attributed agent review, not independent human adjudication.",
+    "Required full current-head hosted receiving remains separate.",
+    "Original empirical, clinical, data-rights and family/reference qualifications remain held."
+  ],
+  "schema_version": "caw09-acceptance-typing-followup-1.0",
+  "pull_request": 292,
+  "role": "acceptance",
+  "prior_review_blob_sha": "63e2fa1c212ecc7aae91f31674b840118d70550c",
+  "reviewed_revision": "35b4f7daa9a64c21df23746713850a697258279b",
+  "input_blobs": {
+    "tools/cognitive_autopsy_support.py": "b56c09d461bc197e6c90451178c6389b79f3c52e",
+    "tests/test_cognitive_autopsy_support.py": "7bb6c50de8e5dc51febce058c88ad462a1e49a1b",
+    "evaluation/results/cognitive-autopsy-support-20261220/validation-typing-final.json": "e4dbee52a1b8aee8cc6b9fef28d493d70804f466"
+  },
+  "instructions": "Check the final strict-typing repair against the previously accepted support scope and exact-formatting review; preserve source witness, complete evidence conflict scan and diagnostic-control isolation.",
+  "method": "Read the exact commit's source/test diff and validation receipt. Fetched the parent's files and independently confirmed they are the earlier reviewed d299cb8 source and4e9f194 tests.",
+  "observations": [
+    "Existing list/object TypeGuards now precede exact builtin validation and preserve cardinality/resource limits.",
+    "The redundant str isinstance check is removed after exact str validation; other numeric bounds and native type restrictions remain.",
+    "One test accumulator receives an explicit list[list[JsonObject]] annotation without changing its assertions.",
+    "Cited matching witnesses, all-visible conflict checks, three-way support labels, failed-attempt denominators and source-hash-free diagnostic controls are unchanged."
+  ],
+  "execution_attribution": {
+    "observer": "/root/support",
+    "tests_passed": 61,
+    "seconds": 14.85,
+    "combined_coverage_percent": 93.73134328358209,
+    "strict": {
+      "version": "1.40.2",
+      "errors": 0,
+      "warnings": 0,
+      "files": 2,
+      "seconds": 5.346
+    },
+    "reviewer_rerun": false
+  },
+  "disposition": "No new source-level acceptance finding. Earlier scoped acceptance extends to the exact strict-passing source/test blobs; author execution is separately attributed and full receiving/scientific gates remain."
+}

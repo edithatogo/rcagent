@@ -33,6 +33,24 @@
       "role": "safety_privacy_formatting_followup",
       "path": "panel/safety-privacy-formatting-followup.json",
       "reviewed_revision": "30fa9f45bdec70791d54ee7ef6d0836c454e8c22"
+    },
+    {
+      "role": "acceptance_typing_followup",
+      "path": "panel/acceptance-typing-followup.json",
+      "blob_sha": "0e88b0560795fe7ea66633cc52e697ad2e895aaf",
+      "reviewed_revision": "35b4f7daa9a64c21df23746713850a697258279b"
+    },
+    {
+      "role": "evidence_integrity_typing_followup",
+      "path": "panel/evidence-integrity-typing-followup.json",
+      "blob_sha": "ac698cda917aaed1ca40a29a8be7c369cb76a7a3",
+      "reviewed_revision": "35b4f7daa9a64c21df23746713850a697258279b"
+    },
+    {
+      "role": "safety_privacy_typing_followup",
+      "path": "panel/safety-privacy-typing-followup.json",
+      "blob_sha": "739766046aabc8314822c49a7a8cbc93b77cbf92",
+      "reviewed_revision": "35b4f7daa9a64c21df23746713850a697258279b"
     }
   ],
   "review_mode": "Three separately attributed agent roles; not independent human review. Correlated errors are possible.",
@@ -42,10 +60,9 @@
   "current_source_blob": "b56c09d461bc197e6c90451178c6389b79f3c52e",
   "current_test_blob": "7bb6c50de8e5dc51febce058c88ad462a1e49a1b",
   "unresolved_gates": [
-    "Exact final TypeGuard/test-annotation followups to original three-role reviews.",
     "Current-head full hosted/receiving repository gates.",
     "Scientific prerequisites in caw09-support-contract.md."
   ],
-  "disposition": "Original three-role findings fixed, exact final scoped execution passes. Final typing followups and current-head receiving gates remain separate.",
+  "disposition": "All three roles reviewed the exact final source/test blobs, earlier findings are fixed and scoped execution passes. No remaining source-level panel finding; full receiving and scientific gates remain separate.",
   "formatting_equivalence": "Acceptance reviewer /root/scoring executed stdlib AST equivalence on old source blob2ff55391934181974d901d8a8db2b32c01213faf and formatted source blobd299cb8fa601a465beda695b3c9d592924847df3: identical_production_ast=true, exit0. See unchanged attributed addendum."
 }

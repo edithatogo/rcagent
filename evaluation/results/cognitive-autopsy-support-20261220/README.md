@@ -13,12 +13,12 @@ The exact final code and test blobs are recorded in `validation-typing-final.jso
 
 ## Evidence history and review
 
-`validation-status.json` retains the first real fixture failure and the corrected61-pass result. `validation-formatted-source.json` and its logs retain the subsequent formatted-source checks and historical wrong-launcher exit137; those failures have not been relabelled successful. `validation-typing-final.json` supplies the final exact-source receipt.
+`validation-status.json` retains the first real fixture failure and the corrected 61-pass result. `validation-formatted-source.json` and its logs retain the subsequent formatted-source checks and historical wrong-launcher exit137; those failures have not been relabelled successful. `validation-typing-final.json` supplies the final exact-source receipt.
 
-Three separately attributed agent roles and their original findings remain unchanged in `panel/`. The source defects involving cited witnesses, escaped-byte budgeting and withheld diagnostic fingerprints were repaired. Final typing followups are additive; panel attribution is separate from author-observed runtime results. Agent reviews can share correlated errors and are not independent human review.
+Three separately attributed agent roles and their original findings remain unchanged in `panel/`. The source defects involving cited witnesses, escaped-byte budgeting and withheld diagnostic fingerprints were repaired. All three final typing followups are retained unchanged and found no new issue; panel attribution is separate from author-observed runtime results. Agent reviews can share correlated errors and are not independent human review.
 
 Current-head full hosted/receiving gates remain separate from these scoped results. No full repository suite pass is claimed.
 
 ## Scientific limits
 
-These are overlapping synthetic engineering tests, not independent scientific samples. No model was executed, empirical threshold calibration established, encoder/neural advantage measured, clinical truth certified or frozen study restarted. The exact comparison, admitted datasets and run prerequisites remain in the contract. No PR289–291 file/ref, repository protection, dependency or shared Track12 plan was changed.
+These are overlapping synthetic engineering tests, not independent scientific samples. No model was executed, empirical threshold calibration established, encoder/neural advantage measured, clinical truth certified or frozen study restarted. The exact comparison, admitted datasets and run prerequisites remain in the contract. No PRs #289–291 file/ref, repository protection, dependency or shared Track 12 plan was changed.
