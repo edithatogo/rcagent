@@ -4,7 +4,39 @@ Historical 17 November publication state (superseded by the current dispatch sec
 
 For that historical increment, the instruction was: continue automatically through DM01, review, bounded rework, exact-head checks and the authorised merge. Record the recommendation, supporting evidence and safe default. Retain owner decision gates for genuinely new data/rights, spend, egress, deployment and irreversible actions. Stop after DM01; the named increment does not start DM02 or execute a model.
 
-## Current dispatch — 30 November 2026
+## Current dispatch — 20 December 2026
+
+The current instruction authorises Ponytail full, test-driven implementation,
+three-role agent review, authorised local compute and free public runners for
+suitable public/synthetic material. Publish implementation PRs for the existing
+integration agents. This dispatch does not authorise this implementation lane to
+merge, prune branches or change protections. It supersedes the historical
+free-public-only restriction for this task; exact candidate rights, assets,
+runtime/device compatibility and privacy admission still precede inference.
+
+The [dated implementation receipt](./implementation-review-20261220.md) and
+[PR #297](https://github.com/edithatogo/rcagent/pull/297) distinguish received
+software, new source, executed development checks and pending qualification.
+Track 17 owns primitives, contracts, execution adapters and generic policy.
+Track 12 retains clinical cognitive-autopsy experiments and semantic-support
+studies. Model runs remain zero in this increment.
+
+PRs #275–276 already delivered explanations and three-target native parity.
+PR #277 delivered the shared operation/status mappings and packaged schemas;
+its source and receiving native/Quality runs passed. PR #283 received the
+existing offline native replay consumer. Reuse those implementations.
+DM02 software-contract receiving is therefore no longer a prerequisite that
+requires duplicate implementation. Model admission and the empirical portions
+of C01–C42 remain downstream work.
+
+The [current candidate assessment](./candidate-review-20261220.md) retains exact
+publisher revisions, licence and resource limits, and both negative Lemmalog
+experiments. The current source/graph/domain rules remain the implementation
+choice. No additional solver is justified by the evidence reviewed here.
+
+The new bounded DM04/DM05/DM06/DM08 source passed 101 tests and six subtests in a cached diagnostic environment. Current consumer execution against the received Linux native binary passed 256 disposition comparisons, 256 explanation-disposition comparisons, 12 independent reason fixtures and nine composition scenarios. These observations do not substitute for the locked full gate or fresh three-platform CI. Exact source hashes, tool versions and limitations are in the dated receipt and machine-readable validation record.
+
+## Historical dispatch — 30 November 2026
 
 The preceding DM01-only instructions are retained as the historical 17 November
 increment. DM01 merged in PR #147 at 96c6fe25ecdaf07875ae205ba74d6404314085f2.
@@ -55,34 +87,34 @@ The first useful sequence is **DM01 → DM02 → (DM03 and DM04) → DM05 → DM
 
 DM01 acceptance: [context and receiving map](./dm01/context-pack.md), [source admission](./dm01/source-admission.md), [frozen study](./dm01/study-protocol.md) and [verification/review receipt](./dm01/verification.md). The original and integrated local full gates retain their historical environment failures. DM01 subsequently passed its delivery gate and merged through PR #147. DM02 isolated companion contracts were subsequently received through PR #153; shared-interface and runtime acceptance remain separate. See [the isolated contract and rollback map](./dm02/contract-mapping.md) and [review-repair receipt](./dm02/review-repair-20261130.md).
 
-- [~] **DM02.1 — Complete request/output schemas.** Convert the documented primitive/envelope design into versioned JSON Schema and checked Python types in coordinator-allocated files. Freeze provider-native versus canonical semantics, status/error precedence, source/view/hash domains, limits, calibration and thresholds. Keep Pydantic optional and avoid changing canonical safety-work records without receiving agreement.
-- [~] **DM02.2 — Write independent contract fixtures first.** Cover C01–C42 in the contract appendix, including missing versus null, `found` just below/equal/above 0.5, exclusive/multi-label probabilities, score direction, unit/date/box validation, unsupported runtime features, timeouts and privacy/authority vetoes. Add Hypothesis combinations that exercise real boundary risks.
-- [~] **DM02.3 — Agree shared mappings and rollback.** The current Track 13/17 integrator allocated and accepted the bounded model-free operation/status mapping on 15 December 2026; see the [current allocation and semantics](./dm02/contract-mapping.md#current-allocation--15-december-2026). Source verification and qualified receiving remain in progress. Production runtime/registry admission is separate; do not infer it from a mapped result or document.
-- [~] **Checkpoint A2.** Validate schemas against independent valid/invalid examples, JSON/links and the dependency graph; review complete error and missing-value behaviour. Run affected existing evidence/port/privacy tests and the applicable full gate. Record exact source bytes, commands, failures and acceptance before parallel implementation.
+- [x] **DM02.1 — Complete request/output schemas.** Received through PR #153, with the later native and shared-mapping extensions received through #275–277.  Convert the documented primitive/envelope design into versioned JSON Schema and checked Python types in coordinator-allocated files. Freeze provider-native versus canonical semantics, status/error precedence, source/view/hash domains, limits, calibration and thresholds. Keep Pydantic optional and avoid changing canonical safety-work records without receiving agreement.
+- [~] **DM02.2 — Write independent contract fixtures first.** Software-contract fixtures are received; empirical C01–C42 controls requiring actual models, correlated critics, retrieval or clinical evidence remain with the consuming packages.  Cover C01–C42 in the contract appendix, including missing versus null, `found` just below/equal/above 0.5, exclusive/multi-label probabilities, score direction, unit/date/box validation, unsupported runtime features, timeouts and privacy/authority vetoes. Add Hypothesis combinations that exercise real boundary risks.
+- [x] **DM02.3 — Agree shared mappings and rollback.** The current Track 13/17 integrator allocated and accepted the bounded model-free operation/status mapping on 15 December 2026; see the [current allocation and semantics](./dm02/contract-mapping.md#current-allocation--15-december-2026). The bounded model-free source and receiving checks are complete in PR #277; the dated receipt records exact commits and runs. Production runtime/registry admission is separate; do not infer it from a mapped result or document.
+- [x] **Checkpoint A2 — software contracts and shared mappings.** PR #277 receiving native and Quality checks pass; empirical controls outside this software boundary remain open.  Validate schemas against independent valid/invalid examples, JSON/links and the dependency graph; review complete error and missing-value behaviour. Run affected existing evidence/port/privacy tests and the applicable full gate. Record exact source bytes, commands, failures and acceptance before parallel implementation.
 
 ## Phase B: Build the smallest measurable text comparison
 
-- [ ] **DM03.1 — Select one compatible execution path.** Compare maintained reference/local runtimes on the task's actual primitive needs. Reject an inadmissible remote-code path under current policy; if a reviewed packaged implementation is proposed, qualify its full boundary before use. Do not enable a forbidden path by changing a flag or moving it into a sidecar.
-- [ ] **DM03.2 — Implement the thin wire adapter against fixtures.** Add capability negotiation, request/result parsing, duplicate/non-finite rejection, deadlines/cancellation, bounded transient retry, idempotency and unavailable-state handling. Keep raw provider values and exact model/transport identities. Reuse the existing operation and privacy concepts; do not reinterpret `/completion` as System One.
+- [~] **DM03.1 — Select one compatible execution path.** The current assessment selects the existing llama.cpp native d1-2B path as the smallest conditional local text trial; exact assets, licence applicability and actual device execution remain unqualified.  Compare maintained reference/local runtimes on the task's actual primitive needs. Reject an inadmissible remote-code path under current policy; if a reviewed packaged implementation is proposed, qualify its full boundary before use. Do not enable a forbidden path by changing a flag or moving it into a sidecar.
+- [~] **DM03.2 — Implement the thin wire adapter against fixtures.** PR #283 already received the pinned native-v1 offline consumer; reuse it without changing its historical freeze. A real admitted transport/model path remains outstanding.  Add capability negotiation, request/result parsing, duplicate/non-finite rejection, deadlines/cancellation, bounded transient retry, idempotency and unavailable-state handling. Keep raw provider values and exact model/transport identities. Reuse the existing operation and privacy concepts; do not reinterpret `/completion` as System One.
 - [ ] **DM03.3 — Execute a separately admitted synthetic measurement probe.** Pin model assets and run the minimum exact-tuple local inference outside any operational workflow, under the existing measurement protocol. Record actual primitives/modalities, cold/warm latency, resources, errors and egress observations. Only a measured receipt can support later runtime registry admission; mocked passes never create one.
 - [ ] **Checkpoint B1.** Independently reproduce wire negatives, fallback/cancellation and at least the admitted local task. Verify local-only behaviour, no implicit download/telemetry and source hash/candidate preservation. Run focused tests then full applicable validation and exact-head hosted checks. An unavailable runtime is a recorded unsupported result, not a fabricated pass.
-- [ ] **DM04.1 — Build a source-bound reference set.** Reuse existing fixture conventions and CAW02/03 grouping. Create independently authored synthetic missing/contradictory/high-severity/negative cases and original invariance variants. Record source lineage, labels, adjudication, reviewer class and rights; freeze family assignments before fitting anything.
-- [ ] **DM04.2 — Establish suitable baselines.** Reuse deterministic rules/FTS5; add maintained classical/encoder conditions only if admitted. Define a competent task-matched generative comparator with immutable prompts and constraints. Keep mandatory privacy/provenance checks in every arm; preserve historical comparator receipts separately.
-- [ ] **DM04.3 — Extend the benchmark through an adapter.** Reuse existing manifests/receipts and optional Inspect AI solver/scorer integration; preserve native decision probabilities without pretending they are generated text. Account for malformed/unavailable/error/abstention outcomes and infrastructure failures separately, with complete attempt/resource denominators.
+- [~] **DM04.1 — Build a source-bound reference set.** PR #297 supplies 12 authored and separately reviewed development controls across nine frozen logical families, with exact UTF-8 source/view identities, labels, rationale and public authorship metadata. These are train-only engineering controls; a held-out task reference study remains open. Reuse existing fixture conventions and CAW02/03 grouping. Create independently authored synthetic missing/contradictory/high-severity/negative cases and original invariance variants. Record source lineage, labels, adjudication, reviewer class and rights; freeze family assignments before fitting anything.
+- [~] **DM04.2 — Establish suitable baselines.** PR #297 supplies a deterministic explicit-fact classifier through the existing benchmark CLI. Unsupported syntax abstains; hard labels receive no invented probabilities. Matched classical, encoder and generative comparisons remain open. Reuse deterministic rules/FTS5; add maintained classical/encoder conditions only if admitted. Define a competent task-matched generative comparator with immutable prompts and constraints. Keep mandatory privacy/provenance checks in every arm; preserve historical comparator receipts separately.
+- [~] **DM04.3 — Extend the benchmark through an adapter.** PR #297 adds bounded source/view-identified scoring, complete planned-case accounting and a `decision-baseline` command in the existing harness; the unchanged seven-case regression also passes locally. Infrastructure/retry/resource accounting and full task integration remain distinct.  Reuse existing manifests/receipts and optional Inspect AI solver/scorer integration; preserve native decision probabilities without pretending they are generated text. Account for malformed/unavailable/error/abstention outcomes and infrastructure failures separately, with complete attempt/resource denominators.
 - [ ] **Checkpoint B2.** Test the harness on independently calculated metric fixtures, all-abstain and malformed-output controls, a missing true retrieval candidate and grouped leakage probes. Confirm replayability and no holdout/reference answer leakage. Run affected benchmark/retrieval/native-completion regressions, full applicable validation and review.
 
 ## Phase C: Apply text decisions with explicit triangulation
 
-- [ ] **DM05.1 — Intake and eligible routing.** Map Noul/Choice to completeness, privacy suspicion and permitted skill/team/tool candidates. Preserve urgent escalation for incomplete reports, NIL/insufficient outcomes, deterministic permissions and ownership. Tests must show that high confidence cannot execute an unauthorised tool or clear detected PII.
-- [ ] **DM05.2 — Source-linked extraction and ordinal review.** Consume accepted D1–D3 source/span/time-view interfaces. Map text/number/date candidates with original-byte provenance; preserve units, temporal uncertainty and availability. Add separate severity/harm/reportability rubrics only with source-qualified semantics. Test tail risk, reversed label directions and `found` boundaries.
-- [ ] **DM05.3 — Implement the comparison/abstention policy.** Bind all methods to the same permitted view; retain source-family/method/model/modality lineage. Apply the specified hard vetoes, sensitive review thresholds, conflict handling and bounded local escalation. Test duplicate evidence, correlated critics, high-entropy and confidently wrong outputs.
+- [~] **DM05.1 — Intake and eligible routing.** Map Noul/Choice to completeness, privacy suspicion and permitted skill/team/tool candidates. Preserve urgent escalation for incomplete reports, NIL/insufficient outcomes, deterministic permissions and ownership. Tests must show that high confidence cannot execute an unauthorised tool or clear detected PII.
+- [~] **DM05.2 — Source-linked extraction and ordinal review.** Consume accepted D1–D3 source/span/time-view interfaces. Map text/number/date candidates with original-byte provenance; preserve units, temporal uncertainty and availability. Add separate severity/harm/reportability rubrics only with source-qualified semantics. Test tail risk, reversed label directions and `found` boundaries.
+- [~] **DM05.3 — Implement the comparison/abstention policy.** PR #297 adds validated advisory composition, comparable-conflict preservation and explicit unknowns. Probability/entropy agreement and semantic-support qualification remain unclaimed.  Bind all methods to the same permitted view; retain source-family/method/model/modality lineage. Apply the specified hard vetoes, sensitive review thresholds, conflict handling and bounded local escalation. Test duplicate evidence, correlated critics, high-entropy and confidently wrong outputs.
 - [ ] **DM05.4 — Add bounded QA and optional loop/RAG advice.** Score concern coverage and corrective-action criteria separately. Compare risk statements using the same rubric. Preserve critical/opposing evidence in context selection; budgets and terminal evidence remain deterministic. Do not make action effectiveness, approval or blame labels from scores.
 - [ ] **Checkpoint C.** Execute C01–C42 controls relevant to the admitted text path plus existing evidence/privacy/interface/autonomy regressions. Independently inspect natural and injected failures and false blocking. Record exact contracts and eligible scopes; unresolved rendering/approval defects stay with the shared owner and block only consumers that need them.
 
 ## Phase D: Conditional terminology and modality branches
 
 - [ ] **DM06.1 — Admit a terminology task.** Choose the specific SNOMED CT/ICD-10/ICD-10-AM/local ICPS/HFACS use case and exact edition/rights. Define mention, assertion, NIL, granularity and mapping rules; do not combine non-equivalent classifications. Keep restricted terminology and vectors out of public artefacts.
-- [ ] **DM06.2 — Benchmark retrieval before adding complexity.** Measure FTS5 recall@K; test an admitted SapBERT/KRISSBERT/MedCAT route only when it addresses an observed gap. Use FAISS/Qdrant or another maintained optional index only where justified. Preserve candidate IDs, rank, source and edition hash.
+- [~] **DM06.2 — Benchmark retrieval before adding complexity.** PR #297 reuses the existing FTS5 `LexicalIndex`, adds bounded generated-public candidate/reference replay with exact release and query binding, retains NIL separately and includes missing/invalid outputs in non-NIL recall denominators. This qualifies local engineering controls only; task-specific terminology admission and measured added model value remain open. Measure FTS5 recall@K; test an admitted SapBERT/KRISSBERT/MedCAT route only when it addresses an observed gap. Use FAISS/Qdrant or another maintained optional index only where justified. Preserve candidate IDs, rank, source and edition hash.
 - [ ] **DM06.3 — Add capability-matched re-ranking.** Use single Choice for disambiguation or multi-label Choice for independent factors. Include missing-gold, NIL, ambiguity, inactive-code, negation/uncertainty/experiencer and option-order cases. Report candidate-conditioned and full-pipeline errors separately.
 - [ ] **Checkpoint D1.** Compare lexical, encoder/linker-only and re-ranked conditions on identical family splits. Verify source/code membership and rights; preserve negative results. Run retrieval/adapter integration checks, independent review and full applicable gate before supplying an optional condition to DM09.
 - [ ] **DM07.1 — Qualify image inputs separately.** Admit synthetic/public screenshots/document regions; verify media limits, hashes/transforms, coordinates, prompt injection and privacy metadata. Compare direct decisions with text/OCR and separate representation agreement from independent-source corroboration.
@@ -91,8 +123,8 @@ DM01 acceptance: [context and receiving map](./dm01/context-pack.md), [source ad
 
 ## Phase E: Calibrate and evaluate without holdout tuning
 
-- [ ] **DM08.1 — Add maintained metrics and independent numerical controls.** Implement thin wrappers for binary/multiclass/multi-label Brier, prespecified-bin ECE/reliability, log loss where applicable, severe-tail/ordinal scores, recall@K and selective risk/coverage. Check known values, class ordering, empty/missing denominators and all-abstain behaviour; state Brier scaling and undefined outcomes explicitly.
-- [ ] **DM08.2 — Fit calibration and thresholds on reserved data.** Compare simple suitable calibration methods with grouped/nested handling if required. Bind every calibrator and policy to the full task/model/runtime/precision/rubric/candidate procedure/population identity. Freeze the operating point and coverage/safety margins before the holdout; report insufficient positive cases honestly.
+- [~] **DM08.1 — Add maintained metrics and independent numerical controls.** Binary/exclusive-class numerical controls are implemented in PR #297; broader ordinal/multi-label metrics and empirical qualification remain open.  Implement thin wrappers for binary/multiclass/multi-label Brier, prespecified-bin ECE/reliability, log loss where applicable, severe-tail/ordinal scores, recall@K and selective risk/coverage. Check known values, class ordering, empty/missing denominators and all-abstain behaviour; state Brier scaling and undefined outcomes explicitly.
+- [~] **DM08.2 — Fit calibration and thresholds on reserved data.** A finite-grid synthetic temperature control is implemented; no population calibrator or held-out operating point has been qualified.  Compare simple suitable calibration methods with grouped/nested handling if required. Bind every calibrator and policy to the full task/model/runtime/precision/rubric/candidate procedure/population identity. Freeze the operating point and coverage/safety margins before the holdout; report insufficient positive cases honestly.
 - [ ] **DM08.3 — Freeze the paired analysis and cost ledger.** Register R/C/G/D/H arms, limited ablations, case-family uncertainty, subgroup scope, multiplicity, stopping/exclusion rules and primary versus exploratory metrics. Include cold/warm p50/p95/p99, queues/preprocessing, errors/retries/fallbacks, RAM/VRAM and human review burden; no vendor benchmark substituted for measurement.
 - [ ] **Checkpoint E1.** Acceptance/evidence/safety reviewers audit split isolation, reference independence, candidate-set conditioning, probability semantics and numerical controls. Confirm adequate precision or explicitly exploratory status; seal the final-test manifest and protocol before execution.
 - [ ] **DM09.1 — Execute the frozen comparison.** Run the same authorised evidence/task for standalone generative, decision-only and triangulated hybrid arms plus rules/classical baselines. Attribute fallback successes to the cascade. Preserve all eligible attempts, raw results, errors and unmodified protocol/source identities.
@@ -412,3 +444,23 @@ execution and unqualified models. Native runtime/resource admission and the
 exact consumer experiment, matched evaluation, calibration and held-out
 acceptance remain open under the free-public-only, US$0 policy. No model call,
 new experiment, dependency change or optional rerun is added by this receipt.
+
+
+## 20 December 2026 — implementation and receiving reconciliation
+
+The [implementation receipt](./implementation-review-20261220.md) is the current
+task-state and evidence map. Earlier pending-receiving statements in dated
+sections above are historical. In particular, PR #277 source
+`a29904c02900ca8257103df0c0ef902b8b83c28b` was received at
+`ab23efb92ca988519341071470bd84dbf8fecaf0`; native run
+[49475209902](https://github.com/edithatogo/rcagent/actions/runs/49475209902)
+passed all three build/archive/extracted-parity targets, and Quality run
+[49475209824](https://github.com/edithatogo/rcagent/actions/runs/49475209824)
+passed all nine jobs. The incomplete optional scanner and earlier failed
+scanner experiments retain their recorded outcomes.
+
+New comparison, benchmark and candidate-assessment work is published for
+integration through PR #297. Development checks and agent source reviews
+are recorded separately from the new exact-head locked/native CI.
+An unexecuted model, missing runtime or pending runner remains unavailable;
+no qualification criterion is relaxed to turn that outcome into a pass.

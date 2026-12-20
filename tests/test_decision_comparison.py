@@ -8,14 +8,14 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from test_decision_model_contract_matrix import (
+
+from tests.test_decision_model_contract_matrix import (
     choice_decision,
     decision_payload,
     sample_decision,
     score_decision,
     typed_decision,
 )
-
 from tools import decision_model_contracts as dm
 from tools.decision_comparison import DecisionAttempt, compare_decisions, eligible_routes
 from tools.evidence_core import fingerprint
@@ -401,3 +401,20 @@ def test_modal_tie_does_not_erase_known_median_conflict() -> None:
     report = compare_decisions([first, second], context, expected_methods=("first", "second"))
     assert report["question_states"] == {"q-other": "conflict"}
     assert report["disposition"] == "escalate"
+
+
+def test_equivalent_numeric_native_summaries_agree_without_mutating_outputs() -> None:
+    first, second, context = ordinal_pair()
+    for item in (first, second):
+        decision_payload(require_object(item.result, context="fixture")).update(
+            probabilities={"low": 0.2, "mid": 0.6, "high": 0.2},
+            native_semantics="weighted_position",
+            native_summary=1,
+        )
+    decision_payload(require_object(second.result, context="fixture"))["native_summary"] = 1.0
+    original = copy.deepcopy((first.result, second.result))
+    assert dm.validate_result(first.result, first.request, context, first.capability) == []
+    assert dm.validate_result(second.result, second.request, context, second.capability) == []
+    report = compare_decisions([first, second], context, expected_methods=("first", "second"))
+    assert report["question_states"] == {"q-other": "agreement"}
+    assert (first.result, second.result) == original

@@ -46,8 +46,11 @@ def composition_smoke(gate: RustGate) -> dict[str, object]:
     The fixture module needs the repository's already locked test extra.
     These are native policy calls over authored outputs, never model inference.
     """
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tests"))
-    from test_decision_model_contract_matrix import choice_decision, decision_payload, sample_decision
+    from tests.test_decision_model_contract_matrix import (
+        choice_decision,
+        decision_payload,
+        sample_decision,
+    )
 
     outcomes: dict[str, str] = {}
     for name, probability, expected_state, expected_disposition in (

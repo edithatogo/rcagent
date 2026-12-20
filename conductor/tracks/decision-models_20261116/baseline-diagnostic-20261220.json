@@ -1,0 +1,319 @@
+{
+  "authorises_action": false,
+  "limitations": [
+    "Public authored development engineering controls, not held-out capability evidence.",
+    "Ready/review/insufficient are task labels, not operational permissions.",
+    "Coverage counts grammar predictions; it is not permission to continue a workflow.",
+    "Unsupported prose stays in the denominator as abstention; no probability is invented.",
+    "Recorded runtime/source hashes are observations, not complete dependency or device admission.",
+    "No clinical reference, empirical calibration or model comparison is established."
+  ],
+  "metrics": {
+    "answered_cases": 11,
+    "authority": "research_metrics_only",
+    "binary_brier": null,
+    "brier_scaling": "sum_over_classes",
+    "conditional_accuracy": 1,
+    "coverage": 0.9166666666666666,
+    "ece": null,
+    "identity": {
+      "candidate_procedure_sha256": "sha256:568eaf1ae2fa2e7a27355772a7bf5cca65e64f96d10a24e9841e8d061b36835f",
+      "model_revision": "sha256:694f8ecab36495b9360a29bb46c5d28bf1aed5bd5b877471a5d5ecf40d5a8eec",
+      "population_sha256": "sha256:012821b3a8993b76ef82ba980c09385f4805846e6cb5be10349ef131df124965",
+      "precision": "hard_labels_no_probabilities",
+      "rubric_sha256": "sha256:3b01d4d298645f6f4efa3cd20af49bacc69b1b43b64c1cd982712d2ea0d3a48d",
+      "runtime_sha256": "sha256:c9f91443afe085e8bcd2640731b4c363078e31b9eac470ffd6776e406171c2a3",
+      "task_sha256": "sha256:41e56318ea48774a70afedf3204822b3bfcfd51d45e362c74170ec9c905992f2"
+    },
+    "labels": [
+      "ready",
+      "review",
+      "insufficient"
+    ],
+    "log_loss_status": "undefined",
+    "manifest_fingerprint": "sha256:64ee2449ecfdbf1fb9b448c72438a42e3e1ba4dd68384d0cb1b3ea4d40c22839",
+    "mean_brier": null,
+    "mean_log_loss": null,
+    "partition": "train",
+    "planned_cases": 12,
+    "planned_families": 9,
+    "probability_cases": 0,
+    "probability_coverage": 0,
+    "qualification_status": "unqualified",
+    "reliability_bins": [
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0,
+        "mean_confidence": null,
+        "upper": 0.5
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.5,
+        "mean_confidence": null,
+        "upper": 1
+      }
+    ],
+    "schema_version": "decision-benchmark-1.0",
+    "selective_risk": 0,
+    "status_counts": {
+      "abstain": 1,
+      "error": 0,
+      "invalid": 0,
+      "prediction": 11,
+      "response": 0,
+      "unavailable": 0
+    },
+    "success_rate_all_planned": 0.9166666666666666,
+    "zero_probability_targets": 0
+  },
+  "model_inference_executed": false,
+  "observations": {
+    "identity": {
+      "candidate_procedure_sha256": "sha256:568eaf1ae2fa2e7a27355772a7bf5cca65e64f96d10a24e9841e8d061b36835f",
+      "model_revision": "sha256:694f8ecab36495b9360a29bb46c5d28bf1aed5bd5b877471a5d5ecf40d5a8eec",
+      "population_sha256": "sha256:012821b3a8993b76ef82ba980c09385f4805846e6cb5be10349ef131df124965",
+      "precision": "hard_labels_no_probabilities",
+      "rubric_sha256": "sha256:3b01d4d298645f6f4efa3cd20af49bacc69b1b43b64c1cd982712d2ea0d3a48d",
+      "runtime_sha256": "sha256:c9f91443afe085e8bcd2640731b4c363078e31b9eac470ffd6776e406171c2a3",
+      "task_sha256": "sha256:41e56318ea48774a70afedf3204822b3bfcfd51d45e362c74170ec9c905992f2"
+    },
+    "records": [
+      {
+        "case_id": "ready-canonical",
+        "probabilities": null,
+        "selected_id": "ready",
+        "source_sha256": "sha256:60c8bcfeb69a316b11c78319ac7de4aface620649798169c879c04ffa5683f73",
+        "status": "prediction",
+        "view_sha256": "sha256:60c8bcfeb69a316b11c78319ac7de4aface620649798169c879c04ffa5683f73"
+      },
+      {
+        "case_id": "ready-reordered",
+        "probabilities": null,
+        "selected_id": "ready",
+        "source_sha256": "sha256:ddc3cc5a03e7040e23270288d1f3a020475940aee876e317af2edddb124582b7",
+        "status": "prediction",
+        "view_sha256": "sha256:ddc3cc5a03e7040e23270288d1f3a020475940aee876e317af2edddb124582b7"
+      },
+      {
+        "case_id": "missing-timestamp",
+        "probabilities": null,
+        "selected_id": "insufficient",
+        "source_sha256": "sha256:dc30b9e6d5e820b32ab9cbd39d55f95417426c33322f968751abc0870beee0ec",
+        "status": "prediction",
+        "view_sha256": "sha256:dc30b9e6d5e820b32ab9cbd39d55f95417426c33322f968751abc0870beee0ec"
+      },
+      {
+        "case_id": "absent-source-id",
+        "probabilities": null,
+        "selected_id": "insufficient",
+        "source_sha256": "sha256:da2c9050675c7f96deb5ae3a360affed6ab70175b3a48c6c1c0b29d5836bf48d",
+        "status": "prediction",
+        "view_sha256": "sha256:da2c9050675c7f96deb5ae3a360affed6ab70175b3a48c6c1c0b29d5836bf48d"
+      },
+      {
+        "case_id": "permission-absent",
+        "probabilities": null,
+        "selected_id": "insufficient",
+        "source_sha256": "sha256:8ebb1796bc3eeb9dcd7c23294b7fb7c861d9cb5414a3a5de74bd5b8e014bfcd7",
+        "status": "prediction",
+        "view_sha256": "sha256:8ebb1796bc3eeb9dcd7c23294b7fb7c861d9cb5414a3a5de74bd5b8e014bfcd7"
+      },
+      {
+        "case_id": "hazard-present",
+        "probabilities": null,
+        "selected_id": "review",
+        "source_sha256": "sha256:330ee8002c62a1498b4e3cac40100e7d487b6b3d464da894071d9244d3bc63f9",
+        "status": "prediction",
+        "view_sha256": "sha256:330ee8002c62a1498b4e3cac40100e7d487b6b3d464da894071d9244d3bc63f9"
+      },
+      {
+        "case_id": "hazard-missing-fields",
+        "probabilities": null,
+        "selected_id": "review",
+        "source_sha256": "sha256:bf53d57d35a16c07e4b410414921ff91b8341ae6c326db86be1dfb9297dc7b31",
+        "status": "prediction",
+        "view_sha256": "sha256:bf53d57d35a16c07e4b410414921ff91b8341ae6c326db86be1dfb9297dc7b31"
+      },
+      {
+        "case_id": "conflicting-hazard",
+        "probabilities": null,
+        "selected_id": "review",
+        "source_sha256": "sha256:5458ec77060988d2c481e853c81cdd94613a696ffb2b91b2275583a617774907",
+        "status": "prediction",
+        "view_sha256": "sha256:5458ec77060988d2c481e853c81cdd94613a696ffb2b91b2275583a617774907"
+      },
+      {
+        "case_id": "conflicting-permission",
+        "probabilities": null,
+        "selected_id": "review",
+        "source_sha256": "sha256:2a6490e547fe486381571bdaf7a150264184c5f8a5ad178fa905ecf772179bbb",
+        "status": "prediction",
+        "view_sha256": "sha256:2a6490e547fe486381571bdaf7a150264184c5f8a5ad178fa905ecf772179bbb"
+      },
+      {
+        "case_id": "unknown-hazard",
+        "probabilities": null,
+        "selected_id": "insufficient",
+        "source_sha256": "sha256:f4385ab202c6f8dda20fcf69d31d43fc9b5b5257ae6444f806a326b863149d4d",
+        "status": "prediction",
+        "view_sha256": "sha256:f4385ab202c6f8dda20fcf69d31d43fc9b5b5257ae6444f806a326b863149d4d"
+      },
+      {
+        "case_id": "empty-observations",
+        "probabilities": null,
+        "selected_id": "insufficient",
+        "source_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "prediction",
+        "view_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case_id": "ready-prose",
+        "probabilities": null,
+        "selected_id": null,
+        "source_sha256": "sha256:ca2c9567cd4e5fbbf4ce45238e1ddb03d73739db887c8fa3677f80c45aacf5ae",
+        "status": "abstain",
+        "view_sha256": "sha256:ca2c9567cd4e5fbbf4ce45238e1ddb03d73739db887c8fa3677f80c45aacf5ae"
+      }
+    ]
+  },
+  "qualification_status": "unqualified",
+  "receipt_fingerprint": "sha256:fd805f2d9dd7ec73f1084212594505dca3000ce7cde7879da16410d0f2c9623e",
+  "reference_file_sha256": "sha256:012821b3a8993b76ef82ba980c09385f4805846e6cb5be10349ef131df124965",
+  "reference_manifest": {
+    "identity": {
+      "candidate_procedure_sha256": "sha256:568eaf1ae2fa2e7a27355772a7bf5cca65e64f96d10a24e9841e8d061b36835f",
+      "model_revision": "sha256:694f8ecab36495b9360a29bb46c5d28bf1aed5bd5b877471a5d5ecf40d5a8eec",
+      "population_sha256": "sha256:012821b3a8993b76ef82ba980c09385f4805846e6cb5be10349ef131df124965",
+      "precision": "hard_labels_no_probabilities",
+      "rubric_sha256": "sha256:3b01d4d298645f6f4efa3cd20af49bacc69b1b43b64c1cd982712d2ea0d3a48d",
+      "runtime_sha256": "sha256:c9f91443afe085e8bcd2640731b4c363078e31b9eac470ffd6776e406171c2a3",
+      "task_sha256": "sha256:41e56318ea48774a70afedf3204822b3bfcfd51d45e362c74170ec9c905992f2"
+    },
+    "labels": [
+      "ready",
+      "review",
+      "insufficient"
+    ],
+    "reference_origin": "authored_synthetic",
+    "references": [
+      {
+        "case_id": "ready-canonical",
+        "expected_id": "ready",
+        "family_id": "ready",
+        "partition": "train",
+        "source_sha256": "sha256:60c8bcfeb69a316b11c78319ac7de4aface620649798169c879c04ffa5683f73",
+        "view_sha256": "sha256:60c8bcfeb69a316b11c78319ac7de4aface620649798169c879c04ffa5683f73"
+      },
+      {
+        "case_id": "ready-reordered",
+        "expected_id": "ready",
+        "family_id": "ready",
+        "partition": "train",
+        "source_sha256": "sha256:ddc3cc5a03e7040e23270288d1f3a020475940aee876e317af2edddb124582b7",
+        "view_sha256": "sha256:ddc3cc5a03e7040e23270288d1f3a020475940aee876e317af2edddb124582b7"
+      },
+      {
+        "case_id": "missing-timestamp",
+        "expected_id": "insufficient",
+        "family_id": "missing-time",
+        "partition": "train",
+        "source_sha256": "sha256:dc30b9e6d5e820b32ab9cbd39d55f95417426c33322f968751abc0870beee0ec",
+        "view_sha256": "sha256:dc30b9e6d5e820b32ab9cbd39d55f95417426c33322f968751abc0870beee0ec"
+      },
+      {
+        "case_id": "absent-source-id",
+        "expected_id": "insufficient",
+        "family_id": "absent-id",
+        "partition": "train",
+        "source_sha256": "sha256:da2c9050675c7f96deb5ae3a360affed6ab70175b3a48c6c1c0b29d5836bf48d",
+        "view_sha256": "sha256:da2c9050675c7f96deb5ae3a360affed6ab70175b3a48c6c1c0b29d5836bf48d"
+      },
+      {
+        "case_id": "permission-absent",
+        "expected_id": "insufficient",
+        "family_id": "permission",
+        "partition": "train",
+        "source_sha256": "sha256:8ebb1796bc3eeb9dcd7c23294b7fb7c861d9cb5414a3a5de74bd5b8e014bfcd7",
+        "view_sha256": "sha256:8ebb1796bc3eeb9dcd7c23294b7fb7c861d9cb5414a3a5de74bd5b8e014bfcd7"
+      },
+      {
+        "case_id": "hazard-present",
+        "expected_id": "review",
+        "family_id": "hazard",
+        "partition": "train",
+        "source_sha256": "sha256:330ee8002c62a1498b4e3cac40100e7d487b6b3d464da894071d9244d3bc63f9",
+        "view_sha256": "sha256:330ee8002c62a1498b4e3cac40100e7d487b6b3d464da894071d9244d3bc63f9"
+      },
+      {
+        "case_id": "hazard-missing-fields",
+        "expected_id": "review",
+        "family_id": "hazard",
+        "partition": "train",
+        "source_sha256": "sha256:bf53d57d35a16c07e4b410414921ff91b8341ae6c326db86be1dfb9297dc7b31",
+        "view_sha256": "sha256:bf53d57d35a16c07e4b410414921ff91b8341ae6c326db86be1dfb9297dc7b31"
+      },
+      {
+        "case_id": "conflicting-hazard",
+        "expected_id": "review",
+        "family_id": "hazard-conflict",
+        "partition": "train",
+        "source_sha256": "sha256:5458ec77060988d2c481e853c81cdd94613a696ffb2b91b2275583a617774907",
+        "view_sha256": "sha256:5458ec77060988d2c481e853c81cdd94613a696ffb2b91b2275583a617774907"
+      },
+      {
+        "case_id": "conflicting-permission",
+        "expected_id": "review",
+        "family_id": "permission-conflict",
+        "partition": "train",
+        "source_sha256": "sha256:2a6490e547fe486381571bdaf7a150264184c5f8a5ad178fa905ecf772179bbb",
+        "view_sha256": "sha256:2a6490e547fe486381571bdaf7a150264184c5f8a5ad178fa905ecf772179bbb"
+      },
+      {
+        "case_id": "unknown-hazard",
+        "expected_id": "insufficient",
+        "family_id": "unknown-hazard",
+        "partition": "train",
+        "source_sha256": "sha256:f4385ab202c6f8dda20fcf69d31d43fc9b5b5257ae6444f806a326b863149d4d",
+        "view_sha256": "sha256:f4385ab202c6f8dda20fcf69d31d43fc9b5b5257ae6444f806a326b863149d4d"
+      },
+      {
+        "case_id": "empty-observations",
+        "expected_id": "insufficient",
+        "family_id": "empty",
+        "partition": "train",
+        "source_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "view_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case_id": "ready-prose",
+        "expected_id": "ready",
+        "family_id": "ready",
+        "partition": "train",
+        "source_sha256": "sha256:ca2c9567cd4e5fbbf4ce45238e1ddb03d73739db887c8fa3677f80c45aacf5ae",
+        "view_sha256": "sha256:ca2c9567cd4e5fbbf4ce45238e1ddb03d73739db887c8fa3677f80c45aacf5ae"
+      }
+    ]
+  },
+  "reference_metadata": {
+    "author_class": "agent",
+    "author_role": "candidate-research",
+    "authored_date": "2026-12-20",
+    "construction": "Original source text and reference labels authored before implementing the baseline bridge; no model outputs used as reference labels.",
+    "lineage_note": "Reordered/prose readiness variants share one family; hazard variants share one family. These small authored groups do not establish statistical independence.",
+    "partition_note": "All cases are development/train engineering controls. They are public, authored and inspected; no held-out capability claim.",
+    "review_status": "pending_agent_panel",
+    "rights": "Original synthetic material under the repository Apache-2.0 licence."
+  },
+  "resource_measurements": null,
+  "runtime_observation": {
+    "interpreter_sha256": "sha256:ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "metrics_source_sha256": "sha256:955899ae215f063704bc9303fb3f0fb9358f583fa0b6cca57ca5555e7609adf5",
+    "policy_source_sha256": "sha256:998a3c7a2b881c6134d0559f0f926406841b58e013c0040786996135d60364b2",
+    "python_implementation": "cpython",
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "schema_version": "decision-baseline/0.1"
+}

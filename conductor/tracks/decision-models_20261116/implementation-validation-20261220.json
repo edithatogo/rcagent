@@ -1,0 +1,309 @@
+{
+  "schema_version": "decision-implementation-validation/0.1",
+  "observation_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane client date",
+  "repository": "edithatogo/rcagent",
+  "track": "decision-models_20261116",
+  "issue": 207,
+  "pull_request": 297,
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "parent_before_final_delta": "fc06a92e68165cf9c67efc32a257ab2842b040c4",
+  "source_identity_note": "Artifact digests bind the exact final source; this receipt does not recursively assign its own future containing commit.",
+  "source_artifacts": [
+    {
+      "path": "tools/decision_comparison.py",
+      "sha256": "9fdfd52e485b38c03da9216c37dc26b76f51f5531420823a09755c39bb8851e9",
+      "git_blob": "187d72774ef9dd01f93b95599b6bfe72186a901b",
+      "bytes": 11962
+    },
+    {
+      "path": "tests/test_decision_comparison.py",
+      "sha256": "afd027eeda5767dbac3935802f3b0db483df73bb761da8f19ec03d95a163c773",
+      "git_blob": "aeef15c7f1537bd5c26a6359006d40b574dd34e3",
+      "bytes": 19340
+    },
+    {
+      "path": "tools/decision_benchmark.py",
+      "sha256": "955899ae215f063704bc9303fb3f0fb9358f583fa0b6cca57ca5555e7609adf5",
+      "git_blob": "5cc1dde0a639434c5e7c1f0060242d63d458119d",
+      "bytes": 21030
+    },
+    {
+      "path": "tests/test_decision_benchmark.py",
+      "sha256": "d6c35d8fc0d51734354686d8d1f26acb3fbc165d45e1f0fcf31261a95c3e2b07",
+      "git_blob": "7096bca5ad7a83da9a2dba0781b8797c8d34b8e1",
+      "bytes": 16071
+    },
+    {
+      "path": "tools/decision_linking.py",
+      "sha256": "8c50d047a18dcefea2d587c7a3fe9fffee211f3b0caf92c24ff96b007db16d92",
+      "git_blob": "a8b56a406913c183699b3ddc9e7493f87fe30cfc",
+      "bytes": 7729
+    },
+    {
+      "path": "tests/test_decision_linking.py",
+      "sha256": "15663a34e43225687f3c7738032425b385366aa0370b37018bb4ff0c2a09a9c2",
+      "git_blob": "dc096b2d8f375f7f1ac33d595093442bf87c5791",
+      "bytes": 15600
+    },
+    {
+      "path": "tools/decision_baseline.py",
+      "sha256": "694f8ecab36495b9360a29bb46c5d28bf1aed5bd5b877471a5d5ecf40d5a8eec",
+      "git_blob": "b9af0c71fe71cae1230a6062a7274672c5fd1ad8",
+      "bytes": 6972
+    },
+    {
+      "path": "tests/test_decision_baseline.py",
+      "sha256": "7400b916f685da8be840a9f268ce7e17487478980f1325f02050a1abe56a5342",
+      "git_blob": "d7955b33b0d0003bf60f8c0326e68574a07385b1",
+      "bytes": 7203
+    },
+    {
+      "path": "tools/benchmark_harness.py",
+      "sha256": "e40e124dcd2c41c4d341a128bfedef4d6f965c0d21df237fb2e9c6e623ba52e4",
+      "git_blob": "c4a45a77ecc5c097d42236d05900c2fa08960bf4",
+      "bytes": 20122
+    },
+    {
+      "path": "tests/test_decision_model_contract_matrix.py",
+      "sha256": "291d823916713c24ac9226dc3a94229c962ad11396d71ca490c0911f6c11453d",
+      "git_blob": "07019d9ed582f81778d07c806333133c4d4c3f07",
+      "bytes": 61190
+    },
+    {
+      "path": "crates/rcagent-decision-gate/tests/check_dm02_parity.py",
+      "sha256": "2d74c920b9e81a940a017f7ea69adbeee327d0d5c18e46656c51b27831181d00",
+      "git_blob": "0a149065c1133d35d05ce3650375937ab7f2ec5d",
+      "bytes": 9075
+    },
+    {
+      "path": ".github/workflows/rust-decision-gate.yml",
+      "sha256": "4bfedda192eadc7a85542b1cebaf630e2dde579466b677675c3bc9877d3ad0db",
+      "git_blob": "b0601aae8ba925a21b7e68d0cfc520757b74fdfa",
+      "bytes": 6565
+    },
+    {
+      "path": "evaluation/benchmark/fixtures/decision-baseline-v1.json",
+      "sha256": "012821b3a8993b76ef82ba980c09385f4805846e6cb5be10349ef131df124965",
+      "git_blob": "0c2b830ba46273f6509b9eb1342062568cb7afed",
+      "bytes": 6669
+    },
+    {
+      "path": "conductor/tracks/decision-models_20261116/candidate-review-20261220.md",
+      "sha256": "baf0a3a4536e2ed7988b2bf0a9b45660abab80f781330df2cb596e0d074962b0",
+      "git_blob": "c029e518c19e806527d1ab1f39c1d97252694fcc",
+      "bytes": 10825
+    }
+  ],
+  "scope": "public_authored_synthetic_development_controls",
+  "tests": {
+    "runner": "pytest",
+    "python": "3.14.11",
+    "pytest": "9.1.1",
+    "hypothesis": "6.165.10",
+    "modules": [
+      "tests/test_decision_comparison.py",
+      "tests/test_decision_benchmark.py",
+      "tests/test_decision_linking.py",
+      "tests/test_decision_baseline.py"
+    ],
+    "passed": 101,
+    "subtests_passed": 6,
+    "exit_code": 0,
+    "output": ".................................................................. [ 65%]\n...................................                                      [100%]\n101 passed, 6 subtests passed in 2.61s",
+    "environment": "cached_diagnostic_not_locked"
+  },
+  "static_checks": {
+    "files": 11,
+    "ruff": {
+      "version": "0.16.4",
+      "lint": "passed",
+      "format": "passed_11_files_already_formatted"
+    },
+    "basedpyright": {
+      "version": "1.39.10",
+      "errors": 0,
+      "warnings": 0,
+      "configuration": "existing_pyproject_strict",
+      "fixture_resolution": "first_party_qualified_namespace",
+      "missing_import_waivers": false
+    },
+    "ty": {
+      "version": "0.0.74",
+      "result": "passed"
+    },
+    "environment": "cached_diagnostic_not_locked",
+    "locked_versions_required": {
+      "ruff": "0.17.4",
+      "ty": "0.0.108",
+      "basedpyright": "1.40.2",
+      "pytest": "9.2.0",
+      "hypothesis": "6.170.28"
+    }
+  },
+  "native": {
+    "receipt": "./native-diagnostic-20261220.json",
+    "binary_sha256": "ace70e80ed68f19e8d865787aee3602db0224cbb6351cd6e03fecf03810414db",
+    "disposition_cases": 256,
+    "explanation_disposition_cases": 256,
+    "independent_reason_cases": 12,
+    "independent_reason_case_count_note": "Subset of the 256-input loop, not additional exhaustive cases.",
+    "composition_cases": 9,
+    "fixture_module_substitution": false,
+    "build_performed": false,
+    "three_platform_current_head_ci_passed": false
+  },
+  "baseline": {
+    "command": "python -m tools.benchmark_harness decision-baseline --output receipt.json",
+    "exit_code": 0,
+    "receipt": "./baseline-diagnostic-20261220.json",
+    "planned_cases": 12,
+    "families": 9,
+    "predictions": 11,
+    "abstentions": 1,
+    "conditional_accuracy": 1,
+    "success_rate_all_planned": 0.9166666666666666,
+    "probabilities_present": 0,
+    "partition": "train",
+    "qualification_status": "unqualified",
+    "held_out_capability_claim": false
+  },
+  "legacy_benchmark": {
+    "registry_validate_exit_code": 0,
+    "run_exit_code": 0,
+    "cases": 7,
+    "passed": 7,
+    "receipt": "./legacy-benchmark-diagnostic-20261220.json"
+  },
+  "reviews": {
+    "roles": [
+      "acceptance_architecture",
+      "evidence_integrity",
+      "safety_privacy"
+    ],
+    "comparison": {
+      "acceptance": "review_acceptance",
+      "evidence": "candidate_research",
+      "safety": "review_safety",
+      "status": "no_source_blocker_after_rework"
+    },
+    "lexical": {
+      "acceptance": "review_acceptance",
+      "evidence": "candidate_research",
+      "safety": "review_safety",
+      "status": "no_source_blocker_after_rework"
+    },
+    "baseline_caller_fixture_harness": {
+      "acceptance": "review_acceptance",
+      "evidence": "benchmark_impl",
+      "safety": "review_safety",
+      "status": "no_source_blocker",
+      "independence_disclosure": "Evidence reviewer authored underlying metric helper, not the new caller/reference/integration; review relies on separate prior helper review."
+    },
+    "import_only_correction": {
+      "reviewer": "review_acceptance",
+      "result": "approved_source_structure_and_module_resolution",
+      "executed_final_tests_and_native": "root"
+    },
+    "authority": "software_research_agent_reviews_not_clinical_validation",
+    "fixture_review_metadata_note": "The exact reference fixture preserves its original pending-agent-panel authoring snapshot; this dated record supplies the subsequent panel outcome without rewriting that source snapshot.",
+    "final_evidence_accounting": {
+      "reviewer": "review_safety",
+      "status": "no_blocking_inaccuracies",
+      "scope": "three_current_receipts_source_hashes_counts_and_qualification_boundaries",
+      "execution": "read_only_source_review"
+    }
+  },
+  "locked_full_validation": {
+    "status": "blocked_locally",
+    "attempt": "uv sync --locked --offline --extra validate --extra test --extra lint --extra assurance",
+    "first_observed_failure": "pypdfium2==5.13.0 not available in offline cache",
+    "dependency_lock_changed": false,
+    "gate_threshold_changed": false,
+    "missing_import_suppression_added": false
+  },
+  "hosted_validation": {
+    "exact_final_head_quality": "pending",
+    "exact_final_head_native": "pending",
+    "note": "Prior receiving runs and earlier PR-head runs do not qualify the final delta."
+  },
+  "model_runs": 0,
+  "real_cases_processed": 0,
+  "qualified_model_capabilities": 0,
+  "clinical_qualification": false,
+  "limitations": [
+    "materialized_source_snapshot_not_full_git_checkout",
+    "cached_diagnostic_dependencies_not_locked_full_gate",
+    "received_native_binary_not_new_Rust_build",
+    "no_actual_local_model_runtime_or_weights_admitted",
+    "no_held_out_reference_study_or_empirical_population_calibration",
+    "no_general_derivation_retraction_engine",
+    "no_extra_model_runtime_or_solver"
+  ],
+  "frozen_artifacts_unchanged": [
+    {
+      "path": "pyproject.toml",
+      "base_blob": "59f40b44465213c6f274d02cad9586599d2fb3a9",
+      "actual_blob": "59f40b44465213c6f274d02cad9586599d2fb3a9",
+      "unchanged": true
+    },
+    {
+      "path": "uv.lock",
+      "base_blob": "5215122f2e2871878951a87d2c660a5ddd6a7e85",
+      "actual_blob": "5215122f2e2871878951a87d2c660a5ddd6a7e85",
+      "unchanged": true
+    },
+    {
+      "path": ".gitmodules",
+      "base_blob": "fd4902638f9feb2585b3594f96792554cab2b50f",
+      "actual_blob": "fd4902638f9feb2585b3594f96792554cab2b50f",
+      "unchanged": true
+    },
+    {
+      "path": "tools/native_decision_trial.py",
+      "base_blob": "5a717d2e527892561d957042bf62a9c7e6b27792",
+      "actual_blob": "5a717d2e527892561d957042bf62a9c7e6b27792",
+      "unchanged": true
+    },
+    {
+      "path": "conductor/tracks/decision-models_20261116/dm03-native-v1/protocol.json",
+      "base_blob": "c60fd09c8cd27ed6d143ec8934af6f1be58cdc78",
+      "actual_blob": "c60fd09c8cd27ed6d143ec8934af6f1be58cdc78",
+      "unchanged": true
+    },
+    {
+      "path": "conductor/tracks/decision-models_20261116/dm03-native-v1/frozen-inputs.json",
+      "base_blob": "941b349b94d0f6e112770463af32392d097e8dcc",
+      "actual_blob": "941b349b94d0f6e112770463af32392d097e8dcc",
+      "unchanged": true
+    },
+    {
+      "path": "crates/rcagent-decision-gate/Cargo.lock",
+      "base_blob": "e1c1226007022c9a75becce77b7792447178e0a3",
+      "actual_blob": "e1c1226007022c9a75becce77b7792447178e0a3",
+      "unchanged": true
+    },
+    {
+      "path": "crates/rcagent-decision-gate/Cargo.toml",
+      "base_blob": "d23f5acdc88d4f2e4ba8016867b2853764559842",
+      "actual_blob": "d23f5acdc88d4f2e4ba8016867b2853764559842",
+      "unchanged": true
+    },
+    {
+      "path": "crates/rcagent-decision-gate/rust-toolchain.toml",
+      "base_blob": "1c40d703deadc8e90c2ad99f2ea0024e99fad401",
+      "actual_blob": "1c40d703deadc8e90c2ad99f2ea0024e99fad401",
+      "unchanged": true
+    },
+    {
+      "path": "crates/rcagent-decision-gate/src/main.rs",
+      "base_blob": "9c7b4b18fa5aa10051f36c4309cf3e9280049249",
+      "actual_blob": "9c7b4b18fa5aa10051f36c4309cf3e9280049249",
+      "unchanged": true
+    }
+  ],
+  "relative_document_links": {
+    "checked": 64,
+    "broken": 0
+  }
+}

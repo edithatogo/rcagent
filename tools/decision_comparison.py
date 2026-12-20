@@ -44,12 +44,12 @@ def _signature(answer: JsonObject) -> str | None:
             ]
             if values.count(max(values)) != 1:
                 return None
+        if isinstance(summary, float) and summary.is_integer():
+            summary = int(summary)
         value = {"native_semantics": semantics, "native_summary": summary}
     elif kind == "choice":
         probabilities = require_object(output["probabilities"], context="checked probabilities")
-        values = [
-            float(item) for item in probabilities.values() if isinstance(item, (int, float))
-        ]
+        values = [float(item) for item in probabilities.values() if isinstance(item, (int, float))]
         if output["multiple"]:
             if any(item == 0.5 for item in values):
                 return None
@@ -77,6 +77,7 @@ def _signature(answer: JsonObject) -> str | None:
             )
         }
     return fingerprint({"kind": kind, "answer": value})
+
 
 def _policy(
     context: dm.ContractContext,
