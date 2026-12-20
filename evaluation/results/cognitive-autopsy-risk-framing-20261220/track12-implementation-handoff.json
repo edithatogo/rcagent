@@ -1,0 +1,1059 @@
+{
+  "schema_version": "track12-implementation-handoff-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "issue": 116,
+  "conductor_track": "cognitive-autopsy_20261107",
+  "scope": "Six narrow implementation PRs and four complete-file dataset-audit PRs, published for integration owners. This receipt is an evidence-only addition to PR304, not integration.",
+  "head_identity_note": "The PR304 head listed here is the verified pre-handoff publication head; the enclosing commit adds this handoff and related documentation only. Its tested source/test blobs remain unchanged. All other listed PR heads were re-read immediately before publication.",
+  "governance": {
+    "base_branch": "master",
+    "observed_base_head": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+    "protected_prs": [
+      {
+        "pr": 289,
+        "branch": "codex/cognitive-autopsy-execution-20261220",
+        "head": "9fa08e1d630ca2c4b2ac3aabd482d07c02ec1a02",
+        "unchanged_from_initial_inspection": true,
+        "experiment_restarted": false
+      },
+      {
+        "pr": 290,
+        "branch": "codex/cognitive-autopsy-concerns-20261220",
+        "head": "5cf637410cb8d9472d7f4075f3686ca180e93ed6",
+        "unchanged_from_initial_inspection": true,
+        "experiment_restarted": false
+      },
+      {
+        "pr": 291,
+        "branch": "codex/cognitive-autopsy-conditions-20261220",
+        "head": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+        "unchanged_from_initial_inspection": true,
+        "experiment_restarted": false
+      }
+    ],
+    "all_new_prs_open_draft": true,
+    "merge_performed": false,
+    "integration_performed": false,
+    "branch_pruning_performed": false,
+    "protections_changed": false,
+    "experiment_restarts": false,
+    "new_model_calls": 0,
+    "new_native_process_engine_calls": 0,
+    "new_project_dependencies": false,
+    "new_spend": false,
+    "new_credentials": false,
+    "raw_dataset_published": false,
+    "clinical_deployment": false
+  },
+  "implementation_prs": [
+    {
+      "pr": 292,
+      "packages": [
+        "CAW09"
+      ],
+      "head": "33d8607a2c5fee7b83b409d285622d0d30a84392",
+      "base": "master",
+      "branch": "codex/caw09-support-20261220",
+      "source": "tools/cognitive_autopsy_support.py",
+      "source_blob": "b56c09d461bc197e6c90451178c6389b79f3c52e",
+      "tests": "tests/test_cognitive_autopsy_support.py",
+      "tests_blob": "7bb6c50de8e5dc51febce058c88ad462a1e49a1b",
+      "focused_tests": 61,
+      "combined_coverage_percent": 93.731343,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "evidence_directory": "evaluation/results/cognitive-autopsy-support-20261220",
+      "result": "Source-bound three-way assessment: a finite deterministic baseline requires cited witnesses; externally supplied semantic declarations have probability, claim/input/profile and attempt accounting checks without independent truth verification.",
+      "empirical_model_execution": false,
+      "coverage_precision_note": "Display rounded to six decimals; the PR's original validation/coverage receipt is authoritative.",
+      "review_complete": true,
+      "full_receiving_complete": false
+    },
+    {
+      "pr": 293,
+      "packages": [
+        "CAW20",
+        "CAW21",
+        "CAW22"
+      ],
+      "head": "d47df0472a81c5da95fc42d585a60c218313c114",
+      "base": "master",
+      "branch": "codex/caw20-22-scoring-20261220",
+      "source": "tools/cognitive_autopsy_scoring.py",
+      "source_blob": "4a432f68e2b3062780a7e7f20bbcab63cddafcbf",
+      "tests": "tests/test_cognitive_autopsy_scoring.py",
+      "tests_blob": "2984fb0984f4dc1d3cffc0890f5919a097369ec1",
+      "focused_tests": 54,
+      "combined_coverage_percent": 94.117647,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "evidence_directory": "evaluation/results/cognitive-autopsy-scoring-20261220",
+      "result": "Frozen concern/omission and generator/verifier observations, complete attempt denominators, paired equal-family estimates and seeded family bootstrap.",
+      "empirical_model_execution": false,
+      "coverage_precision_note": "Display rounded to six decimals; the PR's original validation/coverage receipt is authoritative.",
+      "review_complete": true,
+      "full_receiving_complete": false
+    },
+    {
+      "pr": 302,
+      "packages": [
+        "CAW12"
+      ],
+      "head": "7d5916221178438392ea891b1aed3a7a3dbce3da",
+      "base": "codex/cognitive-autopsy-conditions-20261220",
+      "protected_base_pr": 291,
+      "protected_base_sha": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+      "branch": "codex/caw12-compartments-20261220",
+      "source": "tools/cognitive_autopsy_compartments.py",
+      "source_blob": "c72473a2f982553cacf1fdf06a606d505f32ecea",
+      "tests": "tests/test_cognitive_autopsy_compartments.py",
+      "tests_blob": "6ab504c3a21be5bb1e3bd8d68d6571e70f934acd",
+      "focused_tests": 21,
+      "combined_coverage_percent": 94.074074,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "evidence_directory": "evaluation/results/cognitive-autopsy-compartments-20261220",
+      "result": "Immutable at-decision A and separate later-evidence B/appraisal C views over the six existing outcome/availability cells; 18 unattempted planned slots, 14 distinct producer inputs.",
+      "empirical_model_execution": false,
+      "coverage_precision_note": "Display rounded to six decimals; the PR's original validation/coverage receipt is authoritative.",
+      "review_complete": true,
+      "full_receiving_complete": false
+    },
+    {
+      "pr": 304,
+      "packages": [
+        "CAW13"
+      ],
+      "head": "d4c4259f161e4f71a5f8bb736a40268e69367cc2",
+      "base": "master",
+      "branch": "codex/caw13-risk-framing-20261220",
+      "source": "tools/cognitive_autopsy_risk_framing.py",
+      "source_blob": "8f44693c3844186f32052db1f8d53f63dd8e9041",
+      "tests": "tests/test_cognitive_autopsy_risk_framing.py",
+      "tests_blob": "d058e5d818c5134771dfe58ec94a1fbf31688293",
+      "focused_tests": 36,
+      "combined_coverage_percent": 94.904459,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "evidence_directory": "evaluation/results/cognitive-autopsy-risk-framing-20261220",
+      "result": "Four exactly equivalent Fraction-based risk encodings and six paired comparisons; correctness separated from invariance and all attempt states retained.",
+      "empirical_model_execution": false,
+      "coverage_precision_note": "Display rounded to six decimals; the PR's original validation/coverage receipt is authoritative.",
+      "review_complete": true,
+      "full_receiving_complete": false
+    },
+    {
+      "pr": 306,
+      "packages": [
+        "CAW16",
+        "CAW18"
+      ],
+      "head": "b149f0273379852c51336615592400a3e4a2b2bf",
+      "base": "master",
+      "branch": "codex/caw16-trace-projection-20261220",
+      "source": "tools/cognitive_autopsy_trace_projection.py",
+      "source_blob": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+      "tests": "tests/test_cognitive_autopsy_trace_projection.py",
+      "tests_blob": "d24b632fdfe396cd9496654d5b7ba56489e346e5",
+      "focused_tests": 28,
+      "combined_coverage_percent": 98.347107,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "evidence_directory": "evaluation/results/cognitive-autopsy-trace-projection-20261220",
+      "result": "Thin source-to-trace projection preserving canonical intervals/partial order, explicit ordinary-alignment capability limits and export loss ledger.",
+      "native_process_engine_executed": false,
+      "empirical_model_execution": false,
+      "coverage_precision_note": "Display rounded to six decimals; the PR's original validation/coverage receipt is authoritative.",
+      "review_complete": true,
+      "full_receiving_complete": false
+    },
+    {
+      "pr": 309,
+      "packages": [
+        "CAW11"
+      ],
+      "head": "0c807d91b41a773baf938403f9e1ba8838921144",
+      "base": "codex/cognitive-autopsy-conditions-20261220",
+      "protected_base_pr": 291,
+      "protected_base_sha": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+      "branch": "codex/caw11-mutation-admission-20261220",
+      "source": "tools/cognitive_autopsy_mutation_admission.py",
+      "source_blob": "c768e16fd26e07455677593b1b8b385b03140b82",
+      "tests": "tests/test_cognitive_autopsy_mutation_admission.py",
+      "tests_blob": "c0cbc3707df2c588838f5ac5681d01d8b7b96bf9",
+      "focused_tests": 32,
+      "combined_coverage_percent": 98.901099,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "evidence_directory": "evaluation/results/cognitive-autopsy-mutation-admission-20261220",
+      "result": "Bounded pre-dispatch ledger around unchanged #291 validator: five synthetic planned candidates retain one admitted, one invalid, one rejected and two unattempted; two actual preparation calls.",
+      "empirical_model_execution": false,
+      "coverage_precision_note": "Display rounded to six decimals; the PR's original validation/coverage receipt is authoritative.",
+      "review_complete": true,
+      "full_receiving_complete": false
+    }
+  ],
+  "dataset_audit_prs": [
+    {
+      "pr": 300,
+      "head": "ebe60e231dfe00160ee7c387d84d98df5de3dc65",
+      "condition": "MEDEC original-author MS training",
+      "upstream_repository": "abachaa/MEDEC",
+      "upstream_revision": "e9173f861b39706946b6a127394992c00535b1e3",
+      "upstream_path": "MEDEC-MS/MEDEC-Full-TrainingSet-with-ErrorType.csv",
+      "payload_bytes": 4682637,
+      "payload_sha256": "abce3a65ec526cc092a394a0741dc2b667ca93b861f92127ca5b351bfe4a8a94",
+      "rights": "CC-BY-4.0 for public MS source; separate controlled UW not accessed.",
+      "source_rows": 2189,
+      "error_rows": 1219,
+      "clean_rows": 970,
+      "observed": {
+        "exact_replacement_matches": 1039,
+        "exact_replacement_differences": 180,
+        "differences_remaining_after_recorded_normalization": 13,
+        "numbering_gaps": 2,
+        "rows_with_continuation_lines": 336,
+        "reference_masked_candidate_pairs": 460,
+        "candidate_components": 1729
+      },
+      "scope": "Complete training ingestion audit; candidate components are not authoritative case families.",
+      "admission": {
+        "acquired_verified": true,
+        "ingestion_audited": true,
+        "collection": false,
+        "evaluation": false
+      },
+      "source_reviewed_commit": "226fce6912597c0f0c223f38ff396d0ebc3cb234",
+      "focused_tests": 9,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "coverage_percent_claimed": false,
+      "source": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v3.py",
+      "source_blob": "72e9f5efc3aefa089f0e84a81b9927f8fb68b744",
+      "tests_blob": "0cae4580fe637027217eae7b8d891a4d9859a881",
+      "review_complete": true,
+      "tests": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/test_audit_output_guard.py",
+      "evidence_directory": "evaluation/results/cognitive-autopsy-dataset-audit-20261220",
+      "branch": "codex/caw09-dataset-audit-20261220",
+      "base": "master",
+      "full_receiving_complete": false
+    },
+    {
+      "pr": 310,
+      "head": "f2e7bd21aaa1568b91be699975cd551641d2df12",
+      "condition": "MedEinst complete exact-input components",
+      "upstream_repository": "zhui711/MedEinst",
+      "upstream_revision": "354f4b527e764a8f2bebea8f71be55e0a6966402",
+      "upstream_path": "train.jsonl",
+      "payload_bytes": 23136893,
+      "payload_sha256": "f3e8a72d321d9dff7b9d0fda5bf28bb5ecdf5705bfa0ba088acabb9ea1712de8",
+      "rights": "CC-BY-4.0 author card; MedEinst and DDXPlus attribution retained; synthetic source.",
+      "source_rows": 21218,
+      "declared_families": 10609,
+      "observed": {
+        "cross_family_duplicate_input_groups": 9,
+        "affected_families": 10,
+        "non_singleton_components": 5,
+        "non_singleton_component_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "total_exact_input_components": 10604,
+        "within_family_reference_conflicts_retained": 28,
+        "cross_family_conflicting_input_groups": 0,
+        "automatic_exclusions": 0
+      },
+      "inventory_sha256": "304f485f88e93771059e97eaacf3a331ef3e9953fe605251d32581d785e5e68a",
+      "focused_tests": 7,
+      "combined_coverage_percent": 93.877551,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "scope": "New complete component inventory using the unchanged full-file validator. Prior full-source audit and frozen32-family development slice preserved.",
+      "admission": {
+        "acquired_verified": true,
+        "component_audit_complete": true,
+        "new_collection": false,
+        "new_evaluation": false,
+        "existing_development_slice_unchanged": true
+      },
+      "source": "evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py",
+      "source_blob": "b6b0ed5cb92e5205da56d21cf8b9d328aedb1830",
+      "tests": "evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py",
+      "tests_blob": "ab610acf525f3601206d5ab3e5e52c2ffef0b182",
+      "evidence_directory": "evaluation/results/cognitive-autopsy-medeinst-components-20261220",
+      "review_complete": true,
+      "branch": "codex/caw03-medeinst-components-20261220",
+      "base": "master",
+      "full_receiving_complete": false
+    },
+    {
+      "pr": 311,
+      "head": "a5b94337289902b83c7b18f2c60dabd745176d20",
+      "condition": "MEDEC corrected-format MS training",
+      "upstream_repository": "mkieffer/MEDEC-MS",
+      "upstream_revision": "b7427f3f80c36f5a4f81173ff6e28bb333156db5",
+      "upstream_path": "data/train-00000-of-00001.parquet",
+      "payload_bytes": 1895954,
+      "payload_sha256": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+      "rights": "CC-BY-4.0 corrected public MS condition; original-author and mirror attribution; no controlled UW access.",
+      "source_rows": 2189,
+      "error_rows": 1219,
+      "clean_rows": 970,
+      "observed": {
+        "exact_replacement_matches": 1212,
+        "exact_replacement_differences": 7,
+        "differences_remaining_after_recorded_normalization": 6,
+        "corrected_sentence_absent": 2,
+        "numbering_gaps": 0,
+        "rows_with_continuation_lines": 0,
+        "reference_masked_candidate_pairs": 495,
+        "candidate_components": 1694,
+        "clean_error_and_corrected_sentence_NA_dot": 970,
+        "clean_corrected_text_NA": 969,
+        "clean_corrected_text_other": 1
+      },
+      "inventory_sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+      "focused_tests": 12,
+      "parameter_subtests": 4,
+      "strict_pass_claimed": true,
+      "scope": "Distinct corrected-release condition; no original/corrected row-equivalence or reference-truth claim. Private output guard fixed and source/previous inventory preserved.",
+      "admission": {
+        "acquired_verified": true,
+        "ingestion_audited": true,
+        "collection": false,
+        "evaluation": false
+      },
+      "source": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+      "source_blob": "c2e466e60df77e7d831d30bc33f14120b8b22031",
+      "tests": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py",
+      "tests_blob": "6615e958cd5dd329daaa1fc5038051527b48bb34",
+      "evidence_directory": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220",
+      "source_reviewed_commit": "8bc68cc068f6f07d52e0a095ff803f332220015e",
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "coverage_percent_claimed": false,
+      "review_complete": true,
+      "branch": "codex/medec-ms-corrected-audit-20261220",
+      "base": "master",
+      "tree": "64d147e9108604be8e20e5b87dd2865e6f7552a3",
+      "review_receipts": {
+        "acceptance": "7e061c3daf19713622d8d42d84bc5edd0768e2e8",
+        "evidence_integrity": "a32f775779e0fba786bcf17d639e016991553ca8",
+        "safety_privacy": "5eb04e0ea6d805a767226353e69c2eaaa92999cb"
+      },
+      "full_receiving_complete": false
+    },
+    {
+      "pr": 313,
+      "head": "94886112838970a109901f1f6ef504c014e27ba4",
+      "condition": "BioScope public abstracts training",
+      "upstream_repository": "tasksource/bioscope-spans",
+      "upstream_revision": "042825641b80ee236d1df7be6e260cbbf573b875",
+      "upstream_path": "abstracts/train.parquet",
+      "payload_bytes": 1644103,
+      "payload_sha256": "61053eb8d516d21ce249cb6dc636a74ee87c9571c0677e72c2fb9362ae386ef2",
+      "rights": "Primary research permission and mirror CC-BY-2.0 declaration scoped to public abstracts; original article terms retained. No clinical CMC, full papers or held-out payloads.",
+      "source_rows": 22563,
+      "observed": {
+        "sentence_groups": 9535,
+        "declared_document_tokens": 1019,
+        "answer_spans": 7043,
+        "empty_answer_rows": 16121,
+        "scope_cue_spans": 3550,
+        "invalid_answer_spans": 0,
+        "invalid_scope_cue_spans": 0,
+        "unmatched_scope_cue_spans": 0,
+        "exact_contexts_shared_across_document_tokens": 3,
+        "train_crc32_violations": 0
+      },
+      "focused_tests": 14,
+      "combined_coverage_percent": 98.843931,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "scope": "Complete structural audit of separately pinned Parquet and lossless JSONL. Document tokens are declarations, not independently verified original documents.",
+      "admission": {
+        "acquired_verified": true,
+        "ingestion_audited": true,
+        "collection": false,
+        "evaluation": false
+      },
+      "source": "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/audit_abstracts.py",
+      "source_blob": "3c59deac52de4f12ec15cc8fe08fbc3493f5ec27",
+      "tests_blob": "78452a871dea305abf28ea0ef36f2b0bbea5c34a",
+      "review_complete": true,
+      "tests": "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/test_audit_abstracts.py",
+      "evidence_directory": "evaluation/results/cognitive-autopsy-bioscope-audit-20261220",
+      "branch": "codex/caw-bioscope-audit-20261220",
+      "base": "master",
+      "full_receiving_complete": false
+    }
+  ],
+  "validation": {
+    "implementation_focused_tests": 232,
+    "dataset_audit_focused_tests": 42,
+    "dataset_audit_additional_subtests": 4,
+    "total_distinct_focused_tests": 274,
+    "all_ten_explicit_scoped_strict_checks": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "scoped_tools": [
+      "Ruff check",
+      "Ruff format",
+      "ty with explicit Python environment",
+      "Bandit",
+      "Vulture at confidence80"
+    ],
+    "source_test_blobs_retrieved_at_published_heads": true,
+    "whole_repository_locked_environment_complete": false,
+    "local_gitleaks_run": false,
+    "full_platform_matrix_complete": false,
+    "mutation_gate_complete": false,
+    "hosted_receiving_complete": false
+  },
+  "reviews": {
+    "roles": [
+      "acceptance",
+      "evidence integrity",
+      "safety/privacy"
+    ],
+    "all_ten_source_panels_complete": true,
+    "source_findings_remaining": 0,
+    "original_receipts_retained": true,
+    "attribution": "Agent reviews are independent of the respective implementation author by role; shared model/context can correlate errors. Independent human adjudication or clinical validation is not claimed.",
+    "historical_failed_or_superseded_receipts_retained": true
+  },
+  "tdd_history": {
+    "method": "Test-first source history, observed failures where retained, and final exact-byte validation are separately attributed; no reconstructed or post-implementation failure is labelled an original red run.",
+    "caw09": {
+      "pr": 292,
+      "test_only_commit": "f15c7197a55dbdf7df8ab8e71f531f78acc98d29",
+      "initial_red_executed_and_retained": false,
+      "status_receipt_git_blob": "f591fdd35370d4bfba03cada60ac2a89d1906469",
+      "reason": "Interpreter was absent after executor reset; pytest did not start. Later observed fixture/D3-binding failure is a separate post-implementation repair cycle, followed by final61passes."
+    },
+    "caw12": {
+      "pr": 302,
+      "test_only_commit": "66a52e1dff9c1fb0cc9e11815d3f20d867b399c1",
+      "initial_red_executed_and_retained": true,
+      "red_log_git_blob": "5b372706d5245e1be99ca200457113f71d97e5a7",
+      "red_exit_code": 2,
+      "red_seconds": 0.39,
+      "initial_validation_git_blob": "96837b9a1755e69e4ffe7b9641b019edf1c7dd86"
+    },
+    "scientific_interpretation": "Synthetic tests and reconstructed/supplied observations do not count as empirical model or clinical observations."
+  },
+  "unadmitted_candidates": [
+    {
+      "dataset": "NLI4CT",
+      "repository": "araag2/SemEval_NLI4CT",
+      "revision": "75b856c3d91273bb9e3b1ac245c467e77eae9ace",
+      "first_prerequisite": "Primary release-specific permitted-use evidence, followed by exact acquired payload and connected trial/perturbation-family audit.",
+      "task_limit": "Entailment/contradiction labels do not supply an insufficient-evidence class."
+    },
+    {
+      "dataset": "ProofWriter",
+      "repository": "tasksource/proofwriter",
+      "revision": "ee4d22d49b8486786cbc01c0b6f6f6266e56f3bd",
+      "first_prerequisite": "Exact ProofWriter archive terms and author/source mapping; RuleTaker terms are not silently inherited.",
+      "then": "Select open-world configuration and group all questions/proof derivatives by parent theory; gold proofs remain outside predictor input."
+    },
+    {
+      "dataset": "FOLIO corrected author release",
+      "repository": "yale-nlp/FOLIO",
+      "revision": "4c1f14bf39ca6a6de242bd8f75ef313b4b436818",
+      "first_prerequisite": "Applicable author-v2 gated access; account-sharing/access terms were not accepted. Payload/schema/provenance then need exact audit."
+    },
+    {
+      "dataset": "FOLIO registered public mirror",
+      "repository": "tasksource/folio",
+      "revision": "04c740613c4973cdecfce8b198d12dda85828e1d",
+      "first_prerequisite": "Authoritative version-specific derivation/licence mapping for mirror folio_v2_train.jsonl; filename, byte count and Git object differ from public author v0.0.",
+      "receipt": "folio-provenance-blocker.json",
+      "receipt_git_blob": "1e9d25d8102635f9bd53b3e0180e28c3644103ca",
+      "training_payloads_read": 0,
+      "heldout_payloads_read": 0
+    }
+  ],
+  "hdc_investigation": {
+    "receipt": "hdc-prerequisite-review.json",
+    "summary": "No usable matched immutable case-text/annotation snapshot was located in the bounded authorised repository, HF metadata and relevant Library technical-material investigation; existing ethics approval remains accepted and unchanged.",
+    "private_identifiers_included": false
+  },
+  "empirical_blockers": [
+    {
+      "packages": [
+        "CAW09"
+      ],
+      "missing": "An admitted common source-support reference corpus, frozen family/calibration split and task mapping, qualified local model/runtime tuple, and matched deterministic/classical NLP/encoder/neuro-symbolic observations. Frozen #289 experiments remain with their owner.",
+      "scope": "No learned semantic-verifier calibration or comparative model benefit established."
+    },
+    {
+      "packages": [
+        "CAW11",
+        "CAW12",
+        "CAW13"
+      ],
+      "missing": "Source-linked family corpus, frozen field-level expected-output rubric and selected method, isolated randomized run observations. Risk-based action optimality also needs explicit options/utilities.",
+      "scope": "Prepared synthetic controls and scoring are not completed empirical outcome/availability/framing experiments."
+    },
+    {
+      "packages": [
+        "CAW14",
+        "CAW15"
+      ],
+      "missing": "Specified seeded mechanism, hidden world/oracle and approved observable projection plus renderer/round-trip qualification.",
+      "scope": "No invented clinical causal mechanism or second generic renderer."
+    },
+    {
+      "packages": [
+        "CAW17"
+      ],
+      "missing": "Exact qualified Rust4PM/native dependency artifact and licence inventory, source-provenanced reference process and resource/failure qualification.",
+      "scope": "Read-only interface review and trace boundary are not a native engine run."
+    },
+    {
+      "packages": [
+        "CAW18"
+      ],
+      "missing": "Qualified published uncertain-conformance method/runtime and matched uncertain traces for replication.",
+      "scope": "Capability report covers only the reviewed ordinary-alignment interface; no blanket claim that upstream cannot support uncertainty."
+    },
+    {
+      "packages": [
+        "CAW19"
+      ],
+      "missing": "Reference/rules/LLM trace observations and a frozen downstream model with matched-context raw-text comparator.",
+      "scope": "No propagation effect measured."
+    },
+    {
+      "packages": [
+        "CAW20",
+        "CAW21",
+        "CAW22"
+      ],
+      "missing": "Human-reviewed documented-concern/materiality references, natural generator errors and matched verifier observations, frozen contrast/margins and sufficient case-family pilot data.",
+      "scope": "Implemented scores and synthetic family resampling do not supply empirical precision or generalisable effect estimates."
+    },
+    {
+      "packages": [
+        "CAW23"
+      ],
+      "missing": "Repeated measured residual errors with authorised labels and a strongest untuned comparator under predeclared gates.",
+      "scope": "No adaptation or PEFT study started."
+    },
+    {
+      "packages": [
+        "CAW24"
+      ],
+      "missing": "Explicit states, priors, likelihoods, utilities and evidence-acquisition costs, or a frozen empirical question-ranking reference task.",
+      "scope": "No unsupported numerical value-of-information claim."
+    },
+    {
+      "packages": [
+        "CAW25"
+      ],
+      "missing": "Verified empirical CAW22 results, primary citations and negative findings for a coherent research report.",
+      "scope": "Engineering and evidence handoff supplied; scientific paper conclusions remain held."
+    }
+  ],
+  "receiving_snapshot": [
+    {
+      "pr": 292,
+      "observed_head": "33d8607a2c5fee7b83b409d285622d0d30a84392",
+      "runs": [
+        {
+          "id": 50624256472,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624256211,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624256165,
+          "name": "Privacy and secrets",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50624256272,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624256239,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50624256208,
+          "name": "Quality",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50624256456,
+          "name": "Offline AI security",
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 293,
+      "observed_head": "d47df0472a81c5da95fc42d585a60c218313c114",
+      "runs": [
+        {
+          "id": 50624454893,
+          "name": "Quality",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624454889,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624455333,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624454910,
+          "name": "Privacy and secrets",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50624454882,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624454902,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50624455165,
+          "name": "Offline AI security",
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 302,
+      "observed_head": "7d5916221178438392ea891b1aed3a7a3dbce3da",
+      "runs": [
+        {
+          "id": 50624368299,
+          "name": "Quality",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624368304,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50624368331,
+          "name": "Privacy and secrets",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624368298,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624368661,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624368329,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624368669,
+          "name": "Offline AI security",
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 304,
+      "observed_head": "d4c4259f161e4f71a5f8bb736a40268e69367cc2",
+      "runs": [
+        {
+          "id": 50623886362,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50623886034,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50623886036,
+          "name": "Quality",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50623885929,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50623885906,
+          "name": "Privacy and secrets",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50623885984,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50623886381,
+          "name": "Offline AI security",
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 306,
+      "observed_head": "b149f0273379852c51336615592400a3e4a2b2bf",
+      "runs": [
+        {
+          "id": 50624482620,
+          "name": "Quality",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50624482585,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50624482679,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624482627,
+          "name": "Privacy and secrets",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50624483027,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624482656,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50624482998,
+          "name": "Offline AI security",
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 309,
+      "observed_head": "0c807d91b41a773baf938403f9e1ba8838921144",
+      "runs": [
+        {
+          "id": 50626045757,
+          "name": "Privacy and secrets",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50626046009,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50626045830,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50626045772,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50626045761,
+          "name": "Quality",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50626045784,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50626046090,
+          "name": "Offline AI security",
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 300,
+      "observed_head": "ebe60e231dfe00160ee7c387d84d98df5de3dc65",
+      "runs": [
+        {
+          "id": 50627684552,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50627684098,
+          "name": "Offline AI security",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50627683804,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50627683701,
+          "name": "Quality",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50627683699,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50627683729,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50627683740,
+          "name": "Privacy and secrets",
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 310,
+      "observed_head": "f2e7bd21aaa1568b91be699975cd551641d2df12",
+      "runs": [
+        {
+          "id": 50626083077,
+          "name": "Offline AI security",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 50626083236,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50626082831,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50626082882,
+          "name": "Quality",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50626082849,
+          "name": "Privacy and secrets",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50626082828,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50626082865,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 311,
+      "observed_head": "a5b94337289902b83c7b18f2c60dabd745176d20",
+      "runs": [
+        {
+          "id": 50628718866,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50628718467,
+          "name": "Mermaid diagram extensions",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50628718509,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50628718480,
+          "name": "Quality",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50628718462,
+          "name": "Privacy and secrets",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50628718457,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50628718777,
+          "name": "Offline AI security",
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "complete": false
+    },
+    {
+      "pr": 313,
+      "observed_head": "94886112838970a109901f1f6ef504c014e27ba4",
+      "runs": [
+        {
+          "id": 50627282176,
+          "name": "OpenGrep SAST pilot",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50627282073,
+          "name": "Offline AI security",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50627281841,
+          "name": "Dependency Review",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50627281900,
+          "name": "Privacy and secrets",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50627281838,
+          "name": "Quality",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50627281906,
+          "name": "Cognitive autopsy bounded structured study",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 50627281915,
+          "name": "Mermaid diagram extensions",
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "complete": false
+    }
+  ],
+  "receiving_instruction": "Integration agents should retain the explicit dependency of PR302 and PR309 on preserved PR291. All other new PRs target master. Obtain the normal current-head receiving evidence before integration; these source-level reviews do not replace repository protections.",
+  "conclusion": "Implementation and ingestion-audit progress is delivered. Comparative model effects, clinical findings, downstream propagation, value-of-information estimates, adaptation and paper conclusions remain unestablished."
+}
