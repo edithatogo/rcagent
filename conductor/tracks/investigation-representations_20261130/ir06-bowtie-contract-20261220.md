@@ -243,7 +243,19 @@ It replaces one case in the existing 58-case suite and is not an additional
 distinct test. Ruff, formatting, ty and basedpyright checks passed. The
 repaired test SHA-256 is
 `ceebcb8801934965613e42c3909ec39243f3d40855522c4f2bb9f3a6bf86afb8`
-(41,313 bytes). Exact repair-candidate review remains to be recorded.
+(41,313 bytes). The exact repair candidate
+`46cb59be8dddd1d9ae7a089e2bf357d65b79917e`, tree
+`fecd8ed3276c09de20a66a354bfbba02be4b45c4`, was approved by three
+separate source-review roles: method/evidence fidelity
+(`views_assurance_requirements`, carrying forward the prior methodological
+review), independent safety/evidence (`independent_safety_review`) and
+acceptance/maintainability (`hfacs_acceptance_review`). The P2 finding is
+closed; no source finding remains from those reviews.
+
+Reviewers inspected exact source and fixture identities without executing
+tests or browsers. These are separate agent roles, not independent model
+families or human clinical validation. This publication adds only the review
+receipt to the approved repair candidate.
 
 Hosted visual/accessibility execution and applicable full-repository gates
 remain open. This note does
@@ -252,9 +264,10 @@ programme. Accountable clinical/SRE, jurisdictional, legal, cultural and
 audience review remain separate; consent, privilege or access approval is
 not inferred.
 
-The parent may release the sequential source slot after the required source
-review disposition under the track's work-in-progress policy while retaining
-open execution gates. Integration and merging remain with their owners.
+The sequential source slot is released to IR07 under the track's
+work-in-progress policy. The missing hosted browser and full-repository
+receipts remain explicit receiving gates for this exact family branch;
+integration and qualification owners must resolve them before completion. Integration and merging remain with their owners.
 This authoring leaf owns only its new producer, tests and contract; it does
 not publish refs, alter shared registries/schemas/portable guides or release
 software.
