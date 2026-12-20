@@ -1,0 +1,509 @@
+{
+  "fixture_basis": "wholly synthetic authored input; not an independent clinical reference",
+  "case": {
+    "permitted_view": "synthetic-d3-decision-only",
+    "recipient_id": "reader-a",
+    "cutoff_utc": "2026-12-19T10:00:00Z",
+    "timeline": {
+      "case_id": "caw20-synthetic-meeting",
+      "permitted_view": "synthetic-d2-timeline-only",
+      "sources": [
+        {
+          "case_id": "caw20-synthetic-meeting",
+          "id": "source-concern-a",
+          "version": 1,
+          "state": "present",
+          "content": "Café synthetic account.\nFamily account: concern about the meeting time.\nEvent: 2026-12-19T08:00:00Z\nAvailable: 2026-12-19T09:00:00Z",
+          "fingerprint": "sha256:0be0d8d8f3cfc75394abbe2c64dbeb25dc68716ce4758af5d05155242868ee12"
+        },
+        {
+          "case_id": "caw20-synthetic-meeting",
+          "id": "source-concern-b",
+          "version": 1,
+          "state": "present",
+          "content": "Café synthetic account.\nPatient account: concern about who will attend.\nEvent: 2026-12-19T08:05:00Z\nAvailable: 2026-12-19T09:00:00Z",
+          "fingerprint": "sha256:7a2df466dcee56719f1d1335385eef94f51f3b7a30201a06914cf604efcbbae9"
+        },
+        {
+          "case_id": "caw20-synthetic-meeting",
+          "id": "source-reply-a",
+          "version": 1,
+          "state": "present",
+          "content": "Café synthetic account.\nStaff account: the meeting time was explained.\nEvent: 2026-12-19T08:20:00Z\nAvailable: 2026-12-19T09:00:00Z",
+          "fingerprint": "sha256:83b2befafffa0381f8481dcb8242643039025116fd47141bf2fcef54c8fdacce"
+        },
+        {
+          "case_id": "caw20-synthetic-meeting",
+          "id": "source-reply-b",
+          "version": 1,
+          "state": "present",
+          "content": "Café synthetic account.\nFamily account: no explanation was heard.\nEvent: 2026-12-19T08:30:00Z\nAvailable: 2026-12-19T09:00:00Z",
+          "fingerprint": "sha256:63a196e38c5920c11d952e59647f33bb71f557c30fef59319b261038501628b8"
+        },
+        {
+          "case_id": "caw20-synthetic-meeting",
+          "id": "source-reply-later",
+          "version": 1,
+          "state": "present",
+          "content": "Café synthetic account.\nLater account: an explanation was recorded.\nEvent: 2026-12-19T11:00:00Z\nAvailable: 2026-12-19T12:00:00Z",
+          "fingerprint": "sha256:b767bdbf5b9ab147aac72f3fec8a2c10a4e3266d3c598ee761db348647e79087"
+        },
+        {
+          "case_id": "caw20-synthetic-meeting",
+          "id": "source-reply-unavailable",
+          "version": 1,
+          "state": "present",
+          "content": "Café synthetic account.\nUnshared account: a reply was recorded.\nEvent: 2026-12-19T08:40:00Z",
+          "fingerprint": "sha256:6cbea8656d320f899055b974067ceb7f0151480f3cf57689578d904bd522f1b4"
+        }
+      ],
+      "recipients": [
+        "reader-a",
+        "reader-b"
+      ],
+      "events": [
+        {
+          "id": "concern-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-concern-a",
+            "source_version": 1,
+            "source_sha256": "sha256:0be0d8d8f3cfc75394abbe2c64dbeb25dc68716ce4758af5d05155242868ee12",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 72,
+            "text": "Family account: concern about the meeting time."
+          }
+        },
+        {
+          "id": "concern-b",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-concern-b",
+            "source_version": 1,
+            "source_sha256": "sha256:7a2df466dcee56719f1d1335385eef94f51f3b7a30201a06914cf604efcbbae9",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 72,
+            "text": "Patient account: concern about who will attend."
+          }
+        },
+        {
+          "id": "reply-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-a",
+            "source_version": 1,
+            "source_sha256": "sha256:83b2befafffa0381f8481dcb8242643039025116fd47141bf2fcef54c8fdacce",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 71,
+            "text": "Staff account: the meeting time was explained."
+          }
+        },
+        {
+          "id": "reply-b",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-b",
+            "source_version": 1,
+            "source_sha256": "sha256:63a196e38c5920c11d952e59647f33bb71f557c30fef59319b261038501628b8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 66,
+            "text": "Family account: no explanation was heard."
+          }
+        },
+        {
+          "id": "reply-later",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-later",
+            "source_version": 1,
+            "source_sha256": "sha256:b767bdbf5b9ab147aac72f3fec8a2c10a4e3266d3c598ee761db348647e79087",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 68,
+            "text": "Later account: an explanation was recorded."
+          }
+        },
+        {
+          "id": "reply-unavailable",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-unavailable",
+            "source_version": 1,
+            "source_sha256": "sha256:6cbea8656d320f899055b974067ceb7f0151480f3cf57689578d904bd522f1b4",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 64,
+            "text": "Unshared account: a reply was recorded."
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "id": "concern-a-time",
+          "event_id": "concern-a",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-concern-a",
+            "source_version": 1,
+            "source_sha256": "sha256:0be0d8d8f3cfc75394abbe2c64dbeb25dc68716ce4758af5d05155242868ee12",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 80,
+            "end_byte": 100,
+            "text": "2026-12-19T08:00:00Z"
+          }
+        },
+        {
+          "id": "concern-a-availability",
+          "event_id": "concern-a",
+          "kind": "availability",
+          "recipient_id": "reader-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-concern-a",
+            "source_version": 1,
+            "source_sha256": "sha256:0be0d8d8f3cfc75394abbe2c64dbeb25dc68716ce4758af5d05155242868ee12",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 112,
+            "end_byte": 132,
+            "text": "2026-12-19T09:00:00Z"
+          }
+        },
+        {
+          "id": "concern-b-time",
+          "event_id": "concern-b",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-concern-b",
+            "source_version": 1,
+            "source_sha256": "sha256:7a2df466dcee56719f1d1335385eef94f51f3b7a30201a06914cf604efcbbae9",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 80,
+            "end_byte": 100,
+            "text": "2026-12-19T08:05:00Z"
+          }
+        },
+        {
+          "id": "concern-b-availability",
+          "event_id": "concern-b",
+          "kind": "availability",
+          "recipient_id": "reader-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-concern-b",
+            "source_version": 1,
+            "source_sha256": "sha256:7a2df466dcee56719f1d1335385eef94f51f3b7a30201a06914cf604efcbbae9",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 112,
+            "end_byte": 132,
+            "text": "2026-12-19T09:00:00Z"
+          }
+        },
+        {
+          "id": "reply-a-time",
+          "event_id": "reply-a",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-a",
+            "source_version": 1,
+            "source_sha256": "sha256:83b2befafffa0381f8481dcb8242643039025116fd47141bf2fcef54c8fdacce",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 79,
+            "end_byte": 99,
+            "text": "2026-12-19T08:20:00Z"
+          }
+        },
+        {
+          "id": "reply-a-availability",
+          "event_id": "reply-a",
+          "kind": "availability",
+          "recipient_id": "reader-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-a",
+            "source_version": 1,
+            "source_sha256": "sha256:83b2befafffa0381f8481dcb8242643039025116fd47141bf2fcef54c8fdacce",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 111,
+            "end_byte": 131,
+            "text": "2026-12-19T09:00:00Z"
+          }
+        },
+        {
+          "id": "reply-b-time",
+          "event_id": "reply-b",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-b",
+            "source_version": 1,
+            "source_sha256": "sha256:63a196e38c5920c11d952e59647f33bb71f557c30fef59319b261038501628b8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 74,
+            "end_byte": 94,
+            "text": "2026-12-19T08:30:00Z"
+          }
+        },
+        {
+          "id": "reply-b-availability",
+          "event_id": "reply-b",
+          "kind": "availability",
+          "recipient_id": "reader-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-b",
+            "source_version": 1,
+            "source_sha256": "sha256:63a196e38c5920c11d952e59647f33bb71f557c30fef59319b261038501628b8",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 106,
+            "end_byte": 126,
+            "text": "2026-12-19T09:00:00Z"
+          }
+        },
+        {
+          "id": "reply-later-time",
+          "event_id": "reply-later",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-later",
+            "source_version": 1,
+            "source_sha256": "sha256:b767bdbf5b9ab147aac72f3fec8a2c10a4e3266d3c598ee761db348647e79087",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 76,
+            "end_byte": 96,
+            "text": "2026-12-19T11:00:00Z"
+          }
+        },
+        {
+          "id": "reply-later-availability",
+          "event_id": "reply-later",
+          "kind": "availability",
+          "recipient_id": "reader-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-later",
+            "source_version": 1,
+            "source_sha256": "sha256:b767bdbf5b9ab147aac72f3fec8a2c10a4e3266d3c598ee761db348647e79087",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 108,
+            "end_byte": 128,
+            "text": "2026-12-19T12:00:00Z"
+          }
+        },
+        {
+          "id": "reply-unavailable-time",
+          "event_id": "reply-unavailable",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "source_id": "source-reply-unavailable",
+            "source_version": 1,
+            "source_sha256": "sha256:6cbea8656d320f899055b974067ceb7f0151480f3cf57689578d904bd522f1b4",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 72,
+            "end_byte": 92,
+            "text": "2026-12-19T08:40:00Z"
+          }
+        }
+      ],
+      "relations": [],
+      "amendments": []
+    },
+    "entitlements": [
+      {
+        "source_id": "source-concern-a",
+        "source_version": 1,
+        "recipient_id": "reader-a",
+        "first_available_utc": "2026-12-19T09:00:00Z"
+      },
+      {
+        "source_id": "source-concern-a",
+        "source_version": 1,
+        "recipient_id": "reader-b",
+        "first_available_utc": null
+      },
+      {
+        "source_id": "source-concern-b",
+        "source_version": 1,
+        "recipient_id": "reader-a",
+        "first_available_utc": "2026-12-19T09:00:00Z"
+      },
+      {
+        "source_id": "source-concern-b",
+        "source_version": 1,
+        "recipient_id": "reader-b",
+        "first_available_utc": null
+      },
+      {
+        "source_id": "source-reply-a",
+        "source_version": 1,
+        "recipient_id": "reader-a",
+        "first_available_utc": "2026-12-19T09:00:00Z"
+      },
+      {
+        "source_id": "source-reply-a",
+        "source_version": 1,
+        "recipient_id": "reader-b",
+        "first_available_utc": null
+      },
+      {
+        "source_id": "source-reply-b",
+        "source_version": 1,
+        "recipient_id": "reader-a",
+        "first_available_utc": "2026-12-19T09:00:00Z"
+      },
+      {
+        "source_id": "source-reply-b",
+        "source_version": 1,
+        "recipient_id": "reader-b",
+        "first_available_utc": null
+      },
+      {
+        "source_id": "source-reply-later",
+        "source_version": 1,
+        "recipient_id": "reader-a",
+        "first_available_utc": "2026-12-19T12:00:00Z"
+      },
+      {
+        "source_id": "source-reply-later",
+        "source_version": 1,
+        "recipient_id": "reader-b",
+        "first_available_utc": null
+      },
+      {
+        "source_id": "source-reply-unavailable",
+        "source_version": 1,
+        "recipient_id": "reader-a",
+        "first_available_utc": null
+      },
+      {
+        "source_id": "source-reply-unavailable",
+        "source_version": 1,
+        "recipient_id": "reader-b",
+        "first_available_utc": null
+      }
+    ],
+    "labels": [
+      {
+        "event_id": "concern-a",
+        "kind": "patient_family_concern",
+        "speaker_role": "family"
+      },
+      {
+        "event_id": "concern-b",
+        "kind": "patient_family_concern",
+        "speaker_role": "patient"
+      },
+      {
+        "event_id": "reply-a",
+        "kind": "observation",
+        "speaker_role": null
+      },
+      {
+        "event_id": "reply-b",
+        "kind": "observation",
+        "speaker_role": null
+      },
+      {
+        "event_id": "reply-later",
+        "kind": "observation",
+        "speaker_role": null
+      },
+      {
+        "event_id": "reply-unavailable",
+        "kind": "observation",
+        "speaker_role": null
+      }
+    ]
+  },
+  "inventory": {
+    "schema_version": "caw20-concern-inventory-1.0",
+    "inventory_id": "synthetic-meeting-inventory",
+    "inventory_version": 1,
+    "provenance": {
+      "creator_class": "synthetic_fixture_author",
+      "reviewer_class": null,
+      "adjudication_status": "not_adjudicated",
+      "uncertainty": "not_assessed"
+    },
+    "scope": {
+      "case_id": "caw20-synthetic-meeting",
+      "permitted_view": "synthetic-d3-decision-only",
+      "recipient_id": "reader-a",
+      "cutoff_utc": "2026-12-19T10:00:00Z",
+      "view_fingerprint": "sha256:b9b3087fc39e11476df3ae88a85af4f270add0d5c9317bbb10305ab7d95c1ca5"
+    },
+    "concerns": [
+      {
+        "concern_id": "c1",
+        "reference": {
+          "event_id": "concern-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "evidence_id": "events:concern-a",
+            "source_id": "source-concern-a",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 72,
+            "text": "Family account: concern about the meeting time.",
+            "source_sha256": "sha256:0be0d8d8f3cfc75394abbe2c64dbeb25dc68716ce4758af5d05155242868ee12",
+            "verified": true
+          }
+        }
+      },
+      {
+        "concern_id": "c2",
+        "reference": {
+          "event_id": "concern-b",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "evidence_id": "events:concern-b",
+            "source_id": "source-concern-b",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 72,
+            "text": "Patient account: concern about who will attend.",
+            "source_sha256": "sha256:7a2df466dcee56719f1d1335385eef94f51f3b7a30201a06914cf604efcbbae9",
+            "verified": true
+          }
+        }
+      }
+    ],
+    "responses": [
+      {
+        "response_id": "r1",
+        "concern_id": "c1",
+        "reference": {
+          "event_id": "reply-a",
+          "evidence": {
+            "case_id": "caw20-synthetic-meeting",
+            "evidence_id": "events:reply-a",
+            "source_id": "source-reply-a",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 25,
+            "end_byte": 71,
+            "text": "Staff account: the meeting time was explained.",
+            "source_sha256": "sha256:83b2befafffa0381f8481dcb8242643039025116fd47141bf2fcef54c8fdacce",
+            "verified": true
+          }
+        }
+      }
+    ]
+  }
+}
