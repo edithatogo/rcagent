@@ -334,6 +334,24 @@ superseded for current source by this canonical run, not silently presented
 as canonical evidence. The current three-platform build/archive/extraction
 workflow must still pass on the exact PR head.
 
+
+### Receipt export correction
+
+The final acceptance review found that the two benchmark receipt copies first
+published at `1cb595996ff67489764fd45c675bb665bfd3ab9c` failed their existing
+canonical fingerprints. The export step had parsed Python-emitted JSON into
+JavaScript and serialized it again, changing integral floating-point values
+such as `1.0` to `1`.
+
+Both files were restored from the **untouched original CLI output bytes**.
+The original recorded fingerprints were retained and verified using the
+existing Python conventions; the legacy harness's full receipt verifier
+returned no errors. This correction changes the exported evidence copies,
+not the source, observed outcomes or execution. The
+[validation record](./implementation-validation-20261220.json) preserves the
+failed-copy fingerprints, original verified fingerprints and restored file
+digests. No fresh execution is represented by this repair.
+
 ## Remaining package boundaries
 
 | Package | Current bounded state | Outstanding qualification |

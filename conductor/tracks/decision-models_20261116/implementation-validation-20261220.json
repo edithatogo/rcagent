@@ -211,7 +211,8 @@
       "reviewer": "review_safety",
       "status": "no_blocking_inaccuracies",
       "scope": "three_current_receipts_source_hashes_counts_and_qualification_boundaries",
-      "execution": "read_only_source_review"
+      "execution": "read_only_source_review",
+      "followup": "A later acceptance review detected an export-integrity failure; the separate receipt_export_correction records its original failure and restoration."
     }
   },
   "locked_full_validation": {
@@ -305,5 +306,51 @@
   "relative_document_links": {
     "checked": 64,
     "broken": 0
+  },
+  "receipt_export_correction": {
+    "initial_published_commit": "1cb595996ff67489764fd45c675bb665bfd3ab9c",
+    "finding": "JavaScript parse/serialization changed integral floating-point JSON values and invalidated the existing canonical fingerprints of two persisted CLI receipts.",
+    "affected_scope": "exported_receipt_copies_only_not_underlying_execution_or_source",
+    "initial_baseline_computed_fingerprint": "sha256:526ebf696433f1428460de9b176161e17a7ea0c4e0eb5495d69d1a2ff038f943",
+    "initial_legacy_computed_fingerprint": "cf52cf5e4485d7a1e7334cf2c331c6313151368f4abab0c75209294d24794bc6",
+    "correction": "Restore untouched original emitted receipt bytes; retain original recorded fingerprints and observed values.",
+    "original_fingerprints_recomputed_only_for_verification": true,
+    "recorded_fingerprints_changed": false,
+    "execution_rerun": false,
+    "production_source_changed": false,
+    "restored_artifacts": [
+      {
+        "path": "conductor/tracks/decision-models_20261116/baseline-diagnostic-20261220.json",
+        "bytes": 14197,
+        "sha256": "c31a2397b0a62239def6327cb8726baa28c1cb82e979f0d7a17458f72a69aa86",
+        "git_blob": "889bb7b7154454f21b4bef11d6b3a22aa7060a5f",
+        "recorded_fingerprint": "sha256:fd805f2d9dd7ec73f1084212594505dca3000ce7cde7879da16410d0f2c9623e",
+        "verified_fingerprint": "sha256:fd805f2d9dd7ec73f1084212594505dca3000ce7cde7879da16410d0f2c9623e",
+        "verification_errors": [],
+        "exact_original_emitted_bytes": true
+      },
+      {
+        "path": "conductor/tracks/decision-models_20261116/legacy-benchmark-diagnostic-20261220.json",
+        "bytes": 4364,
+        "sha256": "564e81f1a23f63e719f75560ff776ea97b71df055bcf012f79ef900aa53c161a",
+        "git_blob": "5346648eb451c62353152b2eaae6b7c2e01646cc",
+        "recorded_fingerprint": "f5712b3cd16ded115a7662b38a1ebbe293d89b94cf6b45c0aa88c226c7edc02c",
+        "verified_fingerprint": "f5712b3cd16ded115a7662b38a1ebbe293d89b94cf6b45c0aa88c226c7edc02c",
+        "verification_errors": [],
+        "exact_original_emitted_bytes": true
+      }
+    ],
+    "baseline_validation": "existing evidence_core.fingerprint matched recorded fingerprint",
+    "legacy_validation": "existing benchmark_harness.verify_result returned no errors",
+    "reviewer": "review_acceptance",
+    "finding_status": "closed_independently_verified_exact_original_bytes",
+    "independent_verification": {
+      "reviewer": "review_acceptance",
+      "embedded_fingerprints": "both_valid",
+      "file_sha256": "both_matched",
+      "git_blobs": "both_matched",
+      "untouched_cli_outputs": "byte_for_byte_matches",
+      "implementation_execution": false
+    }
   }
 }
