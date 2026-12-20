@@ -24,41 +24,41 @@ DR-13–21 retain their separate study/practice acceptance criteria, with R09/R1
 adding source-qualified rubric and workflow-comparison detail. No source gap or
 runtime qualification is closed by this planning incorporation.
 
-- [!] DR-01: obtain or reverify the complete current PD2026_036 policy through an available authorised source; verify effective arrangements, replacement status, changed deadlines and current resources. The 1 December full-text capture is preserved; 7 December current-PDF retrieval failed. An official SESLHD historical PD2020_047 text copy is now identified, but its cover differs from central indexed metadata. Preserve the 2020/2026 transition; exact incident-time edition and applicability remain unresolved. See [watch receipt](../../research/death-review/policy-watch-20261207.json) and [historical recovery](../../research/death-review/policy-watch-20261207-historical-nsw.json).
-- [!] DR-02: resolve QH-HSDGDL-032-2 effective-date and authorising-directive identifier conflicts; obtain the applicable HHS mortality/M&M instrument and current NSW screening tool/version where needed. These external source and local-authority gaps remain open. Do not stall generic synthetic work on these route-specific gaps.
-- [ ] DR-03: confirm current specialty destinations, including the NSW CHASM transition and perinatal committee references; mark unresolved specialty routes rather than silently use an obsolete destination.
-- [ ] DR-04: extend existing evidence/time/action models with the smallest review-packet fields and authority states; freeze schema/version and synthetic fixtures before implementation.
+- [!] DR-01: 20 December official PD2026_036 text access recovered; observed cover records publication 9 November 2026, replacement of PD2020_047 and Active status. Preserve earlier captures and conflicting locators. Current-byte equivalence, effective arrangements and incident-time applicability remain unresolved; PD2026_053 complete text remains unavailable. See the [20 December source watch](../../research/death-review/policy-watch-20261220.json).
+- [!] DR-02: preserve QH-HSDGDL-032-2 version 4.0 effective-date and authorising/notification identifier conflicts. The applicable controlled CHHHS mortality/M&M instruments and current NSW screening tool/completion definitions remain missing. Exact gaps are recorded in the [20 December source watch](../../research/death-review/policy-watch-20261220.json); generic synthetic work proceeds without inventing local obligations.
+- [~] DR-03: confirm current specialty destinations, including the NSW CHASM transition and perinatal committee references; mark unresolved specialty routes rather than silently use an obsolete destination.
+- [~] DR-04: extend existing evidence/time/action models with the smallest review-packet fields and authority states; freeze schema/version and synthetic fixtures before implementation.
 - [ ] Checkpoint: agent review of source applicability, contract completeness and unknown states; record a bounded source-admission receipt. No legal/deadline rule enabled with incomplete authority.
 
 ## Phase 2 — Demonstration 1: evidence-backed timeline
 
-- [ ] DR-05: reuse Track 13's deterministic timeline component on synthetic death-review notes; preserve event/document/availability times, source spans, chronology conflicts and unknowns.
-- [ ] DR-06: compare regular expressions and conventional NLP for dates, negation, units, medications, escalation and goals. Publish the rule list and every mismatch on the small fixture set.
-- [ ] DR-07: demonstrate an expected death with an unresolved care concern, an unexpected death with insufficient cause evidence, conflicting timestamps and a later result unavailable at an earlier decision.
-- [ ] DR-08: add focused Hypothesis properties and pytest-gremlins mutation checks for provenance, availability and route separation; use the strict Track 13 CI controls and profile meaningful workload with Scalene.
+- [~] DR-05: reuse Track 13's deterministic timeline component on synthetic death-review notes; preserve event/document/availability times, source spans, chronology conflicts and unknowns.
+- [~] DR-06: compare regular expressions and conventional NLP for dates, negation, units, medications, escalation and goals. Publish the rule list and every mismatch on the small fixture set.
+- [x] DR-07: demonstrate an expected death with an unresolved care concern, an unexpected death with insufficient cause evidence, conflicting timestamps and a later result unavailable at an earlier decision.
+- [~] DR-08: add focused Hypothesis properties and pytest-gremlins mutation checks for provenance, availability and route separation; use the strict Track 13 CI controls and profile meaningful workload with Scalene.
 - [ ] Checkpoint: publish command, input/output hashes, environment, sample size, failures and limitations. Passing synthetic checks qualifies only the demonstrated contract.
 
 ## Phase 3 — Demonstration 2: review packet and human questions
 
-- [ ] DR-09: assemble an evidence packet covering care trajectory, deterioration, transfers, resuscitation/goals, symptom care, missing records, family concerns, culture/access and competing explanations.
-- [ ] DR-10: implement independent source-support verification and schema rejection; separate care quality, causal hypotheses, preventability questions and authorised findings.
+- [~] DR-09: assemble an evidence packet covering care trajectory, deterioration, transfers, resuscitation/goals, symptom care, missing records, family concerns, culture/access and competing explanations.
+- [~] DR-10: implement independent source-support verification and schema rejection; separate care quality, causal hypotheses, preventability questions and authorised findings.
 - [~] DR-11: ten bounded synthetic consumer/guard cases executed in the historical [PR #259 Quality run](https://github.com/edithatogo/rcagent/actions/runs/48100927592), retaining concurrent route questions and unavailable/superseded-source and protection boundaries. Current evidence-integrity review found no blocking defect. Combined validation, panel disposition and receiving remain separate; see the [13 December reconciliation](../../reconciliation/20261213-open-pr-integration.md). Preserve the [original preparation receipt](../../reconciliation/20261209-dr11-synthetic-packet.json); no authoritative reportability verdict or clinical qualification follows.
-- [ ] DR-12: generate an original M&M discussion outline and action register with evidence, human owner/acceptance, outcome and balancing measures.
+- [~] DR-12: generate an original M&M discussion outline and action register with evidence, human owner/acceptance, outcome and balancing measures.
 - [ ] Checkpoint: inspect all synthetic assertions against sources; preserve disagreement, absent family voice and unsupported conclusions. Archive correction burden and unresolved questions.
 
 ## Phase 4 — Demonstration 3: bounded component study
 
-- [ ] DR-13: use Track 12's already authorised corpus only within its actual scope; separately document any future clinical death-review dataset's authority without assuming public accessibility permits all reuse.
-- [ ] DR-14: freeze eligibility, split by patient/case family, annotation rules, primary endpoint, coverage floor, stopping rule and all-attempt denominators before holdout execution.
-- [ ] DR-15: compare deterministic extraction, NLP, best single model and source-grounded verifier. Evaluate supported-claim precision/recall, timeline relation/availability accuracy, material omissions, family-concern fidelity, abstention, correction effort and compute cost.
-- [ ] DR-16: measure patient-relevant severe errors separately from aggregate scores; use case-clustered uncertainty and label agent versus qualified-human observations honestly.
+- [~] DR-13: use Track 12's already authorised corpus only within its actual scope; separately document any future clinical death-review dataset's authority without assuming public accessibility permits all reuse.
+- [~] DR-14: freeze eligibility, split by patient/case family, annotation rules, primary endpoint, coverage floor, stopping rule and all-attempt denominators before holdout execution.
+- [~] DR-15: compare deterministic extraction, NLP, best single model and source-grounded verifier. Evaluate supported-claim precision/recall, timeline relation/availability accuracy, material omissions, family-concern fidelity, abstention, correction effort and compute cost.
+- [~] DR-16: measure patient-relevant severe errors separately from aggregate scores; use case-clustered uncertainty and label agent versus qualified-human observations honestly.
 - [ ] Checkpoint: qualify only components meeting frozen gates; retain the simpler evidence/timeline product if no generative method passes. Preserve negative results.
 
 ## Phase 5 — Conditional triangulation experiments
 
 - [ ] DR-17: for an observed extraction defect, compare source-native text, OCR or another authorised modality under matched evidence. Keep derived versions linked to the same original source; no false count of independent corroboration.
 - [ ] DR-18: for a persistent verification defect, compare independent model families before sharing drafts. Measure joint-error dependence, reviewer correction and cost; treat consensus as a signal to test, not a truth criterion.
-- [ ] DR-19: adversarially test negation, date/identity ambiguity, irrelevant images, unavailable late findings, instruction-bearing records, cultural assumptions and missing family voice.
+- [~] DR-19: adversarially test negation, date/identity ambiguity, irrelevant images, unavailable late findings, instruction-bearing records, cultural assumptions and missing family voice.
 - [ ] Checkpoint: adopt an optional capability only with a predeclared material benefit and no privacy/safety regression; record rejected options and per-component rollback.
 
 ## Phase 6 — Practice evaluation and frontier research
@@ -95,6 +95,14 @@ outcomes belong to the integration PR and remain pending at this source
 record. DR-01/02 source gaps, DR-20 applicability and clinical/operational
 qualification stay open. The candidate disclosure mapping keeps its deadline
 withheld; authorised communication and escalation remain separate.
+
+## 20 December profile implementation and development evaluation
+
+The [implementation reconciliation](../../reconciliation/20261220-death-review-profiles.md), [packet contract](../../research/death-review/packet-contract.md), [prospective evaluation protocol](../../research/death-review/evaluation-preparation-20261220.json) and [complete development result](../../../evaluation/results/death-review-20261220/evaluation.json) record the delivered scope.
+
+DR-04/05/09/10/12 now have a minimal D3/CAW20 consumer, versioned schema, source-linked topic packet, separate authority questions, replay verification, M&M outline and shared action proposals. DR-07's three authored synthetic demonstrations executed; that checkbox records the demonstrated cases only. DR-06 comparison retains all regex/context classification differences and separate D1 audits; it does not establish complete medication/goals/escalation extraction parity. DR-08 property and rejection tests executed; profile-specific mutation/Scalene and full-gate completion remain distinct. DR-13–16 now have a frozen development protocol, all-attempt accounting and patient-relevant error/correction-burden preparation, with no clinical holdout or clinician measurements. DR-19 has bounded source/availability/schema invariance checks, not the entire planned adversarial study.
+
+The schema/tests precede initial composer code. Fixtures were first committed with the composer; the fixtures and prospective protocol precede evaluator implementation. All three cases belong to one construction family. No independent pre-development fixture or clinical holdout is claimed. Three-role engineering review findings and repairs are retained under [panel receipts](../../../evaluation/results/death-review-profiles-20261220/panel/). Passing synthetic checks does not close source, clinical, operational or receiving gates. Integration remains with other agents via [PR #298](https://github.com/edithatogo/rcagent/pull/298), stacked on #290.
 
 ## Execution and rollback
 

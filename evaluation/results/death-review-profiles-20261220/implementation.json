@@ -1,0 +1,220 @@
+{
+  "schema_version": "death-review-implementation-receipt-1.0",
+  "observed_on": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "track": "death-review_20261113",
+  "issue": 126,
+  "pull_request": 298,
+  "candidate": {
+    "commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
+    "tree": "3fbc885b97eaa35f5b62dbb021517ee968359e0d",
+    "base_dependency_commit": "5cf637410cb8d9472d7f4075f3686ca180e93ed6",
+    "base_dependency_pr": 290,
+    "code_review_commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
+    "validation_commit": "22caef3e8318b3ebf32ca00091fbf5842476d0dd"
+  },
+  "data_class": "generated_synthetic",
+  "real_clinical_records": 0,
+  "scope": "Original development cases and public-source metadata; no policy, clinical, statutory or operational authority.",
+  "execution": {
+    "initial_core": {
+      "review_receipt": "panel/acceptance-initial.json",
+      "tests_passed": 32,
+      "seconds": 7.31,
+      "independently_executed": true,
+      "revision": "5d9ac5281feca89681e5174b285f12593e6e6853"
+    },
+    "corrected_core": {
+      "command": ".venv/bin/python -m pytest -q tests/test_death_review.py -o addopts='' -p no:cacheprovider",
+      "exit_code": 0,
+      "tests_passed": 36,
+      "seconds": 6.99,
+      "runner": "root",
+      "boundary": "Run after behavior fixes; preceding the final Protocol annotation and test member-narrowing edits. No final-revision aggregate test pass inferred."
+    },
+    "evaluator": {
+      "tests_passed": 13,
+      "seconds": 3.07,
+      "runner": "evaluation_design",
+      "receipt": "../death-review-20261220/tdd-evaluation-history.txt",
+      "output": "../death-review-20261220/evaluation.json",
+      "git_blob": "489c091e2bd935fdbda76164f3d78188524ab9d0"
+    },
+    "changed_file_static_checks": {
+      "ruff_check": "passed",
+      "ruff_format": "passed",
+      "ty": "passed",
+      "basedpyright": "passed_zero_errors_warnings_notes"
+    },
+    "repository_gate": {
+      "command": ".venv/bin/python -m tools.full_validation",
+      "exit_code": 1,
+      "ruff": "passed",
+      "ruff_format": "360 files already formatted",
+      "first_failure": "ty: two unresolved models_lang_decisions imports",
+      "stopped_before_remaining_checks": true,
+      "required_dependency": {
+        "repository": "edithatogo/models_lang",
+        "commit": "ae72bcc2c39e2ea91319af5b11e29d69547ec987",
+        "status": "Verified package blobs installed locally; unchanged gate rerun in progress.",
+        "lock_unchanged": true
+      },
+      "recovery": {
+        "status": "installed_exact_package_sources",
+        "git_blob_verification": "all five package/build files verified against Git blob SHA-1 locally",
+        "pinned_commit": "ae72bcc2c39e2ea91319af5b11e29d69547ec987",
+        "blobs": [
+          {
+            "path": "pyproject.toml",
+            "sha": "783feadffad81fd3b9036f3f5871d6f8f95e37b4"
+          },
+          {
+            "path": "src/models_lang_decisions/__init__.py",
+            "sha": "0c91fe821595d20eb5185eec8973eefb10770fb9"
+          },
+          {
+            "path": "src/models_lang_decisions/contract.py",
+            "sha": "3d99ad484c6136793c880c9a4e7cbc6bce0a62f6"
+          },
+          {
+            "path": "src/models_lang_decisions/py.typed",
+            "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          {
+            "path": "src/models_lang_decisions/runner.py",
+            "sha": "63533ab98217a18aa541c563047873f8af62460d"
+          }
+        ],
+        "install_command": "uv pip install --python .venv/bin/python --no-deps /workspace/scratch/103a1fbe9378/dependencies/models-lang-decisions-ae72bcc2",
+        "runtime_package": "models-lang-decisions==0.1.0",
+        "full_gate_retry": "All static checks and seven benchmarks passed; full pytest interrupted after failures. Focused final 49-test run passed."
+      },
+      "retry": {
+        "exit_code": 130,
+        "disposition": "interrupted_after_failures_to_diagnose_specific_property",
+        "static_checks": "all passed through benchmark regression",
+        "benchmark_cases": 7,
+        "benchmark_passes": 7,
+        "pytest_collected": 7146,
+        "progress_before_interruption": "approximately 49 percent",
+        "failed_module_markers": [
+          "tests/test_accimap.py",
+          "tests/test_blood_gas_clock_review.py",
+          "tests/test_blood_gas_document.py",
+          "tests/test_blood_gas_imaging.py",
+          "tests/test_death_review.py"
+        ],
+        "exact_other_failure_causes": "not determined by this interrupted run; no unrelated production files changed",
+        "own_failure": "Hypothesis deadline fluctuation reproduced independently and corrected with finite instrumentation allowance",
+        "receipt": "validation/full-validation-interrupted.txt",
+        "full_gate_pass": false,
+        "coverage_floor_pass": false
+      }
+    },
+    "environment_limitations": [
+      "Repeated transport disconnects and executor replacement.",
+      "Initial/full locked sync could not retrieve pinned Git dependency via local HTTPS certificate validation; no TLS verification bypass.",
+      "One evaluation output write failed with ENOSPC; incomplete output was discarded. Final receipt was written atomically and retained.",
+      "Task-only uv download cache was cleaned; no other agent workspace, source or protections changed."
+    ],
+    "mutation": {
+      "status": "bounded_pass_in_progress"
+    },
+    "scalene": {
+      "status": "preparation; not yet executed"
+    },
+    "hosted_ci": {
+      "status": "pending_final_head_observation",
+      "pass_claim": false
+    },
+    "final_code_packet_replay": {
+      "receipt": "packet-replay.json",
+      "cases": 3,
+      "passed": 3,
+      "code_sha256": "db7db6881fd5fd579656cfca4b6f944e1c45e9e536276cbe1e6be9ecb5d3e8be"
+    },
+    "final_focused": {
+      "command": "COVERAGE_FILE=quality-artifacts/death-review/focused-full-instrumentation.coverage .venv/bin/python -m pytest tests/test_death_review.py tests/test_death_review_evaluation.py --cov --cov-report= --cov-fail-under=0 -q --tb=short",
+      "exit_code": 0,
+      "tests_passed": 49,
+      "seconds": 30.63,
+      "test_blob": "789c4b501934341439ffb566a1aabbf056796ee1",
+      "receipt": "validation/focused-full-instrumentation.txt",
+      "qualification": "Full-source instrumentation, focused files only. Coverage floor is not asserted; unchanged complete-repository floor remains a separate gate.",
+      "local_binding_receipt": "validation/local-binding.json"
+    },
+    "instrumented_property_repair": {
+      "original_deadline_ms": 200,
+      "observed_first_ms": 253.06,
+      "observed_replay_ms": 88.43,
+      "final_deadline_ms": 1000,
+      "examples_domain_assertions_unchanged": true,
+      "health_checks_unchanged": true,
+      "failure_receipt": "validation/property-full-instrumentation-failure.txt"
+    }
+  },
+  "development_results": {
+    "cases": 3,
+    "authored_families": 1,
+    "visible_events": 22,
+    "visible_family_concerns": 3,
+    "d1_audits_completed": 25,
+    "classifier_attempts": 6,
+    "packet_attempts_completed": 3,
+    "regex": {
+      "covered": 22,
+      "non_abstaining_mismatches": 3,
+      "abstentions": 0
+    },
+    "context": {
+      "covered": 11,
+      "non_abstaining_mismatches": 3,
+      "abstentions": 11,
+      "total_differences": 14
+    },
+    "concern_inventory_omission": "family-symptom retained explicitly; packet family concern not omitted",
+    "holdout": false,
+    "independent_semantic_adjudication": false,
+    "clinical_error_rate": null,
+    "clinician_correction_burden": null,
+    "confidence_intervals": null
+  },
+  "review": {
+    "roles": [
+      "acceptance",
+      "evidence_integrity",
+      "safety_privacy"
+    ],
+    "status": "All three engineering roles completed bounded review; no open source-review findings. Execution and integration gates remain separate.",
+    "human_clinical_authority": false,
+    "exact_model_revision": null,
+    "correlated_error_limit": "Reviewers share model family/context; agent agreement does not establish independent clinical truth.",
+    "receipts": {
+      "acceptance_initial": "panel/acceptance-initial.json",
+      "acceptance_final": "panel/acceptance-final.json",
+      "evidence_initial": "panel/evidence-integrity-initial.json",
+      "evidence_final": "panel/evidence-integrity-final.json",
+      "safety_initial": "panel/safety-privacy-initial.json",
+      "safety_final": "panel/safety-privacy-final.json",
+      "acceptance_addendum": "panel/acceptance-addendum.json"
+    }
+  },
+  "policy": {
+    "observations": 20,
+    "source_watch": "../../../conductor/research/death-review/policy-watch-20261220.json",
+    "automatic_rule_admission": false,
+    "missing_source_ids": [
+      "CHHHS-MORTALITY-INSTRUMENT",
+      "CHHHS-MM-INSTRUMENT",
+      "CHHHS-INCIDENT-PROCESS",
+      "NSW-SCREENING-INSTRUMENT",
+      "NSW-OPEN-DISCLOSURE-DIRECTIVE",
+      "NSW-SPECIALTY-TRANSITIONS",
+      "QLD-SPECIALTY-INSTRUMENTS",
+      "CLINICAL-QUALIFICATION"
+    ]
+  },
+  "operational_authority": false,
+  "clinical_qualification": "none",
+  "track_complete": false
+}
