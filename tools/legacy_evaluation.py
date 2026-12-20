@@ -7,7 +7,9 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
+from collections.abc import Iterator
 from pathlib import Path
 
 from tools.evaluation_preflight import MAX_BYTES, read_artifact_bytes
@@ -34,13 +36,44 @@ CONDITION_TREES = (
 )
 CASES = tuple(f"nz-{i:02d}" for i in range(1, 8)) + ("au-01", "au-02")
 FIELDS = (
-    "condition", "relative_path", "bytes", "status", "error_marker",
-    "missing_fields", "admission_decision",
+    "condition",
+    "relative_path",
+    "bytes",
+    "status",
+    "error_marker",
+    "missing_fields",
+    "admission_decision",
 )
 METADATA_FIELDS = {
-    "condition_id", "case_id", "run_number", "model_id", "harness",
-    "temperature", "started_at", "ended_at", "endpoint",
+    "condition_id",
+    "case_id",
+    "run_number",
+    "model_id",
+    "harness",
+    "temperature",
+    "started_at",
+    "ended_at",
+    "endpoint",
 }
+MAX_ENTRIES = 2000
+LEGACY_TRACKS = (
+    "eval-case-collection_20260225",
+    "eval-pilot-calibration_20260225",
+    "eval-scoring_20260225",
+    "eval-analysis_20260225",
+    "eval-blocker-remediation_20260803",
+    "eval-data-collection_20260225",
+    *(f"eval-run-H{i}_20260225" for i in range(9)),
+)
+SOURCE_ROOTS = (
+    "conductor/archive/eval-protocol_20260225",
+    "evaluation/protocol",
+    "evaluation/datasets",
+    "evaluation/analysis",
+    "evaluation/prospective/prospective-agent-text-20260830",
+    *(f"conductor/tracks/{name}" for name in LEGACY_TRACKS),
+    *(f"evaluation/results/{name}" for name in CONDITION_TREES),
+)
 
 
 def expected_slots() -> list[str]:
@@ -117,27 +150,46 @@ def describe_file(root: Path, relative: str) -> JsonObject:
 
 
 def source_inventory(root: Path) -> list[JsonObject]:
-    """List the named historical scope; no claim about off-repository custody."""
-    roots = [
-        root / "conductor/archive/eval-protocol_20260225",
-        root / "evaluation/protocol",
-        root / "evaluation/datasets",
-        root / "evaluation/analysis",
-        root / "evaluation/prospective/prospective-agent-text-20260830",
-        *sorted((root / "conductor/tracks").glob("eval-*")),
-        *sorted((root / "evaluation/results").glob("H[0-9]*")),
-    ]
-    paths = {"evaluation/results/blinding-map.csv", "evaluation/benchmark/registry.json"}
+    """List mandatory roots and any alternate historical trees within one bound."""
+    root = root.absolute()
+    roots = {root / relative for relative in SOURCE_ROOTS}
+    visited = len(roots)
+    if visited > MAX_ENTRIES:
+        raise ValueError("inventory_entry_limit")
+
+    def children(directory: Path) -> Iterator[Path]:
+        nonlocal visited
+        if any(part.is_symlink() for part in (directory, *directory.parents)):
+            raise ValueError("symlink_inventory_path")
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                visited += 1
+                if visited > MAX_ENTRIES:
+                    raise ValueError("inventory_entry_limit")
+                if entry.is_symlink():
+                    raise ValueError("symlink_inventory_path")
+                yield Path(entry.path)
+
     for directory in roots:
         if directory.is_symlink() or not directory.is_dir():
             raise ValueError("invalid_inventory_directory")
-        for path in directory.rglob("*"):
-            if path.is_symlink():
-                raise ValueError("symlink_inventory_path")
-            if not path.is_dir():
+    for parent, pattern in (
+        (root / "conductor/tracks", r"eval-[A-Za-z0-9_-]+"),
+        (root / "evaluation/results", r"H[0-9][A-Za-z0-9_-]*"),
+    ):
+        for path in children(parent):
+            if re.fullmatch(pattern, path.name):
+                if not path.is_dir():
+                    raise ValueError("invalid_inventory_directory")
+                roots.add(path)
+    paths = {"evaluation/results/blinding-map.csv", "evaluation/benchmark/registry.json"}
+    pending = list(roots)
+    while pending:
+        for path in children(pending.pop()):
+            if path.is_dir():
+                pending.append(path)
+            else:
                 paths.add(path.relative_to(root).as_posix())
-            if len(paths) > 2000:
-                raise ValueError("inventory_file_limit")
     return [describe_file(root, path) for path in sorted(paths)]
 
 
@@ -155,23 +207,25 @@ def reconcile(root: Path = ROOT) -> JsonObject:
         key = f"{row['condition']}/{relative.rsplit('/', 1)[0]}"
         tree = CONDITION_TREES[int(row["condition"][1])]
         observed = describe_file(root, f"evaluation/results/{tree}/{relative}")
-        records.append({
-            "csv_record_number": number,
-            "reported": row,
-            "canonical_slot": key if key in expected else None,
-            "current_raw": observed,
-            "reported_size_matches_current": (
-                observed.get("bytes") == int(row["bytes"])
-                if observed["availability"] == "present" else None
-            ),
-            "admitted": False,
-        })
+        records.append(
+            {
+                "csv_record_number": number,
+                "reported": row,
+                "canonical_slot": key if key in expected else None,
+                "current_raw": observed,
+                "reported_size_matches_current": (
+                    observed.get("bytes") == int(row["bytes"])
+                    if observed["availability"] == "present"
+                    else None
+                ),
+                "admitted": False,
+            }
+        )
         if key in expected:
             indexed[key] = number
     sources = source_inventory(root)
     result_paths = [
-        item for item in sources
-        if str(item["path"]).startswith("evaluation/results/H")
+        item for item in sources if str(item["path"]).startswith("evaluation/results/H")
     ]
     return {
         "schema_version": "1.0",
@@ -182,8 +236,12 @@ def reconcile(root: Path = ROOT) -> JsonObject:
         "design_sources": PINS,
         "planned_slot_count": len(expected),
         "slots": [
-            {"slot_id": key, "csv_record_number": indexed.get(key),
-             "execution": "unverified", "admitted": False}
+            {
+                "slot_id": key,
+                "csv_record_number": indexed.get(key),
+                "execution": "unverified",
+                "admitted": False,
+            }
             for key in expected
         ],
         "historical_records": records,
@@ -209,7 +267,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         result = reconcile(args.root)
-    except (OSError, ValueError) as exc:
+    except OSError:
+        print(json.dumps({"status": "blocked", "reason": "filesystem_error", "study_unlocked": False}))
+        return 1
+    except ValueError as exc:
         print(json.dumps({"status": "blocked", "reason": str(exc), "study_unlocked": False}))
         return 1
     print(json.dumps(result, indent=2, sort_keys=True))
