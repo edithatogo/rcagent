@@ -1,0 +1,76 @@
+{
+  "authority_binding": "This receipt binds exact source bytes and the frozen-plan review. Its containing prepared commit cannot include its own hash. The later authorization-only child supplies prepared_head, both review SHAs and the independently verified CI evidence.",
+  "checks": {
+    "basedpyright": "0 errors, 0 warnings, 0 notes on the two explicit files",
+    "independent_repeat_same_receipt": true,
+    "passed": 60,
+    "receipt_path": "evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-boundary-check.json",
+    "receipt_sha256": "edb6401e632ba0d4e5610657ababcc3626ea680892995a63b8748b99da4a0b24",
+    "ruff": "passed on final source"
+  },
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "execution_authorized_by_this_receipt": false,
+  "findings_resolved": [
+    {
+      "finding": "Successful CI rows did not initially require each named protected context.",
+      "resolution": "Require all four protected contexts and the receiving workflow execute job; each missing name has its own rejecting check."
+    }
+  ],
+  "frozen_plan_review_sha256": "2fe9c08e8191cbf3bbf1493e519a71d6a277b8026c1132091e18ec728516c8ff",
+  "implementation_lane": "/root/structured_decoder_20261220",
+  "limitations": [
+    "Reviewed CI rows are independently checked assertions, not a live GitHub API attestation.",
+    "First-transition history checks are not durable protection against unauthorized history rewrites. No rewrite is authorized.",
+    "The tests use authored temporary Git histories and review fixtures and make no model calls.",
+    "This source approval is not empirical or clinical model qualification."
+  ],
+  "model_calls": 0,
+  "model_loads": 0,
+  "open_findings": [],
+  "plan_fingerprints": {
+    "constrained": "sha256:308a01dd6314e9594c0447d22cb0310c906ce89a3ea085fe53d67293f4cc6f32",
+    "free": "sha256:4e3edeebc4c995ebedf8da5098d39f1b39c1d1cef8479153a61d4d9fac69e563"
+  },
+  "prepared_bundle_sha256": "a6c651c2bc523f4c996b29ffc593cbac1f7b08ebfdbb3bb7bebdabd026ec8378",
+  "remaining_gates": [
+    "Successful actual CI at the exact prepared receiving head; no fixture URLs count as observed evidence.",
+    "A separate authorization-only commit after that CI review.",
+    "Fresh runtime/model artifact verification on the execution runner."
+  ],
+  "reviewed_behaviour": [
+    "An owned public receiving PR opening skips model setup and execution.",
+    "Only the first prepare-to-execute synchronize transition is eligible, on attempt one.",
+    "The authorization commit must be the sole-parent child of the reviewed prepared head and change only execute-authorization.json.",
+    "Original source snapshot, complete preparation bundle, exact plans, plan review and all three entrypoint source files are reverified before runtime setup.",
+    "The named protected checks and receiving admission check must have independently observed success at the prepared head.",
+    "Later updates, reruns, unrelated branches and reset-to-prepare history cannot readmit execution.",
+    "Only the original free public GitHub-hosted Linux paths and standard Ubuntu CPU runner are accepted.",
+    "Original executor verifies fresh external artifacts and work paths before each worker; all outcomes remain retained."
+  ],
+  "reviewers": [
+    "/root",
+    "/root/hdc_refresh_20261220"
+  ],
+  "schema_version": "cognitive-autopsy-receiving-review-1.0",
+  "scope": "Add a separate event gate after PR #288 merged before execution authorization. Reuse unchanged hosted.py execute/retain, original runtime, exact frozen plans and all scientific sources. No replacement preparation or model retry.",
+  "source_snapshot": [
+    {
+      "bytes": 2706,
+      "path": ".github/workflows/cognitive-autopsy-structured-execute.yml",
+      "sha256": "3903f663fcfa95996506329084ff4134cf62abc26783d048c65c1feefbaf151b"
+    },
+    {
+      "bytes": 15415,
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/receiving.py",
+      "sha256": "759c1134524844d30499cffb0e4ad603cda90fd51b5c0e98438423a5067f30ce"
+    },
+    {
+      "bytes": 14953,
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/receiving_check.py",
+      "sha256": "b87f83d5f63257afde5b236b74e683637cdc6cb6f1911ad2903480cdf4b88101"
+    }
+  ],
+  "status": "approved_for_execution_entrypoint",
+  "study_id": "cognitive-autopsy-structured-20261220"
+}

@@ -8,13 +8,24 @@ pre-load memory gate. This fresh study asks whether an explicit output language
 allows the same model and prompts to produce useful, checkable temporal answers.
 The previous results and consumed source files remain unchanged.
 
-Implementation is complete; hosted preparation and exact-plan review remain. No model calls have
-been performed for this study. Completed local preparation concerns only the
-runtime, tokenizer and reference-free token/policy preflight. The final native
-bridge check will run in the prepare-only hosted phase; its latest local
-attempt was terminated before completion. Current source
-integration, hosted preparation, exact-plan review and observed execution are
-separate states; a passing software check is not model qualification.
+The implementation merged in [PR #288](https://github.com/edithatogo/rcagent/pull/288)
+at `9a865c58893d594f38078a90536a9881ba199847`. Its
+[hosted preparation](https://github.com/edithatogo/rcagent/actions/runs/50595011843/job/156117003749)
+completed successfully on the original source head. Both exact plans and all
+23 retained preparation files have been received unchanged. No model calls have
+been performed for this study. The independent
+[exact-plan review](setup/frozen-plan-review.json) approved the technical plans
+with no open source or path finding. The receiving
+[entry-point review](setup/receiving-review.json) is also complete: all 60
+boundary checks passed independently. Required CI at the exact prepared
+receiving head and the separate execution authorization remain pending.
+
+The hosted native check completed 79 mask steps, rejected six nonfinite-score
+faults, and checked five stub delegations including incomplete-return
+preservation. All 14 evaluator integration checks passed. These are authored
+software checks with zero model loads or calls. They supersede the incomplete
+local native-check attempt as current software evidence; that failed attempt
+remains recorded. A passing software check does not qualify a model.
 
 ## Matched development design
 
@@ -105,6 +116,43 @@ A bounded compressed JSON/text bundle is retained in the existing job log,
 including raw execution evidence if evaluation fails. It contains no weights,
 runtime cache or private content and uses no new artifact-storage service.
 The bundle has a complete byte count and SHA256 for retrieval verification.
+
+### Receiving the preparation after the implementation merged
+
+PR #288 merged before its preparation bundle could be committed and authorised
+for execution; its original branch was then deleted. Its final study check
+skipped runtime installation and execution because authorization was still
+`prepare`. The merge did not consume either frozen plan. The final PR head and
+receiving master preserve all 48 source-review identities.
+
+The receiving increment therefore adds a separate, reviewed event gate and
+workflow on `codex/cognitive-autopsy-execution-20261220`. It calls the original
+`hosted.py execute` and `retain` commands unchanged. The original workflow,
+worker, evaluator, frozen plans and preparation observations remain unchanged.
+The new entry point first receives the plans and review with authorization still
+at `prepare`. After its required CI passes, an authorization-only child commit
+may admit execution. The gate binds that exact parent, the source and plan
+reviews, and the new entry-point sources. PR opening, later updates, merge/push
+events and reruns cannot authorize another invocation. No replacement plans are
+prepared during this continuation.
+
+The [bundle receipt](setup/hosted-prepare-bundle-receipt.json) identifies the
+original run/job, verified transport digest and every extracted file. Frozen
+plans remain execution records, with separate live CI and review evidence for
+the receiving change.
+
+The [source CI record](setup/receiving-source-ci.json) verifies the original
+required matrix, dependency review and equivalent merged tree. It also retains
+the historical privacy-scan failure: Gitleaks classified a static path fragment
+in `hosted.py` as a generic key. The
+[narrow nonsecret review](setup/privacy-nonsecret-review-20261220.json) reproduced
+the match with the pinned native scanner and validated only the two exact
+published identities, with 16 nearby or altered identities still rejected.
+The [central review proposal](setup/privacy-reviewed-findings-proposal-20261220.json)
+is prepared but is not active in the shared scanner. Its registry already has
+an active integrator in repository-standards PR #632; no parallel registry or
+consumer-pin edit has been made. Later successful incremental scans of other
+files do not resolve the historical finding.
 
 ## HDC source status
 

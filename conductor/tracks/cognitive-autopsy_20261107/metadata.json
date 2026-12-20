@@ -134,7 +134,7 @@
   },
   "structured_generation_continuation": {
     "date": "2026-12-20",
-    "status": "implemented_pending_hosted_preparation_and_exact_plan_review",
+    "status": "receiving_reviewed_pending_prepared_head_ci_and_authorization",
     "source_base": "f303b46181f94a877c7814fdea365fee2c395801",
     "context": "../../context-packs/cognitive-autopsy-structured-20261220.md",
     "decoding_arms": [
@@ -150,6 +150,19 @@
     "historical_results_unchanged": true,
     "hdc_inventory_receipt": "../../../evaluation/results/cognitive-autopsy-structured-20261220/setup/hdc-refresh.json",
     "execution_location": "standard free public GitHub-hosted CPU runner",
-    "execution_gate": "separate exact hosted plan review and authorization; no calls during preparation"
+    "execution_gate": "exact plan and receiving-entrypoint reviews; successful prepared-head CI; sole-parent authorization-only transition; original frozen executor",
+    "implementation_pull_request": "https://github.com/edithatogo/rcagent/pull/288",
+    "implementation_merge": "9a865c58893d594f38078a90536a9881ba199847",
+    "hosted_preparation_run": "https://github.com/edithatogo/rcagent/actions/runs/50595011843",
+    "preparation_source": "182320732f032b6329fe8480503995348f48b3ab",
+    "preparation_bundle_sha256": "a6c651c2bc523f4c996b29ffc593cbac1f7b08ebfdbb3bb7bebdabd026ec8378",
+    "exact_plan_review": "../../../evaluation/results/cognitive-autopsy-structured-20261220/setup/frozen-plan-review.json",
+    "plan_fingerprints": {
+      "free": "sha256:4e3edeebc4c995ebedf8da5098d39f1b39c1d1cef8479153a61d4d9fac69e563",
+      "constrained": "sha256:308a01dd6314e9594c0447d22cb0310c906ce89a3ea085fe53d67293f4cc6f32"
+    },
+    "receiving_branch": "codex/cognitive-autopsy-execution-20261220",
+    "receiving_entrypoint_review": "../../../evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-review.json",
+    "receiving_boundary_checks_passed": 60
   }
 }

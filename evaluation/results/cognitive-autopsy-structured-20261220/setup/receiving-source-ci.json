@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "study_id": "cognitive-autopsy-structured-20261220",
+  "observed_at_utc": "2026-12-20 08:55:14 UTC",
+  "status": "initial_source_tree_quality_passed_receiving_quality_pending",
+  "observation_scope": "Read-only GitHub metadata, job logs and downloaded coverage artifact, with separately recorded native scanner reproduction. No workflow retries, model loads, inference or GitHub mutations.",
+  "pull_request": {
+    "number": 288,
+    "url": "https://github.com/edithatogo/rcagent/pull/288",
+    "initial_head": "182320732f032b6329fe8480503995348f48b3ab",
+    "final_head": "b35ef909c75560c6cd90f6739ed8786bd0de6f1c",
+    "base": "3d4e767256101b50d6fdb77b373371a8b70bcce9",
+    "merged_at_utc": "2026-12-20T08:01:09Z",
+    "merged_by": "edithatogo",
+    "merge_commit": "9a865c58893d594f38078a90536a9881ba199847"
+  },
+  "source_identity": {
+    "tested_merge": "d1604922a55516528bc4cd3aff29d25b4b24eaf1",
+    "identical_tree": "20473a47425a6587da8a18b674b2d3327c2ff1de",
+    "commits_with_that_tree": [
+      "d1604922a55516528bc4cd3aff29d25b4b24eaf1",
+      "b35ef909c75560c6cd90f6739ed8786bd0de6f1c",
+      "9a865c58893d594f38078a90536a9881ba199847"
+    ],
+    "evidence_urls": [
+      "https://api.github.com/repos/edithatogo/rcagent/git/commits/d1604922a55516528bc4cd3aff29d25b4b24eaf1",
+      "https://api.github.com/repos/edithatogo/rcagent/git/commits/b35ef909c75560c6cd90f6739ed8786bd0de6f1c",
+      "https://api.github.com/repos/edithatogo/rcagent/git/commits/9a865c58893d594f38078a90536a9881ba199847"
+    ],
+    "initial_to_final_change": {
+      "removed_path": ".github/dependabot.yml",
+      "deleted_lines": 6,
+      "scientific_source_changed": false
+    },
+    "latest_master": "436edb770a58b550e4a7a50a179a9ebb1adbed07",
+    "later_workflow_changes": [
+      ".github/workflows/colab-qualification-preflight.yml",
+      ".github/workflows/dependency-review.yml",
+      ".github/workflows/mermaid-diagrams.yml",
+      ".github/workflows/pr-integration-plan.yml",
+      ".github/workflows/privacy-secrets.yml",
+      ".github/workflows/quality.yml",
+      ".github/workflows/retrieve-sax-complaints-sources.yml",
+      ".github/workflows/rust-decision-gate.yml",
+      ".github/workflows/skill-conformance.yml",
+      ".github/workflows/sourceright-bench.yml"
+    ],
+    "source_snapshot_paths_compared": 48,
+    "later_change_overlap_with_snapshot": [],
+    "frozen_method_files_changed": false,
+    "limit": "Tree equivalence applies to the three explicitly named commits. Later master has a different workflow tree; its current receiving checks remain separate."
+  },
+  "required_check_ruleset": {
+    "id": 21834601,
+    "url": "https://github.com/edithatogo/rcagent/rules/21834601",
+    "enforcement": "active",
+    "target": "refs/heads/master",
+    "contexts": [
+      "dependency-review",
+      "validate (ubuntu-latest)",
+      "validate (macos-latest)",
+      "validate (windows-latest)"
+    ],
+    "strict_required_status_checks_policy": false,
+    "observation": "The repository ruleset does not list privacy-and-secrets as a required status context. Its failure remains visible and is not treated as a pass."
+  },
+  "initial_quality": {
+    "run_id": 50595011747,
+    "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747",
+    "head": "182320732f032b6329fe8480503995348f48b3ab",
+    "checked_out_source": "d1604922a55516528bc4cd3aff29d25b4b24eaf1",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "completed_at_utc": "2026-12-20T08:00:35Z",
+    "all_jobs": [
+      {
+        "name": "Prose lint (Vale)",
+        "job_id": 156117003654,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003654"
+      },
+      {
+        "name": "validate (windows-latest)",
+        "job_id": 156117003860,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003860"
+      },
+      {
+        "name": "Python validation (3.11)",
+        "job_id": 156117003864,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003864"
+      },
+      {
+        "name": "Synthetic CPU and memory profile",
+        "job_id": 156117003873,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003873"
+      },
+      {
+        "name": "Release boundary mutation gate",
+        "job_id": 156117003940,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003940"
+      },
+      {
+        "name": "Python validation (3.15.2)",
+        "job_id": 156117003948,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003948"
+      },
+      {
+        "name": "validate (macos-latest)",
+        "job_id": 156117003949,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003949"
+      },
+      {
+        "name": "Complete matrix branch coverage",
+        "job_id": 156126789854,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156126789854"
+      },
+      {
+        "name": "validate (ubuntu-latest)",
+        "job_id": 156128503251,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156128503251"
+      },
+      {
+        "name": "Publish verified Python matrix coverage",
+        "job_id": 156128503274,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156128503274"
+      }
+    ],
+    "matrix": [
+      {
+        "platform": "ubuntu-latest",
+        "python": "3.11.18",
+        "job_id": 156117003864,
+        "passed": 7023,
+        "skipped": 0,
+        "warnings": 0,
+        "reported_coverage_percent": 95.33,
+        "collected": 7023,
+        "status": "completed",
+        "conclusion": "success",
+        "job_url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003864",
+        "validation_command": "uv run --no-sync python -m tools.full_validation",
+        "basedpyright": {
+          "errors": 0,
+          "warnings": 0,
+          "notes": 0
+        }
+      },
+      {
+        "platform": "ubuntu-latest",
+        "python": "3.15.2",
+        "job_id": 156117003948,
+        "passed": 7023,
+        "skipped": 0,
+        "warnings": 1,
+        "reported_coverage_percent": 95.33,
+        "collected": 7023,
+        "status": "completed",
+        "conclusion": "success",
+        "job_url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003948",
+        "validation_command": "uv run --no-sync python -m tools.full_validation",
+        "basedpyright": {
+          "errors": 0,
+          "warnings": 0,
+          "notes": 0
+        }
+      },
+      {
+        "platform": "macos-latest",
+        "python": "3.15.2",
+        "job_id": 156117003949,
+        "passed": 7002,
+        "skipped": 21,
+        "warnings": 1,
+        "reported_coverage_percent": 94.87,
+        "collected": 7023,
+        "status": "completed",
+        "conclusion": "success",
+        "job_url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003949",
+        "validation_command": "uv run --no-sync python -m tools.full_validation",
+        "basedpyright": {
+          "errors": 0,
+          "warnings": 0,
+          "notes": 0
+        }
+      },
+      {
+        "platform": "windows-latest",
+        "python": "3.15.2",
+        "job_id": 156117003860,
+        "passed": 6686,
+        "skipped": 337,
+        "warnings": 2,
+        "reported_coverage_percent_rounded": 91,
+        "coverage_floor": "deferred to combined required matrix gate",
+        "collected": 7023,
+        "status": "completed",
+        "conclusion": "success",
+        "job_url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156117003860",
+        "validation_command": "uv run --no-sync python -m tools.full_validation --defer-coverage-floor",
+        "basedpyright": {
+          "errors": 0,
+          "warnings": 0,
+          "notes": 0
+        }
+      }
+    ],
+    "combined_coverage": {
+      "artifact_id": 17355091271,
+      "bytes_verified": true,
+      "combined_database_sha256": "8703d1e9f3e5dc80c6ed174a91c19a256b0b2f56b4f32e4cfcbe6ab75f1e177b",
+      "configuration_sha256": "c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483",
+      "coverage_version": "7.15.2",
+      "measurement": "required_matrix_python_branch_coverage",
+      "receipt_sha256": "099647b45e63db49c61a88348305e434e9c79e6e18934b3a9aff6fb747966424",
+      "report": {
+        "bytes": 1344164,
+        "file": "coverage.xml",
+        "sha256": "2ced7ab16488de311c90624967069b18f6a9d57ae956198f9f8c9140554468bd"
+      },
+      "source_inventory_count": 151,
+      "source_sha": "d1604922a55516528bc4cd3aff29d25b4b24eaf1",
+      "totals": {
+        "covered_branches": 8810,
+        "covered_lines": 24865,
+        "excluded_lines": 234,
+        "files": 151,
+        "missing_branches": 740,
+        "missing_lines": 894,
+        "num_branches": 9550,
+        "num_statements": 25759
+      },
+      "xml_root": {
+        "branch-rate": "0.9225130890052357",
+        "branches-covered": "8810",
+        "branches-valid": "9550",
+        "complexity": "0",
+        "line-rate": "0.9652936837610155",
+        "lines-covered": "24865",
+        "lines-valid": "25759",
+        "version": "7.15.2"
+      },
+      "zip_bytes": 76594,
+      "zip_sha256": "60a96b823eb91cccb968441e3c830b05f383cbe8c47208b84eda3f00e23255d8",
+      "artifact_url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/artifacts/17355091271",
+      "job_url": "https://github.com/edithatogo/rcagent/actions/runs/50595011747/job/156126789854",
+      "required_floor_percent": 90,
+      "combined_statement_and_branch_percent": 95.3722846866238,
+      "aggregation": "Union of four source-bound executed-coverage databases, not an average of platform percentages.",
+      "constraints_module": {
+        "path": "tools/cognitive_autopsy_constraints.py",
+        "statements": 174,
+        "missing_statements": 3,
+        "branches": 68,
+        "partial_branches": 3,
+        "reported_percent_rounded": 98,
+        "uncovered_lines": [
+          82,
+          176,
+          298
+        ]
+      }
+    },
+    "dependency_review": {
+      "run_id": 50595011768,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50595011768",
+      "head": "182320732f032b6329fe8480503995348f48b3ab",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "privacy": {
+    "scanner_action_commit": "731a9726d88d4a6fc8d6bd15ae97909bb0520cae",
+    "gitleaks_version": "8.30.1",
+    "historical_failures": [
+      {
+        "head": "182320732f032b6329fe8480503995348f48b3ab",
+        "run_id": 50595011742,
+        "job_id": 156117003530,
+        "detected_secret_findings": 2,
+        "conclusion": "failure",
+        "job_url": "https://github.com/edithatogo/rcagent/actions/runs/50595011742/job/156117003530",
+        "failed_step": "Scan with Presidio and Gitleaks",
+        "rule_id": "generic-api-key",
+        "path": "evaluation/results/cognitive-autopsy-structured-20261220/hosted.py",
+        "line": 18,
+        "reviewed_nonsecret_count": 0,
+        "presidio": {
+          "blocking_findings": 0,
+          "advisory_findings": 5,
+          "selected_files": 54,
+          "scanned_files": 54
+        },
+        "repair_status": "unresolved under the pinned scanner; isolated exact-review proposal is separate"
+      },
+      {
+        "head": "b35ef909c75560c6cd90f6739ed8786bd0de6f1c",
+        "run_id": 50599400788,
+        "job_id": 156130648702,
+        "detected_secret_findings": 2,
+        "conclusion": "failure",
+        "job_url": "https://github.com/edithatogo/rcagent/actions/runs/50599400788/job/156130648702",
+        "failed_step": "Scan with Presidio and Gitleaks",
+        "rule_id": "generic-api-key",
+        "path": "evaluation/results/cognitive-autopsy-structured-20261220/hosted.py",
+        "line": 18,
+        "reviewed_nonsecret_count": 0,
+        "presidio": {
+          "blocking_findings": 0,
+          "advisory_findings": 5,
+          "selected_files": 54,
+          "scanned_files": 54
+        },
+        "repair_status": "unresolved under the pinned scanner; isolated exact-review proposal is separate"
+      },
+      {
+        "head": "9a865c58893d594f38078a90536a9881ba199847",
+        "run_id": 50599415274,
+        "job_id": 156130689905,
+        "detected_secret_findings": 1,
+        "conclusion": "failure",
+        "job_url": "https://github.com/edithatogo/rcagent/actions/runs/50599415274/job/156130689905",
+        "failed_step": "Scan with Presidio and Gitleaks",
+        "rule_id": "generic-api-key",
+        "path": "evaluation/results/cognitive-autopsy-structured-20261220/hosted.py",
+        "line": 18,
+        "reviewed_nonsecret_count": 0,
+        "presidio": {
+          "blocking_findings": 0,
+          "advisory_findings": 5,
+          "selected_files": 54,
+          "scanned_files": 54
+        },
+        "repair_status": "unresolved under the pinned scanner; isolated exact-review proposal is separate"
+      }
+    ],
+    "latest_master_incremental_check": {
+      "head": "436edb770a58b550e4a7a50a179a9ebb1adbed07",
+      "run_id": 50603590516,
+      "job_id": 156143805468,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50603590516/job/156143805468",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at_utc": "2026-12-20T08:51:59Z",
+      "scope": "commit_range for the subsequent workflow-only push",
+      "detected_secret_findings": 0,
+      "presidio": {
+        "blocking_findings": 0,
+        "advisory_findings": 0,
+        "selected_files": 10,
+        "scanned_files": 10
+      },
+      "limitation": "This scan does not revisit or resolve the prior hosted.py historical finding."
+    }
+  },
+  "receiving_quality": {
+    "final_pr_head": {
+      "head": "b35ef909c75560c6cd90f6739ed8786bd0de6f1c",
+      "run_id": 50599400851,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50599400851",
+      "status": "queued",
+      "conclusion": null,
+      "platform_jobs": "four completed successfully",
+      "combined_coverage_status": "queued"
+    },
+    "merge": {
+      "head": "9a865c58893d594f38078a90536a9881ba199847",
+      "run_id": 50599415361,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50599415361",
+      "status": "queued",
+      "conclusion": null,
+      "platform_jobs": "four completed successfully",
+      "combined_coverage_status": "queued"
+    },
+    "latest_master": {
+      "head": "436edb770a58b550e4a7a50a179a9ebb1adbed07",
+      "run_id": 50603590628,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50603590628",
+      "status": "pending",
+      "conclusion": null
+    }
+  },
+  "automated_review": {
+    "source_head": "182320732f032b6329fe8480503995348f48b3ab",
+    "url": "https://github.com/edithatogo/rcagent/pull/288#issuecomment-7883019002",
+    "code_review": {
+      "status": "completed",
+      "has_findings": false,
+      "completed_at_utc": "2026-12-20T08:03:07.503192Z"
+    },
+    "security_review": {
+      "status": "completed",
+      "finding_state": "not reported in the summary metadata",
+      "completed_at_utc": "2026-12-20T08:04:29.826448Z"
+    },
+    "inline_review_comment_count": 0
+  },
+  "study_execution": {
+    "phase": "prepare",
+    "model_calls_authorized": false,
+    "final_head_run": {
+      "run_id": 50599400815,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50599400815/job/156130648498",
+      "job_id": 156130648498,
+      "status": "completed",
+      "conclusion": "success",
+      "runtime_setup": "skipped",
+      "runtime_installation": "skipped",
+      "admitted_phase": "skipped",
+      "evidence_retention": "skipped"
+    },
+    "interpretation": "The green final-head study job was an admission no-op and supplies no model-execution evidence.",
+    "preparation_run_owned_by_integrator": 50595011843,
+    "source_commit": "436edb770a58b550e4a7a50a179a9ebb1adbed07"
+  },
+  "excluded_from_completion_claims": [
+    "Optional Offline AI security queues that had not executed",
+    "Pending receiving Quality workflows",
+    "Model execution, empirical qualification and clinical qualification"
+  ],
+  "sources": [
+    "https://github.com/edithatogo/rcagent/actions/runs/50595011747",
+    "https://github.com/edithatogo/rcagent/actions/runs/50595011768",
+    "https://github.com/edithatogo/rcagent/actions/runs/50595011742",
+    "https://github.com/edithatogo/rcagent/actions/runs/50599400788",
+    "https://github.com/edithatogo/rcagent/actions/runs/50599415274",
+    "https://github.com/edithatogo/rcagent/actions/runs/50603590516",
+    "https://github.com/edithatogo/rcagent/actions/runs/50603590628"
+  ]
+}

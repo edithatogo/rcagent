@@ -60,3 +60,27 @@ clinical validation and target-device qualification remain open dependencies.
 Update task states only from observed evidence. Retain failed installation,
 workspace-restart and execution outcomes. Required current-head repository and
 receiving checks remain separate from research result qualification.
+
+## Receiving the completed preparation
+
+PR #288 merged as `9a865c58893d594f38078a90536a9881ba199847` before its
+prepare-only bundle was received, and the original branch was deleted. Hosted
+run `50595011843`, job `156117003749`, completed acquisition, the final native
+bridge check, all 14 integration checks and both plan freezes at source
+`182320732f032b6329fe8480503995348f48b3ab`. It made zero model calls. The 23-file
+bundle was received with exact transport and per-file identities. All 48
+reviewed source paths match the original head and receiving master
+`436edb770a58b550e4a7a50a179a9ebb1adbed07`.
+
+Continue through the explicit `codex/cognitive-autopsy-execution-20261220`
+receiving branch. Its new gate may call the original hosted executor only after
+the frozen-plan and entry-point reviews, passing required preparation-head CI,
+and a sole-parent commit changing only the execution authorization. Keep the
+original workflow and frozen methods unchanged. The new entry point must not
+prepare replacement plans or enable retries; later updates and reruns skip.
+
+The original privacy scans found a static source path in the immutable hosted
+script. Preserve that failure and its exact false-positive review separately
+from later scans of unrelated changes. The shared scanner accepts only its
+central exact-finding registry; repository allowlists cannot resolve the issue.
+Avoid concurrent edits to that registry while another active integrator owns it.
