@@ -193,6 +193,15 @@ class DecisionBenchmarkTests(unittest.TestCase):
         with pytest.raises(ValueError, match="family binding"):
             score_decisions(source, observations(source))
 
+    def test_scoring_cannot_pool_train_calibration_and_test_partitions(self) -> None:
+        source = manifest(2)
+        object_rows(source["references"])[1]["partition"] = "calibration"
+        ledger = observations(source)
+        with pytest.raises(ValueError, match="single partition"):
+            score_decisions(source, ledger)
+        with pytest.raises(ValueError, match="single partition"):
+            paired_family_difference(source, ledger, ledger)
+
     def test_unknown_reference_duplicate_label_and_invalid_bins_rejected(self) -> None:
         source = manifest()
         source["labels"] = ["yes", "yes"]

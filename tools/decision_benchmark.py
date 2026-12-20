@@ -147,6 +147,13 @@ def _number(value: object) -> float:
     return number
 
 
+def _single_partition(references: list[_Reference]) -> str | None:
+    partitions = {row.partition for row in references}
+    if len(partitions) > 1:
+        raise ValueError("scoring requires a single partition")
+    return next(iter(partitions), None)
+
+
 def _probabilities(value: object, labels: list[str]) -> dict[str, float]:
     raw = require_object(value, context="probabilities")
     if set(raw) != set(labels):
@@ -242,6 +249,7 @@ def score_decisions(
     the ledger. No raw malformed payload is repeated in this derived report.
     """
     identity, labels, references = _manifest(manifest)
+    partition = _single_partition(references)
     records = _ledger(identity, labels, references, observations)
     try:
         checked_bins = tuple(_number(value) for value in bins)
@@ -306,6 +314,7 @@ def score_decisions(
         "manifest_fingerprint": fingerprint(manifest),
         "identity": identity,
         "labels": labels,
+        "partition": partition,
         "planned_cases": len(records),
         "planned_families": len({row.family_id for row in references}),
         "answered_cases": len(answered),
@@ -457,6 +466,7 @@ def paired_family_difference(manifest: object, first: object, second: object) ->
     """
     identity, labels, references = _manifest(manifest)
     alternate = _identity(require_object(second, context="second arm").get("identity"))
+    partition = _single_partition(references)
     if any(
         alternate[key] != identity[key]
         for key in _IDENTITY - {"model_revision", "runtime_sha256", "precision"}
@@ -481,6 +491,7 @@ def paired_family_difference(manifest: object, first: object, second: object) ->
         "manifest_fingerprint": fingerprint(manifest),
         "first_identity": identity,
         "second_identity": alternate,
+        "partition": partition,
         "planned_cases": len(references),
         "paired_cases": paired,
         "unpaired_cases": len(references) - paired,

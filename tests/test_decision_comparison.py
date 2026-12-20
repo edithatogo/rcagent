@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from test_decision_model_contract_matrix import _choice, _payload, _sample, _score, _typed
@@ -218,3 +219,88 @@ def test_timeout_remains_an_explicit_unavailable_attempt() -> None:
     report = compare_decisions([first], context, expected_methods=("timeout",))
     assert report["unavailable"] == 1
     assert object_rows(report["attempts"])[0]["status"] == "timeout"
+
+
+def test_veto_prevents_native_invocation() -> None:
+    first, context = attempt()
+    gate = RustGate(Path(__file__).resolve().parent / "must-not-run", "0" * 64)
+    for denied in (
+        replace(context, privacy_veto=True, hard_review=True, rust_gate=gate),
+        replace(context, authority_veto=True, hard_review=True, rust_gate=gate),
+    ):
+        with patch(
+            "tools.decision_comparison.verify_rust_gate",
+            side_effect=AssertionError("called after veto"),
+        ):
+            report = compare_decisions([first], denied, expected_methods=("rules",))
+        assert report["disposition"] == "abstain"
+
+
+def test_incompatible_choice_meanings_cannot_agree() -> None:
+    request, result, capability, context = _sample()
+    context = _choice(request, result, context)
+    first = DecisionAttempt("exclusive", "model", "source", request, result, capability)
+    second_request, second_result = copy.deepcopy(request), copy.deepcopy(result)
+    _choice(second_request, second_result, context, multiple=True)
+    second = replace(
+        first, method_id="multilabel", request=second_request, result=second_result
+    )
+    assert dm.validate_result(second_result, second_request, context, capability) == []
+    report = compare_decisions(
+        [first, second], context, expected_methods=("exclusive", "multilabel")
+    )
+    assert report["question_states"] == {"q-other": "unknown"}
+    assert report["question_bindings_match"] is False
+    assert report["disposition"] == "abstain"
+
+
+def test_different_trusted_instructions_do_not_agree() -> None:
+    first, context = attempt()
+    second_request = copy.deepcopy(first.request)
+    second_result = copy.deepcopy(first.result)
+    instruction_hash = fingerprint("a different question")
+    context = replace(
+        context, instructions={**context.instructions, "other-rubric": instruction_hash}
+    )
+    object_rows(second_request["questions"])[0].update(
+        instruction_id="other-rubric", instruction_hash=instruction_hash
+    )
+    second = replace(first, method_id="other", request=second_request, result=second_result)
+    assert dm.validate_result(second_result, second_request, context, first.capability) == []
+    report = compare_decisions([first, second], context, expected_methods=("rules", "other"))
+    assert report["question_bindings_match"] is False
+    assert report["disposition"] == "abstain"
+
+
+def test_different_trusted_ordinal_rubrics_do_not_agree() -> None:
+    request, result, capability, context = _sample()
+    context = _score(request, result, context)
+    second_request = copy.deepcopy(request)
+    question = object_rows(second_request["questions"])[0]
+    question["rubric_id"] = "other-rubric"
+    rubric_hash = fingerprint(
+        {key: question[key] for key in ("rubric_id", "ordered_levels", "severe_level_ids")}
+    )
+    question["rubric_hash"] = rubric_hash
+    context = replace(
+        context, trusted_rubrics={**context.trusted_rubrics, "other-rubric": rubric_hash}
+    )
+    first = DecisionAttempt("first", "model", "source", request, result, capability)
+    second = replace(first, method_id="second", request=second_request)
+    assert dm.validate_result(result, second_request, context, capability) == []
+    report = compare_decisions([first, second], context, expected_methods=("first", "second"))
+    assert report["question_bindings_match"] is False
+    assert report["disposition"] == "abstain"
+
+
+def test_configured_calibrator_cannot_replace_missing_calibrated_values() -> None:
+    first, context = attempt()
+    context = replace(
+        context, calibration_required=True, calibrator_hash=fingerprint("configured-calibrator")
+    )
+    result = require_object(first.result, context="fixture")
+    require_object(result["policy"], context="fixture")["disposition"] = "abstain"
+    assert dm.validate_result(result, first.request, context, first.capability) == []
+    report = compare_decisions([first], context, expected_methods=("rules",))
+    assert report["inherited_abstention"] is True
+    assert report["disposition"] == "abstain"

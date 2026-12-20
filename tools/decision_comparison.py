@@ -74,9 +74,13 @@ def _signature(answer: JsonObject) -> str | None:
 
 
 def _policy(
-    context: dm.ContractContext, *, conflict: bool, valid: bool, uncertain: bool
+    context: dm.ContractContext,
+    *,
+    conflict: bool,
+    valid: bool,
+    uncertain: bool,
+    calibrated: bool,
 ) -> tuple[str, list[str]]:
-    calibrated = not context.calibration_required or context.calibrator_hash is not None
     flags = (
         context.hard_review,
         context.source_conflict or conflict,
@@ -97,6 +101,8 @@ def _policy(
         uncertain=flags[6],
         eligible_continue=flags[7],
     )
+    if context.privacy_veto or context.authority_veto:
+        return disposition, []
     if context.rust_gate is not None:
         error = verify_rust_gate(context.rust_gate, flags, disposition)
         if error is not None:
@@ -129,6 +135,9 @@ def compare_decisions(
         raise ValueError("decision.lineage")
     signatures: dict[str, list[str | None]] = {key: [] for key in context.questions}
     records: list[JsonObject] = []
+    question_bindings: set[str] = set()
+    calibrated = not context.calibration_required or context.calibrator_hash is not None
+    inherited_abstention = False
     valid = missing = invalid = unavailable = 0
     for attempt in attempts:
         record: JsonObject = {
@@ -141,6 +150,7 @@ def compare_decisions(
         }
         if attempt.result is None:
             missing += 1
+            calibrated = calibrated and not context.calibration_required
         else:
             errors = dm.validate_result(
                 attempt.result, attempt.request, context, attempt.capability
@@ -150,12 +160,18 @@ def compare_decisions(
                 invalid += 1
             else:
                 result = require_object(attempt.result, context="checked result")
+                question_bindings.add(fingerprint(attempt.request["questions"]))
+                policy = require_object(result["policy"], context="checked policy")
+                inherited_abstention = inherited_abstention or policy["disposition"] == "abstain"
                 record.update(status=result["status"], result_hash=fingerprint(result))
                 if result["status"] != "ok":
                     unavailable += 1
                 else:
                     valid += 1
                     for answer in object_rows(result["answers"]):
+                        calibration = require_object(answer["calibration"], context="checked calibration")
+                        if context.calibration_required:
+                            calibrated = calibrated and calibration["calibrated_probabilities"] is not None
                         signatures[str(answer["question_id"])].append(_signature(answer))
         records.append(record)
     states: dict[str, str] = {}
@@ -167,11 +183,15 @@ def compare_decisions(
             states[question] = "agreement"
         else:
             states[question] = "unknown"
+    compatible = len(question_bindings) <= 1
+    if not compatible:
+        states = dict.fromkeys(context.questions, "unknown")
     disposition, native_errors = _policy(
         context,
         conflict="conflict" in states.values(),
-        valid=valid == len(attempts),
-        uncertain=not states or "unknown" in states.values(),
+        valid=valid == len(attempts) and compatible,
+        uncertain=not states or "unknown" in states.values() or inherited_abstention,
+        calibrated=calibrated,
     )
     return {
         "schema_version": "decision-comparison/0.1",
@@ -179,6 +199,11 @@ def compare_decisions(
         "authorises_action": False,
         "runtime_route_eligible": False,
         "semantic_support_verified": False,
+        "comparison_scope": "native_selected_labels_or_exact_attributed_values",
+        "probability_agreement_assessed": False,
+        "question_bindings_match": compatible,
+        "comparison_errors": [] if compatible else ["decision.question_binding_mismatch"],
+        "inherited_abstention": inherited_abstention,
         "independent_corroboration_claimed": False,
         "binding": {
             "task_spec_hash": context.task_spec_hash,
@@ -222,7 +247,11 @@ def eligible_routes(
     selected = output["selected_ids"]
     if not is_array(selected) or any(item not in permitted_ids for item in selected):
         disposition, errors = _policy(
-            replace(context, authority_veto=True), conflict=False, valid=True, uncertain=False
+            replace(context, authority_veto=True),
+            conflict=False,
+            valid=True,
+            uncertain=False,
+            calibrated=False,
         )
         report.update(disposition=disposition, native_errors=errors)
         return report
