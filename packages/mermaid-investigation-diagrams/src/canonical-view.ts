@@ -149,7 +149,7 @@ export async function renderCanonicalView(
   if (kind === 'extension') {
     result = await renderStandaloneInvestigationDiagram(mermaid, id, view.mermaid, theme);
   } else {
-    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme, themeCSS: '',
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme, themeCSS: '', htmlLabels: false,
       maxEdges: 256, maxTextSize: LIMITS.sourceBytes,
       flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'linear', wrappingWidth: 320 },
       themeVariables: { fontFamily: 'Arial, sans-serif', fontSize: '16px',
