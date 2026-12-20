@@ -123,7 +123,7 @@ relabeled as execution at this new head.
 Use the committed lock and current repository constraints. Rebuild examples with:
 
 ```sh
-python evaluation/accimap/workflow-20261220/prepare.py
+PYTHONPATH=. python evaluation/accimap/workflow-20261220/prepare.py
 python -m pytest -q tests/test_accimap.py tests/test_accimap_boundaries.py tests/test_accimap_workflow.py tests/test_accimap_evaluation.py
 python -m tools.accimap render-investigation GRAPH --record RECORD
 ```
@@ -135,3 +135,9 @@ in place; do not spoof CI variables to run it elsewhere.
 Rollback is a normal revert of this scoped PR. No canonical-record migration or
 action-system replacement is required. Existing native-flowchart rendering and
 historical evidence remain available.
+
+## Current receipt
+
+[The dated verification and receiving gates](./verification-20261220.md) record
+actual source identities, completed checks, retained failures, environment
+limitations and the three-role panel. Historical receipts remain unchanged.
