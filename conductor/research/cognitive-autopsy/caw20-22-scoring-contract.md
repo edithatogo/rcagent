@@ -16,7 +16,7 @@ Each claim has its ID, bounded text and only D3-visible evidence event IDs. Sepa
 
 ## Outcomes and missingness
 
-Generator and generator-plus-verifier arms share the full planned-slot denominator. Report source-supported precision jointly with useful inventory coverage and documented-concern recall. The frozen coverage floor is a research eligibility criterion; zero coverage never passes even if the supplied floor is zero. The scorer does not choose a winner.
+Generator and generator-plus-verifier arms share the full planned-slot denominator. Report source-supported precision jointly with useful inventory coverage and documented-concern recall. Supported, contradicted and insufficient-evidence claim counts remain separate. Unsupported-attribution and misleading-learning counts remain distinct; a claim with both categories contributes once to the combined material-claim-error count. The frozen coverage floor is a research eligibility criterion; zero coverage never passes even if the supplied floor is zero. The scorer does not choose a winner.
 
 For completed outputs, an absent material inventory item is a **documentary material omission**. This says nothing about care actually delivered. Failed, unattempted and other noncompleted slots retain a separate unassessed-item/slot count; they are not silently scored as clean or equated with observed omissions. A labelled material-error-or-unusable composite counts an observed material claim error, documentary omission or unassessed output. It is an engineering study estimand, not clinical error incidence.
 

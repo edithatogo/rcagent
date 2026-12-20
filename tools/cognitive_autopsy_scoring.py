@@ -272,10 +272,14 @@ class _Score:
     status: str
     claims: int
     supported: int
+    contradicted: int
+    insufficient: int
     covered: int
     concerns_covered: int
     material_omissions: int
     material_claim_errors: int
+    unsupported_attribution: int
+    misleading_learning: int
     unusable: int
     denominator: int
     concern_denominator: int
@@ -301,8 +305,12 @@ def _score(slot: _Slot, attempt: _Attempt, checked: bool) -> _Score:
     complete = status == "completed"
     return _Score(
         status, len(claims), sum(claim.support == "supported" for claim in claims),
+        sum(claim.support == "contradicted" for claim in claims),
+        sum(claim.support == "insufficient" for claim in claims),
         len(covered), len(covered & concerns), len(material - covered) if complete else 0,
-        sum(bool(claim.material_errors) for claim in claims), int(not complete),
+        sum(bool(claim.material_errors) for claim in claims),
+        sum("unsupported_attribution" in claim.material_errors for claim in claims),
+        sum("misleading_learning" in claim.material_errors for claim in claims), int(not complete),
         len(slot.inventory), len(concerns), len(material) if not complete else 0,
     )
 
@@ -316,6 +324,8 @@ def _metrics(scores: list[_Score], floor: float) -> JsonObject:
     return {
         "slots": n, "states": {state: states[state] for state in _STATES},
         "claims": claims, "supported_claims": supported,
+        "contradicted_claims": sum(score.contradicted for score in scores),
+        "insufficient_evidence_claims": sum(score.insufficient for score in scores),
         "supported_precision": supported / claims if claims else None,
         "inventory_items": denominator, "covered_items": covered, "useful_coverage": covered / denominator,
         "coverage_requirement_met": covered > 0 and covered / denominator >= floor,
@@ -323,6 +333,8 @@ def _metrics(scores: list[_Score], floor: float) -> JsonObject:
         "documented_concern_recall": sum(score.concerns_covered for score in scores) / concerns if concerns else None,
         "documentary_material_omissions": sum(score.material_omissions for score in scores),
         "material_claim_errors": sum(score.material_claim_errors for score in scores),
+        "unsupported_attribution_claims": sum(score.unsupported_attribution for score in scores),
+        "misleading_learning_claims": sum(score.misleading_learning for score in scores),
         "unassessed_slots": sum(score.unusable for score in scores),
         "unassessed_material_items": sum(score.unassessed_material for score in scores),
         "material_error_or_unusable_slots": sum(score.adverse for score in scores),
