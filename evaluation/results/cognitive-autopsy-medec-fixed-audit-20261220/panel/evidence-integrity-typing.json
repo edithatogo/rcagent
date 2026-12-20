@@ -1,0 +1,120 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "corrected-medec-final-typing-evidence-integrity-20261220",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 311,
+  "role": "evidence_integrity",
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewed_head_sha": "8bc68cc068f6f07d52e0a095ff803f332220015e",
+  "reviewed_tree_sha": "4a13c87e9e28eb84c10c73cc03345c79a687d18d",
+  "prior_review_blob": "8302f88d329773330eb04a0002368ed231fefcda",
+  "prior_reviewed_revision": "851700477c209f219ca7200455c001f00c1c03a4",
+  "reviewer": {
+    "agent": "/root/support",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "Agent evidence-integrity review; not independent human review."
+  },
+  "instructions": "Inspect the final concrete typing and JSON-shape changes against the guarded source already reviewed, exact test/strict/materialization receipts, maintained stub identity and unchanged source/metric/output boundaries. Preserve historical reviews and execution attribution. Do not edit author code or acquire/replay raw or held-out data.",
+  "files": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+      "git_blob_sha": "c2e466e60df77e7d831d30bc33f14120b8b22031",
+      "sha256": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py",
+      "git_blob_sha": "6615e958cd5dd329daaa1fc5038051527b48bb34",
+      "sha256": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/validation-typing.json",
+      "git_blob_sha": "ff430b8a42763a8e6b7b6a845cc2ad058a713de7"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/medec-fixed-ms-train-typed.json",
+      "git_blob_sha": "5743c832a9a4e1508503d7d40f5c64d4dfcb8f62"
+    }
+  ],
+  "method": [
+    "Read complete exact final source and tests, final strict/scoped validation and full aggregate receipt, plus retained guarded source/tests and audit receipt.",
+    "Executed standard-library source hashing and annotation-normalized AST diff inspection on independent temporary copies. The remaining source delta adds existing JSON-shape guards, a list of already validated rows, a string cast after exact native string validation, and one unused binding rename. Pinned source checks, audit calculations, grouping rules and output writer are otherwise unchanged.",
+    "Compared test ASTs after removing annotations/imports and replacing newly added require_object views with their inspected values; bodies compare equal. This is a structural comparison of the typed assertions, not a substitute for runtime tests.",
+    "Independently compared the two published full-audit result objects after removing only audit_script_sha256; all other aggregate fields and the complete inventory digest are equal. This compares receipts, not private raw data."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "boundary_recheck": {
+    "native_validation": "The exact list/dict, bool/int8/string schema, field set, row count, per-field and aggregate character limits remain active. is_array/is_object provide narrowing before those original native checks. The string cast does not transform data and follows validation of every relevant field.",
+    "source_identity": "Complete pinned 1,895,954-byte SHA256, expected Parquet schema/row count/uncompressed bound and post-audit source recheck remain unchanged.",
+    "output_preservation": "The reviewed SP311-01 fix remains intact: explicit new outside-repository directory, 0700 mode, exclusive private inventory creation and no replacement of old output.",
+    "accounting": "All 2,189 rows remain represented: 1,219 error and 970 clean. Seven reconstruction mismatches, two correction/reference exceptions, clean sentinel variations and 495 candidate pairs are retained. No repair, source-row exclusion or admission promotion.",
+    "typing_boundary": "Temporary pyarrow-stubs 26.0.1.20261216 is hash-pinned with BSD-2-Clause metadata and installed outside the project with no dependency resolution. Stubs provide static declarations; they are not proof of native runtime correctness."
+  },
+  "reviewer_execution": {
+    "scope": "Source/test hashing, normalized AST inspection and published-receipt comparison only.",
+    "tool_chunk": "dbdaa9",
+    "exit_code": 0,
+    "prior_source_sha256": "843083b5e306f578b22e6eb13084a05e4972c16829e58a5ed21270f05e96e96f",
+    "final_source_sha256": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+    "prior_test_sha256": "f72e421a2a1f68b8bb3a304b61fdc9f1156edeb92ae2327727266271a97a9200",
+    "final_test_sha256": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174",
+    "test_body_comparison_equal_under_stated_normalization": true,
+    "receipt_comparison": {
+      "prior_receipt_blob": "cdaed7b1250fed38da91e92249fd250cee68ebe1",
+      "new_receipt_blob": "5743c832a9a4e1508503d7d40f5c64d4dfcb8f62",
+      "receipt_aggregate_equal_except_script_sha256": true,
+      "inventory_sha256_equal": true,
+      "rows": 2189,
+      "scope": "Independent comparison of published receipt values only, not independent raw-data replay."
+    },
+    "unit_tests_or_corpus_replay": false,
+    "general_semantic_equivalence_proof": false
+  },
+  "author_execution_read": {
+    "observer": "/root/scoring",
+    "strict_baseline_errors": 309,
+    "baseline_qualification": "Retained failure under the actual unchanged project context; earlier wrong-project attempts are separately retained and not treated as this baseline.",
+    "final_strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 3.102
+    },
+    "normal_tests": 12,
+    "normal_subtests": 4,
+    "normal_test_seconds": 0.23,
+    "optimized_tests": 12,
+    "optimized_subtests": 4,
+    "optimized_test_seconds": 0.82,
+    "scoped_tools_exit_zero": [
+      "Ruff",
+      "format",
+      "ty",
+      "Bandit",
+      "Vulture confidence80"
+    ],
+    "complete_training_audit": {
+      "exit_code": 0,
+      "seconds": 1.1136532600003193,
+      "rows": 2189,
+      "all_aggregate_fields_except_script_digest_equal": true,
+      "inventory_sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+      "prior_source_and_inventory_preserved": true
+    },
+    "qualification": "These executions are attributed to the author, not this reviewer. Source/test before/after hashes and the unchanged project digest are retained."
+  },
+  "abstention": [
+    "No reviewer runtime unit-test execution, raw payload acquisition or complete corpus replay in this addendum.",
+    "No full-script unit-test coverage percentage, whole-repository/platform/mutation/current-head hosted pass.",
+    "No authoritative family mapping, train/development/test independence, three-way semantic gold, medical truth, legal opinion, scientific admission or clinical deployment qualification."
+  ],
+  "limitations": [
+    "Agent review and shared context/model class permit correlated errors.",
+    "Historical acquisition, guards, anomalous references and output-boundary receipts remain distinct and unchanged; this typing addendum does not retroactively imply earlier strict passes.",
+    "The corrected-format release remains a distinct source condition from the original author CSV."
+  ],
+  "disposition": "No new evidence-integrity finding at the exact listed final bytes. Earlier guarded-source acceptance extends to this typed source with separately attributed explicit strict validation. Scientific admission and full receiving gates remain separate."
+}
