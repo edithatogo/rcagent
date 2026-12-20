@@ -99,8 +99,8 @@ def test_metrics_are_paired_and_source_bound() -> None:
     assert checked["material_error_or_unusable_slots"] == 0
     assert checked["coverage_requirement_met"] is True
     verifier = obj(stratum(report)["verifier"])
-    assert verifier["error_claims_removed"] == 2
-    assert verifier["supported_claims_removed"] == verifier["false_block_rate"] == verifier["miss_rate"] == 0
+    assert verifier["non_supported_claims_removed"] == 2
+    assert verifier["supported_claims_removed"] == verifier["false_block_rate"] == verifier["non_support_retention_rate"] == 0
     assert report["model_executed"] is False
     assert report["clinical_qualification"] == "none"
 
@@ -331,3 +331,22 @@ def test_material_error_categories_and_three_way_labels_remain_separate() -> Non
     assert generator["misleading_learning_claims"] == 2
     assert generator["material_claim_errors"] == 2
     assert generator["material_error_or_unusable_slots"] == 2
+
+
+def test_verifier_reports_non_support_separately_from_material_errors() -> None:
+    manifest, observations, ratings = fixture()
+    first = rows(rows(ratings["slots"])[0]["ratings"])
+    first[0]["material_errors"] = ["misleading_learning"]
+    second = rows(rows(ratings["slots"])[1]["ratings"])
+    second[2]["support"] = "insufficient"
+    rows(rows(observations["attempts"])[1]["decisions"])[2]["action"] = "retain"
+    report = score(manifest, observations, ratings)
+    verifier = obj(stratum(report)["verifier"])
+    assert verifier["verification_target"] == "reference_non_support_not_falsehood_or_material_error"
+    assert verifier["non_supported_evaluated_claims"] == 2
+    assert verifier["contradicted_evaluated_claims"] == 1
+    assert verifier["contradicted_claims_retained"] == 0
+    assert verifier["insufficient_evidence_evaluated_claims"] == 1
+    assert verifier["insufficient_evidence_claims_retained"] == 1
+    assert verifier["non_support_retention_rate"] == 0.5
+    assert arm(report, "generator_plus_verifier")["misleading_learning_claims"] == 1
