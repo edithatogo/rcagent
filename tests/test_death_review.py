@@ -64,7 +64,7 @@ def test_expected_death_keeps_unresolved_concern_and_null_scheduling() -> None:
 
 def test_unexpected_death_does_not_invent_cause_time_or_absent_care() -> None:
     packet = assemble(fixture(1))
-    assert obj(obj(packet["sections"])["resuscitation_goals"])["state"] == "not_documented_in_permitted_view"
+    assert obj(obj(packet["sections"])["resuscitation_goals"])["state"] == "no_caller_linked_evidence"
     assert "does not establish absent care" in str(packet["limitations"])
     transfer = next(row for row in rows(obj(packet["decision_packet"])["events"]) if row["event_id"] == "transfer")
     assert obj(transfer["event_time"])["status"] == "unknown"
@@ -176,3 +176,56 @@ def test_renderer_replay_rejects_rehashed_injected_finding() -> None:
     forged["packet_fingerprint"] = fingerprint({key: value for key, value in forged.items() if key != "packet_fingerprint"})
     with pytest.raises(ValueError, match=r"^invalid or unbound death-review packet$"):
         render_death_review_packet(item["case"], item["profile"], item["concern_inventory"], forged)
+
+def test_latest_source_observations_retain_history_and_unresolved_dates() -> None:
+    packet = assemble(fixture())
+    routes = {row["route"]: row for row in rows(packet["route_questions"])}
+    coronial = {row["source_id"]: row for row in rows(routes["coronial"]["source_references"])}
+    form = coronial["QLD-COR-FORM"]
+    assert obj(form["registered_observation"])["publication_date"] == "2024-07-01"
+    latest = obj(form["latest_watch_observation"])
+    assert obj(latest["version"])["printed_date"] == "2024-12-10"
+    assert obj(latest["version"])["version"] == "12"
+    incident = {row["source_id"]: row for row in rows(routes["clinical_incident"]["source_references"])}
+    dates = obj(obj(incident["QLD-CIM"]["latest_watch_observation"])["version"])
+    assert dates["header_effective"] == "2024-07-01"
+    assert dates["section_6_effective"] == "2027-07-01"
+    assert routes["clinical_incident"]["deadline"] is None
+    watch = obj(packet["source_watch"])
+    assert watch["receipt"] == "conductor/research/death-review/policy-watch-20261220.json"
+    assert {row["id"] for row in rows(watch["known_source_gaps"])} >= {
+        "CHHHS-MORTALITY-INSTRUMENT", "CHHHS-MM-INSTRUMENT",
+        "CHHHS-INCIDENT-PROCESS", "CLINICAL-QUALIFICATION",
+    }
+    assert rows(routes["paediatric"]["source_references"])[0]["source_id"] == "QLD-PAED"
+    assert rows(routes["surgical"]["source_references"])[0]["source_id"] == "QLD-QASM"
+
+def test_nsw_latest_directive_watch_does_not_resolve_applicability() -> None:
+    packet = assemble(fixture(1))
+    incident = next(row for row in rows(packet["route_questions"]) if row["route"] == "clinical_incident")
+    refs = {row["source_id"]: row for row in rows(incident["source_references"])}
+    assert obj(refs["NSW-IM"]["latest_watch_observation"])["document"] == "PD2026_036"
+    assert obj(refs["NSW-OD"]["latest_watch_observation"])["document"] == "PD2026_053"
+    assert incident["applicability"] == "unresolved"
+    assert incident["deadline"] is None
+
+def test_action_output_is_detached_from_caller_owned_lists() -> None:
+    item = fixture()
+    before = deepcopy(item)
+    packet = assemble(item)
+    proposal = obj(rows(packet["action_register"])[0]["proposal"])
+    dependencies = proposal["dependencies"]
+    assert is_array(dependencies)
+    dependencies.append("changed-output-only")
+    evidence = proposal["evidence_ids"]
+    assert is_array(evidence)
+    evidence.append("changed-output-only")
+    assert item == before
+
+def test_omitted_topic_links_do_not_claim_documentary_absence() -> None:
+    item = fixture()
+    obj(obj(item["profile"])["sections"])["cultural_access"] = []
+    packet = assemble(item)
+    assert obj(obj(packet["sections"])["cultural_access"])["state"] == "no_caller_linked_evidence"
+    assert "culture" in str(packet["visible_event_ids_outside_topics"])
+    assert any(row["event_id"] == "culture" for row in rows(obj(packet["decision_packet"])["events"]))
