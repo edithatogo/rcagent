@@ -13,7 +13,7 @@ const longSource = [
   'title "Synthetic long-label AcciMap"',
   'accTitle "AcciMap long labels and competing explanations"',
   'accDescr "Synthetic renderer exercise. Supplied relationships remain analyst assertions; two competing explanations, disconnected factors and empty levels remain visible."',
-  `option levels=${JSON.stringify(['Policy and commissioning context', 'Regulators and associations', 'Hospital management — ' + 'declared governance scope '.repeat(8), 'Equipment and environment', 'Staff and local work', 'Patient and activity'])}`,
+  `option levels=${JSON.stringify(['Policy and commissioning context', 'Regulators and associations', 'Hospital management — ' + 'declared governance scope '.repeat(8).trimEnd(), 'Equipment and environment', 'Staff and local work', 'Patient and activity'])}`,
   `node policy factor ${JSON.stringify(longLabel)} level=1 status=unknown canonicalId="synthetic-policy"`,
   'node route factor "First explanation: notification routing" level=3 status=contested evidence=["synthetic-A"] counterevidence=["synthetic-B"] uncertainty="Timing disputed"',
   'node alternative factor "Competing explanation: recording lag" level=3 status=hypothesis uncertainty="Recording time may differ from availability"',

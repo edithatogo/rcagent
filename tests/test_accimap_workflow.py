@@ -1,4 +1,5 @@
 """Exact source-link and Track 18 projection acceptance; synthetic inputs only."""
+
 from __future__ import annotations
 
 import json
@@ -8,8 +9,12 @@ from pathlib import Path
 import pytest
 
 from tools.accimap import (
-    connect_admitted_outputs, graph_fingerprint, main, render_investigation_mermaid,
-    render_mermaid, validate_accimap,
+    connect_admitted_outputs,
+    graph_fingerprint,
+    main,
+    render_investigation_mermaid,
+    render_mermaid,
+    validate_accimap,
 )
 from tools.evidence_core import fingerprint
 from tools.json_shapes import JsonObject, is_array, object_rows, require_object
@@ -29,9 +34,13 @@ def connector() -> JsonObject:
 
 def connect(value: JsonObject) -> JsonObject:
     return connect_admitted_outputs(
-        value["graph"], value["record"], value["links"],
-        extraction_case=value.get("extraction_case"), extraction=value.get("extraction"),
-        timeline_case=value.get("timeline_case"), timeline=value.get("timeline"),
+        value["graph"],
+        value["record"],
+        value["links"],
+        extraction_case=value.get("extraction_case"),
+        extraction=value.get("extraction"),
+        timeline_case=value.get("timeline_case"),
+        timeline=value.get("timeline"),
     )
 
 
@@ -39,14 +48,19 @@ def rebind(value: JsonObject) -> None:
     record = require_object(value["record"], context="record")
     graph = require_object(value["graph"], context="graph")
     graph["record_binding"] = {
-        "case_id": record["case_id"], "version": record["version"],
+        "case_id": record["case_id"],
+        "version": record["version"],
         "fingerprint": fingerprint(record),
     }
 
 
 def rendering(name: str = "healthcare") -> tuple[JsonObject, JsonObject]:
-    pair = require_object(require_object(fixture()["rendering"], context="rendering")[name], context="pair")
-    return require_object(pair["graph"], context="graph"), require_object(pair["record"], context="record")
+    pair = require_object(
+        require_object(fixture()["rendering"], context="rendering")[name], context="pair"
+    )
+    return require_object(pair["graph"], context="graph"), require_object(
+        pair["record"], context="record"
+    )
 
 
 def test_connected_packet_preserves_views_actions_and_unknowns_without_new_edges() -> None:
@@ -55,7 +69,10 @@ def test_connected_packet_preserves_views_actions_and_unknowns_without_new_edges
     result = connect(value)
     expected: object = json.loads((FIXTURES / "connected-packet.json").read_text())
     assert result == expected
-    assert result["admitted_outputs"] == {"extraction": value["extraction"], "chronology": value["timeline"]}
+    assert result["admitted_outputs"] == {
+        "extraction": value["extraction"],
+        "chronology": value["timeline"],
+    }
     assert result["graph"] == value["graph"]
     assert result["record"] == value["record"]
     assert result["view"] == "retrospective-synthetic-not-a-D3-recipient-view"
@@ -147,12 +164,18 @@ def test_link_shape_and_duplicate_rejections(mutation: str) -> None:
         connect(value)
 
 
-@pytest.mark.parametrize("mutation", ["source-hash", "evidence-hash", "span-text", "wrong-source", "unverified"])
+@pytest.mark.parametrize(
+    "mutation", ["source-hash", "evidence-hash", "span-text", "wrong-source", "unverified"]
+)
 def test_canonical_binding_cannot_be_forged_by_rebinding_graph(mutation: str) -> None:
     value = connector()
     record = require_object(value["record"], context="record")
-    source = next(row for row in object_rows(record["sources"]) if row["source_id"] == "source-clock")
-    entry = next(row for row in object_rows(record["evidence"]) if row["evidence_id"] == "evidence-quantity")
+    source = next(
+        row for row in object_rows(record["sources"]) if row["source_id"] == "source-clock"
+    )
+    entry = next(
+        row for row in object_rows(record["evidence"]) if row["evidence_id"] == "evidence-quantity"
+    )
     message = "canonical text/raw-byte/span binding mismatch"
     if mutation == "source-hash":
         source["fingerprint"] = fingerprint("other")
@@ -172,14 +195,25 @@ def test_canonical_binding_cannot_be_forged_by_rebinding_graph(mutation: str) ->
         connect(value)
 
 
-@pytest.mark.parametrize("restriction", ["redacted", "transformed", "withdrawn", "redaction", "transformation", "original_fingerprint"])
-def test_unlinked_restrictions_are_not_bypassed_by_complete_retrospective_view(restriction: str) -> None:
+@pytest.mark.parametrize(
+    "restriction",
+    ["redacted", "transformed", "withdrawn", "redaction", "transformation", "original_fingerprint"],
+)
+def test_unlinked_restrictions_are_not_bypassed_by_complete_retrospective_view(
+    restriction: str,
+) -> None:
     value = connector()
     entry = object_rows(require_object(value["record"], context="record")["evidence"])[-1]
     if restriction in {"redacted", "transformed", "withdrawn"}:
         entry["custody_state"] = restriction
     else:
-        entry[restriction] = {} if restriction == "redaction" else fingerprint("old") if restriction == "original_fingerprint" else "changed"
+        entry[restriction] = (
+            {}
+            if restriction == "redaction"
+            else fingerprint("old")
+            if restriction == "original_fingerprint"
+            else "changed"
+        )
     value["links"] = []
     rebind(value)
     with pytest.raises(ValueError, match="retrospective view would bypass"):
@@ -189,7 +223,11 @@ def test_unlinked_restrictions_are_not_bypassed_by_complete_retrospective_view(r
 def test_action_implementation_and_effectiveness_remain_separate() -> None:
     value = connector()
     action = object_rows(require_object(value["record"], context="record")["actions"])[0]
-    action.update(status="implemented", effectiveness_state="ineffective", residual_risk="Synthetic residual delay.")
+    action.update(
+        status="implemented",
+        effectiveness_state="ineffective",
+        residual_risk="Synthetic residual delay.",
+    )
     rebind(value)
     projected = object_rows(connect(value)["action_register"])[0]
     assert projected == action
@@ -205,10 +243,14 @@ def test_named_profile_projection_is_exact_deterministic_and_source_linked(name:
     assert source == (FIXTURES / f"{name}.mmd").read_text()
     assert source == render_investigation_mermaid(graph, record)
     assert (graph, record) == before
-    assert 'status="contested"' in source and 'counterevidence=["evidence-conflict"]' in source
-    assert "effectiveness" in source and "action-fallback" in source
-    assert "canonicalId=" in source and "statement" in source
-    assert graph_fingerprint(graph) in source and fingerprint(record) in source
+    assert 'status="contested"' in source
+    assert 'counterevidence=["evidence-conflict"]' in source
+    assert "effectiveness" in source
+    assert "action-fallback" in source
+    assert "canonicalId=" in source
+    assert "statement" in source
+    assert graph_fingerprint(graph) in source
+    assert fingerprint(record) in source
 
 
 def test_unassigned_placement_has_explicit_complete_native_fallback() -> None:
@@ -218,7 +260,9 @@ def test_unassigned_placement_has_explicit_complete_native_fallback() -> None:
     assert "Unassigned" in render_mermaid(value["graph"], value["record"])
 
 
-@pytest.mark.parametrize("text", ["x" * 2001, "🧪" * 1001, "control\u0001", "\ufffe", "delete\u007f"])
+@pytest.mark.parametrize(
+    "text", ["x" * 2001, "🧪" * 1001, "control\u0001", "\ufffe", "delete\u007f"]
+)
 def test_track18_limit_rejection_never_truncates_or_relabels(text: str) -> None:
     graph, record = rendering()
     graph["question"] = text
@@ -245,12 +289,14 @@ def test_cli_outputs_extension_or_structured_error_without_partial_source(
     record_path.write_text(json.dumps(record))
     assert main(["render-investigation", str(graph_path), "--record", str(record_path)]) == 0
     output = capsys.readouterr()
-    assert output.out == render_investigation_mermaid(graph, record) and not output.err
+    assert output.out == render_investigation_mermaid(graph, record)
+    assert not output.err
     object_rows(graph["nodes"])[0]["level_id"] = None
     graph_path.write_text(json.dumps(graph))
     assert main(["render-investigation", str(graph_path), "--record", str(record_path)]) == 2
     output = capsys.readouterr()
-    assert not output.out and "requires explicit placement" in output.err
+    assert not output.out
+    assert "requires explicit placement" in output.err
     assert "accimap-beta" not in output.err
 
 
@@ -264,7 +310,9 @@ def test_all_four_scenarios_are_valid_but_not_independent_human_observations() -
     assert is_array(value["scenarios"])
 
 
-@pytest.mark.parametrize("text", ["Literal %% { marker", "Literal %%\ufeff{ marker", "Literal\u2028---\u2029marker"])
+@pytest.mark.parametrize(
+    "text", ["Literal %% { marker", "Literal %%\ufeff{ marker", "Literal\u2028---\u2029marker"]
+)
 def test_projection_matches_existing_standalone_source_policy(text: str) -> None:
     graph, record = rendering()
     graph["question"] = text
@@ -274,12 +322,23 @@ def test_projection_matches_existing_standalone_source_policy(text: str) -> None
 
 def test_projection_respects_existing_mermaid_text_limit() -> None:
     graph, record = rendering()
-    statement = next(row for row in object_rows(record["statements"]) if row["statement_id"] == "statement-policy")
+    statement = next(
+        row
+        for row in object_rows(record["statements"])
+        if row["statement_id"] == "statement-policy"
+    )
     statement["text"] = "Synthetic long but valid policy statement. " * 20
     nodes = object_rows(graph["nodes"])
     policy = next(row for row in nodes if row["node_id"] == "node-policy")
-    graph["nodes"] = [*nodes, *[{**policy, "node_id": f"node-extra-{index}"} for index in range(123)]]
-    graph["record_binding"] = {"case_id": record["case_id"], "version": record["version"], "fingerprint": fingerprint(record)}
+    graph["nodes"] = [
+        *nodes,
+        *[{**policy, "node_id": f"node-extra-{index}"} for index in range(123)],
+    ]
+    graph["record_binding"] = {
+        "case_id": record["case_id"],
+        "version": record["version"],
+        "fingerprint": fingerprint(record),
+    }
     assert validate_accimap(graph, record) == []
     with pytest.raises(ValueError, match="Track 18 source limit"):
         render_investigation_mermaid(graph, record)
@@ -294,4 +353,14 @@ def test_chronology_context_does_not_rewrite_original_outcome_evidence() -> None
         ("evidence", "evidence_id", "evidence-outcome"),
         ("statements", "statement_id", "statement-outcome"),
     ]:
-        assert next(row for row in object_rows(record[collection]) if row[key] == identity) == next(row for row in object_rows(base[collection]) if row[key] == identity)
+        assert next(row for row in object_rows(record[collection]) if row[key] == identity) == next(
+            row for row in object_rows(base[collection]) if row[key] == identity
+        )
+
+
+def test_projection_rejects_ecmascript_whitespace_only_edge_label() -> None:
+    graph, record = rendering()
+    object_rows(graph["edges"])[0]["rationale"] = "\ufeff"
+    assert validate_accimap(graph, record) == []
+    with pytest.raises(ValueError, match="label whitespace boundary"):
+        render_investigation_mermaid(graph, record)

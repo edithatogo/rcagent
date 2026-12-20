@@ -609,8 +609,11 @@ def connect_admitted_outputs(
     value = require_object(graph, context="graph")
     canonical = require_object(record, context="record")
     for label, supplied in (
-        ("links", links), ("extraction_case", extraction_case),
-        ("extraction", extraction), ("timeline_case", timeline_case), ("timeline", timeline),
+        ("links", links),
+        ("extraction_case", extraction_case),
+        ("extraction", extraction),
+        ("timeline_case", timeline_case),
+        ("timeline", timeline),
     ):
         if errors := _json_errors(supplied, label):
             raise ValueError("; ".join(errors))
@@ -623,7 +626,14 @@ def connect_admitted_outputs(
     items: dict[tuple[str, str], JsonObject] = {}
     identities: JsonObject = {}
     for kind, case, supplied_output, verifier, collection, key in (
-        ("extraction", extraction_case, extraction, verify_extraction, "observations", "observation_id"),
+        (
+            "extraction",
+            extraction_case,
+            extraction,
+            verify_extraction,
+            "observations",
+            "observation_id",
+        ),
         ("chronology", timeline_case, timeline, verify_timeline, "events", "id"),
     ):
         if (case is None) != (supplied_output is None):
@@ -644,14 +654,21 @@ def connect_admitted_outputs(
                 raise ValueError("source version must be an integer")
             source_id = _text(source["id"])
             canonical_source = canonical_sources.get(source_id)
-            if canonical_source is not None and canonical_source.get("screening_state") != "included":
+            if (
+                canonical_source is not None
+                and canonical_source.get("screening_state") != "included"
+            ):
                 raise ValueError("admitted view includes a canonical source not marked included")
             if any(
-                entry["source_id"] == source_id and (
+                entry["source_id"] == source_id
+                and (
                     entry["custody_state"] in {"withdrawn", "redacted", "transformed"}
-                    or entry.get("redacted") is True or "redaction" in entry
-                    or "transformation" in entry or "original_fingerprint" in entry
-                ) for entry in evidence.values()
+                    or entry.get("redacted") is True
+                    or "redaction" in entry
+                    or "transformation" in entry
+                    or "original_fingerprint" in entry
+                )
+                for entry in evidence.values()
             ):
                 raise ValueError("retrospective view would bypass a canonical evidence restriction")
             sources[kind, source_id, version] = source
@@ -678,7 +695,9 @@ def connect_admitted_outputs(
         if node_id not in nodes or evidence_id not in evidence or (kind, item_id) not in items:
             raise ValueError("source link has an unknown node, evidence or admitted item")
         item = items[kind, item_id]
-        span = item if kind == "extraction" else require_object(item["evidence"], context="event span")
+        span = (
+            item if kind == "extraction" else require_object(item["evidence"], context="event span")
+        )
         version = span["source_version"]
         if type(version) is not int:
             raise ValueError("span source version must be an integer")
@@ -692,7 +711,9 @@ def connect_admitted_outputs(
             or entry["source_id"] != source_id
             or entry["custody_state"] != "verified"
         ):
-            raise ValueError("source link requires included source and untransformed verified evidence")
+            raise ValueError(
+                "source link requires included source and untransformed verified evidence"
+            )
         if (
             canonical_source["fingerprint"] != fingerprint(source["content"])
             or source["fingerprint"] != span["source_sha256"]
@@ -700,15 +721,26 @@ def connect_admitted_outputs(
             or entry["fingerprint"] != fingerprint(span["text"])
         ):
             raise ValueError("source link canonical text/raw-byte/span binding mismatch")
-        checked.append({
-            **link,
-            "source_binding": {key: span[key] for key in (
-                "source_id", "source_version", "source_sha256", "coordinate_system", "start_byte", "end_byte",
-            )},
-            "relationship": "caller_declared_context_not_semantic_support",
-        })
+        checked.append(
+            {
+                **link,
+                "source_binding": {
+                    key: span[key]
+                    for key in (
+                        "source_id",
+                        "source_version",
+                        "source_sha256",
+                        "coordinate_system",
+                        "start_byte",
+                        "end_byte",
+                    )
+                },
+                "relationship": "caller_declared_context_not_semantic_support",
+            }
+        )
     action_ids = {
-        identifier for recommendation in object_rows(value["recommendations"])
+        identifier
+        for recommendation in object_rows(value["recommendations"])
         for identifier in _strings(recommendation["action_ids"])
     }
     packet: JsonObject = {
@@ -718,12 +750,21 @@ def connect_admitted_outputs(
         "record_binding": value["record_binding"],
         "graph_fingerprint": graph_fingerprint(value),
         "output_bindings": identities,
-        "links": sorted(checked, key=lambda row: tuple(_text(row[key]) for key in ("node_id", "evidence_id", "output_kind", "item_id"))),
+        "links": sorted(
+            checked,
+            key=lambda row: tuple(
+                _text(row[key]) for key in ("node_id", "evidence_id", "output_kind", "item_id")
+            ),
+        ),
         "unlinked_node_ids": sorted(set(nodes) - {_text(row["node_id"]) for row in checked}),
         "admitted_outputs": admitted,
         "graph": value,
         "record": canonical,
-        "action_register": [action for action in object_rows(canonical.get("actions")) if action["action_id"] in action_ids],
+        "action_register": [
+            action
+            for action in object_rows(canonical.get("actions"))
+            if action["action_id"] in action_ids
+        ],
         "limitations": [
             "Source-span binding is not semantic support, causation or source truth.",
             "Temporal asserted/interval edges stay in chronology and never create AcciMap edges.",
@@ -738,11 +779,17 @@ def _extension_value(value: str | list[str]) -> str:
     """Match existing Track 18 JSON-token/text limits without truncation."""
     for text in [value] if isinstance(value, str) else value:
         if len(text.encode("utf-16-le")) // 2 > 2000 or any(
-            not (ord(char) in (9, 10, 13) or (32 <= ord(char) <= 0xD7FF and ord(char) != 127)
-                 or 0xE000 <= ord(char) <= 0xFFFD or 0x10000 <= ord(char) <= 0x10FFFF)
+            not (
+                ord(char) in (9, 10, 13)
+                or (32 <= ord(char) <= 0xD7FF and ord(char) != 127)
+                or 0xE000 <= ord(char) <= 0xFFFD
+                or 0x10000 <= ord(char) <= 0x10FFFF
+            )
             for char in text
         ):
-            raise ValueError("Track 18 text limit/XML boundary; use the complete native flowchart view")
+            raise ValueError(
+                "Track 18 text limit/XML boundary; use the complete native flowchart view"
+            )
     token = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
     if len(token.encode("utf-16-le")) // 2 > 8000:
         raise ValueError("Track 18 token limit; use the complete native flowchart view")
@@ -757,11 +804,19 @@ def render_investigation_mermaid(graph: object, record: object) -> str:
     """
     if errors := validate_accimap(graph, record):
         raise ValueError("invalid AcciMap: " + "; ".join(errors))
-    value, canonical = require_object(graph, context="graph"), require_object(record, context="record")
+    value, canonical = (
+        require_object(graph, context="graph"),
+        require_object(record, context="record"),
+    )
     nodes = sorted(object_rows(value["nodes"]), key=lambda row: _text(row["node_id"]))
     if any(node["level_id"] is None for node in nodes):
-        raise ValueError("Track 18 requires explicit placement; use the complete native flowchart view")
-    statements, factors = _index(canonical, "statements", "statement_id"), _index(canonical, "factors", "factor_id")
+        raise ValueError(
+            "Track 18 requires explicit placement; use the complete native flowchart view"
+        )
+    statements, factors = (
+        _index(canonical, "statements", "statement_id"),
+        _index(canonical, "factors", "factor_id"),
+    )
     actions = _index(canonical, "actions", "action_id")
     profile = PROFILES[_text(value["profile_id"])]
     levels = {key: index + 1 for index, (key, _) in enumerate(profile)}
@@ -775,9 +830,13 @@ def render_investigation_mermaid(graph: object, record: object) -> str:
     for recommendation in object_rows(value["recommendations"]):
         statement_id = _text(recommendation["statement_id"])
         statement = statements[statement_id]
-        description.append(f"Recommendation {statement_id}: {statement['text']}; {'; '.join(_statement_context(statement))}; mechanism: {recommendation['mechanism']}; targets: {json.dumps([recommendation['target_node_ids'], recommendation['target_edge_ids']])}.")
+        description.append(
+            f"Recommendation {statement_id}: {statement['text']}; {'; '.join(_statement_context(statement))}; mechanism: {recommendation['mechanism']}; targets: {json.dumps([recommendation['target_node_ids'], recommendation['target_edge_ids']])}."
+        )
         for action_id in _strings(recommendation["action_ids"]):
-            description.append(f"Canonical action (completion is not effectiveness): {json.dumps(actions[action_id], ensure_ascii=False, separators=(',', ':'))}.")
+            description.append(
+                f"Canonical action (completion is not effectiveness): {json.dumps(actions[action_id], ensure_ascii=False, separators=(',', ':'))}."
+            )
         if not recommendation["action_ids"]:
             description.append("No implementation action is linked.")
     if not value["recommendations"]:
@@ -798,14 +857,26 @@ def render_investigation_mermaid(graph: object, record: object) -> str:
             factor_id = _text(node["factor_id"])
             label += f"; factor {factor_id}: {factors[factor_id]['status']}"
         kind = "factor" if node["kind"] == "factor" else "event"
-        lines.append(f"node {names[node_id]} {kind} {_extension_value(label)} level={levels[_text(node['level_id'])]} canonicalId={_extension_value(node_id)} source={_extension_value(_text(provenance['source_id']))} status={_extension_value(_text(statement['kind']))} review={_extension_value(_text(provenance['review_state']))} uncertainty={_extension_value(_text(statement.get('uncertainty', 'none recorded')))}")
-    for index, edge in enumerate(sorted(object_rows(value["edges"]), key=lambda row: _text(row["edge_id"]))):
-        lines.append(f"edge e{index} {names[_text(edge['from_node_id'])]} -> {names[_text(edge['to_node_id'])]} {_extension_value(_text(edge['rationale']))} kind=causal canonicalId={_extension_value(_text(edge['edge_id']))} status={_extension_value(_text(edge['status']))} evidence={_extension_value(_strings(edge['evidence_ids']))} counterevidence={_extension_value(_strings(edge['conflicting_evidence_ids']))} uncertainty={_extension_value(_text(edge['uncertainty']))}")
+        lines.append(
+            f"node {names[node_id]} {kind} {_extension_value(label)} level={levels[_text(node['level_id'])]} canonicalId={_extension_value(node_id)} source={_extension_value(_text(provenance['source_id']))} status={_extension_value(_text(statement['kind']))} review={_extension_value(_text(provenance['review_state']))} uncertainty={_extension_value(_text(statement.get('uncertainty', 'none recorded')))}"
+        )
+    for index, edge in enumerate(
+        sorted(object_rows(value["edges"]), key=lambda row: _text(row["edge_id"]))
+    ):
+        if re.fullmatch(r"[\s\ufeff]*", _text(edge["rationale"])):
+            raise ValueError(
+                "Track 18 label whitespace boundary; use the complete native flowchart view"
+            )
+        lines.append(
+            f"edge e{index} {names[_text(edge['from_node_id'])]} -> {names[_text(edge['to_node_id'])]} {_extension_value(_text(edge['rationale']))} kind=causal canonicalId={_extension_value(_text(edge['edge_id']))} status={_extension_value(_text(edge['status']))} evidence={_extension_value(_strings(edge['evidence_ids']))} counterevidence={_extension_value(_strings(edge['conflicting_evidence_ids']))} uncertainty={_extension_value(_text(edge['uncertainty']))}"
+        )
     output = "\n".join(lines) + "\n"
     if len(output.encode("utf-8")) > 262144 or len(output.encode("utf-16-le")) // 2 > 50000:
         raise ValueError("Track 18 source limit; use the complete native flowchart view")
     if re.search(r"%%[\s\ufeff]*\{|(?:^|[\n\r\u2028\u2029])[\s\ufeff]*---(?:[\s\ufeff]|$)", output):
-        raise ValueError("Track 18 standalone source policy boundary; use the complete native flowchart view")
+        raise ValueError(
+            "Track 18 standalone source policy boundary; use the complete native flowchart view"
+        )
     return output
 
 
@@ -853,7 +924,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         graph = _read_json(Path(_text(graph_path)))
         record = _read_json(Path(_text(record_path)))
         if command in ("render", "render-investigation"):
-            output = (render_mermaid if command == "render" else render_investigation_mermaid)(graph, record)
+            output = (render_mermaid if command == "render" else render_investigation_mermaid)(
+                graph, record
+            )
             print(output, end="")
             return 0
         inspection = inspect_accimap(graph, record)
