@@ -80,3 +80,19 @@ separate from local engineering verification.
 Rollback removes this new increment while retaining original studies, source
 identities and negative results. No merge, pruning or paid runner is performed
 by this lane.
+
+## Published review and final local gate
+
+The reviewed increment is published in [PR #308](https://github.com/edithatogo/rcagent/pull/308).
+All three source/evidence roles accept the bounded scope, with findings resolved.
+The local reviewed source tree equals the published source tree exactly:
+`16bdfc3afcf0eb0b87fbdb82df5757533a2e9680`. The 82 focused tests pass with 98.06%
+combined statement/branch coverage across the two new modules.
+
+The complete corrected gate reaches pytest after successful static/governance
+and seven deterministic benchmark cases, then terminates at 89% with exit 247.
+It collected 7,105 tests and retained 34 visible failure markers in unchanged
+files, without final totals or coverage. The [validation receipt](../../evaluation/results/timeline-analysis-20261220/validation/summary.json)
+preserves those limits. The PR stays draft; receiving and integration remain
+with their existing owners. No global green result or scientific qualification
+is inferred from the focused pass or panel agreement.

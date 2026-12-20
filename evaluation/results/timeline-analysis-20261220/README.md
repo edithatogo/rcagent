@@ -154,3 +154,26 @@ The [TC03 admission](../temporal-dataset-admission-20261220/README.md) supplies 
 public synthetic development source and grouping audit. Clinical input and an
 approved no-cost frontier endpoint remain separate requirements. PR #289 and its
 frozen structured-decoding study are unchanged and were not restarted.
+
+## Final engineering status
+
+[PR #308](https://github.com/edithatogo/rcagent/pull/308) publishes the reviewed
+increment. The [three-role panel](reviews/panel.json) accepts its bounded source
+and evidence scope, with all findings resolved. The final focused run passes
+**82 tests**, with **98.06% combined statement/branch coverage** across the two
+new modules (dataset reader 100%; analysis 96.48%). This is focused engineering
+coverage, not full-suite coverage or clinical validation.
+
+All whole-repository static/governance gates and seven deterministic benchmark
+cases progressed successfully to pytest. The corrected full command collected
+7,105 tests, then terminated with exit 247 after 641.384 seconds at 89% progress.
+Its partial log contains 34 failure markers across seven unchanged test files;
+no final pass/failure totals or complete coverage were produced. The separate
+AcciMap diagnostic identifies three Hypothesis deadline/timing failures; the
+other failure causes and termination cause remain unestablished. No deadline,
+test, exclusion or threshold was relaxed.
+
+The [final engineering receipt](validation/summary.json) binds these observations,
+the focused coverage and the losslessly compressed logs. Individual role reviews
+remain unchanged; subsequent gate facts are recorded separately. The PR remains
+a draft with complete repository and required hosted gates outstanding.

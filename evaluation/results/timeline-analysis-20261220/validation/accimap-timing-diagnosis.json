@@ -1,0 +1,28 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_accimap.py",
+    "-q",
+    "-k",
+    "label_changes or label_rendering or unresolved_evidence"
+  ],
+  "actual_test_selectors": [
+    "label_changes",
+    "label_rendering",
+    "unresolved_evidence"
+  ],
+  "exit_code": 1,
+  "failed": 3,
+  "deselected": 77,
+  "seconds": 9.53,
+  "failures": "Hypothesis DeadlineExceeded/FlakyFailure around unchanged200ms deadlines",
+  "log": "accimap-timing-diagnosis.txt.gz",
+  "log_uncompressed_sha256": "8783b1c9b2856bffd1d454ddcc29fcc1c7523656a45c302e8b60f365f81eafc9",
+  "archive_sha256": "2fcc51053b6a7fb0b38ad83a8e25802a43ce916cc16a5377ed33d3f7b8f68657",
+  "source_changed": false,
+  "gate_or_deadline_changed": false,
+  "interpretation": "Focused host timing diagnosis; does not establish a passing full command on base or on this revision.",
+  "cwd": "repository root"
+}
