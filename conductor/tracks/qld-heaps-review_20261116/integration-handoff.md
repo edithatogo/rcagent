@@ -1,6 +1,8 @@
 # HEAPS integration handoff
 
-## Current authorised increment
+Current handoff: H5 is historically delivered; see [the dated reconciliation](./h5-reconciliation-20261220.md). H6 synthetic reporting and shadow controls are the current implementation-only lane. The [current context](./context-pack.md) and [protocol](../../../evaluation/heaps/h6-shadow-protocol.md) supersede the historical H4 authority/resume instructions below. All current merging, integration, receiving verification and pruning belong to the other agents.
+
+## Historical H4 authorised increment
 
 The user explicitly instructed **H4 implementation, PR, passing Actions and
 merge** on 17 November 2026 (Australia/Brisbane). This supersedes the earlier

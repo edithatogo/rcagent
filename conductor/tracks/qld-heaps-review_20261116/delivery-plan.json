@@ -1,7 +1,7 @@
 {
   "schema_version": "heaps-planning-1.0",
   "track_id": "qld-heaps-review_20261116",
-  "status": "h4_accepted_h5_next",
+  "status": "h5_delivered_h6_synthetic_implementation",
   "issue": 140,
   "hard_dependencies": [],
   "work_packages": [
@@ -130,9 +130,13 @@
         "coordinator acceptance"
       ],
       "owned_scope": "independent HEAPS verification plus coordinator integration",
-      "status": "planned",
-      "implementation_owner": "unassigned_pending_coordinator_reconciliation",
-      "acceptance_ref": "./plan.md"
+      "status": "integrated",
+      "implementation_owner": "Historical H5 delivery observed; current lane reconciles evidence only",
+      "acceptance_ref": "./plan.md",
+      "receipt": "./h5-reconciliation-20261220.md",
+      "integration_commit": "9a1308ca6245f9669e5c75cbd7f7dc95a50b0bc6",
+      "source_head": "460e1ce3167f1d20d48543ce54364a3b2fa56a0e",
+      "timing_caveat": "Final-source checks completed after recorded merge; see receipt"
     },
     {
       "id": "H6",
@@ -149,10 +153,20 @@
       "preparation_depends_on": [
         "H1"
       ],
-      "owned_scope": "local authorised source/process owners; engineering changes through coordinator",
-      "status": "planned",
-      "implementation_owner": "unassigned_pending_coordinator_reconciliation",
-      "acceptance_ref": "./plan.md"
+      "owned_scope": "Existing report views and bounded synthetic evaluation only; local authority remains external",
+      "status": "in_progress",
+      "implementation_owner": "Current HEAPS implementation and review lane; integration by separate agents",
+      "acceptance_ref": "./plan.md",
+      "source_receipt": "./h6-source-alignment-20261220.md",
+      "synthetic_protocol": "../../../evaluation/heaps/h6-shadow-protocol.md",
+      "deliverable_states": {
+        "public_source_reconciliation": "complete_with_unresolved_metadata_conflicts",
+        "synthetic_reporting": "implemented_pending_final_review",
+        "synthetic_shadow_scorer": "implemented_pending_final_review",
+        "authorised_current_instrument_mapping": "blocked_missing_controlled_local_material",
+        "local_conformity_disposition": "not_established",
+        "operational_shadow_evaluation": "not_run_no_authorised_operational_inputs"
+      }
     }
   ],
   "capability_gates": [
@@ -245,13 +259,13 @@
     "implementation_lanes_max": 2,
     "starts_new_workers": false,
     "capacity_owner": "6af6164f-cf84-8321-9f96-8b7d685aabe5",
-    "note": "One HEAPS integration lane, two disjoint producer/test lanes and read-only agent review; existing D0/D1/AcciMap owners and files preserved."
+    "note": "This lane publishes reviewed HEAPS implementation PRs only; separate agents retain the sole integration/receiving/pruning lane."
   },
   "optional_partner_tracks": [
     "accimap-workflow_20261116",
     "death-review_20261113"
   ],
-  "implementation_authority": "user_explicitly_authorised_h4_pr_actions_and_merge",
+  "implementation_authority": "current_user_instruction_implementation_review_and_PR_publication_only",
   "order": [
     "H1",
     [
