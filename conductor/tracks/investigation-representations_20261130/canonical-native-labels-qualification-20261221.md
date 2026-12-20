@@ -103,3 +103,29 @@ base correction. This patch does not change their workflows or tests.
 | --- | ---: | --- |
 | native-host-config-first.log | 951 | 3b63d78bacf32c1855dcb2ec1378ba28792c78a073a3f32624f1673f24fb3b96 |
 | native-host-full-node.log | 50597 | bee5064ba832fc69b93ea84ac4be887798b1579f9fbff07b48111ffa7fc6721e |
+
+## Exact-source review closure
+
+All three separate same-model-family roles approved corrected immutable
+candidate ea3253999981168e9b013b3bf2bf5c563be66536, tree
+634f3803f9c866a0b85e2e6b5f4286bb36b6897a. The method and safety roles independently
+identified the original export-content overstatement; their findings are closed
+by the receipt-only correction. The four production/test files are unchanged.
+This publication adds this closure only to the reviewed receipt.
+
+| Role | Review SHA-256 |
+| --- | --- |
+| Method/evidence | e08ad3152a252f96476a7a59ebbfe04233fdf35fd9183028c0ea791f2e14991a |
+| Acceptance/maintainability | 983cac854f23b735bc5e211cfcdeb298f6858dea950cebf78f9f2a37cbc1fc9b |
+| Safety/engineering | 62603857ddad570f6f96568267e9b224f9d0a0740b313f04b2b354ffc0a092fd |
+
+These are separate review roles, not independent-model or human qualification.
+The acceptance role also compared all 24 prepared branch-specific code/test
+outputs with their exact remote preimages. Current branch leases are checked
+at publication. Genuine hosted outcome and receiving acceptance remain open.
+
+Subsequent retained evidence identifies separate Swiss-cheese trajectory/layer
+text collisions and CAST/STPA/context-state relationship-label collisions.
+The FTA leaf at 2f2d9603 passed all 24 new common/dedicated browser cases, but
+root retained a dense-provenance legibility hold after screenshot inspection.
+Neither outcome is changed or qualified by this narrow native host repair.
