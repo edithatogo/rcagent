@@ -253,6 +253,7 @@ def _attempts(value: object, ratings: object, slots: list[_Slot]) -> dict[str, _
             errors = _ids(rating["material_errors"], {"unsupported_attribution", "misleading_learning"})
             if (
                 support not in ("supported", "contradicted", "insufficient")
+                or (support == "supported" and not references)
                 or (covered and support != "supported")
                 or any(slot.inventory[iid].event_id not in references for iid in covered)
             ):
