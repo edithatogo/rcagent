@@ -1,0 +1,36 @@
+{
+  "schema_version": "cognitive-autopsy-acquisition-review-1.0",
+  "observed_at_utc": "2026-12-20T06:59:46.899223+00:00",
+  "reviewer_role": "independent acquisition reviewer",
+  "reviewer_agent": "hdc_refresh_20261220",
+  "review_scope": "Fixed public artifact inventory, rights and publisher checks, paths, partial-file retention, streamed byte/hash bounds, timeout acceptance, metadata-only behavior. No model loading or inference.",
+  "reviewed_initial_helper_sha256": "f9e28a297387f0d595afd8ea73a0d52447db995225790b2ffaa452fe167caeed",
+  "findings": [
+    {
+      "id": "acquisition-eof-budget",
+      "severity": "P2",
+      "observation": "Budget checked only after nonempty chunks; an EOF at901 seconds could still promote an artifact.",
+      "reproduction": "Offline synthetic stream and fakeclock. First chunk at1 second; EOF at901 seconds; old helper accepted the artifact.",
+      "red_regression_receipt": "acquisition-helper-checks-eof-budget-red.json",
+      "change": "Added a final elapsed-time check immediately after stream completion and before digest acceptance/promotion.",
+      "regression": "test_eof_past_deadline_is_rejected_before_promotion",
+      "current_status": "fixed; regression and all13 offline checks pass"
+    }
+  ],
+  "fixed_helper_sha256": "7ca61bf693a82046ee35ef8a1972f11cff6183a4361c33b9d522a0398081e4d9",
+  "current_check_receipt": "acquisition-helper-checks.json",
+  "full_weight_acquisition_exercised": false,
+  "model_loaded": false,
+  "inference_calls": 0,
+  "independent_fix_verification": {
+    "status": "passed",
+    "reviewer_agent": "hdc_refresh_20261220",
+    "verified_helper_sha256": "7ca61bf693a82046ee35ef8a1972f11cff6183a4361c33b9d522a0398081e4d9",
+    "probe": "Separate two-byte fake transport with clock [0,1,901,901].",
+    "observed": "TimeoutError, exact partial retained, final target absent, started/failed events.",
+    "network_calls": 0,
+    "model_calls": 0,
+    "remaining_concrete_findings": [],
+    "scope_limit": "Fresh output directory with a single writer."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "cognitive-autopsy-native-tokenizer-preflight-1.0",
+  "observed_at_utc": "2026-12-20T06:53:13.186215+00:00",
+  "model_loaded": false,
+  "model_execution": false,
+  "inference_calls": 0,
+  "weights_present": false,
+  "phase": "complete",
+  "initial_kernel_thread_count": 1,
+  "initial_inherited_socket_descriptors": [],
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "network_helper_sha256": "63f9028c4a6054eef315d8c0560ef03fafad3c424d745819f481bf03537335e3",
+  "torch": "2.14.1+cpu",
+  "transformers": "5.23.0",
+  "cuda": null,
+  "native_classes": [
+    "AutoTokenizer",
+    "GenerationConfig",
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "tokenizer": {
+    "class": "Qwen3_5Tokenizer",
+    "length": 248077,
+    "vocab_size": 248044,
+    "eos_token_id": 248046,
+    "pad_token_id": 248044,
+    "round_trip_probe": "{\"query_id\":\"example\",\"evidence_ids\":[]}",
+    "round_trip_token_count": 11,
+    "round_trip_exact": true,
+    "local_files_only": true,
+    "trust_remote_code": false
+  },
+  "interpretation": "Pinned native classes import and local tokenizer round trip succeed after the historical new-socket denial helper. No checkpoint, case prompt or references loaded; no model instantiated and no inference performed.",
+  "status": "passed",
+  "total_seconds": 12.38589655099895,
+  "meminfo": {
+    "MemTotal": "10206448 kB",
+    "MemAvailable": "4597624 kB"
+  }
+}

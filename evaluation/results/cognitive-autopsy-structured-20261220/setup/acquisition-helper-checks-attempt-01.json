@@ -1,0 +1,25 @@
+{
+  "schema_version": "pinned-acquisition-helper-checks-1.0",
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 5,
+  "status": "failed",
+  "checks": [
+    "test_cli_failure_retains_partial_and_receipt_without_retry",
+    "test_exact_stream_commits_only_after_hash_and_size_pass",
+    "test_existing_artifact_is_never_overwritten",
+    "test_full_cli_receipt_preserves_historical_worker_identity",
+    "test_low_disk_fails_before_opening_network",
+    "test_manifest_change_is_rejected",
+    "test_metadata_cli_selects_only_the_eleven_admitted_small_files",
+    "test_non_https_redirect_is_rejected",
+    "test_oversized_stream_preserves_failure_and_partial",
+    "test_publisher_identity_rights_and_lfs_changes_are_rejected",
+    "test_short_stream_preserves_failure_and_partial",
+    "test_wrong_digest_preserves_failure_and_partial"
+  ],
+  "helper_sha256": "f9e28a297387f0d595afd8ea73a0d52447db995225790b2ffaa452fe167caeed",
+  "test_source_sha256": "fe097e23b52b8d9bb85a2669131cae3d405a91fa70de71193117415608c8b26f",
+  "validation_scope": "Offline standard-library transport stubs and synthetic bytes; no network, weights, model load or inference.",
+  "full_network_weight_acquisition_exercised": false
+}

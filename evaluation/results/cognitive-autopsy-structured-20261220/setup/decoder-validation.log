@@ -1,0 +1,45 @@
+Observed executor output excerpts, transcribed after execution.
+Source applicability and exact SHA256 values are in decoder-validation.json.
+
+FINAL PURE HELPER TESTS
+$ /tmp/rcagent-ca20-project-venv/bin/python -m pytest tests/test_cognitive_autopsy_constraints.py -q
+........................................................................ [ 82%]
+...............                                                          [100%]
+87 passed in 7.17s
+Exit code: 0
+
+COVERAGE ON IDENTICAL HELPER / PRECEDING TEST REVISION
+$ COVERAGE_FILE=/tmp/rcagent-constraints-20261220.coverage /tmp/rcagent-ca20-project-venv/bin/python -m pytest tests/test_cognitive_autopsy_constraints.py --cov=tools.cognitive_autopsy_constraints --cov-branch --cov-report=term-missing --cov-fail-under=90 -q
+tools/cognitive_autopsy_constraints.py     174      3     68      3    98%   82, 176, 298
+Required test coverage of 90% reached. Total coverage: 97.52%
+87 passed in 11.49s
+Exit code: 0
+
+STATIC CHECKS ON HELPER / PRECEDING TEST REVISION
+$ /tmp/rcagent-ca20-project-venv/bin/python -m basedpyright --pythonpath /tmp/rcagent-ca20-project-venv/bin/python tools/cognitive_autopsy_constraints.py tests/test_cognitive_autopsy_constraints.py
+0 errors, 0 warnings, 0 notes
+$ /tmp/rcagent-ca20-project-venv/bin/python -m ruff check tools/cognitive_autopsy_constraints.py tests/test_cognitive_autopsy_constraints.py
+All checks passed!
+$ /tmp/rcagent-ca20-project-venv/bin/python -m ty check tools/cognitive_autopsy_constraints.py tests/test_cognitive_autopsy_constraints.py --python /tmp/rcagent-ca20-project-venv/bin/python
+All checks passed!
+$ /tmp/rcagent-ca20-project-venv/bin/python -m bandit -q tools/cognitive_autopsy_constraints.py
+(No stdout/stderr; exit code 0.)
+
+SUCCESSFUL NATIVE PREDECESSOR CHECK
+$ /tmp/rcagent-ca20-runtime-kegiias_/runtime/bin/python evaluation/results/cognitive-autopsy-structured-20261220/replay_check.py --model /tmp/rcagent-ca20-runtime-kegiias_/acquired/model
+Exit code: 0
+Structured stdout retained in decoder-native-predecessor.json.
+79 native mask steps; 6 nonfinite faults rejected; 4 authored stub delegates;
+30 constrained stub steps; duplicate prompt identity checked; callable restored.
+No model was initialized, loaded or called.
+
+FINAL NATIVE LOCAL ATTEMPT AFTER RAW-RETURN PRESERVATION CHANGE
+$ /tmp/rcagent-ca20-runtime-kegiias_/runtime/bin/python evaluation/results/cognitive-autopsy-structured-20261220/replay_check.py --model /tmp/rcagent-ca20-runtime-kegiias_/acquired/model
+Exit code: 137
+Captured stdout/stderr: empty
+No success receipt. Final source requires hosted verification before freeze.
+No further local native/heavy retry was made after the memory coordination stop.
+
+HISTORICAL SOURCE CHECK
+$ git diff --exit-code -- tools/cognitive_autopsy_generation.py evaluation/results/cognitive-autopsy-neural-20261216 evaluation/results/timeline-generator-20261213 evaluation/results/granite-docling-500m-20261202/experiment.py
+(No stdout/stderr; exit code 0.)
