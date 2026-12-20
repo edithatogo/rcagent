@@ -11,7 +11,7 @@ import pytest
 
 from tools import death_review_evaluation as evaluation
 from tools.evidence_core import fingerprint
-from tools.json_shapes import JsonObject, require_object
+from tools.json_shapes import JsonObject, is_array, require_object
 
 FIXTURES = Path(__file__).parent / "fixtures/death-review/profile-cases.json"
 
@@ -25,7 +25,7 @@ def _run(value: JsonObject) -> JsonObject:
 
 
 def _rows(value: object) -> list[JsonObject]:
-    if not isinstance(value, list):
+    if not is_array(value):
         raise AssertionError("expected array")
     return [require_object(item, context="test row") for item in value]
 
@@ -49,7 +49,8 @@ def test_every_authored_case_remains_a_development_attempt() -> None:
     for attempt in attempts:
         assert require_object(attempt["packet"], context="packet")["status"] == "completed"
         assert {row["method"] for row in _rows(attempt["classification"])} == {
-            "regex", "token_section_context"
+            "regex",
+            "token_section_context",
         }
         for method in _rows(attempt["classification"]):
             assert method["status"] == "completed"
@@ -64,11 +65,14 @@ def test_frozen_fixture_identity_is_required() -> None:
         evaluation.evaluate_development(_fixtures(), expected_fingerprint="sha256:" + "0" * 64)
 
 
-@pytest.mark.parametrize(("field", "value"), [
-    ("partition", "test"),
-    ("root_family_id", ""),
-    ("reference_visible_event_ids", ["duplicate", "duplicate"]),
-])
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("partition", "test"),
+        ("root_family_id", ""),
+        ("reference_visible_event_ids", ["duplicate", "duplicate"]),
+    ],
+)
 def test_invalid_development_metadata_is_rejected(field: str, value: object) -> None:
     fixtures = _fixtures()
     _rows(fixtures["cases"])[0][field] = value
@@ -112,8 +116,11 @@ def _integer(value: object) -> int:
 
 def _source(identity: str, text: str) -> JsonObject:
     return {
-        "id": identity, "version": 1, "case_id": "synthetic-audit",
-        "state": "present", "content": text,
+        "id": identity,
+        "version": 1,
+        "case_id": "synthetic-audit",
+        "state": "present",
+        "content": text,
         "fingerprint": "sha256:" + sha256(text.encode("utf-8")).hexdigest(),
     }
 
@@ -126,23 +133,28 @@ def test_d1_audit_uses_each_source_without_aggregate_observation_truncation() ->
     result = evaluation.audit_sources("synthetic-audit", sources)
     assert len(result) == 2
     assert all(row["status"] == "completed" for row in result)
-    assert sum(
-        _integer(require_object(row["extraction"], context="extraction")["observation_count"])
-        for row in result
-    ) == 40
+    assert (
+        sum(
+            _integer(require_object(row["extraction"], context="extraction")["observation_count"])
+            for row in result
+        )
+        == 40
+    )
     assert all(row["scope"] == "full_source_audit_not_recipient_scoped" for row in result)
 
 
 def test_d1_per_source_limit_failure_is_retained_without_partial_success() -> None:
     source = _source("over-limit", " ".join(["Dose 1 mg."] * 33))
     result = evaluation.audit_sources("synthetic-audit", [source])
-    assert result == [{
-        "source_index": 0,
-        "scope": "full_source_audit_not_recipient_scoped",
-        "status": "invalid",
-        "extraction": None,
-        "reason": "existing_d1_rejected_source",
-    }]
+    assert result == [
+        {
+            "source_index": 0,
+            "scope": "full_source_audit_not_recipient_scoped",
+            "status": "invalid",
+            "extraction": None,
+            "reason": "existing_d1_rejected_source",
+        }
+    ]
 
 
 def test_d1_unavailable_source_is_an_explicit_unattempted_slot() -> None:
@@ -171,3 +183,20 @@ def test_evaluation_does_not_modify_frozen_inputs() -> None:
     before = deepcopy(fixtures)
     _run(fixtures)
     assert fixtures == before
+
+
+def test_unavailable_packet_dependency_retains_every_failed_slot(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def unavailable(_case: object, _profile: object, _inventory: object) -> JsonObject:
+        raise FileNotFoundError("synthetic missing policy-watch dependency")
+
+    monkeypatch.setattr(evaluation, "assemble_death_review_packet", unavailable)
+    result = _run(_fixtures())
+    assert result["unscored_packet_cases"] == 3
+    attempts = _rows(result["attempts"])
+    assert len(attempts) == 3
+    for attempt in attempts:
+        packet = require_object(attempt["packet"], context="packet")
+        assert packet["status"] == "failed"
+        assert packet["reference_comparison"] is None

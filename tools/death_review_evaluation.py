@@ -27,9 +27,16 @@ PREPARATION_PATH = "conductor/research/death-review/evaluation-preparation-20261
 _ERROR = "invalid death-review development manifest"
 _REJECTIONS = (KeyError, TypeError, ValueError, UnicodeError, RecursionError, OverflowError)
 _CASE_FIELDS = {
-    "case_id", "root_family_id", "partition", "fixture_provenance", "source_families",
-    "case", "profile", "concern_inventory",
-    "reference_visible_event_ids", "reference_family_concern_event_ids",
+    "case_id",
+    "root_family_id",
+    "partition",
+    "fixture_provenance",
+    "source_families",
+    "case",
+    "profile",
+    "concern_inventory",
+    "reference_visible_event_ids",
+    "reference_family_concern_event_ids",
 }
 _METHODS: tuple[tuple[str, Callable[[object, D4View], list[Prediction]]], ...] = (
     ("regex", regex_predictions),
@@ -118,12 +125,14 @@ def audit_sources(case_id: str, sources: object) -> list[JsonObject]:
             row.update(status="unavailable", reason="source_not_available")
         else:
             try:
-                extraction = extract_case({
-                    "case_id": case_id,
-                    "permitted_view": D1_VIEW,
-                    "date_order": "unknown",
-                    "sources": [source],
-                })
+                extraction = extract_case(
+                    {
+                        "case_id": case_id,
+                        "permitted_view": D1_VIEW,
+                        "date_order": "unknown",
+                        "sources": [source],
+                    }
+                )
                 row.update(status="completed", extraction=extraction, reason=None)
             except _REJECTIONS:
                 result.append(row)
@@ -153,14 +162,24 @@ def _packet_attempt(row: JsonObject) -> JsonObject:
                 "unexpected_visible_event_ids": sorted(actual - expected),
                 "reference_concern_count": len(expected_concerns),
                 "missing_visible_concern_event_ids": sorted(expected_concerns - visible_concerns),
-                "unexpected_visible_concern_event_ids": sorted(visible_concerns - expected_concerns),
-                "unrepresented_reference_concern_event_ids": sorted(expected_concerns - represented),
+                "unexpected_visible_concern_event_ids": sorted(
+                    visible_concerns - expected_concerns
+                ),
+                "unrepresented_reference_concern_event_ids": sorted(
+                    expected_concerns - represented
+                ),
             },
             "authority_flags_preserved": (
                 packet["clinical_qualification"] == "none"
                 and packet["operational_authority"] is False
             ),
             "semantic_verification": "not_performed",
+        }
+    except OSError:
+        return {
+            "status": "failed",
+            "reference_comparison": None,
+            "reason": "existing_packet_source_dependency_unavailable",
         }
     except _REJECTIONS:
         return {
@@ -175,10 +194,7 @@ def _classification_attempts(case: object, family: str) -> list[JsonObject]:
     try:
         view = make_view(case, family, "development")
         record = require_object(case, context="decision case")
-        labels = {
-            _text(row["event_id"]): _text(row["kind"])
-            for row in _rows(record["labels"])
-        }
+        labels = {_text(row["event_id"]): _text(row["kind"]) for row in _rows(record["labels"])}
         expected = {event["event_id"]: labels[event["event_id"]] for event in view["events"]}
     except _REJECTIONS:
         return [
@@ -205,27 +221,33 @@ def _classification_attempts(case: object, family: str) -> list[JsonObject]:
                 for identity, kind in sorted(expected.items())
             ]
             covered = sum(value is not None for value in observed.values())
-            result.append({
-                "method": method,
-                "status": "completed",
-                "scope": "existing_d3_recipient_cutoff_projection",
-                "reference_origin": "authored_fixture_d3_labels",
-                "view_fingerprint": view["view_fingerprint"],
-                "eligible_events": len(expected),
-                "covered_events": covered,
-                "abstentions": len(expected) - covered,
-                "coverage": covered / len(expected) if expected else None,
-                "observations": observations,
-                "mismatches": [
-                    item for item in observations if item["predicted_kind"] != item["expected_kind"]
-                ],
-            })
+            result.append(
+                {
+                    "method": method,
+                    "status": "completed",
+                    "scope": "existing_d3_recipient_cutoff_projection",
+                    "reference_origin": "authored_fixture_d3_labels",
+                    "view_fingerprint": view["view_fingerprint"],
+                    "eligible_events": len(expected),
+                    "covered_events": covered,
+                    "abstentions": len(expected) - covered,
+                    "coverage": covered / len(expected) if expected else None,
+                    "observations": observations,
+                    "mismatches": [
+                        item
+                        for item in observations
+                        if item["predicted_kind"] != item["expected_kind"]
+                    ],
+                }
+            )
         except _REJECTIONS:
-            result.append({
-                "method": method,
-                "status": "invalid",
-                "reason": "existing_classifier_or_prediction_contract_rejected_case",
-            })
+            result.append(
+                {
+                    "method": method,
+                    "status": "invalid",
+                    "reason": "existing_classifier_or_prediction_contract_rejected_case",
+                }
+            )
     return result
 
 
@@ -240,14 +262,16 @@ def evaluate_development(fixtures: object, *, expected_fingerprint: object) -> J
         timeline = require_object(decision["timeline"], context="timeline")
         packet = _packet_attempt(row)
         unscored += packet["status"] != "completed"
-        attempts.append({
-            "case_id": identity,
-            "root_family_id": family,
-            "partition": "development",
-            "packet": packet,
-            "source_audit": audit_sources(identity, timeline["sources"]),
-            "classification": _classification_attempts(row["case"], family),
-        })
+        attempts.append(
+            {
+                "case_id": identity,
+                "root_family_id": family,
+                "partition": "development",
+                "packet": packet,
+                "source_audit": audit_sources(identity, timeline["sources"]),
+                "classification": _classification_attempts(row["case"], family),
+            }
+        )
     result: JsonObject = {
         "schema_version": "death-review-development-receipt-1.0",
         "fixture_fingerprint": expected_fingerprint,
@@ -261,7 +285,10 @@ def evaluate_development(fixtures: object, *, expected_fingerprint: object) -> J
         "unattempted_methods": [
             {"method": "linear_classifier", "reason": "no_frozen_training_pool_or_holdout"},
             {"method": "structured_generation", "reason": "no_model_run_in_this_increment"},
-            {"method": "independent_semantic_verifier", "reason": "no_independent_semantic_adjudication"},
+            {
+                "method": "independent_semantic_verifier",
+                "reason": "no_independent_semantic_adjudication",
+            },
         ],
         "clinician_correction_burden": {
             "status": "not_observed",
@@ -311,9 +338,12 @@ def generate_receipt() -> JsonObject:
     result["implementation_sha256"] = {
         path: sha256((ROOT / path).read_bytes()).hexdigest()
         for path in (
-            "tools/death_review_evaluation.py", "tools/death_review.py",
-            "tools/cognitive_autopsy_concerns.py", "tools/faw08_d1_extraction.py",
-            "tools/faw11_d4_comparison.py", "tools/faw11_b1_evaluation.py",
+            "tools/death_review_evaluation.py",
+            "tools/death_review.py",
+            "tools/cognitive_autopsy_concerns.py",
+            "tools/faw08_d1_extraction.py",
+            "tools/faw11_d4_comparison.py",
+            "tools/faw11_b1_evaluation.py",
         )
     }
     result["receipt_fingerprint"] = fingerprint(result)
