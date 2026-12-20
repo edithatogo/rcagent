@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 const directory = new URL('../../examples/canonical/', import.meta.url);
 const names = await readdir(directory);
 const fixtures = names.filter(name=>/^[a-z][a-z0-9_-]*\.json$/u.test(name)).sort();
-if (!fixtures.includes('action_traceability.json')) throw new Error('Required Python-produced action traceability fixture is missing');
+for (const name of ['action_traceability.json','five_whys.json']) if (!fixtures.includes(name)) throw new Error(`Required Python-produced canonical fixture is missing: ${name}`);
 const sha = text => createHash('sha256').update(text).digest('hex');
 
 test.beforeEach(async ({page,baseURL}, testInfo)=>{
@@ -78,6 +78,17 @@ for(const fixture of fixtures)for(const theme of ['default','dark'])test(`canoni
   if(view.method==='action_traceability') {
     const visible=await svg.locator('text').allTextContents();
     for(const marker of ['withdrawn: true','implemented','ineffective','contradicts','harm_detected']) expect(visible.join(' ')).toContain(marker);
+  }
+  if(view.method==='five_whys') {
+    const visible=(await svg.locator('text').allTextContents()).join(' ');
+    for(const marker of ['why question','further why question','q6','declared stop:','Competing account remains unresolved.','no supplied statement','withdrawn: true','contradicts']) expect(visible).toContain(marker);
+    const normalise=text=>text.replace(/\s+/gu,' ').trim();
+    const nodes=(await svg.locator('.node').allTextContents()).map(normalise);
+    for(const question of view.reading.method_spec.questions) {
+      const matched=nodes.filter(text=>text.includes(normalise(question.question)));
+      expect(matched,`Complete visible question ${question.id}`).toHaveLength(1);
+      if(question.stop_reason!==null) expect(matched[0]).toContain(normalise(`declared stop: ${question.stop_reason}`));
+    }
   }
   await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
   await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(view.reading,null,2));
