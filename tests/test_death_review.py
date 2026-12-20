@@ -8,7 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from tools.death_review import assemble_death_review_packet, render_death_review_packet
@@ -129,6 +129,9 @@ def test_unknown_late_and_missing_references_have_identical_opaque_slots(referen
     ]
 
 
+# Full-source coverage instrumentation exceeded the default 200 ms on replay.
+# Keep a finite limit and the unchanged example count, domain and assertions.
+@settings(deadline=1000)
 @given(suffix=st.text(alphabet="abcdefghijklmnopqrstuvwxyz 0123456789", min_size=1, max_size=30))
 def test_hidden_source_mutation_preserves_packet_and_fingerprint(suffix: str) -> None:
     item = fixture()
