@@ -74,4 +74,6 @@ Authorised HDC-source investigation still lacks the usable case-text **and** tem
 
 Please cite Ben Abacha et al. (2025), *MEDEC: A Benchmark for Medical Error Detection and Correction in Clinical Notes*, Findings of ACL 2025, pp. 22539–22550, [publication](https://aclanthology.org/2025.findings-acl.1159/), for use of the dataset or any subset. This public evidence contains metadata and aggregates only.
 
-Three-role agent review and current-head repository gates are receiving requirements. There is no merge, integration, branch pruning, new expenditure, new credential, controlled-data request or clinical deployment in this increment.
+The [three-role agent panel](../../../evaluation/results/cognitive-autopsy-dataset-audit-20261220/agent-review-panel.json) accepted the versioned ingestion audit at source revision `70b0355d10b51ef6ce3bd9892888e1392a78481b`, with the explicit-guard and bounded-read findings resolved. Original reviewer receipts are preserved byte-for-byte. The evidence-integrity reviewer independently reran the four synthetic guard checks; the full source replay remains author-observed. The panel clarifies that the initial two-case test was committed first and the expanded four-case test ran red locally before v2 was written.
+
+Current-head repository gates and scientific admission remain separate receiving requirements. There is no merge, integration, branch pruning, new expenditure, new credential, controlled-data request or clinical deployment in this increment.
