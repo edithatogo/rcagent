@@ -53,6 +53,7 @@
   },
   "audit": {
     "acquisition_complete": true,
+    "audit_script_sha256": "52c307042f9ad868badf14ab46f3edddb737c257d6c642592c800bef87fc4099",
     "checks": {
       "clean_reference_sentinel_rows": 970,
       "corrected_sentence_occurs_in_corrected_text": 1219,
@@ -110,7 +111,8 @@
       "dependencies": "Python standard library only",
       "holdout_files_read": 0,
       "model_calls": 0,
-      "raw_text_logged": false
+      "raw_text_logged": false,
+      "source_bytes_unchanged_after_audit": true
     },
     "family_limitations": [
       "No parent MedQA question identifier is provided in the nine-column file.",
@@ -135,20 +137,6 @@
         "1": 2189
       }
     },
-    "rows_in_exact_predictor_duplicate_groups": 0,
-    "schema_version": "medec-original-train-audit-1.0",
-    "source_bytes": 4682637,
-    "source_rows": 2189,
-    "source_sha256": "abce3a65ec526cc092a394a0741dc2b667ca93b861f92127ca5b351bfe4a8a94",
-    "unique_identifiers": 2189,
-    "whitespace_candidate_text_and_correction_components": {
-      "components": 2189,
-      "components_with_both_error_flags": 0,
-      "singleton_rows": 2189,
-      "size_histogram": {
-        "1": 2189
-      }
-    },
     "reference_masked_context_candidate_audit": {
       "authoritative_parent_families": false,
       "component_size_histogram": {
@@ -160,6 +148,7 @@
       "counts": {
         "clean_rows_matching_multiple_error_contexts": 0,
         "clean_rows_with_masked_context_matches": 460,
+        "error_error_context_links": 0,
         "mismatches_explained_by_nfkc_plus_whitespace": 167,
         "mismatches_explained_by_whitespace_collapse": 167,
         "single_replacement_exact_mismatches": 180
@@ -177,12 +166,25 @@
       ],
       "method": "Reference-derived candidate grouping: remove the labelled error sentence from each numbered error narrative; match the ordered whitespace-collapsed remaining sentence sequence to each possible one-sentence removal from clean narratives. Match shared error contexts too. No fuzzy/semantic inference. Original data unchanged.",
       "rows_in_multirow_components": 920
+    },
+    "rows_in_exact_predictor_duplicate_groups": 0,
+    "schema_version": "medec-original-train-audit-1.0",
+    "source_bytes": 4682637,
+    "source_rows": 2189,
+    "source_sha256": "abce3a65ec526cc092a394a0741dc2b667ca93b861f92127ca5b351bfe4a8a94",
+    "unique_identifiers": 2189,
+    "whitespace_candidate_text_and_correction_components": {
+      "components": 2189,
+      "components_with_both_error_flags": 0,
+      "singleton_rows": 2189,
+      "size_histogram": {
+        "1": 2189
+      }
     }
   },
   "execution": {
     "model_calls": 0,
     "holdout_files_read": 0,
-    "clinical_or_UW_records_read": 0,
     "new_dependencies": [],
     "network_calls_after_acquisition": 0,
     "original_aggregate_audit_exit_code": 0,
@@ -190,7 +192,32 @@
     "original_aggregate_audit_tool_chunk": "287ed0",
     "candidate_context_audit_exit_code": 0,
     "candidate_context_audit_tool_chunk": "13863a",
-    "unified_reproduction_script_validation": "pending; publication of script will be bound to an executed receipt when available"
+    "unified_reproduction_script_validation": {
+      "status": "executed_exit_0",
+      "script_path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train.py",
+      "script_sha256": "52c307042f9ad868badf14ab46f3edddb737c257d6c642592c800bef87fc4099",
+      "command_template": "python audit_original_ms_train.py /absolute/private/MEDEC-Full-TrainingSet-with-ErrorType.csv",
+      "retained_start_tool_chunk": "ce5c53",
+      "retained_completion_tool_chunk": "787087",
+      "source_bytes_unchanged_after_audit": true,
+      "label_and_reference_row_denominator": 2189,
+      "raw_content_output": false
+    },
+    "controlled_patient_or_UW_records_read": 0,
+    "failed_audit_attempts": [
+      {
+        "stage": "preliminary shape audit after acquisition",
+        "status": "executor_recovery_failure",
+        "completed_receipt": false,
+        "effect": "No audit result inferred; rerun completed from verified persistent file."
+      },
+      {
+        "stage": "first unified audit script write",
+        "status": "process_creation_rejected_executor_key_changed",
+        "completed_receipt": false,
+        "effect": "No code execution inferred; later exact script executed successfully."
+      }
+    ]
   },
   "findings_to_preserve": {
     "single_replacement_reconstruction_failures": 180,
