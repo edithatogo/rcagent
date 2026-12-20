@@ -178,3 +178,53 @@ def test_opposing_account_revision_preserves_unaffected_output(revision: str) ->
     assert change["invalidated_claim_ids"] == ["claim-one"]
     assert change["invalidated_output_ids"] == ["action-one", "export-one", "view-one"]
     assert change["unchanged_output_ids"] == ["unaffected-view"]
+
+
+def test_relation_source_change_invalidates_process_without_invalidating_quote_only_outputs() -> (
+    None
+):
+    old = case_input()
+    old["cutoff_utc"] = "2026-11-17T13:00:00Z"
+    timeline = require_object(old["timeline"], context="timeline")
+    quote = "Early before result."
+    case_id = "synthetic-decision-case"
+    timeline["sources"] = [*rows(timeline["sources"]), _source(case_id, "relation-source", quote)]
+    rows(timeline["relations"])[0]["evidence"] = _span(case_id, "relation-source", quote, quote)
+    old["entitlements"] = [
+        *rows(old["entitlements"]),
+        {
+            "source_id": "relation-source",
+            "source_version": 1,
+            "recipient_id": "rn-a",
+            "first_available_utc": "2026-11-17T09:00:00Z",
+        },
+    ]
+    current = deepcopy(old)
+    new_timeline = require_object(current["timeline"], context="timeline")
+    for source in rows(new_timeline["sources"]):
+        if source["id"] == "relation-source":
+            source["version"] = 2
+    require_object(rows(new_timeline["relations"])[0]["evidence"], context="evidence")[
+        "source_version"
+    ] = 2
+    for entitlement in rows(current["entitlements"]):
+        if entitlement["source_id"] == "relation-source":
+            entitlement["source_version"] = 2
+    assert assemble_decision_packet(old) == assemble_decision_packet(current)
+    spec = specification(old)
+    change = reconcile_packet_change(
+        old,
+        spec,
+        candidates(),
+        current,
+        spec,
+        candidates(),
+        expected_previous_fingerprint=fingerprint(spec),
+        expected_current_fingerprint=fingerprint(spec),
+    )
+    assert change["invalidated_process_view"] is True
+    assert change["invalidated_claim_ids"] == []
+    assert change["invalidated_output_ids"] == []
+    assert change["unchanged_output_ids"] == ["action-one", "export-one", "view-one"]
+    assert change["source_change_kind"] == "source_or_entitlement_change"
+    assert change["previous_receipt"] != change["current_receipt"]

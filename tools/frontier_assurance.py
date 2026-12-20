@@ -8,8 +8,10 @@ Every downstream read replays D3; no new verifier or orchestration is introduced
 from __future__ import annotations
 
 import re
+from datetime import datetime
 from graphlib import TopologicalSorter
 
+from tools.decision_model_contracts import strict_decode
 from tools.evidence_core import canonical_bytes, fingerprint
 from tools.faw09_d2_timeline import assemble_timeline
 from tools.faw10_d3_decision_view import (
@@ -232,6 +234,17 @@ def _compose(case: object, specification: object, candidates: object, expected: 
         ]
         for event in packet["events"]
     }
+    relation_ids = {
+        identity
+        for edge in packet["partial_order"]["edges"]
+        if edge["kind"] == "asserted"
+        for identity in edge["support_ids"]
+    }
+    relation_support = [
+        {"binding_id": relation["binding_id"], "evidence": relation["evidence"]}
+        for relation in sorted(timeline["relations"], key=lambda row: row["id"])
+        if relation["id"] in relation_ids
+    ]
     represented = {
         _text(require_object(claim["event"], context="event")["event_id"])
         for claim in claims
@@ -270,6 +283,7 @@ def _compose(case: object, specification: object, candidates: object, expected: 
         "data_class": "generated_synthetic",
         "view_fingerprint": packet["view_fingerprint"],
         "scoped_clock_support_fingerprint": fingerprint(support),
+        "scoped_relation_support_fingerprint": fingerprint(relation_support),
         "specification_fingerprint": expected,
         "claims": claims,
         "opposing_evidence": [visible[identity] for identity in sorted(opposing_ids)],
@@ -451,7 +465,11 @@ def reconcile_packet_change(
         "source_change_kind": "source_or_entitlement_change"
         if any(
             previous[key] != current[key]
-            for key in ("view_fingerprint", "scoped_clock_support_fingerprint")
+            for key in (
+                "view_fingerprint",
+                "scoped_clock_support_fingerprint",
+                "scoped_relation_support_fingerprint",
+            )
         )
         else "same_view_review_change",
         "invalidated_claim_ids": invalid_claims,
@@ -460,6 +478,14 @@ def reconcile_packet_change(
         "unchanged_output_ids": unchanged_outputs,
         "unavailable_critical_event_ids": current["unavailable_critical_event_ids"],
         "current_packet_status": current["status"],
+        "invalidated_process_view": any(
+            previous[key] != current[key]
+            for key in (
+                "partial_order",
+                "scoped_clock_support_fingerprint",
+                "scoped_relation_support_fingerprint",
+            )
+        ),
         "history_preserved": True,
         "requires_authorised_review": True,
         "external_action": False,
@@ -503,6 +529,12 @@ def research_handoff(
         "packet_fingerprint": receipt["receipt_fingerprint"],
         "decision_view_fingerprint": fingerprint(rendered),
         "process": packet["partial_order"],
+        "process_support_fingerprint": fingerprint(
+            {
+                "clocks": receipt["scoped_clock_support_fingerprint"],
+                "relations": receipt["scoped_relation_support_fingerprint"],
+            }
+        ),
         "events": packet["events"],
         "evidence_budget": evidence_budget,
         "question_order": "critical_omissions_then_uncertain_times_not_voi",
@@ -558,40 +590,63 @@ def retrieve_opposing_evidence(
 
 def recurrence_handoff(
     case: object,
-    action: object,
+    action_bundle: bytes,
     *,
     evaluated_at: str,
-    effectiveness_review: object = None,
-    effectiveness_approval: object = None,
-    effectiveness_records: object = None,
 ) -> JsonObject:
-    """Bind recurrence observations through the native action-effectiveness gate.
+    """Bind a bounded synthetic action bundle through the native policy gate.
 
-    A referenced account is not proof of a recurrent mechanism or causal effect.
-    The existing action contract retains outcome, balancing and authority checks.
+    The existing Track 17 strict decoder admits at most 64 KiB before any
+    parsing or hashing. Track 14 retains outcome, balancing and authority
+    checks; this receipt neither measures recurrence nor establishes causality.
     """
     try:
-        packet = assemble_decision_packet(case)
-        record = require_object(action, context="action")
-        if validate_recommendation(
-            record,
-            effectiveness_review=effectiveness_review,
-            effectiveness_approval=effectiveness_approval,
-            effectiveness_records=effectiveness_records,
-            evaluated_at=evaluated_at,
+        if type(action_bundle) is not bytes:
+            raise ValueError(ERROR)
+        bundle = _fields(
+            strict_decode(action_bundle, max_bytes=65_536),
+            {
+                "schema_version",
+                "action",
+                "effectiveness_review",
+                "effectiveness_approval",
+                "effectiveness_records",
+            },
+        )
+        if bundle["schema_version"] != "frontier-recurrence-input-1.0":
+            raise ValueError(ERROR)
+        if (
+            len(_text(evaluated_at, identifier=False)) > 128
+            or datetime.fromisoformat(evaluated_at).utcoffset() is None
         ):
             raise ValueError(ERROR)
+        packet = assemble_decision_packet(case)
+        record = require_object(bundle["action"], context="action")
         identities = _ids(record["evidence_ids"], 16)
         if not identities or not set(identities) <= {
             event["event_id"] for event in packet["events"]
         }:
             raise ValueError(ERROR)
+        if validate_recommendation(
+            record,
+            effectiveness_review=bundle["effectiveness_review"],
+            effectiveness_approval=bundle["effectiveness_approval"],
+            effectiveness_records=bundle["effectiveness_records"],
+            evaluated_at=evaluated_at,
+        ):
+            raise ValueError(ERROR)
+        bundle_fingerprint = fingerprint(bundle)
+        action_fingerprint = fingerprint(record)
     except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
         raise ValueError("invalid recurrence handoff") from None
     result: JsonObject = {
         "schema_version": "frontier-recurrence-handoff-1.0",
+        "data_class": "generated_synthetic",
         "view_fingerprint": packet["view_fingerprint"],
-        "action_fingerprint": fingerprint(record),
+        "input_fingerprint": bundle_fingerprint,
+        "evaluated_at": evaluated_at,
+        "effectiveness_records_scope": "native-action-review-not-d3-evidence",
+        "action_fingerprint": action_fingerprint,
         "source_bound_observation_count": len(identities),
         "native_effectiveness_state": record["effectiveness_state"],
         "effectiveness_inferred": False,

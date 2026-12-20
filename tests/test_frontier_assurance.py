@@ -300,13 +300,13 @@ def test_recurrence_uses_existing_effectiveness_gate() -> None:
     action["evidence_ids"] = ["early"]
     action["status"] = "implemented"
     action["effectiveness_state"] = "pending_evidence"
-    result = recurrence_handoff(case, action, evaluated_at="2026-12-20T00:00:00Z")
+    result = recurrence_handoff(case, recurrence_input(action), evaluated_at="2026-12-20T00:00:00Z")
     assert result["source_bound_observation_count"] == 1
     assert result["effectiveness_inferred"] is False
     assert result["causal_effect_qualified"] is False
     action["effectiveness_state"] = "effective"
     with pytest.raises(ValueError, match="invalid recurrence handoff"):
-        recurrence_handoff(case, action, evaluated_at="2026-12-20T00:00:00Z")
+        recurrence_handoff(case, recurrence_input(action), evaluated_at="2026-12-20T00:00:00Z")
 
 
 def test_opposition_changes_invalidate_dependent_views() -> None:
@@ -395,3 +395,34 @@ def test_received_result_is_rejected_before_serialisation(monkeypatch: pytest.Mo
             received,
             expected_specification_fingerprint=fingerprint(spec),
         )
+
+
+def recurrence_input(action: object) -> bytes:
+    return canonical_bytes(
+        {
+            "schema_version": "frontier-recurrence-input-1.0",
+            "action": action,
+            "effectiveness_review": None,
+            "effectiveness_approval": None,
+            "effectiveness_records": None,
+        }
+    )
+
+
+def test_recurrence_input_is_bounded_before_native_validation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def unexpected_validation(value: object, **kwargs: object) -> list[str]:
+        raise AssertionError("over-limit bundle reached native validator")
+
+    monkeypatch.setattr(frontier_assurance, "validate_recommendation", unexpected_validation)
+    with pytest.raises(ValueError, match="invalid recurrence handoff"):
+        recurrence_handoff(case_input(), b" " * 65_537, evaluated_at="2026-12-20T00:00:00Z")
+
+
+@pytest.mark.parametrize(
+    "raw", [b"{}", b'{"action":1,"action":2}', b'{"schema_version":"unknown"}']
+)
+def test_recurrence_malformed_bundles_fail_closed(raw: bytes) -> None:
+    with pytest.raises(ValueError, match="invalid recurrence handoff"):
+        recurrence_handoff(case_input(), raw, evaluated_at="2026-12-20T00:00:00Z")
