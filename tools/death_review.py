@@ -3,12 +3,16 @@
 Topic and support links are caller declarations. Source membership is verified;
 clinical meaning, policy applicability and authorised decisions are not.
 """
+
 from __future__ import annotations
 
 import json
 from copy import deepcopy
 from pathlib import Path
+from typing import Protocol, cast
+
 from jsonschema import Draft202012Validator
+
 from tools.cognitive_autopsy_concerns import trace_concern_responses
 from tools.evidence_core import canonical_bytes, fingerprint
 from tools.faw10_d3_decision_view import D3Packet, DecisionEvent, assemble_decision_packet
@@ -64,18 +68,26 @@ LIMITATIONS = [
     "D3 bounds and caller-declared recipient/availability labels apply; no clinical qualification or clinician correction-time measurement is established.",
 ]
 
+
+class _ProfileValidator(Protocol):
+    def is_valid(self, instance: object) -> bool: ...
+
+
 def _object(value: object) -> JsonObject:
     return require_object(value, context="death-review object")
+
 
 def _objects(value: object) -> list[JsonObject]:
     if not is_array(value):
         raise ValueError("death-review collection must be an array")
     return [_object(row) for row in value]
 
+
 def _ids(value: object) -> list[str]:
     if not is_array(value) or not all(type(item) is str for item in value):
         raise ValueError("death-review references must be identifiers")
     return [item for item in value if isinstance(item, str)]
+
 
 def _scope(packet: D3Packet) -> JsonObject:
     return {
@@ -86,11 +98,13 @@ def _scope(packet: D3Packet) -> JsonObject:
         "view_fingerprint": packet["view_fingerprint"],
     }
 
+
 def _profile(value: object, packet: D3Packet) -> JsonObject:
     try:
         schema: object = json.loads(SCHEMA.read_text(encoding="utf-8"))
         row = _object(value)
-        if not Draft202012Validator(_object(schema)).is_valid(row):
+        validator = cast("_ProfileValidator", Draft202012Validator(_object(schema)))
+        if not validator.is_valid(row):
             raise ValueError("invalid profile schema")
         if canonical_bytes(row["scope"]) != canonical_bytes(_scope(packet)):
             raise ValueError("unbound profile scope")
@@ -105,6 +119,7 @@ def _profile(value: object, packet: D3Packet) -> JsonObject:
     except (KeyError, TypeError, ValueError, RecursionError, UnicodeError, OverflowError):
         raise ValueError("invalid or unbound death-review profile") from None
 
+
 def _references(identities: list[str], events: dict[str, DecisionEvent]) -> list[JsonObject]:
     return [
         {
@@ -114,6 +129,7 @@ def _references(identities: list[str], events: dict[str, DecisionEvent]) -> list
         }
         for index, identity in enumerate(identities)
     ]
+
 
 def _routes(profile: JsonObject) -> tuple[list[JsonObject], str, JsonObject]:
     raw: object = json.loads(SOURCES.read_text(encoding="utf-8"))
@@ -127,31 +143,34 @@ def _routes(profile: JsonObject) -> tuple[list[JsonObject], str, JsonObject]:
     routes: list[JsonObject] = []
     for route in _ids(profile["routes"]):
         identities = ROUTE_SOURCES[jurisdiction][route]
-        routes.append({
-            "route": route,
-            "question": "Does this concurrent route apply, and which current instrument and authorised person resolve it?",
-            "applicability": "unresolved",
-            "deadline": None,
-            "decision": None,
-            "responsible_authority": "not_established",
-            "source_references": [
-                {
-                    "source_id": identity,
-                    "registered_observation": deepcopy(index.get(identity)),
-                    "latest_watch_observation": deepcopy(latest.get(identity)),
-                    "interpretation": "Separate observations; no automatic replacement, incident-time applicability or deadline is established.",
-                }
-                for identity in identities
-            ],
-            "missing_source": (
-                "Applicable controlled local instrument, exact edition and authorised route owner."
-                if identities else
-                "Current specialty referral instrument, exact edition, destination and local applicability."
-            ),
-        })
+        routes.append(
+            {
+                "route": route,
+                "question": "Does this concurrent route apply, and which current instrument and authorised person resolve it?",
+                "applicability": "unresolved",
+                "deadline": None,
+                "decision": None,
+                "responsible_authority": "not_established",
+                "source_references": [
+                    {
+                        "source_id": identity,
+                        "registered_observation": deepcopy(index.get(identity)),
+                        "latest_watch_observation": deepcopy(latest.get(identity)),
+                        "interpretation": "Separate observations; no automatic replacement, incident-time applicability or deadline is established.",
+                    }
+                    for identity in identities
+                ],
+                "missing_source": (
+                    "Applicable controlled local instrument, exact edition and authorised route owner."
+                    if identities
+                    else "Current specialty referral instrument, exact edition, destination and local applicability."
+                ),
+            }
+        )
     prefixes = ("CHHHS-", "QLD-") if jurisdiction == "AU-QLD" else ("NSW-",)
     gaps = [
-        deepcopy(gap) for gap in _objects(watch["missing_sources"])
+        deepcopy(gap)
+        for gap in _objects(watch["missing_sources"])
         if isinstance(gap["id"], str)
         and (gap["id"].startswith(prefixes) or gap["id"] == "CLINICAL-QUALIFICATION")
     ]
@@ -166,28 +185,37 @@ def _routes(profile: JsonObject) -> tuple[list[JsonObject], str, JsonObject]:
     }
     return routes, fingerprint(register), metadata
 
+
 def _actions(profile: JsonObject, events: dict[str, DecisionEvent]) -> list[JsonObject]:
     result: list[JsonObject] = []
     for action in _objects(profile["actions"]):
         identities = _ids(action["evidence_ids"])
         linked = bool(identities) and all(identity in events for identity in identities)
         gaps = validate_recommendation(action) if linked else ["source_reference_unresolved"]
-        result.append({
-            "recommendation_id": action["recommendation_id"],
-            "state": (
-                "unknown_or_inadmissible_evidence" if not linked
-                else "incomplete_proposal" if gaps else "proposal_ready_for_authorised_review"
-            ),
-            "proposal": deepcopy(action) if linked else None,
-            "evidence": _references(identities, events),
-            "validation_gaps": gaps,
-            "accepted": False,
-            "effectiveness_established": False,
-            "lifecycle_contract": "tools.interface_actions.transition_action",
-        })
+        result.append(
+            {
+                "recommendation_id": action["recommendation_id"],
+                "state": (
+                    "unknown_or_inadmissible_evidence"
+                    if not linked
+                    else "incomplete_proposal"
+                    if gaps
+                    else "proposal_ready_for_authorised_review"
+                ),
+                "proposal": deepcopy(action) if linked else None,
+                "evidence": _references(identities, events),
+                "validation_gaps": gaps,
+                "accepted": False,
+                "effectiveness_established": False,
+                "lifecycle_contract": "tools.interface_actions.transition_action",
+            }
+        )
     return result
 
-def assemble_death_review_packet(case: object, profile: object, concern_inventory: object) -> JsonObject:
+
+def assemble_death_review_packet(
+    case: object, profile: object, concern_inventory: object
+) -> JsonObject:
     """Compose a bounded synthetic profile without changing the D3 factual view."""
     packet = assemble_decision_packet(case)
     row = _profile(profile, packet)
@@ -203,8 +231,11 @@ def assemble_death_review_packet(case: object, profile: object, concern_inventor
         represented.update(visible)
         sections[topic] = {
             "state": (
-                "unresolved_references" if len(visible) != len(identities)
-                else "source_linked" if visible else "no_caller_linked_evidence"
+                "unresolved_references"
+                if len(visible) != len(identities)
+                else "source_linked"
+                if visible
+                else "no_caller_linked_evidence"
             ),
             "visible_event_ids": visible,
             "references": _references(identities, events),
@@ -255,7 +286,10 @@ def assemble_death_review_packet(case: object, profile: object, concern_inventor
     report["packet_fingerprint"] = fingerprint(report)
     return report
 
-def render_death_review_packet(case: object, profile: object, concern_inventory: object, packet: object) -> str:
+
+def render_death_review_packet(
+    case: object, profile: object, concern_inventory: object, packet: object
+) -> str:
     """Replay source/profile binding before emitting inert canonical JSON."""
     try:
         expected = assemble_death_review_packet(case, profile, concern_inventory)
