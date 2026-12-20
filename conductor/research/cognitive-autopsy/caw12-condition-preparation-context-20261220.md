@@ -5,8 +5,11 @@
 - Issue: https://github.com/edithatogo/rcagent/issues/116.
 - Base: `d67809c75f63098746b282b7cbc45c784ffc74ee`.
 - Implementation branch: `codex/cognitive-autopsy-conditions-20261220`.
-- State: implementation and focused local checks complete; formal review pending.
-  No experiment executed.
+- State: implementation, focused local checks and three-role engineering review
+  complete. No experiment executed; receiving agents own CI and integration.
+- Reviewed implementation: `fa3fe8b3f18bdb56f1967636b30409f468fe93c1`.
+- [Validation and handoff](../../../evaluation/results/cognitive-autopsy-conditions-20261220/README.md)
+  retain the exact source, original holds, fixes and final role dispositions.
 - Owner direction: continue implementing; other agents own merging and integration.
 
 ## Goal and fit-gap decision

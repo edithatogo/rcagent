@@ -1,0 +1,78 @@
+[
+  {
+    "name": "pytest",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_cognitive_autopsy_conditions.py",
+      "tests/test_faw09_d2_timeline.py",
+      "tests/test_faw09_independent_timeline.py",
+      "tests/test_faw10_d3_decision_view.py",
+      "--cov=tools.cognitive_autopsy_conditions",
+      "--cov-branch",
+      "--cov-report=term-missing",
+      "--cov-report=json:/tmp/rcagent-caw12-validation-20261220/coverage.json",
+      "--cov-fail-under=90",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 11.702,
+    "log": "pytest.log"
+  },
+  {
+    "name": "ruff",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/ruff",
+      "check",
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.051,
+    "log": "ruff.log"
+  },
+  {
+    "name": "format",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/ruff",
+      "format",
+      "--check",
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.028,
+    "log": "format.log"
+  },
+  {
+    "name": "ty",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/ty",
+      "check",
+      "--python",
+      "/tmp/rcagent-ca20-project-venv/bin/python",
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.315,
+    "log": "ty.log"
+  },
+  {
+    "name": "basedpyright",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/basedpyright",
+      "--pythonpath",
+      "/tmp/rcagent-ca20-project-venv/bin/python",
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "exit_code": 247,
+    "elapsed_seconds": 2.564,
+    "log": "basedpyright.log"
+  }
+]
