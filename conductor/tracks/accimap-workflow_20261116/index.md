@@ -22,6 +22,7 @@ retain their original scope; current clinical/operational qualification is not i
 - [Coordinator handoff](./handoff.md)
 - [Portable method guide](../../../skills/rca-investigation/references/methods/accimap.md)
 - [Issue #139](https://github.com/edithatogo/rcagent/issues/139)
+- [Reviewed continuation PR #303](https://github.com/edithatogo/rcagent/pull/303)
 - [Merged PR #141](https://github.com/edithatogo/rcagent/pull/141)
 
 This increment extends the existing AcciMap method from archived Track 09. It

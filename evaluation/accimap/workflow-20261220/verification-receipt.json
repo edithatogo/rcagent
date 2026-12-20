@@ -222,6 +222,16 @@
       "check": "Git whitespace",
       "command": "git diff --check",
       "exit_code": 0
+    },
+    {
+      "check": "Receiving-document governance and links",
+      "runtime": "Recovered system Python 3.12.16 using the existing standard-library governance validator",
+      "command": "python3 -m tools.validate_repository",
+      "exit_code": 0,
+      "git_diff_check": 0,
+      "changed_markdown_relative_links": 24,
+      "missing": 0,
+      "scope": "Documentation/governance only; not a replacement for locked runtime checks."
     }
   ],
   "unsuccessful_or_incomplete": [
@@ -264,7 +274,12 @@
     {
       "check": "Full Mermaid Node coverage suite",
       "result": "Started; no final result observed before executor disconnection",
-      "full_suite_passed": false
+      "full_suite_passed": false,
+      "partial_log_findings": [
+        "File-level failure marker: test/integration.test.mjs",
+        "File-level failure marker: test/metadata.test.mjs",
+        "No failure diagnostic or final suite summary recovered; cause not established."
+      ]
     },
     {
       "check": "Distribution-source freshness verifier",
@@ -282,6 +297,12 @@
       "check": "CLI publication",
       "result": "git push could not read GitHub username; no new credential created",
       "fallback": "Existing authorized GitHub connector created the exact tested tree and performed a non-force expected-head ref update."
+    },
+    {
+      "check": "Post-reconnection locked-runtime follow-up",
+      "result": "Could not start: .venv/bin/python was unavailable after environment recovery",
+      "exit_code": 127,
+      "interpretation": "Earlier completed evidence remains intact; no new locked-runtime check is inferred."
     }
   ],
   "limitations": [
@@ -298,5 +319,50 @@
     "release": "not created",
     "branch_pruning": "not performed",
     "protections": "unchanged"
+  },
+  "publication": {
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/303",
+    "draft": true,
+    "published_head": "e28b6afee3ee99f0991b194d9018304e51f5ca5f",
+    "source_changes_after_review": false,
+    "initial_hosted_observation": {
+      "mermaid": {
+        "run_id": 50622393255,
+        "status": "queued",
+        "first_job_id": 156202735361
+      },
+      "quality": {
+        "run_id": 50622393213,
+        "status": "queued"
+      },
+      "private_data_or_paid_runner_added": false
+    },
+    "merge_performed": false
+  },
+  "retained_raw_execution": {
+    "directory": "execution/",
+    "file_mapping": {
+      "python-regression.log": "python-regression.txt",
+      "python-regression.json": "python-regression.json",
+      "node-final-0.log": "node-final-0.txt",
+      "node-final-1.log": "node-final-1.txt",
+      "node-final-2.log": "node-final-2.txt",
+      "node-final.json": "node-final.json",
+      "full-validation.log": "full-validation.txt",
+      "full-validation.json": "full-validation.json",
+      "skill-conformance.json": "skill-conformance.json",
+      "packaging.json": "packaging.json",
+      "regeneration.json": "regeneration.json",
+      "static.json": "static.json",
+      "static-0.log": "static-0.txt",
+      "static-1.log": "static-1.txt",
+      "static-2.log": "static-2.txt",
+      "static-3.log": "static-3.txt",
+      "static-4.log": "static-4.txt",
+      "static-5.log": "static-5.txt",
+      "node-regression.log": "node-regression.partial.txt"
+    },
+    "readme": "execution/README.md",
+    "contains_final_full_suite_pass": false
   }
 }

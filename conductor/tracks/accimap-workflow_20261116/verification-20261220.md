@@ -8,12 +8,16 @@ The remote tree is exactly the tree tested locally at
 `5e01e9483367ce11d63b9d77c3d87f6734354cc0`. The publication connector creates
 different commit metadata; no implementation byte differs.
 
+[Implementation PR #303](https://github.com/edithatogo/rcagent/pull/303) is published
+as a draft for the existing integration agents.
+
 The implementation and three-role agent source review are complete for this
 bounded increment. Actual hosted browser execution, the complete supported-runner
 repository gate, client runtime and human evaluation remain open. Keep the
 implementation PR draft until the receiving agents reconcile applicable
 current-head checks. This lane does not merge or create a release.
 
+- [Retained raw execution evidence](../../../evaluation/accimap/workflow-20261220/execution/README.md)
 - [Machine verification receipt](../../../evaluation/accimap/workflow-20261220/verification-receipt.json)
 - [Three-role panel](../../../evaluation/accimap/workflow-20261220/reviews/panel.json)
 - [Acceptance review](../../../evaluation/accimap/workflow-20261220/reviews/browser-acceptance.json)
@@ -65,7 +69,9 @@ with exit 247 and no diagnostic. The cause is unproven. The complete gate,
 final Python branch-coverage floor and hosted matrix are not claimed.
 
 A full Mermaid Node coverage run started but its final result was not observed
-before executor disconnection. Earlier partial legacy Node output is also not a
+before executor disconnection. Its retained partial log includes file-level failure
+markers for `test/integration.test.mjs` and `test/metadata.test.mjs`; no diagnostic
+or final summary was recovered, so their cause remains undetermined. Earlier partial legacy Node output is also not a
 full-suite result. A subsequent separate contract/benchmark command could not
 start because the execution transport was disconnected; recovery timed out.
 Repeated workspace reconnects and full volumes are retained as environment
@@ -129,3 +135,9 @@ where required. Earlier tests are not relabelled as final-source execution.
 The PR is a reviewed implementation handoff, not closure of the scientific or
 operational track. Revert the scoped change ordinarily if necessary; no schema
 migration or action-system replacement is involved.
+
+The final receiving-document check passed the existing standard-library repository
+governance validator and Git whitespace check; all 24 relative links in the
+changed continuation Markdown resolved. This used recovered system Python
+3.12.16 after the locked virtual environment became unavailable and is recorded
+as documentation validation only.

@@ -65,6 +65,7 @@ does not infer whole-track completion from them. See
 - [ ] AM06 Perform actual human analyst-agreement, correction-burden and facilitator evaluation; synthetic tests do not satisfy this item.
 - [x] AM06 Prepare deterministic local portable and client-wrapper packages through existing builders; verify their exact content scope and live official skill conformance.
 - [ ] AM06 Refresh all distribution-source guidance and qualify actual target-client behaviour before submission; no release is created or relabelled here.
+- [x] AM05 Publish reviewed implementation [PR #303](https://github.com/edithatogo/rcagent/pull/303) with source-bound evidence and three-role panel.
 - [ ] AM05 Receiving agents reconcile current-head checks and integration. This implementation lane does not merge, prune or change protections.
 
 No custom hierarchy is introduced: the two existing profiles cover the supplied
