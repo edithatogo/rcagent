@@ -315,3 +315,19 @@ def test_supported_rating_requires_a_visible_source_witness() -> None:
     rating["claim_fingerprint"] = fingerprint(claim)
     with pytest.raises(ValueError, match=f"^{ERROR}$"):
         score(manifest, observations, ratings)
+
+
+def test_material_error_categories_and_three_way_labels_remain_separate() -> None:
+    manifest, observations, ratings = fixture()
+    first = rows(rows(ratings["slots"])[0]["ratings"])[2]
+    first["material_errors"] = ["misleading_learning"]
+    second = rows(rows(ratings["slots"])[1]["ratings"])[2]
+    second["support"] = "insufficient"
+    second["material_errors"] = ["unsupported_attribution", "misleading_learning"]
+    report = score(manifest, observations, ratings)
+    generator = arm(report, "generator")
+    assert generator["contradicted_claims"] == generator["insufficient_evidence_claims"] == 1
+    assert generator["unsupported_attribution_claims"] == 1
+    assert generator["misleading_learning_claims"] == 2
+    assert generator["material_claim_errors"] == 2
+    assert generator["material_error_or_unusable_slots"] == 2
