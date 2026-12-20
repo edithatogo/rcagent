@@ -1,20 +1,71 @@
 {
-  "schema_version": "caw09-validation-status-1.0",
-  "date_basis": "2026-12-20 Australia/Brisbane",
+  "schema_version": "caw09-validation-status-1.1",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
   "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "source_revision": "6d764aed7ec944e354c3fd14d3fe54e747dbff24",
+  "source_blob_sha": "2ff55391934181974d901d8a8db2b32c01213faf",
+  "tested_fixture_blob_sha": "8e2ab57cc942c62fd9198a4c94ae0287bb764613",
   "test_only_revision": "f15c7197a55dbdf7df8ab8e71f531f78acc98d29",
   "test_first_source": true,
-  "test_execution_observed": false,
-  "initial_test_command": "python -m pytest -q tests/test_cognitive_autopsy_support.py",
-  "execution_blocker": "Local executor reset removed the temporary checkout and interpreter; retained attempted shell call failed before pytest could start.",
+  "historical_failures": [
+    {
+      "stage": "initial_local_attempt",
+      "result": "Interpreter absent after executor reset; pytest did not start."
+    },
+    {
+      "stage": "first_executed_current_source",
+      "reported_by": "parent/root",
+      "result": "First controlled assertion test expected supported and received insufficient;1failed in2.33s."
+    },
+    {
+      "stage": "diagnosis",
+      "observed_by": "support-author",
+      "result": "Fixture supplied raw timeline span. D3 admission adds evidence_id and verified fields; exact full-D3 citation gate correctly returned unresolved_binding. Corrected fixture uses the public assembler; no production gate weakened."
+    }
+  ],
+  "executed": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw09-hypothesis /workspace/scratch/51363720efb5/venv/bin/python -m pytest -q -p no:cacheprovider /tmp/test_support_followup.py",
+    "fixture_location": "Temporary test file with exactly the tested_fixture_blob_sha bytes; imports source at the recorded source_revision.",
+    "exit_code": 0,
+    "passed": 61,
+    "failed": 0,
+    "elapsed_seconds": 3.1,
+    "warnings": [
+      {
+        "category": "PytestRemovedIn10Warning",
+        "origin": "pre-existing anyio pytest plugin",
+        "message": "CallSpec2 alias renamed CallSpec; scheduled removal in pytest10."
+      }
+    ],
+    "observed_dependencies": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "hypothesis": "6.170.28",
+      "jsonschema": "4.26.0"
+    },
+    "log": "pytest-final-output.log"
+  },
+  "uncompleted_checks": [
+    {
+      "name": "Ruff",
+      "command": "ruff check --config pyproject.toml tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "result": "Process yielded no result before executor disconnected; resume timed out. Not a passing or failing lint receipt."
+    },
+    {
+      "name": "branch coverage",
+      "command": "python -m pytest -q -p no:cacheprovider /tmp/test_support_followup.py --cov=tools.cognitive_autopsy_support --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw09-coverage.json",
+      "result": "Process yielded no result before executor disconnected; resume timed out. Coverage threshold unchanged; no coverage percentage claimed."
+    }
+  ],
   "model_execution": false,
+  "empirical_calibration": false,
   "clinical_data_used": false,
   "frozen_studies_modified": false,
-  "required_followup": [
-    "Execute authored support tests and D0/D3 regressions",
-    "Run strict lint/typing/security checks",
-    "Three-role agent review",
-    "Current-head hosted checks"
-  ],
-  "acceptance": "pending_executed_validation_and_review"
+  "acceptance": "focused_tests_passed_strict_gates_and_current_head_CI_pending",
+  "limitations": [
+    "The61 overlapping synthetic engineering tests are not independent scientific samples.",
+    "No neural or encoder model has been executed or qualified.",
+    "Review receipts retain their exact original reviewed revisions; this fixture correction and observed run are a distinct follow-up."
+  ]
 }

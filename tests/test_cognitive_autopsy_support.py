@@ -76,9 +76,9 @@ def case(texts: tuple[str, ...] = (POSITIVE,), *, late_last: bool = False) -> Js
 
 
 def claim(raw: JsonObject, text: str = POSITIVE) -> list[JsonObject]:
-    event = rows(obj(raw["timeline"])["events"])[0]
+    event = assemble_decision_packet(raw)["events"][0]
     return [{"id": "claim-0", "text": text,
-             "citations": [{"event_id": event["id"], "evidence": deepcopy(event["evidence"])}]}]
+             "citations": [{"event_id": event["event_id"], "evidence": deepcopy(event["evidence"])}]}]
 
 
 def profile() -> JsonObject:
