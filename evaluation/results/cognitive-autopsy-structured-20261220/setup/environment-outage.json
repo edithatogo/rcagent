@@ -1,0 +1,35 @@
+{
+  "schema_version": "cognitive-autopsy-environment-outage-1.0",
+  "observed_date": "2026-12-20",
+  "cause": "unknown",
+  "initial_task_directory": "/tmp/rcagent-ca20-runtime-j0bk0o60",
+  "initial_runtime_install": {
+    "completed_at_utc": "2026-12-20T06:45:52.452376+00:00",
+    "exit_code": 0,
+    "distribution_count": 44,
+    "requirements_lock_sha256": "e4e2ee1ab6491f7be8cca5d0e169b7516885b1843278ca23b5f73ea15bac5a62"
+  },
+  "initial_small_acquisition": {
+    "completed_at_utc": "2026-12-20T06:46:45.789883+00:00",
+    "exit_code": 0,
+    "artifact_count": 11,
+    "bytes": 23036295,
+    "all_historical_hashes_matched": true,
+    "errors": []
+  },
+  "last_observed_initial_memavailable_kib": 1163716,
+  "last_observed_initial_tmp_free_bytes": 2441891840,
+  "transport_failures": [
+    "Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s"
+  ],
+  "in_flight_actions_at_disconnect": "Two bounded read-only source/receipt probes; neither returned content.",
+  "recovery_observation": "Repository survived; original private /tmp task directory did not.",
+  "recovery_task_directory": "/tmp/rcagent-ca20-runtime-kegiias_",
+  "recovery_method": "Reinstalled the unchanged 44-package lock and reacquired only the admitted metadata/tokenizer files.",
+  "initial_evidence_scope": "Initial success facts are retained from observed tool outputs; original temporary files disappeared.",
+  "model_loaded": false,
+  "inference_calls": 0,
+  "weights_acquired": false,
+  "local_preload_gate_bytes": 4294967296,
+  "preload_gate_lowered": false
+}

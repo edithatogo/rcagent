@@ -1,0 +1,86 @@
+{
+  "schema_version": "cognitive-autopsy-decoder-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "evidence_origin": "Observed local executor outputs transcribed into scoped receipts; this file is not an independent process attestation.",
+  "final_owned_sources": {
+    "tools/cognitive_autopsy_constraints.py": "3b8887d782a0f8185d41403788f6868b62ac943bd3d5ba9613544caf1f9ff2a2",
+    "tests/test_cognitive_autopsy_constraints.py": "12f35211fa5518172176cde04c20aa946103c4b0fa15ad7bf80be2633b4dae6d",
+    "evaluation/results/cognitive-autopsy-structured-20261220/worker.py": "43998b6443db69186573b33affc047904ff01331943fd9ae240046888369f47f",
+    "evaluation/results/cognitive-autopsy-structured-20261220/replay_check.py": "08432a789311328231afcb04d7804bb04523950ed7f6ed47d0a392622146dde1"
+  },
+  "unit_tests": {
+    "status": "passed",
+    "command": "/tmp/rcagent-ca20-project-venv/bin/python -m pytest tests/test_cognitive_autopsy_constraints.py -q",
+    "passed": 87,
+    "seconds": 7.17,
+    "exit_code": 0,
+    "helper_sha256": "3b8887d782a0f8185d41403788f6868b62ac943bd3d5ba9613544caf1f9ff2a2",
+    "test_sha256": "12f35211fa5518172176cde04c20aa946103c4b0fa15ad7bf80be2633b4dae6d",
+    "scope": "Pure language and receipt helpers, including rehashed nonfinite traces, all five orders, both EOS choices, duplicate prompts and incomplete free returns; no native model call."
+  },
+  "branch_coverage": {
+    "status": "passed_on_identical_helper_and_preceding_test_revision",
+    "command": "COVERAGE_FILE=/tmp/rcagent-constraints-20261220.coverage /tmp/rcagent-ca20-project-venv/bin/python -m pytest tests/test_cognitive_autopsy_constraints.py --cov=tools.cognitive_autopsy_constraints --cov-branch --cov-report=term-missing --cov-fail-under=90 -q",
+    "percent": 97.52,
+    "statements": 174,
+    "missing_statements": 3,
+    "branches": 68,
+    "partial_branches": 3,
+    "missing_lines": [82, 176, 298],
+    "exit_code": 0,
+    "helper_sha256": "3b8887d782a0f8185d41403788f6868b62ac943bd3d5ba9613544caf1f9ff2a2",
+    "test_sha256": "643c82088bf10898c061460fb8ed8747282282c6ffa384b84002d28738a965a8",
+    "subsequent_test_change": "Nonfinite trace mutations now recompute the receipt fingerprint and require the exact error. The final 87-test rerun passed; coverage was not rerun after this strengthening."
+  },
+  "static_checks": {
+    "helper_sha256": "3b8887d782a0f8185d41403788f6868b62ac943bd3d5ba9613544caf1f9ff2a2",
+    "test_sha256_at_check": "643c82088bf10898c061460fb8ed8747282282c6ffa384b84002d28738a965a8",
+    "ruff": "source and tests passed",
+    "basedpyright": "source and tests: 0 errors, 0 warnings, 0 notes using the explicit project-venv pythonpath",
+    "ty": "source and tests passed using the explicit project-venv interpreter",
+    "bandit": "production helper passed; dated experimental scripts are outside this command scope",
+    "final_head_qualification": "Hosted full repository checks are still required for the final source and test revisions."
+  },
+  "successful_native_predecessor_check": {
+    "status": "passed_on_predecessor_bridge_only",
+    "command": "/tmp/rcagent-ca20-runtime-kegiias_/runtime/bin/python evaluation/results/cognitive-autopsy-structured-20261220/replay_check.py --model /tmp/rcagent-ca20-runtime-kegiias_/acquired/model",
+    "exit_code": 0,
+    "helper_sha256": "3b8887d782a0f8185d41403788f6868b62ac943bd3d5ba9613544caf1f9ff2a2",
+    "worker_sha256": "e516a7e6e1f75eacaef506ff8a7487eb2b2ff18770064a3d7f4b8adca62224a9",
+    "replay_check_sha256": "493a687c8c419487fa1cf4a3030f4705ec4b70e86d3275105756e8e50618f8fa",
+    "stdout_file": "decoder-native-predecessor.json",
+    "model_loads": 0,
+    "model_calls": 0,
+    "native_mask_steps": 79,
+    "nonfinite_faults_rejected": 6,
+    "stub_delegations": 4,
+    "stub_constrained_steps": 30,
+    "applicability": "Verifies native finite-score/mask behavior and duplicate-prompt stub delegation after preserving the historical watchdog/import/load order. It does not verify the subsequent raw-return preservation change."
+  },
+  "final_native_local_attempt": {
+    "status": "killed_before_a_success_receipt",
+    "command": "/tmp/rcagent-ca20-runtime-kegiias_/runtime/bin/python evaluation/results/cognitive-autopsy-structured-20261220/replay_check.py --model /tmp/rcagent-ca20-runtime-kegiias_/acquired/model",
+    "exit_code": 137,
+    "captured_stdout_stderr": "",
+    "worker_sha256": "43998b6443db69186573b33affc047904ff01331943fd9ae240046888369f47f",
+    "replay_check_sha256": "08432a789311328231afcb04d7804bb04523950ed7f6ed47d0a392622146dde1",
+    "interpretation": "Exit 137 uses the SIGKILL shell convention. Concurrent memory pressure was observed elsewhere; this command's exact kill cause was not independently established.",
+    "model_loads": 0,
+    "model_calls": 0,
+    "success_claim": false,
+    "remaining_check": "Run the final native tensor/stub check on the standard free public runner during preparation, before freezing execution plans. The final source adds same-tensor and incomplete-native-return preservation checks."
+  },
+  "historical_source_preservation": {
+    "git_diff_exit_code": 0,
+    "paths": [
+      "tools/cognitive_autopsy_generation.py",
+      "evaluation/results/cognitive-autopsy-neural-20261216",
+      "evaluation/results/timeline-generator-20261213",
+      "evaluation/results/granite-docling-500m-20261202/experiment.py"
+    ],
+    "old_d3_worker_sha256": "9d06c81f53f4cc732e668c1200fa604d7fcac0a280ef377db7e2dbc9ad0230ee",
+    "native_worker_sha256": "ec8c95662172beab10a2143ad27008744eaec0eb3547544bcc513f1d5fe29c47"
+  },
+  "execution_gate": "The final hosted native check and required current-head repository checks must pass before model execution. These local software observations are not semantic, held-out, target-device or clinical qualification."
+}
