@@ -3,6 +3,7 @@ import type { Mermaid } from 'mermaid';
 import { isXmlText, LIMITS, parseDiagram } from './parser.js';
 import { KINDS, type DiagramModel, type DiagramAnalysis } from './model.js';
 import { analyseStamp } from './stamp.js';
+import { validateFaulttree } from './faulttree.js';
 import { assertStandaloneSvg, renderStandaloneInvestigationDiagram } from './standalone.js';
 
 export interface CanonicalView {
@@ -175,7 +176,7 @@ export interface CanonicalMethodValidation {
 }
 
 /** Check only the portable presentation projection, not its original source record. */
-function validateRenderedBindings(view: CanonicalView, model: DiagramModel): void {
+function validateRenderedBindings(view: CanonicalView, model: DiagramModel, implicitRelationshipKind?: string): void {
   const bindings = view.reading.bindings, relationships = view.reading.relationships;
   if (!Array.isArray(bindings) || !Array.isArray(relationships)) fail('rendered bindings and relationships are required');
   const nodes = bindings.map((row: unknown) => object(row) ? {
@@ -191,7 +192,7 @@ function validateRenderedBindings(view: CanonicalView, model: DiagramModel): voi
     }
   }
   for (const row of relationships) {
-    if (!object(row) || !object(row.attributes) || row.kind !== row.attributes.kind ||
+    if (!object(row) || !object(row.attributes) || row.kind !== (implicitRelationshipKind ?? row.attributes.kind) ||
         row.status !== row.attributes.status || row.statement_id !== row.attributes.canonicalId) {
       fail('rendered relationship attributes differ from source');
     }
@@ -217,6 +218,21 @@ export async function validateCanonicalMethodView(input: unknown): Promise<Canon
     if (!equal(model, view.reading.render_model)) fail('STAMP parsed source and reading model differ');
     validateRenderedBindings(view, model);
     return { view, sourceKind, model, analysis: analyseStamp(model) };
+  }
+  const faulttreeSource = /^faulttree-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'faulttree' || view.profile === 'nasa-faulttree-structure-1' || faulttreeSource) {
+    if (view.method !== 'faulttree' || view.profile !== 'nasa-faulttree-structure-1' || !faulttreeSource || sourceKind !== 'extension') {
+      fail('FTA method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'faulttree');
+    if (!equal(model, view.reading.render_model)) fail('FTA parsed source and reading model differ');
+    validateRenderedBindings(view, model, 'decomposition');
+    // This canonical profile is structural only, including absence of a
+    // numerical placeholder. The broader existing extension accepts null.
+    if ([...model.nodes, ...model.edges].some(item => Object.hasOwn(item.attributes, 'probability'))) {
+      fail('FTA structure profile excludes probability declarations');
+    }
+    return { view, sourceKind, model, analysis: validateFaulttree(model) };
   }
   return { view, sourceKind, model: null, analysis: null };
 }

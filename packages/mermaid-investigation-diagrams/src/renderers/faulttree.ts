@@ -58,15 +58,21 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
     if (pass === model.nodes.length) throw new Error('Fault-tree layout requires an acyclic graph');
   }
   const levels = Array.from({ length: Math.max(0, ...ranks.values()) + 1 }, (_, rank) => model.nodes.filter(node => ranks.get(node.id) === rank));
-  const width = Math.max(720, Math.max(1, ...levels.map(nodes => nodes.length)) * 330 + 60);
+  const incoming = new Map(model.nodes.map(node => [node.id, [] as string[]]));
+  for (const edge of model.edges) incoming.get(edge.to)?.push(edge.id);
+  // A shared event has one node but several labelled incoming references.
+  // Give each reference a separate slot in its destination's column.
+  const labelPitch = 200;
+  const column = Math.max(330, ...[...incoming.values()].map(ids => ids.length * labelPitch + 100));
+  const width = Math.max(720, Math.max(1, ...levels.map(nodes => nodes.length)) * column + 60);
   const gap = Math.max(100, ...model.edges.map(edge => wrapText(edgeLabel(edge), 170).length * LINE_HEIGHT + 45));
   const boxes = new Map<string, Box>();
   let y = 35;
   for (const nodes of levels) {
     const rowHeight = Math.max(0, ...nodes.map(node => size(node).height));
-    const left = (width - nodes.length * 330 + 100) / 2;
+    const left = (width - nodes.length * column + column - 230) / 2;
     nodes.forEach((node, index) => {
-      const box = { x: left + index * 330, y, ...size(node) };
+      const box = { x: left + index * column, y, ...size(node) };
       boxes.set(node.id, box); event(context, node, box);
     });
     y += rowHeight + gap;
@@ -76,8 +82,14 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
     if (!from || !to) throw new Error('Fault-tree renderer received an unresolved edge');
     const start = { x: from.x + from.width / 2, y: from.y + from.height };
     const end = { x: to.x + to.width / 2, y: to.y };
-    const middleY = (start.y + end.y) / 2;
-    drawEdge(context, edge, start, end, { arrow: false, path: `M ${start.x} ${start.y} V ${middleY} H ${end.x} V ${end.y}`, labelPoint: { x: end.x, y: middleY }, labelWidth: 180 });
+    const references = incoming.get(edge.to) ?? [];
+    const labelX = end.x + (references.indexOf(edge.id) - (references.length - 1) / 2) * labelPitch;
+    const labelY = end.y - gap / 2;
+    drawEdge(context, edge, start, end, {
+      arrow: false,
+      path: `M ${start.x} ${start.y} V ${labelY} H ${labelX} V ${end.y - 16} H ${end.x} V ${end.y}`,
+      labelPoint: { x: labelX, y: labelY }, labelWidth: 180,
+    });
   }
   return { width, height: y - gap + 35 };
 }
