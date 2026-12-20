@@ -8,8 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import pytest
-from hypothesis import given
-from hypothesis import settings
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from tools.cognitive_autopsy_compartments import (
@@ -198,9 +197,7 @@ def test_retrospective_events_are_separate_and_source_bound() -> None:
     assert set(ab) == {"schema_version", "A", "B", "input_fingerprint"}
     assert set(abc) == {"schema_version", "A", "B", "C", "input_fingerprint"}
     assert {event["event_id"] for event in rows(obj(ab["B"])["events"])} == {"later-result"}
-    assert {event["event_id"] for event in rows(obj(abc["C"])["events"])} == {
-        "appraisal-event"
-    }
+    assert {event["event_id"] for event in rows(obj(abc["C"])["events"])} == {"appraisal-event"}
     assert obj(ab["B"])["availability_cutoff_utc"] == RETROSPECTIVE
     assert obj(abc["C"])["availability_cutoff_utc"] == RETROSPECTIVE
     evidence = obj(rows(obj(abc["C"])["events"])[0]["evidence"])
@@ -215,9 +212,15 @@ def test_source_and_scorer_metadata_stay_outside_producer() -> None:
     manifest = fixture()
     projected = inputs(manifest)
     forbidden = (
-        "conditions_fingerprint", "root_family_id", "manifest_fingerprint",
-        "decision_case_fingerprint", "session_namespace", "cache_namespace",
-        "mutations", "parent_slot_id", "separately-authored",
+        "conditions_fingerprint",
+        "root_family_id",
+        "manifest_fingerprint",
+        "decision_case_fingerprint",
+        "session_namespace",
+        "cache_namespace",
+        "mutations",
+        "parent_slot_id",
+        "separately-authored",
     )
     for envelope in projected:
         text = canonical_bytes(envelope["producer_input"]).decode("utf-8")
@@ -269,7 +272,9 @@ def test_after_and_unknown_a_views_are_not_given_hidden_distinguishing_labels() 
     assert "cue" not in {event["event_id"] for event in rows(obj(unknown["B"])["events"])}
 
 
-@pytest.mark.parametrize("cutoff", ["2026-12-20T10:00:00Z", "2026-12-20T09:00:00Z", "bad", 42, "2026-99-99T16:00:00Z"])
+@pytest.mark.parametrize(
+    "cutoff", ["2026-12-20T10:00:00Z", "2026-12-20T09:00:00Z", "bad", 42, "2026-99-99T16:00:00Z"]
+)
 def test_invalid_retrospective_cutoff_rejected(cutoff: object) -> None:
     manifest = fixture()
     manifest["retrospective_cutoff_utc"] = cutoff
