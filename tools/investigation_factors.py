@@ -414,3 +414,9 @@ def verify_ishikawa_view(view: object) -> bool:
         return canonical_bytes(view) == canonical_bytes(expected)
     except (ValueError, TypeError, RecursionError, OverflowError):
         return False
+
+
+# Shared factor methods reuse these exact typed-reference and complete-label helpers.
+factor_identifiers = _identifiers
+factor_typed_id = _typed_id
+factor_display_label = _display_label
