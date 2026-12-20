@@ -21,6 +21,7 @@ ERROR = "invalid pinned corrected MEDEC-MS training source"
 EXPECTED_BYTES = 1895954
 EXPECTED_SHA256 = "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34"
 EXPECTED_ROWS = 2189
+REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parents[3]
 COLUMNS = [
     "text_id",
     "text",
@@ -421,13 +422,23 @@ def audit_rows(values):
     return report, inventory
 
 
+def write_inventory(output: pathlib.Path, payload: bytes) -> None:
+    if output.resolve().is_relative_to(REPOSITORY_ROOT):
+        raise ValueError("inventory must stay outside the repository")
+    output.mkdir(mode=0o700, exist_ok=False)
+    descriptor = os.open(output / "inventory.jsonl", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(descriptor, "wb") as stream:
+        stream.write(payload)
+
+
 def main() -> None:
     import pyarrow as pa
     import pyarrow.parquet as pq
 
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3:
         raise ValueError(ERROR)
     source = pathlib.Path(sys.argv[1])
+    output = pathlib.Path(sys.argv[2])
     raw = read_pinned(source)
     parquet = pq.ParquetFile(pa.BufferReader(raw))
     expected_types = [
@@ -463,11 +474,7 @@ def main() -> None:
     report["source_bytes_unchanged_after_audit"] = True
     report["parser"] = {"name": "pyarrow", "version": pa.__version__, "threads": False}
     report["audit_script_sha256"] = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
-    inventory_path = source.parent / "medec-fixed-train-derived-inventory.jsonl"
-    fd = os.open(inventory_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, "wb") as stream:
-        stream.write(b"".join(canonical(item) + b"\n" for item in inventory))
-    os.chmod(inventory_path, 0o600)
+    write_inventory(output, b"".join(canonical(item) + b"\n" for item in inventory))
     print(json.dumps(report, sort_keys=True))
 
 

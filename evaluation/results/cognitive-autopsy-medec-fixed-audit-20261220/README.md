@@ -27,12 +27,14 @@ All exact predictor hashes remain distinct. Reference-masked context matching ne
 
 The dataset-specific script adapts the prior original-author audit's deterministic checks, uses the declared pipe grammar and preserves every native row in a private digest inventory. It verifies the complete pinned bytes before parsing and after auditing, enforces expected primitive schema and bounded rows/strings, and uses the standard library for scoring and candidate components. Official PyArrow 26.0.1 was temporarily installed outside the repository to read Parquet; its exact wheel hash and Apache-2.0 metadata are retained. No project dependency or general ingestion framework is added.
 
-`tests-first-red.json` records the missing-module failure; `clean-convention-red.json` records the later missing-count failure. Final **9 tests and 4 parameter subtests pass**, both normally and under Python `-O`. Ruff check/format, ty, Bandit and Vulture pass. The final complete `-O` audit returned zero in **1.130349 seconds**, with unchanged source bytes and the same complete inventory hash as the initial full audit. Exact outputs and source hashes are in `validation.json` and `medec-fixed-ms-train.json`. The repository's strict include roots do not cover this research artifact; no strict/full repository or hosted pass is claimed.
+`tests-first-red.json` records the missing-module failure; `clean-convention-red.json` records the later missing-count failure. The initial **9 tests and 4 parameter subtests passed**, both normally and under Python `-O`; their exact receipts remain unchanged in `validation.json` and `medec-fixed-ms-train.json`. Safety review SP311-01 then required enforced private output and preservation of prior inventories. Three failing regressions preceded the fix. The guarded command now requires an explicit new directory outside the repository, creates it with0700 permissions, and exclusively creates a0600 inventory. Existing output is rejected without modification.
+
+Final **12 tests and 4 parameter subtests pass**, both normally and under Python `-O`. Ruff check/format, ty, Bandit and Vulture at the required80 confidence pass. The guarded complete `-O` audit returned zero in **1.210709 seconds**, preserving all prior audit fields except the script digest, the raw source and the complete inventory hash. The prior private inventory was independently checked unchanged. Exact new outputs are in `validation-guarded.json` and `medec-fixed-ms-train-guarded.json`. The repository's strict include roots do not cover this research artifact; no strict/full repository or hosted pass is claimed.
 
 A reproducible invocation after obtaining the exact public file is:
 
 ```sh
-PYTHONPATH=/absolute/temporary/pyarrow-site python -O audit_fixed_ms_train.py /absolute/private/train.parquet
+PYTHONPATH=/absolute/temporary/pyarrow-site python -O audit_fixed_ms_train.py /absolute/private/train.parquet /absolute/private/new-inventory
 ```
 
 ## Admission boundary
