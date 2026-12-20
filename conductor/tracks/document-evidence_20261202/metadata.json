@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-12-02",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-20",
   "date_basis": "Australia/Brisbane",
   "workstream": "data-models-evaluation",
   "description": "Original document and page bytes, derived text and declared source-coordinate mappings; optional document-model qualification.",
@@ -20,16 +20,17 @@
     ],
     "receiving_pr": "https://github.com/edithatogo/rcagent/pull/266",
     "previous_receiving_pr": "https://github.com/edithatogo/rcagent/pull/265",
-    "source_receiving_semantics": "Associated PR; inspect live native checks and merge state. This source snapshot does not predict receiving."
+    "source_receiving_semantics": "Associated PR; inspect live native checks and merge state. This source snapshot does not predict receiving.",
+    "implementation_pr": "https://github.com/edithatogo/rcagent/pull/294"
   },
   "baseline": {
     "branch": "master",
     "commit": "eec2e8c88e421b1845e16a10e9fc1b66c964a176"
   },
   "authorisation": {
-    "date": "2026-12-13",
-    "scope": "new tracks, reversible implementation, normal checked PR merges and merged-branch pruning",
-    "current_increment": "Bounded public/synthetic empirical development: pinned local models, train-only classical fitting, source admission and matched comparison; no clinical records or paid external inference.",
+    "date": "2026-12-20",
+    "scope": "Implement and independently review DE03–DE06, execute bounded public/synthetic comparisons with no paid services, and publish tested implementation PRs. Merging, integration, releases and branch pruning belong to other agents.",
+    "current_increment": "Opt-in literal-table projection; unchanged native deserializer compatibility; complete PubTables filelist audit; raw historical replay and four synthetic native/OCR variants; conditional exact model discovery and free-public-CPU preparation.",
     "model_execution": true,
     "clinical_data": false,
     "deployment": false,
@@ -37,7 +38,7 @@
       "current_increment": "synthetic-only adapter and public metadata",
       "model_execution": false
     },
-    "model_scope": "Six new Docling 500M page calls, twelve GLiNER clock calls and twelve Qwen3.5-0.8B generation calls. Four initial Qwen native-load failures remain separate; the repaired native identity was independently frozen without prompt/model/decoding changes. Two train-only classical fits use synthetic clocks and public MAVEN-ERE.",
+    "model_scope": "Eight observed pretrained Tesseract recognition calls in the four-variant matched experiment. No new Docling/VLM call yet in this increment; seven historical Docling page calls retained. Optional additional 500M execution requires its separately frozen public-only plan and actual hosted receipt.",
     "previous_increment_20261202": {
       "current_increment": "invented native-PDF extraction and one pinned CPU model feasibility attempt",
       "model_execution": true,
@@ -47,6 +48,13 @@
       "current_increment": "Reviewed projection/run engineering and public DocLayNet patent training-shard development inspection; no new model inference or clinical records.",
       "model_execution": false,
       "model_scope": "No new model execution in this increment; earlier 500M feasibility receipt remains historical."
+    },
+    "previous_increment_20261213_empirical": {
+      "date": "2026-12-13",
+      "scope": "new tracks, reversible implementation, normal checked PR merges and merged-branch pruning",
+      "current_increment": "Bounded public/synthetic empirical development: pinned local models, train-only classical fitting, source admission and matched comparison; no clinical records or paid external inference.",
+      "model_execution": true,
+      "model_scope": "Six new Docling 500M page calls, twelve GLiNER clock calls and twelve Qwen3.5-0.8B generation calls. Four initial Qwen native-load failures remain separate; the repaired native identity was independently frozen without prompt/model/decoding changes. Two train-only classical fits use synthetic clocks and public MAVEN-ERE."
     }
   },
   "owners": {
@@ -72,11 +80,11 @@
   ],
   "dependency_semantics": "Only consumed artifact contracts gate a phase. Plain-text/rules comparisons do not depend on complete document/model qualification.",
   "verification": {
-    "model_runs": 7,
+    "model_runs": 15,
     "real_cases_processed": 0,
     "qualified_capabilities": 0,
     "clinical_validation": "not_performed",
-    "receipt": "../../reconciliation/20261213-timeline-empirical-pilot.md",
+    "receipt": "../../reconciliation/20261220-document-evidence-qualification.md",
     "completed_work_packages": [
       "DE01",
       "DE02"
@@ -132,6 +140,65 @@
       "DE06"
     ],
     "current_increment": {
+      "date": "2026-12-20",
+      "baseline_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+      "core_source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+      "receiving_authority": null,
+      "implementation_pr": "https://github.com/edithatogo/rcagent/pull/294",
+      "state": "bounded_engineering_and_development_observed_full_gate_and_broader_qualification_open",
+      "new_pretrained_model_calls": 8,
+      "new_pretrained_call_breakdown": {
+        "tesseract_recognition": 8,
+        "docling_500m": 0,
+        "other_vlm": 0
+      },
+      "new_native_pdf_extractions": 8,
+      "matched_pdf_variants": 4,
+      "matched_content_families": 1,
+      "process_repetitions": 2,
+      "matched_extraction_attempts": 16,
+      "matched_scoring_attempts": 16,
+      "earlier_rejected_plan_unattempted_slots": 16,
+      "native_doclang_software_fixture_attempts": 10,
+      "native_doclang_exports_completed": 9,
+      "table_profile_slots": 20,
+      "table_profile11_accepted": 3,
+      "table_profile11_rejected": 6,
+      "table_profile11_unavailable": 1,
+      "historical_raw_text_replay_pairs": 12,
+      "historical_raw_text_replay_new_extractions": 0,
+      "pubtables_filelist_entries": 3045894,
+      "pubtables_image_annotation_payloads": 0,
+      "public_handwriting_calls": 0,
+      "real_clinical_cases_processed": 0,
+      "qualified_capabilities": 0,
+      "laptop_qualified": false,
+      "free_public_cpu_runner_qualified": false,
+      "full_local_validation": "7030 passed,59 failed,11 skipped;94.85% branch-enabled coverage. All static/governance checks and7/7 deterministic cases passed. Focused baseline reproduction57 failed,2 passed across all59 failed nodes:52 AF_UNIX failures,2 existing workflow assertions and5 timing-only Hypothesis failures(3 reproduced,2 passed). Full gate remains FAILED.",
+      "source_qualification": "Visible synthetic development and native software fixtures only; no unseen dataset or clinical accuracy claim.",
+      "historical_receipts_preserved": true,
+      "receipt": "conductor/reconciliation/20261220-document-evidence-qualification.md"
+    },
+    "received_engineering_20261213": {
+      "date": "2026-12-13",
+      "new_model_runs": 0,
+      "real_cases_processed": 0,
+      "timeline_attempts": 0,
+      "projection_replay_pages": 1,
+      "synthetic_runner_child_attempts": 4,
+      "synthetic_runner_outcomes_retained": 4,
+      "doclaynet_patent_training_pages": 963,
+      "doclaynet_layout_annotations": 13677,
+      "temporal_reference_datasets_admitted": 0,
+      "source_qualification": "bounded engineering and selected development slice only",
+      "focused_tests_passed": 171,
+      "focused_branch_coverage_percent": 96.41,
+      "full_local_validation": "5114 passed,52 failed,12 skipped; existing AF_UNIX denied;94.45% branch coverage; strict/static/governance/7 regression cases passed",
+      "receiving_authority": "https://github.com/edithatogo/rcagent/pull/265",
+      "historical_receipts_preserved": true
+    },
+    "model_runs_unit": "Cumulative pretrained per-page/per-case calls in this track, not worker processes or statistical fits; previous execution receipts retained.",
+    "previous_increment_20261213_empirical": {
       "date": "2026-12-13",
       "baseline_commit": "5759167dfb2c7c2e01ffce479dd17872debe2965",
       "new_pretrained_model_calls": 6,
@@ -154,25 +221,25 @@
       "focused_new_core_branch_enabled_coverage_percent": 98.52,
       "integrated_master_commit": "c389877e5d8143525df92b2c93f3aa9cab284dc0"
     },
-    "received_engineering_20261213": {
-      "date": "2026-12-13",
-      "new_model_runs": 0,
-      "real_cases_processed": 0,
-      "timeline_attempts": 0,
-      "projection_replay_pages": 1,
-      "synthetic_runner_child_attempts": 4,
-      "synthetic_runner_outcomes_retained": 4,
-      "doclaynet_patent_training_pages": 963,
-      "doclaynet_layout_annotations": 13677,
-      "temporal_reference_datasets_admitted": 0,
-      "source_qualification": "bounded engineering and selected development slice only",
-      "focused_tests_passed": 171,
-      "focused_branch_coverage_percent": 96.41,
-      "full_local_validation": "5114 passed,52 failed,12 skipped; existing AF_UNIX denied;94.45% branch coverage; strict/static/governance/7 regression cases passed",
-      "receiving_authority": "https://github.com/edithatogo/rcagent/pull/265",
-      "historical_receipts_preserved": true
-    },
-    "model_runs_unit": "Cumulative pretrained per-page/per-case calls in this track, not worker processes or statistical fits; previous execution receipts retained."
+    "engineering_increment_20261220": {
+      "core_source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+      "projection_tests_with_existing_grounding": 200,
+      "projection_branch_coverage_percent": 99.07,
+      "information_loss_tests": 35,
+      "information_loss_branch_coverage_percent": 97.55,
+      "independent_acceptance_probes": 2,
+      "pubtables_metadata_tests": 5,
+      "raw_replay_tests": 4,
+      "modality_harness_tests": 6,
+      "acceptance_findings_fixed": [
+        "A1 introduced chronology when reference denominator zero",
+        "A2 content mutation incorrectly counted as reading-order mutation"
+      ],
+      "full_quality_gate_passed": false,
+      "review_class": "Independent repository-agent engineering panel; shared model/task context; no human or clinical independence claim",
+      "source_receipt": "evaluation/results/document-qualification-20261220/software-validation.json",
+      "full_gate_receipt": "evaluation/results/document-qualification-20261220/full-validation.json"
+    }
   },
   "rollback": "Revert the thin adapter and its registration; preserve earlier D0–D5 receipts, source identities and scientific protocols."
 }

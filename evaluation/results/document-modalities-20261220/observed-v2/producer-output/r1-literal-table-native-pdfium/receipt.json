@@ -1,0 +1,41 @@
+{
+  "schema_version": "document-timeline-producer-1.0",
+  "mode": "native",
+  "input_sha256": "ae5738e2a623db46071416d49e771dcafa5b90b723c79cd6f4be8a21682bd2c6",
+  "model_executed": false,
+  "python": "3.12.16",
+  "device": "cpu",
+  "dtype": null,
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "consumer_laptop_or_actions_measurement": false,
+  "clinical_qualification": false,
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "status": "native_extraction_completed",
+  "raw_text": "Subject Dose Unit Date Assertion\r\n[Patient A] 5 mg 2026-12-20 received\r\n[Patient B] 2 g 2026-12-21 did not receive\r\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\r\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+  "output": {
+    "filename": "native-text.txt",
+    "bytes": 221,
+    "sha256": "55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e"
+  },
+  "versions": {
+    "pypdfium2": "5.13.0",
+    "pdfium": "153.0.7999.0"
+  },
+  "labels_read_by_producer": false,
+  "wall_seconds": 0.03902629300000626,
+  "peak_rss_bytes": 54710272,
+  "cpu_user_seconds": 0.093176,
+  "cpu_system_seconds": 0.028519
+}

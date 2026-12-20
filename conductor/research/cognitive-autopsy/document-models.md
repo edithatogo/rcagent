@@ -55,7 +55,7 @@ context/resolution, device, network mode and resource measurements for each run.
 ## Evaluation design
 
 Use [component-datasets.json](./component-datasets.json) and its
-[citation notes](./dataset-citations.md). DocLayNet tests layout/cell mapping;
+[citation notes](./dataset-citations.md). DocLayNet tests layout and embedded PDF text-cell mapping;
 PubTables tests table topology/content/location; ViDoRe tests page relevance and
 localisation; OmniDocBench is conditional on its selected research/non-commercial
 terms. None supplies gold incident timelines.
@@ -132,3 +132,57 @@ embedding run. Those exact registered candidates remain conditional. The next
 useful document experiment needs a separately frozen challenge set with complex
 structures and actual residual errors; it should preserve the same original,
 native and derived-text downstream denominator.
+
+## Targeted qualification follow-through — 20 December 2026
+
+The [four-variant native/OCR experiment](../../../evaluation/results/document-modalities-20261220/README.md)
+provides the first new material extraction residuals in this increment. Two
+unchanged repetitions of four PDF variants share one authored content family;
+three prose variants have identical rendered PNGs. Native prose and the literal
+table preserve all supported downstream observations, while image-only and mixed
+pages omit raster content. The fixed existing Tesseract seam recovers more text
+but corrupts an actor/timestamp and a table quantity. Across its eight calls,
+clock retention is 16/16, quantity retention 14/16 with two introduced values,
+and chronology-pair retention 0/8. Supported D1 patient-attribution signatures
+do not measure the damaged RN actor; table attribution/polarity denominators
+remain zero. These are pipeline/parser-contract observations, not clinical
+accuracy or an independent-family population estimate.
+
+Use that frozen challenge to compare the already pinned 500M first. A larger
+Docling, layout component or targeted visual model needs a measured residual
+after that matched comparison. A visual retriever additionally needs an
+admitted query/relevance set and a demonstrated text-retrieval miss; OCR error
+alone does not justify it. No pipeline, temporal algorithm, core dependency or
+prompt was changed to make these outputs pass.
+
+The [bounded metadata search](../../../evaluation/results/document-qualification-20261220/model-discovery.json)
+adds three conditional entries to the existing model register. Exact publisher
+cards and file trees were read, but their weights were not acquired or run:
+
+| Candidate and exact revision | Appropriate scope | Admission decision |
+| --- | --- | --- |
+| microsoft/trocr-small-printed @ 04e994ab854b0089d4929f48c2b4dbe2ce78a340 | Single printed-line OCR; 61,448,832 F32 parameters | Held: pinned card/root files do not supply a weight licence; SROIE fine-tuning is disclosed, so evaluation on SROIE would overlap |
+| PaddlePaddle/PP-DocLayout-S @ 8ac289e66575bb9bba6e15c53719d8b15cc9b3b2 | Compact 23-category region detection; 4,804,904-byte inference weights | Conditional: card declares Apache-2.0; exact label mapping, runtime and training overlap remain unqualified |
+| PaddlePaddle/PaddleOCR-VL-1.6 @ 806a2faf97cd343d5b5072a34f38bcb8dc3fe2be | Targeted document elements/spotting; 958,588,736 BF16 parameters | Conditional: pinned Apache-2.0 notice; custom code/runtime unreviewed; full-page Paddle workflow differs from the Transformers example |
+
+File-tree Git object IDs are not payload SHA256 values. Weight hashes remain
+null until acquisition. The observed newer PaddleOCR-VL-1.8 was not silently
+substituted. Existing registered 2B, Vision and visual-retrieval pins stay
+unchanged; no new model is qualified.
+
+The [local feasibility receipt](../../../evaluation/results/doclang-tables-20261220/model-runtime-feasibility.json)
+records why the additional 500M run cannot start in this workspace under the
+unchanged download controls: seven model artifacts require 1,166,725,039 bytes
+plus a 4 GiB free-space reserve. Even an empty available tmpfs mount is smaller
+than that combined minimum, before installing the optional runtime. Historical
+RAM observations and local/native software checks do not qualify a laptop or a
+free public CPU runner. The optional hosted composition must retain its own
+preflight, fixed attempts, outputs and actual device evidence.
+
+Pinned postprocessing was exercised separately through the unchanged native
+DocLang deserializer: [ten table software fixtures](../../../evaluation/results/doclang-tables-20261220/native-runtime/attempt2/README.md),
+nine completed exports, one expected malformed-XML failure and all thirty
+native/profile ledger slots retained. Profile 1.1 accepts its three declared
+plain-table positives and rejects six available unsupported structures. This
+checks native export compatibility; it does not substitute for image-to-DocLang
+extraction or authentic source-pixel alignment.

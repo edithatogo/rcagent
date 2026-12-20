@@ -1,0 +1,715 @@
+{
+  "schema_version": "document-loss-replay-plan-1.0",
+  "prepared_at_utc": "2026-12-20T12:00:10.625874+00:00",
+  "date_basis": "Australia/Brisbane",
+  "ownership": "Track 19; Track 20 algorithms unchanged",
+  "design": "Post-hoc replay of all six visible 13 December development pages, one authored style family; not new samples or inference.",
+  "reviewed_source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+  "source_identity_rule": "Exact blobs/digests below, including the new replay driver and test source.",
+  "input_inventory": [
+    {
+      "path": "conductor/schemas/safety-work.schema.json",
+      "bytes": 11085,
+      "sha256": "ccf454138863d98af6337703a874f8e8a90f819e1fbdeb1f4f97c684d36f53d5",
+      "git_blob_sha": "d7f6c2c2f2ecf0f604aa96679db07ef2682cd253"
+    },
+    {
+      "path": "evaluation/results/document-loss-replay-20261220/replay.py",
+      "bytes": 19421,
+      "sha256": "e5695e1437a43ac30405259831cb43aeda720354abde8db3dcdfbc3b175d8da3",
+      "git_blob_sha": "953cb729255818870d8fff9710b8b1574fdb7b0a"
+    },
+    {
+      "path": "evaluation/results/document-loss-replay-20261220/test_replay.py",
+      "bytes": 1773,
+      "sha256": "e04591703691c77f129c0d921bbfb807b2d15950a7d62db0777e7f99fd508881",
+      "git_blob_sha": "eaec2afcc6588a9af411921a6be272ef3b227c76"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/evaluate.py",
+      "bytes": 11086,
+      "sha256": "8e4e423c52cd47ca7d330e7b39d3b60a387db9ffa1003a96854fe8f0f789366c",
+      "git_blob_sha": "ba7df6948427673d01121394c03edf8e5772dd5f"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/evaluation.json",
+      "bytes": 457491,
+      "sha256": "76d5679509431fa6be8178acb1b6b482c8e95dfb7ed0555e2936e6a50b7cf4f4",
+      "git_blob_sha": "2684773d9543f5fe32457bc0a22e11bceb657473"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/execution-summary.json",
+      "bytes": 9056,
+      "sha256": "11a79974c6c4187cb0a40c3a9b14836dd9f403bef843d7aa56ebe4c4e99db406",
+      "git_blob_sha": "baa2c4a4f7a1858fcc92f2e1777fc5fbffcc74a7"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-affirmed-clocks/generated-token-ids.json",
+      "bytes": 540,
+      "sha256": "62f49736a5212a832acbb44fa7a59862c07d5a2ca0cf3df5c5bd6b2692027aa8",
+      "git_blob_sha": "55186f908cc30a4f38bbcbd259715068f76f158e"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-affirmed-clocks/raw-doclang.txt",
+      "bytes": 588,
+      "sha256": "061ef0e22e154959964747173a1958a59974ee7b3db5c0b593638bb03e14b86d",
+      "git_blob_sha": "a265debd94f0881a02a56d40c0ec225380429425"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-affirmed-clocks/receipt.json",
+      "bytes": 2450,
+      "sha256": "0f16e235d8cca0a2dada0c1234e617719789166ddb59c9612d9c02f9c30536d6",
+      "git_blob_sha": "74627069c342c1dbd64af1a7d8d429eb54470c09"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-negated-event/generated-token-ids.json",
+      "bytes": 258,
+      "sha256": "999855d4532d9316b8179de0d6201033b7db9cdd5b30f05952720d74a5022320",
+      "git_blob_sha": "9410c75e9de48256db010bf76e5e7ce9794df300"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-negated-event/raw-doclang.txt",
+      "bytes": 303,
+      "sha256": "f08a794a2a44a972c568cf8eb3ff8356043c83128d0727cf515e9e0a4b7df1ae",
+      "git_blob_sha": "383a77f52ea8744579a5f38e910e45c9e7ff41fc"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-negated-event/receipt.json",
+      "bytes": 2450,
+      "sha256": "cbedc6cf0f42efcb632c24bdbc4eb23668ea3304b1c1b480845d42c0576ccef0",
+      "git_blob_sha": "79b47a0ae4d97e3e766db5c303842daa80617013"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-recording-only/generated-token-ids.json",
+      "bytes": 431,
+      "sha256": "f2c8293ec2a60ee3e71251b03baae10803c012097567c43a74e8a4d0be899adc",
+      "git_blob_sha": "7f016b5d1d27632065272f5d0626bc7ea9d735fd"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-recording-only/raw-doclang.txt",
+      "bytes": 462,
+      "sha256": "a44a91b9c3c7bf42671127fbdf64ae5f59e2abcc17d9399d8870cb518fdac555",
+      "git_blob_sha": "abd70b094355119938bb640baac573661a15f235"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-recording-only/receipt.json",
+      "bytes": 2452,
+      "sha256": "e4f965752b93398de50905c792857613c63a728ebdb8a869bb9d40d1526b6930",
+      "git_blob_sha": "612301b125da31efdfc3972ae039cf4191315d1e"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-two-column/generated-token-ids.json",
+      "bytes": 677,
+      "sha256": "c9b9042f01a1c9bc6a76c4a3f597b445a8308fc63f43adacbdc4e8bfd1e6ee3a",
+      "git_blob_sha": "09779910875227b90b1115b596635028202f65e6"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-two-column/raw-doclang.txt",
+      "bytes": 890,
+      "sha256": "c42924c9131fdc7ff76cdcfadb19f48f71f199da31acb1595bda77a2d825f568",
+      "git_blob_sha": "9aeed653d6f37a2b160ee0a0ad742f0b0c9492c2"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-two-column/receipt.json",
+      "bytes": 2453,
+      "sha256": "bef6ea5866f9766ea6d0531e194b1cd929e696fbfb4886860af77b718658da96",
+      "git_blob_sha": "b85069b4097879740b5e36c470151b6da5bc01e1"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-uncertain-clock/generated-token-ids.json",
+      "bytes": 473,
+      "sha256": "52ce3dc7f734c991f207b6d51f5fce243c35681691aa6c67b5a6c57fac6234d6",
+      "git_blob_sha": "a2f6eb264aade6b79e7169064f9d6c34406ef2b5"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-uncertain-clock/raw-doclang.txt",
+      "bytes": 469,
+      "sha256": "8cece7df699de42cbc8a12bca22163d6a275d298cc625a5cad7f5c336fed3e54",
+      "git_blob_sha": "dc999631a58a4780f2c3a1ed9114d2a51daa0fbd"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-uncertain-clock/receipt.json",
+      "bytes": 2452,
+      "sha256": "3e6cb70b74a80a9c12e87cb18f003dd8d60cfc00164ac70d8b291feafcc0113b",
+      "git_blob_sha": "f232f01755280d7aaba1c35eded064a214e729c3"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-unicode-planned/generated-token-ids.json",
+      "bytes": 275,
+      "sha256": "24db00e92d1990a255b51e93e55c9f60c0c6221ef8ba35ca7da807d2285cde3d",
+      "git_blob_sha": "08dc53611c33cb05562803fca48aa5523b4ad689"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-unicode-planned/raw-doclang.txt",
+      "bytes": 312,
+      "sha256": "dc45762f706106baeb34d42a02fe1685497d7956a521ccf0ac5b0b8f785356ef",
+      "git_blob_sha": "6b0ba2abb15e9bff27a098d46ba5db993865ebf2"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/infer-unicode-planned/receipt.json",
+      "bytes": 2460,
+      "sha256": "78ffc16ed4c4f59ff451a4c2d5f855aed911ce24049119ef28ff806c83ee60f9",
+      "git_blob_sha": "abfc8fe092cd64d6536d7b6e83fbf8fe105fed9b"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-affirmed-clocks/native-text.txt",
+      "bytes": 141,
+      "sha256": "eddc76c4492c9db782e1027e54581cf099bd58ab4e91f9c24f593c62fb1c81ec",
+      "git_blob_sha": "612367f0910fc2308b994173e9d6334068449074"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-affirmed-clocks/receipt.json",
+      "bytes": 1261,
+      "sha256": "3408e54678da7c4882283dc9f761c45897fe68c51104e72d6bdf1eb7df46891c",
+      "git_blob_sha": "2f9ef2f26637013e0a1e2189b043d12baae13c8e"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-negated-event/native-text.txt",
+      "bytes": 56,
+      "sha256": "39f300ecbd7c421cda322473aa39d2ba161f64a50118ccc3331a56aae963448f",
+      "git_blob_sha": "6fd4dda71b5a2de8a3b42b423e3be3b9c47895af"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-negated-event/receipt.json",
+      "bytes": 1158,
+      "sha256": "ddbcc56197e3bf63fb1b37346996905ca9bb5e0053fa904a5d5eda1d3779838c",
+      "git_blob_sha": "7a63b52c444268e1fc96190a41e5c93cb3e09885"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-recording-only/native-text.txt",
+      "bytes": 114,
+      "sha256": "e36d3a80577a73d19a57dc214ce99f01bac668654370c2bceadedbefa4d10848",
+      "git_blob_sha": "fb0b924463c4f119f8bfc17a8252771edaab5af7"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-recording-only/receipt.json",
+      "bytes": 1221,
+      "sha256": "be42b73935791c1bcb191a192e8cc9e5e0d80a4c595677fc7347317bf623b020",
+      "git_blob_sha": "6888afed5ef867071350ac3f30b691c4baf9adfb"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-two-column/native-text.txt",
+      "bytes": 141,
+      "sha256": "2e1b86c789354ca08ea5f7dcf201170412b90606249f5c09a63aa82702a9a395",
+      "git_blob_sha": "6dbd02eff37bdb17506636295ca0e9957290eacb"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-two-column/receipt.json",
+      "bytes": 1254,
+      "sha256": "198ba9673e11bec0cfba92569abf721995705284497941ee608633e2eb0cc460",
+      "git_blob_sha": "db47ae620ee4cb4735130d26239275af05f61201"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-uncertain-clock/native-text.txt",
+      "bytes": 121,
+      "sha256": "6b3fbc904da072928e94c009bdecf51ffe619d162faf7efa5b905ced777acbdb",
+      "git_blob_sha": "0edab7e3b7426d56510f678d78030e0538cddf63"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-uncertain-clock/receipt.json",
+      "bytes": 1240,
+      "sha256": "775db6b02dc3cac25a9298031f41afd58da1395c177c60479be4fb3d162c9652",
+      "git_blob_sha": "3e92a3a27b1d3f005356936abe61c67459c31ed0"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-unicode-planned/native-text.txt",
+      "bytes": 65,
+      "sha256": "813c762d2dee2637683cbb119d3d234494c21d3ab150c1b5728e794a299b995c",
+      "git_blob_sha": "5cedd2a360abcb1a64ab0305b42a328081337860"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/native-unicode-planned/receipt.json",
+      "bytes": 1181,
+      "sha256": "fea7fdc811bd2a6090e69076379eed5124cfa0686fd8577056d2dfee62a38d0f",
+      "git_blob_sha": "aa8cfdd046a2d52c18edfbc9de9d55127d8d3587"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-affirmed-clocks/docling-document.json",
+      "bytes": 3101,
+      "sha256": "3ad1842ee863e99fc211c9f13b068d94428df015738c380d0c06bbd1c0e8d15d",
+      "git_blob_sha": "8800fb3c77724c821d9f9b5c3bb34610c41041ed"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-affirmed-clocks/receipt.json",
+      "bytes": 1272,
+      "sha256": "ca769d002cee126227ac6543c43ff016c4c9623efe15ac310e5cfdbf7261f9ca",
+      "git_blob_sha": "4151fe6dabd3f914cc1af3bea63c0836bb1a21a6"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-negated-event/docling-document.json",
+      "bytes": 1837,
+      "sha256": "d74ac1a04ed9a588e346e8fdde40fea88df01d9749db537c1a97373e2297e653",
+      "git_blob_sha": "4d884eb2278e160fc1b940bf8228e63a42176534"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-negated-event/receipt.json",
+      "bytes": 1261,
+      "sha256": "ce2d1f6f5e3f796aa432003b39fb0409fd32a31a90d5c62247861d39703f5644",
+      "git_blob_sha": "e2c35c4e9aa9e22fe628df58131110057f69d7c2"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-recording-only/docling-document.json",
+      "bytes": 2501,
+      "sha256": "d2641b0e710acddfcc0e3e1539a48fe0416ae4ceedd9c5275ffc784629c4e52c",
+      "git_blob_sha": "6691758b1671ee6a9c0faf25d78132f81b5cead5"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-recording-only/receipt.json",
+      "bytes": 1260,
+      "sha256": "1195ad570f641f26092915d6b547a79541a3ae6e1e30986943543ec25022ea55",
+      "git_blob_sha": "4c98bb4ebd2a306ded54b4e5e2737405d2f4c2e8"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-two-column/docling-document.json",
+      "bytes": 4744,
+      "sha256": "d82fbaaf714ea1048442ca4fd67b9aa52038631f1668e3d45b461da6742bffb4",
+      "git_blob_sha": "4b7b8bc73d2375dfb3aca6a2e270514c14260101"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-two-column/receipt.json",
+      "bytes": 1271,
+      "sha256": "2f3bc7a518e142dbb081b9d3cf125de44972a9cec1841fcb51ae47a64ec1e116",
+      "git_blob_sha": "468182c305ab73a25ed00d4099deca71d7571c32"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-uncertain-clock/docling-document.json",
+      "bytes": 2515,
+      "sha256": "a04f2456137488d148de3814d394470b63aeb22aac16ba95e894ad3e90b01d9d",
+      "git_blob_sha": "3fe6e9116a142559a6ff8594709d13b3d2966fe8"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-uncertain-clock/receipt.json",
+      "bytes": 1263,
+      "sha256": "9a337291e8cdb90597a523d203359502f28e6ebb857ebb4c6f6f24814c5bc2e6",
+      "git_blob_sha": "a0bb0ce69417ad504d1619c8d7ec27a6f8946ad3"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-unicode-planned/docling-document.json",
+      "bytes": 1855,
+      "sha256": "75956b2e7b601991ca5282af97a0d8dcf3c31a10b67dddbe17f7213ebffecf33",
+      "git_blob_sha": "c5421e10a9778ef48c3af83a505b6ca2c3226dcd"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/outputs/post-unicode-planned/receipt.json",
+      "bytes": 1260,
+      "sha256": "136da9e92bf2c6e9e799ad7008e7da876504c5528f5cf70ab0f62a49d45a4ec3",
+      "git_blob_sha": "53d721062c982ed5d9538462ebebc265e695f2a6"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/post-run-plan.json",
+      "bytes": 16344,
+      "sha256": "977ea54c1eb272cb5f716a1dff8e6423c59577196b990e740780a8ba7f405416",
+      "git_blob_sha": "c230d89af8022b1f2ae9c8aa189734d57945eb0b"
+    },
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/run-plan.json",
+      "bytes": 33606,
+      "sha256": "7578ba3c9b083b19bece01eb3f4070ceb19bc8e7efcf1760d9efa87c0657b4da",
+      "git_blob_sha": "b14c4081fec52e99384aff7949c06264b9075e79"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 4993,
+      "sha256": "c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483",
+      "git_blob_sha": "59f40b44465213c6f274d02cad9586599d2fb3a9"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/affirmed-clocks.pdf",
+      "bytes": 872,
+      "sha256": "a94e53d502bef8bf61cfcf7982282f1163f55cb891a4c0986257061fe4fea246",
+      "git_blob_sha": "c033a75dfbea45f305bb1989586acb115150a348"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/affirmed-clocks.png",
+      "bytes": 40475,
+      "sha256": "e2ce21eb4866d9ecbbca0476507a4d5c6c050a15e0e928a4ce5bf79cbd1d8f75",
+      "git_blob_sha": "abd09e362f8d75b004e24ba6a6f00940c7053d31"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/authoring.json",
+      "bytes": 3187,
+      "sha256": "16087e2da23615233f3d6d4d12e849ede025fa80d0e6d84240f4867cc1ef1677",
+      "git_blob_sha": "33b2dd9262070eeabf547efea2697eed80caddde"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/negated-event.pdf",
+      "bytes": 711,
+      "sha256": "cb4edb036aeb72752ec747f906cbaf37df1379ddb300a67cc34786f00fbea7b4",
+      "git_blob_sha": "16e1f6e07cd61543937e12eade0c72b486b54f56"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/negated-event.png",
+      "bytes": 20139,
+      "sha256": "e3992dd790de188a2df168d633ecc956b26f7ccb4aea6d30a584f5efe1abbbc3",
+      "git_blob_sha": "2f5ee425873eae6e61eb83e51bd89661366ead79"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/recording-only.pdf",
+      "bytes": 807,
+      "sha256": "4ff94024b3f0d63c1a25c5db22cbfb574fa70b92b3dcf41a68ed99465ae68b06",
+      "git_blob_sha": "4d4757c0e72a9c319499063a042f1f0b0604bfa8"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/recording-only.png",
+      "bytes": 34391,
+      "sha256": "2d5dbc2b687390dbeb973204f1f9ab1ba9d9c849a87cc79df6830d0a31d98fe0",
+      "git_blob_sha": "d8a2590a1c3534ae46df945cee082b94105194c6"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/reference.json",
+      "bytes": 8231,
+      "sha256": "c3c184452494afbfd4d89d18b9a35ef1440776b902dbe254e4d1fc925e2c1cfa",
+      "git_blob_sha": "e1784a21eb98226d0901267afa9fffc17d2b4dd4"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/two-column.pdf",
+      "bytes": 990,
+      "sha256": "f8c4ad06a5713aefa244dadb0e9629070105e9f30a2b4d6eeb4e2c4967ee04b3",
+      "git_blob_sha": "e133fea47fb818ac5c9b0aca425036d552048813"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/two-column.png",
+      "bytes": 34643,
+      "sha256": "eefd4e9b62ba26b4fa3c46c87094442290d5e5f13ea7c624ba42ebe3bf1cff04",
+      "git_blob_sha": "a52f7fecc34582d1fd81c64251d2d2b6525f422b"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/uncertain-clock.pdf",
+      "bytes": 814,
+      "sha256": "6837b833f554a6696d50957cc5387c5b4653a9184933b487aeee23dd0e4240df",
+      "git_blob_sha": "226772c16fc4153394295f2a56f7d19fc8c63fb7"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/uncertain-clock.png",
+      "bytes": 34166,
+      "sha256": "b1bd0beb40b57543797c41b00b92c0f9235f373d01b7b4faab4d42ffd1b2fb7f",
+      "git_blob_sha": "e6716a231e2a4275c57570696fcb8e4308bf82cc"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/unicode-planned.pdf",
+      "bytes": 718,
+      "sha256": "6b6e67d2c2e91bd55f2e7bfda958ca793ddc2b032d8176f7453c830e38e3c14f",
+      "git_blob_sha": "8c10302f84ba270ffb33b4cb8b843d91c30e1994"
+    },
+    {
+      "path": "tests/fixtures/document-timeline-pilot/unicode-planned.png",
+      "bytes": 23211,
+      "sha256": "41954f00d3a3e38473fa7f2ebc12324a4b7e09b1c58afd320c315e1956f635cb",
+      "git_blob_sha": "f6ff493123462ce70b5fbde9b4e8f792ade8cff6"
+    },
+    {
+      "path": "tests/test_doclang_table_projection.py",
+      "bytes": 13671,
+      "sha256": "c7b0a994993883456f62ce56a06e0b878b580a8d3217537508add11825dbea17",
+      "git_blob_sha": "0e8e97f70aa0108c7a6cb9c8a702a4deb71facb2"
+    },
+    {
+      "path": "tests/test_document_information_loss.py",
+      "bytes": 12177,
+      "sha256": "3d0ad7c85a418b253a66ebbf37c64112cb8eccf2390bf5038cbcc79151dfcc67",
+      "git_blob_sha": "0f9a295ee63525913365ff343452300e737ebc16"
+    },
+    {
+      "path": "tools/doclang_projection.py",
+      "bytes": 21977,
+      "sha256": "ac250437d43b2bbc30b66e644be3a3b7b86cbe7ac04f7d6ed7c7257a378a23ef",
+      "git_blob_sha": "69b76d252a1e33261cf730e2f84e4e6e3733372e"
+    },
+    {
+      "path": "tools/document_grounding.py",
+      "bytes": 11391,
+      "sha256": "5706b691bb8e4c30184331f5c06debd18806a035020fdbb0a46c81c8d65e884c",
+      "git_blob_sha": "e77185cc2c320341d285f0a5ccf2dcc7551d2b3f"
+    },
+    {
+      "path": "tools/document_information_loss.py",
+      "bytes": 12461,
+      "sha256": "b2b199e3609b7cd4c93d6179aaa6ca57695d4e4128b34575acbbab16cabcd96d",
+      "git_blob_sha": "3ced03637de9e5fdf7f7da1e77e68341f03f31b5"
+    },
+    {
+      "path": "tools/evidence_core.py",
+      "bytes": 17161,
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+      "git_blob_sha": "e2e6b61d5217b30023f48009e98c30b578a63b36"
+    },
+    {
+      "path": "tools/faw07_d0_demo.py",
+      "bytes": 15279,
+      "sha256": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+      "git_blob_sha": "b81d98a676ac4d8ca41bee095ada2bc659c0ce89"
+    },
+    {
+      "path": "tools/faw08_d1_extraction.py",
+      "bytes": 31834,
+      "sha256": "e03eeaa2ab5d235bdc8f20048c3bd9d15c7369a324f4575d865a7d893551e119",
+      "git_blob_sha": "d955035f90d4dff8254799229dc600afea7fdd52"
+    },
+    {
+      "path": "tools/faw09_d2_clock.py",
+      "bytes": 6007,
+      "sha256": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+      "git_blob_sha": "7c29b3a6e0ce2dbe1fd75ccbe869f7aaab1a435b"
+    },
+    {
+      "path": "tools/faw09_d2_timeline.py",
+      "bytes": 34040,
+      "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+      "git_blob_sha": "4e689a9145e1b25fc68b521aa052508d078f195b"
+    },
+    {
+      "path": "tools/json_shapes.py",
+      "bytes": 1505,
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+      "git_blob_sha": "28e4f7f93deb7ebbdd806e9d37c547d385f99740"
+    },
+    {
+      "path": "tools/timeline_linkage.py",
+      "bytes": 12669,
+      "sha256": "18e45a3dc5262b923da28de3c00a963a52e06693b1fa9409c26f6ec95c67a993",
+      "git_blob_sha": "0ce171b2ad3200250443431f7e21d224da007585"
+    },
+    {
+      "path": "uv.lock",
+      "bytes": 307502,
+      "sha256": "9d69fda57f9918989937217823c32469694305a061facc30a64dc48a55252822",
+      "git_blob_sha": "5215122f2e2871878951a87d2c660a5ddd6a7e85"
+    }
+  ],
+  "pairs": [
+    {
+      "case_id": "affirmed-clocks",
+      "arm": "native-pdfium",
+      "reference_field": "cases[0].reference_text",
+      "reference_sha256": "fd8493a488ad21d493f42d87e54c95fc4c2b8e780d378a38ded918dcc95b62bb",
+      "reference_bytes": 138,
+      "retained_raw_text_sha256": "eddc76c4492c9db782e1027e54581cf099bd58ab4e91f9c24f593c62fb1c81ec",
+      "historical_paragraph_source": {
+        "id": "native-pdfium-paragraph",
+        "version": 1,
+        "case_id": "affirmed-clocks",
+        "state": "present",
+        "content": "[Clinician A] performed \"handover\" at 2026-12-13T09:00:00Z; recorded at 2026-12-13T09:10:00Z; available to [RN B] at 2026-12-13T09:15:00Z.",
+        "fingerprint": "sha256:fd8493a488ad21d493f42d87e54c95fc4c2b8e780d378a38ded918dcc95b62bb"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "affirmed-clocks",
+      "arm": "docling-500m",
+      "reference_field": "cases[0].reference_text",
+      "reference_sha256": "fd8493a488ad21d493f42d87e54c95fc4c2b8e780d378a38ded918dcc95b62bb",
+      "reference_bytes": 138,
+      "retained_raw_text_sha256": "91aea221bcd97547e34ea75306e75afbefc6c31f0f3a9b12f2f8e44c5f57ff96",
+      "historical_paragraph_source": {
+        "id": "docling-500m-paragraph",
+        "version": 1,
+        "case_id": "affirmed-clocks",
+        "state": "present",
+        "content": "[Clinician A] performed \"handover\" at 2026-12-13T09:00:00Z; recorded at 2026-12-13T09:10:00Z; available to [RN B] at 2026-12-13T09:15:00Z.",
+        "fingerprint": "sha256:fd8493a488ad21d493f42d87e54c95fc4c2b8e780d378a38ded918dcc95b62bb"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "negated-event",
+      "arm": "native-pdfium",
+      "reference_field": "cases[1].reference_text",
+      "reference_sha256": "47b992dcd06b9bbff079403ebe19a0cd0a383ca2a2192ea3a1b46bc9df579acd",
+      "reference_bytes": 55,
+      "retained_raw_text_sha256": "39f300ecbd7c421cda322473aa39d2ba161f64a50118ccc3331a56aae963448f",
+      "historical_paragraph_source": {
+        "id": "native-pdfium-paragraph",
+        "version": 1,
+        "case_id": "negated-event",
+        "state": "present",
+        "content": "[RN C] did not perform \"check\" at 2026-12-13T10:00:00Z.",
+        "fingerprint": "sha256:47b992dcd06b9bbff079403ebe19a0cd0a383ca2a2192ea3a1b46bc9df579acd"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "negated-event",
+      "arm": "docling-500m",
+      "reference_field": "cases[1].reference_text",
+      "reference_sha256": "47b992dcd06b9bbff079403ebe19a0cd0a383ca2a2192ea3a1b46bc9df579acd",
+      "reference_bytes": 55,
+      "retained_raw_text_sha256": "97cf7304009ad4779535c8cfda9adaa6e5244a3a8f8b7034195d3bc9ce6632d2",
+      "historical_paragraph_source": {
+        "id": "docling-500m-paragraph",
+        "version": 1,
+        "case_id": "negated-event",
+        "state": "present",
+        "content": "[RN C] did not perform \"check\" at 2026-12-13T10:00:00Z.",
+        "fingerprint": "sha256:47b992dcd06b9bbff079403ebe19a0cd0a383ca2a2192ea3a1b46bc9df579acd"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "recording-only",
+      "arm": "native-pdfium",
+      "reference_field": "cases[2].reference_text",
+      "reference_sha256": "004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+      "reference_bytes": 112,
+      "retained_raw_text_sha256": "e36d3a80577a73d19a57dc214ce99f01bac668654370c2bceadedbefa4d10848",
+      "historical_paragraph_source": {
+        "id": "native-pdfium-paragraph",
+        "version": 1,
+        "case_id": "recording-only",
+        "state": "present",
+        "content": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+        "fingerprint": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "recording-only",
+      "arm": "docling-500m",
+      "reference_field": "cases[2].reference_text",
+      "reference_sha256": "004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+      "reference_bytes": 112,
+      "retained_raw_text_sha256": "7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+      "historical_paragraph_source": {
+        "id": "docling-500m-paragraph",
+        "version": 1,
+        "case_id": "recording-only",
+        "state": "present",
+        "content": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+        "fingerprint": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "uncertain-clock",
+      "arm": "native-pdfium",
+      "reference_field": "cases[3].reference_text",
+      "reference_sha256": "dba4596ce29649151f59cd481e4d606f4a1311692c7084146bfeeb1ca62e7a72",
+      "reference_bytes": 119,
+      "retained_raw_text_sha256": "6b3fbc904da072928e94c009bdecf51ffe619d162faf7efa5b905ced777acbdb",
+      "historical_paragraph_source": {
+        "id": "native-pdfium-paragraph",
+        "version": 1,
+        "case_id": "uncertain-clock",
+        "state": "present",
+        "content": "[RN D] may have performed \"handover\" at 2026-12-13T10:40:00Z or 2026-12-13T10:50:00Z; recorded at 2026-12-13T11:00:00Z.",
+        "fingerprint": "sha256:dba4596ce29649151f59cd481e4d606f4a1311692c7084146bfeeb1ca62e7a72"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "uncertain-clock",
+      "arm": "docling-500m",
+      "reference_field": "cases[3].reference_text",
+      "reference_sha256": "dba4596ce29649151f59cd481e4d606f4a1311692c7084146bfeeb1ca62e7a72",
+      "reference_bytes": 119,
+      "retained_raw_text_sha256": "5fe74debffbbd490d0157f045dd931ddf576d6428488279887adfd9bbb7c695a",
+      "historical_paragraph_source": {
+        "id": "docling-500m-paragraph",
+        "version": 1,
+        "case_id": "uncertain-clock",
+        "state": "present",
+        "content": "[RN D] may have performed \"handover\" at 2026-12-13T10:40:00Z or 2026-12-13T10:50:00Z; recorded at 2026-12-13T11:00:00Z.",
+        "fingerprint": "sha256:dba4596ce29649151f59cd481e4d606f4a1311692c7084146bfeeb1ca62e7a72"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "unicode-planned",
+      "arm": "native-pdfium",
+      "reference_field": "cases[4].reference_text",
+      "reference_sha256": "bdc79ed808a8f6bc1c975290347daab0b77421676624689a5df6e80b0dbe079e",
+      "reference_bytes": 64,
+      "retained_raw_text_sha256": "813c762d2dee2637683cbb119d3d234494c21d3ab150c1b5728e794a299b995c",
+      "historical_paragraph_source": {
+        "id": "native-pdfium-paragraph",
+        "version": 1,
+        "case_id": "unicode-planned",
+        "state": "present",
+        "content": "[Café Reviewer] planned \"café review\" at 2026-12-13T12:00:00Z.",
+        "fingerprint": "sha256:bdc79ed808a8f6bc1c975290347daab0b77421676624689a5df6e80b0dbe079e"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "unicode-planned",
+      "arm": "docling-500m",
+      "reference_field": "cases[4].reference_text",
+      "reference_sha256": "bdc79ed808a8f6bc1c975290347daab0b77421676624689a5df6e80b0dbe079e",
+      "reference_bytes": 64,
+      "retained_raw_text_sha256": "af8bb08a26aa1e5cc6a6294ca6170ebdbb6dfeab1f92dcced9943f0736e62c1b",
+      "historical_paragraph_source": {
+        "id": "docling-500m-paragraph",
+        "version": 1,
+        "case_id": "unicode-planned",
+        "state": "present",
+        "content": "[Café Reviewer] planned \"café review\" at 2026-12-13T12:00:00Z.",
+        "fingerprint": "sha256:bdc79ed808a8f6bc1c975290347daab0b77421676624689a5df6e80b0dbe079e"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "two-column",
+      "arm": "native-pdfium",
+      "reference_field": "cases[5].reference_text",
+      "reference_sha256": "1767b43356bc7da63c9e3450287e47f9fad35caa30d83980f0f8fafa5f7b0efb",
+      "reference_bytes": 135,
+      "retained_raw_text_sha256": "2e1b86c789354ca08ea5f7dcf201170412b90606249f5c09a63aa82702a9a395",
+      "historical_paragraph_source": {
+        "id": "native-pdfium-paragraph",
+        "version": 1,
+        "case_id": "two-column",
+        "state": "present",
+        "content": "[Clinician F] performed \"check\" at 2026-12-13T11:00:00Z; recorded at 2026-12-13T11:20:00Z; available to [RN G] at 2026-12-13T11:25:00Z.",
+        "fingerprint": "sha256:1767b43356bc7da63c9e3450287e47f9fad35caa30d83980f0f8fafa5f7b0efb"
+      },
+      "historical_paragraph_is_replay_input": false
+    },
+    {
+      "case_id": "two-column",
+      "arm": "docling-500m",
+      "reference_field": "cases[5].reference_text",
+      "reference_sha256": "1767b43356bc7da63c9e3450287e47f9fad35caa30d83980f0f8fafa5f7b0efb",
+      "reference_bytes": 135,
+      "retained_raw_text_sha256": "13dfea83663fd62ed6e21912f6edbb970a197d5e291a082454c3bc660b663424",
+      "historical_paragraph_source": {
+        "id": "docling-500m-paragraph",
+        "version": 1,
+        "case_id": "two-column",
+        "state": "present",
+        "content": "[Clinician F] performed \"check\" at 2026-12-13T11:00:00Z; recorded at 2026-12-13T11:20:00Z; available to [RN G] at 2026-12-13T11:25:00Z.",
+        "fingerprint": "sha256:1767b43356bc7da63c9e3450287e47f9fad35caa30d83980f0f8fafa5f7b0efb"
+      },
+      "historical_paragraph_is_replay_input": false
+    }
+  ],
+  "expected_pairs": 12,
+  "original_pages": 6,
+  "authored_style_families": 1,
+  "text_view": "No normalization: exact UTF-8 literal reference field, retained native text bytes, and unchanged profile-1.0 projection text from retained Docling exports.",
+  "projection": "Reuse retained evaluate.py model_text helper, which calls existing project_doclang_page with profile 1.0 and validates receipts/source hashes; never call its main or paragraph helper.",
+  "scoring": "compare_document_text on every pair, compare_chronology=True. Preserve all feature counts, D1 observations, D2 linkage/segments, unavailable/failed cases and zero denominators. Never treat zero supported reference features/pairs as perfect retention.",
+  "known_measurement_limits_before_replay": [
+    "All six reference cases use Z-suffix ISO clocks, outside D1 clock recognition in the retained regression.",
+    "Each reference is one event clause; pairwise chronology may have no reference pairs.",
+    "Original pilot used whitespace collapse; this raw-text condition does not supersede or normalize that historical result.",
+    "No actual values/units/table/handwriting/scanned-page challenge is added."
+  ],
+  "missingness": "A failed derivative acquisition/projection is retained as a failed extraction with the reference denominator; a scoring exception remains an explicit unscorable planned pair.",
+  "timing": "Record current admission/projection time and each scoring call separately. Historical extraction/inference/postprocessing wall/RSS remain identified historical receipts. Current process peak RSS is replay-only, not target-device qualification.",
+  "new_extractions": 0,
+  "new_model_calls": 0,
+  "clinical_records": 0,
+  "private_inputs": false,
+  "test_scope": "Four synthetic replay-boundary tests; not four document observations.",
+  "runtime": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "executable": "/workspace/scratch/8cc474556c72/rcagent/.venv/bin/python",
+    "executable_identity": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+      "git_blob_sha": "fc1b02c448b9d7b4e425bb1b33437054a674e437"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "jsonschema": "4.26.0"
+  }
+}

@@ -35,3 +35,23 @@ adds six paired pages and actual ingestion-loss measurement: 23 known slots
 correct and seven unknown abstentions in original, native and model text.
 DE03/DE04/DE06 remain partial; larger document candidates require a demonstrated
 residual and target-device measurements remain separate.
+
+## 20 December follow-through
+
+[PR #294](https://github.com/edithatogo/rcagent/pull/294) adds bounded literal-table
+projection, a downstream retention evaluator, pinned native-table compatibility,
+a complete PubTables metadata split audit and actual native/OCR measurement on
+four synthetic PDF variants. See the
+[reconciliation](../../reconciliation/20261220-document-evidence-qualification.md)
+and [complete evidence index](../../../evaluation/results/document-qualification-20261220/README.md).
+
+Track 19 owns document ingestion and evidence projection. The evaluator reuses
+unchanged Track 20 temporal contracts; Track 12 retains the clinical questions.
+Original source/derived bytes, incomplete attempts, zero denominators, uncertain
+rights and unsupported modalities remain explicit. One shared synthetic family
+does not establish clinical accuracy or unseen-document generalisation.
+
+DE03/DE04/DE06 remain partial and DE05 remains conditional. The scoped engineering
+and empirical receipts have independent agent review; the full local gate is
+red on reproduced baseline/environment/timing failures. Required hosted checks,
+actual laptop/public CPU qualification, and integration remain separate.

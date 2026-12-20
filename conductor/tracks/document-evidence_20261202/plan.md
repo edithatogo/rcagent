@@ -17,6 +17,62 @@ retain scientific, clinical, policy and operational authority.
 - [ ] DE05: Measure 2B challenger, targeted Vision and visual retrieval only for residual errors.
 - [~] DE06: Measure ingestion-induced timeline loss and actual laptop/Actions resources.
 
+## 20 December implementation and measurement follow-through
+
+[PR #294](https://github.com/edithatogo/rcagent/pull/294) contains the
+[20 December reconciliation](../../reconciliation/20261220-document-evidence-qualification.md).
+The implementation is published for review; merging, integration, releases and
+branch pruning remain with the other agents.
+
+| Package | Observed advance | Remaining qualification |
+| --- | --- | --- |
+| DE03 | Opt-in profile 1.1 literal tables; actual pinned Docling-core/doclang deserialization on ten software fixtures; native/OCR comparison on four synthetic PDF variants | New matched 500M extraction on the harder pages, broader layouts, authentic coordinate alignment and actual devices |
+| DE04 | Complete PubTables filelist/source-ID split audit; exact rights/revision checks and retained public-data negatives | Admitted original table/layout/OCR/retrieval payloads, reference validity, family/near-duplicate and pretrained-overlap controls |
+| DE05 | Exact compact OCR/layout and targeted VLM discovery; existing native/OCR residuals now measured | First compare pinned 500M on the fixed residuals; larger models and visual retrieval remain conditional |
+| DE06 | New multiplicity/context-sensitive loss evaluator composed from unchanged D1/linkage/D2; twelve raw historical pairs and sixteen new extraction/scoring attempts | Broader independent families, clinical-information validity, supported laptop and actual free public CPU measurements |
+
+The [pinned native table exercise](../../../evaluation/results/doclang-tables-20261220/native-runtime/attempt2/README.md)
+retains all ten native attempts and both ten-slot profile comparisons. Nine
+native exports completed; the malformed XML control failed. Profile 1.1 accepts
+the three prespecified plain-table positives, rejects six available unsupported
+exports and retains one unavailable export. Exact literal cells, empty/merged
+cells and UTF-8 intervals are preserved; missing cell coordinates remain null.
+These software fixtures are not image-to-text model runs or pixel qualification.
+
+The [raw six-page replay](../../../evaluation/results/document-loss-replay-20261220/README.md)
+keeps all twelve original/native-or-model pairs without normalising text. The
+older line-wrapped fixtures yield zero supported D1 field and chronology-pair
+reference denominators in this raw view. Fractions remain null. The historical
+23/23 known-slot result remains valid for its declared reconstructed-paragraph
+view; it does not become a raw-text fidelity or clinical-loss result.
+
+The [four-variant comparison](../../../evaluation/results/document-modalities-20261220/README.md)
+has one authored content family, four PDFs, two process repeats and sixteen
+completed extraction/scoring attempts: eight native calls and eight pretrained
+Tesseract calls. Three prose variants render identically. Native text preserves
+all supported downstream observations on the prose/table pages, omits image-only
+content and loses raster event clauses on the mixed page. OCR retains more text,
+but its actor/timestamp changes lose all eight supported chronology pairs and a
+table error introduces two repeated wrong quantities. The table's unsupported
+polarity/attribution reference denominators stay zero. The original rejected
+plan, its sixteen unattempted slots and the corrected freeze all remain visible.
+
+[Full software validation](../../../evaluation/results/document-qualification-20261220/full-validation.json)
+at core source b620cdd787d1fcc155adaadb77152440faa2178f passed all static,
+typing, governance and seven deterministic regression checks. Pytest recorded
+7,030 passed, 59 failed and 11 skipped with 94.85% branch-enabled coverage.
+Replaying all 59 failed nodes on the unchanged baseline reproduced 57 failures
+and two passes: 52 denied-Unix-socket failures, two existing workflow assertions
+and three of the five timing-only failures. The full gate remains failed; this
+diagnosis does not waive it. Separate focused projection, loss and experiment
+checks passed, and independent agent reviews retain their original findings and
+exact-source resolutions.
+
+No new runtime, data collection or clinical capability is promoted. The actual
+local 500M capacity blocker is retained; no free-space reserve, permissions or
+network control was weakened. Laptop and public-runner support require their
+own completed receipts. DE03/DE04/DE06 remain partial and DE05 remains conditional.
+
 ## Receiving and review
 
 The [13 December empirical pilot](../../reconciliation/20261213-timeline-empirical-pilot.md)
