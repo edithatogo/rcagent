@@ -432,3 +432,58 @@ producer and test files using the existing `test-dependencies` environment.
 All checks passed; basedpyright reported zero errors, warnings and notes.
 The author did not execute the revised fixture factory, pytest, Node consumers
 or browsers, and did not change generated fixture JSON.
+
+## Repaired-source execution and review closure — 21 December 2026 (Brisbane)
+
+This receipt supersedes the repaired-source pending execution/review statements
+above. It does not erase the initial attempt, its failed test-oracle run or the
+two substantive review findings. The reviewed repair is
+`dd99a91674475c64e917e625cec23ffad58b33ac`, tree `9b45ae16aad237f47e43f28effbebef5821f616d`,
+with parent `066c7569d8e904c962155b806fbcce601b920c7a`. At the time of exact-source review, all fifteen cumulative leaf files
+matched that immutable candidate. This publication adds only this receipt to
+the contract. The package inventory contains 174 files and
+matches the candidate, including all unchanged shared files and the hosted-only
+browser guard.
+
+| Repaired-source check | Observed result |
+| --- | --- |
+| Python canonical producer, literal method expectations and committed fixtures | 68 passed; 7.11 seconds; one inherited AnyIO deprecation warning |
+| Actual Mermaid SVG consumers and independent text oracle | 5 passed; 3.402398736 seconds; four fixtures rendered in both themes |
+| Complete Node package suite | 605 passed; zero failures, skips or cancellations; 57.931153725 seconds |
+| Coverage, with unchanged 90/85/95 gates | 99.15% lines, 92.22% branches, 99.81% functions |
+| Strict TypeScript build and browser-entry typing | Passed |
+| Node/browser consumer syntax | Passed |
+| Python formatting, Ruff, ty and strict basedpyright | Author's repeated checks passed; zero basedpyright diagnostics |
+
+The five focused Node cases are included in the full 605-case run and must not
+be added to it. This execution used the focused runtime described above, not a
+claim of complete repository-environment reproduction.
+
+Producer SHA-256: `4de1504c0a2ba78652aac29eccc75763d8673333a2805d5aa1e1140047152568`
+(28,175 bytes). Python test SHA-256:
+`7fdaf84b0ede4d758f950177e02d845beea1709e83b4ed74ed95d9ec2025654e`
+(38,312 bytes).
+
+| Repaired execution log | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `stamp-pytest-repaired.log` | 798 | `be9087a47234e77715973437b97c8c822e4b25e8f7d74a4745527230cc3fe4ec` |
+| `stamp-consumer-final-repair.log` | 667 | `5021dad7caa5faa507ac645da25d108548ef6db068503c68fd5da0bb2b4e6485` |
+| `stamp-full-node-final-repair.log` | 47178 | `c996e33979b86e81364dfcf4ebca69405f2b273bd6bc51ccc570c48678175661` |
+
+Three separate source-review roles approved this exact repaired candidate:
+method/evidence, safety/evidence/privacy, and acceptance/maintainability. The
+method reviewer closed CAST's generated-wording finding; the safety reviewer
+closed the omitted actual-context states. Acceptance independently checked the
+174-file package inventory and retained runtime logs. Reviewers did not execute
+the producer or browser and did not author this repair. These are same-model-
+family reviews, not independent-model or human qualification.
+
+The repaired source is ready for a coherent systems-method family PR. This
+receipt-only publication does not change any tested producer, renderer, consumer
+or fixture bytes. Genuine hosted browser geometry, contrast, clipping, collision,
+keyboard, narrow-viewport, CSS-zoom and export/re-import checks remain open.
+The earlier families' hosted failures are being diagnosed separately; their
+results do not qualify this repair. Applicable full-repository gates also remain
+open. No method issue is closed on this source review alone. Integration,
+merging, shared-registry ownership, pruning and releases remain with the
+established owners.
