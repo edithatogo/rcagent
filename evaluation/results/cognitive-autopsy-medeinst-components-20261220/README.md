@@ -36,4 +36,6 @@ The source size and SHA-256 are checked before the existing full-file validator.
 
 Tests-first commit: `bc75c586e195855e9ab3b0c42325a5cc5b70f11c`. **Seven synthetic tests passed in0.38s**, **93.87755102040816% combined coverage**. Scoped strict basedpyright1.40.2 analysed both files with zero errors/warnings; Ruff, format, ty, Bandit and Vulture passed. Exact red/green output, source hashes, coverage and the full-source aggregate execution are retained in `validation.json`.
 
-Three-role review and full current-head receiving remain separate. Protected PRs #289–291, their experiments and existing source/development receipts were not modified.
+All three independent agent roles accepted the exact implementation at `fa0c314a0fb08ac6c881fb3f41b466f8618f1bb3`: acceptance, evidence integrity, and safety/privacy. Their original receipts are retained unchanged; `review-panel.json` records the binding and remaining limits. The acceptance reviewer independently reran the seven synthetic tests in 0.23s after verifying exact source bytes; the other roles performed static reviews and attributed the full-source execution to its author. These are agent reviews, not human scientific adjudication.
+
+Full current-head repository and hosted receiving remain outstanding. Protected PRs #289–291, their experiments and existing source/development receipts were not modified.
