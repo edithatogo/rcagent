@@ -39,17 +39,19 @@ No source text or label was repaired, substituted or silently excluded. Normaliz
 
 Exact text/correction equality and whitespace-collapsed equality each produced 2,189 singleton components. A bounded reference-masked context comparison found **460 candidate clean/error pairs**, leaving 1,269 singletons in 1,729 candidate components. It removes the labelled error sentence and compares the ordered remaining sentence sequence with each one-sentence removal from a clean narrative. This is curation metadata and never predictor input. It is not a validated parent-case mapping. The discovery shows why singleton hashes must not be presented as case independence.
 
-Complete derived inventories contain 2,189 entries each, with no raw text. Their digests and all aggregate checks are retained in [the machine receipt](../../../evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train.json). Inventories and source bytes remain in private local scratch.
+Complete derived inventories contain 2,189 entries each, with no raw text. Their digests and all aggregate checks are retained in [the current machine receipt](../../../evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train-v2.json). Inventories and source bytes remain in private local scratch.
 
 ## Reproduction and interpretation
 
-Run the retained [standard-library script](../../../evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train.py) with the exact pinned CSV in a private local directory:
+Run the retained [standard-library script](../../../evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v2.py) with the exact pinned CSV in a private local directory:
 
 ```sh
-python audit_original_ms_train.py /absolute/private/MEDEC-Full-TrainingSet-with-ErrorType.csv
+python -O audit_original_ms_train_v2.py /absolute/private/MEDEC-Full-TrainingSet-with-ErrorType.csv
 ```
 
-It checks the exact complete input size and digest, parses the full CSV, emits aggregate JSON and writes text-free derived inventories beside the local source. It performs no network call or model invocation. The published exact script SHA-256 `52c307042f9ad868badf14ab46f3edddb737c257d6c642592c800bef87fc4099` was executed successfully; the source digest was unchanged afterward. The receipt separately retains interrupted executor attempts and the completed execution evidence.
+It checks the exact complete input size and digest, parses the full CSV, emits aggregate JSON and writes text-free derived inventories beside the local source. It performs no network call or model invocation. The current guarded script SHA-256 `8361ac7721f3f3f54e52e327e322864b3db69bbd34fd47dfea4ffa81c72a7db3` was executed successfully under optimized Python 3.12.16; the source digest was unchanged afterward. It bounds reads to the expected file size plus one byte and uses explicit runtime guards. All aggregate counts and inventory digests match the historical run.
+
+Evidence-integrity review found that the original script's `assert` guards disappeared under `python -O`. Four synthetic negative tests were added: two failed under optimized Python against the original script, then all four passed against v2. The [historical receipt](../../../evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train.json) and original script/hash remain unchanged as evidence of the original normal-Python run; use v2 for reproduction. The current receipt retains the red/green outputs, bounded-read follow-up, successful full-file rerun and interrupted executor attempts. No data or annotation was repaired during this guard fix.
 
 Status is **acquired, verified and ingestion-audited only**. Collection, evaluation, split and model admission remain false. Missing prerequisites are authoritative MedQA parent linkage or independently reviewed family mapping; an explicit source-preserving policy for the 180 reconstruction differences and two numbering gaps; family-aware held-out leakage checks; and a task-specific label mapping. Binary medical-error references do not establish three-way source entailment, omission performance or clinical truth.
 
