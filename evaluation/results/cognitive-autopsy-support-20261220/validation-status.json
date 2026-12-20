@@ -1,0 +1,20 @@
+{
+  "schema_version": "caw09-validation-status-1.0",
+  "date_basis": "2026-12-20 Australia/Brisbane",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "test_only_revision": "f15c7197a55dbdf7df8ab8e71f531f78acc98d29",
+  "test_first_source": true,
+  "test_execution_observed": false,
+  "initial_test_command": "python -m pytest -q tests/test_cognitive_autopsy_support.py",
+  "execution_blocker": "Local executor reset removed the temporary checkout and interpreter; retained attempted shell call failed before pytest could start.",
+  "model_execution": false,
+  "clinical_data_used": false,
+  "frozen_studies_modified": false,
+  "required_followup": [
+    "Execute authored support tests and D0/D3 regressions",
+    "Run strict lint/typing/security checks",
+    "Three-role agent review",
+    "Current-head hosted checks"
+  ],
+  "acceptance": "pending_executed_validation_and_review"
+}
