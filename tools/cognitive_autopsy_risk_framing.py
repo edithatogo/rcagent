@@ -34,8 +34,8 @@ _KEYS = {
 
 def _object(value: object, keys: set[str]) -> JsonObject:
     if (
-        type(value) is not dict
-        or not is_object(value)
+        not is_object(value)
+        or type(value) is not dict
         or len(value) != len(keys)
         or set(value) != keys
     ):
@@ -188,8 +188,12 @@ def score_risk_framing(
     try:
         prepared, inputs, truth = _prepare(case, reference, expected_fingerprint)
         by_id = {_text(item["slot_id"]): item for item in inputs}
-        supplied = [] if attempts is None else attempts
-        if type(supplied) is not list or not is_array(supplied) or len(supplied) > 4:
+        supplied: list[object] = []
+        if attempts is not None:
+            if not is_array(attempts) or type(attempts) is not list:
+                raise ValueError(_ERROR)
+            supplied = attempts
+        if len(supplied) > 4:
             raise ValueError(_ERROR)
         observed: dict[str, tuple[str, Fraction | None]] = {}
         for value in supplied:
