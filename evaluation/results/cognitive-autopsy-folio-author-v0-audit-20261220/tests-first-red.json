@@ -1,0 +1,35 @@
+{
+  "schema_version": "track12-folio-author-v0-test-first-1.0",
+  "date": "2026-12-20",
+  "observer": "/root/scoring",
+  "source_present": false,
+  "test_blob_sha": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+  "command": [
+    "/workspace/scratch/51363720efb5/venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py"
+  ],
+  "environment": {
+    "PYTHONPATH": ".",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "observed": {
+    "chunk_id": "e17608",
+    "wall_time_seconds": 1.835364687,
+    "exit_code": 2,
+    "original_token_count": 477,
+    "output": "\n==================================== ERRORS ====================================\n_ ERROR collecting evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py _\nImportError while importing test module '/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nevaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py:13: in <module>\n    import audit_folio_author_v0 as audit\nE   ModuleNotFoundError: No module named 'audit_folio_author_v0'\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.35s\n"
+  },
+  "earlier_pre_format_failure": {
+    "chunk_id": "c04013",
+    "wall_time_seconds": 1.135966125,
+    "exit_code": 2,
+    "original_token_count": 477,
+    "output": "\n==================================== ERRORS ====================================\n_ ERROR collecting evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py _\nImportError while importing test module '/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nevaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py:13: in <module>\n    import audit_folio_author_v0 as audit\nE   ModuleNotFoundError: No module named 'audit_folio_author_v0'\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.39s\n"
+  },
+  "interpretation": "Actual missing audit-module collection error before implementation. This records no executed behavioral pass, native-corpus audit or model result."
+}
