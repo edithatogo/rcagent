@@ -292,7 +292,16 @@ synthetic markers across DOM/SVG/source/reading. The common canonical lane
 retains genuine geometry, contrast, narrow/zoom and export-reimport checks.
 Those browser assertions are authored and syntax-checked, **not executed**.
 
-Exact-candidate three-role review, genuine hosted-browser qualification and
-applicable full-repository gates remain open. No issue closure, clinical or
-operational validity is claimed by the scoped execution. Integration, merging,
-release and accountable decisions remain with their existing owners.
+Three independent source roles—method/evidence, safety/evidence and
+acceptance/maintainability—approved candidate
+`9e099887dd4743a858976d9cb76523792a3e88af` (tree
+`bee1b3b9a56330549321e4316a82edb8f0d7c265`). Each checked the immutable ten-file candidate;
+no remaining source finding was identified. Reviewers inspected source and
+evidence but did not execute tests. These are separate review roles, not
+independent model families or human clinical validation.
+
+This receipt-only closure releases the source implementation slot to IR08.
+Genuine hosted-browser qualification and applicable full-repository gates
+remain open. No issue closure, clinical or operational validity is claimed.
+Integration, merging, release and accountable decisions remain with their
+existing owners.
