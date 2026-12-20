@@ -40,7 +40,7 @@ for (const theme of ['default', 'dark']) test('Yorkshire keeps complete taxonomy
   expect(visible.map(normalise).sort()).toEqual(expected);
   expect(JSON.parse(await svg.locator('desc[data-canonical-view]').textContent())).toEqual(view);
   await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
-  await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(view.reading, null, 2));
+  await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(JSON.parse(view.reading_json), null, 2));
   for (const limitation of view.limitations) {
     await expect(page.locator('#reading-alternative')).toContainText(limitation);
   }
