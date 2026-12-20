@@ -80,7 +80,7 @@ for(const fixture of fixtures)for(const theme of ['default','dark'])test(`canoni
     for(const marker of ['withdrawn: true','implemented','ineffective','contradicts','harm_detected']) expect(visible.join(' ')).toContain(marker);
   }
   await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
-  await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(view.reading,null,2));
+  await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(JSON.parse(view.reading_json), null, 2));
   await expect(page.locator('#reading-alternative')).toContainText(view.view_fingerprint);
   for(const limitation of view.limitations)await expect(page.locator('#reading-alternative')).toContainText(limitation);
   const report=await measure(page);
