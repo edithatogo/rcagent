@@ -1,0 +1,147 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "review_id": "folio-author-v0-evidence-integrity-20261220",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 317,
+  "reviewed_head_sha": "b270145196a8a1e3219e5f1faeb69a523db67088",
+  "reviewed_tree_sha": "0606eb2ef84f125907afeda6bb868c798bfe9db9",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "role": "evidence_integrity",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/support",
+    "reviewer_class": "agent",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false
+  },
+  "instructions": "Independently inspect exact audit source, tests, immutable pre-acquisition manifest, acquisition and complete-audit receipts, and primary author metadata. Check exact source/version/rights boundaries, complete denominators, preservation of anomalies and private-output/source guards. Do not rerun the corpus or author tests and do not equate structural ingestion with evaluation admission.",
+  "files": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+      "git_blob_sha": "5b1b153ce78acccc9e9f3f833ea2fad16f8e6506",
+      "sha256": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py",
+      "git_blob_sha": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+      "sha256": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/pre-acquisition-manifest.json",
+      "git_blob_sha": "e8ddb4812c107090fb98ab90c16e5cf6939baa5e"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/acquisition.json",
+      "git_blob_sha": "c9bd30cb07a4035150feeb07e7c38731b269117c"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/folio-author-v0-train.json",
+      "git_blob_sha": "296fed0804128bd0bcf4534259ac1604d4cde795"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/validation.json",
+      "git_blob_sha": "05e7cc13d1e3af42161e4493dcf398d463528561"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/README.md",
+      "git_blob_sha": "e0feb390ef8544b03688d4ef940b1b2c63bc4da4"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/tests-first-red.json",
+      "git_blob_sha": "8202dc5dcc972c9d85df1a5ffcd34f0327d74a09"
+    }
+  ],
+  "primary_metadata_independently_read": [
+    {
+      "repository": "Yale-LILY/FOLIO",
+      "revision": "5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d",
+      "path": "README.md",
+      "git_blob_sha": "bf95b333f23036ad80ba1c8120d6254280fd8f46"
+    },
+    {
+      "repository": "Yale-LILY/FOLIO",
+      "revision": "5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d",
+      "path": "LICENSE",
+      "git_blob_sha": "33bec29d5181dfd57411f387bf7a0e60da1946d7",
+      "label": "CC-BY-SA-4.0"
+    }
+  ],
+  "inspected": [
+    "Exact byte-length, SHA256 and Git-blob guards before processing and source recheck before private writes; optimized Python does not remove these explicit guards.",
+    "Complete bounded seven-field JSONL parsing, duplicate-key rejection through the existing shared helper, exact non-coercing identifiers/text/list limits and retained anomalous categories.",
+    "Every native row remains in inventory and denominator; hashes distinguish original line bytes, canonical parsed rows, natural inputs, reference fields and declared stories without whitespace/Unicode repair.",
+    "Cardinality mismatches, blank premise/formula slots, missing conclusion-FOL, ID/full-row/input duplicates and declared-story variation are separately counted; no formula solver or semantic-reference truth is introduced.",
+    "The acquisition profile's initial unknown-source bucket is explicitly retained and explained by native hyb categorization; this is a metadata interpretation correction, not a source-byte repair.",
+    "Existing outside-repository fresh-directory and O_EXCL file-output boundaries are present with meaningful negative tests; raw source and per-row inventory are not in the public receipt.",
+    "Exact historical author v0.0 is kept separate from the unmapped tasksource/folio mirror and gated corrected author v2. The primary README's correction notice and CC-BY-SA attribution/ShareAlike scope remain explicit."
+  ],
+  "source_condition": {
+    "repository": "Yale-LILY/FOLIO",
+    "revision": "5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d",
+    "path": "data/v0.0/folio-train.jsonl",
+    "bytes": 787496,
+    "git_blob_oid": "6b199ee52af24a6e74fda22f87760a8647c9dbbd",
+    "sha256": "008d34b750d31fa7f014e953228adf4db81ec34bbda9e7f67c96c60438d1e6b2"
+  },
+  "author_observed_evidence": {
+    "attribution": "Reported executions belong to /root/scoring; this reviewer inspected retained receipts and did not independently rerun them.",
+    "tests_first_commit": "3cf95267cfb3b05ed4fa13beec9eab31e1cd4508",
+    "retained_original_red": "Actual missing-module collection failure before implementation.",
+    "focused_tests": 25,
+    "normal_test_seconds": 0.61,
+    "optimized_test_seconds": 1.09,
+    "branch_inclusive_coverage_percent": 98.9795918367347,
+    "strict": "basedpyright1.40.2, exact two-file project scope, zero errors/warnings/information diagnostics; 2.998 seconds",
+    "scoped_checks": "Ruff formatting/check, ty, production Bandit and Vulture80 exit0 at recorded exact source/test hashes.",
+    "complete_train_audit": {
+      "planned": 1,
+      "attempted": 1,
+      "completed": 1,
+      "failed": 0,
+      "optimized_python": true,
+      "elapsed_seconds": 0.2558442909994483,
+      "rows": 1004,
+      "declared_story_groups": 340,
+      "labels": {
+        "True": 388,
+        "False": 286,
+        "Unknown": 330
+      },
+      "premise_slots": 5237,
+      "formal_premise_slots": 5239,
+      "cardinality_mismatch_rows": 2,
+      "blank_premise_slots": 4,
+      "blank_formal_slots": 6,
+      "missing_conclusion_fol_rows": 1004,
+      "duplicate_natural_input_groups": 1,
+      "duplicate_natural_input_rows": 2,
+      "inventory_sha256": "1bb82fecd47b6e1323d605b5ca41ddd89b8b9ff414b2e63278ce88ccbee84f77",
+      "source_and_script_unchanged": true
+    }
+  },
+  "findings": [],
+  "disagreement": [],
+  "disposition": "No evidence-integrity source finding at the exact reviewed bytes. Scoped structural-audit acceptance; scientific, corpus-admission, receiving and authority gates remain distinct.",
+  "reviewer_execution": {
+    "tests_run": false,
+    "raw_source_acquired": false,
+    "corpus_audit_run": false,
+    "model_calls": 0,
+    "solver_calls": 0,
+    "method": "Read-only exact Git blob and receipt inspection."
+  },
+  "abstention": [
+    "No independent verification of raw corpus contents, observed tool runtime, model performance or held-out data.",
+    "No assertion of native label truth, FOL syntax/semantic equivalence, corrected-v2 quality, clinical validity or independent human agreement.",
+    "Declared story IDs and training-only exact comparisons do not prove family or cross-split independence.",
+    "No equivalence to the selected Hugging Face mirror, acceptance of corrected-v2 access terms, collection/evaluation admission, or raw redistribution approval.",
+    "No full repository, platform, mutation, hosted-CI or integration-pass claim."
+  ],
+  "correlation_limit": "Different author/reviewer agents share parent context and model class; this is agent review, not independent human review.",
+  "protected_scope": "No source edits, frozen-study changes, merges, integration, branch pruning or protection changes by this reviewer.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/support",
+    "cryptographic_signature": false
+  }
+}

@@ -12,8 +12,8 @@ The selected `tasksource/folio` mirror still lacks an authoritative exact-versio
 | --- | ---: |
 | Native rows and distinct example IDs | 1,004 / 1,004 |
 | Declared story groups | 340 |
-| Native labels | True388 / False286 / Unknown330 |
-| Native source categories | hyb467 / wiki537 |
+| Native labels | True 388 / False 286 / Unknown 330 |
+| Native source categories | hyb 467 / wiki 537 |
 | Natural-language premise slots | 5,237 |
 | Premise-formula slots | 5,239 |
 | Rows with matching / mismatching cardinality | 1,002 / 2 |
@@ -35,9 +35,9 @@ The complete private inventory has **1,004 rows / 629,405 bytes**, SHA256 `1bb82
 
 The narrow audit reuses the existing shared JSON-shape guards and public duplicate-key parser helper. All other operations use the standard library. There is no new dependency, generic loader, FOL solver, inference engine or model runner.
 
-The tests-first commit retains an actual missing-module failure before implementation. Final **25 synthetic tests pass** normally in **0.61s** and under `-O` in **1.09s**. Combined line/branch coverage is **98.9795918367347%**, above the unchanged90% floor. Explicit basedpyright1.40.2 checks both source and test with **zero errors/warnings/information diagnostics (2.998s)**. Ruff, formatting, ty, Bandit and Vulture at confidence80 pass. Exact commands, hashes and warnings are retained in `validation.json`; this does not claim a full repository or hosted pass.
+The tests-first commit retains an actual missing-module failure before implementation. Final **25 synthetic tests pass** normally in **0.61s** and under `-O` in **1.09s**. Combined line/branch coverage is **98.9795918367347%**, above the unchanged 90% floor. Explicit basedpyright 1.40.2 checks both source and test with **zero errors/warnings/information diagnostics (2.998s)**. Ruff, formatting, ty, Bandit and Vulture at confidence 80 pass. Exact commands, hashes and warnings are retained in `validation.json`; this does not claim a full repository or hosted pass.
 
-One complete pinned training audit ran under `-O`, exited zero in **0.255844291s**, retained all1,004 rows and left source/script bytes unchanged. It created an explicit new outside-repository0700 directory and exclusive0600 inventory/report files. Existing destinations and repository-contained raw inputs/outputs are rejected. The private saved report equals aggregate stdout. This single observed duration is not a performance guarantee.
+One complete pinned training audit ran under `-O`, exited zero in **0.255844291s**, retained all 1,004 rows and left source/script bytes unchanged. It created an explicit new outside-repository 0700 directory and exclusive 0600 inventory/report files. Existing destinations and repository-contained raw inputs/outputs are rejected. The private saved report equals aggregate stdout. This single observed duration is not a performance guarantee.
 
 After obtaining the exact permitted file, run from an existing project environment:
 
@@ -47,6 +47,6 @@ PYTHONPATH=/absolute/repository python -O /absolute/repository/evaluation/result
 
 ## Qualification boundary
 
-Acquisition and complete structural ingestion audit are observed. Collection/evaluation admission remains false. Missing conclusion formulas, retained cardinality/blank-field anomalies, semantic reference validity, authoritative family linkage and cross-split independence remain separate prerequisites. No heldout file, model, solver, correction/repair, clinical deployment or ethics change occurred. Frozen registry entries and experiments, including PRs289–291, remain unchanged.
+Acquisition and complete structural ingestion audit are observed. Collection/evaluation admission remains false. Missing conclusion formulas, retained cardinality/blank-field anomalies, semantic reference validity, authoritative family linkage and cross-split independence remain separate prerequisites. No heldout file, model, solver, correction/repair, clinical deployment or ethics change occurred. Frozen registry entries and experiments, including PRs #289–291, remain unchanged.
 
-Acceptance, evidence-integrity and safety/privacy reviews are requested against the exact published source and evidence before final handoff. Agent review does not supply independent human annotation or clinical qualification.
+Acceptance, evidence-integrity and safety/privacy reviews accepted the exact source and evidence at `b270145196a8a1e3219e5f1faeb69a523db67088` with no unresolved findings. Their attributed receipts are preserved unchanged in `panel/`; `panel/panel.json` binds all three roles to the source, tests and retained evidence. The acceptance reviewer independently reran all 25 synthetic tests in the shared environment (0.31s) and verified source/test Git identities before and after. The reviewer did not repeat the corpus audit. Agent review and shared-host test repetition do not supply independent human annotation or clinical qualification.

@@ -1,0 +1,95 @@
+{
+  "schema_version": "track12-three-role-panel-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 317,
+  "issue": 116,
+  "scope": "Separate pinned FOLIO author v0.0 TRAIN source acquisition and structural audit only",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "reviewed_head_sha": "b270145196a8a1e3219e5f1faeb69a523db67088",
+  "reviewed_tree_sha": "0606eb2ef84f125907afeda6bb868c798bfe9db9",
+  "source": {
+    "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+    "git_blob_sha": "5b1b153ce78acccc9e9f3f833ea2fad16f8e6506",
+    "sha256": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+  },
+  "tests": {
+    "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py",
+    "git_blob_sha": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+    "sha256": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+  },
+  "reviews": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root",
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/panel/acceptance.json",
+      "git_blob_sha": "ca1ee5c3fb5cf17a3e1e062b281fd9df46ecb544",
+      "unresolved_findings": 0,
+      "disposition": "accepted_with_stated_scientific_and_receiving_limits"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/support",
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/panel/evidence-integrity.json",
+      "git_blob_sha": "7c442171234c3c526318a49a3f4e9d58a7415ffa",
+      "unresolved_findings": 0,
+      "disposition": "scoped_structural_audit_acceptance"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/dataset_admission",
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/panel/safety-privacy.json",
+      "git_blob_sha": "b98132d881878eb73cc3810a003e99e346e1c9d9",
+      "unresolved_findings": 0,
+      "disposition": "scoped_structural_audit_acceptance"
+    }
+  ],
+  "review_receipts_preserved_unchanged": true,
+  "publication_change": "Append attributed reviews/panel and clarify README spacing/review status only. Source, tests, frozen manifest and all prior execution receipts remain byte-identical.",
+  "validation": {
+    "author": "/root/scoring",
+    "retained_red": "3cf95267cfb3b05ed4fa13beec9eab31e1cd4508",
+    "normal_tests": 25,
+    "optimized_tests": 25,
+    "combined_coverage_percent": 98.9795918367347,
+    "strict": {
+      "tool": "basedpyright",
+      "version": "1.40.2",
+      "explicit_files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0
+    },
+    "scoped_gates": "Ruff check/format, ty, project-configured production Bandit and Vulture confidence80 exit0.",
+    "author_validation_blob": "05e7cc13d1e3af42161e4493dcf398d463528561",
+    "independent_agent_test_rerun": {
+      "reviewer": "/root",
+      "tests": 25,
+      "pytest_reported_seconds": 0.31,
+      "exit_code": 0,
+      "source_test_hashes_unchanged": true,
+      "scope": "Synthetic tests in shared existing environment; no reviewer corpus/model/solver execution."
+    },
+    "full_file_audit": {
+      "planned": 1,
+      "attempted": 1,
+      "completed": 1,
+      "failed": 0,
+      "rows": 1004,
+      "declared_stories": 340,
+      "source_script_unchanged": true,
+      "aggregate_receipt_blob": "296fed0804128bd0bcf4534259ac1604d4cde795"
+    }
+  },
+  "remaining_prerequisites": [
+    "Explicit reference-anomaly policy for missing conclusion formulas, cardinality mismatches and blank fields.",
+    "Independent semantic label/formalization qualification and authoritative family/cross-split independence.",
+    "Separate collection/evaluation admission; no admission flag is changed here.",
+    "Authoritative mapping of the selected Hugging Face mirror and separately authorized corrected-v2 access if those conditions are used.",
+    "Full repository/platform/mutation/current-head hosted receiving gates, independent human/clinical validation and integration."
+  ],
+  "independence": "Different author/reviewer agents share parent context, model class and existing local environment. Related design authorship is disclosed inside each review. This panel is not independent human review.",
+  "protected_work": "PRs289–291, all frozen studies/registry/admission data, shared contracts, dependencies and repository protections remain unchanged.",
+  "merge_performed": false
+}
