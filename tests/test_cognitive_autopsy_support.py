@@ -264,7 +264,7 @@ def test_exact_binding_mutations_are_unresolved(field: str) -> None:
 
 def test_unavailable_and_missing_references_are_opaque() -> None:
     raw = case((POSITIVE, NEGATIVE), late_last=True)
-    outputs = []
+    outputs: list[list[JsonObject]] = []
     for eid in ("event-1", "not-a-source"):
         claims = claim(raw)
         claims[0]["citations"] = [{"event_id": eid, "evidence": {"text": "hidden"}}]

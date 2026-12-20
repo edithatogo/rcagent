@@ -1,28 +1,24 @@
-# CAW09 support validation evidence
+# CAW09 semantic support engineering evidence — 20 December 2026
 
-These are synthetic engineering checks for issue #116 and PR #292. The adapter adds scoped three-way support assessment using the existing D3 boundary. No model was executed, no empirical calibration was performed and no clinical data or frozen PR #289–291 study was used or changed.
+The exact final code and test blobs are recorded in `validation-typing-final.json`. This opt-in adapter reuses D3 and distinguishes source membership from controlled/supplied semantic support; it is not a qualified clinical or neural verifier.
 
-## Exact executed source
+## Observed final validation
 
-The final formatted production blob is `d299cb8fa601a465beda695b3c9d592924847df3`; the tested fixture blob is `4e9f194949fb75f8bea78f9c7c91070f2928a0c7`. The current validation receipt binds those exact bytes. Ruff formatting/import sorting followed the reviewed implementation. The original review records remain unchanged and retain their exact reviewed revisions.
+- 61 focused synthetic tests passed in 14.85 seconds.
+- Combined statement/branch coverage is 93.731343% (219/229 statements, 95/106 branches); the existing 90% floor is unchanged.
+- Ruff check/format, ty, Bandit and Vulture passed.
+- Correct basedpyright 1.40.2 public launcher `index.js`: two files, zero errors and zero warnings, 5.346 seconds.
+- The retained first correct strict run found seven diagnostics. Existing TypeGuards now precede exact builtin-type checks, a redundant string check is removed, and the test accumulator is annotated. No admission assertion, configuration, baseline or dependency was relaxed.
+- Full coverage JSON, raw red/final strict JSON, focused stdout and commands are retained here.
 
-| Check | Observed result |
-| --- | --- |
-| Focused synthetic tests | 61 passed, 1 inherited-plugin warning, 6.29 seconds |
-| Combined statement and branch coverage | 93.731343%; unchanged 90% gate passed |
-| Statements / branches covered | 219/229 and 95/106 |
-| Ruff check / format | Passed after fixing one test import-format finding |
-| ty | Passed |
-| Bandit / Vulture at 80% confidence | Passed |
-| Basedpyright | Exit 137, no diagnostics; no strict pass inferred |
-| Hosted current-head quality gates | Separate pending result |
+## Evidence history and review
 
-`validation-status.json` and `pytest-final-output.log` retain the earlier actual 61-pass run and preceding fixture failure. `validation-formatted-source.json` and `pytest-formatted-source.log` retain the later coverage run and scoped gate results. Earlier interrupted checks remain recorded; later successful executions do not rewrite their history. The temporary detailed coverage JSON was lost before retrieval when the executor disconnected; the complete coverage stdout and observed aggregate remain.
+`validation-status.json` retains the first real fixture failure and the corrected61-pass result. `validation-formatted-source.json` and its logs retain the subsequent formatted-source checks and historical wrong-launcher exit137; those failures have not been relabelled successful. `validation-typing-final.json` supplies the final exact-source receipt.
 
-## Review
+Three separately attributed agent roles and their original findings remain unchanged in `panel/`. The source defects involving cited witnesses, escaped-byte budgeting and withheld diagnostic fingerprints were repaired. Final typing followups are additive; panel attribution is separate from author-observed runtime results. Agent reviews can share correlated errors and are not independent human review.
 
-The panel contains separately attributed acceptance, safety/privacy and evidence-integrity agent reviews. Findings about borrowing uncited support, escaped-byte budgeting and diagnostic fingerprint leakage were fixed. An executed fixture failure was corrected by taking the exact admitted D3 citation. Production admission was not weakened.
+Current-head full hosted/receiving gates remain separate from these scoped results. No full repository suite pass is claimed.
 
-The three roles reviewed source boundaries and evidence, with their stated execution abstentions. Agent reviews can share errors and are not human clinical adjudication. `panel/aggregate.json` records the current disposition.
+## Scientific limits
 
-Engineering acceptance remains held for a successful strict basedpyright check and current-head hosted gates. The 61 overlapping checks are not independent scientific observations. Encoder/neuro-symbolic model qualification, held-out comparison and clinical validity remain separate empirical prerequisites.
+These are overlapping synthetic engineering tests, not independent scientific samples. No model was executed, empirical threshold calibration established, encoder/neural advantage measured, clinical truth certified or frozen study restarted. The exact comparison, admitted datasets and run prerequisites remain in the contract. No PR289–291 file/ref, repository protection, dependency or shared Track12 plan was changed.

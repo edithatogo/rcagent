@@ -33,7 +33,7 @@ def _budget(value: object) -> None:
             raise ValueError(_ERROR)
         if current is None or type(current) is bool:
             size += 5
-        elif type(current) is str and isinstance(current, str):
+        elif type(current) is str:
             if len(current) > 65_536:
                 raise ValueError(_ERROR)
             size += len(current.encode("utf-8")) * 6 + 2
@@ -41,10 +41,10 @@ def _budget(value: object) -> None:
             if not isfinite(current) or abs(current) > 2**63:
                 raise ValueError(_ERROR)
             size += 32
-        elif type(current) is list and is_array(current) and len(current) <= 512:
+        elif is_array(current) and type(current) is list and len(current) <= 512:
             pending.extend((child, depth + 1) for child in current)
             size += len(current) + 2
-        elif type(current) is dict and is_object(current) and len(current) <= 64:
+        elif is_object(current) and type(current) is dict and len(current) <= 64:
             for key, child in current.items():
                 if len(key) > 128:
                     raise ValueError(_ERROR)
@@ -57,13 +57,13 @@ def _budget(value: object) -> None:
 
 
 def _object(value: object, keys: set[str] | None = None) -> JsonObject:
-    if type(value) is not dict or not is_object(value) or (keys is not None and set(value) != keys):
+    if not is_object(value) or type(value) is not dict or (keys is not None and set(value) != keys):
         raise ValueError(_ERROR)
     return value
 
 
 def _rows(value: object, maximum: int = 64) -> list[JsonObject]:
-    if type(value) is not list or not is_array(value) or len(value) > maximum:
+    if not is_array(value) or type(value) is not list or len(value) > maximum:
         raise ValueError(_ERROR)
     return [_object(row) for row in value]
 
