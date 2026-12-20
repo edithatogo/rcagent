@@ -123,8 +123,8 @@ def _prepare(manifest: object, expected: object) -> tuple[JsonObject, list[JsonO
                 "retrospective_cutoff_utc",
             }
             or record["schema_version"] != "cognitive-autopsy-compartments-1.0"
-            or type(cutoff) is not str
             or not isinstance(cutoff, str)
+            or type(cutoff) is not str
             or len(cutoff) != 20
             or type(expected) is not str
         ):

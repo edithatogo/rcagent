@@ -1,27 +1,25 @@
-# CAW12 retrospective compartment evidence
+# CAW12 retrospective compartment preparation evidence — 20 December 2026
 
-New-file-only follow-up to PR #291 at `083a7b0e5df88a1dd81c5fecd00c245f72770f41`; current draft PR #302. The parent branch and its six-cell fixture are unchanged. This consumer prepares independent A / A+B / A+B+C inputs and eighteen planned slots for the one-family synthetic fixture.
+This new-file consumer is stacked on protected PR #291 exact parent `083a7b0e5df88a1dd81c5fecd00c245f72770f41`. It reuses the six-cell preparation and D3; it does not edit or execute the protected parent study.
 
-## Observed execution
+## Observed final engineering checks
 
-The test-only revision `66a52e1dff9c1fb0cc9e11815d3f20d867b399c1` actually failed collection because the new module was absent. After implementation, 21 checks passed in 3.03 seconds. The exact final formatted source and test blobs below passed again in 4.89 seconds.
+`validation-typing-final.json` binds the final source/test blobs, commands and full results. The final suite passed 21 tests in 20.25 seconds with 94.074074% combined coverage (97/101 statements, 30/34 branches); the 90% floor is unchanged. Ruff check/format, ty, Bandit and Vulture passed. Correct basedpyright 1.40.2 `index.js` analysed both files with zero errors/warnings in 4.410 seconds.
 
-| Check | Observed result |
-| --- | --- |
-| Focused tests | 21 passed, one inherited-plugin deprecation warning |
-| Combined statement/branch coverage | 94.074074%; unchanged 90% floor passed |
-| Covered statements / branches | 97/101 and 30/34 |
-| Ruff check and format | Passed after one import-format fix |
-| ty, Bandit, Vulture at 80% confidence | Passed |
-| Strict basedpyright, current-head hosted gates | Pending separate execution |
-| Three-role agent review | Requested on exact implementation; pending submissions |
+The first correct strict run reported three diagnostics. Existing cutoff checks were reordered for type narrowing and the malformed-manifest mutation tuple was annotated; no assertion, exact-type guard, baseline, configuration or dependency was relaxed. Raw strict red/final JSON, focused stdout and full coverage JSON are retained. Earlier missing-module TDD red and 21-pass formatted-source evidence remain unchanged in `validation.json` and their logs.
 
-Production blob: `b463060d90b11bcaf91a3eb986a1350886b5e55c`. Test blob: `dddd7d2df623f592b76af4195ae0e5a6fb96b8ed`. The machine receipt binds SHA-256 identities, actual commands, environment versions and retained output. The complete coverage JSON is retained.
+## Actual synthetic preparation
 
-## Interpretation and limits
+`observed-preparation.json` is a separate earlier execution bound to exact original implementation/test SHA256s. It prepared 18 planned slots (six condition cells times A, A+B and A+B+C), all 18 unattempted, 14 distinct producer inputs and zero model calls. Identical original A evidence remains identical rather than receiving a hidden factor label. These counts are preparation observations, not judgment scores, independent scientific cases or demonstrated runtime isolation.
 
-The original A packet and cutoff stay intact. C sources are removed before A+B replay, and hidden C changes cannot affect its bytes or hashes. Appraisal labels are caller declarations. Mixed appraisal/non-appraisal source identities and later changes to A are rejected by this intentionally restrictive synthetic contract.
+## Review and receiving
 
-All eighteen slots remain unattempted; no model, judge or empirical study was run. Fresh namespaces are planned requirements, not observed runtime isolation. A separately frozen field rubric, authorised model tuple and actual complete run ledger remain prerequisites for judgment experiments. These overlapping engineering checks do not establish clinical validity or independent family precision.
+The three unchanged agent-role submissions are in `panel/`; they found no source-level acceptance, evidence-integrity or safety/privacy issue in the bounded contract. Final typing addenda are separate from author runtime receipts. Agent review is not independent human or clinical review.
 
-No existing PR #289–291 source, fixture, workflow, study, protection or shared Track 12 metadata/plan is changed. Receiving agents own integration and protected merging.
+Current-head full hosted/receiving gates remain separate from scoped validation. Full repository testing is not claimed. Integration agents own receiving and protected merging; this branch does not merge or prune.
+
+## Scientific boundaries
+
+A always remains the original contemporaneous packet. B/C are separately labelled retrospective additions. Appraisal/non-appraisal source sharing, cross-compartment provenance and later revision/removal of A are rejected; this deliberately restrictive synthetic boundary is not a general HDC text partitioner. Unknown availability stays withheld.
+
+A field-level rubric, selected method/run tuple, complete observed judgments and independent session/cache evidence remain prerequisites for CAW12 empirical scoring. No model or clinical data was used and no frozen study was restarted. Protected PRs 289–291, shared Track 12 plans, dependencies and repository protections remain unchanged.

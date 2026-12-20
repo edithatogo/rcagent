@@ -299,11 +299,12 @@ def test_stale_outer_fingerprint_rejected() -> None:
 
 
 def test_extra_fields_and_unbounded_profile_rejected() -> None:
-    for mutation in (
+    mutations: tuple[JsonObject, ...] = (
         {"hidden_answer": "secret"},
         {"retrospective_cutoff_utc": "x" * 100_000},
         {"conditions": []},
-    ):
+    )
+    for mutation in mutations:
         manifest = fixture()
         manifest.update(mutation)
         with pytest.raises(ValueError, match="^" + ERROR + "$"):
