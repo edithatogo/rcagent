@@ -1,0 +1,56 @@
+{
+  "schema_version": "caw12-compartments-acceptance-typing-followup-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "prior_review_blob_sha": "87b3b1deeae78c9dd75946426ae5432b8d433992",
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false
+  },
+  "reviewed_revision": "69f9e0c4475f2a0f557846310337924964ca156f",
+  "reviewed_tree": "388d69b2b0d538d2957086a376ac3a113c68a266",
+  "input_blobs": {
+    "tools/cognitive_autopsy_compartments.py": "c72473a2f982553cacf1fdf06a606d505f32ecea",
+    "tests/test_cognitive_autopsy_compartments.py": "6ab504c3a21be5bb1e3bd8d68d6571e70f934acd"
+  },
+  "instructions": "Inspect exact narrow typing repair without weakening immutable A evidence, retrospective boundaries, controls or dispatch denominators.",
+  "method": "Read exact GitHub source/test diff. The production change only reorders the two pre-existing string guards; tests add a JsonObject tuple annotation to the same three malformed mutations.",
+  "findings": [],
+  "disagreement": [],
+  "observations": [
+    "Both isinstance str and exact str checks remain, as do the 20-character UTC limit, chronology validation and input fingerprints.",
+    "D3 replay, exact A-preservation, source-version appraisal boundaries, relation/amendment rejection and A/AB/ABC producer projection are unchanged.",
+    "The same 18 planned slots and condition-blind identical inputs are retained; no run/model/isolation claim was introduced.",
+    "No type configuration, suppressions, coverage exclusion, dependency or protected #291 source changed."
+  ],
+  "execution_attribution": {
+    "observer": "/root/support",
+    "reported_tests_passed": 21,
+    "reported_combined_coverage_percent": 94.07407407407408,
+    "reported_strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 4.41
+    },
+    "reported_preparation": {
+      "planned": 18,
+      "unattempted": 18,
+      "distinct_inputs": 14,
+      "model_calls": 0
+    },
+    "reviewer_rerun": false
+  },
+  "disposition": "Original scoped acceptance extends to exact typing successor. No new finding; full receiving and CAW12 empirical rubric/method/run prerequisites remain open.",
+  "abstentions": [
+    "No root runtime rerun or full hosted pass.",
+    "No outcome/availability effect, clinical adequacy, actual isolation or independent family inference."
+  ],
+  "limitations": [
+    "Attribution remains agent review with shared-error risk, not human clinical validation."
+  ]
+}
