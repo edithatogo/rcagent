@@ -1,0 +1,166 @@
+/** Source-bound presentation only; canonical semantics remain with the Python projection. */
+import type { Mermaid } from 'mermaid';
+import { isXmlText, LIMITS } from './parser.js';
+import { KINDS } from './model.js';
+import { assertStandaloneSvg, renderStandaloneInvestigationDiagram } from './standalone.js';
+
+export interface CanonicalView {
+  schema_version: 'investigation-view-1';
+  method: string;
+  profile: string;
+  record_fingerprint: string;
+  input_fingerprint: string;
+  data_class: 'generated_synthetic';
+  mermaid: string;
+  reading: Record<string, unknown>;
+  reading_json: string;
+  limitations: string[];
+  view_fingerprint: string;
+}
+
+const MAX_BYTES = 2 * 1024 * 1024;
+const HASH = /^sha256:[0-9a-f]{64}$/u;
+const FIELDS = ['schema_version', 'method', 'profile', 'record_fingerprint', 'input_fingerprint',
+  'data_class', 'mermaid', 'reading', 'reading_json', 'limitations', 'view_fingerprint'].sort();
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function object(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value) &&
+    (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+}
+
+function fail(message: string): never { throw new Error(`Canonical view: ${message}`); }
+
+/** Bound depth and preserve only ordinary JSON values before serialising untrusted input. */
+function json(value: unknown, depth = 0, ancestors = new Set<object>()): void {
+  if (depth > 32) fail('JSON nesting exceeds limit');
+  if (value === null || typeof value === 'boolean') return;
+  if (typeof value === 'number') { if (!Number.isFinite(value)) fail('nonfinite number'); return; }
+  if (typeof value === 'string') { if (!isXmlText(value) || value.length > MAX_BYTES) fail('invalid or oversized text'); return; }
+  if (!Array.isArray(value) && !object(value)) fail('ordinary JSON values required');
+  if (ancestors.has(value)) fail('cyclic JSON');
+  ancestors.add(value);
+  const values = Array.isArray(value) ? value : Object.entries(value).flatMap(([key, child]) => [key, child]);
+  if (values.length > 32_768) fail('too many JSON elements');
+  for (const child of values) json(child, depth + 1, ancestors);
+  ancestors.delete(value);
+}
+
+function equal(left: unknown, right: unknown): boolean {
+  if (Object.is(left, right)) return true;
+  if (Array.isArray(left) && Array.isArray(right)) return left.length === right.length && left.every((child, index) => equal(child, right[index]));
+  if (!object(left) || !object(right)) return false;
+  const keys = Object.keys(left).sort(), other = Object.keys(right).sort();
+  return keys.length === other.length && keys.every((key, index) => key === other[index] && equal(left[key], right[key]));
+}
+
+/** Exact reading_json bytes retain Python numeric spelling; the digest envelope has strings only. */
+export async function validateCanonicalView(value: unknown): Promise<CanonicalView> {
+  json(value);
+  if (!object(value) || Object.keys(value).sort().join('|') !== FIELDS.join('|')) fail('fields are invalid');
+  if (new TextEncoder().encode(JSON.stringify(value)).length > MAX_BYTES) fail('payload exceeds byte limit');
+  if (value.schema_version !== 'investigation-view-1' || value.data_class !== 'generated_synthetic') fail('unsupported schema or data class');
+  for (const key of ['method', 'profile']) {
+    if (typeof value[key] !== 'string' || !value[key].trim() || value[key].length > 128) fail('method or profile is invalid');
+  }
+  for (const key of ['record_fingerprint', 'input_fingerprint', 'view_fingerprint']) {
+    if (typeof value[key] !== 'string' || !HASH.test(value[key])) fail('fingerprint is invalid');
+  }
+  if (typeof value.mermaid !== 'string' || new TextEncoder().encode(value.mermaid).length > LIMITS.sourceBytes) fail('diagram source is invalid or oversized');
+  if (typeof value.reading_json !== 'string' || !object(value.reading)) fail('reading record is invalid');
+  if (!Array.isArray(value.limitations) || value.limitations.length > 64 ||
+      !value.limitations.every((item: unknown) => typeof item === 'string' && item.trim() && item.length <= 2_000)) fail('limitations are invalid');
+  let reading: unknown;
+  try { reading = JSON.parse(value.reading_json); } catch { fail('reading_json is invalid'); }
+  json(reading);
+  if (!object(reading) || !equal(value.reading, reading)) fail('reading and reading_json differ');
+  const envelope = Object.fromEntries(Object.keys(value).sort().filter(key => key !== 'reading' && key !== 'view_fingerprint').map(key => [key, value[key]]));
+  const bytes = new TextEncoder().encode(JSON.stringify(envelope));
+  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  if (value.view_fingerprint !== `sha256:${digest}`) fail('content fingerprint mismatch');
+  // Every field has been checked; return a detached JSON object to prevent caller mutation.
+  return JSON.parse(JSON.stringify(value)) as CanonicalView;
+}
+
+/** Generated native flowcharts are the only additional syntax admitted by this host. */
+export function canonicalSourceKind(source: string): 'flowchart' | 'extension' {
+  if (!isXmlText(source) || new TextEncoder().encode(source).length > LIMITS.sourceBytes ||
+      /%%\s*\{|^\s*---(?:\s|$)/mu.test(source)) fail('source configuration or invalid text');
+  if (/(?:^|[\n;])\s*(?:click|style|classDef|class|linkStyle)\b/iu.test(source) ||
+      /@\s*\{|<\/?[A-Za-z!]|\x60|!\[/u.test(source)) fail('active or styled source is unsupported');
+  const first = source.split(/\r?\n/u).map(line => line.trim()).find(line => line && !line.startsWith('%%'));
+  if (/^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')) return 'flowchart';
+  if (KINDS.some(kind => first === `${kind}-beta` || first?.startsWith(`${kind}-beta `))) return 'extension';
+  return fail('unsupported diagram syntax');
+}
+
+export async function renderCanonicalView(
+  mermaid: Mermaid, id: string, input: unknown, theme: 'default' | 'dark' = 'default',
+): Promise<{ svg: string; diagramType: string; view: CanonicalView }> {
+  if (!/^[A-Za-z][A-Za-z0-9_-]{0,127}$/u.test(id) || !['default', 'dark'].includes(theme)) fail('invalid diagram ID or theme');
+  const view = await validateCanonicalView(input);
+  const kind = canonicalSourceKind(view.mermaid);
+  let result: { svg: string; diagramType: string };
+  if (kind === 'extension') {
+    result = await renderStandaloneInvestigationDiagram(mermaid, id, view.mermaid, theme);
+  } else {
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme, themeCSS: '',
+      maxEdges: 256, maxTextSize: LIMITS.sourceBytes,
+      flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'linear', wrappingWidth: 320 },
+      themeVariables: { fontFamily: 'Arial, sans-serif', fontSize: '16px',
+        primaryColor: theme === 'dark' ? '#172554' : '#eff6ff',
+        primaryTextColor: theme === 'dark' ? '#f8fafc' : '#111827',
+        primaryBorderColor: theme === 'dark' ? '#94a3b8' : '#475569',
+        secondaryColor: theme === 'dark' ? '#1e293b' : '#f8fafc',
+        secondaryTextColor: theme === 'dark' ? '#f8fafc' : '#111827',
+        secondaryBorderColor: theme === 'dark' ? '#94a3b8' : '#475569',
+        tertiaryColor: theme === 'dark' ? '#0f172a' : '#ffffff',
+        tertiaryTextColor: theme === 'dark' ? '#f8fafc' : '#111827',
+        tertiaryBorderColor: theme === 'dark' ? '#94a3b8' : '#475569',
+        lineColor: theme === 'dark' ? '#cbd5e1' : '#334155',
+        textColor: theme === 'dark' ? '#f8fafc' : '#111827',
+        edgeLabelBackground: theme === 'dark' ? '#0b1120' : '#ffffff',
+        clusterBkg: theme === 'dark' ? '#0f172a' : '#f1f5f9',
+        clusterBorder: theme === 'dark' ? '#94a3b8' : '#475569' } });
+    const parsed = await mermaid.parse(view.mermaid);
+    if (!parsed || parsed.diagramType !== 'flowchart-v2') fail('native parser identity mismatch');
+    const rendered = await mermaid.render(id, view.mermaid);
+    result = { svg: rendered.svg, diagramType: parsed.diagramType };
+  }
+  if (/<!doctype|<\?/iu.test(result.svg)) fail('SVG document instructions are unsupported');
+  const document = new window.DOMParser().parseFromString(result.svg, 'image/svg+xml');
+  if (document.querySelector('parsererror')) fail('malformed rendered SVG');
+  assertStandaloneSvg(document);
+  const svg = document.documentElement;
+  const box = (svg.getAttribute('viewBox') ?? '').trim().split(/[\s,]+/u).map(Number);
+  if (box.length !== 4 || !box.every(Number.isFinite) || (box[2] ?? 0) <= 0 || (box[3] ?? 0) <= 0) fail('SVG has no finite positive viewBox');
+  if (kind === 'flowchart') {
+    const background = document.createElementNS(SVG_NS, 'rect');
+    background.setAttribute('x', String(box[0])); background.setAttribute('y', String(box[1]));
+    background.setAttribute('width', String(box[2])); background.setAttribute('height', String(box[3]));
+    background.setAttribute('fill', theme === 'dark' ? '#0b1120' : '#ffffff');
+    background.setAttribute('data-background', 'canonical'); svg.prepend(background);
+  }
+  svg.setAttribute('width', String(box[2]));
+  svg.setAttribute('height', String(box[3]));
+  svg.setAttribute('style', `max-width:none;width:${box[2]}px;height:${box[3]}px`);
+  let title: Element | null = svg.querySelector('title');
+  if (!title) { title = document.createElementNS(SVG_NS, 'title'); svg.prepend(title); }
+  if (!title.textContent?.trim()) title.textContent = `${view.method} — generated synthetic investigation view`;
+  title.setAttribute('id', `${id}-canonical-title`);
+  svg.setAttribute('role', 'graphics-document document');
+  svg.setAttribute('aria-labelledby', `${id}-canonical-title`);
+  const description = document.createElementNS(SVG_NS, 'desc');
+  description.setAttribute('id', `${id}-canonical-description`);
+  description.textContent = ['Source-bound synthetic representation; supplied relationships do not demonstrate causation.', ...view.limitations].join(' ');
+  svg.append(description);
+  svg.setAttribute('aria-describedby', `${id}-canonical-description`);
+  const metadata = document.createElementNS(SVG_NS, 'desc');
+  metadata.setAttribute('data-canonical-view', 'true');
+  metadata.textContent = JSON.stringify(view);
+  svg.append(metadata);
+  assertStandaloneSvg(document);
+  const serialized = new window.XMLSerializer().serializeToString(svg);
+  if (new TextEncoder().encode(serialized).length > 8 * MAX_BYTES) fail('rendered SVG exceeds byte limit');
+  return { svg: serialized, diagramType: result.diagramType, view };
+}
