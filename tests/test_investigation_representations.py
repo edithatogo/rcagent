@@ -20,9 +20,20 @@ def record() -> JsonObject:
 
 def test_action_projection_preserves_states_contrary_withdrawn_and_balancing_evidence() -> None:
     source = record()
-    object_rows(source["actions"])[0].update(status="implemented", effectiveness_state="ineffective", implementation_evidence_ids=["evidence-policy"])
+    object_rows(source["actions"])[0].update(
+        status="implemented",
+        effectiveness_state="ineffective",
+        implementation_evidence_ids=["evidence-policy"],
+    )
     object_rows(source["evidence"])[0]["custody_state"] = "withdrawn"
-    source["outcomes"] = [{"outcome_id": "balancing-1", "kind": "balancing", "status": "harm_detected", "evidence_ids": ["evidence-outcome"]}]
+    source["outcomes"] = [
+        {
+            "outcome_id": "balancing-1",
+            "kind": "balancing",
+            "status": "harm_detected",
+            "evidence_ids": ["evidence-outcome"],
+        }
+    ]
     before = deepcopy(source)
     view = project_actions(source, expected_fingerprint=fingerprint(source))
     assert source == before
@@ -78,10 +89,12 @@ def test_nonfinite_values_and_unknown_fields_fail() -> None:
 
 
 def test_label_payload_remains_literal_and_ids_are_generated() -> None:
-    output = flowchart("Synthetic", [("arbitrary-id", 'a\"]\nclick n0 "https://example.invalid" %%{init: {}}')], [])
+    output = flowchart(
+        "Synthetic", [("arbitrary-id", 'a"]\nclick n0 "https://example.invalid" %%{init: {}}')], []
+    )
     assert 'n0["' in output
     assert "arbitrary-id" not in output
-    assert '\nclick' not in output
+    assert "\nclick" not in output
     assert "%%{" not in output
 
 
@@ -114,16 +127,20 @@ def test_replay_rejects_rehashed_envelope_with_wrong_contract_or_source() -> Non
     ):
         changed: JsonObject = {**original, field: value}
         changed["view_fingerprint"] = fingerprint(
-            {key: value for key, value in changed.items() if key not in {"reading", "view_fingerprint"}}
+            {
+                key: value
+                for key, value in changed.items()
+                if key not in {"reading", "view_fingerprint"}
+            }
         )
         assert not verify_view(changed)
 
 
 @pytest.mark.parametrize("value", [9007199254740992, -0.0, float("inf")])
-def test_noninteroperable_numbers_are_rejected(value: int | float) -> None:
+def test_noninteroperable_numbers_are_rejected(value: float) -> None:
     source = record()
     source["version"] = value
-    with pytest.raises(ValueError, match="finite|interoperable"):
+    with pytest.raises(ValueError, match=r"finite|interoperable"):
         project_actions(source, expected_fingerprint=fingerprint(source))
 
 
@@ -143,22 +160,57 @@ def test_large_reading_round_trip_and_exact_edge_boundary() -> None:
 def test_stored_supersession_and_review_roles_remain_connected() -> None:
     source = record()
     object_rows(source["statements"])[1]["supersedes"] = ["statement-context"]
-    source["reviews"] = [{
-        "review_id": "review-synthetic",
-        "review_type": "other",
-        "reviewer_role_ids": ["role-reviewer"],
-        "statement_ids": ["statement-queue"],
-        "status": "planned",
-    }]
+    source["reviews"] = [
+        {
+            "review_id": "review-synthetic",
+            "review_type": "other",
+            "reviewer_role_ids": ["role-reviewer"],
+            "statement_ids": ["statement-queue"],
+            "status": "planned",
+        }
+    ]
     view = project_actions(source, expected_fingerprint=fingerprint(source))
     relationships = object_rows(view["reading"]["relationships"])
-    assert {"from_id": "statement-queue", "to_id": "statement-context", "meaning": "field supersedes"} in relationships
-    assert {"from_id": "review-synthetic", "to_id": "statement-queue", "meaning": "field statement_ids"} in relationships
-    assert {"from_id": "review-synthetic", "to_id": "role-reviewer", "meaning": "field reviewer_role_ids"} in relationships
+    assert {
+        "from_id": "statement-queue",
+        "to_id": "statement-context",
+        "meaning": "field supersedes",
+    } in relationships
+    assert {
+        "from_id": "review-synthetic",
+        "to_id": "statement-queue",
+        "meaning": "field statement_ids",
+    } in relationships
+    assert {
+        "from_id": "review-synthetic",
+        "to_id": "role-reviewer",
+        "meaning": "field reviewer_role_ids",
+    } in relationships
     assert "provenance author_role_id" in view["mermaid"]
 
 
 def test_committed_browser_fixture_is_an_exact_python_projection() -> None:
-    path = Path(__file__).parents[1] / "packages/mermaid-investigation-diagrams/examples/canonical/action_traceability.json"
+    path = (
+        Path(__file__).parents[1]
+        / "packages/mermaid-investigation-diagrams/examples/canonical/action_traceability.json"
+    )
     value: object = json.loads(path.read_text(encoding="utf-8"))
     assert verify_view(value)
+
+
+def test_replay_rejects_boolean_number_type_drift() -> None:
+    source = record()
+    view = project_actions(source, expected_fingerprint=fingerprint(source))
+    view["reading"]["effectiveness_inferred_from_completion"] = 0
+    assert not verify_view(view)
+
+
+def test_empty_projection_and_container_limits_match_consumer() -> None:
+    with pytest.raises(ValueError, match="at least one declared entity"):
+        flowchart("Empty", [], [])
+    source = record()
+    object_rows(source["evidence"])[0]["redaction"] = {"synthetic_values": [None] * 32_768}
+    assert verify_view(project_actions(source, expected_fingerprint=fingerprint(source)))
+    object_rows(source["evidence"])[0]["redaction"] = {"synthetic_values": [None] * 32_769}
+    with pytest.raises(ValueError, match="container exceeds element limit"):
+        project_actions(source, expected_fingerprint=fingerprint(source))

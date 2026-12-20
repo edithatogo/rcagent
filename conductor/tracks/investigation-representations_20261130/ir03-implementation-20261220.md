@@ -60,33 +60,61 @@ technology use is not established by source inspection.
 
 Three separate agent roles reviewed source commit
 9936b22121a47d47ef56a398eb77cd16c9aa81b1: acceptance/method semantics,
-evidence integrity and safety/privacy/accessibility. The reviewers returned
-concrete findings. The subsequent repair addresses visible statement
-withdrawal, missing typed references, inconsistent budgets, numeric fidelity,
-semantic replay, caller-owned mutation across digest validation, missing
-browser-fixture gates and exported reading accessibility.
+evidence integrity and safety/privacy/accessibility. All three inspected the
+repair a08afa9e7feb7fd3a0dd1d4be3e7c84e56fdfe6f. This is separate-role agent
+review, not a claim of independent model families or independent human review.
 
-The bounded actual Python projection was executed from exact prepared source
-and pinned-base evidence-core/interface/schema files in an isolated temporary
-directory. It passed deterministic replay, no-input-mutation, preservation of
-implemented/ineffective/withdrawn/contradictory/balancing-harm states, and four
-modified-envelope rejection probes. That run produced the committed browser
-fixture. This is a smoke check, not the pytest, strict-type or browser suite.
+| Finding | Disposition in this candidate |
+| --- | --- |
+| Statement withdrawal hidden beside reviewed provenance | Explicit visible withdrawal/late states; regression and fixture |
+| Incomplete canonical typed and provenance references | Reused REFERENCE_TARGETS plus provenance source/author/reviewer roles |
+| Graph, source, reading and final-envelope limits inconsistent | Shared 160-node/256-edge, source and envelope limits |
+| Empty graphs admitted only by Python | Both producer and consumer reject empty graphs |
+| Per-container cardinality admitted only by Python | Matching 32768-array-entry/16384-object-key bounds |
+| Numeric spelling and JavaScript fidelity | Preserved reading_json; reject unsafe magnitude and negative zero |
+| Checksum-only semantic acceptance | Source replay and exact canonical-byte comparison |
+| Boolean/numeric equality accepted by Python dictionary equality | Exact JSON-type regression and canonical-byte replay |
+| Caller-owned object changes during async validation | Detached snapshot before awaiting digest |
+| Missing fixtures silently remove browser coverage | Required committed Python-produced fixture |
+| Export lacks complete accessible reading | Referenced description, source metadata and reading panel |
+
+The bounded Python projection was executed against pinned-base
+evidence-core/interface/schema files. It preserved input immutability,
+deterministic replay, implementation/effectiveness separation, withdrawal,
+contradictory relationships and balancing harm; four modified-envelope probes
+were rejected. That execution produced the committed browser fixture.
+
+The subsequent focused execution completed **21 pytest cases** (one upstream
+AnyIO pytest deprecation warning), Ruff checks and formatting, and ty checks
+for both changed Python files. Repeated execution of the same cases is not
+counted as additional coverage. Actual interpreter: Python 3.12.16; pytest
+9.2.0, Ruff 0.17.4, jsonschema 4.26.0 and ty 0.0.108. These were scoped temporary
+dependencies, not the complete repository's locked validation environment.
+
+Executed Python source SHA-256:
+- tools/investigation_representations.py:
+  963ab563c7ecef4e08c731cd9c530a843226eec8556d3b8d54555e574abeebfe
+- tests/test_investigation_representations.py:
+  6a5b8da952af4c37271190c638dcd73571fc43ae6ca85448e38fa794328116d6
 
 The persistent workspace filled and temporary workspaces repeatedly reset.
-Locked npm and focused Python dependency installation completed in earlier
-temporary checkouts, but those installations were lost. A later scoped pytest
-attempt could not start because the execution server returned HTTP 502.
-Do not count tool installation, prepared tests or earlier hosted receipts as
-current execution evidence.
+The latest npm installation and basedpyright process were interrupted by an
+execution-service disconnect (exit 137 and 247 respectively); neither is a
+passing result. Actual Node, browser and full-repository validation remain
+unestablished for this candidate. Earlier hosted receipts do not qualify it.
 
 The browser suite requires the Python-produced fixture to exist. Missing
-fixtures fail rather than remove coverage. Its intended checks include the
-existing three viewport presentations, both themes, actual SVG geometry,
-contrast, visible withdrawal/effectiveness states, keyboard access and export
-reimport. Genuine hosted execution is required; the original guard is intact.
-Current-head CI and a second review of the repairs are still pending at this
-preparation stage.
+fixtures fail rather than remove coverage. Prepared checks include three
+viewport presentations (the enlarged presentation uses CSS zoom), both
+themes, actual SVG geometry, contrast, visible withdrawal/effectiveness states,
+keyboard access and same-host export reimport. These do not establish every
+SVG viewer or actual assistive-technology use. Genuine hosted execution is
+required and the original guard is intact. The earlier candidate's Quality
+and Mermaid workflow runs remained queued when inspected.
+
+A final targeted review must confirm the last admission corrections at the
+published revision. Source review and scoped passing Python checks do not
+replace current-head browser and full validation gates.
 
 ## Delivery boundary
 

@@ -54,7 +54,9 @@ def _json_values(value: object, depth: int = 0) -> None:
             or not math.isfinite(value)
             or (isinstance(value, float) and value == 0 and math.copysign(1, value) < 0)
         ):
-            raise ValueError("representation requires finite interoperable numbers without negative zero")
+            raise ValueError(
+                "representation requires finite interoperable numbers without negative zero"
+            )
         return
     if isinstance(value, str):
         if any(
@@ -69,9 +71,13 @@ def _json_values(value: object, depth: int = 0) -> None:
             raise ValueError("representation requires valid XML/UTF-8 text")
         return
     if is_array(value):
+        if len(value) > 32_768:
+            raise ValueError("representation JSON container exceeds element limit")
         for child in value:
             _json_values(child, depth + 1)
     elif is_object(value):
+        if len(value) > 16_384:
+            raise ValueError("representation JSON container exceeds element limit")
         for key, child in value.items():
             _json_values(key, depth + 1)
             _json_values(child, depth + 1)
@@ -160,6 +166,8 @@ def flowchart(
     nodes: list[tuple[str, str]],
     edges: list[tuple[str, str, str]],
 ) -> str:
+    if not nodes:
+        raise ValueError("representation requires at least one declared entity")
     if len(nodes) > MAX_NODES or len(edges) > MAX_EDGES:
         raise ValueError("representation exceeds node or relationship limit; select a smaller view")
     ids = {identity: f"n{index}" for index, (identity, _) in enumerate(nodes)}
@@ -240,7 +248,7 @@ def verify_view(view: object) -> bool:
             reading.get("canonical_record"),
             expected_fingerprint=record_fingerprint,
         )
-        return view == expected
+        return canonical_bytes(view) == canonical_bytes(dict(expected))
     except (ValueError, TypeError, RecursionError, OverflowError):
         return False
 
@@ -288,15 +296,12 @@ def project_actions(
         if is_object(provenance):
             for key in ("source_id", "author_role_id", "reviewer_role_id"):
                 if key in provenance:
-                    links.append(
-                        (identifier, text(provenance[key], key), f"provenance {key}")
-                    )
+                    links.append((identifier, text(provenance[key], key), f"provenance {key}"))
     reading: JsonObject = {
         "canonical_record": source,
         "interface_receipt_sha256": interface["receipt_sha256"],
         "relationships": [
-            {"from_id": start, "to_id": end, "meaning": meaning}
-            for start, end, meaning in links
+            {"from_id": start, "to_id": end, "meaning": meaning} for start, end, meaning in links
         ],
         "effectiveness_inferred_from_completion": False,
         "causal_effect_estimated": False,
