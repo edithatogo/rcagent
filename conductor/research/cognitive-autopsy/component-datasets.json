@@ -1,10 +1,10 @@
 {
-  "register_version": "0.6.0",
+  "register_version": "0.7.0",
   "status": "candidates_with_scoped_development_admission",
   "checked_on": "2026-12-20",
-  "scope": "Component candidates and scoped development admissions; the 20 December document increment adds a complete PubTables filelist/source-ID audit and explicit document/OCR rights findings. No collection-level or unseen-model benchmark admission.",
-  "raw_data_included": false,
-  "downloaded_dataset_count": 3,
+  "scope": "Component candidates and scoped development admissions, including eight original IAM handwritten line images for noncommercial research. No collection-level admission, unseen-model benchmark or clinical qualification.",
+  "raw_data_included": true,
+  "downloaded_dataset_count": 4,
   "admitted_dataset_ids": [],
   "qualified_capabilities": [],
   "admission_requirements": [
@@ -1578,6 +1578,159 @@
       "selected_revision": null,
       "sha256": null,
       "admitted": false
+    },
+    {
+      "dataset_id": "iam_handwriting_3_0",
+      "name": "IAM Handwriting Database 3.0 — official Zenodo migration",
+      "priority": "optional_document_evidence_comparison",
+      "study_ids": [
+        "CS03"
+      ],
+      "source_urls": [
+        "https://zenodo.org/records/19003721",
+        "https://zenodo.org/api/records/19003721",
+        "https://fki.tic.heia-fr.ch/databases/iam-handwriting-database",
+        "https://doi.org/10.1007/s100320200071",
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "label_scope": [
+        "Publisher handwritten-line transcriptions, line/form/writer IDs and declared source rectangles",
+        "Official writer-independent task splits; raw annotation delimiters retained"
+      ],
+      "access": {
+        "status": "eight_original_public_line_images_acquired_verified_and_executed",
+        "publisher": "IAM author-authorized Zenodo migration",
+        "zenodo_record": 19003721,
+        "zenodo_record_revision": 4,
+        "gated_at_observation": false,
+        "checked_on": "2026-12-20"
+      },
+      "rights": {
+        "summary": "Official record revision4 grants CC-BY-NC-4.0 for IAM3.0. Only the selected noncommercial research slice and attributed derivatives are admitted. Repository MIT code licence does not cover these data.",
+        "license": "CC-BY-NC-4.0",
+        "public_mirror_permitted": true,
+        "public_mirror_scope": "Eight attributed selected line PNGs and derived reference/output material only, subject to CC-BY-NC-4.0; no commercial/product/data-pool grant.",
+        "review_status": "primary_authorized_record_and_per_path_NC_notice_retained",
+        "license_receipt": "evaluation/results/document-handwriting-iam-20261220/DATA-LICENSE-NOTICE.md"
+      },
+      "candidate_revision": "zenodo:19003721:revision:4",
+      "candidate_release": "3.0",
+      "split_group": "Writer, parent form and all line/crop/processed variants; retain official split assignment and source prefix. Shared passages with different line breaks remain unresolved.",
+      "metadata_denominators": {
+        "unit": "Complete official ASCII/task metadata, separate from eight selected images",
+        "source_lines": 13353,
+        "source_forms": 1539,
+        "source_writers": 657,
+        "official_task_lines": 9862,
+        "official_task_forms": 1199,
+        "official_task_writers": 500,
+        "selected_lines": 8,
+        "selected_writers": 8,
+        "selected_forms": 8,
+        "scored_attempt_count": 8
+      },
+      "split_audit": {
+        "train": {
+          "lines": 6161,
+          "forms": 747,
+          "writers": 283
+        },
+        "validation1": {
+          "lines": 900,
+          "forms": 105,
+          "writers": 46
+        },
+        "validation2": {
+          "lines": 940,
+          "forms": 115,
+          "writers": 43
+        },
+        "test": {
+          "lines": 1861,
+          "forms": 232,
+          "writers": 128
+        },
+        "split_pairs_checked": 6,
+        "cross_split_exact_line_overlap": 0,
+        "cross_split_form_overlap": 0,
+        "cross_split_writer_overlap": 0,
+        "cross_split_exact_full_line_text_overlap": 0,
+        "source_prefixes_in_selected_slice": [
+          "m01"
+        ],
+        "near_duplicate_passage_clearance": false,
+        "pretrained_contamination_clearance": false
+      },
+      "does_not_establish": [
+        "Unseen model evaluation: selected official test lines are now visible development data; installed Tesseract training membership is unknown.",
+        "Whole-form or general handwriting support, physical-scan populations, clinical field/chronology gold, or laptop/free-runner qualification.",
+        "Exact original-form pixel alignment; parent form pixels were not acquired and two failed OCR slots have no returned deskew/coordinate object.",
+        "An MIT licence from the excluded Teklia/IAM-line mirror does not license the underlying IAM images; its resized images were not used."
+      ],
+      "source_metadata_receipt": {
+        "review": "evaluation/results/document-handwriting-iam-20261220/metadata-admission.json",
+        "acquisition": "evaluation/results/document-handwriting-iam-20261220/metadata-acquisition.json",
+        "full_image_archive": "evaluation/results/document-handwriting-iam-20261220/line-acquisition.json",
+        "final_index": "evaluation/results/document-handwriting-iam-20261220/artifact-index.json",
+        "final_index_git_blob": "be8da444b05ad757f3a86923f34abdd5bd7b3eab"
+      },
+      "selected_release": "3.0",
+      "selected_revision": "zenodo:19003721:revision:4",
+      "sha256": null,
+      "admitted": false,
+      "selected_development_slice": {
+        "dataset_id": "iam_handwriting_3_0",
+        "revision": "zenodo:19003721:revision:4",
+        "release": "IAM Handwriting Database 3.0",
+        "scope": "eight_original_official_test_lines_visible_noncommercial_development_only",
+        "source_archive": "lines.tar",
+        "archive_bytes": 683448320,
+        "archive_sha256": "c4851f568bafcc95817a82da575046d58ce0eeb3e961d4507460ff7eb57a2348",
+        "selected_line_ids": [
+          "m01-049-00",
+          "m01-060-00",
+          "m01-079-00",
+          "m01-084-00",
+          "m01-090-00",
+          "m01-095-00",
+          "m01-104-00",
+          "m01-110-00"
+        ],
+        "selected_lines": 8,
+        "selected_forms": 8,
+        "selected_writers": 8,
+        "reference_characters": 368,
+        "license": "CC-BY-NC-4.0",
+        "license_notice": "evaluation/results/document-handwriting-iam-20261220/DATA-LICENSE-NOTICE.md",
+        "official_split": "test",
+        "unseen_test_eligible": false,
+        "pretrained_training_membership": "unknown",
+        "temporal_labels": false,
+        "clinical_data": false,
+        "model_executed": true,
+        "recognizer_attempts": 8,
+        "completed_outputs": 6,
+        "exact_transcripts": 0,
+        "no_usable_text_failures": 2,
+        "observed_edits": 124,
+        "completed_output_reference_characters": 279,
+        "failure_equivalent_edits": 89,
+        "all_slot_reference_characters": 368,
+        "receipt": "evaluation/results/document-handwriting-iam-20261220/observed-v2/scored/summary.json",
+        "receipt_git_blob": "e2c0aec6db5f2bd0ac214fcd3bd17c1aada3af83",
+        "receipt_sha256": "ef83308e0d26c63bb98e60cf16146465b935339a3531146fd57cec212fe40c15",
+        "acquisition_receipt": "evaluation/results/document-handwriting-iam-20261220/line-acquisition.json",
+        "reviewed_plan": "evaluation/results/document-handwriting-iam-20261220/plan-v2.json",
+        "plan_sha256": "1af60df9306bfd9c99a7694927d998665342205eb89a6617c21d867c82cd8c4a",
+        "data_retention": "Eight original PNGs retained unchanged; complete source archive streamed and verified but not redistributed; full parent form pixels not acquired.",
+        "coordinate_limits": "Six completed outputs retain declared deskew/processed-frame coordinates. Two no-usable-text failures retain original/processed PNGs and raw TSV but have no returned deskew angle or parsed-coordinate object. No transform reconstructed or inverse pixel/glyph alignment claimed."
+      },
+      "excluded_hf_mirror": {
+        "repository": "Teklia/IAM-line",
+        "revision": "fbdad97500ce54635c0d1ba306bf535cb40656cf",
+        "reason": "Mirror declares MIT and resizes to 128px; primary IAM NC terms and original source bytes take precedence.",
+        "payload_acquired": false
+      }
     }
   ],
   "code_references": [
@@ -1600,10 +1753,11 @@
     "MedEinst control/trap pairs and DDXPlus-derived variants stay in their source family; exact shared inputs across families require grouping before future splits. Publisher test payload was not read. Cue sensitivity is not actor-availability gold.",
     "NLI4CT 2023/2024 training/development rows overlap; group original statements, perturbations and shared trial IDs before splitting.",
     "ProofWriter questions share theories; FOLIO questions share stories; CLadder configurations are versions. Gold answers, proofs, reasoning and condition labels remain outside predictor inputs.",
-    "Complete PubTables-1M filelists have no cross-split PMC parent-ID overlap, but detection and structure share same-split parents. Filename grouping is not semantic deduplication or pretrained contamination clearance."
+    "Complete PubTables-1M filelists have no cross-split PMC parent-ID overlap, but detection and structure share same-split parents. Filename grouping is not semantic deduplication or pretrained contamination clearance.",
+    "IAM official partitions are disjoint by line/form/writer and exact full-line text in the complete metadata audit. Keep all selected and derived images with their writer/form; visible test lines become development data. Exact text nonoverlap does not exclude shared longer passages, and installed Tesseract training membership remains unknown. TrOCR-small-handwritten discloses IAM fine-tuning but no exact line/writer partition in its pinned card."
   ],
   "updated_on": "2026-12-20",
-  "update_scope": "Preserve all prior clinical/temporal candidates and admissions. Add exact document-source metadata audit, ViDoRe primary-rights correction and two held Docling dataset candidates. Metadata/filelist acquisition does not increase the document-payload dataset count or qualify extraction.",
+  "update_scope": "Preserve all 29 earlier dataset entries and three development slices. Add one independently frozen eight-line IAM 3.0 noncommercial development slice and its actual eight-attempt OCR negative result. Complete PubTables metadata accounting remains separate from image/table payload acquisition.",
   "admission_semantics": "admitted_dataset_ids and each admitted flag describe collection-level admission. A selected development slice is recorded separately and does not promote the complete dataset.",
   "admitted_development_slices": [
     {
@@ -1660,6 +1814,53 @@
       "model_executed": false,
       "receipt": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/medeinst-ingestion.json",
       "acquisition_receipt": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/medeinst-acquisition.json"
+    },
+    {
+      "dataset_id": "iam_handwriting_3_0",
+      "revision": "zenodo:19003721:revision:4",
+      "release": "IAM Handwriting Database 3.0",
+      "scope": "eight_original_official_test_lines_visible_noncommercial_development_only",
+      "source_archive": "lines.tar",
+      "archive_bytes": 683448320,
+      "archive_sha256": "c4851f568bafcc95817a82da575046d58ce0eeb3e961d4507460ff7eb57a2348",
+      "selected_line_ids": [
+        "m01-049-00",
+        "m01-060-00",
+        "m01-079-00",
+        "m01-084-00",
+        "m01-090-00",
+        "m01-095-00",
+        "m01-104-00",
+        "m01-110-00"
+      ],
+      "selected_lines": 8,
+      "selected_forms": 8,
+      "selected_writers": 8,
+      "reference_characters": 368,
+      "license": "CC-BY-NC-4.0",
+      "license_notice": "evaluation/results/document-handwriting-iam-20261220/DATA-LICENSE-NOTICE.md",
+      "official_split": "test",
+      "unseen_test_eligible": false,
+      "pretrained_training_membership": "unknown",
+      "temporal_labels": false,
+      "clinical_data": false,
+      "model_executed": true,
+      "recognizer_attempts": 8,
+      "completed_outputs": 6,
+      "exact_transcripts": 0,
+      "no_usable_text_failures": 2,
+      "observed_edits": 124,
+      "completed_output_reference_characters": 279,
+      "failure_equivalent_edits": 89,
+      "all_slot_reference_characters": 368,
+      "receipt": "evaluation/results/document-handwriting-iam-20261220/observed-v2/scored/summary.json",
+      "receipt_git_blob": "e2c0aec6db5f2bd0ac214fcd3bd17c1aada3af83",
+      "receipt_sha256": "ef83308e0d26c63bb98e60cf16146465b935339a3531146fd57cec212fe40c15",
+      "acquisition_receipt": "evaluation/results/document-handwriting-iam-20261220/line-acquisition.json",
+      "reviewed_plan": "evaluation/results/document-handwriting-iam-20261220/plan-v2.json",
+      "plan_sha256": "1af60df9306bfd9c99a7694927d998665342205eb89a6617c21d867c82cd8c4a",
+      "data_retention": "Eight original PNGs retained unchanged; complete source archive streamed and verified but not redistributed; full parent form pixels not acquired.",
+      "coordinate_limits": "Six completed outputs retain declared deskew/processed-frame coordinates. Two no-usable-text failures retain original/processed PNGs and raw TSV but have no returned deskew angle or parsed-coordinate object. No transform reconstructed or inverse pixel/glyph alignment claimed."
     }
   ],
   "previous_register_update": {
@@ -1692,5 +1893,13 @@
     "image_or_annotation_payloads_admitted": 0,
     "downloaded_dataset_count_semantics": "Existing value counts previously acquired payload datasets. New PubTables filelists and ViDoRe metadata are separately scoped metadata acquisition.",
     "receipt": "evaluation/results/document-data-audit-20261220/README.md"
-  }
+  },
+  "previous_register_update_20261220_metadata": {
+    "register_version": "0.6.0",
+    "scope": "Component candidates and scoped development admissions; the 20 December document increment adds a complete PubTables filelist/source-ID audit and explicit document/OCR rights findings. No collection-level or unseen-model benchmark admission.",
+    "raw_data_included": false,
+    "downloaded_dataset_count": 3,
+    "update_scope": "Preserve all prior clinical/temporal candidates and admissions. Add exact document-source metadata audit, ViDoRe primary-rights correction and two held Docling dataset candidates. Metadata/filelist acquisition does not increase the document-payload dataset count or qualify extraction."
+  },
+  "raw_data_scope": "The document-handwriting-iam-20261220 directory retains exactly eight original IAM line PNGs, their selected transcriptions, processed derivatives and bounded source metadata under CC-BY-NC-4.0. This does not relicense those data as repository MIT code or change rights of earlier admissions."
 }

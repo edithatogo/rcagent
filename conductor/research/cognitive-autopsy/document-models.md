@@ -186,3 +186,32 @@ native/profile ledger slots retained. Profile 1.1 accepts its three declared
 plain-table positives and rejects six available unsupported structures. This
 checks native export compatibility; it does not substitute for image-to-DocLang
 extraction or authentic source-pixel alignment.
+
+### Handwriting evidence and one fixed public CPU follow-up
+
+The [official IAM sample](../../../evaluation/results/document-handwriting-iam-20261220/README.md)
+contains eight original line images from eight writers/forms under CC-BY-NC-4.0.
+All eight existing-OCR calls executed once; six returned text, two returned none,
+and no transcript was exact. Observed edits on completed output are 124/279;
+failure-equivalent accounting retains all 368 reference characters separately.
+This is a concrete baseline deficiency on visible development data. No clinical
+field/chronology score is computed and no general handwriting claim is made.
+
+A [separate exact discovery](../../../evaluation/results/document-qualification-20261220/handwriting-model-discovery.json)
+adds `microsoft/trocr-small-handwritten@b4648cfa171985a6745f37ddd637e98c0da958ac`
+to the same register. Its card discloses IAM fine-tuning without an exact
+line/writer partition. The pinned card/tree lacks a weight-licence grant, so
+the 245,933,041-byte weight remains unacquired with a null payload hash.
+The candidate stays held; official IAM split disjointness is insufficient to
+declare it pretrained-clean.
+
+The [fixed public CPU composition](../../../evaluation/results/document-modalities-docling-20261220/README.md)
+has independent pre-execution acceptance, 54 passing composition/probe tests,
+98.42% combined source coverage and a frozen eight-inference/eight-post grid.
+It reuses the original 500M allowlist, runtime locks and producers. It was
+published at `2271b4b21577985b4180c0a30b0ea6a877a529ee` and triggered once
+on PR #294. [Run 50628358310](https://github.com/edithatogo/rcagent/actions/runs/50628358310)
+was queued with no assigned runner/steps/artifacts at the recorded observation.
+A trigger, prepared command or queued job is not a model call or qualified
+runtime. The new increment has sixteen observed Tesseract calls; seven older
+Docling calls remain historical, with no new Docling execution observed yet.

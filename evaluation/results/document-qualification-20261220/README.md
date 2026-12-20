@@ -15,8 +15,11 @@ and the remaining DE03–DE06 qualification work.
 | Loss evaluator | Existing D1/linkage/D2 composed; multiplicity, context, order and unavailable results | [Software validation](software-validation.json) |
 | Historical raw replay | Twelve old pairs; no new extraction; zero supported field/pair denominators | [Raw replay](../document-loss-replay-20261220/README.md) |
 | Native/OCR modalities | Sixteen calls; four PDFs, one fact family, two repeats; actual values/chronology loss | [Full matched experiment](../document-modalities-20261220/README.md) |
+| Public IAM handwriting | Eight actual existing-OCR calls; six transcripts, two failures, zero exact; NC development only | [Source, split audit, outputs and limits](../document-handwriting-iam-20261220/README.md) |
 | PubTables metadata | All eight filelists; complete source-ID split accounting | [Data audit and rights negatives](../document-data-audit-20261220/README.md) |
 | Conditional model discovery | Three exact compact/targeted candidates; no weight/model execution | [Discovery receipt](model-discovery.json) |
+| Handwritten candidate | Exact TrOCR-small-handwritten revision; weight rights and IAM training partition unresolved | [Held discovery supplement](handwriting-model-discovery.json) |
+| Optional public CPU composition | 54 passing tests; 8+8 frozen slots; dedicated trigger once, queued at observation | [Reviewed composition](../document-modalities-docling-20261220/README.md) |
 | Local model capacity | Unchanged acquisition reserves cannot fit available mounts | [500M feasibility receipt](../doclang-tables-20261220/model-runtime-feasibility.json) |
 | Full repository validation | 7,030 passed, 59 failed, 11 skipped; 94.85% coverage; baseline diagnosis retained | [Full gate receipt and logs](full-validation.json) |
 
@@ -45,6 +48,10 @@ the tests/audits actually executed and the scope each reviewer abstained from.
 | Native review before timing correction | [Preserved original](panel/acceptance-native-tables-initial.json) |
 | All 142 modality files and sixteen attempts | [acceptance-modalities.json](panel/acceptance-modalities.json) |
 | Conditional exact model discovery | [acceptance-model-discovery.json](panel/acceptance-model-discovery.json) |
+| Handwritten model rights/overlap hold | [acceptance-handwriting-model-discovery.json](panel/acceptance-handwriting-model-discovery.json) |
+| Optional CPU preparation and actual failed-capture fix | [acceptance-hosted-preparation.json](panel/acceptance-hosted-preparation.json), [original HOLD](panel/hosted-capture-hold.json) |
+| IAM public-data pre-execution gate | [Exact accepted plan](../document-handwriting-iam-20261220/pre-execution-review.json), [original HOLD](../document-handwriting-iam-20261220/review-superseded/pre-execution-hold.json) |
+| IAM all 126 files and eight actual outcomes | [acceptance-handwriting-result.json](panel/acceptance-handwriting-result.json) |
 | Full-gate failure accounting; gate remains red | [acceptance-full-gate.json](panel/acceptance-full-gate.json) |
 
 Reviewer authorship exclusions, shared model/task context, null served-model
@@ -59,6 +66,12 @@ transforms, model/runtime artifacts and every planned attempt disposition are
 kept in their experiment directories. Exact indexed bytes are not reformatted
 after execution. Timer-label corrections are additive prose; they do not modify
 the original observations.
+
+The IAM source/processed PNG and TSV artifacts survive both no-usable-text
+failures, but the existing adapter returned no deskew/parsed-coordinate objects
+for those two slots. Those missing transforms remain unavailable. Selected IAM
+images/transcriptions and derivatives retain their CC-BY-NC-4.0 notice; they are
+not covered by the repository's code licence.
 
 Passing focused software tests, ordinary Linux observations, prepared workflows
 and queued hosted jobs do not qualify a laptop, free public CPU runner, full

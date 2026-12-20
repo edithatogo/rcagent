@@ -41,7 +41,10 @@ residual and target-device measurements remain separate.
 [PR #294](https://github.com/edithatogo/rcagent/pull/294) adds bounded literal-table
 projection, a downstream retention evaluator, pinned native-table compatibility,
 a complete PubTables metadata split audit and actual native/OCR measurement on
-four synthetic PDF variants. See the
+four synthetic PDF variants. A further eight original IAM line images have
+scoped NC development admission and a complete negative OCR result. The fixed
+500M public CPU follow-up is reviewed and triggered; its queued state is not
+execution evidence. See the
 [reconciliation](../../reconciliation/20261220-document-evidence-qualification.md)
 and [complete evidence index](../../../evaluation/results/document-qualification-20261220/README.md).
 

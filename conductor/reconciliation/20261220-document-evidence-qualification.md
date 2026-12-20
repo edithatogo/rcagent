@@ -9,7 +9,7 @@ Tested core source: `b620cdd787d1fcc155adaadb77152440faa2178f`
 
 This increment implements and tests bounded ingestion/evidence and measurement
 changes. It also executes additional native/OCR and pinned-postprocessor
-experiments. DE03–DE06 are not declared complete: public payload evaluation,
+experiments. DE03–DE06 are not declared complete: broader public payload evaluation,
 difficult-document model comparisons and supported-device qualification still
 need observed evidence. Publication is an implementation handoff, not receiving,
 integration, release or clinical acceptance.
@@ -140,6 +140,51 @@ processed rasters, full TSV, line rectangles/confidences and transcript bytes ar
 retained. OCR rectangles use the processed top-left pixel frame; an inverse glyph
 mapping is not claimed.
 
+### Official IAM handwritten lines
+
+The [eight-line public experiment](../../evaluation/results/document-handwriting-iam-20261220/README.md)
+uses IAM Handwriting Database 3.0 from author-authorized Zenodo record 19003721,
+record revision 4, under CC-BY-NC-4.0. The complete 683,448,320-byte line archive
+was streamed once and verified against its publisher digest, with retained
+SHA256 `c4851f568bafcc95817a82da575046d58ce0eeb3e961d4507460ff7eb57a2348`.
+Eight selected original PNGs are retained unchanged; the full archive is not
+redistributed. Source annotations, split metadata and a path-specific NC notice
+remain separate from the repository code licence. The MIT-labelled/resized
+Teklia Hub mirror was excluded.
+
+The complete official task audit covers 6,161 training, 900 first-validation,
+940 second-validation and 1,861 test lines. All six split-pair comparisons have
+zero shared exact line IDs, forms, writers and full-line texts. This does not
+exclude shared longer passages or establish pretrained training cleanliness.
+The selected test lines are now visible development data: eight writers/forms,
+one source prefix, 368 reference characters. Selection preceded OCR and no
+failed line was replaced.
+
+All eight fixed existing Tesseract calls ran once. Six produced usable
+transcripts and two returned `OCR produced no usable text`; zero were exact.
+Completed-output character edits are **124/279 (44.44%)**. The two failed lines
+retain 89 reference characters as a separately labelled failure-equivalent
+penalty: **213/368 (57.88%)** across all slots. The latter is not a measured
+edit distance on nonexistent transcripts. No D1/D2 or clinical score is
+computed on these public lines.
+
+Original PNGs, processed PNGs and raw TSV survive all eight attempts. The six
+completed outputs retain declared deskew and processed-frame rectangles.
+The two failed outputs lack a returned deskew angle and parsed-coordinate
+object; changed processed dimensions are observed but no transform is inferred.
+Parent-form images were not acquired, so inverse pixel/glyph alignment remains
+unproven. This negative result establishes a deficiency on this fixed small
+sample, not general handwriting support or a population performance estimate.
+
+The corrected experiment plan is
+`1af60df9306bfd9c99a7694927d998665342205eb89a6617c21d867c82cd8c4a`.
+Independent pre-execution review found two unknown-execution accounting errors:
+actual RED was two failed assertions and one passing control, with no OCR calls.
+The unchanged probe passed after correction and before the eight calls.
+Both plans, original HOLD, exact source snapshots and final outputs remain
+retained. Public data use the existing general process capture primitive, not
+the generated-synthetic-only document runner or loss-evaluator gate.
+
 ## Data admission and model selection
 
 The [PubTables audit](../../evaluation/results/document-data-audit-20261220/README.md)
@@ -173,6 +218,13 @@ They do not automatically justify 2B/4B or a visual retriever. Retrieval require
 its own admitted query/page relevance reference and a measured text-retrieval
 miss. No new parser, conversion framework or inference pipeline was introduced.
 
+The [handwritten-model supplement](../../evaluation/results/document-qualification-20261220/handwriting-model-discovery.json)
+pins `microsoft/trocr-small-handwritten@b4648cfa171985a6745f37ddd637e98c0da958ac`.
+Its card discloses IAM fine-tuning but no exact line/writer training partition.
+The pinned tree/card supplies no weight licence; the 245,933,041-byte weight is
+not acquired and its SHA256 remains null. It stays held. Official split
+disjointness cannot be substituted for this model-specific overlap check.
+
 ## Resources, provenance and device limits
 
 Extraction fidelity, downstream retention and resource measurements have
@@ -183,6 +235,11 @@ different denominators and remain separate.
 | Native PDFium median | 0.0381 s | In-main producer time; eight calls, including empty/incomplete extraction |
 | Existing OCR median | 0.7046 s | In-main producer time, including runtime verification |
 | Existing OCR seam median | 0.5659 s | Existing extract_image call only |
+| Native/OCR throughput | 20.6470 / 1.4088 completed outputs per in-main second | Eight slots per arm; includes empty/incomplete-content outputs, excludes startup |
+| IAM line capture median | 0.555956 s | All eight calls including the two failures; process launch/output capture included |
+| IAM throughput | 1.632430 attempted / 1.224323 completed outputs per batch second | Eight-slot 4.900668 s orchestration; no accuracy credit for completion |
+| IAM producer self / child peak RSS ranges | 48,316,416–48,357,376 / 27,885,568–28,020,736 bytes | Separate non-additive high-water observations |
+| IAM complete archive acquisition | 470.718337 s; 40,869,888 bytes self RSS | Source acquisition only, excluded from extraction/scoring |
 | Native/OCR producer self peak RSS | 54,710,272 bytes each | Process high-water observation, not equal incremental memory |
 | OCR child peak RSS | 43,884,544–44,138,496 bytes | Separate child high-water; not added to self peak |
 | Native DocLang completed cases | 2.326–5.660 s; about 102–103 MB RSS | Native postprocessor software fixtures, no model |
@@ -208,9 +265,29 @@ acquisition. Even an empty available tmpfs is 235,990,959 bytes too small for th
 minimum, before the runtime. Existing memory/disk/network guards were not weakened.
 Historical successful calls remain historical evidence.
 
-Actual supported-laptop and free-public-CPU qualification require execution on
-those targets. Local container measurements, prepared workflows and queued jobs
-do not establish it.
+The [reviewed optional CPU experiment](../../evaluation/results/document-modalities-docling-20261220/README.md)
+reuses the same pinned 500M, exact runtime locks, bounded downloader, native
+producer/postprocessor, existing runner and new projection/scorer. It freezes
+eight inference and eight strict-post slots on the same four synthetic variants.
+Missing, failed, truncated and unsupported outcomes keep their denominators;
+all partial bytes remain. The reviewer found complete-looking files could be
+credited after a failed inference/post process; two actual RED assertions became
+GREEN after requiring both existing capture ledgers. The final composition has
+54 passing tests and 98.42% combined source coverage.
+
+It was published at `2271b4b21577985b4180c0a30b0ea6a877a529ee` and triggered
+once with the dedicated PR label. [Run 50628358310](https://github.com/edithatogo/rcagent/actions/runs/50628358310)
+is on standard public `ubuntu-24.04`, with read-only contents, no repository
+secrets, exact head checkout and failure-artifact retention. At the recorded
+13:03:43 UTC observation it was queued, with no assigned runner, no steps and
+zero artifacts. No inference, setup success, model timing or hardware support
+is inferred. A single unavailable job-log read is retained as a queue observation.
+
+Actual supported-laptop and free-public-CPU qualification require completed
+receipts on those targets. The connected executable is a Linux workspace,
+not a verified laptop session. Local measurements and a queued public job do
+not establish target support. Later native/OCR-versus-hosted timing comparisons
+must also identify that the hosts differ.
 
 ## Independent review and full repository gate
 
@@ -221,7 +298,12 @@ and exact-source follow-ups remain in the
 The independent reviewer audited all 158 native-runtime indexed files, all 38
 replay files and all 142 modality files. The modality audit additionally verified
 60 OCR artifacts, 37 distributions/13,693 installed-file hashes, all sixteen
-ledgers/comparisons and eight raw OCR sidecar bundles.
+ledgers/comparisons and eight raw OCR sidecar bundles. The [IAM result review](../../evaluation/results/document-qualification-20261220/panel/acceptance-handwriting-result.json)
+checks all 126 indexed files, the unchanged 42 plan/60 recognizer artifacts,
+eight actual execution records and independent character-distance arithmetic.
+Its authoritative receipt clarifies that child RSS includes all producer child
+processes, including the version probe. Hosted preparation review checks all
+23 indexed files and 34 protocol pins; it is distinct from runtime acceptance.
 
 This is independent engineering authorship review, not independent human,
 clinical or statistical validation. Shared task/model context and shared runner
@@ -247,11 +329,14 @@ recorded core-head observation. This diagnosis does not waive required checks.
 - **DE03 partial:** bounded native/table compatibility and synthetic native/OCR
   evidence advanced; new matched 500M extraction, broader documents/coordinates
   and actual target devices remain unqualified.
-- **DE04 partial:** complete filelist split audit and exact discovery/rights
-  findings advanced; source payloads, reference validity and pretrained overlap
-  still gate broader public evaluations.
-- **DE05 conditional:** measured OCR residuals now support the fixed 500M
-  comparison. Larger/layout/visual-retrieval candidates require their own
+- **DE04 partial:** complete filelist split audit, exact rights discovery and
+  an eight-line official IAM NC development admission/execution are complete
+  within their declared scope. Broader table/layout/retrieval payloads, reference
+  validity and pretrained overlap still gate wider public evaluations.
+- **DE05 conditional:** measured OCR residuals support the reviewed, triggered
+  fixed 500M comparison, whose queued state supplies no outcome yet. The compact
+  handwriting candidate is held for weight rights/training partitions.
+  Larger/layout/visual-retrieval candidates require their own
   demonstrated gap, lawful exact artifacts and matched denominators.
 - **DE06 partial:** a tested loss evaluator and nonzero supported-field
   experiment are implemented. General clinical-information loss and actual
