@@ -75,7 +75,12 @@ reviewed source paths match the original head and receiving master
 Continue through the explicit `codex/cognitive-autopsy-execution-20261220`
 receiving branch. Its new gate may call the original hosted executor only after
 the frozen-plan and entry-point reviews, passing required preparation-head CI,
-and a sole-parent commit changing only the execution authorization. Keep the
+and a sole-parent commit changing only the execution authorization. Bind one
+unique run number of the fixed receiving workflow as well as attempt one, so
+duplicate update deliveries cannot each launch the study. Select the number
+from current Actions metadata immediately before authorization; an unrelated
+head consuming that number must leave execution closed, with no silent rebind.
+Keep the
 original workflow and frozen methods unchanged. The new entry point must not
 prepare replacement plans or enable retries; later updates and reruns skip.
 

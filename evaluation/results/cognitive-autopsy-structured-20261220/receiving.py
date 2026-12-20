@@ -4,6 +4,8 @@ The original preparation workflow and all frozen sources remain unchanged.
 This entrypoint never prepares a plan or calls a model. Its only successful
 execution decision is an authorization-only child of the reviewed prepare head.
 CI conclusions are independently reviewed evidence, not a live API assertion.
+Authorization also selects one unique workflow run number. If another head
+consumes that number, execution stays closed; this gate never advances it.
 """
 
 from __future__ import annotations
@@ -257,12 +259,24 @@ def matching_scope(event: JsonObject, run_attempt: str) -> bool:
     )
 
 
+def matching_workflow(value: object) -> bool:
+    prefix = REPOSITORY + "/" + WORKFLOW + "@"
+    return type(value) is str and value.startswith(prefix) and len(value) > len(prefix)
+
+
+def positive_run_number(value: object) -> str:
+    number = string(value)
+    require(re.fullmatch(r"[1-9][0-9]*", number) is not None, "invalid workflow run number")
+    return number
+
+
 def phase_for_event(
     event: JsonObject,
     authorization: JsonObject,
     previous: object,
     *,
     run_attempt: str,
+    run_number: object,
     state: GitState,
 ) -> str:
     if not matching_scope(event, run_attempt) or event.get("action") != "synchronize":
@@ -284,8 +298,15 @@ def phase_for_event(
             "prepared_head",
             "receiving_review_sha256",
             "prepared_ci",
+            "authorized_run_number",
         },
     )
+    # GITHUB_RUN_NUMBER is unique per workflow; reruns keep it but increment
+    # RUN_ATTEMPT. A duplicated event in a new run cannot reuse this admission.
+    bound_number = positive_run_number(auth["authorized_run_number"])
+    actual_number = positive_run_number(run_number)
+    if actual_number != bound_number:
+        return "skip"
     before, after = string(event.get("before")), string(event.get("after"))
     require(
         re.fullmatch(r"[0-9a-f]{40}", before) is not None
@@ -381,8 +402,19 @@ def gate() -> None:
     before = string(event.get("before"))
     state = inspect_git(ROOT, before)
     previous = decode(git(ROOT, "show", before + ":" + AUTH_PATH).encode())
-    phase = phase_for_event(event, authorization, previous, run_attempt=attempt, state=state)
+    phase = phase_for_event(
+        event,
+        authorization,
+        previous,
+        run_attempt=attempt,
+        run_number=os.environ.get("GITHUB_RUN_NUMBER"),
+        state=state,
+    )
     if phase == "execute":
+        require(
+            matching_workflow(os.environ.get("GITHUB_WORKFLOW_REF")),
+            "unexpected receiving workflow",
+        )
         require(
             os.environ.get("GITHUB_REPOSITORY") == REPOSITORY
             and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"

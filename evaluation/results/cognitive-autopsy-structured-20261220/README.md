@@ -16,7 +16,7 @@ completed successfully on the original source head. Both exact plans and all
 been performed for this study. The independent
 [exact-plan review](setup/frozen-plan-review.json) approved the technical plans
 with no open source or path finding. The receiving
-[entry-point review](setup/receiving-review.json) is also complete: all 60
+[entry-point review](setup/receiving-review.json) is also complete: all 81
 boundary checks passed independently. Required CI at the exact prepared
 receiving head and the separate execution authorization remain pending.
 
@@ -132,9 +132,21 @@ worker, evaluator, frozen plans and preparation observations remain unchanged.
 The new entry point first receives the plans and review with authorization still
 at `prepare`. After its required CI passes, an authorization-only child commit
 may admit execution. The gate binds that exact parent, the source and plan
-reviews, and the new entry-point sources. PR opening, later updates, merge/push
-events and reruns cannot authorize another invocation. No replacement plans are
-prepared during this continuation.
+reviews, and the new entry-point sources. It also binds one preselected
+`GITHUB_RUN_NUMBER` and the actual workflow path. GitHub gives each new run of a
+workflow a unique number; reruns keep that number and increment the attempt
+([primary documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/variables)).
+An identical update delivered in another run therefore skips execution, and
+reruns remain excluded by the attempt-one rule. If a different head consumes
+the selected number first, execution remains closed; the gate never advances
+or silently rebinds the number. PR opening, later updates and merge/push events
+also cannot authorize another invocation. No replacement plans are prepared.
+
+The first receiving commit, `ee45cd53d7718d18065ff58e2813aecc67d5af05`, retained
+60 passing checks but did not yet bind distinct workflow runs. The reviewed
+preparatory correction adds 21 counter/workflow checks before any execution
+authorization. That earlier source and review remain in Git history; no model
+attempt occurred under either preparation commit.
 
 The [bundle receipt](setup/hosted-prepare-bundle-receipt.json) identifies the
 original run/job, verified transport digest and every extracted file. Frozen

@@ -1,12 +1,17 @@
 {
-  "authority_binding": "This receipt binds exact source bytes and the frozen-plan review. Its containing prepared commit cannot include its own hash. The later authorization-only child supplies prepared_head, both review SHAs and the independently verified CI evidence.",
+  "authority_binding": "This receipt binds exact source bytes and the frozen-plan review. Its containing prepared commit cannot include its own hash. The later authorization-only child supplies prepared_head, both review SHAs and the independently verified CI evidence. The authorization also selects the next unique run number of workflow ID 461181184 after a fresh read; no counter value is reserved by this source review.",
   "checks": {
+    "additional_independent_gate_environment_checks": 5,
     "basedpyright": "0 errors, 0 warnings, 0 notes on the two explicit files",
-    "independent_repeat_same_receipt": true,
-    "passed": 60,
+    "independent_review_receipt_path": "evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-independent-review.json",
+    "independent_review_receipt_sha256": "41538484c64d590bbdec227db6d7997bd3cb9dd0d933fe175fd207acea1da9d7",
+    "independent_total_checks": 86,
+    "independently_repeated_boundary_checks": 81,
+    "passed": 81,
     "receipt_path": "evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-boundary-check.json",
-    "receipt_sha256": "edb6401e632ba0d4e5610657ababcc3626ea680892995a63b8748b99da4a0b24",
-    "ruff": "passed on final source"
+    "receipt_sha256": "8b5e78c7b6e10bfb5acc9aba6a1e86ba86abc2895e92ffd9e45fbcdf8ade9bfd",
+    "ruff": "passed on final source",
+    "ty": "passed on final source"
   },
   "date": "2026-12-20",
   "date_basis": "Australia/Brisbane",
@@ -15,6 +20,10 @@
     {
       "finding": "Successful CI rows did not initially require each named protected context.",
       "resolution": "Require all four protected contexts and the receiving workflow execute job; each missing name has its own rejecting check."
+    },
+    {
+      "finding": "An identical valid synchronize event in a second fresh workflow run could satisfy the original attempt-one and history checks.",
+      "resolution": "Authorization binds one strictly positive decimal run-number string and the fixed workflow path; identical events at any other run number skip, and reruns still skip. No duplicate model execution was observed."
     }
   ],
   "frozen_plan_review_sha256": "2fe9c08e8191cbf3bbf1493e519a71d6a277b8026c1132091e18ec728516c8ff",
@@ -23,7 +32,8 @@
     "Reviewed CI rows are independently checked assertions, not a live GitHub API attestation.",
     "First-transition history checks are not durable protection against unauthorized history rewrites. No rewrite is authorized.",
     "The tests use authored temporary Git histories and review fixtures and make no model calls.",
-    "This source approval is not empirical or clinical model qualification."
+    "This source approval is not empirical or clinical model qualification.",
+    "Run-number uniqueness is scoped to the specified GitHub workflow; an unrelated event consuming the selected number causes a skipped execution and requires explicit reconciliation, not automatic rebinding."
   ],
   "model_calls": 0,
   "model_loads": 0,
@@ -36,7 +46,8 @@
   "remaining_gates": [
     "Successful actual CI at the exact prepared receiving head; no fixture URLs count as observed evidence.",
     "A separate authorization-only commit after that CI review.",
-    "Fresh runtime/model artifact verification on the execution runner."
+    "Fresh runtime/model artifact verification on the execution runner.",
+    "Read the current run sequence for workflow ID 461181184 immediately before choosing the authorization number; do not silently change it afterward."
   ],
   "reviewed_behaviour": [
     "An owned public receiving PR opening skips model setup and execution.",
@@ -46,7 +57,8 @@
     "The named protected checks and receiving admission check must have independently observed success at the prepared head.",
     "Later updates, reruns, unrelated branches and reset-to-prepare history cannot readmit execution.",
     "Only the original free public GitHub-hosted Linux paths and standard Ubuntu CPU runner are accepted.",
-    "Original executor verifies fresh external artifacts and work paths before each worker; all outcomes remain retained."
+    "Original executor verifies fresh external artifacts and work paths before each worker; all outcomes remain retained.",
+    "The authorization selects one unique run number of the fixed receiving workflow, read from current Actions metadata; a different event consuming that number leaves execution closed without advancement or rebinding."
   ],
   "reviewers": [
     "/root",
@@ -61,16 +73,22 @@
       "sha256": "3903f663fcfa95996506329084ff4134cf62abc26783d048c65c1feefbaf151b"
     },
     {
-      "bytes": 15415,
+      "bytes": 16580,
       "path": "evaluation/results/cognitive-autopsy-structured-20261220/receiving.py",
-      "sha256": "759c1134524844d30499cffb0e4ad603cda90fd51b5c0e98438423a5067f30ce"
+      "sha256": "19794798c7e8b0a5a3a80204f8b2dd1bab8f35b2a62d896509738faaaa63bf9f"
     },
     {
-      "bytes": 14953,
+      "bytes": 16381,
       "path": "evaluation/results/cognitive-autopsy-structured-20261220/receiving_check.py",
-      "sha256": "b87f83d5f63257afde5b236b74e683637cdc6cb6f1911ad2903480cdf4b88101"
+      "sha256": "21c1a580919ad8d23246f5822cc343f19d36649a2fbde0bcec8eab4d32859477"
     }
   ],
   "status": "approved_for_execution_entrypoint",
-  "study_id": "cognitive-autopsy-structured-20261220"
+  "study_id": "cognitive-autopsy-structured-20261220",
+  "supersedes_preparatory_review": {
+    "commit": "ee45cd53d7718d18065ff58e2813aecc67d5af05",
+    "path": "evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-review.json",
+    "reason": "Add distinct workflow-run binding before any execution authorization. The earlier review and 60-check observation remain in this immutable commit. No model attempt occurred.",
+    "sha256": "96f3485eac7ec85c80ba7df97e1cfd0256a4c2eef2af469727e47fcf6c70fc8c"
+  }
 }

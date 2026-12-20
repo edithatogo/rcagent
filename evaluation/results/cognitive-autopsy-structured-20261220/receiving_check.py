@@ -48,6 +48,7 @@ def authorization(before: str) -> gate.JsonObject:
         "plan_fingerprints": dict(gate.PLAN_FINGERPRINTS),
         "prepared_head": before,
         "receiving_review_sha256": "b" * 64,
+        "authorized_run_number": "7",
         "prepared_ci": {
             "head_sha": before,
             "required_checks_passed": True,
@@ -150,11 +151,37 @@ def check() -> gate.JsonObject:
         current: gate.JsonObject = auth,
         previous: object = gate.PREPARE,
         attempt: str = "1",
+        run_number: object = "7",
         history: gate.GitState = state,
     ) -> str:
-        return gate.phase_for_event(payload, current, previous, run_attempt=attempt, state=history)
+        return gate.phase_for_event(
+            payload, current, previous, run_attempt=attempt, run_number=run_number, state=history
+        )
 
     accepted("eligible transition", phase() == "execute")
+    accepted("identical event in a new workflow run skipped", phase(run_number="8") == "skip")
+    missing_run = {key: value for key, value in auth.items() if key != "authorized_run_number"}
+    rejected("missing authorized run number", lambda: phase(current=missing_run))
+    invalid_numbers: tuple[object, ...] = (None, True, False, 7, "", "0", "07", "bad")
+    for index, value in enumerate(invalid_numbers):
+        rejected(
+            "invalid authorized run number " + str(index),
+            lambda value=value: phase(current={**auth, "authorized_run_number": value}),
+        )
+        rejected(
+            "invalid actual run number " + str(index), lambda value=value: phase(run_number=value)
+        )
+    accepted(
+        "fixed receiving workflow identity",
+        gate.matching_workflow(gate.REPOSITORY + "/" + gate.WORKFLOW + "@refs/pull/289/merge"),
+    )
+    accepted(
+        "different workflow rejected",
+        not gate.matching_workflow(
+            gate.REPOSITORY + "/.github/workflows/another.yml@refs/pull/289/merge"
+        ),
+    )
+    accepted("missing workflow identity rejected", not gate.matching_workflow(None))
     for action in ("opened", "edited", "closed", "reopened"):
         accepted("skip action " + action, phase({**original_event, "action": action}) == "skip")
     accepted(
@@ -305,6 +332,7 @@ def check() -> gate.JsonObject:
                 actual_auth,
                 gate.PREPARE,
                 run_attempt="1",
+                run_number="7",
                 state=actual_state,
             )
             == "execute",
@@ -314,7 +342,12 @@ def check() -> gate.JsonObject:
         rejected(
             "actual Git dirty checkout",
             lambda: gate.phase_for_event(
-                event(prepared, executed), actual_auth, gate.PREPARE, run_attempt="1", state=dirty
+                event(prepared, executed),
+                actual_auth,
+                gate.PREPARE,
+                run_attempt="1",
+                run_number="7",
+                state=dirty,
             ),
         )
         put(repository, gate.AUTH_PATH, gate.PREPARE)
@@ -330,6 +363,7 @@ def check() -> gate.JsonObject:
                 repeated_auth,
                 gate.PREPARE,
                 run_attempt="1",
+                run_number="7",
                 state=repeated_state,
             ),
         )
