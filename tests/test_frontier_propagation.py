@@ -6,7 +6,9 @@ from copy import deepcopy
 
 import pytest
 
-from tests.test_faw10_d3_decision_view import _source, _span, case_input
+from tests.test_cognitive_autopsy_comparison import source as synthetic_source
+from tests.test_cognitive_autopsy_comparison import span as synthetic_span
+from tests.test_faw10_d3_decision_view import case_input
 from tests.test_frontier_assurance import candidates, rows, specification
 from tools.evidence_core import fingerprint
 from tools.faw10_d3_decision_view import assemble_decision_packet
@@ -20,10 +22,16 @@ def test_separate_clock_revision_invalidates_only_dependent_outputs() -> None:
     timeline = require_object(old["timeline"], context="timeline")
     instant = "2026-11-17T08:00:00Z"
     case_id = "synthetic-decision-case"
-    timeline["sources"] = [*rows(timeline["sources"]), _source(case_id, "clock-source", instant)]
+    timeline["sources"] = [
+        *rows(timeline["sources"]),
+        {**synthetic_source("clock-source", instant), "case_id": case_id},
+    ]
     for clock in rows(timeline["clocks"]):
         if clock["id"] == "early-time":
-            clock["evidence"] = _span(case_id, "clock-source", instant, instant)
+            clock["evidence"] = {
+                **synthetic_span("clock-source", instant, instant),
+                "case_id": case_id,
+            }
     old["entitlements"] = [
         *rows(old["entitlements"]),
         {
@@ -97,7 +105,10 @@ def test_opposing_account_revision_preserves_unaffected_output(revision: str) ->
         *rows(timeline["events"]),
         {
             "id": "independent",
-            "evidence": _span("synthetic-decision-case", "a", content, quote),
+            "evidence": {
+                **synthetic_span("a", content, quote),
+                "case_id": "synthetic-decision-case",
+            },
         },
     ]
     independent_clocks: list[JsonObject] = []
@@ -188,8 +199,14 @@ def test_relation_source_change_invalidates_process_without_invalidating_quote_o
     timeline = require_object(old["timeline"], context="timeline")
     quote = "Early before result."
     case_id = "synthetic-decision-case"
-    timeline["sources"] = [*rows(timeline["sources"]), _source(case_id, "relation-source", quote)]
-    rows(timeline["relations"])[0]["evidence"] = _span(case_id, "relation-source", quote, quote)
+    timeline["sources"] = [
+        *rows(timeline["sources"]),
+        {**synthetic_source("relation-source", quote), "case_id": case_id},
+    ]
+    rows(timeline["relations"])[0]["evidence"] = {
+        **synthetic_span("relation-source", quote, quote),
+        "case_id": case_id,
+    }
     old["entitlements"] = [
         *rows(old["entitlements"]),
         {

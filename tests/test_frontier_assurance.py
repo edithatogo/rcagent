@@ -412,7 +412,7 @@ def recurrence_input(action: object) -> bytes:
 def test_recurrence_input_is_bounded_before_native_validation(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    def unexpected_validation(value: object, **kwargs: object) -> list[str]:
+    def unexpected_validation(value: object, **_kwargs: object) -> list[str]:
         raise AssertionError("over-limit bundle reached native validator")
 
     monkeypatch.setattr(frontier_assurance, "validate_recommendation", unexpected_validation)
