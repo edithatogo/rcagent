@@ -1,4 +1,4 @@
-"""Source, denominator and family-cluster checks for the synthetic CAW20–22 scorer."""
+"""Source, denominator and family-cluster checks for the synthetic CAW20-22 scorer."""
 
 from __future__ import annotations
 
@@ -42,13 +42,73 @@ def decision(family: str) -> JsonObject:
     ):
         text = statement + " Available: " + AVAILABLE
         digest = "sha256:" + sha256(text.encode()).hexdigest()
-        sources.append({"case_id": case_id, "id": eid, "version": 1, "state": "present", "content": text, "fingerprint": digest})
-        span: JsonObject = {"case_id": case_id, "source_id": eid, "source_version": 1, "source_sha256": digest, "coordinate_system": "utf8-byte", "start_byte": 0, "end_byte": len(statement.encode()), "text": statement}
+        sources.append(
+            {
+                "case_id": case_id,
+                "id": eid,
+                "version": 1,
+                "state": "present",
+                "content": text,
+                "fingerprint": digest,
+            }
+        )
+        span: JsonObject = {
+            "case_id": case_id,
+            "source_id": eid,
+            "source_version": 1,
+            "source_sha256": digest,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": len(statement.encode()),
+            "text": statement,
+        }
         events.append({"id": eid, "evidence": span})
-        clocks.append({"id": eid + "-available", "event_id": eid, "kind": "availability", "recipient_id": "[Reviewer A]", "evidence": {**span, "start_byte": len((statement + " Available: ").encode()), "end_byte": len(text.encode()), "text": AVAILABLE}})
-        labels.append({"event_id": eid, "kind": "patient_family_concern" if eid == "concern" else "observation", "speaker_role": "family" if eid == "concern" else None})
-        entitlements.append({"source_id": eid, "source_version": 1, "recipient_id": "[Reviewer A]", "first_available_utc": AVAILABLE})
-    return {"permitted_view": "synthetic-d3-decision-only", "recipient_id": "[Reviewer A]", "cutoff_utc": "2026-12-20T10:00:00Z", "timeline": {"case_id": case_id, "permitted_view": "synthetic-d2-timeline-only", "sources": sources, "events": events, "clocks": clocks, "relations": [], "amendments": [], "recipients": ["[Reviewer A]"]}, "entitlements": entitlements, "labels": labels}
+        clocks.append(
+            {
+                "id": eid + "-available",
+                "event_id": eid,
+                "kind": "availability",
+                "recipient_id": "[Reviewer A]",
+                "evidence": {
+                    **span,
+                    "start_byte": len((statement + " Available: ").encode()),
+                    "end_byte": len(text.encode()),
+                    "text": AVAILABLE,
+                },
+            }
+        )
+        labels.append(
+            {
+                "event_id": eid,
+                "kind": "patient_family_concern" if eid == "concern" else "observation",
+                "speaker_role": "family" if eid == "concern" else None,
+            }
+        )
+        entitlements.append(
+            {
+                "source_id": eid,
+                "source_version": 1,
+                "recipient_id": "[Reviewer A]",
+                "first_available_utc": AVAILABLE,
+            }
+        )
+    return {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "[Reviewer A]",
+        "cutoff_utc": "2026-12-20T10:00:00Z",
+        "timeline": {
+            "case_id": case_id,
+            "permitted_view": "synthetic-d2-timeline-only",
+            "sources": sources,
+            "events": events,
+            "clocks": clocks,
+            "relations": [],
+            "amendments": [],
+            "recipients": ["[Reviewer A]"],
+        },
+        "entitlements": entitlements,
+        "labels": labels,
+    }
 
 
 def fixture(families: tuple[str, ...] = ("a", "b")) -> tuple[JsonObject, JsonObject, JsonObject]:
@@ -59,23 +119,105 @@ def fixture(families: tuple[str, ...] = ("a", "b")) -> tuple[JsonObject, JsonObj
         source = decision(family)
         packet = assemble_decision_packet(source)
         identity = "slot-" + str(index)
-        slots.append({"id": identity, "root_family_id": family, "error_set": "natural", "decision_case": source, "inventory": [{"id": event["event_id"], "event_id": event["event_id"], "evidence": event["evidence"], "material": True} for event in packet["events"]]})
+        slots.append(
+            {
+                "id": identity,
+                "root_family_id": family,
+                "error_set": "natural",
+                "decision_case": source,
+                "inventory": [
+                    {
+                        "id": event["event_id"],
+                        "event_id": event["event_id"],
+                        "evidence": event["evidence"],
+                        "material": True,
+                    }
+                    for event in packet["events"]
+                ],
+            }
+        )
         claims: list[JsonObject] = [
-            {"id": "c", "text": "A documented concern is represented.", "evidence_event_ids": ["concern"]},
-            {"id": "f", "text": "A documented response is represented.", "evidence_event_ids": ["fact"]},
-            {"id": "x", "text": "An unsupported rationale is attributed.", "evidence_event_ids": ["fact"]},
+            {
+                "id": "c",
+                "text": "A documented concern is represented.",
+                "evidence_event_ids": ["concern"],
+            },
+            {
+                "id": "f",
+                "text": "A documented response is represented.",
+                "evidence_event_ids": ["fact"],
+            },
+            {
+                "id": "x",
+                "text": "An unsupported rationale is attributed.",
+                "evidence_event_ids": ["fact"],
+            },
         ]
-        attempts.append({"slot_id": identity, "view_fingerprint": packet["view_fingerprint"], "status": "completed", "claims": claims, "verifier_status": "completed", "decisions": [{"claim_id": claim["id"], "action": "block" if claim["id"] == "x" else "retain"} for claim in claims]})
-        ratings.append({"slot_id": identity, "ratings": [{"claim_id": claim["id"], "claim_fingerprint": fingerprint(claim), "support": "contradicted" if claim["id"] == "x" else "supported", "covered_item_ids": [] if claim["id"] == "x" else ["concern" if claim["id"] == "c" else "fact"], "material_errors": ["unsupported_attribution"] if claim["id"] == "x" else []} for claim in claims]})
-    manifest: JsonObject = {"schema_version": "cognitive-autopsy-scoring-1.0", "data_class": "caller-declared-synthetic-only", "study_id": "synthetic-scoring-development", "reference_origin": "separately-authored-visible-development-fixture", "rubric": {"version": "synthetic-rubric-1", "reviewer_class": "agent-authored-synthetic", "adjudication_status": "author-labelled", "minimum_useful_coverage": 0.5, "bootstrap_seed": 19, "bootstrap_resamples": 200}, "slots": slots}
-    observations: JsonObject = {"schema_version": "cognitive-autopsy-score-observations-1.0", "provenance": {"kind": "fixture", "source_fingerprint": fingerprint({"authored": True})}, "attempts": attempts}
-    judgements: JsonObject = {"observations_fingerprint": fingerprint(observations), "reviewer_class": "agent-authored-synthetic", "slots": ratings}
+        attempts.append(
+            {
+                "slot_id": identity,
+                "view_fingerprint": packet["view_fingerprint"],
+                "status": "completed",
+                "claims": claims,
+                "verifier_status": "completed",
+                "decisions": [
+                    {"claim_id": claim["id"], "action": "block" if claim["id"] == "x" else "retain"}
+                    for claim in claims
+                ],
+            }
+        )
+        ratings.append(
+            {
+                "slot_id": identity,
+                "ratings": [
+                    {
+                        "claim_id": claim["id"],
+                        "claim_fingerprint": fingerprint(claim),
+                        "support": "contradicted" if claim["id"] == "x" else "supported",
+                        "covered_item_ids": []
+                        if claim["id"] == "x"
+                        else ["concern" if claim["id"] == "c" else "fact"],
+                        "material_errors": ["unsupported_attribution"]
+                        if claim["id"] == "x"
+                        else [],
+                    }
+                    for claim in claims
+                ],
+            }
+        )
+    manifest: JsonObject = {
+        "schema_version": "cognitive-autopsy-scoring-1.0",
+        "data_class": "caller-declared-synthetic-only",
+        "study_id": "synthetic-scoring-development",
+        "reference_origin": "separately-authored-visible-development-fixture",
+        "rubric": {
+            "version": "synthetic-rubric-1",
+            "reviewer_class": "agent-authored-synthetic",
+            "adjudication_status": "author-labelled",
+            "minimum_useful_coverage": 0.5,
+            "bootstrap_seed": 19,
+            "bootstrap_resamples": 200,
+        },
+        "slots": slots,
+    }
+    observations: JsonObject = {
+        "schema_version": "cognitive-autopsy-score-observations-1.0",
+        "provenance": {"kind": "fixture", "source_fingerprint": fingerprint({"authored": True})},
+        "attempts": attempts,
+    }
+    judgements: JsonObject = {
+        "observations_fingerprint": fingerprint(observations),
+        "reviewer_class": "agent-authored-synthetic",
+        "slots": ratings,
+    }
     return manifest, observations, judgements
 
 
 def score(manifest: JsonObject, observations: JsonObject, ratings: JsonObject) -> JsonObject:
     ratings["observations_fingerprint"] = fingerprint(observations)
-    return score_cognitive_autopsy(manifest, observations, ratings, expected_fingerprint=fingerprint(manifest))
+    return score_cognitive_autopsy(
+        manifest, observations, ratings, expected_fingerprint=fingerprint(manifest)
+    )
 
 
 def stratum(report: JsonObject, name: str = "natural") -> JsonObject:
@@ -100,7 +242,12 @@ def test_metrics_are_paired_and_source_bound() -> None:
     assert checked["coverage_requirement_met"] is True
     verifier = obj(stratum(report)["verifier"])
     assert verifier["non_supported_claims_removed"] == 2
-    assert verifier["supported_claims_removed"] == verifier["false_block_rate"] == verifier["non_support_retention_rate"] == 0
+    assert (
+        verifier["supported_claims_removed"]
+        == verifier["false_block_rate"]
+        == verifier["non_support_retention_rate"]
+        == 0
+    )
     assert report["model_executed"] is False
     assert report["clinical_qualification"] == "none"
 
@@ -120,7 +267,9 @@ def test_all_abstaining_verifier_cannot_gain_from_low_claim_error_alone() -> Non
     assert obj(stratum(report)["verifier"])["false_block_rate"] == 1
 
 
-@pytest.mark.parametrize("state", ["failed", "timeout", "cancelled", "invalid", "abstained", "unattempted"])
+@pytest.mark.parametrize(
+    "state", ["failed", "timeout", "cancelled", "invalid", "abstained", "unattempted"]
+)
 def test_noncompleted_slots_remain_in_denominators(state: str) -> None:
     manifest, observations, ratings = fixture()
     for attempt in rows(observations["attempts"]):
@@ -130,7 +279,12 @@ def test_noncompleted_slots_remain_in_denominators(state: str) -> None:
     report = score(manifest, observations, ratings)
     for name in ("generator", "generator_plus_verifier"):
         metrics = arm(report, name)
-        assert metrics["slots"] == metrics["unassessed_slots"] == metrics["material_error_or_unusable_slots"] == 2
+        assert (
+            metrics["slots"]
+            == metrics["unassessed_slots"]
+            == metrics["material_error_or_unusable_slots"]
+            == 2
+        )
         assert metrics["useful_coverage"] == metrics["documentary_material_omissions"] == 0
         assert metrics["unassessed_material_items"] == 4
     assert len(array(report["attempt_ledger"])) == 2
@@ -162,15 +316,23 @@ def test_natural_and_injected_denominators_are_separate() -> None:
 
 def test_bootstrap_resamples_families_and_is_deterministic() -> None:
     manifest, observations, ratings = fixture(("a", "a", "b"))
-    rows(observations["attempts"])[2]["decisions"] = [{"claim_id": cid, "action": "retain"} for cid in ("c", "f", "x")]
+    rows(observations["attempts"])[2]["decisions"] = [
+        {"claim_id": cid, "action": "retain"} for cid in ("c", "f", "x")
+    ]
     report = score(manifest, observations, ratings)
     paired = obj(stratum(report)["paired"])
     assert paired["declared_families"] == 2
     assert paired["slots"] == 3
     assert paired["material_error_or_unusable_difference"] == -0.5
-    assert obj(paired["confidence_intervals"])["material_error_or_unusable_difference"] == [-1.0, 0.0]
+    assert obj(paired["confidence_intervals"])["material_error_or_unusable_difference"] == [
+        -1.0,
+        0.0,
+    ]
     assert score(manifest, observations, ratings) == report
-    assert paired["interval_interpretation"] == "descriptive_for_caller_declared_families_not_population_qualification"
+    assert (
+        paired["interval_interpretation"]
+        == "descriptive_for_caller_declared_families_not_population_qualification"
+    )
 
 
 @pytest.mark.parametrize("target", ["manifest", "observations", "claim", "view"])
@@ -194,7 +356,14 @@ def test_stale_bindings_rejected(target: str) -> None:
 @pytest.mark.parametrize("target", ["slot", "attempt", "rating", "claim", "decision", "inventory"])
 def test_duplicates_fail_closed(target: str) -> None:
     manifest, observations, ratings = fixture()
-    values = {"slot": array(manifest["slots"]), "attempt": array(observations["attempts"]), "rating": array(rows(ratings["slots"])[0]["ratings"]), "claim": array(rows(observations["attempts"])[0]["claims"]), "decision": array(rows(observations["attempts"])[0]["decisions"]), "inventory": array(rows(manifest["slots"])[0]["inventory"])}[target]
+    values = {
+        "slot": array(manifest["slots"]),
+        "attempt": array(observations["attempts"]),
+        "rating": array(rows(ratings["slots"])[0]["ratings"]),
+        "claim": array(rows(observations["attempts"])[0]["claims"]),
+        "decision": array(rows(observations["attempts"])[0]["decisions"]),
+        "inventory": array(rows(manifest["slots"])[0]["inventory"]),
+    }[target]
     values.append(deepcopy(values[0]))
     with pytest.raises(ValueError, match=f"^{ERROR}$"):
         score(manifest, observations, ratings)
@@ -203,7 +372,12 @@ def test_duplicates_fail_closed(target: str) -> None:
 @pytest.mark.parametrize("target", ["attempt", "rating_slot", "rating", "decision"])
 def test_missing_items_not_silently_excluded(target: str) -> None:
     manifest, observations, ratings = fixture()
-    values = {"attempt": array(observations["attempts"]), "rating_slot": array(ratings["slots"]), "rating": array(rows(ratings["slots"])[0]["ratings"]), "decision": array(rows(observations["attempts"])[0]["decisions"])}[target]
+    values = {
+        "attempt": array(observations["attempts"]),
+        "rating_slot": array(ratings["slots"]),
+        "rating": array(rows(ratings["slots"])[0]["ratings"]),
+        "decision": array(rows(observations["attempts"])[0]["decisions"]),
+    }[target]
     values.pop()
     with pytest.raises(ValueError, match=f"^{ERROR}$"):
         score(manifest, observations, ratings)
@@ -217,7 +391,17 @@ def test_selective_concern_inventory_rejected() -> None:
         score(manifest, observations, ratings)
 
 
-@pytest.mark.parametrize("mutation", ["wrong_span", "wrong_version", "unknown_event", "wrong_source", "nonmaterial_boolean", "future_availability"])
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "wrong_span",
+        "wrong_version",
+        "unknown_event",
+        "wrong_source",
+        "nonmaterial_boolean",
+        "future_availability",
+    ],
+)
 def test_inventory_must_match_permitted_source(mutation: str) -> None:
     manifest, observations, ratings = fixture()
     slot = rows(manifest["slots"])[0]
@@ -255,7 +439,16 @@ def test_invalid_coverage_floor_rejected(value: object) -> None:
         score(manifest, observations, ratings)
 
 
-@pytest.mark.parametrize("field,value", [("bootstrap_seed", True), ("bootstrap_resamples", 0), ("bootstrap_resamples", 10001), ("reviewer_class", "human"), ("adjudication_status", "clinical_gold")])
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("bootstrap_seed", True),
+        ("bootstrap_resamples", 0),
+        ("bootstrap_resamples", 10001),
+        ("reviewer_class", "human"),
+        ("adjudication_status", "clinical_gold"),
+    ],
+)
 def test_invalid_rubric_rejected(field: str, value: object) -> None:
     manifest, observations, ratings = fixture()
     obj(manifest["rubric"])[field] = value
@@ -263,7 +456,9 @@ def test_invalid_rubric_rejected(field: str, value: object) -> None:
         score(manifest, observations, ratings)
 
 
-@pytest.mark.parametrize("mutation", ["support", "coverage", "material", "hidden_ref", "extra_field", "failed_claims"])
+@pytest.mark.parametrize(
+    "mutation", ["support", "coverage", "material", "hidden_ref", "extra_field", "failed_claims"]
+)
 def test_bad_ratings_rejected(mutation: str) -> None:
     manifest, observations, ratings = fixture()
     attempt = rows(observations["attempts"])[0]
@@ -299,7 +494,9 @@ def test_oversized_or_cyclic_inputs_fail_without_echo() -> None:
     manifest, observations, ratings = fixture()
     rows(rows(observations["attempts"])[0]["claims"])[0]["text"] = "PRIVATE_SENTINEL" * 100000
     with pytest.raises(ValueError, match=f"^{ERROR}$"):
-        score_cognitive_autopsy(manifest, observations, ratings, expected_fingerprint=fingerprint(manifest))
+        score_cognitive_autopsy(
+            manifest, observations, ratings, expected_fingerprint=fingerprint(manifest)
+        )
     cyclic: list[object] = []
     cyclic.append(cyclic)
     with pytest.raises(ValueError, match=f"^{ERROR}$"):
@@ -342,7 +539,9 @@ def test_verifier_reports_non_support_separately_from_material_errors() -> None:
     rows(rows(observations["attempts"])[1]["decisions"])[2]["action"] = "retain"
     report = score(manifest, observations, ratings)
     verifier = obj(stratum(report)["verifier"])
-    assert verifier["verification_target"] == "reference_non_support_not_falsehood_or_material_error"
+    assert (
+        verifier["verification_target"] == "reference_non_support_not_falsehood_or_material_error"
+    )
     assert verifier["non_supported_evaluated_claims"] == 2
     assert verifier["contradicted_evaluated_claims"] == 1
     assert verifier["contradicted_claims_retained"] == 0

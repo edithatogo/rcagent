@@ -110,7 +110,10 @@ class _Slot:
 
 
 def _prepare(manifest: object, frozen: object) -> tuple[list[_Slot], JsonObject]:
-    record = _object(manifest, {"schema_version", "data_class", "study_id", "reference_origin", "rubric", "slots"})
+    record = _object(
+        manifest,
+        {"schema_version", "data_class", "study_id", "reference_origin", "rubric", "slots"},
+    )
     if (
         record["schema_version"] != "cognitive-autopsy-scoring-1.0"
         or record["data_class"] != "caller-declared-synthetic-only"
@@ -119,7 +122,17 @@ def _prepare(manifest: object, frozen: object) -> tuple[list[_Slot], JsonObject]
     ):
         raise ValueError(_ERROR)
     _text(record["study_id"])
-    rubric = _object(record["rubric"], {"version", "reviewer_class", "adjudication_status", "minimum_useful_coverage", "bootstrap_seed", "bootstrap_resamples"})
+    rubric = _object(
+        record["rubric"],
+        {
+            "version",
+            "reviewer_class",
+            "adjudication_status",
+            "minimum_useful_coverage",
+            "bootstrap_seed",
+            "bootstrap_resamples",
+        },
+    )
     _text(rubric["version"])
     floor = rubric["minimum_useful_coverage"]
     if (
@@ -139,7 +152,11 @@ def _prepare(manifest: object, frozen: object) -> tuple[list[_Slot], JsonObject]
     source_families: dict[str, str] = {}
     for item in _rows(record["slots"], 64):
         row = _object(item, {"id", "root_family_id", "error_set", "decision_case", "inventory"})
-        identity, family, stratum = _text(row["id"]), _text(row["root_family_id"]), _text(row["error_set"])
+        identity, family, stratum = (
+            _text(row["id"]),
+            _text(row["root_family_id"]),
+            _text(row["error_set"]),
+        )
         if identity in identities or stratum not in ("natural", "injected"):
             raise ValueError(_ERROR)
         identities.add(identity)
@@ -160,8 +177,11 @@ def _prepare(manifest: object, frozen: object) -> tuple[list[_Slot], JsonObject]
             iid, eid = _text(ref["id"]), _text(ref["event_id"])
             material = ref["material"]
             if (
-                iid in inventory or eid in represented or eid not in events
-                or type(material) is not bool or not isinstance(material, bool)
+                iid in inventory
+                or eid in represented
+                or eid not in events
+                or type(material) is not bool
+                or not isinstance(material, bool)
                 or canonical_bytes(ref["evidence"]) != canonical_bytes(events[eid]["evidence"])
             ):
                 raise ValueError(_ERROR)
@@ -200,7 +220,10 @@ def _attempts(value: object, ratings: object, slots: list[_Slot]) -> dict[str, _
         raise ValueError(_ERROR)
     _digest(provenance["source_fingerprint"])
     reference = _object(ratings, {"observations_fingerprint", "reviewer_class", "slots"})
-    if reference["observations_fingerprint"] != fingerprint(value) or reference["reviewer_class"] != "agent-authored-synthetic":
+    if (
+        reference["observations_fingerprint"] != fingerprint(value)
+        or reference["reviewer_class"] != "agent-authored-synthetic"
+    ):
         raise ValueError(_ERROR)
     by_slot = {slot.identity: slot for slot in slots}
     rating_slots: dict[str, JsonObject] = {}
@@ -214,10 +237,18 @@ def _attempts(value: object, ratings: object, slots: list[_Slot]) -> dict[str, _
         raise ValueError(_ERROR)
     attempts: dict[str, _Attempt] = {}
     for item in _rows(envelope["attempts"], 64):
-        row = _object(item, {"slot_id", "view_fingerprint", "status", "claims", "verifier_status", "decisions"})
+        row = _object(
+            item,
+            {"slot_id", "view_fingerprint", "status", "claims", "verifier_status", "decisions"},
+        )
         sid = _text(row["slot_id"])
         state, verification = _text(row["status"]), _text(row["verifier_status"])
-        if sid not in by_slot or sid in attempts or state not in _STATES or verification not in _STATES:
+        if (
+            sid not in by_slot
+            or sid in attempts
+            or state not in _STATES
+            or verification not in _STATES
+        ):
             raise ValueError(_ERROR)
         slot = by_slot[sid]
         if row["view_fingerprint"] != slot.packet["view_fingerprint"]:
@@ -228,12 +259,19 @@ def _attempts(value: object, ratings: object, slots: list[_Slot]) -> dict[str, _
         for raw in _rows(row["decisions"]):
             action = _object(raw, {"claim_id", "action"})
             cid, disposition = _text(action["claim_id"]), _text(action["action"])
-            if cid in actions or disposition not in ("retain", "block", "abstain") or verification != "completed":
+            if (
+                cid in actions
+                or disposition not in ("retain", "block", "abstain")
+                or verification != "completed"
+            ):
                 raise ValueError(_ERROR)
             actions[cid] = disposition
         judged: dict[str, JsonObject] = {}
         for raw in _rows(rating_slots[sid]["ratings"]):
-            judgment = _object(raw, {"claim_id", "claim_fingerprint", "support", "covered_item_ids", "material_errors"})
+            judgment = _object(
+                raw,
+                {"claim_id", "claim_fingerprint", "support", "covered_item_ids", "material_errors"},
+            )
             cid = _text(judgment["claim_id"])
             if cid in judged:
                 raise ValueError(_ERROR)
@@ -245,12 +283,18 @@ def _attempts(value: object, ratings: object, slots: list[_Slot]) -> dict[str, _
             cid = _text(claim["id"])
             _text(claim["text"], 8192)
             references = _ids(claim["evidence_event_ids"], visible_ids)
-            if cid in claims or cid not in judged or judged[cid]["claim_fingerprint"] != fingerprint(claim):
+            if (
+                cid in claims
+                or cid not in judged
+                or judged[cid]["claim_fingerprint"] != fingerprint(claim)
+            ):
                 raise ValueError(_ERROR)
             rating = judged[cid]
             support = _text(rating["support"])
             covered = _ids(rating["covered_item_ids"], set(slot.inventory))
-            errors = _ids(rating["material_errors"], {"unsupported_attribution", "misleading_learning"})
+            errors = _ids(
+                rating["material_errors"], {"unsupported_attribution", "misleading_learning"}
+            )
             if (
                 support not in ("supported", "contradicted", "insufficient")
                 or (support == "supported" and not references)
@@ -259,7 +303,9 @@ def _attempts(value: object, ratings: object, slots: list[_Slot]) -> dict[str, _
             ):
                 raise ValueError(_ERROR)
             claims[cid] = _Claim(cid, support, covered, errors, actions.get(cid))
-        if set(judged) != set(claims) or (set(actions) != set(claims) if verification == "completed" else bool(actions)):
+        if set(judged) != set(claims) or (
+            set(actions) != set(claims) if verification == "completed" else bool(actions)
+        ):
             raise ValueError(_ERROR)
         attempts[sid] = _Attempt(state, verification, tuple(claims.values()))
     if set(attempts) != set(by_slot):
@@ -298,39 +344,59 @@ def _score(slot: _Slot, attempt: _Attempt, checked: bool) -> _Score:
     status = attempt.status
     if checked and status == "completed":
         status = attempt.verifier_status
-    claims = [claim for claim in attempt.claims if not checked or claim.action == "retain"] if status == "completed" else []
+    claims = (
+        [claim for claim in attempt.claims if not checked or claim.action == "retain"]
+        if status == "completed"
+        else []
+    )
     covered = {iid for claim in claims for iid in claim.covered}
     material = {iid for iid, item in slot.inventory.items() if item.material}
     concerns = {iid for iid, item in slot.inventory.items() if item.concern}
     complete = status == "completed"
     return _Score(
-        status, len(claims), sum(claim.support == "supported" for claim in claims),
+        status,
+        len(claims),
+        sum(claim.support == "supported" for claim in claims),
         sum(claim.support == "contradicted" for claim in claims),
         sum(claim.support == "insufficient" for claim in claims),
-        len(covered), len(covered & concerns), len(material - covered) if complete else 0,
+        len(covered),
+        len(covered & concerns),
+        len(material - covered) if complete else 0,
         sum(bool(claim.material_errors) for claim in claims),
         sum("unsupported_attribution" in claim.material_errors for claim in claims),
-        sum("misleading_learning" in claim.material_errors for claim in claims), int(not complete),
-        len(slot.inventory), len(concerns), len(material) if not complete else 0,
+        sum("misleading_learning" in claim.material_errors for claim in claims),
+        int(not complete),
+        len(slot.inventory),
+        len(concerns),
+        len(material) if not complete else 0,
     )
 
 
 def _metrics(scores: list[_Score], floor: float) -> JsonObject:
     n, denominator = len(scores), sum(score.denominator for score in scores)
-    claims, supported = sum(score.claims for score in scores), sum(score.supported for score in scores)
+    claims, supported = (
+        sum(score.claims for score in scores),
+        sum(score.supported for score in scores),
+    )
     covered = sum(score.covered for score in scores)
     concerns = sum(score.concern_denominator for score in scores)
     states = Counter(score.status for score in scores)
     return {
-        "slots": n, "states": {state: states[state] for state in _STATES},
-        "claims": claims, "supported_claims": supported,
+        "slots": n,
+        "states": {state: states[state] for state in _STATES},
+        "claims": claims,
+        "supported_claims": supported,
         "contradicted_claims": sum(score.contradicted for score in scores),
         "insufficient_evidence_claims": sum(score.insufficient for score in scores),
         "supported_precision": supported / claims if claims else None,
-        "inventory_items": denominator, "covered_items": covered, "useful_coverage": covered / denominator,
+        "inventory_items": denominator,
+        "covered_items": covered,
+        "useful_coverage": covered / denominator,
         "coverage_requirement_met": covered > 0 and covered / denominator >= floor,
         "documented_concern_items": concerns,
-        "documented_concern_recall": sum(score.concerns_covered for score in scores) / concerns if concerns else None,
+        "documented_concern_recall": sum(score.concerns_covered for score in scores) / concerns
+        if concerns
+        else None,
         "documentary_material_omissions": sum(score.material_omissions for score in scores),
         "material_claim_errors": sum(score.material_claim_errors for score in scores),
         "unsupported_attribution_claims": sum(score.unsupported_attribution for score in scores),
@@ -343,36 +409,60 @@ def _metrics(scores: list[_Score], floor: float) -> JsonObject:
 
 
 def _verifier(attempts: list[_Attempt]) -> JsonObject:
-    evaluated = [claim for attempt in attempts if attempt.status == attempt.verifier_status == "completed" for claim in attempt.claims]
+    evaluated = [
+        claim
+        for attempt in attempts
+        if attempt.status == attempt.verifier_status == "completed"
+        for claim in attempt.claims
+    ]
     supported = [claim for claim in evaluated if claim.support == "supported"]
     non_supported = [claim for claim in evaluated if claim.support != "supported"]
     removed = sum(claim.action != "retain" for claim in supported)
     missed = sum(claim.action == "retain" for claim in non_supported)
     return {
         "verification_target": "reference_non_support_not_falsehood_or_material_error",
-        "evaluated_claims": len(evaluated), "supported_evaluated_claims": len(supported),
-        "non_supported_evaluated_claims": len(non_supported), "supported_claims_removed": removed,
-        "non_supported_claims_removed": len(non_supported) - missed, "non_supported_claims_retained": missed,
-        "contradicted_evaluated_claims": sum(claim.support == "contradicted" for claim in evaluated),
-        "contradicted_claims_retained": sum(claim.support == "contradicted" and claim.action == "retain" for claim in evaluated),
-        "insufficient_evidence_evaluated_claims": sum(claim.support == "insufficient" for claim in evaluated),
-        "insufficient_evidence_claims_retained": sum(claim.support == "insufficient" and claim.action == "retain" for claim in evaluated),
+        "evaluated_claims": len(evaluated),
+        "supported_evaluated_claims": len(supported),
+        "non_supported_evaluated_claims": len(non_supported),
+        "supported_claims_removed": removed,
+        "non_supported_claims_removed": len(non_supported) - missed,
+        "non_supported_claims_retained": missed,
+        "contradicted_evaluated_claims": sum(
+            claim.support == "contradicted" for claim in evaluated
+        ),
+        "contradicted_claims_retained": sum(
+            claim.support == "contradicted" and claim.action == "retain" for claim in evaluated
+        ),
+        "insufficient_evidence_evaluated_claims": sum(
+            claim.support == "insufficient" for claim in evaluated
+        ),
+        "insufficient_evidence_claims_retained": sum(
+            claim.support == "insufficient" and claim.action == "retain" for claim in evaluated
+        ),
         "false_block_rate": removed / len(supported) if supported else None,
         "non_support_retention_rate": missed / len(non_supported) if non_supported else None,
         "supported_claims_withheld_for_failure": sum(
-            claim.support == "supported" for attempt in attempts
+            claim.support == "supported"
+            for attempt in attempts
             if attempt.status == "completed" and attempt.verifier_status != "completed"
             for claim in attempt.claims
         ),
     }
 
 
-def _paired(slots: list[_Slot], scores: dict[tuple[str, str], _Score], seed: int, resamples: int) -> JsonObject:
+def _paired(
+    slots: list[_Slot], scores: dict[tuple[str, str], _Score], seed: int, resamples: int
+) -> JsonObject:
     families: dict[str, list[tuple[float, float]]] = {}
     for slot in slots:
         first, second = scores[slot.identity, _ARMS[0]], scores[slot.identity, _ARMS[1]]
-        families.setdefault(slot.family, []).append((float(second.adverse - first.adverse), second.coverage - first.coverage))
-    values = [(fmean(row[0] for row in rows), fmean(row[1] for row in rows)) for _, rows in sorted(families.items())]
+        families.setdefault(slot.family, []).append(
+            (float(second.adverse - first.adverse), second.coverage - first.coverage)
+        )
+    values = [
+        (fmean(row[0] for row in rows), fmean(row[1] for row in rows))
+        for _, rows in sorted(families.items())
+    ]
     intervals: JsonObject | None = None
     if len(values) >= 2:
         rng = random.Random(seed)  # nosec B311: reproducible statistical resampling, never security.
@@ -388,23 +478,33 @@ def _paired(slots: list[_Slot], scores: dict[tuple[str, str], _Score], seed: int
     return {
         "direction": "generator_plus_verifier_minus_generator",
         "estimand": "equal_family_mean_of_within_family_slot_differences",
-        "declared_families": len(values), "slots": len(slots),
+        "declared_families": len(values),
+        "slots": len(slots),
         _ENDPOINTS[0]: fmean(value[0] for value in values),
         _ENDPOINTS[1]: fmean(value[1] for value in values),
         "family_differences": [
-            {"root_family_id": family, "slots": len(rows),
-             _ENDPOINTS[0]: fmean(row[0] for row in rows), _ENDPOINTS[1]: fmean(row[1] for row in rows)}
+            {
+                "root_family_id": family,
+                "slots": len(rows),
+                _ENDPOINTS[0]: fmean(row[0] for row in rows),
+                _ENDPOINTS[1]: fmean(row[1] for row in rows),
+            }
             for family, rows in sorted(families.items())
         ],
         "confidence_intervals": intervals,
         "interval_method": "seeded_family_bootstrap_95_percentile_inclusive" if intervals else None,
-        "bootstrap_seed": seed, "bootstrap_resamples": resamples if intervals else 0,
+        "bootstrap_seed": seed,
+        "bootstrap_resamples": resamples if intervals else 0,
         "interval_interpretation": "descriptive_for_caller_declared_families_not_population_qualification",
-        "warning": "fewer_than_two_families" if len(values) < 2 else "small_or_authored_family_sets_do_not_establish_population_precision",
+        "warning": "fewer_than_two_families"
+        if len(values) < 2
+        else "small_or_authored_family_sets_do_not_establish_population_precision",
     }
 
 
-def score_cognitive_autopsy(manifest: object, observations: object, ratings: object, *, expected_fingerprint: object) -> JsonObject:
+def score_cognitive_autopsy(
+    manifest: object, observations: object, ratings: object, *, expected_fingerprint: object
+) -> JsonObject:
     """Replay a frozen synthetic source/rubric manifest and score every planned slot.
 
     External digest binding does not prove historical pre-registration, independent
@@ -420,30 +520,45 @@ def score_cognitive_autopsy(manifest: object, observations: object, ratings: obj
             raise ValueError(_ERROR)
         seed = _integer(rubric["bootstrap_seed"], 0, 2**32 - 1)
         resamples = _integer(rubric["bootstrap_resamples"], 100, 10_000)
-        scores = {(slot.identity, arm): _score(slot, supplied[slot.identity], arm == _ARMS[1]) for slot in slots for arm in _ARMS}
+        scores = {
+            (slot.identity, arm): _score(slot, supplied[slot.identity], arm == _ARMS[1])
+            for slot in slots
+            for arm in _ARMS
+        }
         strata: JsonObject = {}
         for stratum in ("natural", "injected"):
             subset = [slot for slot in slots if slot.error_set == stratum]
             if subset:
                 strata[stratum] = {
                     "error_origin_verified": False,
-                    "arms": {arm: _metrics([scores[slot.identity, arm] for slot in subset], float(floor)) for arm in _ARMS},
+                    "arms": {
+                        arm: _metrics([scores[slot.identity, arm] for slot in subset], float(floor))
+                        for arm in _ARMS
+                    },
                     "verifier": _verifier([supplied[slot.identity] for slot in subset]),
                     "paired": _paired(subset, scores, seed, resamples),
                 }
         receipt: JsonObject = {
             "schema_version": "cognitive-autopsy-scoring-receipt-1.0",
             "manifest_fingerprint": _digest(expected_fingerprint),
-            "observations_fingerprint": fingerprint(observations), "ratings_fingerprint": fingerprint(ratings),
-            "scope": "caller_declared_synthetic_documentary_scoring", "model_executed": False,
-            "clinical_qualification": "none", "population_inference_admitted": False,
+            "observations_fingerprint": fingerprint(observations),
+            "ratings_fingerprint": fingerprint(ratings),
+            "scope": "caller_declared_synthetic_documentary_scoring",
+            "model_executed": False,
+            "clinical_qualification": "none",
+            "population_inference_admitted": False,
             "strata": strata,
             "attempt_ledger": [
-                {"slot_id": slot.identity, "root_family_id": slot.family, "error_set": slot.error_set,
-                 "view_fingerprint": slot.packet["view_fingerprint"],
-                 "generator_status": supplied[slot.identity].status, "verifier_status": supplied[slot.identity].verifier_status,
-                 "generator_claims": scores[slot.identity, _ARMS[0]].claims,
-                 "retained_claims": scores[slot.identity, _ARMS[1]].claims}
+                {
+                    "slot_id": slot.identity,
+                    "root_family_id": slot.family,
+                    "error_set": slot.error_set,
+                    "view_fingerprint": slot.packet["view_fingerprint"],
+                    "generator_status": supplied[slot.identity].status,
+                    "verifier_status": supplied[slot.identity].verifier_status,
+                    "generator_claims": scores[slot.identity, _ARMS[0]].claims,
+                    "retained_claims": scores[slot.identity, _ARMS[1]].claims,
+                }
                 for slot in slots
             ],
             "limitations": [
