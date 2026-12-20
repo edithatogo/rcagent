@@ -123,3 +123,40 @@ artifact steps remain present. Their existing ownership is Track 13,
 FA-MC01, issue #125. No maintenance workflow or test is changed here, and
 the preserved authority/credential restrictions must remain when that lane
 reconciles its tests. Integration and merging remain with their owners.
+
+## Exact source review closure
+
+The candidate-state pending-review statement above is superseded by this
+receipt. Three separate source-review roles approved
+`dcd1591e66232445fb2265944feb36cf3c8dc6a4`, tree
+`80d8fadc455472853d99e8391f15bd1246e59e31`, parent
+`b15db3472caacc689c0eb39184bc14a9061090ad`:
+
+| Role | Disposition |
+| --- | --- |
+| Method and evidence | Approved; no remaining concrete finding |
+| Safety, evidence and privacy | Approved; narrow admission and complete readings preserved |
+| Acceptance and maintainability | Approved; exact files and focused log verified |
+
+These are separate same-model-family source reviews, not human or
+independent-model qualification. All thirteen leaf files matched the candidate
+at review time. This publication adds only this closure receipt to the contract;
+the reviewed implementation and tests are unchanged.
+
+Pre-publication inspection bound all six existing family heads. The standalone
+source/test preimages match the review parent on every branch. Each applicable
+browser patch replaces exactly one expected-reading expression. IR04's
+additional mandatory Five Whys fixture and complete visible question, depth,
+stop, uncertainty and source-state assertions are preserved. Acceptance also
+reviewed that precise variant: before blob
+`b268d3143f90c7a20d760e39163ee3d0ae709673`, after blob
+`2da7c4ec4360383c825d49d45dab9e911a7211e0`; after SHA-256
+`cc6f60dd4c391aa9f4b0bba25c5a162ece58a167b3706bbbbdb365a069844ac3`.
+Every other applicable repaired file is identical to the reviewed candidate.
+
+Only existing applicable tests receive the patch: three code/test files for
+IR03 and IR04, eight for IR05, ten for IR06, eleven for IR07 and twelve for
+IR08, plus this shared receipt. Publication uses ordinary descendant commits
+and expected-head checks, without force updates, merges or registry changes.
+New full-Node and genuine hosted browser results remain pending. Original
+failed artifacts remain in the Library evidence pack.
