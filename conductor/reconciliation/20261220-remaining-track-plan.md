@@ -99,7 +99,7 @@ Every prompt below incorporates these instructions:
 
 | Track | Canonical scope | Issue | Remaining focus | Separate prompt |
 |---|---|---|---|---|
-| 12 Cognitive autopsy | [cognitive-autopsy_20261107](../tracks/cognitive-autopsy_20261107/index.md) | [#116](https://github.com/edithatogo/rcagent/issues/116) | CAW09, CAW11–CAW22 and conditional CAW23–CAW25; reconcile CAW01–CAW10 first | [Prompt](#track-12-cognitive-autopsy) |
+| 12 Cognitive autopsy | [cognitive-autopsy_20261107](../tracks/cognitive-autopsy_20261107/index.md) | [#116](https://github.com/edithatogo/rcagent/issues/116) | CAW09, CAW11–CAW22 and conditional CAW23, optional CAW24 and CAW25 reporting; reconcile CAW01–CAW10 first | [Prompt](#track-12-cognitive-autopsy) |
 | 13 Frontier assurance | [frontier-assurance_20261113](../tracks/frontier-assurance_20261113/index.md) | [#125](https://github.com/edithatogo/rcagent/issues/125) | Checkpoint B; empirical D4/D5; FAW13–FAW24 / D6–D8 | [Prompt](#track-13-frontier-assurance) |
 | 14 Death reviews | [death-review_20261113](../tracks/death-review_20261113/index.md) | [#126](https://github.com/edithatogo/rcagent/issues/126) | DR-01–DR-23; preserve governed authority and observation gates | [Prompt](#track-14-death-reviews) |
 | 15 AcciMap | [accimap-workflow_20261116](../tracks/accimap-workflow_20261116/index.md) | [#139](https://github.com/edithatogo/rcagent/issues/139) | AM04/AM06 qualification and downstream use; AM05 receiving belongs to the integrator | [Prompt](#track-15-accimap) |
