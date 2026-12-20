@@ -113,8 +113,10 @@ def _inputs(case: object, packet: object, claims: object) -> list[JsonObject]:
                 raise ValueError(_ERROR)
             seen.add(eid)
             event = events.get(eid)
-            verified = verified and event is not None and (
-                canonical_bytes(citation["evidence"]) == canonical_bytes(event["evidence"])
+            verified = (
+                verified
+                and event is not None
+                and (canonical_bytes(citation["evidence"]) == canonical_bytes(event["evidence"]))
             )
         item: JsonObject = {
             "schema_version": "cognitive-autopsy-support-input-1.0",
@@ -228,10 +230,17 @@ def _probability(value: object) -> float:
 
 
 def _profile(profile: object, expected: object) -> JsonObject:
-    result = _object(profile, {
-        "schema_version", "model_fingerprint", "calibration_fingerprint",
-        "calibration_status", "minimum_probability", "minimum_margin",
-    })
+    result = _object(
+        profile,
+        {
+            "schema_version",
+            "model_fingerprint",
+            "calibration_fingerprint",
+            "calibration_status",
+            "minimum_probability",
+            "minimum_margin",
+        },
+    )
     if (
         result["schema_version"] != "cognitive-autopsy-support-profile-1.0"
         or result["calibration_status"] != "declared_not_empirically_verified"
@@ -265,10 +274,14 @@ def assess_support(
         by_id = {_text(item["claim_id"]): item for item in inputs}
         observed: dict[str, JsonObject] = {}
         for row in _rows(predictions if configured else []):
-            row = _object(row, {"claim_id", "input_fingerprint", "profile_fingerprint", "state", "probabilities"})
+            row = _object(
+                row,
+                {"claim_id", "input_fingerprint", "profile_fingerprint", "state", "probabilities"},
+            )
             identity = _text(row["claim_id"])
             if (
-                identity not in by_id or identity in observed
+                identity not in by_id
+                or identity in observed
                 or row["input_fingerprint"] != by_id[identity]["input_fingerprint"]
                 or row["profile_fingerprint"] != expected_profile_fingerprint
                 or row["state"] not in STATES
@@ -298,10 +311,9 @@ def assess_support(
                 scores = _object(observation["probabilities"])
                 ranked = sorted(LABELS, key=lambda label: -_probability(scores[label]))
                 top, second = (_probability(scores[label]) for label in ranked[:2])
-                confident = (
-                    top >= _probability(active["minimum_probability"])
-                    and top - second >= _probability(active["minimum_margin"])
-                )
+                confident = top >= _probability(
+                    active["minimum_probability"]
+                ) and top - second >= _probability(active["minimum_margin"])
                 candidate = ranked[0] if confident else "insufficient"
                 gate = "low_confidence_or_insufficient"
                 if item["citation_status"] != "exact_visible_binding":
@@ -313,17 +325,19 @@ def assess_support(
                 else:
                     checked = candidate
                     gate = "declared_semantic_assessment" if candidate != "insufficient" else gate
-            results.append({
-                "claim_id": identity,
-                "input_fingerprint": item["input_fingerprint"],
-                "baseline_label": baseline,
-                "baseline_reason": reason,
-                "candidate_state": state,
-                "candidate_label": candidate,
-                "checked_candidate_label": checked,
-                "gate_reason": gate,
-                "probabilities": observation["probabilities"] if observation else None,
-            })
+            results.append(
+                {
+                    "claim_id": identity,
+                    "input_fingerprint": item["input_fingerprint"],
+                    "baseline_label": baseline,
+                    "baseline_reason": reason,
+                    "candidate_state": state,
+                    "candidate_label": candidate,
+                    "checked_candidate_label": checked,
+                    "gate_reason": gate,
+                    "probabilities": observation["probabilities"] if observation else None,
+                }
+            )
         result: JsonObject = {
             "schema_version": "cognitive-autopsy-support-result-1.0",
             "data_class": "caller-declared-synthetic-only",
