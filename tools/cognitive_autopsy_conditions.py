@@ -34,36 +34,41 @@ _FAMILY_KEYS = {
 }
 
 
-def _bounded(value: object, depth: int = 0) -> int:
+def _bounded(value: object, depth: int = 0) -> tuple[int, int]:
+    """Count nodes and canonical bytes before allocating the complete encoding."""
     if depth > 24:
         raise ValueError(_ERROR)
     if value is None or isinstance(value, bool):
-        return 1
+        return 1, len(canonical_bytes(value))
     if isinstance(value, str):
-        if len(value.encode("utf-8")) > 131_072:
+        if len(value) > 131_072 or len(value.encode("utf-8")) > 131_072:
             raise ValueError(_ERROR)
-        return 1
+        return 1, len(canonical_bytes(value))
     if isinstance(value, int):
         if abs(value) > 2**53:
             raise ValueError(_ERROR)
-        return 1
+        return 1, len(canonical_bytes(value))
     if isinstance(value, float):
         if not math.isfinite(value):
             raise ValueError(_ERROR)
-        return 1
+        return 1, len(canonical_bytes(value))
     if is_array(value):
         children = value
+        byte_count = 2 + max(0, len(value) - 1)
     else:
         obj = require_object(value, context="condition manifest")
         children = [item for pair in obj.items() for item in pair]
+        byte_count = 2 + max(0, len(obj) - 1) + len(obj)
     if len(children) > 2048:
         raise ValueError(_ERROR)
     total = 1
     for child in children:
-        total += _bounded(child, depth + 1)
-        if total > 100_000:
+        nodes, size = _bounded(child, depth + 1)
+        total += nodes
+        byte_count += size
+        if total > 100_000 or byte_count > 2_000_000:
             raise ValueError(_ERROR)
-    return total
+    return total, byte_count
 
 
 def _object(value: object, keys: set[str] | None = None) -> JsonObject:
@@ -340,8 +345,6 @@ def _family(value: object) -> _Family:
 
 def _prepare(manifest: object, expected: object) -> tuple[JsonObject, tuple[_Family, ...]]:
     _bounded(manifest)
-    if len(canonical_bytes(manifest)) > 2_000_000:
-        raise ValueError(_ERROR)
     record = _object(
         manifest,
         {

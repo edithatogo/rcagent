@@ -12,6 +12,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
+from tools import cognitive_autopsy_conditions as condition_adapter
 from tools.cognitive_autopsy_conditions import (
     cognitive_autopsy_condition_inputs,
     prepare_cognitive_autopsy_conditions,
@@ -673,3 +674,32 @@ def test_property_hidden_outcome_source_prefix_does_not_enter_producer(payload: 
         manifest, expected_fingerprint=fingerprint(manifest)
     )
     assert changed == baseline
+
+
+@pytest.mark.parametrize("producer", [False, True])
+@pytest.mark.parametrize("escaped", [False, True])
+def test_aggregate_byte_limit_precedes_whole_value_encoding(
+    monkeypatch: pytest.MonkeyPatch, producer: bool, escaped: bool
+) -> None:
+    # Shared immutable strings keep the probe small. The encoder spy prevents
+    # allocating the oversized combined representation even on a regression.
+    piece = "\x01" * 50_000 if escaped else "x" * 100_000
+    payload = [piece] * (7 if escaped else 22)
+    scalar_encodings: list[int] = []
+
+    def scalar_only_encoder(value: object) -> bytes:
+        if is_object(value) or is_array(value):
+            raise AssertionError("whole-value encoding preceded byte admission")
+        encoded = canonical_bytes(value)
+        scalar_encodings.append(len(encoded))
+        return encoded
+
+    def premature_fingerprint(_value: object) -> str:
+        raise AssertionError("whole-value fingerprint preceded byte admission")
+
+    monkeypatch.setattr(condition_adapter, "canonical_bytes", scalar_only_encoder)
+    monkeypatch.setattr(condition_adapter, "fingerprint", premature_fingerprint)
+    api = cognitive_autopsy_condition_inputs if producer else prepare_cognitive_autopsy_conditions
+    with pytest.raises(ValueError, match=ERROR):
+        api(payload, expected_fingerprint="sha256:" + "0" * 64)
+    assert sum(scalar_encodings) > 2_000_000

@@ -26,6 +26,11 @@ strictly versioned and synthetic-only. The manifest contains exactly:
 - `reference_origin`: `separately-authored-visible-development-fixture`;
 - `families`: one to eight family records.
 
+Aggregate canonical byte size is counted incrementally before whole-manifest
+encoding or fingerprinting, including JSON escaping. The 2 MB byte limit and
+depth/node/container/string limits reject oversized input before assembly.
+A matching digest binds bytes; it does not prove when preregistration occurred.
+
 Each family contains `id`, `split` (`development` only), `parent_slot_id`,
 `cue_event_id`, `outcome_event_id`, `availability_source_id`, `outcome_source_id`
 and `variants`. Each of its six variants contains `slot_id`, `outcome`
@@ -79,6 +84,10 @@ change merely because both clocks were excluded from A.
 The cue must be visible in before and withheld in after
 and unknown. Other visible event records must be identical across all six
 cells. These are prepared-input controls, not measurements of model behaviour.
+After and unknown can have identical A inputs, as they do in this fixture.
+Their distinct controller labels cannot be inferred from an identical permitted
+input; a later scorer must not treat that unobservable distinction as an
+answerable A-only target.
 
 Case identities and identical source digests cannot be divided across declared
 families. All cells remain in development. This prevents detectable duplicate
