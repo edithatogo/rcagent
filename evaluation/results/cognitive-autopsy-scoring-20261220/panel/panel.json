@@ -1,0 +1,68 @@
+{
+  "schema_version": "track12-agent-review-panel-1.0",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 293,
+  "source_head": "7652c47e6b0aaf6650a73fef6a44ef43bd45a557",
+  "source_blobs": {
+    "tools/cognitive_autopsy_scoring.py": "9f9028ac840f693e15e935ffe78c72a3e9dfa763",
+    "tests/test_cognitive_autopsy_scoring.py": "2984fb0984f4dc1d3cffc0890f5919a097369ec1"
+  },
+  "roles": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root",
+      "receipt": "acceptance.json",
+      "status": "scoped_static_acceptance",
+      "blob_sha": "2f3d47224c44758675cb39e0723962de99548c2a"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/support",
+      "receipt": "evidence-integrity-final.json",
+      "blob_sha": "d1ad5bd15f51d508d91acbad9ab3684900b67a7b",
+      "status": "scoped_static_acceptance"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/dataset_admission",
+      "receipt": "safety-privacy-final.json",
+      "blob_sha": "bdbd48c33eb4f30e1bf488426985a104d53078ca",
+      "status": "scoped_static_acceptance"
+    }
+  ],
+  "addressed_findings": [
+    {
+      "origin": "evidence_integrity",
+      "finding": "Supported reference rating without a visible witness could inflate reported support precision.",
+      "resolution": "Require a nonempty visible evidence witness for every supported reference; regression was added before the fix. Witness binding remains verified in final addenda."
+    },
+    {
+      "origin": "acceptance",
+      "finding": "Distinct support and material-error categories were insufficiently visible in aggregate results.",
+      "resolution": "Added contradicted/insufficient and unsupported-attribution/misleading-learning counts with a regression that retains union-count semantics."
+    },
+    {
+      "origin": "acceptance",
+      "finding": "Verifier non-support was ambiguously called errors and could be confused with falsehood or material error.",
+      "resolution": "Explicit reference-non-support target, distinct contradicted/insufficient evaluated and retained counts, separately scored material errors and additive regression."
+    }
+  ],
+  "disagreement": [],
+  "independent_human_review": false,
+  "model_revision": "unavailable",
+  "execution": "54 focused tests and scoped static checks observed by author; reviewer source inspection is not an independent rerun.",
+  "open_gates": [
+    "Strict basedpyright process exited137 without diagnostics, so zero strict diagnostics has not been established.",
+    "Required current-head hosted repository checks must complete successfully.",
+    "Full repository suite has not been executed by the scoring author; required receiving validation remains with integration."
+  ],
+  "scientific_limits": [
+    "Externally supplied agent-authored synthetic reference labels, not independently adjudicated clinical truth.",
+    "No new model execution or calibrated generator/verifier performance result.",
+    "Authored-family descriptive resampling, not established population inference.",
+    "No CAW20–22 full scientific-completion claim; empirical prerequisites remain."
+  ],
+  "admission": "Source-level review evidence only; no merge or integration authorisation implied.",
+  "panel_complete": true,
+  "disposition": "All three attributed agent review roles completed; source-level findings resolved. Strict typing, full repository suite and current-head receiving gates remain required; no scientific completion or clinical qualification."
+}
