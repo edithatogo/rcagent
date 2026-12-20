@@ -36,7 +36,7 @@ def _budget(value: object) -> None:
         elif type(current) is str and isinstance(current, str):
             if len(current) > 65_536:
                 raise ValueError(_ERROR)
-            size += len(current.encode("utf-8")) + 2
+            size += len(current.encode("utf-8")) * 6 + 2
         elif type(current) in (int, float) and isinstance(current, (int, float)):
             if not isfinite(current) or abs(current) > 2**63:
                 raise ValueError(_ERROR)
@@ -169,6 +169,9 @@ def support_control_inputs(
             raise ValueError(_ERROR)
         for item in result:
             item.pop("input_fingerprint")
+            original_view = item.pop("source_view_fingerprint")
+            item.pop("recipient_id")
+            item.pop("cutoff_utc")
             item["mode"] = control
             item["citation_status"] = "diagnostic_only"
             item["cited_event_ids"] = []
@@ -177,7 +180,7 @@ def support_control_inputs(
             elif control == "evidence_only":
                 item["claim_text"] = ""
             elif donor is not None:
-                if donor["view_fingerprint"] == item["source_view_fingerprint"]:
+                if donor["view_fingerprint"] == original_view:
                     raise ValueError(_ERROR)
                 item["events"] = deepcopy(donor["events"])
                 item["evidence_view_fingerprint"] = donor["view_fingerprint"]
@@ -196,15 +199,22 @@ def _baseline(item: JsonObject) -> tuple[str, str]:
     if claim is None:
         return "insufficient", "outside_controlled_assertion_language"
     polarities: set[bool] = set()
+    cited = item["cited_event_ids"]
+    if not is_array(cited):
+        raise ValueError(_ERROR)
+    matched_citation = False
     for event in _rows(item["events"]):
         text = _text(_object(event["evidence"])["text"], 65_536)
         match = _ASSERTION.fullmatch(text)
         if match and (match[1], match[3], match[4]) == (claim[1], claim[3], claim[4]):
             polarities.add(match[2] == claim[2])
+            matched_citation = matched_citation or event["event_id"] in cited
     if len(polarities) == 2:
         return "insufficient", "conflicting_visible_assertions"
     if not polarities:
         return "insufficient", "no_matching_visible_assertion"
+    if not matched_citation:
+        return "insufficient", "no_cited_matching_assertion"
     return ("supported" if True in polarities else "contradicted"), "controlled_assertion"
 
 
@@ -296,7 +306,7 @@ def assess_support(
                 gate = "low_confidence_or_insufficient"
                 if item["citation_status"] != "exact_visible_binding":
                     gate = "unresolved_citation"
-                elif reason == "conflicting_visible_assertions":
+                elif reason in ("conflicting_visible_assertions", "no_cited_matching_assertion"):
                     gate = reason
                 elif baseline != "insufficient" and candidate not in ("insufficient", baseline):
                     gate = "assessor_disagrees_with_controlled_assertion"

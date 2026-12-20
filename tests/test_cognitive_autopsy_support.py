@@ -132,6 +132,34 @@ def test_conflicting_uncited_visible_assertion_prevents_false_support() -> None:
     assert len(rows(support_inputs(raw, assemble_decision_packet(raw), claims)[0]["events"])) == 2
 
 
+
+def test_unrelated_exact_citation_cannot_borrow_uncited_support() -> None:
+    raw = case(("[Subject B] has [Property Y] at [Time U].", POSITIVE))
+    claims = claim(raw)
+    result = rows(assess(raw, claims, [prediction(raw, claims)])["results"])[0]
+    assert result["baseline_label"] == result["checked_candidate_label"] == "insufficient"
+    assert result["baseline_reason"] == "no_cited_matching_assertion"
+
+
+def test_hypothesis_control_is_independent_of_original_evidence() -> None:
+    left, right = case((POSITIVE,)), case((NEGATIVE,))
+    first = support_control_inputs(left, assemble_decision_packet(left), claim(left), control="hypothesis_only")
+    second = support_control_inputs(right, assemble_decision_packet(right), claim(right), control="hypothesis_only")
+    assert first == second
+    assert "source_view_fingerprint" not in first[0]
+    assert "recipient_id" not in first[0]
+    assert "cutoff_utc" not in first[0]
+
+
+def test_shuffled_control_is_independent_of_original_evidence() -> None:
+    left, right = case((POSITIVE,)), case((NEGATIVE,))
+    donor = case(("[Subject Z] has [Property Z] at [Time Z].",))
+    outputs = [support_control_inputs(raw, assemble_decision_packet(raw), claim(raw),
+               control="shuffled_evidence", donor_case=donor, donor_packet=assemble_decision_packet(donor))
+               for raw in (left, right)]
+    assert outputs[0] == outputs[1]
+
+
 def test_future_text_is_noninterfering() -> None:
     left, right = case((POSITIVE, "hidden-old"), late_last=True), case((POSITIVE, "hidden-new"), late_last=True)
     claims = claim(left)

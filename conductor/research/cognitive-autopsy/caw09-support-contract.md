@@ -21,17 +21,17 @@ The baseline accepts only these complete sentences:
 - `[Subject A] has [Property X] at [Time T].`
 - `[Subject A] does not have [Property X] at [Time T].`
 
-Each bracketed atom has a bounded identifier alphabet. Contradiction requires identical explicit subject, property and time atoms and the opposite verb. Both polarities in the visible packet give insufficient evidence. Missing statements, different subjects/properties/times and unrestricted language give insufficient evidence. This is a finite literal control, not general negation processing or a clinical ontology. No fuzzy matching, numerical inference, causal inference or closed-world reasoning is added.
+Each bracketed atom has a bounded identifier alphabet. Contradiction requires identical explicit subject, property and time atoms and the opposite verb. Both polarities in the visible packet give insufficient evidence. A definite baseline assessment also requires a matching controlled assertion among the exactly cited event IDs; an unrelated citation cannot borrow support from another visible event. Missing statements, different subjects/properties/times and unrestricted language give insufficient evidence. This is a finite literal control, not general negation processing or a clinical ontology. No fuzzy matching, numerical inference, causal inference or closed-world reasoning is added.
 
 ## Diagnostic controls
 
-`support_control_inputs(..., control=...)` prepares hypothesis-only, evidence-only or shuffled-evidence inputs. Shuffling uses a different, separately replayed synthetic D3 donor packet. Donor identity/recipient/cutoff are explicit; hidden donor content remains excluded. Controls have distinct input fingerprints and diagnostic-only citation status. Their predictions cannot be submitted as ordinary support results. A donor identical to the original view is rejected.
+`support_control_inputs(..., control=...)` prepares hypothesis-only, evidence-only or shuffled-evidence inputs. Shuffling uses a different, separately replayed synthetic D3 donor packet. Donor identity/recipient/cutoff are explicit; hidden donor content remains excluded. Controls have distinct input fingerprints and diagnostic-only citation status. Original source-view fingerprints, recipient and cutoff are removed from every diagnostic projection; the caller keeps full-input/control linkage outside the producer view. Hypothesis-only and shuffled controls therefore cannot retain a content-derived fingerprint of the withheld original evidence. Their predictions cannot be submitted as ordinary support results. A donor identical to the original view is rejected.
 
 These controls supply inputs for a later frozen study. Their presence is not an observed evidence-use test, and a shuffled pair must receive its own reference if accuracy is claimed.
 
 ## Resource and authority limits
 
-Input containers, text, nesting and aggregate bytes are bounded before canonicalisation. Repeated visible-event projections have an additional aggregate allocation cap. Source hashes establish identity only.
+Input containers, text, nesting and aggregate bytes are bounded before canonicalisation, including a conservative six-times UTF-8 allowance for JSON escaping. Repeated visible-event projections have an additional aggregate allocation cap. Source hashes establish identity only.
 
 No clinical data, new dependency, runtime, model download, model call, training, cloud fallback or change to PRs #289–291 is included. Dataset admission, empirical calibration, held-out comparison, real hardware execution and clinical validity remain separate prerequisites. The new adapter is opt-in; removing its files restores the previous repository behavior.
 
