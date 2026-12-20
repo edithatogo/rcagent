@@ -1,0 +1,471 @@
+{
+  "schema_version": "investigation-view-1",
+  "method": "ishikawa",
+  "profile": "ishikawa-exploratory-1",
+  "record_fingerprint": "sha256:9bf796fd8e934d504a53648af81e873424e45e22b596f841f90652b97d117f0d",
+  "input_fingerprint": "sha256:87db47b730ee96d5b50ad17533e70647ff5e3219ed855ba5cffc3eba2525ed91",
+  "data_class": "generated_synthetic",
+  "mermaid": "flowchart TB\naccTitle: Exploratory Ishikawa factor placement\naccDescr: Synthetic source-linked view. Labels preserve declared states. Arrows do not establish causation.\n    n0[\"Problem #124; statement-outcome #124; statements #124; kind#58; observed_fact #124; text#58; A simulated alert was delayed in #91;Case ID#93;. #124; review_state#58; reviewed #124; source_id#58; source-outcome #124; source screening_state#58; included\"]\n    n1[\"Category process#58; Author process enquiry\"]\n    n2[\"Factor #124; factor-policy #124; factors #124; kind#58; system_condition #124; status#58; accepted #124; statement-policy #124; statements #124; kind#58; inference #124; text#58; The simulated escalation policy omitted a backup owner and fallback route. #124; uncertainty#58; Illustrative inference in a generated case. #124; review_state#58; reviewed #124; source_id#58; source-policy #124; source screening_state#58; included #124; declared supports#58; evidence-policy -#62; statement-policy #124; related entity#58; evidence-policy #124; evidence #124; custody_state#58; verified #124; source_id#58; source-policy #124; source screening_state#58; included\"]\n    n3[\"Factor #124; factor-queue #124; factors #124; kind#58; contributory #124; status#58; candidate #124; statement-queue #124; statements #124; kind#58; observed_fact #124; text#58; Two synthetic notifications reached one queue in #91;Ward X#93;. #124; review_state#58; reviewed #124; source_id#58; source-queue #124; source screening_state#58; included #124; supplied placement basis#58; statement-queue #124; statements #124; kind#58; observed_fact #124; text#58; Two synthetic notifications reached one queue in #91;Ward X#93;. #124; review_state#58; reviewed #124; source_id#58; source-queue #124; source screening_state#58; included\"]\n    n4[\"Factor #124; factor-availability #124; factors #124; kind#58; contributory #124; status#58; candidate #124; statement-availability #124; statements #124; kind#58; hypothesis #124; text#58; Queue availability may have delayed the simulated alert. #124; uncertainty#58; Simulation accounts conflict; timing is unresolved. #124; withdrawn#58; true #124; review_state#58; reviewed #124; source_id#58; source-availability #124; source screening_state#58; included #124; supplied placement basis#58; statement-availability #124; statements #124; kind#58; hypothesis #124; text#58; Queue availability may have delayed the simulated alert. #124; uncertainty#58; Simulation accounts conflict; timing is unresolved. #124; withdrawn#58; true #124; review_state#58; reviewed #124; source_id#58; source-availability #124; source screening_state#58; included #124; declared contradicts#58; evidence-conflict -#62; statement-availability #124; related entity#58; evidence-conflict #124; evidence #124; custody_state#58; withdrawn #124; source_id#58; source-conflict #124; source screening_state#58; excluded #124; source late#58; true\"]\n    n5[\"Category conditions#58; Author conditions enquiry\"]\n    n6[\"Factor #124; factor-availability #124; factors #124; kind#58; contributory #124; status#58; candidate #124; statement-availability #124; statements #124; kind#58; hypothesis #124; text#58; Queue availability may have delayed the simulated alert. #124; uncertainty#58; Simulation accounts conflict; timing is unresolved. #124; withdrawn#58; true #124; review_state#58; reviewed #124; source_id#58; source-availability #124; source screening_state#58; included #124; supplied placement basis#58; statement-context #124; statements #124; kind#58; reported_account #124; text#58; A simulated timing reference was unavailable. #124; uncertainty#58; Its relevance to the outcome remains unknown. #124; review_state#58; reviewed #124; source_id#58; source-context #124; source screening_state#58; included #124; declared contradicts#58; evidence-conflict -#62; statement-availability #124; related entity#58; evidence-conflict #124; evidence #124; custody_state#58; withdrawn #124; source_id#58; source-conflict #124; source screening_state#58; excluded #124; source late#58; true\"]\n    n7[\"Factor #124; factor-policy #124; factors #124; kind#58; system_condition #124; status#58; accepted #124; statement-policy #124; statements #124; kind#58; inference #124; text#58; The simulated escalation policy omitted a backup owner and fallback route. #124; uncertainty#58; Illustrative inference in a generated case. #124; review_state#58; reviewed #124; source_id#58; source-policy #124; source screening_state#58; included #124; declared supports#58; evidence-policy -#62; statement-policy #124; related entity#58; evidence-policy #124; evidence #124; custody_state#58; verified #124; source_id#58; source-policy #124; source screening_state#58; included\"]\n    n8[\"Unclassified#58; no author category placement supplied\"]\n    n9[\"Unclassified factor #124; factor-context #124; factors #124; kind#58; contributory #124; status#58; candidate #124; statement-context #124; statements #124; kind#58; reported_account #124; text#58; A simulated timing reference was unavailable. #124; uncertainty#58; Its relevance to the outcome remains unknown. #124; review_state#58; reviewed #124; source_id#58; source-context #124; source screening_state#58; included\"]\n    n1 -. \"author-declared grouping; no causal inference\" .-> n0\n    n2 -. \"author-declared grouping; no causal inference\" .-> n1\n    n3 -. \"author-declared grouping; no causal inference\" .-> n2\n    n4 -. \"author-declared grouping; no causal inference\" .-> n3\n    n5 -. \"author-declared grouping; no causal inference\" .-> n0\n    n6 -. \"author-declared grouping; no causal inference\" .-> n5\n    n7 -. \"author-declared grouping; no causal inference\" .-> n5\n    n8 -. \"no supplied category placement\" .-> n0\n    n9 -. \"no supplied category placement\" .-> n8\n",
+  "reading": {
+    "canonical_record": {
+      "schema_version": "1.1",
+      "case_id": "case-accimap-synthetic-01",
+      "version": 1,
+      "state": "investigation",
+      "jurisdiction": "synthetic-au",
+      "privacy_mode": "fully_local",
+      "authority": "generated synthetic AcciMap fixture",
+      "system_of_record": {
+        "kind": "generated-synthetic",
+        "external_case_id": "synthetic-accimap-01",
+        "reconciled_at": "2026-11-16T00:00:00Z",
+        "external_version": "1"
+      },
+      "roles": [
+        {
+          "role_id": "role-facilitator",
+          "role_type": "synthetic facilitator",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "role-reviewer",
+          "role_type": "synthetic reviewer",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "role-owner",
+          "role_type": "synthetic action owner",
+          "authority": "fixture only"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "source-policy",
+          "source_type": "record",
+          "title": "Generated synthetic policy",
+          "fingerprint": "sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-queue",
+          "source_type": "record",
+          "title": "Generated synthetic queue",
+          "fingerprint": "sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-availability",
+          "source_type": "account",
+          "title": "Generated synthetic availability",
+          "fingerprint": "sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-conflict",
+          "source_type": "account",
+          "title": "Generated synthetic conflict",
+          "fingerprint": "sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "excluded",
+          "late": true
+        },
+        {
+          "source_id": "source-outcome",
+          "source_type": "record",
+          "title": "Generated synthetic outcome",
+          "fingerprint": "sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-context",
+          "source_type": "record",
+          "title": "Generated synthetic context",
+          "fingerprint": "sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        }
+      ],
+      "artefacts": [],
+      "evidence": [
+        {
+          "evidence_id": "evidence-policy",
+          "source_id": "source-policy",
+          "content": "The simulated escalation policy omitted a backup owner and fallback route.",
+          "fingerprint": "sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-queue",
+          "source_id": "source-queue",
+          "content": "Two synthetic notifications reached the same queue.",
+          "fingerprint": "sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-availability",
+          "source_id": "source-availability",
+          "content": "A simulated account described the queue as unavailable.",
+          "fingerprint": "sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-conflict",
+          "source_id": "source-conflict",
+          "content": "A second simulated account described the queue as available.",
+          "fingerprint": "sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6",
+          "custody_state": "withdrawn",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-outcome",
+          "source_id": "source-outcome",
+          "content": "The drill recorded a delayed simulated alert; no real patient data.",
+          "fingerprint": "sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-context",
+          "source_id": "source-context",
+          "content": "A simulated timing reference was unavailable.",
+          "fingerprint": "sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5",
+          "custody_state": "verified",
+          "redacted": false
+        }
+      ],
+      "statements": [
+        {
+          "statement_id": "statement-policy",
+          "kind": "inference",
+          "text": "The simulated escalation policy omitted a backup owner and fallback route.",
+          "provenance": {
+            "source_id": "source-policy",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Illustrative inference in a generated case."
+        },
+        {
+          "statement_id": "statement-queue",
+          "kind": "observed_fact",
+          "text": "Two synthetic notifications reached one queue in [Ward X].",
+          "provenance": {
+            "source_id": "source-queue",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "statement-availability",
+          "kind": "hypothesis",
+          "text": "Queue availability may have delayed the simulated alert.",
+          "provenance": {
+            "source_id": "source-availability",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Simulation accounts conflict; timing is unresolved.",
+          "withdrawn": true
+        },
+        {
+          "statement_id": "statement-outcome",
+          "kind": "observed_fact",
+          "text": "A simulated alert was delayed in [Case ID].",
+          "provenance": {
+            "source_id": "source-outcome",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "statement-context",
+          "kind": "reported_account",
+          "text": "A simulated timing reference was unavailable.",
+          "provenance": {
+            "source_id": "source-context",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Its relevance to the outcome remains unknown."
+        },
+        {
+          "statement_id": "statement-recommendation",
+          "kind": "recommendation",
+          "text": "Test a fallback route for simulated alerts.",
+          "provenance": {
+            "source_id": "source-policy",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Effectiveness has not been evaluated."
+        }
+      ],
+      "relationships": [
+        {
+          "from_id": "evidence-policy",
+          "relation": "supports",
+          "to_id": "statement-policy",
+          "rationale": "Synthetic evidential reference, not a causal arrow."
+        },
+        {
+          "from_id": "evidence-conflict",
+          "relation": "contradicts",
+          "to_id": "statement-availability",
+          "rationale": "Two generated accounts disagree."
+        }
+      ],
+      "factors": [
+        {
+          "factor_id": "factor-policy",
+          "kind": "system_condition",
+          "statement_id": "statement-policy",
+          "status": "accepted"
+        },
+        {
+          "factor_id": "factor-queue",
+          "kind": "contributory",
+          "statement_id": "statement-queue",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "factor-availability",
+          "kind": "contributory",
+          "statement_id": "statement-availability",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "factor-context",
+          "kind": "contributory",
+          "statement_id": "statement-context",
+          "status": "candidate"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "event-start",
+          "event_type": "investigation_started",
+          "occurred_at": "2026-11-16T00:20:00Z",
+          "actor_role_id": "role-facilitator",
+          "from_state": "review",
+          "to_state": "investigation",
+          "authority": "generated exercise only",
+          "evidence_ids": [
+            "evidence-outcome"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "action-fallback",
+          "recommendation_id": "statement-recommendation",
+          "owner_role_id": "role-owner",
+          "status": "proposed",
+          "effectiveness_state": "not_due",
+          "implementation_evidence_ids": [],
+          "residual_risk": "Effectiveness is untested."
+        }
+      ],
+      "reviews": [],
+      "outcomes": [],
+      "referrals": []
+    },
+    "method_spec": {
+      "schema_version": "ishikawa-1",
+      "problem_statement_id": "statement-outcome",
+      "factor_ids": [
+        "factor-policy",
+        "factor-queue",
+        "factor-availability",
+        "factor-context"
+      ],
+      "categories": [
+        {
+          "id": "process",
+          "label": "Author process enquiry"
+        },
+        {
+          "id": "conditions",
+          "label": "Author conditions enquiry"
+        }
+      ],
+      "memberships": [
+        {
+          "factor_id": "factor-policy",
+          "category_id": "process"
+        },
+        {
+          "factor_id": "factor-queue",
+          "category_id": "process",
+          "parent_factor_id": "factor-policy",
+          "basis_statement_ids": [
+            "statement-queue"
+          ]
+        },
+        {
+          "factor_id": "factor-availability",
+          "category_id": "process",
+          "parent_factor_id": "factor-queue",
+          "basis_statement_ids": [
+            "statement-availability"
+          ]
+        },
+        {
+          "factor_id": "factor-availability",
+          "category_id": "conditions",
+          "basis_statement_ids": [
+            "statement-context"
+          ]
+        },
+        {
+          "factor_id": "factor-policy",
+          "category_id": "conditions"
+        }
+      ]
+    },
+    "bindings": [
+      {
+        "id": "n0",
+        "kind": "problem",
+        "canonical_id": "statement-outcome",
+        "category_id": null,
+        "parent_id": null,
+        "depth": 0,
+        "display_label": "Problem | statement-outcome | statements | kind: observed_fact | text: A simulated alert was delayed in [Case ID]. | review_state: reviewed | source_id: source-outcome | source screening_state: included"
+      },
+      {
+        "id": "n1",
+        "kind": "category",
+        "canonical_id": null,
+        "category_id": "process",
+        "parent_id": "n0",
+        "depth": 1,
+        "display_label": "Category process: Author process enquiry"
+      },
+      {
+        "id": "n2",
+        "kind": "placement",
+        "canonical_id": "factor-policy",
+        "category_id": "process",
+        "parent_id": "n1",
+        "depth": 2,
+        "display_label": "Factor | factor-policy | factors | kind: system_condition | status: accepted | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included"
+      },
+      {
+        "id": "n3",
+        "kind": "placement",
+        "canonical_id": "factor-queue",
+        "category_id": "process",
+        "parent_id": "n2",
+        "depth": 3,
+        "display_label": "Factor | factor-queue | factors | kind: contributory | status: candidate | statement-queue | statements | kind: observed_fact | text: Two synthetic notifications reached one queue in [Ward X]. | review_state: reviewed | source_id: source-queue | source screening_state: included | supplied placement basis: statement-queue | statements | kind: observed_fact | text: Two synthetic notifications reached one queue in [Ward X]. | review_state: reviewed | source_id: source-queue | source screening_state: included"
+      },
+      {
+        "id": "n4",
+        "kind": "placement",
+        "canonical_id": "factor-availability",
+        "category_id": "process",
+        "parent_id": "n3",
+        "depth": 4,
+        "display_label": "Factor | factor-availability | factors | kind: contributory | status: candidate | statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | supplied placement basis: statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | declared contradicts: evidence-conflict -> statement-availability | related entity: evidence-conflict | evidence | custody_state: withdrawn | source_id: source-conflict | source screening_state: excluded | source late: true"
+      },
+      {
+        "id": "n5",
+        "kind": "category",
+        "canonical_id": null,
+        "category_id": "conditions",
+        "parent_id": "n0",
+        "depth": 1,
+        "display_label": "Category conditions: Author conditions enquiry"
+      },
+      {
+        "id": "n6",
+        "kind": "placement",
+        "canonical_id": "factor-availability",
+        "category_id": "conditions",
+        "parent_id": "n5",
+        "depth": 2,
+        "display_label": "Factor | factor-availability | factors | kind: contributory | status: candidate | statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | supplied placement basis: statement-context | statements | kind: reported_account | text: A simulated timing reference was unavailable. | uncertainty: Its relevance to the outcome remains unknown. | review_state: reviewed | source_id: source-context | source screening_state: included | declared contradicts: evidence-conflict -> statement-availability | related entity: evidence-conflict | evidence | custody_state: withdrawn | source_id: source-conflict | source screening_state: excluded | source late: true"
+      },
+      {
+        "id": "n7",
+        "kind": "placement",
+        "canonical_id": "factor-policy",
+        "category_id": "conditions",
+        "parent_id": "n5",
+        "depth": 2,
+        "display_label": "Factor | factor-policy | factors | kind: system_condition | status: accepted | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included"
+      },
+      {
+        "id": "n8",
+        "kind": "unclassified_group",
+        "canonical_id": null,
+        "category_id": null,
+        "parent_id": "n0",
+        "depth": 1,
+        "display_label": "Unclassified: no author category placement supplied"
+      },
+      {
+        "id": "n9",
+        "kind": "unclassified_factor",
+        "canonical_id": "factor-context",
+        "category_id": null,
+        "parent_id": "n8",
+        "depth": 2,
+        "display_label": "Unclassified factor | factor-context | factors | kind: contributory | status: candidate | statement-context | statements | kind: reported_account | text: A simulated timing reference was unavailable. | uncertainty: Its relevance to the outcome remains unknown. | review_state: reviewed | source_id: source-context | source screening_state: included"
+      }
+    ],
+    "unique_factor_count": 4,
+    "placement_count": 5,
+    "classified_factor_count": 3,
+    "unclassified_factor_ids": [
+      "factor-context"
+    ],
+    "categories_are_author_declarations": true,
+    "findings_promoted": false,
+    "causal_effect_estimated": false
+  },
+  "reading_json": "{\"bindings\":[{\"canonical_id\":\"statement-outcome\",\"category_id\":null,\"depth\":0,\"display_label\":\"Problem | statement-outcome | statements | kind: observed_fact | text: A simulated alert was delayed in [Case ID]. | review_state: reviewed | source_id: source-outcome | source screening_state: included\",\"id\":\"n0\",\"kind\":\"problem\",\"parent_id\":null},{\"canonical_id\":null,\"category_id\":\"process\",\"depth\":1,\"display_label\":\"Category process: Author process enquiry\",\"id\":\"n1\",\"kind\":\"category\",\"parent_id\":\"n0\"},{\"canonical_id\":\"factor-policy\",\"category_id\":\"process\",\"depth\":2,\"display_label\":\"Factor | factor-policy | factors | kind: system_condition | status: accepted | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included\",\"id\":\"n2\",\"kind\":\"placement\",\"parent_id\":\"n1\"},{\"canonical_id\":\"factor-queue\",\"category_id\":\"process\",\"depth\":3,\"display_label\":\"Factor | factor-queue | factors | kind: contributory | status: candidate | statement-queue | statements | kind: observed_fact | text: Two synthetic notifications reached one queue in [Ward X]. | review_state: reviewed | source_id: source-queue | source screening_state: included | supplied placement basis: statement-queue | statements | kind: observed_fact | text: Two synthetic notifications reached one queue in [Ward X]. | review_state: reviewed | source_id: source-queue | source screening_state: included\",\"id\":\"n3\",\"kind\":\"placement\",\"parent_id\":\"n2\"},{\"canonical_id\":\"factor-availability\",\"category_id\":\"process\",\"depth\":4,\"display_label\":\"Factor | factor-availability | factors | kind: contributory | status: candidate | statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | supplied placement basis: statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | declared contradicts: evidence-conflict -> statement-availability | related entity: evidence-conflict | evidence | custody_state: withdrawn | source_id: source-conflict | source screening_state: excluded | source late: true\",\"id\":\"n4\",\"kind\":\"placement\",\"parent_id\":\"n3\"},{\"canonical_id\":null,\"category_id\":\"conditions\",\"depth\":1,\"display_label\":\"Category conditions: Author conditions enquiry\",\"id\":\"n5\",\"kind\":\"category\",\"parent_id\":\"n0\"},{\"canonical_id\":\"factor-availability\",\"category_id\":\"conditions\",\"depth\":2,\"display_label\":\"Factor | factor-availability | factors | kind: contributory | status: candidate | statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | supplied placement basis: statement-context | statements | kind: reported_account | text: A simulated timing reference was unavailable. | uncertainty: Its relevance to the outcome remains unknown. | review_state: reviewed | source_id: source-context | source screening_state: included | declared contradicts: evidence-conflict -> statement-availability | related entity: evidence-conflict | evidence | custody_state: withdrawn | source_id: source-conflict | source screening_state: excluded | source late: true\",\"id\":\"n6\",\"kind\":\"placement\",\"parent_id\":\"n5\"},{\"canonical_id\":\"factor-policy\",\"category_id\":\"conditions\",\"depth\":2,\"display_label\":\"Factor | factor-policy | factors | kind: system_condition | status: accepted | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included\",\"id\":\"n7\",\"kind\":\"placement\",\"parent_id\":\"n5\"},{\"canonical_id\":null,\"category_id\":null,\"depth\":1,\"display_label\":\"Unclassified: no author category placement supplied\",\"id\":\"n8\",\"kind\":\"unclassified_group\",\"parent_id\":\"n0\"},{\"canonical_id\":\"factor-context\",\"category_id\":null,\"depth\":2,\"display_label\":\"Unclassified factor | factor-context | factors | kind: contributory | status: candidate | statement-context | statements | kind: reported_account | text: A simulated timing reference was unavailable. | uncertainty: Its relevance to the outcome remains unknown. | review_state: reviewed | source_id: source-context | source screening_state: included\",\"id\":\"n9\",\"kind\":\"unclassified_factor\",\"parent_id\":\"n8\"}],\"canonical_record\":{\"actions\":[{\"action_id\":\"action-fallback\",\"effectiveness_state\":\"not_due\",\"implementation_evidence_ids\":[],\"owner_role_id\":\"role-owner\",\"recommendation_id\":\"statement-recommendation\",\"residual_risk\":\"Effectiveness is untested.\",\"status\":\"proposed\"}],\"artefacts\":[],\"authority\":\"generated synthetic AcciMap fixture\",\"case_id\":\"case-accimap-synthetic-01\",\"events\":[{\"actor_role_id\":\"role-facilitator\",\"authority\":\"generated exercise only\",\"event_id\":\"event-start\",\"event_type\":\"investigation_started\",\"evidence_ids\":[\"evidence-outcome\"],\"from_state\":\"review\",\"occurred_at\":\"2026-11-16T00:20:00Z\",\"to_state\":\"investigation\"}],\"evidence\":[{\"content\":\"The simulated escalation policy omitted a backup owner and fallback route.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-policy\",\"fingerprint\":\"sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30\",\"redacted\":false,\"source_id\":\"source-policy\"},{\"content\":\"Two synthetic notifications reached the same queue.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-queue\",\"fingerprint\":\"sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9\",\"redacted\":false,\"source_id\":\"source-queue\"},{\"content\":\"A simulated account described the queue as unavailable.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-availability\",\"fingerprint\":\"sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb\",\"redacted\":false,\"source_id\":\"source-availability\"},{\"content\":\"A second simulated account described the queue as available.\",\"custody_state\":\"withdrawn\",\"evidence_id\":\"evidence-conflict\",\"fingerprint\":\"sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6\",\"redacted\":false,\"source_id\":\"source-conflict\"},{\"content\":\"The drill recorded a delayed simulated alert; no real patient data.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-outcome\",\"fingerprint\":\"sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b\",\"redacted\":false,\"source_id\":\"source-outcome\"},{\"content\":\"A simulated timing reference was unavailable.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-context\",\"fingerprint\":\"sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5\",\"redacted\":false,\"source_id\":\"source-context\"}],\"factors\":[{\"factor_id\":\"factor-policy\",\"kind\":\"system_condition\",\"statement_id\":\"statement-policy\",\"status\":\"accepted\"},{\"factor_id\":\"factor-queue\",\"kind\":\"contributory\",\"statement_id\":\"statement-queue\",\"status\":\"candidate\"},{\"factor_id\":\"factor-availability\",\"kind\":\"contributory\",\"statement_id\":\"statement-availability\",\"status\":\"candidate\"},{\"factor_id\":\"factor-context\",\"kind\":\"contributory\",\"statement_id\":\"statement-context\",\"status\":\"candidate\"}],\"jurisdiction\":\"synthetic-au\",\"outcomes\":[],\"privacy_mode\":\"fully_local\",\"referrals\":[],\"relationships\":[{\"from_id\":\"evidence-policy\",\"rationale\":\"Synthetic evidential reference, not a causal arrow.\",\"relation\":\"supports\",\"to_id\":\"statement-policy\"},{\"from_id\":\"evidence-conflict\",\"rationale\":\"Two generated accounts disagree.\",\"relation\":\"contradicts\",\"to_id\":\"statement-availability\"}],\"reviews\":[],\"roles\":[{\"authority\":\"fixture only\",\"role_id\":\"role-facilitator\",\"role_type\":\"synthetic facilitator\"},{\"authority\":\"fixture only\",\"role_id\":\"role-reviewer\",\"role_type\":\"synthetic reviewer\"},{\"authority\":\"fixture only\",\"role_id\":\"role-owner\",\"role_type\":\"synthetic action owner\"}],\"schema_version\":\"1.1\",\"sources\":[{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30\",\"screening_state\":\"included\",\"source_id\":\"source-policy\",\"source_type\":\"record\",\"title\":\"Generated synthetic policy\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9\",\"screening_state\":\"included\",\"source_id\":\"source-queue\",\"source_type\":\"record\",\"title\":\"Generated synthetic queue\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb\",\"screening_state\":\"included\",\"source_id\":\"source-availability\",\"source_type\":\"account\",\"title\":\"Generated synthetic availability\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6\",\"late\":true,\"screening_state\":\"excluded\",\"source_id\":\"source-conflict\",\"source_type\":\"account\",\"title\":\"Generated synthetic conflict\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b\",\"screening_state\":\"included\",\"source_id\":\"source-outcome\",\"source_type\":\"record\",\"title\":\"Generated synthetic outcome\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5\",\"screening_state\":\"included\",\"source_id\":\"source-context\",\"source_type\":\"record\",\"title\":\"Generated synthetic context\"}],\"state\":\"investigation\",\"statements\":[{\"kind\":\"inference\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-policy\"},\"statement_id\":\"statement-policy\",\"text\":\"The simulated escalation policy omitted a backup owner and fallback route.\",\"uncertainty\":\"Illustrative inference in a generated case.\"},{\"kind\":\"observed_fact\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-queue\"},\"statement_id\":\"statement-queue\",\"text\":\"Two synthetic notifications reached one queue in [Ward X].\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-availability\"},\"statement_id\":\"statement-availability\",\"text\":\"Queue availability may have delayed the simulated alert.\",\"uncertainty\":\"Simulation accounts conflict; timing is unresolved.\",\"withdrawn\":true},{\"kind\":\"observed_fact\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-outcome\"},\"statement_id\":\"statement-outcome\",\"text\":\"A simulated alert was delayed in [Case ID].\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-context\"},\"statement_id\":\"statement-context\",\"text\":\"A simulated timing reference was unavailable.\",\"uncertainty\":\"Its relevance to the outcome remains unknown.\"},{\"kind\":\"recommendation\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-policy\"},\"statement_id\":\"statement-recommendation\",\"text\":\"Test a fallback route for simulated alerts.\",\"uncertainty\":\"Effectiveness has not been evaluated.\"}],\"system_of_record\":{\"external_case_id\":\"synthetic-accimap-01\",\"external_version\":\"1\",\"kind\":\"generated-synthetic\",\"reconciled_at\":\"2026-11-16T00:00:00Z\"},\"version\":1},\"categories_are_author_declarations\":true,\"causal_effect_estimated\":false,\"classified_factor_count\":3,\"findings_promoted\":false,\"method_spec\":{\"categories\":[{\"id\":\"process\",\"label\":\"Author process enquiry\"},{\"id\":\"conditions\",\"label\":\"Author conditions enquiry\"}],\"factor_ids\":[\"factor-policy\",\"factor-queue\",\"factor-availability\",\"factor-context\"],\"memberships\":[{\"category_id\":\"process\",\"factor_id\":\"factor-policy\"},{\"basis_statement_ids\":[\"statement-queue\"],\"category_id\":\"process\",\"factor_id\":\"factor-queue\",\"parent_factor_id\":\"factor-policy\"},{\"basis_statement_ids\":[\"statement-availability\"],\"category_id\":\"process\",\"factor_id\":\"factor-availability\",\"parent_factor_id\":\"factor-queue\"},{\"basis_statement_ids\":[\"statement-context\"],\"category_id\":\"conditions\",\"factor_id\":\"factor-availability\"},{\"category_id\":\"conditions\",\"factor_id\":\"factor-policy\"}],\"problem_statement_id\":\"statement-outcome\",\"schema_version\":\"ishikawa-1\"},\"placement_count\":5,\"unclassified_factor_ids\":[\"factor-context\"],\"unique_factor_count\":4}",
+  "limitations": [
+    "Generated synthetic input only; its declaration is not proof of de-identification.",
+    "Source-declared relationships and states are not independently demonstrated causation or effectiveness.",
+    "Read-only local representation; no clinical, legal, employment or organisational decision.",
+    "Category and subfactor placements are supplied classifications, not demonstrated causes.",
+    "Repeated category placement does not create an additional canonical factor or finding.",
+    "An absent placement basis or unclassified factor is retained without inventing evidence.",
+    "Statement, factor, source, evidence and review states remain source declarations.",
+    "Presentation route: native Mermaid flowchart fallback; default while native visual qualification is pending.",
+    "Native candidate not admitted: each author category must have exactly one placement; nested placements; unclassified factors; a full display label exceeds 160 Unicode codepoints."
+  ],
+  "view_fingerprint": "sha256:c77fa5afa5a3d81058f608fa503f816e86b6335d738d74e41029d0d33bda24dd"
+}

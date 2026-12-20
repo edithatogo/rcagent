@@ -107,11 +107,34 @@ export async function validateCanonicalView(input: unknown): Promise<CanonicalVi
   };
 }
 
-/** Generated native flowcharts are the only additional syntax admitted by this host. */
-export function canonicalSourceKind(source: string): 'flowchart' | 'extension' {
+/** Indentation is presentation only; the Python adapter owns factor and evidence semantics. */
+function validateIshikawaSource(source: string): void {
+  const lines = (source.endsWith('\n') ? source.slice(0, -1) : source).split('\n');
+  if (lines.shift() !== 'ishikawa-beta' || lines.length < 2 || lines.length > 160) fail('native Ishikawa requires a bounded generated tree');
+  let previousIndent = 2;
+  for (const [index, line] of lines.entries()) {
+    const row = /^( {2,})(\S[^\r\n]*)$/u.exec(line);
+    if (!row) fail('native Ishikawa requires space-indented literal labels');
+    const indent = row[1]!.length, label = row[2]!;
+    if (indent % 2 !== 0 || (index < 2 && indent !== 2) || indent > previousIndent + 2) fail('native Ishikawa indentation skips a declared parent');
+    if (!/^(?:[\p{L}\p{N} .,;_/?()-]|#(?:0|[1-9][0-9]{0,6});)+$/u.test(label)) fail('native Ishikawa labels require the generated literal encoding');
+    const decoded = label.replace(/#([0-9]+);/gu, (_entity: string, digits: string) => {
+      const code = Number(digits);
+      if (code > 0x10ffff) fail('native Ishikawa label has an invalid entity');
+      return String.fromCodePoint(code);
+    });
+    if (!isXmlText(decoded) || [...decoded].length > 4096) fail('native Ishikawa label exceeds text bounds');
+    previousIndent = indent;
+  }
+}
+
+/** Admit bounded generated native presentations or an existing registered extension. */
+export function canonicalSourceKind(source: string): 'flowchart' | 'ishikawa' | 'extension' {
   if (!isXmlText(source) || new TextEncoder().encode(source).length > LIMITS.sourceBytes ||
       /%%\s*\{|^\s*---(?:\s|$)/mu.test(source)) fail('source configuration or invalid text');
   const first = source.split(/\r?\n/u).map(line => line.trim()).find(line => line && !line.startsWith('%%'));
+  // The native tree has only literal lines; its stricter alphabet prevents diagram directives.
+  if (first === 'ishikawa-beta') { validateIshikawaSource(source); return 'ishikawa'; }
   // Generated flowchart labels are literal; the exact line grammar below rejects trailing statements.
   const directiveSource = /^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')
     ? source.replace(/"[^"\r\n]*"/gu, '""') : source;
@@ -150,9 +173,12 @@ export async function renderCanonicalView(
     result = await renderStandaloneInvestigationDiagram(mermaid, id, view.mermaid, theme);
   } else {
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme, themeCSS: '',
+      look: 'classic', fontFamily: 'Arial, sans-serif', fontSize: 16,
+      ishikawa: { useMaxWidth: false, diagramPadding: 24 },
       maxEdges: 256, maxTextSize: LIMITS.sourceBytes,
       flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'linear', wrappingWidth: 320 },
       themeVariables: { fontFamily: 'Arial, sans-serif', fontSize: '16px',
+        mainBkg: theme === 'dark' ? '#172554' : '#eff6ff',
         primaryColor: theme === 'dark' ? '#172554' : '#eff6ff',
         primaryTextColor: theme === 'dark' ? '#f8fafc' : '#111827',
         primaryBorderColor: theme === 'dark' ? '#94a3b8' : '#475569',
@@ -168,7 +194,7 @@ export async function renderCanonicalView(
         clusterBkg: theme === 'dark' ? '#0f172a' : '#f1f5f9',
         clusterBorder: theme === 'dark' ? '#94a3b8' : '#475569' } });
     const parsed = await mermaid.parse(view.mermaid);
-    if (!parsed || parsed.diagramType !== 'flowchart-v2') fail('native parser identity mismatch');
+    if (!parsed || parsed.diagramType !== (kind === 'flowchart' ? 'flowchart-v2' : 'ishikawa')) fail('native parser identity mismatch');
     const rendered = await mermaid.render(id, view.mermaid);
     result = { svg: rendered.svg, diagramType: parsed.diagramType };
   }
@@ -179,7 +205,7 @@ export async function renderCanonicalView(
   const svg = document.documentElement;
   const box = (svg.getAttribute('viewBox') ?? '').trim().split(/[\s,]+/u).map(Number);
   if (box.length !== 4 || !box.every(Number.isFinite) || (box[2] ?? 0) <= 0 || (box[3] ?? 0) <= 0) fail('SVG has no finite positive viewBox');
-  if (kind === 'flowchart') {
+  if (kind !== 'extension') {
     const background = document.createElementNS(SVG_NS, 'rect');
     background.setAttribute('x', String(box[0])); background.setAttribute('y', String(box[1]));
     background.setAttribute('width', String(box[2])); background.setAttribute('height', String(box[3]));

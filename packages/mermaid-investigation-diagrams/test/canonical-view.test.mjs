@@ -171,3 +171,113 @@ test('native consumer applies the same explicit graph budgets as the producer', 
   assert.throws(()=>canonicalSourceKind(prefix+edge.repeat(257)),/node or edge bounds/);
   assert.throws(()=>canonicalSourceKind('flowchart TB\nn0["A"]\nn0 -. "declared" .-> n1'),/undeclared/);
 });
+
+
+// Generated native labels use the same literal alphabet as the Python producer.
+// Colons are entities because pinned Mermaid's preprocessor otherwise rewrites
+// ordinary text containing a style-like word followed by punctuation.
+const literal = label => [...label].map(char => /^[\p{L}\p{N} .,;_/?()-]$/u.test(char)
+  ? char : '#' + char.codePointAt(0) + ';').join('');
+const ishikawa = 'ishikawa-beta\n  ' + literal('problem: Synthetic delay') +
+  '\n  ' + literal('category: Work') + '\n    ' + literal('factor: f1 | candidate') + '\n';
+
+test('native Ishikawa admits only the bounded generated indentation and literal profile', () => {
+  assert.equal(canonicalSourceKind(ishikawa), 'ishikawa');
+  const nested = ishikawa + '      ' + literal('factor: f2 | unknown') +
+    '\n  ' + literal('category: Setting') + '\n    ' + literal('factor: f1 | candidate') + '\n';
+  assert.equal(canonicalSourceKind(nested), 'ishikawa');
+  const prefix = 'ishikawa-beta\n  Problem\n  Category\n';
+  assert.equal(canonicalSourceKind(prefix + '    Declared\n'.repeat(158)), 'ishikawa');
+  assert.throws(() => canonicalSourceKind(prefix + '    Declared\n'.repeat(159)), /bounded generated tree/);
+  assert.equal(canonicalSourceKind(prefix + '    ' + 'a'.repeat(4096)), 'ishikawa');
+  assert.throws(() => canonicalSourceKind(prefix + '    ' + 'a'.repeat(4097)), /text bounds/);
+  for (const source of [
+    'ishikawa-beta', 'ishikawa-beta\n  Only root',
+    'ishikawa-beta\nRoot\n  Category', 'ishikawa-beta\n   Root\n  Category',
+    'ishikawa-beta\n  Root\n    Category', prefix + '        Skipped parent',
+    prefix + '\tTabbed', prefix + '\n    Blank interior', prefix.replaceAll('\n', '\r\n'),
+    prefix + '    "Unencoded quotes"', prefix + '    Raw & punctuation',
+    prefix + '    Raw:colon', prefix + '    #x20;', prefix + '    #01;',
+    prefix + '    #1114112;', prefix + '    #55296;', prefix + '    #1;',
+    prefix + '    %% comment', prefix + '    <label>', prefix + '    @{}',
+    prefix + '    style x fill:red', '%% comment\n' + ishikawa,
+  ]) assert.throws(() => canonicalSourceKind(source), /Canonical view/);
+});
+
+test('native Ishikawa adapter reuses strict export, exact reading and intrinsic dimensions', async () => {
+  const view = bind({method:'ishikawa',profile:'ishikawa-exploratory-1',mermaid:ishikawa});
+  for (const theme of ['default','dark']) {
+    const engine = renderer(safeSvg, 'ishikawa');
+    const result = await renderCanonicalView(engine, 'canonical-ishikawa-' + theme, view, theme);
+    assert.equal(result.diagramType, 'ishikawa');
+    assert.equal(engine.options.securityLevel, 'strict');
+    assert.equal(engine.options.look, 'classic');
+    assert.equal(engine.options.fontSize, 16);
+    assert.equal(engine.options.ishikawa.useMaxWidth, false);
+    assert.equal(engine.options.ishikawa.diagramPadding, 24);
+    assert.equal(engine.options.themeVariables.mainBkg, theme === 'dark' ? '#172554' : '#eff6ff');
+    const document = new dom.window.DOMParser().parseFromString(result.svg, 'image/svg+xml');
+    assert.ok(document.querySelector('[data-background="canonical"]'));
+    assert.equal(document.documentElement.getAttribute('width'), '500');
+    assert.equal(document.documentElement.getAttribute('height'), '200');
+    assert.deepEqual(JSON.parse(document.querySelector('desc[data-canonical-view]').textContent), view);
+    assert.ok(document.getElementById(document.documentElement.getAttribute('aria-describedby')).textContent.includes(view.reading_json));
+  }
+  await assert.rejects(() => renderCanonicalView(renderer(), 'wrong-native-identity', view), /parser identity/);
+});
+
+async function parsedIshikawaLabels(source) {
+  mermaid.initialize({startOnLoad:false,securityLevel:'strict',flowchart:{htmlLabels:false}});
+  const diagram = await mermaid.mermaidAPI.getDiagramFromText(source);
+  assert.equal(diagram.type, 'ishikawa');
+  // These are the actual encode/decode helpers shipped in the pinned 12.4 package.
+  // Parser and text roundtrips establish no browser geometry.
+  const {decodeEntities} = await import('mermaid/dist/chunks/mermaid.core/chunk-OWCVCYLK.mjs');
+  const result = [];
+  function visit(node, depth) {
+    const document = new dom.window.DOMParser().parseFromString('<text>' + decodeEntities(node.text) + '</text>', 'image/svg+xml');
+    assert.equal(document.querySelector('parsererror'), null);
+    result.push({label:document.documentElement.textContent,depth});
+    for (const child of node.children) visit(child, depth + 1);
+  }
+  visit(diagram.db.getRoot(), 0);
+  return result;
+}
+
+test('actual native Ishikawa parser preserves punctuation, encoded newlines and repeated factor identity', async () => {
+  const labels = [
+    'problem: Synthetic queue/route - (why?)',
+    'category: A:::B / - -> [Ward X] "quote" & café',
+    'factor: first line\nsecond line\tretained',
+    'factor: workstyle:plan&review',
+    'category: Style observations',
+    'factor: first line\nsecond line\tretained',
+  ];
+  const depths = [0,1,2,3,1,2];
+  const source = 'ishikawa-beta\n' + labels.map((label,index) =>
+    ' '.repeat(2 * Math.max(1,depths[index])) + literal(label)).join('\n') + '\n';
+  assert.equal(canonicalSourceKind(source), 'ishikawa');
+  assert.deepEqual(await parsedIshikawaLabels(source), labels.map((label,index) => ({label,depth:depths[index]})));
+});
+
+test('required Python Ishikawa fixtures preserve analytical identity and complete native labels', async () => {
+  const load = async name => JSON.parse(await readFile(new URL('../examples/canonical/' + name, import.meta.url), 'utf8'));
+  const native = await load('ishikawa.json');
+  const fallback = await load('ishikawa_flowchart.json');
+  const complex = await load('ishikawa_flowchart_complex.json');
+  for (const view of [native,fallback,complex]) {
+    assert.deepEqual(await validateCanonicalView(view), view);
+    assert.equal(view.method, 'ishikawa');
+    assert.equal(view.profile, 'ishikawa-exploratory-1');
+  }
+  for (const key of ['method','profile','record_fingerprint','input_fingerprint','reading_json']) assert.equal(native[key], fallback[key], key);
+  assert.deepEqual(native.reading, fallback.reading);
+  assert.notEqual(native.mermaid, fallback.mermaid);
+  assert.notEqual(native.view_fingerprint, fallback.view_fingerprint);
+  assert.equal(canonicalSourceKind(native.mermaid), 'ishikawa');
+  for (const view of [fallback,complex]) assert.equal(canonicalSourceKind(view.mermaid), 'flowchart');
+  assert.deepEqual(await parsedIshikawaLabels(native.mermaid),
+    native.reading.bindings.map(row => ({label:row.display_label,depth:row.depth})));
+  assert.ok(native.limitations.some(text => text.includes('bounded candidate')));
+  assert.ok(fallback.limitations.some(text => text.includes('flowchart fallback')));
+});
