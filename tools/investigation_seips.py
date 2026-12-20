@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from copy import deepcopy
 from typing import TypedDict
 
@@ -21,6 +20,7 @@ from tools.investigation_representations import (
     View,
     admit_record,
     entity_index,
+    extension_quote,
     flowchart,
     json_object,
     make_view,
@@ -556,18 +556,8 @@ def _specification(value: JsonObject, indexed: Indexed) -> Specification:
 
 
 def _extension_quote(value: str) -> str:
-    """Use the existing JSON-string grammar and its UTF-16/token ceilings."""
-    # Mermaid preprocesses entity-looking text even inside extension JSON strings.
-    # JSON's ordinary Unicode escape preserves a literal hash through that pass;
-    # the existing JSON parser restores the original label before SVG construction.
-    quoted = json.dumps(value, ensure_ascii=False).replace("#", "\\u0023")
-    if (
-        len(value.encode("utf-16-le")) // 2 > 2000
-        or len(quoted.encode("utf-16-le")) // 2 > 8000
-        or "\x7f" in value
-    ):
-        raise ValueError("complete SEIPS extension label exceeds its UTF-16/token limit")
-    return quoted
+    """Keep the existing SEIPS API while sharing the extension label serializer."""
+    return extension_quote(value, context="SEIPS")
 
 
 def project_seips(
