@@ -1,0 +1,70 @@
+{
+  "schema_version": "independent-hosted-capture-review-1.0",
+  "decision": "HOLD_CAPTURE_COMPLETION_GATE",
+  "reviewer": "/root/independent_review",
+  "reviewer_model_revision": null,
+  "scope": "Synthetic unit process regression only; no model/OCR/extraction execution.",
+  "reviewed_inputs": [
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted.py",
+      "bytes": 23960,
+      "sha256": "eb77a6e44d1b53a4ff054ff8b14b515e8ad423e1f237579375ce477aad7af3ea",
+      "git_blob_sha": "d365345ee01473002174f70e8c3d472c8f0e4f74"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/panel/test_hosted_capture_acceptance_probe.py",
+      "bytes": 5974,
+      "sha256": "1b58a188fa015b5ed7e105dd21c490ee7fb636abc945bc65449c8d246d5fcd4a",
+      "git_blob_sha": "280280c3d8f772a0f3ab5d23854804b4363e48d0"
+    }
+  ],
+  "finding": {
+    "id": "H1",
+    "severity": "P1",
+    "status": "actual_red_reproduced",
+    "description": "score_slot credits complete-looking producer/export bytes despite a real failed infer or post capture. Both must be captured before completed downstream recovery."
+  },
+  "command": ".venv/bin/python -m pytest -q -o addopts='' evaluation/results/document-qualification-20261220/panel/test_hosted_capture_acceptance_probe.py",
+  "execution": {
+    "initial": {
+      "chunk_id": "4de8a8",
+      "wall_time_seconds": 1.001759851,
+      "session_id": 13937,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "completion": {
+      "chunk_id": "7d8e36",
+      "wall_time_seconds": 0.000025859,
+      "exit_code": 1,
+      "original_token_count": 821,
+      "output": ".FF                                                                      [100%]\n=================================== FAILURES ===================================\n_____ test_complete_looking_files_require_both_successful_captures[infer] ______\n\ntmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35/test_complete_looking_files_re1')\nfailed_phase = 'infer'\n\n    @pytest.mark.parametrize(\"failed_phase\", [None, \"infer\", \"post\"])\n    def test_complete_looking_files_require_both_successful_captures(tmp_path: Path, failed_phase: str | None) -> None:\n        spec = importlib.util.spec_from_file_location(\"hosted_capture_acceptance_subject\", HERE / \"hosted.py\")\n        assert spec is not None and spec.loader is not None\n        subject = importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(subject)\n        _complete_looking_files(tmp_path)\n        _captured_batches(tmp_path, failed_phase)\n        result = subject.score_slot(REPO, tmp_path, \"native-prose\", 1)\n        if failed_phase is None:\n            assert result[\"status\"] == \"completed\"\n            assert result[\"comparison\"][\"features\"][\"date\"][\"lost\"] == 0\n        else:\n>           assert result[\"status\"] != \"completed\", f\"{failed_phase} failed capture was credited as completed\"\nE           AssertionError: infer failed capture was credited as completed\nE           assert 'completed' != 'completed'\n\nevaluation/results/document-qualification-20261220/panel/test_hosted_capture_acceptance_probe.py:129: AssertionError\n______ test_complete_looking_files_require_both_successful_captures[post] ______\n\ntmp_path = PosixPath('/tmp/pytest-of-agent/pytest-35/test_complete_looking_files_re2')\nfailed_phase = 'post'\n\n    @pytest.mark.parametrize(\"failed_phase\", [None, \"infer\", \"post\"])\n    def test_complete_looking_files_require_both_successful_captures(tmp_path: Path, failed_phase: str | None) -> None:\n        spec = importlib.util.spec_from_file_location(\"hosted_capture_acceptance_subject\", HERE / \"hosted.py\")\n        assert spec is not None and spec.loader is not None\n        subject = importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(subject)\n        _complete_looking_files(tmp_path)\n        _captured_batches(tmp_path, failed_phase)\n        result = subject.score_slot(REPO, tmp_path, \"native-prose\", 1)\n        if failed_phase is None:\n            assert result[\"status\"] == \"completed\"\n            assert result[\"comparison\"][\"features\"][\"date\"][\"lost\"] == 0\n        else:\n>           assert result[\"status\"] != \"completed\", f\"{failed_phase} failed capture was credited as completed\"\nE           AssertionError: post failed capture was credited as completed\nE           assert 'completed' != 'completed'\n\nevaluation/results/document-qualification-20261220/panel/test_hosted_capture_acceptance_probe.py:129: AssertionError\n=========================== short test summary info ============================\nFAILED evaluation/results/document-qualification-20261220/panel/test_hosted_capture_acceptance_probe.py::test_complete_looking_files_require_both_successful_captures[infer]\nFAILED evaluation/results/document-qualification-20261220/panel/test_hosted_capture_acceptance_probe.py::test_complete_looking_files_require_both_successful_captures[post]\n2 failed, 1 passed in 2.62s\n"
+    },
+    "planned_tests": 3,
+    "passed": 1,
+    "failed": 2,
+    "unit_child_processes": 48,
+    "new_model_calls": 0
+  },
+  "probe_preflight_negative": {
+    "initial_probe_git_blob": "fb4d0af9b391f258dec96182bf77423b65526887",
+    "test_result": "3 failed in 0.87s before child invocation",
+    "reason": "Reviewer initially omitted executable from required artifact inventory. Corrected the probe only; this was not a product regression."
+  },
+  "dispositions": {
+    "completed_capture_control": "passes",
+    "failed_inference": "incorrectly completed; actual RED",
+    "failed_post": "incorrectly completed; actual RED"
+  },
+  "required_fix": "Use existing inspect_document_run with the frozen plan fingerprint for each phase and require captured disposition before completed extraction scoring; retain raw bytes and full denominators for all failures.",
+  "abstentions": [
+    "No full repository gate acceptance",
+    "No hosted runtime qualification",
+    "No actual model inference",
+    "No claim about clinical validity"
+  ],
+  "correlated_error_limits": [
+    "Synthetic receipt/export construction uses the same historical Docling schema and reference fixtures; it verifies process-disposition accounting rather than model fidelity.",
+    "Reviewer and author share the repo and process primitive; no hardware/third-party attestation."
+  ]
+}
