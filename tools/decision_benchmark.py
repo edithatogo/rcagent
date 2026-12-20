@@ -13,6 +13,7 @@ import re
 from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
+from itertools import pairwise
 
 from tools.evidence_core import fingerprint
 from tools.json_shapes import JsonObject, is_array, require_object
@@ -106,7 +107,12 @@ def _manifest(value: object) -> tuple[JsonObject, list[str], list[_Reference]]:
     for item in rows:
         row = require_object(item, context="reference")
         if set(row) != {
-            "case_id", "family_id", "partition", "source_sha256", "view_sha256", "expected_id"
+            "case_id",
+            "family_id",
+            "partition",
+            "source_sha256",
+            "view_sha256",
+            "expected_id",
         }:
             raise ValueError("invalid reference fields")
         reference = _Reference(
@@ -181,7 +187,12 @@ def _ledger(
     for reference, item in zip(references, rows, strict=True):
         row = require_object(item, context="attempt")
         if set(row) != {
-            "case_id", "source_sha256", "view_sha256", "status", "probabilities", "selected_id"
+            "case_id",
+            "source_sha256",
+            "view_sha256",
+            "status",
+            "probabilities",
+            "selected_id",
         }:
             raise ValueError("invalid attempt ledger fields")
         if row["case_id"] != reference.case_id:
@@ -257,7 +268,7 @@ def score_decisions(
             2 <= len(checked_bins) <= 101
             and checked_bins[0] == 0
             and checked_bins[-1] == 1
-            and all(a < b for a, b in zip(checked_bins[:-1], checked_bins[1:], strict=True))
+            and all(a < b for a, b in pairwise(checked_bins))
         )
     except ValueError:
         valid_bins = False
@@ -265,7 +276,7 @@ def score_decisions(
         raise ValueError("invalid prespecified ECE bins")
     if binary_positive is not None and (len(labels) != 2 or binary_positive not in labels):
         raise ValueError("invalid binary positive label")
-    counts = dict.fromkeys(_STATUSES, 0)
+    counts: dict[str, int] = dict.fromkeys(_STATUSES, 0)
     answered = [row for row in records if row.correct is not None]
     vectors = [row for row in records if row.probabilities is not None]
     buckets: list[list[tuple[float, bool]]] = [[] for _ in bins[:-1]]
@@ -281,7 +292,10 @@ def score_decisions(
         brier.append(_brier(probabilities, row.reference.expected_id))
         if binary_positive is not None:
             binary.append(
-                (probabilities[binary_positive] - float(row.reference.expected_id == binary_positive))
+                (
+                    probabilities[binary_positive]
+                    - float(row.reference.expected_id == binary_positive)
+                )
                 ** 2
             )
         target = probabilities[row.reference.expected_id]
@@ -372,7 +386,7 @@ def fit_temperature(
             1 <= len(checked) <= 32
             and 1.0 in checked
             and all(0.05 <= value <= 20 for value in checked)
-            and all(a < b for a, b in zip(checked[:-1], checked[1:], strict=True))
+            and all(a < b for a, b in pairwise(checked))
         )
     except ValueError:
         valid_grid = False
@@ -385,14 +399,11 @@ def fit_temperature(
         for row in vectors:
             if row.probabilities is not None:
                 families[row.reference.family_id].append(
-                    _brier(
-                        _temperature(row.probabilities, temperature), row.reference.expected_id
-                    )
+                    _brier(_temperature(row.probabilities, temperature), row.reference.expected_id)
                 )
         if families:
-            loss = (
-                math.fsum(math.fsum(values) / len(values) for values in families.values())
-                / len(families)
+            loss = math.fsum(math.fsum(values) / len(values) for values in families.values()) / len(
+                families
             )
             candidates.append((loss, temperature))
     selected = (
@@ -447,7 +458,9 @@ def apply_temperature(
         or row.get("identity") != _identity(identity)
         or row.get("labels") != _labels(labels)
         or row.get("calibrator_fingerprint")
-        != fingerprint({key: value for key, value in row.items() if key != "calibrator_fingerprint"})
+        != fingerprint(
+            {key: value for key, value in row.items() if key != "calibrator_fingerprint"}
+        )
         or isinstance(temperature, bool)
         or not isinstance(temperature, (int, float))
         or not math.isfinite(temperature)
@@ -504,4 +517,3 @@ def paired_family_difference(manifest: object, first: object, second: object) ->
         "uncertainty_interval": None,
         "qualification_status": "unqualified",
     }
-

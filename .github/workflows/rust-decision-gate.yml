@@ -67,7 +67,7 @@ jobs:
       - name: Install existing locked validation dependencies
         run: |
           python -m pip install --disable-pip-version-check uv==0.13.8
-          uv sync --locked --extra validate
+          uv sync --locked --extra validate --extra test
 
       - name: Prepare Windows dependency paths
         if: runner.os == 'Windows'
@@ -83,7 +83,7 @@ jobs:
           cargo test --locked
           cargo build --locked
 
-      - name: Compare both protocols over 256 inputs and independent reason cases
+      - name: Compare native protocols, independent reasons and bounded composition
         env:
           PYTHONPATH: .
         run: |

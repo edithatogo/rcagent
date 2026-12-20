@@ -24,7 +24,7 @@ class DecisionAttempt:
 
 
 def _signature(answer: JsonObject) -> str | None:
-    """Compare answers, never average confidences or infer semantic support."""
+    """Preserve native summaries; never average confidences or infer support."""
     output = require_object(answer["output"], context="checked answer")
     kind = output["kind"]
     if kind == "noul":
@@ -50,11 +50,14 @@ def _signature(answer: JsonObject) -> str | None:
             largest = max(values.values())
             if sum(item == largest for item in values.values()) != 1:
                 return None
-            value = (
-                output["selected_ids"]
-                if kind == "choice"
-                else max(values, key=lambda key: values[key])
-            )
+            if kind == "score":
+                summary = output["native_summary"]
+                semantics = output["native_semantics"]
+                if summary is None or semantics == "unavailable":
+                    return None
+                value = {"native_semantics": semantics, "native_summary": summary}
+            else:
+                value = output["selected_ids"]
     else:
         if output["value"] is None:
             return None
@@ -114,7 +117,7 @@ def compare_decisions(
     attempts: Sequence[DecisionAttempt],
     context: dm.ContractContext,
     *,
-    expected_methods: Sequence[str],
+    expected_methods: Sequence[object],
 ) -> JsonObject:
     """Replay exact source/view checks for every planned method on every call.
 
@@ -126,14 +129,15 @@ def compare_decisions(
     methods = tuple(expected_methods)
     if (
         not 1 <= len(methods) <= 8
-        or len(set(methods)) != len(methods)
         or any(not isinstance(item, str) or not item or len(item) > 128 for item in methods)
+        or len(set(methods)) != len(methods)
         or tuple(attempt.method_id for attempt in attempts) != methods
     ):
         raise ValueError("decision.method_plan")
     if any(not item.method_family or not item.source_family for item in attempts):
         raise ValueError("decision.lineage")
     signatures: dict[str, list[str | None]] = {key: [] for key in context.questions}
+    native_semantics: dict[str, set[str]] = {key: set() for key in context.questions}
     records: list[JsonObject] = []
     question_bindings: set[str] = set()
     calibrated = not context.calibration_required or context.calibrator_hash is not None
@@ -169,15 +173,25 @@ def compare_decisions(
                 else:
                     valid += 1
                     for answer in object_rows(result["answers"]):
-                        calibration = require_object(answer["calibration"], context="checked calibration")
+                        calibration = require_object(
+                            answer["calibration"], context="checked calibration"
+                        )
                         if context.calibration_required:
-                            calibrated = calibrated and calibration["calibrated_probabilities"] is not None
-                        signatures[str(answer["question_id"])].append(_signature(answer))
+                            calibrated = (
+                                calibrated and calibration["calibrated_probabilities"] is not None
+                            )
+                        question_id = str(answer["question_id"])
+                        output = require_object(answer["output"], context="checked output")
+                        if output["kind"] == "score":
+                            native_semantics[question_id].add(str(output["native_semantics"]))
+                        signatures[question_id].append(_signature(answer))
         records.append(record)
     states: dict[str, str] = {}
     for question, values in signatures.items():
         known = {value for value in values if value is not None}
-        if len(known) > 1:
+        if len(native_semantics[question]) > 1:
+            states[question] = "unknown"
+        elif len(known) > 1:
             states[question] = "conflict"
         elif len(values) == len(attempts) and None not in values:
             states[question] = "agreement"
@@ -186,10 +200,14 @@ def compare_decisions(
     compatible = len(question_bindings) <= 1
     if not compatible:
         states = dict.fromkeys(context.questions, "unknown")
+    semantics_match = all(len(values) <= 1 for values in native_semantics.values())
+    comparison_errors = [] if compatible else ["decision.question_binding_mismatch"]
+    if not semantics_match:
+        comparison_errors.append("decision.native_semantics_mismatch")
     disposition, native_errors = _policy(
         context,
         conflict="conflict" in states.values(),
-        valid=valid == len(attempts) and compatible,
+        valid=valid == len(attempts) and compatible and semantics_match,
         uncertain=not states or "unknown" in states.values() or inherited_abstention,
         calibrated=calibrated,
     )
@@ -199,10 +217,11 @@ def compare_decisions(
         "authorises_action": False,
         "runtime_route_eligible": False,
         "semantic_support_verified": False,
-        "comparison_scope": "native_selected_labels_or_exact_attributed_values",
+        "comparison_scope": "native_decision_summaries_or_exact_attributed_values",
         "probability_agreement_assessed": False,
         "question_bindings_match": compatible,
-        "comparison_errors": [] if compatible else ["decision.question_binding_mismatch"],
+        "native_semantics_match": semantics_match,
+        "comparison_errors": comparison_errors,
         "inherited_abstention": inherited_abstention,
         "independent_corroboration_claimed": False,
         "binding": {

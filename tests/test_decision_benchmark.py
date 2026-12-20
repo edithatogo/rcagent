@@ -105,7 +105,16 @@ class DecisionBenchmarkTests(unittest.TestCase):
         assert (result["probability_cases"]) == (1)
         assert math.isclose(float(str(result["coverage"])), 2 / 6, rel_tol=0.0, abs_tol=1e-14)
         assert (result["conditional_accuracy"]) == (0.5)
-        assert (result["status_counts"]) == ({"response": 1, "prediction": 1, "abstain": 1, "error": 1, "unavailable": 1, "invalid": 1})
+        assert (result["status_counts"]) == (
+            {
+                "response": 1,
+                "prediction": 1,
+                "abstain": 1,
+                "error": 1,
+                "unavailable": 1,
+                "invalid": 1,
+            }
+        )
 
     def test_hard_labels_do_not_become_probabilities(self) -> None:
         source = manifest()
@@ -183,7 +192,7 @@ class DecisionBenchmarkTests(unittest.TestCase):
             rows = object_rows(source["references"])
             rows[1][field] = rows[0][field]
             rows[1]["partition"] = "calibration"
-            with pytest.raises(ValueError, match="leakage|family binding"):
+            with pytest.raises(ValueError, match=r"leakage|family binding"):
                 score_decisions(source, observations(source))
 
     def test_shared_source_cannot_create_new_independent_family(self) -> None:
@@ -232,9 +241,19 @@ class DecisionBenchmarkTests(unittest.TestCase):
                 original = score_decisions(source, ledger, binary_positive="yes")
                 source["labels"] = ["yes", "no"]
                 permuted = score_decisions(source, ledger, binary_positive="no")
-                assert math.isclose(float(str(original["mean_brier"])), 2 * (probability - float(label == "yes")) ** 2, rel_tol=0.0, abs_tol=1e-14)
+                assert math.isclose(
+                    float(str(original["mean_brier"])),
+                    2 * (probability - float(label == "yes")) ** 2,
+                    rel_tol=0.0,
+                    abs_tol=1e-14,
+                )
                 for metric in ("mean_brier", "binary_brier", "ece", "conditional_accuracy"):
-                    assert math.isclose(float(str(original[metric])), float(str(permuted[metric])), rel_tol=0.0, abs_tol=1e-14)
+                    assert math.isclose(
+                        float(str(original[metric])),
+                        float(str(permuted[metric])),
+                        rel_tol=0.0,
+                        abs_tol=1e-14,
+                    )
 
     def test_ece_bin_boundary_and_nonresponse_payload_are_explicit(self) -> None:
         source = manifest()
@@ -307,7 +326,9 @@ class DecisionBenchmarkTests(unittest.TestCase):
         assert (result["paired_cases"]) == (2)
         assert (result["mean_family_error_difference_first_minus_second"]) == (-1.0)
         assert (result["uncertainty_interval"]) is None
-        require_object(second["identity"], context="identity")["rubric_sha256"] = fingerprint("other")
+        require_object(second["identity"], context="identity")["rubric_sha256"] = fingerprint(
+            "other"
+        )
         with pytest.raises(ValueError, match="comparison task binding"):
             paired_family_difference(source, first, second)
 
@@ -323,4 +344,3 @@ class DecisionBenchmarkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

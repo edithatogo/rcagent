@@ -8,7 +8,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from test_decision_model_contract_matrix import _choice, _payload, _sample, _score, _typed
+from test_decision_model_contract_matrix import (
+    choice_decision,
+    decision_payload,
+    sample_decision,
+    score_decision,
+    typed_decision,
+)
 
 from tools import decision_model_contracts as dm
 from tools.decision_comparison import DecisionAttempt, compare_decisions, eligible_routes
@@ -20,7 +26,7 @@ from tools.rust_decision_gate import RustGate
 def attempt(
     method: str = "rules", probability: float = 0.9
 ) -> tuple[DecisionAttempt, dm.ContractContext]:
-    request, result, capability, context = _sample()
+    request, result, capability, context = sample_decision()
     answer = object_rows(result["answers"])[0]
     require_object(answer["output"], context="fixture")["p_yes"] = probability
     return (
@@ -132,9 +138,9 @@ def test_unknown_route_question_is_rejected() -> None:
 
 
 def test_confident_forbidden_route_cannot_acquire_permission() -> None:
-    request, result, capability, context = _sample()
-    context = _choice(request, result, context)
-    _payload(result)["probabilities"] = {"alpha": 0.999, "beta": 0.001}
+    request, result, capability, context = sample_decision()
+    context = choice_decision(request, result, context)
+    decision_payload(result)["probabilities"] = {"alpha": 0.999, "beta": 0.001}
     first = DecisionAttempt("choice", "model", "source", request, result, capability)
     report = eligible_routes(
         first, context, question_id="q-other", permitted_ids=frozenset({"beta"})
@@ -145,15 +151,15 @@ def test_confident_forbidden_route_cannot_acquire_permission() -> None:
 
 
 def test_permitted_choice_remains_advisory_and_tie_abstains() -> None:
-    request, result, capability, context = _sample()
-    context = _choice(request, result, context)
+    request, result, capability, context = sample_decision()
+    context = choice_decision(request, result, context)
     first = DecisionAttempt("choice", "model", "source", request, result, capability)
     report = eligible_routes(
         first, context, question_id="q-other", permitted_ids=frozenset({"alpha"})
     )
     assert report["candidate_ids"] == ["alpha"]
     assert report["authorises_action"] is False
-    _payload(result)["probabilities"] = {"alpha": 0.5, "beta": 0.5}
+    decision_payload(result)["probabilities"] = {"alpha": 0.5, "beta": 0.5}
     tied = eligible_routes(
         first, context, question_id="q-other", permitted_ids=frozenset({"alpha"})
     )
@@ -161,22 +167,22 @@ def test_permitted_choice_remains_advisory_and_tie_abstains() -> None:
 
 
 def test_source_linked_unicode_extraction_does_not_claim_entailment() -> None:
-    request, result, capability, context = _sample()
-    context = _typed(request, result, context)
+    request, result, capability, context = sample_decision()
+    context = typed_decision(request, result, context)
     first = DecisionAttempt("extract", "model", "source", request, result, capability)
     report = compare_decisions([first], context, expected_methods=("extract",))
     assert report["question_states"] == {"q-other": "agreement"}
     assert report["semantic_support_verified"] is False
-    _payload(result)["value"] = "unsupported text"
+    decision_payload(result)["value"] = "unsupported text"
     rejected = compare_decisions([first], context, expected_methods=("extract",))
     assert rejected["invalid"] == 1
     assert "unsupported text" not in str(rejected)
 
 
 def test_missing_typed_value_is_unknown_not_false() -> None:
-    request, result, capability, context = _sample()
-    context = _typed(request, result, context)
-    _payload(result).update(found=0.49, value=None, source_anchor_id=None)
+    request, result, capability, context = sample_decision()
+    context = typed_decision(request, result, context)
+    decision_payload(result).update(found=0.49, value=None, source_anchor_id=None)
     first = DecisionAttempt("extract", "model", "source", request, result, capability)
     report = compare_decisions([first], context, expected_methods=("extract",))
     assert report["question_states"] == {"q-other": "unknown"}
@@ -184,34 +190,34 @@ def test_missing_typed_value_is_unknown_not_false() -> None:
 
 
 def test_ordinal_comparison_preserves_provider_values_and_ties() -> None:
-    request, result, capability, context = _sample()
-    context = _score(request, result, context)
+    request, result, capability, context = sample_decision()
+    context = score_decision(request, result, context)
     original = copy.deepcopy(result)
     first = DecisionAttempt("score", "model", "source", request, result, capability)
     report = compare_decisions([first], context, expected_methods=("score",))
     assert report["question_states"] == {"q-other": "agreement"}
     assert result == original
-    _payload(result)["probabilities"] = {"high": 0.5, "low": 0.5}
+    decision_payload(result)["probabilities"] = {"high": 0.5, "low": 0.5}
     tied = compare_decisions([first], context, expected_methods=("score",))
     assert tied["question_states"] == {"q-other": "unknown"}
 
 
 def test_multilabel_order_is_not_a_conflict() -> None:
-    request, result, capability, context = _sample()
-    context = _choice(request, result, context, multiple=True)
-    _payload(result).update(
+    request, result, capability, context = sample_decision()
+    context = choice_decision(request, result, context, multiple=True)
+    decision_payload(result).update(
         probabilities={"alpha": 0.9, "beta": 0.8}, selected_ids=["beta", "alpha"]
     )
     first = DecisionAttempt("first", "model", "source", request, result, capability)
     second_result = copy.deepcopy(result)
-    _payload(second_result)["selected_ids"] = ["alpha", "beta"]
+    decision_payload(second_result)["selected_ids"] = ["alpha", "beta"]
     second = replace(first, method_id="second", result=second_result)
     report = compare_decisions([first, second], context, expected_methods=("first", "second"))
     assert report["question_states"] == {"q-other": "agreement"}
 
 
 def test_timeout_remains_an_explicit_unavailable_attempt() -> None:
-    request, result, capability, context = _sample()
+    request, result, capability, context = sample_decision()
     result["status"] = "timeout"
     object_rows(result["answers"])[0].update(status="timeout", output=None)
     require_object(result["policy"], context="fixture")["disposition"] = "abstain"
@@ -237,14 +243,12 @@ def test_veto_prevents_native_invocation() -> None:
 
 
 def test_incompatible_choice_meanings_cannot_agree() -> None:
-    request, result, capability, context = _sample()
-    context = _choice(request, result, context)
+    request, result, capability, context = sample_decision()
+    context = choice_decision(request, result, context)
     first = DecisionAttempt("exclusive", "model", "source", request, result, capability)
     second_request, second_result = copy.deepcopy(request), copy.deepcopy(result)
-    _choice(second_request, second_result, context, multiple=True)
-    second = replace(
-        first, method_id="multilabel", request=second_request, result=second_result
-    )
+    choice_decision(second_request, second_result, context, multiple=True)
+    second = replace(first, method_id="multilabel", request=second_request, result=second_result)
     assert dm.validate_result(second_result, second_request, context, capability) == []
     report = compare_decisions(
         [first, second], context, expected_methods=("exclusive", "multilabel")
@@ -273,8 +277,8 @@ def test_different_trusted_instructions_do_not_agree() -> None:
 
 
 def test_different_trusted_ordinal_rubrics_do_not_agree() -> None:
-    request, result, capability, context = _sample()
-    context = _score(request, result, context)
+    request, result, capability, context = sample_decision()
+    context = score_decision(request, result, context)
     second_request = copy.deepcopy(request)
     question = object_rows(second_request["questions"])[0]
     question["rubric_id"] = "other-rubric"
@@ -303,4 +307,66 @@ def test_configured_calibrator_cannot_replace_missing_calibrated_values() -> Non
     assert dm.validate_result(result, first.request, context, first.capability) == []
     report = compare_decisions([first], context, expected_methods=("rules",))
     assert report["inherited_abstention"] is True
+    assert report["disposition"] == "abstain"
+
+
+def ordinal_pair() -> tuple[DecisionAttempt, DecisionAttempt, dm.ContractContext]:
+    request, result, capability, context = sample_decision()
+    context = score_decision(request, result, context)
+    question = object_rows(request["questions"])[0]
+    question["ordered_levels"] = [
+        {"level_id": "low", "description": "Low", "severity_order": 0},
+        {"level_id": "mid", "description": "Middle", "severity_order": 1},
+        {"level_id": "high", "description": "High", "severity_order": 2},
+    ]
+    rubric_hash = fingerprint(
+        {key: question[key] for key in ("rubric_id", "ordered_levels", "severe_level_ids")}
+    )
+    question["rubric_hash"] = rubric_hash
+    context = replace(context, trusted_rubrics={"synthetic-rubric": rubric_hash})
+    decision_payload(result).update(
+        ordered_level_ids=["low", "mid", "high"],
+        probabilities={"low": 0.45, "mid": 0.35, "high": 0.20},
+        native_semantics="ordinal_median",
+        native_summary="mid",
+    )
+    second_result = copy.deepcopy(result)
+    decision_payload(second_result).update(
+        probabilities={"low": 0.60, "mid": 0.30, "high": 0.10}, native_summary="low"
+    )
+    first = DecisionAttempt("first", "model", "source", request, result, capability)
+    second = replace(first, method_id="second", result=second_result)
+    return first, second, context
+
+
+def test_same_mode_different_native_medians_conflict() -> None:
+    first, second, context = ordinal_pair()
+    assert dm.validate_result(first.result, first.request, context, first.capability) == []
+    assert dm.validate_result(second.result, second.request, context, second.capability) == []
+    report = compare_decisions([first, second], context, expected_methods=("first", "second"))
+    assert report["question_states"] == {"q-other": "conflict"}
+    assert report["disposition"] == "escalate"
+
+
+def test_incompatible_native_semantics_remain_unknown() -> None:
+    first, second, context = ordinal_pair()
+    decision_payload(require_object(second.result, context="fixture")).update(
+        native_semantics="category", native_summary="mid"
+    )
+    assert dm.validate_result(second.result, second.request, context, second.capability) == []
+    report = compare_decisions([first, second], context, expected_methods=("first", "second"))
+    assert report["question_states"] == {"q-other": "unknown"}
+    assert report["native_semantics_match"] is False
+    assert report["comparison_errors"] == ["decision.native_semantics_mismatch"]
+    assert report["disposition"] == "abstain"
+
+
+def test_missing_native_summary_remains_unknown() -> None:
+    first, _, context = ordinal_pair()
+    decision_payload(require_object(first.result, context="fixture")).update(
+        native_semantics="unavailable", native_summary=None
+    )
+    assert dm.validate_result(first.result, first.request, context, first.capability) == []
+    report = compare_decisions([first], context, expected_methods=("first",))
+    assert report["question_states"] == {"q-other": "unknown"}
     assert report["disposition"] == "abstain"
