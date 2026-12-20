@@ -16,6 +16,9 @@ import pathlib
 import re
 import sys
 import unicodedata
+from typing import cast
+
+from tools.json_shapes import JsonObject, is_array, is_object
 
 ERROR = "invalid pinned corrected MEDEC-MS training source"
 EXPECTED_BYTES = 1895954
@@ -65,12 +68,13 @@ def canonical(value: object) -> bytes:
     )
 
 
-def audit_rows(values):
-    if type(values) is not list or not 0 < len(values) <= EXPECTED_ROWS:
+def audit_rows(values: object) -> tuple[JsonObject, list[dict[str, str | int]]]:
+    if not is_array(values) or type(values) is not list or not 0 < len(values) <= EXPECTED_ROWS:
         raise ValueError(ERROR)
     chars = 0
+    validated: list[JsonObject] = []
     for value in values:
-        if type(value) is not dict or set(value) != set(COLUMNS):
+        if not is_object(value) or type(value) is not dict or set(value) != set(COLUMNS):
             raise ValueError(ERROR)
         if (
             type(value["error_flag"]) is not bool
@@ -87,38 +91,40 @@ def audit_rows(values):
             chars += len(item)
         if chars > 10000000:
             raise ValueError(ERROR)
-    rows = [
+        validated.append(value)
+    # Every field outside the bool/int columns passed the native string checks above.
+    rows: list[dict[str, str]] = [
         {
             target: ("1" if value[source] else "0")
             if source == "error_flag"
             else str(value[source])
             if source == "error_sentence_id"
-            else value[source]
+            else cast("str", value[source])
             for source, target in zip(COLUMNS, PRIOR_COLUMNS, strict=True)
         }
-        for value in values
+        for value in validated
     ]
     expected_fields = PRIOR_COLUMNS
     labels = {"diagnosis", "management", "treatment", "pharmacotherapy", "causalOrganism"}
-    counts = collections.Counter()
-    flags = collections.Counter()
-    types = collections.Counter()
-    references = collections.defaultdict(set)
-    inputs = collections.defaultdict(list)
+    counts: collections.Counter[str] = collections.Counter()
+    flags: collections.Counter[str] = collections.Counter()
+    types: collections.Counter[str] = collections.Counter()
+    references: collections.defaultdict[str, set[str]] = collections.defaultdict(set)
+    inputs: collections.defaultdict[str, list[int]] = collections.defaultdict(list)
 
     def digest(value: str) -> str:
         return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
     parents = [list(range(len(rows))), list(range(len(rows)))]
-    seen = [{}, {}]
+    seen: list[dict[str, int]] = [{}, {}]
 
-    def root(parent, n):
+    def root(parent: list[int], n: int) -> int:
         while parent[n] != n:
             parent[n] = parent[parent[n]]
             n = parent[n]
         return n
 
-    def union(parent, a, b):
+    def union(parent: list[int], a: int, b: int) -> None:
         a, b = root(parent, a), root(parent, b)
         if a != b:
             parent[max(a, b)] = min(a, b)
@@ -223,10 +229,10 @@ def audit_rows(values):
                     union(parent, index, seen[kind][key])
                 else:
                     seen[kind][key] = index
-    groups = []
-    group_ids = []
+    groups: list[dict[int, list[int]]] = []
+    group_ids: list[dict[int, str]] = []
     for kind, parent in enumerate(parents):
-        grouped = collections.defaultdict(list)
+        grouped: collections.defaultdict[int, list[int]] = collections.defaultdict(list)
         for index in range(len(rows)):
             grouped[root(parent, index)].append(index)
         groups.append(grouped)
@@ -246,7 +252,7 @@ def audit_rows(values):
                 for leader, members in grouped.items()
             }
         )
-    inventory = []
+    inventory: list[dict[str, str | int]] = []
     for index, row in enumerate(rows):
         inventory.append(
             {
@@ -262,22 +268,22 @@ def audit_rows(values):
 
     # Reference-derived candidate grouping is curation-only metadata.
     parent = list(range(len(rows)))
-    sequences = []
-    masked = {}
-    candidate_counts = collections.Counter()
+    sequences: list[list[tuple[int, str]]] = []
+    masked: dict[str, int] = {}
+    candidate_counts: collections.Counter[str] = collections.Counter()
 
-    def find(n):
+    def find(n: int) -> int:
         while parent[n] != n:
             parent[n] = parent[parent[n]]
             n = parent[n]
         return n
 
-    def context_union(a, b):
+    def context_union(a: int, b: int) -> None:
         a, b = find(a), find(b)
         if a != b:
             parent[max(a, b)] = min(a, b)
 
-    def context_key(parts):
+    def context_key(parts: list[str]) -> str:
         return hashlib.sha256(
             json.dumps(parts, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
@@ -321,8 +327,8 @@ def audit_rows(values):
     candidate_counts["error_error_context_links"] += 0
     for i, row in enumerate(rows):
         if row["Error Flag"] == "0":
-            matches = set()
-            values = [p for n, p in sequences[i]]
+            matches: set[int] = set()
+            values = [p for _n, p in sequences[i]]
             for removed in range(len(values)):
                 identity = context_key(values[:removed] + values[removed + 1 :])
                 if identity in masked:
@@ -331,10 +337,10 @@ def audit_rows(values):
             candidate_counts["clean_rows_matching_multiple_error_contexts"] += len(matches) > 1
             for target in matches:
                 context_union(i, target)
-    context_groups = collections.defaultdict(list)
+    context_groups: collections.defaultdict[int, list[int]] = collections.defaultdict(list)
     for i in range(len(rows)):
         context_groups[find(i)].append(i)
-    summary = {
+    summary: JsonObject = {
         "method": "Reference-derived candidate grouping: remove the labelled error sentence from each numbered error narrative; match the ordered whitespace-collapsed remaining sentence sequence to each possible one-sentence removal from clean narratives. Match shared error contexts too. No fuzzy/semantic inference. Corrected-release data unchanged.",
         "counts": dict(candidate_counts),
         "components": len(context_groups),
@@ -360,7 +366,7 @@ def audit_rows(values):
             inventory[i]["candidate_context_component_sha256"] = component
     counts.update(candidate_counts)
 
-    def group_summary(grouped):
+    def group_summary(grouped: dict[int, list[int]]) -> JsonObject:
         return {
             "components": len(grouped),
             "size_histogram": dict(
@@ -375,7 +381,7 @@ def audit_rows(values):
 
     duplicate_groups = [key for key, members in inputs.items() if len(members) > 1]
     inventory_bytes = b"".join(canonical(item) + b"\n" for item in inventory)
-    report = {
+    report: JsonObject = {
         "schema_version": "medec-corrected-ms-train-audit-1.0",
         "source_rows": len(rows),
         "columns": COLUMNS,

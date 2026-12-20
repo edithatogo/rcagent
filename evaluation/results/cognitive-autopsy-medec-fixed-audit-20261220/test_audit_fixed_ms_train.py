@@ -11,9 +11,10 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import audit_fixed_ms_train as audit
 import pytest
 
-import audit_fixed_ms_train as audit
+from tools.json_shapes import require_object
 
 
 def row(identifier: str = "ms-train-0", error: bool = False) -> dict[str, object]:
@@ -80,14 +81,31 @@ class AuditTests(unittest.TestCase):
         assert result["source_rows"] == 2
         assert result["unique_identifiers"] == 2
         assert result["error_flag_counts"] == {"0": 1, "1": 1}
-        assert result["checks"]["exact_one_replacement_reconstructs_corrected_text"] == 1
         assert (
-            result["checks"]["error_reference_matches_numbered_body_after_outer_whitespace_strip"]
+            require_object(result["checks"], context="checks")[
+                "exact_one_replacement_reconstructs_corrected_text"
+            ]
             == 1
         )
-        assert result["reference_masked_context_candidate_audit"]["components"] == 1
         assert (
-            result["reference_masked_context_candidate_audit"]["rows_in_multirow_components"] == 2
+            require_object(result["checks"], context="checks")[
+                "error_reference_matches_numbered_body_after_outer_whitespace_strip"
+            ]
+            == 1
+        )
+        assert (
+            require_object(
+                result["reference_masked_context_candidate_audit"],
+                context="reference_masked_context_candidate_audit",
+            )["components"]
+            == 1
+        )
+        assert (
+            require_object(
+                result["reference_masked_context_candidate_audit"],
+                context="reference_masked_context_candidate_audit",
+            )["rows_in_multirow_components"]
+            == 2
         )
         assert len(inventory) == 2
         assert not result["authoritative_parent_families"]
@@ -102,11 +120,28 @@ class AuditTests(unittest.TestCase):
         result, inventory = audit.audit_rows([item])
         assert result["source_rows"] == 1
         assert len(inventory) == 1
-        assert result["checks"]["rows_numbering_contiguous_from_zero"] == 0
-        assert result["checks"]["error_id_present_in_numbered_sentences"] == 0
-        assert result["checks"]["rows_with_non_numbered_nonempty_lines"] == 1
         assert (
-            result["checks"]["error_reference_matches_numbered_body_after_outer_whitespace_strip"]
+            require_object(result["checks"], context="checks")[
+                "rows_numbering_contiguous_from_zero"
+            ]
+            == 0
+        )
+        assert (
+            require_object(result["checks"], context="checks")[
+                "error_id_present_in_numbered_sentences"
+            ]
+            == 0
+        )
+        assert (
+            require_object(result["checks"], context="checks")[
+                "rows_with_non_numbered_nonempty_lines"
+            ]
+            == 1
+        )
+        assert (
+            require_object(result["checks"], context="checks")[
+                "error_reference_matches_numbered_body_after_outer_whitespace_strip"
+            ]
             == 0
         )
 
@@ -115,9 +150,24 @@ class AuditTests(unittest.TestCase):
         item["corrected_text"] = "A.  B."
         before = json.dumps(item, sort_keys=True)
         result, _ = audit.audit_rows([item])
-        assert result["checks"]["exact_one_replacement_reconstructs_corrected_text"] == 0
-        assert result["checks"]["single_replacement_exact_mismatches"] == 1
-        assert result["checks"]["mismatches_explained_by_whitespace_collapse"] == 1
+        assert (
+            require_object(result["checks"], context="checks")[
+                "exact_one_replacement_reconstructs_corrected_text"
+            ]
+            == 0
+        )
+        assert (
+            require_object(result["checks"], context="checks")[
+                "single_replacement_exact_mismatches"
+            ]
+            == 1
+        )
+        assert (
+            require_object(result["checks"], context="checks")[
+                "mismatches_explained_by_whitespace_collapse"
+            ]
+            == 1
+        )
         assert json.dumps(item, sort_keys=True) == before
 
     def test_duplicate_input_and_reference_conflict_are_not_dropped(self) -> None:
@@ -138,18 +188,26 @@ class AuditTests(unittest.TestCase):
         item["corrected_text"] = "unrecognised synthetic marker"
         before = json.dumps(item, sort_keys=True)
         result, inventory = audit.audit_rows([item])
-        assert result["checks"]["clean_reference_sentinel_rows"] == 0
-        assert result["clean_reference_field_patterns"]["error_type"] == {
+        assert (
+            require_object(result["checks"], context="checks")["clean_reference_sentinel_rows"] == 0
+        )
+        assert require_object(
+            result["clean_reference_field_patterns"], context="clean_reference_field_patterns"
+        )["error_type"] == {
             "NA": 1,
             "NA.": 0,
             "other": 0,
         }
-        assert result["clean_reference_field_patterns"]["error_sentence"] == {
+        assert require_object(
+            result["clean_reference_field_patterns"], context="clean_reference_field_patterns"
+        )["error_sentence"] == {
             "NA": 0,
             "NA.": 1,
             "other": 0,
         }
-        assert result["clean_reference_field_patterns"]["corrected_text"] == {
+        assert require_object(
+            result["clean_reference_field_patterns"], context="clean_reference_field_patterns"
+        )["corrected_text"] == {
             "NA": 0,
             "NA.": 0,
             "other": 1,
