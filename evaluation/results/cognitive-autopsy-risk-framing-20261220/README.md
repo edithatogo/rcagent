@@ -28,7 +28,7 @@ These are software observations on authored synthetic fixtures. **No model was e
 
 ## Receiving and scientific prerequisites
 
-The local environment was sufficient for focused checks but was not a fully locked repository installation. The complete repository suite, local Gitleaks and full current-head hosted receiving gates are still outstanding. The observed source-head Quality and Privacy jobs were pending; the bounded structured study was skipped. No workflow was manually rerun.
+The local environment was sufficient for focused checks but was not a fully locked repository installation. The complete repository suite and full current-head hosted receiving gates are still outstanding. Local Gitleaks 8.30.1 subsequently returned exit 0 for the recorded PR #304 introduced-commit range through e526385d9e416055bebb41b78f93ffce74c27a59; a later documentation head requires its own receiving scan. The observed source-head Quality and Privacy jobs were pending; the bounded structured study was skipped. No workflow was manually rerun.
 
 A genuine framing study still needs an admitted family-level corpus, frozen field-level rubric and contrast, a qualified model/runtime tuple, randomized isolated executions and complete observations. Choice optimality additionally needs explicit options and utilities. The arithmetic task does not supply those prerequisites.
 
@@ -44,10 +44,21 @@ These branches are separate reviewable handoffs. This work did not merge, integr
 
 ## Consolidated Track 12 handoff
 
-[track12-implementation-handoff.md](track12-implementation-handoff.md) and [track12-implementation-handoff.json](track12-implementation-handoff.json) record all ten implementation/audit PRs, exact published/source/test identities, 274 distinct focused tests, the three-role review scope, actual complete-file observations and remaining scientific/receiving prerequisites. The six implementation modules account for 232 tests; four audit scripts add 42 tests and 4 subtests. No aggregate full-repository pass is inferred.
+[track12-implementation-handoff.md](track12-implementation-handoff.md) and [track12-implementation-handoff.json](track12-implementation-handoff.json) record all twelve implementation/audit PRs, exact published/source/test identities, 337 distinct focused tests, the three-role review scope, actual complete-file observations and remaining scientific/receiving prerequisites. Seven implementation modules account for 270 tests; five audit scripts add 67 tests and 4 subtests. No aggregate full-repository pass is inferred.
 
 Additional reviewable PRs are [#309](https://github.com/edithatogo/rcagent/pull/309) (CAW11 preparation-attempt ledger, explicitly stacked on preserved #291), [#310](https://github.com/edithatogo/rcagent/pull/310) (complete MedEinst components), [#311](https://github.com/edithatogo/rcagent/pull/311) (separate corrected MEDEC-MS training condition), and [#313](https://github.com/edithatogo/rcagent/pull/313) (public BioScope abstract-training structural audit).
 
 The unchanged [FOLIO provenance receipt](folio-provenance-blocker.json) and sanitised [HDC prerequisite review](hdc-prerequisite-review.json) preserve exact intake blockers. The handoff explicitly records the unavailable executed initial-red evidence for CAW09; it does not substitute later repair failures for that missing history. All source-level panels retain the original reviewers' artifacts. Current-head hosted receiving and scientific admission remain separate.
 
-The supplementary [documentation consistency review](handoff-consistency-review.json) binds the final handoff Markdown/JSON, records two resolved CAW09 wording overclaims and preserves their initial artifact identity. It is separate from the existing source acceptance panels.
+The original [documentation consistency review](handoff-consistency-review.json) binds the historical v1 handoff, records two resolved CAW09 wording overclaims and preserves its initial artifact identity. The separate [v2 consistency review](handoff-v2-consistency-review.json) binds the revised handoff. Both are separate from the source acceptance panels.
+
+
+## Version 2 additions
+
+[#316](https://github.com/edithatogo/rcagent/pull/316), explicitly stacked on #306, supplies the bounded optional r4pm 0.7.1 native consumer and six synthetic controls: five eligible slots, four actual native calls, three successful alignments with costs 0/1/1, plus retained resource-limit, unresolved-order and unavailable-runtime outcomes. This qualifies one fixed synthetic profile, not uncertain conformance or clinical process modelling.
+
+[#317](https://github.com/edithatogo/rcagent/pull/317) audits 1,004 records of the separately pinned CC-BY-SA-4.0 FOLIO author v0.0 training release. It preserves all labels/formulas/anomalies, including 1,004 absent conclusion formulas, and does not resolve the HF-mirror or corrected-v2 holds. No new collection/evaluation admission was enabled.
+
+[scoped-secret-scan-validation.json](scoped-secret-scan-validation.json) records twelve local introduced-range scans: eleven exit 0, one #317 exit 1. [gitleaks-public-identifier-triage.json](gitleaks-public-identifier-triage.json) independently verifies the single flagged public source Git blob. The original flag, exit and receipt remain unchanged; no suppression or baseline was added.
+
+[remaining-dataset-provenance-reassessment.json](remaining-dataset-provenance-reassessment.json) preserves the bounded NLI4CT/ProofWriter primary-source review and the disclosed ProofWriter transport scope error: two capped archive-prefix reads totaling 3,500,002 bytes before stopping. No complete archive was saved/decompressed, no records were parsed and no model ran. The handoff distinguishes unimplemented CAW14–15/CAW19 design work from actual access or empirical prerequisites.
