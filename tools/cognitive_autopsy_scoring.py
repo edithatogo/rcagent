@@ -31,20 +31,20 @@ def _bound(value: object) -> None:
         entries += 1
         if depth > 24 or entries > 40_000:
             raise ValueError(_ERROR)
-        if type(item) is str and isinstance(item, str):
+        if type(item) is str:
             if len(item) > 65_536:
                 raise ValueError(_ERROR)
             size += len(item.encode("utf-8")) * 6 + 2
         elif item is None or type(item) is bool:
             size += 5
-        elif type(item) is int and isinstance(item, int) and -(2**63) <= item < 2**63:
+        elif type(item) is int and -(2**63) <= item < 2**63:
             size += 24
         elif type(item) is float and isinstance(item, float) and isfinite(item):
             size += 32
-        elif type(item) is list and is_array(item) and len(item) <= 512:
+        elif is_array(item) and type(item) is list and len(item) <= 512:
             pending.extend((child, depth + 1) for child in item)
             size += len(item) + 2
-        elif type(item) is dict and is_object(item) and len(item) <= 32:
+        elif is_object(item) and type(item) is dict and len(item) <= 32:
             pending.extend((child, depth + 1) for pair in item.items() for child in pair)
             size += len(item) * 2 + 2
         else:
@@ -54,13 +54,13 @@ def _bound(value: object) -> None:
 
 
 def _object(value: object, keys: set[str] | None = None) -> JsonObject:
-    if type(value) is not dict or not is_object(value) or (keys is not None and set(value) != keys):
+    if not is_object(value) or type(value) is not dict or (keys is not None and set(value) != keys):
         raise ValueError(_ERROR)
     return value
 
 
 def _rows(value: object, maximum: int = 128) -> list[JsonObject]:
-    if type(value) is not list or not is_array(value) or len(value) > maximum:
+    if not is_array(value) or type(value) is not list or len(value) > maximum:
         raise ValueError(_ERROR)
     return [_object(item) for item in value]
 
@@ -181,7 +181,6 @@ def _prepare(manifest: object, frozen: object) -> tuple[list[_Slot], JsonObject]
                 or eid in represented
                 or eid not in events
                 or type(material) is not bool
-                or not isinstance(material, bool)
                 or canonical_bytes(ref["evidence"]) != canonical_bytes(events[eid]["evidence"])
             ):
                 raise ValueError(_ERROR)
