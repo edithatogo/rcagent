@@ -90,3 +90,75 @@ def test_foreign_endpoints_and_excessive_complexity_fail_explicitly() -> None:
         flowchart("Synthetic", [("a", "A")], [("a", "missing", "declared")])
     with pytest.raises(ValueError, match="node or relationship limit"):
         flowchart("Synthetic", [(str(index), "A") for index in range(161)], [])
+
+
+def test_withdrawn_recommendation_and_reviewed_provenance_are_both_visible() -> None:
+    source = record()
+    recommendation = object_rows(source["statements"])[-1]
+    recommendation["withdrawn"] = True
+    view = project_actions(source, expected_fingerprint=fingerprint(source))
+    assert "withdrawn: true" in view["mermaid"]
+    assert "review_state: reviewed" in view["mermaid"]
+    assert "statement-recommendation" in view["mermaid"]
+    assert verify_view(view)
+
+
+def test_replay_rejects_rehashed_envelope_with_wrong_contract_or_source() -> None:
+    source = record()
+    original = project_actions(source, expected_fingerprint=fingerprint(source))
+    for field, value in (
+        ("schema_version", "other"),
+        ("data_class", "clinical"),
+        ("record_fingerprint", "sha256:" + "0" * 64),
+        ("extra", "unrecognised"),
+    ):
+        changed: JsonObject = {**original, field: value}
+        changed["view_fingerprint"] = fingerprint(
+            {key: value for key, value in changed.items() if key not in {"reading", "view_fingerprint"}}
+        )
+        assert not verify_view(changed)
+
+
+@pytest.mark.parametrize("value", [9007199254740992, -0.0, float("inf")])
+def test_noninteroperable_numbers_are_rejected(value: int | float) -> None:
+    source = record()
+    source["version"] = value
+    with pytest.raises(ValueError, match="finite|interoperable"):
+        project_actions(source, expected_fingerprint=fingerprint(source))
+
+
+def test_large_reading_round_trip_and_exact_edge_boundary() -> None:
+    source = record()
+    object_rows(source["evidence"])[0]["content"] = "synthetic " * 65_000
+    view = project_actions(source, expected_fingerprint=fingerprint(source))
+    assert verify_view(view)
+    nodes = [("a", "A"), ("b", "B")]
+    assert flowchart("Boundary", nodes, [("a", "b", "declared")] * 256)
+    with pytest.raises(ValueError, match="relationship limit"):
+        flowchart("Boundary", nodes, [("a", "b", "declared")] * 257)
+    with pytest.raises(ValueError, match="Mermaid source"):
+        flowchart("Boundary", [("a", "A" * 262_144)], [])
+
+
+def test_stored_supersession_and_review_roles_remain_connected() -> None:
+    source = record()
+    object_rows(source["statements"])[1]["supersedes"] = ["statement-context"]
+    source["reviews"] = [{
+        "review_id": "review-synthetic",
+        "review_type": "other",
+        "reviewer_role_ids": ["role-reviewer"],
+        "statement_ids": ["statement-queue"],
+        "status": "planned",
+    }]
+    view = project_actions(source, expected_fingerprint=fingerprint(source))
+    relationships = object_rows(view["reading"]["relationships"])
+    assert {"from_id": "statement-queue", "to_id": "statement-context", "meaning": "field supersedes"} in relationships
+    assert {"from_id": "review-synthetic", "to_id": "statement-queue", "meaning": "field statement_ids"} in relationships
+    assert {"from_id": "review-synthetic", "to_id": "role-reviewer", "meaning": "field reviewer_role_ids"} in relationships
+    assert "provenance author_role_id" in view["mermaid"]
+
+
+def test_committed_browser_fixture_is_an_exact_python_projection() -> None:
+    path = Path(__file__).parents[1] / "packages/mermaid-investigation-diagrams/examples/canonical/action_traceability.json"
+    value: object = json.loads(path.read_text(encoding="utf-8"))
+    assert verify_view(value)

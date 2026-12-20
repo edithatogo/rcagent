@@ -15,7 +15,7 @@ function bind(changes = {}) {
   const reading_json = '{"assertion":"hypothesis","quantity":1.0,"tiny":1e-09,"source_id":"syn-source"}';
   const view = {schema_version:'investigation-view-1',method:'action-traceability',profile:'source-linked-1',
     record_fingerprint:hash('record'),input_fingerprint:hash('input'),data_class:'generated_synthetic',
-    mermaid:'flowchart TB\naccTitle: Synthetic investigation\na["Candidate finding"] -->|"supplied support"| b["Action proposed"]',
+    mermaid:'flowchart TB\naccTitle: Synthetic investigation\nn0["Candidate finding"]\nn1["Action proposed"]\nn0 -. "supplied support" .-> n1',
     reading:JSON.parse(reading_json),reading_json,limitations:['Supplied declarations only.'],...changes};
   const envelope = Object.fromEntries(Object.keys(view).sort().filter(key=>!['reading','view_fingerprint'].includes(key)).map(key=>[key,view[key]]));
   view.view_fingerprint = hash(JSON.stringify(envelope));
@@ -72,7 +72,7 @@ test('depth, cycles, non-JSON values and source/payload size are bounded',async(
 });
 
 test('source profile accepts native flowchart and existing extensions only',()=>{
-  assert.equal(canonicalSourceKind('%% Plain comment\nflowchart TB\na["Declared"]'),'flowchart');
+  assert.equal(canonicalSourceKind('%% Plain comment\nflowchart TB\nn0["Declared"]'),'flowchart');
   assert.equal(canonicalSourceKind('bowtie-beta\ntitle "Synthetic"'),'extension');
   assert.equal(canonicalSourceKind('bpmn-beta LR'),'extension');
   for(const source of ['sequenceDiagram','flowchart invalid','---\nconfig: {}\n---\nflowchart TB',
@@ -129,4 +129,45 @@ test('real pinned Mermaid parser accepts the generated native source',async()=>{
   mermaid.initialize({startOnLoad:false,securityLevel:'strict',flowchart:{htmlLabels:false}});
   const result=await mermaid.parse(bind().mermaid);
   assert.equal(result.diagramType,'flowchart-v2');
+});
+
+
+test('Python-produced canonical fixture validates with exact source and numeric identity', async () => {
+  const fixture = JSON.parse(await readFile(new URL('../examples/canonical/action_traceability.json', import.meta.url), 'utf8'));
+  assert.deepEqual(await validateCanonicalView(fixture), fixture);
+  for (const value of [Number.MAX_SAFE_INTEGER + 1, -0]) {
+    await assert.rejects(() => validateCanonicalView(bind({reading:{value},reading_json:JSON.stringify({value})})), /numeric fidelity/);
+  }
+});
+
+test('caller mutation after validation starts cannot alter its checked snapshot', async () => {
+  const original=bind();
+  const expected=structuredClone(original);
+  const pending=validateCanonicalView(original);
+  original.method='changed after snapshot';
+  original.reading.assertion='finding';
+  assert.deepEqual(await pending, expected);
+});
+
+test('exported accessible description carries the complete source-bound reading', async () => {
+  const view=bind();
+  const result=await renderCanonicalView(renderer(),'canonical-readable-export',view);
+  const document=new dom.window.DOMParser().parseFromString(result.svg,'image/svg+xml');
+  const id=document.documentElement.getAttribute('aria-describedby');
+  const description=document.getElementById(id).textContent;
+  assert.ok(description.includes(view.reading_json));
+  assert.ok(description.includes(view.mermaid));
+  assert.ok(description.includes('do not demonstrate causation'));
+});
+
+
+test('native consumer applies the same explicit graph budgets as the producer', () => {
+  const nodes=Array.from({length:160},(_,index)=>'n'+index+'["Declared"]');
+  assert.equal(canonicalSourceKind('flowchart TB\n'+nodes.join('\n')),'flowchart');
+  assert.throws(()=>canonicalSourceKind('flowchart TB\n'+[...nodes,'n160["Over bound"]'].join('\n')),/node or edge bounds/);
+  const prefix='flowchart TB\nn0["A"]\nn1["B"]\n';
+  const edge='n0 -. "declared" .-> n1\n';
+  assert.equal(canonicalSourceKind(prefix+edge.repeat(256)),'flowchart');
+  assert.throws(()=>canonicalSourceKind(prefix+edge.repeat(257)),/node or edge bounds/);
+  assert.throws(()=>canonicalSourceKind('flowchart TB\nn0["A"]\nn0 -. "declared" .-> n1'),/undeclared/);
 });

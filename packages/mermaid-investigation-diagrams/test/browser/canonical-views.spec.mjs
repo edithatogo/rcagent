@@ -3,8 +3,9 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const directory = new URL('../../examples/canonical/', import.meta.url);
-const names = await readdir(directory).catch(error => { if(error.code==='ENOENT') return []; throw error; });
+const names = await readdir(directory);
 const fixtures = names.filter(name=>/^[a-z][a-z0-9_-]*\.json$/u.test(name)).sort();
+if (!fixtures.includes('action_traceability.json')) throw new Error('Required Python-produced action traceability fixture is missing');
 const sha = text => createHash('sha256').update(text).digest('hex');
 
 test.beforeEach(async ({page,baseURL}, testInfo)=>{
@@ -72,6 +73,12 @@ for(const fixture of fixtures)for(const theme of ['default','dark'])test(`canoni
   await expect(svg.locator('script,foreignObject,iframe,image,a')).toHaveCount(0);
   const embedded=await svg.locator('desc[data-canonical-view]').textContent();
   expect(JSON.parse(embedded)).toEqual(view);
+  const descriptionId=await svg.getAttribute('aria-describedby');
+  await expect(svg.locator(`desc[id="${descriptionId}"]`)).toContainText(view.reading_json);
+  if(view.method==='action_traceability') {
+    const visible=await svg.locator('text').allTextContents();
+    for(const marker of ['withdrawn: true','implemented','ineffective','contradicts','harm_detected']) expect(visible.join(' ')).toContain(marker);
+  }
   await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
   await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(view.reading,null,2));
   await expect(page.locator('#reading-alternative')).toContainText(view.view_fingerprint);
@@ -104,7 +111,6 @@ for(const fixture of fixtures)for(const theme of ['default','dark'])test(`canoni
 });
 
 test('canonical payload tampering fails before replacing the mounted view',async({page})=>{
-  test.skip(fixtures.length===0,'No canonical method fixture is received in this source revision');
   await page.evaluate(name=>window.canonicalQualification.renderFixture(name,'default'),fixtures[0]);
   const before=await page.locator('#diagram-viewport').innerHTML();
   const messages=await page.evaluate(async()=>{
@@ -124,7 +130,6 @@ test('canonical payload tampering fails before replacing the mounted view',async
 });
 
 test('canonical reading alternative is reachable by keyboard at every viewport',async({page})=>{
-  test.skip(fixtures.length===0,'No canonical method fixture is received in this source revision');
   await page.evaluate(name=>window.canonicalQualification.renderFixture(name,'default'),fixtures[0]);
   for(let i=0;i<4;i++)await page.keyboard.press('Tab');
   await expect(page.locator('#diagram-viewport')).toBeFocused();

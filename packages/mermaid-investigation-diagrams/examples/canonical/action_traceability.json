@@ -1,0 +1,510 @@
+{
+  "schema_version": "investigation-view-1",
+  "method": "action_traceability",
+  "profile": "rca2-v2-2016-source-projection",
+  "record_fingerprint": "sha256:3ea0c1af475b0770be6b206963bccec128fa455802cb3bd22ff25cd80ac38c0a",
+  "input_fingerprint": "sha256:3ea0c1af475b0770be6b206963bccec128fa455802cb3bd22ff25cd80ac38c0a",
+  "data_class": "generated_synthetic",
+  "mermaid": "flowchart TB\naccTitle: Action and evidence traceability\naccDescr: Synthetic source-linked view. Labels preserve declared states. Arrows do not establish causation.\n    n0[\"role-facilitator #124; roles #124; role_type: synthetic facilitator\"]\n    n1[\"role-reviewer #124; roles #124; role_type: synthetic reviewer\"]\n    n2[\"role-owner #124; roles #124; role_type: synthetic action owner\"]\n    n3[\"source-policy #124; sources #124; title: Generated synthetic policy #124; screening_state: included\"]\n    n4[\"source-queue #124; sources #124; title: Generated synthetic queue #124; screening_state: included\"]\n    n5[\"source-availability #124; sources #124; title: Generated synthetic availability #124; screening_state: included\"]\n    n6[\"source-conflict #124; sources #124; title: Generated synthetic conflict #124; screening_state: included\"]\n    n7[\"source-outcome #124; sources #124; title: Generated synthetic outcome #124; screening_state: included\"]\n    n8[\"source-context #124; sources #124; title: Generated synthetic context #124; screening_state: included\"]\n    n9[\"evidence-policy #124; evidence #124; custody_state: withdrawn\"]\n    n10[\"evidence-queue #124; evidence #124; custody_state: verified\"]\n    n11[\"evidence-availability #124; evidence #124; custody_state: verified\"]\n    n12[\"evidence-conflict #124; evidence #124; custody_state: verified\"]\n    n13[\"evidence-outcome #124; evidence #124; custody_state: verified\"]\n    n14[\"evidence-context #124; evidence #124; custody_state: verified\"]\n    n15[\"statement-policy #124; statements #124; kind: inference #124; text: The simulated escalation policy omitted a backup owner and fallback route. #124; uncertainty: Illustrative inference in a generated case. #124; withdrawn: true #124; review_state: reviewed\"]\n    n16[\"statement-queue #124; statements #124; kind: observed_fact #124; text: Two synthetic notifications reached one queue in #91;Ward X#93;. #124; review_state: reviewed\"]\n    n17[\"statement-availability #124; statements #124; kind: hypothesis #124; text: Queue availability may have delayed the simulated alert. #124; uncertainty: Simulation accounts conflict; timing is unresolved. #124; review_state: reviewed\"]\n    n18[\"statement-outcome #124; statements #124; kind: observed_fact #124; text: A simulated alert was delayed in #91;Case ID#93;. #124; review_state: reviewed\"]\n    n19[\"statement-context #124; statements #124; kind: reported_account #124; text: A simulated timing reference was unavailable. #124; uncertainty: Its relevance to the outcome remains unknown. #124; review_state: reviewed\"]\n    n20[\"statement-recommendation #124; statements #124; kind: recommendation #124; text: Test a fallback route for simulated alerts. #124; uncertainty: Effectiveness has not been evaluated. #124; review_state: reviewed\"]\n    n21[\"factor-policy #124; factors #124; kind: system_condition #124; status: accepted\"]\n    n22[\"factor-queue #124; factors #124; kind: contributory #124; status: candidate\"]\n    n23[\"factor-availability #124; factors #124; kind: contributory #124; status: candidate\"]\n    n24[\"factor-context #124; factors #124; kind: contributory #124; status: candidate\"]\n    n25[\"event-start #124; events\"]\n    n26[\"action-fallback #124; actions #124; status: implemented #124; effectiveness_state: ineffective\"]\n    n27[\"balancing-1 #124; outcomes #124; kind: balancing #124; status: harm_detected\"]\n    n9 -. \"declared supports\" .-> n15\n    n12 -. \"declared contradicts\" .-> n17\n    n9 -. \"field source_id\" .-> n3\n    n10 -. \"field source_id\" .-> n4\n    n11 -. \"field source_id\" .-> n5\n    n12 -. \"field source_id\" .-> n6\n    n13 -. \"field source_id\" .-> n7\n    n14 -. \"field source_id\" .-> n8\n    n15 -. \"provenance source_id\" .-> n3\n    n15 -. \"provenance author_role_id\" .-> n0\n    n15 -. \"provenance reviewer_role_id\" .-> n1\n    n16 -. \"provenance source_id\" .-> n4\n    n16 -. \"provenance author_role_id\" .-> n0\n    n16 -. \"provenance reviewer_role_id\" .-> n1\n    n17 -. \"provenance source_id\" .-> n5\n    n17 -. \"provenance author_role_id\" .-> n0\n    n17 -. \"provenance reviewer_role_id\" .-> n1\n    n18 -. \"provenance source_id\" .-> n7\n    n18 -. \"provenance author_role_id\" .-> n0\n    n18 -. \"provenance reviewer_role_id\" .-> n1\n    n19 -. \"provenance source_id\" .-> n8\n    n19 -. \"provenance author_role_id\" .-> n0\n    n19 -. \"provenance reviewer_role_id\" .-> n1\n    n20 -. \"provenance source_id\" .-> n3\n    n20 -. \"provenance author_role_id\" .-> n0\n    n20 -. \"provenance reviewer_role_id\" .-> n1\n    n21 -. \"field statement_id\" .-> n15\n    n22 -. \"field statement_id\" .-> n16\n    n23 -. \"field statement_id\" .-> n17\n    n24 -. \"field statement_id\" .-> n19\n    n25 -. \"field actor_role_id\" .-> n0\n    n25 -. \"field evidence_ids\" .-> n13\n    n26 -. \"field recommendation_id\" .-> n20\n    n26 -. \"field owner_role_id\" .-> n2\n    n26 -. \"field implementation_evidence_ids\" .-> n9\n    n27 -. \"field evidence_ids\" .-> n13\n",
+  "reading": {
+    "canonical_record": {
+      "schema_version": "1.1",
+      "case_id": "case-accimap-synthetic-01",
+      "version": 1,
+      "state": "investigation",
+      "jurisdiction": "synthetic-au",
+      "privacy_mode": "fully_local",
+      "authority": "generated synthetic AcciMap fixture",
+      "system_of_record": {
+        "kind": "generated-synthetic",
+        "external_case_id": "synthetic-accimap-01",
+        "reconciled_at": "2026-11-16T00:00:00Z",
+        "external_version": "1"
+      },
+      "roles": [
+        {
+          "role_id": "role-facilitator",
+          "role_type": "synthetic facilitator",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "role-reviewer",
+          "role_type": "synthetic reviewer",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "role-owner",
+          "role_type": "synthetic action owner",
+          "authority": "fixture only"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "source-policy",
+          "source_type": "record",
+          "title": "Generated synthetic policy",
+          "fingerprint": "sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-queue",
+          "source_type": "record",
+          "title": "Generated synthetic queue",
+          "fingerprint": "sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-availability",
+          "source_type": "account",
+          "title": "Generated synthetic availability",
+          "fingerprint": "sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-conflict",
+          "source_type": "account",
+          "title": "Generated synthetic conflict",
+          "fingerprint": "sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-outcome",
+          "source_type": "record",
+          "title": "Generated synthetic outcome",
+          "fingerprint": "sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-context",
+          "source_type": "record",
+          "title": "Generated synthetic context",
+          "fingerprint": "sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        }
+      ],
+      "artefacts": [],
+      "evidence": [
+        {
+          "evidence_id": "evidence-policy",
+          "source_id": "source-policy",
+          "content": "The simulated escalation policy omitted a backup owner and fallback route.",
+          "fingerprint": "sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30",
+          "custody_state": "withdrawn",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-queue",
+          "source_id": "source-queue",
+          "content": "Two synthetic notifications reached the same queue.",
+          "fingerprint": "sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-availability",
+          "source_id": "source-availability",
+          "content": "A simulated account described the queue as unavailable.",
+          "fingerprint": "sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-conflict",
+          "source_id": "source-conflict",
+          "content": "A second simulated account described the queue as available.",
+          "fingerprint": "sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-outcome",
+          "source_id": "source-outcome",
+          "content": "The drill recorded a delayed simulated alert; no real patient data.",
+          "fingerprint": "sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-context",
+          "source_id": "source-context",
+          "content": "A simulated timing reference was unavailable.",
+          "fingerprint": "sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5",
+          "custody_state": "verified",
+          "redacted": false
+        }
+      ],
+      "statements": [
+        {
+          "statement_id": "statement-policy",
+          "kind": "inference",
+          "text": "The simulated escalation policy omitted a backup owner and fallback route.",
+          "provenance": {
+            "source_id": "source-policy",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Illustrative inference in a generated case.",
+          "withdrawn": true
+        },
+        {
+          "statement_id": "statement-queue",
+          "kind": "observed_fact",
+          "text": "Two synthetic notifications reached one queue in [Ward X].",
+          "provenance": {
+            "source_id": "source-queue",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "statement-availability",
+          "kind": "hypothesis",
+          "text": "Queue availability may have delayed the simulated alert.",
+          "provenance": {
+            "source_id": "source-availability",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Simulation accounts conflict; timing is unresolved."
+        },
+        {
+          "statement_id": "statement-outcome",
+          "kind": "observed_fact",
+          "text": "A simulated alert was delayed in [Case ID].",
+          "provenance": {
+            "source_id": "source-outcome",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "statement-context",
+          "kind": "reported_account",
+          "text": "A simulated timing reference was unavailable.",
+          "provenance": {
+            "source_id": "source-context",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Its relevance to the outcome remains unknown."
+        },
+        {
+          "statement_id": "statement-recommendation",
+          "kind": "recommendation",
+          "text": "Test a fallback route for simulated alerts.",
+          "provenance": {
+            "source_id": "source-policy",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Effectiveness has not been evaluated."
+        }
+      ],
+      "relationships": [
+        {
+          "from_id": "evidence-policy",
+          "relation": "supports",
+          "to_id": "statement-policy",
+          "rationale": "Synthetic evidential reference, not a causal arrow."
+        },
+        {
+          "from_id": "evidence-conflict",
+          "relation": "contradicts",
+          "to_id": "statement-availability",
+          "rationale": "Two generated accounts disagree."
+        }
+      ],
+      "factors": [
+        {
+          "factor_id": "factor-policy",
+          "kind": "system_condition",
+          "statement_id": "statement-policy",
+          "status": "accepted"
+        },
+        {
+          "factor_id": "factor-queue",
+          "kind": "contributory",
+          "statement_id": "statement-queue",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "factor-availability",
+          "kind": "contributory",
+          "statement_id": "statement-availability",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "factor-context",
+          "kind": "contributory",
+          "statement_id": "statement-context",
+          "status": "candidate"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "event-start",
+          "event_type": "investigation_started",
+          "occurred_at": "2026-11-16T00:20:00Z",
+          "actor_role_id": "role-facilitator",
+          "from_state": "review",
+          "to_state": "investigation",
+          "authority": "generated exercise only",
+          "evidence_ids": [
+            "evidence-outcome"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "action-fallback",
+          "recommendation_id": "statement-recommendation",
+          "owner_role_id": "role-owner",
+          "status": "implemented",
+          "effectiveness_state": "ineffective",
+          "implementation_evidence_ids": [
+            "evidence-policy"
+          ],
+          "residual_risk": "Effectiveness is untested."
+        }
+      ],
+      "reviews": [],
+      "outcomes": [
+        {
+          "outcome_id": "balancing-1",
+          "kind": "balancing",
+          "status": "harm_detected",
+          "evidence_ids": [
+            "evidence-outcome"
+          ]
+        }
+      ],
+      "referrals": []
+    },
+    "interface_receipt_sha256": "0c9e65639a9bed9dd154a883ea79474995c441a45ee5f019e5e29d47d832a192",
+    "relationships": [
+      {
+        "from_id": "evidence-policy",
+        "to_id": "statement-policy",
+        "meaning": "declared supports"
+      },
+      {
+        "from_id": "evidence-conflict",
+        "to_id": "statement-availability",
+        "meaning": "declared contradicts"
+      },
+      {
+        "from_id": "evidence-policy",
+        "to_id": "source-policy",
+        "meaning": "field source_id"
+      },
+      {
+        "from_id": "evidence-queue",
+        "to_id": "source-queue",
+        "meaning": "field source_id"
+      },
+      {
+        "from_id": "evidence-availability",
+        "to_id": "source-availability",
+        "meaning": "field source_id"
+      },
+      {
+        "from_id": "evidence-conflict",
+        "to_id": "source-conflict",
+        "meaning": "field source_id"
+      },
+      {
+        "from_id": "evidence-outcome",
+        "to_id": "source-outcome",
+        "meaning": "field source_id"
+      },
+      {
+        "from_id": "evidence-context",
+        "to_id": "source-context",
+        "meaning": "field source_id"
+      },
+      {
+        "from_id": "statement-policy",
+        "to_id": "source-policy",
+        "meaning": "provenance source_id"
+      },
+      {
+        "from_id": "statement-policy",
+        "to_id": "role-facilitator",
+        "meaning": "provenance author_role_id"
+      },
+      {
+        "from_id": "statement-policy",
+        "to_id": "role-reviewer",
+        "meaning": "provenance reviewer_role_id"
+      },
+      {
+        "from_id": "statement-queue",
+        "to_id": "source-queue",
+        "meaning": "provenance source_id"
+      },
+      {
+        "from_id": "statement-queue",
+        "to_id": "role-facilitator",
+        "meaning": "provenance author_role_id"
+      },
+      {
+        "from_id": "statement-queue",
+        "to_id": "role-reviewer",
+        "meaning": "provenance reviewer_role_id"
+      },
+      {
+        "from_id": "statement-availability",
+        "to_id": "source-availability",
+        "meaning": "provenance source_id"
+      },
+      {
+        "from_id": "statement-availability",
+        "to_id": "role-facilitator",
+        "meaning": "provenance author_role_id"
+      },
+      {
+        "from_id": "statement-availability",
+        "to_id": "role-reviewer",
+        "meaning": "provenance reviewer_role_id"
+      },
+      {
+        "from_id": "statement-outcome",
+        "to_id": "source-outcome",
+        "meaning": "provenance source_id"
+      },
+      {
+        "from_id": "statement-outcome",
+        "to_id": "role-facilitator",
+        "meaning": "provenance author_role_id"
+      },
+      {
+        "from_id": "statement-outcome",
+        "to_id": "role-reviewer",
+        "meaning": "provenance reviewer_role_id"
+      },
+      {
+        "from_id": "statement-context",
+        "to_id": "source-context",
+        "meaning": "provenance source_id"
+      },
+      {
+        "from_id": "statement-context",
+        "to_id": "role-facilitator",
+        "meaning": "provenance author_role_id"
+      },
+      {
+        "from_id": "statement-context",
+        "to_id": "role-reviewer",
+        "meaning": "provenance reviewer_role_id"
+      },
+      {
+        "from_id": "statement-recommendation",
+        "to_id": "source-policy",
+        "meaning": "provenance source_id"
+      },
+      {
+        "from_id": "statement-recommendation",
+        "to_id": "role-facilitator",
+        "meaning": "provenance author_role_id"
+      },
+      {
+        "from_id": "statement-recommendation",
+        "to_id": "role-reviewer",
+        "meaning": "provenance reviewer_role_id"
+      },
+      {
+        "from_id": "factor-policy",
+        "to_id": "statement-policy",
+        "meaning": "field statement_id"
+      },
+      {
+        "from_id": "factor-queue",
+        "to_id": "statement-queue",
+        "meaning": "field statement_id"
+      },
+      {
+        "from_id": "factor-availability",
+        "to_id": "statement-availability",
+        "meaning": "field statement_id"
+      },
+      {
+        "from_id": "factor-context",
+        "to_id": "statement-context",
+        "meaning": "field statement_id"
+      },
+      {
+        "from_id": "event-start",
+        "to_id": "role-facilitator",
+        "meaning": "field actor_role_id"
+      },
+      {
+        "from_id": "event-start",
+        "to_id": "evidence-outcome",
+        "meaning": "field evidence_ids"
+      },
+      {
+        "from_id": "action-fallback",
+        "to_id": "statement-recommendation",
+        "meaning": "field recommendation_id"
+      },
+      {
+        "from_id": "action-fallback",
+        "to_id": "role-owner",
+        "meaning": "field owner_role_id"
+      },
+      {
+        "from_id": "action-fallback",
+        "to_id": "evidence-policy",
+        "meaning": "field implementation_evidence_ids"
+      },
+      {
+        "from_id": "balancing-1",
+        "to_id": "evidence-outcome",
+        "meaning": "field evidence_ids"
+      }
+    ],
+    "effectiveness_inferred_from_completion": false,
+    "causal_effect_estimated": false,
+    "unlinked_entities_retained": true,
+    "unavailable_fields": [
+      "Due dates and measure/review definitions are not supplied by safety-work 1.1."
+    ]
+  },
+  "reading_json": "{\"canonical_record\":{\"actions\":[{\"action_id\":\"action-fallback\",\"effectiveness_state\":\"ineffective\",\"implementation_evidence_ids\":[\"evidence-policy\"],\"owner_role_id\":\"role-owner\",\"recommendation_id\":\"statement-recommendation\",\"residual_risk\":\"Effectiveness is untested.\",\"status\":\"implemented\"}],\"artefacts\":[],\"authority\":\"generated synthetic AcciMap fixture\",\"case_id\":\"case-accimap-synthetic-01\",\"events\":[{\"actor_role_id\":\"role-facilitator\",\"authority\":\"generated exercise only\",\"event_id\":\"event-start\",\"event_type\":\"investigation_started\",\"evidence_ids\":[\"evidence-outcome\"],\"from_state\":\"review\",\"occurred_at\":\"2026-11-16T00:20:00Z\",\"to_state\":\"investigation\"}],\"evidence\":[{\"content\":\"The simulated escalation policy omitted a backup owner and fallback route.\",\"custody_state\":\"withdrawn\",\"evidence_id\":\"evidence-policy\",\"fingerprint\":\"sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30\",\"redacted\":false,\"source_id\":\"source-policy\"},{\"content\":\"Two synthetic notifications reached the same queue.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-queue\",\"fingerprint\":\"sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9\",\"redacted\":false,\"source_id\":\"source-queue\"},{\"content\":\"A simulated account described the queue as unavailable.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-availability\",\"fingerprint\":\"sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb\",\"redacted\":false,\"source_id\":\"source-availability\"},{\"content\":\"A second simulated account described the queue as available.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-conflict\",\"fingerprint\":\"sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6\",\"redacted\":false,\"source_id\":\"source-conflict\"},{\"content\":\"The drill recorded a delayed simulated alert; no real patient data.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-outcome\",\"fingerprint\":\"sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b\",\"redacted\":false,\"source_id\":\"source-outcome\"},{\"content\":\"A simulated timing reference was unavailable.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-context\",\"fingerprint\":\"sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5\",\"redacted\":false,\"source_id\":\"source-context\"}],\"factors\":[{\"factor_id\":\"factor-policy\",\"kind\":\"system_condition\",\"statement_id\":\"statement-policy\",\"status\":\"accepted\"},{\"factor_id\":\"factor-queue\",\"kind\":\"contributory\",\"statement_id\":\"statement-queue\",\"status\":\"candidate\"},{\"factor_id\":\"factor-availability\",\"kind\":\"contributory\",\"statement_id\":\"statement-availability\",\"status\":\"candidate\"},{\"factor_id\":\"factor-context\",\"kind\":\"contributory\",\"statement_id\":\"statement-context\",\"status\":\"candidate\"}],\"jurisdiction\":\"synthetic-au\",\"outcomes\":[{\"evidence_ids\":[\"evidence-outcome\"],\"kind\":\"balancing\",\"outcome_id\":\"balancing-1\",\"status\":\"harm_detected\"}],\"privacy_mode\":\"fully_local\",\"referrals\":[],\"relationships\":[{\"from_id\":\"evidence-policy\",\"rationale\":\"Synthetic evidential reference, not a causal arrow.\",\"relation\":\"supports\",\"to_id\":\"statement-policy\"},{\"from_id\":\"evidence-conflict\",\"rationale\":\"Two generated accounts disagree.\",\"relation\":\"contradicts\",\"to_id\":\"statement-availability\"}],\"reviews\":[],\"roles\":[{\"authority\":\"fixture only\",\"role_id\":\"role-facilitator\",\"role_type\":\"synthetic facilitator\"},{\"authority\":\"fixture only\",\"role_id\":\"role-reviewer\",\"role_type\":\"synthetic reviewer\"},{\"authority\":\"fixture only\",\"role_id\":\"role-owner\",\"role_type\":\"synthetic action owner\"}],\"schema_version\":\"1.1\",\"sources\":[{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30\",\"screening_state\":\"included\",\"source_id\":\"source-policy\",\"source_type\":\"record\",\"title\":\"Generated synthetic policy\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9\",\"screening_state\":\"included\",\"source_id\":\"source-queue\",\"source_type\":\"record\",\"title\":\"Generated synthetic queue\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb\",\"screening_state\":\"included\",\"source_id\":\"source-availability\",\"source_type\":\"account\",\"title\":\"Generated synthetic availability\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6\",\"screening_state\":\"included\",\"source_id\":\"source-conflict\",\"source_type\":\"account\",\"title\":\"Generated synthetic conflict\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b\",\"screening_state\":\"included\",\"source_id\":\"source-outcome\",\"source_type\":\"record\",\"title\":\"Generated synthetic outcome\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5\",\"screening_state\":\"included\",\"source_id\":\"source-context\",\"source_type\":\"record\",\"title\":\"Generated synthetic context\"}],\"state\":\"investigation\",\"statements\":[{\"kind\":\"inference\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-policy\"},\"statement_id\":\"statement-policy\",\"text\":\"The simulated escalation policy omitted a backup owner and fallback route.\",\"uncertainty\":\"Illustrative inference in a generated case.\",\"withdrawn\":true},{\"kind\":\"observed_fact\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-queue\"},\"statement_id\":\"statement-queue\",\"text\":\"Two synthetic notifications reached one queue in [Ward X].\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-availability\"},\"statement_id\":\"statement-availability\",\"text\":\"Queue availability may have delayed the simulated alert.\",\"uncertainty\":\"Simulation accounts conflict; timing is unresolved.\"},{\"kind\":\"observed_fact\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-outcome\"},\"statement_id\":\"statement-outcome\",\"text\":\"A simulated alert was delayed in [Case ID].\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-context\"},\"statement_id\":\"statement-context\",\"text\":\"A simulated timing reference was unavailable.\",\"uncertainty\":\"Its relevance to the outcome remains unknown.\"},{\"kind\":\"recommendation\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-policy\"},\"statement_id\":\"statement-recommendation\",\"text\":\"Test a fallback route for simulated alerts.\",\"uncertainty\":\"Effectiveness has not been evaluated.\"}],\"system_of_record\":{\"external_case_id\":\"synthetic-accimap-01\",\"external_version\":\"1\",\"kind\":\"generated-synthetic\",\"reconciled_at\":\"2026-11-16T00:00:00Z\"},\"version\":1},\"causal_effect_estimated\":false,\"effectiveness_inferred_from_completion\":false,\"interface_receipt_sha256\":\"0c9e65639a9bed9dd154a883ea79474995c441a45ee5f019e5e29d47d832a192\",\"relationships\":[{\"from_id\":\"evidence-policy\",\"meaning\":\"declared supports\",\"to_id\":\"statement-policy\"},{\"from_id\":\"evidence-conflict\",\"meaning\":\"declared contradicts\",\"to_id\":\"statement-availability\"},{\"from_id\":\"evidence-policy\",\"meaning\":\"field source_id\",\"to_id\":\"source-policy\"},{\"from_id\":\"evidence-queue\",\"meaning\":\"field source_id\",\"to_id\":\"source-queue\"},{\"from_id\":\"evidence-availability\",\"meaning\":\"field source_id\",\"to_id\":\"source-availability\"},{\"from_id\":\"evidence-conflict\",\"meaning\":\"field source_id\",\"to_id\":\"source-conflict\"},{\"from_id\":\"evidence-outcome\",\"meaning\":\"field source_id\",\"to_id\":\"source-outcome\"},{\"from_id\":\"evidence-context\",\"meaning\":\"field source_id\",\"to_id\":\"source-context\"},{\"from_id\":\"statement-policy\",\"meaning\":\"provenance source_id\",\"to_id\":\"source-policy\"},{\"from_id\":\"statement-policy\",\"meaning\":\"provenance author_role_id\",\"to_id\":\"role-facilitator\"},{\"from_id\":\"statement-policy\",\"meaning\":\"provenance reviewer_role_id\",\"to_id\":\"role-reviewer\"},{\"from_id\":\"statement-queue\",\"meaning\":\"provenance source_id\",\"to_id\":\"source-queue\"},{\"from_id\":\"statement-queue\",\"meaning\":\"provenance author_role_id\",\"to_id\":\"role-facilitator\"},{\"from_id\":\"statement-queue\",\"meaning\":\"provenance reviewer_role_id\",\"to_id\":\"role-reviewer\"},{\"from_id\":\"statement-availability\",\"meaning\":\"provenance source_id\",\"to_id\":\"source-availability\"},{\"from_id\":\"statement-availability\",\"meaning\":\"provenance author_role_id\",\"to_id\":\"role-facilitator\"},{\"from_id\":\"statement-availability\",\"meaning\":\"provenance reviewer_role_id\",\"to_id\":\"role-reviewer\"},{\"from_id\":\"statement-outcome\",\"meaning\":\"provenance source_id\",\"to_id\":\"source-outcome\"},{\"from_id\":\"statement-outcome\",\"meaning\":\"provenance author_role_id\",\"to_id\":\"role-facilitator\"},{\"from_id\":\"statement-outcome\",\"meaning\":\"provenance reviewer_role_id\",\"to_id\":\"role-reviewer\"},{\"from_id\":\"statement-context\",\"meaning\":\"provenance source_id\",\"to_id\":\"source-context\"},{\"from_id\":\"statement-context\",\"meaning\":\"provenance author_role_id\",\"to_id\":\"role-facilitator\"},{\"from_id\":\"statement-context\",\"meaning\":\"provenance reviewer_role_id\",\"to_id\":\"role-reviewer\"},{\"from_id\":\"statement-recommendation\",\"meaning\":\"provenance source_id\",\"to_id\":\"source-policy\"},{\"from_id\":\"statement-recommendation\",\"meaning\":\"provenance author_role_id\",\"to_id\":\"role-facilitator\"},{\"from_id\":\"statement-recommendation\",\"meaning\":\"provenance reviewer_role_id\",\"to_id\":\"role-reviewer\"},{\"from_id\":\"factor-policy\",\"meaning\":\"field statement_id\",\"to_id\":\"statement-policy\"},{\"from_id\":\"factor-queue\",\"meaning\":\"field statement_id\",\"to_id\":\"statement-queue\"},{\"from_id\":\"factor-availability\",\"meaning\":\"field statement_id\",\"to_id\":\"statement-availability\"},{\"from_id\":\"factor-context\",\"meaning\":\"field statement_id\",\"to_id\":\"statement-context\"},{\"from_id\":\"event-start\",\"meaning\":\"field actor_role_id\",\"to_id\":\"role-facilitator\"},{\"from_id\":\"event-start\",\"meaning\":\"field evidence_ids\",\"to_id\":\"evidence-outcome\"},{\"from_id\":\"action-fallback\",\"meaning\":\"field recommendation_id\",\"to_id\":\"statement-recommendation\"},{\"from_id\":\"action-fallback\",\"meaning\":\"field owner_role_id\",\"to_id\":\"role-owner\"},{\"from_id\":\"action-fallback\",\"meaning\":\"field implementation_evidence_ids\",\"to_id\":\"evidence-policy\"},{\"from_id\":\"balancing-1\",\"meaning\":\"field evidence_ids\",\"to_id\":\"evidence-outcome\"}],\"unavailable_fields\":[\"Due dates and measure/review definitions are not supplied by safety-work 1.1.\"],\"unlinked_entities_retained\":true}",
+  "limitations": [
+    "Generated synthetic input only; its declaration is not proof of de-identification.",
+    "Source-declared relationships and states are not independently demonstrated causation or effectiveness.",
+    "Read-only local representation; no clinical, legal, employment or organisational decision."
+  ],
+  "view_fingerprint": "sha256:055cbfe405740705831266171cc5daaa19cb96304702894a8922ac258e766c7c"
+}

@@ -35,7 +35,11 @@ function fail(message: string): never { throw new Error(`Canonical view: ${messa
 function json(value: unknown, depth = 0, ancestors = new Set<object>()): void {
   if (depth > 32) fail('JSON nesting exceeds limit');
   if (value === null || typeof value === 'boolean') return;
-  if (typeof value === 'number') { if (!Number.isFinite(value)) fail('nonfinite number'); return; }
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) fail('nonfinite number');
+    if (Math.abs(value) > Number.MAX_SAFE_INTEGER || Object.is(value, -0)) fail('unsupported numeric fidelity');
+    return;
+  }
   if (typeof value === 'string') { if (!isXmlText(value) || value.length > MAX_BYTES) fail('invalid or oversized text'); return; }
   if (!Array.isArray(value) && !object(value)) fail('ordinary JSON values required');
   if (ancestors.has(value)) fail('cyclic JSON');
@@ -55,7 +59,11 @@ function equal(left: unknown, right: unknown): boolean {
 }
 
 /** Exact reading_json bytes retain Python numeric spelling; the digest envelope has strings only. */
-export async function validateCanonicalView(value: unknown): Promise<CanonicalView> {
+export async function validateCanonicalView(input: unknown): Promise<CanonicalView> {
+  json(input);
+  const serialized = JSON.stringify(input);
+  if (new TextEncoder().encode(serialized).length > MAX_BYTES) fail('payload exceeds byte limit');
+  const value: unknown = JSON.parse(serialized);
   json(value);
   if (!object(value) || Object.keys(value).sort().join('|') !== FIELDS.join('|')) fail('fields are invalid');
   if (new TextEncoder().encode(JSON.stringify(value)).length > MAX_BYTES) fail('payload exceeds byte limit');
@@ -78,8 +86,8 @@ export async function validateCanonicalView(value: unknown): Promise<CanonicalVi
   const bytes = new TextEncoder().encode(JSON.stringify(envelope));
   const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
   if (value.view_fingerprint !== `sha256:${digest}`) fail('content fingerprint mismatch');
-  // Every field has been checked; return a detached JSON object to prevent caller mutation.
-  return JSON.parse(JSON.stringify(value)) as CanonicalView;
+  // This checked snapshot was detached before the asynchronous digest operation.
+  return value as CanonicalView;
 }
 
 /** Generated native flowcharts are the only additional syntax admitted by this host. */
@@ -89,7 +97,24 @@ export function canonicalSourceKind(source: string): 'flowchart' | 'extension' {
   if (/(?:^|[\n;])\s*(?:click|style|classDef|class|linkStyle)\b/iu.test(source) ||
       /@\s*\{|<\/?[A-Za-z!]|\x60|!\[/u.test(source)) fail('active or styled source is unsupported');
   const first = source.split(/\r?\n/u).map(line => line.trim()).find(line => line && !line.startsWith('%%'));
-  if (/^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')) return 'flowchart';
+  if (/^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')) {
+    const statements = source.split(/\r?\n/u).map(line => line.trim()).filter(line => line && !line.startsWith('%%')).slice(1);
+    const nodes = new Set<string>(), endpoints: string[][] = [];
+    for (const line of statements) {
+      if (/^acc(?:Title|Descr): [^\r\n]*$/u.test(line)) continue;
+      const node = /^(n\d+)\["[^"]*"\]$/u.exec(line);
+      if (node) {
+        if (nodes.has(node[1]!)) fail('duplicate native node');
+        nodes.add(node[1]!); continue;
+      }
+      const edge = /^(n\d+) -\. "[^"]*" \.-> (n\d+)$/u.exec(line);
+      if (edge) { endpoints.push([edge[1]!, edge[2]!]); continue; }
+      fail('native source must use generated node and declared relationship statements');
+    }
+    if (!nodes.size || nodes.size > 160 || endpoints.length > 256) fail('native graph exceeds node or edge bounds');
+    if (endpoints.some(pair => pair.some(endpoint => !nodes.has(endpoint)))) fail('native relationship endpoint is undeclared');
+    return 'flowchart';
+  }
   if (KINDS.some(kind => first === `${kind}-beta` || first?.startsWith(`${kind}-beta `))) return 'extension';
   return fail('unsupported diagram syntax');
 }
@@ -152,7 +177,12 @@ export async function renderCanonicalView(
   svg.setAttribute('aria-labelledby', `${id}-canonical-title`);
   const description = document.createElementNS(SVG_NS, 'desc');
   description.setAttribute('id', `${id}-canonical-description`);
-  description.textContent = ['Source-bound synthetic representation; supplied relationships do not demonstrate causation.', ...view.limitations].join(' ');
+  description.textContent = [
+    `${view.method}: ${view.profile}. Source-bound synthetic representation.`,
+    'Nodes preserve declared entity states. Relationships labelled field or provenance are stored references. Declared support, contradiction and evaluation relationships do not demonstrate causation.',
+    ...view.limitations, 'Complete source-bound reading record:', view.reading_json,
+    'Complete diagram declarations:', view.mermaid,
+  ].join('\n\n');
   svg.append(description);
   svg.setAttribute('aria-describedby', `${id}-canonical-description`);
   const metadata = document.createElementNS(SVG_NS, 'desc');

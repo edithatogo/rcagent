@@ -11,10 +11,8 @@ const output = await buildBrowserHost();
 const names = (await readdir(new URL('../examples/', import.meta.url))).filter(name => /^[a-z][a-z0-9-]*\.mmd$/u.test(name)).sort();
 const fixtures = await Promise.all(names.map(async name => ({ name, source: await readFile(new URL(`../examples/${name}`, import.meta.url), 'utf8') })));
 const canonicalDirectory = new URL('../examples/canonical/', import.meta.url);
-const canonicalNames = await readdir(canonicalDirectory).catch(error => {
-  if (error.code === 'ENOENT') return [];
-  throw error;
-});
+const canonicalNames = await readdir(canonicalDirectory);
+if (!canonicalNames.includes('action_traceability.json')) throw new Error('Required canonical fixture is missing');
 const canonicalFixtures = await Promise.all(canonicalNames.filter(name => /^[a-z][a-z0-9_-]*\.json$/u.test(name)).sort().map(async name => ({
   name, view: JSON.parse(await readFile(new URL(name, canonicalDirectory), 'utf8')),
 })));
