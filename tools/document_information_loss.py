@@ -79,7 +79,10 @@ def _features(extraction: d1.D1CaseObservation | None) -> dict[str, list[str]]:
         if item["kind"] in ("quantity", "quantity_range") and normalized is not None:
             values["quantity_value"].append(
                 _signature(
-                    [item["kind"], {key: value for key, value in normalized.items() if key != "unit"}]
+                    [
+                        item["kind"],
+                        {key: value for key, value in normalized.items() if key != "unit"},
+                    ]
                 )
             )
             values["unit"].append(_signature(normalized["unit"]))

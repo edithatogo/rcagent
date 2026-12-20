@@ -158,7 +158,9 @@ def test_derivative_d1_overflow_is_retained_as_failure() -> None:
     assert result["downstream_status"] == "rejected"
     assert _metric(result, "quantity_value")["reference"] == 1
     assert _metric(result, "quantity_value")["lost"] == 1
-    assert _row(result, "derived")["bytes"] > 0
+    byte_count = _row(result, "derived")["bytes"]
+    assert isinstance(byte_count, int)
+    assert byte_count > 0
 
 
 def test_multibyte_derivative_has_fresh_verified_spans() -> None:
