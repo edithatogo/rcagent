@@ -110,6 +110,7 @@ def test_uncertain_and_inconsistent_order_is_never_sorted_as_observation(order: 
     case, manifest = fixture(order)
     report = prepare(case, manifest)
     assert report["status"] == "unsupported_projection"
+    assert report["ordering_basis"] is None
     assert reason in report["reason_codes"]
     assert report["alignment_projection"] is None
     assert report["projected_events"] == 0
