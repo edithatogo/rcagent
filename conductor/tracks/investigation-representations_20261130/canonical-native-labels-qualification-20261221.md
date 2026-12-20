@@ -48,7 +48,10 @@ The canonical native host now supplies htmlLabels=false at the root, while
 retaining its existing nested false value for the pinned compatibility path.
 This explicitly requests inert native SVG text at every relevant seam. It
 does not admit HTML or change source contracts, payloads, method validators,
-canonical fixtures, themes, graph geometry algorithms or export contents.
+canonical fixtures, themes, graph geometry algorithms, canonical payload,
+source bindings or complete reading meaning. The native label configuration can
+change generated SVG markup and layout; their equivalence and geometry require
+genuine hosted verification.
 
 The standalone boundary now identifies an unsupported element's local tag name
 in its error. It does not include element text, attributes or input contents.
