@@ -345,15 +345,20 @@ def _metrics(scores: list[_Score], floor: float) -> JsonObject:
 def _verifier(attempts: list[_Attempt]) -> JsonObject:
     evaluated = [claim for attempt in attempts if attempt.status == attempt.verifier_status == "completed" for claim in attempt.claims]
     supported = [claim for claim in evaluated if claim.support == "supported"]
-    errors = [claim for claim in evaluated if claim.support != "supported"]
+    non_supported = [claim for claim in evaluated if claim.support != "supported"]
     removed = sum(claim.action != "retain" for claim in supported)
-    missed = sum(claim.action == "retain" for claim in errors)
+    missed = sum(claim.action == "retain" for claim in non_supported)
     return {
+        "verification_target": "reference_non_support_not_falsehood_or_material_error",
         "evaluated_claims": len(evaluated), "supported_evaluated_claims": len(supported),
-        "error_evaluated_claims": len(errors), "supported_claims_removed": removed,
-        "error_claims_removed": len(errors) - missed, "error_claims_retained": missed,
+        "non_supported_evaluated_claims": len(non_supported), "supported_claims_removed": removed,
+        "non_supported_claims_removed": len(non_supported) - missed, "non_supported_claims_retained": missed,
+        "contradicted_evaluated_claims": sum(claim.support == "contradicted" for claim in evaluated),
+        "contradicted_claims_retained": sum(claim.support == "contradicted" and claim.action == "retain" for claim in evaluated),
+        "insufficient_evidence_evaluated_claims": sum(claim.support == "insufficient" for claim in evaluated),
+        "insufficient_evidence_claims_retained": sum(claim.support == "insufficient" and claim.action == "retain" for claim in evaluated),
         "false_block_rate": removed / len(supported) if supported else None,
-        "miss_rate": missed / len(errors) if errors else None,
+        "non_support_retention_rate": missed / len(non_supported) if non_supported else None,
         "supported_claims_withheld_for_failure": sum(
             claim.support == "supported" for attempt in attempts
             if attempt.status == "completed" and attempt.verifier_status != "completed"
