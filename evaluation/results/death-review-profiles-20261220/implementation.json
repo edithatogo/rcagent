@@ -131,7 +131,13 @@
       "wrapper_exit_code": 0,
       "receipt": "../death-review-20261220/assurance/mutation-receipt.json",
       "raw_report": "../death-review-20261220/assurance/mutation-report.json",
-      "required_release_gate_changed": false
+      "required_release_gate_changed": false,
+      "export_integrity_repair": {
+        "original_raw_sha256": "10118dc73e7111c975c19ac805974762495e186b37ec660781aa26939a7f2bfc",
+        "raw_git_blob": "ea79b661a6d57e1ad195f17c8b1a29c5b4149c91",
+        "earlier_normalized_git_blob": "06f8f7b7255e3cb2684bb8bb49cb666d1673b1b1",
+        "reason": "Final verification detected 38 CR progress separators normalized to LF during text export. Raw bytes re-published with base64; outcomes and receipt raw SHA256 unchanged."
+      }
     },
     "scalene": {
       "status": "one_bounded_synthetic_invocation_completed",
