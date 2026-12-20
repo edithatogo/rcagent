@@ -158,6 +158,31 @@ class AuditTests(unittest.TestCase):
         assert json.dumps(item, sort_keys=True) == before
         assert "unrecognised synthetic marker" not in json.dumps([result, inventory])
 
+    def test_inventory_destination_inside_repository_is_rejected(self) -> None:
+        destination = audit.REPOSITORY_ROOT / "forbidden-inventory"
+        with pytest.raises(ValueError, match="outside the repository"):
+            audit.write_inventory(destination, b"synthetic inventory\n")
+        assert not destination.exists()
+
+    def test_existing_inventory_is_preserved(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            destination = pathlib.Path(directory) / "new-inventory"
+            destination.mkdir()
+            existing = destination / "inventory.jsonl"
+            existing.write_bytes(b"preserved prior inventory\n")
+            with pytest.raises(FileExistsError):
+                audit.write_inventory(destination, b"different inventory\n")
+            assert existing.read_bytes() == b"preserved prior inventory\n"
+
+    def test_new_inventory_has_private_permissions(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            destination = pathlib.Path(directory) / "new-inventory"
+            audit.write_inventory(destination, b"synthetic inventory\n")
+            path = destination / "inventory.jsonl"
+            assert path.read_bytes() == b"synthetic inventory\n"
+            assert destination.stat().st_mode & 0o777 == 0o700
+            assert path.stat().st_mode & 0o777 == 0o600
+
     def test_native_schema_rejects_coercion_and_extra_fields(self) -> None:
         for key, value in [
             ("error_flag", 1),
