@@ -488,3 +488,23 @@ Only the new London producer, focused tests and this contract are owned
 by this leaf. The historical portable guide, shared registries and
 canonical schemas remain with their existing owners. Integration,
 merging and publication remain with the designated agents.
+
+## Exact-candidate three-role source review
+
+The assembled candidate `a663da5256512797fcfd978b67bea81b33fa6007`
+(tree `fe9cc51f3ad5f9be8bcfa5046b609c8f0a9bf7f5`, parent
+`cb0ca309dd61ae7ae3b3a1a19d698b2d0e85c546`) received three separate
+agent-role approvals: methodological fidelity, safety/evidence boundaries,
+and acceptance/maintainability. All six added files were reviewed, including
+the actual generated fixture and both consumer specifications. Both P2
+findings were closed: independent written accounts need no invented
+interview, and missing response associations establish no answer status.
+No residual concrete finding remained.
+
+Reviewers inspected source and committed fixtures; they did not execute
+the owner-reported tests or a browser. These roles are not independent
+model families or human clinical validation. Actual current-source hosted
+browser and full repository gates remain pending, so no complete-method
+or catalogue acceptance is claimed. This bounded source checkpoint releases
+the single implementation slot for IR06 defence-layer work. Integration,
+merging, pruning and release remain outside this task's ownership.
