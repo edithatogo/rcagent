@@ -20,8 +20,8 @@ _OCCURRENCE = ("asserted_occurrence", "asserted_nonoccurrence", "uncertain")
 
 def _object(value: object, keys: set[str]) -> JsonObject:
     if (
-        type(value) is not dict
-        or not is_object(value)
+        not is_object(value)
+        or type(value) is not dict
         or len(value) != len(keys)
         or set(value) != keys
     ):
@@ -56,7 +56,7 @@ def prepare_trace_projection(
         view = _digest(record["source_view_fingerprint"])
         frozen = _digest(expected_fingerprint)
         supplied = record["annotations"]
-        if type(supplied) is not list or not is_array(supplied) or len(supplied) > 16:
+        if not is_array(supplied) or type(supplied) is not list or len(supplied) > 16:
             raise ValueError(_ERROR)
         annotations: dict[str, tuple[str, str, list[str]]] = {}
         for value in supplied:
@@ -68,8 +68,8 @@ def prepare_trace_projection(
             if (
                 event_id in annotations
                 or occurrence not in _OCCURRENCE
-                or type(choices) is not list
                 or not is_array(choices)
+                or type(choices) is not list
                 or len(choices) > 4
             ):
                 raise ValueError(_ERROR)
