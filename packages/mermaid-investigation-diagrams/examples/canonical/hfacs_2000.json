@@ -1,0 +1,1071 @@
+{
+  "schema_version": "investigation-view-1",
+  "method": "hfacs",
+  "profile": "hfacs-faa-2000-taxonomy-1",
+  "record_fingerprint": "sha256:02e7d71a9e98c1ac95bc5c43bd15d2bfbab64c50a94790c7437616deb2931067",
+  "input_fingerprint": "sha256:fd7c7e7aedbf871768a7d272f720fb55ab715ddcc34e82d00940dbd4e54799ec",
+  "data_class": "generated_synthetic",
+  "mermaid": "flowchart TB\naccTitle: Original FAA 2000 HFACS supplied factor classifications\naccDescr: Synthetic source-linked view. Labels preserve declared states. Arrows do not establish causation.\n    n0[\"Supplied investigation question #124; statement-outcome #124; statements #124; kind#58; observed_fact #124; text#58; A simulated alert was delayed in #91;Case ID#93;. #124; review_state#58; reviewed #124; source_id#58; source-outcome #124; source screening_state#58; included\"]\n    n1[\"FAA 2000 taxonomy level#58; Unsafe Acts; source label, not a finding\"]\n    n2[\"FAA 2000 taxonomy group#58; Errors; source label, not a finding\"]\n    n3[\"FAA 2000 taxonomy category#58; Decision Errors; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n4[\"FAA 2000 taxonomy category#58; Skill-Based Errors; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n5[\"FAA 2000 taxonomy category#58; Perceptual Errors; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n6[\"FAA 2000 taxonomy group#58; Violations; source label, not a finding\"]\n    n7[\"FAA 2000 taxonomy category#58; Routine; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n8[\"FAA 2000 taxonomy category#58; Exceptional; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n9[\"FAA 2000 taxonomy level#58; Preconditions for Unsafe Acts; source label, not a finding\"]\n    n10[\"FAA 2000 taxonomy group#58; Substandard Conditions of Operators; source label, not a finding\"]\n    n11[\"FAA 2000 taxonomy category#58; Adverse Mental States; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n12[\"FAA 2000 taxonomy category#58; Adverse Physiological States; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n13[\"FAA 2000 taxonomy category#58; Physical/Mental Limitations; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n14[\"FAA 2000 taxonomy group#58; Substandard Practices of Operators; source label, not a finding\"]\n    n15[\"FAA 2000 taxonomy category#58; Crew Resource Mismanagement; source label, not a finding\"]\n    n16[\"FAA 2000 taxonomy category#58; Personal Readiness; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n17[\"FAA 2000 taxonomy level#58; Unsafe Supervision; source label, not a finding\"]\n    n18[\"FAA 2000 taxonomy category#58; Inadequate Supervision; source label, not a finding\"]\n    n19[\"FAA 2000 taxonomy category#58; Planned Inappropriate Operations; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n20[\"FAA 2000 taxonomy category#58; Failed to Correct Problem; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n21[\"FAA 2000 taxonomy category#58; Supervisory Violations; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n22[\"FAA 2000 taxonomy level#58; Organizational Influences; source label, not a finding\"]\n    n23[\"FAA 2000 taxonomy category#58; Resource Management; source label, not a finding\"]\n    n24[\"FAA 2000 taxonomy category#58; Organizational Climate; source label, not a finding #124; no supplied category mapping; not evidence of absence\"]\n    n25[\"FAA 2000 taxonomy category#58; Organizational Process; source label, not a finding\"]\n    n26[\"Canonical factor; canonical review is not HFACS approval #124; factor-availability #124; factors #124; kind#58; contributory #124; status#58; candidate #124; statement-availability #124; statements #124; kind#58; hypothesis #124; text#58; Queue availability may have delayed the simulated alert. #124; uncertainty#58; Simulation accounts conflict; timing is unresolved. #124; withdrawn#58; true #124; review_state#58; reviewed #124; source_id#58; source-availability #124; source screening_state#58; included #124; declared contradicts#58; evidence-conflict -#62; statement-availability #124; related entity#58; evidence-conflict #124; evidence #124; custody_state#58; withdrawn #124; source_id#58; source-conflict #124; source screening_state#58; excluded #124; source late#58; true\"]\n    n27[\"Canonical factor; canonical review is not HFACS approval #124; factor-policy #124; factors #124; kind#58; system_condition #124; status#58; accepted #124; statement-policy #124; statements #124; kind#58; inference #124; text#58; The simulated escalation policy omitted a backup owner and fallback route. #124; uncertainty#58; Illustrative inference in a generated case. #124; review_state#58; reviewed #124; source_id#58; source-policy #124; source screening_state#58; included #124; declared supports#58; evidence-policy -#62; statement-policy #124; related entity#58; evidence-policy #124; evidence #124; custody_state#58; verified #124; source_id#58; source-policy #124; source screening_state#58; included\"]\n    n28[\"Canonical factor; canonical review is not HFACS approval #124; factor-context #124; factors #124; kind#58; contributory #124; status#58; rejected #124; statement-context #124; statements #124; kind#58; reported_account #124; text#58; A simulated timing reference was unavailable. #124; uncertainty#58; Its relevance to the outcome remains unknown. #124; review_state#58; reviewed #124; source_id#58; source-context #124; source screening_state#58; included\"]\n    n29[\"Canonical factor; canonical review is not HFACS approval #124; factor-queue #124; factors #124; kind#58; contributory #124; status#58; candidate #124; statement-queue #124; statements #124; kind#58; observed_fact #124; text#58; Two synthetic notifications reached one queue in #91;Ward X#93;. #124; review_state#58; reviewed #124; source_id#58; source-queue #124; source screening_state#58; included\"]\n    n30[\"No category assigned by the indicated declaration; missing mappings and supplied not_classifiable remain distinct\"]\n    n1 -. \"fixed taxonomy containment; no causal inference\" .-> n0\n    n2 -. \"fixed taxonomy containment; no causal inference\" .-> n1\n    n3 -. \"fixed taxonomy containment; no causal inference\" .-> n2\n    n4 -. \"fixed taxonomy containment; no causal inference\" .-> n2\n    n5 -. \"fixed taxonomy containment; no causal inference\" .-> n2\n    n6 -. \"fixed taxonomy containment; no causal inference\" .-> n1\n    n7 -. \"fixed taxonomy containment; no causal inference\" .-> n6\n    n8 -. \"fixed taxonomy containment; no causal inference\" .-> n6\n    n9 -. \"fixed taxonomy containment; no causal inference\" .-> n0\n    n10 -. \"fixed taxonomy containment; no causal inference\" .-> n9\n    n11 -. \"fixed taxonomy containment; no causal inference\" .-> n10\n    n12 -. \"fixed taxonomy containment; no causal inference\" .-> n10\n    n13 -. \"fixed taxonomy containment; no causal inference\" .-> n10\n    n14 -. \"fixed taxonomy containment; no causal inference\" .-> n9\n    n15 -. \"fixed taxonomy containment; no causal inference\" .-> n14\n    n16 -. \"fixed taxonomy containment; no causal inference\" .-> n14\n    n17 -. \"fixed taxonomy containment; no causal inference\" .-> n0\n    n18 -. \"fixed taxonomy containment; no causal inference\" .-> n17\n    n19 -. \"fixed taxonomy containment; no causal inference\" .-> n17\n    n20 -. \"fixed taxonomy containment; no causal inference\" .-> n17\n    n21 -. \"fixed taxonomy containment; no causal inference\" .-> n17\n    n22 -. \"fixed taxonomy containment; no causal inference\" .-> n0\n    n23 -. \"fixed taxonomy containment; no causal inference\" .-> n22\n    n24 -. \"fixed taxonomy containment; no causal inference\" .-> n22\n    n25 -. \"fixed taxonomy containment; no causal inference\" .-> n22\n    n30 -. \"unclassified declarations retained; no category inferred\" .-> n0\n    n26 -. \"Supplied HFACS mapping disposition#58; candidate; classification only, not cause, violation, responsibility or method approval #124; Attributed author role #124; role-facilitator #124; roles #124; role_type#58; synthetic facilitator #124; Supplied mapping basis #124; statement-availability #124; statements #124; kind#58; hypothesis #124; text#58; Queue availability may have delayed the simulated alert. #124; uncertainty#58; Simulation accounts conflict; timing is unresolved. #124; withdrawn#58; true #124; review_state#58; reviewed #124; source_id#58; source-availability #124; source screening_state#58; included #124; declared contradicts#58; evidence-conflict -#62; statement-availability #124; related entity#58; evidence-conflict #124; evidence #124; custody_state#58; withdrawn #124; source_id#58; source-conflict #124; source screening_state#58; excluded #124; source late#58; true #124; Supplied uncertainty#58; Synthetic field factor#58; workstyle#58;plan#38;review; mapping is tentative.\" .-> n15\n    n26 -. \"Supplied HFACS mapping disposition#58; ambiguous; classification only, not cause, violation, responsibility or method approval #124; Attributed author role #124; role-facilitator #124; roles #124; role_type#58; synthetic facilitator #124; Supplied mapping basis #124; statement-context #124; statements #124; kind#58; reported_account #124; text#58; A simulated timing reference was unavailable. #124; uncertainty#58; Its relevance to the outcome remains unknown. #124; review_state#58; reviewed #124; source_id#58; source-context #124; source screening_state#58; included #124; Supplied uncertainty#58; The relevant level remains unresolved in the supplied accounts.\" .-> n23\n    n26 -. \"Supplied HFACS mapping disposition#58; candidate; classification only, not cause, violation, responsibility or method approval #124; Attributed author role #124; role-reviewer #124; roles #124; role_type#58; synthetic reviewer #124; no mapping basis supplied; unsupported declaration\" .-> n23\n    n27 -. \"Supplied HFACS mapping disposition#58; candidate; classification only, not cause, violation, responsibility or method approval #124; Attributed author role #124; role-facilitator #124; roles #124; role_type#58; synthetic facilitator #124; Supplied mapping basis #124; statement-policy #124; statements #124; kind#58; inference #124; text#58; The simulated escalation policy omitted a backup owner and fallback route. #124; uncertainty#58; Illustrative inference in a generated case. #124; review_state#58; reviewed #124; source_id#58; source-policy #124; source screening_state#58; included #124; declared supports#58; evidence-policy -#62; statement-policy #124; related entity#58; evidence-policy #124; evidence #124; custody_state#58; verified #124; source_id#58; source-policy #124; source screening_state#58; included\" .-> n18\n    n27 -. \"Supplied HFACS mapping disposition#58; candidate; classification only, not cause, violation, responsibility or method approval #124; Attributed author role #124; role-reviewer #124; roles #124; role_type#58; synthetic reviewer #124; Supplied mapping basis #124; statement-policy #124; statements #124; kind#58; inference #124; text#58; The simulated escalation policy omitted a backup owner and fallback route. #124; uncertainty#58; Illustrative inference in a generated case. #124; review_state#58; reviewed #124; source_id#58; source-policy #124; source screening_state#58; included #124; declared supports#58; evidence-policy -#62; statement-policy #124; related entity#58; evidence-policy #124; evidence #124; custody_state#58; verified #124; source_id#58; source-policy #124; source screening_state#58; included\" .-> n25\n    n28 -. \"Supplied HFACS mapping disposition#58; not_classifiable; classification only, not cause, violation, responsibility or method approval #124; Attributed author role #124; role-owner #124; roles #124; role_type#58; synthetic action owner #124; no mapping basis supplied; unsupported declaration #124; Supplied not_classifiable reason#58; The supplied account does not support a category selection.\" .-> n30\n    n29 -. \"no mapping supplied; no attributed not_classifiable declaration\" .-> n30\n",
+  "reading": {
+    "canonical_record": {
+      "schema_version": "1.1",
+      "case_id": "case-accimap-synthetic-01",
+      "version": 1,
+      "state": "investigation",
+      "jurisdiction": "synthetic-au",
+      "privacy_mode": "fully_local",
+      "authority": "generated synthetic AcciMap fixture",
+      "system_of_record": {
+        "kind": "generated-synthetic",
+        "external_case_id": "synthetic-accimap-01",
+        "reconciled_at": "2026-11-16T00:00:00Z",
+        "external_version": "1"
+      },
+      "roles": [
+        {
+          "role_id": "role-facilitator",
+          "role_type": "synthetic facilitator",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "role-reviewer",
+          "role_type": "synthetic reviewer",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "role-owner",
+          "role_type": "synthetic action owner",
+          "authority": "fixture only"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "source-policy",
+          "source_type": "record",
+          "title": "Generated synthetic policy",
+          "fingerprint": "sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-queue",
+          "source_type": "record",
+          "title": "Generated synthetic queue",
+          "fingerprint": "sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-availability",
+          "source_type": "account",
+          "title": "Generated synthetic availability",
+          "fingerprint": "sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-conflict",
+          "source_type": "account",
+          "title": "Generated synthetic conflict",
+          "fingerprint": "sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "excluded",
+          "late": true
+        },
+        {
+          "source_id": "source-outcome",
+          "source_type": "record",
+          "title": "Generated synthetic outcome",
+          "fingerprint": "sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "source-context",
+          "source_type": "record",
+          "title": "Generated synthetic context",
+          "fingerprint": "sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5",
+          "acquired_at": "2026-11-16T00:00:00Z",
+          "authority": "generated synthetic training fixture",
+          "screening_state": "included"
+        }
+      ],
+      "artefacts": [],
+      "evidence": [
+        {
+          "evidence_id": "evidence-policy",
+          "source_id": "source-policy",
+          "content": "The simulated escalation policy omitted a backup owner and fallback route.",
+          "fingerprint": "sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-queue",
+          "source_id": "source-queue",
+          "content": "Two synthetic notifications reached the same queue.",
+          "fingerprint": "sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-availability",
+          "source_id": "source-availability",
+          "content": "A simulated account described the queue as unavailable.",
+          "fingerprint": "sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-conflict",
+          "source_id": "source-conflict",
+          "content": "A second simulated account described the queue as available.",
+          "fingerprint": "sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6",
+          "custody_state": "withdrawn",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-outcome",
+          "source_id": "source-outcome",
+          "content": "The drill recorded a delayed simulated alert; no real patient data.",
+          "fingerprint": "sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "evidence-context",
+          "source_id": "source-context",
+          "content": "A simulated timing reference was unavailable.",
+          "fingerprint": "sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5",
+          "custody_state": "verified",
+          "redacted": false
+        }
+      ],
+      "statements": [
+        {
+          "statement_id": "statement-policy",
+          "kind": "inference",
+          "text": "The simulated escalation policy omitted a backup owner and fallback route.",
+          "provenance": {
+            "source_id": "source-policy",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Illustrative inference in a generated case."
+        },
+        {
+          "statement_id": "statement-queue",
+          "kind": "observed_fact",
+          "text": "Two synthetic notifications reached one queue in [Ward X].",
+          "provenance": {
+            "source_id": "source-queue",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "statement-availability",
+          "kind": "hypothesis",
+          "text": "Queue availability may have delayed the simulated alert.",
+          "provenance": {
+            "source_id": "source-availability",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Simulation accounts conflict; timing is unresolved.",
+          "withdrawn": true
+        },
+        {
+          "statement_id": "statement-outcome",
+          "kind": "observed_fact",
+          "text": "A simulated alert was delayed in [Case ID].",
+          "provenance": {
+            "source_id": "source-outcome",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "statement-context",
+          "kind": "reported_account",
+          "text": "A simulated timing reference was unavailable.",
+          "provenance": {
+            "source_id": "source-context",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Its relevance to the outcome remains unknown."
+        },
+        {
+          "statement_id": "statement-recommendation",
+          "kind": "recommendation",
+          "text": "Test a fallback route for simulated alerts.",
+          "provenance": {
+            "source_id": "source-policy",
+            "author_role_id": "role-facilitator",
+            "recorded_at": "2026-11-16T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "role-reviewer",
+            "reviewed_at": "2026-11-16T00:15:00Z"
+          },
+          "uncertainty": "Effectiveness has not been evaluated."
+        }
+      ],
+      "relationships": [
+        {
+          "from_id": "evidence-policy",
+          "relation": "supports",
+          "to_id": "statement-policy",
+          "rationale": "Synthetic evidential reference, not a causal arrow."
+        },
+        {
+          "from_id": "evidence-conflict",
+          "relation": "contradicts",
+          "to_id": "statement-availability",
+          "rationale": "Two generated accounts disagree."
+        }
+      ],
+      "factors": [
+        {
+          "factor_id": "factor-policy",
+          "kind": "system_condition",
+          "statement_id": "statement-policy",
+          "status": "accepted"
+        },
+        {
+          "factor_id": "factor-queue",
+          "kind": "contributory",
+          "statement_id": "statement-queue",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "factor-availability",
+          "kind": "contributory",
+          "statement_id": "statement-availability",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "factor-context",
+          "kind": "contributory",
+          "statement_id": "statement-context",
+          "status": "rejected"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "event-start",
+          "event_type": "investigation_started",
+          "occurred_at": "2026-11-16T00:20:00Z",
+          "actor_role_id": "role-facilitator",
+          "from_state": "review",
+          "to_state": "investigation",
+          "authority": "generated exercise only",
+          "evidence_ids": [
+            "evidence-outcome"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "action-fallback",
+          "recommendation_id": "statement-recommendation",
+          "owner_role_id": "role-owner",
+          "status": "proposed",
+          "effectiveness_state": "not_due",
+          "implementation_evidence_ids": [],
+          "residual_risk": "Effectiveness is untested."
+        }
+      ],
+      "reviews": [],
+      "outcomes": [],
+      "referrals": []
+    },
+    "method_spec": {
+      "schema_version": "hfacs-faa-2000-1",
+      "problem_statement_id": "statement-outcome",
+      "factor_ids": [
+        "factor-availability",
+        "factor-policy",
+        "factor-context",
+        "factor-queue"
+      ],
+      "mappings": [
+        {
+          "factor_id": "factor-availability",
+          "category_id": "crew_resource_mismanagement",
+          "author_role_id": "role-facilitator",
+          "disposition": "candidate",
+          "basis_statement_ids": [
+            "statement-availability"
+          ],
+          "uncertainty": "Synthetic field factor: workstyle:plan&review; mapping is tentative."
+        },
+        {
+          "factor_id": "factor-availability",
+          "category_id": "resource_management",
+          "author_role_id": "role-facilitator",
+          "disposition": "ambiguous",
+          "basis_statement_ids": [
+            "statement-context"
+          ],
+          "uncertainty": "The relevant level remains unresolved in the supplied accounts."
+        },
+        {
+          "factor_id": "factor-availability",
+          "category_id": "resource_management",
+          "author_role_id": "role-reviewer",
+          "disposition": "candidate",
+          "basis_statement_ids": []
+        },
+        {
+          "factor_id": "factor-policy",
+          "category_id": "inadequate_supervision",
+          "author_role_id": "role-facilitator",
+          "disposition": "candidate",
+          "basis_statement_ids": [
+            "statement-policy"
+          ]
+        },
+        {
+          "factor_id": "factor-policy",
+          "category_id": "organizational_process",
+          "author_role_id": "role-reviewer",
+          "disposition": "candidate",
+          "basis_statement_ids": [
+            "statement-policy"
+          ]
+        },
+        {
+          "factor_id": "factor-context",
+          "category_id": null,
+          "author_role_id": "role-owner",
+          "disposition": "not_classifiable",
+          "basis_statement_ids": [],
+          "uncertainty": "The supplied account does not support a category selection."
+        }
+      ]
+    },
+    "source_profile": {
+      "id": "hfacs-faa-2000-taxonomy-1",
+      "title": "The Human Factors Analysis and Classification System—HFACS",
+      "authors": [
+        "Scott A. Shappell",
+        "Douglas A. Wiegmann"
+      ],
+      "report_number": "DOT/FAA/AM-00/7",
+      "publication_date": "2000-02",
+      "publisher": "U.S. Department of Transportation, Federal Aviation Administration",
+      "source_url": "https://rosap.ntl.bts.gov/view/dot/21482/dot_21482_DS1.pdf",
+      "source_figures": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "retrieved_on": "2026-12-20",
+      "rights_scope": "Publicly distributed, unclassified original report; cited category labels only. No blanket licence for later commercial taxonomies, instruments or branding is inferred."
+    },
+    "bindings": [
+      {
+        "id": "n0",
+        "kind": "problem",
+        "canonical_id": "statement-outcome",
+        "taxonomy_id": null,
+        "parent_id": null,
+        "display_label": "Supplied investigation question | statement-outcome | statements | kind: observed_fact | text: A simulated alert was delayed in [Case ID]. | review_state: reviewed | source_id: source-outcome | source screening_state: included"
+      },
+      {
+        "id": "n1",
+        "kind": "level",
+        "canonical_id": null,
+        "taxonomy_id": "unsafe_acts",
+        "parent_id": "n0",
+        "display_label": "FAA 2000 taxonomy level: Unsafe Acts; source label, not a finding"
+      },
+      {
+        "id": "n2",
+        "kind": "group",
+        "canonical_id": null,
+        "taxonomy_id": "errors",
+        "parent_id": "n1",
+        "display_label": "FAA 2000 taxonomy group: Errors; source label, not a finding"
+      },
+      {
+        "id": "n3",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "decision_errors",
+        "parent_id": "n2",
+        "display_label": "FAA 2000 taxonomy category: Decision Errors; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n4",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "skill_based_errors",
+        "parent_id": "n2",
+        "display_label": "FAA 2000 taxonomy category: Skill-Based Errors; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n5",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "perceptual_errors",
+        "parent_id": "n2",
+        "display_label": "FAA 2000 taxonomy category: Perceptual Errors; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n6",
+        "kind": "group",
+        "canonical_id": null,
+        "taxonomy_id": "violations",
+        "parent_id": "n1",
+        "display_label": "FAA 2000 taxonomy group: Violations; source label, not a finding"
+      },
+      {
+        "id": "n7",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "routine",
+        "parent_id": "n6",
+        "display_label": "FAA 2000 taxonomy category: Routine; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n8",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "exceptional",
+        "parent_id": "n6",
+        "display_label": "FAA 2000 taxonomy category: Exceptional; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n9",
+        "kind": "level",
+        "canonical_id": null,
+        "taxonomy_id": "preconditions_for_unsafe_acts",
+        "parent_id": "n0",
+        "display_label": "FAA 2000 taxonomy level: Preconditions for Unsafe Acts; source label, not a finding"
+      },
+      {
+        "id": "n10",
+        "kind": "group",
+        "canonical_id": null,
+        "taxonomy_id": "substandard_conditions_of_operators",
+        "parent_id": "n9",
+        "display_label": "FAA 2000 taxonomy group: Substandard Conditions of Operators; source label, not a finding"
+      },
+      {
+        "id": "n11",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "adverse_mental_states",
+        "parent_id": "n10",
+        "display_label": "FAA 2000 taxonomy category: Adverse Mental States; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n12",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "adverse_physiological_states",
+        "parent_id": "n10",
+        "display_label": "FAA 2000 taxonomy category: Adverse Physiological States; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n13",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "physical_mental_limitations",
+        "parent_id": "n10",
+        "display_label": "FAA 2000 taxonomy category: Physical/Mental Limitations; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n14",
+        "kind": "group",
+        "canonical_id": null,
+        "taxonomy_id": "substandard_practices_of_operators",
+        "parent_id": "n9",
+        "display_label": "FAA 2000 taxonomy group: Substandard Practices of Operators; source label, not a finding"
+      },
+      {
+        "id": "n15",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "crew_resource_mismanagement",
+        "parent_id": "n14",
+        "display_label": "FAA 2000 taxonomy category: Crew Resource Mismanagement; source label, not a finding"
+      },
+      {
+        "id": "n16",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "personal_readiness",
+        "parent_id": "n14",
+        "display_label": "FAA 2000 taxonomy category: Personal Readiness; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n17",
+        "kind": "level",
+        "canonical_id": null,
+        "taxonomy_id": "unsafe_supervision",
+        "parent_id": "n0",
+        "display_label": "FAA 2000 taxonomy level: Unsafe Supervision; source label, not a finding"
+      },
+      {
+        "id": "n18",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "inadequate_supervision",
+        "parent_id": "n17",
+        "display_label": "FAA 2000 taxonomy category: Inadequate Supervision; source label, not a finding"
+      },
+      {
+        "id": "n19",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "planned_inappropriate_operations",
+        "parent_id": "n17",
+        "display_label": "FAA 2000 taxonomy category: Planned Inappropriate Operations; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n20",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "failed_to_correct_problem",
+        "parent_id": "n17",
+        "display_label": "FAA 2000 taxonomy category: Failed to Correct Problem; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n21",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "supervisory_violations",
+        "parent_id": "n17",
+        "display_label": "FAA 2000 taxonomy category: Supervisory Violations; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n22",
+        "kind": "level",
+        "canonical_id": null,
+        "taxonomy_id": "organizational_influences",
+        "parent_id": "n0",
+        "display_label": "FAA 2000 taxonomy level: Organizational Influences; source label, not a finding"
+      },
+      {
+        "id": "n23",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "resource_management",
+        "parent_id": "n22",
+        "display_label": "FAA 2000 taxonomy category: Resource Management; source label, not a finding"
+      },
+      {
+        "id": "n24",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "organizational_climate",
+        "parent_id": "n22",
+        "display_label": "FAA 2000 taxonomy category: Organizational Climate; source label, not a finding | no supplied category mapping; not evidence of absence"
+      },
+      {
+        "id": "n25",
+        "kind": "category",
+        "canonical_id": null,
+        "taxonomy_id": "organizational_process",
+        "parent_id": "n22",
+        "display_label": "FAA 2000 taxonomy category: Organizational Process; source label, not a finding"
+      },
+      {
+        "id": "n26",
+        "kind": "factor",
+        "canonical_id": "factor-availability",
+        "taxonomy_id": null,
+        "parent_id": null,
+        "display_label": "Canonical factor; canonical review is not HFACS approval | factor-availability | factors | kind: contributory | status: candidate | statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | declared contradicts: evidence-conflict -> statement-availability | related entity: evidence-conflict | evidence | custody_state: withdrawn | source_id: source-conflict | source screening_state: excluded | source late: true"
+      },
+      {
+        "id": "n27",
+        "kind": "factor",
+        "canonical_id": "factor-policy",
+        "taxonomy_id": null,
+        "parent_id": null,
+        "display_label": "Canonical factor; canonical review is not HFACS approval | factor-policy | factors | kind: system_condition | status: accepted | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included"
+      },
+      {
+        "id": "n28",
+        "kind": "factor",
+        "canonical_id": "factor-context",
+        "taxonomy_id": null,
+        "parent_id": null,
+        "display_label": "Canonical factor; canonical review is not HFACS approval | factor-context | factors | kind: contributory | status: rejected | statement-context | statements | kind: reported_account | text: A simulated timing reference was unavailable. | uncertainty: Its relevance to the outcome remains unknown. | review_state: reviewed | source_id: source-context | source screening_state: included"
+      },
+      {
+        "id": "n29",
+        "kind": "factor",
+        "canonical_id": "factor-queue",
+        "taxonomy_id": null,
+        "parent_id": null,
+        "display_label": "Canonical factor; canonical review is not HFACS approval | factor-queue | factors | kind: contributory | status: candidate | statement-queue | statements | kind: observed_fact | text: Two synthetic notifications reached one queue in [Ward X]. | review_state: reviewed | source_id: source-queue | source screening_state: included"
+      },
+      {
+        "id": "n30",
+        "kind": "unclassified_group",
+        "canonical_id": null,
+        "taxonomy_id": null,
+        "parent_id": "n0",
+        "display_label": "No category assigned by the indicated declaration; missing mappings and supplied not_classifiable remain distinct"
+      }
+    ],
+    "relationships": [
+      {
+        "from_id": "n1",
+        "to_id": "n0",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n2",
+        "to_id": "n1",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n3",
+        "to_id": "n2",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n4",
+        "to_id": "n2",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n5",
+        "to_id": "n2",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n6",
+        "to_id": "n1",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n7",
+        "to_id": "n6",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n8",
+        "to_id": "n6",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n9",
+        "to_id": "n0",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n10",
+        "to_id": "n9",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n11",
+        "to_id": "n10",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n12",
+        "to_id": "n10",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n13",
+        "to_id": "n10",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n14",
+        "to_id": "n9",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n15",
+        "to_id": "n14",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n16",
+        "to_id": "n14",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n17",
+        "to_id": "n0",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n18",
+        "to_id": "n17",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n19",
+        "to_id": "n17",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n20",
+        "to_id": "n17",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n21",
+        "to_id": "n17",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n22",
+        "to_id": "n0",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n23",
+        "to_id": "n22",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n24",
+        "to_id": "n22",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n25",
+        "to_id": "n22",
+        "meaning": "fixed taxonomy containment; no causal inference",
+        "kind": "fixed_hierarchy",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n30",
+        "to_id": "n0",
+        "meaning": "unclassified declarations retained; no category inferred",
+        "kind": "unclassified_scope",
+        "factor_id": null,
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n26",
+        "to_id": "n15",
+        "meaning": "Supplied HFACS mapping disposition: candidate; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-facilitator | roles | role_type: synthetic facilitator | Supplied mapping basis | statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | declared contradicts: evidence-conflict -> statement-availability | related entity: evidence-conflict | evidence | custody_state: withdrawn | source_id: source-conflict | source screening_state: excluded | source late: true | Supplied uncertainty: Synthetic field factor: workstyle:plan&review; mapping is tentative.",
+        "kind": "mapping",
+        "factor_id": "factor-availability",
+        "category_id": "crew_resource_mismanagement",
+        "author_role_id": "role-facilitator",
+        "disposition": "candidate",
+        "basis_statement_ids": [
+          "statement-availability"
+        ]
+      },
+      {
+        "from_id": "n26",
+        "to_id": "n23",
+        "meaning": "Supplied HFACS mapping disposition: ambiguous; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-facilitator | roles | role_type: synthetic facilitator | Supplied mapping basis | statement-context | statements | kind: reported_account | text: A simulated timing reference was unavailable. | uncertainty: Its relevance to the outcome remains unknown. | review_state: reviewed | source_id: source-context | source screening_state: included | Supplied uncertainty: The relevant level remains unresolved in the supplied accounts.",
+        "kind": "mapping",
+        "factor_id": "factor-availability",
+        "category_id": "resource_management",
+        "author_role_id": "role-facilitator",
+        "disposition": "ambiguous",
+        "basis_statement_ids": [
+          "statement-context"
+        ]
+      },
+      {
+        "from_id": "n26",
+        "to_id": "n23",
+        "meaning": "Supplied HFACS mapping disposition: candidate; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-reviewer | roles | role_type: synthetic reviewer | no mapping basis supplied; unsupported declaration",
+        "kind": "mapping",
+        "factor_id": "factor-availability",
+        "category_id": "resource_management",
+        "author_role_id": "role-reviewer",
+        "disposition": "candidate",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n27",
+        "to_id": "n18",
+        "meaning": "Supplied HFACS mapping disposition: candidate; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-facilitator | roles | role_type: synthetic facilitator | Supplied mapping basis | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included",
+        "kind": "mapping",
+        "factor_id": "factor-policy",
+        "category_id": "inadequate_supervision",
+        "author_role_id": "role-facilitator",
+        "disposition": "candidate",
+        "basis_statement_ids": [
+          "statement-policy"
+        ]
+      },
+      {
+        "from_id": "n27",
+        "to_id": "n25",
+        "meaning": "Supplied HFACS mapping disposition: candidate; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-reviewer | roles | role_type: synthetic reviewer | Supplied mapping basis | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included",
+        "kind": "mapping",
+        "factor_id": "factor-policy",
+        "category_id": "organizational_process",
+        "author_role_id": "role-reviewer",
+        "disposition": "candidate",
+        "basis_statement_ids": [
+          "statement-policy"
+        ]
+      },
+      {
+        "from_id": "n28",
+        "to_id": "n30",
+        "meaning": "Supplied HFACS mapping disposition: not_classifiable; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-owner | roles | role_type: synthetic action owner | no mapping basis supplied; unsupported declaration | Supplied not_classifiable reason: The supplied account does not support a category selection.",
+        "kind": "mapping",
+        "factor_id": "factor-context",
+        "category_id": null,
+        "author_role_id": "role-owner",
+        "disposition": "not_classifiable",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n29",
+        "to_id": "n30",
+        "meaning": "no mapping supplied; no attributed not_classifiable declaration",
+        "kind": "missing_mapping",
+        "factor_id": "factor-queue",
+        "category_id": null,
+        "author_role_id": null,
+        "disposition": null,
+        "basis_statement_ids": []
+      }
+    ],
+    "unique_factor_count": 4,
+    "mapping_count": 6,
+    "placement_count": 5,
+    "mapped_factor_count": 2,
+    "not_classifiable_mapping_count": 1,
+    "ambiguous_mapping_count": 1,
+    "unmapped_factor_ids": [
+      "factor-queue"
+    ],
+    "unclassified_factor_ids": [
+      "factor-context",
+      "factor-queue"
+    ],
+    "not_classifiable_factor_ids": [
+      "factor-context"
+    ],
+    "ambiguous_factor_ids": [
+      "factor-availability"
+    ],
+    "unmapped_category_ids": [
+      "decision_errors",
+      "skill_based_errors",
+      "perceptual_errors",
+      "routine",
+      "exceptional",
+      "adverse_mental_states",
+      "adverse_physiological_states",
+      "physical_mental_limitations",
+      "personal_readiness",
+      "planned_inappropriate_operations",
+      "failed_to_correct_problem",
+      "supervisory_violations",
+      "organizational_climate"
+    ],
+    "findings_promoted": false,
+    "causal_effect_estimated": false,
+    "violation_inferred": false,
+    "responsibility_inferred": false,
+    "diagnosis_inferred": false,
+    "method_approval_inferred": false,
+    "ambiguity_inferred_from_multiple_mappings": false
+  },
+  "reading_json": "{\"ambiguity_inferred_from_multiple_mappings\":false,\"ambiguous_factor_ids\":[\"factor-availability\"],\"ambiguous_mapping_count\":1,\"bindings\":[{\"canonical_id\":\"statement-outcome\",\"display_label\":\"Supplied investigation question | statement-outcome | statements | kind: observed_fact | text: A simulated alert was delayed in [Case ID]. | review_state: reviewed | source_id: source-outcome | source screening_state: included\",\"id\":\"n0\",\"kind\":\"problem\",\"parent_id\":null,\"taxonomy_id\":null},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy level: Unsafe Acts; source label, not a finding\",\"id\":\"n1\",\"kind\":\"level\",\"parent_id\":\"n0\",\"taxonomy_id\":\"unsafe_acts\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy group: Errors; source label, not a finding\",\"id\":\"n2\",\"kind\":\"group\",\"parent_id\":\"n1\",\"taxonomy_id\":\"errors\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Decision Errors; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n3\",\"kind\":\"category\",\"parent_id\":\"n2\",\"taxonomy_id\":\"decision_errors\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Skill-Based Errors; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n4\",\"kind\":\"category\",\"parent_id\":\"n2\",\"taxonomy_id\":\"skill_based_errors\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Perceptual Errors; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n5\",\"kind\":\"category\",\"parent_id\":\"n2\",\"taxonomy_id\":\"perceptual_errors\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy group: Violations; source label, not a finding\",\"id\":\"n6\",\"kind\":\"group\",\"parent_id\":\"n1\",\"taxonomy_id\":\"violations\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Routine; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n7\",\"kind\":\"category\",\"parent_id\":\"n6\",\"taxonomy_id\":\"routine\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Exceptional; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n8\",\"kind\":\"category\",\"parent_id\":\"n6\",\"taxonomy_id\":\"exceptional\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy level: Preconditions for Unsafe Acts; source label, not a finding\",\"id\":\"n9\",\"kind\":\"level\",\"parent_id\":\"n0\",\"taxonomy_id\":\"preconditions_for_unsafe_acts\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy group: Substandard Conditions of Operators; source label, not a finding\",\"id\":\"n10\",\"kind\":\"group\",\"parent_id\":\"n9\",\"taxonomy_id\":\"substandard_conditions_of_operators\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Adverse Mental States; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n11\",\"kind\":\"category\",\"parent_id\":\"n10\",\"taxonomy_id\":\"adverse_mental_states\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Adverse Physiological States; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n12\",\"kind\":\"category\",\"parent_id\":\"n10\",\"taxonomy_id\":\"adverse_physiological_states\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Physical/Mental Limitations; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n13\",\"kind\":\"category\",\"parent_id\":\"n10\",\"taxonomy_id\":\"physical_mental_limitations\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy group: Substandard Practices of Operators; source label, not a finding\",\"id\":\"n14\",\"kind\":\"group\",\"parent_id\":\"n9\",\"taxonomy_id\":\"substandard_practices_of_operators\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Crew Resource Mismanagement; source label, not a finding\",\"id\":\"n15\",\"kind\":\"category\",\"parent_id\":\"n14\",\"taxonomy_id\":\"crew_resource_mismanagement\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Personal Readiness; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n16\",\"kind\":\"category\",\"parent_id\":\"n14\",\"taxonomy_id\":\"personal_readiness\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy level: Unsafe Supervision; source label, not a finding\",\"id\":\"n17\",\"kind\":\"level\",\"parent_id\":\"n0\",\"taxonomy_id\":\"unsafe_supervision\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Inadequate Supervision; source label, not a finding\",\"id\":\"n18\",\"kind\":\"category\",\"parent_id\":\"n17\",\"taxonomy_id\":\"inadequate_supervision\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Planned Inappropriate Operations; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n19\",\"kind\":\"category\",\"parent_id\":\"n17\",\"taxonomy_id\":\"planned_inappropriate_operations\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Failed to Correct Problem; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n20\",\"kind\":\"category\",\"parent_id\":\"n17\",\"taxonomy_id\":\"failed_to_correct_problem\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Supervisory Violations; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n21\",\"kind\":\"category\",\"parent_id\":\"n17\",\"taxonomy_id\":\"supervisory_violations\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy level: Organizational Influences; source label, not a finding\",\"id\":\"n22\",\"kind\":\"level\",\"parent_id\":\"n0\",\"taxonomy_id\":\"organizational_influences\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Resource Management; source label, not a finding\",\"id\":\"n23\",\"kind\":\"category\",\"parent_id\":\"n22\",\"taxonomy_id\":\"resource_management\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Organizational Climate; source label, not a finding | no supplied category mapping; not evidence of absence\",\"id\":\"n24\",\"kind\":\"category\",\"parent_id\":\"n22\",\"taxonomy_id\":\"organizational_climate\"},{\"canonical_id\":null,\"display_label\":\"FAA 2000 taxonomy category: Organizational Process; source label, not a finding\",\"id\":\"n25\",\"kind\":\"category\",\"parent_id\":\"n22\",\"taxonomy_id\":\"organizational_process\"},{\"canonical_id\":\"factor-availability\",\"display_label\":\"Canonical factor; canonical review is not HFACS approval | factor-availability | factors | kind: contributory | status: candidate | statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | declared contradicts: evidence-conflict -> statement-availability | related entity: evidence-conflict | evidence | custody_state: withdrawn | source_id: source-conflict | source screening_state: excluded | source late: true\",\"id\":\"n26\",\"kind\":\"factor\",\"parent_id\":null,\"taxonomy_id\":null},{\"canonical_id\":\"factor-policy\",\"display_label\":\"Canonical factor; canonical review is not HFACS approval | factor-policy | factors | kind: system_condition | status: accepted | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included\",\"id\":\"n27\",\"kind\":\"factor\",\"parent_id\":null,\"taxonomy_id\":null},{\"canonical_id\":\"factor-context\",\"display_label\":\"Canonical factor; canonical review is not HFACS approval | factor-context | factors | kind: contributory | status: rejected | statement-context | statements | kind: reported_account | text: A simulated timing reference was unavailable. | uncertainty: Its relevance to the outcome remains unknown. | review_state: reviewed | source_id: source-context | source screening_state: included\",\"id\":\"n28\",\"kind\":\"factor\",\"parent_id\":null,\"taxonomy_id\":null},{\"canonical_id\":\"factor-queue\",\"display_label\":\"Canonical factor; canonical review is not HFACS approval | factor-queue | factors | kind: contributory | status: candidate | statement-queue | statements | kind: observed_fact | text: Two synthetic notifications reached one queue in [Ward X]. | review_state: reviewed | source_id: source-queue | source screening_state: included\",\"id\":\"n29\",\"kind\":\"factor\",\"parent_id\":null,\"taxonomy_id\":null},{\"canonical_id\":null,\"display_label\":\"No category assigned by the indicated declaration; missing mappings and supplied not_classifiable remain distinct\",\"id\":\"n30\",\"kind\":\"unclassified_group\",\"parent_id\":\"n0\",\"taxonomy_id\":null}],\"canonical_record\":{\"actions\":[{\"action_id\":\"action-fallback\",\"effectiveness_state\":\"not_due\",\"implementation_evidence_ids\":[],\"owner_role_id\":\"role-owner\",\"recommendation_id\":\"statement-recommendation\",\"residual_risk\":\"Effectiveness is untested.\",\"status\":\"proposed\"}],\"artefacts\":[],\"authority\":\"generated synthetic AcciMap fixture\",\"case_id\":\"case-accimap-synthetic-01\",\"events\":[{\"actor_role_id\":\"role-facilitator\",\"authority\":\"generated exercise only\",\"event_id\":\"event-start\",\"event_type\":\"investigation_started\",\"evidence_ids\":[\"evidence-outcome\"],\"from_state\":\"review\",\"occurred_at\":\"2026-11-16T00:20:00Z\",\"to_state\":\"investigation\"}],\"evidence\":[{\"content\":\"The simulated escalation policy omitted a backup owner and fallback route.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-policy\",\"fingerprint\":\"sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30\",\"redacted\":false,\"source_id\":\"source-policy\"},{\"content\":\"Two synthetic notifications reached the same queue.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-queue\",\"fingerprint\":\"sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9\",\"redacted\":false,\"source_id\":\"source-queue\"},{\"content\":\"A simulated account described the queue as unavailable.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-availability\",\"fingerprint\":\"sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb\",\"redacted\":false,\"source_id\":\"source-availability\"},{\"content\":\"A second simulated account described the queue as available.\",\"custody_state\":\"withdrawn\",\"evidence_id\":\"evidence-conflict\",\"fingerprint\":\"sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6\",\"redacted\":false,\"source_id\":\"source-conflict\"},{\"content\":\"The drill recorded a delayed simulated alert; no real patient data.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-outcome\",\"fingerprint\":\"sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b\",\"redacted\":false,\"source_id\":\"source-outcome\"},{\"content\":\"A simulated timing reference was unavailable.\",\"custody_state\":\"verified\",\"evidence_id\":\"evidence-context\",\"fingerprint\":\"sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5\",\"redacted\":false,\"source_id\":\"source-context\"}],\"factors\":[{\"factor_id\":\"factor-policy\",\"kind\":\"system_condition\",\"statement_id\":\"statement-policy\",\"status\":\"accepted\"},{\"factor_id\":\"factor-queue\",\"kind\":\"contributory\",\"statement_id\":\"statement-queue\",\"status\":\"candidate\"},{\"factor_id\":\"factor-availability\",\"kind\":\"contributory\",\"statement_id\":\"statement-availability\",\"status\":\"candidate\"},{\"factor_id\":\"factor-context\",\"kind\":\"contributory\",\"statement_id\":\"statement-context\",\"status\":\"rejected\"}],\"jurisdiction\":\"synthetic-au\",\"outcomes\":[],\"privacy_mode\":\"fully_local\",\"referrals\":[],\"relationships\":[{\"from_id\":\"evidence-policy\",\"rationale\":\"Synthetic evidential reference, not a causal arrow.\",\"relation\":\"supports\",\"to_id\":\"statement-policy\"},{\"from_id\":\"evidence-conflict\",\"rationale\":\"Two generated accounts disagree.\",\"relation\":\"contradicts\",\"to_id\":\"statement-availability\"}],\"reviews\":[],\"roles\":[{\"authority\":\"fixture only\",\"role_id\":\"role-facilitator\",\"role_type\":\"synthetic facilitator\"},{\"authority\":\"fixture only\",\"role_id\":\"role-reviewer\",\"role_type\":\"synthetic reviewer\"},{\"authority\":\"fixture only\",\"role_id\":\"role-owner\",\"role_type\":\"synthetic action owner\"}],\"schema_version\":\"1.1\",\"sources\":[{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:40ddbc4d746172cab3ea3b5c46ad4a777470fa723f62e12706c4022a19e97b30\",\"screening_state\":\"included\",\"source_id\":\"source-policy\",\"source_type\":\"record\",\"title\":\"Generated synthetic policy\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:908c3f419994ab39e197a193d2aab757ab77ccdefa86bea293e34f18d0bd83d9\",\"screening_state\":\"included\",\"source_id\":\"source-queue\",\"source_type\":\"record\",\"title\":\"Generated synthetic queue\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:f643189ecb1b0388782ce0e79d96b044b745d8425c45615f980e6f5a2d4704bb\",\"screening_state\":\"included\",\"source_id\":\"source-availability\",\"source_type\":\"account\",\"title\":\"Generated synthetic availability\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:522bd9b3f5355fcfe9ea3038ced03978d2bd781d79467dbdeab982f8f73542f6\",\"late\":true,\"screening_state\":\"excluded\",\"source_id\":\"source-conflict\",\"source_type\":\"account\",\"title\":\"Generated synthetic conflict\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:ec2eccb6321a7658b7b58917398570e82d6ddf5cadfcc134dcee88fe14d5003b\",\"screening_state\":\"included\",\"source_id\":\"source-outcome\",\"source_type\":\"record\",\"title\":\"Generated synthetic outcome\"},{\"acquired_at\":\"2026-11-16T00:00:00Z\",\"authority\":\"generated synthetic training fixture\",\"fingerprint\":\"sha256:2e56f2eb74038a4286d8ed162b9dc58dbc7caf9fd70929f80c51cf9c9e4c17c5\",\"screening_state\":\"included\",\"source_id\":\"source-context\",\"source_type\":\"record\",\"title\":\"Generated synthetic context\"}],\"state\":\"investigation\",\"statements\":[{\"kind\":\"inference\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-policy\"},\"statement_id\":\"statement-policy\",\"text\":\"The simulated escalation policy omitted a backup owner and fallback route.\",\"uncertainty\":\"Illustrative inference in a generated case.\"},{\"kind\":\"observed_fact\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-queue\"},\"statement_id\":\"statement-queue\",\"text\":\"Two synthetic notifications reached one queue in [Ward X].\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-availability\"},\"statement_id\":\"statement-availability\",\"text\":\"Queue availability may have delayed the simulated alert.\",\"uncertainty\":\"Simulation accounts conflict; timing is unresolved.\",\"withdrawn\":true},{\"kind\":\"observed_fact\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-outcome\"},\"statement_id\":\"statement-outcome\",\"text\":\"A simulated alert was delayed in [Case ID].\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-context\"},\"statement_id\":\"statement-context\",\"text\":\"A simulated timing reference was unavailable.\",\"uncertainty\":\"Its relevance to the outcome remains unknown.\"},{\"kind\":\"recommendation\",\"provenance\":{\"author_role_id\":\"role-facilitator\",\"recorded_at\":\"2026-11-16T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-11-16T00:15:00Z\",\"reviewer_role_id\":\"role-reviewer\",\"source_id\":\"source-policy\"},\"statement_id\":\"statement-recommendation\",\"text\":\"Test a fallback route for simulated alerts.\",\"uncertainty\":\"Effectiveness has not been evaluated.\"}],\"system_of_record\":{\"external_case_id\":\"synthetic-accimap-01\",\"external_version\":\"1\",\"kind\":\"generated-synthetic\",\"reconciled_at\":\"2026-11-16T00:00:00Z\"},\"version\":1},\"causal_effect_estimated\":false,\"diagnosis_inferred\":false,\"findings_promoted\":false,\"mapped_factor_count\":2,\"mapping_count\":6,\"method_approval_inferred\":false,\"method_spec\":{\"factor_ids\":[\"factor-availability\",\"factor-policy\",\"factor-context\",\"factor-queue\"],\"mappings\":[{\"author_role_id\":\"role-facilitator\",\"basis_statement_ids\":[\"statement-availability\"],\"category_id\":\"crew_resource_mismanagement\",\"disposition\":\"candidate\",\"factor_id\":\"factor-availability\",\"uncertainty\":\"Synthetic field factor: workstyle:plan&review; mapping is tentative.\"},{\"author_role_id\":\"role-facilitator\",\"basis_statement_ids\":[\"statement-context\"],\"category_id\":\"resource_management\",\"disposition\":\"ambiguous\",\"factor_id\":\"factor-availability\",\"uncertainty\":\"The relevant level remains unresolved in the supplied accounts.\"},{\"author_role_id\":\"role-reviewer\",\"basis_statement_ids\":[],\"category_id\":\"resource_management\",\"disposition\":\"candidate\",\"factor_id\":\"factor-availability\"},{\"author_role_id\":\"role-facilitator\",\"basis_statement_ids\":[\"statement-policy\"],\"category_id\":\"inadequate_supervision\",\"disposition\":\"candidate\",\"factor_id\":\"factor-policy\"},{\"author_role_id\":\"role-reviewer\",\"basis_statement_ids\":[\"statement-policy\"],\"category_id\":\"organizational_process\",\"disposition\":\"candidate\",\"factor_id\":\"factor-policy\"},{\"author_role_id\":\"role-owner\",\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":\"not_classifiable\",\"factor_id\":\"factor-context\",\"uncertainty\":\"The supplied account does not support a category selection.\"}],\"problem_statement_id\":\"statement-outcome\",\"schema_version\":\"hfacs-faa-2000-1\"},\"not_classifiable_factor_ids\":[\"factor-context\"],\"not_classifiable_mapping_count\":1,\"placement_count\":5,\"relationships\":[{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n1\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n0\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n2\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n1\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n3\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n2\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n4\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n2\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n5\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n2\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n6\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n1\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n7\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n6\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n8\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n6\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n9\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n0\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n10\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n9\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n11\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n10\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n12\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n10\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n13\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n10\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n14\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n9\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n15\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n14\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n16\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n14\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n17\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n0\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n18\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n17\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n19\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n17\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n20\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n17\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n21\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n17\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n22\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n0\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n23\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n22\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n24\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n22\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n25\",\"kind\":\"fixed_hierarchy\",\"meaning\":\"fixed taxonomy containment; no causal inference\",\"to_id\":\"n22\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":null,\"from_id\":\"n30\",\"kind\":\"unclassified_scope\",\"meaning\":\"unclassified declarations retained; no category inferred\",\"to_id\":\"n0\"},{\"author_role_id\":\"role-facilitator\",\"basis_statement_ids\":[\"statement-availability\"],\"category_id\":\"crew_resource_mismanagement\",\"disposition\":\"candidate\",\"factor_id\":\"factor-availability\",\"from_id\":\"n26\",\"kind\":\"mapping\",\"meaning\":\"Supplied HFACS mapping disposition: candidate; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-facilitator | roles | role_type: synthetic facilitator | Supplied mapping basis | statement-availability | statements | kind: hypothesis | text: Queue availability may have delayed the simulated alert. | uncertainty: Simulation accounts conflict; timing is unresolved. | withdrawn: true | review_state: reviewed | source_id: source-availability | source screening_state: included | declared contradicts: evidence-conflict -> statement-availability | related entity: evidence-conflict | evidence | custody_state: withdrawn | source_id: source-conflict | source screening_state: excluded | source late: true | Supplied uncertainty: Synthetic field factor: workstyle:plan&review; mapping is tentative.\",\"to_id\":\"n15\"},{\"author_role_id\":\"role-facilitator\",\"basis_statement_ids\":[\"statement-context\"],\"category_id\":\"resource_management\",\"disposition\":\"ambiguous\",\"factor_id\":\"factor-availability\",\"from_id\":\"n26\",\"kind\":\"mapping\",\"meaning\":\"Supplied HFACS mapping disposition: ambiguous; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-facilitator | roles | role_type: synthetic facilitator | Supplied mapping basis | statement-context | statements | kind: reported_account | text: A simulated timing reference was unavailable. | uncertainty: Its relevance to the outcome remains unknown. | review_state: reviewed | source_id: source-context | source screening_state: included | Supplied uncertainty: The relevant level remains unresolved in the supplied accounts.\",\"to_id\":\"n23\"},{\"author_role_id\":\"role-reviewer\",\"basis_statement_ids\":[],\"category_id\":\"resource_management\",\"disposition\":\"candidate\",\"factor_id\":\"factor-availability\",\"from_id\":\"n26\",\"kind\":\"mapping\",\"meaning\":\"Supplied HFACS mapping disposition: candidate; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-reviewer | roles | role_type: synthetic reviewer | no mapping basis supplied; unsupported declaration\",\"to_id\":\"n23\"},{\"author_role_id\":\"role-facilitator\",\"basis_statement_ids\":[\"statement-policy\"],\"category_id\":\"inadequate_supervision\",\"disposition\":\"candidate\",\"factor_id\":\"factor-policy\",\"from_id\":\"n27\",\"kind\":\"mapping\",\"meaning\":\"Supplied HFACS mapping disposition: candidate; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-facilitator | roles | role_type: synthetic facilitator | Supplied mapping basis | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included\",\"to_id\":\"n18\"},{\"author_role_id\":\"role-reviewer\",\"basis_statement_ids\":[\"statement-policy\"],\"category_id\":\"organizational_process\",\"disposition\":\"candidate\",\"factor_id\":\"factor-policy\",\"from_id\":\"n27\",\"kind\":\"mapping\",\"meaning\":\"Supplied HFACS mapping disposition: candidate; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-reviewer | roles | role_type: synthetic reviewer | Supplied mapping basis | statement-policy | statements | kind: inference | text: The simulated escalation policy omitted a backup owner and fallback route. | uncertainty: Illustrative inference in a generated case. | review_state: reviewed | source_id: source-policy | source screening_state: included | declared supports: evidence-policy -> statement-policy | related entity: evidence-policy | evidence | custody_state: verified | source_id: source-policy | source screening_state: included\",\"to_id\":\"n25\"},{\"author_role_id\":\"role-owner\",\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":\"not_classifiable\",\"factor_id\":\"factor-context\",\"from_id\":\"n28\",\"kind\":\"mapping\",\"meaning\":\"Supplied HFACS mapping disposition: not_classifiable; classification only, not cause, violation, responsibility or method approval | Attributed author role | role-owner | roles | role_type: synthetic action owner | no mapping basis supplied; unsupported declaration | Supplied not_classifiable reason: The supplied account does not support a category selection.\",\"to_id\":\"n30\"},{\"author_role_id\":null,\"basis_statement_ids\":[],\"category_id\":null,\"disposition\":null,\"factor_id\":\"factor-queue\",\"from_id\":\"n29\",\"kind\":\"missing_mapping\",\"meaning\":\"no mapping supplied; no attributed not_classifiable declaration\",\"to_id\":\"n30\"}],\"responsibility_inferred\":false,\"source_profile\":{\"authors\":[\"Scott A. Shappell\",\"Douglas A. Wiegmann\"],\"id\":\"hfacs-faa-2000-taxonomy-1\",\"publication_date\":\"2000-02\",\"publisher\":\"U.S. Department of Transportation, Federal Aviation Administration\",\"report_number\":\"DOT/FAA/AM-00/7\",\"retrieved_on\":\"2026-12-20\",\"rights_scope\":\"Publicly distributed, unclassified original report; cited category labels only. No blanket licence for later commercial taxonomies, instruments or branding is inferred.\",\"source_figures\":[2,3,4,5],\"source_url\":\"https://rosap.ntl.bts.gov/view/dot/21482/dot_21482_DS1.pdf\",\"title\":\"The Human Factors Analysis and Classification System—HFACS\"},\"unclassified_factor_ids\":[\"factor-context\",\"factor-queue\"],\"unique_factor_count\":4,\"unmapped_category_ids\":[\"decision_errors\",\"skill_based_errors\",\"perceptual_errors\",\"routine\",\"exceptional\",\"adverse_mental_states\",\"adverse_physiological_states\",\"physical_mental_limitations\",\"personal_readiness\",\"planned_inappropriate_operations\",\"failed_to_correct_problem\",\"supervisory_violations\",\"organizational_climate\"],\"unmapped_factor_ids\":[\"factor-queue\"],\"violation_inferred\":false}",
+  "limitations": [
+    "Generated synthetic input only; its declaration is not proof of de-identification.",
+    "Source-declared relationships and states are not independently demonstrated causation or effectiveness.",
+    "Read-only local representation; no clinical, legal, employment or organisational decision.",
+    "This profile is the original February 2000 FAA report: four levels and 17 leaf categories.",
+    "The source labels describe an aviation-derived taxonomy, not a diagnosis or established clinical applicability.",
+    "Mappings and dispositions are attributed declarations; no observed act is automatically a violation.",
+    "A category placement does not prove causation, deliberate conduct, responsibility, employment judgement or sign-off.",
+    "Canonical factor acceptance and source review do not approve HFACS, this mapping or its use.",
+    "Different authors and supplied abstentions remain separate; there is no vote, consensus or preferred account.",
+    "Repeated category mappings share one canonical factor identity and do not multiply independent findings.",
+    "Missing mappings are distinct from explicit not_classifiable; neither becomes a negative causal finding.",
+    "Multiple mappings alone do not imply ambiguity; only an explicit supplied disposition marks it.",
+    "Select only for an unanswered classification question; no duplicate SEIPS or AcciMap analysis is required.",
+    "Native Mermaid flowchart projection; browser visual and operational qualification are recorded separately."
+  ],
+  "view_fingerprint": "sha256:d2237b3b73f4f8015e35f3836b47797bc5a996b1ec7a13fc4ee80bc69c01a7f5"
+}
