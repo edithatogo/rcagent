@@ -248,3 +248,40 @@ postmerge checks. Queued Offline AI remains separately unexecuted.
   qualification. The local Windows-shaped fixture is an emulation, not a
   substitute for that supported-host result. See the
   [bounded evidence update](./codecov-publication-20261218.md#windows-report-path-follow-up--18-december-2026).
+
+
+## Frontier composition continuation — 20 December 2026
+
+Source: `fa877b2191305cbd3e89cf0ee19635f4575652f3`; issue #125.
+[Implementation/qualification reconciliation](./implementation-20261220.md) and
+[bounded contract](./composition-contract-20261220.md) own the exact scope.
+The original Checkpoint B and FAW work-package boxes above remain scientific
+qualification tasks; the following boxes concern reviewed software only.
+
+- [x] Checkpoint B software: preserve a separate-author 25-case D0–D3 literal
+  oracle and replay all cases with precision/recall/useful-abstention and
+  execution-failure denominators. Preserve property/metamorphic evidence.
+- [x] FAW11–12 boundary replay: exercise existing D4/D5, document and modality
+  contracts without promoting optional extraction/device capabilities.
+- [x] FAW13 software: reuse the native Track 20 scorer for four matched declared
+  arms, complete generator-error accounting and versioned qualification cards.
+- [x] FAW14 / FAW16 software: implement bounded exact-account composition,
+  opposing retrieval, persistent critical obligations, final replay and scoped
+  claim/clock/relation withdrawal propagation with unaffected-output retention.
+- [x] FAW15 application controls: execute six passive synthetic canary checks.
+  This does not close isolated-host or physical-erasure qualification.
+- [x] FAW17–18 interfaces: emit reference-free inputs, full-denominator material
+  slot/omission metrics and reproducible rejection/threshold records.
+- [x] FAW21–23 interfaces: preserve uncertain process views; bound missingness
+  questions and native action-effectiveness handoffs; withhold transferred
+  replication, causal and clinical claims.
+- [x] Complete three-role source review and repair its seven distinct findings.
+  Preserve same-model reviewer limitations and earlier failed observations.
+- [x] Assess FAW20 using the existing workload and a labelled short diagnostic.
+  No new Rust migration is justified without matched benefit/parity evidence.
+- [ ] Complete exact-head full native/hosted receiving, integration and any
+  ordinary protected merge through the separately owned receiving lane.
+- [ ] Obtain empirical holdout/model/modality evidence, real isolated-host
+  controls, authorised workflow studies, longitudinal recurrence/effectiveness
+  observations and qualified cross-condition replication. Adaptation remains
+  conditional on error analysis and a strongest untuned comparison.

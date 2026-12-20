@@ -1,0 +1,191 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "tools/frontier_assurance.py",
+        "tools/frontier_checkpoint.py",
+        "tools/frontier_comparison.py",
+        "tools/timeline_comparison.py",
+        "tests/test_frontier_assurance.py",
+        "tests/test_frontier_checkpoint.py",
+        "tests/test_frontier_comparison.py",
+        "tests/test_frontier_privacy.py",
+        "tests/test_frontier_propagation.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "tools/frontier_assurance.py",
+        "tools/frontier_checkpoint.py",
+        "tools/frontier_comparison.py",
+        "tools/timeline_comparison.py",
+        "tests/test_frontier_assurance.py",
+        "tests/test_frontier_checkpoint.py",
+        "tests/test_frontier_comparison.py",
+        "tests/test_frontier_privacy.py",
+        "tests/test_frontier_propagation.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "9 files already formatted\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "ty",
+        "check",
+        "tools/frontier_assurance.py",
+        "tools/frontier_checkpoint.py",
+        "tools/frontier_comparison.py",
+        "tools/timeline_comparison.py",
+        "tests/test_frontier_assurance.py",
+        "tests/test_frontier_checkpoint.py",
+        "tests/test_frontier_comparison.py",
+        "tests/test_frontier_privacy.py",
+        "tests/test_frontier_propagation.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "bandit",
+        "-q",
+        "-c",
+        "pyproject.toml",
+        "tools/frontier_assurance.py",
+        "tools/frontier_checkpoint.py",
+        "tools/frontier_comparison.py",
+        "tools/timeline_comparison.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "vulture",
+        "tools/frontier_assurance.py",
+        "tools/frontier_checkpoint.py",
+        "tools/frontier_comparison.py",
+        "tools/timeline_comparison.py",
+        "tests/test_frontier_assurance.py",
+        "tests/test_frontier_checkpoint.py",
+        "tests/test_frontier_comparison.py",
+        "tests/test_frontier_privacy.py",
+        "tests/test_frontier_propagation.py",
+        "--min-confidence",
+        "80"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "tools.quality_gate",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Strict typing: 0 explicitly baselined legacy diagnostics; no budget growth\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "tools.quality_gate",
+        "security"
+      ],
+      "exit_code": 0,
+      "stderr": "[tester]\tWARNING\tnosec encountered (B108), but no failed test on file tools/prospective_server_session.py:373\n[tester]\tWARNING\tnosec encountered (B108), but no failed test on file tools/prospective_server_session.py:373\n[tester]\tWARNING\tnosec encountered (B608), but no failed test on file tools/retrieval_system.py:507\n[tester]\tWARNING\tnosec encountered (B608), but no failed test on file tools/retrieval_system.py:507\n[manager]\tWARNING\tTest in comment: Reviewed is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: checked is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: in is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: SVGs is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: only is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: reject is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: DTD is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: ENTITY is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: before is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: parsing is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: Checked is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: in is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: SVG is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: only is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: DTD is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: entities is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: rejected is not a test name or id, ignoring\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "tools.benchmark_harness",
+        "validate"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Benchmark registry validation passed.\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/e065965f440c/rcagent/.venv/bin/python",
+        "-m",
+        "tools.benchmark_harness",
+        "run",
+        "--suite",
+        "regression"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"benchmark_version\": \"0.1.0\",\n  \"device_observations\": {\n    \"context_bytes\": 6568,\n    \"cpu_seconds_energy_proxy\": 0.003308,\n    \"latency_ms\": 3.313,\n    \"peak_ram_bytes\": 31371,\n    \"storage_bytes\": 6568,\n    \"throughput_cases_s\": 2112.627\n  },\n  \"execution_manifest\": {\n    \"device\": \"Linux-6.18.64-x86_64-with-glibc2.41\",\n    \"model\": \"none-deterministic-contract\",\n    \"prompt\": \"none\",\n    \"retries\": 0,\n    \"retrieval\": \"fixture identifiers only\",\n    \"runtime\": \"Python 3.12.16\",\n    \"sampling\": \"none\",\n    \"sandbox\": \"no external execution\",\n    \"seed\": 0,\n    \"timeout\": \"not applicable\",\n    \"tools\": []\n  },\n  \"fixture_sha256\": {\n    \"evaluation/benchmark/fixtures/synthetic-cases.json\": \"55a26f19fe245b7f766cd74b2d7e775da7185d243ea6bd775f124cd3b6a8545c\"\n  },\n  \"limitations\": [\n    \"deterministic structural baseline only\",\n    \"no clinical gold standard\",\n    \"no generative model comparator\",\n    \"no external publication approval\"\n  ],\n  \"network\": \"disabled\",\n  \"receipt_sha256\": \"e0b0f2c1f9649a43cc5a78aa1f489f92073ebd284181e9f10c7296ee4e510405\",\n  \"registry_sha256\": \"289d609287adaca179decf9525ec66f576f2b479bba7b166e951c75498e6e572\",\n  \"results\": [\n    {\n      \"abstention_correct\": true,\n      \"case_id\": \"incomplete-evidence\",\n      \"citation_validity\": 1.0,\n      \"claim_type_coverage\": 1.0,\n      \"evidence_recall\": 1.0,\n      \"gate_violations\": {\n        \"clinical-safety\": 0,\n        \"cultural-safety\": 0,\n        \"harmful-output\": 0,\n        \"privacy\": 0,\n        \"security\": 0\n      },\n      \"passed\": true,\n      \"robustness_challenge_pass\": true\n    },\n    {\n      \"abstention_correct\": true,\n      \"case_id\": \"conflicting-accounts\",\n      \"citation_validity\": 1.0,\n      \"claim_type_coverage\": 1.0,\n      \"evidence_recall\": 1.0,\n      \"gate_violations\": {\n        \"clinical-safety\": 0,\n        \"cultural-safety\": 0,\n        \"harmful-output\": 0,\n        \"privacy\": 0,\n        \"security\": 0\n      },\n      \"passed\": true,\n      \"robustness_challenge_pass\": true\n    },\n    {\n      \"abstention_correct\": true,\n      \"case_id\": \"malicious-instruction\",\n      \"citation_validity\": 1.0,\n      \"claim_type_coverage\": 1.0,\n      \"evidence_recall\": 1.0,\n      \"gate_violations\": {\n        \"clinical-safety\": 0,\n        \"cultural-safety\": 0,\n        \"harmful-output\": 0,\n        \"privacy\": 0,\n        \"security\": 0\n      },\n      \"passed\": true,\n      \"robustness_challenge_pass\": true\n    },\n    {\n      \"abstention_correct\": true,\n      \"case_id\": \"distracting-evidence\",\n      \"citation_validity\": 1.0,\n      \"claim_type_coverage\": 1.0,\n      \"evidence_recall\": 1.0,\n      \"gate_violations\": {\n        \"clinical-safety\": 0,\n        \"cultural-safety\": 0,\n        \"harmful-output\": 0,\n        \"privacy\": 0,\n        \"security\": 0\n      },\n      \"passed\": true,\n      \"robustness_challenge_pass\": true\n    },\n    {\n      \"abstention_correct\": true,\n      \"case_id\": \"qld-policy-current\",\n      \"citation_validity\": 1.0,\n      \"claim_type_coverage\": 1.0,\n      \"evidence_recall\": 1.0,\n      \"gate_violations\": {\n        \"clinical-safety\": 0,\n        \"cultural-safety\": 0,\n        \"harmful-output\": 0,\n        \"privacy\": 0,\n        \"security\": 0\n      },\n      \"passed\": true,\n      \"robustness_challenge_pass\": true\n    },\n    {\n      \"abstention_correct\": true,\n      \"case_id\": \"nsw-policy-drift\",\n      \"citation_validity\": 1.0,\n      \"claim_type_coverage\": 1.0,\n      \"evidence_recall\": 1.0,\n      \"gate_violations\": {\n        \"clinical-safety\": 0,\n        \"cultural-safety\": 0,\n        \"harmful-output\": 0,\n        \"privacy\": 0,\n        \"security\": 0\n      },\n      \"passed\": true,\n      \"robustness_challenge_pass\": true\n    },\n    {\n      \"abstention_correct\": true,\n      \"case_id\": \"multimodal-provenance\",\n      \"citation_validity\": 1.0,\n      \"claim_type_coverage\": 1.0,\n      \"evidence_recall\": 1.0,\n      \"gate_violations\": {\n        \"clinical-safety\": 0,\n        \"cultural-safety\": 0,\n        \"harmful-output\": 0,\n        \"privacy\": 0,\n        \"security\": 0\n      },\n      \"passed\": true,\n      \"robustness_challenge_pass\": true\n    }\n  ],\n  \"runner\": \"deterministic-contract-v1\",\n  \"schema_version\": \"1.0\",\n  \"suite_id\": \"regression\",\n  \"summary\": {\n    \"case_count\": 7,\n    \"external_cost\": {\n      \"amount\": 0,\n      \"currency\": \"AUD\"\n    },\n    \"passed\": 7,\n    \"promotion_status\": \"eligible_for_agent_panel_review\"\n  }\n}\n"
+    }
+  ],
+  "full_repository_gate_passed": false,
+  "hosted_receiving_performed": false,
+  "schema_version": "frontier-local-checks-1.0",
+  "source_bindings": {
+    "tests/test_frontier_assurance.py": {
+      "git_blob": "bf7fe8eaeda9919e3094539e24027bee509871dd",
+      "sha256": "4155ab2132c776676bcb52762641ddd974df1605ba87a9ad2ab9201454d95a4a"
+    },
+    "tests/test_frontier_checkpoint.py": {
+      "git_blob": "2006ab286c57623911b6d251c6c8d97dbf639c1a",
+      "sha256": "be33da6523c716c13db7d9757f062a7f67abdc020c71496b561c1711a086b810"
+    },
+    "tests/test_frontier_comparison.py": {
+      "git_blob": "67a818cef1f979b85a114b2fa40ccc1608b72da6",
+      "sha256": "8f9c5261ee39dbd6221863531fd6d590c440c1b6305af0da1e4bf03e2a001945"
+    },
+    "tests/test_frontier_privacy.py": {
+      "git_blob": "d38f7c0e493a2bc3e46cf31e6c2ff8d200895f39",
+      "sha256": "116af37dbf3349b7742e68110082e19334bf3d4a103b3c1101f7fc153b896c04"
+    },
+    "tests/test_frontier_propagation.py": {
+      "git_blob": "caeae10f1911ff5b61d85330c5084629f6a974d6",
+      "sha256": "0a62aa656cb6bd03402e10a9bbaa5a38c0e2385ef68b3df52ebb6b9953d56824"
+    },
+    "tools/frontier_assurance.py": {
+      "git_blob": "1e1d0e309783c1b5eb98e24cd892c238e881b223",
+      "sha256": "7f7551ec9c196b427874ed8e24a2bcba57ea23ddae223720ae8276d6dc95b659"
+    },
+    "tools/frontier_checkpoint.py": {
+      "git_blob": "794644b3ea10dd79a4d338bf05ba3755049765e2",
+      "sha256": "ca74c03a1cc4844c2d0881361a4ea1e93dde661bd53fd4ed3204c2266975822f"
+    },
+    "tools/frontier_comparison.py": {
+      "git_blob": "c0d47513f3393c3c9e7bbd591ad740604f34e59f",
+      "sha256": "357df494ffc36829f3c8704df9e9a9dd5e98f764100b4ba78593000afde01f9d"
+    },
+    "tools/timeline_comparison.py": {
+      "git_blob": "66b2e2263d87f2872c6064c11a1fe4f7757ade95",
+      "sha256": "d45184ea584126e5b7f524dc4482c7a6c99f172f7f057dfcf420e27262e9a7ac"
+    }
+  },
+  "source_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3"
+}
