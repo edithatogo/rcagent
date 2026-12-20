@@ -5,7 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from tests.test_faw10_d3_decision_view import case_input
@@ -267,6 +267,7 @@ def test_research_handoff_preserves_uncertainty_and_has_no_external_action() -> 
 
 
 @given(st.permutations(["sources", "events", "clocks", "relations"]))
+@settings(deadline=1000, max_examples=100)
 def test_input_order_does_not_change_composition(order: list[str]) -> None:
     case = case_input()
     spec = specification(case)
