@@ -13,7 +13,7 @@ from tools.investigation_representations import View
 from tools.investigation_stamp import STAMP_PROFILE, project_stamp, verify_stamp_view
 from tools.json_shapes import JsonObject, object_rows, require_object
 
-FIXTURE_NAMES = ("stamp_structure", "stamp_cast", "stamp_stpa")
+FIXTURE_NAMES = ("stamp_structure", "stamp_cast", "stamp_stpa", "stamp_context_states")
 ACTUAL_CONTEXT = "Required laboratory confirmation is unavailable when release is requested."
 CONTROLLER_BELIEF = "Controller believes confirmation has been received."
 CAST_CONTRIBUTION = (
@@ -273,12 +273,37 @@ def canonical_fixture(mode: str = "STPA") -> tuple[JsonObject, JsonObject]:
     return record, spec
 
 
+def context_states_fixture() -> tuple[JsonObject, JsonObject]:
+    """One shared no-scenario case for literal tests and the required consumer fixture."""
+    record, spec = canonical_fixture("STPA")
+    spec["scenarios"] = []
+    context = _statement(record, "st-ctx")
+    context["withdrawn"] = True
+    require_object(context["provenance"], context="context provenance")["review_state"] = (
+        "withdrawn"
+    )
+    origin = next(row for row in object_rows(record["sources"]) if row["source_id"] == "src-st-ctx")
+    origin.update(screening_state="excluded", late=True)
+    record["relationships"] = [
+        {
+            "from_id": "st-ctx",
+            "relation": "contradicts",
+            "to_id": "st-alt",
+            "rationale": "Supplied synthetic contrary association; no preferred account.",
+        }
+    ]
+    return record, spec
+
+
 def fixture(name: str) -> View:
-    """Generate one of the three required canonical consumer fixtures."""
+    """Generate one of the four required canonical consumer fixtures."""
     modes = {"stamp_structure": "STAMP", "stamp_cast": "CAST", "stamp_stpa": "STPA"}
-    if name not in modes:
+    if name == "stamp_context_states":
+        record, spec = context_states_fixture()
+    elif name in modes:
+        record, spec = canonical_fixture(modes[name])
+    else:
         raise ValueError("unknown STAMP fixture")
-    record, spec = canonical_fixture(modes[name])
     return project_stamp(record, spec, expected_fingerprint=fingerprint(record))
 
 
@@ -371,8 +396,12 @@ def test_stpa_five_parts_actual_context_and_belief_have_literal_expected_binding
     node = next(row for row in object_rows(_model(view)["nodes"]) if row["type"] == "unsafe_action")
     attributes = require_object(node["attributes"], context="node attributes")
     assert (
-        attributes["context"]
-        == "Supplied actual-context assertions:\nst-ctx [hypothesis]: " + ACTUAL_CONTEXT
+        attributes["context"] == "Supplied actual-context assertions:\n"
+        "Supplied actual-context assertion | st-ctx | statements | kind: hypothesis | text: "
+        + ACTUAL_CONTEXT
+        + " | review_state: reviewed | source_id: src-st-ctx | source screening_state: included"
+        ' | Stored provenance: {"author_role_id":"aut","recorded_at":"2026-12-20T00:00:00Z",'
+        '"review_state":"reviewed","source_id":"src-st-ctx"}'
     )
     assert CONTROLLER_BELIEF not in str(attributes["context"])
     scenario = _row(worksheet, "scenarios", "S1")
@@ -382,6 +411,37 @@ def test_stpa_five_parts_actual_context_and_belief_have_literal_expected_binding
     assert belief["statement_ids"] == ["st-bel"]
     assert CONTROLLER_BELIEF in canonical_bytes(belief).decode("utf-8")
     assert object_rows(worksheet["hazards"])[0]["loss_ids"] == ["L1"]
+    assert all(
+        str(row["meaning"]).startswith("Supplied unsafe_action relationship ")
+        for row in object_rows(view["reading"]["relationships"])
+        if row["kind"] == "unsafe_action"
+    )
+
+
+def test_actual_context_retains_full_states_without_any_scenario() -> None:
+    view = fixture("stamp_context_states")
+    node = next(row for row in object_rows(_model(view)["nodes"]) if row["type"] == "unsafe_action")
+    attributes = require_object(node["attributes"], context="context attributes")
+    assert (
+        attributes["context"] == "Supplied actual-context assertions:\n"
+        "Supplied actual-context assertion | st-ctx | statements | kind: hypothesis | text: "
+        + ACTUAL_CONTEXT
+        + " | withdrawn: true | review_state: withdrawn | source_id: src-st-ctx"
+        " | source screening_state: excluded | source late: true"
+        " | declared contradicts: st-ctx -> st-alt"
+        " | related entity: st-alt | statements | kind: reported_account"
+        " | text: Another account reports confirmation was present. | withdrawn: true"
+        " | review_state: withdrawn | source_id: src-st-alt"
+        " | source screening_state: excluded | source late: true"
+        ' | Stored provenance: {"author_role_id":"aut","recorded_at":"2026-12-20T00:00:00Z",'
+        '"review_state":"withdrawn","source_id":"src-st-ctx"}'
+    )
+    assert CONTROLLER_BELIEF not in str(attributes["context"])
+    assert _worksheet(view)["scenarios"] == []
+    assert object_rows(_worksheet(view)["control_annotations"])[0][
+        "actual_context_statement_ids"
+    ] == ["st-ctx"]
+    assert verify_stamp_view(view)
 
 
 def test_cast_retains_retrospective_contribution_without_invented_category() -> None:
@@ -403,6 +463,43 @@ def test_cast_retains_retrospective_contribution_without_invented_category() -> 
     assert len(owners) == 2
     assert owners[0]["from_id"] == owners[1]["from_id"]
     assert owners[0]["statement_id"] != owners[1]["statement_id"]
+
+
+def test_cast_attachment_display_alias_preserves_raw_transport_types_and_ids() -> None:
+    view = fixture("stamp_cast")
+    attachments = [
+        row
+        for row in object_rows(view["reading"]["relationships"])
+        if row["kind"] == "unsafe_action"
+    ]
+    assert [
+        (row["id"], row["from_id"], row["to_id"], row["source_link_id"]) for row in attachments
+    ] == [
+        ("e3", "n0", "n3", "owner-a"),
+        ("e4", "n0", "n3", "owner-b"),
+        ("e5", "n3", "n2", "target"),
+    ]
+    prefixes = {
+        "owner-a": "Supplied control-contribution relationship owner-a | ",
+        "owner-b": "Supplied control-contribution relationship owner-b | ",
+        "target": "Supplied control-contribution relationship target | ",
+    }
+    for row in attachments:
+        assert str(row["meaning"]).startswith(prefixes[str(row["source_link_id"])])
+        assert (
+            require_object(row["attributes"], context="attachment attributes")["kind"]
+            == "unsafe_action"
+        )
+        edge = _row(_model(view), "edges", str(row["id"]))
+        assert edge["label"] == row["meaning"]
+        assert edge["attributes"] == row["attributes"]
+    assert "Supplied unsafe_action relationship" not in view["mermaid"]
+    assert (
+        "In CAST mode, raw unsafe_action node and edge kinds are transport identifiers, "
+        "displayed as supplied retrospective control contributions and supplied control-contribution "
+        "relationships; these aliases preserve the raw kinds and IDs and do not assign blame."
+    ) in view["limitations"]
+    assert verify_stamp_view(view)
 
 
 def test_partial_inventory_does_not_invent_controls_feedback_or_uca() -> None:

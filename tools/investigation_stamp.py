@@ -446,7 +446,7 @@ def project_stamp(
             )
             if contexts:
                 attributes["context"] = "Supplied actual-context assertions:\n" + "\n".join(
-                    f"{statement_id} [{indexed[statement_id][1]['kind']}]: {indexed[statement_id][1]['text']}"
+                    stored("Supplied actual-context assertion", statement_id)
                     for statement_id in contexts
                 )
             if node["uca_category"] is not None:
@@ -474,8 +474,13 @@ def project_stamp(
     relationships: list[JsonObject] = []
     for link in sorted(spec["links"], key=lambda row: row["id"]):
         identity = f"e{len(relationships)}"
+        display_kind = (
+            "control-contribution"
+            if spec["mode"] == "CAST" and link["kind"] == "unsafe_action"
+            else link["kind"]
+        )
         meaning = text(
-            claim_label("Supplied " + link["kind"] + " relationship", link)
+            claim_label("Supplied " + display_kind + " relationship", link)
             + f" | Supplied status: {link['status']}; not independently established",
             "complete STAMP link label",
         )
@@ -667,7 +672,7 @@ def project_stamp(
             "Controller beliefs remain separate from supplied actual-context assertions. Duration categories do not prove that an action is continuous.",
             "Loss scenarios may concern control-action execution without any unsafe control action; no UCA, constraint or path is invented.",
             "Missing selections do not establish absence; a completed review is not method approval, and an implemented action is not evidence of effectiveness.",
-            "CAST transport uses unsafe_action nodes for supplied retrospective control contributions; the mode-specific human description does not assign blame.",
+            "In CAST mode, raw unsafe_action node and edge kinds are transport identifiers, displayed as supplied retrospective control contributions and supplied control-contribution relationships; these aliases preserve the raw kinds and IDs and do not assign blame.",
         ],
     )
 

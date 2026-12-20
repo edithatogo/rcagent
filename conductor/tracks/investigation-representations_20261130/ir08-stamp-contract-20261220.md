@@ -151,7 +151,12 @@ without a redundant owner field; its structural validity is established only
 by `analyseStamp`. This combination retains all five UCA parts across the
 worksheet and existing diagram grammar.
 
-Actual-context attributes include only the selected actual-context statements.
+Actual-context attributes are built from the explicitly selected statements.
+Their complete shared source labels preserve canonical kind, withdrawal and
+review state, source screening/late state and provenance. The shared labels
+also retain declared canonical associations and mark any related account as a
+related entity; that account does not become an actual-context selection.
+The selection does not depend on whether a scenario references that context.
 Controller-belief statements are kept in a separate scenario field and cannot
 fill a missing context selection. These are supplied assertions about actual
 conditions, not independently verified facts. Their canonical kinds are not
@@ -164,7 +169,11 @@ unsafe action to make such a scenario fit the diagram.
 
 **CAST:** annotations are labelled as supplied retrospective control
 contributions. The established transport node name `unsafe_action` is reused
-without changing the method's human-facing interpretation. No STPA category is
+without changing the method's human-facing interpretation. Its attachment
+labels use `Supplied control-contribution relationship`. The limitation
+explicitly explains that raw node and edge kinds are transport identifiers;
+the display aliases preserve those kinds and IDs and do not assign blame.
+No STPA category is
 added when none was supplied. Action/context/hazard selections may remain
 explicitly incomplete. The mode-aware renderer heading is supplied by the
 root-owned consumer change. The diagram does not infer culpability,
@@ -245,8 +254,9 @@ view. The required committed JSON files are:
 | `stamp_structure.json` | STAMP partial controller/process inventory, no invented edges or control annotation. |
 | `stamp_cast.json` | CAST retrospective contribution, no fabricated UCA category, separate parallel accounts from one supplied controller. |
 | `stamp_stpa.json` | STPA UCA with explicit action/context/category/hazard fields, conflicting controller belief, absent feedback, and a separate execution scenario with no UCA. |
+| `stamp_context_states.json` | STPA with no selected scenarios; the selected context is withdrawn and its source excluded and late, with an explicit contrary canonical association. |
 
-All three preserve an implemented but ineffective existing action and a complete
+All four preserve an implemented but ineffective existing action and a complete
 review without a selected method-approval decision. They are generated synthetic
 cases, not clinical, industrial or operational validation.
 
@@ -258,7 +268,7 @@ scenario concerns a requested stop command that is not executed. These
 declarations retain their original canonical kinds and are not conclusions
 deduced by the adapter.
 
-Tests cover the three exact fixture files, mode and canonical immutability,
+Tests cover the four exact fixture files, mode and canonical immutability,
 five-part traceability, all four supplied categories, actual-context/belief
 separation, execution scenarios without UCAs, explicit versus omitted feedback,
 full withdrawn/excluded/late counterevidence, existing action/review states,
@@ -379,3 +389,46 @@ Producer SHA-256: `db02cdbf28f60775df5f8b05cfaa5b66ad7d49dc6d1775e6076eb079ad8b8
 Exact-candidate three-role approval and genuine hosted browser execution remain
 pending at this candidate. Integration, merging, branch pruning and release
 remain with their existing owners.
+
+## Review findings and bounded repair after the initial candidate
+
+The execution record above applies to the initial reviewed attempt
+`066c7569`. It is not final method approval and does not qualify the repaired
+source. Two confirmed source findings are addressed in this revision:
+
+1. CAST attachment labels still used the generated phrase
+   `Supplied unsafe_action relationship`, despite the retrospective node
+   wording. The producer now uses `Supplied control-contribution relationship`
+   in CAST mode and explains the display alias in its limitations. Raw
+   `unsafe_action` kinds, occurrence IDs, endpoints, source bindings and
+   assessments remain unchanged. A literal regression checks all three CAST
+   attachments, their exact transport identities and manifest parity; the
+   STPA expectation retains its established wording.
+2. Actual-context attributes contained only selected ID/kind/text, omitting
+   review, withdrawal and source states. Each selected context now uses the
+   existing complete `stored()`/`defence_entity_label` path under the same
+   actual-context heading. A literal regression supplies a withdrawn context
+   from an excluded, late source with no scenarios, and requires the complete
+   original text, all states and provenance in the attribute. Context is not
+   derived from scenarios or controller beliefs. Existing strict quoted
+   attribute bounds remain effective; nothing is truncated.
+
+The no-scenario regression and the required fourth consumer fixture
+`stamp_context_states` share one factory construction. It retains an explicitly
+supplied `contradicts` association to the existing contrary account; the shared
+label marks that account as related and preserves its states. No additional
+actual-context selection or control node is inferred from the association.
+
+The representation coordinator separately owns the renderer's presentation
+aliases for captions, titles and ARIA, and visible context/category text blocks.
+Those changes preserve the original machine metadata and are outside this
+producer's three-file scope. Fixtures have not been edited by the author.
+Regeneration, Python and actual consumer re-execution, exact-source review and
+hosted browser qualification are pending for this repaired source. Earlier
+passing counts must not be reported as validation of the repair.
+
+The author reran formatting, Ruff, ty and strict basedpyright on the repaired
+producer and test files using the existing `test-dependencies` environment.
+All checks passed; basedpyright reported zero errors, warnings and notes.
+The author did not execute the revised fixture factory, pytest, Node consumers
+or browsers, and did not change generated fixture JSON.
