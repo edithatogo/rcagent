@@ -1,0 +1,61 @@
+{
+  "schema_version": "track12-review-receipt-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 313,
+  "role": "safety_privacy",
+  "reviewer_agent": "/root/dataset_admission",
+  "reviewer_model": "inherited parent model; exact model revision unavailable",
+  "reviewer_independence": "Separate agent from the BioScope audit author. Reviewer previously investigated metadata-only candidate provenance and primary permissions; did not author this audit implementation, acquire its payload, materialize records, or execute its tests.",
+  "reviewed_commit": "349b35be6bcf8fc104b33ab067069c50a1ff896c",
+  "reviewed_tree": "d0b7c75b708de03fe8b675b17f0670577e2aed4a",
+  "reviewed_blobs": {
+    "audit_abstracts.py": "3c59deac52de4f12ec15cc8fe08fbc3493f5ec27",
+    "test_audit_abstracts.py": "78452a871dea305abf28ea0ef36f2b0bbea5c34a",
+    "README.md": "7471ff26716a77eaea077610630f61c81a3faa2a",
+    "context": "02ec3ce5662ee652e43ea3cb8f34e806f93c5e2c",
+    "bioscope-abstracts-train.json": "65a0467c46afbaed26a5d018bfffd11c87107536",
+    "validation.json": "842326ece47d03cfab74ef483f0346ad07e725b3"
+  },
+  "instructions": "Apply Ponytail full; review exact new source, tests, context, complete aggregate receipt and validation. Check authorized public-only scope, source and parser trust bounds, complete denominators, privacy and absence of clinical/evaluation overclaims. Do not edit author code, acquire raw records or disturb protected studies.",
+  "method": [
+    "Read complete source and synthetic tests through exact GitHub blobs and inspect the eight-file added-only PR scope.",
+    "Independently read primary BioScope research-permission page and exact pinned mirror README/provenance; no source data or upstream ZIP was fetched by reviewer.",
+    "Trace the fixed input-size and digest checks, optimized-Python guards, metadata scope restrictions, all-row accounting, output fields and false admission flags.",
+    "Inspect separately attributed author execution evidence; no reviewer test run or complete-corpus replay."
+  ],
+  "findings": [],
+  "disagreements": [],
+  "abstentions": [],
+  "checks": {
+    "public_subset": "Pinned abstracts/train.parquet only. Exact mirror metadata explicitly excludes clinical masked text; primary page distinguishes clinical CMC access. Full papers, clinical CMC and held-out payloads remain excluded.",
+    "rights": "Primary research permission and mirror CC-BY-2.0 declaration are qualified by original article terms and attribution. Narrow local research ingestion is supported; no blanket redistribution, clinical licence or upstream ZIP identity verification is claimed.",
+    "input_bounds": "Both complete source and private JSONL projection must match fixed byte sizes and SHA256 identities before parsing. Runtime ValueError gates survive -O; reads are limited to size+1 after a size check. Input paths resolving inside the repository are rejected.",
+    "source_projection": "The exact source and exact JSONL are verified independently. The author materialization receipt binds PyArrow26.0.1 conversion; reviewer did not independently reproduce or certify that conversion.",
+    "privacy": "The script has no writer, inventory export, network call or model execution. Published aggregate keys/counts exclude context, answers, source IDs and raw paths. Raw private modes were recorded before the final audit; original creation modes are explicitly unclaimed.",
+    "denominators": "All 22563 source rows are required; empty answers, invalid spans, duplicate IDs, conflicting group contexts and unmatched cue links are retained as counts rather than repaired or dropped. Reference extraction emptiness is not treated as clinical absence.",
+    "grouping": "1019 group-prefix tokens remain declared document tokens. Three shared contexts and train-only CRC32 consistency do not establish source independence. Original-document linkage, reviewed dependency policy, task mapping and evaluation admission remain held.",
+    "noninterference": "PR scope contains eight new research artifact/context files only; no protected study, dataset register, dependency lock, repository tooling, ethics approval or runtime integration changes."
+  },
+  "author_evidence_read": {
+    "tests": 14,
+    "coverage_combined_percent": 98.84393063583815,
+    "scoped_checks": "Ruff, format, ty, Bandit, Vulture confidence80 and explicit basedpyright1.40.2 two-file check exit0",
+    "complete_audit_seconds": 0.7888532230003875,
+    "observer": "/root/support",
+    "reviewer_executed": false
+  },
+  "source_links": [
+    "https://rgai.inf.u-szeged.hu/node/105",
+    "https://huggingface.co/datasets/tasksource/bioscope-spans/blob/042825641b80ee236d1df7be6e260cbbf573b875/README.md",
+    "https://huggingface.co/datasets/tasksource/bioscope-spans/blob/042825641b80ee236d1df7be6e260cbbf573b875/provenance.json"
+  ],
+  "limitations": [
+    "Static agent review; no independent human, legal, clinical or scientific validation.",
+    "No reviewer raw-data acquisition, document-level provenance reconstruction, held-out inspection, test rerun or model evaluation.",
+    "Source link identities and author execution evidence do not qualify three-way semantic gold labels, clinical factual truth, split independence or collection admission.",
+    "Hosted and full receiving repository validation remain separate gates."
+  ],
+  "disposition": "No safety/privacy blocking finding for the exact scoped ingestion-audit increment. Preserve the explicit collection/evaluation/independence holds and author-versus-reviewer execution attribution."
+}
