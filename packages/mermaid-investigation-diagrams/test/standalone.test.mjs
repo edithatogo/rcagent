@@ -90,6 +90,11 @@ test('native text-style admission remains limited to supported values and text e
  assert.throws(()=>assertStandaloneSvg(documentFor('<text unsupported-presentation="normal">Account</text>')),/unsupported attribute: unsupported-presentation/);
 });
 
+test('unsupported generated element diagnostics identify the tag without its contents',()=>{
+ const doc=documentFor('<metadata>Private diagnostic content must not appear in the error</metadata>');
+ assert.throws(()=>assertStandaloneSvg(doc),{message:'Standalone SVG contains an unsupported or executable element: metadata'});
+});
+
 test('actual Mermaid output from both themes passes the supplied standalone boundary for every extension',async()=>{
  const examples=new URL('../examples/',import.meta.url);
  const names=(await readdir(examples)).filter(name=>name.endsWith('.mmd')).sort();
