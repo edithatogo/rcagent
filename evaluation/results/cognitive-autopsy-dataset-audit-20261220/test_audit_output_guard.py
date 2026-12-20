@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import os
 import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 import audit_original_ms_train_v3 as audit
+import pytest
 
 
 def test_repository_output_is_rejected_before_creation(
@@ -17,7 +15,7 @@ def test_repository_output_is_rejected_before_creation(
 ) -> None:
     monkeypatch.setattr(audit, "REPOSITORY_ROOT", tmp_path)
     destination = tmp_path / "forbidden"
-    with pytest.raises(ValueError, match="^audit output must stay outside the repository$"):
+    with pytest.raises(ValueError, match=r"^audit output must stay outside the repository$"):
         audit.write_audit_outputs(destination, b"inventory", b"context", b"report")
     assert not destination.exists()
 
@@ -33,7 +31,9 @@ def test_existing_directory_and_inventory_bytes_are_preserved(tmp_path: Path) ->
     for name, payload in before.items():
         (destination / name).write_bytes(payload)
     with pytest.raises(FileExistsError):
-        audit.write_audit_outputs(destination, b"changed inventory", b"changed context", b"changed report")
+        audit.write_audit_outputs(
+            destination, b"changed inventory", b"changed context", b"changed report"
+        )
     assert {name: (destination / name).read_bytes() for name in before} == before
 
 
@@ -59,11 +59,14 @@ def test_wrong_pinned_bytes_fail_before_output_even_under_optimization(
 ) -> None:
     source = tmp_path / "source.csv"
     marker = b"SYNTHETIC_PRIVATE_SENTINEL"
-    source.write_bytes(marker + b"x" * (audit._EXPECTED_BYTES + size_delta - len(marker)))
+    source.write_bytes(marker + b"x" * (4_682_637 + size_delta - len(marker)))
     destination = tmp_path / "must-stay-absent"
     command = [
-        sys.executable, *(["-O"] if optimized else []),
-        str(Path(audit.__file__).resolve()), str(source), str(destination),
+        sys.executable,
+        *(["-O"] if optimized else []),
+        str(Path(audit.__file__).resolve()),
+        str(source),
+        str(destination),
     ]
     result = subprocess.run(command, check=False, capture_output=True, timeout=15)
     assert result.returncode != 0
@@ -75,7 +78,7 @@ def test_wrong_pinned_bytes_fail_before_output_even_under_optimization(
 
 def test_cli_requires_explicit_output_directory(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sys, "argv", ["audit", "missing-source.csv"])
-    with pytest.raises(ValueError, match="^invalid pinned MEDEC-MS training source$"):
+    with pytest.raises(ValueError, match=r"^invalid pinned MEDEC-MS training source$"):
         audit.main()
 
 
