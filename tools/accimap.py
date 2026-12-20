@@ -12,6 +12,7 @@ import argparse
 import html
 import json
 import math
+import re
 import sys
 from collections.abc import Iterable, Sequence
 from copy import deepcopy
@@ -737,7 +738,7 @@ def _extension_value(value: str | list[str]) -> str:
     """Match existing Track 18 JSON-token/text limits without truncation."""
     for text in [value] if isinstance(value, str) else value:
         if len(text.encode("utf-16-le")) // 2 > 2000 or any(
-            not (ord(char) in (9, 10, 13) or 32 <= ord(char) <= 0xD7FF
+            not (ord(char) in (9, 10, 13) or (32 <= ord(char) <= 0xD7FF and ord(char) != 127)
                  or 0xE000 <= ord(char) <= 0xFFFD or 0x10000 <= ord(char) <= 0x10FFFF)
             for char in text
         ):
@@ -801,8 +802,10 @@ def render_investigation_mermaid(graph: object, record: object) -> str:
     for index, edge in enumerate(sorted(object_rows(value["edges"]), key=lambda row: _text(row["edge_id"]))):
         lines.append(f"edge e{index} {names[_text(edge['from_node_id'])]} -> {names[_text(edge['to_node_id'])]} {_extension_value(_text(edge['rationale']))} kind=causal canonicalId={_extension_value(_text(edge['edge_id']))} status={_extension_value(_text(edge['status']))} evidence={_extension_value(_strings(edge['evidence_ids']))} counterevidence={_extension_value(_strings(edge['conflicting_evidence_ids']))} uncertainty={_extension_value(_text(edge['uncertainty']))}")
     output = "\n".join(lines) + "\n"
-    if len(output.encode("utf-8")) > 262144:
+    if len(output.encode("utf-8")) > 262144 or len(output.encode("utf-16-le")) // 2 > 50000:
         raise ValueError("Track 18 source limit; use the complete native flowchart view")
+    if re.search(r"%%\s*\{", output):
+        raise ValueError("Track 18 standalone directive boundary; use the complete native flowchart view")
     return output
 
 

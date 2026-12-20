@@ -91,7 +91,7 @@ def build():
         "The simulated notification preceded access.\n"
         "A synthetic demonstration reports pulse was 90 bpm."
     )
-    source_id, case_id = "source-outcome", record["case_id"]
+    source_id, case_id = "source-clock", record["case_id"]
     source = {
         "id": source_id, "version": 2, "case_id": case_id, "state": "present",
         "content": text, "fingerprint": "sha256:" + sha256(text.encode()).hexdigest(),
@@ -124,10 +124,15 @@ def build():
     }
     extraction_case = {"case_id": case_id, "permitted_view": "synthetic-d1-extraction-only", "date_order": "unknown", "sources": [source]}
     extraction, timeline = extract_case(extraction_case), assemble_timeline(timeline_case)
-    next(row for row in connected_record["sources"] if row["source_id"] == source_id)["fingerprint"] = fingerprint(text)
-    entry = next(row for row in connected_record["evidence"] if row["evidence_id"] == "evidence-outcome")
-    entry["content"] = "Synthetic notification event"
-    entry["fingerprint"] = fingerprint(entry["content"])
+    connected_record["sources"].append({
+        "source_id": source_id, "source_type": "record", "title": "Generated synthetic chronology context",
+        "fingerprint": fingerprint(text), "acquired_at": "2026-11-16T00:00:00Z",
+        "authority": "generated synthetic training fixture", "screening_state": "included",
+    })
+    connected_record["evidence"].append({
+        "evidence_id": "evidence-clock", "source_id": source_id, "content": "Synthetic notification event",
+        "fingerprint": fingerprint("Synthetic notification event"), "custody_state": "verified", "redacted": False,
+    })
     connected_record["evidence"].append({
         "evidence_id": "evidence-quantity", "source_id": source_id, "content": "90 bpm",
         "fingerprint": fingerprint("90 bpm"), "custody_state": "verified", "redacted": False,
@@ -135,7 +140,7 @@ def build():
     rebind(connected_graph, connected_record)
     observation = next(row for row in extraction["observations"] if row["text"] == "90 bpm")
     links = [
-        {"node_id": "node-outcome", "evidence_id": "evidence-outcome", "output_kind": "chronology", "item_id": "notification", "rationale": "Explicit synthetic context link, not confirmation of a delayed clinical alert."},
+        {"node_id": "node-outcome", "evidence_id": "evidence-clock", "output_kind": "chronology", "item_id": "notification", "rationale": "Separate synthetic chronology context; original outcome evidence is unchanged and this link does not confirm a delayed clinical alert."},
         {"node_id": "node-context", "evidence_id": "evidence-quantity", "output_kind": "extraction", "item_id": observation["observation_id"], "rationale": "Illustrate exact source-span binding only; this quantity does not explain the notification pathway."},
     ]
     scenarios.append({
