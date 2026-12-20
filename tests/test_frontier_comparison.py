@@ -134,6 +134,11 @@ def test_all_abstention_has_no_precision_or_recall_reward() -> None:
         assert metric["useful_abstentions"] == 4
         assert metric["critical_omissions"] == 4
     assert all(card["outcome"] == "rejected" for card in rows(result["cards"]))
+    for contrast in rows(result["contrasts"]):
+        assert contrast["generator_errors"] == 0
+        assert contrast["generator_errors_unassessed_by_failure"] == 0
+        assert contrast["conditional_miss_rate"] is None
+        assert contrast["observed_joint_error_rate"] is None
 
 
 @pytest.mark.parametrize("state", ["failed", "timeout", "invalid"])
@@ -272,3 +277,67 @@ def test_raw_comparison_budget_is_checked_before_serialisation(
     monkeypatch.setattr(frontier_comparison, "fingerprint", must_not_serialize)
     with pytest.raises(ValueError, match=ERROR):
         frontier_inputs(manifest, expected_fingerprint=frozen)
+
+
+@pytest.mark.parametrize("failure", ["failed", "timeout", "invalid", "malformed", "budget"])
+def test_failed_verifiers_leave_generator_errors_unassessed(failure: str) -> None:
+    manifest, attempts, frozen = fixture()
+    for row in attempts:
+        attempt = obj(row["attempt"])
+        if attempt["arm_id"] == "same_model_critic":
+            if failure == "malformed":
+                attempt.update(status="completed", predictions="invalid-predictions")
+            elif failure == "budget":
+                obj(row["usage"])["tokens"] = 201
+            else:
+                attempt.update(status=failure, predictions=[])
+    result = run(manifest, attempts, frozen)
+    contrast = next(row for row in rows(result["contrasts"]) if row["arm"] == "same_model_critic")
+    assert contrast["conditional_miss_rate"] == 1
+    assert contrast["generator_errors"] == 3
+    assert contrast["generator_errors_unassessed_by_failure"] == 3
+    assert contrast["joint_errors"] == 0
+    assert contrast["observed_joint_error_rate"] == 0
+    assert contrast["corrected_generator_errors"] == 0
+    assert contrast["blocked_generator_errors"] == 0
+    assert result["schema_version"] == "frontier-comparison-receipt-1.1"
+
+
+@given(
+    st.sampled_from(("same_model_critic", "diverse_verifier", "deterministic_nlp")),
+    st.tuples(
+        st.sampled_from(("completed", "abstained", "failed", "timeout", "invalid")),
+        st.sampled_from(("completed", "abstained", "failed", "timeout", "invalid")),
+        st.sampled_from(("completed", "abstained", "failed", "timeout", "invalid")),
+    ),
+)
+@settings(deadline=1000)
+def test_generator_error_categories_exhaust_the_original_denominator(
+    arm: str, states: tuple[str, str, str]
+) -> None:
+    manifest, attempts, frozen = fixture()
+    replacements = dict(zip(("a", "b", "c"), states, strict=True))
+    for row in attempts:
+        attempt = obj(row["attempt"])
+        identity = attempt["case_id"]
+        assert isinstance(identity, str)
+        if attempt["arm_id"] == arm and identity in replacements:
+            state = replacements[identity]
+            if state != "completed":
+                attempt.update(status=state, predictions=[])
+    result = run(manifest, attempts, frozen)
+    contrast = next(row for row in rows(result["contrasts"]) if row["arm"] == arm)
+    counts: list[int] = []
+    for key in (
+        "joint_errors",
+        "corrected_generator_errors",
+        "blocked_generator_errors",
+        "generator_errors_unassessed_by_failure",
+    ):
+        value = contrast[key]
+        assert type(value) is int
+        counts.append(value)
+    assert sum(counts) == contrast["generator_errors"] == 3
+    assert contrast["observed_joint_error_rate"] == pytest.approx(counts[0] / 3)
+    assert contrast["conditional_miss_rate"] == pytest.approx((counts[0] + counts[3]) / 3)
+    assert counts[3] == sum(state in ("failed", "timeout", "invalid") for state in states)

@@ -9,14 +9,18 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from tests.test_faw10_d3_decision_view import case_input
+from tests.test_interface_actions import recommendation
+from tools import frontier_assurance
 from tools.evidence_core import canonical_bytes, fingerprint
 from tools.faw10_d3_decision_view import assemble_decision_packet
 from tools.frontier_assurance import (
     compose_packet,
     public_summary,
     reconcile_packet_change,
+    recurrence_handoff,
     render_packet,
     research_handoff,
+    retrieve_opposing_evidence,
 )
 from tools.json_shapes import JsonObject, is_array, require_object
 
@@ -213,7 +217,7 @@ def test_withdrawal_invalidates_transitive_outputs_and_preserves_history() -> No
     timeline["relations"] = []
     current["labels"] = [row for row in rows(current["labels"]) if row["event_id"] != "early"]
     current_spec = specification(current)
-    current_spec["critical_event_ids"] = []
+    current_spec["critical_event_ids"] = ["early"]
     before = deepcopy((old, current))
     change = reconcile_packet_change(
         old,
@@ -273,3 +277,121 @@ def test_input_order_does_not_change_composition(order: list[str]) -> None:
         assert is_array(value)
         value.reverse()
     assert compose(case, spec, candidates()) == expected
+
+
+def test_opposing_retrieval_never_leaves_decision_view() -> None:
+    case = case_input()
+    spec = specification(case)
+    result = retrieve_opposing_evidence(
+        case,
+        spec,
+        ["Mother", "result"],
+        expected_specification_fingerprint=fingerprint(spec),
+    )
+    assert [row["event_id"] for row in rows(result["matches"])] == ["early"]
+    assert result["semantic_opposition_verified"] is False
+    assert result["external_action"] is False
+    assert "Later test result" not in str(result)
+
+
+def test_recurrence_uses_existing_effectiveness_gate() -> None:
+    case = case_input()
+    action = recommendation()
+    action["evidence_ids"] = ["early"]
+    action["status"] = "implemented"
+    action["effectiveness_state"] = "pending_evidence"
+    result = recurrence_handoff(case, action, evaluated_at="2026-12-20T00:00:00Z")
+    assert result["source_bound_observation_count"] == 1
+    assert result["effectiveness_inferred"] is False
+    assert result["causal_effect_qualified"] is False
+    action["effectiveness_state"] = "effective"
+    with pytest.raises(ValueError, match="invalid recurrence handoff"):
+        recurrence_handoff(case, action, evaluated_at="2026-12-20T00:00:00Z")
+
+
+def test_opposition_changes_invalidate_dependent_views() -> None:
+    case = case_input()
+    case["cutoff_utc"] = "2026-11-17T13:00:00Z"
+    previous = specification(case)
+    previous["opposition"] = [{"event_id": "early", "opposing_event_ids": ["late"]}]
+    current = specification(case)
+    change = reconcile_packet_change(
+        case,
+        previous,
+        candidates(),
+        case,
+        current,
+        candidates(),
+        expected_previous_fingerprint=fingerprint(previous),
+        expected_current_fingerprint=fingerprint(current),
+    )
+    assert change["invalidated_claim_ids"] == ["claim-one"]
+    assert change["invalidated_output_ids"] == ["action-one", "export-one", "view-one"]
+
+
+def test_unavailable_critical_account_remains_a_missing_obligation() -> None:
+    case = case_input()
+    spec = specification(case)
+    spec["critical_event_ids"] = ["early", "unavailable-account"]
+    result = compose(case, spec, candidates())
+    assert result["status"] == "incomplete"
+    assert result["useful_coverage"] == 0.5
+    assert result["unavailable_critical_event_ids"] == ["unavailable-account"]
+    handoff = research_handoff(
+        case,
+        spec,
+        candidates(),
+        evidence_budget=1,
+        expected_specification_fingerprint=fingerprint(spec),
+    )
+    assert rows(handoff["proposed_questions"])[0]["event_id"] == "unavailable-account"
+    reduced = specification(case)
+    with pytest.raises(ValueError, match="retain unavailable critical obligations"):
+        reconcile_packet_change(
+            case,
+            spec,
+            candidates(),
+            case,
+            reduced,
+            candidates(),
+            expected_previous_fingerprint=fingerprint(spec),
+            expected_current_fingerprint=fingerprint(reduced),
+        )
+
+
+def test_output_bounds_apply_before_specification_serialisation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    case = case_input()
+    spec = specification(case)
+    spec["outputs"] = rows(spec["outputs"]) * 22
+    expected = fingerprint(spec)
+
+    def unexpected_fingerprint(value: object) -> str:
+        raise AssertionError("unvalidated specification reached serialisation")
+
+    monkeypatch.setattr(frontier_assurance, "fingerprint", unexpected_fingerprint)
+    with pytest.raises(ValueError, match="invalid frontier assurance input"):
+        compose_packet(case, spec, candidates(), expected_specification_fingerprint=expected)
+
+
+def test_received_result_is_rejected_before_serialisation(monkeypatch: pytest.MonkeyPatch) -> None:
+    case = case_input()
+    spec = specification(case)
+    received: JsonObject = {"unexpected": []}
+    original = canonical_bytes
+
+    def bounded_serialisation(value: object) -> bytes:
+        if value is received:
+            raise AssertionError("unvalidated result reached serialisation")
+        return original(value)
+
+    monkeypatch.setattr(frontier_assurance, "canonical_bytes", bounded_serialisation)
+    with pytest.raises(ValueError, match="invalid or stale frontier packet"):
+        render_packet(
+            case,
+            spec,
+            candidates(),
+            received,
+            expected_specification_fingerprint=fingerprint(spec),
+        )

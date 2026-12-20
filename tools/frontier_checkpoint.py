@@ -32,10 +32,15 @@ def _project(stage: str, case: object) -> JsonObject:
     if stage == "D0":
         return {"accepted": inspect_case(case)["status"] == "accepted"}
     if stage == "D1":
-        return {"observations": sorted([
-            {key: row[key] for key in ("text", "kind", "status", "normalized", "polarity")}
-            for row in extract_case(case)["observations"]
-        ], key=canonical_bytes)}
+        return {
+            "observations": sorted(
+                [
+                    {key: row[key] for key in ("text", "kind", "status", "normalized", "polarity")}
+                    for row in extract_case(case)["observations"]
+                ],
+                key=canonical_bytes,
+            )
+        }
     if stage == "D2":
         timeline = assemble_timeline(case)
         orders: list[list[str]] = []
@@ -46,14 +51,20 @@ def _project(stage: str, case: object) -> JsonObject:
                 elif pair["order"] == "after":
                     orders.append([pair["right_event_id"], pair["left_event_id"]])
         return {
-            "event_time": {row["id"]: {key: row["event_time"][key] for key in ("status", "windows")} for row in timeline["events"]},
-            "orders": sorted(orders), "consistency": timeline["consistency"]["status"],
+            "event_time": {
+                row["id"]: {key: row["event_time"][key] for key in ("status", "windows")}
+                for row in timeline["events"]
+            },
+            "orders": sorted(orders),
+            "consistency": timeline["consistency"]["status"],
         }
     packet = assemble_decision_packet(case)
     return {
         "visible_event_ids": sorted(row["event_id"] for row in packet["events"]),
         "family_concern_event_ids": sorted(packet["family_concern_event_ids"]),
-        "event_time_status": {row["event_id"]: row["event_time"]["status"] for row in packet["events"]},
+        "event_time_status": {
+            row["event_id"]: row["event_time"]["status"] for row in packet["events"]
+        },
     }
 
 
@@ -76,7 +87,9 @@ def _atoms(stage: str, projection: JsonObject) -> tuple[Counter[str], Counter[st
         if not observations:
             add("no_explicit_observation", uncertain=True)
     elif stage == "D2":
-        for identity, value in require_object(projection["event_time"], context="clock projection").items():
+        for identity, value in require_object(
+            projection["event_time"], context="clock projection"
+        ).items():
             clock = require_object(value, context="clock")
             add([identity, clock], uncertain=clock["status"] != "known")
         orders = projection["orders"]
@@ -84,7 +97,10 @@ def _atoms(stage: str, projection: JsonObject) -> tuple[Counter[str], Counter[st
             raise ValueError("invalid checkpoint orders")
         for order in orders:
             add(["before", order])
-        add(["consistency", projection["consistency"]], uncertain=projection["consistency"] == "inconsistent")
+        add(
+            ["consistency", projection["consistency"]],
+            uncertain=projection["consistency"] == "inconsistent",
+        )
     else:
         visible = projection["visible_event_ids"]
         concerns = projection["family_concern_event_ids"]
@@ -94,7 +110,9 @@ def _atoms(stage: str, projection: JsonObject) -> tuple[Counter[str], Counter[st
             add(["visible", identity])
         for identity in concerns:
             add(["concern", identity])
-        for identity, status in require_object(projection["event_time_status"], context="event status").items():
+        for identity, status in require_object(
+            projection["event_time_status"], context="event status"
+        ).items():
             add([identity, status], uncertain=status != "known")
         if not visible:
             add("no_entitled_event", uncertain=True)
@@ -110,7 +128,10 @@ def evaluate_checkpoint(raw: bytes, *, expected_sha256: str) -> JsonObject:
     if type(raw) is not bytes or len(raw) > 1_048_576 or sha256(raw).hexdigest() != expected_sha256:
         raise ValueError("checkpoint oracle fingerprint mismatch")
     oracle = strict_decode(raw, max_bytes=1_048_576)
-    if oracle.get("schema_version") != "frontier-checkpoint-b-oracle-1.0" or oracle.get("data_class") != "generated_synthetic":
+    if (
+        oracle.get("schema_version") != "frontier-checkpoint-b-oracle-1.0"
+        or oracle.get("data_class") != "generated_synthetic"
+    ):
         raise ValueError("invalid synthetic checkpoint oracle")
     cases = _rows(oracle.get("cases"))
     if not cases:
@@ -120,13 +141,23 @@ def evaluate_checkpoint(raw: bytes, *, expected_sha256: str) -> JsonObject:
     results: list[JsonObject] = []
     for row in cases:
         identity, family, stage = row.get("id"), row.get("family_id"), row.get("stage")
-        if type(identity) is not str or not identity or identity in identities or type(family) is not str or not family or type(stage) is not str or stage not in STAGES:
+        if (
+            type(identity) is not str
+            or not identity
+            or identity in identities
+            or type(family) is not str
+            or not family
+            or type(stage) is not str
+            or stage not in STAGES
+        ):
             raise ValueError("invalid checkpoint case identity")
         identities.add(identity)
-        expected = require_object(row.get("expected"), context="expected projection")
+        expected: JsonObject = require_object(row.get("expected"), context="expected projection")
         # Sorting list-valued observations does not change literal labels.
         if stage == "D1":
-            expected = {"observations": sorted(_rows(expected["observations"]), key=canonical_bytes)}
+            expected = {
+                "observations": sorted(_rows(expected["observations"]), key=canonical_bytes)
+            }
         wanted, unknown = _atoms(stage, expected)
         counter = stages[stage]
         counter["cases"] += 1
@@ -139,7 +170,7 @@ def evaluate_checkpoint(raw: bytes, *, expected_sha256: str) -> JsonObject:
             observed, abstained = _atoms(stage, actual)
         except (ValueError, TypeError, KeyError, RecursionError, OverflowError) as exc:
             error = type(exc).__name__
-            observed, abstained = Counter(), Counter()
+            observed, abstained = Counter[str](), Counter[str]()
             counter["execution_failures"] += 1
         counter["asserted_targets"] += observed.total()
         counter["uncertain_targets"] += abstained.total()
@@ -149,22 +180,72 @@ def evaluate_checkpoint(raw: bytes, *, expected_sha256: str) -> JsonObject:
         counter["correct_uncertainty"] += (unknown & abstained).total()
         matched = actual is not None and canonical_bytes(actual) == canonical_bytes(expected)
         counter["matched_cases"] += matched
-        results.append({"id": identity, "family_id": family, "stage": stage, "matched": matched, "execution_error": error, "expected": expected, "actual": actual})
+        results.append(
+            {
+                "id": identity,
+                "family_id": family,
+                "stage": stage,
+                "matched": matched,
+                "execution_error": error,
+                "expected": expected,
+                "actual": actual,
+            }
+        )
     summaries: dict[str, JsonObject] = {}
     for stage, counts in stages.items():
-        counts_dict: JsonObject = {key: counts[key] for key in ("cases", "matched_cases", "execution_failures", "expected_asserted_targets", "expected_uncertain_targets", "asserted_targets", "uncertain_targets", "true_positive", "false_positive", "false_negative", "correct_uncertainty")}
-        counts_dict.update({
-            "precision": counts["true_positive"] / counts["asserted_targets"] if counts["asserted_targets"] else None,
-            "recall": counts["true_positive"] / counts["expected_asserted_targets"] if counts["expected_asserted_targets"] else None,
-            "useful_abstention": counts["correct_uncertainty"] / counts["expected_uncertain_targets"] if counts["expected_uncertain_targets"] else None,
-        })
+        counts_dict: JsonObject = {
+            key: counts[key]
+            for key in (
+                "cases",
+                "matched_cases",
+                "execution_failures",
+                "expected_asserted_targets",
+                "expected_uncertain_targets",
+                "asserted_targets",
+                "uncertain_targets",
+                "true_positive",
+                "false_positive",
+                "false_negative",
+                "correct_uncertainty",
+            )
+        }
+        counts_dict.update(
+            {
+                "precision": counts["true_positive"] / counts["asserted_targets"]
+                if counts["asserted_targets"]
+                else None,
+                "recall": counts["true_positive"] / counts["expected_asserted_targets"]
+                if counts["expected_asserted_targets"]
+                else None,
+                "useful_abstention": counts["correct_uncertainty"]
+                / counts["expected_uncertain_targets"]
+                if counts["expected_uncertain_targets"]
+                else None,
+            }
+        )
         summaries[stage] = counts_dict
     receipt: JsonObject = {
-        "schema_version": "frontier-checkpoint-b-report-1.0", "oracle_sha256": expected_sha256,
-        "attempted_cases": len(cases), "matched_cases": sum(counts["matched_cases"] for counts in stages.values()),
-        "stages": summaries, "cases": results, "empirical_holdout_qualified": False, "clinical_qualification": "none",
+        "schema_version": "frontier-checkpoint-b-report-1.0",
+        "oracle_sha256": expected_sha256,
+        "attempted_cases": len(cases),
+        "matched_cases": sum(counts["matched_cases"] for counts in stages.values()),
+        "stages": summaries,
+        "cases": results,
+        "empirical_holdout_qualified": False,
+        "clinical_qualification": "none",
         "measurement_scope": "literal_synthetic_projection_targets_not_population_performance",
-        "implementation_fingerprints": {path: sha256((ROOT / path).read_bytes()).hexdigest() for path in ("tools/frontier_checkpoint.py", "tools/faw07_d0_demo.py", "tools/faw08_d1_extraction.py", "tools/faw09_d2_timeline.py", "tools/faw09_d2_clock.py", "tools/faw10_d3_decision_view.py", "uv.lock")},
+        "implementation_fingerprints": {
+            path: sha256((ROOT / path).read_bytes()).hexdigest()
+            for path in (
+                "tools/frontier_checkpoint.py",
+                "tools/faw07_d0_demo.py",
+                "tools/faw08_d1_extraction.py",
+                "tools/faw09_d2_timeline.py",
+                "tools/faw09_d2_clock.py",
+                "tools/faw10_d3_decision_view.py",
+                "uv.lock",
+            )
+        },
     }
     receipt["receipt_fingerprint"] = fingerprint(receipt)
     return receipt

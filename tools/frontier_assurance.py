@@ -11,14 +11,17 @@ import re
 from graphlib import TopologicalSorter
 
 from tools.evidence_core import canonical_bytes, fingerprint
+from tools.faw09_d2_timeline import assemble_timeline
 from tools.faw10_d3_decision_view import (
     D3Packet,
     DecisionEvent,
     assemble_decision_packet,
     render_decision_packet,
+    retrieve_decision_evidence,
     verify_decision_claim,
 )
-from tools.json_shapes import JsonObject, is_array, require_object
+from tools.interface_actions import validate_recommendation
+from tools.json_shapes import JsonObject, is_array, is_object, require_object
 
 ERROR = "invalid frontier assurance input"
 MAX_CLAIMS = 32
@@ -76,8 +79,9 @@ def _specification(value: object, packet: D3Packet, expected: str) -> JsonObject
     if type(limit) is not int or not 0 <= limit <= 2:
         raise ValueError(ERROR)
     visible = {event["event_id"] for event in packet["events"]}
-    if not set(_ids(spec["critical_event_ids"], 16)) <= visible:
-        raise ValueError(ERROR)
+    # Obligations may remain missing after withdrawal. This does not assert
+    # that an invisible event exists or is entitled.
+    _ids(spec["critical_event_ids"], 32)
     seen: set[str] = set()
     for value in _array(spec["opposition"], 16):
         row = _fields(value, {"event_id", "opposing_event_ids"})
@@ -92,6 +96,7 @@ def _specification(value: object, packet: D3Packet, expected: str) -> JsonObject
         ):
             raise ValueError(ERROR)
         seen.add(identity)
+    _outputs(spec["outputs"], None)
     # Caller-held hash binds inventory and budget; independent authorship
     # evidence remains in the frozen study/fixture receipt.
     if type(expected) is not str or fingerprint(spec) != expected:
@@ -137,8 +142,8 @@ def _claim(case: object, packet: D3Packet, value: object, repair_limit: int) -> 
     }
 
 
-def _outputs(value: object, claims: list[JsonObject]) -> list[JsonObject]:
-    claim_map = {_text(row["claim_id"]): row for row in claims}
+def _outputs(value: object, claims: list[JsonObject] | None) -> list[JsonObject]:
+    claim_map = {_text(row["claim_id"]): row for row in claims or []}
     outputs: dict[str, JsonObject] = {}
     dependencies: dict[str, set[str]] = {}
     for item in _array(value, MAX_OUTPUTS):
@@ -152,7 +157,9 @@ def _outputs(value: object, claims: list[JsonObject]) -> list[JsonObject]:
             raise ValueError(ERROR)
         claim_ids = _ids(row["claim_ids"], MAX_CLAIMS)
         parent_ids = _ids(row["depends_on"])
-        if not set(claim_ids) <= set(claim_map) or not (claim_ids or parent_ids):
+        if (claims is not None and not set(claim_ids) <= set(claim_map)) or not (
+            claim_ids or parent_ids
+        ):
             raise ValueError(ERROR)
         outputs[identity] = {
             "id": identity,
@@ -163,7 +170,10 @@ def _outputs(value: object, claims: list[JsonObject]) -> list[JsonObject]:
         dependencies[identity] = set(parent_ids)
     if any(not parents <= set(outputs) for parents in dependencies.values()):
         raise ValueError(ERROR)
-    for identity in TopologicalSorter(dependencies).static_order():
+    order = list(TopologicalSorter(dependencies).static_order())
+    if claims is None:
+        return [outputs[identity] for identity in sorted(outputs)]
+    for identity in order:
         row = outputs[identity]
         linked_claims = [claim_map[cid] for cid in _ids(row["claim_ids"])]
         linked_outputs = [outputs[oid] for oid in _ids(row["depends_on"])]
@@ -200,33 +210,74 @@ def _compose(case: object, specification: object, candidates: object, expected: 
         raise ValueError(ERROR)
     claims.sort(key=lambda row: _text(row["claim_id"]))
     visible = {event["event_id"]: event for event in packet["events"]}
+    # Native D3 summaries retain scoped clock IDs but not their source spans.
+    # Select only those admitted D2 bindings; unentitled/future clocks and full
+    # source text never enter this assurance identity or its emitted packet.
+    timeline = assemble_timeline(require_object(case, context="case")["timeline"])
+    clocks = {clock["id"]: clock for clock in timeline["clock_assertions"]}
+    support = {
+        event["event_id"]: [
+            {"binding_id": clocks[cid]["binding_id"], "evidence": clocks[cid]["evidence"]}
+            for cid in sorted(
+                {
+                    cid
+                    for clock in (
+                        event["event_time"],
+                        event["recording_time"],
+                        event["availability"],
+                    )
+                    for cid in clock["assertion_ids"]
+                }
+            )
+        ]
+        for event in packet["events"]
+    }
     represented = {
         _text(require_object(claim["event"], context="event")["event_id"])
         for claim in claims
         if claim["event"] is not None
     }
     opposing_ids: set[str] = set()
+    opposition: dict[str, list[str]] = {}
     for value in _array(spec["opposition"], 16):
         row = require_object(value, context="opposition")
+        opposition[_text(row["event_id"])] = _ids(row["opposing_event_ids"], 16)
         if row["event_id"] in represented:
             opposing_ids.update(_ids(row["opposing_event_ids"], 16))
-    required = set(_ids(spec["critical_event_ids"], 16)) | set(packet["family_concern_event_ids"])
+    for claim in claims:
+        event = claim["event"]
+        if event is not None:
+            identity = _text(require_object(event, context="event")["event_id"])
+            opposing = opposition.get(identity, [])
+            claim["content_fingerprint"] = fingerprint(
+                {
+                    "event": event,
+                    "opposition": [visible[eid] for eid in opposing],
+                    "clock_support": {eid: support[eid] for eid in [identity, *opposing]},
+                }
+            )
+    required = set(_ids(spec["critical_event_ids"], 32)) | set(packet["family_concern_event_ids"])
     omitted = sorted(required - represented - opposing_ids)
     admitted_count = sum(claim["status"] == "admitted_quote" for claim in claims)
     receipt: JsonObject = {
         "schema_version": "frontier-packet-1.0",
-        "status": "awaiting_authorised_review" if admitted_count and not omitted else "incomplete",
+        "status": "awaiting_authorised_review"
+        if admitted_count == len(claims) and admitted_count and not omitted
+        else "incomplete",
         "case_id": packet["case_id"],
         "recipient_id": packet["recipient_id"],
         "cutoff_utc": packet["cutoff_utc"],
         "data_class": "generated_synthetic",
         "view_fingerprint": packet["view_fingerprint"],
+        "scoped_clock_support_fingerprint": fingerprint(support),
         "specification_fingerprint": expected,
         "claims": claims,
         "opposing_evidence": [visible[identity] for identity in sorted(opposing_ids)],
         "opposition_basis": "caller-declared-not-semantic-adjudication",
         "critical_inventory_basis": "caller-frozen-plus-all-visible-family-concerns",
         "omitted_critical_event_ids": omitted,
+        "critical_obligation_event_ids": sorted(required),
+        "unavailable_critical_event_ids": sorted(required - set(visible)),
         "useful_coverage": (len(required) - len(omitted)) / len(required) if required else None,
         "admitted_claim_count": admitted_count,
         "outputs": _outputs(spec["outputs"], claims),
@@ -280,11 +331,29 @@ def render_packet(
         expected_specification_fingerprint=expected_specification_fingerprint,
     )
     try:
-        if canonical_bytes(result) != canonical_bytes(expected):
+        if not _matches_replay(result, expected):
             raise ValueError("stale packet")
     except (ValueError, TypeError, RecursionError):
         raise ValueError("invalid or stale frontier packet") from None
     return canonical_bytes(expected).decode("utf-8")
+
+
+def _matches_replay(received: object, expected: object) -> bool:
+    """Traverse only the bounded replay shape before serialising trusted output."""
+    if type(received) is not type(expected):
+        return False
+    if is_object(expected) and is_object(received):
+        return (
+            len(received) == len(expected)
+            and all(type(key) is str for key in received)
+            and received.keys() == expected.keys()
+            and all(_matches_replay(received[key], value) for key, value in expected.items())
+        )
+    if is_array(expected) and is_array(received):
+        return len(received) == len(expected) and all(
+            _matches_replay(item, wanted) for item, wanted in zip(received, expected, strict=True)
+        )
+    return received == expected
 
 
 def public_summary(
@@ -348,6 +417,12 @@ def reconcile_packet_change(
     )
     if any(previous[key] != current[key] for key in ("case_id", "recipient_id", "cutoff_utc")):
         raise ValueError("packet changes require the same case recipient and cutoff")
+    current_visible = {
+        event["event_id"] for event in assemble_decision_packet(current_case)["events"]
+    }
+    lost_obligations = set(_ids(previous["critical_obligation_event_ids"], 48)) - current_visible
+    if not lost_obligations <= set(_ids(current["critical_obligation_event_ids"], 48)):
+        raise ValueError("packet changes must retain unavailable critical obligations")
 
     def changes(category: str, key: str) -> tuple[list[str], list[str]]:
         old = {
@@ -374,12 +449,17 @@ def reconcile_packet_change(
         "previous_receipt": previous["receipt_fingerprint"],
         "current_receipt": current["receipt_fingerprint"],
         "source_change_kind": "source_or_entitlement_change"
-        if previous["view_fingerprint"] != current["view_fingerprint"]
+        if any(
+            previous[key] != current[key]
+            for key in ("view_fingerprint", "scoped_clock_support_fingerprint")
+        )
         else "same_view_review_change",
         "invalidated_claim_ids": invalid_claims,
         "invalidated_output_ids": invalid_outputs,
         "unchanged_claim_ids": unchanged_claims,
         "unchanged_output_ids": unchanged_outputs,
+        "unavailable_critical_event_ids": current["unavailable_critical_event_ids"],
+        "current_packet_status": current["status"],
         "history_preserved": True,
         "requires_authorised_review": True,
         "external_action": False,
@@ -413,7 +493,7 @@ def research_handoff(
     rendered = render_decision_packet(case, packet)
     questions: list[JsonObject] = [
         {"event_id": identity, "reason": "critical_account_not_represented"}
-        for identity in _ids(receipt["omitted_critical_event_ids"], 16)
+        for identity in _ids(receipt["omitted_critical_event_ids"], 48)
     ]
     for event in packet["events"]:
         if event["event_time"]["status"] != "known":
@@ -432,6 +512,90 @@ def research_handoff(
         "process_conformance_qualified": False,
         "effectiveness_inferred": False,
         "replication_qualification_transferred": False,
+        "external_action": False,
+    }
+    result["receipt_fingerprint"] = fingerprint(result)
+    return result
+
+
+def retrieve_opposing_evidence(
+    case: object,
+    specification: object,
+    queries: object,
+    *,
+    expected_specification_fingerprint: str,
+) -> JsonObject:
+    """Run caller-chosen opposing searches through scoped D3 lexical retrieval.
+
+    A hit is a candidate account, not a verified semantic contradiction. Search
+    never broadens the case, recipient, cutoff or external acquisition boundary.
+    """
+    try:
+        packet = assemble_decision_packet(case)
+        _specification(specification, packet, expected_specification_fingerprint)
+        searches = [_text(query, identifier=False) for query in _array(queries, 8)]
+        if not searches or any(len(query) > 128 for query in searches):
+            raise ValueError(ERROR)
+        matches = {
+            event["event_id"]: event
+            for query in searches
+            for event in retrieve_decision_evidence(case, packet, query)
+        }
+    except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+        raise ValueError(ERROR) from None
+    result: JsonObject = {
+        "schema_version": "frontier-opposing-retrieval-1.0",
+        "view_fingerprint": packet["view_fingerprint"],
+        "query_fingerprints": [fingerprint(query) for query in searches],
+        "matches": [matches[identity] for identity in sorted(matches)],
+        "semantic_opposition_verified": False,
+        "retrieval_scope": "caller-chosen-literal-queries-in-decision-view",
+        "external_action": False,
+    }
+    result["receipt_fingerprint"] = fingerprint(result)
+    return result
+
+
+def recurrence_handoff(
+    case: object,
+    action: object,
+    *,
+    evaluated_at: str,
+    effectiveness_review: object = None,
+    effectiveness_approval: object = None,
+    effectiveness_records: object = None,
+) -> JsonObject:
+    """Bind recurrence observations through the native action-effectiveness gate.
+
+    A referenced account is not proof of a recurrent mechanism or causal effect.
+    The existing action contract retains outcome, balancing and authority checks.
+    """
+    try:
+        packet = assemble_decision_packet(case)
+        record = require_object(action, context="action")
+        if validate_recommendation(
+            record,
+            effectiveness_review=effectiveness_review,
+            effectiveness_approval=effectiveness_approval,
+            effectiveness_records=effectiveness_records,
+            evaluated_at=evaluated_at,
+        ):
+            raise ValueError(ERROR)
+        identities = _ids(record["evidence_ids"], 16)
+        if not identities or not set(identities) <= {
+            event["event_id"] for event in packet["events"]
+        }:
+            raise ValueError(ERROR)
+    except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+        raise ValueError("invalid recurrence handoff") from None
+    result: JsonObject = {
+        "schema_version": "frontier-recurrence-handoff-1.0",
+        "view_fingerprint": packet["view_fingerprint"],
+        "action_fingerprint": fingerprint(record),
+        "source_bound_observation_count": len(identities),
+        "native_effectiveness_state": record["effectiveness_state"],
+        "effectiveness_inferred": False,
+        "causal_effect_qualified": False,
         "external_action": False,
     }
     result["receipt_fingerprint"] = fingerprint(result)

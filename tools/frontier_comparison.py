@@ -374,6 +374,12 @@ def _scores(native: JsonObject, slots: dict[tuple[str, str, str], _Slot]) -> Jso
 
 
 def _contrasts(plan: _Plan, slots: dict[tuple[str, str, str], _Slot]) -> list[JsonObject]:
+    """Retain every generator error, including unassessed failed checks.
+
+    Conditional miss conservatively counts joint errors plus failed assessment;
+    the observed joint-error rate counts only wrong outputs. Both use the full
+    generator-error denominator.
+    """
     result: list[JsonObject] = []
     for arm in ROLES[1:]:
         paired = [
@@ -383,6 +389,11 @@ def _contrasts(plan: _Plan, slots: dict[tuple[str, str, str], _Slot]) -> list[Js
         ]
         errors = sum(base.error for _, base, _ in paired)
         joint = sum(base.error and checked.error for _, base, checked in paired)
+        blocked = sum(base.error and checked.abstained for _, base, checked in paired)
+        corrected = sum(base.error and checked.correct for _, base, checked in paired)
+        unassessed = sum(base.error and checked.failed for _, base, checked in paired)
+        if joint + blocked + corrected + unassessed != errors:
+            raise ValueError(_ERROR)
         families: dict[str, list[tuple[_Slot, _Slot]]] = {}
         for identity, base, checked in paired:
             family = _text(plan.cases[identity]["root_family_id"])
@@ -397,13 +408,12 @@ def _contrasts(plan: _Plan, slots: dict[tuple[str, str, str], _Slot]) -> list[Js
                 "arm": arm,
                 "generator_errors": errors,
                 "joint_errors": joint,
-                "conditional_miss_rate": joint / errors if errors else None,
-                "blocked_generator_errors": sum(
-                    base.error and checked.abstained for _, base, checked in paired
-                ),
-                "corrected_generator_errors": sum(
-                    base.error and checked.correct for _, base, checked in paired
-                ),
+                "observed_joint_error_rate": joint / errors if errors else None,
+                "generator_errors_unassessed_by_failure": unassessed,
+                "conditional_miss_rate": (joint + unassessed) / errors if errors else None,
+                "conditional_miss_rate_basis": "observed_joint_errors_plus_unassessed_failures",
+                "blocked_generator_errors": blocked,
+                "corrected_generator_errors": corrected,
                 "false_blocking": sum(
                     base.correct and checked.abstained for _, base, checked in paired
                 ),
@@ -465,7 +475,7 @@ def compare_frontier_attempts(
         slots = _slots(plan, native, attempts)
         scores = _scores(native, slots)
         result: JsonObject = {
-            "schema_version": "frontier-comparison-receipt-1.0",
+            "schema_version": "frontier-comparison-receipt-1.1",
             "scope": "visible-synthetic-labelled-slot-contract",
             "design_fingerprint": plan.frozen,
             "observations_fingerprint": observed,
