@@ -89,3 +89,16 @@ script. Preserve that failure and its exact false-positive review separately
 from later scans of unrelated changes. The shared scanner accepts only its
 central exact-finding registry; repository allowlists cannot resolve the issue.
 Avoid concurrent edits to that registry while another active integrator owns it.
+
+
+## Supplemental receiving panel
+
+The three-role panel in
+`evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-panel/record.json`
+records explicit acceptance, evidence-integrity and safety/privacy submissions
+for input `1806c4820492dd77e50dc1574fdec90ccca3d598`. Both existing technical
+review SHAs, all 48 scientific sources, the complete 23-file bundle and both
+frozen plans remain unchanged. The record-only follow-up creates a new prepared
+head; obtain actual successful CI on that head before any authorization-only
+child and refresh the unique workflow run number immediately before choosing
+it. This panel does not authorize calls or reserve a counter.
