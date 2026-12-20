@@ -31,6 +31,16 @@ function object(value: unknown): value is Record<string, unknown> {
 
 function fail(message: string): never { throw new Error(`Canonical view: ${message}`); }
 
+function identityText(value: unknown, label: string): string {
+  if (typeof value !== 'string' || !value.trim() || value.length > 128) fail(`${label} is invalid`);
+  return value;
+}
+
+function fingerprintText(value: unknown): string {
+  if (typeof value !== 'string' || !HASH.test(value)) fail('fingerprint is invalid');
+  return value;
+}
+
 /** Bound depth and preserve only ordinary JSON values before serialising untrusted input. */
 function json(value: unknown, depth = 0, ancestors = new Set<object>()): void {
   if (depth > 32) fail('JSON nesting exceeds limit');
@@ -68,16 +78,18 @@ export async function validateCanonicalView(input: unknown): Promise<CanonicalVi
   if (!object(value) || Object.keys(value).sort().join('|') !== FIELDS.join('|')) fail('fields are invalid');
   if (new TextEncoder().encode(JSON.stringify(value)).length > MAX_BYTES) fail('payload exceeds byte limit');
   if (value.schema_version !== 'investigation-view-1' || value.data_class !== 'generated_synthetic') fail('unsupported schema or data class');
-  for (const key of ['method', 'profile']) {
-    if (typeof value[key] !== 'string' || !value[key].trim() || value[key].length > 128) fail('method or profile is invalid');
-  }
-  for (const key of ['record_fingerprint', 'input_fingerprint', 'view_fingerprint']) {
-    if (typeof value[key] !== 'string' || !HASH.test(value[key])) fail('fingerprint is invalid');
-  }
+  const method = identityText(value.method, 'method');
+  const profile = identityText(value.profile, 'profile');
+  const recordFingerprint = fingerprintText(value.record_fingerprint);
+  const inputFingerprint = fingerprintText(value.input_fingerprint);
+  const viewFingerprint = fingerprintText(value.view_fingerprint);
   if (typeof value.mermaid !== 'string' || new TextEncoder().encode(value.mermaid).length > LIMITS.sourceBytes) fail('diagram source is invalid or oversized');
   if (typeof value.reading_json !== 'string' || !object(value.reading)) fail('reading record is invalid');
-  if (!Array.isArray(value.limitations) || value.limitations.length > 64 ||
-      !value.limitations.every((item: unknown) => typeof item === 'string' && item.trim() && item.length <= 2_000)) fail('limitations are invalid');
+  if (!Array.isArray(value.limitations) || value.limitations.length > 64) fail('limitations are invalid');
+  const limitations = value.limitations.map((item: unknown) => {
+    if (typeof item !== 'string' || !item.trim() || item.length > 2_000) fail('limitations are invalid');
+    return item;
+  });
   let reading: unknown;
   try { reading = JSON.parse(value.reading_json); } catch { fail('reading_json is invalid'); }
   json(reading);
@@ -85,9 +97,14 @@ export async function validateCanonicalView(input: unknown): Promise<CanonicalVi
   const envelope = Object.fromEntries(Object.keys(value).sort().filter(key => key !== 'reading' && key !== 'view_fingerprint').map(key => [key, value[key]]));
   const bytes = new TextEncoder().encode(JSON.stringify(envelope));
   const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
-  if (value.view_fingerprint !== `sha256:${digest}`) fail('content fingerprint mismatch');
+  if (viewFingerprint !== `sha256:${digest}`) fail('content fingerprint mismatch');
   // This checked snapshot was detached before the asynchronous digest operation.
-  return value as CanonicalView;
+  return {
+    schema_version: value.schema_version, method, profile,
+    record_fingerprint: recordFingerprint, input_fingerprint: inputFingerprint,
+    data_class: value.data_class, mermaid: value.mermaid,
+    reading, reading_json: value.reading_json, limitations, view_fingerprint: viewFingerprint,
+  };
 }
 
 /** Generated native flowcharts are the only additional syntax admitted by this host. */

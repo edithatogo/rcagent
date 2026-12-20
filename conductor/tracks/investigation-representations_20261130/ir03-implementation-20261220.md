@@ -123,3 +123,11 @@ merging. No branch pruning, software release, privacy admission or clinical
 qualification is authorised or claimed. IR03 acceptance is limited to the
 actual passing source/fixture/configuration evidence; other IR leaves stay
 open until their own canonical and rendering qualification is demonstrated.
+
+## Subsequent Node execution and source-review closure
+
+All three original review roles closed their residual Python source findings at 816292697327f6a2c497944eb08241744573383d. A later actual Node build found TS2352 in the canonical host's structural cast. The repair constructs the checked typed result from guarded fields, preserving the detached snapshot and exact reading semantics; no type suppression or dependency change was used.
+
+On the base commit plus repaired host blob 48a74625e70f9575df0be2f9cd5132e0ce3f881c (tree b25770f98016c780516198045e8e81a3c71b0c39), the package build, strict browser-entry type check and Node coverage gate passed: 538 cases, zero failures/skips; 99.09% line, 91.92% branch and 99.81% function coverage. The existing thresholds remained unchanged. The repaired host itself measured 99.17% / 93.85% / 100%. These are Node/JSDOM and parser checks, not actual browser geometry.
+
+Runtime: Node24.24.0, npm11.21.3, locked TypeScript7.0.2 and Mermaid12.4.0. Locked npm installation used --ignore-scripts and a task-local cache. The package engine requests Node26.15.0, while the existing hosted workflow uses24.23.0; npm emitted an engine warning. This difference remains an explicit limitation and no engine/dependency policy was changed. Genuine hosted execution and full repository validation remain pending; the host guard was not bypassed.
