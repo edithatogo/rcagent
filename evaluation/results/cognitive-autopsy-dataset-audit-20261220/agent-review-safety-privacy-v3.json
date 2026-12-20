@@ -1,0 +1,100 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "medec-original-ms-safety-privacy-20261220-v3-226fce",
+  "prior_review_blobs": [
+    "a2229b60e510ed7d8dc484c986c9a239c0ad16a7",
+    "f723a975f2810bb62fd02e3655890e1925eef3fd"
+  ],
+  "repository": "edithatogo/rcagent",
+  "pull_request": 300,
+  "reviewed_head_sha": "226fce6912597c0f0c223f38ff396d0ebc3cb234",
+  "reviewed_tree_sha": "dd4c8d734b6df96f05e8c5336c693aecbe7aeea7",
+  "role": "safety_privacy",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/scoring",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "Agent review; not independent human review",
+    "related_authorship": "Reviewer authored corrected-release PR311, which adapts earlier original-audit logic and uses the analogous private-output pattern. Reviewer did not author this original-release v3. This relationship limits independence from shared design; this receipt records a separate inspection of exact v3 source and tests."
+  },
+  "instructions": "Inspect versioned v3 private-output repair and concrete typing against preserved v2. Check outside-repository destination, complete guard-before-write behavior, new-only private outputs, generic diagnostics, full original-release row accounting, historical evidence preservation and declarations versus author-observed runtime. Do not edit reviewed code, access raw source, rerun studies, merge or upgrade scientific admission.",
+  "files": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v3.py",
+      "blob_sha": "72e9f5efc3aefa089f0e84a81b9927f8fb68b744"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/test_audit_output_guard.py",
+      "blob_sha": "0cae4580fe637027217eae7b8d891a4d9859a881"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/validation-output-v3.json",
+      "blob_sha": "be62f1b7cb1fbab8585d9c8719a7e8a61bc920c8"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train-v3.json",
+      "blob_sha": "22d08a5783313b0056cf78e4868e09922e782174"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v2.py",
+      "blob_sha": "1764a539f069adfb22117f5d00d877dacb061a1d",
+      "observation": "Refetched at reviewed v3 head and content compared equal to the prior v2 blob."
+    }
+  ],
+  "findings": [
+    {
+      "id": "DATA-SP-02",
+      "severity": "P2",
+      "status": "resolved_in_reviewed_v3",
+      "description": "Historical v2 selects derived output paths beside the source without repository exclusion or overwrite refusal. Exact v3 requires an explicit new destination whose resolved path is outside the repository, creates that directory at0700, and exclusively creates all three0600 files after complete source verification and final recheck.",
+      "limits": "Prior observed private-scratch acquisition/audit receipts remain valid. The latent historical writer boundary does not establish an observed overwrite or disclosure."
+    }
+  ],
+  "inspected_boundaries": [
+    "Resolved destination is checked before mkdir, parents are not auto-created, existing directories are rejected, and os.O_EXCL prevents replacing an already present output file.",
+    "All source size/SHA256/Git-blob/schema/2,189-row guards and final pinned-source recheck precede output creation. Explicit guards remain active under optimized Python; malformed-source diagnostics do not interpolate record text.",
+    "Inventory/report names are fixed, outputs use private modes, and source bytes are never opened for writing. Public receipts contain aggregate counts/digests rather than raw case or reference text.",
+    "Concrete function/container annotations and named execution mapping preserve counting and candidate-family logic. Original-format condition, binary-reference limits, 180 reconstruction mismatches, 460 candidate pairs and all2,189 rows remain visible without repair or exclusion.",
+    "Source/test and validation receipts explicitly preserve historical missing-module and strict diagnostics. Final runtime remains author-attributed; the receipt does not claim full-script unit coverage, whole-repository or hosted validation.",
+    "Acquisition and aggregate audit remain separate from collection/evaluation admission, authoritative MedQA linkage, family/split independence and semantic/clinical correctness."
+  ],
+  "execution_evidence": {
+    "reviewer_executed_tests": false,
+    "reviewer_acquired_or_replayed_raw_data": false,
+    "author_attributed": {
+      "observer": "/root/dataset_admission",
+      "pytest": "9 passed,1 external warning in0.59s",
+      "optimized_pytest": "9 passed,2 retained warnings in1.26s",
+      "strict": {
+        "version": "1.40.2",
+        "files_analyzed": 2,
+        "errors": 0,
+        "warnings": 0,
+        "time_seconds": 1.858
+      },
+      "scoped_tools": "Ruff/format/ty/Bandit/Vulture confidence80 exited0",
+      "complete_replay": {
+        "optimized_python": true,
+        "exit_code": 0,
+        "elapsed_seconds": 0.9032395770000221,
+        "all_aggregates_except_script_sha256_equal": true,
+        "both_inventory_hashes_equal": true,
+        "old_source_and_three_prior_artifacts_unchanged": true
+      }
+    },
+    "qualification": "Exact recorded commands, outputs and old/new identities were inspected; reviewer did not independently execute these runs."
+  },
+  "disagreement": [],
+  "abstention": [
+    "Independent clinical/reference adjudication, legal opinion, authoritative family mapping and cross-split independence.",
+    "All raw-data replay, full-script unit coverage and whole-repository/platform/mutation/hosted gate claims not established by this static role.",
+    "Independence from the related output-boundary design shared with reviewer-authored PR311."
+  ],
+  "disposition": "No unresolved safety/privacy finding on exact versioned v3. DATA-SP-02 is resolved within the documented local research scope. All prior empirical/admission limitations and historical v1/v2 evidence remain.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  }
+}
