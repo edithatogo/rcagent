@@ -7,6 +7,7 @@ from collections.abc import Iterator
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
+from typing import Never
 
 import pytest
 from hypothesis import given, settings
@@ -703,3 +704,15 @@ def test_aggregate_byte_limit_precedes_whole_value_encoding(
     with pytest.raises(ValueError, match=ERROR):
         api(payload, expected_fingerprint="sha256:" + "0" * 64)
     assert sum(scalar_encodings) > 2_000_000
+
+
+@pytest.mark.parametrize("producer", [False, True])
+def test_object_entry_limit_precedes_child_list_construction(producer: bool) -> None:
+    class OversizedObject(dict[str, object]):
+        def items(self) -> Never:
+            raise AssertionError("child enumeration preceded container admission")
+
+    payload = OversizedObject({str(index): None for index in range(1025)})
+    api = cognitive_autopsy_condition_inputs if producer else prepare_cognitive_autopsy_conditions
+    with pytest.raises(ValueError, match=ERROR):
+        api(payload, expected_fingerprint="sha256:" + "0" * 64)

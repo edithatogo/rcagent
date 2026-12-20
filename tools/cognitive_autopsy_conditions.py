@@ -57,6 +57,8 @@ def _bounded(value: object, depth: int = 0) -> tuple[int, int]:
         byte_count = 2 + max(0, len(value) - 1)
     else:
         obj = require_object(value, context="condition manifest")
+        if len(obj) > 1024:
+            raise ValueError(_ERROR)
         children = [item for pair in obj.items() for item in pair]
         byte_count = 2 + max(0, len(obj) - 1) + len(obj)
     if len(children) > 2048:
