@@ -1,0 +1,2168 @@
+{
+  "schema_version": "investigation-view-1",
+  "method": "seips",
+  "profile": "seips-3.0-2020-1",
+  "record_fingerprint": "sha256:46fc4e4cf458706f8ad4776e420a47317d13fa6d5adcce984bd1df9ba31afddd",
+  "input_fingerprint": "sha256:86eda4a4ff612bd1bf5b2eabc186f1986813e804ec1d0597259b4024e83d1e0d",
+  "data_class": "generated_synthetic",
+  "mermaid": "flowchart TB\naccTitle: Source-linked seips-3.0-2020-1\naccDescr: Synthetic source-linked view. Labels preserve declared states. Arrows do not establish causation.\n    n0[\"Snapshot home-before; declared as_done #124; Supplied work system #124; wsh #124; statements #124; kind#58; reported_account #124; text#58; Synthetic work system at #91;Home A#93;. #124; review_state#58; reviewed #124; source_id#58; src-wsh #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration #124; Components not described#58; tool, organisation #124; Context kinds not described#58; none\"]\n    n1[\"Snapshot service; declared as_done #124; Supplied work system #124; wss #124; statements #124; kind#58; reported_account #124; text#58; Synthetic work system at #91;Facility Z#93;. #124; review_state#58; reviewed #124; source_id#58; src-wss #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration #124; Components not described#58; task, internal_environment #124; Context kinds not described#58; none\"]\n    n2[\"Snapshot home-after; declared as_done #124; Supplied work system #124; wsh #124; statements #124; kind#58; reported_account #124; text#58; Synthetic work system at #91;Home A#93;. #124; review_state#58; reviewed #124; source_id#58; src-wsh #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration #124; Components not described#58; task, tool, organisation, internal_environment #124; Context kinds not described#58; external_environment\"]\n    n3[\"Declared person placement person-home; snapshot home-before #124; Canonical entity #124; pat #124; roles #124; role_type#58; synthetic #91;Patient A#93; #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n4[\"Declared task placement task-home; snapshot home-before #124; Canonical entity #124; ftk #124; factors #124; kind#58; system_condition #124; status#58; candidate #124; tsk #124; statements #124; kind#58; reported_account #124; text#58; Synthetic message review task. #124; review_state#58; reviewed #124; source_id#58; src-tsk #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n5[\"Declared internal_environment placement internal-home; snapshot home-before #124; Canonical entity #124; fin #124; factors #124; kind#58; system_condition #124; status#58; candidate #124; int #124; statements #124; kind#58; reported_account #124; text#58; Synthetic shared room layout. #124; review_state#58; reviewed #124; source_id#58; src-int #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n6[\"Declared person placement person-service; snapshot service #124; Canonical entity #124; pat #124; roles #124; role_type#58; synthetic #91;Patient A#93; #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n7[\"Declared person placement staff-service; snapshot service #124; Canonical entity #124; stf #124; roles #124; role_type#58; synthetic #91;Clinician A#93; #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n8[\"Declared tool placement tool-service; snapshot service #124; Canonical entity #124; ftl #124; factors #124; kind#58; system_condition #124; status#58; candidate #124; tol #124; statements #124; kind#58; hypothesis #124; text#58; Synthetic queue availability is uncertain. #124; uncertainty#58; Alternative account unresolved. #124; withdrawn#58; true #124; review_state#58; reviewed #124; source_id#58; src-tol #124; source screening_state#58; included #124; declared contradicts#58; ev-ctr -#62; tol #124; related entity#58; ev-ctr #124; evidence #124; custody_state#58; withdrawn #124; source_id#58; src-ctr #124; source screening_state#58; excluded #124; source late#58; true #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n9[\"Declared organisation placement organisation-service; snapshot service #124; Canonical entity #124; for #124; factors #124; kind#58; system_condition #124; status#58; candidate #124; org #124; statements #124; kind#58; reported_account #124; text#58; Synthetic review-work allocation. #124; review_state#58; reviewed #124; source_id#58; src-org #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n10[\"Declared process placement process-service; snapshot service #124; Canonical entity #124; prc #124; statements #124; kind#58; reported_account #124; text#58; Synthetic message-review process. #124; review_state#58; reviewed #124; source_id#58; src-prc #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n11[\"Declared outcome placement outcome-service; snapshot service #124; Canonical entity #124; out #124; statements #124; kind#58; observed_fact #124; text#58; Synthetic outcome remains adverse. #124; review_state#58; reviewed #124; source_id#58; src-out #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n12[\"Declared outcome placement workforce-service; snapshot service #124; Canonical entity #124; wfo #124; statements #124; kind#58; reported_account #124; text#58; Synthetic workforce workload increased. #124; review_state#58; reviewed #124; source_id#58; src-wfo #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n13[\"Declared person placement person-return; snapshot home-after #124; Canonical entity #124; pat #124; roles #124; role_type#58; synthetic #91;Patient A#93; #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n14[\"Declared socio_organisational context #124; Context statement #124; ctx #124; statements #124; kind#58; reported_account #124; text#58; Synthetic cross-service coordination arrangement. #124; review_state#58; reviewed #124; source_id#58; src-ctx #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n15[\"Declared socio_organisational context #124; Context statement #124; ctx #124; statements #124; kind#58; reported_account #124; text#58; Synthetic cross-service coordination arrangement. #124; review_state#58; reviewed #124; source_id#58; src-ctx #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n16[\"Declared socio_organisational context #124; Context statement #124; ctx #124; statements #124; kind#58; reported_account #124; text#58; Synthetic cross-service coordination arrangement. #124; review_state#58; reviewed #124; source_id#58; src-ctx #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n17[\"Declared external_environment context #124; Context statement #124; ext #124; statements #124; kind#58; reported_account #124; text#58; Synthetic regional allocation rule. #124; review_state#58; reviewed #124; source_id#58; src-ext #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n18[\"Declared external_environment context #124; Context statement #124; ext #124; statements #124; kind#58; reported_account #124; text#58; Synthetic regional allocation rule. #124; review_state#58; reviewed #124; source_id#58; src-ext #124; source screening_state#58; included #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\"]\n    n19[\"Supplied process engagement#58; collaborative #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; Supplied basis #124; per #124; statements #124; kind#58; reported_account #124; text#58; Synthetic #91;Patient A#93; describes between-encounter message work. #124; review_state#58; reviewed #124; source_id#58; src-per #124; source screening_state#58; included #124; No combined engagement judgement #124; agent_role_ids#58; pat, stf #124; Supplied agent_role_ids #124; pat #124; roles #124; role_type#58; synthetic #91;Patient A#93; #124; Supplied agent_role_ids #124; stf #124; roles #124; role_type#58; synthetic #91;Clinician A#93; #124; co_agent_role_ids#58; none supplied\"]\n    n20[\"Supplied adaptation#58; planned #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; Supplied basis #124; rec #124; statements #124; kind#58; recommendation #124; text#58; Test a synthetic fallback. #124; review_state#58; reviewed #124; source_id#58; src-rec #124; source screening_state#58; included #124; Stored action; completion is not effectiveness #124; act #124; actions #124; status#58; implemented #124; effectiveness_state#58; ineffective #124; Canonical fields#58; #123;#34;action_id#34;#58;#34;act#34;,#34;effectiveness_state#34;#58;#34;ineffective#34;,#34;implementation_evidence_ids#34;#58;#91;#34;ev-out#34;#93;,#34;owner_role_id#34;#58;#34;stf#34;,#34;recommendation_id#34;#58;#34;rec#34;,#34;residual_risk#34;#58;#34;Adverse simulated outcome remains; no effect inferred.#34;,#34;status#34;#58;#34;implemented#34;#125; #124; Stored recommendation_id #124; rec #124; statements #124; kind#58; recommendation #124; text#58; Test a synthetic fallback. #124; review_state#58; reviewed #124; source_id#58; src-rec #124; source screening_state#58; included #124; Stored owner_role_id #124; stf #124; roles #124; role_type#58; synthetic #91;Clinician A#93; #124; Stored implementation_evidence_ids #124; ev-out #124; evidence #124; custody_state#58; verified #124; source_id#58; src-out #124; source screening_state#58; included\"]\n    n21[\"Retrospective SEIPS 3.0 journey; no actor-cutoff projection #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; Supplied basis #124; per #124; statements #124; kind#58; reported_account #124; text#58; Synthetic #91;Patient A#93; describes between-encounter message work. #124; review_state#58; reviewed #124; source_id#58; src-per #124; source screening_state#58; included #124; Supplied focal role; no consent inferred #124; pat #124; roles #124; role_type#58; synthetic #91;Patient A#93; #124; Supplied perspective #124; per #124; statements #124; kind#58; reported_account #124; text#58; Synthetic #91;Patient A#93; describes between-encounter message work. #124; review_state#58; reviewed #124; source_id#58; src-per #124; source screening_state#58; included #124; Snapshots with no context supplied#58; none\"]\n    n22[\"D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted #124; #123;#34;assertion#34;#58;#123;#34;actor#34;#58;null,#34;polarity#34;#58;#34;not_interpreted#34;,#34;subject#34;#58;null,#34;text#34;#58;#34;#91;Patient A#93; drafts a synthetic message.#34;#125;,#34;availability#34;#58;#91;#123;#34;clock#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#93;,#34;assertion_ids#34;#58;#91;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#34;no_assertion#34;#93;,#34;status#34;#58;#34;unknown#34;,#34;windows#34;#58;null#125;,#34;recipient_id#34;#58;#34;recipient-patient#34;#125;,#123;#34;clock#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#93;,#34;assertion_ids#34;#58;#91;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#34;no_assertion#34;#93;,#34;status#34;#58;#34;unknown#34;,#34;windows#34;#58;null#125;,#34;recipient_id#34;#58;#34;recipient-staff#34;#125;#93;,#34;binding_id#34;#58;#34;sha256#58;1e3d335a146a6dea808da3ceb9f32a75a3b4ae385eee57679fbbef279c4e0abd#34;,#34;event_time#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#34;clk-home#34;#93;,#34;assertion_ids#34;#58;#91;#34;clk-home#34;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#93;,#34;status#34;#58;#34;known#34;,#34;windows#34;#58;#91;#123;#34;end#34;#58;#34;2026-12-20T00#58;00#58;00Z#34;,#34;start#34;#58;#34;2026-12-20T00#58;00#58;00Z#34;#125;#93;#125;,#34;evidence#34;#58;#123;#34;case_id#34;#58;#34;case-seips-synthetic-01#34;,#34;coordinate_system#34;#58;#34;utf8-byte#34;,#34;end_byte#34;#58;73,#34;evidence_id#34;#58;#34;events#58;d2-home#34;,#34;source_id#34;#58;#34;d2-source#34;,#34;source_sha256#34;#58;#34;sha256#58;0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251#34;,#34;source_version#34;#58;1,#34;start_byte#34;#58;34,#34;text#34;#58;#34;#91;Patient A#93; drafts a synthetic message.#34;,#34;verified#34;#58;true#125;,#34;id#34;#58;#34;d2-home#34;,#34;recording_time#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#93;,#34;assertion_ids#34;#58;#91;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#34;no_assertion#34;#93;,#34;status#34;#58;#34;unknown#34;,#34;windows#34;#58;null#125;#125;\"]\n    n23[\"D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted #124; #123;#34;assertion#34;#58;#123;#34;actor#34;#58;null,#34;polarity#34;#58;#34;not_interpreted#34;,#34;subject#34;#58;null,#34;text#34;#58;#34;A synthetic service checks the message.#34;#125;,#34;availability#34;#58;#91;#123;#34;clock#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#93;,#34;assertion_ids#34;#58;#91;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#34;no_assertion#34;#93;,#34;status#34;#58;#34;unknown#34;,#34;windows#34;#58;null#125;,#34;recipient_id#34;#58;#34;recipient-patient#34;#125;,#123;#34;clock#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#93;,#34;assertion_ids#34;#58;#91;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#34;no_assertion#34;#93;,#34;status#34;#58;#34;unknown#34;,#34;windows#34;#58;null#125;,#34;recipient_id#34;#58;#34;recipient-staff#34;#125;#93;,#34;binding_id#34;#58;#34;sha256#58;005510746ce82dd935708095457b13d1bd6c903face04a07384639cdc2692ca0#34;,#34;event_time#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#34;clk-service#34;#93;,#34;assertion_ids#34;#58;#91;#34;clk-service#34;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#93;,#34;status#34;#58;#34;known#34;,#34;windows#34;#58;#91;#123;#34;end#34;#58;#34;2026-12-20T00#58;05#58;00Z#34;,#34;start#34;#58;#34;2026-12-20T00#58;05#58;00Z#34;#125;#93;#125;,#34;evidence#34;#58;#123;#34;case_id#34;#58;#34;case-seips-synthetic-01#34;,#34;coordinate_system#34;#58;#34;utf8-byte#34;,#34;end_byte#34;#58;113,#34;evidence_id#34;#58;#34;events#58;d2-service#34;,#34;source_id#34;#58;#34;d2-source#34;,#34;source_sha256#34;#58;#34;sha256#58;0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251#34;,#34;source_version#34;#58;1,#34;start_byte#34;#58;74,#34;text#34;#58;#34;A synthetic service checks the message.#34;,#34;verified#34;#58;true#125;,#34;id#34;#58;#34;d2-service#34;,#34;recording_time#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#93;,#34;assertion_ids#34;#58;#91;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#34;no_assertion#34;#93;,#34;status#34;#58;#34;unknown#34;,#34;windows#34;#58;null#125;#125;\"]\n    n24[\"D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted #124; #123;#34;assertion#34;#58;#123;#34;actor#34;#58;null,#34;polarity#34;#58;#34;not_interpreted#34;,#34;subject#34;#58;null,#34;text#34;#58;#34;#91;Patient A#93; revisits the shared plan.#34;#125;,#34;availability#34;#58;#91;#123;#34;clock#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#34;clk-patient#34;#93;,#34;assertion_ids#34;#58;#91;#34;clk-patient#34;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#93;,#34;status#34;#58;#34;known#34;,#34;windows#34;#58;#91;#123;#34;end#34;#58;#34;2026-12-20T00#58;14#58;00Z#34;,#34;start#34;#58;#34;2026-12-20T00#58;14#58;00Z#34;#125;#93;#125;,#34;recipient_id#34;#58;#34;recipient-patient#34;#125;,#123;#34;clock#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#34;clk-staff#34;#93;,#34;assertion_ids#34;#58;#91;#34;clk-staff#34;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#93;,#34;status#34;#58;#34;known#34;,#34;windows#34;#58;#91;#123;#34;end#34;#58;#34;2026-12-20T00#58;12#58;00Z#34;,#34;start#34;#58;#34;2026-12-20T00#58;12#58;00Z#34;#125;#93;#125;,#34;recipient_id#34;#58;#34;recipient-staff#34;#125;#93;,#34;binding_id#34;#58;#34;sha256#58;33710e6e6b729dc619f8c5902dadd835dc377c324409bb0980756fd36dbd1418#34;,#34;event_time#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#93;,#34;assertion_ids#34;#58;#91;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#34;no_assertion#34;#93;,#34;status#34;#58;#34;unknown#34;,#34;windows#34;#58;null#125;,#34;evidence#34;#58;#123;#34;case_id#34;#58;#34;case-seips-synthetic-01#34;,#34;coordinate_system#34;#58;#34;utf8-byte#34;,#34;end_byte#34;#58;151,#34;evidence_id#34;#58;#34;events#58;d2-return#34;,#34;source_id#34;#58;#34;d2-source#34;,#34;source_sha256#34;#58;#34;sha256#58;0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251#34;,#34;source_version#34;#58;1,#34;start_byte#34;#58;114,#34;text#34;#58;#34;#91;Patient A#93; revisits the shared plan.#34;,#34;verified#34;#58;true#125;,#34;id#34;#58;#34;d2-return#34;,#34;recording_time#34;#58;#123;#34;active_assertion_ids#34;#58;#91;#34;clk-record#34;#93;,#34;assertion_ids#34;#58;#91;#34;clk-record#34;#93;,#34;disagreement#34;#58;false,#34;reasons#34;#58;#91;#93;,#34;status#34;#58;#34;known#34;,#34;windows#34;#58;#91;#123;#34;end#34;#58;#34;2026-12-20T00#58;10#58;00Z#34;,#34;start#34;#58;#34;2026-12-20T00#58;10#58;00Z#34;#125;#93;#125;#125;\"]\n    n25[\"D2 source-bound clock assertion #124; #123;#34;active#34;#58;true,#34;binding_id#34;#58;#34;sha256#58;251d64b7f3b9198809167eee33e0b81eda5f959e1f5358405ec4d8bdcfb2a203#34;,#34;event_id#34;#58;#34;d2-home#34;,#34;evidence#34;#58;#123;#34;case_id#34;#58;#34;case-seips-synthetic-01#34;,#34;coordinate_system#34;#58;#34;utf8-byte#34;,#34;end_byte#34;#58;188,#34;evidence_id#34;#58;#34;clocks#58;clk-home#34;,#34;source_id#34;#58;#34;d2-source#34;,#34;source_sha256#34;#58;#34;sha256#58;0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251#34;,#34;source_version#34;#58;1,#34;start_byte#34;#58;168,#34;text#34;#58;#34;2026-12-20T00#58;00#58;00Z#34;,#34;verified#34;#58;true#125;,#34;id#34;#58;#34;clk-home#34;,#34;interpretation#34;#58;#123;#34;reason#34;#58;null,#34;status#34;#58;#34;resolved#34;,#34;windows#34;#58;#91;#123;#34;local_end#34;#58;#34;2026-12-20T00#58;00#58;00#34;,#34;local_start#34;#58;#34;2026-12-20T00#58;00#58;00#34;,#34;precision#34;#58;#34;second#34;,#34;timezone#34;#58;#34;Z#34;,#34;utc_end#34;#58;#34;2026-12-20T00#58;00#58;00Z#34;,#34;utc_start#34;#58;#34;2026-12-20T00#58;00#58;00Z#34;#125;#93;#125;,#34;kind#34;#58;#34;event#34;,#34;recipient_id#34;#58;null,#34;superseded_by#34;#58;#91;#93;#125;\"]\n    n26[\"D2 source-bound clock assertion #124; #123;#34;active#34;#58;true,#34;binding_id#34;#58;#34;sha256#58;68939b8b03400133776fd90bf9e5628a04a7cdae5cc7043c1d75d37862862355#34;,#34;event_id#34;#58;#34;d2-return#34;,#34;evidence#34;#58;#123;#34;case_id#34;#58;#34;case-seips-synthetic-01#34;,#34;coordinate_system#34;#58;#34;utf8-byte#34;,#34;end_byte#34;#58;378,#34;evidence_id#34;#58;#34;clocks#58;clk-patient#34;,#34;source_id#34;#58;#34;d2-source#34;,#34;source_sha256#34;#58;#34;sha256#58;0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251#34;,#34;source_version#34;#58;1,#34;start_byte#34;#58;358,#34;text#34;#58;#34;2026-12-20T00#58;14#58;00Z#34;,#34;verified#34;#58;true#125;,#34;id#34;#58;#34;clk-patient#34;,#34;interpretation#34;#58;#123;#34;reason#34;#58;null,#34;status#34;#58;#34;resolved#34;,#34;windows#34;#58;#91;#123;#34;local_end#34;#58;#34;2026-12-20T00#58;14#58;00#34;,#34;local_start#34;#58;#34;2026-12-20T00#58;14#58;00#34;,#34;precision#34;#58;#34;second#34;,#34;timezone#34;#58;#34;Z#34;,#34;utc_end#34;#58;#34;2026-12-20T00#58;14#58;00Z#34;,#34;utc_start#34;#58;#34;2026-12-20T00#58;14#58;00Z#34;#125;#93;#125;,#34;kind#34;#58;#34;availability#34;,#34;recipient_id#34;#58;#34;recipient-patient#34;,#34;superseded_by#34;#58;#91;#93;#125;\"]\n    n27[\"D2 source-bound clock assertion #124; #123;#34;active#34;#58;true,#34;binding_id#34;#58;#34;sha256#58;361aa1896e202554cc5cfcdb036a7ab7948f6743e4b6796bb783776c101a7c1a#34;,#34;event_id#34;#58;#34;d2-return#34;,#34;evidence#34;#58;#123;#34;case_id#34;#58;#34;case-seips-synthetic-01#34;,#34;coordinate_system#34;#58;#34;utf8-byte#34;,#34;end_byte#34;#58;294,#34;evidence_id#34;#58;#34;clocks#58;clk-record#34;,#34;source_id#34;#58;#34;d2-source#34;,#34;source_sha256#34;#58;#34;sha256#58;0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251#34;,#34;source_version#34;#58;1,#34;start_byte#34;#58;274,#34;text#34;#58;#34;2026-12-20T00#58;10#58;00Z#34;,#34;verified#34;#58;true#125;,#34;id#34;#58;#34;clk-record#34;,#34;interpretation#34;#58;#123;#34;reason#34;#58;null,#34;status#34;#58;#34;resolved#34;,#34;windows#34;#58;#91;#123;#34;local_end#34;#58;#34;2026-12-20T00#58;10#58;00#34;,#34;local_start#34;#58;#34;2026-12-20T00#58;10#58;00#34;,#34;precision#34;#58;#34;second#34;,#34;timezone#34;#58;#34;Z#34;,#34;utc_end#34;#58;#34;2026-12-20T00#58;10#58;00Z#34;,#34;utc_start#34;#58;#34;2026-12-20T00#58;10#58;00Z#34;#125;#93;#125;,#34;kind#34;#58;#34;recording#34;,#34;recipient_id#34;#58;null,#34;superseded_by#34;#58;#91;#93;#125;\"]\n    n28[\"D2 source-bound clock assertion #124; #123;#34;active#34;#58;true,#34;binding_id#34;#58;#34;sha256#58;6d7a3f64abf793ebeda7cf852e1b47dee6f345c7efb9f5caf35e9dc08cc4f431#34;,#34;event_id#34;#58;#34;d2-service#34;,#34;evidence#34;#58;#123;#34;case_id#34;#58;#34;case-seips-synthetic-01#34;,#34;coordinate_system#34;#58;#34;utf8-byte#34;,#34;end_byte#34;#58;229,#34;evidence_id#34;#58;#34;clocks#58;clk-service#34;,#34;source_id#34;#58;#34;d2-source#34;,#34;source_sha256#34;#58;#34;sha256#58;0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251#34;,#34;source_version#34;#58;1,#34;start_byte#34;#58;209,#34;text#34;#58;#34;2026-12-20T00#58;05#58;00Z#34;,#34;verified#34;#58;true#125;,#34;id#34;#58;#34;clk-service#34;,#34;interpretation#34;#58;#123;#34;reason#34;#58;null,#34;status#34;#58;#34;resolved#34;,#34;windows#34;#58;#91;#123;#34;local_end#34;#58;#34;2026-12-20T00#58;05#58;00#34;,#34;local_start#34;#58;#34;2026-12-20T00#58;05#58;00#34;,#34;precision#34;#58;#34;second#34;,#34;timezone#34;#58;#34;Z#34;,#34;utc_end#34;#58;#34;2026-12-20T00#58;05#58;00Z#34;,#34;utc_start#34;#58;#34;2026-12-20T00#58;05#58;00Z#34;#125;#93;#125;,#34;kind#34;#58;#34;event#34;,#34;recipient_id#34;#58;null,#34;superseded_by#34;#58;#91;#93;#125;\"]\n    n29[\"D2 source-bound clock assertion #124; #123;#34;active#34;#58;true,#34;binding_id#34;#58;#34;sha256#58;3a1b7c35b309524d7af381f2d1279d0a9e978360fa07bb9f0d3e6ea755ecfdd4#34;,#34;event_id#34;#58;#34;d2-return#34;,#34;evidence#34;#58;#123;#34;case_id#34;#58;#34;case-seips-synthetic-01#34;,#34;coordinate_system#34;#58;#34;utf8-byte#34;,#34;end_byte#34;#58;335,#34;evidence_id#34;#58;#34;clocks#58;clk-staff#34;,#34;source_id#34;#58;#34;d2-source#34;,#34;source_sha256#34;#58;#34;sha256#58;0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251#34;,#34;source_version#34;#58;1,#34;start_byte#34;#58;315,#34;text#34;#58;#34;2026-12-20T00#58;12#58;00Z#34;,#34;verified#34;#58;true#125;,#34;id#34;#58;#34;clk-staff#34;,#34;interpretation#34;#58;#123;#34;reason#34;#58;null,#34;status#34;#58;#34;resolved#34;,#34;windows#34;#58;#91;#123;#34;local_end#34;#58;#34;2026-12-20T00#58;12#58;00#34;,#34;local_start#34;#58;#34;2026-12-20T00#58;12#58;00#34;,#34;precision#34;#58;#34;second#34;,#34;timezone#34;#58;#34;Z#34;,#34;utc_end#34;#58;#34;2026-12-20T00#58;12#58;00Z#34;,#34;utc_start#34;#58;#34;2026-12-20T00#58;12#58;00Z#34;#125;#93;#125;,#34;kind#34;#58;#34;availability#34;,#34;recipient_id#34;#58;#34;recipient-staff#34;,#34;superseded_by#34;#58;#91;#93;#125;\"]\n    n30[\"D2 partial order; no extra order from step position, interfaces, recording or availability. Absence of a temporal edge leaves order undetermined. Consistency#58; #123;#34;cycle_event_ids#34;#58;#91;#93;,#34;infeasible_event_ids#34;#58;#91;#93;,#34;status#34;#58;#34;consistent#34;#125;; source admission verifies full-source witnesses, not event truth.\"]\n    n3 -. \"supplied snapshot placement; no causal inference\" .-> n0\n    n4 -. \"supplied snapshot placement; no causal inference\" .-> n0\n    n5 -. \"supplied snapshot placement; no causal inference\" .-> n0\n    n6 -. \"supplied snapshot placement; no causal inference\" .-> n1\n    n7 -. \"supplied snapshot placement; no causal inference\" .-> n1\n    n8 -. \"supplied snapshot placement; no causal inference\" .-> n1\n    n9 -. \"supplied snapshot placement; no causal inference\" .-> n1\n    n10 -. \"supplied snapshot placement; no causal inference\" .-> n1\n    n11 -. \"supplied snapshot placement; no causal inference\" .-> n1\n    n12 -. \"supplied snapshot placement; no causal inference\" .-> n1\n    n13 -. \"supplied snapshot placement; no causal inference\" .-> n2\n    n14 -. \"supplied context binding; no causal inference\" .-> n0\n    n15 -. \"supplied context binding; no causal inference\" .-> n1\n    n16 -. \"supplied context binding; no causal inference\" .-> n2\n    n17 -. \"supplied context binding; no causal inference\" .-> n0\n    n18 -. \"supplied context binding; no causal inference\" .-> n1\n    n6 -. \"Supplied interaction interaction; no causal or temporal inference #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\" .-> n8\n    n6 -. \"Supplied process work; no causal or temporal inference #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\" .-> n10\n    n10 -. \"Supplied outcome result; no causal or temporal inference #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\" .-> n11\n    n11 -. \"Supplied feedback feedback; no causal or temporal inference #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\" .-> n15\n    n19 -. \"attributed engagement in this process; not consent or a permanent actor trait\" .-> n10\n    n11 -. \"supplied feedback origin; no effect inferred\" .-> n20\n    n20 -. \"supplied adaptation target; no effect inferred\" .-> n15\n    n22 -. \"supplied journey snapshot binding; array position is not time\" .-> n0\n    n21 -. \"supplied journey scope; not consent or temporal order\" .-> n22\n    n23 -. \"supplied journey snapshot binding; array position is not time\" .-> n1\n    n21 -. \"supplied journey scope; not consent or temporal order\" .-> n23\n    n24 -. \"supplied journey snapshot binding; array position is not time\" .-> n2\n    n21 -. \"supplied journey scope; not consent or temporal order\" .-> n24\n    n22 -. \"Supplied interface; no temporal order inferred #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; Supplied basis #124; per #124; statements #124; kind#58; reported_account #124; text#58; Synthetic #91;Patient A#93; describes between-encounter message work. #124; review_state#58; reviewed #124; source_id#58; src-per #124; source screening_state#58; included\" .-> n23\n    n23 -. \"Supplied interface; no temporal order inferred #124; Supplied author role #124; rva #124; roles #124; role_type#58; synthetic author #124; no supplied basis; unsupported declaration\" .-> n24\n    n25 -. \"stored clock domain event; recipient None\" .-> n22\n    n26 -. \"stored clock domain availability; recipient recipient-patient\" .-> n24\n    n27 -. \"stored clock domain recording; recipient None\" .-> n24\n    n28 -. \"stored clock domain event; recipient None\" .-> n23\n    n29 -. \"stored clock domain availability; recipient recipient-staff\" .-> n24\n    n30 -. \"retrospective D2 state; no D3 entitlement\" .-> n21\n    n22 -. \"D2 supplied/derived order #124; #123;#34;after_event_id#34;#58;#34;d2-service#34;,#34;before_event_id#34;#58;#34;d2-home#34;,#34;kind#34;#58;#34;interval#34;,#34;support_ids#34;#58;#91;#34;clk-home#34;,#34;clk-service#34;#93;#125;; consistency consistent\" .-> n23\n",
+  "reading": {
+    "canonical_record": {
+      "schema_version": "1.1",
+      "case_id": "case-seips-synthetic-01",
+      "version": 1,
+      "state": "investigation",
+      "jurisdiction": "synthetic-au",
+      "privacy_mode": "fully_local",
+      "authority": "original generated SEIPS fixture",
+      "system_of_record": {
+        "kind": "generated-synthetic",
+        "external_case_id": "synthetic-seips-01",
+        "reconciled_at": "2026-12-20T00:00:00Z",
+        "external_version": "1"
+      },
+      "roles": [
+        {
+          "role_id": "rva",
+          "role_type": "synthetic author",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "rvb",
+          "role_type": "synthetic reviewer",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "pat",
+          "role_type": "synthetic [Patient A]",
+          "authority": "fixture only"
+        },
+        {
+          "role_id": "stf",
+          "role_type": "synthetic [Clinician A]",
+          "authority": "fixture only"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "src-wsh",
+          "source_type": "account",
+          "title": "Original synthetic wsh",
+          "fingerprint": "sha256:f5e4c7a44b8d02fe780414fbd9cbcf960ca47ced2654fc85ac596918746f792e",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-wss",
+          "source_type": "account",
+          "title": "Original synthetic wss",
+          "fingerprint": "sha256:f3f941b4673d1ce90ea2727c45f0e2ff93a35b23eb8eb6493eb4fd97d30928f6",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-tsk",
+          "source_type": "account",
+          "title": "Original synthetic tsk",
+          "fingerprint": "sha256:d10d08190312d2dcd80526d156b1ca2cbee3a85ad09ba21d7ac0dbe827a2d8a3",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-tol",
+          "source_type": "account",
+          "title": "Original synthetic tol",
+          "fingerprint": "sha256:e408f5bd343187b4a65d1cd830bcf10bed4f94f0d5abc376e8a3384d0e8a3fac",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-ctr",
+          "source_type": "account",
+          "title": "Original synthetic ctr",
+          "fingerprint": "sha256:3bea81c92d8de538b7c1d2c4dd3b66536478c08acd2c567cb30107cb5c9aa589",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "excluded",
+          "late": true
+        },
+        {
+          "source_id": "src-org",
+          "source_type": "account",
+          "title": "Original synthetic org",
+          "fingerprint": "sha256:043f9126c7bb3f3acdf47b77068972ef5801216d9e2cc17d9610cedfb07cb060",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-int",
+          "source_type": "account",
+          "title": "Original synthetic int",
+          "fingerprint": "sha256:903bb29fd5b44f8e9c5eded4ac51af54cbd9da46c95b15fcef0b0690a2edf51d",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-ext",
+          "source_type": "account",
+          "title": "Original synthetic ext",
+          "fingerprint": "sha256:885526e47de0e669b619aa847d0453cba446becdb7c6775c41bb6384ce73dbe8",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-prc",
+          "source_type": "account",
+          "title": "Original synthetic prc",
+          "fingerprint": "sha256:11cfa14dfb36bd1d2ddeb8571987e9f37373f37b4d31e2642ce9e026735ce26e",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-out",
+          "source_type": "account",
+          "title": "Original synthetic out",
+          "fingerprint": "sha256:c60970fe73bdcfcae1e24a703dd2b1bfd8cd5d99b7b4ec8b3f8d3bca94a72144",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-wfo",
+          "source_type": "account",
+          "title": "Original synthetic wfo",
+          "fingerprint": "sha256:7aa0f24d2995b3d1986260147234698842de3c8528950eac534f3cabc9692e97",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-ctx",
+          "source_type": "account",
+          "title": "Original synthetic ctx",
+          "fingerprint": "sha256:828d4571e3cd8faf66c06f9c3c1c0956a3cecd571e09c8b3ecf6cde1e078bb73",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-per",
+          "source_type": "account",
+          "title": "Original synthetic per",
+          "fingerprint": "sha256:73bc4cc3e266709e29f3c95b260a6c738b55cbaec857c73e11a8c84056f4c3fb",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-jnt",
+          "source_type": "account",
+          "title": "Original synthetic jnt",
+          "fingerprint": "sha256:db3917a5c70f874678bcf0317d3c35c66aa559bf03e6bc4ff60c1cd178868e03",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-rec",
+          "source_type": "account",
+          "title": "Original synthetic rec",
+          "fingerprint": "sha256:988c73192499bb7c2faabdc5776cce638d3299338bc84f432761ec14f73652ad",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated fixture only",
+          "screening_state": "included"
+        }
+      ],
+      "artefacts": [],
+      "evidence": [
+        {
+          "evidence_id": "ev-wsh",
+          "source_id": "src-wsh",
+          "content": "Synthetic work system at [Home A].",
+          "fingerprint": "sha256:f5e4c7a44b8d02fe780414fbd9cbcf960ca47ced2654fc85ac596918746f792e",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-wss",
+          "source_id": "src-wss",
+          "content": "Synthetic work system at [Facility Z].",
+          "fingerprint": "sha256:f3f941b4673d1ce90ea2727c45f0e2ff93a35b23eb8eb6493eb4fd97d30928f6",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-tsk",
+          "source_id": "src-tsk",
+          "content": "Synthetic message review task.",
+          "fingerprint": "sha256:d10d08190312d2dcd80526d156b1ca2cbee3a85ad09ba21d7ac0dbe827a2d8a3",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-tol",
+          "source_id": "src-tol",
+          "content": "Synthetic queue availability is uncertain.",
+          "fingerprint": "sha256:e408f5bd343187b4a65d1cd830bcf10bed4f94f0d5abc376e8a3384d0e8a3fac",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-ctr",
+          "source_id": "src-ctr",
+          "content": "Another synthetic account describes an available queue.",
+          "fingerprint": "sha256:3bea81c92d8de538b7c1d2c4dd3b66536478c08acd2c567cb30107cb5c9aa589",
+          "custody_state": "withdrawn",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-org",
+          "source_id": "src-org",
+          "content": "Synthetic review-work allocation.",
+          "fingerprint": "sha256:043f9126c7bb3f3acdf47b77068972ef5801216d9e2cc17d9610cedfb07cb060",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-int",
+          "source_id": "src-int",
+          "content": "Synthetic shared room layout.",
+          "fingerprint": "sha256:903bb29fd5b44f8e9c5eded4ac51af54cbd9da46c95b15fcef0b0690a2edf51d",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-ext",
+          "source_id": "src-ext",
+          "content": "Synthetic regional allocation rule.",
+          "fingerprint": "sha256:885526e47de0e669b619aa847d0453cba446becdb7c6775c41bb6384ce73dbe8",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-prc",
+          "source_id": "src-prc",
+          "content": "Synthetic message-review process.",
+          "fingerprint": "sha256:11cfa14dfb36bd1d2ddeb8571987e9f37373f37b4d31e2642ce9e026735ce26e",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-out",
+          "source_id": "src-out",
+          "content": "Synthetic outcome remains adverse.",
+          "fingerprint": "sha256:c60970fe73bdcfcae1e24a703dd2b1bfd8cd5d99b7b4ec8b3f8d3bca94a72144",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-wfo",
+          "source_id": "src-wfo",
+          "content": "Synthetic workforce workload increased.",
+          "fingerprint": "sha256:7aa0f24d2995b3d1986260147234698842de3c8528950eac534f3cabc9692e97",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-ctx",
+          "source_id": "src-ctx",
+          "content": "Synthetic cross-service coordination arrangement.",
+          "fingerprint": "sha256:828d4571e3cd8faf66c06f9c3c1c0956a3cecd571e09c8b3ecf6cde1e078bb73",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-per",
+          "source_id": "src-per",
+          "content": "Synthetic [Patient A] describes between-encounter message work.",
+          "fingerprint": "sha256:73bc4cc3e266709e29f3c95b260a6c738b55cbaec857c73e11a8c84056f4c3fb",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-jnt",
+          "source_id": "src-jnt",
+          "content": "The supplied joint configuration is unconfirmed.",
+          "fingerprint": "sha256:db3917a5c70f874678bcf0317d3c35c66aa559bf03e6bc4ff60c1cd178868e03",
+          "custody_state": "verified",
+          "redacted": false
+        },
+        {
+          "evidence_id": "ev-rec",
+          "source_id": "src-rec",
+          "content": "Test a synthetic fallback.",
+          "fingerprint": "sha256:988c73192499bb7c2faabdc5776cce638d3299338bc84f432761ec14f73652ad",
+          "custody_state": "verified",
+          "redacted": false
+        }
+      ],
+      "statements": [
+        {
+          "statement_id": "wsh",
+          "kind": "reported_account",
+          "text": "Synthetic work system at [Home A].",
+          "provenance": {
+            "source_id": "src-wsh",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "wss",
+          "kind": "reported_account",
+          "text": "Synthetic work system at [Facility Z].",
+          "provenance": {
+            "source_id": "src-wss",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "tsk",
+          "kind": "reported_account",
+          "text": "Synthetic message review task.",
+          "provenance": {
+            "source_id": "src-tsk",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "tol",
+          "kind": "hypothesis",
+          "text": "Synthetic queue availability is uncertain.",
+          "provenance": {
+            "source_id": "src-tol",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          },
+          "withdrawn": true,
+          "uncertainty": "Alternative account unresolved."
+        },
+        {
+          "statement_id": "ctr",
+          "kind": "reported_account",
+          "text": "Another synthetic account describes an available queue.",
+          "provenance": {
+            "source_id": "src-ctr",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "org",
+          "kind": "reported_account",
+          "text": "Synthetic review-work allocation.",
+          "provenance": {
+            "source_id": "src-org",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "int",
+          "kind": "reported_account",
+          "text": "Synthetic shared room layout.",
+          "provenance": {
+            "source_id": "src-int",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "ext",
+          "kind": "reported_account",
+          "text": "Synthetic regional allocation rule.",
+          "provenance": {
+            "source_id": "src-ext",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "prc",
+          "kind": "reported_account",
+          "text": "Synthetic message-review process.",
+          "provenance": {
+            "source_id": "src-prc",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "out",
+          "kind": "observed_fact",
+          "text": "Synthetic outcome remains adverse.",
+          "provenance": {
+            "source_id": "src-out",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "wfo",
+          "kind": "reported_account",
+          "text": "Synthetic workforce workload increased.",
+          "provenance": {
+            "source_id": "src-wfo",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "ctx",
+          "kind": "reported_account",
+          "text": "Synthetic cross-service coordination arrangement.",
+          "provenance": {
+            "source_id": "src-ctx",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "per",
+          "kind": "reported_account",
+          "text": "Synthetic [Patient A] describes between-encounter message work.",
+          "provenance": {
+            "source_id": "src-per",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "jnt",
+          "kind": "hypothesis",
+          "text": "The supplied joint configuration is unconfirmed.",
+          "provenance": {
+            "source_id": "src-jnt",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        },
+        {
+          "statement_id": "rec",
+          "kind": "recommendation",
+          "text": "Test a synthetic fallback.",
+          "provenance": {
+            "source_id": "src-rec",
+            "author_role_id": "rva",
+            "recorded_at": "2026-12-20T00:10:00Z",
+            "review_state": "reviewed",
+            "reviewer_role_id": "rvb",
+            "reviewed_at": "2026-12-20T00:15:00Z"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "from_id": "ev-ctr",
+          "relation": "contradicts",
+          "to_id": "tol",
+          "rationale": "Two original synthetic accounts disagree."
+        }
+      ],
+      "factors": [
+        {
+          "factor_id": "ftk",
+          "kind": "system_condition",
+          "statement_id": "tsk",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "ftl",
+          "kind": "system_condition",
+          "statement_id": "tol",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "for",
+          "kind": "system_condition",
+          "statement_id": "org",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "fin",
+          "kind": "system_condition",
+          "statement_id": "int",
+          "status": "candidate"
+        },
+        {
+          "factor_id": "fex",
+          "kind": "system_condition",
+          "statement_id": "ext",
+          "status": "candidate"
+        }
+      ],
+      "events": [],
+      "actions": [
+        {
+          "action_id": "act",
+          "recommendation_id": "rec",
+          "owner_role_id": "stf",
+          "status": "implemented",
+          "effectiveness_state": "ineffective",
+          "implementation_evidence_ids": [
+            "ev-out"
+          ],
+          "residual_risk": "Adverse simulated outcome remains; no effect inferred."
+        }
+      ],
+      "reviews": [],
+      "outcomes": [],
+      "referrals": []
+    },
+    "method_spec": {
+      "schema_version": "seips-1",
+      "profile": "seips-3.0-2020-1",
+      "snapshots": [
+        {
+          "id": "home-before",
+          "work_system_statement_id": "wsh",
+          "view": "as_done",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "service",
+          "work_system_statement_id": "wss",
+          "view": "as_done",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "home-after",
+          "work_system_statement_id": "wsh",
+          "view": "as_done",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        }
+      ],
+      "placements": [
+        {
+          "id": "person-home",
+          "snapshot_id": "home-before",
+          "kind": "person",
+          "canonical_id": "pat",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "task-home",
+          "snapshot_id": "home-before",
+          "kind": "task",
+          "canonical_id": "ftk",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "internal-home",
+          "snapshot_id": "home-before",
+          "kind": "internal_environment",
+          "canonical_id": "fin",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "person-service",
+          "snapshot_id": "service",
+          "kind": "person",
+          "canonical_id": "pat",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "staff-service",
+          "snapshot_id": "service",
+          "kind": "person",
+          "canonical_id": "stf",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "tool-service",
+          "snapshot_id": "service",
+          "kind": "tool",
+          "canonical_id": "ftl",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "organisation-service",
+          "snapshot_id": "service",
+          "kind": "organisation",
+          "canonical_id": "for",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "process-service",
+          "snapshot_id": "service",
+          "kind": "process",
+          "canonical_id": "prc",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "outcome-service",
+          "snapshot_id": "service",
+          "kind": "outcome",
+          "canonical_id": "out",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "workforce-service",
+          "snapshot_id": "service",
+          "kind": "outcome",
+          "canonical_id": "wfo",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "person-return",
+          "snapshot_id": "home-after",
+          "kind": "person",
+          "canonical_id": "pat",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        }
+      ],
+      "relations": [
+        {
+          "id": "interaction",
+          "kind": "interaction",
+          "from_id": "person-service",
+          "to_id": "tool-service",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "work",
+          "kind": "process",
+          "from_id": "person-service",
+          "to_id": "process-service",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "result",
+          "kind": "outcome",
+          "from_id": "process-service",
+          "to_id": "outcome-service",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        },
+        {
+          "id": "feedback",
+          "kind": "feedback",
+          "from_id": "outcome-service",
+          "to_id": "context-service",
+          "author_role_id": "rva",
+          "basis_statement_ids": []
+        }
+      ],
+      "engagement": [
+        {
+          "process_id": "process-service",
+          "work_type": "collaborative",
+          "agent_role_ids": [
+            "pat",
+            "stf"
+          ],
+          "co_agent_role_ids": [],
+          "author_role_id": "rva",
+          "basis_statement_ids": [
+            "per"
+          ]
+        }
+      ],
+      "adaptations": [
+        {
+          "relation_id": "feedback",
+          "adaptation": "planned",
+          "action_id": "act",
+          "author_role_id": "rva",
+          "basis_statement_ids": [
+            "rec"
+          ]
+        }
+      ],
+      "journey": {
+        "focus_role_ids": [
+          "pat"
+        ],
+        "perspective_statement_ids": [
+          "per"
+        ],
+        "snapshot_contexts": [
+          {
+            "id": "context-home-before",
+            "snapshot_id": "home-before",
+            "kind": "socio_organisational",
+            "statement_id": "ctx",
+            "author_role_id": "rva",
+            "basis_statement_ids": []
+          },
+          {
+            "id": "context-service",
+            "snapshot_id": "service",
+            "kind": "socio_organisational",
+            "statement_id": "ctx",
+            "author_role_id": "rva",
+            "basis_statement_ids": []
+          },
+          {
+            "id": "context-home-after",
+            "snapshot_id": "home-after",
+            "kind": "socio_organisational",
+            "statement_id": "ctx",
+            "author_role_id": "rva",
+            "basis_statement_ids": []
+          },
+          {
+            "id": "external-home-before",
+            "snapshot_id": "home-before",
+            "kind": "external_environment",
+            "statement_id": "ext",
+            "author_role_id": "rva",
+            "basis_statement_ids": []
+          },
+          {
+            "id": "external-service",
+            "snapshot_id": "service",
+            "kind": "external_environment",
+            "statement_id": "ext",
+            "author_role_id": "rva",
+            "basis_statement_ids": []
+          }
+        ],
+        "steps": [
+          {
+            "id": "first",
+            "snapshot_id": "home-before",
+            "timeline_event_id": "d2-home"
+          },
+          {
+            "id": "middle",
+            "snapshot_id": "service",
+            "timeline_event_id": "d2-service"
+          },
+          {
+            "id": "last",
+            "snapshot_id": "home-after",
+            "timeline_event_id": "d2-return"
+          }
+        ],
+        "interfaces": [
+          {
+            "id": "send",
+            "from_step_id": "first",
+            "to_step_id": "middle",
+            "author_role_id": "rva",
+            "basis_statement_ids": [
+              "per"
+            ]
+          },
+          {
+            "id": "return",
+            "from_step_id": "middle",
+            "to_step_id": "last",
+            "author_role_id": "rva",
+            "basis_statement_ids": []
+          }
+        ],
+        "author_role_id": "rva",
+        "basis_statement_ids": [
+          "per"
+        ]
+      }
+    },
+    "presentation": "flowchart",
+    "timeline_case": {
+      "case_id": "case-seips-synthetic-01",
+      "permitted_view": "synthetic-d2-timeline-only",
+      "sources": [
+        {
+          "id": "d2-source",
+          "version": 1,
+          "case_id": "case-seips-synthetic-01",
+          "state": "present",
+          "content": "Original synthetic SEIPS journey.\n[Patient A] drafts a synthetic message.\nA synthetic service checks the message.\n[Patient A] revisits the shared plan.\nHome occurrence 2026-12-20T00:00:00Z.\nService occurrence 2026-12-20T00:05:00Z.\nReturn occurrence unknown.\nReturn recorded 2026-12-20T00:10:00Z.\nAvailable to staff 2026-12-20T00:12:00Z.\nAvailable to patient 2026-12-20T00:14:00Z.\nA synthetic account places service before home.\n",
+          "fingerprint": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251"
+        }
+      ],
+      "recipients": [
+        "recipient-staff",
+        "recipient-patient"
+      ],
+      "events": [
+        {
+          "id": "d2-home",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 34,
+            "end_byte": 73,
+            "text": "[Patient A] drafts a synthetic message."
+          }
+        },
+        {
+          "id": "d2-service",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 74,
+            "end_byte": 113,
+            "text": "A synthetic service checks the message."
+          }
+        },
+        {
+          "id": "d2-return",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 114,
+            "end_byte": 151,
+            "text": "[Patient A] revisits the shared plan."
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "id": "clk-home",
+          "event_id": "d2-home",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 168,
+            "end_byte": 188,
+            "text": "2026-12-20T00:00:00Z"
+          }
+        },
+        {
+          "id": "clk-service",
+          "event_id": "d2-service",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 209,
+            "end_byte": 229,
+            "text": "2026-12-20T00:05:00Z"
+          }
+        },
+        {
+          "id": "clk-record",
+          "event_id": "d2-return",
+          "kind": "recording",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 274,
+            "end_byte": 294,
+            "text": "2026-12-20T00:10:00Z"
+          }
+        },
+        {
+          "id": "clk-staff",
+          "event_id": "d2-return",
+          "kind": "availability",
+          "recipient_id": "recipient-staff",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 315,
+            "end_byte": 335,
+            "text": "2026-12-20T00:12:00Z"
+          }
+        },
+        {
+          "id": "clk-patient",
+          "event_id": "d2-return",
+          "kind": "availability",
+          "recipient_id": "recipient-patient",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 358,
+            "end_byte": 378,
+            "text": "2026-12-20T00:14:00Z"
+          }
+        }
+      ],
+      "relations": [],
+      "amendments": []
+    },
+    "timeline": {
+      "schema_version": "faw09-d2-case-1.0",
+      "case_id": "case-seips-synthetic-01",
+      "permitted_view": "synthetic-d2-timeline-only",
+      "linkage_basis": "caller-declared-synthetic-annotations",
+      "rule_version": "faw09-d2-rules-1.0",
+      "source_admission": "verified-full-source-witnesses-not-events",
+      "sources": [
+        {
+          "case_id": "case-seips-synthetic-01",
+          "source_id": "d2-source",
+          "version": 1,
+          "state": "present",
+          "sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+          "bytes": 428
+        }
+      ],
+      "recipients": [
+        "recipient-patient",
+        "recipient-staff"
+      ],
+      "events": [
+        {
+          "id": "d2-home",
+          "binding_id": "sha256:1e3d335a146a6dea808da3ceb9f32a75a3b4ae385eee57679fbbef279c4e0abd",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "evidence_id": "events:d2-home",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 34,
+            "end_byte": 73,
+            "text": "[Patient A] drafts a synthetic message.",
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "verified": true
+          },
+          "assertion": {
+            "text": "[Patient A] drafts a synthetic message.",
+            "actor": null,
+            "subject": null,
+            "polarity": "not_interpreted"
+          },
+          "event_time": {
+            "assertion_ids": [
+              "clk-home"
+            ],
+            "active_assertion_ids": [
+              "clk-home"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-20T00:00:00Z",
+                "end": "2026-12-20T00:00:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": [
+            {
+              "recipient_id": "recipient-patient",
+              "clock": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              }
+            },
+            {
+              "recipient_id": "recipient-staff",
+              "clock": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "d2-return",
+          "binding_id": "sha256:33710e6e6b729dc619f8c5902dadd835dc377c324409bb0980756fd36dbd1418",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "evidence_id": "events:d2-return",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 114,
+            "end_byte": 151,
+            "text": "[Patient A] revisits the shared plan.",
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "verified": true
+          },
+          "assertion": {
+            "text": "[Patient A] revisits the shared plan.",
+            "actor": null,
+            "subject": null,
+            "polarity": "not_interpreted"
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [
+              "clk-record"
+            ],
+            "active_assertion_ids": [
+              "clk-record"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-20T00:10:00Z",
+                "end": "2026-12-20T00:10:00Z"
+              }
+            ]
+          },
+          "availability": [
+            {
+              "recipient_id": "recipient-patient",
+              "clock": {
+                "assertion_ids": [
+                  "clk-patient"
+                ],
+                "active_assertion_ids": [
+                  "clk-patient"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-20T00:14:00Z",
+                    "end": "2026-12-20T00:14:00Z"
+                  }
+                ]
+              }
+            },
+            {
+              "recipient_id": "recipient-staff",
+              "clock": {
+                "assertion_ids": [
+                  "clk-staff"
+                ],
+                "active_assertion_ids": [
+                  "clk-staff"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-20T00:12:00Z",
+                    "end": "2026-12-20T00:12:00Z"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d2-service",
+          "binding_id": "sha256:005510746ce82dd935708095457b13d1bd6c903face04a07384639cdc2692ca0",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "evidence_id": "events:d2-service",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 74,
+            "end_byte": 113,
+            "text": "A synthetic service checks the message.",
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "verified": true
+          },
+          "assertion": {
+            "text": "A synthetic service checks the message.",
+            "actor": null,
+            "subject": null,
+            "polarity": "not_interpreted"
+          },
+          "event_time": {
+            "assertion_ids": [
+              "clk-service"
+            ],
+            "active_assertion_ids": [
+              "clk-service"
+            ],
+            "status": "known",
+            "reasons": [],
+            "disagreement": false,
+            "windows": [
+              {
+                "start": "2026-12-20T00:05:00Z",
+                "end": "2026-12-20T00:05:00Z"
+              }
+            ]
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": [
+            {
+              "recipient_id": "recipient-patient",
+              "clock": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              }
+            },
+            {
+              "recipient_id": "recipient-staff",
+              "clock": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              }
+            }
+          ]
+        }
+      ],
+      "clock_assertions": [
+        {
+          "id": "clk-home",
+          "binding_id": "sha256:251d64b7f3b9198809167eee33e0b81eda5f959e1f5358405ec4d8bdcfb2a203",
+          "event_id": "d2-home",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "evidence_id": "clocks:clk-home",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 168,
+            "end_byte": 188,
+            "text": "2026-12-20T00:00:00Z",
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "verified": true
+          },
+          "interpretation": {
+            "status": "resolved",
+            "reason": null,
+            "windows": [
+              {
+                "local_start": "2026-12-20T00:00:00",
+                "local_end": "2026-12-20T00:00:00",
+                "utc_start": "2026-12-20T00:00:00Z",
+                "utc_end": "2026-12-20T00:00:00Z",
+                "precision": "second",
+                "timezone": "Z"
+              }
+            ]
+          },
+          "active": true,
+          "superseded_by": []
+        },
+        {
+          "id": "clk-patient",
+          "binding_id": "sha256:68939b8b03400133776fd90bf9e5628a04a7cdae5cc7043c1d75d37862862355",
+          "event_id": "d2-return",
+          "kind": "availability",
+          "recipient_id": "recipient-patient",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "evidence_id": "clocks:clk-patient",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 358,
+            "end_byte": 378,
+            "text": "2026-12-20T00:14:00Z",
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "verified": true
+          },
+          "interpretation": {
+            "status": "resolved",
+            "reason": null,
+            "windows": [
+              {
+                "local_start": "2026-12-20T00:14:00",
+                "local_end": "2026-12-20T00:14:00",
+                "utc_start": "2026-12-20T00:14:00Z",
+                "utc_end": "2026-12-20T00:14:00Z",
+                "precision": "second",
+                "timezone": "Z"
+              }
+            ]
+          },
+          "active": true,
+          "superseded_by": []
+        },
+        {
+          "id": "clk-record",
+          "binding_id": "sha256:361aa1896e202554cc5cfcdb036a7ab7948f6743e4b6796bb783776c101a7c1a",
+          "event_id": "d2-return",
+          "kind": "recording",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "evidence_id": "clocks:clk-record",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 274,
+            "end_byte": 294,
+            "text": "2026-12-20T00:10:00Z",
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "verified": true
+          },
+          "interpretation": {
+            "status": "resolved",
+            "reason": null,
+            "windows": [
+              {
+                "local_start": "2026-12-20T00:10:00",
+                "local_end": "2026-12-20T00:10:00",
+                "utc_start": "2026-12-20T00:10:00Z",
+                "utc_end": "2026-12-20T00:10:00Z",
+                "precision": "second",
+                "timezone": "Z"
+              }
+            ]
+          },
+          "active": true,
+          "superseded_by": []
+        },
+        {
+          "id": "clk-service",
+          "binding_id": "sha256:6d7a3f64abf793ebeda7cf852e1b47dee6f345c7efb9f5caf35e9dc08cc4f431",
+          "event_id": "d2-service",
+          "kind": "event",
+          "recipient_id": null,
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "evidence_id": "clocks:clk-service",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 209,
+            "end_byte": 229,
+            "text": "2026-12-20T00:05:00Z",
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "verified": true
+          },
+          "interpretation": {
+            "status": "resolved",
+            "reason": null,
+            "windows": [
+              {
+                "local_start": "2026-12-20T00:05:00",
+                "local_end": "2026-12-20T00:05:00",
+                "utc_start": "2026-12-20T00:05:00Z",
+                "utc_end": "2026-12-20T00:05:00Z",
+                "precision": "second",
+                "timezone": "Z"
+              }
+            ]
+          },
+          "active": true,
+          "superseded_by": []
+        },
+        {
+          "id": "clk-staff",
+          "binding_id": "sha256:3a1b7c35b309524d7af381f2d1279d0a9e978360fa07bb9f0d3e6ea755ecfdd4",
+          "event_id": "d2-return",
+          "kind": "availability",
+          "recipient_id": "recipient-staff",
+          "evidence": {
+            "case_id": "case-seips-synthetic-01",
+            "evidence_id": "clocks:clk-staff",
+            "source_id": "d2-source",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 315,
+            "end_byte": 335,
+            "text": "2026-12-20T00:12:00Z",
+            "source_sha256": "sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251",
+            "verified": true
+          },
+          "interpretation": {
+            "status": "resolved",
+            "reason": null,
+            "windows": [
+              {
+                "local_start": "2026-12-20T00:12:00",
+                "local_end": "2026-12-20T00:12:00",
+                "utc_start": "2026-12-20T00:12:00Z",
+                "utc_end": "2026-12-20T00:12:00Z",
+                "precision": "second",
+                "timezone": "Z"
+              }
+            ]
+          },
+          "active": true,
+          "superseded_by": []
+        }
+      ],
+      "relations": [],
+      "amendments": [],
+      "edges": [
+        {
+          "before_event_id": "d2-home",
+          "after_event_id": "d2-service",
+          "kind": "interval",
+          "support_ids": [
+            "clk-home",
+            "clk-service"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "left_event_id": "d2-home",
+          "right_event_id": "d2-return",
+          "interval_relation": "unknown",
+          "order": "unknown",
+          "basis": []
+        },
+        {
+          "left_event_id": "d2-home",
+          "right_event_id": "d2-service",
+          "interval_relation": "before",
+          "order": "before",
+          "basis": [
+            "interval"
+          ]
+        },
+        {
+          "left_event_id": "d2-return",
+          "right_event_id": "d2-service",
+          "interval_relation": "unknown",
+          "order": "unknown",
+          "basis": []
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "display_order": [
+        "d2-home",
+        "d2-return",
+        "d2-service"
+      ],
+      "display_order_is_temporal_evidence": false,
+      "event_count": 3
+    },
+    "source_profile": {
+      "id": "seips-3.0-2020-1",
+      "title": "SEIPS 3.0: Human-centered design of the patient journey for patient safety",
+      "publication_year": 2020,
+      "doi": "10.1016/j.apergo.2019.103033",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7152782/",
+      "scope": "Retrospective journey snapshots, contexts, interfaces and existing D2 clocks.",
+      "retrieved_on": "2026-12-20",
+      "rights_scope": "Cited, paraphrased method and original synthetic examples; no reproduced figures or instrument."
+    },
+    "bindings": [
+      {
+        "id": "n0",
+        "kind": "snapshot",
+        "canonical_id": "wsh",
+        "declaration_id": "home-before",
+        "snapshot_id": "home-before",
+        "component_kind": null,
+        "view": "as_done",
+        "display_label": "Snapshot home-before; declared as_done | Supplied work system | wsh | statements | kind: reported_account | text: Synthetic work system at [Home A]. | review_state: reviewed | source_id: src-wsh | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration | Components not described: tool, organisation | Context kinds not described: none"
+      },
+      {
+        "id": "n1",
+        "kind": "snapshot",
+        "canonical_id": "wss",
+        "declaration_id": "service",
+        "snapshot_id": "service",
+        "component_kind": null,
+        "view": "as_done",
+        "display_label": "Snapshot service; declared as_done | Supplied work system | wss | statements | kind: reported_account | text: Synthetic work system at [Facility Z]. | review_state: reviewed | source_id: src-wss | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration | Components not described: task, internal_environment | Context kinds not described: none"
+      },
+      {
+        "id": "n2",
+        "kind": "snapshot",
+        "canonical_id": "wsh",
+        "declaration_id": "home-after",
+        "snapshot_id": "home-after",
+        "component_kind": null,
+        "view": "as_done",
+        "display_label": "Snapshot home-after; declared as_done | Supplied work system | wsh | statements | kind: reported_account | text: Synthetic work system at [Home A]. | review_state: reviewed | source_id: src-wsh | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration | Components not described: task, tool, organisation, internal_environment | Context kinds not described: external_environment"
+      },
+      {
+        "id": "n3",
+        "kind": "placement",
+        "canonical_id": "pat",
+        "declaration_id": "person-home",
+        "snapshot_id": "home-before",
+        "component_kind": "person",
+        "view": "as_done",
+        "display_label": "Declared person placement person-home; snapshot home-before | Canonical entity | pat | roles | role_type: synthetic [Patient A] | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n4",
+        "kind": "placement",
+        "canonical_id": "ftk",
+        "declaration_id": "task-home",
+        "snapshot_id": "home-before",
+        "component_kind": "task",
+        "view": "as_done",
+        "display_label": "Declared task placement task-home; snapshot home-before | Canonical entity | ftk | factors | kind: system_condition | status: candidate | tsk | statements | kind: reported_account | text: Synthetic message review task. | review_state: reviewed | source_id: src-tsk | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n5",
+        "kind": "placement",
+        "canonical_id": "fin",
+        "declaration_id": "internal-home",
+        "snapshot_id": "home-before",
+        "component_kind": "internal_environment",
+        "view": "as_done",
+        "display_label": "Declared internal_environment placement internal-home; snapshot home-before | Canonical entity | fin | factors | kind: system_condition | status: candidate | int | statements | kind: reported_account | text: Synthetic shared room layout. | review_state: reviewed | source_id: src-int | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n6",
+        "kind": "placement",
+        "canonical_id": "pat",
+        "declaration_id": "person-service",
+        "snapshot_id": "service",
+        "component_kind": "person",
+        "view": "as_done",
+        "display_label": "Declared person placement person-service; snapshot service | Canonical entity | pat | roles | role_type: synthetic [Patient A] | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n7",
+        "kind": "placement",
+        "canonical_id": "stf",
+        "declaration_id": "staff-service",
+        "snapshot_id": "service",
+        "component_kind": "person",
+        "view": "as_done",
+        "display_label": "Declared person placement staff-service; snapshot service | Canonical entity | stf | roles | role_type: synthetic [Clinician A] | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n8",
+        "kind": "placement",
+        "canonical_id": "ftl",
+        "declaration_id": "tool-service",
+        "snapshot_id": "service",
+        "component_kind": "tool",
+        "view": "as_done",
+        "display_label": "Declared tool placement tool-service; snapshot service | Canonical entity | ftl | factors | kind: system_condition | status: candidate | tol | statements | kind: hypothesis | text: Synthetic queue availability is uncertain. | uncertainty: Alternative account unresolved. | withdrawn: true | review_state: reviewed | source_id: src-tol | source screening_state: included | declared contradicts: ev-ctr -> tol | related entity: ev-ctr | evidence | custody_state: withdrawn | source_id: src-ctr | source screening_state: excluded | source late: true | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n9",
+        "kind": "placement",
+        "canonical_id": "for",
+        "declaration_id": "organisation-service",
+        "snapshot_id": "service",
+        "component_kind": "organisation",
+        "view": "as_done",
+        "display_label": "Declared organisation placement organisation-service; snapshot service | Canonical entity | for | factors | kind: system_condition | status: candidate | org | statements | kind: reported_account | text: Synthetic review-work allocation. | review_state: reviewed | source_id: src-org | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n10",
+        "kind": "placement",
+        "canonical_id": "prc",
+        "declaration_id": "process-service",
+        "snapshot_id": "service",
+        "component_kind": "process",
+        "view": "as_done",
+        "display_label": "Declared process placement process-service; snapshot service | Canonical entity | prc | statements | kind: reported_account | text: Synthetic message-review process. | review_state: reviewed | source_id: src-prc | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n11",
+        "kind": "placement",
+        "canonical_id": "out",
+        "declaration_id": "outcome-service",
+        "snapshot_id": "service",
+        "component_kind": "outcome",
+        "view": "as_done",
+        "display_label": "Declared outcome placement outcome-service; snapshot service | Canonical entity | out | statements | kind: observed_fact | text: Synthetic outcome remains adverse. | review_state: reviewed | source_id: src-out | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n12",
+        "kind": "placement",
+        "canonical_id": "wfo",
+        "declaration_id": "workforce-service",
+        "snapshot_id": "service",
+        "component_kind": "outcome",
+        "view": "as_done",
+        "display_label": "Declared outcome placement workforce-service; snapshot service | Canonical entity | wfo | statements | kind: reported_account | text: Synthetic workforce workload increased. | review_state: reviewed | source_id: src-wfo | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n13",
+        "kind": "placement",
+        "canonical_id": "pat",
+        "declaration_id": "person-return",
+        "snapshot_id": "home-after",
+        "component_kind": "person",
+        "view": "as_done",
+        "display_label": "Declared person placement person-return; snapshot home-after | Canonical entity | pat | roles | role_type: synthetic [Patient A] | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n14",
+        "kind": "context",
+        "canonical_id": "ctx",
+        "declaration_id": "context-home-before",
+        "snapshot_id": "home-before",
+        "component_kind": "socio_organisational",
+        "view": "as_done",
+        "display_label": "Declared socio_organisational context | Context statement | ctx | statements | kind: reported_account | text: Synthetic cross-service coordination arrangement. | review_state: reviewed | source_id: src-ctx | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n15",
+        "kind": "context",
+        "canonical_id": "ctx",
+        "declaration_id": "context-service",
+        "snapshot_id": "service",
+        "component_kind": "socio_organisational",
+        "view": "as_done",
+        "display_label": "Declared socio_organisational context | Context statement | ctx | statements | kind: reported_account | text: Synthetic cross-service coordination arrangement. | review_state: reviewed | source_id: src-ctx | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n16",
+        "kind": "context",
+        "canonical_id": "ctx",
+        "declaration_id": "context-home-after",
+        "snapshot_id": "home-after",
+        "component_kind": "socio_organisational",
+        "view": "as_done",
+        "display_label": "Declared socio_organisational context | Context statement | ctx | statements | kind: reported_account | text: Synthetic cross-service coordination arrangement. | review_state: reviewed | source_id: src-ctx | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n17",
+        "kind": "context",
+        "canonical_id": "ext",
+        "declaration_id": "external-home-before",
+        "snapshot_id": "home-before",
+        "component_kind": "external_environment",
+        "view": "as_done",
+        "display_label": "Declared external_environment context | Context statement | ext | statements | kind: reported_account | text: Synthetic regional allocation rule. | review_state: reviewed | source_id: src-ext | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n18",
+        "kind": "context",
+        "canonical_id": "ext",
+        "declaration_id": "external-service",
+        "snapshot_id": "service",
+        "component_kind": "external_environment",
+        "view": "as_done",
+        "display_label": "Declared external_environment context | Context statement | ext | statements | kind: reported_account | text: Synthetic regional allocation rule. | review_state: reviewed | source_id: src-ext | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration"
+      },
+      {
+        "id": "n19",
+        "kind": "engagement",
+        "canonical_id": null,
+        "declaration_id": "process-service",
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "Supplied process engagement: collaborative | Supplied author role | rva | roles | role_type: synthetic author | Supplied basis | per | statements | kind: reported_account | text: Synthetic [Patient A] describes between-encounter message work. | review_state: reviewed | source_id: src-per | source screening_state: included | No combined engagement judgement | agent_role_ids: pat, stf | Supplied agent_role_ids | pat | roles | role_type: synthetic [Patient A] | Supplied agent_role_ids | stf | roles | role_type: synthetic [Clinician A] | co_agent_role_ids: none supplied"
+      },
+      {
+        "id": "n20",
+        "kind": "adaptation",
+        "canonical_id": "act",
+        "declaration_id": "feedback",
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "Supplied adaptation: planned | Supplied author role | rva | roles | role_type: synthetic author | Supplied basis | rec | statements | kind: recommendation | text: Test a synthetic fallback. | review_state: reviewed | source_id: src-rec | source screening_state: included | Stored action; completion is not effectiveness | act | actions | status: implemented | effectiveness_state: ineffective | Canonical fields: {\"action_id\":\"act\",\"effectiveness_state\":\"ineffective\",\"implementation_evidence_ids\":[\"ev-out\"],\"owner_role_id\":\"stf\",\"recommendation_id\":\"rec\",\"residual_risk\":\"Adverse simulated outcome remains; no effect inferred.\",\"status\":\"implemented\"} | Stored recommendation_id | rec | statements | kind: recommendation | text: Test a synthetic fallback. | review_state: reviewed | source_id: src-rec | source screening_state: included | Stored owner_role_id | stf | roles | role_type: synthetic [Clinician A] | Stored implementation_evidence_ids | ev-out | evidence | custody_state: verified | source_id: src-out | source screening_state: included"
+      },
+      {
+        "id": "n21",
+        "kind": "journey",
+        "canonical_id": null,
+        "declaration_id": null,
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "Retrospective SEIPS 3.0 journey; no actor-cutoff projection | Supplied author role | rva | roles | role_type: synthetic author | Supplied basis | per | statements | kind: reported_account | text: Synthetic [Patient A] describes between-encounter message work. | review_state: reviewed | source_id: src-per | source screening_state: included | Supplied focal role; no consent inferred | pat | roles | role_type: synthetic [Patient A] | Supplied perspective | per | statements | kind: reported_account | text: Synthetic [Patient A] describes between-encounter message work. | review_state: reviewed | source_id: src-per | source screening_state: included | Snapshots with no context supplied: none"
+      },
+      {
+        "id": "n22",
+        "kind": "journey_step",
+        "canonical_id": null,
+        "declaration_id": "first",
+        "snapshot_id": "home-before",
+        "component_kind": null,
+        "view": "as_done",
+        "display_label": "D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted | {\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"[Patient A] drafts a synthetic message.\"},\"availability\":[{\"clock\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"recipient_id\":\"recipient-patient\"},{\"clock\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"recipient_id\":\"recipient-staff\"}],\"binding_id\":\"sha256:1e3d335a146a6dea808da3ceb9f32a75a3b4ae385eee57679fbbef279c4e0abd\",\"event_time\":{\"active_assertion_ids\":[\"clk-home\"],\"assertion_ids\":[\"clk-home\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:00:00Z\",\"start\":\"2026-12-20T00:00:00Z\"}]},\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":73,\"evidence_id\":\"events:d2-home\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":34,\"text\":\"[Patient A] drafts a synthetic message.\",\"verified\":true},\"id\":\"d2-home\",\"recording_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null}}"
+      },
+      {
+        "id": "n23",
+        "kind": "journey_step",
+        "canonical_id": null,
+        "declaration_id": "middle",
+        "snapshot_id": "service",
+        "component_kind": null,
+        "view": "as_done",
+        "display_label": "D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted | {\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"A synthetic service checks the message.\"},\"availability\":[{\"clock\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"recipient_id\":\"recipient-patient\"},{\"clock\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"recipient_id\":\"recipient-staff\"}],\"binding_id\":\"sha256:005510746ce82dd935708095457b13d1bd6c903face04a07384639cdc2692ca0\",\"event_time\":{\"active_assertion_ids\":[\"clk-service\"],\"assertion_ids\":[\"clk-service\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:05:00Z\",\"start\":\"2026-12-20T00:05:00Z\"}]},\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":113,\"evidence_id\":\"events:d2-service\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":74,\"text\":\"A synthetic service checks the message.\",\"verified\":true},\"id\":\"d2-service\",\"recording_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null}}"
+      },
+      {
+        "id": "n24",
+        "kind": "journey_step",
+        "canonical_id": null,
+        "declaration_id": "last",
+        "snapshot_id": "home-after",
+        "component_kind": null,
+        "view": "as_done",
+        "display_label": "D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted | {\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"[Patient A] revisits the shared plan.\"},\"availability\":[{\"clock\":{\"active_assertion_ids\":[\"clk-patient\"],\"assertion_ids\":[\"clk-patient\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:14:00Z\",\"start\":\"2026-12-20T00:14:00Z\"}]},\"recipient_id\":\"recipient-patient\"},{\"clock\":{\"active_assertion_ids\":[\"clk-staff\"],\"assertion_ids\":[\"clk-staff\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:12:00Z\",\"start\":\"2026-12-20T00:12:00Z\"}]},\"recipient_id\":\"recipient-staff\"}],\"binding_id\":\"sha256:33710e6e6b729dc619f8c5902dadd835dc377c324409bb0980756fd36dbd1418\",\"event_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":151,\"evidence_id\":\"events:d2-return\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":114,\"text\":\"[Patient A] revisits the shared plan.\",\"verified\":true},\"id\":\"d2-return\",\"recording_time\":{\"active_assertion_ids\":[\"clk-record\"],\"assertion_ids\":[\"clk-record\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:10:00Z\",\"start\":\"2026-12-20T00:10:00Z\"}]}}"
+      },
+      {
+        "id": "n25",
+        "kind": "d2_clock",
+        "canonical_id": null,
+        "declaration_id": "clk-home",
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "D2 source-bound clock assertion | {\"active\":true,\"binding_id\":\"sha256:251d64b7f3b9198809167eee33e0b81eda5f959e1f5358405ec4d8bdcfb2a203\",\"event_id\":\"d2-home\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":188,\"evidence_id\":\"clocks:clk-home\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":168,\"text\":\"2026-12-20T00:00:00Z\",\"verified\":true},\"id\":\"clk-home\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:00:00\",\"local_start\":\"2026-12-20T00:00:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:00:00Z\",\"utc_start\":\"2026-12-20T00:00:00Z\"}]},\"kind\":\"event\",\"recipient_id\":null,\"superseded_by\":[]}"
+      },
+      {
+        "id": "n26",
+        "kind": "d2_clock",
+        "canonical_id": null,
+        "declaration_id": "clk-patient",
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "D2 source-bound clock assertion | {\"active\":true,\"binding_id\":\"sha256:68939b8b03400133776fd90bf9e5628a04a7cdae5cc7043c1d75d37862862355\",\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":378,\"evidence_id\":\"clocks:clk-patient\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":358,\"text\":\"2026-12-20T00:14:00Z\",\"verified\":true},\"id\":\"clk-patient\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:14:00\",\"local_start\":\"2026-12-20T00:14:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:14:00Z\",\"utc_start\":\"2026-12-20T00:14:00Z\"}]},\"kind\":\"availability\",\"recipient_id\":\"recipient-patient\",\"superseded_by\":[]}"
+      },
+      {
+        "id": "n27",
+        "kind": "d2_clock",
+        "canonical_id": null,
+        "declaration_id": "clk-record",
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "D2 source-bound clock assertion | {\"active\":true,\"binding_id\":\"sha256:361aa1896e202554cc5cfcdb036a7ab7948f6743e4b6796bb783776c101a7c1a\",\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":294,\"evidence_id\":\"clocks:clk-record\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":274,\"text\":\"2026-12-20T00:10:00Z\",\"verified\":true},\"id\":\"clk-record\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:10:00\",\"local_start\":\"2026-12-20T00:10:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:10:00Z\",\"utc_start\":\"2026-12-20T00:10:00Z\"}]},\"kind\":\"recording\",\"recipient_id\":null,\"superseded_by\":[]}"
+      },
+      {
+        "id": "n28",
+        "kind": "d2_clock",
+        "canonical_id": null,
+        "declaration_id": "clk-service",
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "D2 source-bound clock assertion | {\"active\":true,\"binding_id\":\"sha256:6d7a3f64abf793ebeda7cf852e1b47dee6f345c7efb9f5caf35e9dc08cc4f431\",\"event_id\":\"d2-service\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":229,\"evidence_id\":\"clocks:clk-service\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":209,\"text\":\"2026-12-20T00:05:00Z\",\"verified\":true},\"id\":\"clk-service\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:05:00\",\"local_start\":\"2026-12-20T00:05:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:05:00Z\",\"utc_start\":\"2026-12-20T00:05:00Z\"}]},\"kind\":\"event\",\"recipient_id\":null,\"superseded_by\":[]}"
+      },
+      {
+        "id": "n29",
+        "kind": "d2_clock",
+        "canonical_id": null,
+        "declaration_id": "clk-staff",
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "D2 source-bound clock assertion | {\"active\":true,\"binding_id\":\"sha256:3a1b7c35b309524d7af381f2d1279d0a9e978360fa07bb9f0d3e6ea755ecfdd4\",\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":335,\"evidence_id\":\"clocks:clk-staff\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":315,\"text\":\"2026-12-20T00:12:00Z\",\"verified\":true},\"id\":\"clk-staff\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:12:00\",\"local_start\":\"2026-12-20T00:12:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:12:00Z\",\"utc_start\":\"2026-12-20T00:12:00Z\"}]},\"kind\":\"availability\",\"recipient_id\":\"recipient-staff\",\"superseded_by\":[]}"
+      },
+      {
+        "id": "n30",
+        "kind": "d2_status",
+        "canonical_id": null,
+        "declaration_id": null,
+        "snapshot_id": null,
+        "component_kind": null,
+        "view": null,
+        "display_label": "D2 partial order; no extra order from step position, interfaces, recording or availability. Absence of a temporal edge leaves order undetermined. Consistency: {\"cycle_event_ids\":[],\"infeasible_event_ids\":[],\"status\":\"consistent\"}; source admission verifies full-source witnesses, not event truth."
+      }
+    ],
+    "relationships": [
+      {
+        "from_id": "n3",
+        "to_id": "n0",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "person-home",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n4",
+        "to_id": "n0",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "task-home",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n5",
+        "to_id": "n0",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "internal-home",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n6",
+        "to_id": "n1",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "person-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n7",
+        "to_id": "n1",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "staff-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n8",
+        "to_id": "n1",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "tool-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n9",
+        "to_id": "n1",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "organisation-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n10",
+        "to_id": "n1",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "process-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n11",
+        "to_id": "n1",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "outcome-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n12",
+        "to_id": "n1",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "workforce-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n13",
+        "to_id": "n2",
+        "meaning": "supplied snapshot placement; no causal inference",
+        "kind": "placement",
+        "declaration_id": "person-return",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n14",
+        "to_id": "n0",
+        "meaning": "supplied context binding; no causal inference",
+        "kind": "context",
+        "declaration_id": "context-home-before",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n15",
+        "to_id": "n1",
+        "meaning": "supplied context binding; no causal inference",
+        "kind": "context",
+        "declaration_id": "context-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n16",
+        "to_id": "n2",
+        "meaning": "supplied context binding; no causal inference",
+        "kind": "context",
+        "declaration_id": "context-home-after",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n17",
+        "to_id": "n0",
+        "meaning": "supplied context binding; no causal inference",
+        "kind": "context",
+        "declaration_id": "external-home-before",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n18",
+        "to_id": "n1",
+        "meaning": "supplied context binding; no causal inference",
+        "kind": "context",
+        "declaration_id": "external-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n6",
+        "to_id": "n8",
+        "meaning": "Supplied interaction interaction; no causal or temporal inference | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration",
+        "kind": "interaction",
+        "declaration_id": "interaction",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n6",
+        "to_id": "n10",
+        "meaning": "Supplied process work; no causal or temporal inference | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration",
+        "kind": "process",
+        "declaration_id": "work",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n10",
+        "to_id": "n11",
+        "meaning": "Supplied outcome result; no causal or temporal inference | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration",
+        "kind": "outcome",
+        "declaration_id": "result",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n11",
+        "to_id": "n15",
+        "meaning": "Supplied feedback feedback; no causal or temporal inference | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration",
+        "kind": "feedback",
+        "declaration_id": "feedback",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n19",
+        "to_id": "n10",
+        "meaning": "attributed engagement in this process; not consent or a permanent actor trait",
+        "kind": "engagement",
+        "declaration_id": "process-service",
+        "basis_statement_ids": [
+          "per"
+        ]
+      },
+      {
+        "from_id": "n11",
+        "to_id": "n20",
+        "meaning": "supplied feedback origin; no effect inferred",
+        "kind": "adaptation_origin",
+        "declaration_id": "feedback",
+        "basis_statement_ids": [
+          "rec"
+        ]
+      },
+      {
+        "from_id": "n20",
+        "to_id": "n15",
+        "meaning": "supplied adaptation target; no effect inferred",
+        "kind": "adaptation_target",
+        "declaration_id": "feedback",
+        "basis_statement_ids": [
+          "rec"
+        ]
+      },
+      {
+        "from_id": "n22",
+        "to_id": "n0",
+        "meaning": "supplied journey snapshot binding; array position is not time",
+        "kind": "journey_step",
+        "declaration_id": "first",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n21",
+        "to_id": "n22",
+        "meaning": "supplied journey scope; not consent or temporal order",
+        "kind": "journey_scope",
+        "declaration_id": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n23",
+        "to_id": "n1",
+        "meaning": "supplied journey snapshot binding; array position is not time",
+        "kind": "journey_step",
+        "declaration_id": "middle",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n21",
+        "to_id": "n23",
+        "meaning": "supplied journey scope; not consent or temporal order",
+        "kind": "journey_scope",
+        "declaration_id": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n24",
+        "to_id": "n2",
+        "meaning": "supplied journey snapshot binding; array position is not time",
+        "kind": "journey_step",
+        "declaration_id": "last",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n21",
+        "to_id": "n24",
+        "meaning": "supplied journey scope; not consent or temporal order",
+        "kind": "journey_scope",
+        "declaration_id": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n22",
+        "to_id": "n23",
+        "meaning": "Supplied interface; no temporal order inferred | Supplied author role | rva | roles | role_type: synthetic author | Supplied basis | per | statements | kind: reported_account | text: Synthetic [Patient A] describes between-encounter message work. | review_state: reviewed | source_id: src-per | source screening_state: included",
+        "kind": "interface",
+        "declaration_id": "send",
+        "basis_statement_ids": [
+          "per"
+        ]
+      },
+      {
+        "from_id": "n23",
+        "to_id": "n24",
+        "meaning": "Supplied interface; no temporal order inferred | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration",
+        "kind": "interface",
+        "declaration_id": "return",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n25",
+        "to_id": "n22",
+        "meaning": "stored clock domain event; recipient None",
+        "kind": "d2_clock",
+        "declaration_id": "clk-home",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n26",
+        "to_id": "n24",
+        "meaning": "stored clock domain availability; recipient recipient-patient",
+        "kind": "d2_clock",
+        "declaration_id": "clk-patient",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n27",
+        "to_id": "n24",
+        "meaning": "stored clock domain recording; recipient None",
+        "kind": "d2_clock",
+        "declaration_id": "clk-record",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n28",
+        "to_id": "n23",
+        "meaning": "stored clock domain event; recipient None",
+        "kind": "d2_clock",
+        "declaration_id": "clk-service",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n29",
+        "to_id": "n24",
+        "meaning": "stored clock domain availability; recipient recipient-staff",
+        "kind": "d2_clock",
+        "declaration_id": "clk-staff",
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n30",
+        "to_id": "n21",
+        "meaning": "retrospective D2 state; no D3 entitlement",
+        "kind": "d2_status",
+        "declaration_id": null,
+        "basis_statement_ids": []
+      },
+      {
+        "from_id": "n22",
+        "to_id": "n23",
+        "meaning": "D2 supplied/derived order | {\"after_event_id\":\"d2-service\",\"before_event_id\":\"d2-home\",\"kind\":\"interval\",\"support_ids\":[\"clk-home\",\"clk-service\"]}; consistency consistent",
+        "kind": "d2_interval",
+        "declaration_id": null,
+        "basis_statement_ids": []
+      }
+    ],
+    "unique_canonical_entity_ids": [
+      "pat",
+      "ftk",
+      "fin",
+      "stf",
+      "ftl",
+      "for",
+      "prc",
+      "out",
+      "wfo"
+    ],
+    "unique_canonical_entity_count": 9,
+    "placement_count": 11,
+    "snapshot_count": 3,
+    "missing_component_kinds": {
+      "home-before": [
+        "tool",
+        "organisation"
+      ],
+      "service": [
+        "task",
+        "internal_environment"
+      ],
+      "home-after": [
+        "task",
+        "tool",
+        "organisation",
+        "internal_environment"
+      ]
+    },
+    "missing_engagement_process_ids": [],
+    "differing_engagement_process_ids": [],
+    "missing_context_snapshot_ids": [],
+    "missing_context_kinds": {
+      "home-before": [],
+      "service": [],
+      "home-after": [
+        "external_environment"
+      ]
+    },
+    "findings_promoted": false,
+    "causal_effect_estimated": false,
+    "effectiveness_inferred_from_completion": false,
+    "consent_inferred": false,
+    "step_order_is_temporal_evidence": false,
+    "interface_is_temporal_evidence": false
+  },
+  "reading_json": "{\"bindings\":[{\"canonical_id\":\"wsh\",\"component_kind\":null,\"declaration_id\":\"home-before\",\"display_label\":\"Snapshot home-before; declared as_done | Supplied work system | wsh | statements | kind: reported_account | text: Synthetic work system at [Home A]. | review_state: reviewed | source_id: src-wsh | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration | Components not described: tool, organisation | Context kinds not described: none\",\"id\":\"n0\",\"kind\":\"snapshot\",\"snapshot_id\":\"home-before\",\"view\":\"as_done\"},{\"canonical_id\":\"wss\",\"component_kind\":null,\"declaration_id\":\"service\",\"display_label\":\"Snapshot service; declared as_done | Supplied work system | wss | statements | kind: reported_account | text: Synthetic work system at [Facility Z]. | review_state: reviewed | source_id: src-wss | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration | Components not described: task, internal_environment | Context kinds not described: none\",\"id\":\"n1\",\"kind\":\"snapshot\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"wsh\",\"component_kind\":null,\"declaration_id\":\"home-after\",\"display_label\":\"Snapshot home-after; declared as_done | Supplied work system | wsh | statements | kind: reported_account | text: Synthetic work system at [Home A]. | review_state: reviewed | source_id: src-wsh | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration | Components not described: task, tool, organisation, internal_environment | Context kinds not described: external_environment\",\"id\":\"n2\",\"kind\":\"snapshot\",\"snapshot_id\":\"home-after\",\"view\":\"as_done\"},{\"canonical_id\":\"pat\",\"component_kind\":\"person\",\"declaration_id\":\"person-home\",\"display_label\":\"Declared person placement person-home; snapshot home-before | Canonical entity | pat | roles | role_type: synthetic [Patient A] | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n3\",\"kind\":\"placement\",\"snapshot_id\":\"home-before\",\"view\":\"as_done\"},{\"canonical_id\":\"ftk\",\"component_kind\":\"task\",\"declaration_id\":\"task-home\",\"display_label\":\"Declared task placement task-home; snapshot home-before | Canonical entity | ftk | factors | kind: system_condition | status: candidate | tsk | statements | kind: reported_account | text: Synthetic message review task. | review_state: reviewed | source_id: src-tsk | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n4\",\"kind\":\"placement\",\"snapshot_id\":\"home-before\",\"view\":\"as_done\"},{\"canonical_id\":\"fin\",\"component_kind\":\"internal_environment\",\"declaration_id\":\"internal-home\",\"display_label\":\"Declared internal_environment placement internal-home; snapshot home-before | Canonical entity | fin | factors | kind: system_condition | status: candidate | int | statements | kind: reported_account | text: Synthetic shared room layout. | review_state: reviewed | source_id: src-int | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n5\",\"kind\":\"placement\",\"snapshot_id\":\"home-before\",\"view\":\"as_done\"},{\"canonical_id\":\"pat\",\"component_kind\":\"person\",\"declaration_id\":\"person-service\",\"display_label\":\"Declared person placement person-service; snapshot service | Canonical entity | pat | roles | role_type: synthetic [Patient A] | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n6\",\"kind\":\"placement\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"stf\",\"component_kind\":\"person\",\"declaration_id\":\"staff-service\",\"display_label\":\"Declared person placement staff-service; snapshot service | Canonical entity | stf | roles | role_type: synthetic [Clinician A] | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n7\",\"kind\":\"placement\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"ftl\",\"component_kind\":\"tool\",\"declaration_id\":\"tool-service\",\"display_label\":\"Declared tool placement tool-service; snapshot service | Canonical entity | ftl | factors | kind: system_condition | status: candidate | tol | statements | kind: hypothesis | text: Synthetic queue availability is uncertain. | uncertainty: Alternative account unresolved. | withdrawn: true | review_state: reviewed | source_id: src-tol | source screening_state: included | declared contradicts: ev-ctr -> tol | related entity: ev-ctr | evidence | custody_state: withdrawn | source_id: src-ctr | source screening_state: excluded | source late: true | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n8\",\"kind\":\"placement\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"for\",\"component_kind\":\"organisation\",\"declaration_id\":\"organisation-service\",\"display_label\":\"Declared organisation placement organisation-service; snapshot service | Canonical entity | for | factors | kind: system_condition | status: candidate | org | statements | kind: reported_account | text: Synthetic review-work allocation. | review_state: reviewed | source_id: src-org | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n9\",\"kind\":\"placement\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"prc\",\"component_kind\":\"process\",\"declaration_id\":\"process-service\",\"display_label\":\"Declared process placement process-service; snapshot service | Canonical entity | prc | statements | kind: reported_account | text: Synthetic message-review process. | review_state: reviewed | source_id: src-prc | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n10\",\"kind\":\"placement\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"out\",\"component_kind\":\"outcome\",\"declaration_id\":\"outcome-service\",\"display_label\":\"Declared outcome placement outcome-service; snapshot service | Canonical entity | out | statements | kind: observed_fact | text: Synthetic outcome remains adverse. | review_state: reviewed | source_id: src-out | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n11\",\"kind\":\"placement\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"wfo\",\"component_kind\":\"outcome\",\"declaration_id\":\"workforce-service\",\"display_label\":\"Declared outcome placement workforce-service; snapshot service | Canonical entity | wfo | statements | kind: reported_account | text: Synthetic workforce workload increased. | review_state: reviewed | source_id: src-wfo | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n12\",\"kind\":\"placement\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"pat\",\"component_kind\":\"person\",\"declaration_id\":\"person-return\",\"display_label\":\"Declared person placement person-return; snapshot home-after | Canonical entity | pat | roles | role_type: synthetic [Patient A] | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n13\",\"kind\":\"placement\",\"snapshot_id\":\"home-after\",\"view\":\"as_done\"},{\"canonical_id\":\"ctx\",\"component_kind\":\"socio_organisational\",\"declaration_id\":\"context-home-before\",\"display_label\":\"Declared socio_organisational context | Context statement | ctx | statements | kind: reported_account | text: Synthetic cross-service coordination arrangement. | review_state: reviewed | source_id: src-ctx | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n14\",\"kind\":\"context\",\"snapshot_id\":\"home-before\",\"view\":\"as_done\"},{\"canonical_id\":\"ctx\",\"component_kind\":\"socio_organisational\",\"declaration_id\":\"context-service\",\"display_label\":\"Declared socio_organisational context | Context statement | ctx | statements | kind: reported_account | text: Synthetic cross-service coordination arrangement. | review_state: reviewed | source_id: src-ctx | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n15\",\"kind\":\"context\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":\"ctx\",\"component_kind\":\"socio_organisational\",\"declaration_id\":\"context-home-after\",\"display_label\":\"Declared socio_organisational context | Context statement | ctx | statements | kind: reported_account | text: Synthetic cross-service coordination arrangement. | review_state: reviewed | source_id: src-ctx | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n16\",\"kind\":\"context\",\"snapshot_id\":\"home-after\",\"view\":\"as_done\"},{\"canonical_id\":\"ext\",\"component_kind\":\"external_environment\",\"declaration_id\":\"external-home-before\",\"display_label\":\"Declared external_environment context | Context statement | ext | statements | kind: reported_account | text: Synthetic regional allocation rule. | review_state: reviewed | source_id: src-ext | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n17\",\"kind\":\"context\",\"snapshot_id\":\"home-before\",\"view\":\"as_done\"},{\"canonical_id\":\"ext\",\"component_kind\":\"external_environment\",\"declaration_id\":\"external-service\",\"display_label\":\"Declared external_environment context | Context statement | ext | statements | kind: reported_account | text: Synthetic regional allocation rule. | review_state: reviewed | source_id: src-ext | source screening_state: included | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"id\":\"n18\",\"kind\":\"context\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"process-service\",\"display_label\":\"Supplied process engagement: collaborative | Supplied author role | rva | roles | role_type: synthetic author | Supplied basis | per | statements | kind: reported_account | text: Synthetic [Patient A] describes between-encounter message work. | review_state: reviewed | source_id: src-per | source screening_state: included | No combined engagement judgement | agent_role_ids: pat, stf | Supplied agent_role_ids | pat | roles | role_type: synthetic [Patient A] | Supplied agent_role_ids | stf | roles | role_type: synthetic [Clinician A] | co_agent_role_ids: none supplied\",\"id\":\"n19\",\"kind\":\"engagement\",\"snapshot_id\":null,\"view\":null},{\"canonical_id\":\"act\",\"component_kind\":null,\"declaration_id\":\"feedback\",\"display_label\":\"Supplied adaptation: planned | Supplied author role | rva | roles | role_type: synthetic author | Supplied basis | rec | statements | kind: recommendation | text: Test a synthetic fallback. | review_state: reviewed | source_id: src-rec | source screening_state: included | Stored action; completion is not effectiveness | act | actions | status: implemented | effectiveness_state: ineffective | Canonical fields: {\\\"action_id\\\":\\\"act\\\",\\\"effectiveness_state\\\":\\\"ineffective\\\",\\\"implementation_evidence_ids\\\":[\\\"ev-out\\\"],\\\"owner_role_id\\\":\\\"stf\\\",\\\"recommendation_id\\\":\\\"rec\\\",\\\"residual_risk\\\":\\\"Adverse simulated outcome remains; no effect inferred.\\\",\\\"status\\\":\\\"implemented\\\"} | Stored recommendation_id | rec | statements | kind: recommendation | text: Test a synthetic fallback. | review_state: reviewed | source_id: src-rec | source screening_state: included | Stored owner_role_id | stf | roles | role_type: synthetic [Clinician A] | Stored implementation_evidence_ids | ev-out | evidence | custody_state: verified | source_id: src-out | source screening_state: included\",\"id\":\"n20\",\"kind\":\"adaptation\",\"snapshot_id\":null,\"view\":null},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":null,\"display_label\":\"Retrospective SEIPS 3.0 journey; no actor-cutoff projection | Supplied author role | rva | roles | role_type: synthetic author | Supplied basis | per | statements | kind: reported_account | text: Synthetic [Patient A] describes between-encounter message work. | review_state: reviewed | source_id: src-per | source screening_state: included | Supplied focal role; no consent inferred | pat | roles | role_type: synthetic [Patient A] | Supplied perspective | per | statements | kind: reported_account | text: Synthetic [Patient A] describes between-encounter message work. | review_state: reviewed | source_id: src-per | source screening_state: included | Snapshots with no context supplied: none\",\"id\":\"n21\",\"kind\":\"journey\",\"snapshot_id\":null,\"view\":null},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"first\",\"display_label\":\"D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted | {\\\"assertion\\\":{\\\"actor\\\":null,\\\"polarity\\\":\\\"not_interpreted\\\",\\\"subject\\\":null,\\\"text\\\":\\\"[Patient A] drafts a synthetic message.\\\"},\\\"availability\\\":[{\\\"clock\\\":{\\\"active_assertion_ids\\\":[],\\\"assertion_ids\\\":[],\\\"disagreement\\\":false,\\\"reasons\\\":[\\\"no_assertion\\\"],\\\"status\\\":\\\"unknown\\\",\\\"windows\\\":null},\\\"recipient_id\\\":\\\"recipient-patient\\\"},{\\\"clock\\\":{\\\"active_assertion_ids\\\":[],\\\"assertion_ids\\\":[],\\\"disagreement\\\":false,\\\"reasons\\\":[\\\"no_assertion\\\"],\\\"status\\\":\\\"unknown\\\",\\\"windows\\\":null},\\\"recipient_id\\\":\\\"recipient-staff\\\"}],\\\"binding_id\\\":\\\"sha256:1e3d335a146a6dea808da3ceb9f32a75a3b4ae385eee57679fbbef279c4e0abd\\\",\\\"event_time\\\":{\\\"active_assertion_ids\\\":[\\\"clk-home\\\"],\\\"assertion_ids\\\":[\\\"clk-home\\\"],\\\"disagreement\\\":false,\\\"reasons\\\":[],\\\"status\\\":\\\"known\\\",\\\"windows\\\":[{\\\"end\\\":\\\"2026-12-20T00:00:00Z\\\",\\\"start\\\":\\\"2026-12-20T00:00:00Z\\\"}]},\\\"evidence\\\":{\\\"case_id\\\":\\\"case-seips-synthetic-01\\\",\\\"coordinate_system\\\":\\\"utf8-byte\\\",\\\"end_byte\\\":73,\\\"evidence_id\\\":\\\"events:d2-home\\\",\\\"source_id\\\":\\\"d2-source\\\",\\\"source_sha256\\\":\\\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\\\",\\\"source_version\\\":1,\\\"start_byte\\\":34,\\\"text\\\":\\\"[Patient A] drafts a synthetic message.\\\",\\\"verified\\\":true},\\\"id\\\":\\\"d2-home\\\",\\\"recording_time\\\":{\\\"active_assertion_ids\\\":[],\\\"assertion_ids\\\":[],\\\"disagreement\\\":false,\\\"reasons\\\":[\\\"no_assertion\\\"],\\\"status\\\":\\\"unknown\\\",\\\"windows\\\":null}}\",\"id\":\"n22\",\"kind\":\"journey_step\",\"snapshot_id\":\"home-before\",\"view\":\"as_done\"},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"middle\",\"display_label\":\"D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted | {\\\"assertion\\\":{\\\"actor\\\":null,\\\"polarity\\\":\\\"not_interpreted\\\",\\\"subject\\\":null,\\\"text\\\":\\\"A synthetic service checks the message.\\\"},\\\"availability\\\":[{\\\"clock\\\":{\\\"active_assertion_ids\\\":[],\\\"assertion_ids\\\":[],\\\"disagreement\\\":false,\\\"reasons\\\":[\\\"no_assertion\\\"],\\\"status\\\":\\\"unknown\\\",\\\"windows\\\":null},\\\"recipient_id\\\":\\\"recipient-patient\\\"},{\\\"clock\\\":{\\\"active_assertion_ids\\\":[],\\\"assertion_ids\\\":[],\\\"disagreement\\\":false,\\\"reasons\\\":[\\\"no_assertion\\\"],\\\"status\\\":\\\"unknown\\\",\\\"windows\\\":null},\\\"recipient_id\\\":\\\"recipient-staff\\\"}],\\\"binding_id\\\":\\\"sha256:005510746ce82dd935708095457b13d1bd6c903face04a07384639cdc2692ca0\\\",\\\"event_time\\\":{\\\"active_assertion_ids\\\":[\\\"clk-service\\\"],\\\"assertion_ids\\\":[\\\"clk-service\\\"],\\\"disagreement\\\":false,\\\"reasons\\\":[],\\\"status\\\":\\\"known\\\",\\\"windows\\\":[{\\\"end\\\":\\\"2026-12-20T00:05:00Z\\\",\\\"start\\\":\\\"2026-12-20T00:05:00Z\\\"}]},\\\"evidence\\\":{\\\"case_id\\\":\\\"case-seips-synthetic-01\\\",\\\"coordinate_system\\\":\\\"utf8-byte\\\",\\\"end_byte\\\":113,\\\"evidence_id\\\":\\\"events:d2-service\\\",\\\"source_id\\\":\\\"d2-source\\\",\\\"source_sha256\\\":\\\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\\\",\\\"source_version\\\":1,\\\"start_byte\\\":74,\\\"text\\\":\\\"A synthetic service checks the message.\\\",\\\"verified\\\":true},\\\"id\\\":\\\"d2-service\\\",\\\"recording_time\\\":{\\\"active_assertion_ids\\\":[],\\\"assertion_ids\\\":[],\\\"disagreement\\\":false,\\\"reasons\\\":[\\\"no_assertion\\\"],\\\"status\\\":\\\"unknown\\\",\\\"windows\\\":null}}\",\"id\":\"n23\",\"kind\":\"journey_step\",\"snapshot_id\":\"service\",\"view\":\"as_done\"},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"last\",\"display_label\":\"D2 event assertion and distinct occurrence/recording/recipient-availability clocks; source linkage is caller-declared, polarity is not interpreted | {\\\"assertion\\\":{\\\"actor\\\":null,\\\"polarity\\\":\\\"not_interpreted\\\",\\\"subject\\\":null,\\\"text\\\":\\\"[Patient A] revisits the shared plan.\\\"},\\\"availability\\\":[{\\\"clock\\\":{\\\"active_assertion_ids\\\":[\\\"clk-patient\\\"],\\\"assertion_ids\\\":[\\\"clk-patient\\\"],\\\"disagreement\\\":false,\\\"reasons\\\":[],\\\"status\\\":\\\"known\\\",\\\"windows\\\":[{\\\"end\\\":\\\"2026-12-20T00:14:00Z\\\",\\\"start\\\":\\\"2026-12-20T00:14:00Z\\\"}]},\\\"recipient_id\\\":\\\"recipient-patient\\\"},{\\\"clock\\\":{\\\"active_assertion_ids\\\":[\\\"clk-staff\\\"],\\\"assertion_ids\\\":[\\\"clk-staff\\\"],\\\"disagreement\\\":false,\\\"reasons\\\":[],\\\"status\\\":\\\"known\\\",\\\"windows\\\":[{\\\"end\\\":\\\"2026-12-20T00:12:00Z\\\",\\\"start\\\":\\\"2026-12-20T00:12:00Z\\\"}]},\\\"recipient_id\\\":\\\"recipient-staff\\\"}],\\\"binding_id\\\":\\\"sha256:33710e6e6b729dc619f8c5902dadd835dc377c324409bb0980756fd36dbd1418\\\",\\\"event_time\\\":{\\\"active_assertion_ids\\\":[],\\\"assertion_ids\\\":[],\\\"disagreement\\\":false,\\\"reasons\\\":[\\\"no_assertion\\\"],\\\"status\\\":\\\"unknown\\\",\\\"windows\\\":null},\\\"evidence\\\":{\\\"case_id\\\":\\\"case-seips-synthetic-01\\\",\\\"coordinate_system\\\":\\\"utf8-byte\\\",\\\"end_byte\\\":151,\\\"evidence_id\\\":\\\"events:d2-return\\\",\\\"source_id\\\":\\\"d2-source\\\",\\\"source_sha256\\\":\\\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\\\",\\\"source_version\\\":1,\\\"start_byte\\\":114,\\\"text\\\":\\\"[Patient A] revisits the shared plan.\\\",\\\"verified\\\":true},\\\"id\\\":\\\"d2-return\\\",\\\"recording_time\\\":{\\\"active_assertion_ids\\\":[\\\"clk-record\\\"],\\\"assertion_ids\\\":[\\\"clk-record\\\"],\\\"disagreement\\\":false,\\\"reasons\\\":[],\\\"status\\\":\\\"known\\\",\\\"windows\\\":[{\\\"end\\\":\\\"2026-12-20T00:10:00Z\\\",\\\"start\\\":\\\"2026-12-20T00:10:00Z\\\"}]}}\",\"id\":\"n24\",\"kind\":\"journey_step\",\"snapshot_id\":\"home-after\",\"view\":\"as_done\"},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"clk-home\",\"display_label\":\"D2 source-bound clock assertion | {\\\"active\\\":true,\\\"binding_id\\\":\\\"sha256:251d64b7f3b9198809167eee33e0b81eda5f959e1f5358405ec4d8bdcfb2a203\\\",\\\"event_id\\\":\\\"d2-home\\\",\\\"evidence\\\":{\\\"case_id\\\":\\\"case-seips-synthetic-01\\\",\\\"coordinate_system\\\":\\\"utf8-byte\\\",\\\"end_byte\\\":188,\\\"evidence_id\\\":\\\"clocks:clk-home\\\",\\\"source_id\\\":\\\"d2-source\\\",\\\"source_sha256\\\":\\\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\\\",\\\"source_version\\\":1,\\\"start_byte\\\":168,\\\"text\\\":\\\"2026-12-20T00:00:00Z\\\",\\\"verified\\\":true},\\\"id\\\":\\\"clk-home\\\",\\\"interpretation\\\":{\\\"reason\\\":null,\\\"status\\\":\\\"resolved\\\",\\\"windows\\\":[{\\\"local_end\\\":\\\"2026-12-20T00:00:00\\\",\\\"local_start\\\":\\\"2026-12-20T00:00:00\\\",\\\"precision\\\":\\\"second\\\",\\\"timezone\\\":\\\"Z\\\",\\\"utc_end\\\":\\\"2026-12-20T00:00:00Z\\\",\\\"utc_start\\\":\\\"2026-12-20T00:00:00Z\\\"}]},\\\"kind\\\":\\\"event\\\",\\\"recipient_id\\\":null,\\\"superseded_by\\\":[]}\",\"id\":\"n25\",\"kind\":\"d2_clock\",\"snapshot_id\":null,\"view\":null},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"clk-patient\",\"display_label\":\"D2 source-bound clock assertion | {\\\"active\\\":true,\\\"binding_id\\\":\\\"sha256:68939b8b03400133776fd90bf9e5628a04a7cdae5cc7043c1d75d37862862355\\\",\\\"event_id\\\":\\\"d2-return\\\",\\\"evidence\\\":{\\\"case_id\\\":\\\"case-seips-synthetic-01\\\",\\\"coordinate_system\\\":\\\"utf8-byte\\\",\\\"end_byte\\\":378,\\\"evidence_id\\\":\\\"clocks:clk-patient\\\",\\\"source_id\\\":\\\"d2-source\\\",\\\"source_sha256\\\":\\\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\\\",\\\"source_version\\\":1,\\\"start_byte\\\":358,\\\"text\\\":\\\"2026-12-20T00:14:00Z\\\",\\\"verified\\\":true},\\\"id\\\":\\\"clk-patient\\\",\\\"interpretation\\\":{\\\"reason\\\":null,\\\"status\\\":\\\"resolved\\\",\\\"windows\\\":[{\\\"local_end\\\":\\\"2026-12-20T00:14:00\\\",\\\"local_start\\\":\\\"2026-12-20T00:14:00\\\",\\\"precision\\\":\\\"second\\\",\\\"timezone\\\":\\\"Z\\\",\\\"utc_end\\\":\\\"2026-12-20T00:14:00Z\\\",\\\"utc_start\\\":\\\"2026-12-20T00:14:00Z\\\"}]},\\\"kind\\\":\\\"availability\\\",\\\"recipient_id\\\":\\\"recipient-patient\\\",\\\"superseded_by\\\":[]}\",\"id\":\"n26\",\"kind\":\"d2_clock\",\"snapshot_id\":null,\"view\":null},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"clk-record\",\"display_label\":\"D2 source-bound clock assertion | {\\\"active\\\":true,\\\"binding_id\\\":\\\"sha256:361aa1896e202554cc5cfcdb036a7ab7948f6743e4b6796bb783776c101a7c1a\\\",\\\"event_id\\\":\\\"d2-return\\\",\\\"evidence\\\":{\\\"case_id\\\":\\\"case-seips-synthetic-01\\\",\\\"coordinate_system\\\":\\\"utf8-byte\\\",\\\"end_byte\\\":294,\\\"evidence_id\\\":\\\"clocks:clk-record\\\",\\\"source_id\\\":\\\"d2-source\\\",\\\"source_sha256\\\":\\\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\\\",\\\"source_version\\\":1,\\\"start_byte\\\":274,\\\"text\\\":\\\"2026-12-20T00:10:00Z\\\",\\\"verified\\\":true},\\\"id\\\":\\\"clk-record\\\",\\\"interpretation\\\":{\\\"reason\\\":null,\\\"status\\\":\\\"resolved\\\",\\\"windows\\\":[{\\\"local_end\\\":\\\"2026-12-20T00:10:00\\\",\\\"local_start\\\":\\\"2026-12-20T00:10:00\\\",\\\"precision\\\":\\\"second\\\",\\\"timezone\\\":\\\"Z\\\",\\\"utc_end\\\":\\\"2026-12-20T00:10:00Z\\\",\\\"utc_start\\\":\\\"2026-12-20T00:10:00Z\\\"}]},\\\"kind\\\":\\\"recording\\\",\\\"recipient_id\\\":null,\\\"superseded_by\\\":[]}\",\"id\":\"n27\",\"kind\":\"d2_clock\",\"snapshot_id\":null,\"view\":null},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"clk-service\",\"display_label\":\"D2 source-bound clock assertion | {\\\"active\\\":true,\\\"binding_id\\\":\\\"sha256:6d7a3f64abf793ebeda7cf852e1b47dee6f345c7efb9f5caf35e9dc08cc4f431\\\",\\\"event_id\\\":\\\"d2-service\\\",\\\"evidence\\\":{\\\"case_id\\\":\\\"case-seips-synthetic-01\\\",\\\"coordinate_system\\\":\\\"utf8-byte\\\",\\\"end_byte\\\":229,\\\"evidence_id\\\":\\\"clocks:clk-service\\\",\\\"source_id\\\":\\\"d2-source\\\",\\\"source_sha256\\\":\\\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\\\",\\\"source_version\\\":1,\\\"start_byte\\\":209,\\\"text\\\":\\\"2026-12-20T00:05:00Z\\\",\\\"verified\\\":true},\\\"id\\\":\\\"clk-service\\\",\\\"interpretation\\\":{\\\"reason\\\":null,\\\"status\\\":\\\"resolved\\\",\\\"windows\\\":[{\\\"local_end\\\":\\\"2026-12-20T00:05:00\\\",\\\"local_start\\\":\\\"2026-12-20T00:05:00\\\",\\\"precision\\\":\\\"second\\\",\\\"timezone\\\":\\\"Z\\\",\\\"utc_end\\\":\\\"2026-12-20T00:05:00Z\\\",\\\"utc_start\\\":\\\"2026-12-20T00:05:00Z\\\"}]},\\\"kind\\\":\\\"event\\\",\\\"recipient_id\\\":null,\\\"superseded_by\\\":[]}\",\"id\":\"n28\",\"kind\":\"d2_clock\",\"snapshot_id\":null,\"view\":null},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":\"clk-staff\",\"display_label\":\"D2 source-bound clock assertion | {\\\"active\\\":true,\\\"binding_id\\\":\\\"sha256:3a1b7c35b309524d7af381f2d1279d0a9e978360fa07bb9f0d3e6ea755ecfdd4\\\",\\\"event_id\\\":\\\"d2-return\\\",\\\"evidence\\\":{\\\"case_id\\\":\\\"case-seips-synthetic-01\\\",\\\"coordinate_system\\\":\\\"utf8-byte\\\",\\\"end_byte\\\":335,\\\"evidence_id\\\":\\\"clocks:clk-staff\\\",\\\"source_id\\\":\\\"d2-source\\\",\\\"source_sha256\\\":\\\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\\\",\\\"source_version\\\":1,\\\"start_byte\\\":315,\\\"text\\\":\\\"2026-12-20T00:12:00Z\\\",\\\"verified\\\":true},\\\"id\\\":\\\"clk-staff\\\",\\\"interpretation\\\":{\\\"reason\\\":null,\\\"status\\\":\\\"resolved\\\",\\\"windows\\\":[{\\\"local_end\\\":\\\"2026-12-20T00:12:00\\\",\\\"local_start\\\":\\\"2026-12-20T00:12:00\\\",\\\"precision\\\":\\\"second\\\",\\\"timezone\\\":\\\"Z\\\",\\\"utc_end\\\":\\\"2026-12-20T00:12:00Z\\\",\\\"utc_start\\\":\\\"2026-12-20T00:12:00Z\\\"}]},\\\"kind\\\":\\\"availability\\\",\\\"recipient_id\\\":\\\"recipient-staff\\\",\\\"superseded_by\\\":[]}\",\"id\":\"n29\",\"kind\":\"d2_clock\",\"snapshot_id\":null,\"view\":null},{\"canonical_id\":null,\"component_kind\":null,\"declaration_id\":null,\"display_label\":\"D2 partial order; no extra order from step position, interfaces, recording or availability. Absence of a temporal edge leaves order undetermined. Consistency: {\\\"cycle_event_ids\\\":[],\\\"infeasible_event_ids\\\":[],\\\"status\\\":\\\"consistent\\\"}; source admission verifies full-source witnesses, not event truth.\",\"id\":\"n30\",\"kind\":\"d2_status\",\"snapshot_id\":null,\"view\":null}],\"canonical_record\":{\"actions\":[{\"action_id\":\"act\",\"effectiveness_state\":\"ineffective\",\"implementation_evidence_ids\":[\"ev-out\"],\"owner_role_id\":\"stf\",\"recommendation_id\":\"rec\",\"residual_risk\":\"Adverse simulated outcome remains; no effect inferred.\",\"status\":\"implemented\"}],\"artefacts\":[],\"authority\":\"original generated SEIPS fixture\",\"case_id\":\"case-seips-synthetic-01\",\"events\":[],\"evidence\":[{\"content\":\"Synthetic work system at [Home A].\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-wsh\",\"fingerprint\":\"sha256:f5e4c7a44b8d02fe780414fbd9cbcf960ca47ced2654fc85ac596918746f792e\",\"redacted\":false,\"source_id\":\"src-wsh\"},{\"content\":\"Synthetic work system at [Facility Z].\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-wss\",\"fingerprint\":\"sha256:f3f941b4673d1ce90ea2727c45f0e2ff93a35b23eb8eb6493eb4fd97d30928f6\",\"redacted\":false,\"source_id\":\"src-wss\"},{\"content\":\"Synthetic message review task.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-tsk\",\"fingerprint\":\"sha256:d10d08190312d2dcd80526d156b1ca2cbee3a85ad09ba21d7ac0dbe827a2d8a3\",\"redacted\":false,\"source_id\":\"src-tsk\"},{\"content\":\"Synthetic queue availability is uncertain.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-tol\",\"fingerprint\":\"sha256:e408f5bd343187b4a65d1cd830bcf10bed4f94f0d5abc376e8a3384d0e8a3fac\",\"redacted\":false,\"source_id\":\"src-tol\"},{\"content\":\"Another synthetic account describes an available queue.\",\"custody_state\":\"withdrawn\",\"evidence_id\":\"ev-ctr\",\"fingerprint\":\"sha256:3bea81c92d8de538b7c1d2c4dd3b66536478c08acd2c567cb30107cb5c9aa589\",\"redacted\":false,\"source_id\":\"src-ctr\"},{\"content\":\"Synthetic review-work allocation.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-org\",\"fingerprint\":\"sha256:043f9126c7bb3f3acdf47b77068972ef5801216d9e2cc17d9610cedfb07cb060\",\"redacted\":false,\"source_id\":\"src-org\"},{\"content\":\"Synthetic shared room layout.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-int\",\"fingerprint\":\"sha256:903bb29fd5b44f8e9c5eded4ac51af54cbd9da46c95b15fcef0b0690a2edf51d\",\"redacted\":false,\"source_id\":\"src-int\"},{\"content\":\"Synthetic regional allocation rule.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-ext\",\"fingerprint\":\"sha256:885526e47de0e669b619aa847d0453cba446becdb7c6775c41bb6384ce73dbe8\",\"redacted\":false,\"source_id\":\"src-ext\"},{\"content\":\"Synthetic message-review process.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-prc\",\"fingerprint\":\"sha256:11cfa14dfb36bd1d2ddeb8571987e9f37373f37b4d31e2642ce9e026735ce26e\",\"redacted\":false,\"source_id\":\"src-prc\"},{\"content\":\"Synthetic outcome remains adverse.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-out\",\"fingerprint\":\"sha256:c60970fe73bdcfcae1e24a703dd2b1bfd8cd5d99b7b4ec8b3f8d3bca94a72144\",\"redacted\":false,\"source_id\":\"src-out\"},{\"content\":\"Synthetic workforce workload increased.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-wfo\",\"fingerprint\":\"sha256:7aa0f24d2995b3d1986260147234698842de3c8528950eac534f3cabc9692e97\",\"redacted\":false,\"source_id\":\"src-wfo\"},{\"content\":\"Synthetic cross-service coordination arrangement.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-ctx\",\"fingerprint\":\"sha256:828d4571e3cd8faf66c06f9c3c1c0956a3cecd571e09c8b3ecf6cde1e078bb73\",\"redacted\":false,\"source_id\":\"src-ctx\"},{\"content\":\"Synthetic [Patient A] describes between-encounter message work.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-per\",\"fingerprint\":\"sha256:73bc4cc3e266709e29f3c95b260a6c738b55cbaec857c73e11a8c84056f4c3fb\",\"redacted\":false,\"source_id\":\"src-per\"},{\"content\":\"The supplied joint configuration is unconfirmed.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-jnt\",\"fingerprint\":\"sha256:db3917a5c70f874678bcf0317d3c35c66aa559bf03e6bc4ff60c1cd178868e03\",\"redacted\":false,\"source_id\":\"src-jnt\"},{\"content\":\"Test a synthetic fallback.\",\"custody_state\":\"verified\",\"evidence_id\":\"ev-rec\",\"fingerprint\":\"sha256:988c73192499bb7c2faabdc5776cce638d3299338bc84f432761ec14f73652ad\",\"redacted\":false,\"source_id\":\"src-rec\"}],\"factors\":[{\"factor_id\":\"ftk\",\"kind\":\"system_condition\",\"statement_id\":\"tsk\",\"status\":\"candidate\"},{\"factor_id\":\"ftl\",\"kind\":\"system_condition\",\"statement_id\":\"tol\",\"status\":\"candidate\"},{\"factor_id\":\"for\",\"kind\":\"system_condition\",\"statement_id\":\"org\",\"status\":\"candidate\"},{\"factor_id\":\"fin\",\"kind\":\"system_condition\",\"statement_id\":\"int\",\"status\":\"candidate\"},{\"factor_id\":\"fex\",\"kind\":\"system_condition\",\"statement_id\":\"ext\",\"status\":\"candidate\"}],\"jurisdiction\":\"synthetic-au\",\"outcomes\":[],\"privacy_mode\":\"fully_local\",\"referrals\":[],\"relationships\":[{\"from_id\":\"ev-ctr\",\"rationale\":\"Two original synthetic accounts disagree.\",\"relation\":\"contradicts\",\"to_id\":\"tol\"}],\"reviews\":[],\"roles\":[{\"authority\":\"fixture only\",\"role_id\":\"rva\",\"role_type\":\"synthetic author\"},{\"authority\":\"fixture only\",\"role_id\":\"rvb\",\"role_type\":\"synthetic reviewer\"},{\"authority\":\"fixture only\",\"role_id\":\"pat\",\"role_type\":\"synthetic [Patient A]\"},{\"authority\":\"fixture only\",\"role_id\":\"stf\",\"role_type\":\"synthetic [Clinician A]\"}],\"schema_version\":\"1.1\",\"sources\":[{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:f5e4c7a44b8d02fe780414fbd9cbcf960ca47ced2654fc85ac596918746f792e\",\"screening_state\":\"included\",\"source_id\":\"src-wsh\",\"source_type\":\"account\",\"title\":\"Original synthetic wsh\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:f3f941b4673d1ce90ea2727c45f0e2ff93a35b23eb8eb6493eb4fd97d30928f6\",\"screening_state\":\"included\",\"source_id\":\"src-wss\",\"source_type\":\"account\",\"title\":\"Original synthetic wss\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:d10d08190312d2dcd80526d156b1ca2cbee3a85ad09ba21d7ac0dbe827a2d8a3\",\"screening_state\":\"included\",\"source_id\":\"src-tsk\",\"source_type\":\"account\",\"title\":\"Original synthetic tsk\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:e408f5bd343187b4a65d1cd830bcf10bed4f94f0d5abc376e8a3384d0e8a3fac\",\"screening_state\":\"included\",\"source_id\":\"src-tol\",\"source_type\":\"account\",\"title\":\"Original synthetic tol\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:3bea81c92d8de538b7c1d2c4dd3b66536478c08acd2c567cb30107cb5c9aa589\",\"late\":true,\"screening_state\":\"excluded\",\"source_id\":\"src-ctr\",\"source_type\":\"account\",\"title\":\"Original synthetic ctr\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:043f9126c7bb3f3acdf47b77068972ef5801216d9e2cc17d9610cedfb07cb060\",\"screening_state\":\"included\",\"source_id\":\"src-org\",\"source_type\":\"account\",\"title\":\"Original synthetic org\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:903bb29fd5b44f8e9c5eded4ac51af54cbd9da46c95b15fcef0b0690a2edf51d\",\"screening_state\":\"included\",\"source_id\":\"src-int\",\"source_type\":\"account\",\"title\":\"Original synthetic int\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:885526e47de0e669b619aa847d0453cba446becdb7c6775c41bb6384ce73dbe8\",\"screening_state\":\"included\",\"source_id\":\"src-ext\",\"source_type\":\"account\",\"title\":\"Original synthetic ext\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:11cfa14dfb36bd1d2ddeb8571987e9f37373f37b4d31e2642ce9e026735ce26e\",\"screening_state\":\"included\",\"source_id\":\"src-prc\",\"source_type\":\"account\",\"title\":\"Original synthetic prc\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:c60970fe73bdcfcae1e24a703dd2b1bfd8cd5d99b7b4ec8b3f8d3bca94a72144\",\"screening_state\":\"included\",\"source_id\":\"src-out\",\"source_type\":\"account\",\"title\":\"Original synthetic out\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:7aa0f24d2995b3d1986260147234698842de3c8528950eac534f3cabc9692e97\",\"screening_state\":\"included\",\"source_id\":\"src-wfo\",\"source_type\":\"account\",\"title\":\"Original synthetic wfo\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:828d4571e3cd8faf66c06f9c3c1c0956a3cecd571e09c8b3ecf6cde1e078bb73\",\"screening_state\":\"included\",\"source_id\":\"src-ctx\",\"source_type\":\"account\",\"title\":\"Original synthetic ctx\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:73bc4cc3e266709e29f3c95b260a6c738b55cbaec857c73e11a8c84056f4c3fb\",\"screening_state\":\"included\",\"source_id\":\"src-per\",\"source_type\":\"account\",\"title\":\"Original synthetic per\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:db3917a5c70f874678bcf0317d3c35c66aa559bf03e6bc4ff60c1cd178868e03\",\"screening_state\":\"included\",\"source_id\":\"src-jnt\",\"source_type\":\"account\",\"title\":\"Original synthetic jnt\"},{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated fixture only\",\"fingerprint\":\"sha256:988c73192499bb7c2faabdc5776cce638d3299338bc84f432761ec14f73652ad\",\"screening_state\":\"included\",\"source_id\":\"src-rec\",\"source_type\":\"account\",\"title\":\"Original synthetic rec\"}],\"state\":\"investigation\",\"statements\":[{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-wsh\"},\"statement_id\":\"wsh\",\"text\":\"Synthetic work system at [Home A].\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-wss\"},\"statement_id\":\"wss\",\"text\":\"Synthetic work system at [Facility Z].\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-tsk\"},\"statement_id\":\"tsk\",\"text\":\"Synthetic message review task.\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-tol\"},\"statement_id\":\"tol\",\"text\":\"Synthetic queue availability is uncertain.\",\"uncertainty\":\"Alternative account unresolved.\",\"withdrawn\":true},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-ctr\"},\"statement_id\":\"ctr\",\"text\":\"Another synthetic account describes an available queue.\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-org\"},\"statement_id\":\"org\",\"text\":\"Synthetic review-work allocation.\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-int\"},\"statement_id\":\"int\",\"text\":\"Synthetic shared room layout.\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-ext\"},\"statement_id\":\"ext\",\"text\":\"Synthetic regional allocation rule.\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-prc\"},\"statement_id\":\"prc\",\"text\":\"Synthetic message-review process.\"},{\"kind\":\"observed_fact\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-out\"},\"statement_id\":\"out\",\"text\":\"Synthetic outcome remains adverse.\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-wfo\"},\"statement_id\":\"wfo\",\"text\":\"Synthetic workforce workload increased.\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-ctx\"},\"statement_id\":\"ctx\",\"text\":\"Synthetic cross-service coordination arrangement.\"},{\"kind\":\"reported_account\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-per\"},\"statement_id\":\"per\",\"text\":\"Synthetic [Patient A] describes between-encounter message work.\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-jnt\"},\"statement_id\":\"jnt\",\"text\":\"The supplied joint configuration is unconfirmed.\"},{\"kind\":\"recommendation\",\"provenance\":{\"author_role_id\":\"rva\",\"recorded_at\":\"2026-12-20T00:10:00Z\",\"review_state\":\"reviewed\",\"reviewed_at\":\"2026-12-20T00:15:00Z\",\"reviewer_role_id\":\"rvb\",\"source_id\":\"src-rec\"},\"statement_id\":\"rec\",\"text\":\"Test a synthetic fallback.\"}],\"system_of_record\":{\"external_case_id\":\"synthetic-seips-01\",\"external_version\":\"1\",\"kind\":\"generated-synthetic\",\"reconciled_at\":\"2026-12-20T00:00:00Z\"},\"version\":1},\"causal_effect_estimated\":false,\"consent_inferred\":false,\"differing_engagement_process_ids\":[],\"effectiveness_inferred_from_completion\":false,\"findings_promoted\":false,\"interface_is_temporal_evidence\":false,\"method_spec\":{\"adaptations\":[{\"action_id\":\"act\",\"adaptation\":\"planned\",\"author_role_id\":\"rva\",\"basis_statement_ids\":[\"rec\"],\"relation_id\":\"feedback\"}],\"engagement\":[{\"agent_role_ids\":[\"pat\",\"stf\"],\"author_role_id\":\"rva\",\"basis_statement_ids\":[\"per\"],\"co_agent_role_ids\":[],\"process_id\":\"process-service\",\"work_type\":\"collaborative\"}],\"journey\":{\"author_role_id\":\"rva\",\"basis_statement_ids\":[\"per\"],\"focus_role_ids\":[\"pat\"],\"interfaces\":[{\"author_role_id\":\"rva\",\"basis_statement_ids\":[\"per\"],\"from_step_id\":\"first\",\"id\":\"send\",\"to_step_id\":\"middle\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"from_step_id\":\"middle\",\"id\":\"return\",\"to_step_id\":\"last\"}],\"perspective_statement_ids\":[\"per\"],\"snapshot_contexts\":[{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"id\":\"context-home-before\",\"kind\":\"socio_organisational\",\"snapshot_id\":\"home-before\",\"statement_id\":\"ctx\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"id\":\"context-service\",\"kind\":\"socio_organisational\",\"snapshot_id\":\"service\",\"statement_id\":\"ctx\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"id\":\"context-home-after\",\"kind\":\"socio_organisational\",\"snapshot_id\":\"home-after\",\"statement_id\":\"ctx\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"id\":\"external-home-before\",\"kind\":\"external_environment\",\"snapshot_id\":\"home-before\",\"statement_id\":\"ext\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"id\":\"external-service\",\"kind\":\"external_environment\",\"snapshot_id\":\"service\",\"statement_id\":\"ext\"}],\"steps\":[{\"id\":\"first\",\"snapshot_id\":\"home-before\",\"timeline_event_id\":\"d2-home\"},{\"id\":\"middle\",\"snapshot_id\":\"service\",\"timeline_event_id\":\"d2-service\"},{\"id\":\"last\",\"snapshot_id\":\"home-after\",\"timeline_event_id\":\"d2-return\"}]},\"placements\":[{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"pat\",\"id\":\"person-home\",\"kind\":\"person\",\"snapshot_id\":\"home-before\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"ftk\",\"id\":\"task-home\",\"kind\":\"task\",\"snapshot_id\":\"home-before\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"fin\",\"id\":\"internal-home\",\"kind\":\"internal_environment\",\"snapshot_id\":\"home-before\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"pat\",\"id\":\"person-service\",\"kind\":\"person\",\"snapshot_id\":\"service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"stf\",\"id\":\"staff-service\",\"kind\":\"person\",\"snapshot_id\":\"service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"ftl\",\"id\":\"tool-service\",\"kind\":\"tool\",\"snapshot_id\":\"service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"for\",\"id\":\"organisation-service\",\"kind\":\"organisation\",\"snapshot_id\":\"service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"prc\",\"id\":\"process-service\",\"kind\":\"process\",\"snapshot_id\":\"service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"out\",\"id\":\"outcome-service\",\"kind\":\"outcome\",\"snapshot_id\":\"service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"wfo\",\"id\":\"workforce-service\",\"kind\":\"outcome\",\"snapshot_id\":\"service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"canonical_id\":\"pat\",\"id\":\"person-return\",\"kind\":\"person\",\"snapshot_id\":\"home-after\"}],\"profile\":\"seips-3.0-2020-1\",\"relations\":[{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"from_id\":\"person-service\",\"id\":\"interaction\",\"kind\":\"interaction\",\"to_id\":\"tool-service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"from_id\":\"person-service\",\"id\":\"work\",\"kind\":\"process\",\"to_id\":\"process-service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"from_id\":\"process-service\",\"id\":\"result\",\"kind\":\"outcome\",\"to_id\":\"outcome-service\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"from_id\":\"outcome-service\",\"id\":\"feedback\",\"kind\":\"feedback\",\"to_id\":\"context-service\"}],\"schema_version\":\"seips-1\",\"snapshots\":[{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"id\":\"home-before\",\"view\":\"as_done\",\"work_system_statement_id\":\"wsh\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"id\":\"service\",\"view\":\"as_done\",\"work_system_statement_id\":\"wss\"},{\"author_role_id\":\"rva\",\"basis_statement_ids\":[],\"id\":\"home-after\",\"view\":\"as_done\",\"work_system_statement_id\":\"wsh\"}]},\"missing_component_kinds\":{\"home-after\":[\"task\",\"tool\",\"organisation\",\"internal_environment\"],\"home-before\":[\"tool\",\"organisation\"],\"service\":[\"task\",\"internal_environment\"]},\"missing_context_kinds\":{\"home-after\":[\"external_environment\"],\"home-before\":[],\"service\":[]},\"missing_context_snapshot_ids\":[],\"missing_engagement_process_ids\":[],\"placement_count\":11,\"presentation\":\"flowchart\",\"relationships\":[{\"basis_statement_ids\":[],\"declaration_id\":\"person-home\",\"from_id\":\"n3\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n0\"},{\"basis_statement_ids\":[],\"declaration_id\":\"task-home\",\"from_id\":\"n4\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n0\"},{\"basis_statement_ids\":[],\"declaration_id\":\"internal-home\",\"from_id\":\"n5\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n0\"},{\"basis_statement_ids\":[],\"declaration_id\":\"person-service\",\"from_id\":\"n6\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"staff-service\",\"from_id\":\"n7\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"tool-service\",\"from_id\":\"n8\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"organisation-service\",\"from_id\":\"n9\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"process-service\",\"from_id\":\"n10\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"outcome-service\",\"from_id\":\"n11\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"workforce-service\",\"from_id\":\"n12\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"person-return\",\"from_id\":\"n13\",\"kind\":\"placement\",\"meaning\":\"supplied snapshot placement; no causal inference\",\"to_id\":\"n2\"},{\"basis_statement_ids\":[],\"declaration_id\":\"context-home-before\",\"from_id\":\"n14\",\"kind\":\"context\",\"meaning\":\"supplied context binding; no causal inference\",\"to_id\":\"n0\"},{\"basis_statement_ids\":[],\"declaration_id\":\"context-service\",\"from_id\":\"n15\",\"kind\":\"context\",\"meaning\":\"supplied context binding; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"context-home-after\",\"from_id\":\"n16\",\"kind\":\"context\",\"meaning\":\"supplied context binding; no causal inference\",\"to_id\":\"n2\"},{\"basis_statement_ids\":[],\"declaration_id\":\"external-home-before\",\"from_id\":\"n17\",\"kind\":\"context\",\"meaning\":\"supplied context binding; no causal inference\",\"to_id\":\"n0\"},{\"basis_statement_ids\":[],\"declaration_id\":\"external-service\",\"from_id\":\"n18\",\"kind\":\"context\",\"meaning\":\"supplied context binding; no causal inference\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":\"interaction\",\"from_id\":\"n6\",\"kind\":\"interaction\",\"meaning\":\"Supplied interaction interaction; no causal or temporal inference | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"to_id\":\"n8\"},{\"basis_statement_ids\":[],\"declaration_id\":\"work\",\"from_id\":\"n6\",\"kind\":\"process\",\"meaning\":\"Supplied process work; no causal or temporal inference | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"to_id\":\"n10\"},{\"basis_statement_ids\":[],\"declaration_id\":\"result\",\"from_id\":\"n10\",\"kind\":\"outcome\",\"meaning\":\"Supplied outcome result; no causal or temporal inference | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"to_id\":\"n11\"},{\"basis_statement_ids\":[],\"declaration_id\":\"feedback\",\"from_id\":\"n11\",\"kind\":\"feedback\",\"meaning\":\"Supplied feedback feedback; no causal or temporal inference | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"to_id\":\"n15\"},{\"basis_statement_ids\":[\"per\"],\"declaration_id\":\"process-service\",\"from_id\":\"n19\",\"kind\":\"engagement\",\"meaning\":\"attributed engagement in this process; not consent or a permanent actor trait\",\"to_id\":\"n10\"},{\"basis_statement_ids\":[\"rec\"],\"declaration_id\":\"feedback\",\"from_id\":\"n11\",\"kind\":\"adaptation_origin\",\"meaning\":\"supplied feedback origin; no effect inferred\",\"to_id\":\"n20\"},{\"basis_statement_ids\":[\"rec\"],\"declaration_id\":\"feedback\",\"from_id\":\"n20\",\"kind\":\"adaptation_target\",\"meaning\":\"supplied adaptation target; no effect inferred\",\"to_id\":\"n15\"},{\"basis_statement_ids\":[],\"declaration_id\":\"first\",\"from_id\":\"n22\",\"kind\":\"journey_step\",\"meaning\":\"supplied journey snapshot binding; array position is not time\",\"to_id\":\"n0\"},{\"basis_statement_ids\":[],\"declaration_id\":null,\"from_id\":\"n21\",\"kind\":\"journey_scope\",\"meaning\":\"supplied journey scope; not consent or temporal order\",\"to_id\":\"n22\"},{\"basis_statement_ids\":[],\"declaration_id\":\"middle\",\"from_id\":\"n23\",\"kind\":\"journey_step\",\"meaning\":\"supplied journey snapshot binding; array position is not time\",\"to_id\":\"n1\"},{\"basis_statement_ids\":[],\"declaration_id\":null,\"from_id\":\"n21\",\"kind\":\"journey_scope\",\"meaning\":\"supplied journey scope; not consent or temporal order\",\"to_id\":\"n23\"},{\"basis_statement_ids\":[],\"declaration_id\":\"last\",\"from_id\":\"n24\",\"kind\":\"journey_step\",\"meaning\":\"supplied journey snapshot binding; array position is not time\",\"to_id\":\"n2\"},{\"basis_statement_ids\":[],\"declaration_id\":null,\"from_id\":\"n21\",\"kind\":\"journey_scope\",\"meaning\":\"supplied journey scope; not consent or temporal order\",\"to_id\":\"n24\"},{\"basis_statement_ids\":[\"per\"],\"declaration_id\":\"send\",\"from_id\":\"n22\",\"kind\":\"interface\",\"meaning\":\"Supplied interface; no temporal order inferred | Supplied author role | rva | roles | role_type: synthetic author | Supplied basis | per | statements | kind: reported_account | text: Synthetic [Patient A] describes between-encounter message work. | review_state: reviewed | source_id: src-per | source screening_state: included\",\"to_id\":\"n23\"},{\"basis_statement_ids\":[],\"declaration_id\":\"return\",\"from_id\":\"n23\",\"kind\":\"interface\",\"meaning\":\"Supplied interface; no temporal order inferred | Supplied author role | rva | roles | role_type: synthetic author | no supplied basis; unsupported declaration\",\"to_id\":\"n24\"},{\"basis_statement_ids\":[],\"declaration_id\":\"clk-home\",\"from_id\":\"n25\",\"kind\":\"d2_clock\",\"meaning\":\"stored clock domain event; recipient None\",\"to_id\":\"n22\"},{\"basis_statement_ids\":[],\"declaration_id\":\"clk-patient\",\"from_id\":\"n26\",\"kind\":\"d2_clock\",\"meaning\":\"stored clock domain availability; recipient recipient-patient\",\"to_id\":\"n24\"},{\"basis_statement_ids\":[],\"declaration_id\":\"clk-record\",\"from_id\":\"n27\",\"kind\":\"d2_clock\",\"meaning\":\"stored clock domain recording; recipient None\",\"to_id\":\"n24\"},{\"basis_statement_ids\":[],\"declaration_id\":\"clk-service\",\"from_id\":\"n28\",\"kind\":\"d2_clock\",\"meaning\":\"stored clock domain event; recipient None\",\"to_id\":\"n23\"},{\"basis_statement_ids\":[],\"declaration_id\":\"clk-staff\",\"from_id\":\"n29\",\"kind\":\"d2_clock\",\"meaning\":\"stored clock domain availability; recipient recipient-staff\",\"to_id\":\"n24\"},{\"basis_statement_ids\":[],\"declaration_id\":null,\"from_id\":\"n30\",\"kind\":\"d2_status\",\"meaning\":\"retrospective D2 state; no D3 entitlement\",\"to_id\":\"n21\"},{\"basis_statement_ids\":[],\"declaration_id\":null,\"from_id\":\"n22\",\"kind\":\"d2_interval\",\"meaning\":\"D2 supplied/derived order | {\\\"after_event_id\\\":\\\"d2-service\\\",\\\"before_event_id\\\":\\\"d2-home\\\",\\\"kind\\\":\\\"interval\\\",\\\"support_ids\\\":[\\\"clk-home\\\",\\\"clk-service\\\"]}; consistency consistent\",\"to_id\":\"n23\"}],\"snapshot_count\":3,\"source_profile\":{\"doi\":\"10.1016/j.apergo.2019.103033\",\"id\":\"seips-3.0-2020-1\",\"publication_year\":2020,\"retrieved_on\":\"2026-12-20\",\"rights_scope\":\"Cited, paraphrased method and original synthetic examples; no reproduced figures or instrument.\",\"scope\":\"Retrospective journey snapshots, contexts, interfaces and existing D2 clocks.\",\"source_url\":\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7152782/\",\"title\":\"SEIPS 3.0: Human-centered design of the patient journey for patient safety\"},\"step_order_is_temporal_evidence\":false,\"timeline\":{\"amendments\":[],\"case_id\":\"case-seips-synthetic-01\",\"clock_assertions\":[{\"active\":true,\"binding_id\":\"sha256:251d64b7f3b9198809167eee33e0b81eda5f959e1f5358405ec4d8bdcfb2a203\",\"event_id\":\"d2-home\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":188,\"evidence_id\":\"clocks:clk-home\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":168,\"text\":\"2026-12-20T00:00:00Z\",\"verified\":true},\"id\":\"clk-home\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:00:00\",\"local_start\":\"2026-12-20T00:00:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:00:00Z\",\"utc_start\":\"2026-12-20T00:00:00Z\"}]},\"kind\":\"event\",\"recipient_id\":null,\"superseded_by\":[]},{\"active\":true,\"binding_id\":\"sha256:68939b8b03400133776fd90bf9e5628a04a7cdae5cc7043c1d75d37862862355\",\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":378,\"evidence_id\":\"clocks:clk-patient\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":358,\"text\":\"2026-12-20T00:14:00Z\",\"verified\":true},\"id\":\"clk-patient\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:14:00\",\"local_start\":\"2026-12-20T00:14:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:14:00Z\",\"utc_start\":\"2026-12-20T00:14:00Z\"}]},\"kind\":\"availability\",\"recipient_id\":\"recipient-patient\",\"superseded_by\":[]},{\"active\":true,\"binding_id\":\"sha256:361aa1896e202554cc5cfcdb036a7ab7948f6743e4b6796bb783776c101a7c1a\",\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":294,\"evidence_id\":\"clocks:clk-record\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":274,\"text\":\"2026-12-20T00:10:00Z\",\"verified\":true},\"id\":\"clk-record\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:10:00\",\"local_start\":\"2026-12-20T00:10:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:10:00Z\",\"utc_start\":\"2026-12-20T00:10:00Z\"}]},\"kind\":\"recording\",\"recipient_id\":null,\"superseded_by\":[]},{\"active\":true,\"binding_id\":\"sha256:6d7a3f64abf793ebeda7cf852e1b47dee6f345c7efb9f5caf35e9dc08cc4f431\",\"event_id\":\"d2-service\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":229,\"evidence_id\":\"clocks:clk-service\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":209,\"text\":\"2026-12-20T00:05:00Z\",\"verified\":true},\"id\":\"clk-service\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:05:00\",\"local_start\":\"2026-12-20T00:05:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:05:00Z\",\"utc_start\":\"2026-12-20T00:05:00Z\"}]},\"kind\":\"event\",\"recipient_id\":null,\"superseded_by\":[]},{\"active\":true,\"binding_id\":\"sha256:3a1b7c35b309524d7af381f2d1279d0a9e978360fa07bb9f0d3e6ea755ecfdd4\",\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":335,\"evidence_id\":\"clocks:clk-staff\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":315,\"text\":\"2026-12-20T00:12:00Z\",\"verified\":true},\"id\":\"clk-staff\",\"interpretation\":{\"reason\":null,\"status\":\"resolved\",\"windows\":[{\"local_end\":\"2026-12-20T00:12:00\",\"local_start\":\"2026-12-20T00:12:00\",\"precision\":\"second\",\"timezone\":\"Z\",\"utc_end\":\"2026-12-20T00:12:00Z\",\"utc_start\":\"2026-12-20T00:12:00Z\"}]},\"kind\":\"availability\",\"recipient_id\":\"recipient-staff\",\"superseded_by\":[]}],\"consistency\":{\"cycle_event_ids\":[],\"infeasible_event_ids\":[],\"status\":\"consistent\"},\"display_order\":[\"d2-home\",\"d2-return\",\"d2-service\"],\"display_order_is_temporal_evidence\":false,\"edges\":[{\"after_event_id\":\"d2-service\",\"before_event_id\":\"d2-home\",\"kind\":\"interval\",\"support_ids\":[\"clk-home\",\"clk-service\"]}],\"event_count\":3,\"events\":[{\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"[Patient A] drafts a synthetic message.\"},\"availability\":[{\"clock\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"recipient_id\":\"recipient-patient\"},{\"clock\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"recipient_id\":\"recipient-staff\"}],\"binding_id\":\"sha256:1e3d335a146a6dea808da3ceb9f32a75a3b4ae385eee57679fbbef279c4e0abd\",\"event_time\":{\"active_assertion_ids\":[\"clk-home\"],\"assertion_ids\":[\"clk-home\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:00:00Z\",\"start\":\"2026-12-20T00:00:00Z\"}]},\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":73,\"evidence_id\":\"events:d2-home\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":34,\"text\":\"[Patient A] drafts a synthetic message.\",\"verified\":true},\"id\":\"d2-home\",\"recording_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null}},{\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"[Patient A] revisits the shared plan.\"},\"availability\":[{\"clock\":{\"active_assertion_ids\":[\"clk-patient\"],\"assertion_ids\":[\"clk-patient\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:14:00Z\",\"start\":\"2026-12-20T00:14:00Z\"}]},\"recipient_id\":\"recipient-patient\"},{\"clock\":{\"active_assertion_ids\":[\"clk-staff\"],\"assertion_ids\":[\"clk-staff\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:12:00Z\",\"start\":\"2026-12-20T00:12:00Z\"}]},\"recipient_id\":\"recipient-staff\"}],\"binding_id\":\"sha256:33710e6e6b729dc619f8c5902dadd835dc377c324409bb0980756fd36dbd1418\",\"event_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":151,\"evidence_id\":\"events:d2-return\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":114,\"text\":\"[Patient A] revisits the shared plan.\",\"verified\":true},\"id\":\"d2-return\",\"recording_time\":{\"active_assertion_ids\":[\"clk-record\"],\"assertion_ids\":[\"clk-record\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:10:00Z\",\"start\":\"2026-12-20T00:10:00Z\"}]}},{\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"A synthetic service checks the message.\"},\"availability\":[{\"clock\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"recipient_id\":\"recipient-patient\"},{\"clock\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"recipient_id\":\"recipient-staff\"}],\"binding_id\":\"sha256:005510746ce82dd935708095457b13d1bd6c903face04a07384639cdc2692ca0\",\"event_time\":{\"active_assertion_ids\":[\"clk-service\"],\"assertion_ids\":[\"clk-service\"],\"disagreement\":false,\"reasons\":[],\"status\":\"known\",\"windows\":[{\"end\":\"2026-12-20T00:05:00Z\",\"start\":\"2026-12-20T00:05:00Z\"}]},\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":113,\"evidence_id\":\"events:d2-service\",\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":74,\"text\":\"A synthetic service checks the message.\",\"verified\":true},\"id\":\"d2-service\",\"recording_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null}}],\"linkage_basis\":\"caller-declared-synthetic-annotations\",\"pairs\":[{\"basis\":[],\"interval_relation\":\"unknown\",\"left_event_id\":\"d2-home\",\"order\":\"unknown\",\"right_event_id\":\"d2-return\"},{\"basis\":[\"interval\"],\"interval_relation\":\"before\",\"left_event_id\":\"d2-home\",\"order\":\"before\",\"right_event_id\":\"d2-service\"},{\"basis\":[],\"interval_relation\":\"unknown\",\"left_event_id\":\"d2-return\",\"order\":\"unknown\",\"right_event_id\":\"d2-service\"}],\"permitted_view\":\"synthetic-d2-timeline-only\",\"recipients\":[\"recipient-patient\",\"recipient-staff\"],\"relations\":[],\"rule_version\":\"faw09-d2-rules-1.0\",\"schema_version\":\"faw09-d2-case-1.0\",\"source_admission\":\"verified-full-source-witnesses-not-events\",\"sources\":[{\"bytes\":428,\"case_id\":\"case-seips-synthetic-01\",\"sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_id\":\"d2-source\",\"state\":\"present\",\"version\":1}]},\"timeline_case\":{\"amendments\":[],\"case_id\":\"case-seips-synthetic-01\",\"clocks\":[{\"event_id\":\"d2-home\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":188,\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":168,\"text\":\"2026-12-20T00:00:00Z\"},\"id\":\"clk-home\",\"kind\":\"event\",\"recipient_id\":null},{\"event_id\":\"d2-service\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":229,\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":209,\"text\":\"2026-12-20T00:05:00Z\"},\"id\":\"clk-service\",\"kind\":\"event\",\"recipient_id\":null},{\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":294,\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":274,\"text\":\"2026-12-20T00:10:00Z\"},\"id\":\"clk-record\",\"kind\":\"recording\",\"recipient_id\":null},{\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":335,\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":315,\"text\":\"2026-12-20T00:12:00Z\"},\"id\":\"clk-staff\",\"kind\":\"availability\",\"recipient_id\":\"recipient-staff\"},{\"event_id\":\"d2-return\",\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":378,\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":358,\"text\":\"2026-12-20T00:14:00Z\"},\"id\":\"clk-patient\",\"kind\":\"availability\",\"recipient_id\":\"recipient-patient\"}],\"events\":[{\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":73,\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":34,\"text\":\"[Patient A] drafts a synthetic message.\"},\"id\":\"d2-home\"},{\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":113,\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":74,\"text\":\"A synthetic service checks the message.\"},\"id\":\"d2-service\"},{\"evidence\":{\"case_id\":\"case-seips-synthetic-01\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":151,\"source_id\":\"d2-source\",\"source_sha256\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"source_version\":1,\"start_byte\":114,\"text\":\"[Patient A] revisits the shared plan.\"},\"id\":\"d2-return\"}],\"permitted_view\":\"synthetic-d2-timeline-only\",\"recipients\":[\"recipient-staff\",\"recipient-patient\"],\"relations\":[],\"sources\":[{\"case_id\":\"case-seips-synthetic-01\",\"content\":\"Original synthetic SEIPS journey.\\n[Patient A] drafts a synthetic message.\\nA synthetic service checks the message.\\n[Patient A] revisits the shared plan.\\nHome occurrence 2026-12-20T00:00:00Z.\\nService occurrence 2026-12-20T00:05:00Z.\\nReturn occurrence unknown.\\nReturn recorded 2026-12-20T00:10:00Z.\\nAvailable to staff 2026-12-20T00:12:00Z.\\nAvailable to patient 2026-12-20T00:14:00Z.\\nA synthetic account places service before home.\\n\",\"fingerprint\":\"sha256:0a45b2e57cb51797e88e7fad1339ea62eec6132108337f4dc117e5c883c41251\",\"id\":\"d2-source\",\"state\":\"present\",\"version\":1}]},\"unique_canonical_entity_count\":9,\"unique_canonical_entity_ids\":[\"pat\",\"ftk\",\"fin\",\"stf\",\"ftl\",\"for\",\"prc\",\"out\",\"wfo\"]}",
+  "limitations": [
+    "Generated synthetic input only; its declaration is not proof of de-identification.",
+    "Source-declared relationships and states are not independently demonstrated causation or effectiveness.",
+    "Read-only local representation; no clinical, legal, employment or organisational decision.",
+    "Explicit versioned SEIPS projection; a diagram is not a completed or clinically qualified SEIPS analysis.",
+    "Classifications, interactions, engagement and adaptations are attributed declarations, not demonstrated causes.",
+    "Repeated placements share canonical identity; missing inventory or assessment is not evidence of absence.",
+    "Patient/staff presence, source contribution and work engagement do not establish consent, co-design or endorsement.",
+    "Action completion does not establish effectiveness; unplanned adaptation is not automatically improvement.",
+    "SEIPS 3.0 here is retrospective synthetic D2 only; availability is not reading, understanding or actor-cutoff entitlement.",
+    "Step-array order and interface links never establish temporal order; D2 uncertainty and inconsistency remain visible.",
+    "Presentation: flowchart; browser visual qualification is recorded separately."
+  ],
+  "view_fingerprint": "sha256:8ae93bf10f4005b101d2cb41a6337f55d1f9dadad16b779dc098e1619d4eee45"
+}
