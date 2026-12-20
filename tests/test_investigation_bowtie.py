@@ -797,21 +797,109 @@ def test_many_explicit_links_are_bounded_without_becoming_independent_protection
 
 
 def test_combined_node_limit_counts_all_element_and_control_roles() -> None:
-    source, populated = fixture()
-    spec = _without_controls(populated)
-    elements = object_rows(spec["elements"])
-    links = object_rows(spec["links"])
-    template_element = deepcopy(_declaration(spec, "elements", "threat-a"))
-    template_link = deepcopy(_declaration(spec, "links", "direct-a"))
-    for index in range(161 - len(elements)):
-        extra = deepcopy(template_element)
-        extra["id"] = f"extra-threat-{index}"
-        elements.append(extra)
-        edge = deepcopy(template_link)
-        edge.update(id=f"extra-path-{index}", from_id=extra["id"])
-        links.append(edge)
-    spec["elements"], spec["links"] = elements, links
-    with pytest.raises(ValueError, match=r"bounded array|combined node limit"):
+    source, _ = fixture()
+    # Original compact synthetic declarations isolate the node bound without
+    # weakening full-label, edge or source limits or shortening existing evidence.
+    instant = "2026-12-20T00:00:00Z"
+    boundary_text = "Q"
+    source["roles"] = [
+        *object_rows(source["roles"]),
+        {"role_id": "bnd", "role_type": "B"},
+    ]
+    source["sources"] = [
+        *object_rows(source["sources"]),
+        {
+            "source_id": "bns",
+            "source_type": "record",
+            "title": "Synthetic node-boundary source",
+            "fingerprint": fingerprint(boundary_text),
+            "acquired_at": instant,
+            "authority": "synthetic",
+            "screening_state": "included",
+        },
+    ]
+    source["statements"] = [
+        *object_rows(source["statements"]),
+        {
+            "statement_id": "bnt",
+            "kind": "hypothesis",
+            "text": boundary_text,
+            "provenance": {
+                "source_id": "bns",
+                "author_role_id": "bnd",
+                "recorded_at": instant,
+                "review_state": "unreviewed",
+            },
+        },
+    ]
+    assessment: JsonObject = {
+        "author_role_id": "bnd",
+        "basis_statement_ids": [],
+        "counterevidence_statement_ids": [],
+        "uncertainty": "?",
+    }
+    elements: list[JsonObject] = [
+        {"id": identity, "kind": kind, "statement_id": "bnt", **assessment}
+        for identity, kind in (("haz", "hazard"), ("top", "top_event"), ("con", "consequence"))
+    ]
+    control: JsonObject = {
+        "id": "guard",
+        "kind": "preventive_control",
+        "barrier_id": "boundary",
+        "functions": ["prevention"],
+        "status": "unknown",
+        **assessment,
+    }
+
+    def link(identity: str, start: str, end: str, kind: str) -> JsonObject:
+        return {
+            "id": identity,
+            "from_id": start,
+            "to_id": end,
+            "kind": kind,
+            "status": "unknown",
+            **assessment,
+        }
+
+    links = [
+        link("context", "haz", "top", "context"),
+        link("to-top", "guard", "top", "threat_path"),
+        link("to-consequence", "top", "con", "consequence_path"),
+    ]
+    for index in range(156):
+        identity = f"t{index}"
+        elements.append({"id": identity, "kind": "threat", "statement_id": "bnt", **assessment})
+        links.append(link(f"p{index}", identity, "guard", "threat_path"))
+    spec: JsonObject = {
+        "schema_version": "bowtie-1",
+        "barriers": [
+            {"barrier_id": "boundary", "label": "Boundary", "factor_ids": ["fac"], "action_ids": []}
+        ],
+        "elements": elements,
+        "controls": [control],
+        "links": links,
+    }
+    assert len(elements) == 159
+    assert len(links) == 159
+    view = _project(source, spec)
+    assert len(object_rows(_reading(view)["bindings"])) == 160
+    assert _reading(view)["control_placement_count"] == 1
+    assert len(str(view["mermaid"]).encode("utf-8")) <= 262_144
+    assert verify_bowtie_view(view)
+
+    extra = deepcopy(control)
+    extra["id"] = "extra-guard"
+    spec["controls"] = [control, extra]
+    spec["links"] = [
+        *links,
+        link("extra-in", "t0", "extra-guard", "threat_path"),
+        link("extra-out", "extra-guard", "top", "threat_path"),
+    ]
+    # Neither individual array nor the edge budget is exceeded.
+    assert len(object_rows(spec["elements"])) == 159
+    assert len(object_rows(spec["controls"])) == 2
+    assert len(object_rows(spec["links"])) == 161
+    with pytest.raises(ValueError, match="combined node limit"):
         _project(source, spec)
 
 

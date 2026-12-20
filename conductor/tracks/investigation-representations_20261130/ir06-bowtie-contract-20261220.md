@@ -224,8 +224,29 @@ parser evidence is not hosted browser layout or accessibility qualification.
 
 ## Review and handoff gates
 
-Exact-candidate three-role disposition, hosted visual/accessibility execution
-and applicable full-repository gates remain to be recorded. This note does
+The first exact source candidate was
+`5fba63b8fe91848bf3743d2cc22704fc10e69813`, tree
+`42daa7e0cb42465110d92f9e03b2110213a54eaa`. Method and independent
+safety/evidence review approved that candidate. Acceptance review found one
+P2 qualification gap: the original combined-node negative test exceeded the
+elements-array limit first and did not exercise the combined limit.
+
+The repair changes only that test and this receipt. Its compact synthetic
+input has 159 elements, one control and 159 edges. Projection succeeds at
+160 nodes within the unchanged source budget, and semantic replay succeeds.
+Adding one fully connected control yields 161 combined nodes while both
+individual arrays remain within their limits; rejection must match
+`combined node limit`. No production limit, serializer or fixture changed.
+
+The repaired case passed in 0.94 seconds, with the inherited AnyIO warning.
+It replaces one case in the existing 58-case suite and is not an additional
+distinct test. Ruff, formatting, ty and basedpyright checks passed. The
+repaired test SHA-256 is
+`ceebcb8801934965613e42c3909ec39243f3d40855522c4f2bb9f3a6bf86afb8`
+(41,313 bytes). Exact repair-candidate review remains to be recorded.
+
+Hosted visual/accessibility execution and applicable full-repository gates
+remain open. This note does
 not close #169, establish deployment/operational suitability or complete the
 programme. Accountable clinical/SRE, jurisdictional, legal, cultural and
 audience review remain separate; consent, privilege or access approval is
