@@ -250,3 +250,21 @@ This contract is not an execution receipt. Focused/full Python checks,
 Node/browser qualification and the three-role disposition are recorded by
 the root owner against the frozen combined candidate. No source-only result
 closes #166, the full factor family, or the catalogue.
+
+## Owning-agent execution receipt
+
+The actual Python adapter generated and replayed yorkshire.json: 24 displayed bindings, with a maximum complete label of 1,218 codepoints. It retains five groups, fifteen categories, two distinct factors, two placements of one classified factor, one rejected unclassified factor, five attributed assessments, eleven categories without an assessment and a direct team-category disagreement.
+
+Focused execution passes 44 Yorkshire pytest cases and 45 existing Ishikawa cases after exposing the three behavior-preserving shared helper aliases (89 distinct cases in this run). Ruff lint/format and ty pass. Strict basedpyright initially found an untyped empty-list literal in a test mutation table; the table now has an explicit JsonObject type, with no changed mutation values or weakened diagnostics. Basedpyright then passes with zero errors or warnings; the repaired mutation test was rerun separately and is not counted as a new case. The documented upstream AnyIO pytest deprecation warning remains. This scoped temporary Python environment is not full locked repository validation.
+
+The actual pinned Mermaid consumer validates the generated envelope and source admission, then parses the flowchart and compares every full node label against the Python reading. This new Node test passes, with no skips. It also independently requires all five groups/fifteen categories, one node per canonical factor and the expected disputed/missing/unclassified case. Existing host production code is unchanged; the previous 544-case host/extension coverage run remains historical evidence for its recorded source, not a fresh whole-package run of this increment.
+
+The new hosted browser spec requires the generated fixture, compares every complete visible binding with whitespace-only layout normalization, retains source/metadata/reading equality and keyboard access. The existing common canonical suite discovers it for actual geometry, contrast, scrolling and standalone export/reimport checks. Browser-test syntax checks pass, but genuine hosted browser execution remains pending. No local browser was run or hosted guard bypassed.
+
+Executed SHA-256:
+- tools/investigation_factors.py: cb3d220318acc9e5a394ca24b78409c7843f9f9d27d58394d5dcc3b09a3b98ca
+- tools/investigation_yorkshire.py: e6e3d4c209ac2745858be3eda482363f465f47cd1b9e3d79425588e80f12f6cc
+- tests/test_investigation_yorkshire.py: 3ed12e6476b3c47d83900fcd87ca7f9f3577ac1215e955dd7c92d49021cf19a6
+- packages/mermaid-investigation-diagrams/examples/canonical/yorkshire.json: 52194dcbe14fe2be893c94ab8c610ae62108d6b96de7106df0b9e7be90463177
+
+Separate method/source, safety/evidence and implementation/acceptance review roles approved candidate 1e7a9c88ed268033b03208b449f9abf05752555b with no remaining source findings. They also confirmed that the common factor change consists only of aliases to identical functions. These are separate agent reviews, not independent model families or human validation. This receipt does not assert browser, full-method or operational acceptance. No canonical schema or shared registry changes; integration and merging remain with their owners.
