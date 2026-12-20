@@ -6,6 +6,7 @@ clinical meaning, policy applicability and authorised decisions are not.
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 from jsonschema import Draft202012Validator
 from tools.cognitive_autopsy_concerns import trace_concern_responses
@@ -17,6 +18,7 @@ from tools.json_shapes import JsonObject, is_array, require_object
 ROOT = Path(__file__).parents[1]
 SCHEMA = ROOT / "conductor/schemas/death-review-profile.schema.json"
 SOURCES = ROOT / "conductor/research/death-review/sources.json"
+SOURCE_WATCH = ROOT / "conductor/research/death-review/policy-watch-20261220.json"
 QUESTIONS = {
     "mortality_screening": "What do the attributed expectedness account and available evidence leave for mortality screening?",
     "care_quality": "What care-quality concerns and opposing accounts require review independently of the death outcome?",
@@ -27,26 +29,26 @@ ROUTE_SOURCES: dict[str, dict[str, tuple[str, ...]]] = {
     "AU-NSW": {
         "mortality_screening": ("NSW-DS",),
         "morbidity_mortality": ("NSW-MM",),
-        "clinical_incident": ("NSW-IM",),
+        "clinical_incident": ("NSW-IM", "NSW-OD"),
         "certification": ("NSW-VD",),
         "coronial": ("NSW-COR",),
         "maternal": ("NSW-MAT",),
         "perinatal": ("NSW-PERI",),
         "paediatric": (),
         "surgical": ("NSW-CHASM",),
-        "anaesthetic": (),
+        "anaesthetic": ("NSW-SCIDUA",),
         "mental_health": (),
     },
     "AU-QLD": {
         "mortality_screening": ("QLD-MM-INDEX",),
         "morbidity_mortality": ("QLD-MM-INDEX", "QLD-CIM"),
-        "clinical_incident": ("QLD-PS", "QLD-CIM"),
+        "clinical_incident": ("QLD-PS", "QLD-CIM", "QLD-PSN"),
         "certification": ("QLD-COR",),
         "coronial": ("QLD-COR", "QLD-COR-ACT", "QLD-COR-FORM"),
-        "maternal": ("QLD-MP",),
-        "perinatal": ("QLD-MP",),
-        "paediatric": (),
-        "surgical": (),
+        "maternal": ("QLD-MP", "QLD-MP-FORMS"),
+        "perinatal": ("QLD-MP", "QLD-MP-FORMS"),
+        "paediatric": ("QLD-PAED",),
+        "surgical": ("QLD-QASM",),
         "anaesthetic": ("QLD-ANA",),
         "mental_health": (),
     },
@@ -113,16 +115,18 @@ def _references(identities: list[str], events: dict[str, DecisionEvent]) -> list
         for index, identity in enumerate(identities)
     ]
 
-def _routes(profile: JsonObject) -> tuple[list[JsonObject], str]:
+def _routes(profile: JsonObject) -> tuple[list[JsonObject], str, JsonObject]:
     raw: object = json.loads(SOURCES.read_text(encoding="utf-8"))
     register = _object(raw)
     index = {source["source_id"]: source for source in _objects(register["sources"])}
+    watch = _object(json.loads(SOURCE_WATCH.read_text(encoding="utf-8")))
+    latest = {source["id"]: source for source in _objects(watch["observations"])}
     jurisdiction = profile["jurisdiction"]
     if not isinstance(jurisdiction, str):
         raise ValueError("invalid jurisdiction")
     routes: list[JsonObject] = []
     for route in _ids(profile["routes"]):
-        sources = [index[identity] for identity in ROUTE_SOURCES[jurisdiction][route]]
+        identities = ROUTE_SOURCES[jurisdiction][route]
         routes.append({
             "route": route,
             "question": "Does this concurrent route apply, and which current instrument and authorised person resolve it?",
@@ -131,19 +135,36 @@ def _routes(profile: JsonObject) -> tuple[list[JsonObject], str]:
             "decision": None,
             "responsible_authority": "not_established",
             "source_references": [
-                {key: source.get(key) for key in (
-                    "source_id", "document_id", "publication_date", "retrieved_at",
-                    "observed_status", "urls", "uncertainty", "latest_watch_receipt",
-                )}
-                for source in sources
+                {
+                    "source_id": identity,
+                    "registered_observation": deepcopy(index.get(identity)),
+                    "latest_watch_observation": deepcopy(latest.get(identity)),
+                    "interpretation": "Separate observations; no automatic replacement, incident-time applicability or deadline is established.",
+                }
+                for identity in identities
             ],
             "missing_source": (
                 "Applicable controlled local instrument, exact edition and authorised route owner."
-                if sources else
+                if identities else
                 "Current specialty referral instrument, exact edition, destination and local applicability."
             ),
         })
-    return routes, fingerprint(register)
+    prefixes = ("CHHHS-", "QLD-") if jurisdiction == "AU-QLD" else ("NSW-",)
+    gaps = [
+        deepcopy(gap) for gap in _objects(watch["missing_sources"])
+        if isinstance(gap["id"], str)
+        and (gap["id"].startswith(prefixes) or gap["id"] == "CLINICAL-QUALIFICATION")
+    ]
+    metadata: JsonObject = {
+        "receipt": SOURCE_WATCH.relative_to(ROOT).as_posix(),
+        "fingerprint": fingerprint(watch),
+        "local_date": watch["local_date"],
+        "timezone": watch["timezone"],
+        "retrieval_timestamp": watch["retrieval_timestamp"],
+        "known_source_gaps": gaps,
+        "local_applicability": "unresolved; CHHHS gaps are candidate local inputs, not statewide obligations",
+    }
+    return routes, fingerprint(register), metadata
 
 def _actions(profile: JsonObject, events: dict[str, DecisionEvent]) -> list[JsonObject]:
     result: list[JsonObject] = []
@@ -157,7 +178,7 @@ def _actions(profile: JsonObject, events: dict[str, DecisionEvent]) -> list[Json
                 "unknown_or_inadmissible_evidence" if not linked
                 else "incomplete_proposal" if gaps else "proposal_ready_for_authorised_review"
             ),
-            "proposal": dict(action) if linked else None,
+            "proposal": deepcopy(action) if linked else None,
             "evidence": _references(identities, events),
             "validation_gaps": gaps,
             "accepted": False,
@@ -183,7 +204,7 @@ def assemble_death_review_packet(case: object, profile: object, concern_inventor
         sections[topic] = {
             "state": (
                 "unresolved_references" if len(visible) != len(identities)
-                else "source_linked" if visible else "not_documented_in_permitted_view"
+                else "source_linked" if visible else "no_caller_linked_evidence"
             ),
             "visible_event_ids": visible,
             "references": _references(identities, events),
@@ -201,7 +222,7 @@ def assemble_death_review_packet(case: object, profile: object, concern_inventor
             "linkage_basis": "caller_declared_not_semantic_verification",
             "finding": None,
         }
-    routes, source_fingerprint = _routes(row)
+    routes, source_fingerprint, source_watch = _routes(row)
     report: JsonObject = {
         "schema_version": "death-review-packet-1.0",
         "status": "awaiting_authorised_review",
@@ -216,6 +237,7 @@ def assemble_death_review_packet(case: object, profile: object, concern_inventor
         "statutory_decisions": [],
         "route_questions": routes,
         "source_register_fingerprint": source_fingerprint,
+        "source_watch": source_watch,
         "action_register": _actions(row, events),
         "mm_discussion_outline": [
             "Confirm scope, source versions and unresolved local instrument/authority questions.",
