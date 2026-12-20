@@ -304,3 +304,14 @@ def test_oversized_or_cyclic_inputs_fail_without_echo() -> None:
     cyclic.append(cyclic)
     with pytest.raises(ValueError, match=f"^{ERROR}$"):
         score_cognitive_autopsy(cyclic, observations, ratings, expected_fingerprint="invalid")
+
+
+def test_supported_rating_requires_a_visible_source_witness() -> None:
+    manifest, observations, ratings = fixture()
+    claim = rows(rows(observations["attempts"])[0]["claims"])[0]
+    claim["evidence_event_ids"] = []
+    rating = rows(rows(ratings["slots"])[0]["ratings"])[0]
+    rating["covered_item_ids"] = []
+    rating["claim_fingerprint"] = fingerprint(claim)
+    with pytest.raises(ValueError, match=f"^{ERROR}$"):
+        score(manifest, observations, ratings)
