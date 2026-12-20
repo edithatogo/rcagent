@@ -9,7 +9,12 @@ from pathlib import Path
 import pytest
 
 from tools.evidence_core import fingerprint
-from tools.investigation_representations import flowchart, project_actions, verify_view
+from tools.investigation_representations import (
+    flowchart,
+    mermaid_label,
+    project_actions,
+    verify_view,
+)
 from tools.json_shapes import JsonObject, object_rows, require_object
 
 
@@ -110,8 +115,8 @@ def test_withdrawn_recommendation_and_reviewed_provenance_are_both_visible() -> 
     recommendation = object_rows(source["statements"])[-1]
     recommendation["withdrawn"] = True
     view = project_actions(source, expected_fingerprint=fingerprint(source))
-    assert "withdrawn: true" in view["mermaid"]
-    assert "review_state: reviewed" in view["mermaid"]
+    assert mermaid_label("withdrawn: true") in view["mermaid"]
+    assert mermaid_label("review_state: reviewed") in view["mermaid"]
     assert "statement-recommendation" in view["mermaid"]
     assert verify_view(view)
 
@@ -214,3 +219,10 @@ def test_empty_projection_and_container_limits_match_consumer() -> None:
     object_rows(source["evidence"])[0]["redaction"] = {"synthetic_values": [None] * 32_769}
     with pytest.raises(ValueError, match="container exceeds element limit"):
         project_actions(source, expected_fingerprint=fingerprint(source))
+
+
+def test_literal_colons_preserve_ampersands_through_mermaid_preprocessing() -> None:
+    # Observed with both pinned native parsers; raw style-adjacent colons altered entities.
+    assert (
+        mermaid_label("factor: workstyle:plan&review") == "factor#58; workstyle#58;plan#38;review"
+    )
