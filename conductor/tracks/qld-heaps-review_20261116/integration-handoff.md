@@ -2,6 +2,12 @@
 
 Current handoff: H5 is historically delivered; see [the dated reconciliation](./h5-reconciliation-20261220.md). H6 synthetic reporting and shadow controls are the current implementation-only lane. The [current context](./context-pack.md) and [protocol](../../../evaluation/heaps/h6-shadow-protocol.md) supersede the historical H4 authority/resume instructions below. All current merging, integration, receiving verification and pruning belong to the other agents.
 
+## Current H6 implementation handoff — 20 December 2026
+
+The [implementation/review receipt](./h6-implementation-review-20261220.md) and [machine-readable observations](./h6-implementation-review-20261220.json) bind the reviewed source and actual test scope. All 591 HEAPS regressions pass; the new scorer controls pass the unchanged scoped coverage floor. The full local gate passed Ruff/format/ty and then terminated during basedpyright with exit 247, so it is incomplete. Do not reuse historical H5 CI to qualify the new report/scorer or treat source review as final-head CI success.
+
+This lane publishes the reviewed implementation for the existing receiving agents. They retain all merge, integration, receiving verification and pruning decisions. The receiving handoff must preserve current source-check status, the missing controlled local material, and non-operational synthetic scope. No release or deployment is included.
+
 ## Historical H4 authorised increment
 
 The user explicitly instructed **H4 implementation, PR, passing Actions and

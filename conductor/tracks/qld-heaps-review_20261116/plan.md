@@ -48,7 +48,7 @@ Entry: H1 receipt. No production assembly code is needed to design expected resu
 - [x] H3.5: an independent verifier freezes synthetic source records and expected positive/negative/revision outcomes, including all catalogue cases and an explicit finite denominator.
 - [x] H3.6: checkpoint: agent review of schema compatibility, migration/rollback, empty/all-abstain behaviour and fixtures; record H3 contract/fixture hashes.
 
-H3 evidence: [frozen contract](./h3-contract.md), [phase receipt](./h3.md), [independent oracle](../../../tests/fixtures/heaps/oracle.json) and [integrated review](./h2-h3-review.md). All 25 catalogue cases have 38 frozen variants; 101 structural/design tests passed. The original H3 design execution fields remain historical not_run entries; actual H4 execution is recorded separately. H5 remains unaccepted. The full local repository gate remains failed with the documented socket restriction.
+H3 evidence: [frozen contract](./h3-contract.md), [phase receipt](./h3.md), [independent oracle](../../../tests/fixtures/heaps/oracle.json) and [integrated review](./h2-h3-review.md). All 25 catalogue cases have 38 frozen variants; 101 structural/design tests passed. The original H3 design execution fields remain historical not_run entries; actual H4 execution is recorded separately. At the historical H3 checkpoint, H5 remained unaccepted; its current bounded delivery is reconciled below. The full local repository gate at that checkpoint remained failed with the documented socket restriction.
 
 ## H4 — Deterministic synthetic review packet
 
@@ -87,7 +87,7 @@ H6.1 source preparation can run after H1, in parallel with engineering, using an
 - [~] H6.5: measure action implementation separately from outcomes/balancing effects; record limitations and do not infer patient benefit from report completeness.
 - [!] H6.6: checkpoint: accountable local review of conformity, measured effects, residual risks and any operational scope. If authority/instrument is unavailable, retain the synthetic product and exact resume cursor.
 
-H6 synthetic implementation: the existing report now exposes canonical author/role attribution, participant-linked accounts/responses/disagreements and missing per-finding/action context. The [bounded shadow scorer](../../../evaluation/heaps/h6-shadow-protocol.md) retains all attempts and separate omission, claim, concern, effort, workload, escalation and action-measure denominators. This is software preparation and synthetic arithmetic; H6.1–H6.3/H6.6 remain blocked on the controlled local evidence and authority identified above. Actual operational H6.4/H6.5 measurements have not been performed.
+H6 synthetic implementation: the existing report now exposes canonical author/role attribution, participant-linked accounts/responses/disagreements and missing per-finding/action context. The [bounded shadow scorer](../../../evaluation/heaps/h6-shadow-protocol.md) retains all attempts and separate omission, claim, concern, effort, workload, escalation and action-measure denominators. This is software preparation and synthetic arithmetic; H6.1–H6.3/H6.6 remain blocked on the controlled local evidence and authority identified above. Actual operational H6.4/H6.5 measurements have not been performed. [The implementation and three-role review receipt](./h6-implementation-review-20261220.md) records passing focused controls, 591 HEAPS regressions and the incomplete full repository gate; publication is not receiving or operational acceptance.
 
 ## Optional later capabilities
 

@@ -8,7 +8,7 @@ it does not run a model, assemble a new packet, choose a review route, approve a
 review or submit to an incident system. The existing H4/H5 public interface
 remains the preparation and packet-integrity boundary.
 
-This increment qualifies software arithmetic and input handling. Current
+The qualification scope is software arithmetic and input handling. Current
 authorised local instruments and practice observations were unavailable. No
 observed clinical review time, human-comparator performance, CHHHS conformity,
 operational acceptance or patient benefit is claimed.

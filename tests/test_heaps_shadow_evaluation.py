@@ -249,6 +249,7 @@ def test_cli_replays_api_and_rejects_bad_binding_without_input_mutation() -> Non
     assert (FIXTURES / "plan.json").read_bytes() == plan
     assert (FIXTURES / "observations.json").read_bytes() == observations
 
+
 @pytest.mark.parametrize(
     "missing", ["implementation", "outcome_observation", "balancing_observation"]
 )

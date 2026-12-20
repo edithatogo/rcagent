@@ -21,7 +21,7 @@
   "dependency_semantics": "Only actually consumed capabilities gate dependent claims; no whole-track completion prerequisite. AcciMap and death review are optional partners.",
   "delivery_plan": "./delivery-plan.json",
   "source_inventory": "./sources.json",
-  "description": "H5 bounded public-interface qualification is delivered; H6 synthetic reporting and shadow-measurement controls are implemented for review. Controlled local instruments, operational observations and local conformity remain unavailable.",
+  "description": "H5 bounded public-interface qualification is delivered; H6 synthetic reporting and shadow-measurement controls are implemented and reviewed for PR publication. Full source gates, controlled local instruments, operational observations and local conformity remain incomplete.",
   "owners": {
     "planning_scope": "current HEAPS planning task / issue140",
     "shared_integrator": "6af6164f-cf84-8321-9f96-8b7d685aabe5",
@@ -52,7 +52,7 @@
     "historical_proposal": "./registration-proposal.json"
   },
   "verification": {
-    "status": "h5_delivered_h6_source_validation_pending",
+    "status": "h5_delivered_h6_reviewed_synthetic_source_gates_incomplete",
     "scope": "bounded_synthetic_consumer_development_visible_engineering",
     "receipt": "./h4.md",
     "input_manifest": "./h4-input-manifest.json",
@@ -155,7 +155,9 @@
     "h5_receipt": "./h5-reconciliation-20261220.md",
     "h6_source_alignment": "./h6-source-alignment-20261220.md",
     "h6_operational_acceptance": "not_established",
-    "h6_local_conformity": "unverified"
+    "h6_local_conformity": "unverified",
+    "h6_implementation_review": "./h6-implementation-review-20261220.md",
+    "h6_implementation_observation": "./h6-implementation-review-20261220.json"
   },
   "decision_gates": [
     "Only genuinely new data use, rights, external action, spend or operational scope beyond existing authority",
@@ -164,7 +166,7 @@
   "observed_base": "8bf94873af22730e445fcbb1b7fb748cfd16ed25",
   "current_increment": {
     "id": "H6",
-    "status": "synthetic_implementation_pending_final_panel_and_source_checks",
+    "status": "reviewed_synthetic_implementation_source_gates_incomplete",
     "authority": "Current user instruction: publish reviewed implementation PRs; leave merging, integration, receiving verification and pruning to other agents",
     "scope": "original reporting joins, explicit missing context, public-source reconciliation and bounded supplied-synthetic shadow measurements",
     "observed_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
@@ -175,11 +177,13 @@
     "model_runs": 0,
     "operational_deployment": false,
     "next_tasks": [
-      "Final three-role review and exact-source validation",
-      "Publish reviewed implementation PR for separate receiving agents",
+      "Complete applicable source gates; current full local attempt terminated during basedpyright",
+      "Separate agents determine integration readiness and own all merge/receiving/pruning work",
       "Authorised current Queensland/CHHHS instrument and procedure intake",
       "Local field/step disposition and separately authorised practice observations"
-    ]
+    ],
+    "review_receipt": "./h6-implementation-review-20261220.md",
+    "verification_receipt": "./h6-implementation-review-20261220.json"
   },
   "shared_candidate_paths": [
     "skills/rca-investigation/SKILL.md",
