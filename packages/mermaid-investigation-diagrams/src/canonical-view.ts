@@ -135,12 +135,16 @@ export function canonicalSourceKind(source: string): 'flowchart' | 'ishikawa' | 
   const first = source.split(/\r?\n/u).map(line => line.trim()).find(line => line && !line.startsWith('%%'));
   // The native tree has only literal lines; its stricter alphabet prevents diagram directives.
   if (first === 'ishikawa-beta') { validateIshikawaSource(source); return 'ishikawa'; }
-  // Generated flowchart labels are literal; the exact line grammar below rejects trailing statements.
-  const directiveSource = /^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')
-    ? source.replace(/"[^"\r\n]*"/gu, '""') : source;
+  const nativeFlowchart = /^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '');
+  const registeredExtension = KINDS.some(kind => first === `${kind}-beta` || first?.startsWith(`${kind}-beta `));
+  // Literal labels are not directives. Native line grammar remains exact;
+  // registered extensions retain their existing JSON-string parser/validators.
+  // Only complete quoted strings are masked for this directive-word check.
+  const directiveSource = nativeFlowchart ? source.replace(/"[^"\r\n]*"/gu, '""')
+    : registeredExtension ? source.replace(/"(?:[^"\\\r\n]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/gu, '""') : source;
   if (/(?:^|[\n;])\s*(?:click|style|classDef|class|linkStyle)\b/iu.test(directiveSource) ||
       /@\s*\{|<\/?[A-Za-z!]|\x60|!\[/u.test(source)) fail('active or styled source is unsupported');
-  if (/^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')) {
+  if (nativeFlowchart) {
     const statements = source.split(/\r?\n/u).map(line => line.trim()).filter(line => line && !line.startsWith('%%')).slice(1);
     const nodes = new Set<string>(), endpoints: string[][] = [];
     for (const line of statements) {
@@ -158,7 +162,7 @@ export function canonicalSourceKind(source: string): 'flowchart' | 'ishikawa' | 
     if (endpoints.some(pair => pair.some(endpoint => !nodes.has(endpoint)))) fail('native relationship endpoint is undeclared');
     return 'flowchart';
   }
-  if (KINDS.some(kind => first === `${kind}-beta` || first?.startsWith(`${kind}-beta `))) return 'extension';
+  if (registeredExtension) return 'extension';
   return fail('unsupported diagram syntax');
 }
 

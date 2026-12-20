@@ -84,6 +84,15 @@ test('source profile accepts native flowchart and existing extensions only',()=>
   }
 });
 
+test('registered extension labels keep ordinary directive words inside JSON strings',()=>{
+  const label = 'Supplied notes; style observations; "quoted account" remains uncertain.';
+  const source = 'seips-beta\noption mode=as_done\nnode n0 person ' + JSON.stringify(label);
+  assert.equal(canonicalSourceKind(source), 'extension');
+  // Styling declarations outside the literal label remain outside this profile.
+  assert.throws(()=>canonicalSourceKind(source + '\nstyle n0 fill:red'), /Canonical view/);
+  assert.throws(()=>canonicalSourceKind(source + '; style n0 fill:red'), /Canonical view/);
+});
+
 test('native adapter pins safe config, retains complete reading and intrinsic SVG dimensions',async()=>{
   const engine=renderer();
   const view=bind();

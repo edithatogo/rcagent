@@ -557,7 +557,10 @@ def _specification(value: JsonObject, indexed: Indexed) -> Specification:
 
 def _extension_quote(value: str) -> str:
     """Use the existing JSON-string grammar and its UTF-16/token ceilings."""
-    quoted = json.dumps(value, ensure_ascii=False)
+    # Mermaid preprocesses entity-looking text even inside extension JSON strings.
+    # JSON's ordinary Unicode escape preserves a literal hash through that pass;
+    # the existing JSON parser restores the original label before SVG construction.
+    quoted = json.dumps(value, ensure_ascii=False).replace("#", "\\u0023")
     if (
         len(value.encode("utf-16-le")) // 2 > 2000
         or len(quoted.encode("utf-16-le")) // 2 > 8000
@@ -1034,7 +1037,8 @@ def project_seips(
         summary = add(
             "d2_status",
             "D2 partial order; no extra order from step position, interfaces, recording or availability. "
-            "Absence of a temporal edge leaves order undetermined. "
+            "Direct edges do not enumerate every D2 pair result. Consult the retained pair results "
+            "for transitive order, same reported time, unknown or inconsistency. "
             "Consistency: "
             + canonical_bytes(consistency).decode("utf-8")
             + "; source admission verifies full-source witnesses, not event truth.",

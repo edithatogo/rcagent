@@ -191,7 +191,15 @@ def fixture_2006() -> Fixture:
     spec: JsonObject = {
         "schema_version": "seips-1",
         "profile": PROFILE_2006,
-        "snapshots": [_snapshot("done")],
+        "snapshots": [
+            {
+                **_snapshot("done"),
+                "uncertainty": (
+                    'Original synthetic notes; style observations; "quoted account" remains uncertain. '
+                    "Literal markers #65; and #amp; retained."
+                ),
+            }
+        ],
         "placements": [
             _placement("person", "done", "person", "pat"),
             _placement("task", "done", "task", "ftk"),
@@ -454,6 +462,67 @@ def _labels(view: JsonObject) -> str:
     return "\n".join(str(row["display_label"]) for row in object_rows(_reading(view)["bindings"]))
 
 
+@pytest.mark.parametrize("case_id", ["asserted-transitive-closure", "equal-reported-second"])
+def test_direct_edges_do_not_replace_independent_d2_pair_results(case_id: str) -> None:
+    corpus = require_object(
+        json.loads(
+            (Path(__file__).parent / "fixtures/faw09_independent/d2_oracle.json").read_text()
+        ),
+        context="independent D2 oracle",
+    )
+    oracle = next(row for row in object_rows(corpus["cases"]) if row["id"] == case_id)
+    case = deepcopy(require_object(oracle["input"], context="oracle input"))
+    expected = require_object(oracle["expected"], context="oracle expectations")
+    source = _record()
+    source["case_id"] = case["case_id"]
+    event_ids = [str(row["id"]) for row in object_rows(case["events"])]
+    spec: JsonObject = {
+        "schema_version": "seips-1",
+        "profile": PROFILE_2020,
+        "snapshots": [_snapshot("snapshot-" + identity) for identity in event_ids],
+        "placements": [],
+        "relations": [],
+        "engagement": [],
+        "adaptations": [],
+        "journey": {
+            "focus_role_ids": ["pat"],
+            "perspective_statement_ids": [],
+            "snapshot_contexts": [],
+            "steps": [
+                {
+                    "id": "step-" + identity,
+                    "snapshot_id": "snapshot-" + identity,
+                    "timeline_event_id": identity,
+                }
+                for identity in event_ids
+            ],
+            "interfaces": [],
+            **_claim(),
+        },
+    }
+    view = _project((source, spec, case))
+    assert verify_seips_view(view)
+    timeline = require_object(_reading(view)["timeline"], context="retained D2 timeline")
+    assert timeline["pairs"] == expected["pairs"]
+    direct = {
+        (row["before_event_id"], row["after_event_id"]) for row in object_rows(timeline["edges"])
+    }
+    if case_id == "asserted-transitive-closure":
+        assert direct == {("A", "B"), ("B", "C")}
+        pair = next(
+            row
+            for row in object_rows(timeline["pairs"])
+            if row["left_event_id"] == "A" and row["right_event_id"] == "C"
+        )
+        assert pair["order"] == "before"
+        assert pair["basis"] == ["transitive"]
+    else:
+        assert direct == set()
+        assert object_rows(timeline["pairs"])[0]["order"] == "same_reported_time"
+    assert "Absence of a temporal edge leaves order undetermined" not in _labels(view)
+    assert "Direct edges do not enumerate every D2 pair result" in _labels(view)
+
+
 def _rehash(view: JsonObject) -> JsonObject:
     view["reading_json"] = canonical_bytes(view["reading"]).decode("utf-8")
     view["view_fingerprint"] = fingerprint(
@@ -479,7 +548,14 @@ def test_2006_extension_uses_complete_existing_json_grammar_and_partial_inventor
     assert len(bindings) == 5
     assert {row["kind"] for row in bindings} == {"placement"}
     for row in bindings:
-        assert json.dumps(row["display_label"], ensure_ascii=False) in str(view["mermaid"])
+        line = next(
+            line
+            for line in str(view["mermaid"]).splitlines()
+            if line.startswith("node " + str(row["id"]) + " ")
+        )
+        # The decoded JSON value is the contract; standard Unicode escapes are valid.
+        decoded, _end = json.JSONDecoder().raw_decode(line.split(" ", 3)[3])
+        assert decoded == row["display_label"]
         assert "Snapshot done; declared as_done" in str(row["display_label"])
         assert "Components not described: organisation, environment" in str(row["display_label"])
     for marker in (

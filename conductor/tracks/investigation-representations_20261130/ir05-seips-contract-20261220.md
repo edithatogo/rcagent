@@ -176,6 +176,11 @@ output are retained in the reading.
 Only D2's asserted/interval edges create temporal display edges. Interface
 links, the step array, recording times and availability times do not create
 additional chronological edges. An absent edge supplies no new ordering fact.
+Direct edges do not enumerate every pair result: retained D2 pairs can identify
+transitive order or the same reported time without a direct edge. The visible
+summary directs readers to those pair results rather than calling every missing
+edge unknown.
+
 D2 display_order is retained as presentation data, not evidence; the adapter
 does not resolve competing clocks or select one chronology.
 
@@ -192,6 +197,10 @@ into an actor-cutoff export under this adapter's retrospective semantics.
 The seips_beta route admits only the 2006 subset with one nonempty snapshot
 per represented WAD/WAI view. It emits existing JSON-quoted node/edge declarations,
 option mode, view, canonicalId and the supported relation kind values.
+Literal hashes use standard JSON Unicode escapes before Mermaid's global
+entity preprocessing; the existing JSON parser restores the original text.
+The host distinguishes complete JSON-quoted label strings from directive
+statements while retaining its structural, configuration and SVG restrictions.
 Two views use comparison mode. It does not create another parser or renderer.
 
 That extension has no snapshot/claim/context node types. The route therefore
@@ -339,3 +348,39 @@ keep the portable investigation package separate. No portable guide, template,
 registry or schema is changed here. Root should coordinate a narrowly scoped
 source/version correction with that package's actual owner/provenance, retaining
 the distinction between received drawing code and full methodological analysis.
+
+## Review repairs and current execution
+
+The initial candidate `1945c1c9272a81684851f0325e07f9d7ac90c26d` received
+three independent agent-role reviews. They identified three bounded defects:
+
+1. The visible D2 explanation incorrectly equated absence of a direct edge with
+   unknown pairwise order. The explanation now distinguishes direct edges from
+   retained pair results. Two existing independent D2 oracle cases exercise
+   transitive A/B/C order and equal reported seconds; genuine unknown-order
+   tests remain. No extra temporal edges or time parser were added.
+2. Ordinary `notes; style observations` prose in an extension JSON label was
+   rejected by the host's directive-word scan. The owned canonical host now
+   recognises complete quoted JSON strings for that check. Actual styling
+   statements outside the label remain rejected, including trailing statements.
+3. Mermaid's global entity preprocessing changed literal `#65;` into `A` in
+   actual SVG output. Standard JSON escaping of the hash preserves the literal
+   through that preprocessing stage; the existing JSON parser restores it.
+   The required fixture includes numeric/named entity-looking text, quoted
+   prose and the directive word. Actual light/dark SVG consumers compare the
+   complete original labels and embedded view.
+
+The root executed 65 focused Python cases successfully after the repairs,
+with Ruff, ty and basedpyright. One intermediate Python assertion assumed a
+particular lexical JSON spelling; it was repaired to check the standard JSON
+decoder's complete value instead. The failed attempt remains in the evidence
+archive. The inherited anyio deprecation warning remains unsuppressed.
+
+The rebuilt package and strict browser-entry type check pass. Its full Node
+coverage gate passes 551 cases, with zero failures, skips or cancellations:
+99.10% lines, 92.10% branches and 99.81% functions. Existing 90/85/95 thresholds
+are unchanged. This includes all five current SEIPS consumer checks and the
+shared-host literal-label regression. No browser ran locally and no geometry
+was mocked. Actual current-source hosted browser and full repository gates
+remain open. Targeted independent closure of these repairs is recorded by the
+receiving owner before publication.

@@ -48,6 +48,8 @@ for (const [filename, profile, kind] of fixtures) test('Python ' + filename + ' 
       relationships.map(edge => [edge.from_id, edge.to_id, edge.meaning, 'dotted']));
   } else {
     assert.equal(diagram.type, 'rcagent-seips');
+    assert.ok(bindings.some(binding => binding.display_label.includes('; style observations; "quoted account"')));
+    assert.ok(bindings.some(binding => binding.display_label.includes('Literal markers #65; and #amp; retained.')));
     // The extension exposes its parser/validator publicly, not Mermaid's private model storage.
     const model = parseDiagram(view.mermaid, 'seips');
     assert.deepEqual(analyseSeips(model), {});
