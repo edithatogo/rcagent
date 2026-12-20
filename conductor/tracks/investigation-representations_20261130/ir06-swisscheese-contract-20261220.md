@@ -277,3 +277,27 @@ required review disposition under the track's work-in-progress policy.
 Integration and merging remain with their owners. No registry, canonical
 schema, portable method guide, release or shared branch has been changed by
 this authoring leaf.
+
+## Exact source review and sequential handoff
+
+The three separate agent roles approved repaired source candidate
+`f214a8fbd35289d4098060994c350f69c48a2640` (tree
+`6b181f8ab12efb890aea41a6575974e406180977`), following initial candidate
+`902616d4c31f4c7909784714df5700e50cb9851b`.
+
+| Role | Reviewer task | Final disposition |
+| --- | --- | --- |
+| Methodological fidelity | `seips_method_review` | Approved; no remaining source finding |
+| Safety and evidence | `independent_safety_review` | Approved; residual-risk visibility and schema-compatibility P2 findings closed |
+| Acceptance and maintainability | `hfacs_acceptance_review` | Approved after narrow empty-value repair review |
+
+The roles inspected the source, required fixtures, actual consumers and contract.
+Execution remains attributed to the root owner; reviewers did not rerun tests or
+a browser. These roles are not independent model families or human clinical validation.
+The publication commit adds this receipt only to the reviewed source.
+
+The source increment may now be handed off independently. Actual current-source
+hosted browser/font/layout/accessibility/export and full-repository gates remain
+open, with receiving and integration held by their existing owners. This explicit
+boundary releases the sequential source slot to IR06b Bow-Tie; it does not mark
+IR06, #168 or the investigation-representations programme complete.
