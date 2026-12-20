@@ -8,7 +8,7 @@ import pytest
 
 from tools.document_information_loss import compare_document_text
 from tools.evidence_core import fingerprint
-from tools.json_shapes import JsonObject, require_object
+from tools.json_shapes import JsonObject, is_array, require_object
 
 
 def _compare(
@@ -166,7 +166,7 @@ def test_multibyte_derivative_has_fresh_verified_spans() -> None:
     result = _compare(original, original.replace("Café", "Cafe"))
     extraction = require_object(_row(result, "derived")["d1"], context="d1")
     observations = extraction["observations"]
-    assert isinstance(observations, list)
+    assert is_array(observations)
     assert observations
     observation = require_object(observations[0], context="observation")
     raw = original.replace("Café", "Cafe").encode()
@@ -265,3 +265,18 @@ def test_invalid_reference_bytes_reject(raw: object) -> None:
 def test_missing_status_with_supplied_text_rejects() -> None:
     with pytest.raises(ValueError, match="invalid synthetic document comparison"):
         _compare("Pulse was 90 bpm.", "Pulse was 90 bpm.", status="missing")
+
+
+def test_new_relation_is_counted_when_reference_has_no_pairs() -> None:
+    result = _compare(FIRST, FIRST + "\n" + SECOND, chronology=True)
+    chronology = _row(result, "chronology")
+    assert chronology["status"] == "no_reference_pairs"
+    assert chronology["reference_pairs"] == 0
+    assert chronology["introduced_pairs"] == 1
+
+
+def test_content_change_does_not_become_a_reading_order_error() -> None:
+    result = _compare("[Patient A] received 5 mg.", "[Patient A] received 6 mg.")
+    assert result["reading_order_preserved"] is None
+    assert result["reading_order_unavailable_reason"] == "context_content_changed"
+    assert _metric(result, "contexts")["lost"] == 1

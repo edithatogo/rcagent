@@ -360,15 +360,18 @@ def _table(
             raise ValueError(ERROR)
         for c, raw_cell in enumerate(grid_row):
             expected = occupied[r, c]
-            if _table_cell(
-                raw_cell,
-                expected["source_ref"],
-                width,
-                height,
-                num_rows,
-                num_cols,
-                raw_box,
-            ) != expected:
+            if (
+                _table_cell(
+                    raw_cell,
+                    expected["source_ref"],
+                    width,
+                    height,
+                    num_rows,
+                    num_cols,
+                    raw_box,
+                )
+                != expected
+            ):
                 raise ValueError(ERROR)
     # The upstream grid repeats spans and fills gaps. Raw occupancy above must
     # agree before projecting each origin cell once; no topology is repaired.

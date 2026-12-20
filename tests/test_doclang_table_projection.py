@@ -156,10 +156,13 @@ def test_literal_cells_and_empty_slot_have_fresh_offsets_without_cell_geometry()
     assert len(cells) == 12
     for cell in cells:
         start, end = cell["start_byte"], cell["end_byte"]
-        assert isinstance(start, int) and isinstance(end, int)
+        assert isinstance(start, int)
+        assert isinstance(end, int)
         assert result["derived_text"].encode()[start:end].decode() == cell["text"]
-        assert cell["source_bbox"] is None and cell["doclang_bbox"] is None
-    assert cells[9]["text"] == "" and cells[9]["start_byte"] == cells[9]["end_byte"]
+        assert cell["source_bbox"] is None
+        assert cell["doclang_bbox"] is None
+    assert cells[9]["text"] == ""
+    assert cells[9]["start_byte"] == cells[9]["end_byte"]
     assert result["model_execution_observed"] is False
     assert result["prequantised_geometry_recovered"] is False
 
@@ -290,9 +293,11 @@ def test_ambiguous_or_unsupported_tables_reject(mutation: str) -> None:
         require_object(_rows(_rows(data["grid"])[0])[0], context="cell")["column_header"] = 1
     else:
         box: JsonObject = {"l": 10, "t": 20, "r": 500, "b": 300, "coord_origin": "TOPLEFT"}
-        box[{"outside_top": "t", "outside_right": "r", "outside_bottom": "b"}[mutation]] = (
-            {"outside_top": 19, "outside_right": 501, "outside_bottom": 301}[mutation]
-        )
+        box[{"outside_top": "t", "outside_right": "r", "outside_bottom": "b"}[mutation]] = {
+            "outside_top": 19,
+            "outside_right": 501,
+            "outside_bottom": 301,
+        }[mutation]
         first["bbox"] = box
     with pytest.raises(ValueError, match=f"^{projection.ERROR}$"):
         _project(document)
@@ -311,7 +316,9 @@ def test_spanned_cell_is_not_repeated_in_derived_text() -> None:
     assert result["derived_text"].count("Merged header") == 1
     assert result["derived_text"].startswith("Merged header\t\tUnit\tRecorded\n")
     table = require_object(_rows(result.get("tables"))[0], context="table")
-    assert len(_rows(table["cells"])) == 11 and table["grid_slots"] == 12
+    assert len(_rows(table["cells"])) == 11
+    assert table["grid_slots"] == 12
+
 
 def test_mixed_body_order_preserves_global_cell_offsets() -> None:
     document = _document()
@@ -369,5 +376,6 @@ def test_literal_cell_text_is_not_repaired(text: str) -> None:
     table = require_object(_rows(result.get("tables"))[0], context="table")
     projected = require_object(_rows(table["cells"])[6], context="cell")
     start, end = projected["start_byte"], projected["end_byte"]
-    assert isinstance(start, int) and isinstance(end, int)
+    assert isinstance(start, int)
+    assert isinstance(end, int)
     assert result["derived_text"].encode()[start:end].decode() == text

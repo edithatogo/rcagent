@@ -165,21 +165,27 @@ def _chronology(reference: JsonObject, derived: JsonObject | None) -> JsonObject
     }
     if ambiguous:
         result.update(
-            status="reference_identity_ambiguous", unscorable_pairs=planned, lost_pairs=0
+            status="reference_identity_ambiguous",
+            unscorable_pairs=planned,
+            lost_pairs=0,
+            introduced_pairs=None,
         )
         return result
-    if not left:
-        result["status"] = "no_reference_pairs"
-        return result
     if derived is None:
-        result["status"] = "derived_unavailable"
+        result["status"] = "derived_unavailable" if left else "no_reference_pairs"
+        result["introduced_pairs"] = None
         return result
     right, ambiguous, _ = _pairs(derived)
     if ambiguous:
         result.update(
-            status="derived_identity_ambiguous", unscorable_pairs=planned, lost_pairs=0
+            status="derived_identity_ambiguous",
+            unscorable_pairs=planned,
+            lost_pairs=0,
+            introduced_pairs=None,
         )
         return result
+    if not left:
+        result["status"] = "no_reference_pairs"
     retained = sum(right.get(key) == value for key, value in left.items())
     result.update(
         retained_pairs=retained,
@@ -260,6 +266,16 @@ def compare_document_text(
             except ValueError as exc:
                 downstream_status, error = "rejected", str(exc)
     left, right = _features(original_extraction), _features(derived_extraction)
+    reading_order: bool | None = None
+    reading_order_reason: str | None = None
+    if not left["contexts"]:
+        reading_order_reason = "no_reference_contexts"
+    elif downstream_status != "parsed":
+        reading_order_reason = "derived_contexts_unavailable"
+    elif Counter(left["contexts"]) != Counter(right["contexts"]):
+        reading_order_reason = "context_content_changed"
+    else:
+        reading_order = left["contexts"] == right["contexts"]
     chronology: JsonObject = {"status": "not_requested"}
     if compare_chronology:
         original_linkage = _link(reference_source)
@@ -292,9 +308,9 @@ def compare_document_text(
         "downstream_status": downstream_status,
         "downstream_error": error,
         "features": {name: _counts(left[name], right[name]) for name in FEATURES},
-        "reading_order_preserved": left["contexts"] == right["contexts"]
-        if left["contexts"] and downstream_status == "parsed"
-        else None,
+        "reading_order_preserved": reading_order,
+        "reading_order_basis": "unchanged_D1_context_signatures",
+        "reading_order_unavailable_reason": reading_order_reason,
         "chronology": chronology,
         "text_fidelity": {
             "exact": original == text if text is not None else None,

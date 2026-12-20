@@ -1,0 +1,141 @@
+{
+  "schema_version": "document-qualification-panel-review-1.0",
+  "role": "acceptance",
+  "reviewer": {
+    "class": "independent_ai_engineering_review_agent",
+    "task": "/root/independent_review",
+    "model_revision": null,
+    "model_revision_reason": "Exact served model revision is not exposed.",
+    "implementation_authorship": false,
+    "probe_authorship": true
+  },
+  "date": "2026-12-20",
+  "date_basis": "client task date Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 294,
+  "reviewed_commit": "6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+  "reviewed_tree": "9aaaae35205392d21f50049c96d20f933df88b89",
+  "baseline_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "input_files": [
+    {
+      "path": "tools/document_information_loss.py",
+      "git_blob_sha": "cd81e743f7db3c10b240cd8ba87ce5787f94dc2b"
+    },
+    {
+      "path": "tools/doclang_projection.py",
+      "git_blob_sha": "bb05013d085d6d0181169a0ba94fa896ba7d6db0"
+    },
+    {
+      "path": "tests/test_document_information_loss.py",
+      "git_blob_sha": "6f72ed5b63be7758964c80b6622f625ea3c90657"
+    },
+    {
+      "path": "tests/test_doclang_table_projection.py",
+      "git_blob_sha": "636823ef453e712c9559a7015c1902472a6dfd4c"
+    },
+    {
+      "path": ".github/workflows/document-evidence-qualification.yml",
+      "git_blob_sha": "8072746972af7312224eafcc69d45a8c6a894fab"
+    },
+    {
+      "path": "conductor/context-packs/document-evidence-qualification_20261220.md",
+      "git_blob_sha": "27241ca89d2d21bb80ff218d7e08047d8db23a61"
+    },
+    {
+      "path": "evaluation/results/doclang-tables-20261220/source-review.json",
+      "git_blob_sha": "f8619b7685ec5b646b474b411bc476d3e90591ae"
+    }
+  ],
+  "upstream_input": {
+    "repository": "docling-project/docling-core",
+    "commit": "b33fc1ff4fed61061c09c2fd84e9b6e304d363d3",
+    "path": "docling_core/types/doc/items/table/table_data.py",
+    "git_blob_sha": "ae58e56c8f413a610fb036d8e7ec8f626fb0d558"
+  },
+  "instructions": [
+    "Review changed engineering code/tests and consumed D1/D2/projection interfaces at the supplied immutable commit.",
+    "Check fixed denominators, byte identities, local context binding, chronology versus reading order, table occupancy and absent cell geometry.",
+    "Do not modify implementation, merge, prune, run models or claim unobserved tests.",
+    "Preserve historical failures and record instructions, findings, disagreement, abstention and dispositions."
+  ],
+  "method": {
+    "source_review": "Complete changed source and tests read through GitHub at the reviewed commit; upstream table shape independently checked at its pinned revision.",
+    "baseline_dependencies": "Read D1, timeline_linkage, D2 timeline, timeline_comparison, AGENTS.md, CONSTRAINTS.md and conductor workflow at the baseline commit.",
+    "tests_executed_by_reviewer": 0,
+    "execution_limit": "Local executor repeatedly unavailable; latest read-only check failed with transport HTTP 502.",
+    "parent_reported_tests": "Initial RED and intermediate root results were supplied by the implementation owner. They were not independently repeated and are not final-source acceptance evidence.",
+    "independent_probe": {
+      "path": "evaluation/results/document-qualification-20261220/panel/independent_acceptance_probe.py",
+      "git_blob_sha": "a11397bda03d38b62c00d56ddfca0d508393c284",
+      "cases": 2,
+      "execution": "not_observed",
+      "red_status": "static_counterexamples_only"
+    }
+  },
+  "findings": [
+    {
+      "id": "A1",
+      "priority": "P1",
+      "location": "tools/document_information_loss.py::_chronology",
+      "status": "open_at_reviewed_commit",
+      "finding": "The no-reference-pairs early return skips inspection of derived pairs and leaves introduced_pairs at zero, hiding a newly introduced chronological relation.",
+      "counterexample": {
+        "reference": "[RN A] performed \"first\" at 2024-04-14T09:00+00:00.",
+        "derived": "[RN A] performed \"first\" at 2024-04-14T09:00+00:00.\n[RN A] performed \"second\" at 2024-04-14T10:00+00:00.",
+        "static_observed_logic": {
+          "reference_pairs": 0,
+          "introduced_pairs": 0
+        },
+        "required_result": {
+          "reference_pairs": 0,
+          "introduced_pairs": 1
+        }
+      },
+      "required_disposition": "Inspect derived pairs before the zero-reference return; preserve no-reference status and introduced relation count. Ambiguous identity must not be presented as measured zero. Execute the independent regression before acceptance."
+    },
+    {
+      "id": "A2",
+      "priority": "P2",
+      "location": "tools/document_information_loss.py::compare_document_text reading_order_preserved",
+      "status": "open_at_reviewed_commit",
+      "finding": "Complete context-signature equality conflates content mutation with reordering. A scalar value change at the same source position is reported as reading_order_preserved=false.",
+      "counterexample": {
+        "reference": "[Patient A] received 5 mg.",
+        "derived": "[Patient A] received 6 mg.",
+        "static_observed_logic": {
+          "reading_order_preserved": false
+        },
+        "required_result": {
+          "reading_order_preserved": null
+        }
+      },
+      "required_disposition": "Evaluate context order only where unchanged context inventories make it identifiable, or rename the metric to sequence identity. Explain changed/unavailable content explicitly and execute the independent regression."
+    }
+  ],
+  "observations": [
+    "Opt-in projection profile 1.1 keeps the profile 1.0 output shape and separates actual supplied cell boxes from table-level boxes.",
+    "Raw cell occupancy and grid-consistency checks reject overlap and gap repairs; structural validation does not authenticate pixel alignment.",
+    "The paired information utility keeps original and derivative text identities and multiplicities; unknown/unsupported D1 observations remain in retained parser outputs.",
+    "Workflow uses a public standard Ubuntu CPU runner and no model execution. A queued workflow is not execution evidence.",
+    "The supplied PR explicitly leaves runtime, device, empirical and broader track qualification open."
+  ],
+  "disagreement": {
+    "with_implementation_owner": "Two measurement findings communicated; owner agreed to both fixes. Fixes and executed regressions were not yet reviewed for this immutable receipt.",
+    "peer_reviews_seen": false
+  },
+  "abstentions": [
+    "No local or hosted green test result observed by this reviewer.",
+    "No actual pinned DocLang deserializer, model, laptop or runner resource execution reviewed.",
+    "Dataset payload/admission review belongs to the evidence-integrity role; this acceptance review does not attest to its traversal.",
+    "No final-source strict typing, lint, full Quality, coverage or integration acceptance is claimed."
+  ],
+  "disposition": "HOLD",
+  "rationale": "A1 and A2 remain open at the reviewed commit and final-source executed validation is absent.",
+  "re_review_required": "Review the immutable fix commit and actual focused/full gate receipts; retain this HOLD record unchanged.",
+  "limitations": [
+    "Agent review is neither independent human review nor clinical validation.",
+    "The reviewer shared the task context and may share a model family with authors; correlated errors remain possible.",
+    "Static control-flow counterexamples are not represented as observed runtime failures.",
+    "Engineering test counts are not independent empirical samples."
+  ]
+}
