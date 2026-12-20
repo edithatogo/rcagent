@@ -31,7 +31,7 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
   }
   heading(context, 'Constraints', 30, 25, 270);
   heading(context, 'Controllers and controlled processes', 500, 25, 720);
-  heading(context, 'Unsafe control actions', 1440, 25, 280);
+  heading(context, model.options.mode === 'CAST' ? 'Supplied control contributions' : 'Unsafe control actions', 1440, 25, 280);
   const controllerEnd = column('controller', 500, 60, 2);
   const processStart = Math.max(300, controllerEnd);
   let height = column('process', 500, processStart, 2);

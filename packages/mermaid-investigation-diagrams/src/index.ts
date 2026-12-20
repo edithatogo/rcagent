@@ -1,4 +1,6 @@
 export { parseDiagram, LIMITS } from './parser.js';
+export { validateCanonicalView, canonicalSourceKind, validateCanonicalMethodView, renderCanonicalView } from './canonical-view.js';
+export type { CanonicalView, CanonicalMethodValidation } from './canonical-view.js';
 export { externalDiagram, registerDiagrams } from './integration.js';
 export { assertStandaloneDiagramSource, assertStandaloneSvg, renderStandaloneInvestigationDiagram } from './standalone.js';
 export type { DiagramKind, DiagramModel, DiagramNode, DiagramEdge, DiagramAnalysis } from './model.js';
