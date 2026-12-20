@@ -61,7 +61,7 @@ export function assertStandaloneSvg(document: Document): void {
   const ids = new Set(elements.map(element => element.getAttribute('id')).filter((id): id is string => id !== null));
   for (const element of elements) {
     if (element.namespaceURI !== SVG_NS || !TAGS.has(element.localName)) {
-      throw new Error('Standalone SVG contains an unsupported or executable element');
+      throw new Error(`Standalone SVG contains an unsupported or executable element: ${element.localName}`);
     }
     // Mermaid includes unused theme selectors referencing optional gradients.
     // Stylesheet fragments stay local; actual element references must resolve.
