@@ -387,3 +387,20 @@ composition/layout/actual SVG/hosted browser cases. No registry was modified.
 | faulttree-shared-label-first.json | 228 | 389f3b01c5c0f2f32e36155626cb6a2882f09bb0a38f9444ee7da5520b164cec |
 
 The initial failed shared-label layout cases and earlier producer attempt remain in the evidence archive. No result is silently replaced. Exact immutable source review, genuine hosted-browser qualification and receiving remain distinct gates.
+
+## Acceptance-review correction: actual gate-surface contrast
+
+The acceptance reviewer found that the common canonical contrast resolver checks
+rectangles, polygons, ellipses and circles, whereas FTA AND/OR gate surfaces are
+paths. Its existing background check alone therefore did not qualify text
+against the actual gate fill. The dedicated hosted browser consumer now measures
+computed text and gate-path fill for every gate in both themes, requires at least
+one text result, enforces contrast of at least 4.5 and checks the literal three-
+gate/one-gate fixture denominators. The per-gate measurements are retained in the
+source receipt attachment.
+
+The corrected browser source passed JavaScript syntax checking. Production
+source, fixtures, Node and Python tests remain byte-identical to the 74/640
+execution candidate. These additional browser assertions are authored and
+reviewed separately; they have not been executed locally and remain part of the
+genuine hosted gate.
