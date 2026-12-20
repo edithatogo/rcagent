@@ -6,12 +6,13 @@
   "issue": 126,
   "pull_request": 298,
   "candidate": {
-    "commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
-    "tree": "3fbc885b97eaa35f5b62dbb021517ee968359e0d",
     "base_dependency_commit": "5cf637410cb8d9472d7f4075f3686ca180e93ed6",
     "base_dependency_pr": 290,
     "code_review_commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
-    "validation_commit": "22caef3e8318b3ebf32ca00091fbf5842476d0dd"
+    "validation_commit": "22caef3e8318b3ebf32ca00091fbf5842476d0dd",
+    "snapshot_commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
+    "snapshot_tree": "3fbc885b97eaa35f5b62dbb021517ee968359e0d",
+    "snapshot_scope": "Production/evaluator snapshot; subsequent test-only timing repair and metadata/evidence commits are identified separately."
   },
   "data_class": "generated_synthetic",
   "real_clinical_records": 0,
@@ -118,10 +119,40 @@
       "Task-only uv download cache was cleaned; no other agent workspace, source or protections changed."
     ],
     "mutation": {
-      "status": "bounded_pass_in_progress"
+      "status": "executed_incomplete_assurance",
+      "target": "tools/death_review.py",
+      "total": 38,
+      "real_kills": 32,
+      "survived": 0,
+      "error": 6,
+      "pardoned": 0,
+      "error_basis": "Six timeouts downgraded to errors because the unmutated tests exceed half the unchanged ten-second timeout; no error counted as a kill.",
+      "all_mutants_killed": false,
+      "wrapper_exit_code": 0,
+      "receipt": "../death-review-20261220/assurance/mutation-receipt.json",
+      "raw_report": "../death-review-20261220/assurance/mutation-report.json",
+      "required_release_gate_changed": false
     },
     "scalene": {
-      "status": "preparation; not yet executed"
+      "status": "one_bounded_synthetic_invocation_completed",
+      "version": "2.4.0",
+      "exit_code": 0,
+      "profiler_elapsed_seconds": 2.507,
+      "outer_elapsed_seconds": 6.04,
+      "cpu_sampled_files": 6,
+      "allocation_samples": 9,
+      "evaluator_line_cpu_samples": 0,
+      "allocation_footprint_mb": 4.081,
+      "peak_rss": null,
+      "stdout_byte_identical_to_evaluation": true,
+      "all_18_bound_inputs_unchanged": true,
+      "raw_uncompressed_bytes": 4145978,
+      "gzip_bytes": 104734,
+      "raw_sha256": "f57654516f776b7f4b001d4c0ea2dd68259c1184589d6caac3d0e198daeb7719",
+      "receipt": "../death-review-20261220/assurance/profile-receipt.json",
+      "raw_gzip": "../death-review-20261220/assurance/scalene-profile.json.gz",
+      "performance_qualification": false,
+      "required_300_iteration_gate_replaced": false
     },
     "hosted_ci": {
       "status": "pending_final_head_observation",
@@ -151,6 +182,19 @@
       "examples_domain_assertions_unchanged": true,
       "health_checks_unchanged": true,
       "failure_receipt": "validation/property-full-instrumentation-failure.txt"
+    },
+    "materialised_tree": {
+      "local_materialisation_commit": "42f198ebaab308b4b324ead575916b4dc53f01b5",
+      "candidate_remote_commit": "73a3752562efcfcaf1cf41659c7d233964b967ea",
+      "actual_tree": "a1b74221c95fb424be40e0b1ae0e0177b7eb80bc",
+      "expected_tree": "a1b74221c95fb424be40e0b1ae0e0177b7eb80bc",
+      "tree_matches": true,
+      "metadata_only_commands": [
+        "tools.validate_repository",
+        "tools.check_gremlins"
+      ],
+      "repository_governance": "passed",
+      "gremlins_text_check": "passed"
     }
   },
   "development_results": {
@@ -216,5 +260,12 @@
   },
   "operational_authority": false,
   "clinical_qualification": "none",
-  "track_complete": false
+  "track_complete": false,
+  "remaining_gates": [
+    "Diagnose and resolve complete-repository test failures; obtain an actual full test/coverage pass and required hosted checks.",
+    "Resolve the six new-target mutation execution errors without counting them as kills or weakening existing required gates.",
+    "Qualify performance on a prospectively bounded representative workload; the single short profiling invocation includes imports and no separately sampled evaluator line.",
+    "Complete broader extraction parity and remaining adversarial/independent semantic studies under their existing contracts.",
+    "Obtain exact controlled local instruments and authority, clinical data permission, qualified clinician measurements and operational acceptance."
+  ]
 }

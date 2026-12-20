@@ -40,7 +40,19 @@
     "final_focused_tests_passed": 49,
     "final_focused_seconds": 30.63,
     "final_focused_scope": "two new test modules with full-source instrumentation; no complete-repository coverage pass",
-    "full_gate": "static checks and seven benchmarks passed after pinned dependency recovery; full pytest interrupted after failures; no full pass"
+    "full_gate": "static checks and seven benchmarks passed after pinned dependency recovery; full pytest interrupted after failures; no full pass",
+    "mutation": {
+      "generated": 38,
+      "real_kills": 32,
+      "errors": 6,
+      "qualified": false
+    },
+    "profiling": {
+      "invocations": 1,
+      "exit_code": 0,
+      "qualified": false,
+      "receipt": "../../../evaluation/results/death-review-20261220/assurance/profile-receipt.json"
+    }
   },
   "decision_gates": [
     "Only genuinely new data-use or disclosure scope beyond existing authority",
