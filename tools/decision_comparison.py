@@ -32,32 +32,35 @@ def _signature(answer: JsonObject) -> str | None:
         if not isinstance(probability, (int, float)) or probability == 0.5:
             return None
         value: object = probability > 0.5
-    elif kind in {"choice", "score"}:
+    elif kind == "score":
+        summary = output["native_summary"]
+        semantics = output["native_semantics"]
+        if summary is None or semantics == "unavailable":
+            return None
+        if semantics == "category":
+            probabilities = require_object(output["probabilities"], context="checked probabilities")
+            values = [
+                float(item) for item in probabilities.values() if isinstance(item, (int, float))
+            ]
+            if values.count(max(values)) != 1:
+                return None
+        value = {"native_semantics": semantics, "native_summary": summary}
+    elif kind == "choice":
         probabilities = require_object(output["probabilities"], context="checked probabilities")
-        values = {
-            key: float(item)
-            for key, item in probabilities.items()
-            if isinstance(item, (int, float))
-        }
-        if kind == "choice" and output["multiple"]:
-            if any(item == 0.5 for item in values.values()):
+        values = [
+            float(item) for item in probabilities.values() if isinstance(item, (int, float))
+        ]
+        if output["multiple"]:
+            if any(item == 0.5 for item in values):
                 return None
             selected = output["selected_ids"]
             if not is_array(selected):
                 return None
             value = sorted(str(item) for item in selected)
         else:
-            largest = max(values.values())
-            if sum(item == largest for item in values.values()) != 1:
+            if values.count(max(values)) != 1:
                 return None
-            if kind == "score":
-                summary = output["native_summary"]
-                semantics = output["native_semantics"]
-                if summary is None or semantics == "unavailable":
-                    return None
-                value = {"native_semantics": semantics, "native_summary": summary}
-            else:
-                value = output["selected_ids"]
+            value = output["selected_ids"]
     else:
         if output["value"] is None:
             return None
@@ -74,7 +77,6 @@ def _signature(answer: JsonObject) -> str | None:
             )
         }
     return fingerprint({"kind": kind, "answer": value})
-
 
 def _policy(
     context: dm.ContractContext,
@@ -138,6 +140,7 @@ def compare_decisions(
         raise ValueError("decision.lineage")
     signatures: dict[str, list[str | None]] = {key: [] for key in context.questions}
     native_semantics: dict[str, set[str]] = {key: set() for key in context.questions}
+    comparable: dict[str, dict[str, set[str]]] = {key: {} for key in context.questions}
     records: list[JsonObject] = []
     question_bindings: set[str] = set()
     calibrated = not context.calibration_required or context.calibrator_hash is not None
@@ -164,7 +167,8 @@ def compare_decisions(
                 invalid += 1
             else:
                 result = require_object(attempt.result, context="checked result")
-                question_bindings.add(fingerprint(attempt.request["questions"]))
+                question_binding = fingerprint(attempt.request["questions"])
+                question_bindings.add(question_binding)
                 policy = require_object(result["policy"], context="checked policy")
                 inherited_abstention = inherited_abstention or policy["disposition"] == "abstain"
                 record.update(status=result["status"], result_hash=fingerprint(result))
@@ -184,22 +188,28 @@ def compare_decisions(
                         output = require_object(answer["output"], context="checked output")
                         if output["kind"] == "score":
                             native_semantics[question_id].add(str(output["native_semantics"]))
-                        signatures[question_id].append(_signature(answer))
+                        signature = _signature(answer)
+                        signatures[question_id].append(signature)
+                        if signature is not None:
+                            group = fingerprint(
+                                {
+                                    "questions": question_binding,
+                                    "semantics": output.get("native_semantics", output["kind"]),
+                                }
+                            )
+                            comparable[question_id].setdefault(group, set()).add(signature)
         records.append(record)
+    compatible = len(question_bindings) <= 1
     states: dict[str, str] = {}
     for question, values in signatures.items():
-        known = {value for value in values if value is not None}
-        if len(native_semantics[question]) > 1:
-            states[question] = "unknown"
-        elif len(known) > 1:
+        if any(len(group) > 1 for group in comparable[question].values()):
             states[question] = "conflict"
+        elif not compatible or len(native_semantics[question]) > 1:
+            states[question] = "unknown"
         elif len(values) == len(attempts) and None not in values:
             states[question] = "agreement"
         else:
             states[question] = "unknown"
-    compatible = len(question_bindings) <= 1
-    if not compatible:
-        states = dict.fromkeys(context.questions, "unknown")
     semantics_match = all(len(values) <= 1 for values in native_semantics.values())
     comparison_errors = [] if compatible else ["decision.question_binding_mismatch"]
     if not semantics_match:

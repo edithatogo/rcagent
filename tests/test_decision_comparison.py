@@ -370,3 +370,34 @@ def test_missing_native_summary_remains_unknown() -> None:
     report = compare_decisions([first], context, expected_methods=("first",))
     assert report["question_states"] == {"q-other": "unknown"}
     assert report["disposition"] == "abstain"
+
+
+@pytest.mark.parametrize("semantics", ["unavailable", "category"])
+def test_incomparable_third_result_preserves_known_ordinal_conflict(semantics: str) -> None:
+    first, second, context = ordinal_pair()
+    third_result = copy.deepcopy(require_object(first.result, context="fixture"))
+    decision_payload(third_result).update(
+        native_semantics=semantics,
+        native_summary=None if semantics == "unavailable" else "mid",
+    )
+    third = replace(first, method_id="third", result=third_result)
+    assert dm.validate_result(third_result, third.request, context, third.capability) == []
+    report = compare_decisions(
+        [first, second, third], context, expected_methods=("first", "second", "third")
+    )
+    assert report["question_states"] == {"q-other": "conflict"}
+    assert report["native_semantics_match"] is False
+    assert report["disposition"] == "escalate"
+
+
+def test_modal_tie_does_not_erase_known_median_conflict() -> None:
+    first, second, context = ordinal_pair()
+    decision_payload(require_object(first.result, context="fixture"))["probabilities"] = {
+        "low": 0.4,
+        "mid": 0.4,
+        "high": 0.2,
+    }
+    assert dm.validate_result(first.result, first.request, context, first.capability) == []
+    report = compare_decisions([first, second], context, expected_methods=("first", "second"))
+    assert report["question_states"] == {"q-other": "conflict"}
+    assert report["disposition"] == "escalate"
