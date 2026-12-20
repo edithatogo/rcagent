@@ -52,7 +52,7 @@ def _json_values(value: object, depth: int = 0) -> None:
         if (
             abs(value) > 2**53 - 1
             or not math.isfinite(value)
-            or (isinstance(value, float) and value == 0 and math.copysign(1, value) < 0)
+            or (isinstance(value, float) and value == 0.0 and math.copysign(1, value) < 0)
         ):
             raise ValueError(
                 "representation requires finite interoperable numbers without negative zero"
