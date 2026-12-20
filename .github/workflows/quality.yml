@@ -341,24 +341,6 @@ jobs:
               output.write(f"report-path={report_path.resolve()}\n")
               output.write(f"working-directory={working.resolve()}\n")
           PY
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          files: ${{ steps.verified.outputs.report-path }}
-          directory: ${{ steps.verified.outputs.working-directory }}
-          working-directory: ${{ steps.verified.outputs.working-directory }}
-          use_oidc: true
-          version: v11.3.2
-          disable_search: true
-          disable_file_fixes: true
-          plugins: noop
-          fail_ci_if_error: true
-          disable_safe_directory: true
-          disable_telem: true
-          cleanup: true
-          override_commit: ${{ needs.coverage.outputs.source-sha }}
-          override_branch: ${{ github.head_ref || github.ref_name }}
-          override_pr: ${{ github.event.pull_request.number || '' }}
-          slug: ${{ github.repository }}
 
   mutation:
     name: Release boundary mutation gate
