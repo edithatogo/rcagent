@@ -804,8 +804,8 @@ def render_investigation_mermaid(graph: object, record: object) -> str:
     output = "\n".join(lines) + "\n"
     if len(output.encode("utf-8")) > 262144 or len(output.encode("utf-16-le")) // 2 > 50000:
         raise ValueError("Track 18 source limit; use the complete native flowchart view")
-    if re.search(r"%%\s*\{", output):
-        raise ValueError("Track 18 standalone directive boundary; use the complete native flowchart view")
+    if re.search(r"%%[\s\ufeff]*\{|(?:^|[\n\r\u2028\u2029])[\s\ufeff]*---(?:[\s\ufeff]|$)", output):
+        raise ValueError("Track 18 standalone source policy boundary; use the complete native flowchart view")
     return output
 
 
