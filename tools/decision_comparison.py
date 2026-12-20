@@ -1,0 +1,230 @@
+"""Bounded advisory composition of existing DM02 results, without model dispatch."""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
+
+from tools import decision_model_contracts as dm
+from tools.evidence_core import fingerprint
+from tools.json_shapes import JsonObject, is_array, object_rows, require_object
+from tools.rust_decision_gate import verify_rust_gate
+
+
+@dataclass(frozen=True, slots=True)
+class DecisionAttempt:
+    """Broker-supplied method/source lineage and an optional received result."""
+
+    method_id: str
+    method_family: str
+    source_family: str
+    request: JsonObject
+    result: object
+    capability: JsonObject
+
+
+def _signature(answer: JsonObject) -> str | None:
+    """Compare answers, never average confidences or infer semantic support."""
+    output = require_object(answer["output"], context="checked answer")
+    kind = output["kind"]
+    if kind == "noul":
+        probability = output["p_yes"]
+        if not isinstance(probability, (int, float)) or probability == 0.5:
+            return None
+        value: object = probability > 0.5
+    elif kind in {"choice", "score"}:
+        probabilities = require_object(output["probabilities"], context="checked probabilities")
+        values = {
+            key: float(item)
+            for key, item in probabilities.items()
+            if isinstance(item, (int, float))
+        }
+        if kind == "choice" and output["multiple"]:
+            if any(item == 0.5 for item in values.values()):
+                return None
+            selected = output["selected_ids"]
+            if not is_array(selected):
+                return None
+            value = sorted(str(item) for item in selected)
+        else:
+            largest = max(values.values())
+            if sum(item == largest for item in values.values()) != 1:
+                return None
+            value = (
+                output["selected_ids"]
+                if kind == "choice"
+                else max(values, key=lambda key: values[key])
+            )
+    else:
+        if output["value"] is None:
+            return None
+        # DM02 owns byte-span, unit, media and transform checks.
+        value = {
+            key: output.get(key)
+            for key in (
+                "value",
+                "unit",
+                "source_anchor_id",
+                "media_anchor_id",
+                "transform_hash",
+                "page_index",
+            )
+        }
+    return fingerprint({"kind": kind, "answer": value})
+
+
+def _policy(
+    context: dm.ContractContext, *, conflict: bool, valid: bool, uncertain: bool
+) -> tuple[str, list[str]]:
+    calibrated = not context.calibration_required or context.calibrator_hash is not None
+    flags = (
+        context.hard_review,
+        context.source_conflict or conflict,
+        context.privacy_veto,
+        context.authority_veto,
+        valid,
+        calibrated,
+        uncertain,
+        context.eligible_continue,
+    )
+    disposition = dm.gate_disposition(
+        hard_review=flags[0],
+        source_conflict=flags[1],
+        privacy_veto=flags[2],
+        authority_veto=flags[3],
+        all_required_valid=flags[4],
+        calibrated=flags[5],
+        uncertain=flags[6],
+        eligible_continue=flags[7],
+    )
+    if context.rust_gate is not None:
+        error = verify_rust_gate(context.rust_gate, flags, disposition)
+        if error is not None:
+            return "abstain", [error]
+    return disposition, []
+
+
+def compare_decisions(
+    attempts: Sequence[DecisionAttempt],
+    context: dm.ContractContext,
+    *,
+    expected_methods: Sequence[str],
+) -> JsonObject:
+    """Replay exact source/view checks for every planned method on every call.
+
+    Missing attempts must be explicit. Agreement is descriptive; duplicated
+    source or model families never acquire independent corroboration. Changed
+    context/source identities invalidate old responses; no cached proof survives
+    withdrawal. This checks attribution and policy, not semantic entailment.
+    """
+    methods = tuple(expected_methods)
+    if (
+        not 1 <= len(methods) <= 8
+        or len(set(methods)) != len(methods)
+        or any(not isinstance(item, str) or not item or len(item) > 128 for item in methods)
+        or tuple(attempt.method_id for attempt in attempts) != methods
+    ):
+        raise ValueError("decision.method_plan")
+    if any(not item.method_family or not item.source_family for item in attempts):
+        raise ValueError("decision.lineage")
+    signatures: dict[str, list[str | None]] = {key: [] for key in context.questions}
+    records: list[JsonObject] = []
+    valid = missing = invalid = unavailable = 0
+    for attempt in attempts:
+        record: JsonObject = {
+            "method_id": attempt.method_id,
+            "method_family": attempt.method_family,
+            "source_family": attempt.source_family,
+            "status": "missing",
+            "errors": [],
+            "result_hash": None,
+        }
+        if attempt.result is None:
+            missing += 1
+        else:
+            errors = dm.validate_result(
+                attempt.result, attempt.request, context, attempt.capability
+            )
+            if errors:
+                record.update(status="invalid", errors=errors)
+                invalid += 1
+            else:
+                result = require_object(attempt.result, context="checked result")
+                record.update(status=result["status"], result_hash=fingerprint(result))
+                if result["status"] != "ok":
+                    unavailable += 1
+                else:
+                    valid += 1
+                    for answer in object_rows(result["answers"]):
+                        signatures[str(answer["question_id"])].append(_signature(answer))
+        records.append(record)
+    states: dict[str, str] = {}
+    for question, values in signatures.items():
+        known = {value for value in values if value is not None}
+        if len(known) > 1:
+            states[question] = "conflict"
+        elif len(values) == len(attempts) and None not in values:
+            states[question] = "agreement"
+        else:
+            states[question] = "unknown"
+    disposition, native_errors = _policy(
+        context,
+        conflict="conflict" in states.values(),
+        valid=valid == len(attempts),
+        uncertain=not states or "unknown" in states.values(),
+    )
+    return {
+        "schema_version": "decision-comparison/0.1",
+        "authority_label": "advisory_candidate",
+        "authorises_action": False,
+        "runtime_route_eligible": False,
+        "semantic_support_verified": False,
+        "independent_corroboration_claimed": False,
+        "binding": {
+            "task_spec_hash": context.task_spec_hash,
+            "view_hash": context.view_hash,
+            "source_manifest_hash": context.source_manifest_hash,
+            "policy_hash": context.policy_hash,
+        },
+        "planned": len(attempts),
+        "valid": valid,
+        "missing": missing,
+        "invalid": invalid,
+        "unavailable": unavailable,
+        "question_states": states,
+        "disposition": disposition,
+        "native_errors": native_errors,
+        "distinct_source_families": len({item.source_family for item in attempts}),
+        "distinct_method_families": len({item.method_family for item in attempts}),
+        "attempts": records,
+    }
+
+
+def eligible_routes(
+    attempt: DecisionAttempt,
+    context: dm.ContractContext,
+    *,
+    question_id: str,
+    permitted_ids: frozenset[str],
+) -> JsonObject:
+    """Intersect a validated choice with broker permissions; never execute it."""
+    if context.questions.get(question_id) != "choice":
+        raise ValueError("decision.route_question")
+    report = compare_decisions([attempt], context, expected_methods=(attempt.method_id,))
+    report["candidate_ids"] = []
+    if report["valid"] != 1 or report["disposition"] == "abstain":
+        return report
+    result = require_object(attempt.result, context="checked route")
+    answer = next(
+        row for row in object_rows(result["answers"]) if row["question_id"] == question_id
+    )
+    output = require_object(answer["output"], context="checked route output")
+    selected = output["selected_ids"]
+    if not is_array(selected) or any(item not in permitted_ids for item in selected):
+        disposition, errors = _policy(
+            replace(context, authority_veto=True), conflict=False, valid=True, uncertain=False
+        )
+        report.update(disposition=disposition, native_errors=errors)
+        return report
+    report["candidate_ids"] = list(selected)
+    return report
