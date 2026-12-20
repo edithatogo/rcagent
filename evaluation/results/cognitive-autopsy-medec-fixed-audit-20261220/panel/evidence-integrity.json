@@ -1,0 +1,75 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "review_id": "medec-corrected-ms-evidence-integrity-20261220",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 311,
+  "reviewed_head_sha": "851700477c209f219ca7200455c001f00c1c03a4",
+  "reviewed_tree_sha": "bf7178b60946cdd29bb28a2b9285c5cb670f61aa",
+  "historical_review_head_sha": "e7b0f09a6789355ab8691e33f7303fe5c1563f28",
+  "role": "evidence_integrity",
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/support",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "Agent source and receipt review, not independent human review."
+  },
+  "instructions": "Independently inspect corrected MEDEC-MS exact acquisition, native schema, complete denominators, source preservation, original-condition separation, candidate-family limits, observed-versus-declared validation and output-boundary fix. Do not rerun protected studies or edit author code.",
+  "files": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+      "blob_sha": "98a6b957f6e05fb7a1da2b650ea4faaa231f20a4"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py",
+      "blob_sha": "2e5fba6cf88ba93154277b93f32a5e203855fc1e"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/medec-fixed-ms-train.json",
+      "blob_sha": "5caa8373d74466edbf76af466a38689a71a618b3"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/medec-fixed-ms-train-guarded.json",
+      "blob_sha": "cdaed7b1250fed38da91e92249fd250cee68ebe1"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/validation-guarded.json",
+      "blob_sha": "00d11cc410de83f30c1a49541b7a096e7c4f9e5d"
+    }
+  ],
+  "performed": [
+    "Read exact initial and final source and tests, initial README, original acquisition/audit/validation receipts and final guarded audit/validation receipts via GitHub.",
+    "Traced size-plus-one bounded read and complete SHA256 before and after parsing, exact primitive schema and total row/string limits, source-preserving column representation, complete inventory and all-row anomaly accounting.",
+    "Checked that 2189 rows = 1219 error + 970 clean; 495 candidate pairs + 1199 singletons = 2189 rows and 1694 components; candidate linkage remains reference-derived curation metadata, not authoritative source family.",
+    "Verified seven exact reconstruction mismatches, two corrected-sentence/reference exceptions and clean sentinel differences remain explicit. Original 180-mismatch/460-pair values are attributed to preserved prior receipt; no row-level equivalence or original rerun is asserted.",
+    "Inspected final explicit outside-repository new directory, private directory/file modes and exclusive inventory creation; existing-output rejection and in-repository negative tests cover the reported output-preservation finding."
+  ],
+  "findings": [
+    {
+      "id": "SP311-01",
+      "origin": "safety_privacy reviewer",
+      "status": "resolved_by_static_inspection",
+      "finding": "Initial writer could truncate a prior inventory; final source creates a new outside-repository directory and an exclusive private file. Earlier receipts remain unchanged."
+    }
+  ],
+  "disagreement": [],
+  "execution_attribution": {
+    "reviewer_executed_tests": false,
+    "reviewer_acquired_payload": false,
+    "author_reported_final_tests": "12 tests and 4 parameter subtests pass normally and under -O; final Vulture confidence80 and other scoped tools pass.",
+    "author_reported_final_full_audit": "Exit0 in1.210708569s on all2189 rows; all prior audit fields except script digest identical; private inventory digest6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b preserved.",
+    "strict_full_hosted_pass_claimed": false
+  },
+  "abstention": [
+    "No independent payload acquisition, corpus rerun, runtime or hosted/full repository validation by this reviewer.",
+    "No medical truth, semantic three-way gold labels, authoritative family mapping, cross-split independence or collection/evaluation admission.",
+    "No legal opinion, human ethics approval or clinical deployment qualification."
+  ],
+  "limitations": [
+    "Shared parent context and agent model class permit correlated review errors.",
+    "Source digests bind exact bytes and do not by themselves prove provenance or execution; acquisition and execution remain separately attributed.",
+    "Research artifact remains outside existing strict include roots; this review does not infer a strict or coverage pass."
+  ],
+  "disposition": "No remaining evidence-integrity source or receipt finding at the listed final blobs. Scoped audit acceptance; scientific admission and receiving gates remain separate."
+}
