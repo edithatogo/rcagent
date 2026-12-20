@@ -180,7 +180,11 @@ def flowchart(
     title: str,
     nodes: list[tuple[str, str]],
     edges: list[tuple[str, str, str]],
+    *,
+    direction: str = "TB",
 ) -> str:
+    if direction not in ("TB", "LR"):
+        raise ValueError("representation flowchart direction must be TB or LR")
     if not nodes:
         raise ValueError("representation requires at least one declared entity")
     if len(nodes) > MAX_NODES or len(edges) > MAX_EDGES:
@@ -189,7 +193,7 @@ def flowchart(
     if len(ids) != len(nodes):
         raise ValueError("duplicate representation node identity")
     lines = [
-        "flowchart TB",
+        "flowchart " + direction,
         f"accTitle: {mermaid_label(title)}",
         "accDescr: Synthetic source-linked view. Labels preserve declared states. Arrows do not establish causation.",
     ]

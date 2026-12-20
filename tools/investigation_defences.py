@@ -105,7 +105,7 @@ def _ids(
     return identifiers
 
 
-def _assessment(row: JsonObject, indexed: dict[str, tuple[str, JsonObject]]) -> Assessment:
+def defence_assessment(row: JsonObject, indexed: dict[str, tuple[str, JsonObject]]) -> Assessment:
     return {
         "author_role_id": factor_typed_id(row["author_role_id"], "roles", indexed),
         "basis_statement_ids": _ids(
@@ -123,14 +123,11 @@ def _assessment(row: JsonObject, indexed: dict[str, tuple[str, JsonObject]]) -> 
     }
 
 
-def _specification(value: JsonObject, indexed: dict[str, tuple[str, JsonObject]]) -> Specification:
-    if set(value) != {"schema_version", "barriers", "layers", "links"}:
-        raise ValueError("Swiss Cheese specification fields are invalid")
-    if value["schema_version"] != "swiss-cheese-1":
-        raise ValueError("unsupported Swiss Cheese specification version")
+def defence_barriers(value: object, indexed: dict[str, tuple[str, JsonObject]]) -> list[Barrier]:
+    """Admit method-scoped barrier identities over existing factors/actions."""
     barriers: list[Barrier] = []
     barrier_ids: set[str] = set()
-    for row in _rows(value["barriers"], "barriers", SWISS_LAYER_LIMIT, nonempty=True):
+    for row in _rows(value, "barriers", SWISS_LAYER_LIMIT, nonempty=True):
         if set(row) != {"barrier_id", "label", "factor_ids", "action_ids"}:
             raise ValueError("barrier binding fields are invalid")
         identity = text(row["barrier_id"], "barrier id")
@@ -149,6 +146,16 @@ def _specification(value: JsonObject, indexed: dict[str, tuple[str, JsonObject]]
                 "action_ids": actions,
             }
         )
+    return barriers
+
+
+def _specification(value: JsonObject, indexed: dict[str, tuple[str, JsonObject]]) -> Specification:
+    if set(value) != {"schema_version", "barriers", "layers", "links"}:
+        raise ValueError("Swiss Cheese specification fields are invalid")
+    if value["schema_version"] != "swiss-cheese-1":
+        raise ValueError("unsupported Swiss Cheese specification version")
+    barriers = defence_barriers(value["barriers"], indexed)
+    barrier_ids = {row["barrier_id"] for row in barriers}
     assessment_fields = {"author_role_id", "basis_statement_ids", "counterevidence_statement_ids"}
     layers: list[Layer] = []
     layer_ids: set[str] = set()
@@ -188,7 +195,7 @@ def _specification(value: JsonObject, indexed: dict[str, tuple[str, JsonObject]]
                 "status": status,
                 "gap_present": "gap" in row,
                 "gap": gap,
-                **_assessment(row, indexed),
+                **defence_assessment(row, indexed),
             }
         )
     used = {row["barrier_id"] for row in layers}
@@ -238,10 +245,115 @@ def _specification(value: JsonObject, indexed: dict[str, tuple[str, JsonObject]]
                 "to_layer_id": end,
                 "kind": kind,
                 "status": status,
-                **_assessment(row, indexed),
+                **defence_assessment(row, indexed),
             }
         )
     return {"barriers": barriers, "layers": layers, "links": links}
+
+
+def defence_entity_label(
+    prefix: str,
+    identity: str,
+    indexed: dict[str, tuple[str, JsonObject]],
+    canonical_relationships: list[JsonObject],
+) -> str:
+    parts = [factor_display_label(prefix, identity, [], indexed, canonical_relationships)]
+    collection, entity = indexed[identity]
+    if collection == "factors":
+        entity = indexed[text(entity["statement_id"], "factor statement_id")][1]
+        collection = "statements"
+    if collection == "statements":
+        provenance = require_object(entity["provenance"], context="stored provenance")
+        parts.append("Stored provenance: " + canonical_bytes(provenance).decode("utf-8"))
+    return text(" | ".join(parts), "defence stored label")
+
+
+def defence_assessment_label(
+    prefix: str,
+    row: Assessment,
+    indexed: dict[str, tuple[str, JsonObject]],
+    canonical_relationships: list[JsonObject],
+) -> str:
+    def stored(prefix: str, identity: str) -> str:
+        return defence_entity_label(prefix, identity, indexed, canonical_relationships)
+
+    parts = [prefix, stored("Supplied assessment author role", row["author_role_id"])]
+    if not row["basis_statement_ids"]:
+        parts.append("No basis statement selected; this does not establish absence of evidence")
+    for identity in row["basis_statement_ids"]:
+        parts.append(stored("Selected assessment basis", identity))
+    if not row["counterevidence_statement_ids"]:
+        parts.append(
+            "No counterevidence statement selected; this does not establish absence of counterevidence"
+        )
+    for identity in row["counterevidence_statement_ids"]:
+        parts.append(stored("Selected counterevidence", identity))
+    parts.append(
+        "Supplied uncertainty: " + row["uncertainty"]
+        if row["uncertainty"] is not None
+        else "Uncertainty explanation not supplied; certainty not inferred"
+    )
+    return text(" | ".join(parts), "defence assessment label")
+
+
+def defence_barrier_label(
+    barrier: Barrier,
+    indexed: dict[str, tuple[str, JsonObject]],
+    canonical_relationships: list[JsonObject],
+    *,
+    placement_count: int,
+    shared_canonical_ids: list[str],
+) -> str:
+    def stored(prefix: str, identity: str) -> str:
+        return defence_entity_label(prefix, identity, indexed, canonical_relationships)
+
+    parts = [f"Method barrier {barrier['barrier_id']}; supplied function: {barrier['label']}"]
+    for identity in barrier["factor_ids"]:
+        parts.append(
+            stored("Bound canonical factor; acceptance is not measured effectiveness", identity)
+        )
+    for identity in barrier["action_ids"]:
+        action = indexed[identity][1]
+        parts.append(
+            stored(
+                "Bound canonical action; implementation and effectiveness remain separate",
+                identity,
+            )
+        )
+        parts.append(
+            stored(
+                "Action recommendation",
+                text(action["recommendation_id"], "action recommendation"),
+            )
+        )
+        parts.append(stored("Action owner role", text(action["owner_role_id"], "action owner")))
+        if "residual_risk" in action:
+            residual_risk = action["residual_risk"]
+            if not isinstance(residual_risk, str):
+                raise ValueError("stored action residual risk must be a string")
+            parts.append("Stored action residual risk: " + residual_risk)
+        evidence_values = action.get("implementation_evidence_ids", [])
+        if not is_array(evidence_values):
+            raise ValueError("stored implementation evidence IDs must be an array")
+        evidence = [text(value, "implementation evidence ID") for value in evidence_values]
+        if not evidence:
+            parts.append("No implementation evidence selected in this action record")
+        for evidence_id in evidence:
+            parts.append(
+                stored("Stored implementation evidence; not effectiveness proof", evidence_id)
+            )
+    if placement_count > 1:
+        parts.append("Repeated barrier identity across placements; not independent defences")
+    shared = [
+        identity
+        for identity in [*barrier["factor_ids"], *barrier["action_ids"]]
+        if identity in shared_canonical_ids
+    ]
+    if shared:
+        parts.append(
+            "Shared canonical bindings: " + ", ".join(shared) + "; independence not inferred"
+        )
+    return text(" | ".join(parts), "defence barrier label")
 
 
 def project_swiss_cheese(
@@ -280,84 +392,17 @@ def project_swiss_cheese(
         identity for identity in reference_counts if reference_counts[identity] > 1
     ]
 
-    def stored(prefix: str, identity: str) -> str:
-        parts = [factor_display_label(prefix, identity, [], indexed, canonical_relationships)]
-        collection, entity = indexed[identity]
-        if collection == "factors":
-            entity = indexed[text(entity["statement_id"], "factor statement_id")][1]
-            collection = "statements"
-        if collection == "statements":
-            provenance = require_object(entity["provenance"], context="stored provenance")
-            parts.append("Stored provenance: " + canonical_bytes(provenance).decode("utf-8"))
-        return text(" | ".join(parts), "Swiss Cheese stored label")
-
     def assessment(prefix: str, row: Assessment) -> str:
-        parts = [prefix, stored("Supplied assessment author role", row["author_role_id"])]
-        if not row["basis_statement_ids"]:
-            parts.append("No basis statement selected; this does not establish absence of evidence")
-        for identity in row["basis_statement_ids"]:
-            parts.append(stored("Selected assessment basis", identity))
-        if not row["counterevidence_statement_ids"]:
-            parts.append(
-                "No counterevidence statement selected; this does not establish absence of counterevidence"
-            )
-        for identity in row["counterevidence_statement_ids"]:
-            parts.append(stored("Selected counterevidence", identity))
-        parts.append(
-            "Supplied uncertainty: " + row["uncertainty"]
-            if row["uncertainty"] is not None
-            else "Uncertainty explanation not supplied; certainty not inferred"
-        )
-        return text(" | ".join(parts), "Swiss Cheese assessment label")
+        return defence_assessment_label(prefix, row, indexed, canonical_relationships)
 
     def barrier_context(barrier: Barrier) -> str:
-        parts = [f"Method barrier {barrier['barrier_id']}; supplied function: {barrier['label']}"]
-        for identity in barrier["factor_ids"]:
-            parts.append(
-                stored("Bound canonical factor; acceptance is not measured effectiveness", identity)
-            )
-        for identity in barrier["action_ids"]:
-            action = indexed[identity][1]
-            parts.append(
-                stored(
-                    "Bound canonical action; implementation and effectiveness remain separate",
-                    identity,
-                )
-            )
-            parts.append(
-                stored(
-                    "Action recommendation",
-                    text(action["recommendation_id"], "action recommendation"),
-                )
-            )
-            parts.append(stored("Action owner role", text(action["owner_role_id"], "action owner")))
-            if "residual_risk" in action:
-                residual_risk = action["residual_risk"]
-                if not isinstance(residual_risk, str):
-                    raise ValueError("stored action residual risk must be a string")
-                parts.append("Stored action residual risk: " + residual_risk)
-            evidence_values = action.get("implementation_evidence_ids", [])
-            if not is_array(evidence_values):
-                raise ValueError("stored implementation evidence IDs must be an array")
-            evidence = [text(value, "implementation evidence ID") for value in evidence_values]
-            if not evidence:
-                parts.append("No implementation evidence selected in this action record")
-            for evidence_id in evidence:
-                parts.append(
-                    stored("Stored implementation evidence; not effectiveness proof", evidence_id)
-                )
-        if placement_counts[barrier["barrier_id"]] > 1:
-            parts.append("Repeated barrier identity across placements; not independent defences")
-        shared = [
-            identity
-            for identity in [*barrier["factor_ids"], *barrier["action_ids"]]
-            if reference_counts[identity] > 1
-        ]
-        if shared:
-            parts.append(
-                "Shared canonical bindings: " + ", ".join(shared) + "; independence not inferred"
-            )
-        return text(" | ".join(parts), "Swiss Cheese barrier label")
+        return defence_barrier_label(
+            barrier,
+            indexed,
+            canonical_relationships,
+            placement_count=placement_counts[barrier["barrier_id"]],
+            shared_canonical_ids=shared_canonical_ids,
+        )
 
     bindings: list[Binding] = []
     layer_nodes: dict[str, str] = {}
