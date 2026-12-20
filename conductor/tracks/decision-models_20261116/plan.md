@@ -370,7 +370,8 @@ declaring the pinned shared contract's two known LF/CRLF installation hashes.
 The [source artifact receipt](./dm03-native-v1/README.md#source-artifact-compatibility)
 records the Git checkout/wheel reproduction, failing controls and both passing
 installation variants. Protocol, fixture and request bytes remain unchanged;
-exact-head cross-platform CI and integration remain pending.
+exact-head cross-platform CI and integration were pending when that receipt
+was prepared. The completed receiving state is recorded below.
 
 ## 16 December 2026 — free public runner restriction for the three new candidates
 
@@ -391,3 +392,23 @@ The DM03 consumer remains offline; its 16-case freeze, shared contract pin,
 historical DM01/DM02 evidence and production registry are preserved.
 See the native trial README for the receiving boundary. This restriction does
 not change unrelated workflows or historical experiments.
+
+## 16 December 2026 — native consumer software received
+
+[Receiving receipt](./native-receiving-20261216.json) binds completed public
+hosted checks to `5a52925cf051422834cca49f43edd53f061f6e64` and the unchanged native input
+snapshot. The native adapter's machine-readable state is now
+`offline_implementation_received`; this supersedes its earlier pending-CI
+publication state only.
+
+All 31 successful receiving checks are retained with their job/check links,
+including both Linux/Python variants, macOS, Windows and the unchanged 90%
+combined coverage gate. The existing unrelated offline-security queue remains
+explicitly incomplete. Later Actions/Playwright changes leave native frozen
+inputs unchanged.
+
+The 16-case consumer still records zero native model runs, disabled
+execution and unqualified models. Native runtime/resource admission and the
+exact consumer experiment, matched evaluation, calibration and held-out
+acceptance remain open under the free-public-only, US$0 policy. No model call,
+new experiment, dependency change or optional rerun is added by this receipt.

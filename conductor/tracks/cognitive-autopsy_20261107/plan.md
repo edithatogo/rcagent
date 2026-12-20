@@ -1,5 +1,21 @@
 # Cognitive autopsy implementation plan
 
+## Owner-requested structured generation continuation — 20 December 2026
+
+The [bounded context](../../context-packs/cognitive-autopsy-structured-20261220.md)
+defines a fresh matched development comparison after PR #279's negative run.
+
+- [x] Implement a reference-independent finite answer language using the pinned
+  native decoder, retaining every semantic choice and complete token receipts.
+- [~] Review and freeze both arms, source identities, the 28-slot denominator,
+  budgets and scorer before any new model call.
+- [ ] Execute once on a standard free public CPU runner; replay all successes,
+  failures and constrained-decoding receipts without output repair or tuning.
+- [x] Reconcile the metadata-only HDC refresh and distinguish unchanged source
+  availability from the existing ethics decision.
+- [ ] Complete independent review, required current-head CI, normal integration
+  and receiving verification; retain the wider Track 12 research dependencies.
+
 ## Owner-requested local inference continuation — 16 December 2026
 
 The owner requested continued implementation after the inference and dataset
@@ -26,10 +42,12 @@ native model loader for a separately frozen D3 pair-order task.
   preserving the existing ethics decision and private-content boundary.
   The historical count of two HDC records is bound to synthetic parser-fixture
   bytes; it does not resolve the actual case-text and annotation dependency.
-- [~] Complete independent review, strict receiving checks and normal PR
+- [x] Complete independent review, strict receiving checks and normal PR
   integration; leave broader HDC, clinical and target-device studies open.
-  The 239 focused tests and all 11 existing non-pytest repository gates pass;
-  final-head hosted checks and integration remain separate receiving evidence.
+  [PR #279](https://github.com/edithatogo/rcagent/pull/279) merged as
+  `822e054ac183d8f5e5647f463252f7926507eac6` after the required hosted checks.
+  Its final receiving record supersedes the pending snapshot in the original
+  source receipt without altering the consumed study or its negative results.
 
 ## Owner-requested inference and dataset increment — 16 December 2026
 

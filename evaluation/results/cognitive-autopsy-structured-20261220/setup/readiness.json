@@ -1,0 +1,39 @@
+{
+  "schema_version": "cognitive-autopsy-structured-local-preparation-readiness-1.0",
+  "observed_at_utc": "2026-12-20T06:57:12.511811+00:00",
+  "status": "runtime-and-tokenizer-preparation-passed",
+  "execution_target": "standard free public GitHub CPU runner",
+  "local_execution_policy": "No local model loading or inference.",
+  "runtime_exact_distribution_count": 44,
+  "runtime_source_hashes_matching_historical": 9,
+  "native_import_preflight": "passed",
+  "tokenizer_preflight": "passed",
+  "metadata_artifact_count": 11,
+  "metadata_artifact_bytes": 23036295,
+  "weights_acquired_locally": false,
+  "full_model_artifact_count": 12,
+  "full_model_bytes": 1769978895,
+  "runtime_executable": "/tmp/rcagent-ca20-runtime-kegiias_/runtime/bin/python",
+  "local_tokenizer_directory": "/tmp/rcagent-ca20-runtime-kegiias_/acquired/model",
+  "disk_current": {
+    "total": 5225701376,
+    "used": 4047732736,
+    "free": 1177968640
+  },
+  "meminfo_current": {
+    "MemTotal": "10206448 kB",
+    "MemAvailable": "2496880 kB"
+  },
+  "minimum_available_memory_before_model_load_bytes": 4294967296,
+  "memory_gate_changed": false,
+  "inference_calls": 0,
+  "model_loaded": false,
+  "local_streaming_helper_network_validation": "All 11 small artifacts acquired by the temporary helper before its CLI was adapted to --output and copied into the new study. Download/hash logic is unchanged; the repository helper also adds a post-EOF deadline check, covered by a model-free regression.",
+  "acquisition_helper_checks": "13 passed using setup/check_acquisition.py; initial harness errors and the red EOF-budget regression are retained separately.",
+  "full_weight_network_acquisition_exercised": false,
+  "experiment_results_or_neural_qualification": false,
+  "requirements_reference": "runtime-reference.json",
+  "outage_reference": "environment-outage.json",
+  "acquisition_helper_sha256": "7ca61bf693a82046ee35ef8a1972f11cff6183a4361c33b9d522a0398081e4d9",
+  "acquisition_check_source_sha256": "766ff337f31f60463fc0f6a25abe58cdab2b5a894fc74ee9935c53f890cfd715"
+}

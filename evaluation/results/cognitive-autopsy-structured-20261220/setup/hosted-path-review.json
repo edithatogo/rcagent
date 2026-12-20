@@ -1,0 +1,101 @@
+{
+  "schema_version": "cognitive-autopsy-hosted-path-runtime-review-1.0",
+  "observed_at_utc": "2026-12-20T07:07:57.865048+00:00",
+  "reviewer_role": "independent runtime and two-phase path reviewer",
+  "source_snapshot": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/prepare.py",
+      "sha256": "1b6050b54186d10e8c56312176e6395886204c097d8e5db0d6ea794c906236d0",
+      "bytes": 15235
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/hosted.py",
+      "sha256": "35f25493bcbb2774001e630ba6c55486c842cf777afe30029b3c185a98e8c676",
+      "bytes": 9472
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/execute.py",
+      "sha256": "c3fd0c08a18c40e54f97e14346311afe51b318e173cecb02c31c839fd725d8ea",
+      "bytes": 2686
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/study.py",
+      "sha256": "ea7d1bea73ecfa1a20cf6c9f93fc07627b5954279a23d47fb2a7b495b6ffdc8f",
+      "bytes": 3170
+    },
+    {
+      "path": ".github/workflows/cognitive-autopsy-structured.yml",
+      "sha256": "ac4771324b4e49e31482a0f59606d730eccbbe34f915c1a7ac1d37d2100fcae0",
+      "bytes": 2550
+    }
+  ],
+  "artifact_census": {
+    "total_per_arm": 64,
+    "document_run_bound": 64,
+    "source_and_projection_paths": 51,
+    "installed_runtime_sources_included": 10,
+    "model_artifacts": 12,
+    "resolved_interpreter_artifacts": 1,
+    "duplicate_paths": 0,
+    "spare_slots": 0
+  },
+  "stable_acquisition_projection": {
+    "observed_historical_receipts_compared": [
+      "evaluation/results/timeline-generator-20261213/setup/acquisition.json",
+      "evaluation/results/cognitive-autopsy-neural-20261216/setup/acquisition.json"
+    ],
+    "projection_equal": true,
+    "full_artifacts": 12,
+    "projection_fields": [
+      "repo_id",
+      "revision",
+      "license",
+      "artifacts[filename,bytes,sha256]"
+    ],
+    "fresh_network_timestamps_preserved_separately": true,
+    "native_worker_and_evaluator_field_reads_compatible": true
+  },
+  "path_review": {
+    "task_suffix": "rcagent-cognitive-autopsy-structured-20261220",
+    "workflow_and_hosted_task_name_agree": true,
+    "runtime_relative_path": "runtime/bin/python",
+    "runtime_purelib_suffix": "runtime/lib/python3.12/site-packages",
+    "model_relative_path": "acquisition/model",
+    "fresh_network_receipt_relative_path": "acquisition/acquisition.json",
+    "stable_identity_repository_path": "evaluation/results/cognitive-autopsy-structured-20261220/frozen/acquisition-identity.json",
+    "work_arm_relative_paths": [
+      "work/free",
+      "work/constrained"
+    ],
+    "second_job_reuses_committed_frozen_plans": true,
+    "second_job_recreates_fresh_work_directories": true,
+    "frozen_source_and_runtime_bytes_verified_before_each_worker": true,
+    "resolved_interpreter_path_and_bytes_frozen": true,
+    "cross_runner_limit": "Actual absolute checkout/task/toolcache paths and interpreter binary identity must be confirmed from the first hosted preparation bundle. A different path or binary is rejected; this local review does not observe a hosted runner."
+  },
+  "runtime": {
+    "workflow_python_version": "3.12.16",
+    "required_abi": "cp312",
+    "lock_path": "evaluation/results/cognitive-autopsy-neural-20261216/setup/requirements.lock",
+    "lock_sha256": "e4e2ee1ab6491f7be8cca5d0e169b7516885b1843278ca23b5f73ea15bac5a62",
+    "installed_reviewed_runtime_sources_rehashed": 10,
+    "native_model_load_or_inference_performed": false
+  },
+  "policy_preview": {
+    "corrected_file_sha256": "a164d0bbd3be366ec63224ede4875023e3673af08466402e285dce3a738d1f9a",
+    "full_inner_policy_unchanged": true,
+    "new_successful_tokenizer_run": false,
+    "failed_rerun_receipt": "token-preflight-rerun-failure.json",
+    "correction_receipt": "token-preflight-correction.json",
+    "required_hosted_regeneration_and_full_equality_check": true
+  },
+  "concrete_path_or_runtime_reconstruction_defects_found": [],
+  "model_downloads": 0,
+  "model_loads": 0,
+  "model_calls": 0,
+  "scope_exclusions": [
+    "Full authorization/source-policy review belongs to the separate reviewer.",
+    "No hosted runner or complete model acquisition was exercised.",
+    "The local tokenizer rerun was killed with signal9 and did not produce a new preview."
+  ]
+}

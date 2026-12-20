@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-07T09:39:37Z",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-20",
   "workstream": "data-models-evaluation",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/116",
@@ -98,7 +98,7 @@
   },
   "local_inference_continuation": {
     "date": "2026-12-16",
-    "status": "executed_negative_candidate_pending_receiving",
+    "status": "merged_receiving_verified_negative_candidate",
     "source_base": "4a75783e07dcca0cce030794386de2d88b5c92e4",
     "context": "../../context-packs/cognitive-autopsy-neural-20261216.md",
     "work_packages": [
@@ -125,6 +125,31 @@
     "receiving_non_pytest_gates_passed": 11,
     "run_plan_fingerprint": "sha256:36a91ba90f77385ba187194b10ae1a5d1a21c98be814a2de6498795481471d23",
     "execution_receipt": "../../../evaluation/results/cognitive-autopsy-neural-20261216/observed/receipt.json",
-    "interpretation": "The pinned model/runtime executed but produced no valid answers; no model or clinical qualification. Source integration and hosted receiving checks remain distinct."
+    "interpretation": "The pinned model/runtime executed but produced no valid answers; no model or clinical qualification. Source integration and hosted receiving checks remain distinct.",
+    "receiving_pr": "https://github.com/edithatogo/rcagent/pull/279",
+    "receiving_commit": "822e054ac183d8f5e5647f463252f7926507eac6",
+    "receiving_payload": "42a34be7a707bacc8e68047a9f736797b5708cbe",
+    "receiving_tree": "6a9ffe20ba347bbfbe50d41c53507014700d213d",
+    "receiving_completion_record": "https://github.com/edithatogo/rcagent/pull/279"
+  },
+  "structured_generation_continuation": {
+    "date": "2026-12-20",
+    "status": "implemented_pending_hosted_preparation_and_exact_plan_review",
+    "source_base": "f303b46181f94a877c7814fdea365fee2c395801",
+    "context": "../../context-packs/cognitive-autopsy-structured-20261220.md",
+    "decoding_arms": [
+      "free",
+      "constrained"
+    ],
+    "planned_case_slots_per_arm": 14,
+    "planned_model_slots": 28,
+    "authored_template_families": 1,
+    "model_execution_performed": false,
+    "qualified_models": [],
+    "clinical_capability_qualified": false,
+    "historical_results_unchanged": true,
+    "hdc_inventory_receipt": "../../../evaluation/results/cognitive-autopsy-structured-20261220/setup/hdc-refresh.json",
+    "execution_location": "standard free public GitHub-hosted CPU runner",
+    "execution_gate": "separate exact hosted plan review and authorization; no calls during preparation"
   }
 }

@@ -1,0 +1,276 @@
+{
+  "checks": [
+    {
+      "check": "owned_pr_opening_only_prepares",
+      "observed_phase": "prepare",
+      "status": "passed"
+    },
+    {
+      "check": "review_transition_is_execute_eligible",
+      "observed_phase": "execute",
+      "status": "passed"
+    },
+    {
+      "check": "unchanged_execute_authorization_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "unchanged_prepare_authorization_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "workflow_rerun_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "private_repository_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "wrong_repository_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "fork_pr_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "other_branch_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "other_base_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "merge_or_closed_event_skips",
+      "observed_phase": "skip",
+      "status": "passed"
+    },
+    {
+      "check": "valid_review_dispatches_exact_two_plans",
+      "exception": null,
+      "simulated_supervisor_dispatches": 2,
+      "status": "passed"
+    },
+    {
+      "check": "wrong_review_digest_fails_before_dispatch",
+      "exception": "ValueError: the exact hosted plans have not been admitted for execution",
+      "simulated_supervisor_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "check": "prepare_authorization_never_dispatches",
+      "exception": "ValueError: the exact hosted plans have not been admitted for execution",
+      "simulated_supervisor_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "check": "second_plan_authorization_mismatch_blocks_both_arms",
+      "exception": "ValueError: authorization or review identifies another plan",
+      "simulated_supervisor_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "check": "second_fingerprint_file_mismatch_blocks_both_arms",
+      "exception": "ValueError: matched frozen plan identity changed",
+      "simulated_supervisor_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "check": "existing_second_work_identity_blocks_both_arms",
+      "exception": "ValueError: execution requires the exact fresh hosted work identity",
+      "simulated_supervisor_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "check": "wrong_second_work_identity_blocks_both_arms",
+      "exception": "ValueError: execution requires the exact fresh hosted work identity",
+      "simulated_supervisor_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "check": "review_containing_prior_calls_is_rejected",
+      "exception": "ValueError: the exact hosted plans have not been admitted for execution",
+      "simulated_supervisor_dispatches": 0,
+      "status": "passed"
+    },
+    {
+      "check": "preparation_checks_precede_plan_freeze",
+      "mocked_command_order": [
+        "acquire.py",
+        "replay_check.py",
+        "integration_check.py",
+        "prepare.py"
+      ],
+      "phase_status": "completed",
+      "status": "passed"
+    },
+    {
+      "check": "native_check_failure_stops_before_freeze",
+      "mocked_command_order": [
+        "acquire.py",
+        "replay_check.py"
+      ],
+      "phase_status": "failed",
+      "status": "passed"
+    },
+    {
+      "check": "failed_acquisition_and_native_check_evidence_retained",
+      "partial_model_files_retained": false,
+      "retained_names": [
+        "setup/hosted-prepare-acquisition-failure.json",
+        "setup/hosted-prepare-acquisition-start.json",
+        "setup/hosted-prepare-artifact-events.jsonl",
+        "setup/hosted-prepare-integration-check.json",
+        "setup/hosted-prepare-native-decoder-check.log",
+        "setup/hosted-prepare-phase.json",
+        "setup/hosted-prepare-publisher-api.json"
+      ],
+      "status": "passed"
+    },
+    {
+      "check": "final_eof_at_901_seconds_rejected_before_promotion",
+      "events": [
+        "started",
+        "failed"
+      ],
+      "partial_retained": true,
+      "status": "passed",
+      "target_absent": true
+    },
+    {
+      "check": "evaluator_free_before_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_free_after_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_free_same_reported_time_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_free_unknown_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_free_inconsistent_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_constrained_before_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_constrained_after_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_constrained_same_reported_time_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_constrained_unknown_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_constrained_inconsistent_valid_return",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_whole_envelope_hash_rejected",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_duplicate_prompt_wrong_case_rejected",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_wrong_start_rejected",
+      "status": "passed"
+    },
+    {
+      "check": "evaluator_wrong_return_rejected",
+      "status": "passed"
+    }
+  ],
+  "corrected_preview_inner_policy_unchanged": true,
+  "follow_up_checks_after_final_orchestration_budget_change": {
+    "checks": [
+      {
+        "check": "whole_acquisition_budget_is_900_seconds",
+        "mocked_commands": [
+          {
+            "command": "acquire.py",
+            "timeout": 900
+          },
+          {
+            "command": "replay_check.py",
+            "timeout": null
+          },
+          {
+            "command": "integration_check.py",
+            "timeout": null
+          },
+          {
+            "command": "prepare.py",
+            "timeout": null
+          }
+        ],
+        "phase_status": "completed",
+        "status": "passed"
+      },
+      {
+        "check": "global_acquisition_timeout_stops_before_native_checks_or_freeze",
+        "mocked_commands": [
+          {
+            "command": "acquire.py",
+            "timeout": 900
+          }
+        ],
+        "phase_status": "failed",
+        "status": "passed"
+      }
+    ],
+    "passed_count": 2,
+    "scope": "Mocked subprocess calls only; verifies the global acquisition timeout and no further phase dispatch after its expiry.",
+    "source_path": "evaluation/results/cognitive-autopsy-structured-20261220/hosted.py",
+    "source_sha256": "1f037fa8bff2574830a992bb42a94d436c2a5d12f0963b68c48b23242d9363f1"
+  },
+  "historical_repository_source_pins_rehashed": 32,
+  "historical_source_mismatches": [],
+  "initial_passed_count": 37,
+  "model_calls": 0,
+  "model_weights_loaded": false,
+  "network_calls": 0,
+  "not_exercised": [
+    "Hosted infrastructure and cross-runner path identity",
+    "Final native tensor/stub check",
+    "Full repository CI",
+    "Any model generation or clinical performance"
+  ],
+  "observed_at_utc": "2026-12-20T07:09:26.629393+00:00",
+  "old_plan_fingerprint_replayed": true,
+  "passed_count": 39,
+  "reviewer": "/root/hdc_refresh_20261220",
+  "schema_version": "cognitive-autopsy-independent-review-checks-1.0",
+  "scope": "Offline authored event, plan, transport and return fixtures. Subprocess/supervisor dispatches replaced by recorders. The actual evaluator adapter is exercised without a tokenizer or model.",
+  "source_hashes": {
+    "evaluation/results/cognitive-autopsy-structured-20261220/acquire.py": "7ca61bf693a82046ee35ef8a1972f11cff6183a4361c33b9d522a0398081e4d9",
+    "evaluation/results/cognitive-autopsy-structured-20261220/evaluate.py": "4391ea5a9c8bcc59c5b07ce29be1542bcb9668acdd7dfe15ac924522152fff4a",
+    "evaluation/results/cognitive-autopsy-structured-20261220/execute.py": "c3fd0c08a18c40e54f97e14346311afe51b318e173cecb02c31c839fd725d8ea",
+    "evaluation/results/cognitive-autopsy-structured-20261220/hosted.py": "35f25493bcbb2774001e630ba6c55486c842cf777afe30029b3c185a98e8c676",
+    "evaluation/results/cognitive-autopsy-structured-20261220/integration_check.py": "51a48c0b06bdd223c4a0d328fecd46401fb48750aa1abc452e250d7115afd66d",
+    "tools/cognitive_autopsy_constraints.py": "3b8887d782a0f8185d41403788f6868b62ac943bd3d5ba9613544caf1f9ff2a2"
+  }
+}

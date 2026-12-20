@@ -1,0 +1,40 @@
+{
+  "schema_version": "cognitive-autopsy-local-validation-1.0",
+  "attempts": [
+    {
+      "name": "full-validation-initial",
+      "exit_code": 247,
+      "log": "local-full-validation-initial.txt",
+      "status": "terminated_incomplete"
+    },
+    {
+      "name": "typing-serial",
+      "exit_code": 247,
+      "log": "local-typing-serial.txt",
+      "status": "terminated_incomplete"
+    },
+    {
+      "name": "focused",
+      "exit_code": 137,
+      "log": "local-focused.txt",
+      "status": "terminated_incomplete"
+    },
+    {
+      "name": "nonpytest",
+      "exit_code": 0,
+      "log": "local-nonpytest.txt",
+      "status": "passed"
+    }
+  ],
+  "normal_first_three_gates": [
+    "ruff correctness",
+    "ruff formatting",
+    "ty"
+  ],
+  "remaining_nonpytest_gates_passed": 7,
+  "normal_full_suite_passed": false,
+  "full_basedpyright_passed": false,
+  "termination_cause": "unconfirmed; no diagnostic before signal9; low available memory and temporary storage were observed",
+  "model_calls": 0,
+  "next_gate": "Required public hosted full matrix; no allowance, domain, timeout, coverage or baseline changes."
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "runtime-installation-attempt-1.0",
+  "retrieved_at_utc": "2026-12-20T06:50:27.764983+00:00",
+  "commands": [
+    [
+      "uv",
+      "venv",
+      "--python",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/tmp/rcagent-ca20-runtime-kegiias_/runtime"
+    ],
+    [
+      "uv",
+      "pip",
+      "install",
+      "--python",
+      "/tmp/rcagent-ca20-runtime-kegiias_/runtime/bin/python",
+      "--no-cache",
+      "--require-hashes",
+      "--only-binary",
+      ":all:",
+      "-r",
+      "/tmp/rcagent-ca20-runtime-kegiias_/requirements.lock"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "elapsed_seconds": 19.64492730100028,
+  "disk_after": {
+    "total": 5225701376,
+    "used": 970780672,
+    "free": 4254920704
+  },
+  "model_loaded": false,
+  "inference_calls": 0
+}

@@ -39,6 +39,45 @@ its failed outcome; this quality work does not create a new study declaration.
 
 ## Commands
 
+### Codecov report publication
+
+The provider report is exported from the **complete required matrix**, after all
+four branch databases pass `tools.coverage_inputs`, combination and the unchanged
+90% gate. Capture settings and each platform's native validation commands remain
+unchanged. The older Linux/Python 3.15.2 upload and the new matrix report measure
+different execution unions; percentage movement between them is not a like-for-like
+coverage improvement.
+
+`coverage json` retains the full source paths that the existing multi-root XML
+export could collapse to basenames. `tools.coverage_report` checks the fresh JSON
+against the same combined database with coverage.py's source and branch analysis.
+Every tracked Python file in the configured six source roots must appear, including
+unexecuted and empty files. Git blob identities, the measurement configuration,
+executable lines, execution states, branch counts and summary totals must match.
+The resulting canonical XML and receipt bind the report digest to the actual
+tested checkout SHA. The existing combined XML artifact remains available as a
+separate native diagnostic; it is not the publication input.
+
+Only this two-file artifact enters the OIDC publisher. That job has no checkout or
+repository-code execution. It downloads the producer's exact artifact ID, requires
+digest verification, validates the report/receipt data and publishes from a new
+empty directory. Report search, file fixes and plugins are disabled, the Codecov
+action and CLI are pinned, and upload errors fail the job. Authenticated fork PR
+uploads are excluded. A PR merge-ref measurement retains its merge SHA; it is not
+relabeled as a PR head.
+
+The 18 December investigation found that the old automatic search also uploaded a
+committed historical research report. Three partial lines became provider full
+hits, and some XML source paths were ambiguous or omitted. Those original reports
+and research receipts remain unchanged. The
+[Track 13 repair record](../conductor/tracks/frontier-assurance_20261113/codecov-publication-20261218.md)
+separates that failed qualification from the new candidate. Source tests alone do
+not establish hosted ingestion: acceptance requires the actual producer artifact,
+OIDC upload, processed per-file/line/partial map and a genuine provider status at
+the exact receiving revision.
+
+### Native validation commands
+
 ```bash
 python -m pip install uv==0.13.8
 uv sync --locked --extra validate --extra test --extra lint --extra assurance
