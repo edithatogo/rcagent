@@ -99,6 +99,7 @@ test('native adapter pins safe config, retains complete reading and intrinsic SV
   const result=await renderCanonicalView(engine,'canonical-test',view,'dark');
   assert.equal(result.diagramType,'flowchart-v2');
   assert.equal(engine.options.securityLevel,'strict');
+  assert.equal(engine.options.htmlLabels,false);
   assert.equal(engine.options.flowchart.htmlLabels,false);
   assert.equal(engine.options.flowchart.useMaxWidth,false);
   assert.equal(engine.options.themeCSS,'');
