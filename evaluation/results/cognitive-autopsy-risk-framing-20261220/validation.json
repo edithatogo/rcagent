@@ -1,0 +1,119 @@
+{
+  "schema_version": "caw13-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "tests_first_revision": "f4a2d320ed3ef1f030b36117d548ffd8320743c4",
+  "tested_sha256": {
+    "tools/cognitive_autopsy_risk_framing.py": "9a5ade6eca50db9402e6e7ac2227e781f2d862c38c4071bfd0ed51680327a6cc",
+    "tests/test_cognitive_autopsy_risk_framing.py": "da16fa53bc3d60019ce28eca409839607393f6ec1a64be1b01a2d67059ac56c5",
+    "conductor/research/cognitive-autopsy/caw13-risk-framing-context-20261220.md": "d14e9280d4dbfc63b0845fffa932e5ea7db15ef427878f8902489d10d9383dc3"
+  },
+  "pytest": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw13-hypothesis COVERAGE_FILE=/tmp/caw13.coverage /workspace/scratch/51363720efb5/venv/bin/python -m pytest tests/test_cognitive_autopsy_risk_framing.py -x -q -p no:cacheprovider --cov=tools.cognitive_autopsy_risk_framing --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw13-coverage.json",
+    "working_directory": "/workspace/scratch/51363720efb5/rcagent-framing",
+    "chunk_id": "ecf66e",
+    "wall_time_seconds": 0.000026474,
+    "exit_code": 0,
+    "original_token_count": 379,
+    "output": "....................................                                     [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                      Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------------\ntools/cognitive_autopsy_risk_framing.py     113      4     36      2    96%   50, 56, 180-181\n-------------------------------------------------------------------------------------\nTOTAL                                       113      4     36      2    96%\nCoverage JSON written to file /tmp/caw13-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 95.97%\n36 passed, 1 warning in 1.15s\n",
+    "passed": 36,
+    "combined_coverage_display": "95.97%",
+    "python": "3.12.16",
+    "hypothesis_seed": "not_explicitly_set"
+  },
+  "static_checks": {
+    "ruff": {
+      "cmd": "/workspace/scratch/51363720efb5/venv/bin/ruff check tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py",
+      "result": {
+        "chunk_id": "fb52b0",
+        "wall_time_seconds": 0.019177097,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    "format": {
+      "cmd": "/workspace/scratch/51363720efb5/venv/bin/ruff format --check tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py",
+      "result": {
+        "chunk_id": "c69955",
+        "wall_time_seconds": 0.000028688,
+        "exit_code": 0,
+        "original_token_count": 7,
+        "output": "2 files already formatted\n"
+      }
+    },
+    "ty": {
+      "cmd": "/workspace/scratch/51363720efb5/venv/bin/ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py",
+      "result": {
+        "chunk_id": "9133ef",
+        "wall_time_seconds": 0.070608336,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    "bandit": {
+      "cmd": "/workspace/scratch/51363720efb5/venv/bin/bandit -q -c pyproject.toml tools/cognitive_autopsy_risk_framing.py",
+      "result": {
+        "chunk_id": "3afba3",
+        "wall_time_seconds": 0.093688866,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "vulture": {
+      "cmd": "/workspace/scratch/51363720efb5/venv/bin/vulture tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py --min-confidence 80",
+      "result": {
+        "chunk_id": "b63dee",
+        "wall_time_seconds": 0.000026366,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "full_repository_suite": false,
+  "basedpyright": "pending",
+  "gitleaks": {
+    "status": "not_installed_in_local_environment",
+    "check": {
+      "cmd": "command -v gitleaks",
+      "result": {
+        "chunk_id": "793bd2",
+        "wall_time_seconds": 0.000036304,
+        "exit_code": 1,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "model_calls": 0,
+  "clinical_qualification": false,
+  "history": {
+    "initial_red": {
+      "chunk_id": "ed38dc",
+      "wall_time_seconds": 0.000026482,
+      "exit_code": 2,
+      "original_token_count": 452,
+      "output": "\n==================================== ERRORS ====================================\n________ ERROR collecting tests/test_cognitive_autopsy_risk_framing.py _________\nImportError while importing test module '/tmp/rcagent-framing/tests/test_cognitive_autopsy_risk_framing.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_cognitive_autopsy_risk_framing.py:13: in <module>\n    from tools.cognitive_autopsy_risk_framing import (\nE   ModuleNotFoundError: No module named 'tools.cognitive_autopsy_risk_framing'\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_cognitive_autopsy_risk_framing.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.42s\n"
+    },
+    "initial_logic_green": {
+      "chunk_id": "7a25d9",
+      "wall_time_seconds": 0.000025894,
+      "exit_code": 0,
+      "original_token_count": 377,
+      "output": "....................................                                     [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                      Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------------\ntools/cognitive_autopsy_risk_framing.py     113      4     36      2    96%   37, 43, 148-149\n-------------------------------------------------------------------------------------\nTOTAL                                       113      4     36      2    96%\nCoverage JSON written to file /tmp/caw13-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 95.97%\n36 passed, 1 warning in 4.47s\n"
+    },
+    "pre_outage_formatted_green": {
+      "chunk_id": "408399",
+      "wall_time_seconds": 0.000037948,
+      "exit_code": 0,
+      "original_token_count": 377,
+      "output": "....................................                                     [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                      Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------------\ntools/cognitive_autopsy_risk_framing.py     113      4     36      2    96%   50, 56, 180-181\n-------------------------------------------------------------------------------------\nTOTAL                                       113      4     36      2    96%\nCoverage JSON written to file /tmp/caw13-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 95.97%\n36 passed, 1 warning in 1.84s\n"
+    },
+    "lost_static_attempt": "Executor disconnected before process creation; no static result inferred. Persistent clone restored from published tests-first branch and exact source/test bytes captured before final run."
+  },
+  "acceptance": "focused_and_scoped_checks_passed_three_role_review_strict_typing_and_receiving_pending"
+}

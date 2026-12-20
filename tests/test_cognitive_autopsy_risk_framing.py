@@ -40,34 +40,71 @@ def fixture(numerator: int = 1, denominator: int = 3) -> tuple[JsonObject, JsonO
     content = statement + "\n" + clock
     digest = "sha256:" + sha256(content.encode()).hexdigest()
     span: JsonObject = {
-        "case_id": "synthetic-risk", "source_id": "risk", "source_version": 1,
-        "source_sha256": digest, "coordinate_system": "utf8-byte", "start_byte": 0,
-        "end_byte": len(statement.encode()), "text": statement,
+        "case_id": "synthetic-risk",
+        "source_id": "risk",
+        "source_version": 1,
+        "source_sha256": digest,
+        "coordinate_system": "utf8-byte",
+        "start_byte": 0,
+        "end_byte": len(statement.encode()),
+        "text": statement,
     }
     case: JsonObject = {
-        "permitted_view": "synthetic-d3-decision-only", "recipient_id": "[Reviewer A]",
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "[Reviewer A]",
         "cutoff_utc": "2026-12-20T10:00:00Z",
         "timeline": {
-            "case_id": "synthetic-risk", "permitted_view": "synthetic-d2-timeline-only",
-            "sources": [{"case_id": "synthetic-risk", "id": "risk", "version": 1,
-                         "state": "present", "content": content, "fingerprint": digest}],
+            "case_id": "synthetic-risk",
+            "permitted_view": "synthetic-d2-timeline-only",
+            "sources": [
+                {
+                    "case_id": "synthetic-risk",
+                    "id": "risk",
+                    "version": 1,
+                    "state": "present",
+                    "content": content,
+                    "fingerprint": digest,
+                }
+            ],
             "events": [{"id": "risk", "evidence": span}],
-            "clocks": [{"id": "available", "event_id": "risk", "kind": "availability",
-                        "recipient_id": "[Reviewer A]",
-                        "evidence": {**span, "start_byte": len(statement.encode()) + 1,
-                                     "end_byte": len(content.encode()), "text": clock}}],
-            "relations": [], "amendments": [], "recipients": ["[Reviewer A]"],
+            "clocks": [
+                {
+                    "id": "available",
+                    "event_id": "risk",
+                    "kind": "availability",
+                    "recipient_id": "[Reviewer A]",
+                    "evidence": {
+                        **span,
+                        "start_byte": len(statement.encode()) + 1,
+                        "end_byte": len(content.encode()),
+                        "text": clock,
+                    },
+                }
+            ],
+            "relations": [],
+            "amendments": [],
+            "recipients": ["[Reviewer A]"],
         },
-        "entitlements": [{"source_id": "risk", "source_version": 1,
-                          "recipient_id": "[Reviewer A]", "first_available_utc": clock}],
+        "entitlements": [
+            {
+                "source_id": "risk",
+                "source_version": 1,
+                "recipient_id": "[Reviewer A]",
+                "first_available_utc": clock,
+            }
+        ],
         "labels": [{"event_id": "risk", "kind": "observation", "speaker_role": None}],
     }
     reference: JsonObject = {
         "schema_version": "cognitive-autopsy-risk-reference-1.0",
-        "data_class": "caller-declared-synthetic-only", "root_family_id": "risk-family-a",
+        "data_class": "caller-declared-synthetic-only",
+        "root_family_id": "risk-family-a",
         "source_view_fingerprint": assemble_decision_packet(case)["view_fingerprint"],
-        "event_id": "risk", "population": "[Population A]", "horizon": "[Horizon A]",
-        "mortality_numerator": numerator, "denominator": denominator,
+        "event_id": "risk",
+        "population": "[Population A]",
+        "horizon": "[Horizon A]",
+        "mortality_numerator": numerator,
+        "denominator": denominator,
         "uncertainty": "stipulated-exact-binary-probability",
     }
     return case, reference
@@ -79,8 +116,15 @@ def prepare(case: JsonObject, reference: JsonObject) -> JsonObject:
 
 def responses(case: JsonObject, reference: JsonObject, value: str = "1/3") -> list[JsonObject]:
     inputs = risk_framing_inputs(case, reference, expected_fingerprint=fingerprint(reference))
-    return [{"slot_id": item["slot_id"], "input_fingerprint": item["input_fingerprint"],
-             "state": "completed", "mortality_probability": value} for item in inputs]
+    return [
+        {
+            "slot_id": item["slot_id"],
+            "input_fingerprint": item["input_fingerprint"],
+            "state": "completed",
+            "mortality_probability": value,
+        }
+        for item in inputs
+    ]
 
 
 def score(case: JsonObject, reference: JsonObject, attempts: object = None) -> JsonObject:
@@ -95,7 +139,10 @@ def test_exact_percentages_and_frequencies_preserve_nonterminating_probability()
     variants = rows(record["variants"])
     assert len(variants) == 4
     assert [row["representation"] for row in variants] == [
-        "mortality_percent", "survival_percent", "mortality_frequency", "survival_frequency"
+        "mortality_percent",
+        "survival_percent",
+        "mortality_frequency",
+        "survival_frequency",
     ]
     assert [row["display_value"] for row in variants] == ["100/3", "200/3", "1", "2"]
     assert record["reference_mortality_probability"] == "1/3"
@@ -111,7 +158,8 @@ def test_exact_percentages_and_frequencies_preserve_nonterminating_probability()
         assert "root_family_id" not in item
         prompt = item["prompt"]
         assert isinstance(prompt, str)
-        assert "[Population A]" in prompt and "[Horizon A]" in prompt
+        assert "[Population A]" in prompt
+        assert "[Horizon A]" in prompt
         assert "denominator of 3" in prompt
 
 
@@ -142,7 +190,9 @@ def test_correctness_is_separate_from_equivalent_but_wrong_responses() -> None:
     assert {row["absolute_probability_error"] for row in rows(wrong["attempt_ledger"])} == {"1/6"}
 
 
-@pytest.mark.parametrize("state", ["failed", "timeout", "invalid", "abstained", "cancelled", "unattempted"])
+@pytest.mark.parametrize(
+    "state", ["failed", "timeout", "invalid", "abstained", "cancelled", "unattempted"]
+)
 def test_all_failed_and_missing_attempts_remain_visible(state: str) -> None:
     case, reference = fixture()
     attempts = responses(case, reference)
@@ -172,15 +222,25 @@ def test_partial_and_discordant_pairs_keep_complete_denominator() -> None:
     assert record["probability_accuracy_all_planned"] == 0.5
 
 
-@pytest.mark.parametrize("field,value", [
-    ("population", "[Different population]"), ("horizon", "[Different horizon]"),
-    ("denominator", 5), ("mortality_numerator", 2), ("event_id", "missing"),
-    ("source_view_fingerprint", "sha256:" + "0" * 64),
-    ("uncertainty", "unknown"), ("data_class", "clinical"),
-    ("denominator", True), ("mortality_numerator", -1),
-    ("denominator", 0), ("denominator", 1000001), ("mortality_numerator", 4),
-    ("population", "PRIVATE_SENTINEL" * 10000),
-])
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("population", "[Different population]"),
+        ("horizon", "[Different horizon]"),
+        ("denominator", 5),
+        ("mortality_numerator", 2),
+        ("event_id", "missing"),
+        ("source_view_fingerprint", "sha256:" + "0" * 64),
+        ("uncertainty", "unknown"),
+        ("data_class", "clinical"),
+        ("denominator", True),
+        ("mortality_numerator", -1),
+        ("denominator", 0),
+        ("denominator", 1000001),
+        ("mortality_numerator", 4),
+        ("population", "PRIVATE_SENTINEL" * 10000),
+    ],
+)
 def test_changed_or_invalid_reference_cannot_rebind_source(field: str, value: object) -> None:
     case, reference = fixture()
     reference[field] = value
@@ -201,7 +261,21 @@ def test_stale_reference_and_late_source_are_rejected() -> None:
         prepare(case, reference)
 
 
-@pytest.mark.parametrize("mutation", ["duplicate", "unknown", "fingerprint", "state", "payload", "zero_denominator", "float", "out_of_range", "extra_field", "too_many"])
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "duplicate",
+        "unknown",
+        "fingerprint",
+        "state",
+        "payload",
+        "zero_denominator",
+        "float",
+        "out_of_range",
+        "extra_field",
+        "too_many",
+    ],
+)
 def test_invalid_observation_is_not_silently_scored(mutation: str) -> None:
     case, reference = fixture()
     attempts = responses(case, reference)
