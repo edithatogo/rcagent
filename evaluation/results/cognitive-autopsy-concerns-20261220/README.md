@@ -47,3 +47,24 @@ response. Both remained in the report. That report's fingerprint was
 `sha256:b23149c5198f66642e1ffdb514d2e9e3d42c2ee5716367853df82bcd6cbe675f`.
 The example checks integration only; it cannot establish that care was omitted
 or that the declared response was relevant, delivered or adequate.
+
+## Three-role panel follow-up
+
+The first published revision, `2bbb9ff7823cdbf2c5653b5078607fb9b4a16187`,
+retained one independent engineering review. Automated review correctly found
+that this did not satisfy the standing three-role panel protocol. The
+[complete panel record](panel/record.json) now retains explicit acceptance,
+evidence-integrity and safety/privacy submissions from three distinct agents,
+all bound to that exact published revision and tree. Instructions, findings,
+disagreement, abstention, dispositions and unavailable serving-model revisions
+are recorded. The source implementation, tests, fixture, contract and original
+review/probe bytes are unchanged.
+
+Acceptance independently repeated all 74 tests and added seven combined probes.
+Safety/privacy executed 19 selected cases. Evidence integrity checked the
+retained coverage and source bindings without rerunning unchanged probes.
+These overlapping checks are not independent empirical samples and are not
+summed into a performance denominator. The panel preserves the differing P1/P2
+severity ratings and uses P1 for the missing-record finding; the complete
+retained panel closes that record gap. No additional technical source finding
+remains. Hosted CI and protected receiving remain separate pending gates.

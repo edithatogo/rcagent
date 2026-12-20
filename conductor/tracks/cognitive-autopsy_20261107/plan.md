@@ -241,9 +241,11 @@ This increment is separate from the frozen 28-slot study in PR #289.
   noninterference and selective-inventory controls; 100% statement/branch
   coverage of the new module. Ruff, ty, strict basedpyright, Bandit and Vulture
   passed in the existing environment.
-- [x] Complete [independent engineering review](../../../evaluation/results/cognitive-autopsy-concerns-20261220/independent-review.json):
-  all 74 tests repeated and 31 additional synthetic probes passed, with no open
-  finding. The reviewed source bytes and six consumed source files were unchanged.
+- [x] Complete the required [three-role engineering panel](../../../evaluation/results/cognitive-autopsy-concerns-20261220/panel/record.json):
+  distinct acceptance, evidence-integrity and safety/privacy reviewers retain
+  their instructions, exact input, findings, disagreement and abstention. The
+  original 74-test/31-probe receipt is preserved. The later panel record closes
+  the initial missing-panel finding; it does not establish hosted CI acceptance.
 - [~] Complete current-head hosted checks, normal protected integration and
   receiving verification.
 - [ ] Perform comparative material-omission scoring only with an admitted
