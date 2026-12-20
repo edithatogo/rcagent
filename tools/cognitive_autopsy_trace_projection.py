@@ -19,7 +19,12 @@ _OCCURRENCE = ("asserted_occurrence", "asserted_nonoccurrence", "uncertain")
 
 
 def _object(value: object, keys: set[str]) -> JsonObject:
-    if type(value) is not dict or not is_object(value) or len(value) != len(keys) or set(value) != keys:
+    if (
+        type(value) is not dict
+        or not is_object(value)
+        or len(value) != len(keys)
+        or set(value) != keys
+    ):
         raise ValueError(_ERROR)
     return value
 
@@ -93,22 +98,30 @@ def prepare_trace_projection(
             elif len(activities) > 1:
                 reasons.add("ambiguous_activity")
             if occurrence != "asserted_occurrence":
-                reasons.add("asserted_nonoccurrence" if occurrence == "asserted_nonoccurrence" else "uncertain_occurrence")
+                reasons.add(
+                    "asserted_nonoccurrence"
+                    if occurrence == "asserted_nonoccurrence"
+                    else "uncertain_occurrence"
+                )
             single = len(activities) == 1 and occurrence == "asserted_occurrence"
             ready += single
-            ledger.append({
-                "event_id": event["event_id"],
-                "event_binding_id": binding,
-                "occurrence": occurrence,
-                "candidate_activities": activities,
-                "single_asserted_activity": single,
-            })
+            ledger.append(
+                {
+                    "event_id": event["event_id"],
+                    "event_binding_id": binding,
+                    "occurrence": occurrence,
+                    "candidate_activities": activities,
+                    "single_asserted_activity": single,
+                }
+            )
         if not events:
             reasons.add("empty_visible_trace")
         order = packet["partial_order"]["display_order"]
         if packet["partial_order"]["consistency"]["status"] != "consistent" or order is None:
             reasons.add("inconsistent_order")
-        elif any(pair["order"] not in ("before", "after") for pair in packet["partial_order"]["pairs"]):
+        elif any(
+            pair["order"] not in ("before", "after") for pair in packet["partial_order"]["pairs"]
+        ):
             reasons.add("unresolved_order")
         projection: JsonObject | None = None
         if not reasons and order is not None:
@@ -117,18 +130,22 @@ def prepare_trace_projection(
                 "event_ids": list(order),
                 "activities": [annotations[event_id][2][0] for event_id in order],
             }
-            projection["projection_fingerprint"] = fingerprint({
-                "source_view_fingerprint": view,
-                "manifest_fingerprint": frozen,
-                "projection": projection,
-            })
+            projection["projection_fingerprint"] = fingerprint(
+                {
+                    "source_view_fingerprint": view,
+                    "manifest_fingerprint": frozen,
+                    "projection": projection,
+                }
+            )
         report: JsonObject = {
             "schema_version": "cognitive-autopsy-trace-projection-receipt-1.0",
             "manifest_fingerprint": frozen,
             "source_view_fingerprint": view,
             "root_family_id": family,
             "scope": "ordinary_ordered_activity_projection_only",
-            "status": "eligible_ordered_activity_projection" if projection is not None else "unsupported_projection",
+            "status": "eligible_ordered_activity_projection"
+            if projection is not None
+            else "unsupported_projection",
             "reason_codes": sorted(reasons),
             "canonical_packet": packet,
             "event_ledger": ledger,
@@ -138,7 +155,9 @@ def prepare_trace_projection(
             "single_asserted_activity_events": ready,
             "projected_events": len(events) if projection is not None else 0,
             "activity_labels_basis": "caller-declared-not-semantic-verification",
-            "ordering_basis": "complete_strict_D3_pair_relations",
+            "ordering_basis": "complete_strict_D3_pair_relations"
+            if projection is not None
+            else None,
             "timestamp_assignment_performed": False,
             "sequence_omits": [
                 "source_text_and_span_provenance",
