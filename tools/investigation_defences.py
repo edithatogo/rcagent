@@ -332,10 +332,10 @@ def project_swiss_cheese(
             )
             parts.append(stored("Action owner role", text(action["owner_role_id"], "action owner")))
             if "residual_risk" in action:
-                parts.append(
-                    "Stored action residual risk: "
-                    + text(action["residual_risk"], "action residual risk")
-                )
+                residual_risk = action["residual_risk"]
+                if not isinstance(residual_risk, str):
+                    raise ValueError("stored action residual risk must be a string")
+                parts.append("Stored action residual risk: " + residual_risk)
             evidence_values = action.get("implementation_evidence_ids", [])
             if not is_array(evidence_values):
                 raise ValueError("stored implementation evidence IDs must be an array")

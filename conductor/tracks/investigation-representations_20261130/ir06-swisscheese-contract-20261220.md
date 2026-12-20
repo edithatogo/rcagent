@@ -169,8 +169,9 @@ complete relevant stored context, assessment attribution, basis,
 counterevidence, uncertainty and geometry qualification. Stored statement
 provenance is retained visibly. Bound actions preserve implementation state
 and separate effectiveness state, recommendation, owner and selected
-implementation evidence. A present `residual_risk` is displayed literally;
-its absence is not converted to no risk. Implementation evidence is labelled
+implementation evidence. A present `residual_risk` is displayed literally, including empty and whitespace-only
+strings permitted by the canonical schema. Presence remains visible through the field
+label; absence is not converted to no risk. Implementation evidence is labelled
 separately from effectiveness proof.
 
 The shared `extension_quote(value, context="Swiss Cheese")` helper preserves
@@ -240,7 +241,7 @@ candidate assembly on 21 December 2026 (Australia/Brisbane):
 
 | Scope | Result |
 | --- | --- |
-| Focused Swiss-cheese Python regressions | 47 passed in 7.71 seconds; one inherited AnyIO deprecation warning |
+| Focused Swiss-cheese Python regressions | 53 passed in 6.11 seconds; one inherited AnyIO deprecation warning |
 | Shared core/SEIPS extraction regressions | 87 passed in 10.09 seconds, including existing exact SEIPS fixtures |
 | Focused JavaScript consumers | 5 passed in 2.996 seconds |
 | Static checks | Ruff lint/format, ty and basedpyright passed; basedpyright reported zero errors and warnings |
@@ -253,9 +254,13 @@ Dedicated browser assertions include uncertain-gap glyph/plate contrast;
 their authorship and inspection are not execution evidence.
 
 The repaired/formatted producer SHA-256 reported by the owner is
-`178343d60bbeca5f9f2404705cbe2ea1bae5a434d131cf4c1e02a692681382ce`
-(25,131 bytes). It includes the independently identified residual-risk
-visibility repair and accurate external-extension wording. Exact assembled
+`f4df6c749ca11d35623e5dcd62f2712938b02ad424785f48e7263e1a3933ffd7`
+(25,229 bytes). It includes the independently identified residual-risk
+visibility repair, preservation of schema-valid empty/whitespace values, and accurate
+external-extension wording. The earlier 47-case run passed before the empty-value
+compatibility finding; six added route-specific cases now distinguish absent, empty
+and whitespace-only residual-risk fields. The final 53-case run includes the original
+47 cases, and both required nonblank fixtures remain byte-identical. Exact assembled
 candidate identities, independent three-role disposition and subsequent gate
 results belong in the parent review receipt.
 

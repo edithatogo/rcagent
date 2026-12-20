@@ -751,3 +751,29 @@ def test_required_committed_fixtures_are_actual_python_projections(
     assert _reading(view)["unique_barrier_count"] == 3
     assert _reading(view)["placement_count"] == 5
     assert _reading(view)["shared_canonical_ids"] == ["act"]
+
+
+@pytest.mark.parametrize("presentation", ["swisscheese_beta", "flowchart"])
+@pytest.mark.parametrize("residual_risk", [None, "", " \t "])
+def test_present_empty_residual_risk_remains_distinct_from_absence(
+    presentation: str, residual_risk: str | None
+) -> None:
+    source, spec = fixture()
+    action = object_rows(source["actions"])[0]
+    if residual_risk is None:
+        del action["residual_risk"]
+    else:
+        action["residual_risk"] = residual_risk
+    view = _project(source, spec, presentation)
+    reading = _reading(view)
+    assert reading["canonical_record"] == source
+    marker = "Stored action residual risk: "
+    for binding in object_rows(reading["bindings"]):
+        if not binding["action_ids"]:
+            continue
+        label = str(binding["display_label"])
+        if residual_risk is None:
+            assert marker not in label
+        else:
+            assert marker + residual_risk + " | " in label
+    assert verify_swiss_cheese_view(view)
