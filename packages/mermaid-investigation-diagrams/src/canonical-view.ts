@@ -111,9 +111,12 @@ export async function validateCanonicalView(input: unknown): Promise<CanonicalVi
 export function canonicalSourceKind(source: string): 'flowchart' | 'extension' {
   if (!isXmlText(source) || new TextEncoder().encode(source).length > LIMITS.sourceBytes ||
       /%%\s*\{|^\s*---(?:\s|$)/mu.test(source)) fail('source configuration or invalid text');
-  if (/(?:^|[\n;])\s*(?:click|style|classDef|class|linkStyle)\b/iu.test(source) ||
-      /@\s*\{|<\/?[A-Za-z!]|\x60|!\[/u.test(source)) fail('active or styled source is unsupported');
   const first = source.split(/\r?\n/u).map(line => line.trim()).find(line => line && !line.startsWith('%%'));
+  // Generated flowchart labels are literal; the exact line grammar below rejects trailing statements.
+  const directiveSource = /^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')
+    ? source.replace(/"[^"\r\n]*"/gu, '""') : source;
+  if (/(?:^|[\n;])\s*(?:click|style|classDef|class|linkStyle)\b/iu.test(directiveSource) ||
+      /@\s*\{|<\/?[A-Za-z!]|\x60|!\[/u.test(source)) fail('active or styled source is unsupported');
   if (/^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')) {
     const statements = source.split(/\r?\n/u).map(line => line.trim()).filter(line => line && !line.startsWith('%%')).slice(1);
     const nodes = new Set<string>(), endpoints: string[][] = [];

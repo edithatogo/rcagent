@@ -157,7 +157,7 @@ def entity_label(collection: str, row: JsonObject) -> str:
 def mermaid_label(value: str) -> str:
     # Numeric entities keep labels literal. IDs never come from caller text.
     return "".join(
-        char if char.isalnum() or char in " .,:;_/-?()" else f"#{ord(char)};" for char in value
+        char if char.isalnum() or char in " .,;_/-?()" else f"#{ord(char)};" for char in value
     )
 
 

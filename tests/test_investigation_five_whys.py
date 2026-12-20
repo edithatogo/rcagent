@@ -10,6 +10,7 @@ import pytest
 
 from tools.evidence_core import COLLECTION_IDS, fingerprint
 from tools.investigation_five_whys import project_five_whys, verify_five_whys_view
+from tools.investigation_representations import mermaid_label
 from tools.json_shapes import JsonObject, object_rows, require_object
 
 
@@ -72,7 +73,7 @@ def test_seven_questions_shorter_branch_and_no_finding_promotion() -> None:
         "Competing account remains unresolved.",
         "no supplied statement",
     ):
-        assert marker in view["mermaid"]
+        assert mermaid_label(marker) in view["mermaid"]
     assert view["mermaid"].count("statement-policy #124; statements") == 1
     assert view["mermaid"].count('n0 -. "supplied statement"') == 2
 
@@ -229,7 +230,7 @@ def test_no_evidence_can_stop_explicitly_without_inventing_a_statement() -> None
     }
     view = project_five_whys(source, spec, expected_fingerprint=fingerprint(source))
     assert "no supplied statement" in view["mermaid"]
-    assert "declared stop: insufficient_evidence" in view["mermaid"]
+    assert mermaid_label("declared stop: insufficient_evidence") in view["mermaid"]
     assert 'n1["' not in view["mermaid"]
     assert verify_five_whys_view(view)
     object_rows(spec["questions"])[0]["stop_reason"] = "Investigation complete."

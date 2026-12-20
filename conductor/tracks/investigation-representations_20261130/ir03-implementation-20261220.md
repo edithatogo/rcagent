@@ -131,3 +131,26 @@ All three original review roles closed their residual Python source findings at 
 On the base commit plus repaired host blob 48a74625e70f9575df0be2f9cd5132e0ce3f881c (tree b25770f98016c780516198045e8e81a3c71b0c39), the package build, strict browser-entry type check and Node coverage gate passed: 538 cases, zero failures/skips; 99.09% line, 91.92% branch and 99.81% function coverage. The existing thresholds remained unchanged. The repaired host itself measured 99.17% / 93.85% / 100%. These are Node/JSDOM and parser checks, not actual browser geometry.
 
 Runtime: Node24.24.0, npm11.21.3, locked TypeScript7.0.2 and Mermaid12.4.0. Locked npm installation used --ignore-scripts and a task-local cache. The package engine requests Node26.15.0, while the existing hosted workflow uses24.23.0; npm emitted an engine warning. This difference remains an explicit limitation and no engine/dependency policy was changed. Genuine hosted execution and full repository validation remain pending; the host guard was not bypassed.
+
+## Strict Python follow-through
+
+The scoped basedpyright1.40.2 run found one strict-type comparison diagnostic: the negative-zero branch compared an explicitly narrowed float with integer literal0. The comparison now uses float literal0.0, preserving the finite-number/negative-zero rule. Basedpyright then reported0errors,0warnings; ty and Ruff passed for all four IR03/IR04 Python files. Final IR03 adapter SHA-256 is02146c78690c6bfff06dd7b96d985ce812df57f0533c1b3cfba2920cb5bf5347; the earlier adapter hash above identifies the previous executed revision. No validator suppression or baseline change was introduced. A first scoped basedpyright invocation failed because its packaged Node dependency was absent; installing that declared dependency resolved the environment issue.
+
+## Literal-label fidelity follow-through
+
+Actual pinned Mermaid parsing exposed a text-fidelity defect in the harmless source phrase `factor: workstyle:plan&review`: its entity preprocessing changed the ampersand representation after a raw `style:` substring. The shared literal encoder now encodes colons numerically. The source text, canonical identity, withdrawal, uncertainty and review states are unchanged. The action fixture contains the original generated-synthetic literal phrase so the actual Mermaid parser regression checks the complete canonical statement.
+
+That correction also revealed that the host's directive scan mistook a semicolon within a quoted label for a statement boundary. The scan now masks quoted spans for admitted generated native flowcharts before inspecting directive words. The exact line grammar still validates the original source, and configuration, raw-markup, external-resource and SVG restrictions remain in force. Actual parser regressions preserve both encoded-colon prose and benign literal semicolon prose.
+
+The repaired scoped Python run passes 22 IR03 and 30 IR04 cases (52 distinct cases total), Ruff lint/format, ty and basedpyright. Both fixtures were regenerated and replayed through the actual adapters. One first rerun failed an obsolete raw-colon source assertion; correcting it to assert the literal encoding resolved that test without changing the canonical data. Current core-only host source separately passes its build, strict browser-entry typing and 23 selected Node cases (21 canonical plus two literal regressions), with no failures or skips. This focused current-source result is distinct from the previously recorded full 538-case package gate. It is not genuine browser evidence.
+
+Current executed SHA-256:
+- tools/investigation_representations.py: ad03de5702c11304573e44f4e009f7ea7bba7a9c4a3f4a8515e89d7d0955f253
+- tests/test_investigation_representations.py: 20efbaf14bdd8e6283ea8981723eb14ed39b5bf6369a212db13d9c16405d9fdc
+- src/canonical-view.ts: 79cf086d5d53e8d817a4b8a1a8d3064b2303baff5162510a4bf9566108da81a8
+- test/literal-labels.test.mjs: b6bfa8abce809f3724b770814518a429280c7b99c37c03f719e39201f9e10e7d
+- examples/canonical/action_traceability.json: c34cdfdab1b53a254d09c504a1f7704f5ea990ce43aa64a06598b8c4ad24212a
+
+Package paths in this list are relative to packages/mermaid-investigation-diagrams. The existing genuine-hosted-browser guard is unchanged. Current-head browser and full repository acceptance remain open.
+
+Three separate source-review roles (methodology, safety/evidence and independent acceptance) closed the literal repair at core tree7c8d93441c3565504451205aa0c36d995b5b0942. They confirmed preservation of the original quoted-line grammar and the complete canonical statement; no blocking source finding remained. These are separate agent roles, not different model families or independent human review.
