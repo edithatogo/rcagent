@@ -403,7 +403,7 @@ jobs:
         with:
           # Match CONSTRAINTS.md and the locked NumPy/Scalene binary wheels.
           # The full validation matrix still checks the current Python release.
-          python-version: "3.12.16"
+          python-version: "3.15.3"
       - name: Install locked profiler dependencies
         run: |
           python -m pip install --disable-pip-version-check uv==0.13.8
@@ -453,7 +453,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run Vale prose lint
-        uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # v3.0.0; handles GitHub's 20,000-line diff limit
+        uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # v3.0.1; handles GitHub's 20,000-line diff limit
         with:
           files: all
           fail_on_error: false
