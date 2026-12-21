@@ -1,0 +1,224 @@
+{
+  "schema_version": "caw20-independent-review-1.0",
+  "reviewed_checkout": "/tmp/rcagent-caw20-20261220",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "scope": "deterministic synthetic D3 concern trace only",
+  "reviewed_sources": {
+    "tools/cognitive_autopsy_concerns.py": {
+      "sha256": "63dc9eed0141f7c888f3e266dc7d0cb46452ed40b07e47deed81ac937cf11904",
+      "size_bytes": 12635
+    },
+    "tests/test_cognitive_autopsy_concerns.py": {
+      "sha256": "407ab980a597dd638d1a39d280d8b3ca3614d3c047956a4f830596899b2be108",
+      "size_bytes": 20820
+    },
+    "tests/fixtures/cognitive-autopsy-concerns.json": {
+      "sha256": "5bf668471499ba2fdb689d23f471b5cb11764f949eae786f3a6d4e02194d15cf",
+      "size_bytes": 17663
+    },
+    "conductor/research/cognitive-autopsy/caw20-concern-trace-context-20261220.md": {
+      "sha256": "0210cbb01b1b8e963a30e9dff3e0bc4209851a5756b310b2f138370796270b7e",
+      "size_bytes": 3592
+    },
+    "conductor/research/cognitive-autopsy/caw20-concern-trace-contract.md": {
+      "sha256": "93f144bd1418e8e8b4ea81665feaa1d58b275d10220a03640df761bf08dbdb1c",
+      "size_bytes": 6629
+    },
+    "tools/faw10_d3_decision_view.py": {
+      "sha256": "6099c53c6eabff8a0abb926b20e54fe306f37070fa419a039908fb1fe21447dd",
+      "size_bytes": 27281
+    },
+    "tools/faw09_d2_timeline.py": {
+      "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+      "size_bytes": 34040
+    },
+    "tools/faw09_d2_clock.py": {
+      "sha256": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+      "size_bytes": 6007
+    },
+    "tools/faw07_d0_demo.py": {
+      "sha256": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+      "size_bytes": 15279
+    },
+    "tools/evidence_core.py": {
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+      "size_bytes": 17161
+    },
+    "tools/json_shapes.py": {
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+      "size_bytes": 1505
+    }
+  },
+  "source_unchanged_during_probes": true,
+  "model_calls": 0,
+  "network_calls": 0,
+  "implementation_files_modified_by_reviewer": false,
+  "check_count": 31,
+  "passed_count": 31,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "baseline_exact_binding_determinism_readonly_and_scope",
+      "status": "passed"
+    },
+    {
+      "name": "selected_responded_subset_retains_full_visible_denominator",
+      "status": "passed"
+    },
+    {
+      "name": "unresolved_concern_and_response_keep_both_supplied_denominators",
+      "status": "passed"
+    },
+    {
+      "name": "empty_view_with_unknown_slot_is_not_no_concern",
+      "status": "passed"
+    },
+    {
+      "name": "concerns_not-present_opaque_equivalence",
+      "status": "passed"
+    },
+    {
+      "name": "concerns_reply-later_opaque_equivalence",
+      "status": "passed"
+    },
+    {
+      "name": "concerns_reply-unavailable_opaque_equivalence",
+      "status": "passed"
+    },
+    {
+      "name": "responses_not-present_opaque_equivalence",
+      "status": "passed"
+    },
+    {
+      "name": "responses_reply-later_opaque_equivalence",
+      "status": "passed"
+    },
+    {
+      "name": "responses_reply-unavailable_opaque_equivalence",
+      "status": "passed"
+    },
+    {
+      "name": "valid_hidden_text_offset_replacement_noninterference",
+      "status": "passed"
+    },
+    {
+      "name": "hidden_labels_actor_entitlement_and_input_order_noninterference",
+      "status": "passed"
+    },
+    {
+      "name": "hidden_full_case_failure_sanitization",
+      "status": "passed"
+    },
+    {
+      "name": "forged_packet_rehashed_text",
+      "status": "passed"
+    },
+    {
+      "name": "forged_packet_rehashed_verified",
+      "status": "passed"
+    },
+    {
+      "name": "forged_packet_rehashed_recipient_id",
+      "status": "passed"
+    },
+    {
+      "name": "forged_packet_rehashed_cutoff_utc",
+      "status": "passed"
+    },
+    {
+      "name": "exact_binding_source_version_True",
+      "status": "passed"
+    },
+    {
+      "name": "exact_binding_source_version_2",
+      "status": "passed"
+    },
+    {
+      "name": "exact_binding_verified_1",
+      "status": "passed"
+    },
+    {
+      "name": "exact_binding_start_byte_24",
+      "status": "passed"
+    },
+    {
+      "name": "exact_binding_case_id_CANARY-other-case",
+      "status": "passed"
+    },
+    {
+      "name": "exact_binding_source_sha256_sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "status": "passed"
+    },
+    {
+      "name": "recursive_rejected_reference_has_no_output_identity",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate_concern_inventory_identity",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate_visible_concern_reference",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate_response_inventory_identity",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate_caller-declared_response_link",
+      "status": "passed"
+    },
+    {
+      "name": "competing_accounts_preserved_once_per_concern",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate_unresolved_links_do_not_inspect_hidden_identity",
+      "status": "passed"
+    },
+    {
+      "name": "malformed_supplied_slot_rejects_whole_request",
+      "status": "passed"
+    }
+  ],
+  "limitations": [
+    "Synthetic evidence membership and declared-link accounting only; no clinical or semantic validation.",
+    "Supplied inventory may be incomplete; unlisted visible D3 concerns are exposed explicitly.",
+    "Distinct visible events may be declared as responses; their relevance and adequacy are not established.",
+    "This receipt does not authorize model calls, external publication, or integration.",
+    "No broad repository suite was run by this reviewer."
+  ],
+  "reviewer": "/root/hdc_refresh_20261220",
+  "review_date": "2026-12-20",
+  "recommendation": "ready_for_root_integration_review",
+  "open_findings": [],
+  "original_consumed_sources_unchanged_from_base": [
+    "tools/faw10_d3_decision_view.py",
+    "tools/faw09_d2_timeline.py",
+    "tools/faw09_d2_clock.py",
+    "tools/faw07_d0_demo.py",
+    "tools/evidence_core.py",
+    "tools/json_shapes.py"
+  ],
+  "existing_implementation_sources_modified": [],
+  "root_owned_mutable_lifecycle_paths_excluded_from_snapshot": [
+    "conductor/tracks/cognitive-autopsy_20261107/metadata.json",
+    "conductor/tracks/cognitive-autopsy_20261107/plan.md"
+  ],
+  "focused_pytest": {
+    "command": "/tmp/rcagent-ca20-project-venv/bin/python -m pytest -q tests/test_cognitive_autopsy_concerns.py --no-cov -p no:cacheprovider",
+    "status": "passed",
+    "passed_count": 74,
+    "observed_duration_seconds": 1.68,
+    "scope": "new CAW20 focused tests only"
+  },
+  "independent_probe_script": {
+    "path": "/tmp/rcagent-caw20-independent-review.py",
+    "sha256": "21867c823157872227867a789a74998ac5438648bf64a006080ead735532855b",
+    "command": "python /tmp/rcagent-caw20-independent-review.py"
+  },
+  "validation_scope_note": "Implementer-reported coverage/static checks were not rerun by this independent reviewer. This receipt records the independently observed focused pytest and synthetic probes only.",
+  "integration_authorized_by_this_receipt": false,
+  "model_execution_authorized_by_this_receipt": false
+}
