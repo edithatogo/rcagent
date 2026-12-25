@@ -1,0 +1,64 @@
+{
+  "schema_version": "medeinst-components-evidence-integrity-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 310,
+  "reviewed_revision": "fa0c314a0fb08ac6c881fb3f41b466f8618f1bb3",
+  "reviewed_tree": "99a62f2b049259bfdf0fd313d8dab668300b16c4",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "reviewer": {
+    "identity": "/root/support",
+    "role": "evidence_integrity",
+    "class": "agent",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false
+  },
+  "instructions": "Check exact-input grouping, transitive completeness, source/reference identity, retention of conflicting observations and distinction between original full-file findings and the new component inventory; do not rerun protected experiments or publish raw data.",
+  "input_blobs": {
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py": "b6b0ed5cb92e5205da56d21cf8b9d328aedb1830",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py": "ab610acf525f3601206d5ab3e5e52c2ffef0b182",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/medeinst-components.json": "63350286c9417d4ed4bc81d0f51a0d2e438b604f",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/README.md": "416ddb169aa84c6a7a1c3485ccdf9bcdc1fac52a",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/validation.json": "53346899123e2d3521b6a3cb62d472279d7f061f"
+  },
+  "method": "Read full exact source and tests, complete aggregate receipt, README and execution/strict validation. Traced the existing full-file validator and the standard-library SQLite connectivity query; no reviewer execution of corpus or tests.",
+  "findings": [],
+  "disagreement": [],
+  "observations": [
+    "Complete source size and SHA256 are checked before reuse of the existing MedEinst full-file validator. The first-family selection is unused, while all validated source rows feed the new inventory; no frozen producer/scorer export is rewritten.",
+    "Predictor equality includes narrative, age and sex. Reference diagnosis digests are kept separate. Families connect through shared exact predictor hashes; both edge directions plus recursive UNION yield transitive connected components while preserving singleton families.",
+    "All 21,218 source rows and 10,609 family inventory rows remain represented. Nine previously known cross-family shared-input groups produce five two-family components and 10,604 total components; the report does not treat nine duplicate groups as nine independent component mergers.",
+    "Within-family conflicts and cross-family conflicts are reported separately. All 28 within-family conflicting-input groups remain unadjudicated, with zero automatic exclusion and no reference repair.",
+    "The complete inventory contains only family/component fingerprints, sizes and conflict flags and is written outside the repository with exclusive owner-only files in a new directory. Public evidence retains only aggregate results and exact digests; source text and diagnoses are not exported.",
+    "The documentation explicitly preserves original full-file findings and frozen development experiments and distinguishes this new connectivity inventory from a repeat model experiment."
+  ],
+  "execution_attribution": {
+    "observer": "/root",
+    "reviewer_rerun": false,
+    "tests_passed": 7,
+    "tests_seconds": 0.38,
+    "combined_coverage_percent": 93.87755102040816,
+    "strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "analysis_seconds": 1.289
+    },
+    "full_source_component_audit_exit_code": 0,
+    "inventory_sha256": "304f485f88e93771059e97eaacf3a331ef3e9953fe605251d32581d785e5e68a",
+    "note": "Author-observed exact-source receipts inspected; these results were not independently rerun by this reviewer."
+  },
+  "abstentions": [
+    "Exact-input components are grouping constraints, not proof of independent DDXPlus parent cases, semantic equivalence or valid clinical references.",
+    "No holdout, near-duplicate, cross-version/cross-split or original DDXPlus parent linkage audit was performed or certified by this review.",
+    "No model or clinical qualification, complete dataset/evaluation admission or full current-head hosted receiving pass is established."
+  ],
+  "disposition": "No source-level evidence-integrity finding in the bounded complete-input-component audit. Scoped static acceptance with author execution separately attributed and remaining scientific/receiving limitations preserved.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/support",
+    "cryptographic_signature": false
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": "track12-corrected-ms-guarded-validation-1.0",
+  "date": "2026-12-20",
+  "observer": "/root/scoring",
+  "review_finding": "SP311-01",
+  "initial_review_blob": "84c721713008c5e0059548214ebf09156e61cdfc",
+  "tests_first_commit": "1cd526f6df75b77c164102e0469d06decb8f91ae",
+  "red": {
+    "start": {
+      "chunk_id": "105d8a",
+      "wall_time_seconds": 1.000808689,
+      "session_id": 88807,
+      "original_token_count": 814,
+      "output": "....FF..F...                                                         [100%]\n=================================== FAILURES ===================================\n_______________ AuditTests.test_existing_inventory_is_preserved ________________\n\nself = <test_audit_fixed_ms_train.AuditTests testMethod=test_existing_inventory_is_preserved>\n\n    def test_existing_inventory_is_preserved(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            destination = pathlib.Path(directory) / \"new-inventory\"\n            destination.mkdir()\n            existing = destination / \"inventory.jsonl\"\n            existing.write_bytes(b\"preserved prior inventory\\n\")\n            with pytest.raises(FileExistsError):\n>               audit.write_inventory(destination, b\"different inventory\\n\")\n                ^^^^^^^^^^^^^^^^^^^^^\nE               AttributeError: module 'audit_fixed_ms_train' has no attribute 'write_inventory'\n\ntest_audit_fixed_ms_train.py:174: AttributeError\n_____ AuditTests.test_inventory_destination_inside_repository_is_rejected ______\n\nself = <test_audit_fixed_ms_train.AuditTests testMethod=test_inventory_destination_inside_repository_is_rejected>\n\n    def test_inventory_destination_inside_repository_is_rejected(self) -> None:\n>       destination = audit.REPOSITORY_ROOT / \"forbidden-inventory\"\n                      ^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'audit_fixed_ms_train' has no attribute 'REPOSITORY_ROOT'\n\ntest_audit_fixed_ms_train.py:162: AttributeError\n____________ AuditTests.test_new_inventory_has_private_permissions _____________\n\nself = <test_audit_fixed_ms_train.AuditTests testMethod=test_new_inventory_has_private_permissions>\n\n    def test_new_inventory_has_private_permissions(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            destination = pathlib.Path(directory) / \"new-inventory\"\n>           audit.write_inventory(destination, b\"synthetic inventory\\n\")\n            ^^^^^^^^^^^^^^^^^^^^^\nE           AttributeError: module 'audit_fixed_ms_train' has no attribute 'write_inventory'\n\ntest_audit_fixed_ms_train.py:180: AttributeError\n=============================== warnings summary ===============================\n../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_audit_fixed_ms_train.py::AuditTests::test_existing_inventory_is_preserved\nFAILED test_audit_fixed_ms_train.py::AuditTests::test_inventory_destination_inside_repository_is_rejected\nFAILED test_audit_fixed_ms_train.py::AuditTests::test_new_inventory_has_private_permissions\n3 failed, 9 passed, 1 warning, 4 subtests passed in 0.25s\n"
+    },
+    "completion": {
+      "chunk_id": "49af3d",
+      "wall_time_seconds": 0.000025165,
+      "exit_code": 1,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "observed_local_sha256": {
+      "audit_fixed_ms_train.py": "4d090e1df6c3607a0d37b654281ae7821528b04e4b2ba639093b037111f89481",
+      "test_audit_fixed_ms_train.py": "2f6142c43bb07c7e5bc4b7f36d39f855b1293baf725c49d7ad6e2b68e24a4958"
+    },
+    "note": "Observed validation copy had an additional trailing blank line relative to the published pre-fix source. The exact local digest is retained; the failure is missing output helper/guard, not a source execution result."
+  },
+  "source_blobs": {
+    "audit_fixed_ms_train.py": {
+      "git_blob_sha": "98a6b957f6e05fb7a1da2b650ea4faaa231f20a4",
+      "sha256": "843083b5e306f578b22e6eb13084a05e4972c16829e58a5ed21270f05e96e96f"
+    },
+    "test_audit_fixed_ms_train.py": {
+      "git_blob_sha": "2e5fba6cf88ba93154277b93f32a5e203855fc1e",
+      "sha256": "f72e421a2a1f68b8bb3a304b61fdc9f1156edeb92ae2327727266271a97a9200"
+    }
+  },
+  "checks": {
+    "pytest": {
+      "chunk_id": "452061",
+      "wall_time_seconds": 0.896742104,
+      "exit_code": 0,
+      "original_token_count": 206,
+      "output": "............                                                         [100%]\n=============================== warnings summary ===============================\n../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 1 warning, 4 subtests passed in 0.21s\n"
+    },
+    "pytest_optimized": {
+      "chunk_id": "0bef86",
+      "wall_time_seconds": 0.000027169,
+      "exit_code": 0,
+      "original_token_count": 318,
+      "output": "............                                                         [100%]\n=============================== warnings summary ===============================\n../../../../../workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1508\n  /workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1508: PytestConfigWarning: assertions not in test modules or plugins will be ignored because assert statements are not executed by the underlying Python interpreter (are you using python -O?)\n  \n    self._warn_about_missing_assertion(mode)\n\n../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 2 warnings, 4 subtests passed in 0.93s\n"
+    },
+    "ruff": {
+      "chunk_id": "c8fbf6",
+      "wall_time_seconds": 0.000044584,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    "format": {
+      "chunk_id": "1244ce",
+      "wall_time_seconds": 0.000036148,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "2 files already formatted\n"
+    },
+    "ty": {
+      "chunk_id": "298bbe",
+      "wall_time_seconds": 0.135273851,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    "bandit": {
+      "chunk_id": "b673c3",
+      "wall_time_seconds": 0.114646999,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "vulture": {
+      "chunk_id": "1be21c",
+      "wall_time_seconds": 0.012680505,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "commands": {
+    "pytest": "python -m pytest -q -p no:cacheprovider test_audit_fixed_ms_train.py",
+    "pytest_optimized": "python -O -m pytest -q -p no:cacheprovider test_audit_fixed_ms_train.py",
+    "ruff": "ruff check --config <unchanged base pyproject.toml> audit_fixed_ms_train.py test_audit_fixed_ms_train.py",
+    "format": "ruff format --check --config <unchanged base pyproject.toml> audit_fixed_ms_train.py test_audit_fixed_ms_train.py",
+    "ty": "PYTHONPATH=<temporary pyarrow site> ty check --python <existing pytest venv python> audit_fixed_ms_train.py test_audit_fixed_ms_train.py",
+    "bandit": "bandit -q audit_fixed_ms_train.py",
+    "vulture": "vulture audit_fixed_ms_train.py test_audit_fixed_ms_train.py --min-confidence 80"
+  },
+  "scope": "Twelve focused synthetic tests plus four parameter subtests; final Vulture uses required80 confidence. Unchanged repository tool configuration. No strict/full repository/current-head hosted pass inferred; no model experiment.",
+  "full_audit_receipt": "medec-fixed-ms-train-guarded.json"
+}

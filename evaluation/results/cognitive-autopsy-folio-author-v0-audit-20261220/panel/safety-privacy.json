@@ -1,0 +1,160 @@
+{
+  "schema_version": "track12-agent-safety-privacy-review-1.0",
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane client date",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 317,
+  "role": "safety_privacy",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "class": "agent_peer_review",
+    "model_session_label": "GPT-6 Astra Pro",
+    "exact_model_revision": "unavailable",
+    "independent_human_or_clinical_review": false
+  },
+  "instructions": {
+    "scope": "Read exact separate FOLIO author-v0 source-only audit, source-specific permission notices, bounded acquisition/read and private output boundaries, full denominators and qualification limits. No author edits, raw corpus acquisition/read/replay, solver/model run, merge or integration.",
+    "method": "Ponytail full; reuse-first and narrow source-specific review."
+  },
+  "reviewed_head": "b270145196a8a1e3219e5f1faeb69a523db67088",
+  "reviewed_tree": "0606eb2ef84f125907afeda6bb868c798bfe9db9",
+  "base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "bindings": {
+    "source": {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+      "git_blob": "5b1b153ce78acccc9e9f3f833ea2fad16f8e6506",
+      "sha256": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+    },
+    "tests": {
+      "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py",
+      "git_blob": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+      "sha256": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+    },
+    "context": "e9e6308c10133af64f5ca026e2371e2b4ac022f2",
+    "readme": "e0feb390ef8544b03688d4ef940b1b2c63bc4da4",
+    "pre_acquisition_manifest": {
+      "commit": "21497279b11a960232105b15bcc94bedb33ab997",
+      "git_blob": "e8ddb4812c107090fb98ab90c16e5cf6939baa5e",
+      "unchanged_at_reviewed_head": true
+    },
+    "acquisition": "c9bd30cb07a4035150feeb07e7c38731b269117c",
+    "test_first_red": "8202dc5dcc972c9d85df1a5ffcd34f0327d74a09",
+    "validation": "05e7cc13d1e3af42161e4493dcf398d463528561",
+    "aggregate": "296fed0804128bd0bcf4534259ac1604d4cde795",
+    "shared_duplicate_key_helper": "fc53fb0c071eff1308cb775493ced1319c11e893",
+    "primary_author": {
+      "repository": "Yale-LILY/FOLIO",
+      "revision": "5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d",
+      "readme_git_blob": "bf95b333f23036ad80ba1c8120d6254280fd8f46",
+      "licence_git_blob": "33bec29d5181dfd57411f387bf7a0e60da1946d7",
+      "licence_label": "CC-BY-SA-4.0"
+    },
+    "selected_source": {
+      "path": "data/v0.0/folio-train.jsonl",
+      "git_blob": "6b199ee52af24a6e74fda22f87760a8647c9dbbd",
+      "bytes": 787496,
+      "sha256": "008d34b750d31fa7f014e953228adf4db81ec34bbda9e7f67c96c60438d1e6b2",
+      "payload_read_by_reviewer": false
+    }
+  },
+  "reviewer_actions": [
+    "Read complete exact audit source and synthetic tests, context, README, pre-acquisition manifest, acquisition and aggregate receipts, missing-module red and exact final validation.",
+    "Independently fetched and read author README and LICENSE at the exact selected revision. README publishes v0.0 in data/v0.0 and warns of newer quality/error corrections; the same revision has the CC-BY-SA-4.0 grant and conditions.",
+    "Fetched the manifest at its original commit and verified it is byte-identical to the current manifest. Execution/acquisition timing remains author-attributed.",
+    "Inspected complete compare: three commits, ten added files, no modified registry, shared source, dependency, quality gate or frozen study.",
+    "Read the reused duplicate-key helper and inspected the explicit validation path. No source/test edits, raw corpus acquisition/read, native-data rerun or model/solver execution by reviewer."
+  ],
+  "checks": [
+    {
+      "area": "source_specific_rights_and_scope",
+      "result": "pass_with_scope",
+      "basis": "The author v0.0 train condition is independently identified using author README and CC-BY-SA-4.0 notice at one immutable revision. Attribution, ShareAlike notice and correction warning remain visible. Neither selected HF mirror equivalence nor corrected-v2 access/terms are inferred; no code licence is transferred to another dataset."
+    },
+    {
+      "area": "bounded_source_and_parser",
+      "result": "pass",
+      "basis": "The CLI rejects repository-contained source paths, checks exact stat size, reads at most expected size plus one, checks complete SHA256 and Git blob identity, validates exact seven-field native schemas without coercion, rejects duplicate JSON keys and rechecks source bytes before outputs. Trust-boundary failures use explicit guards that survive optimized Python."
+    },
+    {
+      "area": "private_outputs",
+      "result": "pass_with_local_scope",
+      "basis": "Explicit destination must be outside the repository and newly created with mode 0700. Both fixed outputs use O_EXCL and mode 0600. Existing destinations are preserved. The complete inventory contains individual digests and source-line bindings and remains private; published output is aggregate-only and makes no anonymization claim."
+    },
+    {
+      "area": "complete_denominators_and_anomalies",
+      "result": "pass",
+      "basis": "Every parsed native row contributes to the private inventory and full counts. No label, formula or text repair occurs. Unknown categories are counted without echoing their values. ID collisions, exact input/reference duplicates, story variants, cardinality mismatches and blank slots are measured separately. Fixed-source main requires exactly 1,004 rows before identity-verified output."
+    },
+    {
+      "area": "scientific_authority",
+      "result": "pass_with_holds",
+      "basis": "All 1,004 missing conclusion-FOL values, two premise/formula cardinality mismatches and four/six blank natural/formal premise slots are retained. Native True/False/Unknown labels are declarations, not independently checked semantic support. The 340 declared stories and exact-duplicate statistics do not establish independent families, cross-split separation or reference truth; collection/evaluation flags remain false."
+    },
+    {
+      "area": "noninterference_and_reuse",
+      "result": "pass",
+      "basis": "Only a source-specific audit, synthetic tests, context and exact receipts are added. Shared JSON shape and duplicate-key helpers plus standard-library operations are reused. No generic loader, inference engine, solver, model runner, dependency, heldout acquisition or PRs #289–291 experiment is added or changed."
+    }
+  ],
+  "author_observed_validation": {
+    "observer": "/root/scoring",
+    "reviewer_reran": false,
+    "synthetic_tests": {
+      "normal_passed": 25,
+      "normal_pytest_seconds": 0.61,
+      "optimized_passed": 25,
+      "optimized_pytest_seconds": 1.09,
+      "combined_line_branch_coverage_percent": 98.9795918367347
+    },
+    "strict": {
+      "tool": "basedpyright",
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "reported_seconds": 2.998,
+      "exit_code": 0
+    },
+    "scoped_tools": "Ruff check/format, ty, production Bandit and Vulture confidence 80 exit0",
+    "complete_audit": {
+      "optimized_python": true,
+      "planned": 1,
+      "attempted": 1,
+      "completed": 1,
+      "failed": 0,
+      "elapsed_seconds": 0.2558442909994483,
+      "rows": 1004,
+      "declared_stories": 340,
+      "inventory_rows": 1004,
+      "inventory_bytes": 629405,
+      "inventory_sha256": "1bb82fecd47b6e1323d605b5ca41ddd89b8b9ff414b2e63278ce88ccbee84f77",
+      "source_and_script_unchanged": true,
+      "private_report_matches_stdout": true
+    },
+    "classification": "Retained author-observed execution, not independent reviewer corpus verification, semantic correctness or a performance guarantee."
+  },
+  "findings": [],
+  "severity_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "disagreements": [],
+  "abstentions": [
+    "Independent raw-source acquisition and complete-corpus replay.",
+    "Semantic/FOL truth adjudication, missing-formula creation or model/solver qualification.",
+    "Authoritative family mapping, cross-split independence, mirror/version equivalence and corrected-v2 access.",
+    "Full repository/platform/hosted receiving validation and reserved legal/clinical/ethics decisions."
+  ],
+  "limitations": [
+    "The reviewer authored the earlier original-MEDEC audit and private-output fixes reused as design patterns here; the reviewer did not author this FOLIO consumer. The shared design and same agent/model-family context limit review independence.",
+    "Fixed hashes establish exact bytes, not scientific correctness or anonymity. The individual hashed inventory stays private.",
+    "Native story identifiers and observed exact equality are only the declared grouping and equality rules; neither supplies upstream-family independence.",
+    "All acquisition, 25-test and 1,004-row replay claims remain attributed to the author. The reviewer read public source and metadata only for this review.",
+    "CC-BY-SA source notice supports the stated separate local author-release audit; this receipt does not grant broader legal rights or declare other versions equivalent."
+  ],
+  "disposition": "No unresolved safety/privacy finding for the exact separate author-v0 structural intake audit. Accept for this role only, retaining collection/evaluation, reference-truth, family/split, corrected-v2, mirror-mapping and receiving gates.",
+  "author_changes_by_reviewer": false
+}

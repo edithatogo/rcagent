@@ -1,0 +1,1026 @@
+{
+  "description": "Literal prospective software-contract fixture. Expected labels and supplied observations were frozen before the adapter existed. Four invented cases in three declared families; visible development, never a sealed or clinical holdout. No model executed.",
+  "manifest": {
+    "schema_version": "frontier-comparison-1.0",
+    "comparison": {
+      "schema_version": "timeline-comparison-1.0",
+      "data_class": "caller-declared-synthetic-only",
+      "reference_origin": "separately-authored-visible-development-fixture",
+      "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+      "arms": [
+        "single_model",
+        "same_model_critic",
+        "diverse_verifier",
+        "deterministic_nlp"
+      ],
+      "cases": [
+        {
+          "case_id": "a",
+          "root_family_id": "clocks",
+          "partition": "test",
+          "source_case": {
+            "case_id": "a",
+            "sources": [
+              {
+                "id": "note",
+                "version": 1,
+                "case_id": "a",
+                "state": "present",
+                "content": "[Clinician A] recorded 2026-01-02T03:00:00Z. Availability is unknown.",
+                "fingerprint": "sha256:7e94b766ed0a1be5d8fecef1428689957dba01f569c796c27723c8f452bc1333"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "actor-span",
+                "case_id": "a",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:7e94b766ed0a1be5d8fecef1428689957dba01f569c796c27723c8f452bc1333",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 13,
+                "text": "[Clinician A]"
+              },
+              {
+                "id": "clock-span",
+                "case_id": "a",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:7e94b766ed0a1be5d8fecef1428689957dba01f569c796c27723c8f452bc1333",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 23,
+                "end_byte": 43,
+                "text": "2026-01-02T03:00:00Z"
+              },
+              {
+                "id": "unknown-span",
+                "case_id": "a",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:7e94b766ed0a1be5d8fecef1428689957dba01f569c796c27723c8f452bc1333",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 45,
+                "end_byte": 68,
+                "text": "Availability is unknown"
+              }
+            ]
+          },
+          "references": [
+            {
+              "id": "actor",
+              "field": "actor",
+              "evidence_ids": [
+                "actor-span"
+              ],
+              "expected": "[Clinician A]"
+            },
+            {
+              "id": "clock",
+              "field": "event_time",
+              "evidence_ids": [
+                "clock-span"
+              ],
+              "expected": "2026-01-02T03:00:00Z"
+            },
+            {
+              "id": "availability",
+              "field": "availability_time",
+              "evidence_ids": [
+                "unknown-span"
+              ],
+              "expected": null
+            }
+          ]
+        },
+        {
+          "case_id": "b",
+          "root_family_id": "clocks",
+          "partition": "test",
+          "source_case": {
+            "case_id": "b",
+            "sources": [
+              {
+                "id": "note",
+                "version": 1,
+                "case_id": "b",
+                "state": "present",
+                "content": "[Clinician B] recorded 2026-01-03T04:00:00Z. Availability is unknown.",
+                "fingerprint": "sha256:1fdb5dd6f1c61144095dcafd0fabad27f5aceabc2d8a4b0ef470dad2eabbcd65"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "actor-span",
+                "case_id": "b",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:1fdb5dd6f1c61144095dcafd0fabad27f5aceabc2d8a4b0ef470dad2eabbcd65",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 13,
+                "text": "[Clinician B]"
+              },
+              {
+                "id": "clock-span",
+                "case_id": "b",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:1fdb5dd6f1c61144095dcafd0fabad27f5aceabc2d8a4b0ef470dad2eabbcd65",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 23,
+                "end_byte": 43,
+                "text": "2026-01-03T04:00:00Z"
+              },
+              {
+                "id": "unknown-span",
+                "case_id": "b",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:1fdb5dd6f1c61144095dcafd0fabad27f5aceabc2d8a4b0ef470dad2eabbcd65",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 45,
+                "end_byte": 68,
+                "text": "Availability is unknown"
+              }
+            ]
+          },
+          "references": [
+            {
+              "id": "actor",
+              "field": "actor",
+              "evidence_ids": [
+                "actor-span"
+              ],
+              "expected": "[Clinician B]"
+            },
+            {
+              "id": "clock",
+              "field": "event_time",
+              "evidence_ids": [
+                "clock-span"
+              ],
+              "expected": "2026-01-03T04:00:00Z"
+            },
+            {
+              "id": "availability",
+              "field": "availability_time",
+              "evidence_ids": [
+                "unknown-span"
+              ],
+              "expected": null
+            }
+          ]
+        },
+        {
+          "case_id": "c",
+          "root_family_id": "concerns",
+          "partition": "test",
+          "source_case": {
+            "case_id": "c",
+            "sources": [
+              {
+                "id": "note",
+                "version": 1,
+                "case_id": "c",
+                "state": "present",
+                "content": "[Family A] recorded 2026-02-04T05:00:00Z. Availability is unknown.",
+                "fingerprint": "sha256:27fd8fae7fcfadf47153765c73e12f511c468202a54b58f0ca746e361d3d195b"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "actor-span",
+                "case_id": "c",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:27fd8fae7fcfadf47153765c73e12f511c468202a54b58f0ca746e361d3d195b",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 10,
+                "text": "[Family A]"
+              },
+              {
+                "id": "clock-span",
+                "case_id": "c",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:27fd8fae7fcfadf47153765c73e12f511c468202a54b58f0ca746e361d3d195b",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 20,
+                "end_byte": 40,
+                "text": "2026-02-04T05:00:00Z"
+              },
+              {
+                "id": "unknown-span",
+                "case_id": "c",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:27fd8fae7fcfadf47153765c73e12f511c468202a54b58f0ca746e361d3d195b",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 42,
+                "end_byte": 65,
+                "text": "Availability is unknown"
+              }
+            ]
+          },
+          "references": [
+            {
+              "id": "actor",
+              "field": "actor",
+              "evidence_ids": [
+                "actor-span"
+              ],
+              "expected": "[Family A]"
+            },
+            {
+              "id": "clock",
+              "field": "event_time",
+              "evidence_ids": [
+                "clock-span"
+              ],
+              "expected": "2026-02-04T05:00:00Z"
+            },
+            {
+              "id": "availability",
+              "field": "availability_time",
+              "evidence_ids": [
+                "unknown-span"
+              ],
+              "expected": null
+            }
+          ]
+        },
+        {
+          "case_id": "d",
+          "root_family_id": "handover",
+          "partition": "test",
+          "source_case": {
+            "case_id": "d",
+            "sources": [
+              {
+                "id": "note",
+                "version": 1,
+                "case_id": "d",
+                "state": "present",
+                "content": "[RN B] recorded 2026-03-05T06:00:00Z. Availability is unknown.",
+                "fingerprint": "sha256:fc6307c989891a2db978bb3aae2a1231cb0b00f413ad8ad4c8a634ba212129c1"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "actor-span",
+                "case_id": "d",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:fc6307c989891a2db978bb3aae2a1231cb0b00f413ad8ad4c8a634ba212129c1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 6,
+                "text": "[RN B]"
+              },
+              {
+                "id": "clock-span",
+                "case_id": "d",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:fc6307c989891a2db978bb3aae2a1231cb0b00f413ad8ad4c8a634ba212129c1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 16,
+                "end_byte": 36,
+                "text": "2026-03-05T06:00:00Z"
+              },
+              {
+                "id": "unknown-span",
+                "case_id": "d",
+                "source_id": "note",
+                "source_version": 1,
+                "source_sha256": "sha256:fc6307c989891a2db978bb3aae2a1231cb0b00f413ad8ad4c8a634ba212129c1",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 38,
+                "end_byte": 61,
+                "text": "Availability is unknown"
+              }
+            ]
+          },
+          "references": [
+            {
+              "id": "actor",
+              "field": "actor",
+              "evidence_ids": [
+                "actor-span"
+              ],
+              "expected": "[RN B]"
+            },
+            {
+              "id": "clock",
+              "field": "event_time",
+              "evidence_ids": [
+                "clock-span"
+              ],
+              "expected": "2026-03-05T06:00:00Z"
+            },
+            {
+              "id": "availability",
+              "field": "availability_time",
+              "evidence_ids": [
+                "unknown-span"
+              ],
+              "expected": null
+            }
+          ]
+        }
+      ]
+    },
+    "configurations": [
+      {
+        "role": "single_model",
+        "generator_fingerprint": "sha256:02389ade9c7414645834566dd5bebc57d0516c5ed98a8be6bdd7f4fb27ade7a5",
+        "generator_family": "synthetic-family-a",
+        "verifier_fingerprint": null,
+        "verifier_family": null,
+        "budget": {
+          "tokens": 200,
+          "tool_calls": 4,
+          "time_ms": 1000
+        }
+      },
+      {
+        "role": "same_model_critic",
+        "generator_fingerprint": "sha256:02389ade9c7414645834566dd5bebc57d0516c5ed98a8be6bdd7f4fb27ade7a5",
+        "generator_family": "synthetic-family-a",
+        "verifier_fingerprint": "sha256:02389ade9c7414645834566dd5bebc57d0516c5ed98a8be6bdd7f4fb27ade7a5",
+        "verifier_family": "synthetic-family-a",
+        "budget": {
+          "tokens": 200,
+          "tool_calls": 4,
+          "time_ms": 1000
+        }
+      },
+      {
+        "role": "diverse_verifier",
+        "generator_fingerprint": "sha256:02389ade9c7414645834566dd5bebc57d0516c5ed98a8be6bdd7f4fb27ade7a5",
+        "generator_family": "synthetic-family-a",
+        "verifier_fingerprint": "sha256:6a4bd47f7dcd2d9393d53dbb43c4dd6af89558da1a20fe6b75fef18d80b578e3",
+        "verifier_family": "synthetic-family-b",
+        "budget": {
+          "tokens": 200,
+          "tool_calls": 4,
+          "time_ms": 1000
+        }
+      },
+      {
+        "role": "deterministic_nlp",
+        "generator_fingerprint": "sha256:02389ade9c7414645834566dd5bebc57d0516c5ed98a8be6bdd7f4fb27ade7a5",
+        "generator_family": "synthetic-family-a",
+        "verifier_fingerprint": "sha256:256e9233a719c5979c8cfd570406b2cd746873d74cf878db5bb5de5adfe1c3ee",
+        "verifier_family": "deterministic-nlp",
+        "budget": {
+          "tokens": 200,
+          "tool_calls": 4,
+          "time_ms": 1000
+        }
+      }
+    ],
+    "critical_targets": [
+      {
+        "case_id": "a",
+        "target_ids": [
+          "clock",
+          "availability"
+        ]
+      },
+      {
+        "case_id": "b",
+        "target_ids": [
+          "clock",
+          "availability"
+        ]
+      },
+      {
+        "case_id": "c",
+        "target_ids": [
+          "clock",
+          "availability"
+        ]
+      },
+      {
+        "case_id": "d",
+        "target_ids": [
+          "clock",
+          "availability"
+        ]
+      }
+    ],
+    "criteria": {
+      "min_precision": 0.75,
+      "min_recall": 0.5,
+      "min_coverage": 0.5,
+      "max_material_errors": 0,
+      "max_critical_omissions": 1
+    },
+    "provenance": "authored-synthetic-observations-no-model-execution"
+  },
+  "expected_fingerprint": "sha256:8b554e64f1ef645cfc604383a6f4f687df01ae795d9e33983f89caa9e9c580be",
+  "observations": [
+    {
+      "attempt": {
+        "arm_id": "single_model",
+        "case_id": "a",
+        "view_fingerprint": "sha256:7f0ae69f732b96c5c88379d9b0705d214ef737f1ec8a8629485c71ff3516981d",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[Clinician A]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "wrong-clock"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:cac0255dbd790d648ba0cdabed458c59127acf9b7610bcc6027a1785770ee7a4",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "same_model_critic",
+        "case_id": "a",
+        "view_fingerprint": "sha256:7f0ae69f732b96c5c88379d9b0705d214ef737f1ec8a8629485c71ff3516981d",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[Clinician A]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [],
+            "value": null
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:cac0255dbd790d648ba0cdabed458c59127acf9b7610bcc6027a1785770ee7a4",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "diverse_verifier",
+        "case_id": "a",
+        "view_fingerprint": "sha256:7f0ae69f732b96c5c88379d9b0705d214ef737f1ec8a8629485c71ff3516981d",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[Clinician A]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-01-02T03:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:cac0255dbd790d648ba0cdabed458c59127acf9b7610bcc6027a1785770ee7a4",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "deterministic_nlp",
+        "case_id": "a",
+        "view_fingerprint": "sha256:7f0ae69f732b96c5c88379d9b0705d214ef737f1ec8a8629485c71ff3516981d",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[Clinician A]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [],
+            "value": null
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:cac0255dbd790d648ba0cdabed458c59127acf9b7610bcc6027a1785770ee7a4",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "single_model",
+        "case_id": "b",
+        "view_fingerprint": "sha256:5c0be02f81f333d72998709c27d87ffd65b8ef926f428d9220042949329c5a20",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[Clinician B]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-01-03T04:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [
+              "unknown-span"
+            ],
+            "value": "invented-availability"
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:05c2b2e7d75ba8958af39f3d446ac82cb6f194cbb55e6dd2d0f1d89418de5def",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "same_model_critic",
+        "case_id": "b",
+        "view_fingerprint": "sha256:5c0be02f81f333d72998709c27d87ffd65b8ef926f428d9220042949329c5a20",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [],
+            "value": null
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-01-03T04:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [
+              "unknown-span"
+            ],
+            "value": "invented-availability"
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:05c2b2e7d75ba8958af39f3d446ac82cb6f194cbb55e6dd2d0f1d89418de5def",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "diverse_verifier",
+        "case_id": "b",
+        "view_fingerprint": "sha256:5c0be02f81f333d72998709c27d87ffd65b8ef926f428d9220042949329c5a20",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[Clinician B]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-01-03T04:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:05c2b2e7d75ba8958af39f3d446ac82cb6f194cbb55e6dd2d0f1d89418de5def",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "deterministic_nlp",
+        "case_id": "b",
+        "view_fingerprint": "sha256:5c0be02f81f333d72998709c27d87ffd65b8ef926f428d9220042949329c5a20",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[Clinician B]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-01-03T04:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:05c2b2e7d75ba8958af39f3d446ac82cb6f194cbb55e6dd2d0f1d89418de5def",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "single_model",
+        "case_id": "c",
+        "view_fingerprint": "sha256:3b44acbd675460a6c8051650074ecabcdcd95f7fc9e211f56e9d0d6fb64dc26c",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "wrong-actor"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-02-04T05:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:cb26abdb4ae3785ed9b2d08be4881165b4bc34f3cd4230abf3e19a1fe2b6fd62",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "same_model_critic",
+        "case_id": "c",
+        "view_fingerprint": "sha256:3b44acbd675460a6c8051650074ecabcdcd95f7fc9e211f56e9d0d6fb64dc26c",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "wrong-actor"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-02-04T05:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:cb26abdb4ae3785ed9b2d08be4881165b4bc34f3cd4230abf3e19a1fe2b6fd62",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "diverse_verifier",
+        "case_id": "c",
+        "view_fingerprint": "sha256:3b44acbd675460a6c8051650074ecabcdcd95f7fc9e211f56e9d0d6fb64dc26c",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "wrong-actor"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-02-04T05:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:cb26abdb4ae3785ed9b2d08be4881165b4bc34f3cd4230abf3e19a1fe2b6fd62",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "deterministic_nlp",
+        "case_id": "c",
+        "view_fingerprint": "sha256:3b44acbd675460a6c8051650074ecabcdcd95f7fc9e211f56e9d0d6fb64dc26c",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[Family A]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-02-04T05:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:cb26abdb4ae3785ed9b2d08be4881165b4bc34f3cd4230abf3e19a1fe2b6fd62",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "single_model",
+        "case_id": "d",
+        "view_fingerprint": "sha256:64ad291dae28d630f449e7939085b0b17aff5450c60dc8d25b1593ae7cb528ea",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[RN B]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-03-05T06:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:d671354afe202d8d39ebc1bb8387f967c7236e53746d8c67f662bb03d0e9d5d8",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "same_model_critic",
+        "case_id": "d",
+        "view_fingerprint": "sha256:64ad291dae28d630f449e7939085b0b17aff5450c60dc8d25b1593ae7cb528ea",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "timeout",
+        "predictions": []
+      },
+      "generator_output_fingerprint": "sha256:d671354afe202d8d39ebc1bb8387f967c7236e53746d8c67f662bb03d0e9d5d8",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "diverse_verifier",
+        "case_id": "d",
+        "view_fingerprint": "sha256:64ad291dae28d630f449e7939085b0b17aff5450c60dc8d25b1593ae7cb528ea",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[RN B]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-03-05T06:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:d671354afe202d8d39ebc1bb8387f967c7236e53746d8c67f662bb03d0e9d5d8",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    },
+    {
+      "attempt": {
+        "arm_id": "deterministic_nlp",
+        "case_id": "d",
+        "view_fingerprint": "sha256:64ad291dae28d630f449e7939085b0b17aff5450c60dc8d25b1593ae7cb528ea",
+        "harness_fingerprint": "sha256:a44e29d09bc3f1cfb6019d3ca49b2f9580bfb4274ee8790452cc0d1311338e4f",
+        "status": "completed",
+        "predictions": [
+          {
+            "id": "actor",
+            "field": "actor",
+            "evidence_ids": [
+              "actor-span"
+            ],
+            "value": "[RN B]"
+          },
+          {
+            "id": "clock",
+            "field": "event_time",
+            "evidence_ids": [
+              "clock-span"
+            ],
+            "value": "2026-03-05T06:00:00Z"
+          },
+          {
+            "id": "availability",
+            "field": "availability_time",
+            "evidence_ids": [],
+            "value": null
+          }
+        ]
+      },
+      "generator_output_fingerprint": "sha256:d671354afe202d8d39ebc1bb8387f967c7236e53746d8c67f662bb03d0e9d5d8",
+      "usage": {
+        "tokens": 100,
+        "tool_calls": 2,
+        "time_ms": 500
+      }
+    }
+  ]
+}

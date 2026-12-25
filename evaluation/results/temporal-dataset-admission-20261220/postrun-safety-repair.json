@@ -1,0 +1,76 @@
+{
+  "schema_version": "temporal-postrun-safety-repair-1.0",
+  "reviewed_on": "2026-12-20",
+  "finding": "The original runner checked resolved CSV targets through the reader, but could place derived raw views under a declared in-repository directory containing symlinks to external CSVs.",
+  "actual_exposure": false,
+  "actual_execution_source_directory": "/workspace/scratch/bafdbfd77386/temporal-inputs/cs1-connector-attempt-2",
+  "scope": "Runner-only resolved source-directory containment guard before output creation; reader core, frozen source bytes, selected data, ledger and corpus audit remain unchanged.",
+  "executed_runner": {
+    "path": "evaluation/results/temporal-dataset-admission-20261220/audit-source-executed-01.py.txt",
+    "sha256": "1f69cd2d76deed2dad98f6a9fdb7cffe699a001829fb8ee6849da3e8382c85d1",
+    "bound_by": "audit-attempt-1/execution.json runner_sha256"
+  },
+  "repaired_runner": {
+    "path": "evaluation/results/temporal-dataset-admission-20261220/audit-source.py",
+    "sha256": "6275d499527e4d269f788918e385b8029c56102b080e46b0586feb94477cacf2"
+  },
+  "unchanged_reader_sha256": "06b839794a37325c43eb0063f9dcc86e692b3b4674829560cf99d48bf6d0587e",
+  "tests_sha256": "aba3b43fdf66484ff225a2cedec63218c5753f6d436759af862da4082b56e5a7",
+  "regression": "tests/test_temporal_dataset_admission.py::test_audit_runner_rejects_declared_repository_directory_with_external_files",
+  "fixture_scope": "Independently authored synthetic CSVs and a fake repository under pytest temporary storage; no raw fixtures placed in the real repository",
+  "red_receipt": "safety-boundary-red.json",
+  "green": {
+    "command": "COVERAGE_FILE=/workspace/scratch/bafdbfd77386/temporal-admission-safety.coverage .venv/bin/python -m pytest tests/test_temporal_dataset_admission.py -q --cov=tools.temporal_dataset_admission --cov-branch --cov-report=term-missing --cov-fail-under=90",
+    "chunk_id": "5a95e1",
+    "wall_time_seconds": 1.31725625,
+    "exit_code": 0,
+    "original_token_count": 129,
+    "output": "........................................                                 [100%]\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.11-final-0 _______________\n\nName    Stmts   Miss Branch BrPart  Cover   Missing\n---------------------------------------------------\nTOTAL     146      0     40      0   100%\n\n1 file skipped due to complete coverage.\nRequired test coverage of 90% reached. Total coverage: 100.00%\n40 passed in 0.53s\n"
+  },
+  "static_checks": [
+    {
+      "tool": "Ruff",
+      "chunk_id": "7345e1",
+      "wall_time_seconds": 0.116927839,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "tool": "ty",
+      "chunk_id": "98ec90",
+      "wall_time_seconds": 0.845015429,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "tool": "basedpyright",
+      "chunk_id": "790b01",
+      "wall_time_seconds": 4.456667209,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "0 errors, 0 warnings, 0 notes\n"
+    },
+    {
+      "tool": "Bandit",
+      "chunk_id": "f12e9a",
+      "wall_time_seconds": 1.00863425,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "tool": "Vulture",
+      "chunk_id": "1dc2f5",
+      "wall_time_seconds": 0.302202147,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "corpus_audit_repeated": false,
+  "model_calls": 0,
+  "paid_compute": false,
+  "clinical_qualification": false
+}

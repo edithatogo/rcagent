@@ -1,0 +1,306 @@
+{
+  "case": {
+    "cutoff_utc": "2026-12-20T10:00:00Z",
+    "entitlements": [
+      {
+        "first_available_utc": "2026-12-20T09:50:00Z",
+        "recipient_id": "reviewer",
+        "source_id": "e0",
+        "source_version": 1
+      },
+      {
+        "first_available_utc": "2026-12-20T09:50:00Z",
+        "recipient_id": "reviewer",
+        "source_id": "e1",
+        "source_version": 1
+      },
+      {
+        "first_available_utc": "2026-12-20T09:50:00Z",
+        "recipient_id": "reviewer",
+        "source_id": "e2",
+        "source_version": 1
+      }
+    ],
+    "labels": [
+      {
+        "event_id": "e0",
+        "kind": "observation",
+        "speaker_role": null
+      },
+      {
+        "event_id": "e1",
+        "kind": "observation",
+        "speaker_role": null
+      },
+      {
+        "event_id": "e2",
+        "kind": "observation",
+        "speaker_role": null
+      }
+    ],
+    "permitted_view": "synthetic-d3-decision-only",
+    "recipient_id": "reviewer",
+    "timeline": {
+      "amendments": [],
+      "case_id": "trace-case",
+      "clocks": [
+        {
+          "event_id": "e0",
+          "evidence": {
+            "case_id": "trace-case",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 39,
+            "source_id": "e0",
+            "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+            "source_version": 1,
+            "start_byte": 19,
+            "text": "2026-12-20T09:50:00Z"
+          },
+          "id": "e0-available",
+          "kind": "availability",
+          "recipient_id": "reviewer"
+        },
+        {
+          "event_id": "e1",
+          "evidence": {
+            "case_id": "trace-case",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 39,
+            "source_id": "e1",
+            "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+            "source_version": 1,
+            "start_byte": 19,
+            "text": "2026-12-20T09:50:00Z"
+          },
+          "id": "e1-available",
+          "kind": "availability",
+          "recipient_id": "reviewer"
+        },
+        {
+          "event_id": "e2",
+          "evidence": {
+            "case_id": "trace-case",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 39,
+            "source_id": "e2",
+            "source_sha256": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+            "source_version": 1,
+            "start_byte": 19,
+            "text": "2026-12-20T09:50:00Z"
+          },
+          "id": "e2-available",
+          "kind": "availability",
+          "recipient_id": "reviewer"
+        }
+      ],
+      "events": [
+        {
+          "evidence": {
+            "case_id": "trace-case",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 18,
+            "source_id": "e0",
+            "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+            "source_version": 1,
+            "start_byte": 0,
+            "text": "e0 was documented."
+          },
+          "id": "e0"
+        },
+        {
+          "evidence": {
+            "case_id": "trace-case",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 18,
+            "source_id": "e1",
+            "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+            "source_version": 1,
+            "start_byte": 0,
+            "text": "e1 was documented."
+          },
+          "id": "e1"
+        },
+        {
+          "evidence": {
+            "case_id": "trace-case",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 18,
+            "source_id": "e2",
+            "source_sha256": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+            "source_version": 1,
+            "start_byte": 0,
+            "text": "e2 was documented."
+          },
+          "id": "e2"
+        }
+      ],
+      "permitted_view": "synthetic-d2-timeline-only",
+      "recipients": [
+        "reviewer"
+      ],
+      "relations": [
+        {
+          "after_event_id": "e1",
+          "before_event_id": "e0",
+          "evidence": {
+            "case_id": "trace-case",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 74,
+            "source_id": "e0",
+            "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+            "source_version": 1,
+            "start_byte": 61,
+            "text": "e0 before e1."
+          },
+          "id": "e0-e1"
+        },
+        {
+          "after_event_id": "e2",
+          "before_event_id": "e1",
+          "evidence": {
+            "case_id": "trace-case",
+            "coordinate_system": "utf8-byte",
+            "end_byte": 74,
+            "source_id": "e1",
+            "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+            "source_version": 1,
+            "start_byte": 61,
+            "text": "e1 before e2."
+          },
+          "id": "e1-e2"
+        }
+      ],
+      "sources": [
+        {
+          "case_id": "trace-case",
+          "content": "e0 was documented.\n2026-12-20T09:50:00Z\n2026-12-20T09:00:00Z\ne0 before e1.",
+          "fingerprint": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+          "id": "e0",
+          "state": "present",
+          "version": 1
+        },
+        {
+          "case_id": "trace-case",
+          "content": "e1 was documented.\n2026-12-20T09:50:00Z\n2026-12-20T09:00:00Z\ne1 before e2.",
+          "fingerprint": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+          "id": "e1",
+          "state": "present",
+          "version": 1
+        },
+        {
+          "case_id": "trace-case",
+          "content": "e2 was documented.\n2026-12-20T09:50:00Z\n2026-12-20T09:00:00Z",
+          "fingerprint": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+          "id": "e2",
+          "state": "present",
+          "version": 1
+        }
+      ]
+    }
+  },
+  "controls": [
+    {
+      "activities": [
+        "a",
+        "b",
+        "e"
+      ],
+      "attempt_id": "fitting",
+      "expected_cost": 0,
+      "expected_status": "aligned",
+      "max_states": 10000
+    },
+    {
+      "activities": [
+        "a",
+        "z",
+        "e"
+      ],
+      "attempt_id": "extra-event",
+      "expected_cost": 1,
+      "expected_status": "aligned",
+      "max_states": 10000
+    },
+    {
+      "activities": [
+        "b",
+        "d",
+        "e"
+      ],
+      "attempt_id": "missing-required",
+      "expected_cost": 1,
+      "expected_status": "aligned",
+      "max_states": 10000
+    },
+    {
+      "activities": [
+        "a",
+        "b",
+        "e"
+      ],
+      "attempt_id": "resource-limit",
+      "expected_cost": null,
+      "expected_status": "resource_limit",
+      "max_states": 1
+    },
+    {
+      "activities": [
+        "a",
+        "b",
+        "e"
+      ],
+      "attempt_id": "unresolved-order",
+      "expected_cost": null,
+      "expected_status": "unsupported_projection",
+      "max_states": 10000
+    },
+    {
+      "activities": [
+        "a",
+        "b",
+        "e"
+      ],
+      "attempt_id": "runtime-unavailable",
+      "expected_cost": null,
+      "expected_status": "runtime_unavailable",
+      "max_states": 10000
+    }
+  ],
+  "manifest": {
+    "annotations": [
+      {
+        "candidate_activities": [
+          "a"
+        ],
+        "event_binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+        "event_id": "e0",
+        "occurrence": "asserted_occurrence"
+      },
+      {
+        "candidate_activities": [
+          "b"
+        ],
+        "event_binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+        "event_id": "e1",
+        "occurrence": "asserted_occurrence"
+      },
+      {
+        "candidate_activities": [
+          "e"
+        ],
+        "event_binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+        "event_id": "e2",
+        "occurrence": "asserted_occurrence"
+      }
+    ],
+    "data_class": "caller-declared-synthetic-only",
+    "root_family_id": "trace-family",
+    "schema_version": "cognitive-autopsy-trace-projection-1.0",
+    "source_view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f"
+  },
+  "reference_function": "handmade_net",
+  "reference_source": "https://github.com/aarkue/r4pm/blob/c9a2b9c611f9062c2bdffbbf505189924b1a7146/tests/test_conformance.py",
+  "schema_version": "caw17-rust4pm-synthetic-fixture-1.0",
+  "scope": "synthetic-engineering-positive-and-negative-controls-only",
+  "source_fixture_origin": "rcagent tests/test_cognitive_autopsy_trace_projection.py at b149f0273379852c51336615592400a3e4a2b2bf"
+}

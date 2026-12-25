@@ -1,0 +1,59 @@
+{
+  "schema_version": "track12-documentation-consistency-review-1.0",
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "track": "cognitive-autopsy_20261107",
+  "issue": 116,
+  "role": "documentation_consistency",
+  "observer": "/root/support",
+  "reviewed_markdown_blob": "7cbd19f57d7fb7012819e8d5bec41972e2a919f0",
+  "initial_markdown_blob": "73313da58321f63325d3b903f92a1bbde255f904",
+  "companion_json_blob": "3554e1e32fd99873d353bdb523fad7ae4a120fea",
+  "scope": "Supplementary documentation consistency check against this reviewer's implementation lanes and known final source/review receipts; not a new source acceptance panel.",
+  "method": [
+    "Read the complete initial handoff Markdown and inspect all text changes in the corrected final blob.",
+    "Re-read exact final CAW09 source blob b56c09d461bc197e6c90451178c6389b79f3c52e to resolve witness and fingerprint scope.",
+    "Compare counts, final heads and retained results for CAW09, CAW12, BioScope and the reviewed original/corrected MEDEC and MedEinst audits against known exact receipts.",
+    "Check selected companion JSON fields for the corrected CAW09 result, counts, final references, admission and initial-red qualification."
+  ],
+  "findings": [
+    {
+      "id": "DOC-CAW09-WITNESS-SCOPE",
+      "initial_status": "open",
+      "initial_finding": "The initial handoff stated a cited supporting or contradicting witness as a general adapter requirement, although the independently checked matching-witness requirement belongs to the finite controlled-language baseline.",
+      "resolution": "Final table and prose distinguish the deterministic matching-witness check from a bound externally supplied semantic declaration. Semantic witness/truth and model execution remain unverified.",
+      "status": "resolved_by_document_inspection"
+    },
+    {
+      "id": "DOC-CAW09-OUTPUT-FINGERPRINT",
+      "initial_status": "open",
+      "initial_finding": "The initial input/output fingerprint wording could imply verification of an external model-output fingerprint; prediction rows instead bind claim/input/profile and the adapter produces a result fingerprint.",
+      "resolution": "Final prose specifies probability and claim/input/profile checks, declared model/calibration identity fields and an adapter-produced fingerprinted result. It explicitly withholds execution, calibration and semantic-truth claims.",
+      "status": "resolved_by_document_inspection"
+    }
+  ],
+  "confirmed": [
+    "The implementation counts sum to 232 focused tests and audit counts to 42 plus four parameter subtests; these are software validation counts, not independent scientific samples.",
+    "CAW09 has no retained executed initial red: its first local attempt did not start pytest after reset. Later fixture failure/pass is a separate cycle. CAW12 retains its original missing-module red and subsequent green evidence.",
+    "BioScope counts remain 22563 rows, 9535 sentence groups, 1019 declared tokens, 7043 answer spans and 3550 scope-cue spans, with three cross-token contexts and original-document/split/task admission held.",
+    "Original and corrected MEDEC remain distinct conditions with all correction/reference anomalies retained. Final guarded/typed replays and private artifact preservation are attributed to their authors.",
+    "Review completion is qualified as three agent roles with correlated-error and human/clinical limits. Full repository/hosted receiving and scientific admission remain open.",
+    "The document presents protected PR preservation and explicit #291 stacking, with no merge or integration claim. The final #304 handoff commit is distinguished from its pre-documentation head."
+  ],
+  "execution": {
+    "new_tests": 0,
+    "new_data_acquisitions": 0,
+    "new_model_calls": 0,
+    "new_source_edits": 0,
+    "new_experiment_or_native_engine_runs": 0
+  },
+  "disagreements": [],
+  "limitations": [
+    "This review checks documentation consistency, not independent empirical replication, legal interpretation or human clinical adjudication.",
+    "The HDC and FOLIO investigation details were checked for qualified scope and absence of global absence/admission claims; this reviewer did not reopen their inventories or payloads.",
+    "Companion JSON was checked for selected matching fields, not revalidated as a new general schema or benchmark.",
+    "Existing exact-source three-role panels remain the source-acceptance evidence; this supplementary review does not replace them."
+  ],
+  "disposition": "The two concrete documentation overclaims are resolved in the final bound Markdown and selected matching JSON. No remaining concrete inconsistency identified within the stated review scope."
+}

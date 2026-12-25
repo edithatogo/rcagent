@@ -1,0 +1,154 @@
+{
+  "schema_version": "track12-primary-permission-reassessment-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/dataset_admission",
+  "track": "cognitive-autopsy_20261107",
+  "issue": 116,
+  "requested_scope": "One bounded metadata/notice reassessment of NLI4CT and ProofWriter. Distinguish selected HF mirrors from author releases; do not infer data rights from code licences. No intended raw-data, heldout or model acquisition; no registry, study or code mutation.",
+  "overall": "No additional author training release is declared intake-ready by this reassessment. This is an evidence-not-established result for the inspected notices, not a claim that no permitted author release exists.",
+  "nli4ct": {
+    "selected_mirror": {
+      "repository": "araag2/SemEval_NLI4CT",
+      "revision": "75b856c3d91273bb9e3b1ac245c467e77eae9ace",
+      "state": "Existing mirror-specific licence/provenance hold remains; no equivalence to either author training archive established."
+    },
+    "author_candidates": [
+      {
+        "repository": "ai-systems/nli4ct",
+        "commit": "8e8e5fc506b916984011873403b9ea5ed6dd96c2",
+        "tree": "45947213615034f5449dfc0012394cc272bd73df",
+        "readme_blob": "b959b449a39311bd733bb60fd3668a775cba7333",
+        "tree_complete": true,
+        "tree_entries": 9,
+        "train_path": "training_data.zip",
+        "train_git_blob": "0569e6de002a0bacb1ff009b7ccbd34dd5e971fd",
+        "train_declared_bytes": 2373613,
+        "payload_acquired": false,
+        "archive_members_inspected": false
+      },
+      {
+        "repository": "ai-systems/Task-2-SemEval-2024",
+        "commit": "7f32fa6c7db43e577f22e9fc6c28eef1cc6d223e",
+        "tree": "ed29221fa1064093a07cc5b1e17ee3867714246e",
+        "readme_blob": "2be40778b856a290dcd0728bbbfe6f9e0db9f283",
+        "tree_complete": true,
+        "tree_entries": 9,
+        "train_path": "training_data.zip",
+        "train_git_blob": "ac3899e3cd920f75f87b209acd95300828443c54",
+        "train_declared_bytes": 2323461,
+        "payload_acquired": false,
+        "archive_members_inspected": false
+      }
+    ],
+    "actual_notices": [
+      "Both exact author READMEs advertise their own training_data.zip and point to the official site; neither gives a release-specific licence notice. No LICENSE/NOTICE/terms file appears in either complete nine-entry repository tree.",
+      "The 2023 paper's ethical Data Usage section discusses ClinicalTrials.gov attribution, retrieval date and modifications. That establishes provenance context but does not state a release-specific licence for the added NLI annotations.",
+      "An existing 2024 repository issue asks for licence details; it is open with zero comments. The issue's external request is not an author permission grant."
+    ],
+    "existing_issue": {
+      "url": "https://github.com/ai-systems/Task-2-SemEval-2024/issues/2",
+      "state": "open",
+      "comments": 0,
+      "created_at": "2026-08-30T16:56:45Z",
+      "author_association": "NONE",
+      "created_or_commented_by_this_reassessment": false
+    },
+    "official_site_attempt": {
+      "url": "https://sites.google.com/view/nli4ct/home",
+      "search_open": "unavailable",
+      "standard_https": "404"
+    },
+    "first_missing_prerequisite": "A primary permitted-use notice applicable to the exact selected annotations/training release. Training archives have distinct pinned Git identities, but embedded archive notices were not inspected, so no global assertion that terms do not exist is made.",
+    "intake_ready": false
+  },
+  "proofwriter": {
+    "selected_mirror": {
+      "repository": "tasksource/proofwriter",
+      "revision": "ee4d22d49b8486786cbc01c0b6f6f6266e56f3bd",
+      "readme_bytes": 1012,
+      "readme_complete": true,
+      "licence_declaration_present": false,
+      "identity_or_rights_equivalence_to_author_archive_established": false
+    },
+    "author_pointer": {
+      "paper": "https://aclanthology.org/2021.findings-acl.317/",
+      "url": "https://allenai.org/data/proofwriter",
+      "observed_redirect": "https://aristo-data-public.s3.amazonaws.com/proofwriter/proofwriter-dataset-V2020.12.3.zip",
+      "version_label": "V2020.12.3",
+      "complete_payload_sha256": null,
+      "complete_payload_identity_verified": false,
+      "train_only_member_identity_established": false
+    },
+    "related_primary_notice": {
+      "repository": "allenai/ruletaker",
+      "commit": "abaacec9364992eff5ec4555b837e20fee2f2ff0",
+      "readme_blob": "3e7a26e7f562638b6d5448b003ae4ec0534664a1",
+      "licence_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "readme_actually_read": true,
+      "licence_blob_metadata_only": true,
+      "notice_scope": "README's Apache-2.0 text describes that file/software; its dataset link is RuleTaker V2020.2.5. This does not explicitly bind a data licence to the different ProofWriter V2020.12.3 archive."
+    },
+    "actual_notices": [
+      "The exact selected HF card provides schema/split counts but no licence declaration.",
+      "The original paper identifies the author download URL and distinguishes original RuleTaker, regenerated CWA and OWA conditions; no release-specific licence statement was found in the paper text.",
+      "Current general Ai2 research/open-data statements were not substituted for archive-specific rights or used to qualify mirror provenance."
+    ],
+    "first_missing_prerequisite": "A release-specific data-permission notice bound to the author ProofWriter V2020.12.3 archive (or an independently licensed distinct author training release), followed by an exact OWA train-only member identity. Code/RuleTaker notices and a versioned download URL alone do not establish that qualification.",
+    "intake_ready": false
+  },
+  "unexpected_transfer": {
+    "status": "Disclosed scope error; stopped",
+    "description": "The author webpage URL redirected directly to a ZIP. The standard HTTPS metadata probe followed the redirect before checking response type. It read bounded response prefixes into memory. The first attempt raised a metadata-size-bound error; the second revealed the ZIP redirect and header. No further archive access followed.",
+    "attempts": [
+      {
+        "requested_url": "https://allenai.org/data/proofwriter",
+        "actual_response_body_bytes": 1000001,
+        "read_limit": 1000001,
+        "result": "metadata bound exceeded",
+        "final_url_recorded": false,
+        "response_headers_recorded": false,
+        "body_type": "Not retained by the first error handler; the same requested endpoint's later probe confirmed a direct ZIP redirect."
+      },
+      {
+        "requested_url": "https://allenai.org/data/proofwriter",
+        "actual_response_body_bytes": 2500001,
+        "read_limit": 2500001,
+        "result": "truncated ZIP response",
+        "status": 200,
+        "final_url": "https://aristo-data-public.s3.amazonaws.com/proofwriter/proofwriter-dataset-V2020.12.3.zip",
+        "body_type": "ZIP archive header and compressed prefix observed",
+        "complete_response_consumed": false
+      }
+    ],
+    "complete_archive_saved": false,
+    "archive_decompressed": false,
+    "dataset_records_parsed": 0,
+    "corpus_rows_logged": 0,
+    "compressed_prefix_or_binary_content_in_public_receipt": false,
+    "limitation": "Zero payload bytes is not claimed. The partial transport prefix is not a verified dataset identity or an admitted acquisition. No complete archive, train or heldout row parsing, model execution or evaluation occurred.",
+    "parent_notified": true,
+    "total_response_body_bytes_read": 3500002,
+    "total_basis": "1,000,001 plus 2,500,001 bytes read by the two capped urllib probes of the same author URL; not complete archive bytes and not a verified train or heldout member identity.",
+    "train_or_heldout_payload_byte_absence_claimed": false,
+    "tool_output_limit": "The second tool result included limited ZIP-header/compressed-byte excerpts. Those bytes are excluded from this sanitised public receipt; no decompressed records were printed.",
+    "stopped_after_discovery": true
+  },
+  "additional_access_limits": [
+    "No access gate accepted, credentials added, expenditure incurred or messages posted to dataset authors.",
+    "No generic inference engine, dataset runner, study restart, registry edit or repository code change.",
+    "Primary-source reassessment was bounded to the named mirror cards, author READMEs/trees, author-linked papers/site pointers and one existing licence-issue check, with the unintended download-endpoint transfers explicitly recorded above."
+  ],
+  "source_urls": [
+    "https://github.com/ai-systems/nli4ct/tree/8e8e5fc506b916984011873403b9ea5ed6dd96c2",
+    "https://github.com/ai-systems/Task-2-SemEval-2024/tree/7f32fa6c7db43e577f22e9fc6c28eef1cc6d223e",
+    "https://github.com/ai-systems/Task-2-SemEval-2024/issues/2",
+    "https://aclanthology.org/2023.emnlp-main.1041.pdf",
+    "https://huggingface.co/datasets/tasksource/proofwriter/blob/ee4d22d49b8486786cbc01c0b6f6f6266e56f3bd/README.md",
+    "https://aclanthology.org/2021.findings-acl.317.pdf",
+    "https://allenai.org/data/proofwriter",
+    "https://github.com/allenai/ruletaker/blob/abaacec9364992eff5ec4555b837e20fee2f2ff0/README.md"
+  ],
+  "actual_scope": "Primary documentation and metadata reads plus two unintended capped response-body reads from the ProofWriter author download endpoint. This was not an entirely metadata-only execution.",
+  "interpretation": "Permission has not been established from the inspected notices. This is an evidence gap, not a legal determination that use is prohibited or that no licensed release exists."
+}

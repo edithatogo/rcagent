@@ -1,0 +1,31 @@
+{
+  "schema_version": "caw13-three-role-panel-1.0",
+  "date": "2026-12-20",
+  "source_revision": "c9c4944e808618b539457085d39500cff73a3fa9",
+  "tested_blobs": {
+    "tools/cognitive_autopsy_risk_framing.py": "8f44693c3844186f32052db1f8d53f63dd8e9041",
+    "tests/test_cognitive_autopsy_risk_framing.py": "d058e5d818c5134771dfe58ec94a1fbf31688293"
+  },
+  "role_assignments": {
+    "acceptance": "/root/scoring",
+    "evidence_integrity": "/root/support",
+    "safety_privacy": "/root/dataset_admission"
+  },
+  "review_blobs": {
+    "acceptance.json": "5da6c6fc3524f591a909fe663f1c27383338230a",
+    "evidence-integrity.json": "41667e44878a5b28c9abb1e47adf31e63037ea77",
+    "safety-privacy.json": "70eefe48191121b0dee12d05c76f3c940372a3ad",
+    "acceptance-typing-addendum.json": "7b029fd4d68230571a78ad8cc628ccf0b9de0e16",
+    "evidence-integrity-typing-addendum.json": "a0898ebd18dc92cd87ed4f27bffa5ea9e704d080",
+    "safety-privacy-typing-addendum.json": "3c18e702e2b1464db3ea063584efdf84cb1a0de0"
+  },
+  "publication": "Original reviewer-authored blobs and follow-ups published byte-for-byte; no rewriting of role conclusions.",
+  "unresolved_source_findings": [],
+  "disagreement": [],
+  "validation_receipt": "validation-strict-20261220.json",
+  "chronology": "Initial reviews inspect f88468b2. Addenda inspect the only subsequent source change at c9c4944. The final strict and seeded focused execution are separately attributed to /root; earlier pending-status statements remain historical.",
+  "review_class": "agent; not independent human or clinical adjudication",
+  "shared_context_limit": "Agents may share correlated errors; review roles do not establish statistical independence.",
+  "receiving_gate": "Full repository suite, local Gitleaks and current-head hosted receiving not passed by this panel.",
+  "scientific_gate": "No model execution, empirical framing effect, independent family precision, action optimality or clinical benefit established."
+}

@@ -1,5 +1,9 @@
 # HEAPS implementation plan
 
+The current instruction authorises H6 synthetic implementation, three-role agent review and publication of implementation PRs. Merging, integration, receiving verification and branch pruning remain with the other agents. Historical H4 merge authority below does not extend this lane. [H5 reconciliation](./h5-reconciliation-20261220.md) records the delivered public-interface qualification at final source `460e1ce3167f1d20d48543ce54364a3b2fa56a0e`; its final-source check timing and cancelled offline scans remain explicit. Current authorised local instruments and practice observations remain unavailable; [current source alignment](./h6-source-alignment-20261220.md) preserves precise blockers.
+
+## Historical H4 authority
+
 The user explicitly authorised **H4 implementation, pull request, passing Actions and merge** on 17 November 2026 (Australia/Brisbane). Continue automatically through the owned implementation, independent agent review, bounded rework and hosted verification; do not ask for routine approval. Record each recommendation and its evidence. H2/H3 prerequisites and H4 implementation are now integrated through PR #142; the observed acceptance records the tested source, required checks and actual merge. Portfolio numbering and other owners' runtime work remain separate. The safe default is a synthetic preparation packet with unresolved authority and unsupported claims visible.
 
 ## P0 — Planning increment
@@ -44,7 +48,7 @@ Entry: H1 receipt. No production assembly code is needed to design expected resu
 - [x] H3.5: an independent verifier freezes synthetic source records and expected positive/negative/revision outcomes, including all catalogue cases and an explicit finite denominator.
 - [x] H3.6: checkpoint: agent review of schema compatibility, migration/rollback, empty/all-abstain behaviour and fixtures; record H3 contract/fixture hashes.
 
-H3 evidence: [frozen contract](./h3-contract.md), [phase receipt](./h3.md), [independent oracle](../../../tests/fixtures/heaps/oracle.json) and [integrated review](./h2-h3-review.md). All 25 catalogue cases have 38 frozen variants; 101 structural/design tests passed. The original H3 design execution fields remain historical not_run entries; actual H4 execution is recorded separately. H5 remains unaccepted. The full local repository gate remains failed with the documented socket restriction.
+H3 evidence: [frozen contract](./h3-contract.md), [phase receipt](./h3.md), [independent oracle](../../../tests/fixtures/heaps/oracle.json) and [integrated review](./h2-h3-review.md). All 25 catalogue cases have 38 frozen variants; 101 structural/design tests passed. The original H3 design execution fields remain historical not_run entries; actual H4 execution is recorded separately. At the historical H3 checkpoint, H5 remained unaccepted; its current bounded delivery is reconciled below. The full local repository gate at that checkpoint remained failed with the documented socket restriction.
 
 ## H4 — Deterministic synthetic review packet
 
@@ -63,23 +67,27 @@ H4 evidence: [original checkpoint](./h4.md), [hosted review repairs](./h4-hosted
 
 Entry: H4 packet, frozen H3 expectations and reproducible exact-revision command.
 
-- [ ] H5.1: execute positive/negative/revision controls against the real interface and subprocess entry point; check outcomes independently of producer helpers.
-- [ ] H5.2: exercise meaningful generated properties: object-key invariance, preserved meaningful ordering, changed hashes/stale approvals after canonical array changes, duplicate source identity, mutation/tampering, forbidden non-synthetic input and deterministic replay.
-- [ ] H5.3: show unsupported findings, absent participation, missing policy/calendar dates and unverified templates remain explicit; do not convert validation failures into generic success or clinical verdicts.
-- [ ] H5.4: run all applicable strict repository gates; preserve zero allowances and required coverage/security/conformance. An absent, queued or unavailable check is not a pass.
-- [ ] H5.5: coordinator reconciles exact source, review and hosted evidence, integrates in the owned sequence and records the accepted scope. Packaging/release remains separately authorised.
-- [ ] H5.6: checkpoint: complete a clean reproduction, failure/disagreement log and engineering handoff. State synthetic-only scope and leave clinical/operational claims unqualified.
+- [x] H5.1: execute positive/negative/revision controls against the real interface and subprocess entry point; check outcomes independently of producer helpers.
+- [x] H5.2: exercise meaningful generated properties: object-key invariance, preserved meaningful ordering, changed hashes/stale approvals after canonical array changes, duplicate source identity, mutation/tampering, forbidden non-synthetic input and deterministic replay.
+- [x] H5.3: show unsupported findings, absent participation, missing policy/calendar dates and unverified templates remain explicit; do not convert validation failures into generic success or clinical verdicts.
+- [x] H5.4: run all applicable strict repository gates; preserve zero allowances and required coverage/security/conformance. An absent, queued or unavailable check is not a pass.
+- [x] H5.5: coordinator reconciles exact source, review and hosted evidence, integrates in the owned sequence and records the accepted scope. Packaging/release remains separately authorised.
+- [x] H5.6: checkpoint: complete a clean reproduction, failure/disagreement log and engineering handoff. State synthetic-only scope and leave clinical/operational claims unqualified.
+
+H5 completion here refers to the observed historical bounded synthetic delivery in [H5 reconciliation](./h5-reconciliation-20261220.md). No new receiving verification is performed by this increment. The new H6 report changes require their own source validation and review; historical H5 passes are not relabelled.
 
 ## H6 — Local instrument alignment and conditional practice evaluation
 
 H6.1 source preparation can run after H1, in parallel with engineering, using an available authorised route. H6 acceptance requires H5 and the applicable local evidence.
 
-- [ ] H6.1: obtain/inspect the authorised current blank HEAPS instrument and local procedure, record version/effective status, rights, local roles and mapping gaps; keep restricted bytes outside this public repository.
-- [ ] H6.2: after H5, reconcile every required field and workflow step against that instrument; record deviations and locally authorised disposition before claiming CHHHS conformity.
-- [ ] H6.3: verify existing authority for the exact proposed data/use boundary; a synthetic receipt or agent panel is not clinical, cultural, legal or organisational authority.
-- [ ] H6.4: only within that authority, evaluate in a bounded shadow workflow with frozen endpoints: material omissions/unsupported assertions, reviewer correction effort, concern fidelity, workload, escalation reliability and action follow-through.
-- [ ] H6.5: measure action implementation separately from outcomes/balancing effects; record limitations and do not infer patient benefit from report completeness.
-- [ ] H6.6: checkpoint: accountable local review of conformity, measured effects, residual risks and any operational scope. If authority/instrument is unavailable, retain the synthetic product and exact resume cursor.
+- [!] H6.1: obtain/inspect the authorised current blank HEAPS instrument and local procedure, record version/effective status, rights, local roles and mapping gaps; keep restricted bytes outside this public repository.
+- [!] H6.2: after H5, reconcile every required field and workflow step against that instrument; record deviations and locally authorised disposition before claiming CHHHS conformity.
+- [!] H6.3: verify existing authority for the exact proposed data/use boundary; a synthetic receipt or agent panel is not clinical, cultural, legal or organisational authority.
+- [~] H6.4: only within that authority, evaluate in a bounded shadow workflow with frozen endpoints: material omissions/unsupported assertions, reviewer correction effort, concern fidelity, workload, escalation reliability and action follow-through.
+- [~] H6.5: measure action implementation separately from outcomes/balancing effects; record limitations and do not infer patient benefit from report completeness.
+- [!] H6.6: checkpoint: accountable local review of conformity, measured effects, residual risks and any operational scope. If authority/instrument is unavailable, retain the synthetic product and exact resume cursor.
+
+H6 synthetic implementation: the existing report now exposes canonical author/role attribution, participant-linked accounts/responses/disagreements and missing per-finding/action context. The [bounded shadow scorer](../../../evaluation/heaps/h6-shadow-protocol.md) retains all attempts and separate omission, claim, concern, effort, workload, escalation and action-measure denominators. This is software preparation and synthetic arithmetic; H6.1–H6.3/H6.6 remain blocked on the controlled local evidence and authority identified above. Actual operational H6.4/H6.5 measurements have not been performed. [The implementation and three-role review receipt](./h6-implementation-review-20261220.md) records passing focused controls, 591 HEAPS regressions and the incomplete full repository gate; publication is not receiving or operational acceptance.
 
 ## Optional later capabilities
 
@@ -89,4 +97,4 @@ H6.1 source preparation can run after H1, in parallel with engineering, using an
 
 ## Rollback and resume
 
-Revert only the affected profile/adapter change through a normal commit; preserve original cases, sources and failed receipts. A material source or template change invalidates the affected mapping/approval, not unrelated evidence preparation. A failed optional component falls back to the last qualified deterministic packet. H2/H3 and H4 are integrated through PR #142 at `006d98cb60c72143b0517f0e7a446641642ddd5a`, after required hosted success. H5 independent qualification and handoff is the next implementation stage. Preserve the frozen H3 contracts and oracle and record actual H4 results separately. H1 historical findings remain; H4 must enforce its own admission boundary. Shared portfolio registration remains separate from this authorised PR integration. No operational authority is inferred.
+Revert only the affected profile/adapter change through a normal commit; preserve original cases, sources and failed receipts. A material source or template change invalidates the affected mapping/approval, not unrelated evidence preparation. A failed optional component falls back to the last qualified deterministic packet. H2/H3 and H4 are integrated through PR #142 at `006d98cb60c72143b0517f0e7a446641642ddd5a`, after required hosted success. H5 bounded qualification is historically delivered; H6 synthetic preparation is the current implementation stage. Preserve the frozen H3 contracts and oracle and record actual H4 results separately. H1 historical findings remain; H4 must enforce its own admission boundary. Shared portfolio registration remains separate from this authorised PR integration. No operational authority is inferred.

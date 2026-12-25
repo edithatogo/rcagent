@@ -1,0 +1,2690 @@
+{
+  "analysis_kind": "post_hoc_visible_development",
+  "authored_oracle_reasoning": {
+    "analysis_kind": "post_hoc_frozen_observation_reanalysis",
+    "analysis_scope": "oracle_input_d3_temporal_reasoning",
+    "attempts": 42,
+    "case_count": 14,
+    "clinical_qualification": "none",
+    "comparison_fingerprint": "sha256:22c18599b624d6f0008cd0074b4d7611c6c90d4c5a50a5a1d1f91cd7de09ffa6",
+    "declared_families": 1,
+    "limitations": [
+      "Original comparators are replayed unchanged; the new report is not a new experiment or held-out evaluation.",
+      "Useful coverage means correct supplied known slots divided by all eligible known slots; it does not measure discovered events.",
+      "Unknown overclaims count admitted explicit answers to unknown references, not a calibrated confidence or semantic-truth measure.",
+      "Failed, timed-out, invalid and abstained attempts retain their original denominators and state counts.",
+      "Declared grouping and byte consistency do not prove independent families or absence of training contamination.",
+      "Labelled errors are not automatically material clinical errors or findings about care."
+    ],
+    "manifest_fingerprint": "sha256:e1ae7784ab4b78b4f9a556e49c91ed5b17ada10c8ef17bcbd70d13d67eb1cb1e",
+    "new_model_calls": 0,
+    "new_statistical_fits": 0,
+    "observations_fingerprint": "sha256:a78488bc185de3380bb5537d79e8f51ea74f5a41344742495a6811da7751fd9f",
+    "original_execution_authenticated": false,
+    "paired_differences": [
+      {
+        "case_count": 14,
+        "cases_with_defined_difference": 13,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "f001": 0.0
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "candidate",
+        "mean_case_difference": 0.0,
+        "mean_family_difference": 0.0,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "candidate_plus_symbolic",
+        "seed": 227,
+        "undefined_case_ids": [
+          "c004"
+        ],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 14,
+        "cases_with_defined_difference": 13,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "f001": 0.6923076923076923
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "candidate",
+        "mean_case_difference": 0.6923076923076923,
+        "mean_family_difference": 0.6923076923076923,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "rules",
+        "seed": 227,
+        "undefined_case_ids": [
+          "c004"
+        ],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 14,
+        "cases_with_defined_difference": 13,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "f001": 0.6923076923076923
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "candidate_plus_symbolic",
+        "mean_case_difference": 0.6923076923076923,
+        "mean_family_difference": 0.6923076923076923,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "rules",
+        "seed": 227,
+        "undefined_case_ids": [
+          "c004"
+        ],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      }
+    ],
+    "receipt_fingerprint": "sha256:92d99508145e9ed4c093d8ec90723288000c175cf51e5b985391afcb21c8d726",
+    "same_predictions_verified": true,
+    "schema_version": "timeline-analysis-1.0",
+    "scores": {
+      "candidate": {
+        "accuracy_answered_only": 0.5,
+        "accuracy_full_denominator": 0.3076923076923077,
+        "answered_known": 8,
+        "attempts": 14,
+        "cases_with_labelled_error": 5,
+        "correct_known": 4,
+        "coverage": 0.6153846153846154,
+        "eligible_known": 13,
+        "incorrect_answered_known": 4,
+        "states": {
+          "abstained": 1,
+          "completed": 10,
+          "failed": 1,
+          "invalid": 1,
+          "timeout": 1
+        },
+        "unanswered_known": 5,
+        "unknown_overclaims": 1,
+        "unknown_targets": 1,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 0,
+          "completed": 1,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.3076923076923077
+      },
+      "candidate_plus_symbolic": {
+        "accuracy_answered_only": 1.0,
+        "accuracy_full_denominator": 0.3076923076923077,
+        "answered_known": 4,
+        "attempts": 14,
+        "cases_with_labelled_error": 0,
+        "correct_known": 4,
+        "coverage": 0.3076923076923077,
+        "eligible_known": 13,
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 7,
+          "completed": 4,
+          "failed": 1,
+          "invalid": 1,
+          "timeout": 1
+        },
+        "unanswered_known": 9,
+        "unknown_overclaims": 0,
+        "unknown_targets": 1,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 1,
+          "completed": 0,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.3076923076923077
+      },
+      "rules": {
+        "accuracy_answered_only": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "answered_known": 13,
+        "attempts": 14,
+        "cases_with_labelled_error": 0,
+        "correct_known": 13,
+        "coverage": 1.0,
+        "eligible_known": 13,
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 14,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "unanswered_known": 0,
+        "unknown_overclaims": 0,
+        "unknown_targets": 1,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 0,
+          "completed": 1,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 1.0
+      }
+    },
+    "temporal_metrics": {
+      "candidate": {
+        "correct_inconsistency_classifications": 0,
+        "false_order_claims": 5,
+        "inconsistency_detection_recall": 0.0,
+        "inconsistency_targets": 1,
+        "incorrect_inconsistency_classifications": 0,
+        "order_claims_on_inconsistent_reference": 1,
+        "order_claims_on_unknown_reference": 1,
+        "query_targets": 14,
+        "scope": "Admitted source-bound order labels only; invalid output is retained by the comparator and is not interpreted as a temporal claim."
+      },
+      "candidate_plus_symbolic": {
+        "correct_inconsistency_classifications": 0,
+        "false_order_claims": 0,
+        "inconsistency_detection_recall": 0.0,
+        "inconsistency_targets": 1,
+        "incorrect_inconsistency_classifications": 0,
+        "order_claims_on_inconsistent_reference": 0,
+        "order_claims_on_unknown_reference": 0,
+        "query_targets": 14,
+        "scope": "Admitted source-bound order labels only; invalid output is retained by the comparator and is not interpreted as a temporal claim."
+      },
+      "rules": {
+        "correct_inconsistency_classifications": 1,
+        "false_order_claims": 0,
+        "inconsistency_detection_recall": 1.0,
+        "inconsistency_targets": 1,
+        "incorrect_inconsistency_classifications": 0,
+        "order_claims_on_inconsistent_reference": 0,
+        "order_claims_on_unknown_reference": 0,
+        "query_targets": 14,
+        "scope": "Admitted source-bound order labels only; invalid output is retained by the comparator and is not interpreted as a temporal claim."
+      }
+    },
+    "unmeasured": {
+      "calibration": "These slot/order ledgers do not supply admitted calibrated probabilities.",
+      "clinical_risk_thresholds": "No held-out clinical calibration or acceptable-risk threshold is established.",
+      "interval_equivalence": "Slot correctness and D2 partial order do not establish full Allen interval equivalence.",
+      "material_errors": "No independently adjudicated case-level material-error labels supplied.",
+      "reviewer_correction_seconds": "No observed reviewer correction measurements supplied.",
+      "source_retraction": "D2 supports source-version clock amendments, not an explicit retracted-source state."
+    }
+  },
+  "authored_prediction_provenance": "Injected authored observations, not a learned-model experiment.",
+  "clinical_qualification": "none",
+  "clock_extraction": {
+    "analysis_kind": "post_hoc_frozen_observation_reanalysis",
+    "analysis_scope": "source_bound_labelled_slots",
+    "attempts": 72,
+    "case_count": 12,
+    "clinical_qualification": "none",
+    "comparison_fingerprint": "sha256:ffc9dff300d061915cc2190b0a08006406b02fb98638bd8dedf1c2c851c9dcc1",
+    "declared_families": 1,
+    "limitations": [
+      "Original comparators are replayed unchanged; the new report is not a new experiment or held-out evaluation.",
+      "Useful coverage means correct supplied known slots divided by all eligible known slots; it does not measure discovered events.",
+      "Unknown overclaims count admitted explicit answers to unknown references, not a calibrated confidence or semantic-truth measure.",
+      "Failed, timed-out, invalid and abstained attempts retain their original denominators and state counts.",
+      "Declared grouping and byte consistency do not prove independent families or absence of training contamination.",
+      "Labelled errors are not automatically material clinical errors or findings about care."
+    ],
+    "manifest_fingerprint": "sha256:83096b9c3dd0e58618a9fa79f1e071733f15e203aa7f6221b34cfd6fe25a984d",
+    "new_model_calls": 0,
+    "new_statistical_fits": 0,
+    "observations_fingerprint": "sha256:506d3f894062bd0adce0210cabcd79022ee098cbe0f4d9453d02ac1ea2949a22",
+    "original_execution_authenticated": false,
+    "paired_differences": [
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.9305555555555555
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "abstain-control",
+        "mean_case_difference": 0.9305555555555555,
+        "mean_family_difference": 0.9305555555555555,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "gliner25-small",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.25
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "abstain-control",
+        "mean_case_difference": 0.25,
+        "mean_family_difference": 0.25,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "linkage-rules",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.0
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "abstain-control",
+        "mean_case_difference": 0.0,
+        "mean_family_difference": 0.0,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "qwen35-08b-generator",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.3333333333333333
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "abstain-control",
+        "mean_case_difference": 0.3333333333333333,
+        "mean_family_difference": 0.3333333333333333,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "qwen35-08b-generator-native-v2",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.75
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "abstain-control",
+        "mean_case_difference": 0.75,
+        "mean_family_difference": 0.75,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "tfidf-logistic",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": -0.6805555555555555
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "gliner25-small",
+        "mean_case_difference": -0.6805555555555555,
+        "mean_family_difference": -0.6805555555555555,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "linkage-rules",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": -0.9305555555555555
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "gliner25-small",
+        "mean_case_difference": -0.9305555555555555,
+        "mean_family_difference": -0.9305555555555555,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "qwen35-08b-generator",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": -0.5972222222222222
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "gliner25-small",
+        "mean_case_difference": -0.5972222222222222,
+        "mean_family_difference": -0.5972222222222222,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "qwen35-08b-generator-native-v2",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": -0.18055555555555555
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "gliner25-small",
+        "mean_case_difference": -0.18055555555555555,
+        "mean_family_difference": -0.18055555555555555,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "tfidf-logistic",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": -0.25
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "linkage-rules",
+        "mean_case_difference": -0.25,
+        "mean_family_difference": -0.25,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "qwen35-08b-generator",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.08333333333333333
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "linkage-rules",
+        "mean_case_difference": 0.08333333333333333,
+        "mean_family_difference": 0.08333333333333333,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "qwen35-08b-generator-native-v2",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.5
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "linkage-rules",
+        "mean_case_difference": 0.5,
+        "mean_family_difference": 0.5,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "tfidf-logistic",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.3333333333333333
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "qwen35-08b-generator",
+        "mean_case_difference": 0.3333333333333333,
+        "mean_family_difference": 0.3333333333333333,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "qwen35-08b-generator-native-v2",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.75
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "qwen35-08b-generator",
+        "mean_case_difference": 0.75,
+        "mean_family_difference": 0.75,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "tfidf-logistic",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 12,
+        "cases_with_defined_difference": 12,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "authored-test-wording": 0.4166666666666667
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "qwen35-08b-generator-native-v2",
+        "mean_case_difference": 0.4166666666666667,
+        "mean_family_difference": 0.4166666666666667,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "tfidf-logistic",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      }
+    ],
+    "receipt_fingerprint": "sha256:7d9f2c2b068a7f9313d1689f3b5e5f48a942df15bf1e7fc90362590b62cef1b6",
+    "same_predictions_verified": false,
+    "schema_version": "timeline-analysis-1.0",
+    "scores": {
+      "abstain-control": {
+        "accuracy_answered_only": null,
+        "accuracy_full_denominator": 0.0,
+        "answered_known": 0,
+        "attempts": 12,
+        "cases_with_labelled_error": 0,
+        "correct_known": 0,
+        "coverage": 0.0,
+        "eligible_known": 29,
+        "fields": {
+          "actor": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "assertion": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "availability_time": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": 0.0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": 0.0,
+            "eligible_known": 9,
+            "unanswered_known": 9,
+            "unknown_overclaims": 0,
+            "unknown_targets": 3
+          },
+          "event_time": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": 0.0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": 0.0,
+            "eligible_known": 8,
+            "unanswered_known": 8,
+            "unknown_overclaims": 0,
+            "unknown_targets": 4
+          },
+          "order": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "recording_time": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": 0.0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": 0.0,
+            "eligible_known": 12,
+            "unanswered_known": 12,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          }
+        },
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 12,
+          "completed": 0,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "unanswered_known": 29,
+        "unknown_overclaims": 0,
+        "unknown_targets": 7,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 7,
+          "completed": 0,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.0
+      },
+      "gliner25-small": {
+        "accuracy_answered_only": 1.0,
+        "accuracy_full_denominator": 0.9310344827586207,
+        "answered_known": 27,
+        "attempts": 12,
+        "cases_with_labelled_error": 3,
+        "correct_known": 27,
+        "coverage": 0.9310344827586207,
+        "eligible_known": 29,
+        "fields": {
+          "actor": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "assertion": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "availability_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.7777777777777778,
+            "answered_known": 7,
+            "correct_known": 7,
+            "coverage": 0.7777777777777778,
+            "eligible_known": 9,
+            "unanswered_known": 2,
+            "unknown_overclaims": 2,
+            "unknown_targets": 3
+          },
+          "event_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 1.0,
+            "answered_known": 8,
+            "correct_known": 8,
+            "coverage": 1.0,
+            "eligible_known": 8,
+            "unanswered_known": 0,
+            "unknown_overclaims": 1,
+            "unknown_targets": 4
+          },
+          "order": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "recording_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 1.0,
+            "answered_known": 12,
+            "correct_known": 12,
+            "coverage": 1.0,
+            "eligible_known": 12,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          }
+        },
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 12,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "unanswered_known": 2,
+        "unknown_overclaims": 3,
+        "unknown_targets": 7,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 0,
+          "completed": 7,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.9310344827586207
+      },
+      "linkage-rules": {
+        "accuracy_answered_only": 1.0,
+        "accuracy_full_denominator": 0.3103448275862069,
+        "answered_known": 9,
+        "attempts": 12,
+        "cases_with_labelled_error": 0,
+        "correct_known": 9,
+        "coverage": 0.3103448275862069,
+        "eligible_known": 29,
+        "fields": {
+          "actor": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "assertion": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "availability_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.3333333333333333,
+            "answered_known": 3,
+            "correct_known": 3,
+            "coverage": 0.3333333333333333,
+            "eligible_known": 9,
+            "unanswered_known": 6,
+            "unknown_overclaims": 0,
+            "unknown_targets": 3
+          },
+          "event_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.375,
+            "answered_known": 3,
+            "correct_known": 3,
+            "coverage": 0.375,
+            "eligible_known": 8,
+            "unanswered_known": 5,
+            "unknown_overclaims": 0,
+            "unknown_targets": 4
+          },
+          "order": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "recording_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.25,
+            "answered_known": 3,
+            "correct_known": 3,
+            "coverage": 0.25,
+            "eligible_known": 12,
+            "unanswered_known": 9,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          }
+        },
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 9,
+          "completed": 3,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "unanswered_known": 20,
+        "unknown_overclaims": 0,
+        "unknown_targets": 7,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 7,
+          "completed": 0,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.3103448275862069
+      },
+      "qwen35-08b-generator": {
+        "accuracy_answered_only": null,
+        "accuracy_full_denominator": 0.0,
+        "answered_known": 0,
+        "attempts": 12,
+        "cases_with_labelled_error": 0,
+        "correct_known": 0,
+        "coverage": 0.0,
+        "eligible_known": 29,
+        "fields": {
+          "actor": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "assertion": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "availability_time": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": 0.0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": 0.0,
+            "eligible_known": 9,
+            "unanswered_known": 9,
+            "unknown_overclaims": 0,
+            "unknown_targets": 3
+          },
+          "event_time": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": 0.0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": 0.0,
+            "eligible_known": 8,
+            "unanswered_known": 8,
+            "unknown_overclaims": 0,
+            "unknown_targets": 4
+          },
+          "order": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "recording_time": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": 0.0,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": 0.0,
+            "eligible_known": 12,
+            "unanswered_known": 12,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          }
+        },
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 12,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "unanswered_known": 29,
+        "unknown_overclaims": 0,
+        "unknown_targets": 7,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 7,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.0
+      },
+      "qwen35-08b-generator-native-v2": {
+        "accuracy_answered_only": 1.0,
+        "accuracy_full_denominator": 0.41379310344827586,
+        "answered_known": 12,
+        "attempts": 12,
+        "cases_with_labelled_error": 0,
+        "correct_known": 12,
+        "coverage": 0.41379310344827586,
+        "eligible_known": 29,
+        "fields": {
+          "actor": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "assertion": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "availability_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.4444444444444444,
+            "answered_known": 4,
+            "correct_known": 4,
+            "coverage": 0.4444444444444444,
+            "eligible_known": 9,
+            "unanswered_known": 5,
+            "unknown_overclaims": 0,
+            "unknown_targets": 3
+          },
+          "event_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.5,
+            "answered_known": 4,
+            "correct_known": 4,
+            "coverage": 0.5,
+            "eligible_known": 8,
+            "unanswered_known": 4,
+            "unknown_overclaims": 0,
+            "unknown_targets": 4
+          },
+          "order": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "recording_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.3333333333333333,
+            "answered_known": 4,
+            "correct_known": 4,
+            "coverage": 0.3333333333333333,
+            "eligible_known": 12,
+            "unanswered_known": 8,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          }
+        },
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 4,
+          "failed": 0,
+          "invalid": 8,
+          "timeout": 0
+        },
+        "unanswered_known": 17,
+        "unknown_overclaims": 0,
+        "unknown_targets": 7,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 0,
+          "invalid": 7,
+          "timeout": 0
+        },
+        "useful_coverage": 0.41379310344827586
+      },
+      "tfidf-logistic": {
+        "accuracy_answered_only": 1.0,
+        "accuracy_full_denominator": 0.7586206896551724,
+        "answered_known": 22,
+        "attempts": 12,
+        "cases_with_labelled_error": 1,
+        "correct_known": 22,
+        "coverage": 0.7586206896551724,
+        "eligible_known": 29,
+        "fields": {
+          "actor": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "assertion": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "availability_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.7777777777777778,
+            "answered_known": 7,
+            "correct_known": 7,
+            "coverage": 0.7777777777777778,
+            "eligible_known": 9,
+            "unanswered_known": 2,
+            "unknown_overclaims": 0,
+            "unknown_targets": 3
+          },
+          "event_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.75,
+            "answered_known": 6,
+            "correct_known": 6,
+            "coverage": 0.75,
+            "eligible_known": 8,
+            "unanswered_known": 2,
+            "unknown_overclaims": 1,
+            "unknown_targets": 4
+          },
+          "order": {
+            "accuracy_answered_only": null,
+            "accuracy_full_denominator": null,
+            "answered_known": 0,
+            "correct_known": 0,
+            "coverage": null,
+            "eligible_known": 0,
+            "unanswered_known": 0,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          },
+          "recording_time": {
+            "accuracy_answered_only": 1.0,
+            "accuracy_full_denominator": 0.75,
+            "answered_known": 9,
+            "correct_known": 9,
+            "coverage": 0.75,
+            "eligible_known": 12,
+            "unanswered_known": 3,
+            "unknown_overclaims": 0,
+            "unknown_targets": 0
+          }
+        },
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 3,
+          "completed": 9,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "unanswered_known": 7,
+        "unknown_overclaims": 1,
+        "unknown_targets": 7,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 2,
+          "completed": 5,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.7586206896551724
+      }
+    },
+    "temporal_metrics": null,
+    "unmeasured": {
+      "calibration": "These slot/order ledgers do not supply admitted calibrated probabilities.",
+      "clinical_risk_thresholds": "No held-out clinical calibration or acceptable-risk threshold is established.",
+      "interval_equivalence": "Slot correctness and D2 partial order do not establish full Allen interval equivalence.",
+      "material_errors": "No independently adjudicated case-level material-error labels supplied.",
+      "reviewer_correction_seconds": "No observed reviewer correction measurements supplied.",
+      "source_retraction": "D2 supports source-version clock amendments, not an explicit retracted-source state."
+    }
+  },
+  "document_ingestion": {
+    "authored_style_families": 1,
+    "cases": 6,
+    "condition_rows": 18,
+    "family_interval_95": null,
+    "interval_unavailable_reason": "fewer_than_two_declared_families",
+    "limitations": [
+      "Visible authored development cases; not clinical or general document qualification.",
+      "Strict flat text DocLang export only. Unsupported groups/tables/order structures remain failures in the full denominator.",
+      "Whitespace-only paragraph reconstruction; no character, punctuation, clock or reading-order repair.",
+      "Derivative evidence supports its own bytes, not original-document transcription correctness or event truth.",
+      "Unknown abstention is not recovered known information; no calibrated threshold or independent-family confidence interval."
+    ],
+    "new_document_or_parser_execution": false,
+    "paired_differences": [
+      {
+        "case_count": 6,
+        "cases_with_defined_difference": 6,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "one-authored-document-style": 0.0
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "docling-500m",
+        "mean_case_difference": 0.0,
+        "mean_family_difference": 0.0,
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "native-pdfium",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 6,
+        "cases_with_defined_difference": 6,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "one-authored-document-style": 0.0
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "docling-500m",
+        "mean_case_difference": 0.0,
+        "mean_family_difference": 0.0,
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "original-text",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 6,
+        "cases_with_defined_difference": 6,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "one-authored-document-style": 0.0
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "native-pdfium",
+        "mean_case_difference": 0.0,
+        "mean_family_difference": 0.0,
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "original-text",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      }
+    ],
+    "scope": "Retained Track19 page-to-parser development ablation; original/native/Docling inputs, same downstream parser.",
+    "summaries_retained_unchanged": {
+      "docling-500m": {
+        "character_edits": 0,
+        "eligible_cases": 6,
+        "exact_transcription_cases": 6,
+        "known_correct": 23,
+        "known_recovery_loss_from_original": 0,
+        "known_slots": 23,
+        "measured_reference_characters": 621,
+        "parsed_cases": 6,
+        "unknown_abstained": 7,
+        "unknown_slots": 7
+      },
+      "native-pdfium": {
+        "character_edits": 0,
+        "eligible_cases": 6,
+        "exact_transcription_cases": 6,
+        "known_correct": 23,
+        "known_recovery_loss_from_original": 0,
+        "known_slots": 23,
+        "measured_reference_characters": 621,
+        "parsed_cases": 6,
+        "unknown_abstained": 7,
+        "unknown_slots": 7
+      },
+      "original-text": {
+        "character_edits": 0,
+        "eligible_cases": 6,
+        "exact_transcription_cases": 6,
+        "known_correct": 23,
+        "known_recovery_loss_from_original": 0,
+        "known_slots": 23,
+        "measured_reference_characters": 621,
+        "parsed_cases": 6,
+        "unknown_abstained": 7,
+        "unknown_slots": 7
+      }
+    }
+  },
+  "frontier_model_substitution": null,
+  "gold_endpoint_relation_typing": {
+    "calibration_scope": "Original descriptive Brier, log loss and ECE only; no risk threshold selected or clinically calibrated.",
+    "cluster_definition": "Exact document unit after selected title/text/ID separation; shared topics, paraphrases and pretrained contamination are unmeasured.",
+    "cross_split_exact_shared_identifiers": {
+      "document_id_sha256": 0,
+      "raw_row_sha256": 0,
+      "sentences_sha256": 0,
+      "title_sha256": 0
+    },
+    "new_post_hoc_paired_analysis": [
+      {
+        "case_count": 32,
+        "cases_with_defined_difference": 32,
+        "declared_family_count": 32,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 32,
+        "family_differences": {
+          "0d438f041742591fc7b4b4f3a8e50d4ac41476e8fcfb702eb7b6f0ecc7b04ddb": 0.2036775106082037,
+          "10729ef051f4c5f2258eb2cf473516fc57efd042333604c94999422c5df0764b": 0.4,
+          "10d997798cf004fc14911bbf4fe3ecbcfa9123084ba658e50a28eeef9f275f2e": 0.26912181303116145,
+          "12528bdf0a71cf1ab01990a2734cdf37dc208a731ef1a24a06ce7f3ef8da351a": 0.058823529411764705,
+          "26f7ebc34fcbf8f302b0445f986f31ce1bb9be6fe8223973d5ff8c4d28b04724": 0.1678832116788321,
+          "2ffe74fbfac2816cc0f48c36777d2d621c9135d04cda6dce5a0d801df76c1329": -0.06818181818181818,
+          "37cb0ab0b49b624a51874b498db0d7a4bb7ffdf5445d0ac568c7210d7cdc6879": -0.21691678035470668,
+          "401b53c5bba9a2009e9daeb05cd9eac579454aff4b88a922fadb5b224e8edc48": -0.0035103115401491883,
+          "452106e1ab7a03c2ed9d8dd48e9b0af86ba1697fc43ed7a15da5b72af9cb6796": -0.35714285714285715,
+          "5f1fdcf74d430e00cc5af5797022154051676156339e65c789ca1e2e57ee8e43": 0.16379310344827586,
+          "63ba9732f9f675c396749194e62e40e4fb2e57c4a9a924676c0646ca7688692a": 0.4367816091954023,
+          "721a91c5951206adb2f974734c72cf31d9e358cffd35a500ac820bad0cb8a12f": 0.47058823529411764,
+          "735bae0b1419ccb9ead2386283f05f9a397f3a46fffc9c81058d5535a4264467": 0.25882352941176473,
+          "75475e23c52bdfb10d354de59b980094e2847321626acf2f4899fdffe3491a59": 0.037037037037037035,
+          "7a2e999b6cec21a9e61977af5669c333d8e79c7b7d3c520ce6d3a866cf06375c": 0.2978723404255319,
+          "800db36ab49ecc21251400a0af37d39cffbd8a9611e65c06b7d9c6b189c06002": 0.37083333333333335,
+          "9508d1f92889d0c592fb4f529b90459ab7115f226a76a095816ac56410feaedc": 0.0084985835694051,
+          "a18527c845cefd19e0ddda661fffcb5b5c12661727a6134540a7451fc02cd071": 0.208955223880597,
+          "a18909c476ab44a0645a2676b4aa5f7199e88324cd969b88507d2da0109b4a72": 0.019417475728155338,
+          "a47ba700eb1880c596e52c56d7bdc7e1dffb01b3a3d8880746b8aeb898d6579d": 0.39271255060728744,
+          "a527969a6c2a9295bd0eff79a90014178c5127a7a7a0721722cbca67ff2f4088": 0.3282442748091603,
+          "a5c483050274bb83910249099239bf36c4a72a931901e74c6815c91ede8604c0": 0.03392330383480826,
+          "aac301887e0657c8808bca0d23953df725dfcdf7683e7198a2cc086e5d080e1b": -0.015424164524421594,
+          "c9cf788c550a2d5b39b692586b53139f0705379d137fe300ef06597b3adfddb3": 0.21875,
+          "d01e987011cefaf8a46885e3c215a9818d242b00601214c79ba578f7afc4c420": 0.09333333333333334,
+          "d29789effb2404ea74ab79fe3b1d8b7d192d99da94820b85df267080a6d5320e": 0.14285714285714285,
+          "e1d30eb5171a199550aae0f618bda1c827efc5ad5810e9aed348501ebe46b09b": -0.391304347826087,
+          "e34d086d1c122dd08bfb810831b38b9eb343bbca4f7a8c81fed2fcc7e97ddd67": 0.07222222222222222,
+          "e815e05ecd2a8d23542fdf43e119795c3b4cdd44e883b0318f8bfd7015082a84": -0.057971014492753624,
+          "ecf4ca166581dc49422c4c0b9ebdb85596dc111fb335f804d1797f1f9b492998": 0.7435897435897436,
+          "f372b9ec878873487ae70ef95ba87cfc8ef21ae83f1bc2f9e436e967145c2fa6": 0.3405275779376499,
+          "f6e5944ddb5efe90116017809e026f70a35cf4b6973b2d2e9043b19357d60b18": 0.1111111111111111
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": [
+          0.06913737714057074,
+          0.23147203979290562
+        ],
+        "interval_unavailable_reason": null,
+        "left_arm": "source_order_before_else_abstain",
+        "mean_case_difference": 0.148091453196664,
+        "mean_family_difference": 0.148091453196664,
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 2000,
+        "resampling_unit": "root_family_id",
+        "right_arm": "tfidf_logistic_balanced",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 32,
+        "cases_with_defined_difference": 32,
+        "declared_family_count": 32,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 32,
+        "family_differences": {
+          "0d438f041742591fc7b4b4f3a8e50d4ac41476e8fcfb702eb7b6f0ecc7b04ddb": 0.2927864214992928,
+          "10729ef051f4c5f2258eb2cf473516fc57efd042333604c94999422c5df0764b": 0.36923076923076925,
+          "10d997798cf004fc14911bbf4fe3ecbcfa9123084ba658e50a28eeef9f275f2e": 0.23796033994334279,
+          "12528bdf0a71cf1ab01990a2734cdf37dc208a731ef1a24a06ce7f3ef8da351a": 0.29411764705882354,
+          "26f7ebc34fcbf8f302b0445f986f31ce1bb9be6fe8223973d5ff8c4d28b04724": 0.15328467153284672,
+          "2ffe74fbfac2816cc0f48c36777d2d621c9135d04cda6dce5a0d801df76c1329": 0.005681818181818182,
+          "37cb0ab0b49b624a51874b498db0d7a4bb7ffdf5445d0ac568c7210d7cdc6879": 0.07366984993178717,
+          "401b53c5bba9a2009e9daeb05cd9eac579454aff4b88a922fadb5b224e8edc48": 0.08731899956121106,
+          "452106e1ab7a03c2ed9d8dd48e9b0af86ba1697fc43ed7a15da5b72af9cb6796": 0.0,
+          "5f1fdcf74d430e00cc5af5797022154051676156339e65c789ca1e2e57ee8e43": 0.39655172413793105,
+          "63ba9732f9f675c396749194e62e40e4fb2e57c4a9a924676c0646ca7688692a": 0.367816091954023,
+          "721a91c5951206adb2f974734c72cf31d9e358cffd35a500ac820bad0cb8a12f": 0.24705882352941178,
+          "735bae0b1419ccb9ead2386283f05f9a397f3a46fffc9c81058d5535a4264467": 0.18823529411764706,
+          "75475e23c52bdfb10d354de59b980094e2847321626acf2f4899fdffe3491a59": 0.024691358024691357,
+          "7a2e999b6cec21a9e61977af5669c333d8e79c7b7d3c520ce6d3a866cf06375c": 0.24468085106382978,
+          "800db36ab49ecc21251400a0af37d39cffbd8a9611e65c06b7d9c6b189c06002": 0.3416666666666667,
+          "9508d1f92889d0c592fb4f529b90459ab7115f226a76a095816ac56410feaedc": 0.0453257790368272,
+          "a18527c845cefd19e0ddda661fffcb5b5c12661727a6134540a7451fc02cd071": 0.2835820895522388,
+          "a18909c476ab44a0645a2676b4aa5f7199e88324cd969b88507d2da0109b4a72": 0.09223300970873786,
+          "a47ba700eb1880c596e52c56d7bdc7e1dffb01b3a3d8880746b8aeb898d6579d": 0.3967611336032389,
+          "a527969a6c2a9295bd0eff79a90014178c5127a7a7a0721722cbca67ff2f4088": 0.31297709923664124,
+          "a5c483050274bb83910249099239bf36c4a72a931901e74c6815c91ede8604c0": 0.10914454277286136,
+          "aac301887e0657c8808bca0d23953df725dfcdf7683e7198a2cc086e5d080e1b": 0.0029379360998898272,
+          "c9cf788c550a2d5b39b692586b53139f0705379d137fe300ef06597b3adfddb3": 0.28125,
+          "d01e987011cefaf8a46885e3c215a9818d242b00601214c79ba578f7afc4c420": 0.05333333333333334,
+          "d29789effb2404ea74ab79fe3b1d8b7d192d99da94820b85df267080a6d5320e": 0.23809523809523808,
+          "e1d30eb5171a199550aae0f618bda1c827efc5ad5810e9aed348501ebe46b09b": 0.2608695652173913,
+          "e34d086d1c122dd08bfb810831b38b9eb343bbca4f7a8c81fed2fcc7e97ddd67": 0.16111111111111112,
+          "e815e05ecd2a8d23542fdf43e119795c3b4cdd44e883b0318f8bfd7015082a84": 0.043478260869565216,
+          "ecf4ca166581dc49422c4c0b9ebdb85596dc111fb335f804d1797f1f9b492998": 0.5897435897435898,
+          "f372b9ec878873487ae70ef95ba87cfc8ef21ae83f1bc2f9e436e967145c2fa6": 0.37889688249400477,
+          "f6e5944ddb5efe90116017809e026f70a35cf4b6973b2d2e9043b19357d60b18": 0.07407407407407407
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": [
+          0.15951729135103487,
+          0.2612340313884304
+        ],
+        "interval_unavailable_reason": null,
+        "left_arm": "source_order_before_else_abstain",
+        "mean_case_difference": 0.2077676553557136,
+        "mean_family_difference": 0.2077676553557136,
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 2000,
+        "resampling_unit": "root_family_id",
+        "right_arm": "training_majority_prior",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 32,
+        "cases_with_defined_difference": 32,
+        "declared_family_count": 32,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 32,
+        "family_differences": {
+          "0d438f041742591fc7b4b4f3a8e50d4ac41476e8fcfb702eb7b6f0ecc7b04ddb": 0.0891089108910891,
+          "10729ef051f4c5f2258eb2cf473516fc57efd042333604c94999422c5df0764b": -0.03076923076923077,
+          "10d997798cf004fc14911bbf4fe3ecbcfa9123084ba658e50a28eeef9f275f2e": -0.031161473087818695,
+          "12528bdf0a71cf1ab01990a2734cdf37dc208a731ef1a24a06ce7f3ef8da351a": 0.23529411764705882,
+          "26f7ebc34fcbf8f302b0445f986f31ce1bb9be6fe8223973d5ff8c4d28b04724": -0.014598540145985401,
+          "2ffe74fbfac2816cc0f48c36777d2d621c9135d04cda6dce5a0d801df76c1329": 0.07386363636363637,
+          "37cb0ab0b49b624a51874b498db0d7a4bb7ffdf5445d0ac568c7210d7cdc6879": 0.29058663028649384,
+          "401b53c5bba9a2009e9daeb05cd9eac579454aff4b88a922fadb5b224e8edc48": 0.09082931110136025,
+          "452106e1ab7a03c2ed9d8dd48e9b0af86ba1697fc43ed7a15da5b72af9cb6796": 0.35714285714285715,
+          "5f1fdcf74d430e00cc5af5797022154051676156339e65c789ca1e2e57ee8e43": 0.23275862068965517,
+          "63ba9732f9f675c396749194e62e40e4fb2e57c4a9a924676c0646ca7688692a": -0.06896551724137931,
+          "721a91c5951206adb2f974734c72cf31d9e358cffd35a500ac820bad0cb8a12f": -0.2235294117647059,
+          "735bae0b1419ccb9ead2386283f05f9a397f3a46fffc9c81058d5535a4264467": -0.07058823529411765,
+          "75475e23c52bdfb10d354de59b980094e2847321626acf2f4899fdffe3491a59": -0.012345679012345678,
+          "7a2e999b6cec21a9e61977af5669c333d8e79c7b7d3c520ce6d3a866cf06375c": -0.05319148936170213,
+          "800db36ab49ecc21251400a0af37d39cffbd8a9611e65c06b7d9c6b189c06002": -0.029166666666666667,
+          "9508d1f92889d0c592fb4f529b90459ab7115f226a76a095816ac56410feaedc": 0.036827195467422094,
+          "a18527c845cefd19e0ddda661fffcb5b5c12661727a6134540a7451fc02cd071": 0.07462686567164178,
+          "a18909c476ab44a0645a2676b4aa5f7199e88324cd969b88507d2da0109b4a72": 0.07281553398058252,
+          "a47ba700eb1880c596e52c56d7bdc7e1dffb01b3a3d8880746b8aeb898d6579d": 0.004048582995951417,
+          "a527969a6c2a9295bd0eff79a90014178c5127a7a7a0721722cbca67ff2f4088": -0.015267175572519083,
+          "a5c483050274bb83910249099239bf36c4a72a931901e74c6815c91ede8604c0": 0.0752212389380531,
+          "aac301887e0657c8808bca0d23953df725dfcdf7683e7198a2cc086e5d080e1b": 0.01836210062431142,
+          "c9cf788c550a2d5b39b692586b53139f0705379d137fe300ef06597b3adfddb3": 0.0625,
+          "d01e987011cefaf8a46885e3c215a9818d242b00601214c79ba578f7afc4c420": -0.04,
+          "d29789effb2404ea74ab79fe3b1d8b7d192d99da94820b85df267080a6d5320e": 0.09523809523809523,
+          "e1d30eb5171a199550aae0f618bda1c827efc5ad5810e9aed348501ebe46b09b": 0.6521739130434783,
+          "e34d086d1c122dd08bfb810831b38b9eb343bbca4f7a8c81fed2fcc7e97ddd67": 0.08888888888888889,
+          "e815e05ecd2a8d23542fdf43e119795c3b4cdd44e883b0318f8bfd7015082a84": 0.10144927536231885,
+          "ecf4ca166581dc49422c4c0b9ebdb85596dc111fb335f804d1797f1f9b492998": -0.15384615384615385,
+          "f372b9ec878873487ae70ef95ba87cfc8ef21ae83f1bc2f9e436e967145c2fa6": 0.03836930455635491,
+          "f6e5944ddb5efe90116017809e026f70a35cf4b6973b2d2e9043b19357d60b18": -0.037037037037037035
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": [
+          0.008971593753238529,
+          0.11737188067418762
+        ],
+        "interval_unavailable_reason": null,
+        "left_arm": "tfidf_logistic_balanced",
+        "mean_case_difference": 0.0596762021590496,
+        "mean_family_difference": 0.0596762021590496,
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 2000,
+        "resampling_unit": "root_family_id",
+        "right_arm": "training_majority_prior",
+        "seed": 227,
+        "undefined_case_ids": [],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      }
+    ],
+    "original_paired_analysis_retained_unchanged": {
+      "source_order_before_else_abstain": {
+        "bootstrap_95_percentile_interval": [
+          0.06973497159031672,
+          0.2286213434579439
+        ],
+        "documents": 32,
+        "independence_limit": "Exact document/title groups, not guaranteed independent topics; development-only interval",
+        "mean_document_accuracy_difference": 0.148091453196664,
+        "resamples": 1000,
+        "rng": "numpy.default_rng(0), one stream in declared control order"
+      },
+      "training_majority_prior": {
+        "bootstrap_95_percentile_interval": [
+          -0.11667466063992248,
+          -0.007895476420981717
+        ],
+        "documents": 32,
+        "independence_limit": "Exact document/title groups, not guaranteed independent topics; development-only interval",
+        "mean_document_accuracy_difference": -0.05967620215904959,
+        "resamples": 1000,
+        "rng": "numpy.default_rng(0), one stream in declared control order"
+      }
+    },
+    "scope": "Gold endpoint/span/orientation supplied, positive relation typing; no event or pair discovery.",
+    "scores_retained_unchanged": {
+      "source_order_before_else_abstain": {
+        "accuracy_all_candidates": 0.7709012807254793,
+        "accuracy_covered": 0.9142452830188679,
+        "confusion": [
+          [
+            9691,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1678
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            837,
+            0,
+            0,
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            45,
+            0,
+            0,
+            0,
+            0,
+            0,
+            19
+          ],
+          [
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17
+          ]
+        ],
+        "confusion_columns": [
+          "BEFORE",
+          "BEGINS-ON",
+          "CONTAINS",
+          "ENDS-ON",
+          "OVERLAP",
+          "SIMULTANEOUS",
+          "ABSTAIN"
+        ],
+        "confusion_rows": [
+          "BEFORE",
+          "BEGINS-ON",
+          "CONTAINS",
+          "ENDS-ON",
+          "OVERLAP",
+          "SIMULTANEOUS"
+        ],
+        "correct": 9691,
+        "coverage": 0.8432105639964999,
+        "covered": 10600,
+        "incorrect_or_abstained": 2880,
+        "macro_f1_six_labels": 0.14704052680291926,
+        "prediction_sha256": "0b4546b64a527be9b417e776eb4eb270ff73f9a4a28390b9f13c55b87dc28887",
+        "reference_count": 12571
+      },
+      "tfidf_logistic_balanced": {
+        "accuracy_all_candidates": 0.8381194813459549,
+        "accuracy_covered": 0.8381194813459549,
+        "brier_multiclass_sum_squared": 0.2319820486298605,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.0,
+            "mean_confidence": null,
+            "upper": 0.1,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.1,
+            "mean_confidence": null,
+            "upper": 0.2,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.5,
+            "count": 2,
+            "lower_inclusive": 0.2,
+            "mean_confidence": 0.2898504502436844,
+            "upper": 0.3,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.5324675324675324,
+            "count": 77,
+            "lower_inclusive": 0.3,
+            "mean_confidence": 0.37036507057672474,
+            "upper": 0.4,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.5394495412844037,
+            "count": 545,
+            "lower_inclusive": 0.4,
+            "mean_confidence": 0.4649664761269576,
+            "upper": 0.5,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.5544948289578361,
+            "count": 1257,
+            "lower_inclusive": 0.5,
+            "mean_confidence": 0.5505637184782644,
+            "upper": 0.6,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.670196671709531,
+            "count": 1322,
+            "lower_inclusive": 0.6,
+            "mean_confidence": 0.6511600309988625,
+            "upper": 0.7,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.807819748177601,
+            "count": 1509,
+            "lower_inclusive": 0.7,
+            "mean_confidence": 0.7510330036702741,
+            "upper": 0.8,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.8871610845295056,
+            "count": 2508,
+            "lower_inclusive": 0.8,
+            "mean_confidence": 0.8558878162659529,
+            "upper": 0.9,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.9667351896841712,
+            "count": 5351,
+            "lower_inclusive": 0.9,
+            "mean_confidence": 0.9501151211631298,
+            "upper": 1.0,
+            "upper_inclusive": true
+          }
+        ],
+        "confusion": [
+          [
+            9954,
+            0,
+            1334,
+            0,
+            6,
+            75,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            492,
+            0,
+            579,
+            0,
+            2,
+            19,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            46,
+            0,
+            11,
+            0,
+            1,
+            6,
+            0
+          ],
+          [
+            29,
+            0,
+            12,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "confusion_columns": [
+          "BEFORE",
+          "BEGINS-ON",
+          "CONTAINS",
+          "ENDS-ON",
+          "OVERLAP",
+          "SIMULTANEOUS",
+          "ABSTAIN"
+        ],
+        "confusion_rows": [
+          "BEFORE",
+          "BEGINS-ON",
+          "CONTAINS",
+          "ENDS-ON",
+          "OVERLAP",
+          "SIMULTANEOUS"
+        ],
+        "correct": 10536,
+        "coverage": 1.0,
+        "covered": 12571,
+        "ece_10_equal_width_bins": 0.02678083247083582,
+        "incorrect_or_abstained": 2035,
+        "log_loss": 0.4253409748026713,
+        "macro_f1_six_labels": 0.22445764405614255,
+        "prediction_sha256": "29058d3e8878a843962f0859dda44f88a3d4b5e6c67415f3b151634b6344413e",
+        "probability_columns": [
+          "BEFORE",
+          "BEGINS-ON",
+          "CONTAINS",
+          "ENDS-ON",
+          "OVERLAP",
+          "SIMULTANEOUS"
+        ],
+        "probability_sha256_float64_native_bytes": "1161dba395e8f193877ec5bcdfdc247e4f9030e85b5c67dee854eb9477faa2a4",
+        "reference_count": 12571
+      },
+      "training_majority_prior": {
+        "accuracy_all_candidates": 0.9043831039694535,
+        "accuracy_covered": 0.9043831039694535,
+        "brier_multiclass_sum_squared": 0.1751262567796921,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.0,
+            "mean_confidence": null,
+            "upper": 0.1,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.1,
+            "mean_confidence": null,
+            "upper": 0.2,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.2,
+            "mean_confidence": null,
+            "upper": 0.3,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.3,
+            "mean_confidence": null,
+            "upper": 0.4,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.4,
+            "mean_confidence": null,
+            "upper": 0.5,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.5,
+            "mean_confidence": null,
+            "upper": 0.6,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.6,
+            "mean_confidence": null,
+            "upper": 0.7,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.7,
+            "mean_confidence": null,
+            "upper": 0.8,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": 0.9043831039694535,
+            "count": 12571,
+            "lower_inclusive": 0.8,
+            "mean_confidence": 0.8846855815496929,
+            "upper": 0.9,
+            "upper_inclusive": false
+          },
+          {
+            "accuracy": null,
+            "count": 0,
+            "lower_inclusive": 0.9,
+            "mean_confidence": null,
+            "upper": 1.0,
+            "upper_inclusive": true
+          }
+        ],
+        "confusion": [
+          [
+            11369,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1092,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            64,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            43,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_columns": [
+          "BEFORE",
+          "BEGINS-ON",
+          "CONTAINS",
+          "ENDS-ON",
+          "OVERLAP",
+          "SIMULTANEOUS",
+          "ABSTAIN"
+        ],
+        "confusion_rows": [
+          "BEFORE",
+          "BEGINS-ON",
+          "CONTAINS",
+          "ENDS-ON",
+          "OVERLAP",
+          "SIMULTANEOUS"
+        ],
+        "correct": 11369,
+        "coverage": 1.0,
+        "covered": 12571,
+        "ece_10_equal_width_bins": 0.019697522419760638,
+        "incorrect_or_abstained": 1202,
+        "log_loss": 0.354504421969839,
+        "macro_f1_six_labels": 0.15829852408799777,
+        "prediction_sha256": "0e5391efe038a8422ba6b112dea9679e821ed7b2fde5bfe58672d6f220b61373",
+        "probability_columns": [
+          "BEFORE",
+          "BEGINS-ON",
+          "CONTAINS",
+          "ENDS-ON",
+          "OVERLAP",
+          "SIMULTANEOUS"
+        ],
+        "probability_sha256_float64_native_bytes": "7dc3b4e43e972f5d0e8969abaea408a5e4bccf4df972d7976e89a0019e6b4133",
+        "reference_count": 12571
+      }
+    },
+    "training_documents": 128,
+    "validation_candidates": 12571,
+    "validation_documents": 32,
+    "within_validation_exact_shared_identifiers": {
+      "document_id_sha256": 0,
+      "raw_row_sha256": 0,
+      "sentences_sha256": 0,
+      "title_sha256": 0
+    }
+  },
+  "new_model_calls": 0,
+  "new_statistical_fits": 0,
+  "observed_neural_oracle_reasoning": {
+    "analysis_kind": "post_hoc_frozen_observation_reanalysis",
+    "analysis_scope": "oracle_input_d3_temporal_reasoning",
+    "attempts": 42,
+    "case_count": 14,
+    "clinical_qualification": "none",
+    "comparison_fingerprint": "sha256:8b80a28a6c75704dfeb7893ae3e1a85cd4a38efe45c7a297a9119ae1d8cf1947",
+    "declared_families": 1,
+    "limitations": [
+      "Original comparators are replayed unchanged; the new report is not a new experiment or held-out evaluation.",
+      "Useful coverage means correct supplied known slots divided by all eligible known slots; it does not measure discovered events.",
+      "Unknown overclaims count admitted explicit answers to unknown references, not a calibrated confidence or semantic-truth measure.",
+      "Failed, timed-out, invalid and abstained attempts retain their original denominators and state counts.",
+      "Declared grouping and byte consistency do not prove independent families or absence of training contamination.",
+      "Labelled errors are not automatically material clinical errors or findings about care."
+    ],
+    "manifest_fingerprint": "sha256:e1ae7784ab4b78b4f9a556e49c91ed5b17ada10c8ef17bcbd70d13d67eb1cb1e",
+    "new_model_calls": 0,
+    "new_statistical_fits": 0,
+    "observations_fingerprint": "sha256:75065f3dfef080be5c54c5e360c499efce0184a43f6a79b0fbc60e280c791a84",
+    "original_execution_authenticated": false,
+    "paired_differences": [
+      {
+        "case_count": 14,
+        "cases_with_defined_difference": 13,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "f001": 0.0
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "candidate",
+        "mean_case_difference": 0.0,
+        "mean_family_difference": 0.0,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "candidate_plus_symbolic",
+        "seed": 227,
+        "undefined_case_ids": [
+          "c004"
+        ],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 14,
+        "cases_with_defined_difference": 13,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "f001": 1.0
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "candidate",
+        "mean_case_difference": 1.0,
+        "mean_family_difference": 1.0,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "rules",
+        "seed": 227,
+        "undefined_case_ids": [
+          "c004"
+        ],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      },
+      {
+        "case_count": 14,
+        "cases_with_defined_difference": 13,
+        "declared_family_count": 1,
+        "direction": "right_minus_left",
+        "families_with_defined_difference": 1,
+        "family_differences": {
+          "f001": 1.0
+        },
+        "interpretation": "Exploratory conditional-on-declared-groups interval; independence, population coverage and clinical validity are not established.",
+        "interval_95": null,
+        "interval_unavailable_reason": "fewer_than_two_declared_families",
+        "left_arm": "candidate_plus_symbolic",
+        "mean_case_difference": 1.0,
+        "mean_family_difference": 1.0,
+        "metric": "accuracy_full_known_target_denominator",
+        "quantile_method": "linear_interpolation_at_n_minus_one_times_p",
+        "requested_resamples": 2000,
+        "resamples": 0,
+        "resampling_unit": "root_family_id",
+        "right_arm": "rules",
+        "seed": 227,
+        "undefined_case_ids": [
+          "c004"
+        ],
+        "weighting": "equal_cases_within_family_then_equal_families"
+      }
+    ],
+    "receipt_fingerprint": "sha256:6e204cd82b0139a6b43020d9b7111083d5c2a16e30158d130494f9508371f379",
+    "same_predictions_verified": true,
+    "schema_version": "timeline-analysis-1.0",
+    "scores": {
+      "candidate": {
+        "accuracy_answered_only": null,
+        "accuracy_full_denominator": 0.0,
+        "answered_known": 0,
+        "attempts": 14,
+        "cases_with_labelled_error": 0,
+        "correct_known": 0,
+        "coverage": 0.0,
+        "eligible_known": 13,
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 9,
+          "invalid": 5,
+          "timeout": 0
+        },
+        "unanswered_known": 13,
+        "unknown_overclaims": 0,
+        "unknown_targets": 1,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 1,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.0
+      },
+      "candidate_plus_symbolic": {
+        "accuracy_answered_only": null,
+        "accuracy_full_denominator": 0.0,
+        "answered_known": 0,
+        "attempts": 14,
+        "cases_with_labelled_error": 0,
+        "correct_known": 0,
+        "coverage": 0.0,
+        "eligible_known": 13,
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 9,
+          "invalid": 5,
+          "timeout": 0
+        },
+        "unanswered_known": 13,
+        "unknown_overclaims": 0,
+        "unknown_targets": 1,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 1,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 0.0
+      },
+      "rules": {
+        "accuracy_answered_only": 1.0,
+        "accuracy_full_denominator": 1.0,
+        "answered_known": 13,
+        "attempts": 14,
+        "cases_with_labelled_error": 0,
+        "correct_known": 13,
+        "coverage": 1.0,
+        "eligible_known": 13,
+        "incorrect_answered_known": 0,
+        "states": {
+          "abstained": 0,
+          "completed": 14,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "unanswered_known": 0,
+        "unknown_overclaims": 0,
+        "unknown_targets": 1,
+        "unknown_targets_by_attempt_state": {
+          "abstained": 0,
+          "completed": 1,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "useful_coverage": 1.0
+      }
+    },
+    "temporal_metrics": {
+      "candidate": {
+        "correct_inconsistency_classifications": 0,
+        "false_order_claims": 0,
+        "inconsistency_detection_recall": 0.0,
+        "inconsistency_targets": 1,
+        "incorrect_inconsistency_classifications": 0,
+        "order_claims_on_inconsistent_reference": 0,
+        "order_claims_on_unknown_reference": 0,
+        "query_targets": 14,
+        "scope": "Admitted source-bound order labels only; invalid output is retained by the comparator and is not interpreted as a temporal claim."
+      },
+      "candidate_plus_symbolic": {
+        "correct_inconsistency_classifications": 0,
+        "false_order_claims": 0,
+        "inconsistency_detection_recall": 0.0,
+        "inconsistency_targets": 1,
+        "incorrect_inconsistency_classifications": 0,
+        "order_claims_on_inconsistent_reference": 0,
+        "order_claims_on_unknown_reference": 0,
+        "query_targets": 14,
+        "scope": "Admitted source-bound order labels only; invalid output is retained by the comparator and is not interpreted as a temporal claim."
+      },
+      "rules": {
+        "correct_inconsistency_classifications": 1,
+        "false_order_claims": 0,
+        "inconsistency_detection_recall": 1.0,
+        "inconsistency_targets": 1,
+        "incorrect_inconsistency_classifications": 0,
+        "order_claims_on_inconsistent_reference": 0,
+        "order_claims_on_unknown_reference": 0,
+        "query_targets": 14,
+        "scope": "Admitted source-bound order labels only; invalid output is retained by the comparator and is not interpreted as a temporal claim."
+      }
+    },
+    "unmeasured": {
+      "calibration": "These slot/order ledgers do not supply admitted calibrated probabilities.",
+      "clinical_risk_thresholds": "No held-out clinical calibration or acceptable-risk threshold is established.",
+      "interval_equivalence": "Slot correctness and D2 partial order do not establish full Allen interval equivalence.",
+      "material_errors": "No independently adjudicated case-level material-error labels supplied.",
+      "reviewer_correction_seconds": "No observed reviewer correction measurements supplied.",
+      "source_retraction": "D2 supports source-version clock amendments, not an explicit retracted-source state."
+    }
+  },
+  "pooling": "None: oracle reasoning, supplied-slot extraction, gold-endpoint relation typing and page-ingestion ablation have different estimands.",
+  "resources": {
+    "clock_generator_initial": {
+      "cases": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 12,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 12,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 12,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "scope": "case",
+        "states": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 12,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 12,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "process": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 4,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 4,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": 911429632,
+          "minimum": 910688256,
+          "missing": 0,
+          "observed": 4,
+          "p50": 911241216.0,
+          "p95": 911414272.0
+        },
+        "scope": "process",
+        "states": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 4,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 5.948597919999884,
+          "minimum": 4.052439389000938,
+          "missing": 0,
+          "observed": 4,
+          "p50": 4.484473350999906,
+          "p95": 5.749318085349842
+        }
+      }
+    },
+    "clock_generator_repaired": {
+      "cases": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": 192,
+          "minimum": 62,
+          "missing": 0,
+          "observed": 12,
+          "p50": 124.5,
+          "p95": 157.89999999999995
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 12,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 12,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "scope": "case",
+        "states": {
+          "abstained": 0,
+          "completed": 4,
+          "failed": 0,
+          "invalid": 8,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 16.323511473001417,
+          "minimum": 5.339846584000043,
+          "missing": 0,
+          "observed": 12,
+          "p50": 9.354503866499726,
+          "p95": 13.411458122200653
+        }
+      },
+      "process": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 4,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 4,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": 2658029568,
+          "minimum": 2455650304,
+          "missing": 0,
+          "observed": 4,
+          "p50": 2521944064.0,
+          "p95": 2642102476.8
+        },
+        "scope": "process",
+        "states": {
+          "abstained": 0,
+          "completed": 4,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 44.51484138900014,
+          "minimum": 27.540084694001052,
+          "missing": 0,
+          "observed": 4,
+          "p50": 30.43231792200004,
+          "p95": 42.44030560005012
+        }
+      }
+    },
+    "gliner25-small": {
+      "cases": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 12,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 12,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 12,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "scope": "case",
+        "states": {
+          "abstained": 0,
+          "completed": 12,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 0.13918320999982825,
+          "minimum": 0.06370192900067195,
+          "missing": 0,
+          "observed": 12,
+          "p50": 0.07017429000006814,
+          "p95": 0.10735660034979443
+        }
+      },
+      "process": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 1,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 1,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": 1152204800,
+          "minimum": 1152204800,
+          "missing": 0,
+          "observed": 1,
+          "p50": 1152204800,
+          "p95": 1152204800
+        },
+        "scope": "process",
+        "states": {
+          "abstained": 0,
+          "completed": 1,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 10.891374828999687,
+          "minimum": 10.891374828999687,
+          "missing": 0,
+          "observed": 1,
+          "p50": 10.891374828999687,
+          "p95": 10.891374828999687
+        }
+      }
+    },
+    "maven_classical": {
+      "fit_including_vectorization_seconds": 9.471467456000028,
+      "prediction_including_vectorization_seconds": 0.339001868998821,
+      "process_peak_rss_bytes": 423600128,
+      "scope": "Whole Python process including imports/data preparation and fit; Linux ru_maxrss, no cold-cache or laptop guarantee"
+    },
+    "oracle_neural": {
+      "cases": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": 9,
+          "minimum": 9,
+          "missing": 9,
+          "observed": 5,
+          "p50": 9,
+          "p95": 9
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 14,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 14,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "scope": "case",
+        "states": {
+          "abstained": 0,
+          "completed": 0,
+          "failed": 9,
+          "invalid": 5,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 13.543469059000017,
+          "minimum": 11.983013820999986,
+          "missing": 9,
+          "observed": 5,
+          "p50": 12.347885774000133,
+          "p95": 13.389571193399934
+        }
+      },
+      "process": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 5,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 5,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": 2283941888,
+          "minimum": 376500224,
+          "missing": 0,
+          "observed": 5,
+          "p50": 377724928,
+          "p95": 2282258432.0
+        },
+        "scope": "process",
+        "states": {
+          "abstained": 0,
+          "completed": 2,
+          "failed": 3,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 51.27553847699983,
+          "minimum": 8.481503624999277,
+          "missing": 0,
+          "observed": 5,
+          "p50": 12.551387611000791,
+          "p95": 48.4854468563999
+        }
+      }
+    },
+    "tfidf-logistic": {
+      "cases": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 12,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 12,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 12,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "scope": "case",
+        "states": {
+          "abstained": 0,
+          "completed": 12,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 0.0004050190000270959,
+          "minimum": 0.00020607500118785538,
+          "missing": 0,
+          "observed": 12,
+          "p50": 0.0003243095006837393,
+          "p95": 0.00040495850016668554
+        }
+      },
+      "process": {
+        "generated_tokens": {
+          "invalid": 0,
+          "maximum": null,
+          "minimum": null,
+          "missing": 1,
+          "observed": 0,
+          "p50": null,
+          "p95": null
+        },
+        "interpretation": "Descriptive observations, not independent repeated trials, device qualification or an end-to-end latency budget. Peak RSS is never summed.",
+        "measurements": 1,
+        "peak_rss_bytes": {
+          "invalid": 0,
+          "maximum": 149741568,
+          "minimum": 149741568,
+          "missing": 0,
+          "observed": 1,
+          "p50": 149741568,
+          "p95": 149741568
+        },
+        "scope": "process",
+        "states": {
+          "abstained": 0,
+          "completed": 1,
+          "failed": 0,
+          "invalid": 0,
+          "timeout": 0
+        },
+        "wall_seconds": {
+          "invalid": 0,
+          "maximum": 1.0806970370013005,
+          "minimum": 1.0806970370013005,
+          "missing": 0,
+          "observed": 1,
+          "p50": 1.0806970370013005,
+          "p95": 1.0806970370013005
+        }
+      }
+    }
+  },
+  "schema_version": "timeline-frozen-reanalysis-1.0",
+  "unavailable_reasons": {
+    "frontier_model_substitution": "No approved no-cost endpoint and pinned configuration supplied; existing frontier handoff remains open.",
+    "material_errors_and_correction_burden": "No independently adjudicated material-error labels or observed reviewer time.",
+    "retraction": "No explicit retracted-source contract in the consumed D2/D3 interface; source-version revision tests do not qualify source retraction.",
+    "whole_system_clinical_reconstruction": "No admitted clinical multi-source timeline references and independently adjudicated case outcomes."
+  },
+  "whole_system_clinical_reconstruction": null
+}

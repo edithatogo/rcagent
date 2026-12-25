@@ -1,0 +1,157 @@
+{
+  "schema_version": "frontier-agent-review-receipt-1.0",
+  "reviewer_id": "/root/review_acceptance",
+  "reviewer_role": "independent_acceptance_engineering",
+  "reviewer_class": "agent",
+  "reviewer_authored": true,
+  "review_date": "2026-12-20",
+  "repository": "edithatogo/rcagent",
+  "issue": 125,
+  "track": "frontier-assurance_20261113",
+  "reviewed_commit": "624644aebdd15283104b065d134dcab5cd128438",
+  "reviewed_commit_url": "https://github.com/edithatogo/rcagent/commit/624644aebdd15283104b065d134dcab5cd128438",
+  "previous_reviewed_commits": [
+    "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+    "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+    "d826af55caaa1d56ddb103f921eacacb50065615"
+  ],
+  "original_base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "review_method": {
+    "source_access": "Exact-commit GitHub connector reads and commit diff. Mutable working-tree content was not used for the final delta review.",
+    "instructions": [
+      "Ponytail full: reuse existing native contracts and avoid unnecessary abstractions.",
+      "Repository AGENTS.md and CONSTRAINTS.md.",
+      "Track 13 specification, relevant plan sections, capability ladder and claim-admission contract.",
+      "Repository product guidelines and workflow review and authority boundaries.",
+      "Independent acceptance review of complete denominators, useful abstention, composition gates, withdrawal propagation and honest qualification.",
+      "Final narrow review only; no production edits or branch-reference changes."
+    ],
+    "cumulative_scope": [
+      "Checkpoint B literal synthetic oracle replay and failure accounting.",
+      "FAW13 four-role matched supplied-observation comparisons and bounded D7 cards.",
+      "FAW14 exact-quote admission, bounded correction, opposing retrieval and critical obligations.",
+      "D6 source, clock, relation and opposing-account dependency propagation.",
+      "D8 bounded research and recurrence handoffs.",
+      "Passive synthetic application-level privacy checks.",
+      "Composition contract and explicit empirical and external qualification boundaries."
+    ],
+    "final_delta_files": [
+      "tests/test_frontier_assurance.py",
+      "tests/test_frontier_propagation.py"
+    ],
+    "additional_final_checks": [
+      "Fetched final commit metadata and diff; only the two stated test files changed.",
+      "Compared tools/frontier_assurance.py with the reviewed ca126837 revision and confirmed identical content.",
+      "Inspected the existing public source and span helpers in tests/test_cognitive_autopsy_comparison.py."
+    ],
+    "contract_reviewed_at_commit": {
+      "commit": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+      "path": "conductor/tracks/frontier-assurance_20261113/composition-contract-20261220.md"
+    }
+  },
+  "assessment": {
+    "approval": "approved_for_the_reviewed_bounded_source_scope",
+    "remaining_actionable_acceptance_findings": [],
+    "final_delta_assessment": "The unused keyword-argument rename is test-only. The public fixture helpers retain the same version, content hash, UTF-8 coordinate and source-binding semantics; the tests override only their synthetic case_id. Existing regression assertions are preserved. No production change or weakening of the tested boundary was found.",
+    "provenance_and_composition": "Claim identities bind admitted events, declared opposing accounts and scoped native clock evidence. Separate asserted-relation support identity invalidates the process view without coupling quote-only derivatives to unrelated relation evidence. Critical obligations survive unavailability, withheld candidates prevent completeness and reconciliation rejects dropping unavailable prior obligations.",
+    "comparison_accounting": "Generator errors are partitioned exhaustively into joint errors, corrections, blocking and unassessed failures. Observed joint-error rate is distinct from conservative conditional miss. Failed execution cannot receive useful-abstention credit or qualify an arm.",
+    "recurrence_boundary": "Exact byte input is bounded to 65536 bytes through the existing strict decoder before native validation or hashing. The receipt binds the full bundle, action and bounded zoned evaluation instant. Optional effectiveness records retain their native action-review scope and are not represented as D3 decision-time evidence.",
+    "qualification_honesty": "The contract accurately distinguishes bounded synthetic implementation, caller declarations, native authority checks, passive privacy tests and remaining empirical or external qualification. It does not promote model, clinical, process or containment capability."
+  },
+  "finding_dispositions": [
+    {
+      "id": "A1",
+      "description": "Opposing accounts absent from dependent content identity.",
+      "initial_commit": "d826af55caaa1d56ddb103f921eacacb50065615",
+      "severity": "P2",
+      "disposition": "Repaired and independently regression-tested at ed49d402; no regression found in later deltas."
+    },
+    {
+      "id": "A2",
+      "description": "Withdrawal can erase a critical or family-concern obligation and restore apparent completeness.",
+      "initial_commit": "d826af55caaa1d56ddb103f921eacacb50065615",
+      "severity": "P2",
+      "disposition": "Repaired by retaining unavailable obligations, rejecting their removal during reconciliation, exposing missingness and withholding completeness. Committed regressions independently passed at ed49d402."
+    },
+    {
+      "id": "A3",
+      "description": "Failed verifier runs disappear from generator-error contrast categories.",
+      "initial_commit": "d826af55caaa1d56ddb103f921eacacb50065615",
+      "severity": "P2",
+      "disposition": "Repaired in frontier-comparison-receipt-1.1 with unassessed-failure counts, separate observed joint-error rate, conservative conditional miss and exhaustive-accounting checks. Independently regression-tested at ed49d402."
+    }
+  ],
+  "verification_evidence": {
+    "independently_observed": [
+      {
+        "commit": "d826af55caaa1d56ddb103f921eacacb50065615",
+        "activity": "Two read-only exact-source synthetic probes.",
+        "result": "Confirmed the original A2 withdrawal-completeness and A3 verifier-failure accounting counterexamples.",
+        "production_edits": false
+      },
+      {
+        "commit": "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+        "activity": "Five focused test modules executed against an isolated snapshot populated from exact-commit source and fixtures, using unchanged native dependencies.",
+        "test_modules": [
+          "tests/test_frontier_assurance.py",
+          "tests/test_frontier_checkpoint.py",
+          "tests/test_frontier_comparison.py",
+          "tests/test_frontier_privacy.py",
+          "tests/test_frontier_propagation.py"
+        ],
+        "result": "74 passed in 4.71s",
+        "coverage_measurement": "Not independently measured.",
+        "applicability": "Historical focused evidence for ed49d402 only; not a test run of the final revision."
+      }
+    ],
+    "latest_independent_execution": "No independent execution was performed on ca126837 or 624644ae. Those deltas received source and regression-test review.",
+    "author_reported": [
+      {
+        "source": "Root implementer; not independently executed by this reviewer.",
+        "revision_context": "Final production-source delta at ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d.",
+        "tdd": "2 failing tests before repair.",
+        "result": "157 passed in 10.86s.",
+        "combined_branch_coverage": "94.96%, including native comparison tests.",
+        "static_checks_reported_passed": [
+          "Ruff",
+          "Ruff formatting",
+          "ty",
+          "Bandit"
+        ]
+      },
+      {
+        "source": "Root implementer; not independently executed by this reviewer.",
+        "revision_context": "Final test-only successor 624644aebdd15283104b065d134dcab5cd128438.",
+        "affected_tests": "31 passed in 1.84s.",
+        "dedicated_basedpyright": "0 errors, 0 warnings and 0 notes with a 256 MiB heap.",
+        "prior_vulture_followup": "Unused **kwargs renamed to **_kwargs in the reviewed test-only diff."
+      }
+    ],
+    "unavailable_extra_probe": "An additional rerun of the original two-claim A2 counterexample could not start after an execution-host transport failure. It remains unavailable, not passed.",
+    "full_native_validation": "The root reports that the full native validation sequence was interrupted at basedpyright. A later dedicated strict-check success does not establish completion of the full sequence.",
+    "hosted_receiving": "Not reviewed or claimed by this agent; CI receiving and integration remain assigned to other owners."
+  },
+  "approval_limits": [
+    "Acceptance and engineering source review only; not certification of full repository validation, hosted CI, integration or release.",
+    "No actual model execution, empirical performance advantage, calibrated uncertainty or external holdout qualification is established.",
+    "No independent clinical materiality adjudication or clinical validation is established.",
+    "Passive privacy checks do not establish OS containment, network enforcement or physical erasure.",
+    "No workflow, patient, organisational or causal benefit is established.",
+    "No operational, clinical, legal, privacy, policy or deployment authority is conferred.",
+    "The wider Frontier Assurance track and D6-D8 scientific qualification are not declared complete.",
+    "Approval binds the exact reviewed commit. Subsequent production changes require their own review."
+  ],
+  "reviewer_independence": {
+    "separate_from_implementation_authors": true,
+    "independent_human_review": false,
+    "correlated_error_limitation": "The panel uses agents from the same model family. Role separation does not establish statistical independence of reviewer errors; agreement is not evidence of semantic or clinical truth."
+  },
+  "reviewer_actions": {
+    "production_edits": false,
+    "external_comments": false,
+    "operational_actions": false,
+    "expenditure": false,
+    "review_artifact_write": "One reviewer-authored JSON blob created in the repository under explicit parent authorisation.",
+    "branch_reference_changes": false
+  }
+}

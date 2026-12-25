@@ -1,0 +1,40 @@
+{
+  "schema_version": "temporal-source-acquisition-1.0",
+  "repository": "kunalkukreja21/temporal-expressions-evaluation-lm",
+  "revision": "384ebf53ed5b4c53cc035c5f48d4d4693c06c509",
+  "license": "CC0-1.0",
+  "python_version": "3.14.11",
+  "started_utc": "2026-12-20T11:47:24.203477+00:00",
+  "source_directory": "/workspace/scratch/bafdbfd77386/temporal-inputs/cs1-frozen-_besvhqe",
+  "command": [
+    "evaluation/results/temporal-dataset-admission-20261220/acquire-source.py",
+    "--raw-root",
+    "/workspace/scratch/bafdbfd77386/temporal-inputs",
+    "--receipt",
+    "evaluation/results/temporal-dataset-admission-20261220/acquisition-attempt-1.json"
+  ],
+  "acquisition_script_sha256": "6e537ed2ee9c063f7895b5694d6144ec4b71484bd716a2e5574479c0152608b5",
+  "status": "failed",
+  "attempts": [
+    {
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/kunalkukreja21/temporal-expressions-evaluation-lm/384ebf53ed5b4c53cc035c5f48d4d4693c06c509/LICENSE",
+      "expected_git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "expected_bytes": 7048,
+      "status": "failed",
+      "error_type": "gaierror",
+      "error": "[Errno -3] Temporary failure in name resolution"
+    }
+  ],
+  "model_calls": 0,
+  "clinical_rows_fetched": 0,
+  "finished_utc": "2026-12-20T11:47:24.248873+00:00",
+  "duration_seconds": 0.04825107199997092,
+  "unattempted_source_paths": [
+    "README.md",
+    "code/cs1.py",
+    "data/templates.csv",
+    "data/cs1_train.csv",
+    "data/cs1_test.csv"
+  ]
+}

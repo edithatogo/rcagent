@@ -1,0 +1,75 @@
+{
+  "schema_version": "track12-dataset-evidence-integrity-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/support",
+    "class": "agent",
+    "role": "evidence_integrity",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false
+  },
+  "initial_revision": "60ce38289d5fd5d17a8eaae207e4a7d04d3abb7e",
+  "reviewed_revision": "70b0355d10b51ef6ce3bd9892888e1392a78481b",
+  "reviewed_tree": "5b4e6fbc3a5eba774d2ad8a2435e094608305d46",
+  "input_blobs": {
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train.py": "226d4c4a5758b447cac0b7679a429e0fe93fba10",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train.json": "25af7425b855726466c0d46aee4ad440b8bff91c",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v2.py": "1764a539f069adfb22117f5d00d877dacb061a1d",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train-v2.json": "60a332cee65f022e5e969e22c02e6861214551cd",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/test_audit_guard.py": "a4663357d267761fbcfafc69c3c722c7a7f1a8f7"
+  },
+  "instructions": "Review exact byte/provenance identity, original versus HF mirror distinction, complete audit denominators, preserved anomalies and candidate-family limits, source-boundary guards, and acquisition versus collection/evaluation admission. Do not access held-out or controlled data or edit author code.",
+  "method": "Read exact original/v2 source, receipts, context and guard regression through GitHub; independently read pinned original author README/tree; execute exact v2 negative guard tests using synthetic malformed files only.",
+  "primary_source_checks": {
+    "repository": "abachaa/MEDEC",
+    "revision": "e9173f861b39706946b6a127394992c00535b1e3",
+    "readme_blob": "992603531ae15d6bed4df5d92d7680a3b3210424",
+    "author_tree_training_path": "MEDEC-MS/MEDEC-Full-TrainingSet-with-ErrorType.csv",
+    "author_tree_training_blob": "7c669e9e5ec511ec5af4e56703b21465a80f5612",
+    "author_tree_training_bytes": 4682637,
+    "observations": "Pinned README identifies public MS versus separate preapproved UW access/DUA, declares CC-BY-4.0/attribution, recommends the original release for published comparisons and separately links corrected formatting. This confirms metadata, not independent local payload acquisition or legal advice."
+  },
+  "findings": [
+    {
+      "id": "DATA-EI-01",
+      "severity": "P2",
+      "initial_status": "open",
+      "finding": "Original assert-based size/hash/schema/row-count trust gates disappear under python -O; the emitted receipt could retain a fixed expected source identity for wrong input.",
+      "resolution": "Versioned v2 uses explicit ValueError checks and bounded initial/final reads; original executed script/receipt preserved unchanged.",
+      "status": "resolved_by_source_review_and_reviewer_executed_negative_tests",
+      "original_script_blob_unchanged": true
+    }
+  ],
+  "verified_by_inspection": [
+    "Source identity separates author commit/tree/Git blob/SHA-256 and byte length; identity is not semantic correctness or licence interpretation.",
+    "All2189 training rows remain in audit denominators. The180 correction-reconstruction differences,167 whitespace-equivalent differences,13 remaining differences,two numbering gaps and336 continuation-line rows are preserved.",
+    "The460 masked-context pairs and1729 components are explicitly candidate curation groupings, not authoritative MedQA parent families; exact-hash singletons do not establish independence.",
+    "Original-author data and corrected HF mirror remain distinct conditions, with no implicit mirror substitution, data repair or source-row exclusion.",
+    "Binary error flags/corrections are not declared three-way support labels. Collection/evaluation/split/model admission all remain false.",
+    "Historical normal-Python execution is not relabelled optimized-safe; v2 red/green/source rerun receipts remain separately attributable."
+  ],
+  "reviewer_execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/51363720efb5/venv/bin/python test_audit_guard.py",
+    "working_directory": "/tmp/dataset-ei",
+    "script_sha256": "8361ac7721f3f3f54e52e327e322864b3db69bbd34fd47dfea4ffa81c72a7db3",
+    "test_sha256": "b8f74c2b12af8bcdf2ffa89a6c5bd932c0fcae9d0e112bbfbf5ef6e5428f6210",
+    "exit_code": 0,
+    "tests": 4,
+    "failures": 0,
+    "elapsed_seconds": 0.969,
+    "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.969s\n\nOK\n",
+    "scope": "Wrong same-size and oversized synthetic files, normal and optimized Python; no source CSV, held-out file, clinical payload or model read.",
+    "setup_note": "Initial temporary copies had one extra terminal newline; those were corrected and exact hashes verified before this final run. The earlier setup run is not used as exact published-source validation."
+  },
+  "execution_attribution": "The complete2189-row optimized source replay and aggregate equality are author-observed receipts; reviewer did not independently acquire or rerun the author CSV.",
+  "disagreement": [],
+  "abstentions": [
+    "Clinical label correctness, authoritative family mapping, cross-split disjointness/held-out leakage, original versus corrected-release empirical comparison, three-way entailment qualification and legal determinations.",
+    "Full repository strict/hosted gate acceptance remains separate."
+  ],
+  "disposition": "DATA-EI-01 resolved; no remaining scoped evidence-integrity finding. Acquisition/audit-only status is appropriate; collection/evaluation admission remains blocked by the recorded prerequisites.",
+  "limitations": [
+    "Agent reviews may share correlated errors; no independent human clinical or statistical-reference validation."
+  ]
+}

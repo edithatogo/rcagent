@@ -1,0 +1,78 @@
+{
+  "schema_version": "caw16-trace-projection-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 306,
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "scope": "Assigned bounded D3 consumer and reviewed implementation; no source or test authorship."
+  },
+  "reviewed_revision": "9fb9213faf951850cee062674bf073d7832df1b2",
+  "reviewed_tree": "a9f0b17026e18b0b423763940d19ee5a028044b4",
+  "input_blobs": {
+    "tools/cognitive_autopsy_trace_projection.py": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+    "tests/test_cognitive_autopsy_trace_projection.py": "d24b632fdfe396cd9496654d5b7ba56489e346e5",
+    "conductor/research/cognitive-autopsy/caw16-trace-projection-contract.md": "806da55f661f0a229a5b4cadc780ade0d369e968",
+    "evaluation/results/cognitive-autopsy-trace-projection-20261220/strict-validation.json": "acf558a270912e6715229062c5bf39e1213249e9"
+  },
+  "instructions": "Assess reuse of canonical uncertain D3 data, exact event and annotation binding, conservative ordered-activity eligibility, complete empty/unsupported denominators, explicit projection loss and qualified upstream capability claims. Do not invent process truth or clinical significance.",
+  "method": "Read full source/tests/contract at86b5f6a; inspected final three-guard-only diff and exact strict/test receipt at9fb9213. Independently opened official Rust4PM alignment and conformance documents. No reviewer runtime, model or engine execution.",
+  "findings": [],
+  "disagreement": [],
+  "acceptance_observations": [
+    "D3 is reconstructed through the existing public assembler. Frozen manifest, view fingerprint and exact event binding digest must match, with one annotation for every and only visible event.",
+    "Activity and occurrence are explicitly caller-declared. No unsupported source inference, extraction quality or semantic truth is asserted.",
+    "Canonical packet retains all source spans, three clocks, partial-order evidence and entitlement scope. The consumer does not introduce a graph engine or assign point timestamps.",
+    "Ordinary sequence preparation requires a nonempty consistent visible packet, one activity per asserted occurrence, and strict before/after ordering for every D3 pair. Ambiguous, tied or inconsistent cases remain unsupported rather than arbitrarily ordered.",
+    "Unknown absolute times can remain unknown when explicit supported precedence determines complete order; no timestamp is needed for the reviewed activity-sequence interface.",
+    "One planned trace survives empty and unsupported input. Source-event, single-activity and projected-event counts remain distinct, and no empty trace becomes a perfect conformance observation.",
+    "Source/clock/assertion/availability/partial-order information omitted from the engine argument is explicitly listed and retained in canonical controller evidence.",
+    "Final typing repair changes only existing guard ordering; exact native shapes, cardinality limits, provenance and eligibility remain unchanged.",
+    "Documentation review supports the named ordinary Rust4PM activity-sequence API and resource/failure/empty-fitness caveats. It does not establish general uncertainty support or qualify a runtime.",
+    "The receipt always distinguishes prepared sequence from engine execution, normative-model admission, conformance or clinical qualification."
+  ],
+  "primary_docs_independently_opened": [
+    "https://rust4pm.aarkue.eu/docs/process_mining/conformance/case_centric/alignments/",
+    "https://rust4pm.aarkue.eu/docs/how-to/check-conformance/"
+  ],
+  "execution_attribution": {
+    "observer": "/root/scoring",
+    "reviewer_rerun": false,
+    "tests_passed": 28,
+    "seconds": 1.44,
+    "combined_coverage_percent": 98.34710743801652,
+    "strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 3.732
+    },
+    "scoped_checks": {
+      "ruff": 0,
+      "format": 0,
+      "ty": 0,
+      "bandit": 0,
+      "vulture": 0
+    },
+    "model_calls": 0,
+    "engine_calls": 0
+  },
+  "abstentions": [
+    "Full current-head repository and hosted receiving gates remain open.",
+    "No exact native runtime artifact/transitive licence qualification, resource-bounded consumer engine run, normative process provenance or loss-aware serialization round trip.",
+    "No published uncertain-conformance method replicated; capability statement is limited to named inspected interfaces.",
+    "No clinical care quality, safety, clinician cognition, causation, blame or patient-benefit inference.",
+    "Single declared synthetic family and caller annotations do not establish independent scientific cases or human reference validity."
+  ],
+  "disposition": "Acceptance review complete for bounded CAW16 ordered projection and CAW18 reviewed-interface capability report. No source-level finding. Runtime/process/clinical and complete receiving qualification remain explicitly held.",
+  "limitations": [
+    "Agent roles can share correlated errors; this is not independent human adjudication.",
+    "Twenty-eight software tests do not constitute twenty-eight independent clinical cases."
+  ]
+}
