@@ -1,0 +1,145 @@
+{
+  "schema_version": "caw20-22-strict-validation-followup-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/scoring",
+  "prior_head": "a4f9584fc64452adc1206702f4d51ee719682733",
+  "base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "source": {
+    "path": "tools/cognitive_autopsy_scoring.py",
+    "git_blob_sha": "4a432f68e2b3062780a7e7f20bbcab63cddafcbf",
+    "sha256": "9c853a4c93095c093d76a8b37bfe635d3d668ffafe53281db50b910aebeb18b9"
+  },
+  "tests": {
+    "path": "tests/test_cognitive_autopsy_scoring.py",
+    "git_blob_sha": "2984fb0984f4dc1d3cffc0890f5919a097369ec1",
+    "sha256": "8a239c256dc2c1f22e172d3b67dd2d3dc476d48bf467d45bdbd5dbd62e8070fa",
+    "unchanged": true
+  },
+  "working_directory": "/tmp/rcagent-scoring-strict",
+  "change": "Existing JSON TypeGuards run before exact native-container tests; redundant scalar isinstance checks removed. Same accepted data shapes, limits and scoring logic.",
+  "basedpyright": {
+    "command": "NODE_OPTIONS=--max-old-space-size=256 \"$CODEX_PRIMARY_RUNTIME_NODE\" /workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_scoring.py tests/test_cognitive_autopsy_scoring.py --outputjson",
+    "entrypoint_correction": "Package-root index.js selects bundled typeshed correctly. Earlier dist/pyright.js exit137 is historical unsuccessful evidence, not a pass.",
+    "initial_diagnostics": {
+      "chunk_id": "8aec84",
+      "wall_time_seconds": 0.000022247,
+      "exit_code": 1,
+      "original_token_count": 1273,
+      "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797768836431\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/tmp/rcagent-scoring-strict/tools/cognitive_autopsy_scoring.py\",\n            \"severity\": \"error\",\n            \"message\": \"Unnecessary isinstance call; \\\"str\\\" is always an instance of \\\"str\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 33,\n                    \"character\": 33\n                },\n                \"end\": {\n                    \"line\": 33,\n                    \"character\": 54\n                }\n            },\n            \"rule\": \"reportUnnecessaryIsInstance\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-scoring-strict/tools/cognitive_autopsy_scoring.py\",\n            \"severity\": \"error\",\n            \"message\": \"Unnecessary isinstance call; \\\"int\\\" is always an instance of \\\"int\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 39,\n                    \"character\": 35\n                },\n                \"end\": {\n                    \"line\": 39,\n                    \"character\": 56\n                }\n            },\n            \"rule\": \"reportUnnecessaryIsInstance\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-scoring-strict/tools/cognitive_autopsy_scoring.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_array\\\"\\n  Argument type is \\\"list[Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 43,\n                    \"character\": 45\n                },\n                \"end\": {\n                    \"line\": 43,\n                    \"character\": 49\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-scoring-strict/tools/cognitive_autopsy_scoring.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"o\\\" in function \\\"__init__\\\"\\n  Argument type is \\\"object | int | float | list[Unknown] | list[object]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 46,\n                    \"character\": 18\n                },\n                \"end\": {\n                    \"line\": 46,\n                    \"character\": 22\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-scoring-strict/tools/cognitive_autopsy_scoring.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_object\\\"\\n  Argument type is \\\"dict[Unknown, Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 46,\n                    \"character\": 46\n                },\n                \"end\": {\n                    \"line\": 46,\n                    \"character\": 50\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-scoring-strict/tools/cognitive_autopsy_scoring.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_object\\\"\\n  Argument type is \\\"dict[Unknown, Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 56,\n                    \"character\": 48\n                },\n                \"end\": {\n                    \"line\": 56,\n                    \"character\": 53\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-scoring-strict/tools/cognitive_autopsy_scoring.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_array\\\"\\n  Argument type is \\\"list[Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 62,\n                    \"character\": 47\n                },\n                \"end\": {\n                    \"line\": 62,\n                    \"character\": 52\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-scoring-strict/tools/cognitive_autopsy_scoring.py\",\n            \"severity\": \"error\",\n            \"message\": \"Unnecessary isinstance call; \\\"bool\\\" is always an instance of \\\"bool\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 183,\n                    \"character\": 23\n                },\n                \"end\": {\n                    \"line\": 183,\n                    \"character\": 49\n                }\n            },\n            \"rule\": \"reportUnnecessaryIsInstance\"\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 8,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 7.315\n    }\n}\n"
+    },
+    "initial_copy_blobs": {
+      "source": "24a3f2741ff924912788c44fc0e4813b8d593a54",
+      "tests": "0620ce5e26e8845547407c483990560dd802007f",
+      "difference": "One trailing blank line from materialization; normalized to original9f9028/2984fb bytes before guard repair."
+    },
+    "fixed": {
+      "chunk_id": "427c23",
+      "wall_time_seconds": 0.000023948,
+      "exit_code": 0,
+      "original_token_count": 63,
+      "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797768871122\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 4.914\n    }\n}\n"
+    },
+    "strict_configuration_unchanged": true,
+    "suppressions_added": 0
+  },
+  "pytest": {
+    "command": "COVERAGE_FILE=/tmp/caw-scoring-strict.coverage PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/51363720efb5/venv/bin/python -m pytest tests/test_cognitive_autopsy_scoring.py -x -q -p no:cacheprovider --cov=tools.cognitive_autopsy_scoring --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw-scoring-strict-coverage.json",
+    "result": {
+      "chunk_id": "3bf10e",
+      "wall_time_seconds": 0.000034054,
+      "exit_code": 0,
+      "original_token_count": 384,
+      "output": "......................................................                   [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                 Stmts   Miss Branch BrPart  Cover   Missing\n--------------------------------------------------------------------------------\ntools/cognitive_autopsy_scoring.py     296     12    112     12    94%   33, 53, 64, 70, 77, 89, 171, 193, 216, 219, 233, 519\n--------------------------------------------------------------------------------\nTOTAL                                  296     12    112     12    94%\nCoverage JSON written to file /tmp/caw-scoring-strict-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 94.12%\n54 passed, 1 warning in 2.78s\n"
+    },
+    "passed": 54,
+    "seconds": 2.78,
+    "coverage": {
+      "covered_lines": 284,
+      "num_statements": 296,
+      "percent_covered": 94.11764705882354,
+      "percent_covered_display": "94",
+      "missing_lines": 12,
+      "excluded_lines": 0,
+      "percent_statements_covered": 95.94594594594595,
+      "percent_statements_covered_display": "96",
+      "num_branches": 112,
+      "num_partial_branches": 12,
+      "covered_branches": 100,
+      "missing_branches": 12,
+      "percent_branches_covered": 89.28571428571429,
+      "percent_branches_covered_display": "89"
+    }
+  },
+  "static_checks": {
+    "ruff": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff check tools/cognitive_autopsy_scoring.py tests/test_cognitive_autopsy_scoring.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "0779f5",
+          "wall_time_seconds": 0.125947949,
+          "exit_code": 0,
+          "original_token_count": 5,
+          "output": "All checks passed!\n"
+        }
+      }
+    },
+    "format": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff format --check tools/cognitive_autopsy_scoring.py tests/test_cognitive_autopsy_scoring.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "996aa1",
+          "wall_time_seconds": 0.106414946,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "2 files already formatted\n"
+        }
+      }
+    },
+    "ty": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_scoring.py tests/test_cognitive_autopsy_scoring.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "d08daa",
+          "wall_time_seconds": 0.470285296,
+          "exit_code": 0,
+          "original_token_count": 5,
+          "output": "All checks passed!\n"
+        }
+      }
+    },
+    "bandit": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/bandit -q -c pyproject.toml tools/cognitive_autopsy_scoring.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "708c87",
+          "wall_time_seconds": 0.826603008,
+          "exit_code": 0,
+          "original_token_count": 101,
+          "output": "[manager]\tWARNING\tTest in comment: reproducible is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: statistical is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: resampling is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: never is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: security is not a test name or id, ignoring\n"
+        }
+      }
+    },
+    "vulture": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/vulture tools/cognitive_autopsy_scoring.py tests/test_cognitive_autopsy_scoring.py --min-confidence 80",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "bc960e",
+          "wall_time_seconds": 0.433830124,
+          "exit_code": 0,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    }
+  },
+  "full_repository_suite": false,
+  "model_calls": 0,
+  "clinical_qualification": "none",
+  "receiving": "Correct focused strict and scoped checks passed on exact changed source. Required current-head hosted/full receiving and three-role delta addenda remain separate. Earlier receipts retained unchanged."
+}

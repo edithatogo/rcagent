@@ -1,0 +1,46 @@
+{
+  "schema_version": "caw20-22-acceptance-typing-followup-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "prior_review_blob_sha": "2f3d47224c44758675cb39e0723962de99548c2a",
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false
+  },
+  "reviewed_revision": "07badbe55968ed7036eb813b2d5c2889f797a485",
+  "reviewed_tree": "877614eb848683d54641897d9c0731220b64e36f",
+  "source_blob": "4a432f68e2b3062780a7e7f20bbcab63cddafcbf",
+  "tests_unchanged_blob": "2984fb0984f4dc1d3cffc0890f5919a097369ec1",
+  "instructions": "Check exact strict-typing successor for unchanged bounded native shapes, source/reference admission, scoring categories and denominators. Keep execution evidence separately attributed.",
+  "method": "Inspected the exact GitHub source patch and changed-file list against the prior reviewed source. The only source changes remove redundant scalar isinstance checks and order existing list/object TypeGuards before exact-type checks.",
+  "findings": [],
+  "disagreement": [],
+  "observations": [
+    "Native string/int/bool validation is retained by exact type checks; integer range, finite-float checks, traversal depth/entry/string/byte bounds remain.",
+    "List/dict TypeGuards now establish typed containers before exact native-type and size checks; no validator or resource rule is removed.",
+    "Source inventory, complete claims/ratings/decisions and attempt ledgers, concern/omission categories, separate verifier non-support labels, useful-coverage gate and family bootstrap logic are unchanged.",
+    "Tests are unchanged and prior functional findings remain resolved. No baseline, suppression, configuration or coverage exclusion change is present."
+  ],
+  "execution_attribution": {
+    "observed_by": "/root/scoring",
+    "reported_passed": 54,
+    "reported_seconds": 2.78,
+    "reported_combined_coverage_percent": 94.11764705882354,
+    "reported_strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 4.914
+    },
+    "reviewer_rerun": false
+  },
+  "disposition": "Original scoped acceptance extends to this exact source with no new source-level finding. Reported strict pass is author execution; full current-head receiving and empirical qualification remain required.",
+  "abstentions": [
+    "Original clinical, empirical, source rights, independent case-family and agent-review correlation limitations remain.",
+    "No full repository or hosted receiving pass inferred."
+  ]
+}

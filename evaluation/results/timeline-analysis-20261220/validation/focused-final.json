@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/scratch/bafdbfd77386/rcagent/.venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_timeline_analysis.py",
+    "tests/test_temporal_dataset_admission.py",
+    "tests/test_timeline_reanalysis_report.py",
+    "--cov=tools.timeline_analysis",
+    "--cov=tools.temporal_dataset_admission",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--cov-report=json:/workspace/scratch/bafdbfd77386/rcagent/evaluation/results/timeline-analysis-20261220/validation/focused-coverage.json"
+  ],
+  "started_at_utc": "2026-12-20T12:21:25.070904+00:00",
+  "ended_at_utc": "2026-12-20T12:21:29.126213+00:00",
+  "elapsed_seconds": 4.055395415000021,
+  "exit_code": 0,
+  "log_sha256": "bc7df3c93fb075935a559e2b230a0be17be6dec59f9c9235a1fc8f7f6ac5c518",
+  "source_commit": "aa9e74a9c5cff54a7ffcf27832e440a13d6b7d32",
+  "scope": "Final focused increment tests and changed-module coverage only; does not replace the incomplete full repository gate."
+}

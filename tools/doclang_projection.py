@@ -2,8 +2,9 @@
 
 This is a quantised-coordinate conversion, not recovery of glyph boundaries or
 proof of rendering, extraction, preprocessing, reading order or transcription.
-Only flat, single-page text exports from the pinned Docling document schema are
-supported. The caller holds the profile fingerprint outside the supplied export.
+Profile 1.0 retains flat, single-page text. Explicit profile 1.1 also admits
+bounded literal tables from the same pinned upstream export schema. The caller
+holds the profile fingerprint outside the supplied export.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import json
 import math
 from fractions import Fraction
 from hashlib import sha256
-from typing import Literal, NoReturn, TypedDict, TypeGuard
+from typing import Literal, NoReturn, NotRequired, TypedDict, TypeGuard
 
 from tools import document_grounding as grounding
 from tools.evidence_core import fingerprint
@@ -31,13 +32,43 @@ class ProjectedItem(TypedDict):
     end_byte: int
 
 
+class ProjectedCell(TypedDict):
+    source_ref: str
+    start_row: int
+    end_row: int
+    start_col: int
+    end_col: int
+    text: str
+    column_header: bool
+    row_header: bool
+    row_section: bool
+    doclang_bbox: list[float] | None
+    source_bbox: list[int] | None
+    start_byte: int
+    end_byte: int
+
+
+class ProjectedTable(TypedDict):
+    source_ref: str
+    num_rows: int
+    num_cols: int
+    grid_slots: int
+    doclang_bbox: list[float]
+    source_bbox: list[int]
+    start_byte: int
+    end_byte: int
+    cells: list[ProjectedCell]
+    cell_geometry_verified: Literal[False]
+
+
 class ProjectionReceipt(TypedDict):
-    schema_version: Literal["doclang-projection-1.0"]
+    schema_version: Literal["doclang-projection-1.0", "doclang-projection-1.1"]
     status: Literal["synthetic_quantised_projection_checked"]
     profile_fingerprint: str
     export_sha256: str
     derived_text: str
     items_in_body_order: list[ProjectedItem]
+    tables: NotRequired[list[ProjectedTable]]
     grounding: grounding.DocumentGroundingReceipt
     source_dimensions_verified: Literal[False]
     processor_transform_executed: Literal[False]
@@ -178,6 +209,206 @@ def _item(value: object, width: int, height: int) -> tuple[str, str, list[float]
     return identity, text, raw_box, pixel_box
 
 
+def _flag(value: object) -> bool:
+    if type(value) is not bool:
+        raise ValueError(ERROR)
+    return value
+
+
+def _table_cell(
+    value: object,
+    identity: str,
+    width: int,
+    height: int,
+    num_rows: int,
+    num_cols: int,
+    table_box: list[float],
+) -> ProjectedCell:
+    keys = {
+        "row_span",
+        "col_span",
+        "start_row_offset_idx",
+        "end_row_offset_idx",
+        "start_col_offset_idx",
+        "end_col_offset_idx",
+        "text",
+        "column_header",
+        "row_header",
+        "row_section",
+        "fillable",
+    }
+    if _concrete_dict(value) and "bbox" in value:
+        keys.add("bbox")
+    row = _fields(value, keys)
+    start_row = _integer(row["start_row_offset_idx"], 0, num_rows - 1)
+    end_row = _integer(row["end_row_offset_idx"], 1, num_rows)
+    start_col = _integer(row["start_col_offset_idx"], 0, num_cols - 1)
+    end_col = _integer(row["end_col_offset_idx"], 1, num_cols)
+    if (
+        _integer(row["row_span"], 1, grounding.MAX_BLOCKS) != end_row - start_row
+        or _integer(row["col_span"], 1, grounding.MAX_BLOCKS) != end_col - start_col
+        or _flag(row["fillable"])
+    ):
+        raise ValueError(ERROR)
+    text = row["text"]
+    if type(text) is not str or len(text.encode("utf-8")) > grounding.MAX_SOURCE_BYTES:
+        raise ValueError(ERROR)
+    raw_box, pixel_box = None, None
+    if "bbox" in row:
+        raw_box, pixel_box = _box(row["bbox"], width, height)
+        if (
+            raw_box[0] < table_box[0]
+            or raw_box[1] < table_box[1]
+            or raw_box[2] > table_box[2]
+            or raw_box[3] > table_box[3]
+        ):
+            raise ValueError(ERROR)
+    return {
+        "source_ref": identity,
+        "start_row": start_row,
+        "end_row": end_row,
+        "start_col": start_col,
+        "end_col": end_col,
+        "text": text,
+        "column_header": _flag(row["column_header"]),
+        "row_header": _flag(row["row_header"]),
+        "row_section": _flag(row["row_section"]),
+        "doclang_bbox": raw_box,
+        "source_bbox": pixel_box,
+        "start_byte": 0,
+        "end_byte": 0,
+    }
+
+
+def _table(
+    value: object, width: int, height: int
+) -> tuple[str, str, list[float], list[int], ProjectedTable]:
+    row = _fields(
+        value,
+        {
+            "self_ref",
+            "parent",
+            "children",
+            "content_layer",
+            "label",
+            "prov",
+            "captions",
+            "references",
+            "footnotes",
+            "data",
+            "annotations",
+        },
+    )
+    identity = _text(row["self_ref"])
+    if (
+        _fields(row["parent"], {"$ref"})["$ref"] != "#/body"
+        or row["content_layer"] != "body"
+        or row["label"] != "table"
+        or any(
+            _rows(row[key])
+            for key in ("children", "captions", "references", "footnotes", "annotations")
+        )
+    ):
+        raise ValueError(ERROR)
+    provenance = _rows(row["prov"], 1)
+    if len(provenance) != 1:
+        raise ValueError(ERROR)
+    prov = _fields(provenance[0], {"page_no", "bbox", "charspan"})
+    span = _rows(prov["charspan"], 2)
+    if (
+        _integer(prov["page_no"]) != 1
+        or len(span) != 2
+        or _integer(span[0], 0) != 0
+        or _integer(span[1], 0) != 0
+    ):
+        raise ValueError(ERROR)
+    raw_box, pixel_box = _box(prov["bbox"], width, height)
+    data = _fields(row["data"], {"table_cells", "num_rows", "num_cols", "orientation", "grid"})
+    num_rows = _integer(data["num_rows"], 1, grounding.MAX_BLOCKS)
+    num_cols = _integer(data["num_cols"], 1, grounding.MAX_BLOCKS)
+    if num_rows * num_cols > grounding.MAX_BLOCKS or data["orientation"] != "rot_0":
+        raise ValueError(ERROR)
+    cells = [
+        _table_cell(
+            value,
+            f"{identity}/data/table_cells/{index}",
+            width,
+            height,
+            num_rows,
+            num_cols,
+            raw_box,
+        )
+        for index, value in enumerate(_rows(data["table_cells"]))
+    ]
+    if not cells or not any(cell["text"] for cell in cells):
+        raise ValueError(ERROR)
+    occupied: dict[tuple[int, int], ProjectedCell] = {}
+    for cell in cells:
+        for r in range(cell["start_row"], cell["end_row"]):
+            for c in range(cell["start_col"], cell["end_col"]):
+                if (r, c) in occupied:
+                    raise ValueError(ERROR)
+                occupied[r, c] = cell
+    if len(occupied) != num_rows * num_cols:
+        raise ValueError(ERROR)
+    grid = _rows(data["grid"])
+    if len(grid) != num_rows:
+        raise ValueError(ERROR)
+    for r, raw_row in enumerate(grid):
+        grid_row = _rows(raw_row)
+        if len(grid_row) != num_cols:
+            raise ValueError(ERROR)
+        for c, raw_cell in enumerate(grid_row):
+            expected = occupied[r, c]
+            if (
+                _table_cell(
+                    raw_cell,
+                    expected["source_ref"],
+                    width,
+                    height,
+                    num_rows,
+                    num_cols,
+                    raw_box,
+                )
+                != expected
+            ):
+                raise ValueError(ERROR)
+    # The upstream grid repeats spans and fills gaps. Raw occupancy above must
+    # agree before projecting each origin cell once; no topology is repaired.
+    pieces: list[str] = []
+    ordered: list[ProjectedCell] = []
+    offset = 0
+    for r in range(num_rows):
+        if r:
+            pieces.append("\n")
+            offset += 1
+        for c in range(num_cols):
+            if c:
+                pieces.append("\t")
+                offset += 1
+            cell = occupied[r, c]
+            if (cell["start_row"], cell["start_col"]) == (r, c):
+                cell["start_byte"] = offset
+                pieces.append(cell["text"])
+                offset += len(cell["text"].encode("utf-8"))
+                cell["end_byte"] = offset
+                ordered.append(cell)
+    text = _text("".join(pieces), grounding.MAX_SOURCE_BYTES)
+    table: ProjectedTable = {
+        "source_ref": identity,
+        "num_rows": num_rows,
+        "num_cols": num_cols,
+        "grid_slots": num_rows * num_cols,
+        "doclang_bbox": raw_box,
+        "source_bbox": pixel_box,
+        "start_byte": 0,
+        "end_byte": offset,
+        "cells": ordered,
+        "cell_geometry_verified": False,
+    }
+    return identity, text, raw_box, pixel_box, table
+
+
 def _project(
     document_bytes: bytes,
     page_bytes: bytes,
@@ -216,7 +447,8 @@ def _project(
         _text(settings[key])
     width, height = (_integer(settings[key]) for key in ("source_width_px", "source_height_px"))
     if (
-        settings["schema_version"] != "doclang-projection-profile-1.0"
+        settings["schema_version"]
+        not in ("doclang-projection-profile-1.0", "doclang-projection-profile-1.1")
         or settings["privacy_mode"] != "generated-synthetic-only"
         or settings["transform"] != TRANSFORM
         or _integer(settings["doclang_resolution"]) != 512
@@ -224,6 +456,7 @@ def _project(
         or fingerprint(settings) != expected_profile_fingerprint
     ):
         raise ValueError(ERROR)
+    tables_enabled = settings["schema_version"] == "doclang-projection-profile-1.1"
     document_hash = _digest(settings["document_sha256"], original)
     page_hash = _digest(settings["page_sha256"], page)
     export_hash = _digest(settings["export_sha256"], export)
@@ -250,9 +483,11 @@ def _project(
     _text(parsed["name"])
     if _root_group(parsed["furniture"], "furniture"):
         raise ValueError(ERROR)
-    for key in ("groups", "pictures", "tables", "key_value_items", "form_items"):
+    for key in ("groups", "pictures", "key_value_items", "form_items"):
         if _rows(parsed[key]):
             raise ValueError(ERROR)
+    if not tables_enabled and _rows(parsed["tables"]):
+        raise ValueError(ERROR)
     page_row = _fields(_fields(parsed["pages"], {"1"})["1"], {"size", "page_no"})
     size = _fields(page_row["size"], {"width", "height"})
     if (
@@ -269,6 +504,18 @@ def _project(
         if identity != f"#/texts/{index}" or identity in items:
             raise ValueError(ERROR)
         items[identity] = text, raw_box, pixel_box
+    tables: dict[str, ProjectedTable] = {}
+    cell_count = 0
+    if tables_enabled:
+        for index, raw_table in enumerate(_rows(parsed["tables"])):
+            identity, text, raw_box, pixel_box, table = _table(raw_table, width, height)
+            if identity != f"#/tables/{index}" or identity in items:
+                raise ValueError(ERROR)
+            cell_count += len(table["cells"])
+            if cell_count > grounding.MAX_BLOCKS:
+                raise ValueError(ERROR)
+            items[identity] = text, raw_box, pixel_box
+            tables[identity] = table
     order = [_text(_fields(row, {"$ref"})["$ref"]) for row in _root_group(parsed["body"], "body")]
     if (
         not order
@@ -283,6 +530,7 @@ def _project(
     case_id = _text(settings["case_id"])
     blocks: list[JsonObject] = []
     observations: list[ProjectedItem] = []
+    ordered_tables: list[ProjectedTable] = []
     offset = 0
     for index, identity in enumerate(order):
         item_text, raw_box, pixel_box = items[identity]
@@ -314,6 +562,13 @@ def _project(
                 "end_byte": end,
             }
         )
+        if identity in tables:
+            table = tables[identity]
+            table["start_byte"], table["end_byte"] = offset, end
+            for cell in table["cells"]:
+                cell["start_byte"] += offset
+                cell["end_byte"] += offset
+            ordered_tables.append(table)
         offset = end + 1
     case: JsonObject = {
         "case_id": case_id,
@@ -341,7 +596,7 @@ def _project(
         "blocks": blocks,
     }
     receipt: ProjectionReceipt = {
-        "schema_version": "doclang-projection-1.0",
+        "schema_version": "doclang-projection-1.1" if tables_enabled else "doclang-projection-1.0",
         "status": "synthetic_quantised_projection_checked",
         "profile_fingerprint": expected_profile_fingerprint,
         "export_sha256": export_hash,
@@ -355,6 +610,8 @@ def _project(
         "clinical_qualification": "none",
         "result_fingerprint": "",
     }
+    if tables_enabled:
+        receipt["tables"] = ordered_tables
     receipt["result_fingerprint"] = fingerprint(
         {key: value for key, value in receipt.items() if key != "result_fingerprint"}
     )
@@ -369,11 +626,13 @@ def project_doclang_page(
     profile: object,
     expected_profile_fingerprint: object,
 ) -> ProjectionReceipt:
-    """Check a supplied flat export and declared grid; no model/parser execution.
+    """Check a supplied export and declared grid; no model/parser execution.
 
     Page dimensions and full-page preprocessing are caller declarations bound to
     the profile. Raw exports and source byte witnesses keep separate identities.
-    Text identities must agree with array positions; body pointers define order.
+    Item identities must agree with array positions; body pointers define order.
+    Profile 1.1 retains literal cell topology and optional declared cell boxes.
+    Tab/newline separators are derived; no cells or missing geometry are inferred.
     """
     try:
         return _project(

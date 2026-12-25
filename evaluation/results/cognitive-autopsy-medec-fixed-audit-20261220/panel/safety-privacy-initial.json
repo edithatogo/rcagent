@@ -1,0 +1,64 @@
+{
+  "schema_version": "ponytail-agent-review-1.0",
+  "role": "safety_privacy",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "independent_of_corrected_consumer_author": true,
+    "human_review": false,
+    "related_authorship": "Authored the original-author CSV audit in PR300. This corrected-release adapter is authored by /root/scoring. Shared predecessor logic limits algorithmic independence and is disclosed."
+  },
+  "repository": "edithatogo/rcagent",
+  "pull_request": 311,
+  "reviewed_commit": "e7b0f09a6789355ab8691e33f7303fe5c1563f28",
+  "reviewed_artifacts": {
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py": "9d5b30071f3c1b1f07bb6a4a3e22d279cfddd053",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py": "90853534df5c4c20c32f6e52ac7be3f180f8a0af",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/README.md": "d0c86910a91b360c8bc20ba65033ed7aabe7c1f3",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/medec-fixed-ms-train.json": "5caa8373d74466edbf76af466a38689a71a618b3",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/validation.json": "1a99c01174c3e9207254c4aedb47982210793e2a"
+  },
+  "instructions_received": "Independent safety/privacy review of the exact public corrected-MEDEC-MS training acquisition/audit; disclose predecessor authorship; no author edits, raw source or holdout acquisition, original CSV rerun or clinical inference.",
+  "method": "Read full corrected audit source and synthetic tests, README, source/acquisition/admission aggregate and validation scope; inspected added-file list and primary-author public-MS versus controlled-UW rights previously verified in the same task. Static review only.",
+  "observations": [
+    "Complete pinned bytes are size/SHA256 checked with bounded reads before Parquet parsing and again after audit; parser metadata schema, rows and uncompressed size are bounded. Explicit guards survive optimized Python.",
+    "Native bool/int8/string values are admitted without coercing other primitive types. Pipe-numbered sentence parsing is release-specific and text is preserved.",
+    "All2189 rows and reference anomalies are retained. Seven reconstruction differences, two corrected-reference exceptions and changed clean-reference conventions are not silently repaired or excluded.",
+    "The corrected mirror is a distinct condition. Original-author historical audit results are attributed and no original CSV rerun is claimed.",
+    "Reference-derived context links are curation-only candidates, not authoritative parents, split independence, predictor features or three-way support truth.",
+    "Public MS research rights do not grant UW access. No UW, holdout, model or clinical-deployment operation appears in the changed source.",
+    "The observed invocation used a private temporary source directory, so the finding below does not invalidate the recorded complete-byte audit."
+  ],
+  "findings": [
+    {
+      "id": "SP311-01",
+      "severity": "P2",
+      "status": "open",
+      "location": "audit_fixed_ms_train.py main(), derived-inventory output",
+      "finding": "The reproducible entry point writes its complete derived inventory beside the supplied source using O_TRUNC, without rejecting repository-contained output or conflicting existing inventory bytes. This does not enforce the documented private and preserved-artifact boundary.",
+      "required_resolution": "Reject repository-contained inventory destinations and prevent overwriting an existing unrelated/different inventory, using exclusive creation or explicitly verified identical idempotent reuse. Add synthetic regressions for repository containment and conflicting existing bytes. Preserve historical observed receipts and attribute any guarded rerun separately."
+    }
+  ],
+  "execution_attribution": {
+    "reviewer_executed_tests": false,
+    "reviewer_raw_source_or_holdout_reads": 0,
+    "author_execution": "Author reports complete2189-row optimized audit,9 synthetic tests plus4 subtests normally and under -O, and scoped Ruff/format/ty/Bandit/Vulture success. These are separately attributed, not reviewer executions.",
+    "strict_full_or_hosted_pass_claimed": false
+  },
+  "limitations": [
+    "Related predecessor authorship and shared logic limit review independence.",
+    "No independent clinical correctness, source-family adjudication, holdout evaluation or parser runtime security qualification is supplied.",
+    "Collection/evaluation/three-way semantic labels and family/split independence remain held.",
+    "Review targets only this exact source and does not change the original release or protected studies."
+  ],
+  "disagreement": [],
+  "abstentions": [
+    "clinical truth",
+    "full raw-source replay",
+    "authoritative parent families",
+    "split independence"
+  ],
+  "disposition": "Changes requested for SP311-01 artifact output boundary. Other inspected safety/privacy scope checks have no finding; prior observed acquisition and aggregate audit remain valid within their documented private invocation."
+}

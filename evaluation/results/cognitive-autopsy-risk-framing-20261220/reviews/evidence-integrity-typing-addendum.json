@@ -1,0 +1,44 @@
+{
+  "schema_version": "caw13-evidence-integrity-typing-followup-1.0",
+  "date": "2026-12-20",
+  "reviewer": {
+    "class": "agent",
+    "role": "evidence_integrity",
+    "identity": "/root/support",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false
+  },
+  "prior_review_blob_sha": "41667e44878a5b28c9abb1e47adf31e63037ea77",
+  "reviewed_revision": "c9c4944e808618b539457085d39500cff73a3fa9",
+  "source_blob_sha": "8f44693c3844186f32052db1f8d53f63dd8e9041",
+  "method": "Retrieved complete successor source, compared to previously reviewed module and inspected container-guard/list-narrowing changes; no reviewer model or test execution.",
+  "changes_reviewed": [
+    "String-keyed JSON TypeGuard now precedes the exact dict-type check, preserving both checks.",
+    "Supplied attempts use explicitly typed list[object]; None still maps to no attempts, non-list/subclass and more-than-four inputs still fail.",
+    "All exact source/reference, Fraction arithmetic, mutation-lineage and four-attempt/six-pair scoring logic remain unchanged."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "execution_attribution": {
+    "author_reported_focused_passed": 36,
+    "author_reported_seconds": 3.49,
+    "author_reported_combined_coverage_percent": 94.9044586,
+    "author_reported_strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 5.85,
+      "observed_by": "/root"
+    },
+    "reviewer_rerun": false
+  },
+  "disposition": "No new evidence-integrity finding after the narrow typing repair; original scoped review carries forward to exact successor source. Required current-head hosted gates and empirical/scientific prerequisites remain separate.",
+  "abstentions": [
+    "No independent verification of author runtime receipts; those remain separately attributed.",
+    "No clinical/empirical framing validity, action optimality, model execution, isolation or population precision."
+  ],
+  "limitations": [
+    "Agent review may share correlated errors; not independent human validation."
+  ]
+}

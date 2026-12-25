@@ -1,0 +1,52 @@
+{
+  "schema_version": "death-review-supplemental-assurance-inputs-1.0",
+  "prepared_on_client_date": "2026-12-20",
+  "observed_executor_time_utc": "2026-12-20T12:11:32.294060+00:00",
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "packages_before_optional_profile_install": {
+    "pytest": "9.2.0",
+    "pytest-gremlins": "1.13.2",
+    "scalene": null
+  },
+  "sources_sha256": {
+    "tools/death_review.py": "db7db6881fd5fd579656cfca4b6f944e1c45e9e536276cbe1e6be9ecb5d3e8be",
+    "tools/death_review_evaluation.py": "1d65f3c6854f96479d538fd9b699a005cc4d9553914002b4dcc061613c9d556c",
+    "tests/test_death_review.py": "8c309148e6f71956abd928eae23cf2a65d3af9f593740711e41374b4e7ccd84d",
+    "tests/test_death_review_evaluation.py": "a0f6b5771ef7db9c35195d575a65d8154ca619d8a55c9b97f77ebacffa7808a5",
+    "tests/fixtures/death-review/profile-cases.json": "afc0a3e57dc24a487c1bc33d36e44a5d89f1601cdce972ef71df7d50e58a1840",
+    "conductor/schemas/death-review-profile.schema.json": "10c0eb1e565f331b361f214134da67b8adb87ff2ebaf3d0338eb1d62d4251b32",
+    "conductor/research/death-review/sources.json": "08dafdc44504a8ee08d28f3496132e1dcba4517e29610dd12cb5ecd9e10b95d3",
+    "conductor/research/death-review/policy-watch-20261220.json": "abd5c3c93a4342a528d17e581896d0bb7e64754781f591a335ccdf4038c70205",
+    "conductor/research/death-review/evaluation-preparation-20261220.json": "e1faebf93eec6753ef05a4b6a938a431d5d31b920266f0bdfc29e6009babd4ea",
+    "tools/faw07_d0_demo.py": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+    "tools/faw08_d1_extraction.py": "e03eeaa2ab5d235bdc8f20048c3bd9d15c7369a324f4575d865a7d893551e119",
+    "tools/faw09_d2_timeline.py": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+    "tools/faw09_d2_clock.py": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+    "tools/faw10_d3_decision_view.py": "6099c53c6eabff8a0abb926b20e54fe306f37070fa419a039908fb1fe21447dd",
+    "tools/cognitive_autopsy_concerns.py": "63dc9eed0141f7c888f3e266dc7d0cb46452ed40b07e47deed81ac937cf11904",
+    "tools/interface_actions.py": "782ef3d0405889c8383e3998bc7acbf92ae4383bc252319489e4bfbfc6c4291a",
+    "tools/evidence_core.py": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+    "uv.lock": "9d69fda57f9918989937217823c32469694305a061facc30a64dc48a55252822"
+  },
+  "data_scope": "existing_public_generated_synthetic_fixture_only",
+  "mutation_scope": "tools/death_review.py",
+  "mutation_test_files": [
+    "tests/test_death_review.py",
+    "tests/test_death_review_evaluation.py"
+  ],
+  "mutant_timeout_seconds": 10,
+  "coverage_timeout_seconds": 60,
+  "mutation_workers": 2,
+  "outer_mutation_timeout_seconds": 600,
+  "coverage_based_test_filter": false,
+  "strict_pardons": true,
+  "max_pardons": 0,
+  "profile_entrypoint": "tools/death_review_evaluation.py",
+  "profile_runs_planned": 1,
+  "required_repository_gates_changed": false,
+  "broader_repository_full_validation": "not_passed; separate root-owned interrupted run",
+  "clinical_qualification": "none",
+  "operational_authority": false
+}

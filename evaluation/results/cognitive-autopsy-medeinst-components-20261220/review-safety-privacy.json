@@ -1,0 +1,73 @@
+{
+  "schema_version": "track12-agent-safety-review-1.0",
+  "review_id": "medeinst-components-safety-20261220",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 310,
+  "reviewed_head_sha": "fa0c314a0fb08ac6c881fb3f41b466f8618f1bb3",
+  "reviewed_tree": "99a62f2b049259bfdf0fd313d8dab668300b16c4",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "reviewer": {
+    "role": "safety_privacy",
+    "agent": "/root/scoring",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "human_review": false,
+    "authorship_disclosure": "Authored separate scoring, trace projection and corrected-MS audit artifacts; no MedEinst component source/test authorship. Shared agent context/model class can correlate errors."
+  },
+  "instructions": "Independently inspect complete exact code, synthetic tests, acquisition/audit receipt, README and validation; assess private inventory boundary, source pinning, complete source/family accounting, reference conflicts and limits. Do not rerun protected studies or use raw payloads.",
+  "input_blobs": {
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py": "b6b0ed5cb92e5205da56d21cf8b9d328aedb1830",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py": "ab610acf525f3601206d5ab3e5e52c2ffef0b182",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/medeinst-components.json": "63350286c9417d4ed4bc81d0f51a0d2e438b604f",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/README.md": "416ddb169aa84c6a7a1c3485ccdf9bcdc1fac52a",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/validation.json": "53346899123e2d3521b6a3cb62d472279d7f061f"
+  },
+  "method": "Read all exact source/tests/receipt/README and retained red/green/scoped validation. Independently opened the pinned author README for synthetic research scope, CC-BY-4.0 and dual attribution. Static review only; no reviewer dataset acquisition, test or experiment execution.",
+  "primary_source_opened": "https://huggingface.co/datasets/zhui711/MedEinst/blob/354f4b527e764a8f2bebea8f71be55e0a6966402/README.md",
+  "findings": [],
+  "disagreement": [],
+  "observations": [
+    "Complete expected source bytes and SHA-256 are checked before the existing full-file validator; grouping parses that verified in-memory payload. The existing frozen 32-family export is not invoked or overwritten.",
+    "The inventory output resolves outside the repository, requires a newly created0700 directory and exclusively creates0600 files. Existing output is refused; no raw narrative or diagnosis is written to the inventory.",
+    "Only fingerprinted family, exact predictor and reference identities enter the new grouping path. Complete source records and every declared family remain accounted for, with zero automatic exclusions.",
+    "Standard-library SQLite uses parameterised inserts and a bounded transitive reachability query. All connected families are joined transitively; sorted identities make result invariant to record order.",
+    "Reference conflicts remain explicit and unadjudicated. The audit retains the28 within-family conflicts and does not convert reference agreement or component membership into clinical truth.",
+    "The reported five two-family components plus10599 singleton families account for10609 families and10604 components; all21218 source records remain. Exact equality is only a grouping constraint, not semantic equivalence, upstream-parent completeness or split independence.",
+    "The pinned card declares synthetic research data, CC-BY-4.0 and attribution to both MedEinst and DDXPlus. The artifact follows those boundaries and does not use publisher independence language as statistical evidence.",
+    "No held-out file, new model evaluation, HDC clinical snapshot, new dependency or clinical deployment is involved in the reviewed increment. Prior complete-file and frozen-slice observations remain separately attributed."
+  ],
+  "execution_attribution": {
+    "reviewer_executed_tests": false,
+    "reviewer_read_raw_dataset": false,
+    "author": "/root",
+    "author_reported": {
+      "tests_passed": 7,
+      "seconds": 0.38,
+      "combined_coverage_percent": 93.87755102040816,
+      "strict_version": "1.40.2",
+      "strict_files": 2,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "strict_seconds": 1.289,
+      "scoped_exit_zero": [
+        "ruff",
+        "format",
+        "ty",
+        "bandit",
+        "vulture"
+      ],
+      "full_source_records": 21218,
+      "family_inventory_rows": 10609,
+      "inventory_sha256": "304f485f88e93771059e97eaacf3a331ef3e9953fe605251d32581d785e5e68a"
+    }
+  },
+  "abstentions": [
+    "No independent raw-data reproduction, label adjudication or clinical validity assessment.",
+    "No near-duplicate, upstream DDXPlus parent, cross-version or cross-split audit; source-card row-count/independence declarations are not adopted as validated facts.",
+    "No collection/evaluation admission, population-valid uncertainty, model result or patient benefit.",
+    "Full current-head receiving/hosted checks remain separate; no merge or integration authority."
+  ],
+  "disposition": "Scoped static safety/privacy acceptance at the listed exact source. No unresolved safety/privacy finding. Agent attribution is not independent human adjudication or scientific/clinical admission."
+}

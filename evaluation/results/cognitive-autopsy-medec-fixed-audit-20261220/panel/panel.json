@@ -1,0 +1,76 @@
+{
+  "schema_version": "track12-final-agent-panel-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 311,
+  "reviewed_source_head": "851700477c209f219ca7200455c001f00c1c03a4",
+  "source_blobs": {
+    "audit_fixed_ms_train.py": "98a6b957f6e05fb7a1da2b650ea4faaa231f20a4",
+    "test_audit_fixed_ms_train.py": "2e5fba6cf88ba93154277b93f32a5e203855fc1e"
+  },
+  "author": "/root/scoring",
+  "roles": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root",
+      "receipt": "acceptance.json",
+      "blob_sha": "b0c066fb27dbd39388d1aaed31bb94dccb2d5531"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/support",
+      "receipt": "evidence-integrity.json",
+      "blob_sha": "8302f88d329773330eb04a0002368ed231fefcda"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/dataset_admission",
+      "receipt": "safety-privacy-final.json",
+      "blob_sha": "afd6cad3cb9304e2148784f8a5ff81798686f38d"
+    }
+  ],
+  "initial_safety_receipt": "safety-privacy-initial.json",
+  "initial_safety_blob": "84c721713008c5e0059548214ebf09156e61cdfc",
+  "all_three_roles_completed": true,
+  "findings": [
+    {
+      "id": "SP311-01",
+      "severity": "P2",
+      "status": "resolved",
+      "resolution": "Explicit new output directory outside repository; private directory/file modes and exclusive file creation; three red/green regressions, preserved historical receipts and prior inventory."
+    }
+  ],
+  "unresolved_findings": [],
+  "disagreement": [],
+  "validation": {
+    "observer": "/root/scoring",
+    "tests_passed": 12,
+    "parameter_subtests_passed": 4,
+    "ordinary_seconds": 0.21,
+    "optimized_seconds": 0.93,
+    "full_training_audit_exit": 0,
+    "full_training_audit_seconds": 1.2107085689999622,
+    "source_rows": 2189,
+    "inventory_rows": 2189,
+    "scoped_tools_exit_zero": [
+      "ruff",
+      "format",
+      "ty",
+      "bandit",
+      "vulture confidence80"
+    ],
+    "strict_pass_claimed": false,
+    "full_repository_or_hosted_pass_claimed": false
+  },
+  "related_authorship": "Safety reviewer authored the predecessor original CSV audit; did not author this corrected consumer. Predecessor logic reuse and reciprocal agent context limit independence.",
+  "independent_human_review": false,
+  "model_revision": "not_exposed",
+  "limitations": [
+    "Agent reviews can share correlated errors.",
+    "Public corrected training condition remains separate from original-author comparison condition.",
+    "Acquisition and aggregate audit do not admit collection/evaluation, clinical truth, authoritative family mapping or split independence.",
+    "Research artifact lies outside strict include roots; no strict/coverage/full repository/current-head hosted pass is inferred."
+  ],
+  "disposition": "All three scoped agent reviews complete with no unresolved source or receipt finding. Observed guarded acquisition/audit evidence retained; scientific and current-head receiving qualifications remain separate. No merge or integration."
+}

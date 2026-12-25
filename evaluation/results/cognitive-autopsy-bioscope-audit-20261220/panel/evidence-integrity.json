@@ -1,0 +1,100 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "review_id": "bioscope-abstracts-evidence-integrity-20261220-349b35",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 313,
+  "reviewed_head_sha": "349b35be6bcf8fc104b33ab067069c50a1ff896c",
+  "reviewed_tree_sha": "d0b7c75b708de03fe8b675b17f0670577e2aed4a",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "role": "evidence_integrity",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/scoring",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "Agent review; not independent human review"
+  },
+  "instructions": "Read exact source, synthetic tests, context, README, aggregate acquisition/audit and validation receipts. Check immutable payload versus pointer/provenance declarations, lossless materialization attribution, all row/span denominators, source/family limitations, failed-check preservation and execution claims. Do not acquire or publish raw payloads, rerun studies, accept gates, merge, or author reviewed code.",
+  "files": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/audit_abstracts.py",
+      "blob_sha": "3c59deac52de4f12ec15cc8fe08fbc3493f5ec27",
+      "sha256": "c0e28b0996be975eed7379522e42c0a1b1bdbfe6463682b23e5497867a9398e3"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/test_audit_abstracts.py",
+      "blob_sha": "78452a871dea305abf28ea0ef36f2b0bbea5c34a",
+      "sha256": "fc38497b2807208aa59fe8e88f6c30168eca29e7277f78fa27a9d3cf91d58fe9"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/bioscope-abstracts-train.json",
+      "blob_sha": "65a0467c46afbaed26a5d018bfffd11c87107536"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/README.md",
+      "blob_sha": "7471ff26716a77eaea077610630f61c81a3faa2a"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/validation.json",
+      "blob_sha": "842326ece47d03cfab74ef483f0346ad07e725b3"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/bioscope-audit-context-20261220.md",
+      "blob_sha": "02ec3ce5662ee652e43ea3cb8f34e806f93c5e2c"
+    }
+  ],
+  "primary_metadata_read": [
+    "https://huggingface.co/datasets/tasksource/bioscope-spans/blob/042825641b80ee236d1df7be6e260cbbf573b875/provenance.json",
+    "https://huggingface.co/datasets/tasksource/bioscope-spans/blob/042825641b80ee236d1df7be6e260cbbf573b875/README.md"
+  ],
+  "inspected": [
+    "Exact selected train payload size/SHA256 is separate from the LFS pointer Git OID. Upstream ZIP identity remains a mirror declaration, not a newly observed download or equivalence proof.",
+    "PyArrow 26.0.1 materialization is separately attributed to the author, retains all rows and native character offsets, and binds the full derived JSONL size/SHA256. The standard-library audit binds both original and derived inputs and does not claim to independently replay the conversion.",
+    "Complete 22,563-row denominator reconciles 19,070 cue tasks and 3,493 scope tasks, with 7,043 answer spans and 3,550 scope-to-cue spans. Zero invalid/unmatched spans remains a structural result, not semantic truth.",
+    "All 9,535 sentence groups and 1,019 declared document tokens are accounted for. Three exact contexts shared across token groups remain reported; no token prefix or train CRC32 check is promoted to authoritative source-document linkage or split independence.",
+    "Bounded exact input verification precedes parsing; explicit guards survive optimized Python. Existing JSON-shape helpers are reused. The script reads private inputs and writes only aggregate stdout, with no inventory/file writer.",
+    "README/context/receipts preserve local public-abstracts-only scope, original article terms, excluded clinical CMC/full-paper/heldout data, unadmitted collection/evaluation status and unresolved upstream/family/reference qualifications.",
+    "Historical test/import/coverage-selector/type failures are retained separately from final results. Exact final source/test hashes, explicit strict two-file invocation, unchanged coverage floor and Vulture confidence 80 evidence are present. No full repository/hosted validation is inferred."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "execution_evidence": {
+    "reviewer_executed_tests": false,
+    "reviewer_acquired_raw_payload": false,
+    "author_attributed": {
+      "observer": "/root/support",
+      "pytest": "14 passed, 1 external anyio deprecation warning in 0.57s",
+      "combined_line_branch_coverage_percent": 98.84393063583815,
+      "strict": {
+        "version": "1.40.2",
+        "files_analyzed": 2,
+        "errors": 0,
+        "warnings": 0,
+        "time_seconds": 1.481
+      },
+      "scoped_tools": "Ruff, format, ty, Bandit and Vulture at required confidence 80 exited 0",
+      "complete_training_audit": {
+        "optimized_python": true,
+        "exit_code": 0,
+        "elapsed_seconds": 0.7888532230003875
+      }
+    },
+    "qualification": "The reviewer inspected recorded exact-source evidence and did not rerun these commands or independently hash private payload bytes."
+  },
+  "abstention": [
+    "Original upstream ZIP acquisition and transformation equivalence.",
+    "Independent author-document linkage, cross-split independence, corpus-wide redistribution rights or legal opinion.",
+    "Semantic annotation validity, clinical qualification, model performance, collection/evaluation admission, full repository or hosted receiving gates."
+  ],
+  "disposition": "No evidence-integrity finding on the exact reviewed source and bounded aggregate audit. Scoped static acceptance; empirical execution remains attributed to the author and all stated scientific/admission/receiving limitations remain.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  },
+  "receipt_correction": {
+    "supersedes_blob": "f249711bf34a092badc7440cf2bfdfaa4ee845f3",
+    "reason": "A single-character SHA256 transcription error in the test-file field is corrected. The reviewed Git blob, source, tests and disposition are unchanged.",
+    "verification": "Reviewer computed SHA256 over the stored exact retrieved test blob content; tool chunk b8c5ee exited 0."
+  }
+}

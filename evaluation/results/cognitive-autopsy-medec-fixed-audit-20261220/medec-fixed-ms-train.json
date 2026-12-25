@@ -1,0 +1,384 @@
+{
+  "schema_version": "track12-corrected-ms-acquisition-audit-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "track": "cognitive-autopsy_20261107",
+  "issue": 116,
+  "source_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "condition": "community_corrected_format_MEDEC_MS_train",
+  "scope": "Complete pinned public training-payload acquisition and aggregate reference/format/candidate-family audit only.",
+  "source": {
+    "repository": "mkieffer/MEDEC-MS",
+    "revision": "b7427f3f80c36f5a4f81173ff6e28bb333156db5",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 1895954,
+    "sha256": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+    "lfs_pointer_git_oid": "9fae51f1010b5fb066fcdcf31288e5339d22170a",
+    "readme_git_oid": "1cb2f09c0145c15f84a0adb74f08191cf5affcd4",
+    "url": "https://huggingface.co/datasets/mkieffer/MEDEC-MS/tree/b7427f3f80c36f5a4f81173ff6e28bb333156db5"
+  },
+  "rights": {
+    "access": "public, ungated, enabled; MS training only",
+    "licence": "CC-BY-4.0",
+    "primary_readme": "https://github.com/abachaa/MEDEC/blob/e9173f861b39706946b6a127394992c00535b1e3/README.md",
+    "primary_readme_git_oid": "992603531ae15d6bed4df5d92d7680a3b3210424",
+    "mirror_card": "https://huggingface.co/datasets/mkieffer/MEDEC-MS/blob/b7427f3f80c36f5a4f81173ff6e28bb333156db5/README.md",
+    "attribution": "Ben Abacha et al. (2025), MEDEC: A Benchmark for Medical Error Detection and Correction in Clinical Notes, Findings of ACL 2025, pp.22539–22550; community corrected-format release by Max Kieffer.",
+    "article": "https://aclanthology.org/2025.findings-acl.1159/",
+    "controlled_UW_access_performed": false,
+    "raw_data_redistributed": false
+  },
+  "acquisition": {
+    "repository": "mkieffer/MEDEC-MS",
+    "revision": "b7427f3f80c36f5a4f81173ff6e28bb333156db5",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 1895954,
+    "sha256": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+    "lfs_pointer_oid": "9fae51f1010b5fb066fcdcf31288e5339d22170a",
+    "metadata_status": 200,
+    "payload_status": 200,
+    "tls_verified": true,
+    "credentials_used": false,
+    "seconds": 19.08441,
+    "raw_text_output": false,
+    "raw_payload_location": "private local scratch outside repository",
+    "raw_file_mode": "0600",
+    "directory_mode": "0700"
+  },
+  "parser": {
+    "package": "pyarrow",
+    "version": "26.0.1",
+    "wheel_bytes": 55043763,
+    "wheel_sha256": "c718bf97a92a6dea97fd1062c3b9f9e2e83cb9cc926e752289fa4ffff41738f9",
+    "license": "Apache-2.0",
+    "exit_code": 0,
+    "seconds": 11.1417,
+    "location": "temporary local scratch outside repository",
+    "project_dependency_added": false,
+    "coordination_note": "Two agent lanes installed the identical temporary reader concurrently before coordination; no further install was needed."
+  },
+  "initial_structure_profile": {
+    "rows": 2189,
+    "schema": [
+      {
+        "name": "text_id",
+        "type": "string"
+      },
+      {
+        "name": "text",
+        "type": "string"
+      },
+      {
+        "name": "sentences",
+        "type": "string"
+      },
+      {
+        "name": "error_flag",
+        "type": "bool"
+      },
+      {
+        "name": "error_type",
+        "type": "string"
+      },
+      {
+        "name": "error_sentence_id",
+        "type": "int8"
+      },
+      {
+        "name": "error_sentence",
+        "type": "string"
+      },
+      {
+        "name": "corrected_sentence",
+        "type": "string"
+      },
+      {
+        "name": "corrected_text",
+        "type": "string"
+      }
+    ],
+    "row_groups": 1,
+    "null_counts": {
+      "text_id": 0,
+      "text": 0,
+      "sentences": 0,
+      "error_flag": 0,
+      "error_type": 0,
+      "error_sentence_id": 0,
+      "error_sentence": 0,
+      "corrected_sentence": 0,
+      "corrected_text": 0
+    },
+    "type_counts": {
+      "text_id": {
+        "str": 2189
+      },
+      "text": {
+        "str": 2189
+      },
+      "sentences": {
+        "str": 2189
+      },
+      "error_flag": {
+        "bool": 2189
+      },
+      "error_type": {
+        "str": 2189
+      },
+      "error_sentence_id": {
+        "int": 2189
+      },
+      "error_sentence": {
+        "str": 2189
+      },
+      "corrected_sentence": {
+        "str": 2189
+      },
+      "corrected_text": {
+        "str": 2189
+      }
+    },
+    "error_flags": {
+      "True": 1219,
+      "False": 970
+    },
+    "error_types": {
+      "causalOrganism": 63,
+      "NA": 970,
+      "diagnosis": 331,
+      "management": 589,
+      "pharmacotherapy": 120,
+      "treatment": 116
+    },
+    "sentence_id_counts": {
+      "-1": 970
+    },
+    "raw_text_output": false
+  },
+  "audit": {
+    "audit_script_sha256": "67d8b1f11c25d62932930608fcc77ee17028f0bf7c3283e0a4956294713750b0",
+    "authoritative_parent_families": false,
+    "checks": {
+      "clean_reference_sentinel_rows": 0,
+      "clean_rows_matching_multiple_error_contexts": 0,
+      "clean_rows_with_masked_context_matches": 495,
+      "corrected_sentence_occurs_in_corrected_text": 1217,
+      "error_error_context_links": 0,
+      "error_id_present_in_numbered_sentences": 1219,
+      "error_reference_matches_numbered_body_after_outer_whitespace_strip": 1219,
+      "error_rows_all_reference_fields_present": 1219,
+      "error_rows_known_type": 1219,
+      "error_rows_nonnegative_sentence_id": 1219,
+      "error_sentence_absent_from_text": 0,
+      "error_sentence_differs_from_correction": 1219,
+      "error_sentence_occurs_exactly_once_in_text": 1219,
+      "error_sentence_occurs_multiple_times_in_text": 0,
+      "exact_one_replacement_reconstructs_corrected_text": 1212,
+      "integer_error_sentence_ids": 2189,
+      "known_error_flags": 2189,
+      "mismatches_explained_by_nfkc_plus_whitespace": 1,
+      "mismatches_explained_by_whitespace_collapse": 1,
+      "non_numbered_nonempty_lines": 0,
+      "rows_numbered_text_starts_at_zero": 2189,
+      "rows_numbering_contiguous_from_zero": 2189,
+      "rows_numbering_unique": 2189,
+      "rows_with_non_numbered_nonempty_lines": 0,
+      "single_replacement_exact_mismatches": 7,
+      "text_differs_from_corrected_text": 1219
+    },
+    "clean_reference_field_patterns": {
+      "corrected_sentence": {
+        "NA": 0,
+        "NA.": 970,
+        "other": 0
+      },
+      "corrected_text": {
+        "NA": 969,
+        "NA.": 0,
+        "other": 1
+      },
+      "error_sentence": {
+        "NA": 0,
+        "NA.": 970,
+        "other": 0
+      },
+      "error_type": {
+        "NA": 970,
+        "NA.": 0,
+        "other": 0
+      }
+    },
+    "columns": [
+      "text_id",
+      "text",
+      "sentences",
+      "error_flag",
+      "error_type",
+      "error_sentence_id",
+      "error_sentence",
+      "corrected_sentence",
+      "corrected_text"
+    ],
+    "derived_inventory": {
+      "bytes": 1188921,
+      "raw_text_included": false,
+      "rows": 2189,
+      "sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b"
+    },
+    "error_flag_counts": {
+      "0": 970,
+      "1": 1219
+    },
+    "error_type_counts": {
+      "NA": 970,
+      "causalOrganism": 63,
+      "diagnosis": 331,
+      "management": 589,
+      "pharmacotherapy": 120,
+      "treatment": 116
+    },
+    "evaluation_admitted": false,
+    "exact_predictor_duplicate_groups": 0,
+    "execution": {
+      "holdout_files_read": 0,
+      "model_calls": 0,
+      "raw_text_logged": false
+    },
+    "identical_predictor_conflicting_reference_groups": 0,
+    "label_limitations": [
+      "Binary medical-error references are not three-way source-entailment labels.",
+      "These are formatting/reference checks, not independent medical correctness adjudication.",
+      "The corrected-format release is a distinct condition; original-author results are not silently substituted."
+    ],
+    "parser": {
+      "name": "pyarrow",
+      "threads": false,
+      "version": "26.0.1"
+    },
+    "raw_exact_text_and_correction_components": {
+      "components": 2189,
+      "components_with_both_error_flags": 0,
+      "singleton_rows": 2189,
+      "size_histogram": {
+        "1": 2189
+      }
+    },
+    "reference_masked_context_candidate_audit": {
+      "authoritative_parent_families": false,
+      "component_size_histogram": {
+        "1": 1199,
+        "2": 495
+      },
+      "components": 1694,
+      "components_with_both_error_flags": 495,
+      "counts": {
+        "clean_rows_matching_multiple_error_contexts": 0,
+        "clean_rows_with_masked_context_matches": 495,
+        "error_error_context_links": 0,
+        "mismatches_explained_by_nfkc_plus_whitespace": 1,
+        "mismatches_explained_by_whitespace_collapse": 1,
+        "single_replacement_exact_mismatches": 7
+      },
+      "limitations": [
+        "Requires authoritative MedQA source linkage or separately reviewed family mapping before split independence or full admission.",
+        "Reference-derived context grouping is scorer/curation metadata, never predictor input.",
+        "No held-out files inspected; no cross-split audit."
+      ],
+      "method": "Reference-derived candidate grouping: remove the labelled error sentence from each numbered error narrative; match the ordered whitespace-collapsed remaining sentence sequence to each possible one-sentence removal from clean narratives. Match shared error contexts too. No fuzzy/semantic inference. Corrected-release data unchanged.",
+      "rows_in_multirow_components": 990
+    },
+    "rows_in_exact_predictor_duplicate_groups": 0,
+    "schema_version": "medec-corrected-ms-train-audit-1.0",
+    "source_bytes": 1895954,
+    "source_bytes_unchanged_after_audit": true,
+    "source_rows": 2189,
+    "source_sha256": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+    "unique_identifiers": 2189,
+    "whitespace_candidate_text_and_correction_components": {
+      "components": 2189,
+      "components_with_both_error_flags": 0,
+      "singleton_rows": 2189,
+      "size_histogram": {
+        "1": 2189
+      }
+    }
+  },
+  "execution": {
+    "observer": "/root/scoring",
+    "command_template": "PYTHONPATH=/absolute/temporary/pyarrow-site python -O audit_fixed_ms_train.py /absolute/private/train.parquet",
+    "exit_code": 0,
+    "elapsed_seconds": 1.1303489269998863,
+    "tool_start_chunk": "b763fe",
+    "tool_completion_chunk": "9442ee",
+    "script_sha256": "67d8b1f11c25d62932930608fcc77ee17028f0bf7c3283e0a4956294713750b0",
+    "model_calls": 0,
+    "holdout_payloads_read": 0,
+    "clinical_records_acquired": 0,
+    "source_bytes_unchanged_after_audit": true,
+    "original_csv_audit_rerun": false
+  },
+  "original_condition_comparison": {
+    "source_receipt": "https://github.com/edithatogo/rcagent/blob/70b0355d10b51ef6ce3bd9892888e1392a78481b/evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train.json",
+    "receipt_blob": "25af7425b855726466c0d46aee4ad440b8bff91c",
+    "source_sha256": "abce3a65ec526cc092a394a0741dc2b667ca93b861f92127ca5b351bfe4a8a94",
+    "same_row_and_label_denominators": true,
+    "row_identity_or_label_equivalence_proven": false,
+    "row_level_original_reaudit_performed": false,
+    "counts": {
+      "numbering_noncontiguous": {
+        "original": 2,
+        "corrected": 0
+      },
+      "rows_with_non_numbered_nonempty_lines": {
+        "original": 336,
+        "corrected": 0
+      },
+      "single_replacement_exact_mismatches": {
+        "original": 180,
+        "corrected": 7
+      },
+      "mismatches_remaining_after_nfkc_whitespace": {
+        "original": 13,
+        "corrected": 6
+      },
+      "corrected_sentence_missing_from_corrected_text": {
+        "original": 0,
+        "corrected": 2
+      },
+      "reference_masked_candidate_pairs": {
+        "original": 460,
+        "corrected": 495
+      },
+      "candidate_components": {
+        "original": 1729,
+        "corrected": 1694
+      }
+    }
+  },
+  "admission": {
+    "acquired_verified": true,
+    "aggregate_ingestion_audited": true,
+    "collection_admitted": false,
+    "evaluation_admitted": false,
+    "three_way_semantic_labels_qualified": false,
+    "authoritative_case_families": false,
+    "split_independence_established": false,
+    "clinical_deployment": false
+  },
+  "blockers": [
+    "Seven exact replacement reconstruction mismatches remain, of which one is explained by whitespace collapse; six remain after the recorded NFKC/whitespace check.",
+    "Two error rows have a corrected sentence not occurring in corrected text. A source-preserving reviewed policy is required before evaluation; no repair or row exclusion was applied.",
+    "All970 clean rows use NA. in error_sentence and corrected_sentence; corrected_text is NA for969 and an unclassified other value for1. The original all-NA sentinel check therefore passes0/970; this is a representation difference, not evidence that970 clean labels are medically wrong.",
+    "495 context-derived candidate pairs need authoritative parent linkage or independently reviewed family mapping; exact-input singleton counts are not proof of independence.",
+    "No held-out payloads read or cross-split leakage audit; binary medical-error labels do not directly provide three-way source-support truth.",
+    "Full current-head hosted receiving and scientific evaluation qualification remain separate."
+  ],
+  "safety": {
+    "raw_case_or_reference_text_publication": false,
+    "private_HDC_metadata_publication": false,
+    "ethics_approval_changed": false,
+    "protected_PRs_289_291_changed": false,
+    "new_credentials": false,
+    "new_expenditure": false
+  }
+}

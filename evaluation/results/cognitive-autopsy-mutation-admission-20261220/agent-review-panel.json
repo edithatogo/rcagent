@@ -1,0 +1,105 @@
+{
+  "schema_version": "caw11-agent-review-panel-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 309,
+  "reviewed_commit": "75edbbca61d3745d9cb06050a0841a4cb8b391cd",
+  "reviewed_tree": "fbd6f3ea0e1d2c0ee6251c7853a137574f6f6e0d",
+  "protected_parent": {
+    "pull_request": 291,
+    "commit": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+    "tree": "6d0e10a412e0ba4a1376e5e9d4cfbf0df1a6d93c",
+    "source_blob": "9fa4a9028df1c751f5643143d96339bdd06dd0c8",
+    "fixture_blob": "a11c66c4b2d8b5bc57a09358a254f64a6c315284",
+    "modified": false
+  },
+  "tested_source_blob": "c768e16fd26e07455677593b1b8b385b03140b82",
+  "tested_test_blob": "c0cbc3707df2c588838f5ac5681d01d8b7b96bf9",
+  "contract_blob": "3c398241fb8bc2353511b4194504ae3778b3efaa",
+  "validation_blob": "a72802d11e087acdfd102e3945722c6bd96df278",
+  "roles": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root",
+      "path": "agent-review-acceptance.json",
+      "git_blob": "15f3f6c3b063be3a6ce3a0cce395b95affe4cfd3",
+      "findings": 0,
+      "disposition": "scoped_static_acceptance"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/support",
+      "path": "agent-review-evidence-integrity.json",
+      "git_blob": "1e07b867af257954f5a0e232fa1fac1e6c8eb5b1",
+      "findings": 0,
+      "disposition": "scoped_static_acceptance"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/scoring",
+      "path": "agent-review-safety-privacy.json",
+      "git_blob": "e9ed955e1ac3f6369a9d36f925797efe1df6f9f1",
+      "findings": 0,
+      "disposition": "scoped_static_acceptance"
+    }
+  ],
+  "source_author": "/root/dataset_admission",
+  "reviewer_class": "agent",
+  "model_revisions": "not_exposed",
+  "reviews_copied_byte_for_byte": true,
+  "source_or_test_changes_after_review": false,
+  "append_only_review_commit_scope": [
+    "Unchanged role-receipt blobs",
+    "Panel metadata",
+    "README review status and receiving links"
+  ],
+  "disagreements": [],
+  "unresolved_findings": [],
+  "three_role_review_complete": true,
+  "execution": {
+    "observer": "/root/dataset_admission",
+    "reviewer_independent_execution": false,
+    "focused_tests_passed": 32,
+    "seconds": 2.49,
+    "combined_line_branch_coverage_percent": 98.9010989010989,
+    "basedpyright": {
+      "version": "1.40.2",
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "seconds": 2.189
+    },
+    "scoped_ruff_format_ty_bandit_vulture_exit_codes": 0,
+    "observed_planned_candidates": 5,
+    "observed_statuses": {
+      "admitted": 1,
+      "invalid": 1,
+      "rejected": 1,
+      "unattempted": 2
+    },
+    "observed_preparation_calls": 2,
+    "model_calls": 0,
+    "rendering_calls": 0,
+    "mutation_execution_count": 0
+  },
+  "receiving": {
+    "source_scoped_engineering_review": "accepted",
+    "current_head_hosted_full_validation": "not_claimed",
+    "merge_or_integration_performed": false,
+    "branch_protections_changed": false
+  },
+  "scientific_status": {
+    "clinical_qualification": "none",
+    "judgment_rubric_admitted": false,
+    "case_family_independence_established": false,
+    "empirical_CE01_CE02_completed": false,
+    "CAW11_to_CAW13_complete": false
+  },
+  "limitations": [
+    "Static agent roles may share correlated errors and are not independent human scientific/clinical adjudication.",
+    "Candidate-admission attempts and preparation calls are not model-run or independent-patient denominators.",
+    "Caller review rejections and synthetic/family declarations remain unverified judgments; no clinical rubric is invented.",
+    "Scientific field-response references, admitted study grouping, actual isolated execution and required current-head receiving remain outstanding."
+  ]
+}
