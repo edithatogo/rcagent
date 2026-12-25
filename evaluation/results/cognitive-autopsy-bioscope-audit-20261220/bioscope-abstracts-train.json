@@ -1,0 +1,212 @@
+{
+  "schema_version": "track12-bioscope-public-abstracts-audit-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "track": "cognitive-autopsy_20261107",
+  "issue": 116,
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "scope": "Complete pinned public abstracts training file only; local ingestion and structural audit, no models or reference repair.",
+  "source": {
+    "repository": "tasksource/bioscope-spans",
+    "revision": "042825641b80ee236d1df7be6e260cbbf573b875",
+    "path": "abstracts/train.parquet",
+    "payload_bytes": 1644103,
+    "payload_sha256": "61053eb8d516d21ce249cb6dc636a74ee87c9571c0677e72c2fb9362ae386ef2",
+    "lfs_pointer_git_oid": "ee1bca90384980d071b08f0fb344030930dc717b",
+    "readme_git_oid": "3471d9c0fabc940bc5e5d8d7efad722833bcef8c",
+    "provenance_git_oid": "5b232116410f478c47ffc67fae76db737873c054"
+  },
+  "rights": {
+    "primary_research_permission_url": "https://rgai.inf.u-szeged.hu/node/105",
+    "mirror_card": "https://huggingface.co/datasets/tasksource/bioscope-spans/blob/042825641b80ee236d1df7be6e260cbbf573b875/README.md",
+    "mirror_licence": "CC-BY-2.0",
+    "access": "Public, ungated, enabled at exact inspected revision.",
+    "qualification": "Narrow local research acquisition of public abstracts. Original article terms remain relevant; no blanket redistribution or clinical licence is inferred.",
+    "attribution": [
+      "Vincze et al. (2008). The BioScope corpus: biomedical texts annotated for uncertainty, negation and their scopes. BMC Bioinformatics 9(Suppl11):S9. https://doi.org/10.1186/1471-2105-9-S11-S9",
+      "Sileo (2024), tasksource; exact mirror documentation and provenance linked."
+    ],
+    "clinical_CMC_excluded": true,
+    "full_papers_excluded": true,
+    "heldout_payloads_excluded": true,
+    "raw_text_redistributed": false
+  },
+  "provenance_limit": {
+    "declared_upstream_zip_sha256": "b20b525506f783ab9c120548ac4022ab587bf7cc419beaf759f7253f0cf0b1d1",
+    "declared_upstream_documentation_revision": "43ba162359f01d6436590ba2a014421b6ad09621",
+    "upstream_zip_acquired_or_hash_verified": false,
+    "selected_payload_identity_is_distinct": true,
+    "original_document_linkage_verified": false
+  },
+  "acquisition": {
+    "url": "https://huggingface.co/datasets/tasksource/bioscope-spans/resolve/042825641b80ee236d1df7be6e260cbbf573b875/abstracts/train.parquet",
+    "status": 200,
+    "bytes": 1644103,
+    "sha256": "61053eb8d516d21ce249cb6dc636a74ee87c9571c0677e72c2fb9362ae386ef2",
+    "header_parquet": true,
+    "footer_parquet": true,
+    "source_scope": "public abstracts train only",
+    "clinical_CMC_included": false,
+    "heldout_downloaded": false,
+    "tls_verified": true,
+    "credentials_used": false,
+    "observer": "/root/support",
+    "tool_completion_chunk": "d062ef",
+    "raw_payload_location": "Local scratch outside repository"
+  },
+  "pointer_receipt": {
+    "source_url": "https://huggingface.co/datasets/tasksource/bioscope-spans/raw/042825641b80ee236d1df7be6e260cbbf573b875/abstracts/train.parquet",
+    "status": 200,
+    "bytes": 132,
+    "pointer": "version https://git-lfs.github.com/spec/v1\noid sha256:61053eb8d516d21ce249cb6dc636a74ee87c9571c0677e72c2fb9362ae386ef2\nsize 1644103\n",
+    "observed_tool_chunk": "ea80bf",
+    "exit_code": 0
+  },
+  "parser": {
+    "name": "pyarrow",
+    "version": "26.0.1",
+    "wheel_bytes": 55043763,
+    "wheel_sha256": "c718bf97a92a6dea97fd1062c3b9f9e2e83cb9cc926e752289fa4ffff41738f9",
+    "licence": "Apache-2.0",
+    "wheel_url": "https://files.pythonhosted.org/packages/d3/79/e2fc9b1317b7a21e7bcd57eb035cac3fe72f47af3efe2ec3b4dea9a08a04/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "temporary_install_exit_code": 0,
+    "project_dependency_added": false,
+    "coordination_note": "Two lanes installed the identical official temporary reader concurrently before coordination; no additional install followed."
+  },
+  "structure_profile": {
+    "rows": 22563,
+    "uncompressed_column_bytes": 5768934,
+    "schema": "context: string\nquestion: string\nanswers: struct<text: list<element: string>, answer_start: list<element: int32>>\n  child 0, text: list<element: string>\n      child 0, element: string\n  child 1, answer_start: list<element: int32>\n      child 0, element: int32\nmetadata: string\n-- schema metadata --\nhuggingface: '{\"info\": {\"features\": {\"context\": {\"dtype\": \"string\", \"_typ' + 291",
+    "metadata_key_sets": {
+      "field,group,id,type": 19070,
+      "cue_spans,field,group,id,type": 3493
+    },
+    "fields": {
+      "negation_cues": 9535,
+      "speculation_cues": 9535,
+      "negation_scope_0": 1292,
+      "negation_scope_1": 103,
+      "speculation_scope_2": 121,
+      "speculation_scope_0": 1423,
+      "speculation_scope_1": 538,
+      "speculation_scope_3": 14,
+      "speculation_scope_4": 2
+    },
+    "group_value_types": {
+      "str": 22563
+    },
+    "reader_version": "26.0.1",
+    "reader_download": {
+      "url": "https://files.pythonhosted.org/packages/d3/79/e2fc9b1317b7a21e7bcd57eb035cac3fe72f47af3efe2ec3b4dea9a08a04/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "archive_info": {
+        "hashes": {
+          "sha256": "c718bf97a92a6dea97fd1062c3b9f9e2e83cb9cc926e752289fa4ffff41738f9"
+        },
+        "hash": "sha256=c718bf97a92a6dea97fd1062c3b9f9e2e83cb9cc926e752289fa4ffff41738f9"
+      }
+    },
+    "reader_license": "Apache-2.0"
+  },
+  "materialization": {
+    "source_sha256": "61053eb8d516d21ce249cb6dc636a74ee87c9571c0677e72c2fb9362ae386ef2",
+    "source_bytes": 1644103,
+    "reader": "pyarrow26.0.1",
+    "row_count": 22563,
+    "derived_jsonl_bytes": 10331078,
+    "derived_jsonl_sha256": "ddea07769b46ce9d7e788c679c6b2934976f90f0d93fe79e4106fb53a2728dc4",
+    "conversion": "to_pylist then json.dumps ensure_ascii=False,sort_keys=True,separators=(comma,colon),allow_nan=False, one UTF8 LF per row; no text normalization/offset repair",
+    "observed_tool_chunk": "76159b",
+    "observed_exit_code": 0,
+    "normalization_applied": false,
+    "offset_repair_applied": false,
+    "raw_projection_location": "Local scratch outside repository, never committed"
+  },
+  "observed_audit": {
+    "answer_spans": 7043,
+    "clinical_CMC_payload_read": false,
+    "clinical_facts_verified": false,
+    "collection_admitted": false,
+    "contexts_shared_between_document_tokens": 3,
+    "declared_document_tokens": 1019,
+    "derived_jsonl_bytes": 10331078,
+    "derived_jsonl_sha256": "ddea07769b46ce9d7e788c679c6b2934976f90f0d93fe79e4106fb53a2728dc4",
+    "duplicate_group_field_rows": 0,
+    "duplicate_id_rows": 0,
+    "empty_answer_rows": 16121,
+    "evaluation_ready": false,
+    "groups_with_conflicting_contexts": 0,
+    "groups_without_both_cue_tasks": 0,
+    "heldout_payloads_read": false,
+    "invalid_answer_spans": 0,
+    "invalid_scope_cue_spans": 0,
+    "model_calls": 0,
+    "offset_interpretation": "Python Unicode character indices; no normalization or repair",
+    "original_document_linkage_verified": false,
+    "rows": 22563,
+    "rows_by_field": {
+      "negation_cues": 9535,
+      "negation_scope_0": 1292,
+      "negation_scope_1": 103,
+      "speculation_cues": 9535,
+      "speculation_scope_0": 1423,
+      "speculation_scope_1": 538,
+      "speculation_scope_2": 121,
+      "speculation_scope_3": 14,
+      "speculation_scope_4": 2
+    },
+    "scope_cue_spans": 3550,
+    "sentence_groups": 9535,
+    "source_bytes": 1644103,
+    "source_path": "abstracts/train.parquet",
+    "source_revision": "042825641b80ee236d1df7be6e260cbbf573b875",
+    "source_sha256": "61053eb8d516d21ce249cb6dc636a74ee87c9571c0677e72c2fb9362ae386ef2",
+    "source_text_published": false,
+    "split_independence_established": false,
+    "train_crc32_rule_violating_document_tokens": 0,
+    "unicode_context_rows": 97,
+    "unmatched_scope_cue_spans": 0
+  },
+  "execution": {
+    "observer": "/root/support",
+    "command": "PYTHONPATH=<repository root> python -O evaluation/results/cognitive-autopsy-bioscope-audit-20261220/audit_abstracts.py <private source parquet> <private derived JSONL>",
+    "exit_code": 0,
+    "elapsed_seconds": 0.7888532230003875,
+    "source_sha256": "c0e28b0996be975eed7379522e42c0a1b1bdbfe6463682b23e5497867a9398e3",
+    "source_git_blob": "3c59deac52de4f12ec15cc8fe08fbc3493f5ec27",
+    "stderr": "",
+    "model_calls": 0,
+    "clinical_payloads": 0,
+    "heldout_payloads": 0,
+    "source_and_projection_are_read_only_inputs": true
+  },
+  "privacy": {
+    "aggregate_only_publication": true,
+    "raw_directory_final_mode": "0o700",
+    "raw_file_final_mode": "0600",
+    "permission_receipt_limit": "Made directory 0700 and regular files 0600 before final audit; original creation-mode receipt was not captured.",
+    "audit_output": "Aggregate stdout only; script writes no inventory or raw-data files and rejects input paths inside repository."
+  },
+  "admission": {
+    "acquired_verified": true,
+    "aggregate_ingestion_audited": true,
+    "collection_admitted": false,
+    "evaluation_admitted": false,
+    "three_way_semantic_labels_qualified": false,
+    "source_document_independence_established": false
+  },
+  "blockers": [
+    "Authoritative train-only original-document linkage is still needed; group prefixes are declared tokens, not independently verified document identities.",
+    "Three exact contexts occur across declared document tokens. A reviewed dependency policy is needed before family assignment or split independence.",
+    "The mirror-declared CRC32 rule is consistent within inspected train tokens, but no held-out payloads or cross-split independence audit were performed.",
+    "Cue/scope extraction labels need a frozen task/reference mapping before CAW09 semantic support evaluation; empty answers are not clinical falsehood labels.",
+    "Three-role review and current-head hosted/receiving checks remain separate gates."
+  ],
+  "protected_scope": {
+    "PRs_289_291_changed": false,
+    "frozen_model_studies_run": false,
+    "ethics_approval_changed": false,
+    "new_expenditure": false,
+    "new_credentials": false,
+    "clinical_deployment": false
+  }
+}

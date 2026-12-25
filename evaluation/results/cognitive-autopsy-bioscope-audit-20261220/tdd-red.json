@@ -1,0 +1,14 @@
+{
+  "schema_version": "bioscope-audit-tdd-red-1.0",
+  "date": "2026-12-20",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "command": "PYTHONPATH=/tmp/rcagent-compartments PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/51363720efb5/venv/bin/python -m unittest discover -s /tmp/rcagent-bioscope-audit/evaluation/results/cognitive-autopsy-bioscope-audit-20261220 -p 'test_*.py' -v",
+  "result": {
+    "chunk_id": "3cd3bd",
+    "wall_time_seconds": 0.102773878,
+    "exit_code": 1,
+    "original_token_count": 291,
+    "output": "test_audit_abstracts (unittest.loader._FailedTest.test_audit_abstracts) ... ERROR\n\n======================================================================\nERROR: test_audit_abstracts (unittest.loader._FailedTest.test_audit_abstracts)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_audit_abstracts\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/tmp/rcagent-bioscope-audit/evaluation/results/cognitive-autopsy-bioscope-audit-20261220/test_audit_abstracts.py\", line 14, in <module>\n    from audit_abstracts import audit_rows, read_verified\nModuleNotFoundError: No module named 'audit_abstracts'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+  },
+  "interpretation": "Actual missing audit module red; no implementation, data audit or passing test is implied."
+}
