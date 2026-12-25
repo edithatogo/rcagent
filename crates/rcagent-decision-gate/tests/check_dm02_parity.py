@@ -6,10 +6,13 @@ import inspect
 import json
 import platform
 import sys
+from copy import deepcopy
+from dataclasses import replace
 from hashlib import file_digest, sha256
 from itertools import product
 from pathlib import Path
 
+from tools.decision_comparison import DecisionAttempt, compare_decisions, eligible_routes
 from tools.decision_model_contracts import gate_disposition
 from tools.rust_decision_gate import (
     EXPLANATION_CONTRACT,
@@ -35,6 +38,123 @@ REASON_CASES = {
     "00011100": ("authority_veto",),
     "11111111": ("privacy_veto", "authority_veto"),
 }
+
+
+def composition_smoke(gate: RustGate) -> dict[str, object]:
+    """Exercise the public composition seam using existing synthetic fixtures.
+
+    The fixture module needs the repository's already locked test extra.
+    These are native policy calls over authored outputs, never model inference.
+    """
+    from tests.test_decision_model_contract_matrix import (
+        choice_decision,
+        decision_payload,
+        sample_decision,
+    )
+
+    outcomes: dict[str, str] = {}
+    for name, probability, expected_state, expected_disposition in (
+        ("agreement", 0.25, "agreement", "candidate_for_review"),
+        ("conflict", 0.75, "conflict", "escalate"),
+        ("tie_unknown", 0.5, "unknown", "abstain"),
+        ("missing", None, "unknown", "abstain"),
+    ):
+        request, result, capability, context = sample_decision()
+        context = replace(context, rust_gate=gate)
+        other_result = deepcopy(result)
+        if probability is not None:
+            decision_payload(other_result)["p_yes"] = probability
+        original = deepcopy((request, result, other_result, capability))
+        first = DecisionAttempt(
+            "first", "same-method-family", "same-source-family", request, result, capability
+        )
+        second = replace(
+            first, method_id="second", result=None if probability is None else other_result
+        )
+        report = compare_decisions([first, second], context, expected_methods=("first", "second"))
+        if (
+            report["question_states"] != {"q-severe": expected_state}
+            or report["disposition"] != expected_disposition
+            or report["native_errors"] != []
+            or report["planned"] != 2
+            or report["valid"] != (1 if probability is None else 2)
+            or report["missing"] != (1 if probability is None else 0)
+            or report["authorises_action"] is not False
+            or report["runtime_route_eligible"] is not False
+            or report["independent_corroboration_claimed"] is not False
+            or (request, result, other_result, capability) != original
+        ):
+            raise SystemExit(f"native composition smoke failed: {name}")
+        outcomes[name] = expected_disposition
+
+    request, result, capability, context = sample_decision()
+    context = replace(choice_decision(request, result, context), rust_gate=gate)
+    route = DecisionAttempt(
+        "route", "same-method-family", "same-source-family", request, result, capability
+    )
+    for name, permitted, candidates, expected_disposition in (
+        ("permitted_route", frozenset({"alpha"}), ["alpha"], "candidate_for_review"),
+        ("forbidden_route", frozenset({"beta"}), [], "abstain"),
+    ):
+        report = eligible_routes(route, context, question_id="q-other", permitted_ids=permitted)
+        if (
+            report["disposition"] != expected_disposition
+            or report["candidate_ids"] != candidates
+            or report["native_errors"] != []
+            or report["authorises_action"] is not False
+            or report["runtime_route_eligible"] is not False
+        ):
+            raise SystemExit(f"native composition smoke failed: {name}")
+        outcomes[name] = expected_disposition
+
+    request, result, capability, context = sample_decision()
+    attempt = DecisionAttempt(
+        "boundary", "same-method-family", "same-source-family", request, result, capability
+    )
+    # An invalid native identity distinguishes native composition from silently
+    # using the Python oracle. It also makes an attempted call after veto fail.
+    wrong_gate = replace(gate, sha256="0" * 64)
+    rejected = compare_decisions(
+        [attempt],
+        replace(context, rust_gate=wrong_gate),
+        expected_methods=("boundary",),
+    )
+    if (
+        rejected["disposition"] != "abstain"
+        or rejected["native_errors"] != ["policy.rust_gate_identity"]
+        or rejected["authorises_action"] is not False
+    ):
+        raise SystemExit("native composition smoke failed: native_identity_rejection")
+    outcomes["native_identity_rejection"] = "abstain"
+    for name in ("privacy_veto", "authority_veto"):
+        report = compare_decisions(
+            [attempt],
+            replace(
+                context,
+                rust_gate=wrong_gate,
+                hard_review=True,
+                privacy_veto=name == "privacy_veto",
+                authority_veto=name == "authority_veto",
+            ),
+            expected_methods=("boundary",),
+        )
+        if (
+            report["disposition"] != "abstain"
+            or report["native_errors"] != []
+            or report["authorises_action"] is not False
+        ):
+            raise SystemExit(f"native composition smoke failed: {name}")
+        outcomes[name] = "abstain"
+    return {
+        "scope": "synthetic_advisory_composition_only",
+        "cases": len(outcomes),
+        "outcomes": outcomes,
+        "configured_native_positive_cases": 6,
+        "native_identity_negative_cases": 1,
+        "pre_native_admission_veto_cases": 2,
+        "model_inference_executed": False,
+        "clinical_qualification": False,
+    }
 
 
 def main() -> None:
@@ -75,6 +195,7 @@ def main() -> None:
             {
                 "scope": "synthetic_dm02_gate_parity_only",
                 "cases": comparisons,
+                "composition_smoke": composition_smoke(gate),
                 "explanation_disposition_cases": comparisons,
                 "independent_reason_cases": reason_cases,
                 "binary_sha256": binary_hash,

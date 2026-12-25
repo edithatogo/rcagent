@@ -1,0 +1,82 @@
+{
+  "schema_version": "document-modalities-ocr-producer-1.0",
+  "mode": "ocr",
+  "status": "ocr_extraction_completed",
+  "input_sha256": "437eafa85c713e908f7bd39b2b834a2bce68febb4b16a6215b5af85f94df32fa",
+  "pretrained_ocr_page_attempt": true,
+  "pretrained_ocr_completion": true,
+  "recognizer_execution_observed": true,
+  "docling_vlm_calls": 0,
+  "labels_read_by_producer": false,
+  "clinical_qualification": false,
+  "target_laptop_or_runner_qualification": false,
+  "python": "3.12.16",
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "existing_extract_image_call_seconds": 0.23858543500045926,
+  "output": {
+    "filename": "ocr-text.txt",
+    "bytes": 32,
+    "sha256": "24ad204bd282f3f76bc721b36b2a8ee02b6bdc4fa22a7983830c2641ba386723"
+  },
+  "extraction": {
+    "source_sha256": "437eafa85c713e908f7bd39b2b834a2bce68febb4b16a6215b5af85f94df32fa",
+    "processed_sha256": "a14a79a7e6ba7373454ce23dfefb1ed7656c9a75b941b5516b5d9034e6d9ef3a",
+    "transcript_sha256": "24ad204bd282f3f76bc721b36b2a8ee02b6bdc4fa22a7983830c2641ba386723",
+    "lines": [
+      {
+        "text": "Deodly siness, deacily portent |",
+        "confidence": 39.195293,
+        "bbox": [
+          0,
+          0,
+          1391,
+          140
+        ]
+      }
+    ],
+    "width": 1391,
+    "height": 140,
+    "rotation_degrees": 0.0,
+    "engine_version": "tesseract 5.5.0",
+    "source_width": 1391,
+    "source_height": 140,
+    "tsv_sha256": "a00b85e7daabde28e58821f5aa28f410654740234ea0f0fad2bb34d211dce6ea",
+    "preprocessing_version": "thermal-local-mean-1.0",
+    "ocr_configuration": "--oem 1 --psm 6 -l eng",
+    "simulation": "none",
+    "parent_transcript_sha256": null
+  },
+  "geometry": {
+    "word_and_line_frame": "processed image, top-left pixel coordinates",
+    "source_size": [
+      1391,
+      140
+    ],
+    "processed_size": [
+      1391,
+      140
+    ],
+    "deskew_rotation_degrees": 0.0,
+    "preprocessing": "thermal-local-mean-1.0",
+    "source_to_processed_mapping": "Recorded existing preprocessing and dimensions; no inverse PDF/glyph projection asserted.",
+    "source_pixel_alignment_verified": false
+  },
+  "wall_seconds": 0.3309616209999149,
+  "peak_self_rss_bytes": 48340992,
+  "peak_child_rss_bytes": 28020736,
+  "rss_scope": "Separate process maxima including producer validation/imports; child maximum includes version probe and OCR child. Do not add self/child maxima.",
+  "wall_scope": "Whole producer including runtime verification/imports; existing_extract_image_call_seconds isolates the existing OCR seam.",
+  "cpu_user_seconds": 0.152775,
+  "cpu_system_seconds": 0.047297,
+  "child_cpu_user_seconds": 0.15026399999999998,
+  "child_cpu_system_seconds": 0.027395
+}

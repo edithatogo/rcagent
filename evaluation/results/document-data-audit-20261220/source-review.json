@@ -1,0 +1,93 @@
+{
+  "schema_version": "document-data-source-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "sources": [
+    {
+      "dataset": "docling-project/DocLayNet-v1.2",
+      "revision": "0daf93102e2efce76c3e11a274a5e0d0969391d3",
+      "status": "existing_patent_training_shard_admission_retained",
+      "licence": "CDLA-Permissive-1.0 stated in primary card",
+      "rights_source": "https://huggingface.co/datasets/docling-project/DocLayNet-v1.2/blob/0daf93102e2efce76c3e11a274a5e0d0969391d3/README.md",
+      "evaluation_limit": "Known Granite Docling training overlap; layout labels are not full-text transcription or incident-timeline gold."
+    },
+    {
+      "dataset": "bsmock/pubtables-1m",
+      "revision": "35b1c097807e0b07ec5313879b85956b7b3890db",
+      "status": "author_filelist_metadata_acquired_and_audited",
+      "licence": "CDLA-Permissive-2.0",
+      "rights_source": "https://huggingface.co/datasets/bsmock/pubtables-1m/blob/35b1c097807e0b07ec5313879b85956b7b3890db/README.md",
+      "evaluation_limit": "Zero observed cross-split PMC source-ID overlap in both complete filelist archives; no image/table annotation inspection, no pretrained-model contamination clearance, no model accuracy evaluation."
+    },
+    {
+      "dataset": "vidore/vidore_v3_pharmaceuticals",
+      "revision": "262e203d7c59c55947f7042812e0bcc1eee190b1",
+      "current_main_observed": "3abd4aa8a9445fb5538a78a19ba50bd57bd22b5c",
+      "status": "metadata_review_only_no_document_payload_admission",
+      "licence": "CC-BY-4.0 for annotations/qrels/metadata; source documents/markdown inherit publisher terms",
+      "rights_source": "https://huggingface.co/datasets/vidore/vidore_v3_pharmaceuticals/blob/262e203d7c59c55947f7042812e0bcc1eee190b1/README.md",
+      "pinned_metadata": {
+        "path": "documents_metadata/test-00000-of-00001.parquet",
+        "bytes": 11689,
+        "sha256": "9023805acea8dafe0efb02615107b4902cf4f111f7706b6844395c9338c15a8e",
+        "retrieved": true,
+        "native_decode": false,
+        "raw_copy_lost_with_executor": true,
+        "git_blob_oid": "25caf449b374ed3090e000135ca7b69c387260fe",
+        "same_oid_in_current_main": true
+      },
+      "viewer_observation": {
+        "revision_pinning_supported": false,
+        "rows": 52,
+        "books": 2,
+        "publisher_reported_pages": 2313,
+        "readable_content_not_a_payload_admission": true
+      },
+      "evaluation_limit": "Six translations per underlying query are one query family; native OCR markdown is derivative, not transcription gold; each source-document licence requires its own evidence."
+    },
+    {
+      "dataset": "opendatalab/OmniDocBench",
+      "revision": "91fe284bbfacfa687959ae3eb00846ca852aa907",
+      "current_main_observed": "aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
+      "status": "held_primary_noncommercial_research_terms_and_selected_source_rights_unresolved",
+      "rights_source": "https://huggingface.co/datasets/opendatalab/OmniDocBench/blob/91fe284bbfacfa687959ae3eb00846ca852aa907/README.md",
+      "licence": "Primary card: research purposes only, not commercial use; code Apache-2.0 is not data permission",
+      "evaluation_limit": "Handwriting exists in source categories but has not been acquired/admitted or evaluated. Original benchmark and DocLang-converted annotations are separate conditions."
+    },
+    {
+      "dataset": "docling-project/doclang-synth-ocr",
+      "revision": "57e951f9690ae1958b8b7c99f75a24522962042d",
+      "parent_dataset": "PleIAs/SYNTH-OCR",
+      "parent_revision": "ec37cd847d203cee1b5f6e73fa06f9b31fc3b781",
+      "licence": "Apache-2.0 declared by conversion card; parent rights not separately reviewed in this increment",
+      "rights_source": "https://huggingface.co/datasets/docling-project/doclang-synth-ocr/blob/57e951f9690ae1958b8b7c99f75a24522962042d/README.md",
+      "status": "metadata_candidate_not_admitted",
+      "evaluation_limit": "104973 training pages; DocLang 0.12 converted geometry/reading-order policy; not independent holdout or genuine handwriting evidence. Model-training overlap unresolved."
+    },
+    {
+      "dataset": "docling-project/docling-dpbench",
+      "revision": "8fb4a3b9a57ae119f27f42ce223dbc55f43f0e55",
+      "status": "held_conflicting_licence_metadata",
+      "rights_source": "https://huggingface.co/datasets/docling-project/docling-dpbench/blob/8fb4a3b9a57ae119f27f42ce223dbc55f43f0e55/README.md",
+      "licence": "151-byte card has Apache-2.0 frontmatter and a second CDLA-Permissive-2.0 fragment; no definitive data/source scope explanation",
+      "evaluation_limit": "Do not choose between conflicting licence fragments or equate small corpus with cleared rights."
+    }
+  ],
+  "new_model_calls": 0,
+  "new_document_payloads_admitted": 0,
+  "collection_level_admission": false,
+  "unsupported_modalities": [
+    "Actual handwriting",
+    "Public OCR transcription gold",
+    "Public table extraction accuracy",
+    "Visual retrieval comparison"
+  ],
+  "conditional_models": {
+    "ibm_granite_docling_v2_500m": {
+      "executed_pin_preserved": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+      "current_main_observed": "5c755096c2bda47ca448794fb842f758dd959a58",
+      "history_note": "4 December commit adds model.sig; no new model execution or signature-security claim."
+    },
+    "larger_challengers": "Existing 2B/Vision/visual-retrieval candidates stay conditional: prior six-page easy synthetic family had no residual extraction error. This metadata audit supplies no new extraction-deficiency evidence."
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": "caw12-agent-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "role": "acceptance",
+  "agent_id": "/root/implementation_gap",
+  "actual_model_serving_revision": "unavailable; exact serving revision is not exposed",
+  "input_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+  "input_tree": "79143fb5b716e6d3d5c5ccceefe41274d2946210",
+  "input_files": [
+    {
+      "path": "tools/cognitive_autopsy_conditions.py",
+      "sha256": "994362e9112f83e58220f28ef4202acf1ee24372850e78522e5a01e60209671b",
+      "bytes": 20473
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_conditions.py",
+      "sha256": "bd40be06ba4938abf23941fe0ccc1443c904393b097f08752f1c787998afb699",
+      "bytes": 26370
+    },
+    {
+      "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67",
+      "bytes": 68269
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "sha256": "48d630d0f766632bf7f5c81d2db2a70daa23e7e777beef83251f4cd76e392bce",
+      "bytes": 7253
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-context-20261220.md",
+      "sha256": "90df2d86afbbebf01787d2098f985f270d9834a0e026f30c0b418cd31b6db19c",
+      "bytes": 3002
+    }
+  ],
+  "instructions": "Review the exact frozen CAW12 synthetic preparation source and contract; verify factorial full-case invariants, six-cell accounting, unknown D2 states, source/version identities and producer/controller separation. Run only bounded concrete probes. Do not edit implementation, call a model/network, trigger CI, publish, merge or integrate. Record exact scope, findings, abstention and correlated-error limits.",
+  "prior_involvement": "Read-only gap assessment and early design review. Identified the unrelated-factor-clock binding issue before implementation completion. Not the implementation or fixture/test author.",
+  "methods": [
+    "Inspected exact production module, contract and scoped tests/fixture.",
+    "Ran a separate standard-library-oriented probe script through the existing project interpreter; tests call the real D2/D3 APIs and both new preparation APIs.",
+    "Compared all six output cells, reconstructed every case from its parent/mutation ledger, and checked immutable caller inputs and detached output copies.",
+    "Inspected source to confirm root-reported aggregate-resource issue; did not allocate oversized inputs to reproduce it."
+  ],
+  "results": {
+    "review": "acceptance",
+    "checks": [
+      {
+        "name": "complete_grid_and_zero_attempt_claims",
+        "passed": true
+      },
+      {
+        "name": "explicit_D2_unknown_preserved",
+        "passed": true
+      },
+      {
+        "name": "unresolved_parser_state_is_not_unknown",
+        "passed": true
+      },
+      {
+        "name": "before_includes_exact_cutoff",
+        "passed": true
+      },
+      {
+        "name": "changed_bytes_cannot_reuse_source_version",
+        "passed": true
+      },
+      {
+        "name": "unrelated_hidden_clock_cannot_use_outcome_factor",
+        "passed": true
+      },
+      {
+        "name": "hidden_outcome_version_cannot_drift_with_availability",
+        "passed": true
+      },
+      {
+        "name": "missing_cell_rejected",
+        "passed": true
+      },
+      {
+        "name": "same_case_cannot_split_families",
+        "passed": true
+      },
+      {
+        "name": "producer_separation_and_outcome_invariance",
+        "passed": true
+      },
+      {
+        "name": "mutation_ledger_reconstructs_every_case",
+        "passed": true
+      },
+      {
+        "name": "input_and_outputs_do_not_alias",
+        "passed": true
+      }
+    ],
+    "passed": 12,
+    "failed": 0,
+    "model_calls": 0,
+    "model_loads": 0
+  },
+  "retained_probe_files": [
+    {
+      "path": "/tmp/caw12-acceptance-probes-20261220.py",
+      "sha256": "697556b7a4c8bcb6f37829bad2aee9df75ea4570f07026cc32b54690ff962819",
+      "bytes": 8161
+    },
+    {
+      "path": "/tmp/caw12-acceptance-probes-20261220.json",
+      "sha256": "99d92d61cb64c2a662c980d81b875b02094a2e8a99672212492b9aba7b5086fe",
+      "bytes": 1179
+    }
+  ],
+  "observations": [
+    "The sole target availability clock and selected outcome/own clocks are the only permitted factor-source bindings; unrelated hidden recording-clock reuse is rejected.",
+    "Declared before includes the exact cutoff; after and explicit unknown remain distinct conditions. A parser-unresolved timezone does not satisfy explicit unknown.",
+    "All six slots remain unattempted with zero model calls/loads and false runtime-isolation/model/clinical qualification claims.",
+    "Both producer and receipt APIs reject invalid source-version reuse and hidden outcome-version drift."
+  ],
+  "findings": [
+    {
+      "id": "CAW12-ACCEPTANCE-RESOURCE-001",
+      "severity": "P1",
+      "status": "open_pending_root_followup",
+      "origin": "root-reported and confirmed by source inspection",
+      "finding": "The recursive admission pass caps nodes and individual strings but counts each scalar as one. Whole-input canonical serialization occurs before the 2 MB total size check, so the advertised byte bound does not bound pre-check serialization allocation.",
+      "required_action": "Enforce cumulative byte accounting before whole-manifest serialization and add bounded regression evidence."
+    }
+  ],
+  "disagreement": {
+    "none_on_scoped_behavior": true,
+    "note": "Root independently identified a concrete resource admission gap after the twelve probes. Positive acceptance is withheld for the fix."
+  },
+  "abstention": [
+    "No actual model, clinical case, B/C packet or runtime/session/cache isolation execution was reviewed.",
+    "No hosted CI or full-repository qualified matrix was run or attested.",
+    "No claim of scientific correctness, clinical coherence, semantic outcome valence or statistical/human independence."
+  ],
+  "disposition": "hold_pending_resource_admission_fix",
+  "engineering_acceptance_complete": false,
+  "model_calls": 0,
+  "model_loads": 0,
+  "network_calls": 0,
+  "source_changes": false,
+  "publication_performed": false,
+  "correlated_error_limits": [
+    "Reviewer shares parent repository context and may share the same serving model; this is not independent human review.",
+    "The reviewer participated in earlier scope/design assessment; this is disclosed and does not substitute for other panel roles.",
+    "Engineering assertions overlap existing tests and are not independent empirical samples."
+  ]
+}

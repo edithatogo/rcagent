@@ -1,0 +1,39 @@
+{
+  "schema_version": "caw20-22-evidence-integrity-final-addendum-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "class": "agent",
+    "role": "evidence-integrity",
+    "identity": "/root/support",
+    "model_revision": "not_exposed",
+    "author_of_scoring_code": false
+  },
+  "prior_review_blob_sha": "e9b0f11c5e15425dfc0e58847419b12724cc6595",
+  "prior_counts_review_blob_sha": "b179ced7985448eb4ec36ba0894daed205d79421",
+  "input_blobs": {
+    "tools/cognitive_autopsy_scoring.py": "9f9028ac840f693e15e935ffe78c72a3e9dfa763",
+    "tests/test_cognitive_autopsy_scoring.py": "2984fb0984f4dc1d3cffc0890f5919a097369ec1"
+  },
+  "instructions": "Inspect final reference-non-support target naming and separate contradicted/insufficient verifier counts, while preserving source witnesses, complete slots and material-error/family estimands.",
+  "method": "Retrieved exact final source and test blobs through GitHub and manually traced _attempts, _score, _metrics, _verifier, _paired and the additive verifier reporting regression. No reviewer-executed scoring tests.",
+  "observations": [
+    "Supported reference labels still require a visible source witness and source-linked coverage; the original evidence-integrity finding remains resolved.",
+    "Verifier target explicitly states reference non-support, not falsehood or material error. Supported claims with a material-error flag remain supported for this target while their material error remains separately counted.",
+    "Contradicted and insufficient-evidence counts are separately reported over completed generator/verifier claim sets and separately among retained claims.",
+    "non_support_retention_rate uses retained contradicted-or-insufficient claims divided by that non-supported reference set; zero denominator remains null.",
+    "The additive regression makes one supported claim materially misleading and one non-supported claim insufficient and retained, preserving the target distinction and expected0.5 retention.",
+    "Complete failed/unattempted slots, equal-family paired estimates and the existing union-based material-error composite remain intact."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "execution_attribution": "Author reports54 focused tests and94.117647% coverage plus scoped quality passes on these bytes; these are not reviewer reruns and remain separate evidence.",
+  "abstentions": [
+    "Basedpyright exit137 without diagnostics and current-head hosted gates remain unresolved; no strict acceptance inferred.",
+    "Empirical calibration, clinical validity, natural-error provenance, family independence and independent human review."
+  ],
+  "disposition": "No new static evidence-integrity finding on exact final blobs; prior findings remain resolved. Strict engineering gates remain held.",
+  "limitations": [
+    "Agent review may share correlated errors with the author and other panel roles."
+  ]
+}

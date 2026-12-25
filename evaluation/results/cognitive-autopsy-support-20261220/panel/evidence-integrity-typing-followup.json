@@ -1,0 +1,50 @@
+{
+  "schema_version": "caw09-evidence-integrity-typing-followup-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "prior_review_blob_sha": "f37b2d2d839bd80471d7e991e33815f3ea9fd52f",
+  "reviewer": {
+    "class": "agent",
+    "role": "evidence_integrity",
+    "identity": "/root",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false
+  },
+  "reviewed_revision": "35b4f7daa9a64c21df23746713850a697258279b",
+  "reviewed_tree": "91fe60cfece88c39f2c5bdce59a124ca385f52d7",
+  "input_blobs": {
+    "tools/cognitive_autopsy_support.py": "b56c09d461bc197e6c90451178c6389b79f3c52e",
+    "tests/test_cognitive_autopsy_support.py": "7bb6c50de8e5dc51febce058c88ad462a1e49a1b"
+  },
+  "instructions": "Inspect exact strict-typing successor for unchanged input resource bounds, source/claim witnesses, contradictory evidence, controls and complete attempt denominators.",
+  "method": "Read exact GitHub source/test diff from prior reviewed head. Only redundant str isinstance removal, shared TypeGuard-first container checks and one explicit test list type were present.",
+  "findings": [],
+  "disagreement": [],
+  "observations": [
+    "Exact native shape checks and all numerical/string/container/resource bounds remain.",
+    "Source, recipient/cutoff, cited matching witness, contrary visible evidence and opaque invalid-reference behaviour remain unchanged.",
+    "Diagnostic controls, supplied probabilities, confidence/margin admission and missing/failed/abstained/unattempted denominators remain unchanged.",
+    "Test accumulator annotation does not change assertions or runtime inputs. No rule, suppression, dependency, baseline or coverage setting changes."
+  ],
+  "execution_attribution": {
+    "observer": "/root/support",
+    "reported_tests_passed": 61,
+    "reported_combined_coverage_percent": 93.73134328358209,
+    "reported_strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 5.346
+    },
+    "reviewer_rerun": false
+  },
+  "disposition": "Prior source-level evidence-integrity acceptance extends to this exact typing successor; no new finding. Full receiving and scientific/empirical gates remain separate.",
+  "abstentions": [
+    "No independent root rerun of the final source.",
+    "No calibrated semantic model, matched classical/encoder/neuro-symbolic performance, clinical inference or full hosted pass established."
+  ],
+  "limitations": [
+    "Agent roles are not independent human validation and may share correlated errors."
+  ]
+}

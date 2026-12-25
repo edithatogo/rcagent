@@ -1566,3 +1566,12 @@ def test_explanation_native_failure_does_not_acquire_a_python_explanation(
     assert report["baseline"] is None
     assert report["hypothetical"] is None
     assert calls == ["00001100"]
+
+
+# Public aliases share the existing authored fixture definitions with the
+# advisory composition tests and native caller smoke without copying them.
+sample_decision = _sample
+choice_decision = _choice
+decision_payload = _payload
+score_decision = _score
+typed_decision = _typed

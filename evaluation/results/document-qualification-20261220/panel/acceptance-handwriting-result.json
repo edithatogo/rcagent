@@ -1,0 +1,331 @@
+{
+  "schema_version": "independent-iam-result-acceptance-1.0",
+  "decision": "ACCEPT_BOUNDED_NEGATIVE_CHARACTER_FIDELITY_RESULT",
+  "reviewer": "/root/independent_review",
+  "reviewer_model_revision": null,
+  "scope": "Exact retained eight-line IAM noncommercial development run and failure accounting. Acceptance preserves poor OCR outcomes and missing failure geometry; it does not qualify handwriting support or clinical information retention.",
+  "instructions": [
+    "Independently reconcile all fixed source/reference/capture/output/scoring bytes without rerunning recognition.",
+    "Retain original HOLD/RED/unexecuted plan and prospective acceptance; separate actual results from unit tests and counters.",
+    "Verify full denominators, no output-driven replacement/repair, metric/resource scopes, rights/training limitations and supported modality claims."
+  ],
+  "reviewed_inputs": {
+    "plan": "c8ed5239a52d7c498945c29fd6bec4e8ddd29619",
+    "plan_sha256": "1af60df9306bfd9c99a7694927d998665342205eb89a6617c21d867c82cd8c4a",
+    "pre_execution_review": "e0d0e93e3a45e7780af58d520be708a4eccaeec2",
+    "driver": "ef663e7e0ff1f45bb8a28b3e0c4971dac2906575",
+    "tests": "566edd2ebf13a289811c52b0d5bb80930684ce10",
+    "artifact_index": "be8da444b05ad757f3a86923f34abdd5bd7b3eab",
+    "readme": "ff7822c75c559da593f580a05041ad0ce1baa1f2",
+    "readme_sha256": "209ddd822ae3f508836fc1068e6e218ec3736b22cd01a965ce8a11acee10d378",
+    "summary": "e2c0aec6db5f2bd0ac214fcd3bd17c1aada3af83",
+    "execution": "645c23220e14ee304db8ebe8a18a6605bc4e1efc",
+    "interpretation": "5dc846914e7603798f0d69f9d14ca03d9bad1bb0",
+    "independent_core_audit": "cbb96d6df010aea06b05b0341ec182998af66a65",
+    "independent_index_audit": "90263949ed4d6f79a98594a08bcdcc39a1d8108f"
+  },
+  "findings": [
+    {
+      "id": "IAM-R1",
+      "disposition": "accepted_exact_counts",
+      "finding": "Eight actual recognizer executions; six nonempty adapter-accepted transcripts, two known nonzero-exit no-usable-text failures, zero unknown execution slots and zero exact transcripts. Two failures are m01-104-00 and m01-110-00."
+    },
+    {
+      "id": "IAM-R2",
+      "disposition": "accepted_separate_observed_and_failure_metrics",
+      "finding": "Independent code-point edit-distance recomputation yields124 observed edits/279 reference characters on six scored lines. Full reference-length penalties52+37=89 remain separate for the failed lines. Complete planned total213 observed-or-failure-equivalent edits/368 characters; no penalty is called an observed transcript edit."
+    },
+    {
+      "id": "IAM-R3",
+      "disposition": "retained_negative_provenance_limitation",
+      "finding": "Both failed slots retain original and processed PNGs plus raw TSV but lack the returned extraction/geometry/line object. Processed dimensions changed1786x150 to1788x166 and1573x118 to1575x132; executed angles are unavailable/null. No preprocessing, angle inference or coordinate reconstruction was run. This is a real existing-seam limitation, not silently repaired."
+    },
+    {
+      "id": "IAM-R4",
+      "disposition": "accepted_six_successful_geometry_bindings_only",
+      "finding": "Six successful raw transcripts match existing parse_tsv reconstruction, line objects, processed PNG and TSV hashes, source dimensions, exact returned rotations and processed-coordinate frame. Four rotations0deg and two+0.5deg; none proves inverse pixel/glyph alignment to unacquired parent form images."
+    },
+    {
+      "id": "IAM-R5",
+      "disposition": "accepted_timing_and_memory_boundaries",
+      "finding": "All eight attempts remain in capture/producer/seam timing summaries. Acquisition, batch and scoring costs separate. Self/child process high-water RSS are non-additive and not incremental memory; local-container measurements are not laptop or hosted CPU qualification."
+    },
+    {
+      "id": "IAM-R6",
+      "disposition": "accepted_rights_and_sampling_limits",
+      "finding": "Only the declared CC-BY-NC-4.0 public nonclinical research scope is admitted. Eight writers/forms are deterministically selected from one m01 prefix; installed recognizer training membership unknown. Official split disjointness does not establish pretrained cleanliness or representative general handwriting performance."
+    }
+  ],
+  "independent_validation": {
+    "core_audit": {
+      "chunk_id": "3c049d",
+      "wall_time_seconds": 0.258747432,
+      "exit_code": 0,
+      "original_token_count": 1190,
+      "output": "{\n  \"status\": \"passed\",\n  \"complete_planned_lines\": 8,\n  \"completed_producers\": 6,\n  \"recognizer_executions\": 8,\n  \"scored_characters\": 279,\n  \"observed_edits\": 124,\n  \"failure_equivalent_edits\": 89,\n  \"all_slots_characters\": 368,\n  \"all_slots_edits\": 213,\n  \"exact_transcripts\": 0,\n  \"parsed_retained_ocr_lines\": 6,\n  \"failed_missing_transform_receipts\": [\n    \"m01-104-00\",\n    \"m01-110-00\"\n  ],\n  \"row_metrics\": [\n    {\n      \"line_id\": \"m01-049-00\",\n      \"completed\": true,\n      \"reference_characters\": 37,\n      \"observed_edits\": 27,\n      \"all_slots_edits\": 27,\n      \"source_size\": [\n        1724,\n        125\n      ],\n      \"processed_size\": [\n        1724,\n        125\n      ],\n      \"declared_rotation\": 0.0,\n      \"capture_seconds\": 0.7229784799992558,\n      \"producer_seconds\": 0.5433880629998384,\n      \"extract_seam_seconds\": 0.3924196090001715,\n      \"self_rss\": 48316416,\n      \"child_rss\": 28020736\n    },\n    {\n      \"line_id\": \"m01-060-00\",\n      \"completed\": true,\n      \"reference_characters\": 54,\n      \"observed_edits\": 18,\n      \"all_slots_edits\": 18,\n      \"source_size\": [\n        1919,\n        192\n      ],\n      \"processed_size\": [\n        1921,\n        210\n      ],\n      \"declared_rotation\": 0.5,\n      \"capture_seconds\": 0.5733774999998786,\n      \"producer_seconds\": 0.4525454909999098,\n      \"extract_seam_seconds\": 0.33473250299994106,\n      \"self_rss\": 48328704,\n      \"child_rss\": 28020736\n    },\n    {\n      \"line_id\": \"m01-079-00\",\n      \"completed\": true,\n      \"reference_characters\": 51,\n      \"observed_edits\": 23,\n      \"all_slots_edits\": 23,\n      \"source_size\": [\n        1831,\n        163\n      ],\n      \"processed_size\": [\n        1831,\n        163\n      ],\n      \"declared_rotation\": 0.0,\n      \"capture_seconds\": 0.7650897719995555,\n      \"producer_seconds\": 0.6257454329997927,\n      \"extract_seam_seconds\": 0.5307393230004891,\n      \"self_rss\": 48332800,\n      \"child_rss\": 27885568\n    },\n    {\n      \"line_id\": \"m01-084-00\",\n      \"completed\": true,\n      \"reference_characters\": 35,\n      \"observed_edits\": 8,\n      \"all_slots_edits\": 8,\n      \"source_size\": [\n        1391,\n        140\n      ],\n      \"processed_size\": [\n        1391,\n        140\n      ],\n      \"declared_rotation\": 0.0,\n      \"capture_seconds\": 0.4167915810003251,\n      \"producer_seconds\": 0.3309616209999149,\n      \"extract_seam_seconds\": 0.23858543500045926,\n      \"self_rss\": 48340992,\n      \"child_rss\": 28020736\n    },\n    {\n      \"line_id\": \"m01-090-00\",\n      \"completed\": true,\n      \"reference_characters\": 59,\n      \"observed_edits\": 34,\n      \"all_slots_edits\": 34,\n      \"source_size\": [\n        1761,\n        128\n      ],\n      \"processed_size\": [\n        1761,\n        128\n      ],\n      \"declared_rotation\": 0.0,\n      \"capture_seconds\": 0.5385337839998101,\n      \"producer_seconds\": 0.46657363600024837,\n      \"extract_seam_seconds\": 0.37141939100001764,\n      \"self_rss\": 48345088,\n      \"child_rss\": 28012544\n    },\n    {\n      \"line_id\": \"m01-095-00\",\n      \"completed\": true,\n      \"reference_characters\": 43,\n      \"observed_edits\": 14,\n      \"all_slots_edits\": 14,\n      \"source_size\": [\n        1801,\n        136\n      ],\n      \"processed_size\": [\n        1803,\n        152\n      ],\n      \"declared_rotation\": 0.5,\n      \"capture_seconds\": 0.41344101699996827,\n      \"producer_seconds\": 0.34163457499926153,\n      \"extract_seam_seconds\": 0.2501819230001274,\n      \"self_rss\": 48353280,\n      \"child_rss\": 28012544\n    },\n    {\n      \"line_id\": \"m01-104-00\",\n      \"completed\": false,\n      \"reference_characters\": 52,\n      \"observed_edits\": null,\n      \"all_slots_edits\": 52,\n      \"source_size\": [\n        1786,\n        150\n      ],\n      \"processed_size\": [\n        1788,\n        166\n      ],\n      \"declared_rotation\": null,\n      \"capture_seconds\": 0.6459108550006931,\n      \"producer_seconds\": 0.5454961039995396,\n      \"extract_seam_seconds\": 0.2789506639992396,\n      \"self_rss\": 48353280,\n      \"child_rss\": 28016640\n    },\n    {\n      \"line_id\": \"m01-110-00\",\n      \"completed\": false,\n      \"reference_characters\": 37,\n      \"observed_edits\": null,\n      \"all_slots_edits\": 37,\n      \"source_size\": [\n        1573,\n        118\n      ],\n      \"processed_size\": [\n        1575,\n        132\n      ],\n      \"declared_rotation\": null,\n      \"capture_seconds\": 0.41025251199971535,\n      \"producer_seconds\": 0.34412212100050965,\n      \"extract_seam_seconds\": 0.24167488900002354,\n      \"self_rss\": 48357376,\n      \"child_rss\": 28020736\n    }\n  ],\n  \"batch_seconds\": 4.900668060000498,\n  \"scoring_seconds\": 0.052247329999772774,\n  \"all42_frozen_artifacts_unchanged\": true,\n  \"all60_tesseract_artifacts_unchanged\": true,\n  \"new_reviewer_ocr_model_calls\": 0,\n  \"existing_ocr_tsv_parser_only_reused\": true\n}\n"
+    },
+    "index_and_arithmetic_audit": {
+      "chunk_id": "ef0c8a",
+      "wall_time_seconds": 0.09761525,
+      "exit_code": 0,
+      "original_token_count": 95,
+      "output": "{\n  \"status\": \"passed\",\n  \"all_indexed_artifacts_verified\": 126,\n  \"total_verified_bytes\": 1232747,\n  \"all_timing_summaries_and_throughput_recomputed\": true,\n  \"completed_CER\": 0.4444444444444444,\n  \"all_slots_error_or_failure_rate\": 0.5788043478260869,\n  \"outside_task_splits\": {\n    \"lines\": 3491,\n    \"forms\": 340,\n    \"writers\": 157\n  },\n  \"no_model_ocr_extraction\": true\n}\n"
+    },
+    "indexed_files_verified": 126,
+    "total_indexed_bytes_verified": 1232747,
+    "frozen_plan_artifacts_reverified": 42,
+    "installed_tesseract_artifacts_reverified": 60,
+    "source_images_visually_inspected": [
+      "m01-049-00",
+      "m01-060-00"
+    ],
+    "retained_TSVs_parsed_with_existing_parser": 8,
+    "successful_line_objects_matched": 6,
+    "raw_capture_streams_verified": 16,
+    "reviewer_new_model_ocr_calls": 0,
+    "reviewer_preprocessing_calls": 0,
+    "reviewer_new_character_distance_computation": "Independent two-row Levenshtein recomputation over retained six reference/transcript pairs; no extraction or downstream D1/D2 call."
+  },
+  "complete_results": {
+    "planned_lines": 8,
+    "observed_recognizer_executions": 8,
+    "completed_producers": 6,
+    "failed_producers": 2,
+    "unknown_slots": 0,
+    "exact_transcripts": 0,
+    "observed_edits": 124,
+    "observed_reference_characters": 279,
+    "completed_only_character_error_rate": 0.4444444444444444,
+    "failure_equivalent_edits": 89,
+    "all_slots_error_or_failure_count": 213,
+    "all_slots_reference_characters": 368,
+    "all_slots_error_or_failure_rate": 0.5788043478260869,
+    "row_metrics": [
+      {
+        "line_id": "m01-049-00",
+        "completed": true,
+        "reference_characters": 37,
+        "observed_edits": 27,
+        "all_slots_edits": 27,
+        "source_size": [
+          1724,
+          125
+        ],
+        "processed_size": [
+          1724,
+          125
+        ],
+        "declared_rotation": 0,
+        "capture_seconds": 0.7229784799992558,
+        "producer_seconds": 0.5433880629998384,
+        "extract_seam_seconds": 0.3924196090001715,
+        "self_rss": 48316416,
+        "child_rss": 28020736
+      },
+      {
+        "line_id": "m01-060-00",
+        "completed": true,
+        "reference_characters": 54,
+        "observed_edits": 18,
+        "all_slots_edits": 18,
+        "source_size": [
+          1919,
+          192
+        ],
+        "processed_size": [
+          1921,
+          210
+        ],
+        "declared_rotation": 0.5,
+        "capture_seconds": 0.5733774999998786,
+        "producer_seconds": 0.4525454909999098,
+        "extract_seam_seconds": 0.33473250299994106,
+        "self_rss": 48328704,
+        "child_rss": 28020736
+      },
+      {
+        "line_id": "m01-079-00",
+        "completed": true,
+        "reference_characters": 51,
+        "observed_edits": 23,
+        "all_slots_edits": 23,
+        "source_size": [
+          1831,
+          163
+        ],
+        "processed_size": [
+          1831,
+          163
+        ],
+        "declared_rotation": 0,
+        "capture_seconds": 0.7650897719995555,
+        "producer_seconds": 0.6257454329997927,
+        "extract_seam_seconds": 0.5307393230004891,
+        "self_rss": 48332800,
+        "child_rss": 27885568
+      },
+      {
+        "line_id": "m01-084-00",
+        "completed": true,
+        "reference_characters": 35,
+        "observed_edits": 8,
+        "all_slots_edits": 8,
+        "source_size": [
+          1391,
+          140
+        ],
+        "processed_size": [
+          1391,
+          140
+        ],
+        "declared_rotation": 0,
+        "capture_seconds": 0.4167915810003251,
+        "producer_seconds": 0.3309616209999149,
+        "extract_seam_seconds": 0.23858543500045926,
+        "self_rss": 48340992,
+        "child_rss": 28020736
+      },
+      {
+        "line_id": "m01-090-00",
+        "completed": true,
+        "reference_characters": 59,
+        "observed_edits": 34,
+        "all_slots_edits": 34,
+        "source_size": [
+          1761,
+          128
+        ],
+        "processed_size": [
+          1761,
+          128
+        ],
+        "declared_rotation": 0,
+        "capture_seconds": 0.5385337839998101,
+        "producer_seconds": 0.46657363600024837,
+        "extract_seam_seconds": 0.37141939100001764,
+        "self_rss": 48345088,
+        "child_rss": 28012544
+      },
+      {
+        "line_id": "m01-095-00",
+        "completed": true,
+        "reference_characters": 43,
+        "observed_edits": 14,
+        "all_slots_edits": 14,
+        "source_size": [
+          1801,
+          136
+        ],
+        "processed_size": [
+          1803,
+          152
+        ],
+        "declared_rotation": 0.5,
+        "capture_seconds": 0.41344101699996827,
+        "producer_seconds": 0.34163457499926153,
+        "extract_seam_seconds": 0.2501819230001274,
+        "self_rss": 48353280,
+        "child_rss": 28012544
+      },
+      {
+        "line_id": "m01-104-00",
+        "completed": false,
+        "reference_characters": 52,
+        "observed_edits": null,
+        "all_slots_edits": 52,
+        "source_size": [
+          1786,
+          150
+        ],
+        "processed_size": [
+          1788,
+          166
+        ],
+        "declared_rotation": null,
+        "capture_seconds": 0.6459108550006931,
+        "producer_seconds": 0.5454961039995396,
+        "extract_seam_seconds": 0.2789506639992396,
+        "self_rss": 48353280,
+        "child_rss": 28016640
+      },
+      {
+        "line_id": "m01-110-00",
+        "completed": false,
+        "reference_characters": 37,
+        "observed_edits": null,
+        "all_slots_edits": 37,
+        "source_size": [
+          1573,
+          118
+        ],
+        "processed_size": [
+          1575,
+          132
+        ],
+        "declared_rotation": null,
+        "capture_seconds": 0.41025251199971535,
+        "producer_seconds": 0.34412212100050965,
+        "extract_seam_seconds": 0.24167488900002354,
+        "self_rss": 48357376,
+        "child_rss": 28020736
+      }
+    ]
+  },
+  "resources": {
+    "batch_seconds": 4.900668060000498,
+    "character_scoring_seconds": 0.052247329999772774,
+    "capture_seconds": {
+      "min": 0.41025251199971535,
+      "median": 0.5559556419998444,
+      "max": 0.7650897719995555,
+      "sum": 4.486375500999202
+    },
+    "producer_in_main_seconds": {
+      "min": 0.3309616209999149,
+      "median": 0.4595595635000791,
+      "max": 0.6257454329997927,
+      "sum": 3.650467043999015
+    },
+    "existing_extract_image_call_seconds": {
+      "min": 0.23858543500045926,
+      "median": 0.30684158349959034,
+      "max": 0.5307393230004891,
+      "sum": 2.638703737000469
+    },
+    "producer_peak_self_rss_bytes_range": [
+      48316416,
+      48357376
+    ],
+    "maxima_nonadditive": true,
+    "attempts_per_capture_second": 1.7831766418611743,
+    "completed_outputs_per_capture_second": 1.3373824813958808,
+    "limits": "Producer timer begins after argparse/output-directory creation and excludes interpreter startup/top-level imports. Process high-water marks can include runtime/validation context; they do not isolate incremental recognizer memory. The producer-child maximum includes both the Tesseract version probe and recognizer child; it is not an isolated recognizer allocation measurement.",
+    "producer_child_peak_rss_bytes_range": [
+      27885568,
+      28020736
+    ]
+  },
+  "preserved_negatives": [
+    "I1 original HOLD f3342d552e41a92a81ee377f67fde6964e872470 and unexecuted original plan remain unchanged.",
+    "No retry, replacement line, reference repair, changed OCR configuration or additional recognizer occurred in this result.",
+    "Failure geometry remains absent/null; public handwriting is not sent through synthetic-only clinical-loss evaluators.",
+    "Excluded MIT-tagged resized HF mirror remains an exclusion; TrOCR handwritten candidate remains separately held for unresolved weight rights/training partition."
+  ],
+  "abstentions": [
+    "No general handwriting, representative population, clinical, product/commercial, laptop or hosted CPU qualification.",
+    "No clinical dates/values/units/negation/attribution/chronology score on these public lines.",
+    "No inference about frequency beyond these fixed eight lines, and no automatic fallback or larger-model promotion.",
+    "No independent repeat of the full image archive acquisition or live successful official Zenodo access; retained primary provenance and selected bytes are the evidence.",
+    "Local exact-byte audit and selected immutable Git blob reads completed; final assembled PR-tree publication is the root agent's separate responsibility.",
+    "Full repository gate remains RED under abecb7316db2d9c39b842a1bab373207a8f8036b, with no merge/integration/release/pruning approval."
+  ],
+  "correlated_error_limits": [
+    "Same retained primary acquisition, fixed OCR seam and source repository are shared. Independent raw-byte, split, stream and edit-distance checks reduce transcription/accounting errors but do not independently attest the publisher or runtime hardware.",
+    "Existing TSV parser was reused for interoperability checks; the independent edit metric did not reuse the producer's distance result.",
+    "The eight distinct writers/forms share one corpus prefix and unknown pretrained exposure; exact-line split nonoverlap cannot remove all data dependence."
+  ],
+  "receipt_precision_update": {
+    "supersedes_wording_only_git_blob": "3a68386dc7e337b463be74e9c34dfb526a9543ba",
+    "change": "Child RSS field explicitly names all producer children, including version probe; no experiment result or audit changed."
+  }
+}
