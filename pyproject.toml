@@ -16,28 +16,28 @@ ctg-evidence = [
 ]
 validate = [
   "jsonschema==4.26.0",
-  "PyYAML==6.0.5",
+  "PyYAML==6.0.4",
 ]
 lint = [
-  "ruff==0.17.8",
-  "ty==0.0.115",
+  "ruff==0.17.4",
+  "ty==0.0.108",
   "basedpyright==1.40.2",
-  "types-jsonschema==4.26.0.20261220",
-  "types-pyyaml==6.0.12.20261220",
+  "types-jsonschema==4.26.0.20261006",
+  "types-pyyaml==6.0.12.20261111",
 ]
 test = [
   "models-lang-decisions @ git+https://github.com/edithatogo/models_lang.git@ae72bcc2c39e2ea91319af5b11e29d69547ec987",
-  "hypothesis==6.177.1",
+  "hypothesis==6.173.2",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "Pillow==13.0.0",
   "pydicom==3.0.2",
-  "pypdfium2==5.16.0",
+  "pypdfium2==5.13.0",
   # Keep real DST-fold tests executable without a system IANA database.
   "tzdata==2026.6",
   # Exercise the opt-in image adapter in the engineering environment.
-  "numpy==2.5.5",
-  "opencv-python-headless==4.14.0.94",
+  "numpy==2.4.6",
+  "opencv-python-headless==4.13.0.92",
 ]
 blood-gas = [
   "Pillow==13.0.0",
@@ -46,7 +46,7 @@ blood-gas = [
 blood-gas-pdf = [
   "Pillow==13.0.0",
   "jsonschema==4.26.0",
-  "pypdfium2==5.16.0",
+  "pypdfium2==5.13.0",
 ]
 cxr = [
   "jsonschema==4.26.0",
@@ -54,22 +54,22 @@ cxr = [
   "pydicom==3.0.2",
 ]
 obs-chart = [
-  "numpy==2.5.5",
-  "opencv-python-headless==4.14.0.94",
+  "numpy==2.4.6",
+  "opencv-python-headless==4.13.0.92",
 ]
 obs-chart-reference = [
-  "numpy==2.4.6",
-  "opencv-python-headless==4.14.0.94",
-  "pypdfium2==5.16.0",
+  "numpy>=2,<3",
+  "opencv-python-headless==4.13.0.92",
+  "pypdfium2==5.13.0",
   "Pillow==13.0.0",
 ]
 spirometry = [
   "Pillow==13.0.0",
-  "pypdfium2==5.16.0",
+  "pypdfium2==5.13.0",
 ]
 assurance = [
   "bandit==1.9.4",
-  "pytest-gremlins==1.17.1",
+  "pytest-gremlins==1.13.2",
   "vulture==2.16",
 ]
 profile = [
