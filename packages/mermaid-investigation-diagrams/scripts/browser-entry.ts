@@ -2,6 +2,8 @@
 import mermaid from 'mermaid';
 import { investigationDiagrams, registerInvestigationDiagrams, renderStandaloneInvestigationDiagram } from '../dist/index.js';
 import type { DiagramAnalysis, DiagramModel } from '../dist/index.js';
+import { renderCanonicalView } from '../dist/canonical-view.js';
+import type { CanonicalView } from '../dist/canonical-view.js';
 
 interface Fixture { name: string; source: string }
 interface Rendered {
@@ -110,3 +112,64 @@ required<HTMLFormElement>('diagram-controls').addEventListener('submit', event =
     viewport.replaceChildren();
   });
 });
+
+
+/** Canonical projections share this existing hosted-only presentation surface. */
+interface CanonicalFixture { name: string; view: unknown }
+interface CanonicalQualification {
+  fixtures: CanonicalFixture[];
+  ready: Promise<void>;
+  current: CanonicalView | null;
+  renderFixture(name: string, theme: 'default' | 'dark'): Promise<CanonicalView>;
+  renderView(view: unknown, theme: 'default' | 'dark'): Promise<CanonicalView>;
+}
+declare global { interface Window { canonicalQualification: CanonicalQualification } }
+
+async function renderCanonical(view: unknown, theme: 'default' | 'dark'): Promise<CanonicalView> {
+  const result = await renderCanonicalView(mermaid, `canonical-${++serial}`, view, theme);
+  const parsed = new DOMParser().parseFromString(result.svg, 'image/svg+xml');
+  const mounted = document.importNode(parsed.documentElement, true);
+  const checked = result.view;
+  document.documentElement.dataset.theme = theme;
+  themeControl.value = theme;
+  caption.textContent = `${checked.method} — ${checked.profile}`;
+  viewport.setAttribute('aria-label', `${checked.method} — diagram viewport`);
+  alternative.textContent = [
+    `${checked.method}: generated synthetic representation`,
+    'Source-bound declarations; relationships do not demonstrate causation or effectiveness.',
+    'Complete reading record:', JSON.stringify(checked.reading, null, 2),
+    'Record fingerprint:', checked.record_fingerprint,
+    'Input fingerprint:', checked.input_fingerprint,
+    'View fingerprint:', checked.view_fingerprint,
+    'Limitations:', ...checked.limitations,
+  ].join('\n\n');
+  sourceView.textContent = checked.mermaid;
+  viewport.replaceChildren(mounted);
+  viewport.scrollTo(0, 0);
+  await document.fonts.ready;
+  window.canonicalQualification.current = checked;
+  status.textContent = `Rendered synthetic ${checked.method} in ${theme === 'dark' ? 'dark' : 'light'} colours.`;
+  return checked;
+}
+
+window.canonicalQualification = {
+  fixtures: [], ready: Promise.resolve(), current: null, renderView: renderCanonical,
+  async renderFixture(name, theme) {
+    const fixture = this.fixtures.find(item => item.name === name);
+    if (!fixture) throw new Error('Unknown canonical fixture');
+    return renderCanonical(fixture.view, theme);
+  },
+};
+window.canonicalQualification.ready = (async () => {
+  const response = await fetch('/canonical-fixtures.json');
+  if (!response.ok) throw new Error('Could not read canonical fixtures');
+  const fixtures: unknown = await response.json();
+  if (!Array.isArray(fixtures)) throw new Error('Canonical fixtures must be a list');
+  const checked: CanonicalFixture[] = [];
+  for (const value of fixtures) {
+    if (!value || typeof value !== 'object' || !('name' in value) ||
+        typeof value.name !== 'string' || !('view' in value)) throw new Error('Malformed canonical fixture');
+    checked.push({ name: value.name, view: value.view });
+  }
+  window.canonicalQualification.fixtures = checked;
+})();
