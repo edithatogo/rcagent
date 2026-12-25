@@ -1,0 +1,273 @@
+{
+  "schema_version": "track12-folio-author-v0-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/scoring",
+  "repository_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "test_first_commit": "3cf95267cfb3b05ed4fa13beec9eab31e1cd4508",
+  "test_first_evidence": "tests-first-red.json",
+  "source_files": {
+    "audit_folio_author_v0.py": {
+      "git_blob_sha": "5b1b153ce78acccc9e9f3f833ea2fad16f8e6506",
+      "sha256": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+    },
+    "test_audit_folio_author_v0.py": {
+      "git_blob_sha": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+      "sha256": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+    }
+  },
+  "versions": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "packages": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "coverage": "7.15.2",
+      "ruff": "0.17.4",
+      "ty": "0.0.108",
+      "bandit": "1.9.4",
+      "vulture": "2.16",
+      "hypothesis": "6.170.28"
+    }
+  },
+  "final_checks": {
+    "pytest": {
+      "argv": [
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py",
+        "--cov=audit_folio_author_v0",
+        "--cov-branch",
+        "--cov-report=term-missing",
+        "--cov-report=json:/tmp/folio-author-v0-final-coverage.json",
+        "--cov-fail-under=90"
+      ],
+      "cwd": "/tmp/rcagent-folio-author-v0-audit",
+      "pythonpath": "/tmp/rcagent-folio-author-v0-audit:/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220",
+      "exit_code": 0,
+      "elapsed_seconds": 1.4445234350005194,
+      "stdout": ".........................                                                [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                                                                           Stmts   Miss Branch BrPart  Cover   Missing\n------------------------------------------------------------------------------------------------------------------------------------------\nevaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py     162      1     34      1    99%   280\n------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                            162      1     34      1    99%\nCoverage JSON written to file /tmp/folio-author-v0-final-coverage.json\nRequired test coverage of 90% reached. Total coverage: 98.98%\n25 passed, 1 warning in 0.61s\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      },
+      "source_hashes_after": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    },
+    "pytest_optimized": {
+      "argv": [
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "-O",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py"
+      ],
+      "cwd": "/tmp/rcagent-folio-author-v0-audit",
+      "pythonpath": "/tmp/rcagent-folio-author-v0-audit:/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220",
+      "exit_code": 0,
+      "elapsed_seconds": 2.775150996000775,
+      "stdout": ".........................                                                [100%]\n=============================== warnings summary ===============================\n../../workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1508\n  /workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1508: PytestConfigWarning: assertions not in test modules or plugins will be ignored because assert statements are not executed by the underlying Python interpreter (are you using python -O?)\n  \n    self._warn_about_missing_assertion(mode)\n\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n25 passed, 2 warnings in 1.09s\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      },
+      "source_hashes_after": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    },
+    "ruff": {
+      "argv": [
+        "/workspace/scratch/51363720efb5/venv/bin/ruff",
+        "check",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py"
+      ],
+      "cwd": "/tmp/rcagent-folio-author-v0-audit",
+      "pythonpath": "/tmp/rcagent-folio-author-v0-audit:/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220",
+      "exit_code": 0,
+      "elapsed_seconds": 0.04242069000065385,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      },
+      "source_hashes_after": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    },
+    "format": {
+      "argv": [
+        "/workspace/scratch/51363720efb5/venv/bin/ruff",
+        "format",
+        "--check",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py"
+      ],
+      "cwd": "/tmp/rcagent-folio-author-v0-audit",
+      "pythonpath": "/tmp/rcagent-folio-author-v0-audit:/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220",
+      "exit_code": 0,
+      "elapsed_seconds": 0.030681479999657313,
+      "stdout": "2 files already formatted\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      },
+      "source_hashes_after": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    },
+    "ty": {
+      "argv": [
+        "/workspace/scratch/51363720efb5/venv/bin/ty",
+        "check",
+        "--python",
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py"
+      ],
+      "cwd": "/tmp/rcagent-folio-author-v0-audit",
+      "pythonpath": "/tmp/rcagent-folio-author-v0-audit:/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220",
+      "exit_code": 0,
+      "elapsed_seconds": 0.17342725400067138,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      },
+      "source_hashes_after": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    },
+    "bandit": {
+      "argv": [
+        "/workspace/scratch/51363720efb5/venv/bin/bandit",
+        "-q",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py"
+      ],
+      "cwd": "/tmp/rcagent-folio-author-v0-audit",
+      "pythonpath": "/tmp/rcagent-folio-author-v0-audit:/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220",
+      "exit_code": 0,
+      "elapsed_seconds": 0.33366411099996185,
+      "stdout": "",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      },
+      "source_hashes_after": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    },
+    "vulture": {
+      "argv": [
+        "/workspace/scratch/51363720efb5/venv/bin/vulture",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+        "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py",
+        "--min-confidence",
+        "80"
+      ],
+      "cwd": "/tmp/rcagent-folio-author-v0-audit",
+      "pythonpath": "/tmp/rcagent-folio-author-v0-audit:/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11334233900015533,
+      "stdout": "",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      },
+      "source_hashes_after": {
+        "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+        "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    }
+  },
+  "strict": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--max-old-space-size=512",
+      "/workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js",
+      "--pythonpath",
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "--project",
+      "/tmp/rcagent-folio-author-v0-audit/pyproject.toml",
+      "/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+      "/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py",
+      "--outputjson"
+    ],
+    "cwd": "/tmp/rcagent-folio-author-v0-audit",
+    "pythonpath": "/tmp/rcagent-folio-author-v0-audit",
+    "exit_code": 0,
+    "elapsed_seconds": 3.720434395999291,
+    "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797773212582\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 2.998\n    }\n}\n",
+    "stderr": "",
+    "source_hashes_before": {
+      "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+      "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+    },
+    "source_hashes_after": {
+      "audit_folio_author_v0.py": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+      "test_audit_folio_author_v0.py": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+    },
+    "project_sha256": "c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483"
+  },
+  "coverage_totals": {
+    "covered_lines": 161,
+    "num_statements": 162,
+    "percent_covered": 98.9795918367347,
+    "percent_covered_display": "99",
+    "missing_lines": 1,
+    "excluded_lines": 0,
+    "percent_statements_covered": 99.38271604938272,
+    "percent_statements_covered_display": "99",
+    "num_branches": 34,
+    "num_partial_branches": 1,
+    "covered_branches": 33,
+    "missing_branches": 1,
+    "percent_branches_covered": 97.05882352941177,
+    "percent_branches_covered_display": "97"
+  },
+  "coverage_file": "coverage.json",
+  "historical_first_green": {
+    "start": {
+      "chunk_id": "c6d299",
+      "wall_time_seconds": 1.000967057,
+      "session_id": 76999,
+      "original_token_count": 4,
+      "output": "............."
+    },
+    "completion": {
+      "chunk_id": "bb865d",
+      "wall_time_seconds": 0.000031516,
+      "exit_code": 0,
+      "original_token_count": 439,
+      "output": "............                                                [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                                                                           Stmts   Miss Branch BrPart  Cover   Missing\n------------------------------------------------------------------------------------------------------------------------------------------\nevaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py     162      1     34      1    99%   278\n------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                            162      1     34      1    99%\nCoverage JSON written to file /tmp/folio-author-v0-coverage.json\nRequired test coverage of 90% reached. Total coverage: 98.98%\n25 passed, 1 warning in 3.51s\n"
+    },
+    "qualification": "Before Ruff formatting. Retained as historical output, not substituted for the final exact-source run."
+  },
+  "reused_shared_code": {
+    "json_shapes_sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+    "evaluation_preflight_sha256": "a74ec2bfe36953897d1b6f8ea1ae94bd58e3ef21674a1dfb8a2e97133b30536d",
+    "unchanged_project_sha256": "c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483"
+  },
+  "complete_corpus_receipt": "folio-author-v0-train.json",
+  "limits": "25 synthetic tests, explicit two-file strict check and one complete pinned training audit. No full repository/platform/mutation/hosted validation or logical/clinical correctness claim. All warnings retained; synthetic fixtures are not clinical records."
+}

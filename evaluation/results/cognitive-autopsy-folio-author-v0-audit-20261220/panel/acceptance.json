@@ -1,0 +1,110 @@
+{
+  "schema_version": "track12-agent-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": "/root",
+  "role": "acceptance",
+  "repository": "edithatogo/rcagent",
+  "findings": [],
+  "decision": "accepted_with_stated_scientific_and_receiving_limits",
+  "independence": "Reviewer authored the separate CAW13 risk-framing implementation and MedEinst component audit, and coordinated reuse/typing/output-safety patterns. Reviewer did not author either implementation reviewed here. Test reruns share the author's existing environment/checkouts; this is agent review, not an independent host or human/clinical qualification.",
+  "pr": 317,
+  "reviewed_head": "b270145196a8a1e3219e5f1faeb69a523db67088",
+  "reviewed_tree": "0606eb2ef84f125907afeda6bb868c798bfe9db9",
+  "base_head": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "source_blob": "5b1b153ce78acccc9e9f3f833ea2fad16f8e6506",
+  "tests_blob": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+  "validation_blob": "05e7cc13d1e3af42161e4493dcf398d463528561",
+  "aggregate_blob": "296fed0804128bd0bcf4534259ac1604d4cde795",
+  "reviewed": [
+    "Complete source/tests, exact final validation and full aggregate receipt; addition-only PR file inventory; author README/licence already inspected at their recorded identities.",
+    "Pinned bounded full-file reader, native shape checks, duplicate-key rejection, no coercion/normalisation, complete duplicate/conflict/story denominators and private new-output protection.",
+    "Selected author-v0.0 identity remains separate from selected HF mirror and gated author-v2; existing registry/frozen studies/admission flags remain unchanged.",
+    "Source/test Git identities verified before and after independent focused tests."
+  ],
+  "independent_test_execution": {
+    "observer": "/root",
+    "scope": "Independent synthetic unit-test rerun only; no native/corpus/model replay",
+    "command": [
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py",
+      "--hypothesis-seed=20261220"
+    ],
+    "cwd": "/tmp/rcagent-folio-author-v0-audit",
+    "exit_code": 0,
+    "elapsed_seconds": 1.3315953920000538,
+    "stdout": ".........................                                                [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n25 passed, 1 warning in 0.31s\n",
+    "stderr": "",
+    "source_hashes_before": {
+      "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py": {
+        "git_blob": "5b1b153ce78acccc9e9f3f833ea2fad16f8e6506",
+        "sha256": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+      },
+      "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py": {
+        "git_blob": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+        "sha256": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    },
+    "source_hashes_after": {
+      "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py": {
+        "git_blob": "5b1b153ce78acccc9e9f3f833ea2fad16f8e6506",
+        "sha256": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+      },
+      "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/test_audit_folio_author_v0.py": {
+        "git_blob": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+        "sha256": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+      }
+    },
+    "wrapper_correction": "Initial reviewer precheck used an incorrectly escaped Git object separator and stopped before pytest. Replaced that calculation with the existing git hash-object command; no source was edited."
+  },
+  "precheck_wrapper_failure": {
+    "chunk_id": "c896e6",
+    "wall_time_seconds": 0.030954814,
+    "exit_code": 1,
+    "original_token_count": 63,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"<stdin>\", line 8, in hashes\nRuntimeError: Reviewed source identity mismatch: evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py\n"
+  },
+  "author_observations": {
+    "focused_passed": 25,
+    "optimized_passed": 25,
+    "combined_coverage_percent": 98.9795918367347,
+    "strict_errors": 0,
+    "strict_warnings": 0,
+    "corpus_attempts": {
+      "planned": 1,
+      "attempted": 1,
+      "completed": 1
+    },
+    "rows": 1004,
+    "declared_stories": 340,
+    "labels": {
+      "True": 388,
+      "False": 286,
+      "Unknown": 330
+    },
+    "missing_conclusion_formulas": 1004,
+    "premise_formula_cardinality_mismatches": 2,
+    "blank_natural_premise_slots": 4,
+    "blank_formula_slots": 6,
+    "natural_input_duplicate_groups": 1,
+    "duplicate_rows": 2,
+    "duplicate_reference_conflicts": 0,
+    "cross_story_duplicates": 0,
+    "inventory_sha256": "1bb82fecd47b6e1323d605b5ca41ddd89b8b9ff414b2e63278ce88ccbee84f77",
+    "source_unchanged": true,
+    "rows_dropped": 0
+  },
+  "limits": [
+    "Reviewer did not acquire or inspect raw corpus rows, replay the full corpus, invoke a logical solver or run a model. The complete source audit is attributed to /root/scoring.",
+    "Structural/reference-format observations do not establish label truth, logical equivalence, independent case families or cross-split independence.",
+    "The historical author correction notice remains material; no repaired, completed or inferred formula is introduced.",
+    "Collection/evaluation admission, selected-mirror mapping and corrected-v2 access remain separate holds.",
+    "No whole-repository/platform/mutation/current-head hosted acceptance is inferred."
+  ]
+}
