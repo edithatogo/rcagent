@@ -1,0 +1,45 @@
+{
+  "schema_version": "document-loss-replay-preparation-interruption-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "intended_source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+  "requested_evaluator_git_blob": "3ced03637de9e5fdf7f7da1e77e68341f03f31b5",
+  "historical_evaluator_git_blob": "ba7df6948427673d01121394c03edf8e5772dd5f",
+  "boundary_tests_git_blob": "eaec2afcc6588a9af411921a6be272ef3b227c76",
+  "unexecuted_replay_driver_git_blob": "953cb729255818870d8fff9710b8b1574fdb7b0a",
+  "red": {
+    "observed": true,
+    "command": "PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/8cc474556c72/rcagent/.venv/bin/python -m unittest -v test_replay",
+    "working_directory": "evaluation/results/document-loss-replay-20261220",
+    "exit_code": 1,
+    "result": "ModuleNotFoundError: No module named 'replay'",
+    "loader_failures": 1,
+    "intended_boundary_cases": 4
+  },
+  "setup_events": [
+    {
+      "stage": "source_read",
+      "result": "Historical evaluate.py, literal reference/authoring, raw native/model receipts, execution summary and exact local evaluator identities read; no scoring."
+    },
+    {
+      "stage": "first_driver_write",
+      "result": "apply_patch failed to write replay.py as shared executor disconnected; subsequent green-test call did not run."
+    },
+    {
+      "stage": "remote_checkpoint",
+      "result": "Unexecuted driver/test sources preserved as immutable GitHub blobs. The checkpointed driver adds explicit final source commit identity and linkage summaries; no execution is attributed to it."
+    }
+  ],
+  "frozen_input_plan_created": false,
+  "green_tests_observed": false,
+  "replay_pair_comparisons": 0,
+  "new_model_calls": 0,
+  "new_extractions": 0,
+  "resume_sequence": [
+    "Materialize the exact checkpointed driver/tests into document-loss-replay-20261220 without touching historical inputs.",
+    "Run four synthetic boundary tests and retain the observed result.",
+    "Run prepare to hash all planned inputs and exact source/runtime identities; publish its exclusive plan before scoring.",
+    "Execute run with the separately held plan SHA256 into a previously absent output directory; preserve all twelve pair receipts and any incomplete failure.",
+    "Publish results and limitations; keep this interrupted preparation receipt unchanged."
+  ]
+}

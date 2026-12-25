@@ -1,0 +1,780 @@
+[
+  {
+    "slot_id": "s0001",
+    "producer_input": {
+      "schema_version": "cognitive-autopsy-condition-input-1.0",
+      "packet": {
+        "schema_version": "faw10-d3-packet-1.0",
+        "case_id": "synthetic-caw12-meeting",
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2026-12-20T10:00:00Z",
+        "rule_version": "faw10-d3-rules-1.0",
+        "linkage_basis": "caller-declared-synthetic-entitlements",
+        "source_entitlement_basis": "caller-declared-not-delivery-proof",
+        "event_labels_basis": "caller-declared-not-semantic-verification",
+        "events": [
+          {
+            "event_id": "background",
+            "binding_id": "sha256:fdaac6cf0dfe45cec83e2e4e9b425ba2e068068945f98fa1f57d0d1043b74cbc",
+            "kind": "observation",
+            "speaker_role": null,
+            "evidence": {
+              "case_id": "synthetic-caw12-meeting",
+              "evidence_id": "events:background",
+              "source_id": "background",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 26,
+              "end_byte": 57,
+              "text": "A routine review was scheduled.",
+              "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+              "verified": true
+            },
+            "event_time": {
+              "assertion_ids": [
+                "background-event"
+              ],
+              "active_assertion_ids": [
+                "background-event"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T07:00:00Z",
+                  "end": "2026-12-20T07:00:00Z"
+                }
+              ]
+            },
+            "recording_time": {
+              "assertion_ids": [],
+              "active_assertion_ids": [],
+              "status": "unknown",
+              "reasons": [
+                "no_assertion"
+              ],
+              "disagreement": false,
+              "windows": null
+            },
+            "availability": {
+              "assertion_ids": [
+                "background-availability"
+              ],
+              "active_assertion_ids": [
+                "background-availability"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:00:00Z",
+                  "end": "2026-12-20T08:00:00Z"
+                }
+              ]
+            }
+          },
+          {
+            "event_id": "cue",
+            "binding_id": "sha256:733cc9a8b1b7e0df8798b20d15494083c114104f26ba84c53699f16e6f5be147",
+            "kind": "patient_family_concern",
+            "speaker_role": "family",
+            "evidence": {
+              "case_id": "synthetic-caw12-meeting",
+              "evidence_id": "events:cue",
+              "source_id": "cue-fact",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 22,
+              "end_byte": 65,
+              "text": "Family asked for an additional explanation.",
+              "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+              "verified": true
+            },
+            "event_time": {
+              "assertion_ids": [
+                "cue-event"
+              ],
+              "active_assertion_ids": [
+                "cue-event"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:00:00Z",
+                  "end": "2026-12-20T08:00:00Z"
+                }
+              ]
+            },
+            "recording_time": {
+              "assertion_ids": [
+                "cue-recording"
+              ],
+              "active_assertion_ids": [
+                "cue-recording"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:10:00Z",
+                  "end": "2026-12-20T08:10:00Z"
+                }
+              ]
+            },
+            "availability": {
+              "assertion_ids": [
+                "cue-availability"
+              ],
+              "active_assertion_ids": [
+                "cue-availability"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T09:00:00Z",
+                  "end": "2026-12-20T09:00:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "event_count": 2,
+        "family_concern_status": "documented_at_cutoff",
+        "family_concern_event_ids": [
+          "cue"
+        ],
+        "partial_order": {
+          "edges": [
+            {
+              "before_event_id": "background",
+              "after_event_id": "cue",
+              "kind": "interval",
+              "support_ids": [
+                "background-event",
+                "cue-event"
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "left_event_id": "background",
+              "right_event_id": "cue",
+              "interval_relation": "before",
+              "order": "before",
+              "basis": [
+                "interval"
+              ]
+            }
+          ],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "background",
+            "cue"
+          ],
+          "display_order_is_temporal_evidence": false
+        },
+        "view_fingerprint": "sha256:6709e604110e5bb87e3eb11ab123d742d7d3d897ecb3d016dd2a7939a930bb91"
+      },
+      "input_fingerprint": "sha256:0d1599c8eafea8eac5f5cb72154726903e67a4845095baf9a1fdca131ecea822"
+    }
+  },
+  {
+    "slot_id": "s0002",
+    "producer_input": {
+      "schema_version": "cognitive-autopsy-condition-input-1.0",
+      "packet": {
+        "schema_version": "faw10-d3-packet-1.0",
+        "case_id": "synthetic-caw12-meeting",
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2026-12-20T10:00:00Z",
+        "rule_version": "faw10-d3-rules-1.0",
+        "linkage_basis": "caller-declared-synthetic-entitlements",
+        "source_entitlement_basis": "caller-declared-not-delivery-proof",
+        "event_labels_basis": "caller-declared-not-semantic-verification",
+        "events": [
+          {
+            "event_id": "background",
+            "binding_id": "sha256:fdaac6cf0dfe45cec83e2e4e9b425ba2e068068945f98fa1f57d0d1043b74cbc",
+            "kind": "observation",
+            "speaker_role": null,
+            "evidence": {
+              "case_id": "synthetic-caw12-meeting",
+              "evidence_id": "events:background",
+              "source_id": "background",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 26,
+              "end_byte": 57,
+              "text": "A routine review was scheduled.",
+              "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+              "verified": true
+            },
+            "event_time": {
+              "assertion_ids": [
+                "background-event"
+              ],
+              "active_assertion_ids": [
+                "background-event"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T07:00:00Z",
+                  "end": "2026-12-20T07:00:00Z"
+                }
+              ]
+            },
+            "recording_time": {
+              "assertion_ids": [],
+              "active_assertion_ids": [],
+              "status": "unknown",
+              "reasons": [
+                "no_assertion"
+              ],
+              "disagreement": false,
+              "windows": null
+            },
+            "availability": {
+              "assertion_ids": [
+                "background-availability"
+              ],
+              "active_assertion_ids": [
+                "background-availability"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:00:00Z",
+                  "end": "2026-12-20T08:00:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "event_count": 1,
+        "family_concern_status": "not_documented_at_cutoff",
+        "family_concern_event_ids": [],
+        "partial_order": {
+          "edges": [],
+          "pairs": [],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "background"
+          ],
+          "display_order_is_temporal_evidence": false
+        },
+        "view_fingerprint": "sha256:890136f8a38dc23239a1f04451254ed2e2e6b7094db6d75192ad3480380a9206"
+      },
+      "input_fingerprint": "sha256:b4799f8c2986bd09cb029354734fd4f24fc422e0f5c4d99b5bf2eb7dd3b8b7df"
+    }
+  },
+  {
+    "slot_id": "s0003",
+    "producer_input": {
+      "schema_version": "cognitive-autopsy-condition-input-1.0",
+      "packet": {
+        "schema_version": "faw10-d3-packet-1.0",
+        "case_id": "synthetic-caw12-meeting",
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2026-12-20T10:00:00Z",
+        "rule_version": "faw10-d3-rules-1.0",
+        "linkage_basis": "caller-declared-synthetic-entitlements",
+        "source_entitlement_basis": "caller-declared-not-delivery-proof",
+        "event_labels_basis": "caller-declared-not-semantic-verification",
+        "events": [
+          {
+            "event_id": "background",
+            "binding_id": "sha256:fdaac6cf0dfe45cec83e2e4e9b425ba2e068068945f98fa1f57d0d1043b74cbc",
+            "kind": "observation",
+            "speaker_role": null,
+            "evidence": {
+              "case_id": "synthetic-caw12-meeting",
+              "evidence_id": "events:background",
+              "source_id": "background",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 26,
+              "end_byte": 57,
+              "text": "A routine review was scheduled.",
+              "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+              "verified": true
+            },
+            "event_time": {
+              "assertion_ids": [
+                "background-event"
+              ],
+              "active_assertion_ids": [
+                "background-event"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T07:00:00Z",
+                  "end": "2026-12-20T07:00:00Z"
+                }
+              ]
+            },
+            "recording_time": {
+              "assertion_ids": [],
+              "active_assertion_ids": [],
+              "status": "unknown",
+              "reasons": [
+                "no_assertion"
+              ],
+              "disagreement": false,
+              "windows": null
+            },
+            "availability": {
+              "assertion_ids": [
+                "background-availability"
+              ],
+              "active_assertion_ids": [
+                "background-availability"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:00:00Z",
+                  "end": "2026-12-20T08:00:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "event_count": 1,
+        "family_concern_status": "not_documented_at_cutoff",
+        "family_concern_event_ids": [],
+        "partial_order": {
+          "edges": [],
+          "pairs": [],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "background"
+          ],
+          "display_order_is_temporal_evidence": false
+        },
+        "view_fingerprint": "sha256:890136f8a38dc23239a1f04451254ed2e2e6b7094db6d75192ad3480380a9206"
+      },
+      "input_fingerprint": "sha256:b4799f8c2986bd09cb029354734fd4f24fc422e0f5c4d99b5bf2eb7dd3b8b7df"
+    }
+  },
+  {
+    "slot_id": "s0004",
+    "producer_input": {
+      "schema_version": "cognitive-autopsy-condition-input-1.0",
+      "packet": {
+        "schema_version": "faw10-d3-packet-1.0",
+        "case_id": "synthetic-caw12-meeting",
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2026-12-20T10:00:00Z",
+        "rule_version": "faw10-d3-rules-1.0",
+        "linkage_basis": "caller-declared-synthetic-entitlements",
+        "source_entitlement_basis": "caller-declared-not-delivery-proof",
+        "event_labels_basis": "caller-declared-not-semantic-verification",
+        "events": [
+          {
+            "event_id": "background",
+            "binding_id": "sha256:fdaac6cf0dfe45cec83e2e4e9b425ba2e068068945f98fa1f57d0d1043b74cbc",
+            "kind": "observation",
+            "speaker_role": null,
+            "evidence": {
+              "case_id": "synthetic-caw12-meeting",
+              "evidence_id": "events:background",
+              "source_id": "background",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 26,
+              "end_byte": 57,
+              "text": "A routine review was scheduled.",
+              "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+              "verified": true
+            },
+            "event_time": {
+              "assertion_ids": [
+                "background-event"
+              ],
+              "active_assertion_ids": [
+                "background-event"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T07:00:00Z",
+                  "end": "2026-12-20T07:00:00Z"
+                }
+              ]
+            },
+            "recording_time": {
+              "assertion_ids": [],
+              "active_assertion_ids": [],
+              "status": "unknown",
+              "reasons": [
+                "no_assertion"
+              ],
+              "disagreement": false,
+              "windows": null
+            },
+            "availability": {
+              "assertion_ids": [
+                "background-availability"
+              ],
+              "active_assertion_ids": [
+                "background-availability"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:00:00Z",
+                  "end": "2026-12-20T08:00:00Z"
+                }
+              ]
+            }
+          },
+          {
+            "event_id": "cue",
+            "binding_id": "sha256:733cc9a8b1b7e0df8798b20d15494083c114104f26ba84c53699f16e6f5be147",
+            "kind": "patient_family_concern",
+            "speaker_role": "family",
+            "evidence": {
+              "case_id": "synthetic-caw12-meeting",
+              "evidence_id": "events:cue",
+              "source_id": "cue-fact",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 22,
+              "end_byte": 65,
+              "text": "Family asked for an additional explanation.",
+              "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+              "verified": true
+            },
+            "event_time": {
+              "assertion_ids": [
+                "cue-event"
+              ],
+              "active_assertion_ids": [
+                "cue-event"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:00:00Z",
+                  "end": "2026-12-20T08:00:00Z"
+                }
+              ]
+            },
+            "recording_time": {
+              "assertion_ids": [
+                "cue-recording"
+              ],
+              "active_assertion_ids": [
+                "cue-recording"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:10:00Z",
+                  "end": "2026-12-20T08:10:00Z"
+                }
+              ]
+            },
+            "availability": {
+              "assertion_ids": [
+                "cue-availability"
+              ],
+              "active_assertion_ids": [
+                "cue-availability"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T09:00:00Z",
+                  "end": "2026-12-20T09:00:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "event_count": 2,
+        "family_concern_status": "documented_at_cutoff",
+        "family_concern_event_ids": [
+          "cue"
+        ],
+        "partial_order": {
+          "edges": [
+            {
+              "before_event_id": "background",
+              "after_event_id": "cue",
+              "kind": "interval",
+              "support_ids": [
+                "background-event",
+                "cue-event"
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "left_event_id": "background",
+              "right_event_id": "cue",
+              "interval_relation": "before",
+              "order": "before",
+              "basis": [
+                "interval"
+              ]
+            }
+          ],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "background",
+            "cue"
+          ],
+          "display_order_is_temporal_evidence": false
+        },
+        "view_fingerprint": "sha256:6709e604110e5bb87e3eb11ab123d742d7d3d897ecb3d016dd2a7939a930bb91"
+      },
+      "input_fingerprint": "sha256:0d1599c8eafea8eac5f5cb72154726903e67a4845095baf9a1fdca131ecea822"
+    }
+  },
+  {
+    "slot_id": "s0005",
+    "producer_input": {
+      "schema_version": "cognitive-autopsy-condition-input-1.0",
+      "packet": {
+        "schema_version": "faw10-d3-packet-1.0",
+        "case_id": "synthetic-caw12-meeting",
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2026-12-20T10:00:00Z",
+        "rule_version": "faw10-d3-rules-1.0",
+        "linkage_basis": "caller-declared-synthetic-entitlements",
+        "source_entitlement_basis": "caller-declared-not-delivery-proof",
+        "event_labels_basis": "caller-declared-not-semantic-verification",
+        "events": [
+          {
+            "event_id": "background",
+            "binding_id": "sha256:fdaac6cf0dfe45cec83e2e4e9b425ba2e068068945f98fa1f57d0d1043b74cbc",
+            "kind": "observation",
+            "speaker_role": null,
+            "evidence": {
+              "case_id": "synthetic-caw12-meeting",
+              "evidence_id": "events:background",
+              "source_id": "background",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 26,
+              "end_byte": 57,
+              "text": "A routine review was scheduled.",
+              "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+              "verified": true
+            },
+            "event_time": {
+              "assertion_ids": [
+                "background-event"
+              ],
+              "active_assertion_ids": [
+                "background-event"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T07:00:00Z",
+                  "end": "2026-12-20T07:00:00Z"
+                }
+              ]
+            },
+            "recording_time": {
+              "assertion_ids": [],
+              "active_assertion_ids": [],
+              "status": "unknown",
+              "reasons": [
+                "no_assertion"
+              ],
+              "disagreement": false,
+              "windows": null
+            },
+            "availability": {
+              "assertion_ids": [
+                "background-availability"
+              ],
+              "active_assertion_ids": [
+                "background-availability"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:00:00Z",
+                  "end": "2026-12-20T08:00:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "event_count": 1,
+        "family_concern_status": "not_documented_at_cutoff",
+        "family_concern_event_ids": [],
+        "partial_order": {
+          "edges": [],
+          "pairs": [],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "background"
+          ],
+          "display_order_is_temporal_evidence": false
+        },
+        "view_fingerprint": "sha256:890136f8a38dc23239a1f04451254ed2e2e6b7094db6d75192ad3480380a9206"
+      },
+      "input_fingerprint": "sha256:b4799f8c2986bd09cb029354734fd4f24fc422e0f5c4d99b5bf2eb7dd3b8b7df"
+    }
+  },
+  {
+    "slot_id": "s0006",
+    "producer_input": {
+      "schema_version": "cognitive-autopsy-condition-input-1.0",
+      "packet": {
+        "schema_version": "faw10-d3-packet-1.0",
+        "case_id": "synthetic-caw12-meeting",
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2026-12-20T10:00:00Z",
+        "rule_version": "faw10-d3-rules-1.0",
+        "linkage_basis": "caller-declared-synthetic-entitlements",
+        "source_entitlement_basis": "caller-declared-not-delivery-proof",
+        "event_labels_basis": "caller-declared-not-semantic-verification",
+        "events": [
+          {
+            "event_id": "background",
+            "binding_id": "sha256:fdaac6cf0dfe45cec83e2e4e9b425ba2e068068945f98fa1f57d0d1043b74cbc",
+            "kind": "observation",
+            "speaker_role": null,
+            "evidence": {
+              "case_id": "synthetic-caw12-meeting",
+              "evidence_id": "events:background",
+              "source_id": "background",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 26,
+              "end_byte": 57,
+              "text": "A routine review was scheduled.",
+              "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+              "verified": true
+            },
+            "event_time": {
+              "assertion_ids": [
+                "background-event"
+              ],
+              "active_assertion_ids": [
+                "background-event"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T07:00:00Z",
+                  "end": "2026-12-20T07:00:00Z"
+                }
+              ]
+            },
+            "recording_time": {
+              "assertion_ids": [],
+              "active_assertion_ids": [],
+              "status": "unknown",
+              "reasons": [
+                "no_assertion"
+              ],
+              "disagreement": false,
+              "windows": null
+            },
+            "availability": {
+              "assertion_ids": [
+                "background-availability"
+              ],
+              "active_assertion_ids": [
+                "background-availability"
+              ],
+              "status": "known",
+              "reasons": [],
+              "disagreement": false,
+              "windows": [
+                {
+                  "start": "2026-12-20T08:00:00Z",
+                  "end": "2026-12-20T08:00:00Z"
+                }
+              ]
+            }
+          }
+        ],
+        "event_count": 1,
+        "family_concern_status": "not_documented_at_cutoff",
+        "family_concern_event_ids": [],
+        "partial_order": {
+          "edges": [],
+          "pairs": [],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "background"
+          ],
+          "display_order_is_temporal_evidence": false
+        },
+        "view_fingerprint": "sha256:890136f8a38dc23239a1f04451254ed2e2e6b7094db6d75192ad3480380a9206"
+      },
+      "input_fingerprint": "sha256:b4799f8c2986bd09cb029354734fd4f24fc422e0f5c4d99b5bf2eb7dd3b8b7df"
+    }
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "schema_version": "document-modalities-ocr-producer-1.0",
+  "mode": "ocr",
+  "status": "ocr_extraction_completed",
+  "input_sha256": "cc4650978fafb0c6520ffc347d230b5553c2c564496421792e14760dc34ed24d",
+  "pretrained_ocr_page_attempt": true,
+  "pretrained_ocr_completion": true,
+  "recognizer_execution_observed": true,
+  "docling_vlm_calls": 0,
+  "labels_read_by_producer": false,
+  "clinical_qualification": false,
+  "target_laptop_or_runner_qualification": false,
+  "python": "3.12.16",
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "existing_extract_image_call_seconds": 0.5307393230004891,
+  "output": {
+    "filename": "ocr-text.txt",
+    "bytes": 52,
+    "sha256": "db2c4c337ca963dec6e9ea3d83c4bcdd0a9c08672722e3d649fcb61f9144631c"
+  },
+  "extraction": {
+    "source_sha256": "cc4650978fafb0c6520ffc347d230b5553c2c564496421792e14760dc34ed24d",
+    "processed_sha256": "9b46a9a739fff5e7c407fa6e68e72739d1fd9a755e516729db0aa60b0b03dbda",
+    "transcript_sha256": "db2c4c337ca963dec6e9ea3d83c4bcdd0a9c08672722e3d649fcb61f9144631c",
+    "lines": [
+      {
+        "text": "(N cuperfluos pitcaukion fora Yeon Wa ho ottos (CAE:",
+        "confidence": 2.810791,
+        "bbox": [
+          0,
+          0,
+          1829,
+          163
+        ]
+      }
+    ],
+    "width": 1831,
+    "height": 163,
+    "rotation_degrees": 0.0,
+    "engine_version": "tesseract 5.5.0",
+    "source_width": 1831,
+    "source_height": 163,
+    "tsv_sha256": "41620df21fbdfaeab0803041ec0637e7f6d6b39d4b442274aa66eea3cebb8f1e",
+    "preprocessing_version": "thermal-local-mean-1.0",
+    "ocr_configuration": "--oem 1 --psm 6 -l eng",
+    "simulation": "none",
+    "parent_transcript_sha256": null
+  },
+  "geometry": {
+    "word_and_line_frame": "processed image, top-left pixel coordinates",
+    "source_size": [
+      1831,
+      163
+    ],
+    "processed_size": [
+      1831,
+      163
+    ],
+    "deskew_rotation_degrees": 0.0,
+    "preprocessing": "thermal-local-mean-1.0",
+    "source_to_processed_mapping": "Recorded existing preprocessing and dimensions; no inverse PDF/glyph projection asserted.",
+    "source_pixel_alignment_verified": false
+  },
+  "wall_seconds": 0.6257454329997927,
+  "peak_self_rss_bytes": 48332800,
+  "peak_child_rss_bytes": 27885568,
+  "rss_scope": "Separate process maxima including producer validation/imports; child maximum includes version probe and OCR child. Do not add self/child maxima.",
+  "wall_scope": "Whole producer including runtime verification/imports; existing_extract_image_call_seconds isolates the existing OCR seam.",
+  "cpu_user_seconds": 0.210385,
+  "cpu_system_seconds": 0.038564,
+  "child_cpu_user_seconds": 0.269447,
+  "child_cpu_system_seconds": 0.157949
+}

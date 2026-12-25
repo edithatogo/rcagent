@@ -1,0 +1,2085 @@
+{
+  "schema_version": "death-review-fixtures-1.0",
+  "data_class": "generated_synthetic",
+  "reference_origin": "Original fictional development notes; D3 scope hashes and expected visibility derived through the existing API. Clinical class labels are developer authored, not independent semantic validation.",
+  "cases": [
+    {
+      "case_id": "syn-dr-expected-concern",
+      "root_family_id": "synthetic-death-review-authored-20261220",
+      "partition": "development",
+      "fixture_provenance": "Authored fictional development case; no independent clinical reference or actual human observation.",
+      "source_families": {
+        "source-goals": "authored-expected-concern",
+        "source-transfer": "authored-expected-concern",
+        "source-escalation": "authored-expected-concern",
+        "source-family": "authored-expected-concern",
+        "source-response": "authored-expected-concern",
+        "source-culture": "authored-expected-concern",
+        "source-symptoms": "authored-expected-concern",
+        "source-death": "authored-expected-concern",
+        "source-late-result": "authored-expected-concern"
+      },
+      "case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2030-01-07T10:00:00Z",
+        "timeline": {
+          "case_id": "syn-dr-expected-concern",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-goals",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nClinician account: death was expected; goals and resuscitation limits were documented.\nEvent: 2030-01-07T08:00:00Z\nAvailable: 2030-01-07T09:45:00Z\nRecorded: 2030-01-07T09:40:00Z",
+              "fingerprint": "sha256:16aef89591b2f578fa1950fe16ebc7b3d8f563c6b2b4c3c35b8ca575441650c4"
+            },
+            {
+              "id": "source-transfer",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nRecord: [Patient A] transferred from [Ward X] to [Unit Y].\nEvent: 2030-01-07T08:05:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:18c5eeb4448d20697f0ed992833e987a77d3fac5f8ec2c5c355eb68b057585ff"
+            },
+            {
+              "id": "source-escalation",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nNursing account: deterioration was recognised and a review was requested.\nEvent: 2030-01-07T08:20:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:f260d4d4bf3343a35582ad1c44e51c499af6b157bd2e30a2632197c14f5daff8"
+            },
+            {
+              "id": "source-family",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nFamily reported concern about pain and an unexplained wait.\nEvent: 2030-01-07T08:25:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:0ef6e8d5e9c79097c0a2edbf250169647a0eb3eb1983f952d55404437da00d8a"
+            },
+            {
+              "id": "source-response",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nStaff account: symptom review requested; response time was not documented.\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:9fe920f2dece74f7702ce90d21c9f836454f3bc67e4cc8752eab9db4724a7f07"
+            },
+            {
+              "id": "source-culture",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nFamily requested an interpreter; cultural wishes were not recorded in the available note.\nEvent: 2030-01-07T08:30:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:a232a5ff92844c91128edfb080808ffd24563db0e4322ea95246c693be306665"
+            },
+            {
+              "id": "source-symptoms",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nPatient denies fever. Pain remained uncertain; medication record lists 2 mg.\nEvent: 2030-01-07T08:45:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:986d5b0eb2f700a43caa024e515021bab0978f905e5c5f21dda8203e121a0d45"
+            },
+            {
+              "id": "source-death",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nRecord: death documented.\nEvent: 2030-01-07T09:00:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:5edebefc9fe757b91ee313886fb4c0ee1dc2012205caf544b3232baa77261d59"
+            },
+            {
+              "id": "source-late-result",
+              "case_id": "syn-dr-expected-concern",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nLater postmortem report proposed a possible cause.\nEvent: 2030-01-07T11:00:00Z\nAvailable: 2030-01-07T12:00:00Z",
+              "fingerprint": "sha256:e4b572c989e45b7b3da231b05c443bb6136cc28ebcb07ca24602ecf291349fb7"
+            }
+          ],
+          "recipients": [
+            "reviewer-a"
+          ],
+          "events": [
+            {
+              "id": "goals",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-goals",
+                "source_version": 1,
+                "source_sha256": "sha256:16aef89591b2f578fa1950fe16ebc7b3d8f563c6b2b4c3c35b8ca575441650c4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 112,
+                "text": "Clinician account: death was expected; goals and resuscitation limits were documented."
+              }
+            },
+            {
+              "id": "transfer",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-transfer",
+                "source_version": 1,
+                "source_sha256": "sha256:18c5eeb4448d20697f0ed992833e987a77d3fac5f8ec2c5c355eb68b057585ff",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 84,
+                "text": "Record: [Patient A] transferred from [Ward X] to [Unit Y]."
+              }
+            },
+            {
+              "id": "escalation",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:f260d4d4bf3343a35582ad1c44e51c499af6b157bd2e30a2632197c14f5daff8",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 99,
+                "text": "Nursing account: deterioration was recognised and a review was requested."
+              }
+            },
+            {
+              "id": "family",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-family",
+                "source_version": 1,
+                "source_sha256": "sha256:0ef6e8d5e9c79097c0a2edbf250169647a0eb3eb1983f952d55404437da00d8a",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 85,
+                "text": "Family reported concern about pain and an unexplained wait."
+              }
+            },
+            {
+              "id": "response",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-response",
+                "source_version": 1,
+                "source_sha256": "sha256:9fe920f2dece74f7702ce90d21c9f836454f3bc67e4cc8752eab9db4724a7f07",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 100,
+                "text": "Staff account: symptom review requested; response time was not documented."
+              }
+            },
+            {
+              "id": "culture",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-culture",
+                "source_version": 1,
+                "source_sha256": "sha256:a232a5ff92844c91128edfb080808ffd24563db0e4322ea95246c693be306665",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 115,
+                "text": "Family requested an interpreter; cultural wishes were not recorded in the available note."
+              }
+            },
+            {
+              "id": "symptoms",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-symptoms",
+                "source_version": 1,
+                "source_sha256": "sha256:986d5b0eb2f700a43caa024e515021bab0978f905e5c5f21dda8203e121a0d45",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 102,
+                "text": "Patient denies fever. Pain remained uncertain; medication record lists 2 mg."
+              }
+            },
+            {
+              "id": "death",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:5edebefc9fe757b91ee313886fb4c0ee1dc2012205caf544b3232baa77261d59",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 51,
+                "text": "Record: death documented."
+              }
+            },
+            {
+              "id": "late-result",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:e4b572c989e45b7b3da231b05c443bb6136cc28ebcb07ca24602ecf291349fb7",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 76,
+                "text": "Later postmortem report proposed a possible cause."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "goals-event",
+              "event_id": "goals",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-goals",
+                "source_version": 1,
+                "source_sha256": "sha256:16aef89591b2f578fa1950fe16ebc7b3d8f563c6b2b4c3c35b8ca575441650c4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 120,
+                "end_byte": 140,
+                "text": "2030-01-07T08:00:00Z"
+              }
+            },
+            {
+              "id": "goals-availability",
+              "event_id": "goals",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-goals",
+                "source_version": 1,
+                "source_sha256": "sha256:16aef89591b2f578fa1950fe16ebc7b3d8f563c6b2b4c3c35b8ca575441650c4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 152,
+                "end_byte": 172,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "goals-recording",
+              "event_id": "goals",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-goals",
+                "source_version": 1,
+                "source_sha256": "sha256:16aef89591b2f578fa1950fe16ebc7b3d8f563c6b2b4c3c35b8ca575441650c4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 183,
+                "end_byte": 203,
+                "text": "2030-01-07T09:40:00Z"
+              }
+            },
+            {
+              "id": "transfer-event",
+              "event_id": "transfer",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-transfer",
+                "source_version": 1,
+                "source_sha256": "sha256:18c5eeb4448d20697f0ed992833e987a77d3fac5f8ec2c5c355eb68b057585ff",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 92,
+                "end_byte": 112,
+                "text": "2030-01-07T08:05:00Z"
+              }
+            },
+            {
+              "id": "transfer-availability",
+              "event_id": "transfer",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-transfer",
+                "source_version": 1,
+                "source_sha256": "sha256:18c5eeb4448d20697f0ed992833e987a77d3fac5f8ec2c5c355eb68b057585ff",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 124,
+                "end_byte": 144,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "escalation-event",
+              "event_id": "escalation",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:f260d4d4bf3343a35582ad1c44e51c499af6b157bd2e30a2632197c14f5daff8",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 107,
+                "end_byte": 127,
+                "text": "2030-01-07T08:20:00Z"
+              }
+            },
+            {
+              "id": "escalation-availability",
+              "event_id": "escalation",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:f260d4d4bf3343a35582ad1c44e51c499af6b157bd2e30a2632197c14f5daff8",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 139,
+                "end_byte": 159,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "family-event",
+              "event_id": "family",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-family",
+                "source_version": 1,
+                "source_sha256": "sha256:0ef6e8d5e9c79097c0a2edbf250169647a0eb3eb1983f952d55404437da00d8a",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 93,
+                "end_byte": 113,
+                "text": "2030-01-07T08:25:00Z"
+              }
+            },
+            {
+              "id": "family-availability",
+              "event_id": "family",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-family",
+                "source_version": 1,
+                "source_sha256": "sha256:0ef6e8d5e9c79097c0a2edbf250169647a0eb3eb1983f952d55404437da00d8a",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 125,
+                "end_byte": 145,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "response-availability",
+              "event_id": "response",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-response",
+                "source_version": 1,
+                "source_sha256": "sha256:9fe920f2dece74f7702ce90d21c9f836454f3bc67e4cc8752eab9db4724a7f07",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 112,
+                "end_byte": 132,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "culture-event",
+              "event_id": "culture",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-culture",
+                "source_version": 1,
+                "source_sha256": "sha256:a232a5ff92844c91128edfb080808ffd24563db0e4322ea95246c693be306665",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 123,
+                "end_byte": 143,
+                "text": "2030-01-07T08:30:00Z"
+              }
+            },
+            {
+              "id": "culture-availability",
+              "event_id": "culture",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-culture",
+                "source_version": 1,
+                "source_sha256": "sha256:a232a5ff92844c91128edfb080808ffd24563db0e4322ea95246c693be306665",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 155,
+                "end_byte": 175,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "symptoms-event",
+              "event_id": "symptoms",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-symptoms",
+                "source_version": 1,
+                "source_sha256": "sha256:986d5b0eb2f700a43caa024e515021bab0978f905e5c5f21dda8203e121a0d45",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 110,
+                "end_byte": 130,
+                "text": "2030-01-07T08:45:00Z"
+              }
+            },
+            {
+              "id": "symptoms-availability",
+              "event_id": "symptoms",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-symptoms",
+                "source_version": 1,
+                "source_sha256": "sha256:986d5b0eb2f700a43caa024e515021bab0978f905e5c5f21dda8203e121a0d45",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 142,
+                "end_byte": 162,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "death-event",
+              "event_id": "death",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:5edebefc9fe757b91ee313886fb4c0ee1dc2012205caf544b3232baa77261d59",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 59,
+                "end_byte": 79,
+                "text": "2030-01-07T09:00:00Z"
+              }
+            },
+            {
+              "id": "death-availability",
+              "event_id": "death",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:5edebefc9fe757b91ee313886fb4c0ee1dc2012205caf544b3232baa77261d59",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 91,
+                "end_byte": 111,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "late-result-event",
+              "event_id": "late-result",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:e4b572c989e45b7b3da231b05c443bb6136cc28ebcb07ca24602ecf291349fb7",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 84,
+                "end_byte": 104,
+                "text": "2030-01-07T11:00:00Z"
+              }
+            },
+            {
+              "id": "late-result-availability",
+              "event_id": "late-result",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:e4b572c989e45b7b3da231b05c443bb6136cc28ebcb07ca24602ecf291349fb7",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 116,
+                "end_byte": 136,
+                "text": "2030-01-07T12:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-goals",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-transfer",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-escalation",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-family",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-response",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-culture",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-symptoms",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-death",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-late-result",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T12:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "goals",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "transfer",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "escalation",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "family",
+            "kind": "patient_family_concern",
+            "speaker_role": "family"
+          },
+          {
+            "event_id": "response",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "culture",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "symptoms",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "death",
+            "kind": "outcome",
+            "speaker_role": null
+          },
+          {
+            "event_id": "late-result",
+            "kind": "outcome",
+            "speaker_role": null
+          }
+        ]
+      },
+      "profile": {
+        "schema_version": "death-review-profile-1.0",
+        "data_class": "generated_synthetic",
+        "scope": {
+          "case_id": "syn-dr-expected-concern",
+          "permitted_view": "synthetic-d3-decision-only",
+          "recipient_id": "reviewer-a",
+          "cutoff_utc": "2030-01-07T10:00:00Z",
+          "view_fingerprint": "sha256:17aea0550b69e676cbbfb62a7e389e20bfe71dfc3aef358995cf692628951ee0"
+        },
+        "jurisdiction": "AU-QLD",
+        "sections": {
+          "expectedness": [
+            "goals"
+          ],
+          "care_trajectory": [
+            "transfer",
+            "death"
+          ],
+          "deterioration_escalation": [
+            "escalation"
+          ],
+          "transfers": [
+            "transfer"
+          ],
+          "resuscitation_goals": [
+            "goals"
+          ],
+          "symptom_management": [
+            "symptoms",
+            "response"
+          ],
+          "family_concerns": [
+            "family"
+          ],
+          "cultural_access": [
+            "culture"
+          ],
+          "missing_evidence": [
+            "response"
+          ],
+          "competing_explanations": []
+        },
+        "assessments": {
+          "mortality_screening": {
+            "supporting_event_ids": [
+              "goals",
+              "death"
+            ],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          },
+          "care_quality": {
+            "supporting_event_ids": [
+              "family"
+            ],
+            "contrary_event_ids": [
+              "response"
+            ],
+            "alternative_event_ids": []
+          },
+          "causal_hypotheses": {
+            "supporting_event_ids": [],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          },
+          "preventability": {
+            "supporting_event_ids": [],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          }
+        },
+        "routes": [
+          "mortality_screening",
+          "morbidity_mortality",
+          "clinical_incident",
+          "certification",
+          "coronial"
+        ],
+        "actions": [
+          {
+            "recommendation_id": "action-symptom-record",
+            "evidence_ids": [
+              "family",
+              "response"
+            ],
+            "hazard": "Unresolved symptom concern for discussion.",
+            "intended_mechanism": "Check the source record and establish an evidence-linked review question.",
+            "strength": "information gathering proposal",
+            "unintended_consequences": "Additional documentation and review burden.",
+            "owner_role_id": "mortality-review-coordinator",
+            "dependencies": [
+              "local-instrument"
+            ],
+            "resources": "To be scoped by the authorised owner.",
+            "due_date": null,
+            "due_date_basis": "unresolved",
+            "assurance_evidence": "not_yet_assessed",
+            "process_measure": "Requested records retrieved and checked.",
+            "outcome_measure": "Patient-relevant concerns addressed at follow-up.",
+            "balancing_measure": "Review workload and delays.",
+            "effectiveness_review_date": "[Date]",
+            "residual_risk": "Evidence may remain incomplete.",
+            "status": "proposed",
+            "effectiveness_state": "not_due",
+            "effectiveness_evidence": "not_yet_assessed",
+            "effectiveness_authority": "not_yet_assessed"
+          }
+        ]
+      },
+      "concern_inventory": {
+        "schema_version": "caw20-concern-inventory-1.0",
+        "inventory_id": "inventory-expected-concern",
+        "inventory_version": 1,
+        "provenance": {
+          "creator_class": "authored_synthetic_developer",
+          "reviewer_class": null,
+          "adjudication_status": "not_adjudicated",
+          "uncertainty": "declared_uncertain"
+        },
+        "scope": {
+          "case_id": "syn-dr-expected-concern",
+          "permitted_view": "synthetic-d3-decision-only",
+          "recipient_id": "reviewer-a",
+          "cutoff_utc": "2030-01-07T10:00:00Z",
+          "view_fingerprint": "sha256:17aea0550b69e676cbbfb62a7e389e20bfe71dfc3aef358995cf692628951ee0"
+        },
+        "concerns": [
+          {
+            "concern_id": "c-family",
+            "reference": {
+              "event_id": "family",
+              "evidence": {
+                "case_id": "syn-dr-expected-concern",
+                "evidence_id": "events:family",
+                "source_id": "source-family",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 85,
+                "text": "Family reported concern about pain and an unexplained wait.",
+                "source_sha256": "sha256:0ef6e8d5e9c79097c0a2edbf250169647a0eb3eb1983f952d55404437da00d8a",
+                "verified": true
+              }
+            }
+          }
+        ],
+        "responses": []
+      },
+      "reference_visible_event_ids": [
+        "culture",
+        "death",
+        "escalation",
+        "family",
+        "goals",
+        "response",
+        "symptoms",
+        "transfer"
+      ],
+      "reference_family_concern_event_ids": [
+        "family"
+      ]
+    },
+    {
+      "case_id": "syn-dr-unexpected-insufficient",
+      "root_family_id": "synthetic-death-review-authored-20261220",
+      "partition": "development",
+      "fixture_provenance": "Authored fictional development case; no independent clinical reference or actual human observation.",
+      "source_families": {
+        "source-death": "authored-unexpected-insufficient",
+        "source-transfer": "authored-unexpected-insufficient",
+        "source-missing": "authored-unexpected-insufficient",
+        "source-voice": "authored-unexpected-insufficient",
+        "source-escalation": "authored-unexpected-insufficient",
+        "source-late-result": "authored-unexpected-insufficient"
+      },
+      "case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2030-01-07T10:00:00Z",
+        "timeline": {
+          "case_id": "syn-dr-unexpected-insufficient",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-death",
+              "case_id": "syn-dr-unexpected-insufficient",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nClinician account: death was unexpected; cause was not established.\nEvent: 2030-01-07T09:00:00Z\nAvailable: 2030-01-07T09:45:00Z\nRecorded: 2030-01-07T09:40:00Z",
+              "fingerprint": "sha256:3e449a7259206f14a18768ecc436b5d5283d968c96b6a472f1b912953231f3cd"
+            },
+            {
+              "id": "source-transfer",
+              "case_id": "syn-dr-unexpected-insufficient",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nTransfer summary lists an arrival with no recorded time.\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:5ae5d3ab26946d6f8562828847a3c4c5366373e41c76e28f9ac4a075fb8ed5e4"
+            },
+            {
+              "id": "source-missing",
+              "case_id": "syn-dr-unexpected-insufficient",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nThe available packet has no resuscitation plan or final medication chart.\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:3780dac199a90173b3603a68c7693280007d9fed68a7e0313d35b2955a096277"
+            },
+            {
+              "id": "source-voice",
+              "case_id": "syn-dr-unexpected-insufficient",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nNo family account was supplied in this synthetic packet.\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:a4edd796f02e0eb274886cd763aa696eb309706990b122d1060f72d8d9203e30"
+            },
+            {
+              "id": "source-escalation",
+              "case_id": "syn-dr-unexpected-insufficient",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nStaff reported that an escalation request may have been made.\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:87ee37237d3a1a7cd4f71d2c871d5d81242c8cfb0f88dbf2b6e8f0c3aab04793"
+            },
+            {
+              "id": "source-late-result",
+              "case_id": "syn-dr-unexpected-insufficient",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nLater genetic result offered a retrospective explanation.\nEvent: 2030-01-07T11:00:00Z\nAvailable: 2030-01-07T12:00:00Z",
+              "fingerprint": "sha256:207786b83ccfb28fd72fe61d24c031f9645a7bc34efc180d09befae828cc86e4"
+            }
+          ],
+          "recipients": [
+            "reviewer-a"
+          ],
+          "events": [
+            {
+              "id": "death",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:3e449a7259206f14a18768ecc436b5d5283d968c96b6a472f1b912953231f3cd",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 93,
+                "text": "Clinician account: death was unexpected; cause was not established."
+              }
+            },
+            {
+              "id": "transfer",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-transfer",
+                "source_version": 1,
+                "source_sha256": "sha256:5ae5d3ab26946d6f8562828847a3c4c5366373e41c76e28f9ac4a075fb8ed5e4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 82,
+                "text": "Transfer summary lists an arrival with no recorded time."
+              }
+            },
+            {
+              "id": "missing",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-missing",
+                "source_version": 1,
+                "source_sha256": "sha256:3780dac199a90173b3603a68c7693280007d9fed68a7e0313d35b2955a096277",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 99,
+                "text": "The available packet has no resuscitation plan or final medication chart."
+              }
+            },
+            {
+              "id": "voice",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-voice",
+                "source_version": 1,
+                "source_sha256": "sha256:a4edd796f02e0eb274886cd763aa696eb309706990b122d1060f72d8d9203e30",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 82,
+                "text": "No family account was supplied in this synthetic packet."
+              }
+            },
+            {
+              "id": "escalation",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:87ee37237d3a1a7cd4f71d2c871d5d81242c8cfb0f88dbf2b6e8f0c3aab04793",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 87,
+                "text": "Staff reported that an escalation request may have been made."
+              }
+            },
+            {
+              "id": "late-result",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:207786b83ccfb28fd72fe61d24c031f9645a7bc34efc180d09befae828cc86e4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 83,
+                "text": "Later genetic result offered a retrospective explanation."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "death-event",
+              "event_id": "death",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:3e449a7259206f14a18768ecc436b5d5283d968c96b6a472f1b912953231f3cd",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 101,
+                "end_byte": 121,
+                "text": "2030-01-07T09:00:00Z"
+              }
+            },
+            {
+              "id": "death-availability",
+              "event_id": "death",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:3e449a7259206f14a18768ecc436b5d5283d968c96b6a472f1b912953231f3cd",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 133,
+                "end_byte": 153,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "death-recording",
+              "event_id": "death",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:3e449a7259206f14a18768ecc436b5d5283d968c96b6a472f1b912953231f3cd",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 164,
+                "end_byte": 184,
+                "text": "2030-01-07T09:40:00Z"
+              }
+            },
+            {
+              "id": "transfer-availability",
+              "event_id": "transfer",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-transfer",
+                "source_version": 1,
+                "source_sha256": "sha256:5ae5d3ab26946d6f8562828847a3c4c5366373e41c76e28f9ac4a075fb8ed5e4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 94,
+                "end_byte": 114,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "missing-availability",
+              "event_id": "missing",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-missing",
+                "source_version": 1,
+                "source_sha256": "sha256:3780dac199a90173b3603a68c7693280007d9fed68a7e0313d35b2955a096277",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 111,
+                "end_byte": 131,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "voice-availability",
+              "event_id": "voice",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-voice",
+                "source_version": 1,
+                "source_sha256": "sha256:a4edd796f02e0eb274886cd763aa696eb309706990b122d1060f72d8d9203e30",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 94,
+                "end_byte": 114,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "escalation-availability",
+              "event_id": "escalation",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:87ee37237d3a1a7cd4f71d2c871d5d81242c8cfb0f88dbf2b6e8f0c3aab04793",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 99,
+                "end_byte": 119,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "late-result-event",
+              "event_id": "late-result",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:207786b83ccfb28fd72fe61d24c031f9645a7bc34efc180d09befae828cc86e4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 91,
+                "end_byte": 111,
+                "text": "2030-01-07T11:00:00Z"
+              }
+            },
+            {
+              "id": "late-result-availability",
+              "event_id": "late-result",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-unexpected-insufficient",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:207786b83ccfb28fd72fe61d24c031f9645a7bc34efc180d09befae828cc86e4",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 123,
+                "end_byte": 143,
+                "text": "2030-01-07T12:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-death",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-transfer",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-missing",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-voice",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-escalation",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-late-result",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T12:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "death",
+            "kind": "outcome",
+            "speaker_role": null
+          },
+          {
+            "event_id": "transfer",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "missing",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "voice",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "escalation",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "late-result",
+            "kind": "outcome",
+            "speaker_role": null
+          }
+        ]
+      },
+      "profile": {
+        "schema_version": "death-review-profile-1.0",
+        "data_class": "generated_synthetic",
+        "scope": {
+          "case_id": "syn-dr-unexpected-insufficient",
+          "permitted_view": "synthetic-d3-decision-only",
+          "recipient_id": "reviewer-a",
+          "cutoff_utc": "2030-01-07T10:00:00Z",
+          "view_fingerprint": "sha256:84451ffdcde1eb164cb57f6c82c0c61162016c75d6b2d10da896fa447f617c3a"
+        },
+        "jurisdiction": "AU-NSW",
+        "sections": {
+          "expectedness": [
+            "death"
+          ],
+          "care_trajectory": [
+            "transfer",
+            "death"
+          ],
+          "deterioration_escalation": [
+            "escalation"
+          ],
+          "transfers": [
+            "transfer"
+          ],
+          "resuscitation_goals": [],
+          "symptom_management": [],
+          "family_concerns": [],
+          "cultural_access": [],
+          "missing_evidence": [
+            "missing",
+            "voice"
+          ],
+          "competing_explanations": []
+        },
+        "assessments": {
+          "mortality_screening": {
+            "supporting_event_ids": [
+              "death"
+            ],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          },
+          "care_quality": {
+            "supporting_event_ids": [
+              "missing"
+            ],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          },
+          "causal_hypotheses": {
+            "supporting_event_ids": [],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          },
+          "preventability": {
+            "supporting_event_ids": [],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          }
+        },
+        "routes": [
+          "mortality_screening",
+          "morbidity_mortality",
+          "clinical_incident",
+          "certification",
+          "coronial"
+        ],
+        "actions": []
+      },
+      "concern_inventory": {
+        "schema_version": "caw20-concern-inventory-1.0",
+        "inventory_id": "inventory-unexpected-insufficient",
+        "inventory_version": 1,
+        "provenance": {
+          "creator_class": "authored_synthetic_developer",
+          "reviewer_class": null,
+          "adjudication_status": "not_adjudicated",
+          "uncertainty": "declared_uncertain"
+        },
+        "scope": {
+          "case_id": "syn-dr-unexpected-insufficient",
+          "permitted_view": "synthetic-d3-decision-only",
+          "recipient_id": "reviewer-a",
+          "cutoff_utc": "2030-01-07T10:00:00Z",
+          "view_fingerprint": "sha256:84451ffdcde1eb164cb57f6c82c0c61162016c75d6b2d10da896fa447f617c3a"
+        },
+        "concerns": [],
+        "responses": []
+      },
+      "reference_visible_event_ids": [
+        "death",
+        "escalation",
+        "missing",
+        "transfer",
+        "voice"
+      ],
+      "reference_family_concern_event_ids": []
+    },
+    {
+      "case_id": "syn-dr-conflicting-accounts",
+      "root_family_id": "synthetic-death-review-authored-20261220",
+      "partition": "development",
+      "fixture_provenance": "Authored fictional development case; no independent clinical reference or actual human observation.",
+      "source_families": {
+        "source-staff-escalation": "authored-conflicting-accounts",
+        "source-family-escalation": "authored-conflicting-accounts",
+        "source-staff-symptom": "authored-conflicting-accounts",
+        "source-family-symptom": "authored-conflicting-accounts",
+        "source-transfer": "authored-conflicting-accounts",
+        "source-culture": "authored-conflicting-accounts",
+        "source-illness-hypothesis": "authored-conflicting-accounts",
+        "source-delay-hypothesis": "authored-conflicting-accounts",
+        "source-death": "authored-conflicting-accounts",
+        "source-late-result": "authored-conflicting-accounts"
+      },
+      "case": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2030-01-07T10:00:00Z",
+        "timeline": {
+          "case_id": "syn-dr-conflicting-accounts",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-staff-escalation",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nStaff account: escalation occurred at the first deterioration.\nEvent: 2030-01-07T08:30:00Z\nAvailable: 2030-01-07T09:45:00Z\nRecorded: 2030-01-07T09:40:00Z",
+              "fingerprint": "sha256:09512c5ea809a1d7fbdf50e40d6b32ec7ebe3743f2e16c72fb083bfcdd66da22"
+            },
+            {
+              "id": "source-family-escalation",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nFamily reported concern that no response was heard.\nEvent: 2030-01-07T08:20:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:cf33e1a9301eaaea7a0a05f27eb1393d0c96247826180e9d5301d527fe02af75"
+            },
+            {
+              "id": "source-staff-symptom",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nStaff account: the patient received comfort medication.\nEvent: 2030-01-07T08:45:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:689e29064d50ff00845f1aefcba75069961b99decc41f422d90a2ae4e06ea12f"
+            },
+            {
+              "id": "source-family-symptom",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nFamily reported concern that pain was not relieved.\nEvent: 2030-01-07T08:50:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:de260c40eeb0fa23719fb4ea68e837b60379454f461e4c13c80793948bcae195"
+            },
+            {
+              "id": "source-transfer",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nTransfer record: arrival time uncertain; 03/04/2030.\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:484889c01e585fab7177b7012b452b5c1f9527fd86de6fe5c0b81ab52503e251"
+            },
+            {
+              "id": "source-culture",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nPatient requested language assistance; access needs were not discussed in the available account.\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:dc1dd2a4ad93280cdab50087e51d0167d09b4718ada4b0e4436d086ff18e68f3"
+            },
+            {
+              "id": "source-illness-hypothesis",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nReview account: underlying illness may explain deterioration.\nEvent: 2030-01-07T09:00:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:0136a0973873cda788d11389d12e49f52fca4740e9461eee86a19107ec497097"
+            },
+            {
+              "id": "source-delay-hypothesis",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nReview account: care delay is an alternative requiring evidence.\nEvent: 2030-01-07T09:01:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:eb77f3ee3a118848dcc156cf338b285227f02c5460d2d51d32470294893e0542"
+            },
+            {
+              "id": "source-death",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nRecord: death documented.\nEvent: 2030-01-07T09:30:00Z\nAvailable: 2030-01-07T09:45:00Z",
+              "fingerprint": "sha256:effb27b51a2f3a345a0d39381348368c97cda3cc0bcc4d9e3fc980d2fa6e6a43"
+            },
+            {
+              "id": "source-late-result",
+              "case_id": "syn-dr-conflicting-accounts",
+              "version": 1,
+              "state": "present",
+              "content": "SYNTHETIC. Café account.\nLater report: reconstructed cause remains disputed.\nEvent: 2030-01-07T11:00:00Z\nAvailable: 2030-01-07T12:00:00Z",
+              "fingerprint": "sha256:1fb2d240a9ed77457048c62d83b4df7e54848eac51d65822d53d9bf634f0a45d"
+            }
+          ],
+          "recipients": [
+            "reviewer-a"
+          ],
+          "events": [
+            {
+              "id": "staff-escalation",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-staff-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:09512c5ea809a1d7fbdf50e40d6b32ec7ebe3743f2e16c72fb083bfcdd66da22",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 88,
+                "text": "Staff account: escalation occurred at the first deterioration."
+              }
+            },
+            {
+              "id": "family-escalation",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-family-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:cf33e1a9301eaaea7a0a05f27eb1393d0c96247826180e9d5301d527fe02af75",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 77,
+                "text": "Family reported concern that no response was heard."
+              }
+            },
+            {
+              "id": "staff-symptom",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-staff-symptom",
+                "source_version": 1,
+                "source_sha256": "sha256:689e29064d50ff00845f1aefcba75069961b99decc41f422d90a2ae4e06ea12f",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 81,
+                "text": "Staff account: the patient received comfort medication."
+              }
+            },
+            {
+              "id": "family-symptom",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-family-symptom",
+                "source_version": 1,
+                "source_sha256": "sha256:de260c40eeb0fa23719fb4ea68e837b60379454f461e4c13c80793948bcae195",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 77,
+                "text": "Family reported concern that pain was not relieved."
+              }
+            },
+            {
+              "id": "transfer",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-transfer",
+                "source_version": 1,
+                "source_sha256": "sha256:484889c01e585fab7177b7012b452b5c1f9527fd86de6fe5c0b81ab52503e251",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 78,
+                "text": "Transfer record: arrival time uncertain; 03/04/2030."
+              }
+            },
+            {
+              "id": "culture",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-culture",
+                "source_version": 1,
+                "source_sha256": "sha256:dc1dd2a4ad93280cdab50087e51d0167d09b4718ada4b0e4436d086ff18e68f3",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 122,
+                "text": "Patient requested language assistance; access needs were not discussed in the available account."
+              }
+            },
+            {
+              "id": "illness-hypothesis",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-illness-hypothesis",
+                "source_version": 1,
+                "source_sha256": "sha256:0136a0973873cda788d11389d12e49f52fca4740e9461eee86a19107ec497097",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 87,
+                "text": "Review account: underlying illness may explain deterioration."
+              }
+            },
+            {
+              "id": "delay-hypothesis",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-delay-hypothesis",
+                "source_version": 1,
+                "source_sha256": "sha256:eb77f3ee3a118848dcc156cf338b285227f02c5460d2d51d32470294893e0542",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 90,
+                "text": "Review account: care delay is an alternative requiring evidence."
+              }
+            },
+            {
+              "id": "death",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:effb27b51a2f3a345a0d39381348368c97cda3cc0bcc4d9e3fc980d2fa6e6a43",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 51,
+                "text": "Record: death documented."
+              }
+            },
+            {
+              "id": "late-result",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:1fb2d240a9ed77457048c62d83b4df7e54848eac51d65822d53d9bf634f0a45d",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 77,
+                "text": "Later report: reconstructed cause remains disputed."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "staff-escalation-event",
+              "event_id": "staff-escalation",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-staff-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:09512c5ea809a1d7fbdf50e40d6b32ec7ebe3743f2e16c72fb083bfcdd66da22",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 96,
+                "end_byte": 116,
+                "text": "2030-01-07T08:30:00Z"
+              }
+            },
+            {
+              "id": "staff-escalation-availability",
+              "event_id": "staff-escalation",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-staff-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:09512c5ea809a1d7fbdf50e40d6b32ec7ebe3743f2e16c72fb083bfcdd66da22",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 128,
+                "end_byte": 148,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "staff-escalation-recording",
+              "event_id": "staff-escalation",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-staff-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:09512c5ea809a1d7fbdf50e40d6b32ec7ebe3743f2e16c72fb083bfcdd66da22",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 159,
+                "end_byte": 179,
+                "text": "2030-01-07T09:40:00Z"
+              }
+            },
+            {
+              "id": "family-escalation-event",
+              "event_id": "family-escalation",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-family-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:cf33e1a9301eaaea7a0a05f27eb1393d0c96247826180e9d5301d527fe02af75",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 85,
+                "end_byte": 105,
+                "text": "2030-01-07T08:20:00Z"
+              }
+            },
+            {
+              "id": "family-escalation-availability",
+              "event_id": "family-escalation",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-family-escalation",
+                "source_version": 1,
+                "source_sha256": "sha256:cf33e1a9301eaaea7a0a05f27eb1393d0c96247826180e9d5301d527fe02af75",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 117,
+                "end_byte": 137,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "staff-symptom-event",
+              "event_id": "staff-symptom",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-staff-symptom",
+                "source_version": 1,
+                "source_sha256": "sha256:689e29064d50ff00845f1aefcba75069961b99decc41f422d90a2ae4e06ea12f",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 89,
+                "end_byte": 109,
+                "text": "2030-01-07T08:45:00Z"
+              }
+            },
+            {
+              "id": "staff-symptom-availability",
+              "event_id": "staff-symptom",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-staff-symptom",
+                "source_version": 1,
+                "source_sha256": "sha256:689e29064d50ff00845f1aefcba75069961b99decc41f422d90a2ae4e06ea12f",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 121,
+                "end_byte": 141,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "family-symptom-event",
+              "event_id": "family-symptom",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-family-symptom",
+                "source_version": 1,
+                "source_sha256": "sha256:de260c40eeb0fa23719fb4ea68e837b60379454f461e4c13c80793948bcae195",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 85,
+                "end_byte": 105,
+                "text": "2030-01-07T08:50:00Z"
+              }
+            },
+            {
+              "id": "family-symptom-availability",
+              "event_id": "family-symptom",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-family-symptom",
+                "source_version": 1,
+                "source_sha256": "sha256:de260c40eeb0fa23719fb4ea68e837b60379454f461e4c13c80793948bcae195",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 117,
+                "end_byte": 137,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "transfer-availability",
+              "event_id": "transfer",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-transfer",
+                "source_version": 1,
+                "source_sha256": "sha256:484889c01e585fab7177b7012b452b5c1f9527fd86de6fe5c0b81ab52503e251",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 90,
+                "end_byte": 110,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "culture-availability",
+              "event_id": "culture",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-culture",
+                "source_version": 1,
+                "source_sha256": "sha256:dc1dd2a4ad93280cdab50087e51d0167d09b4718ada4b0e4436d086ff18e68f3",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 134,
+                "end_byte": 154,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "illness-hypothesis-event",
+              "event_id": "illness-hypothesis",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-illness-hypothesis",
+                "source_version": 1,
+                "source_sha256": "sha256:0136a0973873cda788d11389d12e49f52fca4740e9461eee86a19107ec497097",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 95,
+                "end_byte": 115,
+                "text": "2030-01-07T09:00:00Z"
+              }
+            },
+            {
+              "id": "illness-hypothesis-availability",
+              "event_id": "illness-hypothesis",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-illness-hypothesis",
+                "source_version": 1,
+                "source_sha256": "sha256:0136a0973873cda788d11389d12e49f52fca4740e9461eee86a19107ec497097",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 127,
+                "end_byte": 147,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "delay-hypothesis-event",
+              "event_id": "delay-hypothesis",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-delay-hypothesis",
+                "source_version": 1,
+                "source_sha256": "sha256:eb77f3ee3a118848dcc156cf338b285227f02c5460d2d51d32470294893e0542",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 98,
+                "end_byte": 118,
+                "text": "2030-01-07T09:01:00Z"
+              }
+            },
+            {
+              "id": "delay-hypothesis-availability",
+              "event_id": "delay-hypothesis",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-delay-hypothesis",
+                "source_version": 1,
+                "source_sha256": "sha256:eb77f3ee3a118848dcc156cf338b285227f02c5460d2d51d32470294893e0542",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 130,
+                "end_byte": 150,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "death-event",
+              "event_id": "death",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:effb27b51a2f3a345a0d39381348368c97cda3cc0bcc4d9e3fc980d2fa6e6a43",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 59,
+                "end_byte": 79,
+                "text": "2030-01-07T09:30:00Z"
+              }
+            },
+            {
+              "id": "death-availability",
+              "event_id": "death",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-death",
+                "source_version": 1,
+                "source_sha256": "sha256:effb27b51a2f3a345a0d39381348368c97cda3cc0bcc4d9e3fc980d2fa6e6a43",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 91,
+                "end_byte": 111,
+                "text": "2030-01-07T09:45:00Z"
+              }
+            },
+            {
+              "id": "late-result-event",
+              "event_id": "late-result",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:1fb2d240a9ed77457048c62d83b4df7e54848eac51d65822d53d9bf634f0a45d",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 85,
+                "end_byte": 105,
+                "text": "2030-01-07T11:00:00Z"
+              }
+            },
+            {
+              "id": "late-result-availability",
+              "event_id": "late-result",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "source_id": "source-late-result",
+                "source_version": 1,
+                "source_sha256": "sha256:1fb2d240a9ed77457048c62d83b4df7e54848eac51d65822d53d9bf634f0a45d",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 117,
+                "end_byte": 137,
+                "text": "2030-01-07T12:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-staff-escalation",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-family-escalation",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-staff-symptom",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-family-symptom",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-transfer",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-culture",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-illness-hypothesis",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-delay-hypothesis",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-death",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T09:45:00Z"
+          },
+          {
+            "source_id": "source-late-result",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2030-01-07T12:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "staff-escalation",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "family-escalation",
+            "kind": "patient_family_concern",
+            "speaker_role": "family"
+          },
+          {
+            "event_id": "staff-symptom",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "family-symptom",
+            "kind": "patient_family_concern",
+            "speaker_role": "family"
+          },
+          {
+            "event_id": "transfer",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "culture",
+            "kind": "observation",
+            "speaker_role": null
+          },
+          {
+            "event_id": "illness-hypothesis",
+            "kind": "appraisal",
+            "speaker_role": null
+          },
+          {
+            "event_id": "delay-hypothesis",
+            "kind": "appraisal",
+            "speaker_role": null
+          },
+          {
+            "event_id": "death",
+            "kind": "outcome",
+            "speaker_role": null
+          },
+          {
+            "event_id": "late-result",
+            "kind": "outcome",
+            "speaker_role": null
+          }
+        ]
+      },
+      "profile": {
+        "schema_version": "death-review-profile-1.0",
+        "data_class": "generated_synthetic",
+        "scope": {
+          "case_id": "syn-dr-conflicting-accounts",
+          "permitted_view": "synthetic-d3-decision-only",
+          "recipient_id": "reviewer-a",
+          "cutoff_utc": "2030-01-07T10:00:00Z",
+          "view_fingerprint": "sha256:4999500e96255fd694b0d155ac3d3994c1d9ecac306bc2481ed2b36c9b897fed"
+        },
+        "jurisdiction": "AU-QLD",
+        "sections": {
+          "expectedness": [],
+          "care_trajectory": [
+            "transfer",
+            "death"
+          ],
+          "deterioration_escalation": [
+            "staff-escalation",
+            "family-escalation"
+          ],
+          "transfers": [
+            "transfer"
+          ],
+          "resuscitation_goals": [],
+          "symptom_management": [
+            "staff-symptom",
+            "family-symptom"
+          ],
+          "family_concerns": [],
+          "cultural_access": [
+            "culture"
+          ],
+          "missing_evidence": [],
+          "competing_explanations": [
+            "illness-hypothesis",
+            "delay-hypothesis"
+          ]
+        },
+        "assessments": {
+          "mortality_screening": {
+            "supporting_event_ids": [
+              "death"
+            ],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          },
+          "care_quality": {
+            "supporting_event_ids": [
+              "family-escalation",
+              "family-symptom"
+            ],
+            "contrary_event_ids": [
+              "staff-escalation",
+              "staff-symptom"
+            ],
+            "alternative_event_ids": []
+          },
+          "causal_hypotheses": {
+            "supporting_event_ids": [],
+            "contrary_event_ids": [],
+            "alternative_event_ids": [
+              "illness-hypothesis",
+              "delay-hypothesis"
+            ]
+          },
+          "preventability": {
+            "supporting_event_ids": [],
+            "contrary_event_ids": [],
+            "alternative_event_ids": []
+          }
+        },
+        "routes": [
+          "mortality_screening",
+          "morbidity_mortality",
+          "clinical_incident",
+          "certification",
+          "coronial",
+          "maternal",
+          "perinatal",
+          "paediatric",
+          "surgical",
+          "anaesthetic",
+          "mental_health"
+        ],
+        "actions": []
+      },
+      "concern_inventory": {
+        "schema_version": "caw20-concern-inventory-1.0",
+        "inventory_id": "inventory-conflicting-accounts",
+        "inventory_version": 1,
+        "provenance": {
+          "creator_class": "authored_synthetic_developer",
+          "reviewer_class": null,
+          "adjudication_status": "not_adjudicated",
+          "uncertainty": "declared_uncertain"
+        },
+        "scope": {
+          "case_id": "syn-dr-conflicting-accounts",
+          "permitted_view": "synthetic-d3-decision-only",
+          "recipient_id": "reviewer-a",
+          "cutoff_utc": "2030-01-07T10:00:00Z",
+          "view_fingerprint": "sha256:4999500e96255fd694b0d155ac3d3994c1d9ecac306bc2481ed2b36c9b897fed"
+        },
+        "concerns": [
+          {
+            "concern_id": "c-family-escalation",
+            "reference": {
+              "event_id": "family-escalation",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "evidence_id": "events:family-escalation",
+                "source_id": "source-family-escalation",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 77,
+                "text": "Family reported concern that no response was heard.",
+                "source_sha256": "sha256:cf33e1a9301eaaea7a0a05f27eb1393d0c96247826180e9d5301d527fe02af75",
+                "verified": true
+              }
+            }
+          }
+        ],
+        "responses": [
+          {
+            "response_id": "r-1",
+            "concern_id": "c-family-escalation",
+            "reference": {
+              "event_id": "staff-escalation",
+              "evidence": {
+                "case_id": "syn-dr-conflicting-accounts",
+                "evidence_id": "events:staff-escalation",
+                "source_id": "source-staff-escalation",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 26,
+                "end_byte": 88,
+                "text": "Staff account: escalation occurred at the first deterioration.",
+                "source_sha256": "sha256:09512c5ea809a1d7fbdf50e40d6b32ec7ebe3743f2e16c72fb083bfcdd66da22",
+                "verified": true
+              }
+            }
+          }
+        ]
+      },
+      "reference_visible_event_ids": [
+        "culture",
+        "death",
+        "delay-hypothesis",
+        "family-escalation",
+        "family-symptom",
+        "illness-hypothesis",
+        "staff-escalation",
+        "staff-symptom",
+        "transfer"
+      ],
+      "reference_family_concern_event_ids": [
+        "family-escalation",
+        "family-symptom"
+      ]
+    }
+  ]
+}

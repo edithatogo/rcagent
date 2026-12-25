@@ -1,0 +1,44 @@
+{
+  "schema_version": "ponytail-agent-review-addendum-1.0",
+  "role": "safety_privacy",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "independent_of_author": true,
+    "human_review": false
+  },
+  "repository": "edithatogo/rcagent",
+  "pull_request": 292,
+  "reviewed_commit": "35b4f7daa9a64c21df23746713850a697258279b",
+  "reviewed_source_blob": "b56c09d461bc197e6c90451178c6389b79f3c52e",
+  "reviewed_tests_blob": "7bb6c50de8e5dc51febce058c88ad462a1e49a1b",
+  "prior_reviewed_commit": "30fa9f45bdec70791d54ee7ef6d0836c454e8c22",
+  "instructions_received": "Inspect exact final typing-only repair and complete source/test delta as independent safety/privacy reviewer. No author source edits. Retain all prior safety/scientific limits and separate author execution from static review.",
+  "method": "Read GitHub comparison from the prior fully reviewed source to this exact final commit; inspected the full production and test patches and returned blob identities.",
+  "observations": [
+    "Existing shallow JSON TypeGuards now precede exact native-container checks in budget/object/row boundaries; redundant string isinstance check is removed after exact string type validation.",
+    "One test accumulator receives an explicit type annotation; test inputs and assertions are unchanged.",
+    "The cited matching assertion requirement, escaped-byte budget and original-source-metadata removal from hypothesis/shuffled controls remain unchanged. Resolved SP292-01 remains resolved."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "execution_attribution": {
+    "reviewer_executed_tests": false,
+    "author_report": "/root/support reports 61 focused tests and final scoped checks including basedpyright 1.40.2 passed. This addendum statically reviews the delta and does not claim independent rerun of those checks.",
+    "full_repository_or_hosted_acceptance_claimed": false
+  },
+  "limitations": [
+    "Prior caller-declared synthetic scope and source-support limits remain.",
+    "No clinical or human-research validation, actual isolated model execution or population inference is established.",
+    "No new contract, dependency or repository protection change is part of the reviewed source/test delta.",
+    "Current-head hosted/full receiving remains separate."
+  ],
+  "abstentions": [
+    "clinical qualification",
+    "independent empirical execution",
+    "population inference"
+  ],
+  "disposition": "No new safety/privacy finding. Prior static acceptance carries to these exact source and test bytes without widening its scope."
+}

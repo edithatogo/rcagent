@@ -1,0 +1,645 @@
+{
+  "schema_version": "caw12-agent-engineering-review-1.0",
+  "review_id": "caw12-safety-privacy-20261220",
+  "review_role": "safety/privacy",
+  "reviewer_class": "agent",
+  "reviewer_task": "/root/conditions_safety",
+  "review_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "repository_path": "/tmp/rcagent-caw12-20261220",
+  "source_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+  "source_tree": "620c9212123f94469a600538869fa37e375df557",
+  "source_identity": [
+    {
+      "path": "tools/cognitive_autopsy_conditions.py",
+      "sha256": "5565dd2ccdf18b2b4847a17643c46809a789e027b66f5dceec367d69bd87ad43",
+      "bytes": 20887
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_conditions.py",
+      "sha256": "5ee2d9c51a54159e56705caa579fc6599f45bf910565f8f7654ab6e9c30006a1",
+      "bytes": 28445
+    },
+    {
+      "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67",
+      "bytes": 68269
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "sha256": "6a0e64e932ebc2ac742babbbe79a0c3583ccd4a86fe1cd02206aadf11ca841e8",
+      "bytes": 7817
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-context-20261220.md",
+      "sha256": "90df2d86afbbebf01787d2098f985f270d9834a0e026f30c0b418cd31b6db19c",
+      "bytes": 3002
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "cfcb62ee87d7444ce84035acd27be0e2211d4c56584f7a34d9ac09e65125c01b",
+      "bytes": 1856
+    },
+    {
+      "path": "CONSTRAINTS.md",
+      "sha256": "83905795d87bb84978fba65b635ba4655c2e18b38d66ca513c4995d8fecd0e11",
+      "bytes": 6971
+    },
+    {
+      "path": "conductor/index.md",
+      "sha256": "d6d28b6a3d8f922d163871abbb13b055757a9ccbe42567c4254678dd155dbe02",
+      "bytes": 9205
+    },
+    {
+      "path": "conductor/product-guidelines.md",
+      "sha256": "ab96f4c214de2e75511d7f7ee45fe4ac3b38059118033e91161e7f93cc766a1e",
+      "bytes": 7648
+    },
+    {
+      "path": "conductor/workflow.md",
+      "sha256": "1af826d7878da119f7b9c0182c3f717d12560e006b528d59d416eececf2cafb7",
+      "bytes": 18187
+    },
+    {
+      "path": "conductor/decisions/20260830-001-legacy-agent-review.md",
+      "sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2",
+      "bytes": 3148
+    },
+    {
+      "path": "conductor/decisions/20260830-002-prospective-agent-study.md",
+      "sha256": "b50ef183c253603166b3da64ba64a1c45de76a95e5e5ebbda39e2f655298744b",
+      "bytes": 4499
+    },
+    {
+      "path": "conductor/tracks/cognitive-autopsy_20261107/spec.md",
+      "sha256": "e1fa53ca673a3641341153c7eaef48e6c412b1ed2b3db32159460624a4ca704b",
+      "bytes": 7965
+    },
+    {
+      "path": "conductor/tracks/cognitive-autopsy_20261107/work-packages.md",
+      "sha256": "53277d4e08173e139ca5ce865b52836f04faa06d758f52b5f7579af9ef2745ea",
+      "bytes": 11236
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/controlled-experiments.md",
+      "sha256": "698c6066aeb2602c5dcb1946e81abb1b39896b4fb7ed192f5457e4f023a3d76f",
+      "bytes": 16603
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/evaluation-design.md",
+      "sha256": "f0024bd914a44dcde721d671d53670b6c104816e6c934e3bb1e3f0e56bb40508",
+      "bytes": 14040
+    },
+    {
+      "path": "tools/faw10_d3_decision_view.py",
+      "sha256": "6099c53c6eabff8a0abb926b20e54fe306f37070fa419a039908fb1fe21447dd",
+      "bytes": 27281
+    },
+    {
+      "path": "tools/faw09_d2_timeline.py",
+      "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+      "bytes": 34040
+    },
+    {
+      "path": "tools/faw09_d2_clock.py",
+      "sha256": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+      "bytes": 6007
+    },
+    {
+      "path": "tools/faw07_d0_demo.py",
+      "sha256": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+      "bytes": 15279
+    },
+    {
+      "path": "tools/evidence_core.py",
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+      "bytes": 17161
+    },
+    {
+      "path": "tools/json_shapes.py",
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+      "bytes": 1505
+    },
+    {
+      "path": "tools/workbench.py",
+      "sha256": "38ad9fb0b7c3c428e747abdada190f41ad0895c06c7327ef8bd2a81a216f75cb",
+      "bytes": 13103
+    }
+  ],
+  "exact_serving_model_revision": null,
+  "serving_model_revision_status": "unavailable; no exact serving revision exposed to this reviewer",
+  "review_instructions": [
+    "Perform the explicit safety/privacy engineering role for CAW12 synthetic condition preparation under the standing three-role agent review decision.",
+    "Review only the new condition adapter, matching tests, synthetic fixture and CAW12 documents; read existing D2/D3 and their dependencies only for invariant verification.",
+    "Initial task: bind the first review to revision e9468d1adf2190370b43c551b341a0e349f755c9 and tree 79143fb5b716e6d3d5c5ccceefe41274d2946210. Retain those exact identities and observations after later fixes.",
+    "Inspect producer/controller separation; hidden text, identifier, digest and label leakage; future-evidence invariance; off-factor hidden-clock changes; malformed type, size and cycle handling; and honest status/qualification/absence language.",
+    "Preserve six authored favourable/unfavourable by before/after/unknown development slots and original D3 A-view scope, exact source/parent/clock binding, full denominator, unique planned namespaces and zero attempted slots.",
+    "Do not edit source, merge, integrate, publish, trigger CI, change branches, install or execute models, access private or real case data, or use network. Only temporary probe/review outputs are permitted.",
+    "Use the existing pinned virtual environment, disable bytecode writes, and keep verification modest. Do not repeat already-authorised review approval.",
+    "Record only actual observations. Disclose unavailable serving-model revision, disagreement, abstention, review disposition and correlated-agent-error limits.",
+    "Coordinator follow-up: hold final positive disposition until aggregate-byte admission is fixed and its exact small follow-up revision is provided; preserve initial observations and avoid large allocation experiments.",
+    "First follow-up: review only the aggregate-byte admission and explicit after/unknown claim-boundary delta at 40db0a25e86f7ed8c490603843728dec70cf0be6, tree 5a81ac8463f568d318ac9589e351b1e1f7f3deae, and its four bounded regression cases. Do not repeat full suites or large allocation experiments.",
+    "Final follow-up: inspect only the two-line dictionary-entry guard and two small items-spy cases at fa3fe8b3f18bdb56f1967636b30409f468fe93c1, tree 620c9212123f94469a600538869fa37e375df557, then finalise the role receipt with all earlier scopes preserved. No source edits, integration or model calls."
+  ],
+  "methods": [
+    {
+      "method": "read-only source and contract inspection",
+      "scope": "All 519 lines of the new adapter and all 675 lines of its tests; fixture structure and all six programmatic payloads; CAW12 contract/context; relevant standing governance and track/evaluation requirements; unchanged D2/D3 projection and JSON/source binding dependencies.",
+      "source_revision": "e9468d1adf2190370b43c551b341a0e349f755c9"
+    },
+    {
+      "method": "local focused pytest",
+      "command": "PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw12-safety-hypothesis-20261220 /tmp/rcagent-ca20-project-venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider tests/test_cognitive_autopsy_conditions.py",
+      "source_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "exit_code": 0,
+      "observed_result": "87 passed in 2.74s",
+      "cache_scope": "pytest cache disabled; Hypothesis storage directed to /tmp; no bytecode writes"
+    },
+    {
+      "method": "additional bounded synthetic safety probes",
+      "source_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "source_loading": "The adapter and fixture were loaded from git show at the frozen revision; every listed D2/D3 dependency was checked byte-for-byte against that revision.",
+      "probe_count": 23,
+      "passed": 23,
+      "failed": 0,
+      "elapsed_seconds": 0.1343742069984728,
+      "artifact": "/tmp/caw12-safety-privacy-probes-20261220.json",
+      "artifact_sha256": "acb4cb4ddd9e4422142a93a2dff5cbd8e6fcdc38f7bf97e1319449dec162abe4",
+      "results": [
+        {
+          "name": "producer_and_controller_compartment_inspection",
+          "status": "passed",
+          "detail": {
+            "producer_envelopes_checked": 6,
+            "hidden_identifiers_labels_digests_absent": true
+          },
+          "seconds": 0.00046627400297438726
+        },
+        {
+          "name": "hidden_outcome_source_prefix_invariance",
+          "status": "passed",
+          "detail": {
+            "all_six_inputs_byte_identical_after_future_source_prefix_change": true
+          },
+          "seconds": 0.018063763000100153
+        },
+        {
+          "name": "hidden_identifier_and_controller_label_invariance",
+          "status": "passed",
+          "detail": {
+            "all_six_inputs_identical_after_hidden_id_and_controller_label_changes": true
+          },
+          "seconds": 0.0215508060027787
+        },
+        {
+          "name": "permitted_hidden_after_clock_invariance",
+          "status": "passed",
+          "detail": {
+            "after_factor_change_retained_in_controller_with_unchanged_A": true
+          },
+          "seconds": 0.019197120000171708
+        },
+        {
+          "name": "source_silence_and_unknown_preservation",
+          "status": "passed",
+          "detail": {
+            "cue_preserved_in_all_full_cases": true,
+            "no_nonoccurrence_status_introduced": true,
+            "after_and_unknown_A_identical": true
+          },
+          "seconds": 0.0027256279972789343
+        },
+        {
+          "name": "malformed_non_string_object_key",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.0008799789975455496
+        },
+        {
+          "name": "malformed_unsupported_bytes",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00035601800118456595
+        },
+        {
+          "name": "malformed_unsupported_tuple",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00021860999913769774
+        },
+        {
+          "name": "malformed_unsupported_set",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00013170899910619482
+        },
+        {
+          "name": "malformed_unsupported_object",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00012064199836459011
+        },
+        {
+          "name": "malformed_unencodable_surrogate",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00023292200057767332
+        },
+        {
+          "name": "malformed_integer_above_JSON_exactness_bound",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00012370699914754368
+        },
+        {
+          "name": "malformed_nonfinite_nan",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00029678799910470843
+        },
+        {
+          "name": "malformed_nonfinite_positive_infinity",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00015212900325423107
+        },
+        {
+          "name": "malformed_nonfinite_negative_infinity",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.0001056200017046649
+        },
+        {
+          "name": "malformed_bounded_string_131073_bytes",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00018467900008545257
+        },
+        {
+          "name": "malformed_bounded_list_2049_elements",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.0001067709999915678
+        },
+        {
+          "name": "malformed_bounded_dict_1025_keys",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00028677400041488
+        },
+        {
+          "name": "malformed_bounded_depth_27",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00014014200132805854
+        },
+        {
+          "name": "malformed_cyclic_list",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00015325200001825579
+        },
+        {
+          "name": "malformed_cyclic_dict",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.00024994799969135784
+        },
+        {
+          "name": "hidden_duplicate_identifier_diagnostic_sanitised",
+          "status": "passed",
+          "detail": {
+            "both_apis_rejected_with_generic_suppressed_context_error": true
+          },
+          "seconds": 0.004424983999342658
+        },
+        {
+          "name": "input_immutability_and_nonexecution_claims",
+          "status": "passed",
+          "detail": {
+            "original_manifest_unchanged": true,
+            "unattempted_slots": 6,
+            "qualification_flags_false": true
+          },
+          "seconds": 0.02360525900076027
+        }
+      ]
+    },
+    {
+      "method": "first follow-up static delta review",
+      "from_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "source_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "source_tree": "5a81ac8463f568d318ac9589e351b1e1f7f3deae",
+      "changed_files": [
+        "tools/cognitive_autopsy_conditions.py",
+        "tests/test_cognitive_autopsy_conditions.py",
+        "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md"
+      ],
+      "observed_result": "Primitive canonical byte lengths are accumulated with list/object separators, colons and delimiters before whole-manifest encoding or fingerprinting; bounded string encoding accounts for UTF-8 and JSON escaping. The contract explicitly excludes inference of after versus unknown from identical A input."
+    },
+    {
+      "method": "first follow-up targeted pytest",
+      "command": "PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw12-safety-hypothesis-20261220 /tmp/rcagent-ca20-project-venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider tests/test_cognitive_autopsy_conditions.py -k aggregate_byte_limit_precedes_whole_value_encoding",
+      "source_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "exit_code": 0,
+      "observed_result": "4 passed, 87 deselected in 0.42s",
+      "risk_resolved": "Both public APIs reject aggregate oversized raw or JSON-escaped text before the whole-value encoder or fingerprint spy can run. Shared strings and spies avoid large allocation experiments."
+    },
+    {
+      "method": "final follow-up static delta review",
+      "from_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "source_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+      "source_tree": "620c9212123f94469a600538869fa37e375df557",
+      "changed_files": [
+        "tools/cognitive_autopsy_conditions.py",
+        "tests/test_cognitive_autopsy_conditions.py"
+      ],
+      "observed_result": "The two-line len(obj) > 1024 guard now precedes construction of the flat key/value child list, preserving the existing 2048-child cap. The producer, D2/D3 projection, factors, qualifications, fixture and contract did not change in this delta."
+    },
+    {
+      "method": "final follow-up targeted pytest",
+      "command": "PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw12-safety-hypothesis-20261220 /tmp/rcagent-ca20-project-venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider tests/test_cognitive_autopsy_conditions.py -k object_entry_limit_precedes_child_list_construction",
+      "source_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+      "exit_code": 0,
+      "observed_result": "2 passed, 91 deselected in 0.39s",
+      "risk_resolved": "Both public APIs reject 1025 dictionary entries with a generic error before calling the items spy or constructing the child list."
+    }
+  ],
+  "results": {
+    "blocking_privacy_or_evidence_boundary_defect_reproduced_by_this_reviewer": false,
+    "producer_contract": "Only original D3 A packet, schema version and digest of that producer projection; controller labels and whole-manifest/hidden-source identities did not enter checked payloads.",
+    "future_information": "Valid hidden outcome source content and identifiers were changed while all six producer inputs remained identical; permitted after-cutoff availability changes also left A unchanged.",
+    "absence_and_unknown": "Cue evidence remained in all full cases; unknown retained unresolved/explicit_unknown/no windows. The projected status stayed not_documented_at_cutoff, with no nonoccurrence assertion. After and unknown A payloads are identical by design.",
+    "malformed_boundary": "Sixteen small malformed/type/size/depth/cycle cases and a hidden duplicate identifier were rejected by both public APIs with the generic message and suppressed exception context; no synthetic canary appeared in rendered diagnostics.",
+    "execution_and_qualification": "Six planned slots remain unattempted. Reported model_calls, model_loads and attempted_slot_count are zero; namespace_isolation_observed, model_qualified and clinical_capability_qualified are false.",
+    "unperformed_validation": "This reviewer did not rerun the full repository suite, coverage, static type tools, linters, security scanners, hosted CI, actual model execution, network capture or isolation enforcement. Coordinator-supplied validation counts are not substituted for this reviewer's observations.",
+    "final_resource_admission": "Aggregate canonical-byte and dictionary-entry checks now run before the corresponding whole-manifest or intermediate child-list allocation. Focused bounded spies passed at their exact revisions.",
+    "observation_scope": "The 87-test run and 23 additional probes are e9468d1 observations. Four additional tests ran at 40db0a25; two ran at fa3fe8b3. Source delta inspection found no intervening change to producer construction, D2/D3 imports, factor invariants, fixture or zero-attempt/qualification semantics. This role does not claim a single 93-test run on the final revision.",
+    "final_unresolved_hard_gate_findings": 0,
+    "final_unresolved_safety_privacy_defects": 0
+  },
+  "findings": [
+    {
+      "id": "SP-01",
+      "initial_severity": "blocking_pending_bounded_fix",
+      "status": "resolved",
+      "title": "Aggregate byte admission occurred after whole-manifest serialisation",
+      "origin": "Coordinator report, independently agreed from static source inspection",
+      "initial_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "location": "tools/cognitive_autopsy_conditions.py::_bounded and _prepare",
+      "evidence": "At e9468d1, whole-manifest canonicalisation preceded the total-byte comparison. No large allocation experiment was performed.",
+      "resolution_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "resolution": "Incremental canonical-byte counting, including JSON escaping and container punctuation, now rejects oversized inputs before whole-manifest encoding/fingerprinting. Four independent targeted regression executions passed. The final two-line guard delta leaves this correction unchanged."
+    },
+    {
+      "id": "SP-02",
+      "severity": "scope_limitation",
+      "status": "resolved_by_explicit_claim_boundary",
+      "title": "After and unknown availability are not identifiable from A alone",
+      "initial_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "evidence": "Independent initial probe and existing test confirm identical A payloads for s0002/s0003 and s0005/s0006, while unknown is retained in the full controller case.",
+      "resolution_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "resolution": "The contract explicitly states that these distinct controller labels cannot be inferred from identical permitted input and cannot be scored as an answerable A-only target. The limitation remains real and is not claimed to be empirically resolved."
+    },
+    {
+      "id": "SP-03",
+      "initial_severity": "nonblocking_resource_hardening",
+      "status": "resolved",
+      "title": "Dictionary child list was constructed before the container-size check",
+      "origin": "Safety/privacy reviewer static delta inspection",
+      "initial_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "location": "tools/cognitive_autopsy_conditions.py::_bounded",
+      "evidence": "The flat key/value child list was materialised before enforcing its 2048-element bound. No stress or large allocation experiment was performed.",
+      "resolution_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+      "resolution": "A 1024-entry dictionary check now precedes child-list construction. Both small public-API items-spy cases independently passed, preserving the same 2048-child limit."
+    }
+  ],
+  "disagreement": {
+    "unresolved": [],
+    "peer_score_blinding": "This is an engineering review, not numerical blind scoring; coordinator findings were shared and retained with origin attribution.",
+    "agreement_limit": "No agent agreement or independence result is inferred by this single role."
+  },
+  "abstention": [
+    "No attestation of real or private data admission, source rights, semantic valence, clinical coherence, actual receipt/comprehension, clinical safety or legal/organisational authority.",
+    "No attestation of model behaviour, scientific qualification, B/C compartments, real session/cache isolation, deployment readiness or hosted matrix acceptance.",
+    "No claim of exact serving-model revision or independent-human review; the exact serving revision is unavailable.",
+    "No stress or large allocation experiment; SP-01 and SP-03 were source-ordering/resource-boundary findings tested with small bounded spies, not measured memory exhaustion events."
+  ],
+  "correlated_agent_error_limitations": "This agent may share model family, training, instructions, context, dependencies and blind spots with the coordinating/review agents. Agreement can reflect correlated errors and is not independent human validation, clinical validity or a proof that every leakage path is absent.",
+  "disposition": {
+    "state": "accepted_for_bounded_synthetic_condition_preparation",
+    "positive_safety_privacy_recommendation": true,
+    "source_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+    "source_tree": "620c9212123f94469a600538869fa37e375df557",
+    "unresolved_hard_gate_findings": 0,
+    "reason": "The inspected producer/controller boundary, temporal and factor invariants, generic malformed-input diagnostics, denominator and nonqualification language meet this bounded preparation contract. Both resource observations have exact-source fixes with discriminating bounded regression observations; the A-only non-identifiability limit is explicit.",
+    "acceptance_envelope": "Engineering safety/privacy review of synthetic development input preparation only. All six slots are planned/unattempted; actual session/cache isolation, model/scientific/clinical qualification, clinical authority, private-data admission, B/C views and empirical scoring remain outside this acceptance.",
+    "reserved_ownership": "Receiving agents retain integration, CI and merge ownership. This reviewer changed only temporary review/probe outputs and performed no integration, publication, network, private-data access or model execution."
+  },
+  "source_identity_verification": {
+    "observed_head": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+    "observed_tree": "620c9212123f94469a600538869fa37e375df557",
+    "tracked_source_clean": true,
+    "untracked_status_observed": [
+      "evaluation/results/cognitive-autopsy-conditions-20261220/"
+    ],
+    "untracked_status_note": "Coordinator-owned validation/review evidence directory is present; it is not part of the frozen source tree or a reviewer source modification."
+  },
+  "historical_review_preservation": {
+    "initial_held_review": {
+      "path": "/tmp/caw12-safety-privacy-review-20261220-initial-e9468d1.json",
+      "sha256": "943034e9ab623d932a7b9bd608b35a3f76edab1ec52d5bca1f41e78c9db582d6",
+      "bytes": 18877,
+      "source_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "source_tree": "79143fb5b716e6d3d5c5ccceefe41274d2946210",
+      "disposition_preserved": "hold_pending_followup_revision"
+    },
+    "initial_source_identity": [
+      {
+        "path": "tools/cognitive_autopsy_conditions.py",
+        "sha256": "994362e9112f83e58220f28ef4202acf1ee24372850e78522e5a01e60209671b",
+        "bytes": 20473
+      },
+      {
+        "path": "tests/test_cognitive_autopsy_conditions.py",
+        "sha256": "bd40be06ba4938abf23941fe0ccc1443c904393b097f08752f1c787998afb699",
+        "bytes": 26370
+      },
+      {
+        "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+        "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67",
+        "bytes": 68269
+      },
+      {
+        "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+        "sha256": "48d630d0f766632bf7f5c81d2db2a70daa23e7e777beef83251f4cd76e392bce",
+        "bytes": 7253
+      },
+      {
+        "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-context-20261220.md",
+        "sha256": "90df2d86afbbebf01787d2098f985f270d9834a0e026f30c0b418cd31b6db19c",
+        "bytes": 3002
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "cfcb62ee87d7444ce84035acd27be0e2211d4c56584f7a34d9ac09e65125c01b",
+        "bytes": 1856
+      },
+      {
+        "path": "CONSTRAINTS.md",
+        "sha256": "83905795d87bb84978fba65b635ba4655c2e18b38d66ca513c4995d8fecd0e11",
+        "bytes": 6971
+      },
+      {
+        "path": "conductor/index.md",
+        "sha256": "d6d28b6a3d8f922d163871abbb13b055757a9ccbe42567c4254678dd155dbe02",
+        "bytes": 9205
+      },
+      {
+        "path": "conductor/product-guidelines.md",
+        "sha256": "ab96f4c214de2e75511d7f7ee45fe4ac3b38059118033e91161e7f93cc766a1e",
+        "bytes": 7648
+      },
+      {
+        "path": "conductor/workflow.md",
+        "sha256": "1af826d7878da119f7b9c0182c3f717d12560e006b528d59d416eececf2cafb7",
+        "bytes": 18187
+      },
+      {
+        "path": "conductor/decisions/20260830-001-legacy-agent-review.md",
+        "sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2",
+        "bytes": 3148
+      },
+      {
+        "path": "conductor/decisions/20260830-002-prospective-agent-study.md",
+        "sha256": "b50ef183c253603166b3da64ba64a1c45de76a95e5e5ebbda39e2f655298744b",
+        "bytes": 4499
+      },
+      {
+        "path": "conductor/tracks/cognitive-autopsy_20261107/spec.md",
+        "sha256": "e1fa53ca673a3641341153c7eaef48e6c412b1ed2b3db32159460624a4ca704b",
+        "bytes": 7965
+      },
+      {
+        "path": "conductor/tracks/cognitive-autopsy_20261107/work-packages.md",
+        "sha256": "53277d4e08173e139ca5ce865b52836f04faa06d758f52b5f7579af9ef2745ea",
+        "bytes": 11236
+      },
+      {
+        "path": "conductor/research/cognitive-autopsy/controlled-experiments.md",
+        "sha256": "698c6066aeb2602c5dcb1946e81abb1b39896b4fb7ed192f5457e4f023a3d76f",
+        "bytes": 16603
+      },
+      {
+        "path": "conductor/research/cognitive-autopsy/evaluation-design.md",
+        "sha256": "f0024bd914a44dcde721d671d53670b6c104816e6c934e3bb1e3f0e56bb40508",
+        "bytes": 14040
+      },
+      {
+        "path": "tools/faw10_d3_decision_view.py",
+        "sha256": "6099c53c6eabff8a0abb926b20e54fe306f37070fa419a039908fb1fe21447dd",
+        "bytes": 27281
+      },
+      {
+        "path": "tools/faw09_d2_timeline.py",
+        "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+        "bytes": 34040
+      },
+      {
+        "path": "tools/faw09_d2_clock.py",
+        "sha256": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+        "bytes": 6007
+      },
+      {
+        "path": "tools/faw07_d0_demo.py",
+        "sha256": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+        "bytes": 15279
+      },
+      {
+        "path": "tools/evidence_core.py",
+        "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+        "bytes": 17161
+      },
+      {
+        "path": "tools/json_shapes.py",
+        "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+        "bytes": 1505
+      },
+      {
+        "path": "tools/workbench.py",
+        "sha256": "38ad9fb0b7c3c428e747abdada190f41ad0895c06c7327ef8bd2a81a216f75cb",
+        "bytes": 13103
+      }
+    ],
+    "initial_probe_artifact": {
+      "path": "/tmp/caw12-safety-privacy-probes-20261220.json",
+      "source_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "scope": "23 probes remain historical observations on e9468d1; they were not rerun or relabelled as final-revision execution."
+    },
+    "intermediate_review": {
+      "source_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "source_tree": "5a81ac8463f568d318ac9589e351b1e1f7f3deae",
+      "source_identity": [
+        {
+          "path": "tools/cognitive_autopsy_conditions.py",
+          "sha256": "be4b2d0fa43710201352f128eb574bf92963b29f9ec59b5aad68d8aed66c98ec",
+          "bytes": 20822
+        },
+        {
+          "path": "tests/test_cognitive_autopsy_conditions.py",
+          "sha256": "983d40b1e8bdb9238cd538a17857b7ac8fc5858fef6e15e936961655b89352ea",
+          "bytes": 27829
+        },
+        {
+          "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+          "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67",
+          "bytes": 68269
+        },
+        {
+          "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+          "sha256": "6a0e64e932ebc2ac742babbbe79a0c3583ccd4a86fe1cd02206aadf11ca841e8",
+          "bytes": 7817
+        },
+        {
+          "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-context-20261220.md",
+          "sha256": "90df2d86afbbebf01787d2098f985f270d9834a0e026f30c0b418cd31b6db19c",
+          "bytes": 3002
+        }
+      ],
+      "actual_test_result": "4 passed, 87 deselected in 0.42s",
+      "scope": "Only the aggregate-byte admission delta and four new bounded tests were reviewed/executed."
+    }
+  }
+}
