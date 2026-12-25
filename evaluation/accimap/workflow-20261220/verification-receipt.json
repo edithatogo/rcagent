@@ -1,0 +1,368 @@
+{
+  "schema_version": "accimap-implementation-verification-1.0",
+  "recorded_at_utc": "2026-12-20 11:59:21 UTC",
+  "track_id": "accimap-workflow_20261116",
+  "issue": "https://github.com/edithatogo/rcagent/issues/139",
+  "scope": "Bounded synthetic implementation and engineering qualification; no clinical or facilitator qualification",
+  "source": {
+    "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+    "remote_implementation_commit": "6230644b4514238f33212d514f14242a65b390be",
+    "local_tested_commit": "5e01e9483367ce11d63b9d77c3d87f6734354cc0",
+    "identical_git_tree": "eafcdf8a7278f871a4b0f7d57ab129e46434c705",
+    "identity_verification": "GitHub create_tree returned the exact locally observed HEAD tree; independent panel file-identity reconciliation is retained separately.",
+    "reviewed_files": {
+      "evaluation/accimap/workflow-20261220/connected-packet.json": {
+        "bytes": 35518,
+        "git_blob": "c96ebdcb0a2e0a6aa8b9c93edfbae82fb15e7be7",
+        "sha256": "81429c9d0ab653245fa78a53eabaa54bbfbbf38bc18ce5e1e0bf8554a2c6b7c7"
+      },
+      "evaluation/accimap/workflow-20261220/fixtures.json": {
+        "bytes": 142167,
+        "git_blob": "0c1997c7a3517d69ee2cbe285e2678b7f7a7833d",
+        "sha256": "e2e9af7d1c3b634c1348b25dddb432810f199895ee52eebe4bc8fa3e6fd7cf0a"
+      },
+      "evaluation/accimap/workflow-20261220/healthcare.mmd": {
+        "bytes": 4557,
+        "git_blob": "8b405fe8c5552a6b7e95d780d4b0f98c9c3aa2c2",
+        "sha256": "8f3f9ec6fb3db132d332eff46bfc4c4a5a59bdf4c9b5d7fcae89cf45b17b0e46"
+      },
+      "evaluation/accimap/workflow-20261220/original.mmd": {
+        "bytes": 4734,
+        "git_blob": "fed6f9960ef9aa6b22211e588468ef0999be4a2b",
+        "sha256": "36e79ee1421fa3ff8ee906eaf7fb3384812139470a80522bf91ef8007490215c"
+      },
+      "evaluation/accimap/workflow-20261220/prepare.py": {
+        "bytes": 13558,
+        "git_blob": "6850a2126037fdea926267c3aa0ee3a71026f910",
+        "sha256": "5353d51b32579787e18fbaaa0fab590bfc27db71f1363e96a546e699517d0c9e"
+      },
+      "packages/mermaid-investigation-diagrams/test/accimap-qualification-fixtures.mjs": {
+        "bytes": 4349,
+        "git_blob": "da8ec9a2befa4b8c286bd4e3a4e81915a5b015d5",
+        "sha256": "52407baf0d70dddb5208db3ac56b766ac85854f6db04b5e0d4096de49742a815"
+      },
+      "tests/fixtures/accimap/record.json": {
+        "bytes": 9769,
+        "git_blob": "7878c4fe807fb79cf5b65832dd608fa3619a863a",
+        "sha256": "d6a5073b4d8550402d192a683736a8d3d2e2994e8c1e48d7c5c48ff0835f8141"
+      },
+      "tests/test_accimap_evaluation.py": {
+        "bytes": 9194,
+        "git_blob": "07b1b29f2445cf356126a2d2c432f1319e631ac2",
+        "sha256": "58e0c1c5bb6a5b77157584d39bd6718e7779589f3b8948e5f2ff694427757c0b"
+      },
+      "tools/accimap.py": {
+        "bytes": 43880,
+        "git_blob": "058ccadc04af090477f70aded7e68eefffab309e",
+        "sha256": "d3cd944a362093e2cbf6a2ac2633c88d3471ba9e4aaa58feefa6287fd9bf1ca9"
+      },
+      "tools/accimap_evaluation.py": {
+        "bytes": 11087,
+        "git_blob": "47bb3a8d5797557daac8db46ece6360c73f550a7",
+        "sha256": "b9e74981243f45be8491236812043f144b6d0fd813677638549f1c1e990bd7ea"
+      }
+    },
+    "additional_sha256": {
+      "tools/accimap.py": "d3cd944a362093e2cbf6a2ac2633c88d3471ba9e4aaa58feefa6287fd9bf1ca9",
+      "tests/test_accimap_workflow.py": "87a40b974e5d271d5d9893524aa544350e945517ba03dc4159681cd6561a93d1",
+      "evaluation/accimap/workflow-20261220/prepare.py": "5353d51b32579787e18fbaaa0fab590bfc27db71f1363e96a546e699517d0c9e",
+      "evaluation/accimap/workflow-20261220/fixtures.json": "e2e9af7d1c3b634c1348b25dddb432810f199895ee52eebe4bc8fa3e6fd7cf0a",
+      "evaluation/accimap/workflow-20261220/connected-packet.json": "81429c9d0ab653245fa78a53eabaa54bbfbbf38bc18ce5e1e0bf8554a2c6b7c7",
+      "evaluation/accimap/workflow-20261220/healthcare.mmd": "8f3f9ec6fb3db132d332eff46bfc4c4a5a59bdf4c9b5d7fcae89cf45b17b0e46",
+      "evaluation/accimap/workflow-20261220/original.mmd": "36e79ee1421fa3ff8ee906eaf7fb3384812139470a80522bf91ef8007490215c",
+      "packages/mermaid-investigation-diagrams/test/browser/accimap.spec.mjs": "f8b2a4a4aa682154a01eede2ae96ce4bd00fd0ed11803deee907109ab7896cf9",
+      "packages/mermaid-investigation-diagrams/test/accimap-qualification-fixtures.mjs": "52407baf0d70dddb5208db3ac56b766ac85854f6db04b5e0d4096de49742a815",
+      "packages/mermaid-investigation-diagrams/test/accimap-qualification.test.mjs": "b1ebf0f6c1e7249d148126e304a744988c9e1055599a1cc53751616e073e5e7c"
+    }
+  },
+  "runtime": {
+    "python": "3.14.11",
+    "node": "v24.24.0",
+    "operating_system": "Linux",
+    "package_declared_node": "v26.15.0",
+    "existing_hosted_workflow_node": "24.23.0",
+    "node_version_drift": "Existing mismatch retained; observed local execution is not qualification of the declared engine.",
+    "dependency_changes": false,
+    "lock_changes": false
+  },
+  "completed": [
+    {
+      "check": "Python focused and shared-interface regressions",
+      "command": ".venv/bin/python -m pytest -q tests/test_accimap.py tests/test_accimap_boundaries.py tests/test_accimap_workflow.py tests/test_accimap_evaluation.py tests/test_faw08_d1_extraction.py tests/test_faw09_d2_timeline.py tests/test_interface_actions.py tests/test_distribution_package.py tests/test_client_plugin_packages.py tests/test_run_skill_conformance.py",
+      "exit_code": 0,
+      "passed": 422,
+      "failed": 0,
+      "duration_seconds": 58.5,
+      "warnings": [
+        "Pytest cache could not write nodeids because the workspace volume was full; the test run completed."
+      ]
+    },
+    {
+      "check": "New Python workflow and evaluation regressions",
+      "command": ".venv/bin/python -m pytest -q tests/test_accimap_workflow.py tests/test_accimap_evaluation.py",
+      "exit_code": 0,
+      "passed": 78,
+      "failed": 0,
+      "duration_seconds": 10.14,
+      "overlaps_422_run": true
+    },
+    {
+      "check": "Scoped Ruff, formatting, ty, basedpyright, Bandit and Vulture",
+      "source_files": [
+        "tools/accimap.py",
+        "tools/accimap_evaluation.py"
+      ],
+      "test_files": [
+        "tests/test_accimap.py",
+        "tests/test_accimap_boundaries.py",
+        "tests/test_accimap_workflow.py",
+        "tests/test_accimap_evaluation.py"
+      ],
+      "result": "passed",
+      "new_allowances": false,
+      "generator": "prepare.py additionally passed Ruff/format/ty/basedpyright after using existing JsonObject guards"
+    },
+    {
+      "check": "Mermaid package build",
+      "command": "NODE_OPTIONS=--max-old-space-size=256 npm run build",
+      "exit_code": 0
+    },
+    {
+      "check": "Actual Mermaid Node DOM serialization and export",
+      "command": "NODE_OPTIONS=--max-old-space-size=256 node --test --test-concurrency=1 test/accimap-qualification.test.mjs",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "duration_ms": 4026.525829,
+      "fixtures": [
+        "canonical-healthcare",
+        "canonical-original",
+        "long-labels-and-competing-explanations",
+        "bounded-complexity-128-256"
+      ],
+      "actual_browser_geometry": false
+    },
+    {
+      "check": "Browser host strict TypeScript",
+      "command": "NODE_OPTIONS=--max-old-space-size=256 npm run check:browser",
+      "exit_code": 0
+    },
+    {
+      "check": "Playwright discovery",
+      "command": "node node_modules/@playwright/test/cli.js test --list",
+      "exit_code": 0,
+      "total": 108,
+      "added": 24,
+      "actual_browser_execution": false
+    },
+    {
+      "check": "Rebuild all four synthetic artifacts",
+      "command": "PYTHONPATH=. .venv/bin/python evaluation/accimap/workflow-20261220/prepare.py",
+      "exit_code": 0,
+      "byte_identical": true,
+      "artifacts": {
+        "evaluation/accimap/workflow-20261220/fixtures.json": "e2e9af7d1c3b634c1348b25dddb432810f199895ee52eebe4bc8fa3e6fd7cf0a",
+        "evaluation/accimap/workflow-20261220/connected-packet.json": "81429c9d0ab653245fa78a53eabaa54bbfbbf38bc18ce5e1e0bf8554a2c6b7c7",
+        "evaluation/accimap/workflow-20261220/healthcare.mmd": "8f3f9ec6fb3db132d332eff46bfc4c4a5a59bdf4c9b5d7fcae89cf45b17b0e46",
+        "evaluation/accimap/workflow-20261220/original.mmd": "36e79ee1421fa3ff8ee906eaf7fb3384812139470a80522bf91ef8007490215c"
+      }
+    },
+    {
+      "check": "Official Agent Skill conformance",
+      "command": ".venv/bin/python -m tools.run_skill_conformance --output quality-artifacts/accimap-20261220/skill-conformance.json",
+      "exit_code": 0,
+      "current_conformance": true,
+      "local_validation_passed": true,
+      "official_validator_revision": "69ef37e9424c0a7ea9dd2293b559e43ec8176379",
+      "resolved_upstream_revision": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "upstream_change_scope": "Only GOVERNANCE.md, MAINTAINERS.md, docs/footer.js and docs/style.css changed; no monitored normative/validator/guidance paths.",
+      "checked_at": "2026-12-20T11:51:25.238219+00:00"
+    },
+    {
+      "check": "Local portable and skills-only client package preparation",
+      "source_revision": "5e01e9483367ce11d63b9d77c3d87f6734354cc0",
+      "same_tree_as_remote": true,
+      "builder_functions": [
+        "tools.build_distribution.build_distribution",
+        "tools.build_client_plugins.build_client_plugin"
+      ],
+      "review_only": true,
+      "release_created": false,
+      "existing_release_assets_changed": false,
+      "actual_client_execution": false,
+      "archives": [
+        {
+          "kind": "portable-review-only",
+          "version": "accimap-review-20261220",
+          "deterministic_two_builds": true,
+          "sha256": "f62a8b803b4c474854fa99571ddb84f09a1dbf767ba6107ca98f1c1b46922dd4"
+        },
+        {
+          "kind": "codex",
+          "version_unchanged": "0.1.1",
+          "deterministic_two_builds": true,
+          "sha256": "f59ffa0f151fc63198b48c32d1c3f17f2a5dda7f0b7425777dd29aa412bef11b",
+          "members": 75,
+          "all_inventory_hashes_verified": true,
+          "portable_core_bytes_match_source": true
+        },
+        {
+          "kind": "claude-code",
+          "version_unchanged": "0.1.1",
+          "deterministic_two_builds": true,
+          "sha256": "37abbf924a20d06770895bbf3c7763ff79ce8b7334d858ffc1b55e7dd7fb42a5",
+          "members": 75,
+          "all_inventory_hashes_verified": true,
+          "portable_core_bytes_match_source": true
+        }
+      ],
+      "package_scope": "Portable skill guidance and client wrappers only. The Python connector and custom Mermaid runtime are excluded."
+    },
+    {
+      "check": "Git whitespace",
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "check": "Receiving-document governance and links",
+      "runtime": "Recovered system Python 3.12.16 using the existing standard-library governance validator",
+      "command": "python3 -m tools.validate_repository",
+      "exit_code": 0,
+      "git_diff_check": 0,
+      "changed_markdown_relative_links": 24,
+      "missing": 0,
+      "scope": "Documentation/governance only; not a replacement for locked runtime checks."
+    }
+  ],
+  "unsuccessful_or_incomplete": [
+    {
+      "check": "Earlier existing AcciMap run",
+      "passed": 111,
+      "failed": 1,
+      "failure": "Hypothesis DeadlineExceeded, 255.06 ms initially versus 200 ms deadline; retry 63.47 ms. No assertion mismatch.",
+      "later_observation": "Unmodified existing AcciMap tests passed within the final 422-test run; no deadline suppression added."
+    },
+    {
+      "check": "Earlier new workflow run",
+      "passed": 41,
+      "failed": 1,
+      "failure": "Two-permutation generated test exceeded a 200 ms deadline; independent reviewer also observed 209.66 ms.",
+      "repair": "Replaced unnecessary random generation of exactly two permutations with exhaustive parametrization. Both orders retained; no gate weakened."
+    },
+    {
+      "check": "First new DOM run",
+      "passed": 3,
+      "failed": 1,
+      "failure": "Authored long level-heading ended with accidental whitespace which the renderer normalised.",
+      "repair": "Trim only the fixture's trailing construction space; no renderer or equality assertion changed.",
+      "corrected_run": "All four passed."
+    },
+    {
+      "check": "Whole repository tools.full_validation",
+      "exit_code": 247,
+      "completed_stages": [
+        "Ruff check",
+        "Ruff format: 357 files",
+        "ty"
+      ],
+      "stopped_stage": "basedpyright --baselinemode=discard",
+      "diagnostic": "No diagnostic observed",
+      "cause": "not established",
+      "full_gate_passed": false,
+      "python_branch_coverage_for_final_revision": "not established"
+    },
+    {
+      "check": "Full Mermaid Node coverage suite",
+      "result": "Started; no final result observed before executor disconnection",
+      "full_suite_passed": false,
+      "partial_log_findings": [
+        "File-level failure marker: test/integration.test.mjs",
+        "File-level failure marker: test/metadata.test.mjs",
+        "No failure diagnostic or final suite summary recovered; cause not established."
+      ]
+    },
+    {
+      "check": "Distribution-source freshness verifier",
+      "command": ".venv/bin/python -m tools.verify_distribution_sources --output quality-artifacts/accimap-20261220/distribution-sources.json",
+      "exit_code": 2,
+      "error": "first-party source unavailable: github-immutable-releases",
+      "all_source_freshness_verified": false
+    },
+    {
+      "check": "Final separate contract/benchmark follow-up",
+      "result": "Command could not start after exec-server transport disconnected; recovery timed out after 45 seconds",
+      "passed": false
+    },
+    {
+      "check": "CLI publication",
+      "result": "git push could not read GitHub username; no new credential created",
+      "fallback": "Existing authorized GitHub connector created the exact tested tree and performed a non-force expected-head ref update."
+    },
+    {
+      "check": "Post-reconnection locked-runtime follow-up",
+      "result": "Could not start: .venv/bin/python was unavailable after environment recovery",
+      "exit_code": 127,
+      "interpretation": "Earlier completed evidence remains intact; no new locked-runtime check is inferred."
+    }
+  ],
+  "limitations": [
+    "No actual hosted-browser execution is claimed; the unchanged hosted-only gate was not bypassed.",
+    "Node DOM results do not establish browser geometry, complete accessibility, assistive-technology usability or cross-client SVG fidelity.",
+    "Four scenarios are authored related variants in one development family, with zero independent human observations.",
+    "Analyst agreement covers declared placement and edge status; annotation changes and optional time are not authenticated corrections or measured human burden.",
+    "Agent panel reviews may share model/context errors and do not supply clinical, organisational or facilitator authority.",
+    "Full repository and hosted matrix gates remain open; earlier source checks do not transfer automatically.",
+    "Source-linked packets remain retrospective synthetic context views, not D3 decision-time or recipient views."
+  ],
+  "reserved_actions": {
+    "merge": "not performed",
+    "release": "not created",
+    "branch_pruning": "not performed",
+    "protections": "unchanged"
+  },
+  "publication": {
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/303",
+    "draft": true,
+    "published_head": "e28b6afee3ee99f0991b194d9018304e51f5ca5f",
+    "source_changes_after_review": false,
+    "initial_hosted_observation": {
+      "mermaid": {
+        "run_id": 50622393255,
+        "status": "queued",
+        "first_job_id": 156202735361
+      },
+      "quality": {
+        "run_id": 50622393213,
+        "status": "queued"
+      },
+      "private_data_or_paid_runner_added": false
+    },
+    "merge_performed": false
+  },
+  "retained_raw_execution": {
+    "directory": "execution/",
+    "file_mapping": {
+      "python-regression.log": "python-regression.txt",
+      "python-regression.json": "python-regression.json",
+      "node-final-0.log": "node-final-0.txt",
+      "node-final-1.log": "node-final-1.txt",
+      "node-final-2.log": "node-final-2.txt",
+      "node-final.json": "node-final.json",
+      "full-validation.log": "full-validation.txt",
+      "full-validation.json": "full-validation.json",
+      "skill-conformance.json": "skill-conformance.json",
+      "packaging.json": "packaging.json",
+      "regeneration.json": "regeneration.json",
+      "static.json": "static.json",
+      "static-0.log": "static-0.txt",
+      "static-1.log": "static-1.txt",
+      "static-2.log": "static-2.txt",
+      "static-3.log": "static-3.txt",
+      "static-4.log": "static-4.txt",
+      "static-5.log": "static-5.txt",
+      "node-regression.log": "node-regression.partial.txt"
+    },
+    "readme": "execution/README.md",
+    "contains_final_full_suite_pass": false
+  }
+}
