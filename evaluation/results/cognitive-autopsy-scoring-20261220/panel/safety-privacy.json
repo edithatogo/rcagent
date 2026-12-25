@@ -1,0 +1,61 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "review_id": "caw20-22-safety-privacy-20261220-e4",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 293,
+  "reviewed_head_sha": "e4cc99f96137dce75e94aa0afc2a6c197202d3ba",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "role": "safety_privacy",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human review"
+  },
+  "instructions": "Independently inspect exact implementation/test/context/contract for scope/noninterference, rejected or failed evidence, complete attempt denominator and inventory, parser bounds, source-linked privacy restrictions and declarations versus observed execution. Do not author reviewed code, execute frozen studies, merge or expand access.",
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_scoring.py",
+      "blob_sha": "40b7185a50c020d52970511e3455608a062954e5"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_scoring.py",
+      "blob_sha": "511874d56b846d6e481bc873da3c057e8cdcd8b9"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw20-22-scoring-contract.md",
+      "blob_sha": "967f38aa8cadf54165cad782981917aabed77898"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw20-22-scoring-context-20261220.md",
+      "blob_sha": "bf23a64a6e384031d23ec49f06fff2abe2f6daee"
+    }
+  ],
+  "findings": [],
+  "inspected_boundaries": [
+    "Reconstructed D3 and exact source-linked inventory; every visible concern included, other critical facts explicitly selected",
+    "Exactly one attempt/ratings container per planned slot and complete per-claim rating/decision coverage",
+    "Every supported rating requires a nonempty visible source witness; only supported and correctly cited items count toward coverage",
+    "Noncompleted output remains unassessed with separate material-error-or-unusable composite; no silent denominator deletion",
+    "Natural and injected strata remain separately declared provenance; no clinical prevalence inference",
+    "Whole-family equal-weight paired bootstrap; equal case/source identities cannot cross family labels; no population-validity claim",
+    "Bounded aggregate/depth/container/text/numerics before hashing; generic errors; text-free receipts",
+    "No I/O/inference/data acquisition or frozen-study edits; execution, calibration and clinical claims withheld"
+  ],
+  "tests": {
+    "source_inspected": true,
+    "executed_by_reviewer": false,
+    "reason": "Reviewer did not execute tests; parent/author reports 52 tests and 94% coverage under a separate execution receipt. This review does not attest an unobserved run."
+  },
+  "disagreement": [],
+  "abstention": [
+    "Historical preregistration, actual model execution, independent clinical ratings, empirical calibration, corpus rights, population validity, runtime/client compatibility and full CAW20-22 scientific completion."
+  ],
+  "disposition": "No safety/privacy hard-gate finding on exact reviewed source. Scoped static safety/privacy acceptance only; executed validation and other required roles remain separate gates.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/dataset_admission",
+    "cryptographic_signature": false
+  }
+}

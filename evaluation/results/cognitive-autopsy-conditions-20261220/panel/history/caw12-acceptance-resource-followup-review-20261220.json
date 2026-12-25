@@ -1,0 +1,216 @@
+{
+  "schema_version": "caw12-agent-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "role": "acceptance",
+  "agent_id": "/root/implementation_gap",
+  "actual_model_serving_revision": "unavailable; exact serving revision is not exposed",
+  "input_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+  "input_tree": "5a81ac8463f568d318ac9589e351b1e1f7f3deae",
+  "input_files": [
+    {
+      "path": "tools/cognitive_autopsy_conditions.py",
+      "sha256": "be4b2d0fa43710201352f128eb574bf92963b29f9ec59b5aad68d8aed66c98ec",
+      "bytes": 20822
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_conditions.py",
+      "sha256": "983d40b1e8bdb9238cd538a17857b7ac8fc5858fef6e15e936961655b89352ea",
+      "bytes": 27829
+    },
+    {
+      "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67",
+      "bytes": 68269
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "sha256": "6a0e64e932ebc2ac742babbbe79a0c3583ccd4a86fe1cd02206aadf11ca841e8",
+      "bytes": 7817
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-context-20261220.md",
+      "sha256": "90df2d86afbbebf01787d2098f985f270d9834a0e026f30c0b418cd31b6db19c",
+      "bytes": 3002
+    }
+  ],
+  "instructions": "Review the exact frozen CAW12 synthetic preparation source and contract; verify factorial full-case invariants, six-cell accounting, unknown D2 states, source/version identities and producer/controller separation. Run only bounded concrete probes. Do not edit implementation, call a model/network, trigger CI, publish, merge or integrate. Record exact scope, findings, abstention and correlated-error limits. Preserve the initial e9468d1 review and its 12 probe outcomes as historical; inspect and verify only the exact follow-up resource-admission delta, four new regression cases and bounded documentation clarifications before resolving that hold.",
+  "prior_involvement": "Read-only gap assessment and early design review. Identified the unrelated-factor-clock binding issue before implementation completion. Not the implementation or fixture/test author.",
+  "methods": [
+    "Reviewed the exact e9468d1-to-40db0a2 diff: only cumulative byte admission, four bounded encoder-spy regression cases and contract clarifications changed.",
+    "Verified current tracked source, test, fixture and contract bytes against the frozen Git revision and validation source rows; no tracked source modifications were present.",
+    "Repeated the four newly added aggregate-byte regression cases through the existing project test environment; did not rerun the full suite.",
+    "Ran six separate delta checks: exact byte-count parity on 22 small JSON values, four plain/escaped oversized-mapping admission probes using scalar-only encoder spies, and one unchanged six-slot positive preparation identity check.",
+    "Kept the original 12 independent acceptance probes and held receipt unchanged. The source change is limited to pre-admission counting; original factorial/identity/projection behavior remains unchanged by inspection."
+  ],
+  "prior_revision_evidence": {
+    "revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+    "tree": "79143fb5b716e6d3d5c5ccceefe41274d2946210",
+    "review": {
+      "path": "/tmp/caw12-acceptance-initial-review-20261220.json",
+      "sha256": "c29be2e8b21e8b7d286e9ee23ae55bf1f5af3fb6ca2d225aed316bd43bd56119",
+      "bytes": 6647
+    },
+    "probe_files": [
+      {
+        "path": "/tmp/caw12-acceptance-probes-20261220.py",
+        "sha256": "697556b7a4c8bcb6f37829bad2aee9df75ea4570f07026cc32b54690ff962819",
+        "bytes": 8161
+      },
+      {
+        "path": "/tmp/caw12-acceptance-probes-20261220.json",
+        "sha256": "99d92d61cb64c2a662c980d81b875b02094a2e8a99672212492b9aba7b5086fe",
+        "bytes": 1179
+      }
+    ],
+    "passed_checks": 12,
+    "failed_checks": 0,
+    "scope": "Historical observations on e9468d1, not rerun or relabelled as observations on 40db0a2."
+  },
+  "delta_test_execution": {
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_cognitive_autopsy_conditions.py",
+      "-k",
+      "aggregate_byte_limit_precedes_whole_value_encoding",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "passed": 4,
+    "deselected": 87,
+    "observed_summary": "4 passed, 87 deselected in 0.35s",
+    "scope": "New byte-admission regressions only; engineering fixtures, no model or network execution."
+  },
+  "independent_delta_checks": {
+    "input_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+    "results": [
+      {
+        "name": "canonical_size_matches_independent_encoder_on_small_scalar_and_nested_samples",
+        "samples": 22,
+        "passed": true
+      },
+      {
+        "name": "prepare_cognitive_autopsy_conditions_mapping_size_admission_plain",
+        "passed": true
+      },
+      {
+        "name": "prepare_cognitive_autopsy_conditions_mapping_size_admission_escaped",
+        "passed": true
+      },
+      {
+        "name": "cognitive_autopsy_condition_inputs_mapping_size_admission_plain",
+        "passed": true
+      },
+      {
+        "name": "cognitive_autopsy_condition_inputs_mapping_size_admission_escaped",
+        "passed": true
+      },
+      {
+        "name": "unchanged_positive_preparation_identity",
+        "passed": true
+      }
+    ],
+    "passed_checks": 6,
+    "failed_checks": 0,
+    "model_calls": 0,
+    "model_loads": 0
+  },
+  "retained_delta_probe_files": [
+    {
+      "path": "/tmp/caw12-acceptance-byte-delta-20261220.py",
+      "sha256": "aff2ff7e5cdde035c3dd3543ad614d2fa57d135bd312220b17aa4359758bb79d",
+      "bytes": 2717
+    },
+    {
+      "path": "/tmp/caw12-acceptance-byte-delta-20261220.json",
+      "sha256": "15f78296c51034e576b500f83946fff223b92e5ddcb510334a66134ae4dec6e2",
+      "bytes": 879
+    }
+  ],
+  "author_validation_review": {
+    "record": {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/validation.json",
+      "sha256": "a6a4bb1649c0b6410b3efc570e34786fc4b919aa0db474d8306f93ca694f9002",
+      "bytes": 6725
+    },
+    "verified_source_bindings": true,
+    "reported_total_tests_passed": 366,
+    "reported_focused_new_tests": 91,
+    "reported_new_module_combined_statement_branch_coverage": 92.44851258581235,
+    "full_suite_independently_repeated_by_this_role": false,
+    "failed_typing_replay_retained": {
+      "retained_in": "commands.json",
+      "exit_code": 247,
+      "diagnostics_returned": false,
+      "cause_established": false,
+      "disposition": "Retained failed process observation. The same unchanged source and tests subsequently passed a separate standalone invocation with the same 256 MiB Node heap. The cause of exit 247 is unestablished; no baseline or rule changed."
+    },
+    "interpretation": "Author validation is supporting evidence; this role does not relabel the 366-test suite as its own run. Earlier process exit247 is retained with no inferred cause; it is distinct from the reported successful bounded standalone type-check."
+  },
+  "findings": [
+    {
+      "id": "CAW12-ACCEPTANCE-RESOURCE-001",
+      "severity": "P1",
+      "status": "resolved_in_reviewed_followup",
+      "original_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "origin": "root-reported and confirmed by acceptance source inspection",
+      "finding": "The original aggregate byte cap followed complete canonical serialization.",
+      "resolution": "The recursive admission pass counts exact scalar canonical bytes plus array/object punctuation and rejects cumulative size above 2 MB before whole-manifest encoding or fingerprinting. Scalar encoding is individually bounded.",
+      "verification": "Four authored encoder-spy tests and four independently constructed mapping spies reject before whole-input encoding/fingerprinting; 22 small JSON values match the independent canonical encoder length. No oversized allocation/exhaustion was reproduced."
+    },
+    {
+      "id": "CAW12-ACCEPTANCE-DESIGN-CLOCK-001",
+      "severity": "P2",
+      "status": "resolved_before_first_frozen_review",
+      "finding": "Early contract did not explicitly exclude factor-source reuse by unrelated clocks.",
+      "resolution": "Only the sole cue-availability assertion and selected outcome event/own clocks may use factor sources; unrelated-clock probes reject.",
+      "verification_revision": "e9468d1adf2190370b43c551b341a0e349f755c9"
+    }
+  ],
+  "unresolved_acceptance_findings": [],
+  "observations": [
+    "The sole target availability clock and selected outcome/own clocks are the only permitted factor-source bindings; unrelated hidden recording-clock reuse is rejected.",
+    "Declared before includes the exact cutoff; after and explicit unknown remain distinct conditions. A parser-unresolved timezone does not satisfy explicit unknown.",
+    "All six slots remain unattempted with zero model calls/loads and false runtime-isolation/model/clinical qualification claims.",
+    "Both producer and receipt APIs reject invalid source-version reuse and hidden outcome-version drift.",
+    "New contract correctly states that a matching externally supplied digest is a byte binding and is not proof of when preregistration occurred.",
+    "New contract explicitly states that after and unknown can produce identical A inputs; their controller-only labels cannot become answerable A-only scoring targets.",
+    "The final positive preparation receipt matches sha256:5d7f668e8f4c57021a7e206e72749b5e5b80c117f9972095a71fee55f07b058e with all six slots unattempted."
+  ],
+  "disagreement": {
+    "unresolved": false,
+    "note": "No remaining acceptance disagreement within this bounded source scope. The root-reported aggregate-byte issue has been verified resolved; other panel roles remain separate."
+  },
+  "abstention": [
+    "No actual model, clinical case, B/C packet or runtime/session/cache isolation execution was reviewed.",
+    "No hosted CI or full-repository qualified matrix was run or attested.",
+    "No claim of scientific correctness, clinical coherence, semantic outcome valence or statistical/human independence.",
+    "No aggregate three-role completion is asserted by this individual role receipt.",
+    "No hard process-memory containment is claimed; the verified bound concerns canonical input byte admission before whole encoding."
+  ],
+  "disposition": "accept_bounded_synthetic_preparation_engineering_scope",
+  "acceptance_role_complete": true,
+  "three_role_panel_complete_by_this_receipt": false,
+  "model_calls": 0,
+  "model_loads": 0,
+  "network_calls": 0,
+  "source_changes": false,
+  "publication_performed": false,
+  "integration_performed": false,
+  "model_or_clinical_qualification": false,
+  "correlated_error_limits": [
+    "Reviewer shares parent repository context and may share the same serving model; this is not independent human review.",
+    "The reviewer participated in earlier scope/design assessment; this is disclosed and does not substitute for other panel roles.",
+    "Engineering assertions overlap existing tests and are not independent empirical samples."
+  ],
+  "remaining_gates": [
+    "Complete and retain the other explicit panel roles and aggregate their findings before overall engineering review completion.",
+    "Receiving agents own shared-track reconciliation, hosted full-matrix CI, integration and protected merges.",
+    "B/C compartment admission, frozen judgment rubric, actual isolated execution, model results and clinical qualification remain outside this increment."
+  ]
+}
