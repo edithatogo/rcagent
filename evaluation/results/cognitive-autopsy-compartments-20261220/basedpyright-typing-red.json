@@ -1,0 +1,61 @@
+{
+    "version": "1.40.2",
+    "time": "1797768749185",
+    "generalDiagnostics": [
+        {
+            "file": "/tmp/rcagent-compartments/tests/test_cognitive_autopsy_compartments.py",
+            "severity": "error",
+            "message": "Type of \"mutation\" is partially unknown\n  Type of \"mutation\" is \"dict[str, str] | dict[str, list[Unknown]]\"",
+            "range": {
+                "start": {
+                    "line": 301,
+                    "character": 8
+                },
+                "end": {
+                    "line": 301,
+                    "character": 16
+                }
+            },
+            "rule": "reportUnknownVariableType"
+        },
+        {
+            "file": "/tmp/rcagent-compartments/tests/test_cognitive_autopsy_compartments.py",
+            "severity": "error",
+            "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"m\" in function \"update\"\n  Argument type is \"dict[str, str] | dict[str, list[Unknown]]\"",
+            "range": {
+                "start": {
+                    "line": 307,
+                    "character": 24
+                },
+                "end": {
+                    "line": 307,
+                    "character": 32
+                }
+            },
+            "rule": "reportUnknownArgumentType"
+        },
+        {
+            "file": "/tmp/rcagent-compartments/tools/cognitive_autopsy_compartments.py",
+            "severity": "error",
+            "message": "Unnecessary isinstance call; \"str\" is always an instance of \"str\"",
+            "range": {
+                "start": {
+                    "line": 126,
+                    "character": 19
+                },
+                "end": {
+                    "line": 126,
+                    "character": 42
+                }
+            },
+            "rule": "reportUnnecessaryIsInstance"
+        }
+    ],
+    "summary": {
+        "filesAnalyzed": 2,
+        "errorCount": 3,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 4.938
+    }
+}
