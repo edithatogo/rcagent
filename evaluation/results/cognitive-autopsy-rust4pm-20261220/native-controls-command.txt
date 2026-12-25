@@ -1,0 +1,35 @@
+PYTHONPATH=/tmp/rcagent-caw17-r4pm-2mtv3073/site /workspace/scratch/51363720efb5/venv/bin/python - <<'PY'
+import copy,hashlib,json,time
+from pathlib import Path
+from tools.cognitive_autopsy_rust4pm import align_synthetic_trace
+from tools.evidence_core import fingerprint
+from tools.faw10_d3_decision_view import assemble_decision_packet
+fixture_path=Path('tests/fixtures/cognitive_autopsy_rust4pm_controls.json')
+data=json.loads(fixture_path.read_text())
+results=[]
+for control in data['controls']:
+    if control['attempt_id']=='runtime-unavailable':
+        continue
+    case=copy.deepcopy(data['case'])
+    manifest=copy.deepcopy(data['manifest'])
+    for annotation,activity in zip(manifest['annotations'],control['activities'],strict=True):
+        annotation['candidate_activities']=[activity]
+    if control['attempt_id']=='unresolved-order':
+        case['timeline']['relations']=[]
+        packet=assemble_decision_packet(case)
+        manifest['source_view_fingerprint']=packet['view_fingerprint']
+        bindings={event['event_id']:event['binding_id'] for event in packet['events']}
+        for annotation in manifest['annotations']:
+            annotation['event_binding_id']=bindings[annotation['event_id']]
+    started=time.perf_counter()
+    report=align_synthetic_trace(case,manifest,expected_fingerprint=fingerprint(manifest),attempt_id=control['attempt_id'],max_states=control['max_states'])
+    elapsed=time.perf_counter()-started
+    actual_cost=report['native_result']['cost'] if report['native_result'] else None
+    expected=(report['status']==control['expected_status'] and actual_cost==control['expected_cost'])
+    results.append({'control':control,'expectation_met':expected,'elapsed_seconds':elapsed,'receipt':report})
+out={'schema_version':'caw17-native-controls-1.0','scope':'public-synthetic-only','fixture_sha256':hashlib.sha256(fixture_path.read_bytes()).hexdigest(),'adapter_sha256':hashlib.sha256(Path('tools/cognitive_autopsy_rust4pm.py').read_bytes()).hexdigest(),'planned_control_count':6,'executed_profile_control_count':len(results),'native_call_count':sum(x['receipt']['engine_attempt_count'] for x in results),'observations':results,'unavailable_control_pending_separate_interpreter':True}
+Path('/tmp/caw17-native-initial.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')
+print(json.dumps({'receipt':'/tmp/caw17-native-initial.json','adapter_sha256':out['adapter_sha256'],'fixture_sha256':out['fixture_sha256'],'planned':6,'this_profile_slots':len(results),'native_call_count':out['native_call_count'],'observations':[{'id':x['control']['attempt_id'],'status':x['receipt']['status'],'cost':x['receipt']['native_result']['cost'] if x['receipt']['native_result'] else None,'expected':x['expectation_met'],'seconds':x['elapsed_seconds'],'states':x['receipt']['native_result']['states_visited'] if x['receipt']['native_result'] else None} for x in results]},indent=2))
+if not all(x['expectation_met'] for x in results):
+    raise SystemExit(1)
+PY

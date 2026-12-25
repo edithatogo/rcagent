@@ -1,0 +1,1455 @@
+{
+  "schema_version": "caw17-exact-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/support",
+  "reviewer_class": "agent_author",
+  "base_revision": "b149f0273379852c51336615592400a3e4a2b2bf",
+  "tests_first_revision": "b62fb6e6d5eb09376ba34e26b6e5bf84318b7b4d",
+  "files": {
+    "tests/fixtures/cognitive_autopsy_rust4pm_controls.json": {
+      "sha256": "cebf20da8170c7afe3a21316b2bfefaf9898775dd146d101ad59161b042b9863",
+      "git_blob": "b2a3dfbf1edc1bcb013d1700cf84ea295a3c62ff",
+      "bytes": 8957
+    },
+    "tests/test_cognitive_autopsy_rust4pm.py": {
+      "sha256": "0a98a6bc3ea929cb7c515e7906f6d74bf7911c5a68bab19c73c93a59e018898b",
+      "git_blob": "946ef9347d90915c825ca5404ccb42bbc6ba61cc",
+      "bytes": 13759
+    },
+    "tools/cognitive_autopsy_rust4pm.py": {
+      "sha256": "92f5ae50d5336028a1487fc72914b92d70221042bdcd8e38a707fea7f5f382df",
+      "git_blob": "2cbf6d0c62431bbde9611772aee916716b60f0ab",
+      "bytes": 9918
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pytest": "9.2.0",
+    "coverage": "7.15.2",
+    "pytest_cov": "7.1.0",
+    "ruff": "0.17.4",
+    "ty": "0.0.108",
+    "basedpyright": "1.40.2",
+    "bandit": "1.9.4",
+    "vulture": "2.16",
+    "scope": "Existing shared minimal environment; no complete locked project sync or full-suite claim."
+  },
+  "original_red": {
+    "command": "/workspace/scratch/51363720efb5/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_cognitive_autopsy_rust4pm.py",
+    "chunk_id": "5c2f06",
+    "wall_time_seconds": 1.055853091,
+    "exit_code": 2,
+    "original_token_count": 437,
+    "output": "\n==================================== ERRORS ====================================\n___________ ERROR collecting tests/test_cognitive_autopsy_rust4pm.py ___________\nImportError while importing test module '/tmp/rcagent-caw17/tests/test_cognitive_autopsy_rust4pm.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_cognitive_autopsy_rust4pm.py:13: in <module>\n    from tools import cognitive_autopsy_rust4pm as adapter\nE   ImportError: cannot import name 'cognitive_autopsy_rust4pm' from 'tools' (/tmp/rcagent-caw17/tools/__init__.py)\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_cognitive_autopsy_rust4pm.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.30s\n",
+    "classification": "actual missing-module collection failure before implementation"
+  },
+  "first_focused_green": {
+    "chunk_id": "c3a31a",
+    "wall_time_seconds": 1.119529766,
+    "exit_code": 0,
+    "original_token_count": 374,
+    "output": "......................................                                   [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                 Stmts   Miss Branch BrPart  Cover   Missing\n--------------------------------------------------------------------------------\ntools/cognitive_autopsy_rust4pm.py     135      4     40      5    95%   100, 105, 123, 203, 234->236\n--------------------------------------------------------------------------------\nTOTAL                                  135      4     40      5    95%\nCoverage JSON written to file /tmp/caw17-coverage.json\nRequired test coverage of 90% reached. Total coverage: 94.86%\n38 passed, 1 warning in 0.67s\n"
+  },
+  "initial_static_attempts": [
+    {
+      "tool": "ruff",
+      "chunk_id": "ef084f",
+      "wall_time_seconds": 0.172460239,
+      "exit_code": 1,
+      "original_token_count": 1215,
+      "output": "PT018 Assertion should be broken down into multiple parts\n   --> tests/test_cognitive_autopsy_rust4pm.py:99:5\n    |\n 97 |     assert request[\"net\"] == adapter.synthetic_reference()\n 98 |     assert set(request) == {\"net\", \"trace\", \"options\"}\n 99 |     assert threads == 1 and progress is None\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n100 |     assert \"trace-case\" not in raw and \"reviewer\" not in raw\n101 |     assert obj(request[\"options\"]) == {\n    |\nhelp: Break down assertion into multiple parts\n    |\n98  |     assert set(request) == {\"net\", \"trace\", \"options\"}\n    -     assert threads == 1 and progress is None\n99  +     assert threads == 1\n100 +     assert progress is None\n101 |     assert \"trace-case\" not in raw and \"reviewer\" not in raw\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nPT018 Assertion should be broken down into multiple parts\n   --> tests/test_cognitive_autopsy_rust4pm.py:100:5\n    |\n 98 |     assert set(request) == {\"net\", \"trace\", \"options\"}\n 99 |     assert threads == 1 and progress is None\n100 |     assert \"trace-case\" not in raw and \"reviewer\" not in raw\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n101 |     assert obj(request[\"options\"]) == {\n102 |         \"cost_fn\": {\n    |\nhelp: Break down assertion into multiple parts\n    |\n99  |     assert threads == 1 and progress is None\n    -     assert \"trace-case\" not in raw and \"reviewer\" not in raw\n100 +     assert \"trace-case\" not in raw\n101 +     assert \"reviewer\" not in raw\n102 |     assert obj(request[\"options\"]) == {\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nRUF043 Pattern passed to `match=` contains metacharacters but is neither escaped nor raw\n   --> tests/test_cognitive_autopsy_rust4pm.py:207:42\n    |\n205 | def test_resource_profile_rejects_unbounded_or_wrong_limits(states: object) -> None:\n206 |     case, manifest = fixture()\n207 |     with pytest.raises(ValueError, match=\"^invalid synthetic alignment attempt$\"):\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n208 |         adapter.align_synthetic_trace(\n209 |             case,\n    |\nhelp: Use a raw string or `re.escape()` to make the intention explicit\n\nRUF043 Pattern passed to `match=` contains metacharacters but is neither escaped nor raw\n   --> tests/test_cognitive_autopsy_rust4pm.py:220:42\n    |\n218 | def test_attempt_identity_must_be_bounded(identifier: object) -> None:\n219 |     case, manifest = fixture()\n220 |     with pytest.raises(ValueError, match=\"^invalid synthetic alignment attempt$\"):\n    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n221 |         adapter.align_synthetic_trace(\n222 |             case, manifest, expected_fingerprint=fingerprint(manifest), attempt_id=identifier\n    |\nhelp: Use a raw string or `re.escape()` to make the intention explicit\n\nPT018 Assertion should be broken down into multiple parts\n   --> tests/test_cognitive_autopsy_rust4pm.py:291:5\n    |\n289 |     assert report[\"status\"] == status\n290 |     assert report[\"planned_trace_count\"] == report[\"engine_attempt_count\"] == 1\n291 |     assert report[\"aligned_trace_count\"] == 0 and report[\"native_result\"] is None\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n292 |     assert \"PRIVATE_SENTINEL\" not in json.dumps(report)\n    |\nhelp: Break down assertion into multiple parts\n    |\n290 |     assert report[\"planned_trace_count\"] == report[\"engine_attempt_count\"] == 1\n    -     assert report[\"aligned_trace_count\"] == 0 and report[\"native_result\"] is None\n291 +     assert report[\"aligned_trace_count\"] == 0\n292 +     assert report[\"native_result\"] is None\n293 |     assert \"PRIVATE_SENTINEL\" not in json.dumps(report)\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nPT018 Assertion should be broken down into multiple parts\n   --> tests/test_cognitive_autopsy_rust4pm.py:314:5\n    |\n312 |     report = run(case, manifest)\n313 |     assert report[\"status\"] == \"invalid_engine_result\"\n314 |     assert report[\"engine_attempt_count\"] == 1 and report[\"aligned_trace_count\"] == 0\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n315 |     assert report[\"native_result\"] is None\n316 |     assert \"PRIVATE_SENTINEL\" not in json.dumps(report)\n    |\nhelp: Break down assertion into multiple parts\n    |\n313 |     assert report[\"status\"] == \"invalid_engine_result\"\n    -     assert report[\"engine_attempt_count\"] == 1 and report[\"aligned_trace_count\"] == 0\n314 +     assert report[\"engine_attempt_count\"] == 1\n315 +     assert report[\"aligned_trace_count\"] == 0\n316 |     assert report[\"native_result\"] is None\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nFound 6 errors.\n4 unsafe fixes available with `--fix --unsafe-fixes`.\n"
+    },
+    {
+      "tool": "ty",
+      "chunk_id": "bc015e",
+      "wall_time_seconds": 0.384076015,
+      "exit_code": 1,
+      "original_token_count": 149,
+      "output": "error[import-not-found]: Cannot resolve imported module `pytest`\n  --> tests/test_cognitive_autopsy_rust4pm.py:11:8\n   |\n11 | import pytest\n   |        ^^^^^^\ninfo: Searched in the following paths during module resolution:\ninfo:   1. /tmp/rcagent-caw17 (first-party code)\ninfo:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)\ninfo:   3. /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (site-packages)\ninfo: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment\n\nFound 1 diagnostic\n"
+    },
+    {
+      "tool": "bandit",
+      "chunk_id": "7732a9",
+      "wall_time_seconds": 0.568398446,
+      "exit_code": 1,
+      "original_token_count": 10221,
+      "output": "Warning: truncated output (original token count: 10221)\nTotal output lines: 721\n\nRun started:2026-12-20 13:26:11.273421+00:00\n\nTest results:\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:84:4\n83\t    report = run(case, manifest)\n84\t    assert report[\"status\"] == \"aligned\"\n85\t    assert report[\"planned_trace_count\"] == report[\"eligible_trace_count\"] == 1\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:85:4\n84\t    assert report[\"status\"] == \"aligned\"\n85\t    assert report[\"planned_trace_count\"] == report[\"eligible_trace_count\"] == 1\n86\t    assert report[\"engine_attempt_count\"] == report[\"aligned_trace_count\"] == 1\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:86:4\n85\t    assert report[\"planned_trace_count\"] == report[\"eligible_trace_count\"] == 1\n86\t    assert report[\"engine_attempt_count\"] == report[\"aligned_trace_count\"] == 1\n87\t    assert report[\"native_result\"] == NATIVE_RESULT\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:87:4\n86\t    assert report[\"engine_attempt_count\"] == report[\"aligned_trace_count\"] == 1\n87\t    assert report[\"native_result\"] == NATIVE_RESULT\n88\t    projection = obj(report[\"source_projection\"])\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:89:4\n88\t    projection = obj(report[\"source_projection\"])\n89\t    assert projection[\"canonical_packet\"] == assemble_decision_packet(case)\n90\t    assert obj(projection[\"alignment_projection\"])[\"event_ids\"] == [\"e0\", \"e1\", \"e2\"]\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:90:4\n89\t    assert projection[\"canonical_packet\"] == assemble_decision_packet(case)\n90\t    assert obj(projection[\"alignment_projection\"])[\"event_ids\"] == [\"e0\", \"e1\", \"e2\"]\n91\t    assert (case, manifest) == original\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:91:4\n90\t    assert obj(projection[\"alignment_projection\"])[\"event_ids\"] == [\"e0\", \"e1\", \"e2\"]\n91\t    assert (case, manifest) == original\n92\t    assert len(native.calls) == 1\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:92:4\n91\t    assert (case, manifest) == original\n92\t    assert len(native.calls) == 1\n93\t    name, raw, threads, progress = native.calls[0]\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of …7721 tokens truncated…t[\"aligned_trace_count\"] == 0\n315\t    assert report[\"native_result\"] is None\n316\t    assert \"PRIVATE_SENTINEL\" not in json.dumps(report)\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:316:4\n315\t    assert report[\"native_result\"] is None\n316\t    assert \"PRIVATE_SENTINEL\" not in json.dumps(report)\n317\t\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:323:4\n322\t    moves = changed[\"moves\"]\n323\t    assert is_array(moves)\n324\t    first = obj(obj(moves[0])[\"SyncMove\"])\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:337:4\n336\t    case, manifest = fixture()\n337\t    assert run(case, manifest)[\"status\"] == \"invalid_engine_result\"\n338\t\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:343:4\n342\t    annotations = manifest[\"annotations\"]\n343\t    assert is_array(annotations)\n344\t    obj(annotations[1])[\"candidate_activities\"] = [\"z\"]\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:359:4\n358\t    report = run(case, manifest)\n359\t    assert report[\"status\"] == \"aligned\"\n360\t    assert obj(report[\"native_result\"])[\"cost\"] == 1\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:360:4\n359\t    assert report[\"status\"] == \"aligned\"\n360\t    assert obj(report[\"native_result\"])[\"cost\"] == 1\n361\t    assert report[\"clinical_qualification\"] == \"none\"\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:361:4\n360\t    assert obj(report[\"native_result\"])[\"cost\"] == 1\n361\t    assert report[\"clinical_qualification\"] == \"none\"\n362\t    assert report[\"normative_model_admitted\"] is False\n\n--------------------------------------------------\n>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\n   Severity: Low   Confidence: High\n   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\n   Location: ./tests/test_cognitive_autopsy_rust4pm.py:362:4\n361\t    assert report[\"clinical_qualification\"] == \"none\"\n362\t    assert report[\"normative_model_admitted\"] is False\n\n--------------------------------------------------\n\nCode scanned:\n\tTotal lines of code: 551\n\tTotal lines skipped (#nosec): 0\n\tTotal potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0\n\nRun metrics:\n\tTotal issues (by severity):\n\t\tUndefined: 0\n\t\tLow: 68\n\t\tMedium: 0\n\t\tHigh: 0\n\tTotal issues (by confidence):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 68\nFiles skipped (0):\n"
+    },
+    {
+      "tool": "vulture",
+      "chunk_id": "d6bd91",
+      "wall_time_seconds": 0.340532905,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "initial_static_disposition": [
+    "Ruff found six test-style issues; split compound assertions and made regex intent raw, without behavior or rule changes.",
+    "Initial ty call omitted the explicit shared Python environment; it could not locate pytest. Corrected invocation uses --python with the actual interpreter.",
+    "Initial Bandit call omitted pyproject configuration and included tests, reporting68 assert-used items. Production-only project-configured final scan follows the unchanged existing policy. Initial verbose output was tool-truncated and is not a complete raw diagnostic log.",
+    "Vulture passed the initial and final80%-confidence scopes."
+  ],
+  "initial_strict": {
+    "chunk_id": "0f4510",
+    "wall_time_seconds": 1.877253913,
+    "exit_code": 1,
+    "original_token_count": 640,
+    "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797773233190\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/tmp/rcagent-caw17/tests/test_cognitive_autopsy_rust4pm.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"setattr\\\"\\n  Argument type is \\\"(_name: Unknown) -> FakeNative\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 75,\n                    \"character\": 50\n                },\n                \"end\": {\n                    \"line\": 75,\n                    \"character\": 68\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-caw17/tests/test_cognitive_autopsy_rust4pm.py\",\n            \"severity\": \"error\",\n            \"message\": \"Type of parameter \\\"_name\\\" is unknown\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 75,\n                    \"character\": 57\n                },\n                \"end\": {\n                    \"line\": 75,\n                    \"character\": 62\n                }\n            },\n            \"rule\": \"reportUnknownLambdaType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-caw17/tests/test_cognitive_autopsy_rust4pm.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"setattr\\\"\\n  Argument type is \\\"(_name: Unknown) -> SimpleNamespace\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 261,\n                    \"character\": 12\n                },\n                \"end\": {\n                    \"line\": 266,\n                    \"character\": 13\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-caw17/tests/test_cognitive_autopsy_rust4pm.py\",\n            \"severity\": \"error\",\n            \"message\": \"Type of parameter \\\"_name\\\" is unknown\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 261,\n                    \"character\": 19\n                },\n                \"end\": {\n                    \"line\": 261,\n                    \"character\": 24\n                }\n            },\n            \"rule\": \"reportUnknownLambdaType\"\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 4,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.404\n    }\n}\n"
+  },
+  "strict_disposition": "Four Unknown diagnostics in two test-double lambdas fixed by concrete named-function annotations; production source unchanged; no config, exclusions, baselines, suppressions or allowances changed.",
+  "final_focused": {
+    "command": "COVERAGE_FILE=/tmp/caw17-coverage /workspace/scratch/51363720efb5/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_cognitive_autopsy_rust4pm.py --cov=tools.cognitive_autopsy_rust4pm --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw17-coverage.json --cov-fail-under=90",
+    "chunk_id": "63f88a",
+    "wall_time_seconds": 1.26212767,
+    "exit_code": 0,
+    "original_token_count": 374,
+    "output": "......................................                                   [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                 Stmts   Miss Branch BrPart  Cover   Missing\n--------------------------------------------------------------------------------\ntools/cognitive_autopsy_rust4pm.py     135      4     40      5    95%   106, 111, 130, 231, 260->262\n--------------------------------------------------------------------------------\nTOTAL                                  135      4     40      5    95%\nCoverage JSON written to file /tmp/caw17-coverage.json\nRequired test coverage of 90% reached. Total coverage: 94.86%\n38 passed, 1 warning in 0.62s\n",
+    "coverage": {
+      "meta": {
+        "format": 3,
+        "version": "7.15.2",
+        "timestamp": "2026-12-21T00:27:41.164317",
+        "branch_coverage": true,
+        "show_contexts": false
+      },
+      "files": {
+        "tools/cognitive_autopsy_rust4pm.py": {
+          "executed_lines": [
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            29,
+            41,
+            43,
+            54,
+            55,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            85,
+            86,
+            87,
+            88,
+            91,
+            92,
+            93,
+            94,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            107,
+            108,
+            109,
+            110,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            126,
+            131,
+            132,
+            133,
+            134,
+            135,
+            137,
+            138,
+            139,
+            141,
+            144,
+            153,
+            160,
+            161,
+            162,
+            173,
+            214,
+            215,
+            216,
+            218,
+            219,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            260,
+            261,
+            262
+          ],
+          "summary": {
+            "covered_lines": 131,
+            "num_statements": 135,
+            "percent_covered": 94.85714285714286,
+            "percent_covered_display": "95",
+            "missing_lines": 4,
+            "excluded_lines": 4,
+            "percent_statements_covered": 97.03703703703704,
+            "percent_statements_covered_display": "97",
+            "num_branches": 40,
+            "num_partial_branches": 5,
+            "covered_branches": 35,
+            "missing_branches": 5,
+            "percent_branches_covered": 87.5,
+            "percent_branches_covered_display": "88"
+          },
+          "missing_lines": [
+            106,
+            111,
+            130,
+            231
+          ],
+          "excluded_lines": [
+            57,
+            58,
+            59,
+            60
+          ],
+          "executed_branches": [
+            [
+              67,
+              74
+            ],
+            [
+              67,
+              75
+            ],
+            [
+              76,
+              77
+            ],
+            [
+              76,
+              78
+            ],
+            [
+              80,
+              81
+            ],
+            [
+              80,
+              82
+            ],
+            [
+              86,
+              87
+            ],
+            [
+              86,
+              88
+            ],
+            [
+              92,
+              93
+            ],
+            [
+              92,
+              94
+            ],
+            [
+              98,
+              99
+            ],
+            [
+              98,
+              100
+            ],
+            [
+              105,
+              107
+            ],
+            [
+              109,
+              110
+            ],
+            [
+              109,
+              138
+            ],
+            [
+              110,
+              112
+            ],
+            [
+              113,
+              114
+            ],
+            [
+              113,
+              117
+            ],
+            [
+              117,
+              118
+            ],
+            [
+              117,
+              137
+            ],
+            [
+              119,
+              120
+            ],
+            [
+              119,
+              126
+            ],
+            [
+              123,
+              124
+            ],
+            [
+              123,
+              133
+            ],
+            [
+              126,
+              131
+            ],
+            [
+              134,
+              109
+            ],
+            [
+              134,
+              135
+            ],
+            [
+              138,
+              139
+            ],
+            [
+              138,
+              141
+            ],
+            [
+              153,
+              160
+            ],
+            [
+              153,
+              161
+            ],
+            [
+              226,
+              227
+            ],
+            [
+              226,
+              229
+            ],
+            [
+              230,
+              232
+            ],
+            [
+              260,
+              261
+            ]
+          ],
+          "missing_branches": [
+            [
+              105,
+              106
+            ],
+            [
+              110,
+              111
+            ],
+            [
+              126,
+              130
+            ],
+            [
+              230,
+              231
+            ],
+            [
+              260,
+              262
+            ]
+          ],
+          "functions": {
+            "synthetic_reference": {
+              "executed_lines": [
+                43
+              ],
+              "summary": {
+                "covered_lines": 1,
+                "num_statements": 1,
+                "percent_covered": 100,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100,
+                "percent_statements_covered_display": "100",
+                "num_branches": 0,
+                "num_partial_branches": 0,
+                "covered_branches": 0,
+                "missing_branches": 0,
+                "percent_branches_covered": 100,
+                "percent_branches_covered_display": "100"
+              },
+              "missing_lines": [],
+              "excluded_lines": [],
+              "start_line": 41,
+              "executed_branches": [],
+              "missing_branches": []
+            },
+            "_NativeCall.__call__": {
+              "executed_lines": [],
+              "summary": {
+                "covered_lines": 0,
+                "num_statements": 0,
+                "percent_covered": 100,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 1,
+                "percent_statements_covered": 100,
+                "percent_statements_covered_display": "100",
+                "num_branches": 0,
+                "num_partial_branches": 0,
+                "covered_branches": 0,
+                "missing_branches": 0,
+                "percent_branches_covered": 100,
+                "percent_branches_covered_display": "100"
+              },
+              "missing_lines": [],
+              "excluded_lines": [
+                58
+              ],
+              "start_line": 58,
+              "executed_branches": [],
+              "missing_branches": []
+            },
+            "_load_native": {
+              "executed_lines": [
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80,
+                81,
+                82
+              ],
+              "summary": {
+                "covered_lines": 15,
+                "num_statements": 15,
+                "percent_covered": 100,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100,
+                "percent_statements_covered_display": "100",
+                "num_branches": 6,
+                "num_partial_branches": 0,
+                "covered_branches": 6,
+                "missing_branches": 0,
+                "percent_branches_covered": 100,
+                "percent_branches_covered_display": "100"
+              },
+              "missing_lines": [],
+              "excluded_lines": [],
+              "start_line": 61,
+              "executed_branches": [
+                [
+                  67,
+                  74
+                ],
+                [
+                  67,
+                  75
+                ],
+                [
+                  76,
+                  77
+                ],
+                [
+                  76,
+                  78
+                ],
+                [
+                  80,
+                  81
+                ],
+                [
+                  80,
+                  82
+                ]
+              ],
+              "missing_branches": []
+            },
+            "_object": {
+              "executed_lines": [
+                86,
+                87,
+                88
+              ],
+              "summary": {
+                "covered_lines": 3,
+                "num_statements": 3,
+                "percent_covered": 100,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100,
+                "percent_statements_covered_display": "100",
+                "num_branches": 2,
+                "num_partial_branches": 0,
+                "covered_branches": 2,
+                "missing_branches": 0,
+                "percent_branches_covered": 100,
+                "percent_branches_covered_display": "100"
+              },
+              "missing_lines": [],
+              "excluded_lines": [],
+              "start_line": 85,
+              "executed_branches": [
+                [
+                  86,
+                  87
+                ],
+                [
+                  86,
+                  88
+                ]
+              ],
+              "missing_branches": []
+            },
+            "_integer": {
+              "executed_lines": [
+                92,
+                93,
+                94
+              ],
+              "summary": {
+                "covered_lines": 3,
+                "num_statements": 3,
+                "percent_covered": 100,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100,
+                "percent_statements_covered_display": "100",
+                "num_branches": 2,
+                "num_partial_branches": 0,
+                "covered_branches": 2,
+                "missing_branches": 0,
+                "percent_branches_covered": 100,
+                "percent_branches_covered_display": "100"
+              },
+              "missing_lines": [],
+              "excluded_lines": [],
+              "start_line": 91,
+              "executed_branches": [
+                [
+                  92,
+                  93
+                ],
+                [
+                  92,
+                  94
+                ]
+              ],
+              "missing_branches": []
+            },
+            "_result": {
+              "executed_lines": [
+                98,
+                99,
+                100,
+                101,
+                102,
+                103,
+                104,
+                105,
+                107,
+                108,
+                109,
+                110,
+                112,
+                113,
+                114,
+                115,
+                116,
+                117,
+                118,
+                119,
+                120,
+                121,
+                122,
+                123,
+                124,
+                126,
+                131,
+                132,
+                133,
+                134,
+                135,
+                137,
+                138,
+                139,
+                141
+              ],
+              "summary": {
+                "covered_lines": 35,
+                "num_statements": 38,
+                "percent_covered": 90,
+                "percent_covered_display": "90",
+                "missing_lines": 3,
+                "excluded_lines": 0,
+                "percent_statements_covered": 92.10526315789474,
+                "percent_statements_covered_display": "92",
+                "num_branches": 22,
+                "num_partial_branches": 3,
+                "covered_branches": 19,
+                "missing_branches": 3,
+                "percent_branches_covered": 86.36363636363636,
+                "percent_branches_covered_display": "86"
+              },
+              "missing_lines": [
+                106,
+                111,
+                130
+              ],
+              "excluded_lines": [],
+              "start_line": 97,
+              "executed_branches": [
+                [
+                  98,
+                  99
+                ],
+                [
+                  98,
+                  100
+                ],
+                [
+                  105,
+                  107
+                ],
+                [
+                  109,
+                  110
+                ],
+                [
+                  109,
+                  138
+                ],
+                [
+                  110,
+                  112
+                ],
+                [
+                  113,
+                  114
+                ],
+                [
+                  113,
+                  117
+                ],
+                [
+                  117,
+                  118
+                ],
+                [
+                  117,
+                  137
+                ],
+                [
+                  119,
+                  120
+                ],
+                [
+                  119,
+                  126
+                ],
+                [
+                  123,
+                  124
+                ],
+                [
+                  123,
+                  133
+                ],
+                [
+                  126,
+                  131
+                ],
+                [
+                  134,
+                  109
+                ],
+                [
+                  134,
+                  135
+                ],
+                [
+                  138,
+                  139
+                ],
+                [
+                  138,
+                  141
+                ]
+              ],
+              "missing_branches": [
+                [
+                  105,
+                  106
+                ],
+                [
+                  110,
+                  111
+                ],
+                [
+                  126,
+                  130
+                ]
+              ]
+            },
+            "align_synthetic_trace": {
+              "executed_lines": [
+                153,
+                160,
+                161,
+                162,
+                173,
+                214,
+                218,
+                219,
+                222,
+                223,
+                224,
+                225,
+                226,
+                227,
+                228,
+                229,
+                230,
+                232,
+                233,
+                234,
+                235,
+                236,
+                237,
+                238,
+                239,
+                240,
+                241,
+                242,
+                243,
+                244,
+                245,
+                246,
+                247,
+                248,
+                249,
+                250,
+                251,
+                252,
+                253,
+                254,
+                255,
+                256,
+                257,
+                258,
+                260,
+                261,
+                262
+              ],
+              "summary": {
+                "covered_lines": 47,
+                "num_statements": 48,
+                "percent_covered": 94.64285714285714,
+                "percent_covered_display": "95",
+                "missing_lines": 1,
+                "excluded_lines": 0,
+                "percent_statements_covered": 97.91666666666667,
+                "percent_statements_covered_display": "98",
+                "num_branches": 8,
+                "num_partial_branches": 2,
+                "covered_branches": 6,
+                "missing_branches": 2,
+                "percent_branches_covered": 75,
+                "percent_branches_covered_display": "75"
+              },
+              "missing_lines": [
+                231
+              ],
+              "excluded_lines": [],
+              "start_line": 144,
+              "executed_branches": [
+                [
+                  153,
+                  160
+                ],
+                [
+                  153,
+                  161
+                ],
+                [
+                  226,
+                  227
+                ],
+                [
+                  226,
+                  229
+                ],
+                [
+                  230,
+                  232
+                ],
+                [
+                  260,
+                  261
+                ]
+              ],
+              "missing_branches": [
+                [
+                  230,
+                  231
+                ],
+                [
+                  260,
+                  262
+                ]
+              ]
+            },
+            "align_synthetic_trace.finish": {
+              "executed_lines": [
+                215,
+                216
+              ],
+              "summary": {
+                "covered_lines": 2,
+                "num_statements": 2,
+                "percent_covered": 100,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100,
+                "percent_statements_covered_display": "100",
+                "num_branches": 0,
+                "num_partial_branches": 0,
+                "covered_branches": 0,
+                "missing_branches": 0,
+                "percent_branches_covered": 100,
+                "percent_branches_covered_display": "100"
+              },
+              "missing_lines": [],
+              "excluded_lines": [],
+              "start_line": 214,
+              "executed_branches": [],
+              "missing_branches": []
+            },
+            "": {
+              "executed_lines": [
+                7,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                17,
+                18,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                29,
+                41,
+                54,
+                55,
+                61,
+                85,
+                91,
+                97,
+                144
+              ],
+              "summary": {
+                "covered_lines": 25,
+                "num_statements": 25,
+                "percent_covered": 100,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 3,
+                "percent_statements_covered": 100,
+                "percent_statements_covered_display": "100",
+                "num_branches": 0,
+                "num_partial_branches": 0,
+                "covered_branches": 0,
+                "missing_branches": 0,
+                "percent_branches_covered": 100,
+                "percent_branches_covered_display": "100"
+              },
+              "missing_lines": [],
+              "excluded_lines": [
+                57,
+                59,
+                60
+              ],
+              "start_line": 1,
+              "executed_branches": [],
+              "missing_branches": []
+            }
+          },
+          "classes": {
+            "_NativeCall": {
+              "executed_lines": [],
+              "summary": {
+                "covered_lines": 0,
+                "num_statements": 0,
+                "percent_covered": 100,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 1,
+                "percent_statements_covered": 100,
+                "percent_statements_covered_display": "100",
+                "num_branches": 0,
+                "num_partial_branches": 0,
+                "covered_branches": 0,
+                "missing_branches": 0,
+                "percent_branches_covered": 100,
+                "percent_branches_covered_display": "100"
+              },
+              "missing_lines": [],
+              "excluded_lines": [
+                58
+              ],
+              "start_line": 55,
+              "executed_branches": [],
+              "missing_branches": []
+            },
+            "": {
+              "executed_lines": [
+                7,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                17,
+                18,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                29,
+                41,
+                43,
+                54,
+                55,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80,
+                81,
+                82,
+                85,
+                86,
+                87,
+                88,
+                91,
+                92,
+                93,
+                94,
+                97,
+                98,
+                99,
+                100,
+                101,
+                102,
+                103,
+                104,
+                105,
+                107,
+                108,
+                109,
+                110,
+                112,
+                113,
+                114,
+                115,
+                116,
+                117,
+                118,
+                119,
+                120,
+                121,
+                122,
+                123,
+                124,
+                126,
+                131,
+                132,
+                133,
+                134,
+                135,
+                137,
+                138,
+                139,
+                141,
+                144,
+                153,
+                160,
+                161,
+                162,
+                173,
+                214,
+                215,
+                216,
+                218,
+                219,
+                222,
+                223,
+                224,
+                225,
+                226,
+                227,
+                228,
+                229,
+                230,
+                232,
+                233,
+                234,
+                235,
+                236,
+                237,
+                238,
+                239,
+                240,
+                241,
+                242,
+                243,
+                244,
+                245,
+                246,
+                247,
+                248,
+                249,
+                250,
+                251,
+                252,
+                253,
+                254,
+                255,
+                256,
+                257,
+                258,
+                260,
+                261,
+                262
+              ],
+              "summary": {
+                "covered_lines": 131,
+                "num_statements": 135,
+                "percent_covered": 94.85714285714286,
+                "percent_covered_display": "95",
+                "missing_lines": 4,
+                "excluded_lines": 3,
+                "percent_statements_covered": 97.03703703703704,
+                "percent_statements_covered_display": "97",
+                "num_branches": 40,
+                "num_partial_branches": 5,
+                "covered_branches": 35,
+                "missing_branches": 5,
+                "percent_branches_covered": 87.5,
+                "percent_branches_covered_display": "88"
+              },
+              "missing_lines": [
+                106,
+                111,
+                130,
+                231
+              ],
+              "excluded_lines": [
+                57,
+                59,
+                60
+              ],
+              "start_line": 1,
+              "executed_branches": [
+                [
+                  67,
+                  74
+                ],
+                [
+                  67,
+                  75
+                ],
+                [
+                  76,
+                  77
+                ],
+                [
+                  76,
+                  78
+                ],
+                [
+                  80,
+                  81
+                ],
+                [
+                  80,
+                  82
+                ],
+                [
+                  86,
+                  87
+                ],
+                [
+                  86,
+                  88
+                ],
+                [
+                  92,
+                  93
+                ],
+                [
+                  92,
+                  94
+                ],
+                [
+                  98,
+                  99
+                ],
+                [
+                  98,
+                  100
+                ],
+                [
+                  105,
+                  107
+                ],
+                [
+                  109,
+                  110
+                ],
+                [
+                  109,
+                  138
+                ],
+                [
+                  110,
+                  112
+                ],
+                [
+                  113,
+                  114
+                ],
+                [
+                  113,
+                  117
+                ],
+                [
+                  117,
+                  118
+                ],
+                [
+                  117,
+                  137
+                ],
+                [
+                  119,
+                  120
+                ],
+                [
+                  119,
+                  126
+                ],
+                [
+                  123,
+                  124
+                ],
+                [
+                  123,
+                  133
+                ],
+                [
+                  126,
+                  131
+                ],
+                [
+                  134,
+                  109
+                ],
+                [
+                  134,
+                  135
+                ],
+                [
+                  138,
+                  139
+                ],
+                [
+                  138,
+                  141
+                ],
+                [
+                  153,
+                  160
+                ],
+                [
+                  153,
+                  161
+                ],
+                [
+                  226,
+                  227
+                ],
+                [
+                  226,
+                  229
+                ],
+                [
+                  230,
+                  232
+                ],
+                [
+                  260,
+                  261
+                ]
+              ],
+              "missing_branches": [
+                [
+                  105,
+                  106
+                ],
+                [
+                  110,
+                  111
+                ],
+                [
+                  126,
+                  130
+                ],
+                [
+                  230,
+                  231
+                ],
+                [
+                  260,
+                  262
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "totals": {
+        "covered_lines": 131,
+        "num_statements": 135,
+        "percent_covered": 94.85714285714286,
+        "percent_covered_display": "95",
+        "missing_lines": 4,
+        "excluded_lines": 4,
+        "percent_statements_covered": 97.03703703703704,
+        "percent_statements_covered_display": "97",
+        "num_branches": 40,
+        "num_partial_branches": 5,
+        "covered_branches": 35,
+        "missing_branches": 5,
+        "percent_branches_covered": 87.5,
+        "percent_branches_covered_display": "88"
+      }
+    }
+  },
+  "final_strict": {
+    "command": "\"$CODEX_PRIMARY_RUNTIME_NODE\" --max-old-space-size=512 /workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python --project pyproject.toml tools/cognitive_autopsy_rust4pm.py tests/test_cognitive_autopsy_rust4pm.py --outputjson",
+    "chunk_id": "9fbc33",
+    "wall_time_seconds": 2.232222931,
+    "exit_code": 0,
+    "original_token_count": 63,
+    "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797773259870\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.788\n    }\n}\n"
+  },
+  "final_scoped": [
+    {
+      "tool": "ruff format --check",
+      "scope": [
+        "tools/cognitive_autopsy_rust4pm.py",
+        "tests/test_cognitive_autopsy_rust4pm.py"
+      ],
+      "chunk_id": "54c159",
+      "wall_time_seconds": 0.00004313,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "2 files already formatted\n"
+    },
+    {
+      "tool": "ruff check",
+      "scope": [
+        "tools/cognitive_autopsy_rust4pm.py",
+        "tests/test_cognitive_autopsy_rust4pm.py"
+      ],
+      "chunk_id": "bd18cb",
+      "wall_time_seconds": 0.000029327,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "tool": "ty check --python /workspace/scratch/51363720efb5/venv/bin/python",
+      "scope": [
+        "tools/cognitive_autopsy_rust4pm.py",
+        "tests/test_cognitive_autopsy_rust4pm.py"
+      ],
+      "chunk_id": "e3b74c",
+      "wall_time_seconds": 0.122726152,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "tool": "bandit -q -c pyproject.toml (production source only)",
+      "scope": [
+        "tools/cognitive_autopsy_rust4pm.py"
+      ],
+      "chunk_id": "0e9af2",
+      "wall_time_seconds": 0.190859284,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "tool": "vulture --min-confidence80",
+      "scope": [
+        "tools/cognitive_autopsy_rust4pm.py",
+        "tests/test_cognitive_autopsy_rust4pm.py"
+      ],
+      "chunk_id": "eef9c8",
+      "wall_time_seconds": 0.081597141,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "native_controls": {
+    "command_file": "native-controls-command.txt",
+    "chunk_id": "88f09f",
+    "wall_time_seconds": 0.839737789,
+    "exit_code": 0,
+    "original_token_count": 296,
+    "output": "{\n  \"receipt\": \"/tmp/caw17-native-initial.json\",\n  \"adapter_sha256\": \"92f5ae50d5336028a1487fc72914b92d70221042bdcd8e38a707fea7f5f382df\",\n  \"fixture_sha256\": \"cebf20da8170c7afe3a21316b2bfefaf9898775dd146d101ad59161b042b9863\",\n  \"planned\": 6,\n  \"this_profile_slots\": 5,\n  \"native_call_count\": 4,\n  \"observations\": [\n    {\n      \"id\": \"fitting\",\n      \"status\": \"aligned\",\n      \"cost\": 0,\n      \"expected\": true,\n      \"seconds\": 0.3813702879997436,\n      \"states\": 4\n    },\n    {\n      \"id\": \"extra-event\",\n      \"status\": \"aligned\",\n      \"cost\": 1,\n      \"expected\": true,\n      \"seconds\": 0.09682093299943517,\n      \"states\": 7\n    },\n    {\n      \"id\": \"missing-required\",\n      \"status\": \"aligned\",\n      \"cost\": 1,\n      \"expected\": true,\n      \"seconds\": 0.09487200800049322,\n      \"states\": 5\n    },\n    {\n      \"id\": \"resource-limit\",\n      \"status\": \"resource_limit\",\n      \"cost\": null,\n      \"expected\": true,\n      \"seconds\": 0.09566350899967802,\n      \"states\": null\n    },\n    {\n      \"id\": \"unresolved-order\",\n      \"status\": \"unsupported_projection\",\n      \"cost\": null,\n      \"expected\": true,\n      \"seconds\": 0.0011398659999031224,\n      \"states\": null\n    }\n  ]\n}\n"
+  },
+  "runtime_unavailable_control": {
+    "command_file": "missing-runtime-command.txt",
+    "chunk_id": "d546b9",
+    "wall_time_seconds": 0.228320467,
+    "exit_code": 0,
+    "original_token_count": 44,
+    "output": "{\"status\": \"runtime_unavailable\", \"planned\": 1, \"native_calls\": 0, \"seconds\": 0.0019941560003644554, \"expectation_met\": true, \"receipt\": \"/tmp/caw17-unavailable-initial.json\"}\n"
+  },
+  "source_materialization_correction": {
+    "chunk_id": "4718ae",
+    "wall_time_seconds": 0.058570785,
+    "exit_code": 0,
+    "original_token_count": 60,
+    "output": "{\"bytes\": 127360, \"git_blob\": \"0dacaefd04b159578be62e6ca653796f0e103740\", \"sha256\": \"55a36b8251969b81e597afc9a4bb02413ba69f2169492e6551b53c9b888efea9\", \"correction\": \"removed one tool-materialization trailing LF; parsed entries unchanged\"}\n",
+    "note": "An extra local materialization newline was removed before publication; exact upstream Git blob restored. Declared parsed dependency entries and executable source were unchanged."
+  },
+  "limits": [
+    "Focused two-file validation only; hosted and full repository integration gates remain separate.",
+    "Native observations bind the exact production source; test-only annotation/style fixes do not imply additional native runs.",
+    "Six fixed controls over one synthetic reference are not a general benchmark, uncertainty-capable conformance qualification or clinical validation.",
+    "Unit doubles are not native execution evidence.",
+    "No project dependency change, model call, clinical data or frozen-study rerun."
+  ]
+}

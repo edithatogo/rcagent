@@ -1,0 +1,109 @@
+{
+  "schema_version": "document-evidence-agent-review-followup-1.0",
+  "role": "evidence-integrity",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewed_commit": "ef9eb56235d0f7db32da60d89443b272228b8697",
+  "prior_review": {
+    "path": "evidence-integrity.json",
+    "git_blob": "de00d6abb98d674dd6fdce22fa611fc25c127119",
+    "reviewed_commit": "6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+    "findings_preserved": true
+  },
+  "reviewer": {
+    "type": "agent",
+    "task": "/root/qualification_audit",
+    "human_review": false,
+    "table_authorship_conflict_unchanged": true
+  },
+  "inputs": {
+    "tools/document_information_loss.py": {
+      "git_blob": "f48d9fe71e2defa195b545d19f477a4f91727a4f",
+      "sha256": "d731ecb873e6ef1cacfc2ef1426511fe94455492bf5b77e38700c6a84f164761"
+    },
+    "tests/test_document_information_loss.py": {
+      "git_blob": "d5e95fdc8d642b34bae6e77107f27dca11a2def0",
+      "sha256": "5671fc8489939f049282a487f800f520f59760a11e325018546754b0f41f880d"
+    },
+    "tools/faw08_d1_extraction.py": {
+      "git_blob": "d955035f90d4dff8254799229dc600afea7fdd52"
+    },
+    "tools/timeline_linkage.py": {
+      "git_blob": "0ce171b2ad3200250443431f7e21d224da007585"
+    },
+    "tools/faw09_d2_timeline.py": {
+      "git_blob": "4e689a9145e1b25fc68b521aa052508d078f195b"
+    },
+    "tools/evidence_core.py": {
+      "git_blob": "e2e6b61d5217b30023f48009e98c30b578a63b36"
+    },
+    "tools/json_shapes.py": {
+      "git_blob": "28e4f7f93deb7ebbdd806e9d37c547d385f99740"
+    }
+  },
+  "verdict": "accepted_for_stated_development_scope",
+  "blocking_findings": [],
+  "resolutions": [
+    {
+      "id": "EI-01",
+      "status": "resolved",
+      "change": "Reading order is scored only when the multiset of D1 context signatures is unchanged. Content changes yield null and context_content_changed; missing contexts and unavailable derived context have separate reasons.",
+      "test": "test_content_change_does_not_become_a_reading_order_error",
+      "independent_observation": {
+        "reference": "[Patient A] received 5 mg.\n[Patient B] received 2 mg.",
+        "derived": "[Patient A] received 6 mg.\n[Patient B] received 2 mg.",
+        "reading_order_preserved": null,
+        "reading_order_unavailable_reason": "context_content_changed"
+      },
+      "scope_limit": "This is ordering among unchanged recognised D1 context signatures, not all page content or original document layout."
+    },
+    {
+      "id": "EI-02",
+      "status": "resolved",
+      "change": "The zero-reference-pair path now measures supported derivative pairs. Unavailable or ambiguous derivative/reference identities expose introduced_pairs as null.",
+      "test": "test_new_relation_is_counted_when_reference_has_no_pairs",
+      "independent_observations": [
+        {
+          "reference": "Administrative checklist completed.",
+          "derived": "[RN A] performed \"first\" at 2024-04-14T09:00+00:00.\n[RN A] performed \"second\" at 2024-04-14T10:00+00:00.",
+          "reference_pairs": 0,
+          "introduced_pairs": 1
+        },
+        {
+          "reference": "[RN A] performed \"first\" at 2024-04-14T09:00+00:00.\n[RN A] performed \"second\" at 2024-04-14T10:00+00:00.",
+          "derived": "[RN A] performed \"first\" at 2024-04-14T09:00+00:00.\n[RN A] performed \"first\" at 2024-04-14T09:00+00:00.",
+          "status": "derived_identity_ambiguous",
+          "unscorable_pairs": 1,
+          "introduced_pairs": null
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "python": "3.12.16",
+    "status": "observed",
+    "original_checkout_modified": false,
+    "method": "Fetched the exact two files at reviewed_commit. Verified their Git blob identities before writing temporary copies, loaded the source copy as tools.document_information_loss in a fresh Python process, and ran pytest on the exact copied test file against the unchanged repository D1/D2 dependencies. Temporary copies were deleted on exit.",
+    "original_test_suite": {
+      "passed": 35,
+      "failed": 0,
+      "exit_code": 0,
+      "elapsed_seconds": 0.76
+    },
+    "additional_reviewer_assertions": {
+      "passed": 3,
+      "failed": 0
+    },
+    "retained_nonqualifying_attempt": "Before isolated execution, the shared checkout still contained older source a939d30b05da3cc1fc7c4c124b4d3359d2fb994f and tests 6f72ed5b63be7758964c80b6622f625ea3c90657. Their 33-test run passed, but the new-field probe raised KeyError. Those observations are not counted as verification of ef9eb562.",
+    "extraction_or_model_calls": 0
+  },
+  "unchanged_assessment": "The metadata-only data audit conclusions and explicit payload/training-overlap/licence limitations remain supported as assessed in the initial review.",
+  "abstentions": [
+    "Authored table implementation still requires a different acceptance reviewer.",
+    "This review does not establish pinned upstream DocLang deserialization, model extraction accuracy, OCR support, handwriting support, laptop or free public runner qualification.",
+    "No public image/annotation document payload is newly admitted by this review.",
+    "Reference-parser retention is not clinical accuracy or completeness of clinical-information measurement.",
+    "Repository-wide strict checks and hosted Quality gates are separate from this targeted review."
+  ],
+  "correlation_limits": "Same model family, shared task history and tools; separate agent execution and source review do not establish independent human or statistical validation."
+}

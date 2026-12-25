@@ -60,6 +60,19 @@ def _bounded(value: object, depth: int = 0) -> int:
     return total
 
 
+def comparison_fingerprint(manifest: object) -> str:
+    """Apply the native raw-JSON budget before hashing a nested manifest.
+
+    This identity does not prove a prior freeze or validate domain references;
+    the consuming adapter still binds an external design and calls the scorer.
+    """
+    try:
+        _bounded(manifest)
+        return fingerprint(manifest)
+    except (KeyError, TypeError, ValueError, UnicodeError, RecursionError, OverflowError):
+        raise ValueError(_ERROR) from None
+
+
 def _record(value: object, fields: set[str]) -> JsonObject:
     kind = type(value)
     if kind is not dict:

@@ -1,0 +1,148 @@
+{
+  "schema_version": "track12-agent-safety-privacy-review-1.0",
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane client date",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 316,
+  "role": "safety_privacy",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "class": "agent_peer_review",
+    "model_session_label": "GPT-6 Astra Pro",
+    "exact_model_revision": "unavailable",
+    "independent_human_or_clinical_review": false
+  },
+  "instructions": {
+    "scope": "Independently inspect exact CAW17 source, source-to-native privacy boundary, synthetic authority, parser and resource limits, all planned outcomes, noninterference and attribution; no author edits, raw clinical data, native replay, merge or integration.",
+    "method": "Ponytail full; reuse-first; full source/test/fixture/contract reading and bounded primary-source verification."
+  },
+  "reviewed_head": "a393b149fa4df11f19cd912e3039ff3f7c926af1",
+  "reviewed_tree": "f9eda74d2118028602175c88e11642fa3e6e6aca",
+  "stacked_base": "b149f0273379852c51336615592400a3e4a2b2bf",
+  "bindings": {
+    "source": {
+      "path": "tools/cognitive_autopsy_rust4pm.py",
+      "git_blob": "2cbf6d0c62431bbde9611772aee916716b60f0ab",
+      "sha256": "92f5ae50d5336028a1487fc72914b92d70221042bdcd8e38a707fea7f5f382df"
+    },
+    "tests": {
+      "path": "tests/test_cognitive_autopsy_rust4pm.py",
+      "git_blob": "946ef9347d90915c825ca5404ccb42bbc6ba61cc"
+    },
+    "fixture": {
+      "path": "tests/fixtures/cognitive_autopsy_rust4pm_controls.json",
+      "git_blob": "b2a3dfbf1edc1bcb013d1700cf84ea295a3c62ff"
+    },
+    "contract": "9c23c54eb38d61da493faaeff917cb51620ac7d3",
+    "context": "278a827078a65b4c00ae81f912c8cc13a12625da",
+    "validation": "9fed19250f48bab5fa5df4e0a0c456960c756699",
+    "native_controls": "f757a0e9277f6885c08159f918f32f887a15120c",
+    "artifact_profile": "02e3d419cb52c48d46aced5a578a61a66c3aaf71",
+    "declared_cargo_inventory": "90ad67f2cd66cfb87cbc1902375b55873f0a16f7",
+    "inherited_projection_source": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+    "upstream_reference": {
+      "repository": "aarkue/r4pm",
+      "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+      "path": "tests/test_conformance.py",
+      "git_blob": "db0e41dfe49482a0d94390facf699f0497a48360"
+    },
+    "upstream_and_retained_mit_license": "05abd0e0de76f431d3194f39572062d883ff3c90"
+  },
+  "reviewer_actions": [
+    "Read complete exact adapter, tests, fixture, contract, context, README, inherited CAW16 source and shared JSON guards.",
+    "Read artifact profile, declared Cargo inventory metadata/count and every native-control outcome, projection status and denominator; read final validation commands/outcomes and retained failure dispositions.",
+    "Independently fetched and read exact upstream handmade_net source and MIT notice; reference topology and preserved notice agree.",
+    "Inspected complete compare from exact stacked base: fourteen added files, no modified inherited implementation, dependency, quality-policy or frozen-study file.",
+    "No local source edits, native import/call, binary acquisition, corpus acquisition, raw clinical data read, test-suite rerun or source-to-wheel attestation performed by reviewer."
+  ],
+  "checks": [
+    {
+      "area": "source_visibility_and_binding",
+      "result": "pass_with_scope",
+      "basis": "The existing CAW16 consumer replays D3 and binds all visible event annotations. Empty, unresolved, inconsistent or uncertain projections do not reach native alignment. The native request has only fixed net, bounded ordered activities and options; source text, recipient/cutoff, source fingerprints and expected outcomes remain controller data."
+    },
+    {
+      "area": "reference_and_authority",
+      "result": "pass_with_scope",
+      "basis": "One fixed published synthetic topology is used; no model is discovered from the controls and no arbitrary-model admission exists. Caller-declared activity/occurrence labels remain declarations. Positive cost means deviation from this reference and cannot become a clinical error, causation or optimal-action judgment."
+    },
+    {
+      "area": "native_boundary",
+      "result": "pass_with_explicit_limits",
+      "basis": "Explicit runtime guards validate version, variant, callable presence, bounded native file read and pinned digest before binding invocation. Native input has at most sixteen source-bound activities of at most128 characters, one thread, <=10000 states,16 MiB search budget and no retry. Output shape/indices/labels/unit move costs and bounded characters/moves are checked without a second process engine."
+    },
+    {
+      "area": "privacy_and_failures",
+      "result": "pass_with_scope",
+      "basis": "No raw exception message or runtime path is returned in attempt receipts. Invalid source binding returns an opaque invalid_input receipt. Runtime absence/mismatch, resource failure and malformed engine result remain distinct; no missing or failed trace becomes an empty perfect alignment. Full retained source receipts are controller artifacts and require the existing data boundary."
+    },
+    {
+      "area": "complete_attempt_denominators",
+      "result": "pass_with_scope",
+      "basis": "All six frozen controls remain in the published observation list: three aligned, one resource-limit, one unsupported-order and one runtime-unavailable; four binding invocations. Malformed envelope/resource parameters reject before receipt and the contract explicitly requires the outer planned ledger to retain those slots."
+    },
+    {
+      "area": "scope_noninterference",
+      "result": "pass",
+      "basis": "Exact compare adds only the CAW17 consumer, fixture/tests, narrow context/contract and receipts on unchanged CAW16 base. No PR289-291 experiment, new model call, clinical corpus, project dependency, integration or repository protection change is introduced."
+    }
+  ],
+  "author_observed_validation": {
+    "observer": "/root/support",
+    "reviewer_reran": false,
+    "focused_tests": {
+      "passed": 38,
+      "pytest_seconds": 0.62,
+      "branch_inclusive_coverage_percent": 94.85714285714286
+    },
+    "strict": {
+      "tool": "basedpyright",
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "exit_code": 0
+    },
+    "scoped_tools": "Ruff format/check, ty with actual environment, project-configured production Bandit and Vulture80 exit0",
+    "native": {
+      "planned": 6,
+      "aligned": 3,
+      "binding_calls": 4,
+      "costs": [
+        0,
+        1,
+        1
+      ],
+      "resource_limit": 1,
+      "unsupported_projection": 1,
+      "runtime_unavailable": 1,
+      "all_frozen_expectations_met": true
+    },
+    "classification": "Author-observed retained evidence, not reviewer execution or a clinical/scientific performance estimate."
+  },
+  "findings": [],
+  "severity_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "disagreements": [],
+  "abstentions": [
+    "Independent qualification of native binary/source equivalence, realized transitive dependency closure and full transitive licence audit.",
+    "Whole-process memory or wall-clock guarantees, secure import sandboxing and hostile local Python environment protection.",
+    "Independent Petri-net token replay, search optimality, uncertainty conformance and clinical reference validity.",
+    "Full receiving repository/platform CI and independent human/clinical validation."
+  ],
+  "limitations": [
+    "Python package initialization precedes binary verification. The contract correctly describes the acquisition-verified local wheel route rather than a tamper-proof loader.",
+    "16 MiB is the upstream search budget, not total process/import memory; no hard deadline or isolation is supplied. The frozen outer plan must retain interrupted unfinished attempts.",
+    "Result validation binds witness shape, source indices, labels and costs; it is not an independent replay or proof of optimality.",
+    "Complete source Cargo.lock entry count is492, but compiled membership and transitive licences remain explicitly unverified.",
+    "This reviewer previously reviewed CAW16 and other Track12 artifacts; the agents share context/model family. This is not independent human validation.",
+    "The reviewer did not inspect actual wheel bytes or rerun38tests/six native controls."
+  ],
+  "disposition": "No unresolved safety/privacy source finding for this exact narrow synthetic qualification. Accept for this role only; preserve all stated scientific, dependency, clinical, receiving and authority holds.",
+  "author_changes_by_reviewer": false
+}

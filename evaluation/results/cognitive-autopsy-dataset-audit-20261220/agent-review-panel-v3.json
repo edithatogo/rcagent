@@ -1,0 +1,104 @@
+{
+  "schema_version": "track12-dataset-agent-panel-3.0",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 300,
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewed_source_revision": "226fce6912597c0f0c223f38ff396d0ebc3cb234",
+  "reviewed_source_tree": "dd4c8d734b6df96f05e8c5336c693aecbe7aeea7",
+  "source_scope": "Versioned original-author MEDEC-MS audit output preservation and concrete typing; no additional corpus acquisition, model or frozen-study execution.",
+  "source_blob": "72e9f5efc3aefa089f0e84a81b9927f8fb68b744",
+  "test_blob": "0cae4580fe637027217eae7b8d891a4d9859a881",
+  "validation_blob": "be62f1b7cb1fbab8585d9c8719a7e8a61bc920c8",
+  "audit_receipt_blob": "22d08a5783313b0056cf78e4868e09922e782174",
+  "historical_panel": "agent-review-panel.json",
+  "historical_panel_blob": "daa46f89c61ce48c7f16b615d3e1ed76f0790368",
+  "historical_v1_v2_sources_and_receipts_unchanged": true,
+  "members": [
+    {
+      "role": "acceptance_contract",
+      "agent": "/root",
+      "receipt": "agent-review-acceptance-v3.json",
+      "original_blob_sha": "6d0fa1ebe96492ea3eafd657961adc311e70a2c9"
+    },
+    {
+      "role": "evidence_integrity",
+      "agent": "/root/support",
+      "receipt": "agent-review-evidence-integrity-v3.json",
+      "original_blob_sha": "8716c889ff37996e8ed42b76090e804b7fb72c68"
+    },
+    {
+      "role": "safety_privacy",
+      "agent": "/root/scoring",
+      "receipt": "agent-review-safety-privacy-v3.json",
+      "original_blob_sha": "bf5a85d2db0f7ed0852037eaac3cd6bcb631c2e9"
+    }
+  ],
+  "original_receipt_publication": "All three attributed reviewer blobs are referenced verbatim, not rewritten. Earlier v1/v2 review blobs remain unchanged.",
+  "model_revisions": "Unavailable/not exposed; no model revision inferred.",
+  "independence": "Three-role agent review, not independent human adjudication. Shared context and the related PR311 output-boundary design can correlate errors; the safety reviewer explicitly discloses related authorship.",
+  "findings": [
+    {
+      "id": "DATA-SP-02",
+      "severity": "P2",
+      "status": "resolved",
+      "resolution": "Explicit new destination outside repository, mkdir0700, O_EXCL0600 fixed files and final complete source recheck before output."
+    },
+    {
+      "id": "STRICT-V3",
+      "status": "resolved",
+      "resolution": "Concrete container/function types, named execution mapping and unused binding repair; final unchanged-project two-file check has zero errors/warnings/information."
+    }
+  ],
+  "prior_findings_resolved": [
+    "DATA-EI-01 optimized runtime guards",
+    "DATA-AC-01 pre-allocation source read bound"
+  ],
+  "disagreement": [],
+  "unresolved_scoped_source_findings": [],
+  "author_execution": {
+    "guard_tests_normal": {
+      "passed": 9,
+      "seconds": 0.59
+    },
+    "guard_tests_optimized": {
+      "passed": 9,
+      "seconds": 1.26
+    },
+    "scoped_tools": "Ruff check/format, ty, Bandit and Vulture confidence80 exit0",
+    "strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "seconds": 1.858
+    },
+    "complete_optimized_replay": {
+      "rows": 2189,
+      "exit_code": 0,
+      "seconds": 0.9032395770000221,
+      "aggregate_equal_except_script_digest": true,
+      "both_inventory_hashes_equal": true,
+      "old_source_and_three_artifacts_unchanged": true
+    }
+  },
+  "test_evidence_limits": [
+    "Test-first missing-module collection error is retained as such, not a behavioral failure of v2.",
+    "Initial formatting-overlapped test run is explicitly excluded from exact-source acceptance evidence.",
+    "No full-script unit coverage percentage, full repository/platform/mutation or hosted pass is inferred."
+  ],
+  "retained_scientific_limits": [
+    "Original-author and corrected HF MS conditions remain separate.",
+    "180 correction reconstruction differences, two numbering anomalies and 336 continuation-line rows remain unmodified.",
+    "460 masked-context candidate pairs are curation metadata, not authoritative families or predictor inputs.",
+    "Authoritative MedQA parent linkage, discrepancy policy, family-aware held-out checks and task-specific reference qualification remain prerequisites.",
+    "No clinical/UW/HDC or held-out payload acquisition, model run, ethics change, merge or integration."
+  ],
+  "disposition": "Three-role review accepts the exact scoped v3 output-boundary and typing repair; original ingestion evidence is preserved. Collection/evaluation/split/model admission and full receiving remain held.",
+  "reviewer_execution": {
+    "evidence_integrity": "Independent exact source hashing and annotation-normalized AST structural comparison, chunk3cdf61 exit0; no v3 tests or raw CSV replay.",
+    "acceptance": "Static exact-file acceptance only; author execution attributed separately.",
+    "safety_privacy": "Static exact-file safety review only; related PR311 authorship/design disclosed."
+  }
+}

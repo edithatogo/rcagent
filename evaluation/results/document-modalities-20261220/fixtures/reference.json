@@ -1,0 +1,319 @@
+{
+  "schema_version": "document-modalities-reference-1.0",
+  "data_class": "authored-synthetic-visible-development",
+  "unique_pages": 4,
+  "authored_style_families": 1,
+  "pdf_canvas": [
+    512,
+    512
+  ],
+  "page_render_scale": 2,
+  "page_image_pixels": [
+    1024,
+    1024
+  ],
+  "font": "Helvetica/WinAnsiEncoding; 11 canvas units",
+  "text_view": "Literal field UTF-8; LF separates complete clauses/rows. No post-output repair.",
+  "cases": [
+    {
+      "id": "native-prose",
+      "modality": "native-text",
+      "reference_text": "[Patient A] received 5 mg on 2026-12-20.\n[Patient B] did not receive 2 g on 2026-12-21.\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+      "drawing": [
+        {
+          "x": 24,
+          "y": 460,
+          "text": "[Patient A] received 5 mg on 2026-12-20."
+        },
+        {
+          "x": 24,
+          "y": 420,
+          "text": "[Patient B] did not receive 2 g on 2026-12-21."
+        },
+        {
+          "x": 24,
+          "y": 360,
+          "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00."
+        },
+        {
+          "x": 24,
+          "y": 320,
+          "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00."
+        }
+      ],
+      "font_size": 11
+    },
+    {
+      "id": "image-only",
+      "modality": "synthetic-image-only-scan",
+      "reference_text": "[Patient A] received 5 mg on 2026-12-20.\n[Patient B] did not receive 2 g on 2026-12-21.\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+      "drawing": [
+        {
+          "x": 24,
+          "y": 460,
+          "text": "[Patient A] received 5 mg on 2026-12-20."
+        },
+        {
+          "x": 24,
+          "y": 420,
+          "text": "[Patient B] did not receive 2 g on 2026-12-21."
+        },
+        {
+          "x": 24,
+          "y": 360,
+          "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00."
+        },
+        {
+          "x": 24,
+          "y": 320,
+          "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00."
+        }
+      ],
+      "font_size": 11
+    },
+    {
+      "id": "mixed-page",
+      "modality": "native-first-two-lines-plus-raster-last-two-lines",
+      "reference_text": "[Patient A] received 5 mg on 2026-12-20.\n[Patient B] did not receive 2 g on 2026-12-21.\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+      "drawing": [
+        {
+          "x": 24,
+          "y": 460,
+          "text": "[Patient A] received 5 mg on 2026-12-20."
+        },
+        {
+          "x": 24,
+          "y": 420,
+          "text": "[Patient B] did not receive 2 g on 2026-12-21."
+        },
+        {
+          "x": 24,
+          "y": 360,
+          "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00."
+        },
+        {
+          "x": 24,
+          "y": 320,
+          "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00."
+        }
+      ],
+      "font_size": 11
+    },
+    {
+      "id": "literal-table",
+      "modality": "native-literal-table-plus-two-event-clauses",
+      "reference_text": "Subject\tDose\tUnit\tDate\tAssertion\n[Patient A]\t5\tmg\t2026-12-20\treceived\n[Patient B]\t2\tg\t2026-12-21\tdid not receive\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+      "drawing": [
+        {
+          "x": 24,
+          "y": 460,
+          "text": "Subject"
+        },
+        {
+          "x": 150,
+          "y": 460,
+          "text": "Dose"
+        },
+        {
+          "x": 190,
+          "y": 460,
+          "text": "Unit"
+        },
+        {
+          "x": 230,
+          "y": 460,
+          "text": "Date"
+        },
+        {
+          "x": 335,
+          "y": 460,
+          "text": "Assertion"
+        },
+        {
+          "x": 24,
+          "y": 428,
+          "text": "[Patient A]"
+        },
+        {
+          "x": 150,
+          "y": 428,
+          "text": "5"
+        },
+        {
+          "x": 190,
+          "y": 428,
+          "text": "mg"
+        },
+        {
+          "x": 230,
+          "y": 428,
+          "text": "2026-12-20"
+        },
+        {
+          "x": 335,
+          "y": 428,
+          "text": "received"
+        },
+        {
+          "x": 24,
+          "y": 396,
+          "text": "[Patient B]"
+        },
+        {
+          "x": 150,
+          "y": 396,
+          "text": "2"
+        },
+        {
+          "x": 190,
+          "y": 396,
+          "text": "g"
+        },
+        {
+          "x": 230,
+          "y": 396,
+          "text": "2026-12-21"
+        },
+        {
+          "x": 335,
+          "y": 396,
+          "text": "did not receive"
+        },
+        {
+          "x": 24,
+          "y": 340,
+          "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00."
+        },
+        {
+          "x": 24,
+          "y": 300,
+          "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00."
+        }
+      ],
+      "font_size": 11,
+      "table": {
+        "rows": 3,
+        "columns": 5,
+        "cells": [
+          {
+            "row": 0,
+            "column": 0,
+            "text": "Subject",
+            "authoring_x": 24,
+            "authoring_baseline_y": 460
+          },
+          {
+            "row": 0,
+            "column": 1,
+            "text": "Dose",
+            "authoring_x": 150,
+            "authoring_baseline_y": 460
+          },
+          {
+            "row": 0,
+            "column": 2,
+            "text": "Unit",
+            "authoring_x": 190,
+            "authoring_baseline_y": 460
+          },
+          {
+            "row": 0,
+            "column": 3,
+            "text": "Date",
+            "authoring_x": 230,
+            "authoring_baseline_y": 460
+          },
+          {
+            "row": 0,
+            "column": 4,
+            "text": "Assertion",
+            "authoring_x": 335,
+            "authoring_baseline_y": 460
+          },
+          {
+            "row": 1,
+            "column": 0,
+            "text": "[Patient A]",
+            "authoring_x": 24,
+            "authoring_baseline_y": 428
+          },
+          {
+            "row": 1,
+            "column": 1,
+            "text": "5",
+            "authoring_x": 150,
+            "authoring_baseline_y": 428
+          },
+          {
+            "row": 1,
+            "column": 2,
+            "text": "mg",
+            "authoring_x": 190,
+            "authoring_baseline_y": 428
+          },
+          {
+            "row": 1,
+            "column": 3,
+            "text": "2026-12-20",
+            "authoring_x": 230,
+            "authoring_baseline_y": 428
+          },
+          {
+            "row": 1,
+            "column": 4,
+            "text": "received",
+            "authoring_x": 335,
+            "authoring_baseline_y": 428
+          },
+          {
+            "row": 2,
+            "column": 0,
+            "text": "[Patient B]",
+            "authoring_x": 24,
+            "authoring_baseline_y": 396
+          },
+          {
+            "row": 2,
+            "column": 1,
+            "text": "2",
+            "authoring_x": 150,
+            "authoring_baseline_y": 396
+          },
+          {
+            "row": 2,
+            "column": 2,
+            "text": "g",
+            "authoring_x": 190,
+            "authoring_baseline_y": 396
+          },
+          {
+            "row": 2,
+            "column": 3,
+            "text": "2026-12-21",
+            "authoring_x": 230,
+            "authoring_baseline_y": 396
+          },
+          {
+            "row": 2,
+            "column": 4,
+            "text": "did not receive",
+            "authoring_x": 335,
+            "authoring_baseline_y": 396
+          }
+        ],
+        "row_reference": [
+          "Subject\tDose\tUnit\tDate\tAssertion",
+          "[Patient A]\t5\tmg\t2026-12-20\treceived",
+          "[Patient B]\t2\tg\t2026-12-21\tdid not receive"
+        ],
+        "reference_separator_convention": "One tab between literal cells; newline between rows; no inferred cell geometry."
+      }
+    }
+  ],
+  "new_docling_or_vlm_calls": 0,
+  "limits": [
+    "Image-only is an authored raster embedded in PDF, not an observed physical scan.",
+    "No handwriting, photographs, general layouts, clinical records or held-out family.",
+    "Table anchors are source-authoring positions, not verified glyph boxes; table structure inference is not scored."
+  ]
+}

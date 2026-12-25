@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.6.0
+rootdir: /workspace/scratch/bafdbfd77386/rcagent
+configfile: pyproject.toml
+plugins: hypothesis-6.170.28, cov-7.1.0, gremlins-1.13.2
+collected 39 items / 36 deselected / 3 selected
+
+tests/test_timeline_analysis.py FFF                                      [100%]
+
+=================================== FAILURES ===================================
+_________ test_integer_resource_extrema_keep_the_admitted_exact_count __________
+
+    def test_integer_resource_extrema_keep_the_admitted_exact_count() -> None:
+        exact = 2**53 + 1
+        result = summarise_resources([resource("a", "completed", 1, exact, exact)])
+        for field in ("peak_rss_bytes", "generated_tokens"):
+            assert obj(result[field])["minimum"] == exact
+            assert obj(result[field])["maximum"] == exact
+>           assert obj(result[field])["p50"] == exact
+E           assert 9007199254740992.0 == 9007199254740993
+
+tests/test_timeline_analysis.py:242: AssertionError
+______ test_large_integer_quantiles_remain_within_observed_range[values0] ______
+
+values = (9007199254740993, 9007199254740993)
+
+    @pytest.mark.parametrize("values", [(2**53 + 1, 2**53 + 1), (2**63 - 2, 2**63 - 1)])
+    def test_large_integer_quantiles_remain_within_observed_range(values: tuple[int, int]) -> None:
+        result = summarise_resources(
+            [resource(str(i), "completed", 1, value, value) for i, value in enumerate(values)]
+        )
+        for field in ("peak_rss_bytes", "generated_tokens"):
+            for key in ("p50", "p95"):
+                estimate = obj(result[field])[key]
+                assert isinstance(estimate, (int, float))
+>               assert min(values) <= estimate <= max(values)
+E               assert 9007199254740993 <= 9007199254740992.0
+E                +  where 9007199254740993 = min((9007199254740993, 9007199254740993))
+
+tests/test_timeline_analysis.py:255: AssertionError
+______ test_large_integer_quantiles_remain_within_observed_range[values1] ______
+
+values = (9223372036854775806, 9223372036854775807)
+
+    @pytest.mark.parametrize("values", [(2**53 + 1, 2**53 + 1), (2**63 - 2, 2**63 - 1)])
+    def test_large_integer_quantiles_remain_within_observed_range(values: tuple[int, int]) -> None:
+        result = summarise_resources(
+            [resource(str(i), "completed", 1, value, value) for i, value in enumerate(values)]
+        )
+        for field in ("peak_rss_bytes", "generated_tokens"):
+            for key in ("p50", "p95"):
+                estimate = obj(result[field])[key]
+                assert isinstance(estimate, (int, float))
+>               assert min(values) <= estimate <= max(values)
+E               assert 9.223372036854776e+18 <= 9223372036854775807
+E                +  where 9223372036854775807 = max((9223372036854775806, 9223372036854775807))
+
+tests/test_timeline_analysis.py:255: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_timeline_analysis.py::test_integer_resource_extrema_keep_the_admitted_exact_count
+FAILED tests/test_timeline_analysis.py::test_large_integer_quantiles_remain_within_observed_range[values0]
+FAILED tests/test_timeline_analysis.py::test_large_integer_quantiles_remain_within_observed_range[values1]
+======================= 3 failed, 36 deselected in 0.43s =======================

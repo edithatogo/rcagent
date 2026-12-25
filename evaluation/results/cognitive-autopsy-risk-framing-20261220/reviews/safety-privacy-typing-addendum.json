@@ -1,0 +1,40 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "caw13-risk-framing-safety-privacy-20261220-strict",
+  "prior_review_blob_sha": "70eefe48191121b0dee12d05c76f3c940372a3ad",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 304,
+  "reviewed_head_sha": "c9c4944e808618b539457085d39500cff73a3fa9",
+  "role": "safety_privacy",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false
+  },
+  "instructions": "Inspect strict-typing changes to the existing object/list guards; preserve prior scope and execution attribution.",
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_risk_framing.py",
+      "blob_sha": "8f44693c3844186f32052db1f8d53f63dd8e9041"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_risk_framing.py",
+      "blob_sha": "d058e5d818c5134771dfe58ec94a1fbf31688293"
+    }
+  ],
+  "observation": "Existing is_object/is_array guards now narrow before exact-type checks, and the supplied observation list has an explicit list[object] annotation. Exact dictionary fields, exact list type, maximum four observations and all downstream bindings remain enforced. No arithmetic, producer projection, authority, denominator or data scope change.",
+  "findings": [],
+  "disagreement": [],
+  "tests": {
+    "source_inspected": true,
+    "executed_by_reviewer": false,
+    "attribution": "Reported 36 tests and coverage/static results remain separately attributed to root execution."
+  },
+  "abstention": "Prior empirical, clinical, population, action-optimality and unobserved-execution abstentions remain. Pending strict/hosted gates are not closed by this static addendum.",
+  "disposition": "No new safety/privacy finding; prior scoped static acceptance extends to this exact source.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/dataset_admission",
+    "cryptographic_signature": false
+  }
+}

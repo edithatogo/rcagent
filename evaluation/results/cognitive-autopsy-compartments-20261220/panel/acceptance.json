@@ -1,0 +1,70 @@
+{
+  "schema_version": "caw12-compartments-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root",
+    "model_revision": "not_exposed",
+    "authorship": "Assigned bounded scope and reviewed contracts/source/tests; did not author compartments implementation."
+  },
+  "reviewed_revision": "cfb0688523d663100a27bc88905c2924391fd442",
+  "reviewed_tree": "be08d33fac97186f338d85b43a7bebff42bac999",
+  "input_blobs": {
+    "tools/cognitive_autopsy_compartments.py": "b463060d90b11bcaf91a3eb986a1350886b5e55c",
+    "tests/test_cognitive_autopsy_compartments.py": "dddd7d2df623f592b76af4195ae0e5a6fb96b8ed",
+    "conductor/research/cognitive-autopsy/caw12-compartments-contract.md": "14745f282d85cf69a295f7b7ca67b5f9446085cd"
+  },
+  "instructions": "Assess conservative retrospective A, A+B and A+B+C preparation against existing D3 and six-cell CAW12 condition preparation, preserving original available evidence, all planned attempts and protected work.",
+  "method": "Inspected full exact source, matching tests and contract, author-observed test/coverage/check evidence, and independent evidence-integrity and safety reviews. Root did not rerun the focused suite at this revision.",
+  "findings": [],
+  "acceptance_observations": [
+    "Existing D3 decision packet and the protected PR291 six-cell condition preparation are reused. This PR is stacked on PR291 and does not modify its frozen preparation.",
+    "Original at-decision A view stays exact in all conditions; later cutoff is only used for separately identified retrospective B and C evidence.",
+    "Appraisal source entitlement is excluded from A+B replay; a source/version mixing appraisal and non-appraisal evidence rejects rather than silently leaking later judgment.",
+    "Later replay that removes or changes an A event, its clocks or identity rejects; ordinary later events must match the full-versus-no-appraisal replay.",
+    "Cross-compartment relations and amendments reject when they cannot be faithfully represented; retained partial-order information is not silently linearised.",
+    "Producer payloads carry evidence view and input fingerprint while controller receipts retain condition/family/slot/namespace labels.",
+    "Identical A inputs remain identical across applicable conditions. The implementation does not invent hidden after-versus-unknown labels to distinguish identical evidence.",
+    "Every six-cell preparation produces 18 A/AB/ABC slots per fixture, including explicit unattempted states; no model execution or verified cache/session isolation is implied.",
+    "Synthetic and limited source-version boundary assumptions are declared. Mixed-source real HDC text still needs a separately qualified span projection."
+  ],
+  "executed_evidence": {
+    "author_observed": {
+      "missing_module_red_exit_code": 2,
+      "final_passed": 21,
+      "final_seconds": 4.89,
+      "combined_coverage_percent": 94.07407407407408,
+      "covered_statements": 97,
+      "statements": 101,
+      "covered_branches": 30,
+      "branches": 34,
+      "ruff": 0,
+      "format": 0,
+      "ty": 0,
+      "bandit": 0,
+      "vulture": 0
+    },
+    "author_observed_preparation": {
+      "planned_slots": 18,
+      "unattempted_slots": 18,
+      "distinct_producer_inputs": 14,
+      "model_calls": 0
+    },
+    "strict_basedpyright": "pending correct public launcher execution; no pass asserted",
+    "hosted_required_gates": "pending/queued at reviewed head; no pass asserted"
+  },
+  "disagreement": [],
+  "abstentions": [
+    "No independently frozen field-level judgment rubric, selected method/run tuple or observed isolation exists for this new preparation; CAW12 empirical completion remains held.",
+    "No outcome-hindsight or availability-bias effect is inferred from preparation or tests.",
+    "No real HDC case-text/annotation snapshot, clinical adequacy or rights adjudication is established.",
+    "Strict typing and full current-head receiving gates remain necessary; no gate/configuration waiver."
+  ],
+  "disposition": "Acceptance review complete for the bounded retrospective preparation. No source-level findings. Engineering receiving and CAW12 empirical acceptance remain held on the explicit remaining prerequisites.",
+  "limitations": [
+    "Agent reviews can share correlated errors; not independent human or clinical validation.",
+    "Twenty-one software tests and eighteen prepared slots are distinct from independent scientific case counts."
+  ]
+}

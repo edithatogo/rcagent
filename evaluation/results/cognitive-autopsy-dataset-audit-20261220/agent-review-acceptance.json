@@ -1,0 +1,81 @@
+{
+  "schema_version": "caw-dataset-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root",
+    "model_revision": "not_exposed",
+    "authorship": "Reviewed audit artifacts and requested bounded-read hardening; did not author the audit scripts or guard tests."
+  },
+  "reviewed_revision": "70b0355d10b51ef6ce3bd9892888e1392a78481b",
+  "reviewed_tree": "5b4e6fbc3a5eba774d2ad8a2435e094608305d46",
+  "input_blobs": {
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v2.py": "1764a539f069adfb22117f5d00d877dacb061a1d",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train-v2.json": "60a332cee65f022e5e969e22c02e6861214551cd",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/test_audit_guard.py": "a4663357d267761fbcfafc69c3c722c7a7f1a8f7",
+    "upstream_MEDEC_README_at_e9173f861b39706946b6a127394992c00535b1e3": "992603531ae15d6bed4df5d92d7680a3b3210424"
+  },
+  "instructions": "Assess exact-source ingestion audit, provenance/access/licence decisions, all-row denominators, source grouping limitations, fail-closed input guards and distinction between acquisition and scientific admission. Preserve original audit history and HDC ethics; no clinical-data inference from fixtures.",
+  "method": "Read the original script and receipt, v2 source and receipt, guard tests, dataset PR changes and pinned upstream author README through the authorised GitHub connector. Inspected author execution evidence and independent evidence-integrity rerun. Root did not rerun the full CSV audit.",
+  "findings": [
+    {
+      "id": "DATA-EI-01",
+      "severity": "P2",
+      "status": "resolved",
+      "finding": "Original ingestion trust checks used runtime asserts, which disappear under Python -O.",
+      "resolution": "Versioned v2 uses explicit rejecting guards; unchanged original script and receipt remain historical. Wrong same-size and oversized synthetic files reject in normal and optimised Python."
+    },
+    {
+      "id": "DATA-AC-01",
+      "severity": "P2",
+      "status": "resolved",
+      "finding": "Input resource bounds must precede ingestion and content parsing.",
+      "resolution": "v2 checks exact expected stat size, performs a bounded expected-size-plus-one read, then checks exact byte length, SHA-256 and Git blob; final source recheck uses the same guards."
+    }
+  ],
+  "acceptance_observations": [
+    "Pinned public original MEDEC-MS training file is associated with exact author revision, byte size, SHA-256 and Git blob. Corrected Hugging Face mirror remains a separate unverified-payload candidate.",
+    "Author README identifies public MS release under CC BY 4.0 and a separately controlled UW portion. No UW data or gated acceptance was obtained by this work.",
+    "Receipt preserves all 2189 unique training records and separately reports 970 clean and 1219 error-labelled cases, reference checks, correction-reconstruction differences and numbering/continuation observations.",
+    "Candidate masked-context components are explicitly provisional: 460 two-member clean/error candidates plus 1269 singletons do not establish case-family independence or authorize train/test splitting.",
+    "Binary medical-error labels do not create three-way entailment gold labels. Dataset acquisition and ingestion audit do not assert calibration, model quality or semantic evaluation admission.",
+    "Other named datasets retain exact revision and documented licence, access, provenance, family-group or payload prerequisites instead of being bulk-admitted.",
+    "HDC inventory results describe a missing located authorised snapshot; parser fixtures are not represented as clinical cases, and existing ethics are preserved.",
+    "Public deliverables contain audit code, aggregate counts and digests, not the raw case-text download or private HDC location metadata.",
+    "Protected experiment PRs 289–291 were not changed or re-executed."
+  ],
+  "executed_evidence": {
+    "author_observed_tdd": {
+      "old_guard_tests_failed": 2,
+      "planned_guard_tests": 4,
+      "red_exit_code": 1,
+      "v2_passed": 4,
+      "v2_seconds": 0.451
+    },
+    "independent_evidence_integrity_observed": {
+      "v2_passed": 4,
+      "v2_seconds": 0.969
+    },
+    "author_observed_full_input": {
+      "optimised_python": true,
+      "exit_code": 0,
+      "rows": 2189,
+      "source_sha256": "abce3a65ec526cc092a394a0741dc2b667ca93b861f92127ca5b351bfe4a8a94",
+      "aggregate_and_inventory_digest_equivalence": "unchanged between recorded original and v2 except script identifier"
+    }
+  },
+  "disagreement": [],
+  "abstentions": [
+    "No independent root replay of the full CSV; author execution and independent synthetic guard replay remain separately attributed.",
+    "No clinical utility, expert label validity, fully resolved source-parent families or split-leakage admission.",
+    "Gated access, clinical BioScope portions and controlled UW release remain unauthorised for acquisition here.",
+    "No claim that an HDC snapshot does not exist outside the authorised sources searched."
+  ],
+  "disposition": "Acceptance review complete for the versioned ingestion audit; recorded source-level findings are resolved. Collection/evaluation/model-study admission stays held on documented provenance, grouping, correction-policy and task-mapping prerequisites.",
+  "limitations": [
+    "Agent review is not independent human adjudication or ethics approval.",
+    "The 2189 records are an ingestion denominator, not a count of independent scientific cases."
+  ]
+}

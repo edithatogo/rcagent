@@ -1,0 +1,95 @@
+{
+  "schema_version": "document-information-loss-software-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "sources": {
+    "tools/document_information_loss.py": {
+      "git_blob": "3ced03637de9e5fdf7f7da1e77e68341f03f31b5",
+      "sha256": "b2b199e3609b7cd4c93d6179aaa6ca57695d4e4128b34575acbbab16cabcd96d",
+      "bytes": 12461
+    },
+    "tests/test_document_information_loss.py": {
+      "git_blob": "0f9a295ee63525913365ff343452300e737ebc16",
+      "sha256": "3d0ad7c85a418b253a66ebbf37c64112cb8eccf2390bf5038cbcc79151dfcc67",
+      "bytes": 12177
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "executable_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "packages": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "ruff": "0.17.4",
+      "ty": "0.0.108",
+      "basedpyright": "1.40.2"
+    },
+    "source_tree_git_head": "585e231d85afa46f65151343ef48c006d8b2caa4"
+  },
+  "source_state": "Task-owned working tree files; exact tested blobs recorded independently of the older local Git HEAD.",
+  "green": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/rcagent-document-loss-final-coverage .venv/bin/python -m pytest tests/test_document_information_loss.py -q -o cache_dir=/tmp/rcagent-loss-pytest-cache --basetemp=/tmp/rcagent-loss-pytest-temp --cov=tools.document_information_loss --cov-branch --cov-report=term-missing --cov-fail-under=90",
+    "exit_code": 0,
+    "passed": 35,
+    "failed": 0,
+    "elapsed_seconds": 1.48,
+    "coverage": {
+      "statements": 146,
+      "missed": 2,
+      "branches": 58,
+      "partial_branches": 3,
+      "reported_percent": 97.55,
+      "required_percent": 90
+    }
+  },
+  "static_checks": [
+    {
+      "tool": "ruff check",
+      "result": "All checks passed!",
+      "exit_code": 0
+    },
+    {
+      "tool": "ruff format --check",
+      "result": "2 files already formatted",
+      "exit_code": 0
+    },
+    {
+      "tool": "ty check",
+      "result": "All checks passed!",
+      "exit_code": 0
+    },
+    {
+      "tool": "basedpyright",
+      "result": "0 errors, 0 warnings, 0 notes",
+      "exit_code": 0
+    }
+  ],
+  "independent_regressions": {
+    "probe_git_blob": "a11397bda03d38b62c00d56ddfca0d508393c284",
+    "red_receipt": "panel/acceptance-red-execution.json",
+    "green_receipt": "panel/acceptance-green-execution.json",
+    "source_review_commit": "ef9eb56235d0f7db32da60d89443b272228b8697",
+    "subsequent_delta": "Source Ruff formatting only; test adds an explicit int guard before comparing an object-typed byte count."
+  },
+  "retained_attempts": [
+    "Initial absent implementation caused pytest collection error; retained in tdd.json.",
+    "Initial implemented source: 21/23 tests passed; two tests exposed unchanged D1 rejection of Z-suffix clocks. Positive witnesses now use explicit offsets and a separate test retains that limitation.",
+    "Independent A1/A2 probes failed against exact 6a5535 source, then passed against exact ef9eb562 source; all original findings retained.",
+    "Initial post-fix 35 tests passed in 1.75 seconds; lint passed but format check and strict typing found one test assertion type issue. Both corrected before final repeat.",
+    "Executor transport and full-filesystem failures are setup/verification interruptions, not completed model or document attempts."
+  ],
+  "scope": {
+    "software_tests_only": true,
+    "model_calls": 0,
+    "clinical_records": 0,
+    "laptop_qualified": false,
+    "public_cpu_runner_qualified": false,
+    "repository_wide_gate": "separate_pending"
+  },
+  "limitations": [
+    "Reference parser retention is not authored clinical gold or clinical accuracy.",
+    "The 35 checks and two reviewer probes are not independent empirical document samples.",
+    "No model, OCR runtime, page rendering, data payload or geometric alignment is authenticated by these tests."
+  ]
+}

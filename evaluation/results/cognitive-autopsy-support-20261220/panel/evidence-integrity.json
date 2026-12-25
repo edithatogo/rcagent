@@ -1,0 +1,77 @@
+{
+  "schema_version": "caw09-evidence-integrity-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "class": "agent",
+    "role": "evidence-integrity",
+    "identity": "/root",
+    "model_revision": "not_exposed",
+    "authorship": "Coordinated scope and authored review findings; did not author support production code or tests."
+  },
+  "reviewed_revision": "e91c9c457632ae70f077a834329bf130e4d83da8",
+  "reviewed_tree": "6d640895916f08e1ad5291c4be8b000d0464ebd2",
+  "inputs": [
+    {
+      "path": "tools/cognitive_autopsy_support.py",
+      "blob_sha": "2ff55391934181974d901d8a8db2b32c01213faf",
+      "source_revision": "6d764aed7ec944e354c3fd14d3fe54e747dbff24"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_support.py",
+      "blob_sha": "8e2ab57cc942c62fd9198a4c94ae0287bb764613"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-support-20261220/validation-status.json",
+      "blob_sha": "f591fdd35370d4bfba03cada60ac2a89d1906469"
+    }
+  ],
+  "instructions": "Review source/citation/recipient/cutoff binding, three-way semantic claims, diagnostic control leakage, probability/calibration provenance, bounded processing and complete attempt accounting. Compare executed evidence with exact source and test bytes. Preserve protected PRs289–291; distinguish agent fixture checks from clinical or model evidence.",
+  "method": "Exact-revision source and test inspection through GitHub; root observed the first actual fixture failure; author-observed corrected61-test run and retained transcript reviewed separately. No independent semantic/model experiment performed.",
+  "findings": [
+    {
+      "id": "CAW09-EI-01",
+      "severity": "P2",
+      "finding": "A controlled assertion could be supported by an uncited matching visible event while the exact cited event was irrelevant.",
+      "resolution": "Baseline now requires at least one cited matching assertion while still inspecting all visible assertions for conflict; checked candidate cannot borrow uncited controlled support.",
+      "status": "resolved_by_source_and_regression_review",
+      "fixed_revision": "6d764aed7ec944e354c3fd14d3fe54e747dbff24"
+    },
+    {
+      "id": "CAW09-EI-02",
+      "severity": "P2",
+      "finding": "Counting raw UTF-8 bytes understated worst-case JSON escaping before canonical allocation.",
+      "resolution": "Budget accounts conservatively for sixfold escaping; repeated event projection has an aggregate cap before allocation.",
+      "status": "resolved_by_source_and_regression_review",
+      "fixed_revision": "6d764aed7ec944e354c3fd14d3fe54e747dbff24"
+    },
+    {
+      "id": "CAW09-EI-03",
+      "severity": "P2",
+      "finding": "The executed test fixture cited a raw timeline span without the evidence_id and verified fields added by D3 admission; exact matching correctly yielded insufficient.",
+      "resolution": "Fixture now obtains the exact public D3-admitted evidence. Production admission was not weakened. Corrected fixture blob is retained.",
+      "status": "resolved_observed_focused_tests",
+      "observed_result": "61 passed in3.10s; author tool observation and retained pytest transcript."
+    }
+  ],
+  "verified_by_inspection": [
+    "D3 packet is reproduced rather than trusted; full source-view equality and exact admitted citations bind claims.",
+    "Three-way controlled-language rules preserve conflict, unknown support and unsupported language as insufficient; these are source assertions, not truth.",
+    "Hypothesis-only, evidence-only and shuffled-evidence controls have distinct fingerprints and no original hidden source-view identity.",
+    "Supplied model probabilities must have exact three labels, finite normalized values, bound input/profile fingerprints and prespecified confidence and margin.",
+    "Profile and execution evidence are explicitly unverified; the adapter does not load a model, train, calibrate or choose a winner.",
+    "All planned claims remain in explicit attempt accounting, including missing attempts, failures, timeouts and abstentions.",
+    "No raw rejected citations or source content is echoed in boundary errors."
+  ],
+  "disagreement": [],
+  "abstentions": [
+    "Current-head strict lint, formatting, typing, branch-coverage and full repository gates have not yet completed; a61-test result alone does not satisfy them.",
+    "No empirical calibration, matched classical/encoder/neuro-symbolic comparison, human reference validation or clinical validity is established.",
+    "A declared synthetic view and declared profile do not themselves certify source rights or actual external execution."
+  ],
+  "disposition": "Scoped evidence-integrity review complete; all identified source/test findings resolved. Engineering acceptance remains held for missing strict validation and current-head CI.",
+  "limitations": [
+    "Reviewers are agents and can share errors. This is not independent human clinical review or statistical inter-rater evidence.",
+    "The tests are overlapping synthetic engineering checks, not independent scientific samples."
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "schema_version": "track12-corrected-ms-explicit-typing-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/scoring",
+  "prior_tested_reviewed_head": "851700477c209f219ca7200455c001f00c1c03a4",
+  "prior_published_head": "30761fd9f5f520429cce5f690d2e81e182557638",
+  "source_files": {
+    "audit_fixed_ms_train.py": {
+      "git_blob_sha": "c2e466e60df77e7d831d30bc33f14120b8b22031",
+      "sha256": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c"
+    },
+    "test_audit_fixed_ms_train.py": {
+      "git_blob_sha": "6615e958cd5dd329daaa1fc5038051527b48bb34",
+      "sha256": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+    }
+  },
+  "reason": "An explicit check of the related original-author audit exposed a shared missing-annotation risk. This follow-up explicitly checks these two research files under the unchanged repository strict project configuration and closes actual function/container/nested-shape diagnostics.",
+  "test_first": {
+    "source_and_tests_unchanged_at_failure": true,
+    "correct_project_baseline": "typing-history/strict-before.json",
+    "baseline_errors": 309,
+    "baseline_warnings": 0,
+    "baseline_seconds": 3.252,
+    "interpretation": "Observed strict-check failure before source changes; no newly invented behavioral test or runtime/model experiment."
+  },
+  "historical_checks": {
+    "initial_wrong_project_context": "typing-history/strict-initial-environment.json",
+    "with_stubs_and_wrong_project_context": "typing-history/strict-stubs-search-path.json",
+    "notes": "The first two runs used an external project root, causing import classification issues. They are retained, not relabelled as final diagnostics. Copying the unchanged base configuration/helper files into the actual local project root established the309-diagnostic baseline.",
+    "project_reconstruction": {
+      "chunk_id": "2cd820",
+      "wall_time_seconds": 0.000043263,
+      "exit_code": 0,
+      "original_token_count": 187,
+      "output": "{\"purpose\": \"Reconstruct unchanged project-root context for explicit local research-artifact checks; no repository config edits.\", \"files\": [{\"path\": \"pyproject.toml\", \"source_sha256\": \"c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483\", \"copied_sha256\": \"c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483\"}, {\"path\": \"tools/__init__.py\", \"source_sha256\": \"16063e5c75a32458029b1999c973a92e00c282a7df7ca270d5107e31bcd9ee5c\", \"copied_sha256\": \"16063e5c75a32458029b1999c973a92e00c282a7df7ca270d5107e31bcd9ee5c\"}, {\"path\": \"tools/json_shapes.py\", \"source_sha256\": \"85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5\", \"copied_sha256\": \"85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5\"}]}\n"
+    },
+    "first_annotated_strict": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--max-old-space-size=512",
+        "/workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js",
+        "--pythonpath",
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "--project",
+        "/tmp/rcagent-medec-fixed-validation/pyproject.toml",
+        "/tmp/rcagent-medec-fixed-validation/evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+        "/tmp/rcagent-medec-fixed-validation/evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py",
+        "--outputjson"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+      "source_sha256": {
+        "audit_fixed_ms_train.py": "5fa9be44880fb47b6b69802a225dd75092d3dffa9e6277fa83835e5f6eb47f71",
+        "test_audit_fixed_ms_train.py": "b5e6493ba3872bae53496a315357351ef9c8e9ba1c852b2229006d9dae329ab2"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 3.4166898800003764,
+      "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797771216048\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 2.848\n    }\n}\n",
+      "stderr": "",
+      "project_sha256": "c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483"
+    },
+    "ruff_before_import_sort": {
+      "chunk_id": "7d6a0f",
+      "wall_time_seconds": 0.000035106,
+      "exit_code": 1,
+      "original_token_count": 217,
+      "output": "I001 [*] Import block is un-sorted or un-formatted\n  --> evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py:3:1\n   |\n 1 |   \"\"\"Synthetic guard and accounting checks for the corrected-release audit.\"\"\"\n 2 |\n 3 | / from __future__ import annotations\n 4 | |\n 5 | | import hashlib\n 6 | | import io\n 7 | | import json\n 8 | | import pathlib\n 9 | | import tempfile\n10 | | import unittest\n11 | | from types import SimpleNamespace\n12 | | from unittest.mock import patch\n13 | |\n14 | | import pytest\n15 | |\n16 | | import audit_fixed_ms_train as audit\n17 | |\n18 | | from tools.json_shapes import require_object\n   | |____________________________________________^\nhelp: Organize imports\n   |\n13 |\n   - import pytest\n   -\n14 | import audit_fixed_ms_train as audit\n15 + import pytest\n16 |\n   |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n"
+    },
+    "ty_before_local_module_path": {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/ty",
+        "check",
+        "--python",
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+      "exit_code": 1,
+      "elapsed_seconds": 0.5125401769992095,
+      "stdout": "error[import-not-found]: Cannot resolve imported module `audit_fixed_ms_train`\n  --> evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py:14:8\n   |\n14 | import audit_fixed_ms_train as audit\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ninfo: Searched in the following paths during module resolution:\ninfo:   1. /tmp/fixedmedec-pyarrow-stubs-20261220/site (extra search path specified on the CLI or in your config file)\ninfo:   2. /tmp/rcagent-parquet-reader-yh45giv4/site (extra search path specified on the CLI or in your config file)\ninfo:   3. /tmp/rcagent-medec-fixed-validation (extra search path specified on the CLI or in your config file)\ninfo:   4. vendored://stdlib (stdlib typeshed stubs vendored by ty)\ninfo:   5. /workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages (site-packages)\ninfo:   6. /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (site-packages)\ninfo: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment\n\nFound 1 diagnostic\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "source_hashes_after": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      }
+    }
+  },
+  "source_change_scope": "Concrete annotations, existing JSON-shape guards before exact native-container checks, collection of those already validated objects, a string cast only after per-field native validation, explicit nested-object narrowing in existing tests, and unused binding/import formatting. No metric, grouping rule, expected source identity, output guard or row/reference transformation changed.",
+  "temporary_stubs": {
+    "package": "pyarrow-stubs",
+    "version": "26.0.1.20261216",
+    "for_reader": "pyarrow26.0.1",
+    "license_expression": "BSD-2-Clause",
+    "wheel_sha256": "dcdb437a3f012472c62fb902da229ee08a30b3ef008fd018a48e2408fd5016f4",
+    "primary_url": "https://pypi.org/project/pyarrow-stubs/26.0.1.20261216/",
+    "install_report": {
+      "version": "1",
+      "pip_version": "26.3",
+      "install": [
+        {
+          "download_info": {
+            "url": "https://files.pythonhosted.org/packages/fb/14/07bad3aca13521c710c02443dbf10b7d7fbbde6680a0e6d68b8e2d2888cb/pyarrow_stubs-26.0.1.20261216-py3-none-any.whl",
+            "archive_info": {
+              "hashes": {
+                "sha256": "dcdb437a3f012472c62fb902da229ee08a30b3ef008fd018a48e2408fd5016f4"
+              },
+              "hash": "sha256=dcdb437a3f012472c62fb902da229ee08a30b3ef008fd018a48e2408fd5016f4"
+            }
+          },
+          "is_direct": false,
+          "is_yanked": false,
+          "requested": true,
+          "metadata": {
+            "metadata_version": "2.5",
+            "name": "pyarrow-stubs",
+            "version": "26.0.1.20261216",
+            "summary": "Type annotations for pyarrow",
+            "author_email": "\"ZhengYu, Xu\" <zen-xu@outlook.com>",
+            "license_expression": "BSD-2-Clause",
+            "license_file": [
+              "LICENSE"
+            ],
+            "classifier": [
+              "License :: OSI Approved :: BSD License",
+              "Programming Language :: Python",
+              "Programming Language :: Python :: 3",
+              "Programming Language :: Python :: 3 :: Only",
+              "Programming Language :: Python :: 3.11",
+              "Programming Language :: Python :: 3.12",
+              "Programming Language :: Python :: 3.13",
+              "Programming Language :: Python :: 3.14",
+              "Programming Language :: Python :: 3.15"
+            ],
+            "requires_dist": [
+              "pyarrow>=26"
+            ],
+            "requires_python": "<4,>=3.11",
+            "project_url": [
+              "homepage, https://github.com/zen-xu/pyarrow-stubs",
+              "repository, https://github.com/zen-xu/pyarrow-stubs.git",
+              "issues, https://github.com/zen-xu/pyarrow-stubs/issues"
+            ]
+          }
+        }
+      ],
+      "environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.16",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.64",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+        "python_full_version": "3.12.16",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      }
+    },
+    "installation": {
+      "chunk_id": "b2aba2",
+      "wall_time_seconds": 0.000031577,
+      "exit_code": 0,
+      "original_token_count": 228,
+      "output": "{\"argv\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\", \"-m\", \"pip\", \"install\", \"--no-deps\", \"--only-binary=:all:\", \"--no-cache-dir\", \"--index-url\", \"https://pypi.org/simple\", \"--require-hashes\", \"--target\", \"/tmp/fixedmedec-pyarrow-stubs-20261220/site\", \"--report\", \"/tmp/fixedmedec-pyarrow-stubs-20261220/install-report.json\", \"-r\", \"/tmp/fixedmedec-pyarrow-stubs-20261220/requirements.txt\"], \"exit_code\": 0, \"elapsed_seconds\": 10.202505554999334, \"stdout\": \"Collecting pyarrow-stubs==26.0.1.20261216 (from -r /tmp/fixedmedec-pyarrow-stubs-20261220/requirements.txt (line 1))\\n  Downloading pyarrow_stubs-26.0.1.20261216-py3-none-any.whl (247 kB)\\nInstalling collected packages: pyarrow-stubs\\nSuccessfully installed pyarrow-stubs-26.0.1.20261216\\n\", \"stderr\": \"\", \"scope\": \"Temporary stub-only optional-reader typing environment, no repository dependency or config changes.\"}\n"
+    },
+    "constraints": "Temporary outside-repository stub-only wheel installed with --no-deps --require-hashes and standard TLS; no project dependency, lockfile, checker-rule or project-configuration change. Stubs are static declarations, not independent native-runtime verification."
+  },
+  "final_strict": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--max-old-space-size=512",
+      "/workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js",
+      "--pythonpath",
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "--project",
+      "/tmp/rcagent-medec-fixed-validation/pyproject.toml",
+      "/tmp/rcagent-medec-fixed-validation/evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+      "/tmp/rcagent-medec-fixed-validation/evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py",
+      "--outputjson"
+    ],
+    "cwd": "/tmp/rcagent-medec-fixed-validation",
+    "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+    "source_sha256": {
+      "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+      "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 3.5896536869995543,
+    "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797771278474\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 3.102\n    }\n}\n",
+    "stderr": "",
+    "project_sha256": "c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483"
+  },
+  "final_checks": {
+    "pytest": {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.9959022780003579,
+      "stdout": "............                                                         [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 1 warning, 4 subtests passed in 0.23s\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "source_hashes_after": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      }
+    },
+    "pytest_optimized": {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "-O",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 2.329016509000212,
+      "stdout": "............                                                         [100%]\n=============================== warnings summary ===============================\n../../workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1508\n  /workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1508: PytestConfigWarning: assertions not in test modules or plugins will be ignored because assert statements are not executed by the underlying Python interpreter (are you using python -O?)\n  \n    self._warn_about_missing_assertion(mode)\n\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 2 warnings, 4 subtests passed in 0.82s\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "source_hashes_after": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      }
+    },
+    "ruff": {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/ruff",
+        "check",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.05093352300082188,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "source_hashes_after": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      }
+    },
+    "format": {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/ruff",
+        "format",
+        "--check",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.029860260999157617,
+      "stdout": "2 files already formatted\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "source_hashes_after": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      }
+    },
+    "ty": {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/ty",
+        "check",
+        "--python",
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation:/tmp/rcagent-medec-fixed-validation/evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220",
+      "exit_code": 0,
+      "elapsed_seconds": 0.25319567200040183,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "source_hashes_after": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "resolution_note": "Exact local audit directory is on the runtime/test import path; no checker rule or project configuration change."
+    },
+    "bandit": {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/bandit",
+        "-q",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.45900777200040466,
+      "stdout": "",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "source_hashes_after": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      }
+    },
+    "vulture": {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/vulture",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+        "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py",
+        "--min-confidence",
+        "80"
+      ],
+      "cwd": "/tmp/rcagent-medec-fixed-validation",
+      "pythonpath": "/tmp/fixedmedec-pyarrow-stubs-20261220/site:/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.15837499599911098,
+      "stdout": "",
+      "stderr": "",
+      "source_hashes_before": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      },
+      "source_hashes_after": {
+        "audit_fixed_ms_train.py": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+        "test_audit_fixed_ms_train.py": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+      }
+    }
+  },
+  "complete_audit_receipt": "medec-fixed-ms-train-typed.json",
+  "limits": "Explicit exact-source two-file strict and scoped checks only. No full-script unit-coverage percentage, whole-repository/platform/mutation/hosted pass, model result, scientific admission or clinical qualification is inferred. Final three-role addenda are separately attributable; historical receipts remain unchanged."
+}

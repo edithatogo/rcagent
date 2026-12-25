@@ -1,0 +1,30 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> evaluation/accimap/workflow-20261220/prepare.py:7:1
+   |
+ 5 |   """
+ 6 |
+ 7 | / from copy import deepcopy
+ 8 | | from hashlib import sha256
+ 9 | | import json
+10 | | from pathlib import Path
+11 | |
+12 | | from tools.accimap import connect_admitted_outputs, render_investigation_mermaid, validate_accimap
+13 | | from tools.evidence_core import fingerprint
+14 | | from tools.faw08_d1_extraction import extract_case
+15 | | from tools.faw09_d2_timeline import assemble_timeline
+   | |_____________________________________________________^
+16 |
+17 |   ROOT = Path(__file__).resolve().parents[3]
+   |
+help: Organize imports
+   |
+6  |
+7  + import json
+8  | from copy import deepcopy
+9  | from hashlib import sha256
+   - import json
+10 | from pathlib import Path
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

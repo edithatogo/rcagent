@@ -1,0 +1,137 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "review_id": "caw17-evidence-integrity-20261220-a393b149",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 316,
+  "reviewed_head_sha": "a393b149fa4df11f19cd912e3039ff3f7c926af1",
+  "reviewed_tree_sha": "f9eda74d2118028602175c88e11642fa3e6e6aca",
+  "base_sha": "b149f0273379852c51336615592400a3e4a2b2bf",
+  "role": "evidence_integrity",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/scoring",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "Agent review, not independent human review.",
+    "related_authorship": "I authored the unchanged CAW16 projection predecessor in PR306. I did not author this CAW17 adapter, tests, native controls or execution receipts; this related authorship limits review independence."
+  },
+  "instructions": "Independently inspect exact CAW17 source, tests, fixed controls, contract/context and provenance/execution receipts. Check source-to-runtime declarations, source-bound activity inputs, complete attempted-slot denominators and separation of unit doubles from native observations. Do not edit author code, acquire a new runtime, rerun a native control, execute frozen studies, merge or expand access.",
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_rust4pm.py",
+      "blob_sha": "2cbf6d0c62431bbde9611772aee916716b60f0ab",
+      "sha256": "92f5ae50d5336028a1487fc72914b92d70221042bdcd8e38a707fea7f5f382df"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_rust4pm.py",
+      "blob_sha": "946ef9347d90915c825ca5404ccb42bbc6ba61cc",
+      "sha256": "0a98a6bc3ea929cb7c515e7906f6d74bf7911c5a68bab19c73c93a59e018898b"
+    },
+    {
+      "path": "tests/fixtures/cognitive_autopsy_rust4pm_controls.json",
+      "blob_sha": "b2a3dfbf1edc1bcb013d1700cf84ea295a3c62ff",
+      "sha256": "cebf20da8170c7afe3a21316b2bfefaf9898775dd146d101ad59161b042b9863"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw17-rust4pm-contract.md",
+      "blob_sha": "9c23c54eb38d61da493faaeff917cb51620ac7d3"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw17-rust4pm-context-20261220.md",
+      "blob_sha": "278a827078a65b4c00ae81f912c8cc13a12625da"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-rust4pm-20261220/artifact-profile.json",
+      "blob_sha": "02e3d419cb52c48d46aced5a578a61a66c3aaf71"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-rust4pm-20261220/declared-cargo-lock-inventory.json",
+      "blob_sha": "90ad67f2cd66cfb87cbc1902375b55873f0a16f7"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-rust4pm-20261220/native-controls.json",
+      "blob_sha": "f757a0e9277f6885c08159f918f32f887a15120c"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-rust4pm-20261220/validation.json",
+      "blob_sha": "9fed19250f48bab5fa5df4e0a0c456960c756699"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-rust4pm-20261220/native-controls-command.txt",
+      "blob_sha": "4b40a95068574b891b94f813022d317f844fd1f1"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-rust4pm-20261220/missing-runtime-command.txt",
+      "blob_sha": "b8897ff312770261dced0472cb15609472b892bc"
+    }
+  ],
+  "primary_checks": [
+    {
+      "repository": "aarkue/r4pm",
+      "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+      "path": "tests/test_conformance.py",
+      "blob_sha": "db0e41dfe49482a0d94390facf699f0497a48360",
+      "observation": "Retrieved primary handmade_net definition. All eight transition/label/source/destination tuples match the adapter by independent AST extraction; five places, initial/final markings and arc weights match by source inspection."
+    },
+    {
+      "repository": "aarkue/r4pm",
+      "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+      "path": "LICENSE-MIT",
+      "blob_sha": "05abd0e0de76f431d3194f39572062d883ff3c90",
+      "observation": "Retrieved exact primary MIT notice; its Git blob is the unchanged notice included for the topology adaptation."
+    },
+    {
+      "revision": "b62fb6e6d5eb09376ba34e26b6e5bf84318b7b4d",
+      "observation": "Inspected tests-first commit: parent is unchanged PR306 final head, and the identical six-slot fixture precedes the production implementation."
+    }
+  ],
+  "inspected_boundaries": [
+    "Existing source-bound D3 projection is replayed before native execution. Complete canonical evidence and declared activity ledger remain controller artifacts; the native request contains only activities, the fixed synthetic net and options.",
+    "Unsupported/empty/unknown-order projections do not become fitting observations. A valid outer attempt envelope retains a one-slot receipt for invalid source binding, missing or mismatched runtime, native failure and invalid native output. Malformed outer attempt IDs/resource profiles remain the caller's outer-ledger obligation, as documented.",
+    "Fixed native size/hash/version/variant are checked before call_binding. Acquisition wheel hash and pinned source revisions are separately declared; source-to-wheel attestation, reproducible build and realized dependency closure remain explicitly false.",
+    "The native result checker binds consumed event positions and labels and recomputes default move costs. It makes no Petri-net replay, optimality proof or general algorithm-replication claim.",
+    "Six frozen controls have six distinct retained observations: five eligible projections, four native calls, three aligned results with costs 0/1/1, one state-limit outcome, one unsupported projection and one missing-runtime observation from a separate interpreter.",
+    "Source Cargo.lock has 492 declared entries and is explicitly distinguished from a realized binary SBOM or completed transitive licence audit. Optional extras and new project dependencies are absent.",
+    "Public synthetic controls and unit doubles remain separate. No clinical data, model inference, uncertain-conformance assessment, normative-model admission or frozen-study execution is claimed."
+  ],
+  "reviewer_execution": {
+    "unit_tests": false,
+    "native_calls": false,
+    "raw_runtime_acquisition": false,
+    "performed": "Only independent hashes/AST tuple comparison and JSON receipt/control consistency calculations on retrieved public artifacts.",
+    "checks": [
+      {
+        "chunk_id": "1ab506",
+        "exit_code": 0,
+        "observation": "Independently recomputed source, test and fixture SHA256/Git identities; all match. Upstream reference hash recomputed and transition tuple equality true."
+      },
+      {
+        "chunk_id": "05c130",
+        "exit_code": 0,
+        "observation": "All six receipt fingerprints, nested projection fingerprints, normalized native-result fingerprints, frozen control identities and expected status/cost comparisons match. Denominator sums are planned6, eligible5, native4, aligned3."
+      }
+    ]
+  },
+  "author_execution_inspected": {
+    "attribution": "/root/support; not rerun by this reviewer",
+    "focused": "38 tests pass; 94.85714285714286% combined statement/branch coverage.",
+    "strict": "basedpyright1.40.2 explicitly checks two files with zero errors, warnings or information diagnostics; exact published analysis time1.788s.",
+    "scoped": "Ruff check/format, ty with actual interpreter, project-configured production Bandit and Vulture confidence80 exit0.",
+    "native": "Four actual binding calls and a distinct missing-runtime interpreter are recorded with exact commands, source/fixture hashes and all six retained observations.",
+    "history": "Missing-module red, initial style/invocation/typing diagnostics and their dispositions remain visible."
+  },
+  "findings": [],
+  "disagreement": [],
+  "abstention": [
+    "Independent rerun of native execution, unit tests, typing, full-repository or hosted receiving gates.",
+    "General arbitrary-model correctness, optimality replication, uncertainty-aware conformance, causal/clinical interpretation or empirical performance.",
+    "Secure import isolation, total-process memory or wall-clock guarantees, reproducible wheel build, source-to-wheel attestation and complete transitive licence/realized dependency audit.",
+    "Independent human review; related CAW16 authorship and shared agent context are disclosed."
+  ],
+  "disposition": "No unresolved evidence-integrity finding on the exact reviewed CAW17 source and published receipts. Scoped static/source-consistency acceptance only; author execution attribution and all documented scientific, runtime and receiving limits remain.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  }
+}
