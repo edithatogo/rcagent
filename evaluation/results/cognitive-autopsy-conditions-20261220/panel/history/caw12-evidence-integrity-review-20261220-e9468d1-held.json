@@ -1,0 +1,286 @@
+{
+  "schema_version": "caw12-engineering-agent-role-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "role": "evidence_integrity",
+  "agent_id": "/root/scoring_gap",
+  "actual_serving_model_revision": "unavailable; exact serving revision not exposed",
+  "input_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+  "input_tree": "79143fb5b716e6d3d5c5ccceefe41274d2946210",
+  "source_parent": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "instructions": [
+    "Perform evidence-integrity review on the exact frozen CAW12 source revision and tree.",
+    "Disclose authorship of the synthetic fixture and tests; do not claim independent review of authored tests. Separate acceptance and safety reviewers cover them.",
+    "Verify source/fixture identities, manifest/producer separation, source/parent/mutation/slot bindings and honest validation scope.",
+    "Inspect initial/final test evidence and typing resource limits. Replay only preparation/evidence bindings; do not rerun the full authored test suite.",
+    "Do not edit source/tests/fixtures, use network/model/CI, publish, merge or integrate."
+  ],
+  "authorship_disclosure": {
+    "authored_files": [
+      "tests/test_cognitive_autopsy_conditions.py",
+      "tests/fixtures/cognitive-autopsy-conditions.json"
+    ],
+    "production_author": "/root",
+    "independent_review_of_authored_tests": false,
+    "final_test_delta_verified": {
+      "authored_test_sha256": "13e4163332c944c2c990680f3a83cd9d79c8419fee3b8fa266cd359fa4a6eeb2",
+      "final_test_sha256": "bd40be06ba4938abf23941fe0ccc1443c904393b097f08752f1c787998afb699",
+      "change": "Exactly six truth assertions strengthened to returned cutoff_utc equality with original case cutoff_utc. Reversing those six replacements in memory reproduces the authored source hash."
+    }
+  },
+  "source_identities": [
+    {
+      "path": "/tmp/rcagent-caw12-20261220/tools/cognitive_autopsy_conditions.py",
+      "bytes": 20473,
+      "sha256": "994362e9112f83e58220f28ef4202acf1ee24372850e78522e5a01e60209671b"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/tests/test_cognitive_autopsy_conditions.py",
+      "bytes": 26370,
+      "sha256": "bd40be06ba4938abf23941fe0ccc1443c904393b097f08752f1c787998afb699"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/tests/fixtures/cognitive-autopsy-conditions.json",
+      "bytes": 68269,
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "bytes": 7253,
+      "sha256": "48d630d0f766632bf7f5c81d2db2a70daa23e7e777beef83251f4cd76e392bce"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/conductor/research/cognitive-autopsy/caw12-condition-preparation-context-20261220.md",
+      "bytes": 3002,
+      "sha256": "90df2d86afbbebf01787d2098f985f270d9834a0e026f30c0b418cd31b6db19c"
+    }
+  ],
+  "validation_evidence_identities": [
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/commands.json",
+      "bytes": 1995,
+      "sha256": "018410746df980e9ae92f650231d45431422e13fc68f75844aac432a0750f002"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/pytest.log",
+      "bytes": 1304,
+      "sha256": "17fdef731bd4c37d7bbc03acc3dfd6ee0a8eb52cb32593a0ed0061e9d411339e"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/coverage.json",
+      "bytes": 21736,
+      "sha256": "d7333d1c610ab03932414fa003eb9386dac1c1fa6db53016ff1ff7db3d0726f4"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/ruff.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/format.log",
+      "bytes": 26,
+      "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/ty.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/basedpyright.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/basedpyright-bounded.json",
+      "bytes": 413,
+      "sha256": "37944e74bd23bc34e8df276ad063aa44872b6cfc71ceefebd2e4088622aade2c"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-validation-20261220/basedpyright-bounded.log",
+      "bytes": 30,
+      "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+    }
+  ],
+  "retained_evidence_identities": [
+    {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/validation.json",
+      "bytes": 5489,
+      "sha256": "82af2cf64c90a3ac45e6d3737caf309109fe9af2a7743a2cdb0d3b457d8a59c6"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/observed-preparation.json",
+      "bytes": 36086,
+      "sha256": "30dc0cc76680b0e947c1b2134ce87ecc0cce8f18c6398f1520742a45cdedc930"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/producer-inputs.json",
+      "bytes": 26245,
+      "sha256": "602feb918d38e9707537b688f4f7a9725ba4fc14a96f1249e3add793fddbf2ed"
+    }
+  ],
+  "checks_performed": [
+    "Verified exact input commit/tree and all five owned-file bytes against Git objects. Only these five new files differ from source parent; original D2/D3, prior studies, execution authorization, shared plans/workflows/dependencies are unchanged.",
+    "Replayed both public preparation/input APIs on the frozen fixture without executing a model.",
+    "Recomputed manifest, full receipt, six decision cases, original parent, source-content and producer-input fingerprints.",
+    "Reconstructed every complete decision_case from the original parent using every old/new/path mutation, checking each old value before substitution.",
+    "Verified all 24 slot-source binding rows against original bytes and all producer packets against unchanged public D3 assembly.",
+    "Verified each producer has exactly schema_version, packet and input_fingerprint; family identity, manifest digest and hidden outcome source digests are absent.",
+    "Verified three exact favourable/unfavourable input pairs, cue visibility only before, complete six-slot denominator and distinct session/cache namespaces.",
+    "Verified zero attempted slots/model loads/model calls, false isolation/qualification flags and no input mutation.",
+    "Compared newly retained observed-preparation.json and producer-inputs.json with the fresh replay; they are canonically identical.",
+    "Compared copied validation logs with their original temporary logs; every inspected copied file is byte-identical and validation.json source hashes match the frozen source.",
+    "Inspected final test/coverage/style/type logs, preserving the unsuccessful unbounded basedpyright attempt separately from the bounded successful replay."
+  ],
+  "replay": {
+    "manifest_fingerprint": "sha256:0155bd0ee34a64b5cf9e506b4966ff518f912b556dfe986ff40e2687fc228963",
+    "receipt_fingerprint": "sha256:5d7f668e8f4c57021a7e206e72749b5e5b80c117f9972095a71fee55f07b058e",
+    "declared_families": 1,
+    "prepared_slots": 6,
+    "source_binding_rows": 24,
+    "mutations_per_slot": [
+      {
+        "slot_id": "s0001",
+        "count": 0
+      },
+      {
+        "slot_id": "s0002",
+        "count": 8
+      },
+      {
+        "slot_id": "s0003",
+        "count": 9
+      },
+      {
+        "slot_id": "s0004",
+        "count": 20
+      },
+      {
+        "slot_id": "s0005",
+        "count": 28
+      },
+      {
+        "slot_id": "s0006",
+        "count": 29
+      }
+    ],
+    "attempted_slots": 0,
+    "model_loads": 0,
+    "model_calls": 0,
+    "namespace_isolation_observed": false,
+    "model_qualified": false,
+    "clinical_capability_qualified": false
+  },
+  "validation": {
+    "author_run_before_final_six_strengthenings": {
+      "passed": 87,
+      "elapsed_seconds": 2.41,
+      "observed_by_this_agent": true
+    },
+    "final_root_run": {
+      "passed": 362,
+      "new_module_tests": 87,
+      "related_D2_D3_tests": 275,
+      "pytest_seconds": 10.72,
+      "command_wall_seconds": 11.702,
+      "exit_code": 0,
+      "execution_observed_by_this_role": false,
+      "basis": "Inspected retained logs; this role did not rerun that full suite."
+    },
+    "new_module_coverage": {
+      "covered_statements": 267,
+      "statements": 285,
+      "covered_branches": 133,
+      "branches": 152,
+      "combined_statement_branch_percent": 91.53318077803203,
+      "statement_percent": 93.6842105263158,
+      "branch_percent": 87.5,
+      "excluded_lines": 0,
+      "repository_wide_coverage_claim": false
+    },
+    "ruff": "passed",
+    "format": "passed",
+    "ty": "passed",
+    "basedpyright_initial": {
+      "exit_code": 247,
+      "log_bytes": 0,
+      "diagnostics_observed": false,
+      "cause_established": false,
+      "not_treated_as_success": true
+    },
+    "basedpyright_bounded_replay": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "node_max_old_space_mib": 256,
+      "child_peak_rss_kb": 326888,
+      "core_dumps": false,
+      "elapsed_seconds": 3.052,
+      "limits": "Heap bound is not a total RSS bound; empty before/after memory objects establish no available-host-memory measurement."
+    }
+  },
+  "development_findings_preserved": [
+    {
+      "id": "CAW12-D2-UNKNOWN-AGGREGATE",
+      "status": "resolved_before_frozen_revision",
+      "observed_by_this_agent": true,
+      "original_result": "Initial positive run stopped after5failures/1pass because production expected unknown; D2 explicit_unknown aggregate is unresolved with windows null. Complete initial raw log is not retained in repository evidence.",
+      "resolution": "Root adopted the existing D2 aggregate and added rejection of other unresolved clock forms."
+    },
+    {
+      "id": "CAW12-FACTORIAL-CONTROL-DRIFT",
+      "status": "resolved_before_frozen_revision",
+      "pre_fix_failing_execution_observed": false,
+      "origin": "Root source review.",
+      "resolution": "Per-factor full-case controls with valid-source regressions for hidden after-time/entitlement drift and same-time duplicate-span drift despite unchanged A packets."
+    }
+  ],
+  "findings": [
+    {
+      "id": "CAW12-PRECANONICAL-BYTE-BUDGET",
+      "origin": "Root source review reported after this role completed its first frozen-source evidence replay.",
+      "severity": "not_assigned_by_this_role",
+      "blocking_for_final_positive_disposition": true,
+      "status": "pending_followup_revision",
+      "finding": "Per-string/node bounds do not enforce the aggregate2MB budget before whole-value canonical serialization. Root is adding a pre-serialization aggregate-byte budget and targeted regressions.",
+      "independent_failure_reproduction_by_this_role": false
+    }
+  ],
+  "disagreement": {
+    "peer_findings_received": false,
+    "technical_disagreement_identified_in_role": false,
+    "note": "No claim about future aggregate consensus or human independence."
+  },
+  "abstention": [
+    "Independent final review of this agent-authored fixture/tests.",
+    "Attestation of prior validation execution beyond inspected logs; this role freshly replayed only preparation and evidence binding.",
+    "Clinical/semantic truth of outcome valence, cue relevance or source entitlements; statistical independence and true model performance.",
+    "Actual session/cache/runtime isolation, patient benefit, hosted CI, operational deployment or integration acceptance.",
+    "Diagnosis of exit247 or inference of available host memory from empty measurement objects."
+  ],
+  "correlated_error_limits": [
+    "The reviewer authored the fixture/tests and shares assumptions with the implementation; this is disclosed authorship, not independent test review.",
+    "Separate acceptance and safety/privacy reviews remain necessary.",
+    "Agent reviews may share serving models and systematic errors; exact serving revision is unavailable. No human-agreement or independent-sample claim is made."
+  ],
+  "disposition": "hold_pending_resource_admission_followup",
+  "unresolved_evidence_integrity_findings": [
+    "CAW12-PRECANONICAL-BYTE-BUDGET"
+  ],
+  "remaining_gates": [
+    "Review follow-up source revision and final validation identities addressing early aggregate-byte admission; retain e9468d1 source/test evidence unchanged.",
+    "Complete separate acceptance/safety roles and aggregate all dispositions.",
+    "Receiving agents own hosted CI, integration and protected merges.",
+    "B/C views, judgment scoring, isolated execution and scientific/clinical qualification remain future work."
+  ],
+  "working_tree_note": "Tracked source files remained unchanged; root added the untracked new evaluation evidence folder during this role and those relevant receipts were verified separately.",
+  "source_changed_by_review": false,
+  "model_execution_authorized_by_review": false,
+  "integration_authorized_by_review": false,
+  "prior_review_receipt": {
+    "path": "/tmp/caw12-evidence-integrity-review-20261220-e9468d1-before-followup.json",
+    "sha256": "c418111ad3a87fa8119ec0305ff48145b4da1e1ef7274c8c80f510a5d41b0a44",
+    "status": "Historical review before root reported early aggregate-byte admission gap; not current final disposition."
+  }
+}

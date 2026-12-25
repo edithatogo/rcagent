@@ -1,0 +1,109 @@
+{
+  "schema_version": "doclang-table-projection-test-receipt-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "tested_sources": {
+    "tools/doclang_projection.py": {
+      "git_blob": "69b76d252a1e33261cf730e2f84e4e6e3733372e",
+      "sha256": "ac250437d43b2bbc30b66e644be3a3b7b86cbe7ac04f7d6ed7c7257a378a23ef",
+      "bytes": 21977
+    },
+    "tests/test_doclang_table_projection.py": {
+      "git_blob": "0e8e97f70aa0108c7a6cb9c8a702a4deb71facb2",
+      "sha256": "c7b0a994993883456f62ce56a06e0b878b580a8d3217537508add11825dbea17",
+      "bytes": 13671
+    },
+    "tools/document_grounding.py": {
+      "git_blob": "e77185cc2c320341d285f0a5ccf2dcc7551d2b3f"
+    },
+    "tests/test_doclang_projection.py": {
+      "git_blob": "80351f4cb75664c798d2ceb13841c458d40cac51"
+    },
+    "tests/test_document_grounding.py": {
+      "git_blob": "47c823ba4a57b3c1a883eb890bf8afc1d79d4237"
+    },
+    "uv.lock": {
+      "git_blob": "5215122f2e2871878951a87d2c660a5ddd6a7e85"
+    },
+    "pyproject.toml": {
+      "git_blob": "59f40b44465213c6f274d02cad9586599d2fb3a9"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "hosted": false,
+    "packages": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "ruff": "0.17.4",
+      "ty": "0.0.108",
+      "basedpyright": "1.40.2"
+    }
+  },
+  "red": {
+    "status": "observed_by_coordinating_agent_before_implementation",
+    "receipt": "../document-qualification-20261220/tdd.json",
+    "test_blob": "5cdda5efaf669a92aac95f71e17cebd7748c205d",
+    "passed": 15,
+    "failed": 3,
+    "exit_code": 1,
+    "elapsed_seconds": 1.36
+  },
+  "green": {
+    "status": "observed",
+    "command": "PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/rcagent-doclang-table-coverage .venv/bin/python -m pytest -q -o cache_dir=/tmp/rcagent-document-pytest-cache --basetemp=/tmp/rcagent-table-pytest-temp --cov=tools.doclang_projection --cov-branch --cov-report=term-missing --cov-fail-under=90 tests/test_doclang_table_projection.py tests/test_doclang_projection.py tests/test_document_grounding.py",
+    "passed": 200,
+    "failed": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 3.18,
+    "coverage": {
+      "scope": "tools/doclang_projection.py",
+      "statements": 306,
+      "missed_statements": 2,
+      "branches": 126,
+      "partial_branches": 2,
+      "total_percent_reported": 99.07,
+      "threshold_percent": 90
+    }
+  },
+  "static_checks": [
+    {
+      "command": ".venv/bin/ruff check tools/doclang_projection.py tests/test_doclang_table_projection.py",
+      "exit_code": 0,
+      "result": "All checks passed!"
+    },
+    {
+      "command": ".venv/bin/ruff format tools/doclang_projection.py tests/test_doclang_table_projection.py",
+      "exit_code": 0,
+      "result": "2 files reformatted",
+      "exact_post_format_tests_executed": true
+    },
+    {
+      "command": ".venv/bin/ty check tools/doclang_projection.py tests/test_doclang_table_projection.py",
+      "exit_code": 0,
+      "result": "All checks passed!"
+    },
+    {
+      "command": ".venv/bin/basedpyright tools/doclang_projection.py tests/test_doclang_table_projection.py",
+      "exit_code": 0,
+      "result": "0 errors, 0 warnings, 0 notes"
+    }
+  ],
+  "retained_attempts": [
+    "Initial green before assertion formatting: 200 passed in 3.96 seconds, same 99.07 percent coverage.",
+    "Initial scoped Ruff found five PT018 combined-assert errors. Assertions were split without dropping either condition, then both owned files were formatted.",
+    "Earlier pytest and Ruff sessions lost executor transport before any completion was observed; they are not counted as successful checks."
+  ],
+  "fixture_origin": "Authored exported-JSON contract witnesses; original/page byte witnesses are invented and are not rendered or transcribed documents.",
+  "upstream_deserializer_executed": false,
+  "model_calls": 0,
+  "clinical_records": 0,
+  "reviewer_independence": "Table source and tests authored by this agent; these checks are implementation verification, not independent acceptance.",
+  "limitations": [
+    "The 200 software tests are not 200 independent document examples.",
+    "Coverage and test duration do not measure extraction accuracy, document latency, memory or throughput.",
+    "No pinned upstream native deserialization or model execution occurred in this table validation.",
+    "No laptop or free public runner configuration is qualified by these local checks.",
+    "Repository-wide validation and independent acceptance remain separate gates."
+  ]
+}

@@ -1,0 +1,812 @@
+{
+  "schema_version": "document-qualification-acceptance-modality-review-1.0",
+  "review_date": "2026-12-20",
+  "reviewer_role": "independent-acceptance",
+  "reviewer_agent": "/root/independent_review",
+  "reviewer_model_revision": null,
+  "decision": "ACCEPT_WITHIN_DECLARED_SYNTHETIC_MODALITY_SCOPE",
+  "scope": "Frozen four-variant, one-family, two-repeat native PDFium versus existing fixed Tesseract experiment; no general DE03-DE06 completion or full-gate acceptance.",
+  "instructions": [
+    "Follow Ponytail full and independently inspect exact sources, tests, source/output bytes, retained negatives and complete denominators.",
+    "Do not modify implementation, merge, integrate, prune, or execute a model or extractor.",
+    "Reconcile all sixteen slots, preserve initial admission rejection, keep native/OCR fidelity distinct from D1/D2 parser retention and clinical validity.",
+    "Check source/processed coordinates, runtime/model identities, rights caveats, shared-content dependence and timing boundaries."
+  ],
+  "source_anchor": {
+    "core_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+    "core_tree": "6fc287f9ae370e3af31b2ef090845ab4c1a93cf6",
+    "loss_evaluator_blob": "3ced03637de9e5fdf7f7da1e77e68341f03f31b5",
+    "existing_ocr_seam_blob": "012a6a69382fde2621ba3893aef2fcad8c2d4a6c",
+    "driver_blob": "c35f5c40fe6763d449ed5e96b643cb2084eb80af",
+    "boundary_tests_blob": "626abf5314165c489300cb36db18b3a9dc5454dd",
+    "ocr_wrapper_blob": "7bea7cc440da95c629532edf5a9aff82304d75e2",
+    "source_author_blob": "b586c32c47f5e4045fe8d1e3a55d6e32c5c4a530",
+    "runtime_collector_blob": "665daccf160ca41994e8e3657aab10e0fa5210ef"
+  },
+  "immutable_inputs": {
+    "initial_plan_blob": "8c94fcfefdbf73d90398750de470e8ec5bc318cc",
+    "initial_protocol_blob": "24b49daeb804ad2093cfe08608ee162d6628b1cc",
+    "retained_preflight_rejection_blob": "202f7fd53c024dab9acf71abeff53edd6a1c7091",
+    "executed_plan_blob": "30dc27457a8fbe357159b185629789d482609082",
+    "protocol_blob": "d9a9fa43069099d6dd3816a5b3dedc2ad8e9ed58",
+    "plan_fingerprint": "sha256:8204dba987dd0557a019c4461edb46f0eb79cbc2686f01867fa780b6ff9095f0",
+    "reference_blob": "91c035fceb561c362a6815648c870d5116f20a43",
+    "reference_sha256": "9d53351235c08bfbb10248917eeb4b10b4c3ab955a4aded0a86062889ffa3b3e",
+    "authoring_receipt_blob": "09b8ce16343dc05501dcaccf09baa810f5f70c17",
+    "runtime_identity_blob": "4744391be920c1a25f3d0a161fec80c9dbe4cb8d",
+    "execution_started_blob": "9578041664ee2793463d5786e36f340a745d2962",
+    "execution_blob": "2e87089f520853270c06aa1efc819a12335c6f41",
+    "inspection_blob": "f66af4b8354d66bc74c122ce728b8482c9eddf88",
+    "summary_blob": "8d4bd0fbd4b12884a817cdd3fd45feba36cb3cb1",
+    "artifact_index_blob": "853d1bb9a6dd5156a71ea915d62cbd348b58d399",
+    "artifact_count": 142,
+    "artifact_bytes": 1883677,
+    "readme_blob": "78f95e5397a35cdb7668ca6166293433d04db23f",
+    "readme_sha256": "444c487050ef34e0790e3889d05a7a253481de37140e7b18b7f8ee413e20bd25",
+    "author_tdd_receipts": [
+      "bf3832a846458824468beac4b97a50e0fca33d56",
+      "5e0129633cfa807812f2177be6dc77d198ae886c"
+    ]
+  },
+  "method": {
+    "static_review": "Read both protocol/source versions, OCR wrapper and existing seam, source-authoring controls, runtime collector, six tests, README and per-attempt results.",
+    "visual_review": "Independently viewed native-prose.png, literal-table.png and the first literal-table processed OCR raster; visible invented references agree with declared source content.",
+    "independence": "Reviewer authored byte/ledger audits and repeated the author's six boundary tests. The experiment author alone ran the sixteen empirical extractions. Reviewer did not rerun extraction, OCR, model generation or the full corpus scorer.",
+    "audit_sources": {
+      "core_audit_blob": "834c9733edf920025b31c7c58d544f446311b6e7",
+      "final_index_audit_blob": "100b055542c6eb3c24ea45264cab2fc59de15431"
+    },
+    "core_execution": {
+      "chunk_id": "3f19f2",
+      "wall_time_seconds": 6.038960479,
+      "exit_code": 0,
+      "result": {
+        "status": "passed",
+        "execution_scope": "Artifact/ledger/RECORD audit and six existing boundary tests only; no page extraction, OCR, model generation or corpus rescoring",
+        "frozen_inventory_entries": 54,
+        "execution_artifacts": 53,
+        "installed_tesseract_artifacts": 60,
+        "installed_distributions": 37,
+        "verified_record_hashed_files": 13693,
+        "verified_record_hashed_bytes": 600772999,
+        "planned_ledger_slots": 16,
+        "completed_ledger_slots": 16,
+        "scored_comparisons": 16,
+        "ocr_evidence_bundles": 8,
+        "verified_tsv_lines": 34,
+        "pdf_variants": 4,
+        "unique_rendered_pngs": 2,
+        "authored_content_families": 1,
+        "repeat_hashes_identical_for_all_pairs": true,
+        "boundary_tests": {
+          "run": 6,
+          "passed": true,
+          "elapsed_seconds": 0.004
+        },
+        "summary_blob": "8d4bd0fbd4b12884a817cdd3fd45feba36cb3cb1"
+      },
+      "recording_note": "Exact execution outcome manually transcribed from tool chunk 3f19f2; test source and audit script independently retained. No extractor/model rerun."
+    },
+    "final_index_execution": {
+      "chunk_id": "931ba1",
+      "wall_time_seconds": 0.251400313,
+      "exit_code": 0,
+      "original_token_count": 135,
+      "output": "{\n  \"status\": \"passed\",\n  \"index_git_blob\": \"853d1bb9a6dd5156a71ea915d62cbd348b58d399\",\n  \"indexed_artifacts\": 142,\n  \"indexed_bytes\": 1883677,\n  \"binary_artifacts\": 17,\n  \"readme_git_blob\": \"78f95e5397a35cdb7668ca6166293433d04db23f\",\n  \"extraction_calls_in_this_audit\": 0,\n  \"recognizer_calls_in_this_audit\": 0,\n  \"model_calls_in_this_audit\": 0,\n  \"whole_batch_wall_seconds\": 8.423332069000026,\n  \"scoring_wall_seconds\": 0.40881613800002015,\n  \"comparison_call_seconds\": 0.053874914999141765,\n  \"scoring_peak_self_rss_bytes\": 56274944\n}\n"
+    },
+    "protocol_delta": [
+      {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/experiment.py",
+        "prior": "694688fac07ba9265cfd6293286684205f312dc6",
+        "current": "c35f5c40fe6763d449ed5e96b643cb2084eb80af"
+      },
+      {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/test_experiment.py",
+        "prior": "ba4e399b24a53582dec2c8c494d9f47dcd364b90",
+        "current": "626abf5314165c489300cb36db18b3a9dc5454dd"
+      }
+    ],
+    "preserved_initial_failure": "Initial plan failed positive-size artifact admission before any child/run directory. Its sixteen planned slots remain not_attempted. Only experiment.py/test_experiment.py identities changed in the 54-entry corrected inventory; all fixtures, runtime, references, OCR and core evaluator stayed byte-identical."
+  },
+  "findings": [
+    {
+      "id": "M1",
+      "kind": "reporting-correction",
+      "disposition": "RESOLVED_BY_ADDITIVE_README_ERRATUM",
+      "finding": "Frozen throughput_scope and OCR wall_scope described startup/whole-producer timing too broadly.",
+      "correction": "README precisely states wall_seconds begins inside main after argparse/output-directory creation, excludes Python startup/top-level imports, includes later verification/imports, and stops before final receipt serialization/printing. Original source/numeric outputs remain unchanged.",
+      "limits": "OCR seam time includes preprocessing and version/recognition subprocesses. Batch timing is not arm-specific. Rate includes native empty-content completions; it is not fully recovered-page throughput."
+    },
+    {
+      "id": "M2",
+      "kind": "measurement-interpretation",
+      "disposition": "EXPLICIT_IN_ACCEPTED_REPORT",
+      "finding": "Prose OCR retains 4/4 supported D1 attribution signatures while damaging RN actor text; table D1 polarity/attribution have zero reference denominators.",
+      "correction": "Report scopes D1 attribution to supported patient signatures, retains corrupted RN text and D2 chronology consequences, and keeps table polarity/attribution retention null. It does not claim general attribution/negation fidelity."
+    },
+    {
+      "id": "M3",
+      "kind": "resource-interpretation",
+      "disposition": "EXPLICIT_IN_ACCEPTED_REPORT",
+      "finding": "All sixteen self RSS observations equal 54,710,272 bytes and are process high-water values; OCR child maxima are separate.",
+      "correction": "Do not add self/child maxima or infer equal incremental memory. Native child RSS remains unmeasured. No named laptop/free-runner memory qualification follows."
+    }
+  ],
+  "observed_result_scope": {
+    "planned_empirical_slots": 16,
+    "completed_and_scored_slots": 16,
+    "native_calls": 8,
+    "pretrained_ocr_recognition_calls": 8,
+    "new_docling_or_vlm_calls": 0,
+    "preceding_rejected_unattempted_slots": 16,
+    "acquisition_or_scoring_errors": [],
+    "unique_pdf_variants": 4,
+    "unique_rendered_png_bytes": 2,
+    "unique_authored_content_families": 1,
+    "repeats_per_variant_arm": 2,
+    "per_variant": [
+      {
+        "case_id": "native-prose",
+        "reports": [
+          {
+            "arm": "native-pdfium",
+            "process_repeats": 2,
+            "raw_output_identical_across_repeats": true,
+            "reference_retained_lost_introduced_per_repeat": {
+              "date": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "clock": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "quantity_value": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "unit": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "polarity": [
+                3,
+                3,
+                0,
+                0
+              ],
+              "attribution": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "observations": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "contexts": [
+                4,
+                4,
+                0,
+                0
+              ]
+            },
+            "chronology_per_repeat": {
+              "status": "scored",
+              "reference_pairs": 1,
+              "retained_pairs": 1,
+              "lost_pairs": 0,
+              "unscorable_pairs": 0,
+              "introduced_pairs": 0,
+              "certainty_changes": 0,
+              "display_order_used_as_chronology": false
+            },
+            "raw_codepoint_edits_per_repeat": 3,
+            "whitespace_only_codepoint_edits_per_repeat": 0,
+            "whole_literal_rows_retained_per_repeat": null,
+            "producer_in_main_seconds": [
+              0.06667250200007402,
+              0.037768554000194854
+            ]
+          },
+          {
+            "arm": "tesseract-psm6",
+            "process_repeats": 2,
+            "raw_output_identical_across_repeats": true,
+            "reference_retained_lost_introduced_per_repeat": {
+              "date": [
+                4,
+                3,
+                1,
+                0
+              ],
+              "clock": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "quantity_value": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "unit": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "polarity": [
+                3,
+                3,
+                0,
+                0
+              ],
+              "attribution": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "observations": [
+                8,
+                7,
+                1,
+                0
+              ],
+              "contexts": [
+                4,
+                3,
+                1,
+                1
+              ]
+            },
+            "chronology_per_repeat": {
+              "status": "scored",
+              "reference_pairs": 1,
+              "retained_pairs": 0,
+              "lost_pairs": 1,
+              "unscorable_pairs": 0,
+              "introduced_pairs": 0,
+              "certainty_changes": 0,
+              "display_order_used_as_chronology": false
+            },
+            "raw_codepoint_edits_per_repeat": 3,
+            "whitespace_only_codepoint_edits_per_repeat": 3,
+            "whole_literal_rows_retained_per_repeat": null,
+            "producer_in_main_seconds": [
+              0.7452985229997466,
+              0.6956868030001715
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "image-only",
+        "reports": [
+          {
+            "arm": "native-pdfium",
+            "process_repeats": 2,
+            "raw_output_identical_across_repeats": true,
+            "reference_retained_lost_introduced_per_repeat": {
+              "date": [
+                4,
+                0,
+                4,
+                0
+              ],
+              "clock": [
+                2,
+                0,
+                2,
+                0
+              ],
+              "quantity_value": [
+                2,
+                0,
+                2,
+                0
+              ],
+              "unit": [
+                2,
+                0,
+                2,
+                0
+              ],
+              "polarity": [
+                3,
+                0,
+                3,
+                0
+              ],
+              "attribution": [
+                4,
+                0,
+                4,
+                0
+              ],
+              "observations": [
+                8,
+                0,
+                8,
+                0
+              ],
+              "contexts": [
+                4,
+                0,
+                4,
+                0
+              ]
+            },
+            "chronology_per_repeat": {
+              "status": "derived_unavailable",
+              "reference_pairs": 1,
+              "retained_pairs": 0,
+              "lost_pairs": 1,
+              "unscorable_pairs": 0,
+              "introduced_pairs": null,
+              "certainty_changes": 0,
+              "display_order_used_as_chronology": false
+            },
+            "raw_codepoint_edits_per_repeat": 192,
+            "whitespace_only_codepoint_edits_per_repeat": 192,
+            "whole_literal_rows_retained_per_repeat": null,
+            "producer_in_main_seconds": [
+              0.11058512199997494,
+              0.023458717999801593
+            ]
+          },
+          {
+            "arm": "tesseract-psm6",
+            "process_repeats": 2,
+            "raw_output_identical_across_repeats": true,
+            "reference_retained_lost_introduced_per_repeat": {
+              "date": [
+                4,
+                3,
+                1,
+                0
+              ],
+              "clock": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "quantity_value": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "unit": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "polarity": [
+                3,
+                3,
+                0,
+                0
+              ],
+              "attribution": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "observations": [
+                8,
+                7,
+                1,
+                0
+              ],
+              "contexts": [
+                4,
+                3,
+                1,
+                1
+              ]
+            },
+            "chronology_per_repeat": {
+              "status": "scored",
+              "reference_pairs": 1,
+              "retained_pairs": 0,
+              "lost_pairs": 1,
+              "unscorable_pairs": 0,
+              "introduced_pairs": 0,
+              "certainty_changes": 0,
+              "display_order_used_as_chronology": false
+            },
+            "raw_codepoint_edits_per_repeat": 3,
+            "whitespace_only_codepoint_edits_per_repeat": 3,
+            "whole_literal_rows_retained_per_repeat": null,
+            "producer_in_main_seconds": [
+              0.6968366109999806,
+              0.7634219599999597
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "mixed-page",
+        "reports": [
+          {
+            "arm": "native-pdfium",
+            "process_repeats": 2,
+            "raw_output_identical_across_repeats": true,
+            "reference_retained_lost_introduced_per_repeat": {
+              "date": [
+                4,
+                2,
+                2,
+                0
+              ],
+              "clock": [
+                2,
+                0,
+                2,
+                0
+              ],
+              "quantity_value": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "unit": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "polarity": [
+                3,
+                3,
+                0,
+                0
+              ],
+              "attribution": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "observations": [
+                8,
+                4,
+                4,
+                0
+              ],
+              "contexts": [
+                4,
+                2,
+                2,
+                0
+              ]
+            },
+            "chronology_per_repeat": {
+              "status": "scored",
+              "reference_pairs": 1,
+              "retained_pairs": 0,
+              "lost_pairs": 1,
+              "unscorable_pairs": 0,
+              "introduced_pairs": 0,
+              "certainty_changes": 0,
+              "display_order_used_as_chronology": false
+            },
+            "raw_codepoint_edits_per_repeat": 106,
+            "whitespace_only_codepoint_edits_per_repeat": 105,
+            "whole_literal_rows_retained_per_repeat": null,
+            "producer_in_main_seconds": [
+              0.038462075000097684,
+              0.03633892800007743
+            ]
+          },
+          {
+            "arm": "tesseract-psm6",
+            "process_repeats": 2,
+            "raw_output_identical_across_repeats": true,
+            "reference_retained_lost_introduced_per_repeat": {
+              "date": [
+                4,
+                3,
+                1,
+                0
+              ],
+              "clock": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "quantity_value": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "unit": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "polarity": [
+                3,
+                3,
+                0,
+                0
+              ],
+              "attribution": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "observations": [
+                8,
+                7,
+                1,
+                0
+              ],
+              "contexts": [
+                4,
+                3,
+                1,
+                1
+              ]
+            },
+            "chronology_per_repeat": {
+              "status": "scored",
+              "reference_pairs": 1,
+              "retained_pairs": 0,
+              "lost_pairs": 1,
+              "unscorable_pairs": 0,
+              "introduced_pairs": 0,
+              "certainty_changes": 0,
+              "display_order_used_as_chronology": false
+            },
+            "raw_codepoint_edits_per_repeat": 3,
+            "whitespace_only_codepoint_edits_per_repeat": 3,
+            "whole_literal_rows_retained_per_repeat": null,
+            "producer_in_main_seconds": [
+              0.6678975779996108,
+              0.6045736750002106
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "literal-table",
+        "reports": [
+          {
+            "arm": "native-pdfium",
+            "process_repeats": 2,
+            "raw_output_identical_across_repeats": true,
+            "reference_retained_lost_introduced_per_repeat": {
+              "date": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "clock": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "quantity_value": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "unit": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "polarity": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "attribution": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "observations": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "contexts": [
+                4,
+                4,
+                0,
+                0
+              ]
+            },
+            "chronology_per_repeat": {
+              "status": "scored",
+              "reference_pairs": 1,
+              "retained_pairs": 1,
+              "lost_pairs": 0,
+              "unscorable_pairs": 0,
+              "introduced_pairs": 0,
+              "certainty_changes": 0,
+              "display_order_used_as_chronology": false
+            },
+            "raw_codepoint_edits_per_repeat": 16,
+            "whitespace_only_codepoint_edits_per_repeat": 0,
+            "whole_literal_rows_retained_per_repeat": [
+              3,
+              3
+            ],
+            "producer_in_main_seconds": [
+              0.03902629300000626,
+              0.035152735000338
+            ]
+          },
+          {
+            "arm": "tesseract-psm6",
+            "process_repeats": 2,
+            "raw_output_identical_across_repeats": true,
+            "reference_retained_lost_introduced_per_repeat": {
+              "date": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "clock": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "quantity_value": [
+                2,
+                1,
+                1,
+                1
+              ],
+              "unit": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "polarity": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "attribution": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "observations": [
+                8,
+                7,
+                1,
+                1
+              ],
+              "contexts": [
+                4,
+                3,
+                1,
+                1
+              ]
+            },
+            "chronology_per_repeat": {
+              "status": "scored",
+              "reference_pairs": 1,
+              "retained_pairs": 0,
+              "lost_pairs": 1,
+              "unscorable_pairs": 0,
+              "introduced_pairs": 0,
+              "certainty_changes": 0,
+              "display_order_used_as_chronology": false
+            },
+            "raw_codepoint_edits_per_repeat": 15,
+            "whitespace_only_codepoint_edits_per_repeat": 3,
+            "whole_literal_rows_retained_per_repeat": [
+              2,
+              3
+            ],
+            "producer_in_main_seconds": [
+              0.7927113920000011,
+              0.7122827889998007
+            ]
+          }
+        ]
+      }
+    ],
+    "interpretation": [
+      "Native prose and literal table preserve supported D1 observations/contexts and one chronology pair per repeat, despite CRLF/tab-format differences.",
+      "Image-only native output is empty and retained as a completed extraction with loss; mixed native output retains patient clauses and omits the raster event clauses.",
+      "OCR recovers image/mixed text but corrupts RN actor spelling/brackets and, in prose, one ISO timestamp spacing. Every OCR attempt loses its one reference chronology pair under unchanged D2.",
+      "OCR table emits literal '2 9g'; unchanged D1 derives 9 g instead of 2 g. Unit-only retention stays complete and cannot establish value fidelity.",
+      "This measures extraction-pipeline changes interacting with fixed parser contracts on a visible synthetic family; it does not isolate learned OCR weights from preprocessing or establish clinical information validity."
+    ]
+  },
+  "provenance_and_runtime": {
+    "original_pdf_png_crop_bytes_preserved": true,
+    "raw_native_crlf_and_ocr_transcripts_preserved": true,
+    "processed_png_tsv_line_metadata_verified": true,
+    "ocr_bundles": 8,
+    "verified_tsv_lines": 34,
+    "coordinate_frame": "Processed image, top-left pixels; original/processed dimensions and observed zero deskew retained. Authoring/crop/embed transforms are declared; inverse source glyph alignment remains unproven.",
+    "fixed_profile": "thermal-local-mean-1.0; --oem 1 --psm 6 -l eng",
+    "python": "3.12.16",
+    "engine": "tesseract 5.5.0",
+    "executable_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+    "eng_traineddata_bytes": 4113088,
+    "eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "traineddata_upstream_revision": null,
+    "training_membership_established": false,
+    "rights_basis": "Retained installed Tesseract/English traineddata copyright notices and Apache-2.0 text; notices inspected. No inferred immutable upstream weight revision or training-set licence/overlap guarantee.",
+    "installed_artifact_verification": "60 executable/data/config/shared-library hashes and 37 recorded distributions/13,693 RECORD-hashed files verified; local byte self-consistency, not external execution attestation."
+  },
+  "correlated_error_limits": [
+    "Four variants share one authored fact/style family; three rendered PNGs are byte-identical and only two distinct rendered pages reach OCR.",
+    "Two identical-hash repetitions measure repeat consistency, not independent population evidence or a confidence interval.",
+    "Evaluator and reference grammar were intentionally visible during synthetic authoring. This is development qualification, not held-out model evaluation or proof of training/evaluation separation.",
+    "Both arms use the same references and fixed downstream D1/D2 contracts; shared parser blind spots remain, including zero table polarity/attribution denominators and unsupported reference patient/table D2 clauses.",
+    "Reviewers are repository agents sharing model family, task context and workspace. Separate authorship/audit does not provide independent human, clinical or hardware attestation."
+  ],
+  "abstentions": [
+    "No clinical accuracy, patient outcome, diagnostic reasoning, or Track 12 research conclusion.",
+    "No Track 20 temporal algorithm comparison.",
+    "No real degraded scans, handwriting, photographs or ambiguous general layout qualification.",
+    "No general table-structure inference or verified glyph-coordinate alignment.",
+    "No larger/new model superiority claim, traineddata upstream revision, training overlap clearance or unseen-document inference.",
+    "No named laptop or free public CPU runner qualification from this local container experiment.",
+    "No full repository gate, merge, integration, release or branch-pruning approval."
+  ],
+  "full_repository_gate": {
+    "status": "RED_SEPARATE_FROM_SCOPED_ACCEPTANCE",
+    "root_reported_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+    "root_reported_result": {
+      "passed": 7030,
+      "failed": 59,
+      "skipped": 11,
+      "coverage_percent": 94.85
+    },
+    "root_reported_baseline_replay": {
+      "base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+      "selected_failed_nodes": 59,
+      "reproduced_failed": 57,
+      "passed": 2
+    },
+    "log_blob": "fb4865191accc8ddb93292d84bf9e6ccfbaaf3e1",
+    "reviewer_ran_full_gate": false,
+    "interpretation": "Parent-reported full run remains red. Baseline/environment classification does not waive the full gate or turn this experiment acceptance into general implementation acceptance."
+  }
+}

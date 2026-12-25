@@ -1,0 +1,174 @@
+{
+  "schema_version": "cognitive-autopsy-conditions-panel-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "input_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+  "input_tree": "620c9212123f94469a600538869fa37e375df557",
+  "scope": "Engineering acceptance of synthetic-only six-cell decision-time A preparation; no model execution or empirical scoring",
+  "governing_protocol": "conductor/decisions/20260830-001-legacy-agent-review.md",
+  "governing_protocol_sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2",
+  "roles": [
+    {
+      "role": "acceptance",
+      "agent_id": "/root/implementation_gap",
+      "path": "acceptance.json",
+      "bytes": 11874,
+      "sha256": "46555798647b67cbb60f9ae72ab2282d90150819c99b9d484be2ffcfda122e06",
+      "disposition": "accept_bounded_synthetic_preparation_engineering_scope"
+    },
+    {
+      "role": "evidence_integrity",
+      "agent_id": "/root/scoring_gap",
+      "path": "evidence-integrity.json",
+      "bytes": 21804,
+      "sha256": "cb03d99a017e846d7c7b4846090fff43eed373526208d19ff61a6d088f172cd7",
+      "disposition": "evidence_integrity_pass_with_authorship_and_scope_limits"
+    },
+    {
+      "role": "safety_privacy",
+      "agent_id": "/root/conditions_safety",
+      "path": "safety-privacy.json",
+      "bytes": 32268,
+      "sha256": "52258a3eee182d8fac6cb8afca6b33628eb3ac962413ada82609fd667ec99c85",
+      "disposition": {
+        "state": "accepted_for_bounded_synthetic_condition_preparation",
+        "positive_safety_privacy_recommendation": true,
+        "source_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+        "source_tree": "620c9212123f94469a600538869fa37e375df557",
+        "unresolved_hard_gate_findings": 0,
+        "reason": "The inspected producer/controller boundary, temporal and factor invariants, generic malformed-input diagnostics, denominator and nonqualification language meet this bounded preparation contract. Both resource observations have exact-source fixes with discriminating bounded regression observations; the A-only non-identifiability limit is explicit.",
+        "acceptance_envelope": "Engineering safety/privacy review of synthetic development input preparation only. All six slots are planned/unattempted; actual session/cache isolation, model/scientific/clinical qualification, clinical authority, private-data admission, B/C views and empirical scoring remain outside this acceptance.",
+        "reserved_ownership": "Receiving agents retain integration, CI and merge ownership. This reviewer changed only temporary review/probe outputs and performed no integration, publication, network, private-data access or model execution."
+      }
+    }
+  ],
+  "archived_role_evidence": [
+    {
+      "path": "history/caw12-acceptance-initial-review-20261220.json",
+      "bytes": 6647,
+      "sha256": "c29be2e8b21e8b7d286e9ee23ae55bf1f5af3fb6ca2d225aed316bd43bd56119"
+    },
+    {
+      "path": "history/caw12-acceptance-probes-20261220.json",
+      "bytes": 1179,
+      "sha256": "99d92d61cb64c2a662c980d81b875b02094a2e8a99672212492b9aba7b5086fe"
+    },
+    {
+      "path": "history/caw12-acceptance-probes-20261220.py",
+      "bytes": 8161,
+      "sha256": "697556b7a4c8bcb6f37829bad2aee9df75ea4570f07026cc32b54690ff962819"
+    },
+    {
+      "path": "history/caw12-acceptance-resource-followup-review-20261220.json",
+      "bytes": 11784,
+      "sha256": "36d296e0e3582f3e1521873edac66b5203cb1b1ebcc8ab91b8c00709338ff5ab"
+    },
+    {
+      "path": "history/caw12-evidence-integrity-review-20261220-40db0a25.json",
+      "bytes": 18548,
+      "sha256": "90f648efb4b12efa9070d62dff6facfb214bc1a39eed42d6690130af9afabe92"
+    },
+    {
+      "path": "history/caw12-evidence-integrity-review-20261220-e9468d1-before-followup.json",
+      "bytes": 12511,
+      "sha256": "c418111ad3a87fa8119ec0305ff48145b4da1e1ef7274c8c80f510a5d41b0a44"
+    },
+    {
+      "path": "history/caw12-evidence-integrity-review-20261220-e9468d1-held.json",
+      "bytes": 13616,
+      "sha256": "096857b42c34bd50d1cd3cebac19bf2397686e9d31b5df681d9c6d82695c3975"
+    },
+    {
+      "path": "history/caw12-safety-privacy-probes-20261220.json",
+      "bytes": 7587,
+      "sha256": "acb4cb4ddd9e4422142a93a2dff5cbd8e6fcdc38f7bf97e1319449dec162abe4"
+    },
+    {
+      "path": "history/caw12-safety-privacy-review-20261220-initial-e9468d1.json",
+      "bytes": 18877,
+      "sha256": "943034e9ab623d932a7b9bd608b35a3f76edab1ec52d5bca1f41e78c9db582d6"
+    }
+  ],
+  "integrator_of_review_records": "/root",
+  "implementation_source_files": [
+    {
+      "path": "tools/cognitive_autopsy_conditions.py",
+      "bytes": 20887,
+      "sha256": "5565dd2ccdf18b2b4847a17643c46809a789e027b66f5dceec367d69bd87ad43"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_conditions.py",
+      "bytes": 28445,
+      "sha256": "5ee2d9c51a54159e56705caa579fc6599f45bf910565f8f7654ab6e9c30006a1"
+    },
+    {
+      "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+      "bytes": 68269,
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "bytes": 7817,
+      "sha256": "6a0e64e932ebc2ac742babbbe79a0c3583ccd4a86fe1cd02206aadf11ca841e8"
+    }
+  ],
+  "final_validation_receipt": {
+    "path": "../validation.json",
+    "sha256": "de402776f226c0289f84ba3115bef14970f55583507c76aa52fb5071415eee90"
+  },
+  "findings": [
+    {
+      "id": "CAW12-FACTOR-CLOCK-SCOPE",
+      "status": "resolved",
+      "resolution": "Factor source use is restricted to the cue availability assertion or selected outcome event/clocks; unrelated clock evidence rejects."
+    },
+    {
+      "id": "CAW12-AGGREGATE-BYTES",
+      "status": "resolved",
+      "resolution_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "resolution": "Incremental canonical-byte accounting precedes whole-manifest serialization; four bounded spy regressions retained."
+    },
+    {
+      "id": "CAW12-OBJECT-CHILD-ALLOCATION",
+      "status": "resolved",
+      "resolution_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+      "resolution": "Object-entry bound precedes flat child-list construction; two bounded enumeration-spy regressions retained."
+    },
+    {
+      "id": "CAW12-A-NONIDENTIFIABILITY",
+      "status": "documented_limit",
+      "resolution": "After and unknown identical A inputs are not distinguishable targets for a future A-only scorer."
+    }
+  ],
+  "unresolved_engineering_findings": [],
+  "disagreement": {
+    "unresolved": false,
+    "note": "All roles accept the bounded preparation scope. Historical holds and the non-blocking object hardening suggestion are retained with their subsequent fixes."
+  },
+  "abstention": {
+    "roles_abstaining": [],
+    "excluded_claims": [
+      "actual hosted CI success",
+      "actual session or cache isolation",
+      "model behaviour or performance",
+      "clinical coherence or qualification",
+      "independent human review or statistical independence",
+      "private-data admission or source-rights clearance",
+      "B/C packet construction or complete CAW12 experiment"
+    ]
+  },
+  "authorship_and_correlation": [
+    "Root authored production code and later six regression cases plus six strengthened cutoff assertions.",
+    "The evidence-integrity agent authored the original fixture and tests; its receipt expressly discloses this and does not claim independent review of those artifacts.",
+    "Acceptance and safety/privacy are separate agents. Their shared context/models may still produce correlated errors; exact serving model revisions are unavailable."
+  ],
+  "status": "three_role_engineering_review_complete",
+  "model_calls": 0,
+  "model_loads": 0,
+  "planned_slot_count": 6,
+  "attempted_slot_count": 0,
+  "clinical_capability_qualified": false,
+  "integration_performed": false,
+  "receiving_ownership": "Other agents own shared-track reconciliation, current-head CI, integration and merging, as directed by the user.",
+  "publication_note": "A documentation/evidence descendant retains these exact reviewed implementation bytes; it does not claim additional source execution or hosted validation."
+}

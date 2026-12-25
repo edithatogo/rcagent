@@ -1,0 +1,24 @@
+{
+  "schema_version": "document-modalities-tdd-followup-1.0",
+  "prior_receipt": "tdd.json",
+  "preflight_rejection": "preflight-rejection.json",
+  "red": {
+    "chunk_id": "44fc94",
+    "wall_time_seconds": 1.000420539,
+    "session_id": 35165,
+    "original_token_count": 465,
+    "output": "test_empty_native_completion_has_full_reference_loss (test_experiment.ModalityExperimentTests.test_empty_native_completion_has_full_reference_loss) ... ok\ntest_exact_complete_sixteen_attempt_grid_is_required (test_experiment.ModalityExperimentTests.test_exact_complete_sixteen_attempt_grid_is_required) ... ok\ntest_failed_or_incomplete_output_never_counts_as_recovered (test_experiment.ModalityExperimentTests.test_failed_or_incomplete_output_never_counts_as_recovered) ... ok\ntest_not_attempted_is_retained_with_missing_output (test_experiment.ModalityExperimentTests.test_not_attempted_is_retained_with_missing_output) ... ok\ntest_scoring_failure_keeps_frozen_reference_denominator (test_experiment.ModalityExperimentTests.test_scoring_failure_keeps_frozen_reference_denominator) ... ok\ntest_zero_byte_receipts_are_retained_but_not_execution_artifacts (test_experiment.ModalityExperimentTests.test_zero_byte_receipts_are_retained_but_not_execution_artifacts) ... ERROR\n\n======================================================================\nERROR: test_zero_byte_receipts_are_retained_but_not_execution_artifacts (test_experiment.ModalityExperimentTests.test_zero_byte_receipts_are_retained_but_not_execution_artifacts)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/test_experiment.py\", line 22, in test_zero_byte_receipts_are_retained_but_not_execution_artifacts\n    from experiment import execution_artifacts\nImportError: cannot import name 'execution_artifacts' from 'experiment' (/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/experiment.py)\n\n----------------------------------------------------------------------\nRan 6 tests in 0.425s\n\nFAILED (errors=1)\n"
+  },
+  "green": {
+    "chunk_id": "aeed2c",
+    "wall_time_seconds": 0.312489321,
+    "exit_code": 0,
+    "original_token_count": 267,
+    "output": "test_empty_native_completion_has_full_reference_loss (test_experiment.ModalityExperimentTests.test_empty_native_completion_has_full_reference_loss) ... ok\ntest_exact_complete_sixteen_attempt_grid_is_required (test_experiment.ModalityExperimentTests.test_exact_complete_sixteen_attempt_grid_is_required) ... ok\ntest_failed_or_incomplete_output_never_counts_as_recovered (test_experiment.ModalityExperimentTests.test_failed_or_incomplete_output_never_counts_as_recovered) ... ok\ntest_not_attempted_is_retained_with_missing_output (test_experiment.ModalityExperimentTests.test_not_attempted_is_retained_with_missing_output) ... ok\ntest_scoring_failure_keeps_frozen_reference_denominator (test_experiment.ModalityExperimentTests.test_scoring_failure_keeps_frozen_reference_denominator) ... ok\ntest_zero_byte_receipts_are_retained_but_not_execution_artifacts (test_experiment.ModalityExperimentTests.test_zero_byte_receipts_are_retained_but_not_execution_artifacts) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.007s\n\nOK\n"
+  },
+  "tests": 6,
+  "fix": "Retain zero-byte receipt in protocol inventory and check it before/after; omit only that empty receipt from existing positive-size document_run artifact list. Validate the existing plan schema before freeze. Unchanged core gate.",
+  "empirical_calls_before_second_freeze": 0,
+  "original_frozen_source_retained": "preflight-rejected/experiment.py.txt",
+  "original_frozen_test_retained": "preflight-rejected/test_experiment.py.txt"
+}
