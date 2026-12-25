@@ -1,0 +1,125 @@
+{
+  "schema_version": "caw09-formatted-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "parent_revision": "e91c9c457632ae70f077a834329bf130e4d83da8",
+  "source": {
+    "path": "tools/cognitive_autopsy_support.py",
+    "blob_sha": "d299cb8fa601a465beda695b3c9d592924847df3",
+    "sha256": "cd2b14c36e3ffb772790863f7d9d54f59dd96132b9e8d2b93258327c81768ac1"
+  },
+  "tests": {
+    "path": "tests/test_cognitive_autopsy_support.py",
+    "blob_sha": "4e9f194949fb75f8bea78f9c7c91070f2928a0c7"
+  },
+  "changes_since_parent": "Ruff formatting of source/tests and import sorting in tests. No intended semantic production changes.",
+  "execution_environment": {
+    "python": "3.12.16",
+    "python_path": "/workspace/scratch/51363720efb5/venv/bin/python",
+    "working_directory": "/tmp/support-validation",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "hypothesis": "6.170.28",
+    "jsonschema": "4.26.0",
+    "dependency_limit": "Small validation environment; full uv sync was not completed after repeated executor resets. Repository lockfile unchanged."
+  },
+  "checks": [
+    {
+      "name": "focused_tests_and_branch_coverage",
+      "command": "COVERAGE_FILE=/tmp/caw09-final-coverage PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw09-hypothesis /workspace/scratch/51363720efb5/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_cognitive_autopsy_support.py --cov=tools.cognitive_autopsy_support --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw09-final-coverage.json",
+      "exit_code": 0,
+      "passed": 61,
+      "failed": 0,
+      "elapsed_seconds": 6.29,
+      "coverage": {
+        "threshold_percent": 90,
+        "combined_percent": 93.73134328358209,
+        "statements": 229,
+        "covered_statements": 219,
+        "branches": 106,
+        "covered_branches": 95,
+        "missing_statement_lines": [
+          50,
+          56,
+          73,
+          80,
+          97,
+          167,
+          171,
+          206,
+          272,
+          297
+        ]
+      },
+      "warnings": 1,
+      "warning": "Inherited anyio pytest plugin uses deprecated CallSpec2 alias.",
+      "log": "pytest-formatted-source.log",
+      "coverage_json_retention": "The stdout and exact aggregate are retained. The temporary coverage JSON could not be fetched after executor transport reset; no file availability is claimed."
+    },
+    {
+      "name": "ruff_initial",
+      "command": "ruff check tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "exit_code": 1,
+      "finding": "I001 unsorted/unformatted import block in test. Fixed by Ruff before final checks.",
+      "log": "ruff-initial.log"
+    },
+    {
+      "name": "ruff_final",
+      "command": "ruff check tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "exit_code": 0,
+      "stdout": "All checks passed!"
+    },
+    {
+      "name": "ruff_format",
+      "command": "ruff format --check tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "exit_code": 0,
+      "stdout": "2 files already formatted"
+    },
+    {
+      "name": "ty",
+      "command": "ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "exit_code": 0,
+      "stdout": "All checks passed!"
+    },
+    {
+      "name": "bandit_and_vulture",
+      "commands": [
+        "bandit -q -c pyproject.toml tools/cognitive_autopsy_support.py",
+        "vulture --min-confidence 80 tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "name": "basedpyright",
+      "command": "NODE_OPTIONS=--max-old-space-size=256 \"$CODEX_PRIMARY_RUNTIME_NODE\" /tmp/rcagent-checktools/basedpyright/dist/pyright.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "exit_code": 137,
+      "stdout": "",
+      "result": "Terminated without diagnostic output. Cause not established; no strict-type pass or violation count inferred."
+    }
+  ],
+  "historical_evidence": "validation-status.json preserves the actual first fixture failure, corrected61-pass3.10s run and earlier checks lost to executor resets.",
+  "pending": [
+    "Successful current-source basedpyright strict check with unchanged noAny/zero-debt settings.",
+    "Current-head hosted quality gates; no full-repository validation pass claimed."
+  ],
+  "disposition": "Focused synthetic tests and scoped Ruff/ty/Bandit/Vulture pass; strict engineering acceptance held for basedpyright and current-head CI.",
+  "science": {
+    "models_executed": false,
+    "empirical_calibration": false,
+    "clinical_data_used": false,
+    "frozen_studies_modified": false,
+    "interpretation": "Overlapping synthetic engineering checks, not independent scientific samples or a qualified semantic model."
+  },
+  "formatting_review": {
+    "reviewer": "/root/scoring",
+    "method": "Executed stdlib ast.parse/ast.dump(include_attributes=False) equivalence",
+    "source_blobs": [
+      "2ff55391934181974d901d8a8db2b32c01213faf",
+      "d299cb8fa601a465beda695b3c9d592924847df3"
+    ],
+    "identical_production_ast": true,
+    "review_receipt": "panel/acceptance-formatting-followup.json",
+    "attribution": "Reviewer-observed result, not a validation rerun by the author."
+  }
+}

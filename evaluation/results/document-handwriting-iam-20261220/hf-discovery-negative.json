@@ -1,0 +1,66 @@
+{
+  "schema_version": "iam-hf-discovery-negative-1.0",
+  "scope": "Metadata only; no mirrored images downloaded or used.",
+  "pinned_repository": {
+    "items": [
+      {
+        "kind": "dataset",
+        "id": "Teklia/IAM-line",
+        "uri": "hf://datasets/Teklia/IAM-line@fbdad97500ce54635c0d1ba306bf535cb40656cf",
+        "url": "https://huggingface.co/datasets/Teklia/IAM-line/tree/fbdad97500ce54635c0d1ba306bf535cb40656cf",
+        "revision": "fbdad97500ce54635c0d1ba306bf535cb40656cf",
+        "sha": "fbdad97500ce54635c0d1ba306bf535cb40656cf",
+        "author": "Teklia",
+        "visibility": "public",
+        "gated": false,
+        "license": "mit",
+        "usedStorage": 2148212061,
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\tIAM - line level\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nThe IAM Handwriting Database contains forms of handwritten English text which can be used to train and test handwritten text recognizers and to perform writer identification and verification experiments.\nNote that all images are resized to a fixed height of 128 pixels.\n\n\t\n\t\t\n\t\n\t\n\t\tLanguages\n\t\n\nAll the documents in the dataset are written in English.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Structure\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tData Instances\n\t\n\n{\n  'image':… See the full description on the dataset page: https://huggingface.co/datasets/Teklia/IAM-line."
+      }
+    ],
+    "returnedCount": 1,
+    "errorCount": 0
+  },
+  "discovery_search": {
+    "nextCursor": null,
+    "returnedCount": 1,
+    "completeness": {
+      "hasMore": false
+    },
+    "items": [
+      {
+        "kind": "dataset",
+        "id": "Teklia/IAM-line",
+        "uri": "hf://datasets/Teklia/IAM-line",
+        "url": "https://huggingface.co/datasets/Teklia/IAM-line",
+        "author": "Teklia",
+        "sha": "fbdad97500ce54635c0d1ba306bf535cb40656cf",
+        "tags": [
+          "task_categories:image-to-text",
+          "language:en",
+          "license:mit",
+          "size_categories:10K<n<100K",
+          "format:parquet",
+          "modality:image",
+          "modality:text",
+          "library:datasets",
+          "library:pandas",
+          "library:polars",
+          "library:mlcroissant",
+          "region:us",
+          "atr",
+          "htr",
+          "ocr",
+          "modern",
+          "handwritten"
+        ],
+        "trendingScore": 0,
+        "gated": false,
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\tIAM - line level\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nThe IAM Handwriting Database contains forms of handwritten English text which can be used to train and test handwritten text recognizers and to perform writer identification and verification experiments.\nNote that all images are resized to a fixed height of 128 pixels.\n\n\t\n\t\t\n\t\n\t\n\t\tLanguages\n\t\n\nAll the documents in the dataset are written in English.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Structure\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tData Instances\n\t\n\n{\n  'image':… See the full description on the dataset page: https://huggingface.co/datasets/Teklia/IAM-line."
+      }
+    ]
+  },
+  "decision": "Exclude this mirror for the official-source experiment. Its MIT Hub label is not used to relicense IAM; its card says images are resized to height128. Official migrated IAM release has CC-BY-NC-4.0 and original files.",
+  "official_record_url": "https://zenodo.org/records/19003721",
+  "no_recognition": true
+}

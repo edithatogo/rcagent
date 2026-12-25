@@ -1,0 +1,67 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "review_id": "caw09-safety-privacy-20261220-fixed",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 292,
+  "reviewed_head_sha": "6d764aed7ec944e354c3fd14d3fe54e747dbff24",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "role": "safety_privacy",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human review"
+  },
+  "instructions": "Independently inspect exact implementation/tests/context/contract for scope/noninterference, failed or rejected evidence, complete denominator, parser bounds and declarations versus observed execution; review control metadata fix without author code edits or frozen-study execution.",
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_support.py",
+      "blob_sha": "2ff55391934181974d901d8a8db2b32c01213faf"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_support.py",
+      "blob_sha": "c8f2f290c169b0de836f196e76a6d87c56f7cb1b"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw09-support-contract.md",
+      "blob_sha": "d9e262217d7d67369711fc13692125867cc004fb"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw09-support-context-20261220.md",
+      "blob_sha": "d61bd887407cb5470e86d1d3e78cca4bfbc93078"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-support-20261220/validation-status.json",
+      "blob_sha": "1e43ccd1d9eb8620d0d6b7337c79ddaeb08630d5"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SP292-01",
+      "severity": "P2",
+      "initial_sha": "126f441aaaf24ad71e4587ff6fdcf78093b13b30",
+      "location": "tools/cognitive_autopsy_support.py:170-186",
+      "title": "Withheld original evidence identity remained in diagnostic producer controls",
+      "impact": "Hypothesis-only and shuffled controls retained content-derived original source-view fingerprints after masking evidence.",
+      "resolution": "At reviewed head, source_view_fingerprint/recipient_id/cutoff_utc are removed before control hashing; original view remains local only for identical donor rejection. Whole-control equality tests hold hypothesis/donor fixed across changed original evidence; contract keeps audit linkage external.",
+      "disposition": "resolved_by_static_review"
+    }
+  ],
+  "other_boundaries": "Replayed D3 and full citation membership; opaque unresolved citations; all visible contrary controlled assertions; cited matching assertion required; finite literal scope; normalized declared probabilities; complete planned claim denominator; bounds before serialization; generic errors; no I/O/model/clinical data/dependency or frozen-source modification.",
+  "tests": {
+    "source_inspected": true,
+    "executed_by_reviewer": false,
+    "reason": "Executor resets prevented retained reviewer execution; root validation is a separate receipt."
+  },
+  "disagreement": [],
+  "abstention": [
+    "Actual model execution, empirical calibration, performance, clinical truth, corpus admission, historical preregistration, runtime/client validation and full scientific CAW09 completion."
+  ],
+  "disposition": "Prior P2 resolved; no remaining safety/privacy hard-gate finding at exact reviewed source. Scoped static acceptance only; executed validation and other required roles remain separate gates.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/dataset_admission",
+    "cryptographic_signature": false
+  }
+}

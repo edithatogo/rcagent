@@ -1,0 +1,511 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/edithatogo/rcagent/conductor/schemas/death-review-profile.schema.json",
+  "title": "Synthetic death-review profile over D3 and CAW20",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "data_class",
+    "scope",
+    "jurisdiction",
+    "sections",
+    "assessments",
+    "routes",
+    "actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "death-review-profile-1.0"
+    },
+    "data_class": {
+      "const": "generated_synthetic"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "permitted_view",
+        "recipient_id",
+        "cutoff_utc",
+        "view_fingerprint"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "permitted_view": {
+          "const": "synthetic-d3-decision-only"
+        },
+        "recipient_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "cutoff_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "view_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "jurisdiction": {
+      "enum": [
+        "AU-NSW",
+        "AU-QLD"
+      ]
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expectedness",
+        "care_trajectory",
+        "deterioration_escalation",
+        "transfers",
+        "resuscitation_goals",
+        "symptom_management",
+        "family_concerns",
+        "cultural_access",
+        "missing_evidence",
+        "competing_explanations"
+      ],
+      "properties": {
+        "expectedness": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "care_trajectory": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "deterioration_escalation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "resuscitation_goals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "symptom_management": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "family_concerns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "cultural_access": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "missing_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "competing_explanations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      }
+    },
+    "assessments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mortality_screening",
+        "care_quality",
+        "causal_hypotheses",
+        "preventability"
+      ],
+      "properties": {
+        "mortality_screening": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "supporting_event_ids",
+            "contrary_event_ids",
+            "alternative_event_ids"
+          ],
+          "properties": {
+            "supporting_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "contrary_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "alternative_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            }
+          }
+        },
+        "care_quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "supporting_event_ids",
+            "contrary_event_ids",
+            "alternative_event_ids"
+          ],
+          "properties": {
+            "supporting_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "contrary_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "alternative_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            }
+          }
+        },
+        "causal_hypotheses": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "supporting_event_ids",
+            "contrary_event_ids",
+            "alternative_event_ids"
+          ],
+          "properties": {
+            "supporting_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "contrary_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "alternative_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            }
+          }
+        },
+        "preventability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "supporting_event_ids",
+            "contrary_event_ids",
+            "alternative_event_ids"
+          ],
+          "properties": {
+            "supporting_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "contrary_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "alternative_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+              },
+              "maxItems": 16,
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 11,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "mortality_screening",
+          "morbidity_mortality",
+          "clinical_incident",
+          "certification",
+          "coronial",
+          "maternal",
+          "perinatal",
+          "paediatric",
+          "surgical",
+          "anaesthetic",
+          "mental_health"
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recommendation_id",
+          "evidence_ids",
+          "status",
+          "effectiveness_state",
+          "effectiveness_evidence",
+          "effectiveness_authority",
+          "due_date_basis"
+        ],
+        "properties": {
+          "hazard": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "intended_mechanism": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "strength": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "unintended_consequences": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "owner_role_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "resources": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "due_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "assurance_evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "process_measure": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "outcome_measure": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "balancing_measure": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "effectiveness_review_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "residual_risk": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2048
+          },
+          "recommendation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+            },
+            "maxItems": 16,
+            "uniqueItems": true
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+            },
+            "maxItems": 16,
+            "uniqueItems": true
+          },
+          "status": {
+            "const": "proposed"
+          },
+          "effectiveness_state": {
+            "enum": [
+              "not_due",
+              "pending_evidence"
+            ]
+          },
+          "effectiveness_evidence": {
+            "const": "not_yet_assessed"
+          },
+          "effectiveness_authority": {
+            "const": "not_yet_assessed"
+          },
+          "due_date_basis": {
+            "enum": [
+              "unresolved",
+              "caller_proposal_not_policy"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

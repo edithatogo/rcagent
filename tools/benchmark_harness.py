@@ -15,6 +15,7 @@ from typing import Literal, Protocol, TypedDict, cast
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
 
+from tools.decision_baseline import run_baseline
 from tools.json_shapes import JsonObject, is_array, is_object, object_rows, require_object
 
 ROOT = Path(__file__).parents[1]
@@ -469,6 +470,8 @@ def main() -> int:
     run = sub.add_parser("run")
     run.add_argument("--suite", default="regression")
     run.add_argument("--output", type=Path)
+    baseline = sub.add_parser("decision-baseline")
+    baseline.add_argument("--output", type=Path)
     report = sub.add_parser("report")
     report.add_argument("--result", type=Path, required=True)
     report.add_argument("--output", type=Path)
@@ -481,9 +484,9 @@ def main() -> int:
             return 1
         print("Benchmark registry validation passed.")
         return 0
-    if args.command == "run":
+    if args.command in {"run", "decision-baseline"}:
         result: Mapping[str, object]
-        result = run_suite(registry, args.suite)
+        result = run_suite(registry, args.suite) if args.command == "run" else run_baseline()
         output = json.dumps(result, indent=2, sort_keys=True) + "\n"
     else:
         result = _read_json(args.result)

@@ -1,0 +1,41 @@
+{
+  "schema_version": "document-timeline-producer-1.0",
+  "mode": "native",
+  "input_sha256": "02bc9778fbc82c2fff3fc203cc08a36e7edf0d9ce67dcb0915cb1cf2f467f564",
+  "model_executed": false,
+  "python": "3.12.16",
+  "device": "cpu",
+  "dtype": null,
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "consumer_laptop_or_actions_measurement": false,
+  "clinical_qualification": false,
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "status": "native_extraction_completed",
+  "raw_text": "[Patient A] received 5 mg on 2026-12-20.\r\n[Patient B] did not receive 2 g on 2026-12-21.",
+  "output": {
+    "filename": "native-text.txt",
+    "bytes": 88,
+    "sha256": "e5847f18d5de5a198468ee01fb2c3f5f938607a0d099fbe82950edd1a6592a1a"
+  },
+  "versions": {
+    "pypdfium2": "5.13.0",
+    "pdfium": "153.0.7999.0"
+  },
+  "labels_read_by_producer": false,
+  "wall_seconds": 0.03633892800007743,
+  "peak_rss_bytes": 54710272,
+  "cpu_user_seconds": 0.076928,
+  "cpu_system_seconds": 0.032521
+}

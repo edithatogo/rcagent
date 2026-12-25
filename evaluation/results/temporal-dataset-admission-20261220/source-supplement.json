@@ -1,0 +1,178 @@
+{
+  "schema_version": "temporal-dataset-source-review-1.0",
+  "reviewed_on": "2026-12-20",
+  "scope": "TC03 metadata, rights, label-scope and grouping review; no clinical admission or new model execution",
+  "track": "timeline-comparison_20261202",
+  "candidates": [
+    {
+      "id": "temporal_expressions_cs1",
+      "status": "selected_for_bounded_development_admission",
+      "source": "kunalkukreja21/temporal-expressions-evaluation-lm",
+      "revision": "384ebf53ed5b4c53cc035c5f48d4d4693c06c509",
+      "rights": {
+        "primary": "CC0-1.0",
+        "license_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+        "url": "https://github.com/kunalkukreja21/temporal-expressions-evaluation-lm/blob/384ebf53ed5b4c53cc035c5f48d4d4693c06c509/LICENSE"
+      },
+      "hf": {
+        "id": "tasksource/temporal-nli",
+        "revision": "d5cedbbdb9f1e7591569ebaf7cf1dd238f0b624b",
+        "card_license": "apache-2.0",
+        "used_as": "discovery_only_flattened_mirror"
+      },
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "task": "temporal-expression NLI ordering; supplied premise and hypothesis",
+      "grouping": "original template row across past/future and forward/backward variants; whole-source duplicate/shared-premise audit",
+      "published_test_template_indices": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        50,
+        53,
+        55,
+        61,
+        67,
+        69
+      ],
+      "not_supplied": [
+        "clinical patient groups",
+        "documentation timestamps",
+        "recipient-specific availability",
+        "source span discovery",
+        "end-to-end incident references"
+      ],
+      "sources": [
+        "https://aclanthology.org/2021.blackboxnlp-1.31/",
+        "https://github.com/kunalkukreja21/temporal-expressions-evaluation-lm/blob/384ebf53ed5b4c53cc035c5f48d4d4693c06c509/code/cs1.py"
+      ]
+    },
+    {
+      "id": "tracie",
+      "status": "held_pending_conversion_and_label_provenance_audit",
+      "hf_id": "tasksource/tracie",
+      "hf_revision": "4967d8aaa06a4ea97a88bf77071d66be0140bc45",
+      "primary": "allenai/aristo-leaderboard",
+      "primary_revision": "60d5be31b5a7d36f29d13223ece29a8d2bfa8b5f",
+      "license": "apache-2.0",
+      "license_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "primary_other_revision": {
+        "repository": "allenai/tracie",
+        "revision": "3dcf3a4d3ef35f43679a054dcb7fa745e395619c"
+      },
+      "grouping": "parent story and related query/variant family across IID/uniform-prior distributions",
+      "hold": "Primary leaderboard test.jsonl has no labels; mirror test answer column is not independently verified gold. predictions.jsonl is an example prediction file, not reference labels.",
+      "task": "implicit-event temporal NLI",
+      "sources": [
+        "https://huggingface.co/datasets/tasksource/tracie/blob/4967d8aaa06a4ea97a88bf77071d66be0140bc45/README.md",
+        "https://github.com/allenai/aristo-leaderboard/blob/60d5be31b5a7d36f29d13223ece29a8d2bfa8b5f/tracie/data/README.md",
+        "https://github.com/allenai/aristo-leaderboard/blob/60d5be31b5a7d36f29d13223ece29a8d2bfa8b5f/LICENSE"
+      ]
+    },
+    {
+      "id": "matres",
+      "status": "held_source_text_rights_unspecified",
+      "hf_id": "tasksource/matres",
+      "hf_revision": "72a41ea17835a8f6b324f21815178b44869914e6",
+      "annotation_source": {
+        "repository": "qiangning/MATRES",
+        "revision": "ccac302b546401a1e55f2bd6097913083b5cd8d6"
+      },
+      "text_source": {
+        "repository": "qiangning/StructTempRel-EMNLP17",
+        "revision": "d6518a5a79d940d749c95ee5b72830714b132238"
+      },
+      "task": "verb-event start-point relations, supplied original document context",
+      "grouping": "original document across TimeBank/AQUAINT/Platinum and related corpus derivatives; event INSTANCE eiid joins",
+      "hold": "Pinned mirror README explicitly leaves original news-text rights unspecified. No raw corpus acquired.",
+      "sources": [
+        "https://huggingface.co/datasets/tasksource/matres/blob/72a41ea17835a8f6b324f21815178b44869914e6/README.md",
+        "https://huggingface.co/datasets/tasksource/matres/blob/72a41ea17835a8f6b324f21815178b44869914e6/provenance.json"
+      ]
+    },
+    {
+      "id": "caters_hf",
+      "status": "not_selected_temporal_labels_absent_from_repackaging",
+      "hf_id": "thagen/CaTeRS",
+      "hf_revision": "a843dd36ec57505192a236d570597dc65d6f2b00",
+      "license": "other",
+      "task": "CREST-derived causal detection/candidate/relation schemas",
+      "hold": "Exposed relation schema is causal, not the original corpus's full temporal annotation; inherited rights and original story mapping remain to resolve.",
+      "sources": [
+        "https://huggingface.co/datasets/thagen/CaTeRS/blob/a843dd36ec57505192a236d570597dc65d6f2b00/README.md"
+      ]
+    },
+    {
+      "id": "delayed_sensor_evidence",
+      "status": "candidate_outside_current_text_adapter",
+      "hf_id": "bodhisattamaiti/delayed-sensor-evidence",
+      "hf_revision": "53a5463ede9c8fb78b864a4e41a4ff65df9b122c",
+      "license": "cc-by-4.0",
+      "task": "synthetic numerical event-time and arrival-time update diagnostics",
+      "grouping": "parent_id across branches/stages/challenge views",
+      "hold": "Raw archive and reference labels not inspected. No recipient-specific clinical annotations. Generation software/seeds/system parameters not distributed.",
+      "sources": [
+        "https://huggingface.co/datasets/bodhisattamaiti/delayed-sensor-evidence/blob/53a5463ede9c8fb78b864a4e41a4ff65df9b122c/README.md"
+      ]
+    },
+    {
+      "id": "clinical_temporal_narrative_integrity",
+      "status": "held_missing_annotation_and_source_provenance",
+      "hf_id": "ClarusC64/clinical-temporal-narrative-integrity-v0.1",
+      "hf_revision": "67dce32b2397c958ab8444b020fc4737d0c7a178",
+      "license": "mit_card_only",
+      "hold": "Card lacks sufficient generation, source, adjudication and family provenance. Clinical naming does not establish patient data clearance or independent gold. No raw rows fetched.",
+      "sources": [
+        "https://huggingface.co/datasets/ClarusC64/clinical-temporal-narrative-integrity-v0.1/blob/67dce32b2397c958ab8444b020fc4737d0c7a178/README.md"
+      ]
+    },
+    {
+      "id": "thyme",
+      "status": "controlled_notes_not_admitted",
+      "repository": "stylerw/thymedata",
+      "revision": "b669d5e225c26a1eddf542ac2dd07bbe3ea28ba6",
+      "access": "Public annotations; clinical notes require Mayo Clinic and hNLP data-use arrangements.",
+      "grouping": "patient across all notes and document variants",
+      "labels": [
+        "EVENT",
+        "TIMEX3",
+        "DOCTIME",
+        "SECTIONTIME",
+        "TLINK",
+        "ALINK"
+      ],
+      "hold": "No controlled notes fetched. Pathology notes may be entity-only; absent relation annotation is not a negative. Documentation time does not establish recipient availability.",
+      "sources": [
+        "https://github.com/stylerw/thymedata/blob/b669d5e225c26a1eddf542ac2dd07bbe3ea28ba6/README.md"
+      ]
+    },
+    {
+      "id": "hdc_nz",
+      "status": "unchanged_metadata_existing_payload_gap",
+      "hf_id": "edithatogo/corpus-cases-medilegal-nz",
+      "hf_revision": "3f28e54c743539bad93a41cb99129f42dbcf8f35",
+      "license": "other",
+      "hold": "Metadata remains unchanged. Existing register's intended case-text/temporal annotation bundle remains unresolved; this recheck does not repeat full inventory. Existing owner-confirmed ethics remains accepted.",
+      "sources": [
+        "https://huggingface.co/datasets/edithatogo/corpus-cases-medilegal-nz/tree/3f28e54c743539bad93a41cb99129f42dbcf8f35"
+      ]
+    }
+  ],
+  "preserved_existing": "MAVEN-ERE first128 train/first32 validation experiment and all historical clock/classical/GLiNER/generator receipts remain unchanged.",
+  "raw_clinical_rows_fetched": 0,
+  "model_calls": 0,
+  "clinical_qualification": false,
+  "search_limitations": "Bounded Hub name and full-text searches; no claim of exhaustive coverage. Discovered mirrors are not independent corpora; actual source/template overlap audit is required."
+}

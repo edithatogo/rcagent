@@ -1,0 +1,56 @@
+Task: death-review_20261113 / DR13-DR20 evaluation preparation
+Phase: test-first collection before evaluator implementation
+Command: .venv/bin/python -m pytest -q tests/test_death_review_evaluation.py
+Python: 3.12.16
+Test source origin Git blob: 98417c4b62247645bf1b450fc5af8102b2e67d9a
+Prospective protocol Git blob: 65fd3a2c9b2372977f8fe0fa4e001631b6263b8c
+Exit code: 2
+Scope: actual local collection failure; not a passing execution or clinical qualification.
+
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/test_death_review_evaluation.py ____________
+ImportError while importing test module '/workspace/scratch/103a1fbe9378/rcagent/tests/test_death_review_evaluation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_death_review_evaluation.py:12: in <module>
+    from tools import death_review_evaluation as evaluation
+E   ImportError: cannot import name 'death_review_evaluation' from 'tools' (/workspace/scratch/103a1fbe9378/rcagent/tools/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_death_review_evaluation.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 36.77s
+
+Subsequent bounded execution history (summaries; original red transcript above is unchanged)
+
+1. After installing the evaluator: pytest reported 5 failed, 7 passed in 0.81s.
+   All five failures were FileNotFoundError for the absent local policy-watch-20261220.json dependency.
+2. Added test_unavailable_packet_dependency_retains_every_failed_slot before fixing the accounting gap.
+   That single test failed in 0.29s with the injected FileNotFoundError.
+3. Added a narrow OSError handler that retains a failed, unscored packet slot and continues the manifest.
+   The regression passed: 1 passed in 0.59s.
+4. Initial strict basedpyright reported two unknown-type diagnostics in the test array helper.
+   Replaced the bare list isinstance check with the existing is_array type guard; no baseline or rule was changed.
+5. After the source-watch dependency was restored: 13 passed in 1.87s.
+   The following receipt write failed with ENOSPC; that partial file was not accepted as evidence.
+   Ruff also reported an ENOSPC cache-write failure. The parent cleaned only task-owned uv cache.
+6. Final commands, using PYTHONDONTWRITEBYTECODE=1 to avoid incidental writes:
+   .venv/bin/ruff format --no-cache --check tools/death_review_evaluation.py tests/test_death_review_evaluation.py
+   Result: 2 files already formatted.
+   .venv/bin/ruff check --no-cache tools/death_review_evaluation.py tests/test_death_review_evaluation.py
+   Result: All checks passed.
+   .venv/bin/ty check tools/death_review_evaluation.py tests/test_death_review_evaluation.py
+   Result: All checks passed.
+   NODE_OPTIONS=--max-old-space-size=512 .venv/bin/basedpyright tools/death_review_evaluation.py tests/test_death_review_evaluation.py
+   Result: 0 errors, 0 warnings, 0 notes.
+   .venv/bin/python -m pytest -p no:cacheprovider -q tests/test_death_review_evaluation.py
+   Result: 13 passed in 3.07s.
+7. generate_receipt() then completed and its canonical output was written to a temporary sibling before atomic replacement of evaluation.json.
+   Complete receipt: 33768 bytes, three case attempts, one declared construction family, zero unscored packets, 25 completed per-source D1 audits.
+   All six classifier attempts completed. Regex retained three mismatches in 22 events; token/section context retained 14 mismatches including 11 abstentions.
+   These are authored development-label comparisons, not independent semantic or clinical performance estimates.
+
+No models, clinical records, clinician correction measurements or operational qualification were introduced.

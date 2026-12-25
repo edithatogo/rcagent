@@ -1,0 +1,101 @@
+{
+  "schema_version": "document-modalities-hosted-review-fix-tests-1.0",
+  "root_published_parent": "ac8a9e5fde8df7eefc5e2b0810622c096e152b20",
+  "previous_receipt": {
+    "path": "evaluation/results/document-modalities-docling-20261220/test-receipt.json",
+    "git_blob_sha": "6e1655ae04cae6e6e4889359161cfe6155226ffa",
+    "scope": "Pre-review snapshot, retained unchanged; source and test bytes archived under pre-review/."
+  },
+  "implementation": {
+    "path": "evaluation/results/document-modalities-docling-20261220/hosted.py",
+    "git_blob_sha": "89a1724fbcbf5225121de10e40985abc2395c927",
+    "sha256": "ee10070332e3426853400f923e81f307fb158aec75f4eea5f106686b395bd232",
+    "bytes": 25418
+  },
+  "tests": {
+    "path": "evaluation/results/document-modalities-docling-20261220/test_hosted.py",
+    "git_blob_sha": "110dfe0f7048c1089c4690b347bfd4292326acba",
+    "sha256": "c0591ac802fc3fcdc40474ee8e43be02d5271f639185f0bdbaf477c0409caa53",
+    "bytes": 31530
+  },
+  "unchanged_protocol_git_blob": "8d5c27e7d213335b89003b70ee8e71553b926201",
+  "unchanged_workflow_git_blob": "638bac21322cafcd84e7d05f50448336a6167113",
+  "independent_finding": {
+    "id": "H1",
+    "status": "corrected_pending_separate_acceptance_receipt",
+    "observation": "Complete-looking producer and native-export files were scored completed despite failed bounded process captures.",
+    "source_before_git_blob": "d365345ee01473002174f70e8c3d472c8f0e4f74",
+    "probe_git_blob": "280280c3d8f772a0f3ab5d23854804b4363e48d0",
+    "probe_path": "evaluation/results/document-qualification-20261220/panel/test_hosted_capture_acceptance_probe.py",
+    "independent_red_receipt_git_blob": "9c4a03260a8ef36f35573e3ababb11889d54119b",
+    "independent_red": {
+      "failed": 2,
+      "passed": 1,
+      "seconds": 2.62,
+      "model_calls": 0,
+      "unit_exit_only_children": 48
+    },
+    "initial_probe_preflight_failure_retained_git_blob_prefix": "fb4d0af9",
+    "initial_probe_preflight_failure_limit": "Reviewer initially omitted the executable from the artifact list. That separately retained three-test preflight failure is not product RED; use the corrected full probe blob above.",
+    "correction": "Reconstruct each matched phase capture with unchanged inspect_document_run and the retained plan fingerprint. Both inference and post must be captured with execution_observed true before completed credit, independently of byte-valid complete producer metadata. Retain partial files, native rejections and all reference denominators.",
+    "independent_confirmation": {
+      "passed": 3,
+      "failed": 0,
+      "seconds": 1.98,
+      "source_git_blob": "89a1724fbcbf5225121de10e40985abc2395c927",
+      "basis": "Reported by separate independent_review agent after unchanged real-ledger probe rerun; acceptance receipt follows."
+    }
+  },
+  "validation": {
+    "passed": 54,
+    "failed": 0,
+    "seconds": 4.43,
+    "exit_code": 0,
+    "composition_tests": 51,
+    "unchanged_independent_probe_tests": 3,
+    "command": "PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/rcagent-hosted-reviewed-coverage .venv/bin/python -m pytest evaluation/results/document-modalities-docling-20261220/test_hosted.py evaluation/results/document-qualification-20261220/panel/test_hosted_capture_acceptance_probe.py -q -o cache_dir=/tmp/rcagent-hosted-pytest-cache --basetemp=/tmp/rcagent-hosted-reviewed-pytest-temp --cov=evaluation/results/document-modalities-docling-20261220 --cov-branch --cov-report=term-missing --cov-fail-under=0",
+    "log": "evaluation/results/document-modalities-docling-20261220/green-reviewed-tests.txt",
+    "coverage": {
+      "scope": "hosted.py only",
+      "covered_lines": 289,
+      "num_statements": 292,
+      "percent_covered": 98.42105263157895,
+      "percent_covered_display": "98",
+      "missing_lines": 3,
+      "excluded_lines": 14,
+      "percent_statements_covered": 98.97260273972603,
+      "percent_statements_covered_display": "99",
+      "num_branches": 88,
+      "num_partial_branches": 3,
+      "covered_branches": 85,
+      "missing_branches": 3,
+      "percent_branches_covered": 96.5909090909091,
+      "percent_branches_covered_display": "97",
+      "path": "evaluation/results/document-modalities-docling-20261220/coverage-reviewed.json",
+      "git_blob_sha": "98a48ef40634d92799eee22a201578b530e97636"
+    },
+    "source_statement_and_branch_floors_percent": 90,
+    "source_statement_floor_passed": true,
+    "source_branch_floor_passed": true,
+    "static": {
+      "ruff": "passed",
+      "ty": "passed",
+      "basedpyright_errors": 0,
+      "basedpyright_warnings": 0,
+      "exit_code": 0,
+      "log": "evaluation/results/document-modalities-docling-20261220/reviewed-static-checks.txt"
+    }
+  },
+  "limits": {
+    "actual_hosted_execution": false,
+    "hosted_runtime_qualified": false,
+    "clinical_qualification": false,
+    "model_calls": 0,
+    "model_or_runtime_installs_during_validation": 0,
+    "model_acquisitions_during_validation": 0,
+    "unit_child_process_calls_in_this_combined_suite": 56,
+    "unit_child_process_description": "Eight tiny producer-free witnesses plus the unchanged independent probe's 48 exit-code children; no model code or inference.",
+    "model_export_controls": "Artificial unit receipts/exports; not actual model generation or deserializer qualification. Actual native-deserializer experiment remains a separate retained study.",
+    "historical_sources_and_controls_changed": false
+  }
+}

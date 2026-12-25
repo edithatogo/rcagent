@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_a_preinvocation_stop_is_not_counted_as_eight_commands __________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-count-temp/test_a_preinvocation_stop_is_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f31bc74ffb0>
+
+    def test_a_preinvocation_stop_is_not_counted_as_eight_commands(harness: Harness, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        for name in ("plans", "capture"):
+            (tmp_path / name).mkdir(mode=0o700)
+        script = tmp_path / "unit-child.py"
+        script.write_text("print('must not run')\n", encoding="utf-8")
+        executable = Path(sys.executable).resolve()
+        attempts: list[Attempt] = [{"id": f"unit-{index}", "argv": [str(executable), str(script)], "environment": {"PATH": "/usr/bin:/bin"}, "timeout_seconds": 1, "output_limit_bytes": 1024} for index in range(8)]
+    
+        def unit_attempts(_repo: Path, _work: Path, _mode: str) -> tuple[list[Attempt], list[JsonObject]]:
+            return attempts, [{"id": row["id"], "status": "planned"} for row in attempts]
+    
+        original_run = document_run.run_document_batch
+    
+        def change_before_verification(plan: object, *, expected_plan_fingerprint: object, output_root: Path) -> document_run.RunInspection:
+            script.write_text("print('changed')\n", encoding="utf-8")
+            return original_run(plan, expected_plan_fingerprint=expected_plan_fingerprint, output_root=output_root)
+    
+        monkeypatch.setattr(harness, "make_attempts", unit_attempts)
+        monkeypatch.setattr(document_run, "run_document_batch", change_before_verification)
+        result = harness.execute_batch(tmp_path, "infer", [script])
+>       assert result["invoked_commands"] == 0
+E       assert 8 == 0
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:711: AssertionError
+=========================== short test summary info ============================
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_a_preinvocation_stop_is_not_counted_as_eight_commands
+1 failed, 39 deselected in 0.86s

@@ -1,0 +1,73 @@
+{
+  "schema_version": "track12-three-role-review-panel-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 310,
+  "author": "/root",
+  "reviewed_source_commit": "fa0c314a0fb08ac6c881fb3f41b466f8618f1bb3",
+  "reviewed_tree": "99a62f2b049259bfdf0fd313d8dab668300b16c4",
+  "source_blobs": {
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py": "b6b0ed5cb92e5205da56d21cf8b9d328aedb1830",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py": "ab610acf525f3601206d5ab3e5e52c2ffef0b182"
+  },
+  "reviews": [
+    {
+      "role": "acceptance_contract",
+      "agent": "/root/dataset_admission",
+      "file": "review-acceptance.json",
+      "unchanged_git_blob": "78ab5710957bd3f740a1405d0b6ba4e12441e583",
+      "independent_synthetic_rerun": {
+        "passed": 7,
+        "seconds": 0.23
+      }
+    },
+    {
+      "role": "evidence_integrity",
+      "agent": "/root/support",
+      "file": "review-evidence-integrity.json",
+      "unchanged_git_blob": "93210a964d9b5271e5b2605111e84cf5bfd60e91",
+      "execution": "static review; author execution separately attributed"
+    },
+    {
+      "role": "safety_privacy",
+      "agent": "/root/scoring",
+      "file": "review-safety-privacy.json",
+      "unchanged_git_blob": "83ca3dfc5c1a8f0688b2a58d232d889403cf6a88",
+      "execution": "static review; author execution separately attributed"
+    }
+  ],
+  "findings": [],
+  "disagreements": [],
+  "unresolved_source_findings": 0,
+  "final_exact_byte_check": {
+    "check": "Ruff check on the final audit and synthetic-test files",
+    "source_and_test_sha256": {
+      "evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py": "7e1581095f3fa86eddb03bbafc2cf7aa0b3b57e6cbbece1cf5cc0f31d7b94206",
+      "evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py": "5905e1ce63aa1107093095f5754c5c37cac026e827e060b6db9ca8438492a682"
+    },
+    "result": {
+      "chunk_id": "a3edf2",
+      "wall_time_seconds": 0.020361455,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    "interpretation": "Closes final-byte attribution after the earlier test typing correction; original validation and all red/green history are retained unchanged."
+  },
+  "receiving": {
+    "source_level_three_role_review_complete": true,
+    "full_repository_suite_pass": false,
+    "current_head_hosted_pass": false,
+    "gitleaks_local_run": false,
+    "merge_or_integration_performed": false
+  },
+  "scientific_limits": [
+    "The previously observed full-source quality counts and frozen 32-family development slice remain unchanged.",
+    "New exact-input components constrain grouping but do not establish independent DDXPlus parent cases or cross-split independence.",
+    "All 21,218 records and 10,609 families remain represented; 28 reference conflicts remain unresolved.",
+    "No model calls, held-out inspection, clinical deployment or evaluation admission."
+  ],
+  "review_limits": "Three agents independent of the implementation author provided distinct role reviews. Shared model class/context can correlate errors; no independent human adjudication is claimed.",
+  "handoff": "Evidence-only publication after reviewed source. Receiving and integration remain with their owners."
+}

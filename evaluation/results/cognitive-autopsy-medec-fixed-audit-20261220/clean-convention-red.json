@@ -1,0 +1,12 @@
+{
+  "source_blob": "6461500b93cec96aa2c5ef0baf5aad160202beef",
+  "test_blob": "08b3663827600356a7fe013e7591043e824d0c68",
+  "command": "python -m pytest -q -x -p no:cacheprovider test_audit_fixed_ms_train.py",
+  "result": {
+    "chunk_id": "366862",
+    "wall_time_seconds": 0.597988511,
+    "exit_code": 1,
+    "original_token_count": 491,
+    "output": ".F\n=================================== FAILURES ===================================\n____ AuditTests.test_clean_reference_conventions_are_counted_without_repair ____\n\nself = <test_audit_fixed_ms_train.AuditTests testMethod=test_clean_reference_conventions_are_counted_without_repair>\n\n    def test_clean_reference_conventions_are_counted_without_repair(self) -> None:\n        item = row()\n        item[\"error_sentence\"] = \"NA.\"\n        item[\"corrected_sentence\"] = \"NA.\"\n        item[\"corrected_text\"] = \"unrecognised synthetic marker\"\n        before = json.dumps(item, sort_keys=True)\n        result, inventory = audit.audit_rows([item])\n        assert result[\"checks\"][\"clean_reference_sentinel_rows\"] == 0\n>       assert result[\"clean_reference_field_patterns\"][\"error_type\"] == {\"NA\": 1, \"NA.\": 0, \"other\": 0}\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'clean_reference_field_patterns'\n\ntest_audit_fixed_ms_train.py:142: KeyError\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_audit_fixed_ms_train.py::AuditTests::test_clean_reference_conventions_are_counted_without_repair\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed, 1 warning in 0.18s\n"
+  }
+}

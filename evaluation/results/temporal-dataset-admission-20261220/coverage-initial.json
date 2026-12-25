@@ -1,0 +1,10 @@
+{
+  "stage": "GREEN_WITH_COVERAGE_GATE_FAILURE",
+  "command": ".venv/bin/python -m pytest tests/test_temporal_dataset_admission.py -q --cov=tools.temporal_dataset_admission --cov-branch --cov-report=term-missing --cov-fail-under=90",
+  "interpreter": "Python 3.14.11",
+  "tests_passed": 25,
+  "branch_coverage_percent": 89.78,
+  "gate_passed": false,
+  "tool_exit_code": 0,
+  "note": "The captured pytest output explicitly reported FAIL Required test coverage of 90% not reached despite process exit code zero. Missing source-budget, identity and audit-isolation branches are covered in the follow-up tests; this failure is retained. Subsequent coverage uses a separate file to avoid other lanes' writes."
+}
