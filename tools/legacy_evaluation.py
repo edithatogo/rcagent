@@ -34,7 +34,7 @@ CONDITION_TREES = (
     "H7-copilot",
     "H8-human-evaluator",
 )
-CASES = tuple(f"nz-{i:02d}" for i in range(1, 8)) + ("au-01", "au-02")
+CASES = (*(f"nz-{i:02d}" for i in range(1, 8)), "au-01", "au-02")
 FIELDS = (
     "condition",
     "relative_path",
