@@ -104,6 +104,21 @@ def text(value: object, context: str) -> str:
     return value
 
 
+def extension_quote(value: str, *, context: str = "extension") -> str:
+    """Serialize existing extension JSON labels within their shared text bounds."""
+    # Mermaid preprocesses entity-looking text inside extension JSON strings.
+    # The ordinary JSON Unicode escape retains a literal hash through that pass;
+    # the existing parser restores the original text before SVG construction.
+    quoted = json.dumps(value, ensure_ascii=False).replace("#", "\\u0023")
+    if (
+        len(value.encode("utf-16-le")) // 2 > 2000
+        or len(quoted.encode("utf-16-le")) // 2 > 8000
+        or "\x7f" in value
+    ):
+        raise ValueError(f"complete {context} extension label exceeds its UTF-16/token limit")
+    return quoted
+
+
 def admit_record(record: object, expected_fingerprint: str, data_class: str) -> JsonObject:
     source = json_object(record, "record")
     if data_class != "generated_synthetic":
@@ -165,7 +180,11 @@ def flowchart(
     title: str,
     nodes: list[tuple[str, str]],
     edges: list[tuple[str, str, str]],
+    *,
+    direction: str = "TB",
 ) -> str:
+    if direction not in ("TB", "LR"):
+        raise ValueError("representation flowchart direction must be TB or LR")
     if not nodes:
         raise ValueError("representation requires at least one declared entity")
     if len(nodes) > MAX_NODES or len(edges) > MAX_EDGES:
@@ -174,7 +193,7 @@ def flowchart(
     if len(ids) != len(nodes):
         raise ValueError("duplicate representation node identity")
     lines = [
-        "flowchart TB",
+        "flowchart " + direction,
         f"accTitle: {mermaid_label(title)}",
         "accDescr: Synthetic source-linked view. Labels preserve declared states. Arrows do not establish causation.",
     ]

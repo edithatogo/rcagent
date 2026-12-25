@@ -1,0 +1,150 @@
+{
+  "schema_version": "investigation-view-1",
+  "method": "ishikawa",
+  "profile": "ishikawa-exploratory-1",
+  "record_fingerprint": "sha256:af0b5e0c17a2dcf9a279605658406d2ad6fbfdd94dcbbccd4a4e8dd733f6ef70",
+  "input_fingerprint": "sha256:3b2ba5ba030fb6544e39d8792af4fa81282fdfc4bb55a6fcf148c048ef92b5f6",
+  "data_class": "generated_synthetic",
+  "mermaid": "ishikawa-beta\n  Problem #124; p00 #124; statements #124; kind#58; problem #124; text#58; Delay #124; review_state#58; unreviewed #124; source_id#58; x00\n  Category c#58; Methods\n    Factor #124; f00 #124; factors #124; kind#58; contributory #124; status#58; candidate #124; s00 #124; statements #124; kind#58; hypothesis #124; text#58; Queue #124; review_state#58; unreviewed #124; source_id#58; x00\n",
+  "reading": {
+    "canonical_record": {
+      "schema_version": "1.1",
+      "case_id": "case-accimap-synthetic-01",
+      "version": 1,
+      "state": "investigation",
+      "jurisdiction": "synthetic-au",
+      "privacy_mode": "fully_local",
+      "authority": "generated synthetic AcciMap fixture",
+      "system_of_record": {
+        "kind": "generated-synthetic",
+        "external_case_id": "synthetic-accimap-01",
+        "reconciled_at": "2026-11-16T00:00:00Z",
+        "external_version": "1"
+      },
+      "roles": [
+        {
+          "role_id": "r00",
+          "role_type": "facilitator",
+          "authority": "fixture only"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "x00",
+          "source_type": "other",
+          "title": "Generated synthetic example",
+          "fingerprint": "sha256:ef9d1bfae1ccd021acd239eca2a2c6bd25487f3339766b98425b147bb1055685",
+          "acquired_at": "2026-12-20T00:00:00Z",
+          "authority": "generated synthetic fixture"
+        }
+      ],
+      "artefacts": [],
+      "evidence": [],
+      "statements": [
+        {
+          "statement_id": "p00",
+          "kind": "problem",
+          "text": "Delay",
+          "provenance": {
+            "source_id": "x00",
+            "author_role_id": "r00",
+            "recorded_at": "2026-12-20T00:00:00Z",
+            "review_state": "unreviewed"
+          }
+        },
+        {
+          "statement_id": "s00",
+          "kind": "hypothesis",
+          "text": "Queue",
+          "provenance": {
+            "source_id": "x00",
+            "author_role_id": "r00",
+            "recorded_at": "2026-12-20T00:00:00Z",
+            "review_state": "unreviewed"
+          }
+        }
+      ],
+      "relationships": [],
+      "factors": [
+        {
+          "factor_id": "f00",
+          "kind": "contributory",
+          "statement_id": "s00",
+          "status": "candidate"
+        }
+      ],
+      "events": [],
+      "actions": [],
+      "reviews": [],
+      "outcomes": [],
+      "referrals": []
+    },
+    "method_spec": {
+      "schema_version": "ishikawa-1",
+      "problem_statement_id": "p00",
+      "factor_ids": [
+        "f00"
+      ],
+      "categories": [
+        {
+          "id": "c",
+          "label": "Methods"
+        }
+      ],
+      "memberships": [
+        {
+          "factor_id": "f00",
+          "category_id": "c"
+        }
+      ]
+    },
+    "bindings": [
+      {
+        "id": "n0",
+        "kind": "problem",
+        "canonical_id": "p00",
+        "category_id": null,
+        "parent_id": null,
+        "depth": 0,
+        "display_label": "Problem | p00 | statements | kind: problem | text: Delay | review_state: unreviewed | source_id: x00"
+      },
+      {
+        "id": "n1",
+        "kind": "category",
+        "canonical_id": null,
+        "category_id": "c",
+        "parent_id": "n0",
+        "depth": 1,
+        "display_label": "Category c: Methods"
+      },
+      {
+        "id": "n2",
+        "kind": "placement",
+        "canonical_id": "f00",
+        "category_id": "c",
+        "parent_id": "n1",
+        "depth": 2,
+        "display_label": "Factor | f00 | factors | kind: contributory | status: candidate | s00 | statements | kind: hypothesis | text: Queue | review_state: unreviewed | source_id: x00"
+      }
+    ],
+    "unique_factor_count": 1,
+    "placement_count": 1,
+    "classified_factor_count": 1,
+    "unclassified_factor_ids": [],
+    "categories_are_author_declarations": true,
+    "findings_promoted": false,
+    "causal_effect_estimated": false
+  },
+  "reading_json": "{\"bindings\":[{\"canonical_id\":\"p00\",\"category_id\":null,\"depth\":0,\"display_label\":\"Problem | p00 | statements | kind: problem | text: Delay | review_state: unreviewed | source_id: x00\",\"id\":\"n0\",\"kind\":\"problem\",\"parent_id\":null},{\"canonical_id\":null,\"category_id\":\"c\",\"depth\":1,\"display_label\":\"Category c: Methods\",\"id\":\"n1\",\"kind\":\"category\",\"parent_id\":\"n0\"},{\"canonical_id\":\"f00\",\"category_id\":\"c\",\"depth\":2,\"display_label\":\"Factor | f00 | factors | kind: contributory | status: candidate | s00 | statements | kind: hypothesis | text: Queue | review_state: unreviewed | source_id: x00\",\"id\":\"n2\",\"kind\":\"placement\",\"parent_id\":\"n1\"}],\"canonical_record\":{\"actions\":[],\"artefacts\":[],\"authority\":\"generated synthetic AcciMap fixture\",\"case_id\":\"case-accimap-synthetic-01\",\"events\":[],\"evidence\":[],\"factors\":[{\"factor_id\":\"f00\",\"kind\":\"contributory\",\"statement_id\":\"s00\",\"status\":\"candidate\"}],\"jurisdiction\":\"synthetic-au\",\"outcomes\":[],\"privacy_mode\":\"fully_local\",\"referrals\":[],\"relationships\":[],\"reviews\":[],\"roles\":[{\"authority\":\"fixture only\",\"role_id\":\"r00\",\"role_type\":\"facilitator\"}],\"schema_version\":\"1.1\",\"sources\":[{\"acquired_at\":\"2026-12-20T00:00:00Z\",\"authority\":\"generated synthetic fixture\",\"fingerprint\":\"sha256:ef9d1bfae1ccd021acd239eca2a2c6bd25487f3339766b98425b147bb1055685\",\"source_id\":\"x00\",\"source_type\":\"other\",\"title\":\"Generated synthetic example\"}],\"state\":\"investigation\",\"statements\":[{\"kind\":\"problem\",\"provenance\":{\"author_role_id\":\"r00\",\"recorded_at\":\"2026-12-20T00:00:00Z\",\"review_state\":\"unreviewed\",\"source_id\":\"x00\"},\"statement_id\":\"p00\",\"text\":\"Delay\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"r00\",\"recorded_at\":\"2026-12-20T00:00:00Z\",\"review_state\":\"unreviewed\",\"source_id\":\"x00\"},\"statement_id\":\"s00\",\"text\":\"Queue\"}],\"system_of_record\":{\"external_case_id\":\"synthetic-accimap-01\",\"external_version\":\"1\",\"kind\":\"generated-synthetic\",\"reconciled_at\":\"2026-11-16T00:00:00Z\"},\"version\":1},\"categories_are_author_declarations\":true,\"causal_effect_estimated\":false,\"classified_factor_count\":1,\"findings_promoted\":false,\"method_spec\":{\"categories\":[{\"id\":\"c\",\"label\":\"Methods\"}],\"factor_ids\":[\"f00\"],\"memberships\":[{\"category_id\":\"c\",\"factor_id\":\"f00\"}],\"problem_statement_id\":\"p00\",\"schema_version\":\"ishikawa-1\"},\"placement_count\":1,\"unclassified_factor_ids\":[],\"unique_factor_count\":1}",
+  "limitations": [
+    "Generated synthetic input only; its declaration is not proof of de-identification.",
+    "Source-declared relationships and states are not independently demonstrated causation or effectiveness.",
+    "Read-only local representation; no clinical, legal, employment or organisational decision.",
+    "Category and subfactor placements are supplied classifications, not demonstrated causes.",
+    "Repeated category placement does not create an additional canonical factor or finding.",
+    "An absent placement basis or unclassified factor is retained without inventing evidence.",
+    "Statement, factor, source, evidence and review states remain source declarations.",
+    "Native Ishikawa presentation is a bounded candidate; browser visual qualification is pending."
+  ],
+  "view_fingerprint": "sha256:eb67f0f2794085979fed1a94d8187b6b2338929d792c853c04d094ccb8e0cdb2"
+}

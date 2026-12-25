@@ -1,0 +1,331 @@
+{
+  "schema_version": "investigation-view-1",
+  "method": "timeline",
+  "profile": "d2-partial-order-1",
+  "record_fingerprint": "sha256:87a01f0d1451c10abf56ef0976ebd3e29441e3a034241d5fc73cb6dcd02f945e",
+  "input_fingerprint": "sha256:2a05a346e125389bdd65a45c10be49c588371bdedd5ce916a264d8bacee17431",
+  "data_class": "generated_synthetic",
+  "mermaid": "flowchart TB\naccTitle: Synthetic timeline partial order\naccDescr: Synthetic source-linked view. Labels preserve declared states. Arrows do not establish causation.\n    n0[\"Retrospective source assertions#10;Chronology consistent; layout is not evidence of additional temporal order#10;Event assertion A#58; A#58; synthetic assertion, occurrence and polarity not verified#10;Source note#64;1; UTF-8 bytes #91;9, 69); sha256#58;48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events#58;A#10;Event binding#58; sha256#58;1ef6582586c110c1ffbbe76977f83d3fcdbba2d8438b766c8b7154c882d9732a#10;Source-span bytes verified; factual occurrence not verified.#10;Occurrence#58; unknown; UTC alternatives#58; no UTC window; reasons#58; #91;#34;no_assertion#34;#93;; disagreement#58; false; assertions#58; #91;#93;; active assertions#58; #91;#93;#10;Recording#58; unknown; UTC alternatives#58; no UTC window; reasons#58; #91;#34;no_assertion#34;#93;; disagreement#58; false; assertions#58; #91;#93;; active assertions#58; #91;#93;\"]\n    n1[\"Retrospective source assertions#10;Chronology consistent; layout is not evidence of additional temporal order#10;Event assertion B#58; B#58; synthetic assertion, occurrence and polarity not verified#10;Source note#64;1; UTF-8 bytes #91;79, 139); sha256#58;48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events#58;B#10;Event binding#58; sha256#58;b1f8db54fc3bdf826c9c500039ef637d4b56caeb97d311c0670ba94febc02191#10;Source-span bytes verified; factual occurrence not verified.#10;Occurrence#58; unknown; UTC alternatives#58; no UTC window; reasons#58; #91;#34;no_assertion#34;#93;; disagreement#58; false; assertions#58; #91;#93;; active assertions#58; #91;#93;#10;Recording#58; unknown; UTC alternatives#58; no UTC window; reasons#58; #91;#34;no_assertion#34;#93;; disagreement#58; false; assertions#58; #91;#93;; active assertions#58; #91;#93;\"]\n    n2[\"Retrospective source assertions#10;Chronology consistent; layout is not evidence of additional temporal order#10;Event assertion C#58; C#58; synthetic assertion, occurrence and polarity not verified#10;Source note#64;1; UTF-8 bytes #91;149, 209); sha256#58;48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events#58;C#10;Event binding#58; sha256#58;ce0b21bb5ca4bd291c86c87789f39d636aa853466959b79873d09c831d1fb520#10;Source-span bytes verified; factual occurrence not verified.#10;Occurrence#58; unknown; UTC alternatives#58; no UTC window; reasons#58; #91;#34;no_assertion#34;#93;; disagreement#58; false; assertions#58; #91;#93;; active assertions#58; #91;#93;#10;Recording#58; unknown; UTC alternatives#58; no UTC window; reasons#58; #91;#34;no_assertion#34;#93;; disagreement#58; false; assertions#58; #91;#93;; active assertions#58; #91;#93;\"]\n    n0 -. \"asserted strict precedence; support IDs #91;#34;ab#34;#93;; not causation\" .-> n1\n    n1 -. \"asserted strict precedence; support IDs #91;#34;bc#34;#93;; not causation\" .-> n2\n",
+  "reading": {
+    "scope": {
+      "kind": "retrospective",
+      "case_id": "independent-asserted-transitive-closure",
+      "recipient_id": null,
+      "cutoff_utc": null
+    },
+    "verified_observation": {
+      "schema_version": "faw09-d2-case-1.0",
+      "case_id": "independent-asserted-transitive-closure",
+      "permitted_view": "synthetic-d2-timeline-only",
+      "linkage_basis": "caller-declared-synthetic-annotations",
+      "rule_version": "faw09-d2-rules-1.0",
+      "source_admission": "verified-full-source-witnesses-not-events",
+      "sources": [
+        {
+          "case_id": "independent-asserted-transitive-closure",
+          "source_id": "note",
+          "version": 1,
+          "state": "present",
+          "sha256": "sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6",
+          "bytes": 300
+        }
+      ],
+      "recipients": [],
+      "events": [
+        {
+          "id": "A",
+          "binding_id": "sha256:1ef6582586c110c1ffbbe76977f83d3fcdbba2d8438b766c8b7154c882d9732a",
+          "evidence": {
+            "case_id": "independent-asserted-transitive-closure",
+            "evidence_id": "events:A",
+            "source_id": "note",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 9,
+            "end_byte": 69,
+            "text": "A: synthetic assertion, occurrence and polarity not verified",
+            "source_sha256": "sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6",
+            "verified": true
+          },
+          "assertion": {
+            "text": "A: synthetic assertion, occurrence and polarity not verified",
+            "actor": null,
+            "subject": null,
+            "polarity": "not_interpreted"
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": []
+        },
+        {
+          "id": "B",
+          "binding_id": "sha256:b1f8db54fc3bdf826c9c500039ef637d4b56caeb97d311c0670ba94febc02191",
+          "evidence": {
+            "case_id": "independent-asserted-transitive-closure",
+            "evidence_id": "events:B",
+            "source_id": "note",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 79,
+            "end_byte": 139,
+            "text": "B: synthetic assertion, occurrence and polarity not verified",
+            "source_sha256": "sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6",
+            "verified": true
+          },
+          "assertion": {
+            "text": "B: synthetic assertion, occurrence and polarity not verified",
+            "actor": null,
+            "subject": null,
+            "polarity": "not_interpreted"
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": []
+        },
+        {
+          "id": "C",
+          "binding_id": "sha256:ce0b21bb5ca4bd291c86c87789f39d636aa853466959b79873d09c831d1fb520",
+          "evidence": {
+            "case_id": "independent-asserted-transitive-closure",
+            "evidence_id": "events:C",
+            "source_id": "note",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 149,
+            "end_byte": 209,
+            "text": "C: synthetic assertion, occurrence and polarity not verified",
+            "source_sha256": "sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6",
+            "verified": true
+          },
+          "assertion": {
+            "text": "C: synthetic assertion, occurrence and polarity not verified",
+            "actor": null,
+            "subject": null,
+            "polarity": "not_interpreted"
+          },
+          "event_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "recording_time": {
+            "assertion_ids": [],
+            "active_assertion_ids": [],
+            "status": "unknown",
+            "reasons": [
+              "no_assertion"
+            ],
+            "disagreement": false,
+            "windows": null
+          },
+          "availability": []
+        }
+      ],
+      "clock_assertions": [],
+      "relations": [
+        {
+          "id": "ab",
+          "binding_id": "sha256:33418b1a30f27e9100814ecf10095ecf869f15bf8cfbb99047a28dc9b62ff297",
+          "before_event_id": "A",
+          "after_event_id": "B",
+          "evidence": {
+            "case_id": "independent-asserted-transitive-closure",
+            "evidence_id": "relations:ab",
+            "source_id": "note",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 223,
+            "end_byte": 254,
+            "text": "A is declared strictly before B",
+            "source_sha256": "sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6",
+            "verified": true
+          }
+        },
+        {
+          "id": "bc",
+          "binding_id": "sha256:7f888ff30a8a5a1dc906e1f95117c7d51328e4af4af79cd6b4ad02e265bcb984",
+          "before_event_id": "B",
+          "after_event_id": "C",
+          "evidence": {
+            "case_id": "independent-asserted-transitive-closure",
+            "evidence_id": "relations:bc",
+            "source_id": "note",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 268,
+            "end_byte": 299,
+            "text": "B is declared strictly before C",
+            "source_sha256": "sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6",
+            "verified": true
+          }
+        }
+      ],
+      "amendments": [],
+      "edges": [
+        {
+          "before_event_id": "A",
+          "after_event_id": "B",
+          "kind": "asserted",
+          "support_ids": [
+            "ab"
+          ]
+        },
+        {
+          "before_event_id": "B",
+          "after_event_id": "C",
+          "kind": "asserted",
+          "support_ids": [
+            "bc"
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "left_event_id": "A",
+          "right_event_id": "B",
+          "interval_relation": "unknown",
+          "order": "before",
+          "basis": [
+            "asserted"
+          ]
+        },
+        {
+          "left_event_id": "A",
+          "right_event_id": "C",
+          "interval_relation": "unknown",
+          "order": "before",
+          "basis": [
+            "transitive"
+          ]
+        },
+        {
+          "left_event_id": "B",
+          "right_event_id": "C",
+          "interval_relation": "unknown",
+          "order": "before",
+          "basis": [
+            "asserted"
+          ]
+        }
+      ],
+      "consistency": {
+        "status": "consistent",
+        "cycle_event_ids": [],
+        "infeasible_event_ids": []
+      },
+      "display_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "display_order_is_temporal_evidence": false,
+      "event_count": 3
+    },
+    "bindings": [
+      {
+        "id": "n0",
+        "kind": "event",
+        "event_id": "A",
+        "binding_id": "sha256:1ef6582586c110c1ffbbe76977f83d3fcdbba2d8438b766c8b7154c882d9732a",
+        "display_label": "Retrospective source assertions\nChronology consistent; layout is not evidence of additional temporal order\nEvent assertion A: A: synthetic assertion, occurrence and polarity not verified\nSource note@1; UTF-8 bytes [9, 69); sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events:A\nEvent binding: sha256:1ef6582586c110c1ffbbe76977f83d3fcdbba2d8438b766c8b7154c882d9732a\nSource-span bytes verified; factual occurrence not verified.\nOccurrence: unknown; UTC alternatives: no UTC window; reasons: [\"no_assertion\"]; disagreement: false; assertions: []; active assertions: []\nRecording: unknown; UTC alternatives: no UTC window; reasons: [\"no_assertion\"]; disagreement: false; assertions: []; active assertions: []"
+      },
+      {
+        "id": "n1",
+        "kind": "event",
+        "event_id": "B",
+        "binding_id": "sha256:b1f8db54fc3bdf826c9c500039ef637d4b56caeb97d311c0670ba94febc02191",
+        "display_label": "Retrospective source assertions\nChronology consistent; layout is not evidence of additional temporal order\nEvent assertion B: B: synthetic assertion, occurrence and polarity not verified\nSource note@1; UTF-8 bytes [79, 139); sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events:B\nEvent binding: sha256:b1f8db54fc3bdf826c9c500039ef637d4b56caeb97d311c0670ba94febc02191\nSource-span bytes verified; factual occurrence not verified.\nOccurrence: unknown; UTC alternatives: no UTC window; reasons: [\"no_assertion\"]; disagreement: false; assertions: []; active assertions: []\nRecording: unknown; UTC alternatives: no UTC window; reasons: [\"no_assertion\"]; disagreement: false; assertions: []; active assertions: []"
+      },
+      {
+        "id": "n2",
+        "kind": "event",
+        "event_id": "C",
+        "binding_id": "sha256:ce0b21bb5ca4bd291c86c87789f39d636aa853466959b79873d09c831d1fb520",
+        "display_label": "Retrospective source assertions\nChronology consistent; layout is not evidence of additional temporal order\nEvent assertion C: C: synthetic assertion, occurrence and polarity not verified\nSource note@1; UTF-8 bytes [149, 209); sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events:C\nEvent binding: sha256:ce0b21bb5ca4bd291c86c87789f39d636aa853466959b79873d09c831d1fb520\nSource-span bytes verified; factual occurrence not verified.\nOccurrence: unknown; UTC alternatives: no UTC window; reasons: [\"no_assertion\"]; disagreement: false; assertions: []; active assertions: []\nRecording: unknown; UTC alternatives: no UTC window; reasons: [\"no_assertion\"]; disagreement: false; assertions: []; active assertions: []"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "e0",
+        "from_id": "n0",
+        "to_id": "n1",
+        "before_event_id": "A",
+        "after_event_id": "B",
+        "kind": "asserted",
+        "support_ids": [
+          "ab"
+        ],
+        "meaning": "asserted strict precedence; support IDs [\"ab\"]; not causation"
+      },
+      {
+        "id": "e1",
+        "from_id": "n1",
+        "to_id": "n2",
+        "before_event_id": "B",
+        "after_event_id": "C",
+        "kind": "asserted",
+        "support_ids": [
+          "bc"
+        ],
+        "meaning": "asserted strict precedence; support IDs [\"bc\"]; not causation"
+      }
+    ],
+    "clock_detail_scope": "source_assertions",
+    "fingerprint_scope": "admitted_observation",
+    "presentation_order_is_temporal_evidence": false
+  },
+  "reading_json": "{\"bindings\":[{\"binding_id\":\"sha256:1ef6582586c110c1ffbbe76977f83d3fcdbba2d8438b766c8b7154c882d9732a\",\"display_label\":\"Retrospective source assertions\\nChronology consistent; layout is not evidence of additional temporal order\\nEvent assertion A: A: synthetic assertion, occurrence and polarity not verified\\nSource note@1; UTF-8 bytes [9, 69); sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events:A\\nEvent binding: sha256:1ef6582586c110c1ffbbe76977f83d3fcdbba2d8438b766c8b7154c882d9732a\\nSource-span bytes verified; factual occurrence not verified.\\nOccurrence: unknown; UTC alternatives: no UTC window; reasons: [\\\"no_assertion\\\"]; disagreement: false; assertions: []; active assertions: []\\nRecording: unknown; UTC alternatives: no UTC window; reasons: [\\\"no_assertion\\\"]; disagreement: false; assertions: []; active assertions: []\",\"event_id\":\"A\",\"id\":\"n0\",\"kind\":\"event\"},{\"binding_id\":\"sha256:b1f8db54fc3bdf826c9c500039ef637d4b56caeb97d311c0670ba94febc02191\",\"display_label\":\"Retrospective source assertions\\nChronology consistent; layout is not evidence of additional temporal order\\nEvent assertion B: B: synthetic assertion, occurrence and polarity not verified\\nSource note@1; UTF-8 bytes [79, 139); sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events:B\\nEvent binding: sha256:b1f8db54fc3bdf826c9c500039ef637d4b56caeb97d311c0670ba94febc02191\\nSource-span bytes verified; factual occurrence not verified.\\nOccurrence: unknown; UTC alternatives: no UTC window; reasons: [\\\"no_assertion\\\"]; disagreement: false; assertions: []; active assertions: []\\nRecording: unknown; UTC alternatives: no UTC window; reasons: [\\\"no_assertion\\\"]; disagreement: false; assertions: []; active assertions: []\",\"event_id\":\"B\",\"id\":\"n1\",\"kind\":\"event\"},{\"binding_id\":\"sha256:ce0b21bb5ca4bd291c86c87789f39d636aa853466959b79873d09c831d1fb520\",\"display_label\":\"Retrospective source assertions\\nChronology consistent; layout is not evidence of additional temporal order\\nEvent assertion C: C: synthetic assertion, occurrence and polarity not verified\\nSource note@1; UTF-8 bytes [149, 209); sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6; evidence events:C\\nEvent binding: sha256:ce0b21bb5ca4bd291c86c87789f39d636aa853466959b79873d09c831d1fb520\\nSource-span bytes verified; factual occurrence not verified.\\nOccurrence: unknown; UTC alternatives: no UTC window; reasons: [\\\"no_assertion\\\"]; disagreement: false; assertions: []; active assertions: []\\nRecording: unknown; UTC alternatives: no UTC window; reasons: [\\\"no_assertion\\\"]; disagreement: false; assertions: []; active assertions: []\",\"event_id\":\"C\",\"id\":\"n2\",\"kind\":\"event\"}],\"clock_detail_scope\":\"source_assertions\",\"fingerprint_scope\":\"admitted_observation\",\"presentation_order_is_temporal_evidence\":false,\"relationships\":[{\"after_event_id\":\"B\",\"before_event_id\":\"A\",\"from_id\":\"n0\",\"id\":\"e0\",\"kind\":\"asserted\",\"meaning\":\"asserted strict precedence; support IDs [\\\"ab\\\"]; not causation\",\"support_ids\":[\"ab\"],\"to_id\":\"n1\"},{\"after_event_id\":\"C\",\"before_event_id\":\"B\",\"from_id\":\"n1\",\"id\":\"e1\",\"kind\":\"asserted\",\"meaning\":\"asserted strict precedence; support IDs [\\\"bc\\\"]; not causation\",\"support_ids\":[\"bc\"],\"to_id\":\"n2\"}],\"scope\":{\"case_id\":\"independent-asserted-transitive-closure\",\"cutoff_utc\":null,\"kind\":\"retrospective\",\"recipient_id\":null},\"verified_observation\":{\"amendments\":[],\"case_id\":\"independent-asserted-transitive-closure\",\"clock_assertions\":[],\"consistency\":{\"cycle_event_ids\":[],\"infeasible_event_ids\":[],\"status\":\"consistent\"},\"display_order\":[\"A\",\"B\",\"C\"],\"display_order_is_temporal_evidence\":false,\"edges\":[{\"after_event_id\":\"B\",\"before_event_id\":\"A\",\"kind\":\"asserted\",\"support_ids\":[\"ab\"]},{\"after_event_id\":\"C\",\"before_event_id\":\"B\",\"kind\":\"asserted\",\"support_ids\":[\"bc\"]}],\"event_count\":3,\"events\":[{\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"A: synthetic assertion, occurrence and polarity not verified\"},\"availability\":[],\"binding_id\":\"sha256:1ef6582586c110c1ffbbe76977f83d3fcdbba2d8438b766c8b7154c882d9732a\",\"event_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"evidence\":{\"case_id\":\"independent-asserted-transitive-closure\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":69,\"evidence_id\":\"events:A\",\"source_id\":\"note\",\"source_sha256\":\"sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6\",\"source_version\":1,\"start_byte\":9,\"text\":\"A: synthetic assertion, occurrence and polarity not verified\",\"verified\":true},\"id\":\"A\",\"recording_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null}},{\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"B: synthetic assertion, occurrence and polarity not verified\"},\"availability\":[],\"binding_id\":\"sha256:b1f8db54fc3bdf826c9c500039ef637d4b56caeb97d311c0670ba94febc02191\",\"event_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"evidence\":{\"case_id\":\"independent-asserted-transitive-closure\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":139,\"evidence_id\":\"events:B\",\"source_id\":\"note\",\"source_sha256\":\"sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6\",\"source_version\":1,\"start_byte\":79,\"text\":\"B: synthetic assertion, occurrence and polarity not verified\",\"verified\":true},\"id\":\"B\",\"recording_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null}},{\"assertion\":{\"actor\":null,\"polarity\":\"not_interpreted\",\"subject\":null,\"text\":\"C: synthetic assertion, occurrence and polarity not verified\"},\"availability\":[],\"binding_id\":\"sha256:ce0b21bb5ca4bd291c86c87789f39d636aa853466959b79873d09c831d1fb520\",\"event_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null},\"evidence\":{\"case_id\":\"independent-asserted-transitive-closure\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":209,\"evidence_id\":\"events:C\",\"source_id\":\"note\",\"source_sha256\":\"sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6\",\"source_version\":1,\"start_byte\":149,\"text\":\"C: synthetic assertion, occurrence and polarity not verified\",\"verified\":true},\"id\":\"C\",\"recording_time\":{\"active_assertion_ids\":[],\"assertion_ids\":[],\"disagreement\":false,\"reasons\":[\"no_assertion\"],\"status\":\"unknown\",\"windows\":null}}],\"linkage_basis\":\"caller-declared-synthetic-annotations\",\"pairs\":[{\"basis\":[\"asserted\"],\"interval_relation\":\"unknown\",\"left_event_id\":\"A\",\"order\":\"before\",\"right_event_id\":\"B\"},{\"basis\":[\"transitive\"],\"interval_relation\":\"unknown\",\"left_event_id\":\"A\",\"order\":\"before\",\"right_event_id\":\"C\"},{\"basis\":[\"asserted\"],\"interval_relation\":\"unknown\",\"left_event_id\":\"B\",\"order\":\"before\",\"right_event_id\":\"C\"}],\"permitted_view\":\"synthetic-d2-timeline-only\",\"recipients\":[],\"relations\":[{\"after_event_id\":\"B\",\"before_event_id\":\"A\",\"binding_id\":\"sha256:33418b1a30f27e9100814ecf10095ecf869f15bf8cfbb99047a28dc9b62ff297\",\"evidence\":{\"case_id\":\"independent-asserted-transitive-closure\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":254,\"evidence_id\":\"relations:ab\",\"source_id\":\"note\",\"source_sha256\":\"sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6\",\"source_version\":1,\"start_byte\":223,\"text\":\"A is declared strictly before B\",\"verified\":true},\"id\":\"ab\"},{\"after_event_id\":\"C\",\"before_event_id\":\"B\",\"binding_id\":\"sha256:7f888ff30a8a5a1dc906e1f95117c7d51328e4af4af79cd6b4ad02e265bcb984\",\"evidence\":{\"case_id\":\"independent-asserted-transitive-closure\",\"coordinate_system\":\"utf8-byte\",\"end_byte\":299,\"evidence_id\":\"relations:bc\",\"source_id\":\"note\",\"source_sha256\":\"sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6\",\"source_version\":1,\"start_byte\":268,\"text\":\"B is declared strictly before C\",\"verified\":true},\"id\":\"bc\"}],\"rule_version\":\"faw09-d2-rules-1.0\",\"schema_version\":\"faw09-d2-case-1.0\",\"source_admission\":\"verified-full-source-witnesses-not-events\",\"sources\":[{\"bytes\":300,\"case_id\":\"independent-asserted-transitive-closure\",\"sha256\":\"sha256:48abb6b9be93dda02bfc5255fb51141d25a6d12cb2dbaa82d75da8dc4d7210c6\",\"source_id\":\"note\",\"state\":\"present\",\"version\":1}]}}",
+  "limitations": [
+    "Generated synthetic input only; its declaration is not proof of de-identification.",
+    "Source-declared relationships and states are not independently demonstrated causation or effectiveness.",
+    "Read-only local representation; no clinical, legal, employment or organisational decision.",
+    "Source/event/clock linkage is supplied synthetic annotation; verified bytes do not establish a real occurrence.",
+    "Only admitted direct asserted or interval-derived precedence edges are drawn; layout and pair closure add no asserted edge or causation.",
+    "Clock windows describe possible reported occurrence times with inclusive second endpoints, not activity duration; alternatives are retained.",
+    "Source availability does not prove delivery, reading, comprehension or successful handover.",
+    "No runtime timezone, timestamp substitution, temporal extraction or inferred handover is used.",
+    "Named timezone/DST fold or gap expressions remain unresolved under D2; this is not a named-zone validity classifier."
+  ],
+  "view_fingerprint": "sha256:963d1293907f890756f36c67b7523bce22472592b21bb17e2563012048e98b26"
+}

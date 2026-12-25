@@ -1,14 +1,33 @@
 /** STAMP control structure with separate controllers, process, constraints and unsafe actions. */
-import type { DiagramAnalysis, DiagramModel } from '../model.js';
+import type { DiagramAnalysis, DiagramModel, DiagramNode, DiagramEdge } from '../model.js';
 import {
   LINE_HEIGHT, type Box, type Dimensions, type SvgContext, type Theme, boundary, center,
   drawEdge, edgeLabel, heading, nodeBox, nodeSize, renderWithLayout, wrapText,
 } from '../svg.js';
 
+/** Display aliases do not change the parsed transport model or exported source metadata. */
+function displayNode(node: DiagramNode, cast: boolean): DiagramNode {
+  return cast && node.type === 'unsafe_action' ? { ...node, type: 'supplied control contribution' } : node;
+}
+
+function displayEdge(edge: DiagramEdge, cast: boolean): DiagramEdge {
+  return cast && edge.attributes.kind === 'unsafe_action'
+    ? { ...edge, attributes: { ...edge.attributes, kind: 'control contribution' } } : edge;
+}
+
+function nodeDetails(node: DiagramNode, cast: boolean): string[] {
+  const lines: string[] = [];
+  const category = node.attributes.UCAcategory, context = node.attributes.context;
+  if (typeof category === 'string') lines.push(`${cast ? 'Supplied legacy category' : 'Supplied UCA category'}: ${category}`);
+  if (typeof context === 'string') lines.push(`Context: ${context}`);
+  return lines;
+}
+
 function layout(context: SvgContext, model: DiagramModel): Dimensions {
   const width = 1750;
+  const cast = model.options.mode === 'CAST';
   const boxes = new Map<string, Box>();
-  const labelHeight = Math.max(60, ...model.edges.map(edge => wrapText(edgeLabel(edge), 170).length * LINE_HEIGHT + 15));
+  const labelHeight = Math.max(60, ...model.edges.map(edge => wrapText(edgeLabel(displayEdge(edge, cast)), 170).length * LINE_HEIGHT + 15));
   const pairs = new Map<string, string[]>();
   for (const edge of model.edges) {
     const key = JSON.stringify([edge.from, edge.to]);
@@ -20,10 +39,13 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
     let y = yStart;
     for (let offset = 0; offset < nodes.length; offset += columns) {
       const row = nodes.slice(offset, offset + columns);
-      const rowHeight = Math.max(0, ...row.map(node => nodeSize(node, 250).height));
+      const rowHeight = Math.max(0, ...row.map(node => nodeSize(displayNode(node, cast), 250, nodeDetails(node, cast)).height));
       row.forEach((node, index) => {
-        const box = { x: x + index * 470, y, ...nodeSize(node, 250) };
-        boxes.set(node.id, box); nodeBox(context, node, box, { shape: type === 'process' ? 'rect' : 'rounded' });
+        const visible = displayNode(node, cast), extra = nodeDetails(node, cast);
+        const box = { x: x + index * 470, y, ...nodeSize(visible, 250, extra) };
+        boxes.set(node.id, box);
+        const group = nodeBox(context, visible, box, { shape: type === 'process' ? 'rect' : 'rounded', extra });
+        group.setAttribute('data-node-type', node.type);
       });
       y += rowHeight + rowGap;
     }
@@ -31,7 +53,7 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
   }
   heading(context, 'Constraints', 30, 25, 270);
   heading(context, 'Controllers and controlled processes', 500, 25, 720);
-  heading(context, 'Unsafe control actions', 1440, 25, 280);
+  heading(context, model.options.mode === 'CAST' ? 'Supplied control contributions' : 'Unsafe control actions', 1440, 25, 280);
   const controllerEnd = column('controller', 500, 60, 2);
   const processStart = Math.max(300, controllerEnd);
   let height = column('process', 500, processStart, 2);
@@ -49,8 +71,9 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
     const path = control
       ? `M ${start.x} ${start.y} C ${middleX} ${middleY}, ${middleX} ${middleY}, ${end.x} ${end.y}`
       : `M ${start.x} ${start.y} Q ${middleX} ${middleY + offset} ${end.x} ${end.y}`;
-    const group = drawEdge(context, edge, start, end, {
-      path, label: `[${edge.id}] ${edgeLabel(edge)}`, labelPoint: { x: middleX, y: middleY }, labelWidth: 180,
+    const visible = displayEdge(edge, cast);
+    const group = drawEdge(context, visible, start, end, {
+      path, label: `[${edge.id}] ${edgeLabel(visible)}`, labelPoint: { x: middleX, y: middleY }, labelWidth: 180,
       dashed: kind === 'feedback',
     });
     group.setAttribute('data-control-kind', String(kind));

@@ -1,7 +1,9 @@
-/** Source-bound presentation only; canonical semantics remain with the Python projection. */
+/** Canonical evidence projection belongs to Python; existing TS validators own diagram structure. */
 import type { Mermaid } from 'mermaid';
-import { isXmlText, LIMITS } from './parser.js';
-import { KINDS } from './model.js';
+import { isXmlText, LIMITS, parseDiagram } from './parser.js';
+import { KINDS, type DiagramModel, type DiagramAnalysis } from './model.js';
+import { analyseStamp } from './stamp.js';
+import { validateFaulttree } from './faulttree.js';
 import { assertStandaloneSvg, renderStandaloneInvestigationDiagram } from './standalone.js';
 
 export interface CanonicalView {
@@ -107,17 +109,44 @@ export async function validateCanonicalView(input: unknown): Promise<CanonicalVi
   };
 }
 
-/** Generated native flowcharts are the only additional syntax admitted by this host. */
-export function canonicalSourceKind(source: string): 'flowchart' | 'extension' {
+/** Indentation is presentation only; the Python adapter owns factor and evidence semantics. */
+function validateIshikawaSource(source: string): void {
+  const lines = (source.endsWith('\n') ? source.slice(0, -1) : source).split('\n');
+  if (lines.shift() !== 'ishikawa-beta' || lines.length < 2 || lines.length > 160) fail('native Ishikawa requires a bounded generated tree');
+  let previousIndent = 2;
+  for (const [index, line] of lines.entries()) {
+    const row = /^( {2,})(\S[^\r\n]*)$/u.exec(line);
+    if (!row) fail('native Ishikawa requires space-indented literal labels');
+    const indent = row[1]!.length, label = row[2]!;
+    if (indent % 2 !== 0 || (index < 2 && indent !== 2) || indent > previousIndent + 2) fail('native Ishikawa indentation skips a declared parent');
+    if (!/^(?:[\p{L}\p{N} .,;_/?()-]|#(?:0|[1-9][0-9]{0,6});)+$/u.test(label)) fail('native Ishikawa labels require the generated literal encoding');
+    const decoded = label.replace(/#([0-9]+);/gu, (_entity: string, digits: string) => {
+      const code = Number(digits);
+      if (code > 0x10ffff) fail('native Ishikawa label has an invalid entity');
+      return String.fromCodePoint(code);
+    });
+    if (!isXmlText(decoded) || [...decoded].length > 4096) fail('native Ishikawa label exceeds text bounds');
+    previousIndent = indent;
+  }
+}
+
+/** Admit bounded generated native presentations or an existing registered extension. */
+export function canonicalSourceKind(source: string): 'flowchart' | 'ishikawa' | 'extension' {
   if (!isXmlText(source) || new TextEncoder().encode(source).length > LIMITS.sourceBytes ||
       /%%\s*\{|^\s*---(?:\s|$)/mu.test(source)) fail('source configuration or invalid text');
   const first = source.split(/\r?\n/u).map(line => line.trim()).find(line => line && !line.startsWith('%%'));
-  // Generated flowchart labels are literal; the exact line grammar below rejects trailing statements.
-  const directiveSource = /^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')
-    ? source.replace(/"[^"\r\n]*"/gu, '""') : source;
+  // The native tree has only literal lines; its stricter alphabet prevents diagram directives.
+  if (first === 'ishikawa-beta') { validateIshikawaSource(source); return 'ishikawa'; }
+  const nativeFlowchart = /^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '');
+  const registeredExtension = KINDS.some(kind => first === `${kind}-beta` || first?.startsWith(`${kind}-beta `));
+  // Literal labels are not directives. Native line grammar remains exact;
+  // registered extensions retain their existing JSON-string parser/validators.
+  // Only complete quoted strings are masked for this directive-word check.
+  const directiveSource = nativeFlowchart ? source.replace(/"[^"\r\n]*"/gu, '""')
+    : registeredExtension ? source.replace(/"(?:[^"\\\r\n]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/gu, '""') : source;
   if (/(?:^|[\n;])\s*(?:click|style|classDef|class|linkStyle)\b/iu.test(directiveSource) ||
       /@\s*\{|<\/?[A-Za-z!]|\x60|!\[/u.test(source)) fail('active or styled source is unsupported');
-  if (/^flowchart\s+(?:TB|TD|LR|RL|BT)$/u.test(first ?? '')) {
+  if (nativeFlowchart) {
     const statements = source.split(/\r?\n/u).map(line => line.trim()).filter(line => line && !line.startsWith('%%')).slice(1);
     const nodes = new Set<string>(), endpoints: string[][] = [];
     for (const line of statements) {
@@ -135,24 +164,95 @@ export function canonicalSourceKind(source: string): 'flowchart' | 'extension' {
     if (endpoints.some(pair => pair.some(endpoint => !nodes.has(endpoint)))) fail('native relationship endpoint is undeclared');
     return 'flowchart';
   }
-  if (KINDS.some(kind => first === `${kind}-beta` || first?.startsWith(`${kind}-beta `))) return 'extension';
+  if (registeredExtension) return 'extension';
   return fail('unsupported diagram syntax');
+}
+
+export interface CanonicalMethodValidation {
+  view: CanonicalView;
+  sourceKind: ReturnType<typeof canonicalSourceKind>;
+  model: DiagramModel | null;
+  analysis: DiagramAnalysis | null;
+}
+
+/** Check only the portable presentation projection, not its original source record. */
+function validateRenderedBindings(view: CanonicalView, model: DiagramModel, implicitRelationshipKind?: string): void {
+  const bindings = view.reading.bindings, relationships = view.reading.relationships;
+  if (!Array.isArray(bindings) || !Array.isArray(relationships)) fail('rendered bindings and relationships are required');
+  const nodes = bindings.map((row: unknown) => object(row) ? {
+    id: row.id, type: row.kind, label: row.display_label, attributes: row.attributes,
+  } : null);
+  const edges = relationships.map((row: unknown) => object(row) ? {
+    id: row.id, from: row.from_id, to: row.to_id, label: row.meaning, attributes: row.attributes,
+  } : null);
+  if (!equal(nodes, model.nodes) || !equal(edges, model.edges)) fail('rendered bindings or relationships differ from source');
+  for (const row of bindings) {
+    if (!object(row) || !object(row.attributes) || row.canonical_id !== row.attributes.canonicalId) {
+      fail('rendered binding identity differs from source');
+    }
+  }
+  for (const row of relationships) {
+    if (!object(row) || !object(row.attributes) || row.kind !== (implicitRelationshipKind ?? row.attributes.kind) ||
+        row.status !== row.attributes.status || row.statement_id !== row.attributes.canonicalId) {
+      fail('rendered relationship attributes differ from source');
+    }
+  }
+}
+
+/**
+ * DOM-free consumer admission for canonical envelopes and registered method structure.
+ * Fingerprint consistency and this structural check do not authenticate a source,
+ * replay the original canonical record, or establish a complete methodological analysis.
+ */
+export async function validateCanonicalMethodView(input: unknown): Promise<CanonicalMethodValidation> {
+  const view = await validateCanonicalView(input);
+  const sourceKind = canonicalSourceKind(view.mermaid);
+  const first = view.mermaid.split(/\r?\n/u).map(line => line.trim()).find(line => line && !line.startsWith('%%'));
+  const stampSource = /^stamp-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'stamp' || view.profile === 'mit-control-worksheet-1' || stampSource) {
+    if (view.method !== 'stamp' || view.profile !== 'mit-control-worksheet-1' || !stampSource || sourceKind !== 'extension') {
+      fail('STAMP method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'stamp');
+    if (view.reading.mode !== model.options.mode) fail('STAMP reading and source mode differ');
+    if (!equal(model, view.reading.render_model)) fail('STAMP parsed source and reading model differ');
+    validateRenderedBindings(view, model);
+    return { view, sourceKind, model, analysis: analyseStamp(model) };
+  }
+  const faulttreeSource = /^faulttree-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'faulttree' || view.profile === 'nasa-faulttree-structure-1' || faulttreeSource) {
+    if (view.method !== 'faulttree' || view.profile !== 'nasa-faulttree-structure-1' || !faulttreeSource || sourceKind !== 'extension') {
+      fail('FTA method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'faulttree');
+    if (!equal(model, view.reading.render_model)) fail('FTA parsed source and reading model differ');
+    validateRenderedBindings(view, model, 'decomposition');
+    // This canonical profile is structural only, including absence of a
+    // numerical placeholder. The broader existing extension accepts null.
+    if ([...model.nodes, ...model.edges].some(item => Object.hasOwn(item.attributes, 'probability'))) {
+      fail('FTA structure profile excludes probability declarations');
+    }
+    return { view, sourceKind, model, analysis: validateFaulttree(model) };
+  }
+  return { view, sourceKind, model: null, analysis: null };
 }
 
 export async function renderCanonicalView(
   mermaid: Mermaid, id: string, input: unknown, theme: 'default' | 'dark' = 'default',
 ): Promise<{ svg: string; diagramType: string; view: CanonicalView }> {
   if (!/^[A-Za-z][A-Za-z0-9_-]{0,127}$/u.test(id) || !['default', 'dark'].includes(theme)) fail('invalid diagram ID or theme');
-  const view = await validateCanonicalView(input);
-  const kind = canonicalSourceKind(view.mermaid);
+  const { view, sourceKind: kind } = await validateCanonicalMethodView(input);
   let result: { svg: string; diagramType: string };
   if (kind === 'extension') {
     result = await renderStandaloneInvestigationDiagram(mermaid, id, view.mermaid, theme);
   } else {
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme, themeCSS: '', htmlLabels: false,
+      look: 'classic', fontFamily: 'Arial, sans-serif', fontSize: 16,
+      ishikawa: { useMaxWidth: false, diagramPadding: 24 },
       maxEdges: 256, maxTextSize: LIMITS.sourceBytes,
       flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'linear', wrappingWidth: 320 },
       themeVariables: { fontFamily: 'Arial, sans-serif', fontSize: '16px',
+        mainBkg: theme === 'dark' ? '#172554' : '#eff6ff',
         primaryColor: theme === 'dark' ? '#172554' : '#eff6ff',
         primaryTextColor: theme === 'dark' ? '#f8fafc' : '#111827',
         primaryBorderColor: theme === 'dark' ? '#94a3b8' : '#475569',
@@ -168,7 +268,7 @@ export async function renderCanonicalView(
         clusterBkg: theme === 'dark' ? '#0f172a' : '#f1f5f9',
         clusterBorder: theme === 'dark' ? '#94a3b8' : '#475569' } });
     const parsed = await mermaid.parse(view.mermaid);
-    if (!parsed || parsed.diagramType !== 'flowchart-v2') fail('native parser identity mismatch');
+    if (!parsed || parsed.diagramType !== (kind === 'flowchart' ? 'flowchart-v2' : 'ishikawa')) fail('native parser identity mismatch');
     const rendered = await mermaid.render(id, view.mermaid);
     result = { svg: rendered.svg, diagramType: parsed.diagramType };
   }
@@ -179,7 +279,7 @@ export async function renderCanonicalView(
   const svg = document.documentElement;
   const box = (svg.getAttribute('viewBox') ?? '').trim().split(/[\s,]+/u).map(Number);
   if (box.length !== 4 || !box.every(Number.isFinite) || (box[2] ?? 0) <= 0 || (box[3] ?? 0) <= 0) fail('SVG has no finite positive viewBox');
-  if (kind === 'flowchart') {
+  if (kind !== 'extension') {
     const background = document.createElementNS(SVG_NS, 'rect');
     background.setAttribute('x', String(box[0])); background.setAttribute('y', String(box[1]));
     background.setAttribute('width', String(box[2])); background.setAttribute('height', String(box[3]));
