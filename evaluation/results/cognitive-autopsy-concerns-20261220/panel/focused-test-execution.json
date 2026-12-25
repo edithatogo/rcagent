@@ -1,0 +1,47 @@
+{
+  "observed_at_utc": "2026-12-20T09:52:36.890831+00:00",
+  "command": [
+    "/tmp/rcagent-ca20-project-venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--no-cov",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_cognitive_autopsy_concerns.py::test_missing_later_and_unavailable_references_have_identical_public_results",
+    "tests/test_cognitive_autopsy_concerns.py::test_hidden_admission_error_has_no_source_detail",
+    "tests/test_cognitive_autopsy_concerns.py::test_valid_hidden_source_mutation_leaves_entire_trace_unchanged",
+    "tests/test_cognitive_autopsy_concerns.py::test_one_bad_concern_keeps_two_slot_denominator_and_missing_visible_id",
+    "tests/test_cognitive_autopsy_concerns.py::test_visible_response_does_not_resolve_an_unadmitted_concern",
+    "tests/test_cognitive_autopsy_concerns.py::test_empty_packet_with_supplied_unknown_concern_is_not_no_concern",
+    "tests/test_cognitive_autopsy_concerns.py::test_competing_caller_declared_accounts_survive_without_double_coverage",
+    "tests/test_cognitive_autopsy_concerns.py::test_response_eligibility_checks_membership_not_semantic_relevance",
+    "tests/test_cognitive_autopsy_concerns.py::test_provenance_declarations_are_retained_without_promoting_authority"
+  ],
+  "working_directory": "/tmp/rcagent-caw20-20261220",
+  "runtime": {
+    "executable": "/tmp/rcagent-ca20-project-venv/bin/python",
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HYPOTHESIS_STORAGE_DIRECTORY": "/tmp/rcagent-caw20-safety-role-20261220-w4u0pwt0/hypothesis"
+  },
+  "exit_code": 0,
+  "log": "/tmp/rcagent-caw20-safety-role-20261220-w4u0pwt0/focused-safety-tests.log",
+  "log_sha256": "184b35681c495b3b2d5c4a298c2b758614162d41a3a730963fa2215b85b4f614",
+  "source_revision": "2bbb9ff7823cdbf2c5653b5078607fb9b4a16187",
+  "source_tree": "034fd0f1fee4e3bb8637e707d1b5044a5fa90de7",
+  "selected_test_functions": [
+    "test_missing_later_and_unavailable_references_have_identical_public_results",
+    "test_hidden_admission_error_has_no_source_detail",
+    "test_valid_hidden_source_mutation_leaves_entire_trace_unchanged",
+    "test_one_bad_concern_keeps_two_slot_denominator_and_missing_visible_id",
+    "test_visible_response_does_not_resolve_an_unadmitted_concern",
+    "test_empty_packet_with_supplied_unknown_concern_is_not_no_concern",
+    "test_competing_caller_declared_accounts_survive_without_double_coverage",
+    "test_response_eligibility_checks_membership_not_semantic_relevance",
+    "test_provenance_declarations_are_retained_without_promoting_authority"
+  ]
+}

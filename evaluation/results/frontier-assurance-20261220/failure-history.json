@@ -1,0 +1,77 @@
+{
+  "schema_version": "frontier-retained-observations-1.0",
+  "raw_log_retention": "Only files actually captured are attached. Earlier observations marked transcript_summary are preserved from tool output after workspace resets, not reconstructed as raw logs.",
+  "observations": [
+    {
+      "kind": "tdd",
+      "scope": "Initial comparison implementation",
+      "observation": "Missing-module RED observed before implementation; then native comparison and new tests passed.",
+      "retention": "transcript_summary"
+    },
+    {
+      "kind": "coverage",
+      "scope": "Composition/checkpoint preliminary suite",
+      "observation": "31 tests passed but combined coverage was 89.96%, below unchanged 90% floor. Added discriminating failure-denominator and propagation cases; final coverage 94.96%.",
+      "retention": "transcript_summary"
+    },
+    {
+      "kind": "tdd",
+      "scope": "Initial review repairs",
+      "observation": "Four failures / 19 passes in 1.01s before missing-obligation and pre-serialization fixes; successor 25 passed.",
+      "retention": "transcript_summary"
+    },
+    {
+      "kind": "tdd",
+      "scope": "Verifier denominator repair",
+      "observation": "Five failures covered failed, timeout, invalid, malformed completed and over-budget verifier output. Repaired successor 112 passed / 97.24% combined coverage.",
+      "retention": "comparison author and role receipts"
+    },
+    {
+      "kind": "tdd",
+      "scope": "Relation/recurrence repair",
+      "observation": "2 failed / 29 passed in 1.47s before repair; new production passed 157 tests in 10.86s.",
+      "log": "review-repair-red.log"
+    },
+    {
+      "kind": "typing",
+      "observation": "Private test-helper imports produced two strict type errors; replaced with existing public fixture helpers and explicit synthetic case ID overrides.",
+      "log": "basedpyright-private-helper-failure.log",
+      "disposition": "Final scoped strict type check has zero diagnostics."
+    },
+    {
+      "kind": "dead_code",
+      "observation": "Vulture reported unused **kwargs in a test stub; renamed to **_kwargs. No production change.",
+      "retention": "transcript_summary",
+      "disposition": "Final Vulture passed."
+    },
+    {
+      "kind": "timing",
+      "scope": "Comparison property",
+      "observation": "A preliminary coverage run observed 276.51ms against the 200ms Hypothesis default, with 26.6ms replay. Finite 1000ms deadline and 100 examples retained.",
+      "retention": "comparison author transcript"
+    },
+    {
+      "kind": "timing",
+      "scope": "Composition order property at 624644ae",
+      "observation": "1 timing failure / 156 passed: 341.67ms initial vs 28.01ms replay under default 200ms. Assertions and permutation generator unchanged; successor uses finite 1000ms deadline and max_examples=100.",
+      "log": "pytest-timing-failure.log",
+      "disposition": "157 passed in 25.64s at 94.96% after the bounded timing change."
+    },
+    {
+      "kind": "full_gate",
+      "observation": "Full native gate stopped after starting repository-wide Basedpyright with exit 247 and no diagnostic; earlier scoped attempts also returned 247. Cause not established.",
+      "log": "full-validation-incomplete.log",
+      "disposition": "Final scoped typing passed with a 256MiB Node heap; full gate remains unverified."
+    },
+    {
+      "kind": "environment",
+      "observation": "Repeated shared workspace exhaustion/disconnection/HTTP 502 prevented some process starts. Source and receipts were preserved as immutable Git blobs; no permissions, sandbox or protections changed.",
+      "retention": "transcript_summary"
+    },
+    {
+      "kind": "profiling",
+      "observation": "Initial receipt script named profile.py shadowed the Python standard library; renamed baseline_profile.py. Repeated canonical 300-iteration profiling was cancelled with exit 130 and no completion claim.",
+      "disposition": "A separately labelled three-iteration diagnostic completed; no canonical benchmark, RSS, Rust candidate or speedup claim."
+    }
+  ]
+}

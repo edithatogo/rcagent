@@ -1,0 +1,318 @@
+{
+  "schema_version": "document-qualification-acceptance-full-gate-review-1.0",
+  "review_date": "2026-12-20",
+  "role": "independent-acceptance",
+  "reviewer_agent": "/root/independent_review",
+  "reviewer_model_revision": null,
+  "decision": "ACCEPT_FAILURE_ACCOUNTING_FULL_GATE_REMAINS_RED",
+  "instructions": [
+    "Audit exact full and focused baseline logs, all failed-node categories and unchanged-source claims without rerunning tests.",
+    "Preserve earlier negative attempts; do not change deadlines, environment permissions, unrelated tracks or gates.",
+    "Keep scoped document implementation/experiment acceptance separate from the full repository gate."
+  ],
+  "exact_inputs": {
+    "source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+    "baseline_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+    "classification_receipt_blob": "56bae9ce3755cc169d496124193f8766015885bd",
+    "full_log_blob": "fb4865191accc8ddb93292d84bf9e6ccfbaaf3e1",
+    "full_log_declared_sha256": "19ebf5da8127b75a41d3bfac615012619ae760d34cbb123dc01ceed8f50bf88c",
+    "baseline_log_blob": "6ee52f269f6bda33adde591cb78b380f35ecfbd2",
+    "primary_source_access": "GitHub exact commit file reads, exact Git blob reads and compare_commits API; no mutable branch assumed."
+  },
+  "method": {
+    "test_runs_by_reviewer": 0,
+    "full_or_baseline_experiment_rerun": false,
+    "failed_node_extraction": "All lines beginning 'FAILED ' with entire node ID preserved up to optional ' - ' summary suffix; parameter IDs containing spaces were not split.",
+    "counts_and_partition": "Compared unique failed-node sets with all three disjoint receipt categories, checked total coverage and absence of extra/missing nodes, then compared exact baseline failure set.",
+    "source_identity": "Read each of eight test files and seven affected production modules plus two maintenance workflows at both exact commits; all 17 pairs have identical Git blob IDs.",
+    "cause_review": "Read five timing exception traces, two workflow assertions, the Unix socket permission failures and shared session fixtures. Direct errno evidence is distinguished from propagated failures.",
+    "compare_metadata": {
+      "status": "ahead",
+      "ahead_by": 5,
+      "behind_by": 0,
+      "total_commits": 5,
+      "merge_base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+      "returned_changed_files": 30
+    },
+    "existing_production_changes_in_compare": [
+      {
+        "path": "tools/doclang_projection.py",
+        "status": "modified"
+      },
+      {
+        "path": "tools/document_information_loss.py",
+        "status": "added"
+      }
+    ]
+  },
+  "log_accounting": {
+    "full": {
+      "collected": 7100,
+      "passed": 7030,
+      "failed": 59,
+      "skipped": 11,
+      "seconds": 855.95,
+      "coverage_percent": 94.85,
+      "required_coverage_percent": 90,
+      "status": "failed"
+    },
+    "baseline": {
+      "selected_nodes_declared": 59,
+      "passed": 2,
+      "failed": 57,
+      "seconds": 28.85,
+      "status": "failed",
+      "full_suite_repeated": false
+    },
+    "unique_full_failed_nodes": 59,
+    "unique_baseline_failed_nodes": 57,
+    "declared_category_nodes": 59,
+    "missing_category_nodes": [],
+    "extra_category_nodes": [],
+    "category_reconciliation": [
+      {
+        "category": "unix_socket_dependent",
+        "full_failed": 52,
+        "baseline_failed": 52
+      },
+      {
+        "category": "existing_workflow_assertions",
+        "full_failed": 2,
+        "baseline_failed": 2
+      },
+      {
+        "category": "hypothesis_timing",
+        "full_failed": 5,
+        "baseline_failed": 3
+      }
+    ],
+    "absent_from_baseline_failed_set": [
+      "tests/test_accimap.py::test_label_rendering_preserves_text_and_inputs",
+      "tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates"
+    ],
+    "passed_claim_consistent_with_exact_59_node_replay": true,
+    "timing_traces": [
+      {
+        "node": "tests/test_accimap.py::test_label_changes_preserve_topology_and_inputs",
+        "has_DeadlineExceeded": true,
+        "has_FlakyFailure": true,
+        "declared_deadline_ms": 200
+      },
+      {
+        "node": "tests/test_accimap.py::test_label_rendering_preserves_text_and_inputs",
+        "has_DeadlineExceeded": true,
+        "has_FlakyFailure": true,
+        "declared_deadline_ms": 200
+      },
+      {
+        "node": "tests/test_accimap.py::test_unresolved_evidence_never_produces_a_valid_graph",
+        "has_DeadlineExceeded": true,
+        "has_FlakyFailure": true,
+        "declared_deadline_ms": 200
+      },
+      {
+        "node": "tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates",
+        "has_DeadlineExceeded": true,
+        "has_FlakyFailure": true,
+        "declared_deadline_ms": 200
+      },
+      {
+        "node": "tests/test_timeline_execution.py::test_evidence_and_query_ids_are_opaque",
+        "has_DeadlineExceeded": true,
+        "has_FlakyFailure": true,
+        "declared_deadline_ms": 200
+      }
+    ],
+    "socket_evidence": {
+      "socket_dependent_failed_nodes": 52,
+      "directly_reported_PermissionError_errno1": 26,
+      "propagated_session_or_cleanup_failure_nodes": 26,
+      "all_52_recur_in_focused_baseline": true,
+      "causal_limit": "26 failure sections directly show PermissionError/errno 1. The other 26 show worker/session/cleanup symptoms consistent with the same socket-dependent fixtures; no new run or environment intervention established a separate per-node causal proof."
+    },
+    "workflow_assertions": [
+      {
+        "node": "tests/test_maintenance_workflows.py::test_colab_preflight_is_manual_opt_in_and_credential_free",
+        "observed_steps": 3,
+        "expected_steps": 4,
+        "baseline_reproduced": true
+      },
+      {
+        "node": "tests/test_maintenance_workflows.py::test_maintenance_plan_reuses_pinned_central_code_without_write_authority",
+        "observed_steps": 6,
+        "expected_steps": 7,
+        "baseline_reproduced": true
+      }
+    ]
+  },
+  "exact_unchanged_test_files": [
+    {
+      "path": "tests/test_accimap.py",
+      "baseline_git_blob": "ddf956e9e7ecad2b082e49c63bc3789dce3af03f",
+      "tested_git_blob": "ddf956e9e7ecad2b082e49c63bc3789dce3af03f",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_blood_gas_clock_review.py",
+      "baseline_git_blob": "92d7a2d4e8c2e96740ed9dacbea06e8265905bfe",
+      "tested_git_blob": "92d7a2d4e8c2e96740ed9dacbea06e8265905bfe",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_maintenance_workflows.py",
+      "baseline_git_blob": "8f808ebbb4f9e8d0c8dd6325e65e9650b314aa3c",
+      "tested_git_blob": "8f808ebbb4f9e8d0c8dd6325e65e9650b314aa3c",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_prospective_primary_session.py",
+      "baseline_git_blob": "1aed328fdfbbb2fa1b3244d0cb7343539ccb6383",
+      "tested_git_blob": "1aed328fdfbbb2fa1b3244d0cb7343539ccb6383",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_prospective_server_session.py",
+      "baseline_git_blob": "4f152421e1f2da74800b092cedae4f2c5c89d5c3",
+      "tested_git_blob": "4f152421e1f2da74800b092cedae4f2c5c89d5c3",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_prospective_study_controller.py",
+      "baseline_git_blob": "19af284b73479678d672b337b8d66f7f0989e2fc",
+      "tested_git_blob": "19af284b73479678d672b337b8d66f7f0989e2fc",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_timeline_execution.py",
+      "baseline_git_blob": "a53964d5b9d53f837bde6fd3f355052e413a4210",
+      "tested_git_blob": "a53964d5b9d53f837bde6fd3f355052e413a4210",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_unix_http_capture.py",
+      "baseline_git_blob": "9b53a08be0598ae340c59d88758cdedb23bc2f7f",
+      "tested_git_blob": "9b53a08be0598ae340c59d88758cdedb23bc2f7f",
+      "unchanged": true
+    }
+  ],
+  "exact_unchanged_production_and_workflow_files": [
+    {
+      "path": "tools/accimap.py",
+      "baseline_git_blob": "69f32a22cfebd99906a1240c3de3c262b10c9f36",
+      "tested_git_blob": "69f32a22cfebd99906a1240c3de3c262b10c9f36",
+      "unchanged": true
+    },
+    {
+      "path": "adapters/blood_gas_evidence/clock_review.py",
+      "baseline_git_blob": "ba52eab4f9895bfecc240b3aad7519f042dea31d",
+      "tested_git_blob": "ba52eab4f9895bfecc240b3aad7519f042dea31d",
+      "unchanged": true
+    },
+    {
+      "path": "tools/prospective_primary_session.py",
+      "baseline_git_blob": "04bad51d940cad51377a05f0c7a54d8f292850c9",
+      "tested_git_blob": "04bad51d940cad51377a05f0c7a54d8f292850c9",
+      "unchanged": true
+    },
+    {
+      "path": "tools/prospective_server_session.py",
+      "baseline_git_blob": "cec6a75f5059cd7df427e8f1f24c3532abad2a06",
+      "tested_git_blob": "cec6a75f5059cd7df427e8f1f24c3532abad2a06",
+      "unchanged": true
+    },
+    {
+      "path": "tools/prospective_study_controller.py",
+      "baseline_git_blob": "8fbc59ff183d53451a1c30a7e266d7d19fe0c98b",
+      "tested_git_blob": "8fbc59ff183d53451a1c30a7e266d7d19fe0c98b",
+      "unchanged": true
+    },
+    {
+      "path": "tools/timeline_execution.py",
+      "baseline_git_blob": "9b5978a703d2b4b515d551690b6e85a41b18458b",
+      "tested_git_blob": "9b5978a703d2b4b515d551690b6e85a41b18458b",
+      "unchanged": true
+    },
+    {
+      "path": "tools/unix_http_capture.py",
+      "baseline_git_blob": "8b3c5da335f94ddc5ec204b31bb368b1bf8bf646",
+      "tested_git_blob": "8b3c5da335f94ddc5ec204b31bb368b1bf8bf646",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/colab-qualification-preflight.yml",
+      "baseline_git_blob": "72d1530d7171ae69e3cd72b3b188068f6a12a068",
+      "tested_git_blob": "72d1530d7171ae69e3cd72b3b188068f6a12a068",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/pr-integration-plan.yml",
+      "baseline_git_blob": "98fcbdfcb770e94e2a51d24f0aaac20ca88a2b2e",
+      "tested_git_blob": "98fcbdfcb770e94e2a51d24f0aaac20ca88a2b2e",
+      "unchanged": true
+    }
+  ],
+  "static_and_governance_log_observations": {
+    "ruff": "passed",
+    "formatting": "357 files already formatted",
+    "ty": "passed",
+    "basedpyright": {
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0
+    },
+    "strict_baseline_legacy_debt": 0,
+    "security": "Command completed with retained Bandit warning text; no safety attestation inferred.",
+    "vulture": "Completed in full-validation log.",
+    "gremlins": "No gremlins found.",
+    "repository_governance": "Passed.",
+    "benchmark_registry": "Passed.",
+    "deterministic_suite": "Seven deterministic fixtures reported separately from empirical document attempts.",
+    "coverage": "94.85% meets the 90% numerical threshold; test failure keeps the full gate red."
+  },
+  "dispositions": [
+    {
+      "finding": "Complete 59-node partition",
+      "status": "confirmed",
+      "action": "No omissions, duplicate nodes or unclassified failures found."
+    },
+    {
+      "finding": "Baseline failure recurrence",
+      "status": "confirmed_with_log_scope",
+      "action": "57 failures recur among the declared 59 exact selected nodes; two timing failures do not recur. This is diagnosis, not a baseline-wide pass or waiver."
+    },
+    {
+      "finding": "Unchanged affected code and tests",
+      "status": "confirmed",
+      "action": "All 17 directly inspected file pairs match, and the compare merge base equals the declared baseline."
+    },
+    {
+      "finding": "Timing-only failure interpretation",
+      "status": "confirmed_with_limits",
+      "action": "All five full-run traces explicitly contain FlakyFailure/DeadlineExceeded; no deadlines were changed by the reviewed core delta. Semantic correctness is not established by the two baseline passes."
+    },
+    {
+      "finding": "Gate status",
+      "status": "hold",
+      "action": "Keep FAILED_NO_GATE_WAIVER. Do not label full Quality, hosted runner qualification or merge readiness green."
+    }
+  ],
+  "retained_history": [
+    "Earlier missing-environment setup failure.",
+    "Interrupted gate with no complete result.",
+    "Author-interrupted gate with global coverage/test-option overrides.",
+    "Initial baseline node-list collection error caused by splitting parameter IDs at spaces, with zero executed tests.",
+    "Successful scoped document tests and independent probes remain distinct from the failed full gate."
+  ],
+  "abstentions": [
+    "Reviewer did not run the full or baseline suites and does not attest the host or interpreter loaded-code history.",
+    "The baseline -q log reports two passes without printing their full node names; their identification is the set difference under the declared complete 59-node replay.",
+    "Repeated baseline failures do not prove universal non-regression, make the failing suite pass, or waive governance.",
+    "No changes to network permissions, Hypothesis deadlines, existing maintenance workflow expectations, or unrelated tracks are recommended by this review.",
+    "No named laptop, public CPU runner, clinical performance, merge, integration, release or pruning approval."
+  ],
+  "correlated_error_limits": [
+    "Both suites ran under the same constrained workspace/runtime; environment-related failures can be shared.",
+    "Test/log/source reviewers are repository agents sharing task context and model family; this is not independent human certification.",
+    "The full log and classification were produced by the implementation author; reviewer independently reconciled retained evidence and commit identities, without a third independent execution."
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": "document-modalities-ocr-producer-1.0",
+  "mode": "ocr",
+  "status": "ocr_extraction_completed",
+  "input_sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+  "pretrained_ocr_page_attempt": true,
+  "pretrained_ocr_completion": true,
+  "recognizer_execution_observed": true,
+  "docling_vlm_calls": 0,
+  "labels_read_by_producer": false,
+  "clinical_qualification": false,
+  "target_laptop_or_runner_qualification": false,
+  "python": "3.12.16",
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "existing_extract_image_call_seconds": 0.5727560840000478,
+  "output": {
+    "filename": "ocr-text.txt",
+    "bytes": 194,
+    "sha256": "af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971"
+  },
+  "extraction": {
+    "source_sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+    "processed_sha256": "3d2355f43212049bb32bb9d858279195642bb8f29f0e4fdd6802f20b59f05c48",
+    "transcript_sha256": "af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+    "lines": [
+      {
+        "text": "[Patient A] received 5 mg on 2026-12-20.",
+        "confidence": 96.439659,
+        "bbox": [
+          49,
+          88,
+          447,
+          109
+        ]
+      },
+      {
+        "text": "[Patient B] did not receive 2 g on 2026-12-21.",
+        "confidence": 91.614861,
+        "bbox": [
+          49,
+          168,
+          489,
+          189
+        ]
+      },
+      {
+        "text": "IRN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+        "confidence": 82.428574,
+        "bbox": [
+          49,
+          288,
+          560,
+          309
+        ]
+      },
+      {
+        "text": "[IRN A] performed \"second\" at 2026-12-20T 10:00+00:00.",
+        "confidence": 52.814251,
+        "bbox": [
+          49,
+          364,
+          596,
+          394
+        ]
+      }
+    ],
+    "width": 1024,
+    "height": 1024,
+    "rotation_degrees": 0.0,
+    "engine_version": "tesseract 5.5.0",
+    "source_width": 1024,
+    "source_height": 1024,
+    "tsv_sha256": "c1102a6047d67acd72b9f33ef45d685609e12c52e88ee65f5325744800a360cb",
+    "preprocessing_version": "thermal-local-mean-1.0",
+    "ocr_configuration": "--oem 1 --psm 6 -l eng",
+    "simulation": "none",
+    "parent_transcript_sha256": null
+  },
+  "geometry": {
+    "word_and_line_frame": "processed image, top-left pixel coordinates",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "processed_size": [
+      1024,
+      1024
+    ],
+    "deskew_rotation_degrees": 0.0,
+    "preprocessing": "thermal-local-mean-1.0",
+    "source_to_processed_mapping": "Recorded existing preprocessing and dimensions; no inverse PDF/glyph projection asserted.",
+    "source_pixel_alignment_verified": false
+  },
+  "wall_seconds": 0.7452985229997466,
+  "peak_self_rss_bytes": 54710272,
+  "peak_child_rss_bytes": 43884544,
+  "rss_scope": "Separate process maxima including producer validation/imports; child maximum includes version probe and OCR child. Do not add self/child maxima.",
+  "wall_scope": "Whole producer including runtime verification/imports; existing_extract_image_call_seconds isolates the existing OCR seam.",
+  "cpu_user_seconds": 0.36211099999999996,
+  "cpu_system_seconds": 0.151466,
+  "child_cpu_user_seconds": 0.238221,
+  "child_cpu_system_seconds": 0.038769
+}

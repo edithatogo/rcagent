@@ -1,0 +1,53 @@
+{
+  "schema_version": "track12-final-agent-panel-1.0",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 306,
+  "reviewed_source_head": "9fb9213faf951850cee062674bf073d7832df1b2",
+  "source_blobs": {
+    "tools/cognitive_autopsy_trace_projection.py": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+    "tests/test_cognitive_autopsy_trace_projection.py": "d24b632fdfe396cd9496654d5b7ba56489e346e5"
+  },
+  "author": "/root/scoring",
+  "roles": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root",
+      "receipt": "acceptance.json",
+      "blob_sha": "838a633de35c8d99f5d7045aa25cdd92ac74246e"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/support",
+      "receipt": "evidence-integrity.json",
+      "blob_sha": "46aea3f55b3bc3343c03428df1647793042c9ec5"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/dataset_admission",
+      "receipt": "safety-privacy.json",
+      "blob_sha": "0448c952ceb541de728c6a205f8b407647ef9e0c"
+    }
+  ],
+  "all_three_roles_completed": true,
+  "unresolved_source_findings": [],
+  "tests": {
+    "observer": "/root/scoring",
+    "passed": 28,
+    "seconds": 1.44,
+    "combined_coverage_percent": 98.34710743801652,
+    "strict_errors": 0,
+    "strict_warnings": 0,
+    "strict_files": 2,
+    "strict_seconds": 3.732
+  },
+  "independent_human_review": false,
+  "model_revision": "not_exposed",
+  "disagreement": [],
+  "limitations": [
+    "Agent review may share correlated errors.",
+    "Caller annotations and synthetic fixtures do not establish clinical semantics or independent case families.",
+    "No process runtime, exact artifact/transitive licence, normative reference process, uncertain-conformance execution or loss-aware serialization round trip is qualified.",
+    "No full repository suite or current-head hosted receiving pass inferred."
+  ],
+  "disposition": "All three scoped agent reviews and focused/scoped strict engineering checks complete for the canonical D3-to-ordered-activity preparation boundary. Required full current-head receiving and empirical process qualification remain open. No merge, integration or clinical authorisation."
+}

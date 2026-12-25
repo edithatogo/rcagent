@@ -1,0 +1,83 @@
+{
+  "payload_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+  "payload_tree": "620c9212123f94469a600538869fa37e375df557",
+  "basedpyright": {
+    "command": "NODE_OPTIONS=--max-old-space-size=256 /tmp/rcagent-ca20-project-venv/bin/basedpyright --pythonpath /tmp/rcagent-ca20-project-venv/bin/python tools/cognitive_autopsy_conditions.py tests/test_cognitive_autopsy_conditions.py",
+    "chunk_id": "a0711a",
+    "wall_time_seconds": 3.998852757,
+    "exit_code": 0,
+    "original_token_count": 8,
+    "output": "0 errors, 0 warnings, 0 notes\n"
+  },
+  "other_checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "ruff",
+        "command": "/tmp/rcagent-ca20-project-venv/bin/ruff check tools/cognitive_autopsy_conditions.py tests/test_cognitive_autopsy_conditions.py",
+        "chunk_id": "5d12b7",
+        "wall_time_seconds": 0.000040749,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "format",
+        "command": "/tmp/rcagent-ca20-project-venv/bin/ruff format --check tools/cognitive_autopsy_conditions.py tests/test_cognitive_autopsy_conditions.py",
+        "chunk_id": "31ac6a",
+        "wall_time_seconds": 0.000046318,
+        "exit_code": 0,
+        "original_token_count": 7,
+        "output": "2 files already formatted\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "ty",
+        "command": "/tmp/rcagent-ca20-project-venv/bin/ty check --python /tmp/rcagent-ca20-project-venv/bin/python tools/cognitive_autopsy_conditions.py tests/test_cognitive_autopsy_conditions.py",
+        "chunk_id": "623106",
+        "wall_time_seconds": 0.059921344,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "bandit",
+        "command": "/tmp/rcagent-ca20-project-venv/bin/bandit -q tools/cognitive_autopsy_conditions.py",
+        "chunk_id": "8a0ea9",
+        "wall_time_seconds": 0.209027935,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "vulture",
+        "command": "/tmp/rcagent-ca20-project-venv/bin/vulture tools/cognitive_autopsy_conditions.py --min-confidence 80",
+        "chunk_id": "817224",
+        "wall_time_seconds": 0.024118273,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ],
+  "pytest": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/rcagent-caw12-validation-20261220/final.coverage /tmp/rcagent-ca20-project-venv/bin/python -B -m pytest -q tests/test_cognitive_autopsy_conditions.py --cov=tools.cognitive_autopsy_conditions --cov-branch --cov-report=term-missing --cov-report=json:/tmp/rcagent-caw12-validation-20261220/final-coverage.json --cov-fail-under=90 -p no:cacheprovider",
+    "tool_chunk_id": "23b746",
+    "exit_code": 0,
+    "tests_passed": 93,
+    "elapsed_seconds": 7.09,
+    "coverage_report": "coverage.json",
+    "source_binding": "Tested working-tree contents were subsequently retained in this exact payload revision."
+  }
+}

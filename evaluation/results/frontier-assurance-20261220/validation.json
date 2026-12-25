@@ -1,0 +1,94 @@
+{
+  "schema_version": "frontier-implementation-validation-1.0",
+  "observation_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "issue": 125,
+  "source_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+  "production_frozen_at": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "source_binding_receipt": "static-checks.json",
+  "python": "3.12.16",
+  "focused": {
+    "command": "COVERAGE_FILE=/tmp/frontier-final.coverage python -m pytest tests/test_frontier_assurance.py tests/test_frontier_checkpoint.py tests/test_frontier_privacy.py tests/test_frontier_propagation.py tests/test_frontier_comparison.py tests/test_timeline_comparison.py --cov=tools.frontier_assurance --cov=tools.frontier_checkpoint --cov=tools.frontier_comparison --cov=tools.timeline_comparison --cov-branch --cov-report=term-missing --cov-report=json:/tmp/frontier-final-coverage.json -q",
+    "exit_code": 0,
+    "passed": 157,
+    "failed": 0,
+    "seconds": 25.64,
+    "combined_statement_branch_coverage_percent": 94.96,
+    "required_coverage_percent": 90,
+    "raw_log": "pytest.log",
+    "coverage_json": "coverage.json"
+  },
+  "existing_boundaries": {
+    "command": "python -m pytest tests/test_faw11_d4_demo.py tests/test_faw11_b1_boundaries.py tests/test_faw11_b1_evaluation.py tests/test_faw11_d4_comparison.py tests/test_faw11_d4_edges.py tests/test_faw12_d5_representations.py tests/test_document_grounding.py tests/test_document_run.py tests/test_native_document_probe.py tests/test_native_document_runtime.py tests/test_privacy_assurance.py tests/test_retrieval_system.py tests/test_interface_actions.py -q",
+    "exit_code": 0,
+    "passed": 548,
+    "seconds": 24.86,
+    "scope": "Existing unchanged D4/D5/document/native-runtime-contract/privacy/retrieval/action tests; not actual model/device/multimodal qualification.",
+    "observation_binding": "Source checkpoint ed49d402; later changes are in Frontier composition/tests only."
+  },
+  "checkpoint": {
+    "attempted": 25,
+    "matched": 25,
+    "stage_cases": {
+      "D0": 6,
+      "D1": 8,
+      "D2": 5,
+      "D3": 6
+    },
+    "raw_oracle_sha256": "30472b20d0069104cb678448a18e8fa2f4a4d5786c26ea285b930c1a5bb025fc",
+    "receipt": "checkpoint-report.json",
+    "empirical_holdout": false
+  },
+  "comparison": {
+    "supplied_cases": 4,
+    "declared_families": 3,
+    "attempts": 16,
+    "receipt": "comparison-report.json",
+    "fixture_sha256": "f5035e1f47c1d452963afeefce64a394ca0f1a4128c374645e7e3d9524d48439",
+    "model_calls": 0
+  },
+  "strict_typing": {
+    "command": "NODE_OPTIONS=--max-old-space-size=256 python -m basedpyright tools/frontier_assurance.py tools/frontier_checkpoint.py tools/frontier_comparison.py tools/timeline_comparison.py tests/test_frontier_assurance.py tests/test_frontier_checkpoint.py tests/test_frontier_comparison.py tests/test_frontier_privacy.py tests/test_frontier_propagation.py",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "notes": 0,
+    "log": "basedpyright.log",
+    "source_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3"
+  },
+  "static_checks": "static-checks.json",
+  "three_role_review": "review-panel.json",
+  "profiling": "profiling.json",
+  "full_repository_gate": {
+    "command": "python -m tools.full_validation",
+    "exit_code": 247,
+    "status": "incomplete",
+    "passed_steps": [
+      "repository-wide Ruff check",
+      "repository-wide Ruff formatting (362 files)",
+      "repository-wide ty"
+    ],
+    "last_started_step": "basedpyright --baselinemode=discard",
+    "diagnostics_after_last_step": "none returned",
+    "cause": "not established; execution environment also repeatedly disconnected",
+    "raw_output": "full-validation-incomplete.log",
+    "followup": "Scoped final typing passed; this does not complete the full native sequence or full pytest corpus."
+  },
+  "hosted_receiving": "not performed by this lane; other agents own exact-head CI/integration/merge/pruning",
+  "model_execution_verified": false,
+  "clinical_qualification": "none",
+  "host_isolation_qualified": false,
+  "new_rust_migration_admitted": false,
+  "qualification_boundaries": "Implementation and synthetic accounting only. Source rights, empirical family independence, calibration, host isolation, external holdout, workflow and patient benefit remain separately required.",
+  "governance_validation": {
+    "command": "python -m tools.validate_repository",
+    "exit_code": 0,
+    "result": "Repository governance validation passed."
+  },
+  "git_whitespace_check": {
+    "command": "git diff --check",
+    "exit_code": 0
+  }
+}

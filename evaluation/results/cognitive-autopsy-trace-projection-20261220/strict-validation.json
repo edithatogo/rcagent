@@ -1,0 +1,132 @@
+{
+  "schema_version": "caw16-strict-validation-followup-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/scoring",
+  "prior_head": "86b5f6a2545d29032eaf55e3b6310ecbfd929c29",
+  "base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "source": {
+    "path": "tools/cognitive_autopsy_trace_projection.py",
+    "git_blob_sha": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+    "sha256": "45da6e0d85056516d0d741358c3a58353a853a57862a3d4220b1f47e261bb2df"
+  },
+  "tests": {
+    "git_blob_sha": "d24b632fdfe396cd9496654d5b7ba56489e346e5",
+    "sha256": "a4dc3aaa280436f575e2311e734edeb268c9379b8e800d6117d70fd826aba02c",
+    "unchanged": true
+  },
+  "working_directory": "/tmp/rcagent-trace-projection",
+  "change": "Three existing TypeGuard checks now precede exact dict/list checks; same bounded native shapes, source bindings, ledger and eligibility logic.",
+  "basedpyright": {
+    "command": "NODE_OPTIONS=--max-old-space-size=256 \"$CODEX_PRIMARY_RUNTIME_NODE\" /workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py --outputjson",
+    "red": {
+      "chunk_id": "3abebe",
+      "wall_time_seconds": 0.000025622,
+      "exit_code": 1,
+      "original_token_count": 544,
+      "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797768879696\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/tmp/rcagent-trace-projection/tools/cognitive_autopsy_trace_projection.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_object\\\"\\n  Argument type is \\\"dict[Unknown, Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 23,\n                    \"character\": 25\n                },\n                \"end\": {\n                    \"line\": 23,\n                    \"character\": 30\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-trace-projection/tools/cognitive_autopsy_trace_projection.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_array\\\"\\n  Argument type is \\\"list[Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 58,\n                    \"character\": 54\n                },\n                \"end\": {\n                    \"line\": 58,\n                    \"character\": 62\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-trace-projection/tools/cognitive_autopsy_trace_projection.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_array\\\"\\n  Argument type is \\\"list[Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 71,\n                    \"character\": 32\n                },\n                \"end\": {\n                    \"line\": 71,\n                    \"character\": 39\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 3,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 2.977\n    }\n}\n"
+    },
+    "green": {
+      "chunk_id": "186719",
+      "wall_time_seconds": 0.000022774,
+      "exit_code": 0,
+      "original_token_count": 63,
+      "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797768903574\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 3.732\n    }\n}\n"
+    },
+    "strict_configuration_unchanged": true,
+    "suppressions_added": 0
+  },
+  "pytest": {
+    "command": "COVERAGE_FILE=/tmp/caw16-strict-coverage PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/51363720efb5/venv/bin/python -m pytest tests/test_cognitive_autopsy_trace_projection.py -x -q -p no:cacheprovider --cov=tools.cognitive_autopsy_trace_projection --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw16-strict-coverage.json",
+    "result": {
+      "chunk_id": "3849fb",
+      "wall_time_seconds": 0.000025483,
+      "exit_code": 0,
+      "original_token_count": 381,
+      "output": "............................                                             [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                          Stmts   Miss Branch BrPart  Cover   Missing\n-----------------------------------------------------------------------------------------\ntools/cognitive_autopsy_trace_projection.py      83      1     38      1    98%   40\n-----------------------------------------------------------------------------------------\nTOTAL                                            83      1     38      1    98%\nCoverage JSON written to file /tmp/caw16-strict-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 98.35%\n28 passed, 1 warning in 1.44s\n"
+    },
+    "passed": 28,
+    "seconds": 1.44,
+    "coverage": {
+      "covered_lines": 82,
+      "num_statements": 83,
+      "percent_covered": 98.34710743801652,
+      "percent_covered_display": "98",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 98.79518072289157,
+      "percent_statements_covered_display": "99",
+      "num_branches": 38,
+      "num_partial_branches": 1,
+      "covered_branches": 37,
+      "missing_branches": 1,
+      "percent_branches_covered": 97.36842105263158,
+      "percent_branches_covered_display": "97"
+    }
+  },
+  "checks": {
+    "ruff": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff check tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "cd771e",
+          "wall_time_seconds": 0.164393222,
+          "exit_code": 0,
+          "original_token_count": 5,
+          "output": "All checks passed!\n"
+        }
+      }
+    },
+    "format": {
+      "chunk_id": "e25e2c",
+      "wall_time_seconds": 0.207072307,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "2 files already formatted\n"
+    },
+    "ty": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "c48394",
+          "wall_time_seconds": 0.281060237,
+          "exit_code": 0,
+          "original_token_count": 5,
+          "output": "All checks passed!\n"
+        }
+      }
+    },
+    "bandit": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/bandit -q -c pyproject.toml tools/cognitive_autopsy_trace_projection.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "f5e2d9",
+          "wall_time_seconds": 0.46178001,
+          "exit_code": 0,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    },
+    "vulture": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/vulture tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py --min-confidence 80",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "c8c9b4",
+          "wall_time_seconds": 0.148862167,
+          "exit_code": 0,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    }
+  },
+  "model_calls": 0,
+  "engine_calls": 0,
+  "full_repository_suite": false,
+  "status": "Focused strict and scoped checks passed on exact listed source; three-role exact-source addenda and required current-head hosted/full receiving remain separate."
+}

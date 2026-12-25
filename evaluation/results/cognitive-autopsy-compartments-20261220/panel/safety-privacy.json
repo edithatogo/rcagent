@@ -1,0 +1,72 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "repository": "edithatogo/rcagent",
+  "role": "safety_privacy",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human review"
+  },
+  "findings": [],
+  "disagreement": [],
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/dataset_admission",
+    "cryptographic_signature": false
+  },
+  "review_id": "caw12-compartments-safety-privacy-20261220",
+  "pull_request": 302,
+  "reviewed_head_sha": "cfb0688523d663100a27bc88905c2924391fd442",
+  "base_sha": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+  "reviewed_tree_sha": "be08d33fac97186f338d85b43a7bebff42bac999",
+  "instructions": "Review exact new-file retrospective consumer for source/hash/label leaks, uncertain visibility, cross-compartment relations, bounds and authority. Preserve the unchanged PR291 base and frozen studies; no author edits or model execution.",
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_compartments.py",
+      "blob_sha": "b463060d90b11bcaf91a3eb986a1350886b5e55c"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_compartments.py",
+      "blob_sha": "dddd7d2df623f592b76af4195ae0e5a6fb96b8ed"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-compartments-contract.md",
+      "blob_sha": "14745f282d85cf69a295f7b7ca67b5f9446085cd"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-compartments-context-20261220.md",
+      "blob_sha": "0ef23b147d723072c9d0089458c2190cb31f3878"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-compartments-20261220/validation.json",
+      "blob_sha": "96837b9a1755e69e4ffe7b9641b019edf1c7dd86"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-compartments-20261220/README.md",
+      "blob_sha": "458992cf6d8a79cb6735b11938c328f535356e6d"
+    }
+  ],
+  "method": "Read exact source/tests/contract/context, changed-file inventory, validation declaration and evidence README; inspect existing D3/D2 visibility and parent condition bounds/producer separation. No reviewer test or model run.",
+  "inspected_boundaries": [
+    "Public bounded six-cell admission precedes combined-profile hashing; new cutoff is bounded and validated by D3 and must be later than the original cutoff.",
+    "Producer projections embed the exact original A packet and cutoff. Retrospective cutoff, C source hashes and controller family/condition/cache/manifest labels are excluded from A-only producer payload.",
+    "C source-version entitlements are removed before A+B replay, rather than deleting already-hashed event text afterward. B and C remain explicitly later-cutoff additions.",
+    "Every event/clock/relation/amendment source is assigned by its target event compartment; mixed source-version roles and cross-compartment relations/amendments reject. Admitted A events must remain byte-identical in later replays.",
+    "Full replay's non-appraisal events must match the appraisal-excluded replay. Tests exercise changed hidden C content, outcome changes, unknown availability, cross-source sharing and later A revisions.",
+    "Unknown/unavailable evidence stays excluded, not false. Caller-declared appraisal labels are not semantic classification or independent human provenance.",
+    "All original condition slots appear in A/A+B/A+B+C; the one-family fixture has 18 planned unattempted slots, zero attempts/model calls. Controller namespaces are declarations, not observed runtime isolation.",
+    "No I/O, new dependency, generic engine, clinical data, judgment scoring or changed parent/frozen-study source is introduced."
+  ],
+  "tests": {
+    "source_inspected": true,
+    "executed_by_reviewer": false,
+    "attribution": "Reported 21 passing synthetic tests and 94.074074% combined coverage belong to the separately retained author validation receipt; no unobserved-run attestation."
+  },
+  "abstention": [
+    "No independent corpus rights or clinical appraisal classification, true human expertise, temporal truth, historical preregistration, actual cache/session isolation, empirical outcome/availability effects, judgment-rubric validity or full CAW12 scientific completion.",
+    "Strict typing/current-head hosted checks and other required review roles remain separate receiving gates."
+  ],
+  "disposition": "No safety/privacy hard-gate finding in exact bounded synthetic preparation source. Scoped static acceptance; empirical/scientific/clinical and receiving gates remain separate."
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "frontier-engineering-review-addendum-1.0",
+  "reviewer_role": "evidence_integrity",
+  "reviewer_task": "/root/review_integrity",
+  "repository": "edithatogo/rcagent",
+  "track": "frontier-assurance_20261113",
+  "issue": 125,
+  "full_review_receipt_blob": "1b74e9e8e8c2912429c8ed834c7f21b15d4038ca",
+  "full_review_receipt_unchanged": true,
+  "previous_approved_commit": "624644aebdd15283104b065d134dcab5cd128438",
+  "approved_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+  "decision": "approved_for_bounded_synthetic_source_scope",
+  "open_findings": [],
+  "scope": "Timing-only test delta; the full review scope, resolved findings and limitations remain those of the referenced immutable receipt.",
+  "verified_delta": {
+    "changed_file": "tests/test_frontier_assurance.py",
+    "additions": 2,
+    "deletions": 1,
+    "changes": [
+      "Import Hypothesis settings.",
+      "Set deadline=1000 and max_examples=100 on the existing composition source-order property."
+    ],
+    "generator_changed": false,
+    "assertions_changed": false,
+    "production_changed": false,
+    "raw_fixtures_changed": false,
+    "assessment": "The test retains a finite one-second deadline and an explicit 100-example budget. This changes test timing tolerance without altering the property, production resource boundaries, evidence checks or qualification criteria."
+  },
+  "validation_actually_performed": [
+    "Read the exact GitHub commit diff.",
+    "Verified the comparison against the previous approved commit contains one successor commit and only the reported three-line test change."
+  ],
+  "python_tests_independently_executed_by_this_reviewer": false,
+  "coordinator_reported_observations_not_independently_reexecuted": {
+    "previous_commit": "624644aebdd15283104b065d134dcab5cd128438",
+    "preserved_prior_attempt": {
+      "failure_kind": "Hypothesis timing-only failure",
+      "implicit_deadline_ms": 200,
+      "observed_ms": 341.67,
+      "replay_ms": 28.01,
+      "other_tests_passed": 156
+    },
+    "successor": {
+      "commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+      "tests_passed": 157,
+      "elapsed_seconds": 25.64,
+      "combined_branch_coverage_percent": 94.96,
+      "deadline_ms": 1000,
+      "max_examples": 100
+    }
+  },
+  "limitations": [
+    "This addendum does not independently certify the reported test runs, hosted CI, receiving, integration, merging or deployment.",
+    "The prior failed attempt must remain in the coordinator's execution evidence; a successful successor does not erase it.",
+    "Visible synthetic development evidence does not establish empirical, clinical, model-runtime or host-isolation qualification.",
+    "The same-model agent-review limitations in the full receipt remain applicable."
+  ]
+}

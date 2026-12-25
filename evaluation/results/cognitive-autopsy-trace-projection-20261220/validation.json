@@ -1,0 +1,160 @@
+{
+  "schema_version": "caw16-trace-projection-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "test_first_revision": "d64b984b06e7fdfa08e20a925e183dc550a42e3e",
+  "initial_implementation_revision": "945e239ebc7977c8de13087ff347aebc6efc21ce",
+  "order_basis_regression_revision": "dcd18d63076309569a39ed855be1bcf2f1801f81",
+  "tested_blobs": {
+    "tools/cognitive_autopsy_trace_projection.py": "3680dd243040a970b95568105151eaf379a24016",
+    "tests/test_cognitive_autopsy_trace_projection.py": "d24b632fdfe396cd9496654d5b7ba56489e346e5"
+  },
+  "tested_sha256": {
+    "tools/cognitive_autopsy_trace_projection.py": "8b2da803fdedf3ad5b633880f8897202f6d2d313e8cf1796625ca2454467613d",
+    "tests/test_cognitive_autopsy_trace_projection.py": "a4dc3aaa280436f575e2311e734edeb268c9379b8e800d6117d70fd826aba02c",
+    "conductor/research/cognitive-autopsy/caw16-trace-projection-context-20261220.md": "b741e6a49438729e3466b4083189ed238a821e425e3985f4ee3af95c5193d11f",
+    "conductor/research/cognitive-autopsy/caw16-trace-projection-contract.md": "12737a11e20395f54be01798354f6d96c4e939b978a6d0c028065c3ad944d463"
+  },
+  "observer": "/root/scoring",
+  "working_directory": "/tmp/rcagent-trace-projection",
+  "pytest": {
+    "command": "COVERAGE_FILE=/tmp/caw16-coverage PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/51363720efb5/venv/bin/python -m pytest tests/test_cognitive_autopsy_trace_projection.py -x -q -p no:cacheprovider --cov=tools.cognitive_autopsy_trace_projection --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw16-coverage.json",
+    "result": {
+      "chunk_id": "21f0fd",
+      "wall_time_seconds": 0.000026808,
+      "exit_code": 0,
+      "original_token_count": 379,
+      "output": "............................                                             [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                          Stmts   Miss Branch BrPart  Cover   Missing\n-----------------------------------------------------------------------------------------\ntools/cognitive_autopsy_trace_projection.py      83      1     38      1    98%   40\n-----------------------------------------------------------------------------------------\nTOTAL                                            83      1     38      1    98%\nCoverage JSON written to file /tmp/caw16-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 98.35%\n28 passed, 1 warning in 1.68s\n"
+    },
+    "passed": 28,
+    "seconds": 1.68,
+    "coverage": {
+      "covered_lines": 82,
+      "num_statements": 83,
+      "percent_covered": 98.34710743801652,
+      "percent_covered_display": "98",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 98.79518072289157,
+      "percent_statements_covered_display": "99",
+      "num_branches": 38,
+      "num_partial_branches": 1,
+      "covered_branches": 37,
+      "missing_branches": 1,
+      "percent_branches_covered": 97.36842105263158,
+      "percent_branches_covered_display": "97"
+    },
+    "python": "3.12.16"
+  },
+  "checks": {
+    "ruff": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff check tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "0c9180",
+          "wall_time_seconds": 0.166198372,
+          "exit_code": 0,
+          "original_token_count": 5,
+          "output": "All checks passed!\n"
+        }
+      }
+    },
+    "format": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff format --check tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "54bc83",
+          "wall_time_seconds": 0.061767307,
+          "exit_code": 0,
+          "original_token_count": 7,
+          "output": "2 files already formatted\n"
+        }
+      }
+    },
+    "ty": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "ec42a1",
+          "wall_time_seconds": 0.450214879,
+          "exit_code": 0,
+          "original_token_count": 5,
+          "output": "All checks passed!\n"
+        }
+      }
+    },
+    "bandit": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/bandit -q -c pyproject.toml tools/cognitive_autopsy_trace_projection.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "427e82",
+          "wall_time_seconds": 0.602889878,
+          "exit_code": 0,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    },
+    "vulture": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/vulture tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py --min-confidence 80",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "7969ba",
+          "wall_time_seconds": 0.186994681,
+          "exit_code": 0,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    }
+  },
+  "history": {
+    "missing_module_red": {
+      "chunk_id": "6e92ba",
+      "wall_time_seconds": 0.899179522,
+      "exit_code": 2,
+      "original_token_count": 465,
+      "output": "\n==================================== ERRORS ====================================\n______ ERROR collecting tests/test_cognitive_autopsy_trace_projection.py _______\nImportError while importing test module '/tmp/rcagent-trace-projection/tests/test_cognitive_autopsy_trace_projection.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_cognitive_autopsy_trace_projection.py:10: in <module>\n    from tools.cognitive_autopsy_trace_projection import prepare_trace_projection\nE   ModuleNotFoundError: No module named 'tools.cognitive_autopsy_trace_projection'\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_cognitive_autopsy_trace_projection.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.33s\n"
+    },
+    "initial_logic_green": {
+      "chunk_id": "8ecacd",
+      "wall_time_seconds": 0.000033533,
+      "exit_code": 0,
+      "original_token_count": 379,
+      "output": "............................                                             [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                          Stmts   Miss Branch BrPart  Cover   Missing\n-----------------------------------------------------------------------------------------\ntools/cognitive_autopsy_trace_projection.py      83      1     38      1    98%   35\n-----------------------------------------------------------------------------------------\nTOTAL                                            83      1     38      1    98%\nCoverage JSON written to file /tmp/caw16-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 98.35%\n28 passed, 1 warning in 0.69s\n"
+    },
+    "order_basis_red": {
+      "chunk_id": "91b49a",
+      "wall_time_seconds": 0.000024368,
+      "exit_code": 1,
+      "original_token_count": 467,
+      "output": ".F\n=================================== FAILURES ===================================\n_ test_uncertain_and_inconsistent_order_is_never_sorted_as_observation[unknown-unresolved_order] _\n\norder = 'unknown', reason = 'unresolved_order'\n\n    @pytest.mark.parametrize((\"order\", \"reason\"), [(\"unknown\", \"unresolved_order\"), (\"tied\", \"unresolved_order\"), (\"cycle\", \"inconsistent_order\")])\n    def test_uncertain_and_inconsistent_order_is_never_sorted_as_observation(order: str, reason: str) -> None:\n        case, manifest = fixture(order)\n        report = prepare(case, manifest)\n        assert report[\"status\"] == \"unsupported_projection\"\n>       assert report[\"ordering_basis\"] is None\nE       AssertionError: assert 'complete_strict_D3_pair_relations' is None\n\ntests/test_cognitive_autopsy_trace_projection.py:113: AssertionError\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_cognitive_autopsy_trace_projection.py::test_uncertain_and_inconsistent_order_is_never_sorted_as_observation[unknown-unresolved_order]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed, 1 warning in 0.75s\n"
+    },
+    "initial_ty": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_trace_projection.py tests/test_cognitive_autopsy_trace_projection.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "22b61c",
+          "wall_time_seconds": 0.358024822,
+          "exit_code": 1,
+          "original_token_count": 171,
+          "output": "error[unsupported-operator]: Unsupported `in` operation\n   --> tests/test_cognitive_autopsy_trace_projection.py:197:12\n    |\n197 |     assert reason in report[\"reason_codes\"]\n    |            ------^^^^----------------------\n    |            |         |\n    |            |         Has type `object`\n    |            Has type `str`\n\nerror[unsupported-operator]: Unsupported `in` operation\n   --> tests/test_cognitive_autopsy_trace_projection.py:219:12\n    |\n219 |     assert reason in report[\"reason_codes\"]\n    |            ------^^^^----------------------\n    |            |         |\n    |            |         Has type `object`\n    |            Has type `str`\n\nFound 2 diagnostics\n"
+        }
+      }
+    },
+    "ty_resolution": "Narrow reason_codes in tests with existing is_array TypeGuard before membership checks."
+  },
+  "basedpyright": "pending_serial_proper_entrypoint_execution",
+  "full_repository_suite": false,
+  "model_calls": 0,
+  "engine_calls": 0,
+  "upstream_runtime_qualification": false,
+  "status": "focused_and_scoped_passes; strict_typing_three_role_review_and_current_head_receiving_pending"
+}

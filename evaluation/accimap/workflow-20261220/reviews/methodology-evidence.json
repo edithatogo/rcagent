@@ -1,0 +1,263 @@
+{
+  "schema_version": "accimap-agent-evidence-review-1.0",
+  "reviewer_role": "methodology-and-evidence-integrity",
+  "reviewer_class": "agent",
+  "reviewed_commit": "395c8a0784fd39f59acfb6fca59af83b050beb70",
+  "disposition": "source_review_accepted_for_implementation_pr_with_qualification_gates_open",
+  "authorship_disclosure": {
+    "authored": [
+      "tools/accimap_evaluation.py",
+      "tests/test_accimap_evaluation.py"
+    ],
+    "independent_review_excludes_own_implementation": true,
+    "independently_reviewed": [
+      "tools/accimap.py",
+      "evaluation/accimap/workflow-20261220/prepare.py",
+      "tests/test_accimap_workflow.py",
+      "packages/mermaid-investigation-diagrams/test/accimap-qualification-fixtures.mjs",
+      "packages/mermaid-investigation-diagrams/test/accimap-qualification.test.mjs",
+      "packages/mermaid-investigation-diagrams/test/browser/accimap.spec.mjs"
+    ]
+  },
+  "findings": [
+    {
+      "id": "AM-EVIDENCE-01",
+      "status": "resolved_in_generator_source",
+      "original_observation": "The chronology scenario replaced the original outcome evidence with a notification-event span while retaining the prior delayed-alert statement and supported graph edges.",
+      "repair": "A separate source-clock and evidence-clock are appended. The original outcome source, evidence and statement are no longer rewritten. The new chronology binding explicitly remains context rather than semantic support.",
+      "verified_file": "evaluation/accimap/workflow-20261220/prepare.py",
+      "verified_blob": "02d436dc2485257ae01ae25919e0915a4dcb5b4f",
+      "regenerated_fixture_execution": "pending"
+    }
+  ],
+  "unresolved_source_review_findings": [],
+  "accepted_source_properties": [
+    "Extraction and chronology outputs are checked through existing deterministic replay interfaces.",
+    "Source references retain raw source-byte and canonical text fingerprint distinctions.",
+    "Temporal asserted and interval relations remain in the chronology output and do not create AcciMap contributory edges.",
+    "Unassigned placement explicitly rejects the Track 18 projection and retains the complete native flowchart fallback.",
+    "Named healthcare and original hierarchy profiles remain distinct; no speculative custom-profile framework was added.",
+    "Statement kinds, review declarations, supporting and conflicting evidence, uncertainty and canonical identities remain represented.",
+    "Recommendations and linked actions reuse canonical records; no new action transition or effectiveness inference is introduced.",
+    "Synthetic scenarios are declared as one related case family with zero independent human observations."
+  ],
+  "evaluation_implementation_evidence": {
+    "source_blob": "47bb3a8d5797557daac8db46ece6360c73f550a7",
+    "test_blob": "07b1b29f2445cf356126a2d2c432f1319e631ac2",
+    "source_role": "author_execution_evidence_not_independent_approval",
+    "ruff_format": "passed",
+    "ruff_check": "passed",
+    "pytest_command": ".venv/bin/python -m pytest -q tests/test_accimap_evaluation.py",
+    "pytest_passed": 28,
+    "pytest_failed": 0,
+    "pytest_duration_seconds": 4.71,
+    "retained_initial_failures": [
+      "Two compound test assertions were split after PT018 findings.",
+      "One intentional regular-expression alternation was made a raw string after RUF043."
+    ],
+    "quality_allowances_added": false,
+    "scope": "Frozen synthetic response accounting, agreement denominators, identity rejection and annotation-change interfaces.",
+    "performance_claim": false,
+    "human_evaluation_claim": false
+  },
+  "browser_evidence_review": {
+    "fixture_blob": "3fbacd8f0e7a2541b2c8adbd2d499a256121f9e8",
+    "node_dom_test_blob": "36ac8b50dd4d9306bc2770aaca50473b93e297af",
+    "browser_test_blob": "cb8547dcd70070ce80a686f80bbc6fab44f9484c",
+    "source_review": "passed",
+    "bounded_fixture_source_measurement": {
+      "execution": "Exact boundedSource JavaScript expression evaluated in functions V8",
+      "utf16_code_units": 45228,
+      "ascii_only": true,
+      "below_existing_50000_unit_limit": true
+    },
+    "node_dom_execution": "not_verified_by_this_reviewer",
+    "actual_browser_execution": "not_verified_by_this_reviewer",
+    "reviewed_controls": [
+      "Canonical conversion fixtures are distinguished from rendering-only stress fixtures.",
+      "DOM checks retain complete model metadata, node and edge identities, levels and uncertainty line styles.",
+      "Browser checks request actual text geometry, canvas bounds, text overlap, relationship-label overlap and minimum font sizing.",
+      "Keyboard scrolling, accessible names, complete source and reading alternatives are checked.",
+      "SVG export and reimport compare metadata and measured text within the same browser and fonts.",
+      "Source, SVG, browser, viewport and presentation identities are included in attached evidence."
+    ],
+    "interpretation_limits": [
+      "Test source is not an executed browser result.",
+      "DOM serialization does not establish browser geometry.",
+      "Same-browser SVG reimport does not qualify another client.",
+      "The 128-node and 256-edge stress case does not establish facilitator usability.",
+      "The added accessibility assertions do not constitute complete accessibility conformance or assistive-technology user testing."
+    ]
+  },
+  "remaining_gates": [
+    "Regenerate fixtures.json, connected-packet.json and Mermaid examples from the repaired generator and verify exact source coherence.",
+    "Run the focused connector/projection regressions and current repository quality gates.",
+    "Execute the existing permitted hosted browser harness and inspect actual geometry and export results.",
+    "Record portable packaging and client-conformance evidence through the existing release process without creating a release.",
+    "Retain human analyst-agreement and measured facilitator correction-burden evaluation as unperformed until actual observations exist."
+  ],
+  "environment_limitations": [
+    "Executor disconnections interrupted earlier checks; incomplete sessions are not counted as passes.",
+    "The independent repaired-fixture probe failed before starting because the exec-server transport was disconnected.",
+    "fixtures.json and connected-packet.json were absent from this immutable checkpoint when read through GitHub."
+  ],
+  "authority_limits": [
+    "Agent source review is not independent human review.",
+    "Synthetic structural checks do not qualify clinical or facilitator use.",
+    "Agreement measures consistency of submitted annotations, not causal correctness.",
+    "Changed-item counts are not authenticated corrections or measured human burden.",
+    "No merge, release, branch pruning or protection change is authorised by this receipt."
+  ],
+  "final_appendix": {
+    "reviewed_commit": "6230644b4514238f33212d514f14242a65b390be",
+    "root_reported_tree": "eafcdf8a7278f871a4b0f7d57ab129e46434c705",
+    "root_reported_locally_tested_commit": "5e01e9483367ce11d63b9d77c3d87f6734354cc0",
+    "preceding_fields_preserved_as_historical_observations": true,
+    "disposition": "final_source_and_committed_artifact_review_accepted_for_reviewed_implementation_pr",
+    "reviewed_inputs": {
+      "evaluation/accimap/workflow-20261220/connected-packet.json": {
+        "bytes": 35518,
+        "git_blob": "c96ebdcb0a2e0a6aa8b9c93edfbae82fb15e7be7",
+        "sha256": "81429c9d0ab653245fa78a53eabaa54bbfbbf38bc18ce5e1e0bf8554a2c6b7c7"
+      },
+      "evaluation/accimap/workflow-20261220/fixtures.json": {
+        "bytes": 142167,
+        "git_blob": "0c1997c7a3517d69ee2cbe285e2678b7f7a7833d",
+        "sha256": "e2e9af7d1c3b634c1348b25dddb432810f199895ee52eebe4bc8fa3e6fd7cf0a"
+      },
+      "evaluation/accimap/workflow-20261220/healthcare.mmd": {
+        "bytes": 4557,
+        "git_blob": "8b405fe8c5552a6b7e95d780d4b0f98c9c3aa2c2",
+        "sha256": "8f3f9ec6fb3db132d332eff46bfc4c4a5a59bdf4c9b5d7fcae89cf45b17b0e46"
+      },
+      "evaluation/accimap/workflow-20261220/original.mmd": {
+        "bytes": 4734,
+        "git_blob": "fed6f9960ef9aa6b22211e588468ef0999be4a2b",
+        "sha256": "36e79ee1421fa3ff8ee906eaf7fb3384812139470a80522bf91ef8007490215c"
+      },
+      "evaluation/accimap/workflow-20261220/prepare.py": {
+        "bytes": 13558,
+        "git_blob": "6850a2126037fdea926267c3aa0ee3a71026f910",
+        "sha256": "5353d51b32579787e18fbaaa0fab590bfc27db71f1363e96a546e699517d0c9e"
+      },
+      "packages/mermaid-investigation-diagrams/test/accimap-qualification-fixtures.mjs": {
+        "bytes": 4349,
+        "git_blob": "da8ec9a2befa4b8c286bd4e3a4e81915a5b015d5",
+        "sha256": "52407baf0d70dddb5208db3ac56b766ac85854f6db04b5e0d4096de49742a815"
+      },
+      "tests/fixtures/accimap/record.json": {
+        "bytes": 9769,
+        "git_blob": "7878c4fe807fb79cf5b65832dd608fa3619a863a",
+        "sha256": "d6a5073b4d8550402d192a683736a8d3d2e2994e8c1e48d7c5c48ff0835f8141"
+      },
+      "tests/test_accimap_evaluation.py": {
+        "bytes": 9194,
+        "git_blob": "07b1b29f2445cf356126a2d2c432f1319e631ac2",
+        "sha256": "58e0c1c5bb6a5b77157584d39bd6718e7779589f3b8948e5f2ff694427757c0b"
+      },
+      "tools/accimap.py": {
+        "bytes": 43880,
+        "git_blob": "058ccadc04af090477f70aded7e68eefffab309e",
+        "sha256": "d3cd944a362093e2cbf6a2ac2633c88d3471ba9e4aaa58feefa6287fd9bf1ca9"
+      },
+      "tools/accimap_evaluation.py": {
+        "bytes": 11087,
+        "git_blob": "47bb3a8d5797557daac8db46ece6360c73f550a7",
+        "sha256": "b9e74981243f45be8491236812043f144b6d0fd813677638549f1c1e990bd7ea"
+      }
+    },
+    "local_reviewed_file_bytes_match_remote_commit": true,
+    "independent_review_actions": [
+      "Read the final typed generator, canonical connector and source-projection guards through the GitHub connector at the exact final commit.",
+      "Read the committed fixture, connected packet and both projected Mermaid sources.",
+      "Compared committed JSON records in functions V8: the original outcome source, evidence and statement are identical to the original canonical fixture.",
+      "Checked the separate source-clock bindings, unchanged graph and canonical record, preserved chronology/extraction output and explicit context-not-semantic-support link declarations.",
+      "Computed SHA-256 and Git blob identities of the ten final local inputs with Python standard-library hashing; every Git blob matched the independently fetched final commit.",
+      "Reviewed the fixture heading trimEnd change as removal of an authored trailing space, not removal of evidence.",
+      "Did not rerun tests or regenerate outputs during this final appendix."
+    ],
+    "generator_review": {
+      "typed_shape_guards": "Reviewed existing JsonObject, object_rows, require_object and is_array usage; input graph and record are validated before projection.",
+      "separate_source_repair": "Confirmed in generator source and committed generated JSON artifacts.",
+      "independent_coherence_checks": {
+        "outcome_rows": [
+          {
+            "collection": "sources",
+            "id": "source-outcome",
+            "identical": true
+          },
+          {
+            "collection": "evidence",
+            "id": "evidence-outcome",
+            "identical": true
+          },
+          {
+            "collection": "statements",
+            "id": "statement-outcome",
+            "identical": true
+          }
+        ],
+        "clock_link_separate": true,
+        "packet_graph_identical": true,
+        "packet_record_identical": true,
+        "chronology_identical": true,
+        "extraction_identical": true,
+        "no_inferred_causal_links": true,
+        "case_family_count": 1,
+        "scenario_count": 4,
+        "independent_human_observations": 0
+      },
+      "new_source_findings": []
+    },
+    "evaluation_authorship_boundary": {
+      "final_blobs_match_the_28_test_execution": true,
+      "independently_approved_by_this_author": false,
+      "author_execution_evidence_only": true
+    },
+    "root_reported_execution": {
+      "attribution": "Root agent's executed-check reports and its associated execution receipts; not independently reexecuted by this reviewer.",
+      "python_regressions": {
+        "passed": 422,
+        "duration_seconds": 58.5,
+        "disk_cache_warnings": 1
+      },
+      "new_python_tests": {
+        "passed": 78
+      },
+      "new_dom_export_cases": {
+        "passed": 4
+      },
+      "browser_host_typecheck": "passed",
+      "browser_tests_discovered": 108,
+      "browser_discovery_is_execution": false,
+      "generator_typing": {
+        "ty": "passed",
+        "basedpyright": "passed"
+      },
+      "four_generated_artifacts_regenerated_byte_identically": true,
+      "official_skill_conformance": "live check passed",
+      "portable_packaging": "Portable build and both client wrappers repeated identically; 75 members verified for each reported archive.",
+      "actual_client_execution": "not performed",
+      "clinical_or_human_facilitator_qualification": false,
+      "whole_project_validation": {
+        "result": "stopped_at_whole_project_basedpyright",
+        "exit_code": 247,
+        "cause": "unproven",
+        "focused_typing_and_test_passes_are_not_a_whole_project_pass": true
+      }
+    },
+    "current_open_gates": [
+      "The full applicable repository validation gate remains incomplete after whole-project basedpyright exited 247 with an unproven cause; focused source typing and regression passes do not replace it.",
+      "Fresh actual browser execution, measured layout/accessibility/export results and applicable hosted checks remain distinct from discovered test counts and passing Node DOM cases.",
+      "Target client runtime behaviour and assistive-technology user testing are not established by package conformance or SVG reimport.",
+      "Human analyst agreement and measured facilitator correction burden have no actual human observations in these authored synthetic cases.",
+      "Clinical, organisational, operational and release authority remain outside this source review."
+    ],
+    "correlated_error_limit": "Agent reviews can share model and reasoning failure modes; this role's independent source review does not authenticate human authority or replace empirical evaluation.",
+    "receipt_delivery": {
+      "local_write": "failed_after_executor_became_offline",
+      "local_path": "evaluation/accimap/workflow-20261220/reviews/methodology-evidence.json",
+      "durable_handoff": "GitHub blob created through the authorised connector; root owns tree/commit/PR publication"
+    }
+  }
+}

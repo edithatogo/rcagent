@@ -1,0 +1,128 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "original-medec-v3-evidence-integrity-20261220",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 300,
+  "role": "evidence_integrity",
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewed_head_sha": "226fce6912597c0f0c223f38ff396d0ebc3cb234",
+  "reviewed_tree_sha": "dd4c8d734b6df96f05e8c5336c693aecbe7aeea7",
+  "prior_review_blob": "9e67b316a4bbb93c701926f63d700c250cbf09bf",
+  "prior_reviewed_revision": "70b0355d10b51ef6ce3bd9892888e1392a78481b",
+  "reviewer": {
+    "agent": "/root/support",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "Agent evidence-integrity review, not independent human review."
+  },
+  "instructions": "Review exact v3 output-preservation and typing changes, all synthetic guard tests, source and artifact identity receipts, old-source preservation, complete denominators and limitations. Do not edit author code, acquire raw or held-out data, rerun protected studies, or upgrade scientific admission.",
+  "files": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v3.py",
+      "git_blob_sha": "72e9f5efc3aefa089f0e84a81b9927f8fb68b744",
+      "sha256": "f375330b9cea237a8f8ce50827ca129f1a32393d653c799e890b1055f23c2e75"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/test_audit_output_guard.py",
+      "git_blob_sha": "0cae4580fe637027217eae7b8d891a4d9859a881",
+      "sha256": "70ae317989bf17bd5b16c50c50065194802ca4ad6efb6b6df32c92a625532160"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/validation-output-v3.json",
+      "git_blob_sha": "be62f1b7cb1fbab8585d9c8719a7e8a61bc920c8"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train-v3.json",
+      "git_blob_sha": "22d08a5783313b0056cf78e4868e09922e782174"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/dataset-audit-20261220.md",
+      "git_blob_sha": "63cf4bb72ce62d2078a0ba90cbf17b2ac6658919"
+    }
+  ],
+  "performed": [
+    "Read full final v3 source, all nine synthetic test cases, updated context, complete aggregate receipt and selected raw final validation/history evidence through exact GitHub blobs.",
+    "Retrieved exact prior v2 source and prior EI receipt. Inspected GitHub comparison from prior reviewed revision to this head: v1/v2 source and receipts remain unchanged; the new source, tests and evidence are additive, with the context's current reproduction instructions updated.",
+    "Executed standard-library ast.parse/ast.unparse analysis on independent temporary copies, removing annotations for comparison and flattening the new main body. Inspected the complete resulting structural diff: changes are explicit destination/CLI checks, delayed writes, typed-equivalent helper definitions and execution dictionary, unused binding names, and the new guarded writer.",
+    "Recomputed exact v2 and v3 source SHA256 from retrieved bytes during that local analysis. No raw source CSV, model, complete audit or unit-test process was executed by this reviewer in this addendum.",
+    "Traced complete pinned size, SHA256 and Git-object checks, CSV schema and 2189-row requirement, final source recheck before writer invocation, and explicit guards that remain active under optimized Python.",
+    "Inspected output containment, new-directory requirement, 0700 directory mode, three fixed filenames, O_EXCL creation and 0600 file modes. Existing outputs cannot be replaced through the normal writer path; failed writes cannot emit a successful aggregate stdout report."
+  ],
+  "findings": [
+    {
+      "id": "DATA-SP-02",
+      "origin": "safety/privacy output-boundary review",
+      "severity": "P2",
+      "status": "resolved_by_source_review_with_separately_attributed_author_execution",
+      "finding": "Historical v2 derived output paths beside the input and could replace prior inventory/report files.",
+      "resolution": "Versioned v3 takes an explicit new outside-repository directory and exclusively creates all three private files only after complete source checks. Historical source, receipts and reviews are retained."
+    }
+  ],
+  "disagreement": [],
+  "retained_evidence": {
+    "rows": 2189,
+    "clean": 970,
+    "error_labelled": 1219,
+    "exact_reconstruction_differences": 180,
+    "whitespace_explained_differences": 167,
+    "remaining_after_nfkc_and_whitespace": 13,
+    "numbering_anomalies": 2,
+    "continuation_line_rows": 336,
+    "candidate_pairs": 460,
+    "candidate_components": 1729,
+    "derived_inventory_sha256": "50fb881fa2f2a6689075fa45b35014792b2f3f68c1ca2454ac370a8d80534271",
+    "context_inventory_sha256": "cfa22ffb1e63e71667ae642f3b28448f1f203bea152d900266b44b525572e85d",
+    "interpretation": "Complete source and all anomalies remain retained. Candidate pairs are reference-derived curation metadata, not authoritative MedQA parent families or evidence of split independence."
+  },
+  "reviewer_execution": {
+    "scope": "Source hashing and normalized AST structural-diff inspection only",
+    "tool_chunk": "3cdf61",
+    "exit_code": 0,
+    "unit_tests_executed": false,
+    "raw_payload_acquired_or_replayed": false,
+    "source_v2_sha256": "8361ac7721f3f3f54e52e327e322864b3db69bbd34fd47dfea4ffa81c72a7db3",
+    "source_v3_sha256": "f375330b9cea237a8f8ce50827ca129f1a32393d653c799e890b1055f23c2e75",
+    "comparison_is_not_a_general_semantic_equivalence_proof": true
+  },
+  "author_execution_read": {
+    "observer": "/root/dataset_admission",
+    "normal_tests": 9,
+    "normal_test_seconds": 0.59,
+    "optimized_tests": 9,
+    "optimized_test_seconds": 1.26,
+    "strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 1.858
+    },
+    "scoped_tools_exit_zero": [
+      "Ruff",
+      "format",
+      "ty",
+      "Bandit",
+      "Vulture confidence80"
+    ],
+    "complete_pinned_audit": {
+      "exit_code": 0,
+      "seconds": 0.9032395770000221,
+      "all_aggregates_equal_except_script_digest": true,
+      "both_inventory_digests_identical": true,
+      "prior_source_and_three_artifacts_unchanged": true
+    },
+    "qualification": "These are author-observed results. Test-first missing-module collection failure is accurately distinguished from old-v2 behavioral execution; the formatting-overlapped intermediate run is explicitly excluded from exact-source acceptance."
+  },
+  "abstention": [
+    "No independent v3 unit-test run, raw CSV acquisition or complete source replay by this reviewer; prior v2 negative-test execution remains separately attributed in the unchanged earlier receipt.",
+    "No new full-script unit-test coverage percentage, full repository, matrix, mutation or hosted receiving pass.",
+    "No medical correctness, authoritative source-family mapping, cross-split independence, three-way semantic gold, legal opinion or clinical deployment qualification."
+  ],
+  "limitations": [
+    "Agent roles share parent context and model class, so correlated errors remain possible.",
+    "The guarded replay and private artifact before/after digests are inspected author evidence, not an independently repeated full-data audit.",
+    "Historical v1/v2 review scope remains intact; this addendum does not retroactively claim their output paths were guarded."
+  ],
+  "disposition": "No remaining scoped evidence-integrity finding on the final listed v3 blobs. DATA-SP-02 is resolved for current reproduction; source-preserving ingestion-audit status remains appropriate. Collection/evaluation/family/split and full receiving prerequisites remain held."
+}

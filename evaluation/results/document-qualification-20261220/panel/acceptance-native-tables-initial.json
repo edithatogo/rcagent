@@ -1,0 +1,191 @@
+{
+  "schema_version": "document-qualification-panel-native-table-review-1.0",
+  "role": "acceptance",
+  "reviewer": {
+    "class": "independent_ai_engineering_review_agent",
+    "task": "/root/independent_review",
+    "model_revision": null,
+    "model_revision_reason": "Exact served model revision is not exposed.",
+    "implementation_authorship": false,
+    "audit_authorship": true
+  },
+  "date": "2026-12-20",
+  "date_basis": "client task date Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 294,
+  "reviewed_projection_blob": "69b76d252a1e33261cf730e2f84e4e6e3733372e",
+  "reviewed_core_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+  "input_blobs": {
+    "fixture_plan": "abfe7e73a83cea0118de4f07a3172be1b4ea6467",
+    "prior_setup_interruption": "7e3f96407c8439a3b7a0bb7326ae05afb5181bee",
+    "setup_receipt": "0a9dc786a890143497d8639f0baf15ea35792e83",
+    "run_harness": "e1e19bf05e4377f0ece615cdf8158d2327a05910",
+    "runtime_inventory_driver": "29488b88044efca763e801436a94fc6e5f9037f2",
+    "runtime_inventory": "4c238b03740a2bfedd85767da116f5b0eb92bf1c",
+    "held_native_plan": "d9936780df0b21e7ba28bb0ab2cbbbc18fd07085",
+    "prepared_receipt": "61b2e94da3a05748495622251265f74ad7f6b28e",
+    "complete_artifact_index": "e774e3d8a1087217a28946b467e910c06d4ad1b7",
+    "summary": "0f89ff64169cabdac5bf0e724a5482a6b1423ebe",
+    "native_inspection": "78e40eb872b242a06611c9f0afe918b877f04e4f",
+    "profile_10_inspection": "621d7b3d737f62416d845599a13b63d081371a65",
+    "profile_11_inspection": "3ce7c1c7b5196ecb3a1c57930ba2f5202ede900f",
+    "existing_producer": "381b82aa0c9ba8473632ac8de3e0544e4f32a963",
+    "existing_runner": "b84d795b5194bb2e220f9e039e6926431f1078e7",
+    "unchanged_optional_runtime_lock": "d5d45a7f6704f0b6168db41e506982d9f7123055"
+  },
+  "primary_upstream_checks": {
+    "repository": "docling-project/docling-core",
+    "revision": "b33fc1ff4fed61061c09c2fd84e9b6e304d363d3",
+    "licence": {
+      "path": "LICENSE",
+      "git_blob": "671b116e543b17720685f3868800226e84b1ce12",
+      "declaration": "MIT",
+      "independently_fetched": true
+    },
+    "fixtures": [
+      {
+        "id": "upstream-cross-page",
+        "path": "tests/data/doc/cross_page_table/serialized.dclg.xml",
+        "git_blob": "4e5c7e3303b7967e0f89e47e86c21eb648f22132",
+        "independently_matched_exact_upstream_blob": true
+      },
+      {
+        "id": "upstream-corner",
+        "path": "tests/data/doc/table_corn.gt.dclg.xml",
+        "git_blob": "1c9fee160dc375de9be135ea44ad20321d6e539e",
+        "independently_matched_exact_upstream_blob": true
+      },
+      {
+        "id": "upstream-span",
+        "path": "tests/data/doc/table_xcel.gt.dclg.xml",
+        "git_blob": "dccc2f635a7be6cc60b8de90b74069bc0050f2d8",
+        "independently_matched_exact_upstream_blob": true
+      },
+      {
+        "id": "upstream-rich",
+        "path": "tests/data/doc/rich_table.out.dclg.xml",
+        "git_blob": "ca63e80d81823354c38bcc3ddc48a5da092c19fb",
+        "independently_matched_exact_upstream_blob": true
+      },
+      {
+        "id": "upstream-form",
+        "path": "tests/data/doc/kv_form_with_table.out.dclg.xml",
+        "git_blob": "165dd28fbc215a65eb3b02df63e922485c86c3fe",
+        "independently_matched_exact_upstream_blob": true
+      }
+    ]
+  },
+  "instructions": [
+    "Review the predeclared ten native fixtures and both projection profiles through the existing producer/runner; do not change implementation or repair outputs.",
+    "Keep native deserialization, projection acceptance, source-pixel alignment, extraction/model execution and clinical qualification distinct.",
+    "Reconcile all planned cases, failures, raw exports, coordinate/UTF-8 mappings, exact runtime identities and resource-measurement boundaries."
+  ],
+  "method": {
+    "pre_execution_review": "Read exact harness, inventory driver, fixture plan, native run plan and preparation receipt before the author's execution; traced unchanged post producer and document_run API. No pre-execution blocker identified.",
+    "execution_review": "Read actual native and projection summaries/receipts, inspected positive/negative exports, then independently audited all indexed bytes and all thirty ledgers without re-running a parser, projector or model.",
+    "audit_script_git_blob": "6a524ec4790c622e584fd6a735dbd12638511f1e",
+    "audit_script_suggested_path": "evaluation/results/document-qualification-20261220/panel/acceptance-native-audit.py",
+    "audit_exit_code": 0,
+    "audit_result": {
+      "status": "passed",
+      "runtime": {
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "indexed_files_verified": 158,
+      "distinct_plan_artifact_paths_verified": 62,
+      "installed_distributions_verified": 37,
+      "installed_RECORD_hashes_verified": 4767,
+      "source_files_verified": {
+        "docling_core/transforms/deserializer/doclang.py": {
+          "sha256": "9fab4b14ecce76c6a5301428c4f4a7926b5fd05e0d7b50bc23844843a5525b3b",
+          "bytes": 127037,
+          "git_blob": "aa308adf034b5ee125651567264dca3f1e468141"
+        },
+        "docling_core/types/doc/document.py": {
+          "sha256": "e9a0ea2a0eb7c4bc8f40c346a2de69ebf2dc46ca4bbe3fcf6ea3c8dc6fba58e8",
+          "bytes": 268017,
+          "git_blob": "c554ff242aefd70b21ac2f984b943ca92e33ccec"
+        },
+        "docling_core/types/doc/items/table/table_data.py": {
+          "sha256": "6b348dbb5732a843e413a7bf01016fd0e3408233b23e6e2f3486c7837e438534",
+          "bytes": 35659,
+          "git_blob": "ae58e56c8f413a610fb036d8e7ec8f626fb0d558"
+        }
+      },
+      "ledger_slots_verified": 30,
+      "ledger_dispositions": {
+        "native-post-attempt2": {
+          "captured": 9,
+          "failed": 1
+        },
+        "profile10-attempt2": {
+          "captured": 10
+        },
+        "profile11-attempt2": {
+          "captured": 10
+        }
+      },
+      "native_status_counts": {
+        "upstream_deserialization_completed": 9,
+        "failed": 1
+      },
+      "profile_status_counts": {
+        "1.0": {
+          "rejected": 9,
+          "unavailable_native_export": 1
+        },
+        "1.1": {
+          "rejected": 6,
+          "accepted": 3,
+          "unavailable_native_export": 1
+        }
+      },
+      "accepted_physical_cells_with_fresh_utf8_slices": 17,
+      "accepted_logical_grid_slots": 20,
+      "all_accepted_cell_boxes_remain_null": true,
+      "ragged_grid_only_fill_rejected": true,
+      "projection_process_peak_rss_observations": [
+        47009792
+      ],
+      "scope": "Byte/runtime self-consistency, ledger inspection and result accounting only. No native parser, projection, extraction or model rerun; no pixel or device qualification."
+    },
+    "runner_inspection_limit": "Ledger reconciliation reused the unchanged inspect_document_run implementation. Source/record hashes establish local self-consistency, not tamper-resistant or external execution attestation."
+  },
+  "findings": [],
+  "verified_observations": [
+    "All 158 indexed files, 62 distinct planned artifact paths, 37 installed distributions and 4,767 installed RECORD file hashes reconcile. The optional lock and three inventory-listed installed source files match their recorded identities.",
+    "All thirty planned child-result slots are retained: ten native attempts and ten slots for each profile. Native results contain nine completed deserializations and one explicit malformed-XML failure.",
+    "The previous setup interruption remains a separate record with zero native calls and ten unattempted native slots. It is not relabelled as a successful setup or runtime execution.",
+    "Profile 1.0 rejects all nine available table exports; the failed native case is unavailable. Profile 1.1 accepts the three predeclared positives, rejects six available negative/control exports and retains one unavailable native export.",
+    "The three accepted exports contain seventeen physical cells over twenty logical grid slots. Literal text, row/column spans, fresh UTF-8 slices, zero-length empty cells and the merged 2x2 cell match the held expectations. Every accepted cell bounding box remains null; table-level declarations are not copied into cell geometry.",
+    "The ragged native export retains three literal table_cells while its computed 2x2 grid contains a new blank placeholder. The strict projection rejects the incomplete raw occupancy; this normalization is retained as an upstream observation.",
+    "Cross-page, absent-location, rich/nested and form fixtures remain unsupported by the narrow projection. No exported document was edited to make a negative case pass.",
+    "Raw XML, separately appended terminal-marker inputs, native exports and explicitly NONRASTER page witnesses remain distinct. All rendering, source-dimension, transcription, semantic-alignment and clinical attestation flags stay false."
+  ],
+  "measurement_limits": [
+    "Native wall_seconds starts inside the existing producer main after argument parsing and output-directory creation; it excludes interpreter startup and earlier top-level imports. It is not full cold-start latency.",
+    "Projection_call_seconds times only the projection API. The broader project timer and batch timer cover different work and must not be pooled as equivalent latency measures.",
+    "All twenty projection processes report the same 47,009,792-byte ru_maxrss. Treat this only as a process high-water observation, potentially including pre-exec/import history; it does not identify comparative memory cost.",
+    "Native failure duration remains recorded. Single-pass software-fixture timings do not establish steady-state throughput, p50/p95 estimates, laptop or free public runner support."
+  ],
+  "disposition": "ACCEPT_BOUNDED_NATIVE_DESERIALIZATION_AND_PROJECTION_EVIDENCE",
+  "qualification_effect": "Adds observed compatibility evidence for the pinned Docling-core/doclang postprocessor and the opt-in plain-table projection on these software fixtures. It does not qualify OCR/model extraction, general tables, actual document images, handwriting, clinical information or target devices.",
+  "disagreement": {
+    "with_implementation_owner": "No source or accounting disagreement remains in reviewed native outputs. Exact timing-boundary clarification was communicated for final prose.",
+    "peer_reviews_seen": false
+  },
+  "abstentions": [
+    "No independent native deserializer, projection or model rerun was performed; the independent execution was byte/runtime/ledger/result verification.",
+    "The reviewer does not certify external loaded-code authenticity, wheel provenance beyond the held lock and installed RECORD consistency, process containment or network isolation.",
+    "Ten software cases include related coordinate derivatives and one authored control family; they are not ten independent real-world document samples.",
+    "Repository-wide final-source Quality and the separate forthcoming page/OCR experiment remain outside this receipt."
+  ],
+  "correlated_error_limits": [
+    "The reviewer shares task context and may share a model family with authors; this is not independent human or clinical validation.",
+    "Shared runner/inspection code and metadata can carry common errors; byte reconciliation cannot prove semantic correctness of original documents.",
+    "Declared-box and NONRASTER fixtures deliberately test software contracts without authenticating a pixel-to-text mapping."
+  ],
+  "model_calls_by_reviewer": 0,
+  "historical_records_preserved": true
+}
