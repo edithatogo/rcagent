@@ -7,14 +7,23 @@ defines a fresh matched development comparison after PR #279's negative run.
 
 - [x] Implement a reference-independent finite answer language using the pinned
   native decoder, retaining every semantic choice and complete token receipts.
-- [~] Review and freeze both arms, source identities, the 28-slot denominator,
+- [x] Review and freeze both arms, source identities, the 28-slot denominator,
   budgets and scorer before any new model call.
+  [Hosted preparation and technical review](../../../evaluation/results/cognitive-autopsy-structured-20261220/setup/frozen-plan-review.json)
+  retain both exact plans from run `50595011843`; all 48 source identities
+  match the implementation and receiving master. No model calls occurred.
 - [ ] Execute once on a standard free public CPU runner; replay all successes,
   failures and constrained-decoding receipts without output repair or tuning.
 - [x] Reconcile the metadata-only HDC refresh and distinguish unchanged source
   availability from the existing ethics decision.
-- [ ] Complete independent review, required current-head CI, normal integration
-  and receiving verification; retain the wider Track 12 research dependencies.
+- [x] Complete the supplemental [three-role receiving panel](../../../evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-panel/record.json),
+  preserving both earlier review receipts and all frozen source/plan identities.
+  The panel is engineering evidence and does not authorize model execution.
+- [~] Complete required CI at the new prepared documentation head, normal
+  integration and receiving verification; retain the wider Track 12 dependencies.
+  PR #288 merged at `9a865c58893d594f38078a90536a9881ba199847` before execution
+  authorization. The explicit receiving entry point must pass its own review
+  and CI before an authorization-only child commit can consume the frozen plans.
 
 ## Owner-requested local inference continuation — 16 December 2026
 

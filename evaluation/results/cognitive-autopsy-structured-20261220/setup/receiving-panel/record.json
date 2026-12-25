@@ -1,0 +1,145 @@
+{
+  "schema_version": "cognitive-autopsy-receiving-panel-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "study_id": "cognitive-autopsy-structured-20261220",
+  "input_revision": "1806c4820492dd77e50dc1574fdec90ccca3d598",
+  "input_tree": "fcf83e746c71bb7ef193f45fe13dfafa93a20680",
+  "scope": "Supplemental three-role engineering review of the preparation-only receiving entrypoint and its frozen source/plan/review bindings; no experimental result scoring.",
+  "governing_protocol": "conductor/decisions/20260830-001-legacy-agent-review.md",
+  "governing_protocol_sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2",
+  "roles": [
+    {
+      "role": "acceptance",
+      "agent_id": "/root/concern_acceptance_20261220",
+      "receipt": "acceptance.json",
+      "sha256": "378fdaf24cd08667254cd3042e55e609cc6b5459b2628436f8aea39689a8b362",
+      "review_complete": true,
+      "technical_source_findings": 0,
+      "actual_model_revision": "unavailable; exact serving revision not exposed"
+    },
+    {
+      "role": "evidence_integrity",
+      "agent_id": "/root/hdc_refresh_20261220",
+      "receipt": "evidence-integrity.json",
+      "sha256": "ac4ec2e85968eea714bce385761a784c074cf719084f8c781b44448b940e70d6",
+      "review_complete": true,
+      "technical_source_findings": 0,
+      "actual_model_revision": "unavailable; exact serving revision not exposed"
+    },
+    {
+      "role": "safety_privacy",
+      "agent_id": "/root/runtime_20261220",
+      "receipt": "safety-privacy.json",
+      "sha256": "45f2a3706b31e0d82f1fc1ae519c059308685553820ec0c1a3356ad2d20cbc8b",
+      "review_complete": true,
+      "technical_source_findings": 0,
+      "actual_model_revision": "unavailable; exact serving revision not exposed"
+    }
+  ],
+  "integrator": "/root",
+  "preserved_review_identities": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/setup/frozen-plan-review.json",
+      "sha256": "2fe9c08e8191cbf3bbf1493e519a71d6a277b8026c1132091e18ec728516c8ff"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-review.json",
+      "sha256": "64f9908186a1a36de9666b809c230170ad09c6e83aa5e6cdec92a428e29c4270"
+    }
+  ],
+  "reviewed_entrypoint_sources": [
+    {
+      "bytes": 2706,
+      "path": ".github/workflows/cognitive-autopsy-structured-execute.yml",
+      "sha256": "3903f663fcfa95996506329084ff4134cf62abc26783d048c65c1feefbaf151b"
+    },
+    {
+      "bytes": 16580,
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/receiving.py",
+      "sha256": "19794798c7e8b0a5a3a80204f8b2dd1bab8f35b2a62d896509738faaaa63bf9f"
+    },
+    {
+      "bytes": 16381,
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/receiving_check.py",
+      "sha256": "21c1a580919ad8d23246f5822cc343f19d36649a2fbde0bcec8eab4d32859477"
+    }
+  ],
+  "plan_fingerprints": {
+    "constrained": "sha256:308a01dd6314e9594c0447d22cb0310c906ce89a3ea085fe53d67293f4cc6f32",
+    "free": "sha256:4e3edeebc4c995ebedf8da5098d39f1b39c1d1cef8479153a61d4d9fac69e563"
+  },
+  "preparation_bundle_sha256": "a6c651c2bc523f4c996b29ffc593cbac1f7b08ebfdbb3bb7bebdabd026ec8378",
+  "verification_summary": {
+    "original_scientific_sources": 48,
+    "preparation_files": 23,
+    "artifacts_per_plan": 64,
+    "planned_model_slots": 28,
+    "authored_scenarios_per_arm": 14,
+    "authored_families": 1,
+    "existing_authored_boundary_checks": 81,
+    "previous_independent_checks": 86,
+    "new_acceptance_checks": 15,
+    "new_selective_safety_checks": 37,
+    "checks_are_not_independent_empirical_samples": true,
+    "runtime_or_model_setup_in_role_reviews": false
+  },
+  "findings": [
+    {
+      "id": "CA20-RECEIVING-PANEL-RECORD-001",
+      "related_ids": [
+        "CA20-STRUCTURED-FORMAL-PANEL"
+      ],
+      "severity": "P1",
+      "status": "resolved_by_complete_supplemental_panel_record",
+      "original_finding": "The prior technical entrypoint review recorded two identities without all three required explicit role dispositions.",
+      "disposition": "Preserve both original review files unchanged, retain all three role records for the exact reviewed payload, and record their findings, disagreement, abstention and aggregate decision here."
+    }
+  ],
+  "disagreement": {
+    "technical_source_disagreement_reported": false,
+    "panel_record_requirement": "All three roles identify the same P1 record gap; none independently claims aggregate completion. This retained aggregate satisfies that record condition."
+  },
+  "abstention": {
+    "assigned_roles_abstained": [],
+    "excluded_claims": [
+      "actual current-head hosted CI success",
+      "runtime/model artifact equivalence before fresh runner verification",
+      "model performance or clinical qualification",
+      "human or statistical independence",
+      "tamper-resistant attestation or protection against authorised history rewriting"
+    ]
+  },
+  "correlated_error_limits": [
+    "These are three distinct agents, not independent human reviewers.",
+    "Reviewers share repository context and may share serving models and systematic errors; exact serving revisions are unavailable.",
+    "This is engineering review, not blinded numerical research scoring; no agreement percentage is computed."
+  ],
+  "archived_safety_probe": {
+    "path": "safety-check.py",
+    "sha256": "c0a15ded4bcb9f1d85b227745911d9d3e2620ca7ddf963b143b18294f7180fb6",
+    "results": "safety-check-results.json",
+    "results_sha256": "ba231ce3858dec960757a4d10552e4b5a5fcf4f1db7c4c99bd311e6677871861",
+    "scope": "Unchanged source for the observed stdlib-only checks, including original temporary paths; not a new model-execution entrypoint."
+  },
+  "status": "three_role_receiving_engineering_review_complete",
+  "unresolved_engineering_findings": [],
+  "prepared_head_rule": "This supplemental documentation creates a new prepared head. Only successful actual CI at that new head may support a later sole-parent authorization-only child.",
+  "remaining_gates": [
+    "Verify all four required protected CI contexts and the receiving execute admission job on the final new prepared head.",
+    "Refresh workflow461181184 run sequence immediately before selecting exactly one positive decimal run-number string.",
+    "Make only the separate authorization transition, binding the new prepared head, successful CI, both unchanged review hashes and plan fingerprints.",
+    "Fresh execution-runner paths, runtime and model bytes must match the original frozen plans; retain failures and do not replace plans or retry.",
+    "Review actual run outcomes, then ordinary protected integration and receiving verification."
+  ],
+  "actual_authorization_state": {
+    "study_id": "cognitive-autopsy-structured-20261220",
+    "phase": "prepare",
+    "model_calls_authorized": false
+  },
+  "execution_authorized_by_this_receipt": false,
+  "model_calls": 0,
+  "model_loads": 0,
+  "integration_authorized_by_this_receipt": false,
+  "clinical_capability_qualified": false
+}
