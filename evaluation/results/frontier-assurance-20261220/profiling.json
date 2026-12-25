@@ -1,0 +1,124 @@
+{
+  "canonical_iterations": 300,
+  "comparative_speedup": null,
+  "cprofile_run": {
+    "data_class": "synthetic",
+    "fixture_sha256": "sha256:25f159bebf270234e21ba3bba6efd13a6bf522157eb323cacef4511b53345f88",
+    "iterations": 3,
+    "schema_version": "1.0",
+    "wall_seconds": 1.839325,
+    "workload": "schema-validation-and-provenance-round-trip"
+  },
+  "dependency_lock_sha256": "9d69fda57f9918989937217823c32469694305a061facc30a64dc48a55252822",
+  "diagnostic_iterations_per_run": 3,
+  "fixture_sha256": "3a39c9137e69a9d563f6289aeacec5e5980a879498e40433eaa1c2343c3e3fce",
+  "limitations": [
+    "Three iterations on a shared host do not qualify latency, memory or a target device.",
+    "The canonical 300-iteration repeated profile attempt was cancelled; its completion is not claimed.",
+    "This diagnostic reuses schema validation/provenance; it is not a Frontier model workload.",
+    "No matched Rust candidate or memory comparison was executed."
+  ],
+  "machine": "x86_64",
+  "new_migration_admitted": false,
+  "peak_rss_bytes": null,
+  "python": "3.12.16",
+  "qualifies_canonical_workload": false,
+  "rust_candidate_executed": false,
+  "schema_version": "frontier-existing-workload-profile-1.0",
+  "scope": "shared_execution_host_short_python_diagnostic",
+  "top_cumulative_functions": [
+    {
+      "calls": 1,
+      "cumulative_seconds": 1.840440649,
+      "file": "profile_workload.py",
+      "function": "run_workload",
+      "line": 16
+    },
+    {
+      "calls": 3,
+      "cumulative_seconds": 1.838429574,
+      "file": "evidence_core.py",
+      "function": "validate_record",
+      "line": 181
+    },
+    {
+      "calls": 6,
+      "cumulative_seconds": 1.836563712,
+      "file": "validators.py",
+      "function": "iter_errors",
+      "line": 349
+    },
+    {
+      "calls": 10428,
+      "cumulative_seconds": 1.836342203,
+      "file": "validators.py",
+      "function": "descend",
+      "line": 396
+    },
+    {
+      "calls": 4158,
+      "cumulative_seconds": 1.8346941970000001,
+      "file": "_keywords.py",
+      "function": "ref",
+      "line": 274
+    },
+    {
+      "calls": 4014,
+      "cumulative_seconds": 1.8125974990000002,
+      "file": "_keywords.py",
+      "function": "properties",
+      "line": 290
+    },
+    {
+      "calls": 3,
+      "cumulative_seconds": 1.808090615,
+      "file": "evidence_core.py",
+      "function": "load_schema",
+      "line": 74
+    },
+    {
+      "calls": 3,
+      "cumulative_seconds": 1.807459535,
+      "file": "validators.py",
+      "function": "check_schema",
+      "line": 306
+    },
+    {
+      "calls": 495,
+      "cumulative_seconds": 1.8071912250000002,
+      "file": "_keywords.py",
+      "function": "allOf",
+      "line": 332
+    },
+    {
+      "calls": 102,
+      "cumulative_seconds": 1.7666191500000001,
+      "file": "_keywords.py",
+      "function": "additionalProperties",
+      "line": 36
+    },
+    {
+      "calls": 492,
+      "cumulative_seconds": 1.7434705750000001,
+      "file": "_keywords.py",
+      "function": "dynamicRef",
+      "line": 278
+    },
+    {
+      "calls": 4650,
+      "cumulative_seconds": 0.9526111030000001,
+      "file": "validators.py",
+      "function": "_validate_reference",
+      "line": 459
+    }
+  ],
+  "unprofiled_run": {
+    "data_class": "synthetic",
+    "fixture_sha256": "sha256:25f159bebf270234e21ba3bba6efd13a6bf522157eb323cacef4511b53345f88",
+    "iterations": 3,
+    "schema_version": "1.0",
+    "wall_seconds": 0.383535,
+    "workload": "schema-validation-and-provenance-round-trip"
+  },
+  "workload_source_sha256": "f1517031852686eb35a216c23a6b0db0e73f2c9d2c745edacece9996cb9f74aa"
+}
