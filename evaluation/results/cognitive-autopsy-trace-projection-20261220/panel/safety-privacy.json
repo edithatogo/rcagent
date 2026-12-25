@@ -1,0 +1,63 @@
+{
+  "schema_version": "ponytail-agent-review-1.0",
+  "role": "safety_privacy",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "independent_of_author": true,
+    "human_review": false
+  },
+  "repository": "edithatogo/rcagent",
+  "pull_request": 306,
+  "reviewed_commit": "9fb9213faf951850cee062674bf073d7832df1b2",
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "reviewed_artifacts": {
+    "tools/cognitive_autopsy_trace_projection.py": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+    "tests/test_cognitive_autopsy_trace_projection.py": "d24b632fdfe396cd9496654d5b7ba56489e346e5",
+    "conductor/research/cognitive-autopsy/caw16-trace-projection-contract.md": "806da55f661f0a229a5b4cadc780ade0d369e968",
+    "conductor/research/cognitive-autopsy/caw16-trace-projection-context-20261220.md": "46ba35352863dcee23d2a7b8e74bd6f64bf05e99",
+    "evaluation/results/cognitive-autopsy-trace-projection-20261220/strict-validation.json": "acf558a270912e6715229062c5bf39e1213249e9"
+  },
+  "instructions_received": "Independent safety/privacy review; inspect exact source, tests and contract; focus source and visibility binding, uncertain activity/occurrence/order retention, complete source/event denominators, trust bounds, declarations versus execution, protected-study noninterference and authority limits. No author code edits, engine/model calls or raw clinical data.",
+  "method": "Read complete initial production source and tests at 86b5f6a2545d29032eaf55e3b6310ecbfd929c29; read contract/context, current PR file list and final exact source; compare initial-to-final source patch. Read separately attributed strict validation receipt. Static review only.",
+  "observations": [
+    "Final source changes only three TypeGuard-first reorderings. Exact native-container checks, finite annotation counts, string bounds and complete key sets remain enforced before manifest hashing.",
+    "D3 is replayed through the existing assembler; the frozen view fingerprint and every visible event binding must match. Missing, duplicate, extra, stale or misbound annotations raise the fixed generic error. Hidden events cannot be admitted through the annotation list.",
+    "The exact permitted canonical packet and all event annotations remain in the receipt. Empty, inconsistent, unresolved, tied, ambiguous, nonoccurring and uncertain events remain accounted for; no arbitrary ordering or silent event removal creates an eligible sequence.",
+    "Eligibility requires a nonempty consistent packet, one asserted activity per visible event, and strict supported order for every visible pair. Unknown absolute clocks are retained and no point timestamp is assigned.",
+    "One planned trace, source-event count, singly asserted activity count and projected-event count are separate. An unsupported projection has no alignment argument, null ordering basis and zero projected events while retaining its source ledger.",
+    "Activity/occurrence and root-family values are caller declarations bound to evidence, not independently verified clinical truth or family independence. Activity-only projection losses are explicit and canonical evidence remains available.",
+    "Code has no file/network/engine/model execution, new dependencies, serializer, normative process model or clinical action. Always-false runtime/conformance/clinical qualification declarations match the implemented scope.",
+    "Observed PR file list contains only new consumer, synthetic tests and context/contract/evidence files; no protected PR289-291 or shared frozen-study changes."
+  ],
+  "findings": [],
+  "finding_severity_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "execution_attribution": {
+    "reviewer_executed_tests": false,
+    "reviewer_engine_or_model_calls": 0,
+    "author_receipt": "/root/scoring reports 28 tests passed in 1.44 seconds, combined line/branch coverage 98.34710743801652%, scoped Ruff/format/ty/Bandit/Vulture exit 0, correct basedpyright entry point exit 0 with 0 errors and 0 warnings. This reviewer inspected that receipt but did not rerun those commands.",
+    "full_repository_or_hosted_acceptance_claimed": false
+  },
+  "limitations": [
+    "Static agent review is not human independent clinical or scientific adjudication.",
+    "Source-linked caller labels are not semantic verification of occurrence or action; source-supported order is not causation.",
+    "Upstream engine capability/runtime, exact artifact and transitive licence admission, normative-model provenance, XES/OCEL round-trip retention and actual uncertain-conformance bounds remain outside this increment.",
+    "Malformed frozen manifests fail the boundary and are not an executed engine attempt; no complete empirical study denominator or population inference is claimed.",
+    "Current-head integration/hosted/full receiving remains separately owned."
+  ],
+  "disagreement": [],
+  "abstentions": [
+    "clinical validity",
+    "empirical model or engine performance",
+    "uncertain-conformance runtime qualification",
+    "population inference"
+  ],
+  "disposition": "Static safety/privacy review accepted for this bounded synthetic preparation increment; no unresolved safety/privacy finding. No scientific, clinical or engine execution admission."
+}
