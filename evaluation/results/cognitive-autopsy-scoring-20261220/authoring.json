@@ -1,0 +1,35 @@
+{
+  "schema_version": "cognitive-autopsy-scoring-authoring-1.0",
+  "source_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "date_basis": "Australia/Brisbane",
+  "date": "2026-12-20",
+  "scope": "synthetic-only scoring adapter development",
+  "protected_pull_requests": [
+    289,
+    290,
+    291
+  ],
+  "model_calls": 0,
+  "validation": [
+    {
+      "stage": "initial_tests_before_implementation",
+      "command": "/tmp/rcagent-51363720efb5/.venv/bin/python -m pytest tests/test_cognitive_autopsy_scoring.py -q",
+      "exit_code": 2,
+      "outcome": "1 error during collection in 1.13s",
+      "error": "ModuleNotFoundError: No module named 'tools.cognitive_autopsy_scoring'",
+      "source_hash": null,
+      "limitation": "Exact initial test bytes were not hashed before temporary executor storage was lost. This is an observed preimplementation import failure, not validation of the restored source."
+    },
+    {
+      "stage": "restored_tests_before_implementation",
+      "command": "/tmp/rcagent-51363720efb5/.venv/bin/python -m pytest tests/test_cognitive_autopsy_scoring.py -q",
+      "exit_code": 127,
+      "error": "/tmp/rcagent-51363720efb5/.venv/bin/python: No such file or directory",
+      "limitation": "Repeated executor resets prevented local execution; the restored tests have not run yet."
+    }
+  ],
+  "green_validation": false,
+  "required_review": "acceptance, evidence-integrity, safety/privacy",
+  "clinical_qualification": "none",
+  "integration_authority": "separate integration agents; no merge/prune/protection change"
+}

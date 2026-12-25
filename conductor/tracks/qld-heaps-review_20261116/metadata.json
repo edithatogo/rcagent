@@ -5,7 +5,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-16T07:34:21+00:00",
-  "updated_at": "2026-11-17T07:40:19+10:00",
+  "updated_at": "2026-12-20",
   "workstream": "product-interfaces-distribution",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/140",
@@ -21,11 +21,11 @@
   "dependency_semantics": "Only actually consumed capabilities gate dependent claims; no whole-track completion prerequisite. AcciMap and death review are optional partners.",
   "delivery_plan": "./delivery-plan.json",
   "source_inventory": "./sources.json",
-  "description": "H2/H3 prerequisites and H4 deterministic synthetic consumer merged and accepted for bounded engineering delivery; H5 qualification is next and H6 remains conditional.",
+  "description": "H5 bounded public-interface qualification is delivered; H6 synthetic reporting and shadow-measurement controls are implemented and reviewed for PR publication. Full source gates, controlled local instruments, operational observations and local conformity remain incomplete.",
   "owners": {
     "planning_scope": "current HEAPS planning task / issue140",
     "shared_integrator": "6af6164f-cf84-8321-9f96-8b7d685aabe5",
-    "implementation": "current HEAPS lane: user-authorised H4 implementation and PR integration after passing hosted Actions"
+    "implementation": "Current HEAPS H6 implementation and PR-publication lane; all merging, integration, receiving verification and pruning reserved to other agents"
   },
   "owned_paths": [
     "conductor/tracks/qld-heaps-review_20261116/**",
@@ -38,7 +38,11 @@
     "tests/test_heaps.py",
     "tools/heaps.py",
     "tools/heaps_validation.py",
-    "tests/test_heaps_cli_boundaries.py"
+    "tests/test_heaps_cli_boundaries.py",
+    "tools/heaps_shadow_evaluation.py",
+    "tests/test_heaps_h6_reporting.py",
+    "tests/test_heaps_shadow_evaluation.py",
+    "tests/fixtures/heaps-shadow/**"
   ],
   "registration": {
     "status": "number_allocated_pending_PR143_receipt",
@@ -48,7 +52,7 @@
     "historical_proposal": "./registration-proposal.json"
   },
   "verification": {
-    "status": "h4_required_hosted_checks_passed_and_merged",
+    "status": "h5_delivered_h6_reviewed_synthetic_source_gates_incomplete",
     "scope": "bounded_synthetic_consumer_development_visible_engineering",
     "receipt": "./h4.md",
     "input_manifest": "./h4-input-manifest.json",
@@ -105,7 +109,7 @@
     "h4_execution": "./h4-revision-execution.json",
     "h4_replay": "./h4-revision-replay.json",
     "h4_review": "./h4-review.md",
-    "h5_phase_accepted": false,
+    "h5_phase_accepted": true,
     "hosted_first_attempt": {
       "source_head": "a9df9ba581eeeeae9a777546125225fae2c88b25",
       "state": "failed_windows_test_typing",
@@ -146,7 +150,14 @@
     "acceptance_observation": "./h4-acceptance-20261117.json",
     "accepted_source": "05975675467684f033e5d4df7320984a4c9eb3a1",
     "accepted_merge": "006d98cb60c72143b0517f0e7a446641642ddd5a",
-    "offline_security": "queued_not_a_completed_scan"
+    "offline_security": "queued_not_a_completed_scan",
+    "h5_acceptance_scope": "Historical bounded synthetic public-interface qualification only; no new receiving action",
+    "h5_receipt": "./h5-reconciliation-20261220.md",
+    "h6_source_alignment": "./h6-source-alignment-20261220.md",
+    "h6_operational_acceptance": "not_established",
+    "h6_local_conformity": "unverified",
+    "h6_implementation_review": "./h6-implementation-review-20261220.md",
+    "h6_implementation_observation": "./h6-implementation-review-20261220.json"
   },
   "decision_gates": [
     "Only genuinely new data use, rights, external action, spend or operational scope beyond existing authority",
@@ -154,18 +165,25 @@
   ],
   "observed_base": "8bf94873af22730e445fcbb1b7fb748cfd16ed25",
   "current_increment": {
-    "id": "H4",
-    "status": "accepted_bounded_synthetic_engineering",
-    "authority": "user instruction: Implement H4, open a PR, check actions pass, then merge.",
-    "scope": "deterministic synthetic validator/assembler, independent implementation checks and authorised PR integration",
-    "runtime_implementation_started": true,
-    "shared_integration": "this HEAPS PR integration explicitly authorised; portfolio numbering and unrelated shared ownership remain separate",
+    "id": "H6",
+    "status": "reviewed_synthetic_implementation_source_gates_incomplete",
+    "authority": "Current user instruction: publish reviewed implementation PRs; leave merging, integration, receiving verification and pruning to other agents",
+    "scope": "original reporting joins, explicit missing context, public-source reconciliation and bounded supplied-synthetic shadow measurements",
+    "observed_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+    "prior_qualification": "./h5-reconciliation-20261220.md",
+    "source_alignment": "./h6-source-alignment-20261220.md",
+    "evaluation_protocol": "../../../evaluation/heaps/h6-shadow-protocol.md",
+    "clinical_records_processed": 0,
+    "model_runs": 0,
+    "operational_deployment": false,
     "next_tasks": [
-      "H5 independent engineering qualification and handoff",
-      "H6 authorised local instrument alignment and conditional practice evaluation",
-      "Separate coordinator portfolio registration and H1 receiving tasks"
+      "Complete applicable source gates; current full local attempt terminated during basedpyright",
+      "Separate agents determine integration readiness and own all merge/receiving/pruning work",
+      "Authorised current Queensland/CHHHS instrument and procedure intake",
+      "Local field/step disposition and separately authorised practice observations"
     ],
-    "receipt": "./h4-acceptance-20261117.md"
+    "review_receipt": "./h6-implementation-review-20261220.md",
+    "verification_receipt": "./h6-implementation-review-20261220.json"
   },
   "shared_candidate_paths": [
     "skills/rca-investigation/SKILL.md",

@@ -1,0 +1,140 @@
+{
+  "schema_version": "caw20-engineering-role-review-1.0",
+  "review_date": "2026-12-20",
+  "review_kind": "repository_engineering_panel_role",
+  "reviewer_class": "agent",
+  "reviewer_id": "/root/hdc_refresh_20261220",
+  "role": "evidence_integrity",
+  "model_revision": null,
+  "model_revision_availability": "exact_serving_revision_not_exposed",
+  "reviewed_revision": "2bbb9ff7823cdbf2c5653b5078607fb9b4a16187",
+  "reviewed_tree": "034fd0f1fee4e3bb8637e707d1b5044a5fa90de7",
+  "instructions": [
+    "Act explicitly as the evidence-integrity reviewer for the published CAW20 revision.",
+    "Read the standing panel protocol; verify source bindings, retained receipts and qualification of claims.",
+    "Preserve the prior receipt and probe; do not repeat unchanged tests or edit source.",
+    "Record the incomplete three-role panel as unresolved until acceptance, evidence-integrity and safety/privacy dispositions are all retained and reconciled.",
+    "Distinguish bounded local engineering evidence from current required CI, clinical validation and model qualification."
+  ],
+  "governing_instructions": [
+    {
+      "path": "conductor/decisions/20260830-001-legacy-agent-review.md",
+      "sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2",
+      "size_bytes": 3148
+    },
+    {
+      "path": "conductor/decisions/20260829-004-agent-panel-research-governance.md",
+      "sha256": "25dc927607731d59563ffc619c674d2f6dd9dfeab25590b00c96d7b2c9cef2f5",
+      "size_bytes": 2945
+    },
+    {
+      "path": "conductor/workflow.md",
+      "sha256": "1af826d7878da119f7b9c0182c3f717d12560e006b528d59d416eececf2cafb7",
+      "size_bytes": 18187
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "cfcb62ee87d7444ce84035acd27be0e2211d4c56584f7a34d9ac09e65125c01b",
+      "size_bytes": 1856
+    }
+  ],
+  "instruction_source_note": "Governance decisions were read from the exact published Git objects; sparse working-tree omission is not an absence from the revision.",
+  "evidence": {
+    "preserved_prior_review": {
+      "path": "evaluation/results/cognitive-autopsy-concerns-20261220/independent-review.json",
+      "sha256": "d073ad074902e4fd1705afa8b506d2ecf568720a1d153f6a535fdb78f66339ca",
+      "size_bytes": 7355
+    },
+    "preserved_prior_probe": {
+      "path": "evaluation/results/cognitive-autopsy-concerns-20261220/independent-review.py",
+      "sha256": "21867c823157872227867a789a74998ac5438648bf64a006080ead735532855b",
+      "size_bytes": 15113
+    },
+    "published_claim_files": [
+      {
+        "path": "evaluation/results/cognitive-autopsy-concerns-20261220/README.md",
+        "sha256": "b5e0c3945c6b80ace81113dbf37f177949e49169fb24c1af1bd96d1a719ab3ef",
+        "size_bytes": 2586
+      },
+      {
+        "path": "conductor/tracks/cognitive-autopsy_20261107/metadata.json",
+        "sha256": "891369480528f36b69cb2df0f920b820b0f9871d85858838f26dd6a627466766",
+        "size_bytes": 7941
+      },
+      {
+        "path": "conductor/tracks/cognitive-autopsy_20261107/plan.md",
+        "sha256": "adf4e2a347a7754843e4eb6107940cd8a2563de67bd34518209e17da2e378f08",
+        "size_bytes": 21162
+      }
+    ],
+    "source_snapshot_entries_reverified_against_published_git_objects": 11,
+    "unchanged_consumed_sources_reverified_against_original_base": 6,
+    "original_base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+    "prior_review_and_probe_identical_to_observed_local_originals": true,
+    "previously_observed_focused_tests_passed": 74,
+    "previously_observed_independent_probes_passed": 31,
+    "tests_or_probes_rerun_for_this_role_record": false,
+    "retained_local_coverage_inspection": {
+      "path": "/tmp/rcagent-caw20-20261220/.coverage",
+      "sha256": "424ea9fa2f4758b401549116932fe3471eca357323420edd5f33681dc7877b98",
+      "scope": "tools/cognitive_autopsy_concerns.py only",
+      "statements": 180,
+      "missed_statements": 0,
+      "branches": 56,
+      "partial_branches": 0,
+      "percent": 100,
+      "method": "Read retained coverage data through coverage.Coverage.load/report; no test execution."
+    },
+    "static_check_claims": "Published README attributes them to the implementer; not independently rerun in this role record.",
+    "frozen_structured_study_paths_changed_from_base": false,
+    "source_changes_by_this_review": false,
+    "new_model_calls": 0
+  },
+  "claim_assessment": {
+    "bounded_source_and_local_verification_claims": "supported_with_stated_scope_limits",
+    "current_hosted_ci": "not_observed_by_this_role; published README explicitly records its pending status at preparation time",
+    "full_repository_validation_claim": false,
+    "clinical_validation_claim": false,
+    "semantic_response_verification_claim": false,
+    "model_qualification_claim": false,
+    "panel_completion_claim_supported_at_reviewed_revision": false
+  },
+  "findings": [
+    {
+      "id": "CAW20-PANEL-RECORD-001",
+      "severity": "P1",
+      "status": "unresolved_at_reviewed_revision",
+      "category": "panel_completion_evidence",
+      "finding": "The published CAW20 evidence retains one agent review, without the three named acceptance, evidence-integrity and safety/privacy dispositions required by the standing engineering protocol.",
+      "blocks_positive_panel_recommendation": true,
+      "closure_requirement": "Retain all three distinct agent role dispositions bound to the reviewed payload, reconcile findings/disagreement/abstention, and update the aggregate record without rewriting the prior review or probe. This role receipt alone does not close the finding."
+    }
+  ],
+  "additional_technical_evidence_integrity_findings": [],
+  "disagreement": {
+    "with_automated_missing_panel_finding": false,
+    "details": "Concur with the missing-panel finding. Earlier single-agent review evidence remains valid within its recorded scope but is not a completed mandated panel.",
+    "other_role_dispositions_reviewed": false
+  },
+  "abstention": {
+    "from_assigned_evidence_integrity_role": false,
+    "outside_scope": [
+      "current hosted CI outcome",
+      "clinical or semantic adequacy",
+      "model qualification",
+      "reserved external authority"
+    ]
+  },
+  "disposition": "hold_for_panel_record_completion",
+  "role_review_complete": true,
+  "positive_integration_recommendation": false,
+  "remaining_gates": [
+    "All three required engineering role records and an aggregate disposition resolving the panel-record finding.",
+    "Separate verification of current required hosted CI and normal integration requirements."
+  ],
+  "correlated_error_limits": [
+    "This reviewer has existing implementation context and authored the prior independent review; this is not a fresh or blinded review of that receipt.",
+    "Agents may share model-family and contextual errors; no human agreement, external validation or statistical independence is claimed.",
+    "This is engineering review, not blinded numerical scoring; no numerical agreement score is computed."
+  ]
+}

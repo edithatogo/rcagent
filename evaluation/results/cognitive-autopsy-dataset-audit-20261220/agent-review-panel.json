@@ -1,0 +1,98 @@
+{
+  "schema_version": "track12-dataset-agent-panel-1.0",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 300,
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewed_source_revision": "70b0355d10b51ef6ce3bd9892888e1392a78481b",
+  "reviewed_source_tree": "5b4e6fbc3a5eba774d2ad8a2435e094608305d46",
+  "source_scope": "Versioned public original MEDEC-MS training acquisition and ingestion audit only; no collection/evaluation/split/model admission.",
+  "members": [
+    {
+      "role": "acceptance",
+      "agent": "/root",
+      "receipt": "agent-review-acceptance.json",
+      "original_blob_sha": "71739cb090b65f25c5e0d8b27dbd5929aee57e1a"
+    },
+    {
+      "role": "evidence_integrity",
+      "agent": "/root/support",
+      "receipt": "agent-review-evidence-integrity.json",
+      "original_blob_sha": "9e67b316a4bbb93c701926f63d700c250cbf09bf"
+    },
+    {
+      "role": "safety_privacy",
+      "agent": "/root/scoring",
+      "initial_receipt": "agent-review-safety-privacy-initial.json",
+      "initial_blob_sha": "a2229b60e510ed7d8dc484c986c9a239c0ad16a7",
+      "receipt": "agent-review-safety-privacy-v2.json",
+      "original_blob_sha": "f723a975f2810bb62fd02e3655890e1925eef3fd"
+    }
+  ],
+  "receipt_publication": "Original role blobs are referenced verbatim in the publication tree; no reviewer text was rewritten.",
+  "agreement": "Three-role agent agreement for the narrow versioned ingestion audit; not independent human adjudication.",
+  "model_revisions": "Unavailable/not exposed; no model revision invented.",
+  "findings": [
+    {
+      "id": "DATA-EI-01",
+      "severity": "P2",
+      "status": "resolved",
+      "resolution": "Explicit source/schema/row guards remain active under optimized Python; v1 retained unchanged."
+    },
+    {
+      "id": "DATA-AC-01",
+      "severity": "P2",
+      "status": "resolved",
+      "resolution": "Initial and final reads verify stat size, read at most expected bytes plus one, and check exact complete length and digests before accepting."
+    }
+  ],
+  "disagreement": [],
+  "unresolved_scoped_hard_gate_findings": [],
+  "executed_evidence": {
+    "author_guard_tests": {
+      "planned": 4,
+      "red_failures": 2,
+      "green_passed": 4
+    },
+    "evidence_integrity_reviewer_guard_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "author_full_file_replay": {
+      "rows": 2189,
+      "optimized_python": true,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "aggregate_and_inventory_hashes_unchanged": true
+    }
+  },
+  "test_provenance_clarification": {
+    "initial_test_first_commit": "8169007470d472b966e42fddfb4483a263690bc3",
+    "initial_two_case_test_blob": "dd2012b817f81f1a37a677c3860f1862190cee8a",
+    "initial_two_case_execution_observed": false,
+    "current_four_case_test_blob": "a4663357d267761fbcfafc69c3c722c7a7f1a8f7",
+    "current_four_case_test_sha256": "b8f74c2b12af8bcdf2ffa89a6c5bd932c0fcae9d0e112bbfbf5ef6e5428f6210",
+    "note": "The test-first commit contains the initial two-case regression. The expanded four-case bytes were written and executed locally to obtain the retained red run before guarded v2 was written; they were published with v2. No earlier public commit of the four-case test or execution of the initial two-case version is claimed."
+  },
+  "current_script": {
+    "path": "audit_original_ms_train_v2.py",
+    "blob_sha": "1764a539f069adfb22117f5d00d877dacb061a1d",
+    "sha256": "8361ac7721f3f3f54e52e327e322864b3db69bbd34fd47dfea4ffa81c72a7db3"
+  },
+  "historical_v1": {
+    "script": "audit_original_ms_train.py",
+    "receipt": "medec-original-ms-train.json",
+    "unchanged": true,
+    "use": "Historical observed normal-Python evidence only. Reproduce with guarded v2."
+  },
+  "retained_limits": [
+    "Original-author MS and the corrected HF mirror remain distinct releases.",
+    "180 correction reconstruction differences, two numbering gaps and 336 continuation-line rows are preserved, with no silent repairs or exclusions.",
+    "460 candidate pairs plus 1269 singletons do not establish authoritative case families or split independence.",
+    "Binary error labels do not become three-way source-entailment, omission or clinical gold labels.",
+    "No holdout/UW/private patient data acquisition, model execution, clinical deployment, changed ethics or frozen-study rerun.",
+    "Correlated agent error remains possible; source execution and reviewer scopes are separately attributed.",
+    "Current-head repository/receiving gates remain separate; no merge, integration, branch pruning or protection change."
+  ],
+  "disposition": "Versioned acquisition/ingestion audit review complete. Scientific collection/evaluation/split/model admission remains held on the recorded prerequisites."
+}

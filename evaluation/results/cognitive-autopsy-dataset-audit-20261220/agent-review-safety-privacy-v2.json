@@ -1,0 +1,60 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "dataset-audit-safety-privacy-20261220-70b",
+  "prior_review_blob_sha": "a2229b60e510ed7d8dc484c986c9a239c0ad16a7",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 300,
+  "reviewed_head_sha": "70b0355d10b51ef6ce3bd9892888e1392a78481b",
+  "role": "safety_privacy",
+  "reviewer": {
+    "agent": "/root/scoring",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human review"
+  },
+  "instructions": "Re-review explicit pinned-source guards, bounded initial/final reads and synthetic regression after the evidence-integrity finding; preserve all original disclosure and scientific limitations.",
+  "files": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v2.py",
+      "blob_sha": "1764a539f069adfb22117f5d00d877dacb061a1d"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/test_audit_guard.py",
+      "blob_sha": "a4663357d267761fbcfafc69c3c722c7a7f1a8f7"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train-v2.json",
+      "blob_sha": "60a332cee65f022e5e969e22c02e6861214551cd"
+    }
+  ],
+  "method": "Read exact v2 guard and regression, compared algorithm tails byte-for-byte after the single final-read substitution, and inspected the new evidence receipt. No dataset acquisition or reviewer rerun.",
+  "observations": [
+    "Explicit ValueError guards remain active under optimized Python. Initial and final reads require expected stat size, read at most expected bytes plus one, and compare exact length and pinned digests before parsing or accepting completion.",
+    "Generic failures do not echo source bytes. The synthetic guard test verifies nonzero result, empty stdout and absence of its raw marker for wrong-size and same-size wrong-content inputs under normal and optimized Python.",
+    "Outside source/schema guards and the final checked read, the complete audit algorithm tail is byte-identical by direct comparison; reference-derived grouping and reporting scope do not expand.",
+    "Historical v1 source and receipt remain unchanged, and v2 explicitly records the assertion-removal limitation, observed red/green attribution and separate successful optimized-source audit.",
+    "Published material remains metadata/aggregates only. Original author rights, public MS versus controlled UW separation, unchanged source data, held-out exclusion, HDC ethics and non-admission boundaries remain."
+  ],
+  "comparison": {
+    "equal": true,
+    "method": "Exact string comparison of complete algorithm tail beginning labels, allowing only final read_bytes→_read_pinned substitution",
+    "before_blob": "226d4c4a5758b447cac0b7679a429e0fe93fba10",
+    "after_blob": "1764a539f069adfb22117f5d00d877dacb061a1d"
+  },
+  "findings": [],
+  "disagreement": [],
+  "validation": {
+    "source_inspected": true,
+    "executed_by_reviewer": false,
+    "author_observed_guard_tests": 4,
+    "author_reported_full_source_rows": 2189,
+    "attribution": "Observed test/audit results belong to the retained author execution receipt; this reviewer did not rerun them."
+  },
+  "abstention": "All initial raw-data, legal/clinical, uncommitted scratch, family independence, held-out leakage and execution limits remain. No scientific dataset admission or clinical qualification.",
+  "disposition": "No new safety/privacy hard-gate finding; scoped static safety acceptance extends to guarded v2. The evidence-integrity finding is addressed in source without expanding authority or disclosure.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  }
+}

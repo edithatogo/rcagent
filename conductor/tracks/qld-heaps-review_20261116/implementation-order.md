@@ -24,7 +24,7 @@ flowchart TD
     A["Accepted AcciMap view"] -.-> H4
 ```
 
-The graph is a logical dependency plan. H2/H3 prerequisites and H4 are integrated through PR #142; [observed acceptance](./h4-acceptance-20261117.md) binds passing checks to the actual merge. H5 independent qualification and handoff is next. H4 uses prestructured synthetic records and does not compose optional D0/D1/D2 or AcciMap capabilities. Portfolio numbering and unrelated scientific ownership remain separate.
+The graph is a logical dependency plan. H2/H3 prerequisites and H4 are integrated through PR #142; [observed acceptance](./h4-acceptance-20261117.md) binds passing checks to the actual merge. H5 bounded public-interface qualification is historically delivered through PR #154; [H5 reconciliation](./h5-reconciliation-20261220.md) preserves final-source execution and its timing limits. H6 synthetic preparation proceeds with local conformity and operational practice held. H4 uses prestructured synthetic records and does not compose optional D0/D1/D2 or AcciMap capabilities. Portfolio numbering and unrelated scientific ownership remain separate.
 
 ## Capability-specific dependencies
 

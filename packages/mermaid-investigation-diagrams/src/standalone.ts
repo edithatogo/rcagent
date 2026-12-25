@@ -61,7 +61,7 @@ export function assertStandaloneSvg(document: Document): void {
   const ids = new Set(elements.map(element => element.getAttribute('id')).filter((id): id is string => id !== null));
   for (const element of elements) {
     if (element.namespaceURI !== SVG_NS || !TAGS.has(element.localName)) {
-      throw new Error('Standalone SVG contains an unsupported or executable element');
+      throw new Error(`Standalone SVG contains an unsupported or executable element: ${element.localName}`);
     }
     // Mermaid includes unused theme selectors referencing optional gradients.
     // Stylesheet fragments stay local; actual element references must resolve.
@@ -72,8 +72,17 @@ export function assertStandaloneSvg(document: Document): void {
       if (attribute.namespaceURI !== null || name.startsWith('on') || name === 'href') {
         throw new Error('Standalone SVG forbids active, namespaced or href attributes');
       }
+      // Mermaid's native SVG text renderer emits these two presentation values
+      // on text spans. Keep this exception scoped to inert text styling.
+      if (name === 'font-style') {
+        if (!['text', 'tspan'].includes(element.localName) || !['normal', 'italic'].includes(attribute.value)) {
+          throw new Error('Standalone SVG contains an unsupported font-style declaration');
+        }
+        assertLocalCss(attribute.value, ids);
+        continue;
+      }
       if (/^(?:data|aria)-[a-z0-9_-]+$/u.test(name)) continue;
-      if (!ATTRIBUTES.has(name)) throw new Error('Standalone SVG contains an unsupported attribute');
+      if (!ATTRIBUTES.has(name)) throw new Error(`Standalone SVG contains an unsupported attribute: ${name}`);
       assertLocalCss(attribute.value, ids);
     }
   }

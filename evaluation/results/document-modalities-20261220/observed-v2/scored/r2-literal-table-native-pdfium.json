@@ -1,0 +1,2214 @@
+{
+  "id": "r2-literal-table-native-pdfium",
+  "case_id": "literal-table",
+  "arm": "native-pdfium",
+  "repeat": 2,
+  "content_family": "authored-patients-a-b-two-events",
+  "input": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/literal-table.pdf",
+    "bytes": 1471,
+    "sha256": "ae5738e2a623db46071416d49e771dcafa5b90b723c79cd6f4be8a21682bd2c6",
+    "git_blob_sha": "493de441fc47ff8b858a71b04e887480e735d4a4"
+  },
+  "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-literal-table-native-pdfium",
+  "disposition": "captured",
+  "producer_completed": true,
+  "reference_contract": {
+    "reference_sha256": "d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+    "reference_characters": 217,
+    "feature_denominators": {
+      "date": 4,
+      "clock": 2,
+      "quantity_value": 2,
+      "unit": 2,
+      "polarity": 0,
+      "attribution": 0,
+      "observations": 8,
+      "contexts": 4
+    },
+    "chronology_reference_pairs": 1,
+    "d1_observation_statuses": {
+      "resolved": 8
+    },
+    "d2_reference_segment_states": {
+      "abstained": 3,
+      "recognised": 2
+    },
+    "d2_reference_segment_reasons": {
+      "unsupported_clause": 3
+    }
+  },
+  "producer_receipt": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-literal-table-native-pdfium/receipt.json",
+    "bytes": 1332,
+    "sha256": "d1abbd33aaa83c04e0c4bfc4bb78f7bf2be9f6b88cc73783a4042d2488728c66",
+    "git_blob_sha": "102f1810806165cee8d7df2b4e0ba305661f2a30"
+  },
+  "raw_output": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-literal-table-native-pdfium/native-text.txt",
+    "bytes": 221,
+    "sha256": "55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+    "git_blob_sha": "e42e2c2353b75a09ca7d4e07190eaa7777c5251c"
+  },
+  "measurement": {
+    "producer_wall_seconds": 0.035152735000338,
+    "existing_extract_image_call_seconds": null,
+    "peak_self_rss_bytes": 54710272,
+    "peak_child_rss_bytes": null,
+    "native_child_rss_limitation": "Existing native producer does not measure child peak RSS.",
+    "rss_scope": "Separate non-additive process maxima; includes producer setup/verification.",
+    "ocr_wall_scope": null
+  },
+  "acquisition_error": null,
+  "scoring_error": null,
+  "comparison": {
+    "schema_version": "document-information-loss-1.0",
+    "case_id": "r2-literal-table-native-pdfium",
+    "privacy_mode": "generated-synthetic-only",
+    "reference": {
+      "sha256": "d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+      "bytes": 217,
+      "text": "Subject\tDose\tUnit\tDate\tAssertion\n[Patient A]\t5\tmg\t2026-12-20\treceived\n[Patient B]\t2\tg\t2026-12-21\tdid not receive\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+      "d1": {
+        "schema_version": "faw08-d1-case-1.0",
+        "case_id": "r2-literal-table-native-pdfium",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "source_admission": "verified-full-source-witnesses-not-observations",
+        "sources": [
+          {
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "version": 1,
+            "state": "present",
+            "sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "bytes": 217
+          }
+        ],
+        "observations": [
+          {
+            "observation_id": "sha256:7aec8e9dd33c6babaaf4e46c7bb73df6e83f5810ec011bef45b5f730d7e12878",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 45,
+            "end_byte": 49,
+            "text": "5\tmg",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "5",
+              "unit": "mg"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-0",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 33,
+              "end_byte": 69,
+              "text": "[Patient A]\t5\tmg\t2026-12-20\treceived",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:0a7d171a2ce0790c6fa779385f6188aa7c039e3d439602bca2a31a4abbdb3389",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 50,
+            "end_byte": 60,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-1",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 33,
+              "end_byte": 69,
+              "text": "[Patient A]\t5\tmg\t2026-12-20\treceived",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:3408dee7dec463daf848b31856b59b2058a43170fdee8b9a90416ac924f2ba50",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 82,
+            "end_byte": 85,
+            "text": "2\tg",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "2",
+              "unit": "g"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-2",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 70,
+              "end_byte": 112,
+              "text": "[Patient B]\t2\tg\t2026-12-21\tdid not receive",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:93428df9ddbf78403447c2f8398726745023ae727426eab2f4b98e58d80b5132",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 86,
+            "end_byte": 96,
+            "text": "2026-12-21",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 21,
+              "iso": "2026-12-21",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-3",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 70,
+              "end_byte": 112,
+              "text": "[Patient B]\t2\tg\t2026-12-21\tdid not receive",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:a28a38e67329fceff2e23719754f1a1f90ea8ab1e77a3d3141f897fce48e4b7a",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 141,
+            "end_byte": 151,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-4",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 113,
+              "end_byte": 163,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:b1190ccb11c6588d1b295501d7c6f45fff9d29316050de6f739dcdb4221d6d71",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 152,
+            "end_byte": 157,
+            "text": "09:00",
+            "kind": "time",
+            "status": "resolved",
+            "normalized": {
+              "time": "09:00:00",
+              "precision": "minute"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-5",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 113,
+              "end_byte": 163,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:2ee4c90ec7a4385309eafa118d04925037e41f228246ac9726571b41d2e32fe6",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 194,
+            "end_byte": 204,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-6",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 165,
+              "end_byte": 216,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:9e930d73c955869b19e4c5c0b44794b79a1fb77d94c1580fc597a4e685f98fae",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 205,
+            "end_byte": 210,
+            "text": "10:00",
+            "kind": "time",
+            "status": "resolved",
+            "normalized": {
+              "time": "10:00:00",
+              "precision": "minute"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-7",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 165,
+              "end_byte": 216,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          }
+        ],
+        "observation_count": 8,
+        "no_supported_observation": false
+      }
+    },
+    "derived": {
+      "sha256": "55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+      "bytes": 221,
+      "text": "Subject Dose Unit Date Assertion\r\n[Patient A] 5 mg 2026-12-20 received\r\n[Patient B] 2 g 2026-12-21 did not receive\r\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\r\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+      "d1": {
+        "schema_version": "faw08-d1-case-1.0",
+        "case_id": "r2-literal-table-native-pdfium",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "source_admission": "verified-full-source-witnesses-not-observations",
+        "sources": [
+          {
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "version": 1,
+            "state": "present",
+            "sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "bytes": 221
+          }
+        ],
+        "observations": [
+          {
+            "observation_id": "sha256:d360c1d2dba742fbf8945e5a24ae2153cff30a0ee7a20808a7930f49df7930d9",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 46,
+            "end_byte": 50,
+            "text": "5 mg",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "5",
+              "unit": "mg"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-0",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 34,
+              "end_byte": 70,
+              "text": "[Patient A] 5 mg 2026-12-20 received",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:3c88c02c775908425cb9832f38650a7835645fb8e7f4b39cecef803ca887f0a7",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 51,
+            "end_byte": 61,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-1",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 34,
+              "end_byte": 70,
+              "text": "[Patient A] 5 mg 2026-12-20 received",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:93985e7d9f9b7f33ae2caad9944ba94b81b7096789babf16f76443f77d7467b0",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 84,
+            "end_byte": 87,
+            "text": "2 g",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "2",
+              "unit": "g"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-2",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 72,
+              "end_byte": 114,
+              "text": "[Patient B] 2 g 2026-12-21 did not receive",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:30f59a42150407ce63b493c9b8644c7f11c929ba2f1b03aeb23a1e20533d4a1b",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 88,
+            "end_byte": 98,
+            "text": "2026-12-21",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 21,
+              "iso": "2026-12-21",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-3",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 72,
+              "end_byte": 114,
+              "text": "[Patient B] 2 g 2026-12-21 did not receive",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:2881ad82d8567e78b15d5cc5b95bfccfcae4bb6b1f15b5e7205a71b4c1b593bc",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 144,
+            "end_byte": 154,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-4",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 116,
+              "end_byte": 166,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:5af1857bb29c5802920c2ce1a34e075080f4174658be5de278eec45820555ab0",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 155,
+            "end_byte": 160,
+            "text": "09:00",
+            "kind": "time",
+            "status": "resolved",
+            "normalized": {
+              "time": "09:00:00",
+              "precision": "minute"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-5",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 116,
+              "end_byte": 166,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:fe6c11577b9de7d7d4be5c5daa3fd2ed7ea64797751d7df1ebd7f37bf2a0f3d2",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 198,
+            "end_byte": 208,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-6",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 169,
+              "end_byte": 220,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:d7af46f920dbb34f74af41b6db32441cd832150c0731e11022990938c748cb58",
+            "case_id": "r2-literal-table-native-pdfium",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 209,
+            "end_byte": 214,
+            "text": "10:00",
+            "kind": "time",
+            "status": "resolved",
+            "normalized": {
+              "time": "10:00:00",
+              "precision": "minute"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "context-7",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 169,
+              "end_byte": 220,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          }
+        ],
+        "observation_count": 8,
+        "no_supported_observation": false
+      }
+    },
+    "extraction_status": "completed",
+    "downstream_status": "parsed",
+    "downstream_error": null,
+    "features": {
+      "date": {
+        "reference": 4,
+        "derived": 4,
+        "retained": 4,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "clock": {
+        "reference": 2,
+        "derived": 2,
+        "retained": 2,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "quantity_value": {
+        "reference": 2,
+        "derived": 2,
+        "retained": 2,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "unit": {
+        "reference": 2,
+        "derived": 2,
+        "retained": 2,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "polarity": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "attribution": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "observations": {
+        "reference": 8,
+        "derived": 8,
+        "retained": 8,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "contexts": {
+        "reference": 4,
+        "derived": 4,
+        "retained": 4,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      }
+    },
+    "reading_order_preserved": true,
+    "reading_order_basis": "unchanged_D1_context_signatures",
+    "reading_order_unavailable_reason": null,
+    "chronology": {
+      "status": "scored",
+      "reference_pairs": 1,
+      "retained_pairs": 1,
+      "lost_pairs": 0,
+      "unscorable_pairs": 0,
+      "introduced_pairs": 0,
+      "certainty_changes": 0,
+      "reference_linkage": {
+        "schema_version": "timeline-linkage-1.0",
+        "case_id": "r2-literal-table-native-pdfium",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "rule_version": "synthetic-clause-linkage-1.0",
+        "status": "partial",
+        "source_line_count": 5,
+        "recognised_claim_count": 2,
+        "segments": [
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0001:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 33,
+              "text": "Subject\tDose\tUnit\tDate\tAssertion\n",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0002:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 33,
+              "end_byte": 70,
+              "text": "[Patient A]\t5\tmg\t2026-12-20\treceived\n",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0003:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 70,
+              "end_byte": 113,
+              "text": "[Patient B]\t2\tg\t2026-12-21\tdid not receive\n",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "recognised",
+            "event_id": "event-0004",
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 113,
+              "end_byte": 165,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "reasons": []
+          },
+          {
+            "status": "recognised",
+            "event_id": "event-0005",
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 165,
+              "end_byte": 217,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "reasons": []
+          }
+        ],
+        "annotations": [
+          {
+            "event_id": "event-0004",
+            "actor": "[RN A]",
+            "assertion": "affirmed",
+            "action": "first",
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:event",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 113,
+              "end_byte": 164,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "actor_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:actor",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 113,
+              "end_byte": 119,
+              "text": "[RN A]",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "action_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:action",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 131,
+              "end_byte": 136,
+              "text": "first",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "assertion_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:assertion",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 120,
+              "end_byte": 129,
+              "text": "performed",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "clock_links": [
+              {
+                "clock_id": "event-0004:clock-0",
+                "kind": "event",
+                "recipient_id": null,
+                "time_evidence": {
+                  "case_id": "r2-literal-table-native-pdfium",
+                  "evidence_id": "event-0004:time-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 141,
+                  "end_byte": 163,
+                  "text": "2026-12-20T09:00+00:00",
+                  "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+                  "verified": true
+                },
+                "clause_evidence": {
+                  "case_id": "r2-literal-table-native-pdfium",
+                  "evidence_id": "event-0004:role-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 138,
+                  "end_byte": 163,
+                  "text": "at 2026-12-20T09:00+00:00",
+                  "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+                  "verified": true
+                },
+                "recipient_evidence": null,
+                "normalisation": {
+                  "status": "resolved",
+                  "reason": null,
+                  "windows": [
+                    {
+                      "local_start": "2026-12-20T09:00:00",
+                      "local_end": "2026-12-20T09:00:59",
+                      "utc_start": "2026-12-20T09:00:00Z",
+                      "utc_end": "2026-12-20T09:00:59Z",
+                      "precision": "minute",
+                      "timezone": "+00:00"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "event_id": "event-0005",
+            "actor": "[RN A]",
+            "assertion": "affirmed",
+            "action": "second",
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:event",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 165,
+              "end_byte": 217,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "actor_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:actor",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 165,
+              "end_byte": 171,
+              "text": "[RN A]",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "action_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:action",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 183,
+              "end_byte": 189,
+              "text": "second",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "assertion_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:assertion",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 172,
+              "end_byte": 181,
+              "text": "performed",
+              "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "verified": true
+            },
+            "clock_links": [
+              {
+                "clock_id": "event-0005:clock-0",
+                "kind": "event",
+                "recipient_id": null,
+                "time_evidence": {
+                  "case_id": "r2-literal-table-native-pdfium",
+                  "evidence_id": "event-0005:time-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 194,
+                  "end_byte": 216,
+                  "text": "2026-12-20T10:00+00:00",
+                  "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+                  "verified": true
+                },
+                "clause_evidence": {
+                  "case_id": "r2-literal-table-native-pdfium",
+                  "evidence_id": "event-0005:role-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 191,
+                  "end_byte": 216,
+                  "text": "at 2026-12-20T10:00+00:00",
+                  "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+                  "verified": true
+                },
+                "recipient_evidence": null,
+                "normalisation": {
+                  "status": "resolved",
+                  "reason": null,
+                  "windows": [
+                    {
+                      "local_start": "2026-12-20T10:00:00",
+                      "local_end": "2026-12-20T10:00:59",
+                      "utc_start": "2026-12-20T10:00:00Z",
+                      "utc_end": "2026-12-20T10:00:59Z",
+                      "precision": "minute",
+                      "timezone": "+00:00"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "d2_input": {
+          "case_id": "r2-literal-table-native-pdfium",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "reference",
+              "version": 1,
+              "case_id": "r2-literal-table-native-pdfium",
+              "state": "present",
+              "content": "Subject\tDose\tUnit\tDate\tAssertion\n[Patient A]\t5\tmg\t2026-12-20\treceived\n[Patient B]\t2\tg\t2026-12-21\tdid not receive\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "fingerprint": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5"
+            }
+          ],
+          "recipients": [],
+          "events": [
+            {
+              "id": "event-0004",
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 113,
+                "end_byte": 164,
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5"
+              }
+            },
+            {
+              "id": "event-0005",
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 165,
+                "end_byte": 217,
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5"
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-0004:clock-0",
+              "event_id": "event-0004",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 141,
+                "end_byte": 163,
+                "text": "2026-12-20T09:00+00:00",
+                "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5"
+              }
+            },
+            {
+              "id": "event-0005:clock-0",
+              "event_id": "event-0005",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 194,
+                "end_byte": 216,
+                "text": "2026-12-20T10:00+00:00",
+                "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "timeline": {
+          "schema_version": "faw09-d2-case-1.0",
+          "case_id": "r2-literal-table-native-pdfium",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "linkage_basis": "caller-declared-synthetic-annotations",
+          "rule_version": "faw09-d2-rules-1.0",
+          "source_admission": "verified-full-source-witnesses-not-events",
+          "sources": [
+            {
+              "case_id": "r2-literal-table-native-pdfium",
+              "source_id": "reference",
+              "version": 1,
+              "state": "present",
+              "sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+              "bytes": 217
+            }
+          ],
+          "recipients": [],
+          "events": [
+            {
+              "id": "event-0004",
+              "binding_id": "sha256:fd9287f362c94198d069edc65a204597bbe2115c7aa7515db69dd2428ee45c5e",
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "evidence_id": "events:event-0004",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 113,
+                "end_byte": 164,
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+                "verified": true
+              },
+              "assertion": {
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "actor": null,
+                "subject": null,
+                "polarity": "not_interpreted"
+              },
+              "event_time": {
+                "assertion_ids": [
+                  "event-0004:clock-0"
+                ],
+                "active_assertion_ids": [
+                  "event-0004:clock-0"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-20T09:00:00Z",
+                    "end": "2026-12-20T09:00:59Z"
+                  }
+                ]
+              },
+              "recording_time": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              },
+              "availability": []
+            },
+            {
+              "id": "event-0005",
+              "binding_id": "sha256:0611d54d5cc088aa5b7c4aa718eeae7221ec4108e097aef18a15a7c3f07c2ef9",
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "evidence_id": "events:event-0005",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 165,
+                "end_byte": 217,
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+                "verified": true
+              },
+              "assertion": {
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "actor": null,
+                "subject": null,
+                "polarity": "not_interpreted"
+              },
+              "event_time": {
+                "assertion_ids": [
+                  "event-0005:clock-0"
+                ],
+                "active_assertion_ids": [
+                  "event-0005:clock-0"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-20T10:00:00Z",
+                    "end": "2026-12-20T10:00:59Z"
+                  }
+                ]
+              },
+              "recording_time": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              },
+              "availability": []
+            }
+          ],
+          "clock_assertions": [
+            {
+              "id": "event-0004:clock-0",
+              "binding_id": "sha256:12ec0df4a8056a4ceada1b07bc5c0f2ec6ac8097c8843e947adf3423ae34d748",
+              "event_id": "event-0004",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "evidence_id": "clocks:event-0004:clock-0",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 141,
+                "end_byte": 163,
+                "text": "2026-12-20T09:00+00:00",
+                "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+                "verified": true
+              },
+              "interpretation": {
+                "status": "resolved",
+                "reason": null,
+                "windows": [
+                  {
+                    "local_start": "2026-12-20T09:00:00",
+                    "local_end": "2026-12-20T09:00:59",
+                    "utc_start": "2026-12-20T09:00:00Z",
+                    "utc_end": "2026-12-20T09:00:59Z",
+                    "precision": "minute",
+                    "timezone": "+00:00"
+                  }
+                ]
+              },
+              "active": true,
+              "superseded_by": []
+            },
+            {
+              "id": "event-0005:clock-0",
+              "binding_id": "sha256:762766c40e81201aa2fc9dbb55c5a13208a2e034f779bf0b50a29cb4995f9ba3",
+              "event_id": "event-0005",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "evidence_id": "clocks:event-0005:clock-0",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 194,
+                "end_byte": 216,
+                "text": "2026-12-20T10:00+00:00",
+                "source_sha256": "sha256:d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+                "verified": true
+              },
+              "interpretation": {
+                "status": "resolved",
+                "reason": null,
+                "windows": [
+                  {
+                    "local_start": "2026-12-20T10:00:00",
+                    "local_end": "2026-12-20T10:00:59",
+                    "utc_start": "2026-12-20T10:00:00Z",
+                    "utc_end": "2026-12-20T10:00:59Z",
+                    "precision": "minute",
+                    "timezone": "+00:00"
+                  }
+                ]
+              },
+              "active": true,
+              "superseded_by": []
+            }
+          ],
+          "relations": [],
+          "amendments": [],
+          "edges": [
+            {
+              "before_event_id": "event-0004",
+              "after_event_id": "event-0005",
+              "kind": "interval",
+              "support_ids": [
+                "event-0004:clock-0",
+                "event-0005:clock-0"
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "left_event_id": "event-0004",
+              "right_event_id": "event-0005",
+              "interval_relation": "before",
+              "order": "before",
+              "basis": [
+                "interval"
+              ]
+            }
+          ],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "event-0004",
+            "event-0005"
+          ],
+          "display_order_is_temporal_evidence": false,
+          "event_count": 2
+        },
+        "d2_input_provenance": {
+          "origin": "caller-declared-adapter-output",
+          "adapter_rule_version": "synthetic-clause-linkage-1.0",
+          "input_fingerprint": "sha256:3e835adc46afb67e05f65a4e892f086f135401484b6a044066f4ab7072d95595",
+          "semantic_validation": "not-established"
+        },
+        "limitations": [
+          "Invented controlled clauses only; visible development tests are not qualification.",
+          "A recognised assertion is not verified occurrence, reading or understanding.",
+          "Unsupported text is abstention, not evidence that no event occurred.",
+          "No coreference, source reconciliation, causal inference or duration extraction.",
+          "D2 clock windows describe uncertainty about instants, not activity duration."
+        ]
+      },
+      "derived_linkage": {
+        "schema_version": "timeline-linkage-1.0",
+        "case_id": "r2-literal-table-native-pdfium",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "rule_version": "synthetic-clause-linkage-1.0",
+        "status": "partial",
+        "source_line_count": 5,
+        "recognised_claim_count": 2,
+        "segments": [
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0001:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 34,
+              "text": "Subject Dose Unit Date Assertion\r\n",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0002:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 34,
+              "end_byte": 72,
+              "text": "[Patient A] 5 mg 2026-12-20 received\r\n",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0003:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 72,
+              "end_byte": 116,
+              "text": "[Patient B] 2 g 2026-12-21 did not receive\r\n",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "recognised",
+            "event_id": "event-0004",
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 116,
+              "end_byte": 169,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\r\n",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "reasons": []
+          },
+          {
+            "status": "recognised",
+            "event_id": "event-0005",
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 169,
+              "end_byte": 221,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "reasons": []
+          }
+        ],
+        "annotations": [
+          {
+            "event_id": "event-0004",
+            "actor": "[RN A]",
+            "assertion": "affirmed",
+            "action": "first",
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:event",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 116,
+              "end_byte": 167,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "actor_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:actor",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 116,
+              "end_byte": 122,
+              "text": "[RN A]",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "action_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:action",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 134,
+              "end_byte": 139,
+              "text": "first",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "assertion_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0004:assertion",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 123,
+              "end_byte": 132,
+              "text": "performed",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "clock_links": [
+              {
+                "clock_id": "event-0004:clock-0",
+                "kind": "event",
+                "recipient_id": null,
+                "time_evidence": {
+                  "case_id": "r2-literal-table-native-pdfium",
+                  "evidence_id": "event-0004:time-0",
+                  "source_id": "derived",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 144,
+                  "end_byte": 166,
+                  "text": "2026-12-20T09:00+00:00",
+                  "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+                  "verified": true
+                },
+                "clause_evidence": {
+                  "case_id": "r2-literal-table-native-pdfium",
+                  "evidence_id": "event-0004:role-0",
+                  "source_id": "derived",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 141,
+                  "end_byte": 166,
+                  "text": "at 2026-12-20T09:00+00:00",
+                  "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+                  "verified": true
+                },
+                "recipient_evidence": null,
+                "normalisation": {
+                  "status": "resolved",
+                  "reason": null,
+                  "windows": [
+                    {
+                      "local_start": "2026-12-20T09:00:00",
+                      "local_end": "2026-12-20T09:00:59",
+                      "utc_start": "2026-12-20T09:00:00Z",
+                      "utc_end": "2026-12-20T09:00:59Z",
+                      "precision": "minute",
+                      "timezone": "+00:00"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "event_id": "event-0005",
+            "actor": "[RN A]",
+            "assertion": "affirmed",
+            "action": "second",
+            "evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:event",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 169,
+              "end_byte": 221,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "actor_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:actor",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 169,
+              "end_byte": 175,
+              "text": "[RN A]",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "action_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:action",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 187,
+              "end_byte": 193,
+              "text": "second",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "assertion_evidence": {
+              "case_id": "r2-literal-table-native-pdfium",
+              "evidence_id": "event-0005:assertion",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 176,
+              "end_byte": 185,
+              "text": "performed",
+              "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "verified": true
+            },
+            "clock_links": [
+              {
+                "clock_id": "event-0005:clock-0",
+                "kind": "event",
+                "recipient_id": null,
+                "time_evidence": {
+                  "case_id": "r2-literal-table-native-pdfium",
+                  "evidence_id": "event-0005:time-0",
+                  "source_id": "derived",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 198,
+                  "end_byte": 220,
+                  "text": "2026-12-20T10:00+00:00",
+                  "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+                  "verified": true
+                },
+                "clause_evidence": {
+                  "case_id": "r2-literal-table-native-pdfium",
+                  "evidence_id": "event-0005:role-0",
+                  "source_id": "derived",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 195,
+                  "end_byte": 220,
+                  "text": "at 2026-12-20T10:00+00:00",
+                  "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+                  "verified": true
+                },
+                "recipient_evidence": null,
+                "normalisation": {
+                  "status": "resolved",
+                  "reason": null,
+                  "windows": [
+                    {
+                      "local_start": "2026-12-20T10:00:00",
+                      "local_end": "2026-12-20T10:00:59",
+                      "utc_start": "2026-12-20T10:00:00Z",
+                      "utc_end": "2026-12-20T10:00:59Z",
+                      "precision": "minute",
+                      "timezone": "+00:00"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "d2_input": {
+          "case_id": "r2-literal-table-native-pdfium",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "derived",
+              "version": 1,
+              "case_id": "r2-literal-table-native-pdfium",
+              "state": "present",
+              "content": "Subject Dose Unit Date Assertion\r\n[Patient A] 5 mg 2026-12-20 received\r\n[Patient B] 2 g 2026-12-21 did not receive\r\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\r\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "fingerprint": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e"
+            }
+          ],
+          "recipients": [],
+          "events": [
+            {
+              "id": "event-0004",
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "source_id": "derived",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 116,
+                "end_byte": 167,
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e"
+              }
+            },
+            {
+              "id": "event-0005",
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "source_id": "derived",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 169,
+                "end_byte": 221,
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e"
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-0004:clock-0",
+              "event_id": "event-0004",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "source_id": "derived",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 144,
+                "end_byte": 166,
+                "text": "2026-12-20T09:00+00:00",
+                "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e"
+              }
+            },
+            {
+              "id": "event-0005:clock-0",
+              "event_id": "event-0005",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "source_id": "derived",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 198,
+                "end_byte": 220,
+                "text": "2026-12-20T10:00+00:00",
+                "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "timeline": {
+          "schema_version": "faw09-d2-case-1.0",
+          "case_id": "r2-literal-table-native-pdfium",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "linkage_basis": "caller-declared-synthetic-annotations",
+          "rule_version": "faw09-d2-rules-1.0",
+          "source_admission": "verified-full-source-witnesses-not-events",
+          "sources": [
+            {
+              "case_id": "r2-literal-table-native-pdfium",
+              "source_id": "derived",
+              "version": 1,
+              "state": "present",
+              "sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+              "bytes": 221
+            }
+          ],
+          "recipients": [],
+          "events": [
+            {
+              "id": "event-0004",
+              "binding_id": "sha256:431b9e958e71ffaab35578eb62bd0334b375da71418c9043b77b2d9d734590d7",
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "evidence_id": "events:event-0004",
+                "source_id": "derived",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 116,
+                "end_byte": 167,
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+                "verified": true
+              },
+              "assertion": {
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "actor": null,
+                "subject": null,
+                "polarity": "not_interpreted"
+              },
+              "event_time": {
+                "assertion_ids": [
+                  "event-0004:clock-0"
+                ],
+                "active_assertion_ids": [
+                  "event-0004:clock-0"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-20T09:00:00Z",
+                    "end": "2026-12-20T09:00:59Z"
+                  }
+                ]
+              },
+              "recording_time": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              },
+              "availability": []
+            },
+            {
+              "id": "event-0005",
+              "binding_id": "sha256:6a3ec72b773b4e13678c19e1e9e0b2ea050cb1a3c09432217ff93e573ab10f2f",
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "evidence_id": "events:event-0005",
+                "source_id": "derived",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 169,
+                "end_byte": 221,
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+                "verified": true
+              },
+              "assertion": {
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "actor": null,
+                "subject": null,
+                "polarity": "not_interpreted"
+              },
+              "event_time": {
+                "assertion_ids": [
+                  "event-0005:clock-0"
+                ],
+                "active_assertion_ids": [
+                  "event-0005:clock-0"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-20T10:00:00Z",
+                    "end": "2026-12-20T10:00:59Z"
+                  }
+                ]
+              },
+              "recording_time": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              },
+              "availability": []
+            }
+          ],
+          "clock_assertions": [
+            {
+              "id": "event-0004:clock-0",
+              "binding_id": "sha256:bb3df720f436c82da6ec92886627dce974a87bd6af5fb0db4199e666790738cc",
+              "event_id": "event-0004",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "evidence_id": "clocks:event-0004:clock-0",
+                "source_id": "derived",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 144,
+                "end_byte": 166,
+                "text": "2026-12-20T09:00+00:00",
+                "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+                "verified": true
+              },
+              "interpretation": {
+                "status": "resolved",
+                "reason": null,
+                "windows": [
+                  {
+                    "local_start": "2026-12-20T09:00:00",
+                    "local_end": "2026-12-20T09:00:59",
+                    "utc_start": "2026-12-20T09:00:00Z",
+                    "utc_end": "2026-12-20T09:00:59Z",
+                    "precision": "minute",
+                    "timezone": "+00:00"
+                  }
+                ]
+              },
+              "active": true,
+              "superseded_by": []
+            },
+            {
+              "id": "event-0005:clock-0",
+              "binding_id": "sha256:b289efc9dce4a8e1f19c764f30553243c14776022053a6658af4a0b65dfad449",
+              "event_id": "event-0005",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-literal-table-native-pdfium",
+                "evidence_id": "clocks:event-0005:clock-0",
+                "source_id": "derived",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 198,
+                "end_byte": 220,
+                "text": "2026-12-20T10:00+00:00",
+                "source_sha256": "sha256:55acdc0e8cd9da67f29367d7b4d8d2a1b12289187ebbd0cbea74f53a1328414e",
+                "verified": true
+              },
+              "interpretation": {
+                "status": "resolved",
+                "reason": null,
+                "windows": [
+                  {
+                    "local_start": "2026-12-20T10:00:00",
+                    "local_end": "2026-12-20T10:00:59",
+                    "utc_start": "2026-12-20T10:00:00Z",
+                    "utc_end": "2026-12-20T10:00:59Z",
+                    "precision": "minute",
+                    "timezone": "+00:00"
+                  }
+                ]
+              },
+              "active": true,
+              "superseded_by": []
+            }
+          ],
+          "relations": [],
+          "amendments": [],
+          "edges": [
+            {
+              "before_event_id": "event-0004",
+              "after_event_id": "event-0005",
+              "kind": "interval",
+              "support_ids": [
+                "event-0004:clock-0",
+                "event-0005:clock-0"
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "left_event_id": "event-0004",
+              "right_event_id": "event-0005",
+              "interval_relation": "before",
+              "order": "before",
+              "basis": [
+                "interval"
+              ]
+            }
+          ],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "event-0004",
+            "event-0005"
+          ],
+          "display_order_is_temporal_evidence": false,
+          "event_count": 2
+        },
+        "d2_input_provenance": {
+          "origin": "caller-declared-adapter-output",
+          "adapter_rule_version": "synthetic-clause-linkage-1.0",
+          "input_fingerprint": "sha256:16a27a3246875909acd9b1d85cf9461c2a8e5404d2885c3e0ecddfada5048f5b",
+          "semantic_validation": "not-established"
+        },
+        "limitations": [
+          "Invented controlled clauses only; visible development tests are not qualification.",
+          "A recognised assertion is not verified occurrence, reading or understanding.",
+          "Unsupported text is abstention, not evidence that no event occurred.",
+          "No coreference, source reconciliation, causal inference or duration extraction.",
+          "D2 clock windows describe uncertainty about instants, not activity duration."
+        ]
+      },
+      "display_order_used_as_chronology": false
+    },
+    "text_fidelity": {
+      "exact": false,
+      "reference_characters": 217,
+      "derived_characters": 221,
+      "normalisation": "none"
+    },
+    "clinical_accuracy_established": false,
+    "limitations": [
+      "Reference-parser retention, not authored clinical gold or clinical accuracy.",
+      "D1 lexical uncertainty and unsupported observations remain explicit.",
+      "Contexts preserve local co-occurrence; they do not assemble clinical events.",
+      "Reading order is not event chronology; D2 is used only for supported clauses.",
+      "No field alignment is guessed and duplicate event identities are unscorable.",
+      "No original-document rendering, transcription, runtime or model is authenticated."
+    ],
+    "result_fingerprint": "sha256:a3dd274807dc249a84c4bae4dd658412eef496b4f391c30528272f23472796de"
+  },
+  "recognizer_execution_observed": null,
+  "ocr_geometry": null,
+  "scoring_seconds": 0.00365451400011807,
+  "fidelity": {
+    "reference_characters": 217,
+    "raw_exact": false,
+    "raw_character_edits": 16,
+    "raw_derived_characters": 221,
+    "whitespace_view_exact": true,
+    "whitespace_view_character_edits": 0,
+    "whitespace_view_reference_characters": 217,
+    "failed_output_policy": "Incomplete output receives no transcription recovery; raw bytes are retained separately.",
+    "downstream_scored_on_whitespace_view": false
+  },
+  "literal_table_rows": [
+    {
+      "row": 0,
+      "reference": "Subject\tDose\tUnit\tDate\tAssertion",
+      "whitespace_view_reference": "Subject Dose Unit Date Assertion",
+      "whole_row_contiguous_in_whitespace_view": true
+    },
+    {
+      "row": 1,
+      "reference": "[Patient A]\t5\tmg\t2026-12-20\treceived",
+      "whitespace_view_reference": "[Patient A] 5 mg 2026-12-20 received",
+      "whole_row_contiguous_in_whitespace_view": true
+    },
+    {
+      "row": 2,
+      "reference": "[Patient B]\t2\tg\t2026-12-21\tdid not receive",
+      "whitespace_view_reference": "[Patient B] 2 g 2026-12-21 did not receive",
+      "whole_row_contiguous_in_whitespace_view": true
+    }
+  ],
+  "table_cell_mapping_proven": false
+}

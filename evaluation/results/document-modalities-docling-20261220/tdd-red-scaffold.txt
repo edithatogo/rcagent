@@ -1,0 +1,268 @@
+Warning: truncated output (original token count: 4606)
+Total output lines: 307
+
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+____________ test_setup_never_resolves_or_changes_existing_budgets _____________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_setup_never_resolves_or_c0')
+
+    def test_setup_never_resolves_or_changes_existing_budgets(harness: Harness, tmp_path: Path) -> None:
+>       stages = harness.setup_commands(tmp_path, "/usr/bin/python3.12", "/usr/bin/uv")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+work = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_setup_never_resolves_or_c0')
+python = '/usr/bin/python3.12', uv = '/usr/bin/uv'
+
+    def setup_commands(work: Path, python: str, uv: str) -> object:
+>       raise NotImplementedError("locked hosted setup composition not implemented")
+E       NotImplementedError: locked hosted setup composition not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:7: NotImplementedError
+_____________ test_exact_frozen_sources_and_fixtures_are_accepted ______________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+
+    def test_exact_frozen_sources_and_fixtures_are_accepted(harness: Harness) -> None:
+>       harness.check_frozen(REPO)
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo = PosixPath('/workspace/scratch/8cc474556c72/rcagent')
+
+    def check_frozen(repo: Path) -> None:
+>       raise NotImplementedError("frozen public inputs not implemented")
+E       NotImplementedError: frozen public inputs not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:11: NotImplementedError
+_ test_frozen_byte_drift_is_rejected[evaluation/results/document-modalities-20261220/fixtures/literal-table.png] _
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_frozen_byte_drift_is_reje0')
+changed = 'evaluation/results/document-modalities-20261220/fixtures/literal-table.png'
+
+    @pytest.mark.parametrize("changed", [
+        "evaluation/results/document-modalities-20261220/fixtures/literal-table.png",
+        "evaluation/results/granite-docling-500m-20261202/requirements.lock",
+        "tools/doclang_projection.py",
+    ])
+    def test_frozen_byte_drift_is_rejected(harness: Harness, tmp_path: Path, changed: str) -> None:
+        pins = read(HERE / "protocol.json")["pins"]
+        assert is_array(pins)
+        for row in pins:
+            name = obj(row)["path"]
+            assert isinstance(name, str)
+            target = tmp_path / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO / name, target)
+        path = tmp_path / changed
+        path.write_bytes(path.read_bytes() + b" ")
+        with pytest.raises(ValueError, match="frozen input changed"):
+>           harness.check_frozen(tmp_path)
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_frozen_byte_drift_is_reje0')
+
+    def check_frozen(repo: Path) -> None:
+>       raise NotImplementedError("frozen public inputs not implemented")
+E       NotImplementedError: frozen public inputs not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:11: NotImplementedError
+_ test_frozen_byte_drift_is_rejected[evaluation/results/granite-docling-500m-20261202/requirements.lock] _
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_frozen_byte_drift_is_reje1')
+changed = 'evaluation/results/granite-docling-500m-20261202/requirements.lock'
+
+    @pytest.mark.parametrize("changed", [
+        "evaluation/results/document-modalities-20261220/fixtures/literal-table.png",
+        "evaluation/results/granite-docling-500m-20261202/requirements.lock",
+        "tools/doclang_projection.py",
+    ])
+    def test_frozen_byte_drift_is_rejected(harness: Harness, tmp_path: Path, changed: str) -> None:
+        pins = read(HERE / "protocol.json")["pins"]
+        assert is_array(pins)
+        for row in pins:
+            name = obj(row)["path"]
+            assert isinstance(name, str)
+            target = tmp_path / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO / name, target)
+        path = tmp_path / changed
+        path.write_bytes(path.read_bytes() + b" ")
+        with pytest.raises(ValueError, match="frozen input changed"):
+>           harness.check_frozen(tmp_path)
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_frozen_byte_drift_is_reje1')
+
+    def check_frozen(repo: Path) -> None:
+>       raise NotImplementedError("frozen public inputs not implemented")
+E       NotImplementedError: frozen public inputs not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:11: NotImplementedError
+_______ test_frozen_byte_drift_is_rejected[tools/doclang_projection.py] ________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_frozen_byte_drift_is_reje2')
+changed = 'tools/doclang_projection.py'
+
+    @pytest.mark.parametrize("changed", [
+        "evaluation/results/document-modalities-20261220/fixtures/literal-table.png",
+        "evaluation/results/granite-docling-500m-20261202/requirements.lock",
+        "tools/doclang_projection.py",
+    ])
+    def test_frozen_byte_drift_is_rejected(harness: Harness, tmp_path: Path, changed: str) -> None:
+        pins = read(HERE / "protocol.json")["pins"]
+        assert is_array(pins)
+        for row in pins:
+            name = obj(row)["path"]
+            assert isinstance(name, str)
+            target = tmp_path / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO / name, target)
+        path = tmp_path / changed
+        path.write_bytes(path.read_bytes() + b" ")
+        with pytest.raises(ValueError, match="frozen input changed"):
+>           harness.check_frozen(tmp_path)
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_frozen_byte_drift_is_reje2')
+
+    def check_frozen(repo: Path) -> None:
+>       raise NotImplementedError("frozen public inputs not implemented")
+E       NotImplementedError: frozen public inputs not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:11: NotImplementedError
+____ test_eight_inference_slots_bind_exact_pngs_and_no_reference_arguments _____
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-py…606 tokens truncated…th('/tmp/rcagent-hosted-pytest-temp/test_truncated_raw_is_bound_to0')
+
+    def test_truncated_raw_is_bound_to_one_strict_post_attempt(harness: Harness, tmp_path: Path) -> None:
+        raw_output(tmp_path, "native-prose", 1, b"<doclang><page>", ended=False)
+>       attempts, slots = harness.make_attempts(REPO, tmp_path, "post")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo = PosixPath('/workspace/scratch/8cc474556c72/rcagent')
+work = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_truncated_raw_is_bound_to0')
+mode = 'post'
+
+    def make_attempts(repo: Path, work: Path, mode: str) -> object:
+>       raise NotImplementedError("fixed matched attempt grid not implemented")
+E       NotImplementedError: fixed matched attempt grid not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:15: NotImplementedError
+__________________ test_tampered_raw_is_not_admitted_to_post ___________________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_tampered_raw_is_not_admit0')
+
+    def test_tampered_raw_is_not_admitted_to_post(harness: Harness, tmp_path: Path) -> None:
+        directory = raw_output(tmp_path, "native-prose", 1, b"<doclang/>")
+        (directory / "raw-doclang.txt").write_bytes(b"changed")
+>       attempts, slots = harness.make_attempts(REPO, tmp_path, "post")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo = PosixPath('/workspace/scratch/8cc474556c72/rcagent')
+work = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_tampered_raw_is_not_admit0')
+mode = 'post'
+
+    def make_attempts(repo: Path, work: Path, mode: str) -> object:
+>       raise NotImplementedError("fixed matched attempt grid not implemented")
+E       NotImplementedError: fixed matched attempt grid not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:15: NotImplementedError
+___________ test_missing_output_keeps_nonzero_d1_and_d2_denominators ___________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_missing_output_keeps_nonz0')
+
+    def test_missing_output_keeps_nonzero_d1_and_d2_denominators(harness: Harness, tmp_path: Path) -> None:
+>       scored = harness.score_slot(REPO, tmp_path, "native-prose", 1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo = PosixPath('/workspace/scratch/8cc474556c72/rcagent')
+work = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_missing_output_keeps_nonz0')
+case_id = 'native-prose', repeat = 1
+
+    def score_slot(repo: Path, work: Path, case_id: str, repeat: int) -> object:
+>       raise NotImplementedError("complete denominator comparison not implemented")
+E       NotImplementedError: complete denominator comparison not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:19: NotImplementedError
+_______________ test_truncation_is_not_scored_as_completed_text ________________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_truncation_is_not_scored_0')
+
+    def test_truncation_is_not_scored_as_completed_text(harness: Harness, tmp_path: Path) -> None:
+        raw_output(tmp_path, "native-prose", 1, b"<doclang><page>", ended=False)
+>       scored = harness.score_slot(REPO, tmp_path, "native-prose", 1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+repo = PosixPath('/workspace/scratch/8cc474556c72/rcagent')
+work = PosixPath('/tmp/rcagent-hosted-pytest-temp/test_truncation_is_not_scored_0')
+case_id = 'native-prose', repeat = 1
+
+    def score_slot(repo: Path, work: Path, case_id: str, repeat: int) -> object:
+>       raise NotImplementedError("complete denominator comparison not implemented")
+E       NotImplementedError: complete denominator comparison not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:19: NotImplementedError
+________________ test_runtime_uses_exact_distribution_versions _________________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+
+    def test_runtime_uses_exact_distribution_versions(harness: Harness) -> None:
+        expected = {"python": "3.12.16", "distributions": [{"name": "example", "version": "1.0", "verified_record_hashed_files": 1}]}
+>       harness.check_runtime(expected, expected)
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+observed = {'python': '3.12.16', 'distributions': [{'name': 'example', 'version': '1.0', 'verified_record_hashed_files': 1}]}
+expected = {'python': '3.12.16', 'distributions': [{'name': 'example', 'version': '1.0', 'verified_record_hashed_files': 1}]}
+
+    def check_runtime(observed: object, expected: object) -> None:
+>       raise NotImplementedError("pinned runtime comparison not implemented")
+E       NotImplementedError: pinned runtime comparison not implemented
+
+evaluation/results/document-modalities-docling-20261220/hosted.py:23: NotImplementedError
+=========================== short test summary info ============================
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_setup_never_resolves_or_changes_existing_budgets
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_exact_frozen_sources_and_fixtures_are_accepted
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_frozen_byte_drift_is_rejected[evaluation/results/document-modalities-20261220/fixtures/literal-table.png]
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_frozen_byte_drift_is_rejected[evaluation/results/granite-docling-500m-20261202/requirements.lock]
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_frozen_byte_drift_is_rejected[tools/doclang_projection.py]
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_eight_inference_slots_bind_exact_pngs_and_no_reference_arguments
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_missing_post_inputs_keep_all_eight_unattempted_slots
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_truncated_raw_is_bound_to_one_strict_post_attempt
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_tampered_raw_is_not_admitted_to_post
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_missing_output_keeps_nonzero_d1_and_d2_denominators
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_truncation_is_not_scored_as_completed_text
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_runtime_uses_exact_distribution_versions
+12 failed in 1.70s

@@ -18,6 +18,16 @@
 
 GitHub uses native nested subissues for portfolio ownership and native issue dependencies for hard-start blockers. Conductor distinguishes those hard blockers from later phase dependencies so useful foundation work can begin without over-serialising the programme.
 
+## Remaining-track completion plan — 20 December 2026
+
+The [completion plan and separate Ponytail prompts](./reconciliation/20261220-remaining-track-plan.md)
+coordinate remaining work in Tracks 12–20, with an optional legacy evaluation
+reconciliation within Tracks 05/12/20. They identify per-track work packages,
+shared artefact dependencies and evidence needed for closure. The existing
+integrator retains receiving and merge ownership; at most two non-overlapping
+implementation lanes may be active, including incumbent agents. This is a
+planning handoff, not evidence that any additional track has completed.
+
 ## Current portfolio reconciliation — 2 December 2026
 
 [The current receipt](./reconciliation/20261202-document-timeline.md) supersedes
