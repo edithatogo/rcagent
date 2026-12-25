@@ -1,0 +1,59 @@
+{
+  "schema_version": "cognitive-autopsy-agent-review-1.0",
+  "role": "acceptance",
+  "reviewer": "/root/scoring",
+  "reviewer_class": "agent",
+  "review_date": "2026-12-20",
+  "input_revision": "6d764aed7ec944e354c3fd14d3fe54e747dbff24",
+  "input_blobs": {
+    "tools/cognitive_autopsy_support.py": "2ff55391934181974d901d8a8db2b32c01213faf",
+    "tests/test_cognitive_autopsy_support.py": "c8f2f290c169b0de836f196e76a6d87c56f7cb1b",
+    "conductor/research/cognitive-autopsy/caw09-support-contract.md": "d9e262217d7d67369711fc13692125867cc004fb"
+  },
+  "historical_review_revision": "126f441aaaf24ad71e4587ff6fdcf78093b13b30",
+  "instructions": "Independently inspect CAW09 acceptance: membership versus support, three-way judgments, conflicting/future controls, complete slots, preserved PRs289-291; never infer execution from authored tests.",
+  "authorship_disclosure": "Authored separate scoring lane; no support authorship. Shared parent context and model class permit correlated errors.",
+  "performed": [
+    "Read exact support source, tests, context and contract via GitHub.",
+    "Traced D3 replay, exact and opaque citation handling, controlled literal contradiction, whole-view conflicts, profile/probability binding and denominators.",
+    "Rechecked cited matching witness requirement, removal of original-source fingerprint/recipient/cutoff from diagnostic controls, equality regression definitions and six-times escaped-byte budgeting."
+  ],
+  "findings": [
+    {
+      "id": "CAW09-ACCEPTANCE-EXECUTION",
+      "status": "open_at_review",
+      "severity": "gate",
+      "finding": "No passing test/strict-check execution available at review; engineering acceptance held pending exact executed receipts."
+    },
+    {
+      "id": "CAW09-RESOURCE-ENCODING",
+      "status": "resolved_by_static_inspection",
+      "finding": "Original budget counted raw UTF8; changed to six-times UTF8 before canonicalisation."
+    },
+    {
+      "id": "CAW09-CITATION-WITNESS",
+      "status": "resolved_by_static_inspection",
+      "origin": "parent review",
+      "finding": "Unrelated citation could borrow definite uncited assertion; matching cited witness now required while whole-view contrary evidence still gates."
+    },
+    {
+      "id": "CAW09-CONTROL-FINGERPRINT",
+      "status": "resolved_by_static_inspection",
+      "origin": "safety/privacy review",
+      "finding": "Original-evidence fingerprint was a withheld-evidence sidechannel; diagnostic projection removes it and has changed-original equality regressions."
+    }
+  ],
+  "disagreement": [
+    "Initial acceptance read followed original all-visible support contract; parent tightened cited-witness semantics. Stronger boundary accepted and rechecked, earlier read retained."
+  ],
+  "acceptance_disposition": "static_findings_resolved_held_pending_executed_validation",
+  "abstention": [
+    "No runtime, lint/type/security, performance, empirical calibration, clinical truth or human agreement verification by this reviewer."
+  ],
+  "limitations": [
+    "Agent source review, not independent human review.",
+    "Finite literal controls and declared scores do not complete scientific CAW09 qualification.",
+    "Fingerprints do not prove preregistration or model execution."
+  ],
+  "protected_scope": "PRs289-291 unchanged"
+}
