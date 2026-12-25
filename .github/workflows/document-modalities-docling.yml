@@ -1,0 +1,131 @@
+name: Optional document modality CPU qualification
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: document-modalities-docling-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    if: >-
+      github.event.label.name == 'document-modality-cpu-qualification' &&
+      github.repository == 'edithatogo/rcagent' &&
+      github.event.repository.private == false &&
+      github.event.pull_request.number == 294 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.repo.fork == false &&
+      github.event.pull_request.head.ref == 'codex/document-evidence-qualification-20261220' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      QUALIFICATION_WORK: /tmp/rcagent-document-modalities-${{ github.run_id }}-${{ github.run_attempt }}
+      QUALIFICATION_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PYTHONPATH: ${{ github.workspace }}
+      PYTHONNOUSERSITE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+
+      - name: Retain the fixed denominator before dependency acquisition
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          record = {
+              "state": "prepared_not_invoked",
+              "planned_inference_slots": 8,
+              "planned_strict_post_slots": 8,
+              "source_head_sha": os.environ["QUALIFICATION_HEAD_SHA"],
+              "workflow_merge_sha": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "privacy_mode": "generated-synthetic-only",
+              "retries": 0,
+          }
+          path = Path(os.environ["QUALIFICATION_WORK"] + "-declared.json")
+          with path.open("x") as stream:
+              json.dump(record, stream, indent=2)
+          PY
+
+      - name: Provision the pinned dependency installer
+        id: installer
+        run: python -m pip install --disable-pip-version-check --no-cache-dir uv==0.13.8
+
+      - name: Install retained CPU locks and acquire the exact model allowlist
+        id: setup
+        shell: bash
+        run: >-
+          python evaluation/results/document-modalities-docling-20261220/hosted.py
+          setup --work "$QUALIFICATION_WORK"
+
+      - name: Execute the fixed matched grid once
+        id: execute
+        shell: bash
+        run: >-
+          "$QUALIFICATION_WORK/.post-venv/bin/python"
+          evaluation/results/document-modalities-docling-20261220/hosted.py
+          run --work "$QUALIFICATION_WORK"
+
+      - name: Retain step outcomes including setup failures
+        if: always()
+        shell: bash
+        env:
+          INSTALLER_OUTCOME: ${{ steps.installer.outcome }}
+          SETUP_OUTCOME: ${{ steps.setup.outcome }}
+          EXECUTE_OUTCOME: ${{ steps.execute.outcome }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          record = {
+              "installer": os.environ["INSTALLER_OUTCOME"],
+              "setup": os.environ["SETUP_OUTCOME"],
+              "execute": os.environ["EXECUTE_OUTCOME"],
+              "planned_inference_slots": 8,
+              "planned_strict_post_slots": 8,
+              "source_head_sha": os.environ["QUALIFICATION_HEAD_SHA"],
+              "qualification_claim": "Inspect retained outcomes; job success alone is not extraction qualification.",
+          }
+          path = Path(os.environ["QUALIFICATION_WORK"] + "-outcome.json")
+          with path.open("x") as stream:
+              json.dump(record, stream, indent=2)
+          PY
+
+      - name: Retain exact synthetic outcomes and runtime receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: document-modalities-docling-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ env.QUALIFICATION_WORK }}-declared.json
+            ${{ env.QUALIFICATION_WORK }}-outcome.json
+            ${{ env.QUALIFICATION_WORK }}/protocol.json
+            ${{ env.QUALIFICATION_WORK }}/requirements*.lock
+            ${{ env.QUALIFICATION_WORK }}/receipts/
+            ${{ env.QUALIFICATION_WORK }}/logs/
+            ${{ env.QUALIFICATION_WORK }}/source-review/
+            ${{ env.QUALIFICATION_WORK }}/plans/
+            ${{ env.QUALIFICATION_WORK }}/capture/
+            ${{ env.QUALIFICATION_WORK }}/outputs/
+            ${{ env.QUALIFICATION_WORK }}/scored/

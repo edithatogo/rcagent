@@ -1,0 +1,63 @@
+name: Cognitive autopsy reviewed frozen execution
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  execute:
+    if: >-
+      github.repository == 'edithatogo/rcagent' &&
+      github.event.repository.private == false &&
+      github.event.pull_request.head.repo.full_name == 'edithatogo/rcagent' &&
+      github.event.pull_request.head.ref == 'codex/cognitive-autopsy-execution-20261220' &&
+      github.event.pull_request.base.repo.full_name == 'edithatogo/rcagent' &&
+      github.event.pull_request.base.ref == 'master' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the exact receiving PR head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check receiving boundaries without a model or optional runtime
+        run: python3 evaluation/results/cognitive-autopsy-structured-20261220/receiving_check.py
+
+      - name: Admit only the reviewed authorization transition
+        id: gate
+        run: python3 evaluation/results/cognitive-autopsy-structured-20261220/receiving.py gate >> "$GITHUB_OUTPUT"
+
+      - name: Set up the unchanged pinned CPU Python runtime
+        if: steps.gate.outputs.phase == 'execute'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+
+      - name: Install the unchanged hash-locked optional runtime
+        if: steps.gate.outputs.phase == 'execute'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CA20_DIR="$RUNNER_TEMP/rcagent-cognitive-autopsy-structured-20261220"
+          mkdir -m 700 "$CA20_DIR"
+          mkdir -m 700 "$CA20_DIR/tmp"
+          python -m pip install --disable-pip-version-check uv==0.13.8
+          uv venv --python 3.12.16 "$CA20_DIR/runtime"
+          TMPDIR="$CA20_DIR/tmp" uv pip install --python "$CA20_DIR/runtime/bin/python" --no-cache --require-hashes --only-binary :all: -r evaluation/results/cognitive-autopsy-neural-20261216/setup/requirements.lock
+
+      - name: Execute the existing reviewed plans once
+        if: steps.gate.outputs.phase == 'execute'
+        env:
+          TOKENIZERS_PARALLELISM: 'false'
+        run: python evaluation/results/cognitive-autopsy-structured-20261220/hosted.py execute
+
+      - name: Retain bounded public execution evidence
+        if: always() && steps.gate.outputs.phase == 'execute'
+        run: python evaluation/results/cognitive-autopsy-structured-20261220/hosted.py retain --phase execute

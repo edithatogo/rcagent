@@ -1,0 +1,74 @@
+{
+  "schema_version": "docling-500m-local-feasibility-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "status": "blocked_under_unchanged_acquisition_and_memory_controls",
+  "mode": "read_only",
+  "model": {
+    "repository": "ibm-granite/granite-docling-v2-500m",
+    "revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+    "allowlisted_artifacts": 7,
+    "total_bytes": 1166725039,
+    "all_original_retained_model_paths_present": false
+  },
+  "exact_runtime": {
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "transformers": "5.23.0",
+    "distributions": 41,
+    "new_installation_performed": false
+  },
+  "source_blobs": {
+    "evaluation/results/granite-docling-500m-20261202/requirements.lock": "8bb801a684bec679784749ab253bdc100baa51f3",
+    "evaluation/results/granite-docling-500m-20261202/download_model.py": "57e10dd0ddc21dae0f6ffdbdda6fd5f325798ba7",
+    "evaluation/results/granite-docling-500m-20261202/setup_env.py": "c9ce06961f0a55cbc9d793b64d8d4babfc085057",
+    "evaluation/results/document-timeline-pilot-20261213/setup/artifacts.json": "dcc8bd8117d9645ed790f4fd2047a812c3354c0a",
+    "evaluation/results/document-timeline-pilot-20261213/setup/runtime-inventory.json": "472d8ecb838a1ce383f60b5c09748c54c19c27db",
+    "evaluation/results/document-timeline-pilot-20261213/observed/execution-summary.json": "baa2c4a4f7a1858fcc92f2e1777fc5fbffcc74a7",
+    "evaluation/results/document-timeline-pilot-20261213/produce.py": "381b82aa0c9ba8473632ac8de3e0544e4f32a963"
+  },
+  "disk_guard": {
+    "post_acquisition_reserve_bytes": 4294967296,
+    "minimum_before_seven_artifacts_bytes": 5461692335,
+    "runtime_installation_bytes_not_included": true,
+    "available_mounts": {
+      "/tmp": {
+        "filesystem": "tmpfs",
+        "total_bytes": 5225701376,
+        "available_bytes": 1206034432
+      },
+      "/dev/shm": {
+        "filesystem": "tmpfs",
+        "total_bytes": 5225701376,
+        "available_bytes": 5225701376
+      },
+      "workspace": {
+        "filesystem": "ext4",
+        "total_bytes": 20957446144,
+        "available_bytes": 520192000
+      }
+    },
+    "empty_tmpfs_capacity_shortfall_bytes": 235990959
+  },
+  "memory_guard": {
+    "historical_highest_peak_rss_bytes": 3851603968,
+    "producer_sampled_rss_ceiling_bytes": 5368709120,
+    "available_host_reserve_bytes": 1073741824,
+    "concurrent_full_test_snapshot_available_bytes": 1618534400,
+    "historical_peak_plus_reserve_bytes": 4925345792,
+    "swap_bytes": 0,
+    "hard_memory_containment_claimed": false
+  },
+  "conclusions": [
+    "All seven original model artifact paths are absent; their historical receipts do not provide current model bytes.",
+    "The current workspace and both available tmpfs mounts fail the retained download_model.py four-GiB post-acquisition reserve before accounting for an isolated inference runtime.",
+    "Even an otherwise empty listed tmpfs mount is smaller than the model bytes plus the retained four-GiB reserve.",
+    "The contemporaneous RAM snapshot is also insufficient for the historical peak plus one-GiB reserve while the coordinating full test gate is running.",
+    "Waiting for tests may restore RAM and temporary free space, but cannot increase the listed tmpfs total capacity.",
+    "No budget, dependency, permission or network control was changed. No runtime installation, download or model inference was attempted."
+  ],
+  "future_execution_gate": "A separately frozen plan and a normally available public CPU runner or other supported environment must meet unchanged budgets before any new eight-call matched model run. Historical peak RSS is not a guarantee for the harder fixtures.",
+  "model_calls": 0,
+  "public_runner_qualified": false
+}
