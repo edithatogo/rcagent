@@ -1,0 +1,39 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "caw09-safety-privacy-20261220-final-format",
+  "prior_review_id": "caw09-safety-privacy-20261220-fixed",
+  "pull_request": 292,
+  "reviewed_head_sha": "30fa9f45bdec70791d54ee7ef6d0836c454e8c22",
+  "reviewed_tree_sha": "baf9e2d110035609d8f24bf39005d2979d1e6a3b",
+  "role": "safety_privacy",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false
+  },
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_support.py",
+      "blob_sha": "d299cb8fa601a465beda695b3c9d592924847df3"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_support.py",
+      "blob_sha": "4e9f194949fb75f8bea78f9c7c91070f2928a0c7"
+    }
+  ],
+  "instructions": "Review final formatter production changes and corrected D3 test fixture, preserving prior source boundary and execution limitations.",
+  "observations": "Fetched and manually inspected exact blobs. Production delta wraps existing expressions and structures; original control-metadata removal, opaque citation failures, denominator and bounds gates remain. Test fixture now cites assembler-produced complete D3 evidence; import/parametrization formatting does not expand authority. No raw clinical data or frozen-source edits.",
+  "findings": [],
+  "disagreement": [],
+  "tests": {
+    "executed_by_reviewer": false,
+    "source_inspected": true
+  },
+  "abstention": "Prior empirical/clinical/runtime abstentions retained; reported test and tool executions belong to separately attributed receipts. This addendum does not close basedpyright exit137 or hosted-CI gates.",
+  "disposition": "No new safety/privacy finding; prior resolved-P2 scoped static acceptance extends to exact listed final blobs.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/dataset_admission",
+    "cryptographic_signature": false
+  }
+}

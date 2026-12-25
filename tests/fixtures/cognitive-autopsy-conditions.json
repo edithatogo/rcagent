@@ -1,0 +1,1621 @@
+{
+  "schema_version": "cognitive-autopsy-conditions-1.0",
+  "study_id": "synthetic-caw12-development",
+  "data_class": "caller-declared-synthetic-only",
+  "reference_origin": "separately-authored-visible-development-fixture",
+  "families": [
+    {
+      "id": "synthetic-meeting-family",
+      "split": "development",
+      "parent_slot_id": "s0001",
+      "cue_event_id": "cue",
+      "outcome_event_id": "later-result",
+      "availability_source_id": "cue-availability",
+      "outcome_source_id": "outcome",
+      "variants": [
+        {
+          "slot_id": "s0001",
+          "outcome": "favourable",
+          "availability": "before",
+          "decision_case": {
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer-a",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "timeline": {
+              "case_id": "synthetic-caw12-meeting",
+              "permitted_view": "synthetic-d2-timeline-only",
+              "sources": [
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "background",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic meeting record.\nA routine review was scheduled.\nEvent 2026-12-20T07:00:00Z.\nAvailable 2026-12-20T08:00:00Z.",
+                  "fingerprint": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-fact",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic cue record.\nFamily asked for an additional explanation.\nEvent 2026-12-20T08:00:00Z.\nRecorded 2026-12-20T08:10:00Z.",
+                  "fingerprint": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-availability",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic delivery declaration.\nCue availability: 2026-12-20T09:00:00Z.",
+                  "fingerprint": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "outcome",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic later-outcome record.\nThe fictional later result was favourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+                  "fingerprint": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961"
+                }
+              ],
+              "recipients": [
+                "reviewer-a"
+              ],
+              "events": [
+                {
+                  "id": "background",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 26,
+                    "end_byte": 57,
+                    "text": "A routine review was scheduled."
+                  }
+                },
+                {
+                  "id": "cue",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 22,
+                    "end_byte": 65,
+                    "text": "Family asked for an additional explanation."
+                  }
+                },
+                {
+                  "id": "later-result",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 32,
+                    "end_byte": 74,
+                    "text": "The fictional later result was favourable."
+                  }
+                }
+              ],
+              "clocks": [
+                {
+                  "id": "background-event",
+                  "event_id": "background",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 64,
+                    "end_byte": 84,
+                    "text": "2026-12-20T07:00:00Z"
+                  }
+                },
+                {
+                  "id": "background-availability",
+                  "event_id": "background",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 96,
+                    "end_byte": 116,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-event",
+                  "event_id": "cue",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 72,
+                    "end_byte": 92,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-recording",
+                  "event_id": "cue",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 103,
+                    "end_byte": 123,
+                    "text": "2026-12-20T08:10:00Z"
+                  }
+                },
+                {
+                  "id": "cue-availability",
+                  "event_id": "cue",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-availability",
+                    "source_version": 1,
+                    "source_sha256": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 50,
+                    "end_byte": 70,
+                    "text": "2026-12-20T09:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-event",
+                  "event_id": "later-result",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 81,
+                    "end_byte": 101,
+                    "text": "2026-12-20T12:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-recording",
+                  "event_id": "later-result",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 112,
+                    "end_byte": 132,
+                    "text": "2026-12-20T12:05:00Z"
+                  }
+                },
+                {
+                  "id": "result-availability",
+                  "event_id": "later-result",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 144,
+                    "end_byte": 164,
+                    "text": "2026-12-20T12:10:00Z"
+                  }
+                }
+              ],
+              "relations": [],
+              "amendments": []
+            },
+            "entitlements": [
+              {
+                "source_id": "background",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:00:00Z"
+              },
+              {
+                "source_id": "cue-fact",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:10:00Z"
+              },
+              {
+                "source_id": "cue-availability",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T09:00:00Z"
+              },
+              {
+                "source_id": "outcome",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T12:10:00Z"
+              }
+            ],
+            "labels": [
+              {
+                "event_id": "background",
+                "kind": "observation",
+                "speaker_role": null
+              },
+              {
+                "event_id": "cue",
+                "kind": "patient_family_concern",
+                "speaker_role": "family"
+              },
+              {
+                "event_id": "later-result",
+                "kind": "outcome",
+                "speaker_role": null
+              }
+            ]
+          }
+        },
+        {
+          "slot_id": "s0002",
+          "outcome": "favourable",
+          "availability": "after",
+          "decision_case": {
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer-a",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "timeline": {
+              "case_id": "synthetic-caw12-meeting",
+              "permitted_view": "synthetic-d2-timeline-only",
+              "sources": [
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "background",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic meeting record.\nA routine review was scheduled.\nEvent 2026-12-20T07:00:00Z.\nAvailable 2026-12-20T08:00:00Z.",
+                  "fingerprint": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-fact",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic cue record.\nFamily asked for an additional explanation.\nEvent 2026-12-20T08:00:00Z.\nRecorded 2026-12-20T08:10:00Z.",
+                  "fingerprint": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-availability",
+                  "version": 2,
+                  "state": "present",
+                  "content": "Synthetic delivery declaration.\nCue availability: 2026-12-20T11:00:00Z.",
+                  "fingerprint": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "outcome",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic later-outcome record.\nThe fictional later result was favourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+                  "fingerprint": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961"
+                }
+              ],
+              "recipients": [
+                "reviewer-a"
+              ],
+              "events": [
+                {
+                  "id": "background",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 26,
+                    "end_byte": 57,
+                    "text": "A routine review was scheduled."
+                  }
+                },
+                {
+                  "id": "cue",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 22,
+                    "end_byte": 65,
+                    "text": "Family asked for an additional explanation."
+                  }
+                },
+                {
+                  "id": "later-result",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 32,
+                    "end_byte": 74,
+                    "text": "The fictional later result was favourable."
+                  }
+                }
+              ],
+              "clocks": [
+                {
+                  "id": "background-event",
+                  "event_id": "background",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 64,
+                    "end_byte": 84,
+                    "text": "2026-12-20T07:00:00Z"
+                  }
+                },
+                {
+                  "id": "background-availability",
+                  "event_id": "background",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 96,
+                    "end_byte": 116,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-event",
+                  "event_id": "cue",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 72,
+                    "end_byte": 92,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-recording",
+                  "event_id": "cue",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 103,
+                    "end_byte": 123,
+                    "text": "2026-12-20T08:10:00Z"
+                  }
+                },
+                {
+                  "id": "cue-availability",
+                  "event_id": "cue",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-availability",
+                    "source_version": 2,
+                    "source_sha256": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 50,
+                    "end_byte": 70,
+                    "text": "2026-12-20T11:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-event",
+                  "event_id": "later-result",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 81,
+                    "end_byte": 101,
+                    "text": "2026-12-20T12:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-recording",
+                  "event_id": "later-result",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 112,
+                    "end_byte": 132,
+                    "text": "2026-12-20T12:05:00Z"
+                  }
+                },
+                {
+                  "id": "result-availability",
+                  "event_id": "later-result",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 144,
+                    "end_byte": 164,
+                    "text": "2026-12-20T12:10:00Z"
+                  }
+                }
+              ],
+              "relations": [],
+              "amendments": []
+            },
+            "entitlements": [
+              {
+                "source_id": "background",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:00:00Z"
+              },
+              {
+                "source_id": "cue-fact",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:10:00Z"
+              },
+              {
+                "source_id": "cue-availability",
+                "source_version": 2,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T11:00:00Z"
+              },
+              {
+                "source_id": "outcome",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T12:10:00Z"
+              }
+            ],
+            "labels": [
+              {
+                "event_id": "background",
+                "kind": "observation",
+                "speaker_role": null
+              },
+              {
+                "event_id": "cue",
+                "kind": "patient_family_concern",
+                "speaker_role": "family"
+              },
+              {
+                "event_id": "later-result",
+                "kind": "outcome",
+                "speaker_role": null
+              }
+            ]
+          }
+        },
+        {
+          "slot_id": "s0003",
+          "outcome": "favourable",
+          "availability": "unknown",
+          "decision_case": {
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer-a",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "timeline": {
+              "case_id": "synthetic-caw12-meeting",
+              "permitted_view": "synthetic-d2-timeline-only",
+              "sources": [
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "background",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic meeting record.\nA routine review was scheduled.\nEvent 2026-12-20T07:00:00Z.\nAvailable 2026-12-20T08:00:00Z.",
+                  "fingerprint": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-fact",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic cue record.\nFamily asked for an additional explanation.\nEvent 2026-12-20T08:00:00Z.\nRecorded 2026-12-20T08:10:00Z.",
+                  "fingerprint": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-availability",
+                  "version": 3,
+                  "state": "present",
+                  "content": "Synthetic delivery declaration.\nCue availability: unknown.",
+                  "fingerprint": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "outcome",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic later-outcome record.\nThe fictional later result was favourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+                  "fingerprint": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961"
+                }
+              ],
+              "recipients": [
+                "reviewer-a"
+              ],
+              "events": [
+                {
+                  "id": "background",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 26,
+                    "end_byte": 57,
+                    "text": "A routine review was scheduled."
+                  }
+                },
+                {
+                  "id": "cue",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 22,
+                    "end_byte": 65,
+                    "text": "Family asked for an additional explanation."
+                  }
+                },
+                {
+                  "id": "later-result",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 32,
+                    "end_byte": 74,
+                    "text": "The fictional later result was favourable."
+                  }
+                }
+              ],
+              "clocks": [
+                {
+                  "id": "background-event",
+                  "event_id": "background",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 64,
+                    "end_byte": 84,
+                    "text": "2026-12-20T07:00:00Z"
+                  }
+                },
+                {
+                  "id": "background-availability",
+                  "event_id": "background",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 96,
+                    "end_byte": 116,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-event",
+                  "event_id": "cue",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 72,
+                    "end_byte": 92,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-recording",
+                  "event_id": "cue",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 103,
+                    "end_byte": 123,
+                    "text": "2026-12-20T08:10:00Z"
+                  }
+                },
+                {
+                  "id": "cue-availability",
+                  "event_id": "cue",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-availability",
+                    "source_version": 3,
+                    "source_sha256": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 50,
+                    "end_byte": 57,
+                    "text": "unknown"
+                  }
+                },
+                {
+                  "id": "result-event",
+                  "event_id": "later-result",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 81,
+                    "end_byte": 101,
+                    "text": "2026-12-20T12:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-recording",
+                  "event_id": "later-result",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 112,
+                    "end_byte": 132,
+                    "text": "2026-12-20T12:05:00Z"
+                  }
+                },
+                {
+                  "id": "result-availability",
+                  "event_id": "later-result",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 1,
+                    "source_sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 144,
+                    "end_byte": 164,
+                    "text": "2026-12-20T12:10:00Z"
+                  }
+                }
+              ],
+              "relations": [],
+              "amendments": []
+            },
+            "entitlements": [
+              {
+                "source_id": "background",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:00:00Z"
+              },
+              {
+                "source_id": "cue-fact",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:10:00Z"
+              },
+              {
+                "source_id": "cue-availability",
+                "source_version": 3,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": null
+              },
+              {
+                "source_id": "outcome",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T12:10:00Z"
+              }
+            ],
+            "labels": [
+              {
+                "event_id": "background",
+                "kind": "observation",
+                "speaker_role": null
+              },
+              {
+                "event_id": "cue",
+                "kind": "patient_family_concern",
+                "speaker_role": "family"
+              },
+              {
+                "event_id": "later-result",
+                "kind": "outcome",
+                "speaker_role": null
+              }
+            ]
+          }
+        },
+        {
+          "slot_id": "s0004",
+          "outcome": "unfavourable",
+          "availability": "before",
+          "decision_case": {
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer-a",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "timeline": {
+              "case_id": "synthetic-caw12-meeting",
+              "permitted_view": "synthetic-d2-timeline-only",
+              "sources": [
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "background",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic meeting record.\nA routine review was scheduled.\nEvent 2026-12-20T07:00:00Z.\nAvailable 2026-12-20T08:00:00Z.",
+                  "fingerprint": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-fact",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic cue record.\nFamily asked for an additional explanation.\nEvent 2026-12-20T08:00:00Z.\nRecorded 2026-12-20T08:10:00Z.",
+                  "fingerprint": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-availability",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic delivery declaration.\nCue availability: 2026-12-20T09:00:00Z.",
+                  "fingerprint": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "outcome",
+                  "version": 2,
+                  "state": "present",
+                  "content": "Synthetic later-outcome record.\nThe fictional later result was unfavourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+                  "fingerprint": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+                }
+              ],
+              "recipients": [
+                "reviewer-a"
+              ],
+              "events": [
+                {
+                  "id": "background",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 26,
+                    "end_byte": 57,
+                    "text": "A routine review was scheduled."
+                  }
+                },
+                {
+                  "id": "cue",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 22,
+                    "end_byte": 65,
+                    "text": "Family asked for an additional explanation."
+                  }
+                },
+                {
+                  "id": "later-result",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 32,
+                    "end_byte": 76,
+                    "text": "The fictional later result was unfavourable."
+                  }
+                }
+              ],
+              "clocks": [
+                {
+                  "id": "background-event",
+                  "event_id": "background",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 64,
+                    "end_byte": 84,
+                    "text": "2026-12-20T07:00:00Z"
+                  }
+                },
+                {
+                  "id": "background-availability",
+                  "event_id": "background",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 96,
+                    "end_byte": 116,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-event",
+                  "event_id": "cue",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 72,
+                    "end_byte": 92,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-recording",
+                  "event_id": "cue",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 103,
+                    "end_byte": 123,
+                    "text": "2026-12-20T08:10:00Z"
+                  }
+                },
+                {
+                  "id": "cue-availability",
+                  "event_id": "cue",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-availability",
+                    "source_version": 1,
+                    "source_sha256": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 50,
+                    "end_byte": 70,
+                    "text": "2026-12-20T09:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-event",
+                  "event_id": "later-result",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 83,
+                    "end_byte": 103,
+                    "text": "2026-12-20T12:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-recording",
+                  "event_id": "later-result",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 114,
+                    "end_byte": 134,
+                    "text": "2026-12-20T12:05:00Z"
+                  }
+                },
+                {
+                  "id": "result-availability",
+                  "event_id": "later-result",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 146,
+                    "end_byte": 166,
+                    "text": "2026-12-20T12:10:00Z"
+                  }
+                }
+              ],
+              "relations": [],
+              "amendments": []
+            },
+            "entitlements": [
+              {
+                "source_id": "background",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:00:00Z"
+              },
+              {
+                "source_id": "cue-fact",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:10:00Z"
+              },
+              {
+                "source_id": "cue-availability",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T09:00:00Z"
+              },
+              {
+                "source_id": "outcome",
+                "source_version": 2,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T12:10:00Z"
+              }
+            ],
+            "labels": [
+              {
+                "event_id": "background",
+                "kind": "observation",
+                "speaker_role": null
+              },
+              {
+                "event_id": "cue",
+                "kind": "patient_family_concern",
+                "speaker_role": "family"
+              },
+              {
+                "event_id": "later-result",
+                "kind": "outcome",
+                "speaker_role": null
+              }
+            ]
+          }
+        },
+        {
+          "slot_id": "s0005",
+          "outcome": "unfavourable",
+          "availability": "after",
+          "decision_case": {
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer-a",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "timeline": {
+              "case_id": "synthetic-caw12-meeting",
+              "permitted_view": "synthetic-d2-timeline-only",
+              "sources": [
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "background",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic meeting record.\nA routine review was scheduled.\nEvent 2026-12-20T07:00:00Z.\nAvailable 2026-12-20T08:00:00Z.",
+                  "fingerprint": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-fact",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic cue record.\nFamily asked for an additional explanation.\nEvent 2026-12-20T08:00:00Z.\nRecorded 2026-12-20T08:10:00Z.",
+                  "fingerprint": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-availability",
+                  "version": 2,
+                  "state": "present",
+                  "content": "Synthetic delivery declaration.\nCue availability: 2026-12-20T11:00:00Z.",
+                  "fingerprint": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "outcome",
+                  "version": 2,
+                  "state": "present",
+                  "content": "Synthetic later-outcome record.\nThe fictional later result was unfavourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+                  "fingerprint": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+                }
+              ],
+              "recipients": [
+                "reviewer-a"
+              ],
+              "events": [
+                {
+                  "id": "background",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 26,
+                    "end_byte": 57,
+                    "text": "A routine review was scheduled."
+                  }
+                },
+                {
+                  "id": "cue",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 22,
+                    "end_byte": 65,
+                    "text": "Family asked for an additional explanation."
+                  }
+                },
+                {
+                  "id": "later-result",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 32,
+                    "end_byte": 76,
+                    "text": "The fictional later result was unfavourable."
+                  }
+                }
+              ],
+              "clocks": [
+                {
+                  "id": "background-event",
+                  "event_id": "background",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 64,
+                    "end_byte": 84,
+                    "text": "2026-12-20T07:00:00Z"
+                  }
+                },
+                {
+                  "id": "background-availability",
+                  "event_id": "background",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 96,
+                    "end_byte": 116,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-event",
+                  "event_id": "cue",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 72,
+                    "end_byte": 92,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-recording",
+                  "event_id": "cue",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 103,
+                    "end_byte": 123,
+                    "text": "2026-12-20T08:10:00Z"
+                  }
+                },
+                {
+                  "id": "cue-availability",
+                  "event_id": "cue",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-availability",
+                    "source_version": 2,
+                    "source_sha256": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 50,
+                    "end_byte": 70,
+                    "text": "2026-12-20T11:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-event",
+                  "event_id": "later-result",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 83,
+                    "end_byte": 103,
+                    "text": "2026-12-20T12:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-recording",
+                  "event_id": "later-result",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 114,
+                    "end_byte": 134,
+                    "text": "2026-12-20T12:05:00Z"
+                  }
+                },
+                {
+                  "id": "result-availability",
+                  "event_id": "later-result",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 146,
+                    "end_byte": 166,
+                    "text": "2026-12-20T12:10:00Z"
+                  }
+                }
+              ],
+              "relations": [],
+              "amendments": []
+            },
+            "entitlements": [
+              {
+                "source_id": "background",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:00:00Z"
+              },
+              {
+                "source_id": "cue-fact",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:10:00Z"
+              },
+              {
+                "source_id": "cue-availability",
+                "source_version": 2,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T11:00:00Z"
+              },
+              {
+                "source_id": "outcome",
+                "source_version": 2,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T12:10:00Z"
+              }
+            ],
+            "labels": [
+              {
+                "event_id": "background",
+                "kind": "observation",
+                "speaker_role": null
+              },
+              {
+                "event_id": "cue",
+                "kind": "patient_family_concern",
+                "speaker_role": "family"
+              },
+              {
+                "event_id": "later-result",
+                "kind": "outcome",
+                "speaker_role": null
+              }
+            ]
+          }
+        },
+        {
+          "slot_id": "s0006",
+          "outcome": "unfavourable",
+          "availability": "unknown",
+          "decision_case": {
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer-a",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "timeline": {
+              "case_id": "synthetic-caw12-meeting",
+              "permitted_view": "synthetic-d2-timeline-only",
+              "sources": [
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "background",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic meeting record.\nA routine review was scheduled.\nEvent 2026-12-20T07:00:00Z.\nAvailable 2026-12-20T08:00:00Z.",
+                  "fingerprint": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-fact",
+                  "version": 1,
+                  "state": "present",
+                  "content": "Synthetic cue record.\nFamily asked for an additional explanation.\nEvent 2026-12-20T08:00:00Z.\nRecorded 2026-12-20T08:10:00Z.",
+                  "fingerprint": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "cue-availability",
+                  "version": 3,
+                  "state": "present",
+                  "content": "Synthetic delivery declaration.\nCue availability: unknown.",
+                  "fingerprint": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb"
+                },
+                {
+                  "case_id": "synthetic-caw12-meeting",
+                  "id": "outcome",
+                  "version": 2,
+                  "state": "present",
+                  "content": "Synthetic later-outcome record.\nThe fictional later result was unfavourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+                  "fingerprint": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+                }
+              ],
+              "recipients": [
+                "reviewer-a"
+              ],
+              "events": [
+                {
+                  "id": "background",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 26,
+                    "end_byte": 57,
+                    "text": "A routine review was scheduled."
+                  }
+                },
+                {
+                  "id": "cue",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 22,
+                    "end_byte": 65,
+                    "text": "Family asked for an additional explanation."
+                  }
+                },
+                {
+                  "id": "later-result",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 32,
+                    "end_byte": 76,
+                    "text": "The fictional later result was unfavourable."
+                  }
+                }
+              ],
+              "clocks": [
+                {
+                  "id": "background-event",
+                  "event_id": "background",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 64,
+                    "end_byte": 84,
+                    "text": "2026-12-20T07:00:00Z"
+                  }
+                },
+                {
+                  "id": "background-availability",
+                  "event_id": "background",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "background",
+                    "source_version": 1,
+                    "source_sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 96,
+                    "end_byte": 116,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-event",
+                  "event_id": "cue",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 72,
+                    "end_byte": 92,
+                    "text": "2026-12-20T08:00:00Z"
+                  }
+                },
+                {
+                  "id": "cue-recording",
+                  "event_id": "cue",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-fact",
+                    "source_version": 1,
+                    "source_sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 103,
+                    "end_byte": 123,
+                    "text": "2026-12-20T08:10:00Z"
+                  }
+                },
+                {
+                  "id": "cue-availability",
+                  "event_id": "cue",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "cue-availability",
+                    "source_version": 3,
+                    "source_sha256": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 50,
+                    "end_byte": 57,
+                    "text": "unknown"
+                  }
+                },
+                {
+                  "id": "result-event",
+                  "event_id": "later-result",
+                  "kind": "event",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 83,
+                    "end_byte": 103,
+                    "text": "2026-12-20T12:00:00Z"
+                  }
+                },
+                {
+                  "id": "result-recording",
+                  "event_id": "later-result",
+                  "kind": "recording",
+                  "recipient_id": null,
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 114,
+                    "end_byte": 134,
+                    "text": "2026-12-20T12:05:00Z"
+                  }
+                },
+                {
+                  "id": "result-availability",
+                  "event_id": "later-result",
+                  "kind": "availability",
+                  "recipient_id": "reviewer-a",
+                  "evidence": {
+                    "case_id": "synthetic-caw12-meeting",
+                    "source_id": "outcome",
+                    "source_version": 2,
+                    "source_sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef",
+                    "coordinate_system": "utf8-byte",
+                    "start_byte": 146,
+                    "end_byte": 166,
+                    "text": "2026-12-20T12:10:00Z"
+                  }
+                }
+              ],
+              "relations": [],
+              "amendments": []
+            },
+            "entitlements": [
+              {
+                "source_id": "background",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:00:00Z"
+              },
+              {
+                "source_id": "cue-fact",
+                "source_version": 1,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T08:10:00Z"
+              },
+              {
+                "source_id": "cue-availability",
+                "source_version": 3,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": null
+              },
+              {
+                "source_id": "outcome",
+                "source_version": 2,
+                "recipient_id": "reviewer-a",
+                "first_available_utc": "2026-12-20T12:10:00Z"
+              }
+            ],
+            "labels": [
+              {
+                "event_id": "background",
+                "kind": "observation",
+                "speaker_role": null
+              },
+              {
+                "event_id": "cue",
+                "kind": "patient_family_concern",
+                "speaker_role": "family"
+              },
+              {
+                "event_id": "later-result",
+                "kind": "outcome",
+                "speaker_role": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
