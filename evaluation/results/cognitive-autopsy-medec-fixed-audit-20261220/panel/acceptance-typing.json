@@ -1,0 +1,73 @@
+{
+  "schema_version": "rcagent-agent-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": "/root",
+  "role": "acceptance",
+  "pr": 311,
+  "reviewed_head": "8bc68cc068f6f07d52e0a095ff803f332220015e",
+  "reviewed_tree": "4a13c87e9e28eb84c10c73cc03345c79a687d18d",
+  "source_blob": "c2e466e60df77e7d831d30bc33f14120b8b22031",
+  "test_blob": "6615e958cd5dd329daaa1fc5038051527b48bb34",
+  "validation_blob": "ff430b8a42763a8e6b7b6a845cc2ad058a713de7",
+  "complete_audit_receipt_blob": "5743c832a9a4e1508503d7d40f5c64d4dfcb8f62",
+  "prior_unchanged_review_blob": "b0c066fb27dbd39388d1aaed31bb94dccb2d5531",
+  "scope": "Additive exact-source review of final strict-typing changes and full-source equivalence evidence; predecessor acceptance and original guard repair receipts remain unchanged.",
+  "method": [
+    "Read exact final source/test commit patches against the already reviewed guarded implementation, then read the final validation and complete optimized replay receipts.",
+    "Confirmed native array/object/field checks precede validated-object collection and string casts; row order, cardinality, reference accounting, grouping and denominators remain unchanged.",
+    "Confirmed the final source digests are identical across strict checking, focused checks and complete replay receipts.",
+    "Compared every aggregate except the script digest and the complete private inventory digest against the predecessor guarded audit."
+  ],
+  "observations": {
+    "author_tests": {
+      "normal_passed": 12,
+      "normal_subtests": 4,
+      "normal_pytest_seconds": 0.23,
+      "optimized_passed": 12,
+      "optimized_subtests": 4,
+      "optimized_pytest_seconds": 0.82
+    },
+    "author_strict": {
+      "checker": "basedpyright",
+      "version": "1.40.2",
+      "files_analyzed": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "checker_seconds": 3.102
+    },
+    "author_scoped_checks": [
+      "Ruff",
+      "Ruff format",
+      "ty",
+      "Bandit",
+      "Vulture at confidence 80"
+    ],
+    "author_complete_replay": {
+      "optimized": true,
+      "rows": 2189,
+      "seconds": 1.1136532600003193,
+      "aggregate_equal_except_script_digest": true,
+      "inventory_sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+      "inventory_identical": true,
+      "source_prior_inventory_and_script_unchanged": true
+    },
+    "maintained_stub_environment": {
+      "package": "pyarrow-stubs",
+      "version": "26.0.1.20261216",
+      "wheel_sha256": "dcdb437a3f012472c62fb902da229ee08a30b3ef008fd018a48e2408fd5016f4",
+      "scope": "Temporary outside-repository, matching installed optional reader; no project dependency/config/rule changes."
+    },
+    "output_safety": "Existing explicit new outside-repository 0700 directory, exclusive 0600 inventory and final pinned source verification are retained."
+  },
+  "findings": [],
+  "decision": "accepted_with_existing_scientific_and_receiving_holds",
+  "independence": "Reviewer authored the separate risk-framing implementation and MedEinst component audit; did not author this corrected MEDEC source. Shared typing-environment advice is disclosed. This review did not execute tests, acquire raw data or replay the private corpus; executed validation is explicitly attributed to /root/scoring.",
+  "limitations": [
+    "No whole-repository, platform, mutation or hosted receiving pass is claimed.",
+    "No complete-script unit-coverage percentage is inferred from guard/accounting tests.",
+    "Audit consistency is not independent medical correctness adjudication.",
+    "No collection/evaluation admission, authoritative parent family mapping, split independence, model result or clinical qualification is conferred."
+  ]
+}

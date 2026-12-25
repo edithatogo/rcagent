@@ -1,0 +1,205 @@
+{
+  "schema_version": "track12-corrected-ms-typed-rerun-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/scoring",
+  "prior_guarded_audit_receipt": "medec-fixed-ms-train-guarded.json",
+  "prior_guarded_receipt_blob": "cdaed7b1250fed38da91e92249fd250cee68ebe1",
+  "source_payload_reacquired": false,
+  "source_revision": "b7427f3f80c36f5a4f81173ff6e28bb333156db5",
+  "source_path": "data/train-00000-of-00001.parquet",
+  "source_files": {
+    "audit_fixed_ms_train.py": {
+      "git_blob_sha": "c2e466e60df77e7d831d30bc33f14120b8b22031",
+      "sha256": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c"
+    },
+    "test_audit_fixed_ms_train.py": {
+      "git_blob_sha": "6615e958cd5dd329daaa1fc5038051527b48bb34",
+      "sha256": "be9f3220485bcdb1f328302d4cc4d33338e14c74d1b340aede8982b40737b174"
+    }
+  },
+  "observation": {
+    "observer": "/root/scoring",
+    "command": [
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "-O",
+      "/tmp/rcagent-medec-fixed-validation/evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py",
+      "<private-scratch>/train.parquet",
+      "<private-scratch>/typed-inventory-20261220"
+    ],
+    "cwd": "/tmp/rcagent-medec-fixed-validation",
+    "pythonpath": "/tmp/rcagent-parquet-reader-yh45giv4/site:/tmp/rcagent-medec-fixed-validation",
+    "optimized_python": true,
+    "exit_code": 0,
+    "elapsed_seconds": 1.1136532600003193,
+    "stderr": "",
+    "audit": {
+      "audit_script_sha256": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c",
+      "authoritative_parent_families": false,
+      "checks": {
+        "clean_reference_sentinel_rows": 0,
+        "clean_rows_matching_multiple_error_contexts": 0,
+        "clean_rows_with_masked_context_matches": 495,
+        "corrected_sentence_occurs_in_corrected_text": 1217,
+        "error_error_context_links": 0,
+        "error_id_present_in_numbered_sentences": 1219,
+        "error_reference_matches_numbered_body_after_outer_whitespace_strip": 1219,
+        "error_rows_all_reference_fields_present": 1219,
+        "error_rows_known_type": 1219,
+        "error_rows_nonnegative_sentence_id": 1219,
+        "error_sentence_absent_from_text": 0,
+        "error_sentence_differs_from_correction": 1219,
+        "error_sentence_occurs_exactly_once_in_text": 1219,
+        "error_sentence_occurs_multiple_times_in_text": 0,
+        "exact_one_replacement_reconstructs_corrected_text": 1212,
+        "integer_error_sentence_ids": 2189,
+        "known_error_flags": 2189,
+        "mismatches_explained_by_nfkc_plus_whitespace": 1,
+        "mismatches_explained_by_whitespace_collapse": 1,
+        "non_numbered_nonempty_lines": 0,
+        "rows_numbered_text_starts_at_zero": 2189,
+        "rows_numbering_contiguous_from_zero": 2189,
+        "rows_numbering_unique": 2189,
+        "rows_with_non_numbered_nonempty_lines": 0,
+        "single_replacement_exact_mismatches": 7,
+        "text_differs_from_corrected_text": 1219
+      },
+      "clean_reference_field_patterns": {
+        "corrected_sentence": {
+          "NA": 0,
+          "NA.": 970,
+          "other": 0
+        },
+        "corrected_text": {
+          "NA": 969,
+          "NA.": 0,
+          "other": 1
+        },
+        "error_sentence": {
+          "NA": 0,
+          "NA.": 970,
+          "other": 0
+        },
+        "error_type": {
+          "NA": 970,
+          "NA.": 0,
+          "other": 0
+        }
+      },
+      "columns": [
+        "text_id",
+        "text",
+        "sentences",
+        "error_flag",
+        "error_type",
+        "error_sentence_id",
+        "error_sentence",
+        "corrected_sentence",
+        "corrected_text"
+      ],
+      "derived_inventory": {
+        "bytes": 1188921,
+        "raw_text_included": false,
+        "rows": 2189,
+        "sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b"
+      },
+      "error_flag_counts": {
+        "0": 970,
+        "1": 1219
+      },
+      "error_type_counts": {
+        "NA": 970,
+        "causalOrganism": 63,
+        "diagnosis": 331,
+        "management": 589,
+        "pharmacotherapy": 120,
+        "treatment": 116
+      },
+      "evaluation_admitted": false,
+      "exact_predictor_duplicate_groups": 0,
+      "execution": {
+        "holdout_files_read": 0,
+        "model_calls": 0,
+        "raw_text_logged": false
+      },
+      "identical_predictor_conflicting_reference_groups": 0,
+      "label_limitations": [
+        "Binary medical-error references are not three-way source-entailment labels.",
+        "These are formatting/reference checks, not independent medical correctness adjudication.",
+        "The corrected-format release is a distinct condition; original-author results are not silently substituted."
+      ],
+      "parser": {
+        "name": "pyarrow",
+        "threads": false,
+        "version": "26.0.1"
+      },
+      "raw_exact_text_and_correction_components": {
+        "components": 2189,
+        "components_with_both_error_flags": 0,
+        "singleton_rows": 2189,
+        "size_histogram": {
+          "1": 2189
+        }
+      },
+      "reference_masked_context_candidate_audit": {
+        "authoritative_parent_families": false,
+        "component_size_histogram": {
+          "1": 1199,
+          "2": 495
+        },
+        "components": 1694,
+        "components_with_both_error_flags": 495,
+        "counts": {
+          "clean_rows_matching_multiple_error_contexts": 0,
+          "clean_rows_with_masked_context_matches": 495,
+          "error_error_context_links": 0,
+          "mismatches_explained_by_nfkc_plus_whitespace": 1,
+          "mismatches_explained_by_whitespace_collapse": 1,
+          "single_replacement_exact_mismatches": 7
+        },
+        "limitations": [
+          "Requires authoritative MedQA source linkage or separately reviewed family mapping before split independence or full admission.",
+          "Reference-derived context grouping is scorer/curation metadata, never predictor input.",
+          "No held-out files inspected; no cross-split audit."
+        ],
+        "method": "Reference-derived candidate grouping: remove the labelled error sentence from each numbered error narrative; match the ordered whitespace-collapsed remaining sentence sequence to each possible one-sentence removal from clean narratives. Match shared error contexts too. No fuzzy/semantic inference. Corrected-release data unchanged.",
+        "rows_in_multirow_components": 990
+      },
+      "rows_in_exact_predictor_duplicate_groups": 0,
+      "schema_version": "medec-corrected-ms-train-audit-1.0",
+      "source_bytes": 1895954,
+      "source_bytes_unchanged_after_audit": true,
+      "source_rows": 2189,
+      "source_sha256": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+      "unique_identifiers": 2189,
+      "whitespace_candidate_text_and_correction_components": {
+        "components": 2189,
+        "components_with_both_error_flags": 0,
+        "singleton_rows": 2189,
+        "size_histogram": {
+          "1": 2189
+        }
+      }
+    },
+    "source_hashes_before": {
+      "source": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+      "prior_inventory": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+      "script": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c"
+    },
+    "source_hashes_after": {
+      "source": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+      "prior_inventory": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+      "script": "fe3811f17c8f322b9e014326fbc24ff209aee03948215b78fd350360d67e1e5c"
+    },
+    "source_and_prior_inventory_and_script_unchanged": true,
+    "all_aggregates_except_script_sha256_equal": true,
+    "new_inventory_sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+    "prior_inventory_sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+    "new_inventory_identical": true,
+    "new_directory_mode": "0o700",
+    "new_inventory_mode": "0o600"
+  },
+  "comparison": "All prior aggregate fields except audit_script_sha256 are exactly equal. Full2,189-row private inventory bytes are identical, and source/previous inventory/script hashes remain unchanged.",
+  "privacy": "New output is an explicit previously absent directory outside the repository with0700 mode and an exclusive0600 inventory. Raw source and individual inventory records remain private; public receipt has aggregate counts and fingerprints only.",
+  "scope": "Corrected-format training only; no original CSV rerun, heldout/UW payload, model call, repair, row deletion, scientific admission, ethics change or clinical deployment."
+}

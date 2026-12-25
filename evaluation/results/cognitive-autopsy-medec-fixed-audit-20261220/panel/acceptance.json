@@ -1,0 +1,73 @@
+{
+  "schema_version": "track12-agent-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 311,
+  "reviewed_commit": "851700477c209f219ca7200455c001f00c1c03a4",
+  "reviewed_tree": "bf7178b60946cdd29bb28a2b9285c5cb670f61aa",
+  "reviewer": {
+    "agent": "/root",
+    "role": "acceptance_contract",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "human_review": false,
+    "authorship_disclosure": "Authored separate risk-framing and MedEinst component increments. No corrected-MEDEC audit source/test authorship; shared agent context/model class can correlate errors."
+  },
+  "input_blobs": {
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/audit_fixed_ms_train.py": "98a6b957f6e05fb7a1da2b650ea4faaa231f20a4",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/test_audit_fixed_ms_train.py": "2e5fba6cf88ba93154277b93f32a5e203855fc1e",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/validation-guarded.json": "00d11cc410de83f30c1a49541b7a096e7c4f9e5d",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/medec-fixed-ms-train-guarded.json": "cdaed7b1250fed38da91e92249fd250cee68ebe1",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/medec-fixed-ms-train.json": "5caa8373d74466edbf76af466a38689a71a618b3",
+    "evaluation/results/cognitive-autopsy-medec-fixed-audit-20261220/README.md": "abaa6c90f575c48a4d745ecfeda146580747569b"
+  },
+  "instructions": "Read exact implementation, synthetic tests, provenance/acquisition and complete aggregate validation. Assess bounded source identity, full denominators, preservation of anomalies and separate corrected-release condition, inherited-check adaptation and no automatic scientific admission. Recheck accepted output-boundary finding and required Vulture confidence. Do not duplicate frozen experiments or disclose raw data.",
+  "method": "Read complete initial source and tests at e7b0f09a6789355ab8691e33f7303fe5c1563f28, then exact final source/tests and guarded receipts. Programmatically compared the complete audit_rows core to the initial reviewed core: unchanged. Inspected new private-output helper, its main call, three regression cases, final red/green outputs and full-audit comparison. Static acceptance; reviewer did not acquire raw data or rerun tests.",
+  "observations": [
+    "Complete pinned 1,895,954-byte corrected training payload is verified before parsing and again after audit. Expected row count, column names/types, uncompressed metadata budget and native primitive bounds are explicit; no assertion-dependent production guard.",
+    "All 2,189 source records and identifiers remain counted, including 970 clean and 1,219 error-labelled rows. The audit and private inventory retain discrepancies without repairing source or silently excluding records.",
+    "Exact one-replacement reconstruction succeeds in 1,212 of 1,219 error-labelled records; seven mismatches remain, one explained by the recorded normalization. Two corrected sentences are absent from corrected text. These are reference/format checks, not independent medical truth judgments.",
+    "All 970 clean records use NA. in error/corrected-sentence fields. The clean-pattern report prevents the original all-NA check being misread as 970 clinical label errors; one other corrected-text value remains counted.",
+    "The 495 reference-masked pairs and 1,694 components are curation candidates, kept outside predictor input. They do not establish authoritative MedQA parents, split independence or three-way support labels.",
+    "Original-author CSV counts are explicitly attributed to the existing original-condition receipt, not presented as a row-level original-vs-corrected equivalence proof or silent replacement of the published condition.",
+    "SP311-01 is fixed: an explicit new directory must resolve outside the repository; mkdir refuses existing output and creates owner-only permissions; O_EXCL creates the owner-only inventory without truncation. The unchanged original inventory and identical new inventory digest are recorded separately.",
+    "The original full-source receipt remains historical exact-source evidence. The guarded full-source replay retains all fields except the script digest and records the final source byte identity, zero model calls and no held-out/controlled-UW data.",
+    "Final scoped Vulture uses the required confidence 80 and returned zero; no repository rule or baseline was weakened."
+  ],
+  "resolved_findings": [
+    {
+      "id": "SP311-01",
+      "raised_by": "/root/dataset_admission safety/privacy",
+      "status": "resolved in reviewed source",
+      "validation": "Three new missing-guard regressions failed before implementation; final twelve tests plus four parameter subtests pass normally and under optimized Python."
+    },
+    {
+      "id": "AC311-VULTURE-SCOPE",
+      "raised_by": "/root acceptance",
+      "status": "resolved evidence requirement",
+      "validation": "Final validation-guarded.json records --min-confidence 80 and exit zero."
+    }
+  ],
+  "findings": [],
+  "unresolved_source_findings": 0,
+  "disagreements": [],
+  "author_execution": {
+    "observer": "/root/scoring",
+    "tests_passed": 12,
+    "parameter_subtests_passed": 4,
+    "normal_seconds": 0.21,
+    "optimized_seconds": 0.93,
+    "guarded_complete_source_audit_exit": 0,
+    "guarded_complete_source_audit_seconds": 1.2107085689999622,
+    "complete_inventory_sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+    "source_sha256": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+    "reviewer_execution": false
+  },
+  "abstentions": [
+    "No independent medical-reference adjudication, source-case linkage or train/held-out leakage assessment.",
+    "No collection/evaluation admission, neural or other model comparison, HDC clinical result or patient benefit.",
+    "No full repository, strict-project or current-head hosted pass inferred from the scoped research-artifact checks."
+  ],
+  "disposition": "Accepted as a bounded source-pinned corrected-training ingestion audit and private complete-inventory research increment. No unresolved source-level acceptance finding. Full receiving and scientific prerequisites remain explicit."
+}
