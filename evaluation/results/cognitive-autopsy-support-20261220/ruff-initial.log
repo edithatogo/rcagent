@@ -1,0 +1,45 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_cognitive_autopsy_support.py:3:1
+   |
+ 1 |   """Synthetic CAW09 source, semantic and attempt-boundary regression checks."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from copy import deepcopy
+ 6 | | from hashlib import sha256
+ 7 | |
+ 8 | | import pytest
+ 9 | | from hypothesis import given, strategies as st
+10 | |
+11 | | from tools.cognitive_autopsy_support import (
+12 | |     assess_support,
+13 | |     support_control_inputs,
+14 | |     support_inputs,
+15 | | )
+16 | | from tools.evidence_core import canonical_bytes, fingerprint
+17 | | from tools.faw10_d3_decision_view import assemble_decision_packet
+18 | | from tools.json_shapes import JsonObject, is_array, require_object
+   | |__________________________________________________________________^
+19 |
+20 |   POSITIVE = "[Subject A] has [Property X] at [Time T]."
+   |
+help: Organize imports
+   |
+8  | import pytest
+   - from hypothesis import given, strategies as st
+9  + from hypothesis import given
+10 + from hypothesis import strategies as st
+11 + from tools.evidence_core import canonical_bytes, fingerprint
+12 + from tools.faw10_d3_decision_view import assemble_decision_packet
+13 + from tools.json_shapes import JsonObject, is_array, require_object
+14 |
+--------------------------------------------------------------------------------
+19 | )
+   - from tools.evidence_core import canonical_bytes, fingerprint
+   - from tools.faw10_d3_decision_view import assemble_decision_packet
+   - from tools.json_shapes import JsonObject, is_array, require_object
+20 |
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
