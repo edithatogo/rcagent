@@ -1,0 +1,413 @@
+{
+  "schema_version": "document-qualification-agent-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "role": "safety_privacy_rights",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "reviewer_class": "repository_agent_panel",
+    "model_label": "GPT-6 Astra Pro (session label)",
+    "exact_model_revision": null,
+    "model_revision_status": "not_exposed",
+    "human_independence": false,
+    "correlated_error_limit": "The agents share a model family, task context and repository. Their agreement is not independent human review or empirical validation."
+  },
+  "authorship_disclosure": {
+    "authored_scope": "evaluation/results/document-data-audit-20261220/**",
+    "authored_work": [
+      "PubTables filelist audit implementation and five synthetic tests",
+      "The local observed audit plan, acquisition and summary receipts",
+      "Dataset-source review, retained upstream cards and ViDoRe rights reconciliation"
+    ],
+    "independent_review_of_authored_scope": false,
+    "disposition": "This review checks the published scope and retained limits of that work but cannot provide independent authorship review of it. The separate acceptance/evidence-integrity agents must review its implementation, counts and provenance.",
+    "other_implementation_authorship": "This reviewer did not author tools/document_information_loss.py, tools/doclang_projection.py, their new tests or the focused workflow."
+  },
+  "inputs": {
+    "repository": "edithatogo/rcagent",
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/294",
+    "pull_request_state_observed": "open_draft",
+    "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+    "reviewed_commit": "6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+    "commit_url": "https://github.com/edithatogo/rcagent/commit/6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+    "exact_source_files": [
+      {
+        "path": ".github/workflows/document-evidence-qualification.yml",
+        "git_blob_sha": "8072746972af7312224eafcc69d45a8c6a894fab",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      },
+      {
+        "path": "conductor/context-packs/document-evidence-qualification_20261220.md",
+        "git_blob_sha": "27241ca89d2d21bb80ff218d7e08047d8db23a61",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      },
+      {
+        "path": "evaluation/results/doclang-tables-20261220/README.md",
+        "git_blob_sha": "8bfb3e14d06eff0a2de8dcb1b79719cf332ea052",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      },
+      {
+        "path": "evaluation/results/doclang-tables-20261220/source-review.json",
+        "git_blob_sha": "f8619b7685ec5b646b474b411bc476d3e90591ae",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/README.md",
+        "git_blob_sha": "86fa8a61dee387ab3176b0b68064f85a0e580a21",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/audit_filelists.py",
+        "git_blob_sha": "c65932c2c7d9459ce0d32810e7a909c9891ead39",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/observed/acquisition.json",
+        "git_blob_sha": "1fbf6e5b4313b3049eb8103222ba1112fe580d7d",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/observed/plan.json",
+        "git_blob_sha": "32a52c165263bbf5da570595fecaeaa4964737b3",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/observed/summary.json",
+        "git_blob_sha": "2263c706289ed2f897feb11c64c55081368cb952",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/pubtables-card.md",
+        "git_blob_sha": "9627bf8bdfa425aa966a29a5c7239fdfb3be82a4",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/source-review.json",
+        "git_blob_sha": "44125ef5b91bd2ed4547b918721e03e9dde223a0",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/test-receipt.json",
+        "git_blob_sha": "ffb795f1ce5a03a4be3b2f69b62c418a935c9e34",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/test_audit_filelists.py",
+        "git_blob_sha": "b1c2830f8c186db6ccc99ba4fea069cf9d1e2ce8",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/vidore-card.md",
+        "git_blob_sha": "889539db9b2e66f88419bffb22075540d8298b97",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-data-audit-20261220/vidore-rights.md",
+        "git_blob_sha": "878f041185780832c8b64e31d08a7be2ea12f845",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": true
+      },
+      {
+        "path": "evaluation/results/document-qualification-20261220/tdd.json",
+        "git_blob_sha": "e4b9ae7b15020be713731840f0305954f5c97ec9",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      },
+      {
+        "path": "tests/test_doclang_table_projection.py",
+        "git_blob_sha": "636823ef453e712c9559a7015c1902472a6dfd4c",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      },
+      {
+        "path": "tests/test_document_information_loss.py",
+        "git_blob_sha": "6f72ed5b63be7758964c80b6622f625ea3c90657",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      },
+      {
+        "path": "tools/doclang_projection.py",
+        "git_blob_sha": "bb05013d085d6d0181169a0ba94fa896ba7d6db0",
+        "change": "modified",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      },
+      {
+        "path": "tools/document_information_loss.py",
+        "git_blob_sha": "cd81e743f7db3c10b240cd8ba87ce5787f94dc2b",
+        "change": "added",
+        "reviewed": "static_exact_commit",
+        "authored_by_this_reviewer": false
+      }
+    ],
+    "guidance": [
+      {
+        "path": "AGENTS.md",
+        "git_blob_sha": "c74ce66f6d2327e0b87390c2834a63a7b46f84c7"
+      },
+      {
+        "path": "CONSTRAINTS.md",
+        "git_blob_sha": "e3c6e88995a3b6cbd8a34fd944d7305b5f39e18a"
+      },
+      {
+        "path": "conductor/product-guidelines.md",
+        "git_blob_sha": "40482997ee45886e49ae9ee2d66fb44cbb9e3e92"
+      },
+      {
+        "path": "conductor/workflow.md",
+        "git_blob_sha": "9414b010ba4791c44871901ee69fa2bee17a9f6b"
+      },
+      {
+        "path": "conductor/decisions/20260830-001-legacy-agent-review.md",
+        "git_blob_sha": "029a5a3823078119547286f7411f00aeed25a6ae"
+      },
+      {
+        "path": "conductor/decisions/20260830-002-prospective-agent-study.md",
+        "git_blob_sha": "67809aa5ef09cb217e2bbe1a56d38af49c7e2c12"
+      },
+      {
+        "path": "conductor/index.md",
+        "git_blob_sha": "938538dc3e15d2b3309dcf65de00376c7a6bc18d"
+      },
+      {
+        "path": "conductor/tracks/document-evidence_20261202/spec.md",
+        "git_blob_sha": "2ef86a1ff50e53a7309987f0b5c5dc9b7afedc98"
+      },
+      {
+        "path": "conductor/tracks/document-evidence_20261202/plan.md",
+        "git_blob_sha": "51c5381661e83234f0c85214b26e72143fc654e5"
+      },
+      {
+        "path": "conductor/tracks/document-evidence_20261202/metadata.json",
+        "git_blob_sha": "c66a7df802b646c46d41d35211dcb5fdc6cd8b48"
+      },
+      {
+        "path": "conductor/context-packs/document-evidence-qualification_20261220.md",
+        "git_blob_sha": "27241ca89d2d21bb80ff218d7e08047d8db23a61"
+      }
+    ]
+  },
+  "instructions": [
+    "Review safety, privacy and source rights for the new information-loss evaluator, opt-in table projection, focused free public workflow and published data audit.",
+    "Check that private inputs, new document/inference runtimes, weakened gates, false hardware/model qualification, unseen-data claims and rights exceptions are absent from the scoped changes.",
+    "Preserve exact source identities, negative results, authorship conflicts, all findings and abstentions. Use the approved repository agent panel; do not imply human independence.",
+    "Do not merge, integrate, release, prune branches or make clinical/legal/source-rights decisions."
+  ],
+  "method": {
+    "source_access": "GitHub connector fetch_file at the exact reviewed commit; exact base/head comparison and pull-request information",
+    "execution": "Static review only in this review turn. No source code, models, dependency installation, documents or tests were executed by this reviewer.",
+    "prior_execution": "The dataset audit and its five tests were executed earlier by this reviewer as their author; their original receipts remain separate from this static review.",
+    "comparison": {
+      "ahead_commits": 3,
+      "changed_files": 20,
+      "only_modified_preexisting_file": "tools/doclang_projection.py",
+      "other_changed_files": "new files"
+    },
+    "review_tree_sha": null,
+    "tree_sha_status": "Not exposed by the connector; exact commit plus per-file Git blob identities are retained."
+  },
+  "observations": [
+    {
+      "id": "SP01",
+      "topic": "current_input_privacy",
+      "result": "No private clinical inputs were observed in the reviewed changes.",
+      "evidence": [
+        "tests/test_document_information_loss.py uses invented patient/staff labels and literal authored dates/values.",
+        "tests/test_doclang_table_projection.py identifies its authored source/page byte witnesses and authored export.",
+        "The added dataset files are public-source cards, metadata audit code and receipts; no image, clinical record, model weight or original source-book payload is added."
+      ],
+      "limit": "This is a review of the listed source snapshot, not a repository-wide certification that all data are private-data-free."
+    },
+    {
+      "id": "SP02",
+      "topic": "input_admission_boundary",
+      "result": "The new evaluator is an in-memory synthetic-contract API with no file/network/model I/O.",
+      "evidence": [
+        "The docstring explicitly states that caller-held hashes are not a synthetic-data detector.",
+        "Reference and derivative bytes are bounded, hashed separately, decoded strictly and returned with separate D1 observations.",
+        "The current callers are authored tests. The projection retains the caller-held profile fingerprint, exact synthetic privacy-mode value and separate document/page/export digests."
+      ],
+      "limit": "Callers remain responsible for synthetic admission and output handling. Digest equality and the returned privacy_mode string do not establish de-identification, source authenticity or permission to publish arbitrary input."
+    },
+    {
+      "id": "SP03",
+      "topic": "bounded_table_projection",
+      "result": "The extension is explicitly selected by profile 1.1; profile 1.0 retains table rejection.",
+      "evidence": [
+        "The adapter reuses the existing document_grounding seam and accepts only the declared single-page 512-square unrotated schema.",
+        "Raw occupancy and computed grid must agree; gaps, overlaps, rich/fillable cells, annotations and unsupported structure reject.",
+        "Table and total physical-cell caps remain bounded; physical text occurs once and empty cells keep zero-length intervals.",
+        "Cell coordinates remain null when absent; table rectangles are not substituted for precise cell boxes; geometry/model/clinical non-attestation flags remain false."
+      ],
+      "limit": "This static check does not authenticate upstream runtime compatibility, rendering, literal transcription, general table capability or source-pixel alignment."
+    },
+    {
+      "id": "SP04",
+      "topic": "downstream_claims_and_denominators",
+      "result": "The loss evaluator composes unchanged D1 and linkage/D2 interfaces and separates supported lexical/context/order/chronology outcomes.",
+      "evidence": [
+        "Missing, failed, truncated and unsupported derivative outputs retain supported reference-feature denominators.",
+        "Duplicate event identities retain unscorable pair denominators rather than inferred matching.",
+        "Unknown-to-known chronology changes are counted; reading order is not treated as chronological truth.",
+        "Zero supported reference features have null retention, not a perfect result; the retained Z-suffix regression exposes the unchanged D1 limitation.",
+        "clinical_accuracy_established remains false."
+      ],
+      "limit": "These are retention measurements relative to existing parsers, not clinical gold, a new temporal-model comparison or all-modality extraction accuracy."
+    },
+    {
+      "id": "SP05",
+      "topic": "public_focused_workflow",
+      "result": "The added workflow has a bounded public synthetic-test scope.",
+      "evidence": [
+        "It is gated to a public repository, a same-repository PR and the named task branch.",
+        "It requests contents:read, checks out the explicit PR head, pins the three Action revisions and Python/uv versions, and uses the unchanged locked dependencies.",
+        "It runs five synthetic metadata regressions and the authored document tests; it does not call the public-data download main function or any model.",
+        "It uploads only the named JUnit XML test result for 14 days and sets a ten-minute job timeout."
+      ],
+      "limit": "ubuntu-latest is a runner selector, not an immutable hardware receipt. The workflow definition and queued run do not establish runner availability, measured device resources or successful execution. The metadata step's word independent does not make the same-author tests independent reviewer evidence."
+    },
+    {
+      "id": "SP06",
+      "topic": "unchanged_gates_and_runtime",
+      "result": "The exact base/head comparison contains no dependency-lock, existing quality/privacy workflow, typing baseline, coverage floor, branch-protection or release-gate edit.",
+      "evidence": [
+        "tools/doclang_projection.py is the only modified pre-existing file.",
+        "The full Quality workflow remains separate; fetched Git blob 1794f6dc035fa7b8d5086324cf1384ae31ec5951.",
+        "D1 fetched Git blob d955035f90d4dff8254799229dc600afea7fdd52 and timeline_linkage blob 0ce171b2ad3200250443431f7e21d224da007585 are outside the diff.",
+        "No model/parser package or inference service is added by these files."
+      ],
+      "limit": "Repository settings and actual branch-protection state were not audited. Full unchanged gates still need their own actual results."
+    },
+    {
+      "id": "SP07",
+      "topic": "public_dataset_rights",
+      "result": "The published data notes retain dataset-specific rights and admission limits.",
+      "evidence": [
+        "PubTables author-card CDLA-Permissive-2.0 is scoped to the metadata acquisition; filelists do not admit image/annotation payloads.",
+        "ViDoRe annotations/qrels/generated metadata CC-BY-4.0 is distinguished from publisher rights for original PDFs/OCR markdown.",
+        "The original FDA-description discrepancy for two Springer books is preserved; corrected primary CC-BY-4.0 sources retain third-party credit-line exceptions and exact-payload/page checks.",
+        "The ViDoRe pinned parquet fetch/hash is distinguished from unpinned Viewer observations and missing native decode.",
+        "OmniDocBench non-commercial/source-rights and Docling-DPBench conflicting licence holds remain explicit; parent rights for SYNTH-OCR remain unresolved."
+      ],
+      "limit": "This self-authored evidence review makes no new licence choice, blanket source-document grant, payload admission or rights exception. It is not legal approval."
+    },
+    {
+      "id": "SP08",
+      "topic": "dataset_overlap_and_denominators",
+      "result": "The local PubTables receipt is explicitly a complete filelist source-ID audit.",
+      "evidence": [
+        "Both fixed archive revisions, byte counts and hashes are retained; all eight lists remain in the denominator.",
+        "3,045,894 entries are not presented as 3,045,894 independent document examples.",
+        "Within-task and cross-task different-split PMC overlap results are distinct from same-split cross-task shared parents.",
+        "Zero source-ID overlap is not represented as semantic deduplication, absence from model training or an unseen evaluation.",
+        "DocLayNet training-shard overlap and translated ViDoRe query/document families remain explicit."
+      ],
+      "limit": "This reviewer authored the audit. Independent code/count review belongs to the other panel roles; no fresh acquisition or recount occurred in this static review."
+    },
+    {
+      "id": "SP09",
+      "topic": "measurements_and_retained_negatives",
+      "result": "Published measurements and failure histories are bounded to their observed scope.",
+      "evidence": [
+        "16.452705734999995 seconds and 552497152 bytes peak RSS are explicitly local metadata traversal, not extraction, laptop or hosted runner performance.",
+        "Two hash-verified acquisitions lost before auditing remain separate from the third completed local attempt.",
+        "The frozen audit source/plan retains that historical third-attempt narrative; README warns that future runs need a separate run identity.",
+        "The table source receipt states runtime not executed, and TDD receipts retain observed failures and the D1 Z-suffix limitation."
+      ],
+      "limit": "Do not run the historical audit script and label its fixed historical plan as a fresh hosted attempt without a separate provenance receipt; preserve the original executed source and observations."
+    },
+    {
+      "id": "SP10",
+      "topic": "ownership_and_qualification",
+      "result": "The reviewed documents preserve Track 19 boundaries and leave broad qualification open.",
+      "evidence": [
+        "No additional model execution, private clinical case or clinical research conclusion is claimed.",
+        "DE04 remains partial for actual payload admission/evaluation; DE05 remains conditional on a demonstrated deficiency.",
+        "The table README explicitly excludes DE03-DE06 completion, general table/handwriting qualification and laptop/CPU-runner performance.",
+        "Track 20 temporal comparison and Track 12 clinical question ownership are retained."
+      ],
+      "limit": "No positive completion, deployment, clinical, legal, regulatory or operational recommendation follows from this review."
+    }
+  ],
+  "findings": [],
+  "blocking_findings_count": 0,
+  "disagreements": {
+    "peer_submissions_seen": false,
+    "peer_disagreement": "not_assessed_in_this_individual_submission",
+    "claim_scope_disagreement": "None with the bounded no-qualification claims observed at the exact commit."
+  },
+  "abstentions": [
+    "Independent authorship review of the dataset audit and rights notes authored by this reviewer.",
+    "Actual execution and green-state attestation for the new production code, focused workflow or full Quality matrix.",
+    "Pinned Docling/deserializer runtime qualification or new extraction/model fidelity.",
+    "Laptop or hosted CPU resource/throughput qualification.",
+    "Source-pixel alignment, original payload archival completeness and any handwriting/scanned/mixed-layout empirical capability.",
+    "Training-contamination clearance, unseen model evaluation or original-document rights admission.",
+    "Clinical accuracy, clinical/legal/licensing authority, human independence and residual-risk acceptance."
+  ],
+  "hosted_state_observed": {
+    "query_commit": "6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+    "query_event": "pull_request",
+    "focused": {
+      "run_id": 50620599586,
+      "status": "queued",
+      "conclusion": null
+    },
+    "quality": {
+      "run_id": 50620599566,
+      "status": "pending",
+      "conclusion": null
+    },
+    "privacy": {
+      "run_id": 50620599662,
+      "status": "pending",
+      "conclusion": null
+    },
+    "claim": "Snapshot only; no successful hosted validation inferred."
+  },
+  "recommendation": {
+    "bounded_source_safety": "no_new_static_blocking_finding_for_synthetic_public_metadata_scope",
+    "tested_implementation_acceptance": "pending_actual_exact_source_checks_and_other_panel_roles",
+    "DE03_DE06_completion": false,
+    "merge_authority": false
+  },
+  "requested_disposition": [
+    "Retain this original exact-commit review and the authorship disclosure; collect the other two panel submissions separately.",
+    "Require actual exact-source full-gate and focused-test receipts before describing the PR as tested or accepted.",
+    "Preserve historical negative/partial receipts and the conditional data/model/modality limits in the PR and track updates.",
+    "If reviewed code or its claims change, record the new source identity and a scoped follow-up; do not silently retarget this review.",
+    "Leave merging, integration, releases and pruning to the designated other agents."
+  ]
+}

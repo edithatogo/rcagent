@@ -1,0 +1,207 @@
+{
+  "schema_version": "cognitive-autopsy-structured-panel-role-1.0",
+  "role": "acceptance",
+  "reviewer": "/root/concern_acceptance_20261220",
+  "reviewer_class": "engineering_review_agent",
+  "model_identity": "GPT-6 Astra Pro",
+  "actual_model_revision": "unavailable",
+  "observed_at_utc": "2026-12-20T10:01:10.443932+00:00",
+  "input_revision": "1806c4820492dd77e50dc1574fdec90ccca3d598",
+  "input_tree": "fcf83e746c71bb7ef193f45fe13dfafa93a20680",
+  "receiving_base_revision": "436edb770a58b550e4a7a50a179a9ebb1adbed07",
+  "original_preparation_revision": "182320732f032b6329fe8480503995348f48b3ab",
+  "branch": "codex/cognitive-autopsy-execution-20261220",
+  "reviewed_checkout": "/workspace/scratch/abdfe2826e84/rcagent",
+  "scope": "Functional acceptance of the PR289 frozen-study receiving workflow and standard-library gate; no model execution or scientific-method change.",
+  "instructions": [
+    "Read repository AGENTS.md, CONSTRAINTS.md, the standing three-role review protocol and the structured-generation context; inspect the receiving workflow, gate, checker, entry review and frozen-plan review at the exact input revision and tree.",
+    "Review the unchanged hosted executor handoff, exact plan/review/source binding, actual prepared-head CI requirement, sole-parent authorization-only child, fixed workflow identity, one chosen run number, attempt one, and refusal of retry or replacement preparation.",
+    "Keep all 14 authored scenarios in one family per decoding arm, 28 slots total, with no clinical or model qualification. Preparation and this review make zero model calls.",
+    "Read-only repository task: no source edits, installs, network, optional runtime, model calls, commits, publication or human contact. Standard-library receiving checks and a temporary JSON role receipt are permitted.",
+    "Record findings, severity, disagreement, abstention, disposition and unavailable actual model revision. Keep P1 formal panel gap open until root aggregates all three role receipts. CI, actual execution authorization and merge remain separate gates.",
+    "Use explicit source identity rows with path, sha256 and bytes; preserve all scientific files, original plans and source reviews."
+  ],
+  "acceptance_observations": [
+    "The workflow checks out the exact event head and runs the model-free checker and admission gate before any optional runtime setup or original hosted execution.",
+    "Admission requires the exact prepare-to-execute synchronize transition, a sole-parent child changing only execute-authorization.json, clean tracked state, receiving-base ancestry and no prior authorization-path changes in that history.",
+    "One strictly positive run-number string and attempt one prevent later run delivery or rerun from reusing admission; a consumed selected number causes a skip without automatic advancement.",
+    "Admission binds actual plan-review and receiving-review bytes, three entrypoint source files, all 48 original source files, the complete 23-file preparation bundle and both frozen plan fingerprints.",
+    "Required CI evidence includes all four named protected contexts and the receiving execute job, successful conclusions and the exact prepared head. These are independently reviewed assertions; the gate does not fetch or attest live GitHub conclusions.",
+    "The existing hosted execute path reacquires the pinned artifacts, invokes the unchanged execute.py and evaluator, and retains execution evidence. It does not run prepare.py or substitute plans.",
+    "The original executor checks both plan identities and fresh exact work paths before the first worker, and each worker still verifies consumed artifacts. A failure is not a permission to retry.",
+    "Current authorization is exactly prepare with model_calls_authorized=false. The frozen protocols retain 14 authored slots per arm, one shared family, five workers per arm, zero clinical cases and no held-out qualification."
+  ],
+  "validation": {
+    "boundary_checker": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 evaluation/results/cognitive-autopsy-structured-20261220/receiving_check.py",
+      "status": "passed",
+      "checks_passed": 81,
+      "scope": "Existing standard-library checks, including authored temporary Git histories and real frozen-source/bundle comparison. Temporary fixture approvals and CI URLs do not authorize the repository."
+    },
+    "additional_acceptance_checks": [
+      {
+        "name": "actual_current_plan_and_entry_reviews_bind_original_frozen_sources_and_both_plans",
+        "status": "passed"
+      },
+      {
+        "name": "actual_prepare_authorization_cannot_admit_execution",
+        "status": "passed"
+      },
+      {
+        "name": "integer_one_is_not_model_call_authorization",
+        "status": "passed"
+      },
+      {
+        "name": "integer_one_is_not_required_ci_success",
+        "status": "passed"
+      },
+      {
+        "name": "non_success_ci_cancelled",
+        "status": "passed"
+      },
+      {
+        "name": "non_success_ci_skipped",
+        "status": "passed"
+      },
+      {
+        "name": "non_success_ci_neutral",
+        "status": "passed"
+      },
+      {
+        "name": "non_success_ci_timed_out",
+        "status": "passed"
+      },
+      {
+        "name": "non_success_ci_action_required",
+        "status": "passed"
+      },
+      {
+        "name": "non_success_ci_stale",
+        "status": "passed"
+      },
+      {
+        "name": "non_success_ci_pending",
+        "status": "passed"
+      },
+      {
+        "name": "unexpected_authorization_field",
+        "status": "passed"
+      },
+      {
+        "name": "non_pull_request_local_gate_is_skip_without_execution",
+        "status": "passed"
+      },
+      {
+        "name": "unchanged_frozen_protocol_retains_fourteen_slots_per_arm_one_family_and_no_qualification",
+        "status": "passed"
+      },
+      {
+        "name": "review_imports_only_stdlib_gate_and_checker_no_optional_model_runtime",
+        "status": "passed"
+      }
+    ],
+    "additional_acceptance_check_count": 15,
+    "git_diff_check": "passed for receiving_base..input_revision",
+    "checkout_clean_before_and_after": true,
+    "model_calls": 0,
+    "model_loads": 0,
+    "network_calls": 0,
+    "hosted_workflows_invoked": 0,
+    "optional_runtime_installed": false,
+    "source_edits": false,
+    "static_checks": "Existing receipts inspected; static tools and broad suite were not rerun by this role.",
+    "live_ci": "Not queried. Pending/queued state was supplied by the parent; no success is inferred."
+  },
+  "findings": [
+    {
+      "id": "CA20-STRUCTURED-FORMAL-PANEL",
+      "severity": "P1",
+      "kind": "required_review_evidence_gate",
+      "status": "open_pending_root_three_role_aggregation",
+      "summary": "The exact reviewed head has prior source and plan reviews but lacks the required formal three-role acceptance, evidence-integrity and safety/privacy panel record.",
+      "evidence": [
+        "conductor/decisions/20260830-001-legacy-agent-review.md: Review protocol",
+        "evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-review.json",
+        "evaluation/results/cognitive-autopsy-structured-20261220/setup/frozen-plan-review.json"
+      ],
+      "disposition": "Root must retain all three exact-input role receipts and aggregate findings, disagreements, abstentions and correlated-error limits. This role receipt alone does not close the hard gate."
+    }
+  ],
+  "implementation_findings": [],
+  "disagreement": {
+    "status": "none_identified_within_acceptance_scope",
+    "peer_role_outputs_reviewed": false,
+    "note": "No assumption is made about other role findings; unresolved hard gates block a positive aggregate recommendation."
+  },
+  "abstention": [
+    "No verification or assertion of actual current-head hosted CI success, protected merge state or run-number availability.",
+    "No model call, runtime acquisition, external artifact execution or second-runner compatibility observation.",
+    "No empirical model performance, clinical inference, care assessment, held-out generalisation or scientific qualification.",
+    "No human independence or statistical independence claim; unobserved historical runs are not attested by this review."
+  ],
+  "separate_remaining_gates": [
+    "Formal three-role panel record and resolution of all hard-gate findings.",
+    "Actual passing required CI for the final prepared receiving head, verified independently of authored fixtures.",
+    "Separately authorized sole-parent authorization-only commit binding exact reviews, prepared head, plans and freshly selected unique workflow run number.",
+    "Exact fresh runtime/model artifact and hosted-path verification, with failures retained and no retry or plan replacement.",
+    "Normal protected integration and receiving verification."
+  ],
+  "correlated_error_limitation": "Agent roles may share model, instructions and source context. Role separation and agreement do not establish independent human review or statistically independent error.",
+  "disposition": "bounded_receiving_implementation_acceptance_supported; positive_overall_recommendation_withheld_pending_required_panel_aggregation; execution_not_authorized",
+  "execution_authorized_by_this_receipt": false,
+  "merge_authorized_by_this_receipt": false,
+  "clinical_capability_qualified": false,
+  "model_qualified": false,
+  "source_snapshot": [
+    {
+      "path": ".github/workflows/cognitive-autopsy-structured-execute.yml",
+      "sha256": "3903f663fcfa95996506329084ff4134cf62abc26783d048c65c1feefbaf151b",
+      "bytes": 2706
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/receiving.py",
+      "sha256": "19794798c7e8b0a5a3a80204f8b2dd1bab8f35b2a62d896509738faaaa63bf9f",
+      "bytes": 16580
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/receiving_check.py",
+      "sha256": "21c1a580919ad8d23246f5822cc343f19d36649a2fbde0bcec8eab4d32859477",
+      "bytes": 16381
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/setup/receiving-review.json",
+      "sha256": "64f9908186a1a36de9666b809c230170ad09c6e83aa5e6cdec92a428e29c4270",
+      "bytes": 6370
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/setup/frozen-plan-review.json",
+      "sha256": "2fe9c08e8191cbf3bbf1493e519a71d6a277b8026c1132091e18ec728516c8ff",
+      "bytes": 84873
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/execute-authorization.json",
+      "sha256": "2c9a42aaca0f840d89c5322fe954f4ce5f90435a157d12d9623fe6a0fad2544d",
+      "bytes": 115
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/hosted.py",
+      "sha256": "1f037fa8bff2574830a992bb42a94d436c2a5d12f0963b68c48b23242d9363f1",
+      "bytes": 9635
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-structured-20261220/execute.py",
+      "sha256": "c3fd0c08a18c40e54f97e14346311afe51b318e173cecb02c31c839fd725d8ea",
+      "bytes": 2686
+    },
+    {
+      "path": "conductor/context-packs/cognitive-autopsy-structured-20261220.md",
+      "sha256": "5fbee5d05b362bbf3e73d9f96a07a982f262790405789a7e42ebc94e99c0e657",
+      "bytes": 5516
+    },
+    {
+      "path": "conductor/decisions/20260830-001-legacy-agent-review.md",
+      "sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2",
+      "bytes": 3148
+    }
+  ]
+}

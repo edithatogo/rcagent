@@ -1,0 +1,211 @@
+{
+  "line_id": "m01-079-00",
+  "writer_id": "509",
+  "form_id": "m01-079",
+  "input": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/selected-images/m01-079-00.png",
+    "bytes": 50204,
+    "sha256": "cc4650978fafb0c6520ffc347d230b5553c2c564496421792e14760dc34ed24d",
+    "git_blob_sha": "6bb83450d7dad9695c5eebb953374fd8853a3ddd"
+  },
+  "reference": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/references/m01-079-00.txt",
+    "bytes": 51,
+    "sha256": "6a4cf155146894e68d9b1a4f0f0d3c9f19c4af7976a22aa5ec8a65bdc41d3eb0",
+    "git_blob_sha": "9c4bc7975d67e791650ccfb9fb8a563a6ff6dc31"
+  },
+  "reference_characters": 51,
+  "source_annotation_sha256": "cd2e316d32ee61bd2df5dcb5c4ffd880646699dddf9664232266303b6b0dd8d7",
+  "word_segmentation_flag": "ok",
+  "publisher_line_bbox_xywh": [
+    336,
+    661,
+    1831,
+    163
+  ],
+  "source_image_size": [
+    1831,
+    163
+  ],
+  "source_to_parent_pixel_alignment_verified": false,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/ocr_produce.py",
+    "--input",
+    "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/selected-images/m01-079-00.png",
+    "--input-sha256",
+    "cc4650978fafb0c6520ffc347d230b5553c2c564496421792e14760dc34ed24d",
+    "--runtime",
+    "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/runtime/identity.json",
+    "--runtime-sha256",
+    "6cb044b4bf393c97fcb96b77b5a63b7271a86947178571b8071542f8ac871462",
+    "--output",
+    "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-079-00"
+  ],
+  "environment": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PYTHONPATH": "/workspace/scratch/8cc474556c72/rcagent:/workspace/scratch/8cc474556c72/rcagent/.venv/lib/python3.12/site-packages",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "TESSDATA_PREFIX": "/usr/share/tesseract-ocr/5/tessdata",
+    "OMP_THREAD_LIMIT": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "TMPDIR": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/tmp"
+  },
+  "timeout_seconds": 30.0,
+  "output_limit_bytes": 262144,
+  "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-079-00",
+  "disposition": "captured",
+  "execution_observed": true,
+  "completed": true,
+  "capture": {
+    "status": "process_captured",
+    "error": "none",
+    "execution_observed": true,
+    "pid": 11,
+    "admitted": false,
+    "study_unlocked": false,
+    "runtime_verified": false,
+    "stop_requested": false,
+    "stop_started": false,
+    "elapsed_seconds": 0.7650897719995555,
+    "execution_deadline_monotonic": 5280.965231443,
+    "reaped": true,
+    "terminate_sent": false,
+    "kill_sent": false,
+    "cleanup_errors": [],
+    "returncode": 0,
+    "limitations": [
+      "caller-authorises-argv-and-environment",
+      "direct-child-only-descendants-not-attested",
+      "no-socket-readiness-or-runtime-verification",
+      "os-and-egress-not-attested",
+      "process-creation-and-scheduling-not-hard-real-time-bounded",
+      "raw-streams-require-inspection-before-publication",
+      "capture-stops-on-failure-shutdown-bytes-may-be-unretained",
+      "signal-requests-not-proven-delivery-or-exit-causality",
+      "not-study-admission"
+    ],
+    "raw_stdout_base64": "eyJzY2hlbWFfdmVyc2lvbiI6ICJkb2N1bWVudC1tb2RhbGl0aWVzLW9jci1wcm9kdWNlci0xLjAiLCAibW9kZSI6ICJvY3IiLCAic3RhdHVzIjogIm9jcl9leHRyYWN0aW9uX2NvbXBsZXRlZCIsICJpbnB1dF9zaGEyNTYiOiAiY2M0NjUwOTc4ZmFmYjBjNjUyMGZmYzM0N2QyMzBiNTU1M2MyYzU2NDQ5NjQyMTc5MmUxNDc2MGRjMzRlZDI0ZCIsICJwcmV0cmFpbmVkX29jcl9wYWdlX2F0dGVtcHQiOiB0cnVlLCAicHJldHJhaW5lZF9vY3JfY29tcGxldGlvbiI6IHRydWUsICJyZWNvZ25pemVyX2V4ZWN1dGlvbl9vYnNlcnZlZCI6IHRydWUsICJkb2NsaW5nX3ZsbV9jYWxscyI6IDAsICJsYWJlbHNfcmVhZF9ieV9wcm9kdWNlciI6IGZhbHNlLCAiY2xpbmljYWxfcXVhbGlmaWNhdGlvbiI6IGZhbHNlLCAidGFyZ2V0X2xhcHRvcF9vcl9ydW5uZXJfcXVhbGlmaWNhdGlvbiI6IGZhbHNlLCAicHl0aG9uIjogIjMuMTIuMTYiLCAibmV0d29yayI6IHsibWVjaGFuaXNtIjogImtlcm5lbC1zZWNjb21wIiwgImRlbmllZF9zeXNjYWxscyI6IFsic29ja2V0IiwgInNvY2tldHBhaXIiLCAiY29ubmVjdCJdLCAiaXB2NF9hbmRfaXB2Nl9jcmVhdGlvbl9wcm9iZSI6ICJFUEVSTSIsICJpbmhlcml0ZWRfc29ja2V0X2ZkcyI6ICJub25lIHBhc3NlZCBieSBzdXBlcnZpc29yIn0sICJleGlzdGluZ19leHRyYWN0X2ltYWdlX2NhbGxfc2Vjb25kcyI6IDAuNTMwNzM5MzIzMDAwNDg5MSwgIm91dHB1dCI6IHsiZmlsZW5hbWUiOiAib2NyLXRleHQudHh0IiwgImJ5dGVzIjogNTIsICJzaGEyNTYiOiAiZGIyYzRjMzM3Y2E5NjNkZWM2ZTllYTNkODNjNGJjZGQwYTljMDg2NzI3MjJlM2Q2NDlmY2I2MWY5MTQ0NjMxYyJ9LCAiZXh0cmFjdGlvbiI6IHsic291cmNlX3NoYTI1NiI6ICJjYzQ2NTA5NzhmYWZiMGM2NTIwZmZjMzQ3ZDIzMGI1NTUzYzJjNTY0NDk2NDIxNzkyZTE0NzYwZGMzNGVkMjRkIiwgInByb2Nlc3NlZF9zaGEyNTYiOiAiOWI0NmE5YTczOWZmZjVlN2M0MDdmYTZlNjhlNzI3MzlkMWZkOWE3NTVlNTE2NzI5ZGIwYWE2MGIwYjAzZGJkYSIsICJ0cmFuc2NyaXB0X3NoYTI1NiI6ICJkYjJjNGMzMzdjYTk2M2RlYzZlOWVhM2Q4M2M0YmNkZDBhOWMwODY3MjcyMmUzZDY0OWZjYjYxZjkxNDQ2MzFjIiwgImxpbmVzIjogW3sidGV4dCI6ICIoTiBjdXBlcmZsdW9zIHBpdGNhdWtpb24gZm9yYSBZZW9uIFdhIGhvIG90dG9zIChDQUU6IiwgImNvbmZpZGVuY2UiOiAyLjgxMDc5MSwgImJib3giOiBbMCwgMCwgMTgyOSwgMTYzXX1dLCAid2lkdGgiOiAxODMxLCAiaGVpZ2h0IjogMTYzLCAicm90YXRpb25fZGVncmVlcyI6IDAuMCwgImVuZ2luZV92ZXJzaW9uIjogInRlc3NlcmFjdCA1LjUuMCIsICJzb3VyY2Vfd2lkdGgiOiAxODMxLCAic291cmNlX2hlaWdodCI6IDE2MywgInRzdl9zaGEyNTYiOiAiNDE2MjBkZjIxZmJkZmFlYWIwODAzMDQxZWMwNjM3ZTdmNmQ2YjM5ZDRiNDQyMjc0YWE2NmVlYTNjZWJiOGYxZSIsICJwcmVwcm9jZXNzaW5nX3ZlcnNpb24iOiAidGhlcm1hbC1sb2NhbC1tZWFuLTEuMCIsICJvY3JfY29uZmlndXJhdGlvbiI6ICItLW9lbSAxIC0tcHNtIDYgLWwgZW5nIiwgInNpbXVsYXRpb24iOiAibm9uZSIsICJwYXJlbnRfdHJhbnNjcmlwdF9zaGEyNTYiOiBudWxsfSwgImdlb21ldHJ5IjogeyJ3b3JkX2FuZF9saW5lX2ZyYW1lIjogInByb2Nlc3NlZCBpbWFnZSwgdG9wLWxlZnQgcGl4ZWwgY29vcmRpbmF0ZXMiLCAic291cmNlX3NpemUiOiBbMTgzMSwgMTYzXSwgInByb2Nlc3NlZF9zaXplIjogWzE4MzEsIDE2M10sICJkZXNrZXdfcm90YXRpb25fZGVncmVlcyI6IDAuMCwgInByZXByb2Nlc3NpbmciOiAidGhlcm1hbC1sb2NhbC1tZWFuLTEuMCIsICJzb3VyY2VfdG9fcHJvY2Vzc2VkX21hcHBpbmciOiAiUmVjb3JkZWQgZXhpc3RpbmcgcHJlcHJvY2Vzc2luZyBhbmQgZGltZW5zaW9uczsgbm8gaW52ZXJzZSBQREYvZ2x5cGggcHJvamVjdGlvbiBhc3NlcnRlZC4iLCAic291cmNlX3BpeGVsX2FsaWdubWVudF92ZXJpZmllZCI6IGZhbHNlfSwgIndhbGxfc2Vjb25kcyI6IDAuNjI1NzQ1NDMyOTk5NzkyNywgInBlYWtfc2VsZl9yc3NfYnl0ZXMiOiA0ODMzMjgwMCwgInBlYWtfY2hpbGRfcnNzX2J5dGVzIjogMjc4ODU1NjgsICJyc3Nfc2NvcGUiOiAiU2VwYXJhdGUgcHJvY2VzcyBtYXhpbWEgaW5jbHVkaW5nIHByb2R1Y2VyIHZhbGlkYXRpb24vaW1wb3J0czsgY2hpbGQgbWF4aW11bSBpbmNsdWRlcyB2ZXJzaW9uIHByb2JlIGFuZCBPQ1IgY2hpbGQuIERvIG5vdCBhZGQgc2VsZi9jaGlsZCBtYXhpbWEuIiwgIndhbGxfc2NvcGUiOiAiV2hvbGUgcHJvZHVjZXIgaW5jbHVkaW5nIHJ1bnRpbWUgdmVyaWZpY2F0aW9uL2ltcG9ydHM7IGV4aXN0aW5nX2V4dHJhY3RfaW1hZ2VfY2FsbF9zZWNvbmRzIGlzb2xhdGVzIHRoZSBleGlzdGluZyBPQ1Igc2VhbS4iLCAiY3B1X3VzZXJfc2Vjb25kcyI6IDAuMjEwMzg1LCAiY3B1X3N5c3RlbV9zZWNvbmRzIjogMC4wMzg1NjQsICJjaGlsZF9jcHVfdXNlcl9zZWNvbmRzIjogMC4yNjk0NDcsICJjaGlsZF9jcHVfc3lzdGVtX3NlY29uZHMiOiAwLjE1Nzk0OX0K",
+    "stdout_bytes_observed": 2553,
+    "stdout_bytes_retained": 2553,
+    "stdout_complete": true,
+    "stdout_truncated": false,
+    "stdout_retained_sha256": "2ec5499e5675afa081dcd02fee97d6c674f7897950e0f254b12a8aa28222d058",
+    "stdout_sha256": "2ec5499e5675afa081dcd02fee97d6c674f7897950e0f254b12a8aa28222d058",
+    "raw_stderr_base64": "",
+    "stderr_bytes_observed": 0,
+    "stderr_bytes_retained": 0,
+    "stderr_complete": true,
+    "stderr_truncated": false,
+    "stderr_retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "producer": {
+    "schema_version": "document-modalities-ocr-producer-1.0",
+    "mode": "ocr",
+    "status": "ocr_extraction_completed",
+    "input_sha256": "cc4650978fafb0c6520ffc347d230b5553c2c564496421792e14760dc34ed24d",
+    "pretrained_ocr_page_attempt": true,
+    "pretrained_ocr_completion": true,
+    "recognizer_execution_observed": true,
+    "docling_vlm_calls": 0,
+    "labels_read_by_producer": false,
+    "clinical_qualification": false,
+    "target_laptop_or_runner_qualification": false,
+    "python": "3.12.16",
+    "network": {
+      "mechanism": "kernel-seccomp",
+      "denied_syscalls": [
+        "socket",
+        "socketpair",
+        "connect"
+      ],
+      "ipv4_and_ipv6_creation_probe": "EPERM",
+      "inherited_socket_fds": "none passed by supervisor"
+    },
+    "existing_extract_image_call_seconds": 0.5307393230004891,
+    "output": {
+      "filename": "ocr-text.txt",
+      "bytes": 52,
+      "sha256": "db2c4c337ca963dec6e9ea3d83c4bcdd0a9c08672722e3d649fcb61f9144631c"
+    },
+    "extraction": {
+      "source_sha256": "cc4650978fafb0c6520ffc347d230b5553c2c564496421792e14760dc34ed24d",
+      "processed_sha256": "9b46a9a739fff5e7c407fa6e68e72739d1fd9a755e516729db0aa60b0b03dbda",
+      "transcript_sha256": "db2c4c337ca963dec6e9ea3d83c4bcdd0a9c08672722e3d649fcb61f9144631c",
+      "lines": [
+        {
+          "text": "(N cuperfluos pitcaukion fora Yeon Wa ho ottos (CAE:",
+          "confidence": 2.810791,
+          "bbox": [
+            0,
+            0,
+            1829,
+            163
+          ]
+        }
+      ],
+      "width": 1831,
+      "height": 163,
+      "rotation_degrees": 0.0,
+      "engine_version": "tesseract 5.5.0",
+      "source_width": 1831,
+      "source_height": 163,
+      "tsv_sha256": "41620df21fbdfaeab0803041ec0637e7f6d6b39d4b442274aa66eea3cebb8f1e",
+      "preprocessing_version": "thermal-local-mean-1.0",
+      "ocr_configuration": "--oem 1 --psm 6 -l eng",
+      "simulation": "none",
+      "parent_transcript_sha256": null
+    },
+    "geometry": {
+      "word_and_line_frame": "processed image, top-left pixel coordinates",
+      "source_size": [
+        1831,
+        163
+      ],
+      "processed_size": [
+        1831,
+        163
+      ],
+      "deskew_rotation_degrees": 0.0,
+      "preprocessing": "thermal-local-mean-1.0",
+      "source_to_processed_mapping": "Recorded existing preprocessing and dimensions; no inverse PDF/glyph projection asserted.",
+      "source_pixel_alignment_verified": false
+    },
+    "wall_seconds": 0.6257454329997927,
+    "peak_self_rss_bytes": 48332800,
+    "peak_child_rss_bytes": 27885568,
+    "rss_scope": "Separate process maxima including producer validation/imports; child maximum includes version probe and OCR child. Do not add self/child maxima.",
+    "wall_scope": "Whole producer including runtime verification/imports; existing_extract_image_call_seconds isolates the existing OCR seam.",
+    "cpu_user_seconds": 0.210385,
+    "cpu_system_seconds": 0.038564,
+    "child_cpu_user_seconds": 0.269447,
+    "child_cpu_system_seconds": 0.157949
+  },
+  "raw_output": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-079-00/ocr-text.txt",
+    "bytes": 52,
+    "sha256": "db2c4c337ca963dec6e9ea3d83c4bcdd0a9c08672722e3d649fcb61f9144631c",
+    "git_blob_sha": "f1037ad4a750751eee41731510514bed148963c9"
+  },
+  "error": null,
+  "character_fidelity": {
+    "reference_characters": 51,
+    "reference_sha256": "6a4cf155146894e68d9b1a4f0f0d3c9f19c4af7976a22aa5ec8a65bdc41d3eb0",
+    "derived_sha256": "db2c4c337ca963dec6e9ea3d83c4bcdd0a9c08672722e3d649fcb61f9144631c",
+    "raw_exact": false,
+    "observed_character_edits": 23,
+    "all_slots_edits": 23,
+    "measurement_status": "scored",
+    "normalisation": "none",
+    "failure_policy": "Full reference length is the explicit failure-equivalent edit penalty; no observed fidelity is asserted for incomplete output.",
+    "derived_characters": 52
+  }
+}

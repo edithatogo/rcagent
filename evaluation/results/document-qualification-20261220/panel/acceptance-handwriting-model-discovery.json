@@ -1,0 +1,191 @@
+{
+  "schema_version": "independent-model-metadata-review-1.0",
+  "decision": "ACCEPT_METADATA_ONLY_HELD_CANDIDATE",
+  "reviewer": "/root/independent_review",
+  "reviewer_model_revision": null,
+  "reviewed_inputs": {
+    "discovery": "be187b989b0e4de84282b109ea426ee2cf87b4f8",
+    "previous_register": "d762df0f477c91ffe1a345916cf5d125378e65cf",
+    "current_register": "ace5e8ef77b6831640807ff570fa79dc2d622180"
+  },
+  "independent_primary_reads": {
+    "card": {
+      "uri": "hf://models/microsoft/trocr-small-handwritten@b4648cfa171985a6745f37ddd637e98c0da958ac/README.md",
+      "bytes": 2832,
+      "size": 2832,
+      "truncated": false,
+      "nextOffset": null
+    },
+    "tree": {
+      "revision": "b4648cfa171985a6745f37ddd637e98c0da958ac",
+      "returnedCount": 9,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      },
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 1175,
+          "oid": "6d34772f5ca361021038b404fb913ec8dc0b1a5a",
+          "lfs": false
+        },
+        {
+          "path": "README.md",
+          "size": 2832,
+          "oid": "3fb36eb516f0cdd19874ee0dde1bbb90f3a66a1f",
+          "lfs": false
+        },
+        {
+          "path": "config.json",
+          "size": 4211,
+          "oid": "1e12191191977ca7b70d39b8aa7ab10080c751d4",
+          "lfs": false
+        },
+        {
+          "path": "generation_config.json",
+          "size": 190,
+          "oid": "209d1d39a6767d115b4ebff7ba46fe9c1739e90e",
+          "lfs": false
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 272,
+          "oid": "8acdb9d2d64bc6a881a04d3682f2a696bce75492",
+          "lfs": false
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 245933041,
+          "oid": "50aa711ddf5bb06a0b269e5cd4e5f03323f58691",
+          "lfs": true
+        },
+        {
+          "path": "sentencepiece.bpe.model",
+          "size": 1356293,
+          "oid": "2988af09106cf46332ebaabaf0a6d7ef4319f69e",
+          "lfs": true
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 238,
+          "oid": "9c1c545f1d1782ef68980dd2da0d08c4608ba7a6",
+          "lfs": false
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 327,
+          "oid": "9fa50ec37ab9f93c5f9d90e65827d3af0d5d4043",
+          "lfs": false
+        }
+      ]
+    }
+  },
+  "register_delta": {
+    "before": 19,
+    "after": 20,
+    "unchanged_old_candidates": 18,
+    "modified_old_candidates": 1,
+    "new_candidates": 1,
+    "qualified_model_ids": [],
+    "details": [
+      {
+        "id": "paddleocr_vl_16",
+        "change": "modified",
+        "fields": [
+          {
+            "field": "runtime_notes",
+            "before": [
+              "The publisher Transformers example covers element recognition/spotting; its full-page pipeline is a different runtime.",
+              "Pin and review required model/processor code and dtype behavior before execution; no hosted inference or paid job is authorized."
+            ],
+            "after": [
+              "The publisher Transformers example covers element recognition/spotting; its full-page pipeline is a different runtime.",
+              "Pin and review required model/processor code and dtype behavior before execution; use only a separately frozen local/free-public-CPU plan, with no paid inference services."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "trocr_small_handwritten",
+        "change": "added",
+        "value": {
+          "candidate_id": "trocr_small_handwritten",
+          "priority": "conditional_handwritten_line_residual_after_rights_and_training_partition_admission",
+          "repo_id": "microsoft/trocr-small-handwritten",
+          "model_revision": "b4648cfa171985a6745f37ddd637e98c0da958ac",
+          "task_roles": [
+            "Single handwritten line OCR; scoped public research development comparison only after exact rights/runtime admission"
+          ],
+          "parameters": {
+            "observed_parameter_count": null,
+            "publisher_size_designation": "small"
+          },
+          "license": {
+            "id": null,
+            "source": "Pinned card/root tree do not identify a weight licence",
+            "rights_review_status": "held_unresolved_weight_licence"
+          },
+          "native_format": "PyTorch .bin; VisionEncoderDecoderModel",
+          "observed_artifacts": [
+            {
+              "filename": "pytorch_model.bin",
+              "size_bytes": 245933041,
+              "git_object_id": "50aa711ddf5bb06a0b269e5cd4e5f03323f58691",
+              "sha256": null,
+              "checksum_status": "publisher_file_metadata_only_no_payload_acquisition"
+            }
+          ],
+          "runtime_notes": [
+            "Requires the appropriate processor and VisionEncoderDecoderModel; no additional inference pipeline or runtime has been introduced.",
+            "Use only a separately frozen, admitted local/free-public-CPU plan; no paid inference services."
+          ],
+          "evidence_limits": [
+            "The pinned card discloses IAM fine-tuning; exact training line/writer membership is not verified.",
+            "Official split disjointness does not prove absence from this pretrained recognizer's training. No claim that all test lines overlap is made.",
+            "Single-line scope does not establish full-page handwriting, layout or clinical fidelity."
+          ],
+          "status": "held_rights_and_training_partition",
+          "inference_performed": false,
+          "weights_downloaded": false,
+          "actual_device_metrics": null,
+          "sources": [
+            "https://huggingface.co/microsoft/trocr-small-handwritten/blob/b4648cfa171985a6745f37ddd637e98c0da958ac/README.md"
+          ],
+          "publisher_card": {
+            "git_object_id": "3fb36eb516f0cdd19874ee0dde1bbb90f3a66a1f",
+            "bytes": 2832,
+            "revision": "b4648cfa171985a6745f37ddd637e98c0da958ac"
+          }
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "M-HAND-1",
+      "disposition": "closed_by_existing_hold",
+      "finding": "Pinned publisher card discloses IAM fine-tuning and single text-line intended scope but no exact training line/writer partition. No entire-test contamination or unseen-data claim is made."
+    },
+    {
+      "id": "M-HAND-2",
+      "disposition": "closed_by_existing_hold",
+      "finding": "Complete nine-file pinned tree and card have no declared weight licence. Code licensing is not imported as weight permission; all weight bytes/hash/runtime/inference remain unacquired/unqualified."
+    },
+    {
+      "id": "M-HAND-3",
+      "disposition": "accepted_metadata_clarification",
+      "finding": "PaddleOCR-VL runtime note now permits only an independently frozen admitted local/free-public-CPU plan, consistent with the user instruction, and excludes paid inference; no execution promotion."
+    }
+  ],
+  "abstentions": [
+    "No model execution, weights acquisition or runtime qualification",
+    "No licence legal opinion beyond stated absence/retained hold",
+    "No resolution of exact IAM training membership",
+    "No public handwriting experiment acceptance inferred",
+    "Full repository gate remains separately RED"
+  ],
+  "correlated_error_limits": [
+    "Independent card/tree reads use the same publisher and hosted repository metadata as the author; no weight payload hash or training-corpus audit is available."
+  ]
+}

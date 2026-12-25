@@ -1,0 +1,83 @@
+[
+  {
+    "name": "pytest",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_cognitive_autopsy_conditions.py",
+      "tests/test_faw09_d2_timeline.py",
+      "tests/test_faw09_independent_timeline.py",
+      "tests/test_faw10_d3_decision_view.py",
+      "--cov=tools.cognitive_autopsy_conditions",
+      "--cov-branch",
+      "--cov-report=term-missing",
+      "--cov-report=json:/tmp/rcagent-caw12-validation-20261220/followup/coverage.json",
+      "--cov-fail-under=90",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 11.608,
+    "log": "pytest.log",
+    "node_heap_mib": null
+  },
+  {
+    "name": "ruff",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/ruff",
+      "check",
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.017,
+    "log": "ruff.log",
+    "node_heap_mib": null
+  },
+  {
+    "name": "format",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/ruff",
+      "format",
+      "--check",
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.011,
+    "log": "format.log",
+    "node_heap_mib": null
+  },
+  {
+    "name": "ty",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/ty",
+      "check",
+      "--python",
+      "/tmp/rcagent-ca20-project-venv/bin/python",
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.147,
+    "log": "ty.log",
+    "node_heap_mib": null
+  },
+  {
+    "name": "basedpyright",
+    "command": [
+      "/tmp/rcagent-ca20-project-venv/bin/basedpyright",
+      "--pythonpath",
+      "/tmp/rcagent-ca20-project-venv/bin/python",
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "exit_code": 247,
+    "elapsed_seconds": 3.358,
+    "log": "basedpyright.log",
+    "node_heap_mib": 256
+  }
+]

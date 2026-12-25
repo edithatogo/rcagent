@@ -1,0 +1,62 @@
+[
+  {
+    "command": [
+      "/workspace/scratch/51363720efb5/venv/bin/ruff",
+      "check",
+      "tools/cognitive_autopsy_scoring.py",
+      "tests/test_cognitive_autopsy_scoring.py"
+    ],
+    "exit_code": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/workspace/scratch/51363720efb5/venv/bin/ruff",
+      "format",
+      "--check",
+      "tools/cognitive_autopsy_scoring.py",
+      "tests/test_cognitive_autopsy_scoring.py"
+    ],
+    "exit_code": 0,
+    "stdout": "2 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/workspace/scratch/51363720efb5/venv/bin/ty",
+      "check",
+      "--python",
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "tools/cognitive_autopsy_scoring.py",
+      "tests/test_cognitive_autopsy_scoring.py"
+    ],
+    "exit_code": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/workspace/scratch/51363720efb5/venv/bin/bandit",
+      "-q",
+      "-c",
+      "pyproject.toml",
+      "tools/cognitive_autopsy_scoring.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "[manager]\tWARNING\tTest in comment: reproducible is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: statistical is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: resampling is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: never is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: security is not a test name or id, ignoring\n"
+  },
+  {
+    "command": [
+      "/workspace/scratch/51363720efb5/venv/bin/vulture",
+      "tools/cognitive_autopsy_scoring.py",
+      "tests/test_cognitive_autopsy_scoring.py",
+      "--min-confidence",
+      "80"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

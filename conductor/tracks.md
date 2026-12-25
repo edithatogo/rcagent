@@ -11,11 +11,18 @@
 
 ### Current implementation and research
 
+The [20 December completion plan and Ponytail prompts](./reconciliation/20261220-remaining-track-plan.md)
+provide one assignment per active Track 12–20 and an optional legacy
+reconciliation. Tracks 12 and 14 are shown in progress below, consistent with
+their existing metadata and implementation evidence; this corrects stale
+not-started markers without accepting any unfinished package. Merging and
+integration remain with their existing owners.
+
 | Status | Track | GitHub | Scope |
 |---|---|---:|---|
-| [ ] | [12 Cognitive autopsy](./tracks/cognitive-autopsy_20261107/index.md) | [#116](https://github.com/edithatogo/rcagent/issues/116) | Canonical CA01–CA12 / CAW01–CAW25 scientific component programme; models remain unqualified |
+| [~] | [12 Cognitive autopsy](./tracks/cognitive-autopsy_20261107/index.md) | [#116](https://github.com/edithatogo/rcagent/issues/116) | Canonical CA01–CA12 / CAW01–CAW25 scientific component programme; models remain unqualified |
 | [~] | [13 Frontier assurance](./tracks/frontier-assurance_20261113/index.md) | [#125](https://github.com/edithatogo/rcagent/issues/125) | FAW06 and D0-D2 remain accepted; [FAW10/D3 accepted](./tracks/frontier-assurance_20261113/faw10-d3-acceptance-20261117.md) at 54c6755 with source and conformance checks; [D4 bounded software merged](./tracks/frontier-assurance_20261113/faw11-d4-infrastructure-acceptance-20261117.md) at e420392, PR #160 adds two conventional arms; generative and empirical qualification open; [D5 bounded synthetic software merged](./tracks/frontier-assurance_20261113/faw12-d5-bounded-acceptance-20261118.md) at 73d61b8; actual modalities and Checkpoint B open |
-| [ ] | [14 Death reviews](./tracks/death-review_20261113/index.md) | [#126](https://github.com/edithatogo/rcagent/issues/126) | NSW/Queensland mortality learning and death-review application profile |
+| [~] | [14 Death reviews](./tracks/death-review_20261113/index.md) | [#126](https://github.com/edithatogo/rcagent/issues/126) | NSW/Queensland mortality learning and death-review application profile |
 | [~] | [15 AcciMap](./tracks/accimap-workflow_20261116/index.md) | [#139](https://github.com/edithatogo/rcagent/issues/139) | PR #141 merged as 65ca2ba; bounded workflow/graph receipt retained; no clinical qualification |
 | [~] | [16 Queensland HEAPS](./tracks/qld-heaps-review_20261116/index.md) | [#140](https://github.com/edithatogo/rcagent/issues/140) | H4 bounded synthetic software received; H5 public-interface qualification merged through PR #154 as 9a1308c; H6 current local instruments and practice evaluation conditional |
 | [~] | [17 Decision models](./tracks/decision-models_20261116/index.md) | [#207](https://github.com/edithatogo/rcagent/issues/207) | DM01 received through PR #147; DM02 isolated contracts merged through PR #153; actual model/runtime acceptance remains open; later packages planned; no model qualification |
@@ -137,6 +144,6 @@ These tracks remain preserved historical work. Track 05 will reconcile their sch
 
 - **Superseded, not completed:** [Evaluation Data Collection](./tracks/eval-data-collection_20260225/index.md) — replaced by the per-condition historical run tracks; preserve its incomplete original artefacts.
 
-## [ ] Track 12: Cognitive Autopsy — HDC Research and Component Qualification
+## [~] Track 12: Cognitive Autopsy — HDC Research and Component Qualification
 
-[Track index](./tracks/cognitive-autopsy_20261107/index.md) · [GitHub #116](https://github.com/edithatogo/rcagent/issues/116). New prospective programme; existing HDC ethics confirmed by the owner. Exact snapshot, component implementation and model evaluation remain future work. Historical studies and negative evidence remain unchanged.
+[Track index](./tracks/cognitive-autopsy_20261107/index.md) · [GitHub #116](https://github.com/edithatogo/rcagent/issues/116). Scientific component programme in progress; existing HDC ethics are confirmed by the owner within their recorded scope. Bounded implementation and model-run evidence exists, while actual case-text/annotation admission and broader empirical qualification remain open. See the [20 December plan](./reconciliation/20261220-remaining-track-plan.md#track-12-cognitive-autopsy). Historical studies and negative evidence remain unchanged.

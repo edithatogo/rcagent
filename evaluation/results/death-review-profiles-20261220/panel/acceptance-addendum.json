@@ -1,0 +1,188 @@
+{
+  "schema_version": "death-review-agent-review-1.0",
+  "stage": "bounded_final_acceptance_addendum",
+  "recorded_local_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 298,
+  "track": "death-review_20261113",
+  "issue": 126,
+  "reviewer": {
+    "agent_id": "/root/contract_review",
+    "role": "acceptance",
+    "reviewer_kind": "AI engineering reviewer",
+    "exact_model_revision": null,
+    "exact_model_revision_status": "not independently exposed",
+    "candidate_code_authorship": false,
+    "candidate_test_authorship": false,
+    "prior_architecture_advice": true,
+    "peer_visibility": "Unblinded role-separated engineering review. Prior architecture advice, own earlier findings, integrator repair and execution reports, and final evidence-integrity/safety receipts were visible. No independent human or blinded clinical study is implied."
+  },
+  "supersession": {
+    "initial_receipt_blob": "f5691d33e5c5ffbd1512e47a7391d25f1fe45240",
+    "final_core_receipt_blob": "e3cfa8e537117525f786450868380f0b9ab0d241",
+    "scope": "Adds the final bounded test delta, inspected validation transcripts, and final evaluator development-only boundary. Preserves earlier findings and historical execution evidence; it does not relabel earlier runs as final-revision independent execution."
+  },
+  "exact_input": {
+    "commit": "22caef3e8318b3ebf32ca00091fbf5842476d0dd",
+    "tree": "16f4ee34dec34f5ad3bdb6b33feff7069383b673",
+    "parent_commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
+    "commit_and_tree_basis": "Independently fetched GitHub Git-commit metadata at the exact commit.",
+    "directly_fetched_file_blobs": {
+      "tools/death_review.py": "0e1ec902dfe1377be6b80a81abcf71c1fb296d7b",
+      "tools/death_review_evaluation.py": "460558a8dd475ef591571db6923f4b74883ef438",
+      "tests/test_death_review.py": "789c4b501934341439ffb566a1aabbf056796ee1",
+      "tests/test_death_review_evaluation.py": "67cc5b2624f7c3cb598d647c05a5ca99a2f9b1be",
+      "evaluation/results/death-review-20261220/evaluation.json": "489c091e2bd935fdbda76164f3d78188524ab9d0"
+    },
+    "previous_test_blob": "a290521910f2cdcd8110eda7728d53937cc7285b",
+    "previous_test_ref": "6c2a397340a79ed0567cfa0844b06674dd1f1a0c",
+    "whole_local_tree_identity_asserted": false
+  },
+  "method": {
+    "activity": "Read-only GitHub connector inspection of exact files, commit metadata, validation transcripts and peer receipts; bounded source/test comparison and evaluator control-flow review.",
+    "local_commands_run": [],
+    "local_tests_run": 0,
+    "code_or_branch_changes": false,
+    "artifact_action": "Create this standalone Git blob only; no tree, commit or ref mutation."
+  },
+  "test_delta": {
+    "affected_test": "test_hidden_source_mutation_preserves_packet_and_fingerprint",
+    "exact_changes": [
+      "Import settings alongside given from hypothesis.",
+      "Add two comments explaining the observed coverage-instrumented default deadline failure and retained finite bound.",
+      "Add @settings(deadline=1000) to the existing property test."
+    ],
+    "unchanged_by_exact_text_comparison": [
+      "Generated input alphabet and minimum/maximum sizes",
+      "Example count and property body",
+      "Source mutation and source-hash update",
+      "Packet-equality assertion",
+      "Health checks and other tests"
+    ],
+    "finite_limit_ms": 1000,
+    "prior_default_deadline_ms": 200,
+    "retained_failure_basis": {
+      "path": "evaluation/results/death-review-profiles-20261220/validation/property-full-instrumentation-failure.txt",
+      "blob": "e26a48a1ecdbf39e5be48eae0908c4f608088358",
+      "observed": "Hypothesis FlakyFailure reports the same suffix example taking 253.06 ms initially and 88.43 ms on replay against a 200 ms deadline.",
+      "final_summary": "1 failed in 8.88s",
+      "inference": "The retained failure is a runtime-deadline fluctuation, not a retained counterexample to packet equality. A finite larger deadline is a bounded adjustment; correctness assertions and input coverage are not reduced."
+    },
+    "acceptance": "Accepted within this synthetic correctness-test scope. This is not a performance benchmark pass."
+  },
+  "validation_transcripts": [
+    {
+      "path": "evaluation/results/death-review-profiles-20261220/validation/focused-full-instrumentation.txt",
+      "blob": "4caf99824a05f6cae0d14f13ea1e09232d3bd02e",
+      "observation": "49 passed in 30.63s",
+      "warning": "CoverageWarning: adapters.obs_chart_evidence was never imported.",
+      "status": "retained_integrator_stdout_inspected",
+      "attribution": "Integrator reports the final 36 packet and 13 evaluator tests with full-source coverage instrumentation, using diagnostic --cov-fail-under=0.",
+      "limitations": "This stdout file has no command line, exit code or source-identity manifest. Its Git blob is verified, but the reviewer did not independently execute it or bind its local filesystem to the complete remote tree. Coverage instrumentation does not establish repository coverage adequacy."
+    },
+    {
+      "path": "evaluation/results/death-review-profiles-20261220/validation/property-full-instrumentation-failure.txt",
+      "blob": "e26a48a1ecdbf39e5be48eae0908c4f608088358",
+      "observation": "Retains the pre-adjustment Hypothesis deadline fluctuation and failing summary.",
+      "status": "retained_failure_inspected"
+    },
+    {
+      "path": "evaluation/results/death-review-profiles-20261220/validation/full-validation-missing-dependency.txt",
+      "blob": "cf82ca0b8f45a8dd293e158970a081968d6a5e7c",
+      "observation": "Earlier full-validation attempt stopped at ty with two unresolved models_lang_decisions imports after Ruff check and format checks.",
+      "status": "retained_earlier_failure_inspected"
+    },
+    {
+      "path": "evaluation/results/death-review-profiles-20261220/validation/full-validation-interrupted.txt",
+      "blob": "6699cdec759b00da2eeb9ad1926446637fecccff",
+      "observed_completed_stages": [
+        "Ruff check passed",
+        "Ruff format check: 360 files already formatted",
+        "ty: all checks passed",
+        "basedpyright: 0 errors, 0 warnings, 0 notes",
+        "Strict typing baseline: 0 explicitly baselined legacy diagnostics",
+        "Security gate and vulture proceeded to subsequent stages; warning text remains retained",
+        "Gremlin source check: no gremlins found",
+        "Repository governance validation passed",
+        "Benchmark registry validation passed",
+        "Seven deterministic structural regression benchmark cases passed"
+      ],
+      "pytest_command_in_transcript": "/workspace/scratch/103a1fbe9378/rcagent/.venv/bin/python -m pytest --cov --cov-report=xml --cov-report=term-missing",
+      "runtime_in_transcript": {
+        "python": "3.12.16",
+        "pytest": "9.2.0",
+        "hypothesis": "6.170.28",
+        "pytest_cov": "7.1.0"
+      },
+      "collected_tests": 7146,
+      "observed_pytest_state": "Failure markers appear in test_accimap, test_blood_gas_clock_review, test_blood_gas_document, test_blood_gas_imaging and the then-unfixed death-review property. The transcript stops around halfway through the suite without a final test or coverage summary.",
+      "integrator_report": "Integrator reports interruption with exit 130 and identifies the Accimap/blood-gas failures as in unchanged broader code.",
+      "attribution_limits": "Exit 130 and unchanged-baseline attribution are integrator reports, not established by this truncated transcript or independently reproduced by this reviewer.",
+      "full_gate_pass": false
+    }
+  ],
+  "coverage_boundary": {
+    "integrator_reported_diagnostic_override": "--cov-fail-under=0",
+    "interpretation": "The override belongs to a focused diagnostic invocation. No repository coverage threshold/configuration change appears in the reviewed test delta, and the diagnostic result is not treated as a full coverage gate pass.",
+    "repository_coverage_pass_established": false,
+    "hosted_ci_pass_established": false
+  },
+  "evaluator_boundary": {
+    "source_blob": "460558a8dd475ef591571db6923f4b74883ef438",
+    "tests_blob": "67cc5b2624f7c3cb598d647c05a5ca99a2f9b1be",
+    "result_blob": "489c091e2bd935fdbda76164f3d78188524ab9d0",
+    "direct_static_observations": [
+      "The narrow packet-composition OSError branch returns a failed slot with null reference comparison and a fixed non-sensitive reason. The slot contributes to unscored_packet_cases.",
+      "The unavailable-dependency regression injects FileNotFoundError and requires all three failed slots and null comparisons to remain.",
+      "D1 full-source audits remain separate from D3 packet/classifier input. Existing regex and token/section methods use the same admitted D3 view.",
+      "Prediction coverage, abstentions and authored-label differences are retained; unattempted methods are explicit.",
+      "The frozen development receipt records three attempted cases in one declared construction family, zero model runs, no clinical qualification and no operational authority.",
+      "Clinician correction burden remains not_observed with zero observations and null time/correction values. Semantic material error rate remains null."
+    ],
+    "accepted_scope": "Bounded synthetic development accounting and disclosure boundary; no additional concrete acceptance finding identified.",
+    "exclusions": [
+      "Arbitrary-runtime-failure recovery guarantee",
+      "Independent semantic adjudication or a clinical holdout",
+      "Clinical severe-error prevalence, clinician correction burden or patient-benefit measurement",
+      "Clinical, policy, cultural, statutory, operational or privacy residual-risk authority"
+    ],
+    "peer_receipts_inspected": [
+      {
+        "role": "evidence_integrity",
+        "blob": "a4033ede86758a98453b4564e5fff3abf93c845d",
+        "reviewed_commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
+        "disposition": "no_open_evidence_integrity_findings_in_bounded_review",
+        "boundary": "Independent of candidate implementation authorship, unblinded agent review; full gate not established."
+      },
+      {
+        "role": "safety_privacy_engineering",
+        "blob": "db175656b749765016cc1a3df9a4ff1b0beb325e",
+        "reviewed_commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
+        "disposition": "no_open_static_safety_privacy_findings",
+        "boundary": "Independent of packet/evaluator implementation authorship; reviewer authored source-watch receipts. Full gate and operational/clinical qualification not established."
+      }
+    ],
+    "peer_input_binding": "Current fetched core, evaluator, evaluator tests and evaluation result blobs equal those named by the peer receipts. The later packet-test-only deadline change is assessed separately above."
+  },
+  "finding_status": {
+    "prior_acceptance_findings": "ACC-01, ACC-02 and ACC-03 remain closed; production composer blob is unchanged from the prior final acceptance receipt.",
+    "attributed_peer_empty_topic_finding": "Remains closed in the unchanged composer.",
+    "new_open_bounded_findings": [],
+    "unresolved_review_disagreements": []
+  },
+  "disposition": {
+    "recommendation": "no_open_bounded_acceptance_findings_full_gate_not_passed",
+    "rationale": "The exact test-only deadline adjustment is supported by a retained timing-flakiness failure and leaves input domains/assertions unchanged. The later focused transcript records 49 passing tests. The final evaluator's failure-accounting and development-only boundary are explicit. The repository-wide run was interrupted with visible failures and has no completed gate/coverage result.",
+    "appropriate_use": "Publish and integrate the reviewed synthetic engineering work with the exact validation limitations retained, subject to the receiving branch's required gates.",
+    "full_repository_pass": false,
+    "operational_or_clinical_qualification": false,
+    "merge_authorisation": false
+  },
+  "remaining_validation": [
+    "Receiving agents must retain and resolve or explicitly report the broader repository-gate failures and interruption; focused success does not clear that gate.",
+    "Retain exact focused command and local-to-remote file identity evidence in the integrator's final validation summary.",
+    "Mutation/profile work reported as in progress is not credited as passed in this addendum.",
+    "Any later substantive code, schema, fixture, policy-watch or dependency change requires appropriate revalidation."
+  ]
+}

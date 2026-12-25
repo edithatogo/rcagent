@@ -1,0 +1,38 @@
+{
+  "schema_version": "caw20-22-evidence-integrity-followup-1.0",
+  "reviewer": {
+    "class": "agent",
+    "role": "evidence-integrity",
+    "identity": "/root/support",
+    "model_revision": "not_exposed",
+    "author_of_scoring_code": false
+  },
+  "original_review_blob_sha": "e9b0f11c5e15425dfc0e58847419b12724cc6595",
+  "reviewed_revision": "c7753d0011033d2fc99d87717d0865477c16f649",
+  "reviewed_tree": "332f56d59e6ff98b1c5a06bcd513b855626c63cc",
+  "input_blobs": {
+    "tools/cognitive_autopsy_scoring.py": "94dcb70c6b6ac34e4ce1d2ddc700622f977c93e0",
+    "tests/test_cognitive_autopsy_scoring.py": "729a8f16eb2e0540867315c7c3e7b79a4bf32347",
+    "conductor/research/cognitive-autopsy/caw20-22-scoring-contract.md": "ae6836661ed3e0e84de8726ea409685dc5974e9e"
+  },
+  "instructions": "Review additive separate support/material-error counts without changing the paired endpoint or original denominator; preserve original findings and execution limits.",
+  "method": "Exact source/test/contract retrieval and code comparison; no reviewer-executed tests.",
+  "observations": [
+    "Scoring source outside _Score/_score/_metrics is byte-identical to reviewed e4cc99f witness correction.",
+    "Supported, contradicted and insufficient claims are counted separately over retained/completed claim sets.",
+    "Unsupported-attribution and misleading-learning flags are counted separately; their union remains the original single material-claim-error count.",
+    "Dataclass field ordering and positional construction match. The adverse property and family bootstrap are unchanged.",
+    "New regression has one pure misleading-learning claim and one claim with both categories; expected union count remains2 rather than3."
+  ],
+  "outside_scoring_block_unchanged": true,
+  "findings": [],
+  "disagreement": [],
+  "abstentions": [
+    "Runtime validation and strict checks on this exact successor remain separate; prior52-test/coverage results cannot automatically be assigned to the changed source.",
+    "Scientific and clinical validity, empirical calibration and natural-error provenance."
+  ],
+  "disposition": "No remaining static evidence-integrity finding. Exact-head execution/strict gates still required.",
+  "limitations": [
+    "Agent review is susceptible to correlated errors; no human-independent or clinical validation claim."
+  ]
+}
