@@ -1,0 +1,246 @@
+{
+  "schema_version": "death-review-agent-review-1.0",
+  "review_id": "death-review-20261220-safety-privacy-final",
+  "phase": "bounded_final_static_review",
+  "role": "safety_privacy_engineering",
+  "reviewer": {
+    "class": "agent",
+    "task": "/root/policy_sources",
+    "exact_model_revision": null,
+    "exact_model_revision_status": "not_exposed",
+    "authored_inputs": [
+      "conductor/research/death-review/policy-watch-20261220.json",
+      "conductor/research/death-review/policy-watch-20261220.md"
+    ],
+    "independence": "Independent of packet/evaluator/schema/fixture/test implementation authorship only. Source receipts were authored by this reviewer and require the evidence-integrity role's separate review. Agent agreement is not human independence."
+  },
+  "date": {
+    "local_date": "2026-12-20",
+    "timezone": "Australia/Brisbane",
+    "exact_review_timestamp": null
+  },
+  "repository": "edithatogo/rcagent",
+  "pull_request": 298,
+  "initial_review": {
+    "git_blob": "eb0f2344659eedfbbedc14827f043a7b101f31ba",
+    "input_commit": "5d9ac5281feca89681e5174b285f12593e6e6853",
+    "disposition": "request_changes",
+    "historical_findings_preserved": true
+  },
+  "input_revision": {
+    "commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
+    "tree": "3fbc885b97eaa35f5b62dbb021517ee968359e0d",
+    "commit_verification": "GitHub fetch_commit and get_pr_info; reviewed files fetched at this exact ref.",
+    "tree_verification": "Supplied by integrator; connector commit payload did not expose tree.",
+    "publication_state_observed": "draft_open_unmerged",
+    "intermediate_checked_commit": "6c2a397340a79ed0567cfa0844b06674dd1f1a0c"
+  },
+  "instructions": [
+    "Boundedly review initial finding repairs, action output isolation, the evaluator's safety/privacy boundary and actual versus claimed evidence.",
+    "Preserve source authorship disclosure and exact revisions. Use Ponytail full and existing repository review boundaries.",
+    "Create durable review blob objects only; no branch/ref changes, merges, protection changes or private data.",
+    "Do not accept clinical, policy, cultural or privacy residual risk."
+  ],
+  "reviewed_inputs": [
+    {
+      "path": "tools/death_review.py",
+      "git_blob": "0e1ec902dfe1377be6b80a81abcf71c1fb296d7b",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "tools/death_review_evaluation.py",
+      "git_blob": "460558a8dd475ef591571db6923f4b74883ef438",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "tests/test_death_review.py",
+      "git_blob": "a290521910f2cdcd8110eda7728d53937cc7285b",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "tests/test_death_review_evaluation.py",
+      "git_blob": "67cc5b2624f7c3cb598d647c05a5ca99a2f9b1be",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "conductor/schemas/death-review-profile.schema.json",
+      "git_blob": "7471430b840d2461ca8ceb2664b875143d5aa935",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "tests/fixtures/death-review/profile-cases.json",
+      "git_blob": "691dc75faa802a65533923c0940d1f429283d4ae",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "conductor/research/death-review/packet-contract.md",
+      "git_blob": "e5cfd2e52adf54cb26e2555a0444b6b5d79daec8",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "conductor/research/death-review/evaluation-preparation-20261220.json",
+      "git_blob": "65fd3a2c9b2372977f8fe0fa4e001631b6263b8c",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "conductor/research/death-review/sources.json",
+      "git_blob": "ab8c5f464b7932366435677ec9e274d38f4af01e",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "conductor/research/death-review/policy-watch-20261220.json",
+      "git_blob": "6731c0b2bcf19fb09aa2efc4dfe08e3843450cc6",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "conductor/research/death-review/policy-watch-20261220.md",
+      "git_blob": "a752f99fc675eb202ce1b714161eccec7ce89769",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "evaluation/results/death-review-20261220/evaluation.json",
+      "git_blob": "489c091e2bd935fdbda76164f3d78188524ab9d0",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    },
+    {
+      "path": "evaluation/results/death-review-20261220/tdd-evaluation-history.txt",
+      "git_blob": "017b3ed4c28e5bfe76947f3490579589e0e26d39",
+      "ref": "bab92222a69d620cbf3dcd5e10a88241e66ab198"
+    }
+  ],
+  "additional_dependency_inspection": [
+    {
+      "path": "tools/faw11_d4_comparison.py",
+      "git_blob": "7a31b15266e7f0bba64348e00e2ae3e5a3b9c0b2",
+      "ref": "6c2a397340a79ed0567cfa0844b06674dd1f1a0c",
+      "inspection": "make_view, _make_view and regex_predictions"
+    },
+    {
+      "path": "tools/faw11_b1_evaluation.py",
+      "git_blob": "c95451794d1e4e57970d03ff9e0ef04226eaa60f",
+      "ref": "6c2a397340a79ed0567cfa0844b06674dd1f1a0c",
+      "inspection": "context_predictions"
+    },
+    {
+      "path": "tools/faw08_d1_extraction.py",
+      "git_blob": "d955035f90d4dff8254799229dc600afea7fdd52",
+      "ref": "6c2a397340a79ed0567cfa0844b06674dd1f1a0c",
+      "inspection": "extract_case"
+    }
+  ],
+  "method": "Read-only static code/schema/fixture/control-flow review plus inspection of published evaluation and TDD receipts; no local execution by this reviewer.",
+  "findings_disposition": [
+    {
+      "id": "SP-01",
+      "initial_priority": "P2",
+      "status": "resolved_by_static_inspection",
+      "evidence": [
+        "tools/death_review.py:232-243 uses no_caller_linked_evidence for empty topic inventories.",
+        "tests/test_death_review.py:313-321 preserves the admitted culture event while omitting its topic link.",
+        "packet-contract.md states explicitly that an empty topic inventory does not establish documentary absence."
+      ],
+      "limits": "Regression code inspected; reviewer did not execute it."
+    },
+    {
+      "id": "SP-02",
+      "initial_priority": "P2",
+      "status": "resolved_by_static_inspection",
+      "evidence": [
+        "tools/death_review.py:134-186 retains registered_observation and latest_watch_observation separately.",
+        "The complete dated watch is fingerprinted; observation date/timezone and jurisdiction-relevant exact missing-source records are projected.",
+        "Route applicability and responsible authority remain unresolved; route deadlines/decisions remain null.",
+        "tests/test_death_review.py:259-296 checks retained form dates, Queensland effective-date conflict, source gaps and NSW unresolved applicability.",
+        "Historical sources.json and both dated source receipt blobs are unchanged."
+      ],
+      "limits": "Source projection reviewed independently; this reviewer does not independently attest the authored source observations."
+    },
+    {
+      "id": "SP-03",
+      "initial_priority": "P2",
+      "status": "integrator_identified_gap_resolved_by_static_inspection",
+      "evidence": [
+        "The intermediate evaluator allowed an OSError from packet source dependencies to interrupt all-attempt accounting.",
+        "tools/death_review_evaluation.py:178-183 now retains a failed packet slot with null comparison and a fixed non-sensitive reason.",
+        "tests/test_death_review_evaluation.py:188-203 checks three retained failed slots after the dependency failure.",
+        "The published TDD history retains the failing regression and later passing result."
+      ],
+      "limits": "No exception content is echoed. This narrowly covers expected packet dependency I/O failure; no arbitrary-runtime-failure guarantee is claimed."
+    }
+  ],
+  "additional_static_observations": [
+    "Action proposals are deep-copied; the regression confirms output list changes do not mutate caller input.",
+    "D3 remains the sole factual packet ingress. Source instruction text is inert JSON data, not executable instructions.",
+    "All visible family concerns, conflicting accounts, unknown times and withheld decision channels remain preserved.",
+    "The evaluator's D1 full-source audit is explicitly separate and never passed to the packet or classifiers.",
+    "Regex and token/section methods replay the same D3 view; prediction membership and view binding are checked.",
+    "Classification and packet reference differences are retained against authored development references; no semantic severe-error rate is inferred.",
+    "All cases remain development material in one declared construction family. Holdout, model, independent semantic verifier and clinician correction measurements remain unperformed.",
+    "No source retrieval, code inspection or synthetic result is promoted to case-specific policy applicability or clinical/operational authority."
+  ],
+  "observed_evaluation_receipt": {
+    "path": "evaluation/results/death-review-20261220/evaluation.json",
+    "git_blob": "489c091e2bd935fdbda76164f3d78188524ab9d0",
+    "receipt_fingerprint": "sha256:874be4ce4bc28267eb1e244278e8b88276088273f6905ea188b9a2166e64efbd",
+    "observation_basis": "Published receipt inspected through GitHub; totals below calculated directly from its records, not a reviewer rerun.",
+    "planned_cases": 3,
+    "attempted_cases": 3,
+    "declared_case_families": 1,
+    "unscored_packets": 0,
+    "completed_source_audits": 25,
+    "source_extraction_observations": 6,
+    "classifier_observations": {
+      "regex": {
+        "eligible": 22,
+        "covered": 22,
+        "abstentions": 0,
+        "reference_differences": 3,
+        "nonabstention_differences": 3
+      },
+      "token_section_context": {
+        "eligible": 22,
+        "covered": 11,
+        "abstentions": 11,
+        "reference_differences": 14,
+        "nonabstention_differences": 3
+      }
+    },
+    "omitted_inventory_concern_retained": "family-symptom is visible in D3 and reported as outside the supplied concern inventory.",
+    "clinical_qualification": "none",
+    "operational_authority": false,
+    "clinician_correction_burden": "not_observed",
+    "semantic_material_error_rate": null,
+    "interpretation": "Finite authored-label differences and abstentions are retained negative engineering results; they are not clinical error prevalence or patient benefit."
+  },
+  "execution_evidence": {
+    "reviewer_commands_run": [],
+    "reviewer_tests_run": 0,
+    "observed_published_history": {
+      "path": "evaluation/results/death-review-20261220/tdd-evaluation-history.txt",
+      "git_blob": "017b3ed4c28e5bfe76947f3490579589e0e26d39",
+      "raw_initial_failure": "ImportError during preimplementation test collection; exit 2.",
+      "later_results_reported_in_history": "13 evaluator tests passed in 3.07 seconds; scoped Ruff, ty and basedpyright clean; earlier missing-source and ENOSPC failures retained.",
+      "attribution": "Run history authored by evaluator lane; inspected by this reviewer, not independently executed."
+    },
+    "integrator_report": {
+      "packet_tests": "36 passed in 6.99 seconds.",
+      "scoped_static_checks": "Ruff, ty and basedpyright reported zero issues after typing repair.",
+      "attribution": "Collaboration report from /root; not a reviewer execution."
+    },
+    "full_gate": {
+      "pass_observed": false,
+      "status_at_review": "pending",
+      "reported_blocker": "Missing locked models_lang_decisions import; integrator resolving exact pinned dependency. No bypass or full-pass inference."
+    }
+  },
+  "disagreement": "Initial findings are resolved. No additional blocking static safety/privacy finding identified. The known evaluator I/O accounting issue was explicitly checked after repair. Negative classification results remain accepted as negative development evidence, not hidden or relabelled.",
+  "abstentions": [
+    "No independent source-authorship attestation.",
+    "No independent test execution or complete full-validation pass attestation.",
+    "No clinical validation, clinician burden measurement, policy applicability, cultural authority, operational deployment approval or privacy residual-risk acceptance.",
+    "No third-party human independence claim or unexposed exact model revision."
+  ],
+  "static_disposition": "no_open_static_safety_privacy_findings",
+  "completion_disposition": "applicable_execution_and_integration_gates_pending",
+  "recommendation": "Retain this bounded static review and the initial findings for the three-role panel. Continue the unchanged applicable execution gates; this receipt is not a merge, release or deployment approval.",
+  "changes_made_by_reviewer": "Created only the authorized initial/final Git blob objects; no branch/ref, source registry or repository file mutation."
+}

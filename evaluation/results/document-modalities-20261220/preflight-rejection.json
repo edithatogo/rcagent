@@ -1,0 +1,149 @@
+{
+  "schema_version": "document-modalities-preflight-rejection-1.0",
+  "plan_blob": "8c94fcfefdbf73d90398750de470e8ec5bc318cc",
+  "protocol_blob": "24b49daeb804ad2093cfe08608ee162d6628b1cc",
+  "driver_blob": "694688fac07ba9265cfd6293286684205f312dc6",
+  "execution": {
+    "chunk_id": "3d55b6",
+    "wall_time_seconds": 0.820335976,
+    "exit_code": 1,
+    "original_token_count": 340,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/experiment.py\", line 690, in <module>\n    main()\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/experiment.py\", line 684, in main\n    execute(args.plan_sha256, args.protocol_sha256)\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/experiment.py\", line 351, in execute\n    inspection = run_document_batch(\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/8cc474556c72/rcagent/tools/document_run.py\", line 512, in run_document_batch\n    admitted = _plan(plan, expected_plan_fingerprint)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/8cc474556c72/rcagent/tools/document_run.py\", line 240, in _plan\n    artifacts = [_artifact(item) for item in _rows(row[\"artifacts\"], 64)]\n                 ^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/8cc474556c72/rcagent/tools/document_run.py\", line 195, in _artifact\n    \"bytes\": _integer(row[\"bytes\"], MAX_ARTIFACT_BYTES),\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/8cc474556c72/rcagent/tools/document_run.py\", line 175, in _integer\n    raise ValueError(ERROR)\nValueError: invalid synthetic document run plan\n"
+  },
+  "reason": "Existing document_run requires artifact byte count >=1; runtime/installed-runtime-verification.stderr.txt was retained empty and incorrectly listed as a direct execution artifact.",
+  "planned_attempts": 16,
+  "native_child_invocations": 0,
+  "ocr_recognizer_calls": 0,
+  "docling_vlm_calls": 0,
+  "all_slots": [
+    {
+      "id": "r1-native-prose-native-pdfium",
+      "case_id": "native-prose",
+      "arm": "native-pdfium",
+      "repeat": 1,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r1-native-prose-tesseract-psm6",
+      "case_id": "native-prose",
+      "arm": "tesseract-psm6",
+      "repeat": 1,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r1-image-only-native-pdfium",
+      "case_id": "image-only",
+      "arm": "native-pdfium",
+      "repeat": 1,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r1-image-only-tesseract-psm6",
+      "case_id": "image-only",
+      "arm": "tesseract-psm6",
+      "repeat": 1,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r1-mixed-page-native-pdfium",
+      "case_id": "mixed-page",
+      "arm": "native-pdfium",
+      "repeat": 1,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r1-mixed-page-tesseract-psm6",
+      "case_id": "mixed-page",
+      "arm": "tesseract-psm6",
+      "repeat": 1,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r1-literal-table-native-pdfium",
+      "case_id": "literal-table",
+      "arm": "native-pdfium",
+      "repeat": 1,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r1-literal-table-tesseract-psm6",
+      "case_id": "literal-table",
+      "arm": "tesseract-psm6",
+      "repeat": 1,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r2-native-prose-native-pdfium",
+      "case_id": "native-prose",
+      "arm": "native-pdfium",
+      "repeat": 2,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r2-native-prose-tesseract-psm6",
+      "case_id": "native-prose",
+      "arm": "tesseract-psm6",
+      "repeat": 2,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r2-image-only-native-pdfium",
+      "case_id": "image-only",
+      "arm": "native-pdfium",
+      "repeat": 2,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r2-image-only-tesseract-psm6",
+      "case_id": "image-only",
+      "arm": "tesseract-psm6",
+      "repeat": 2,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r2-mixed-page-native-pdfium",
+      "case_id": "mixed-page",
+      "arm": "native-pdfium",
+      "repeat": 2,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r2-mixed-page-tesseract-psm6",
+      "case_id": "mixed-page",
+      "arm": "tesseract-psm6",
+      "repeat": 2,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r2-literal-table-native-pdfium",
+      "case_id": "literal-table",
+      "arm": "native-pdfium",
+      "repeat": 2,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    },
+    {
+      "id": "r2-literal-table-tesseract-psm6",
+      "case_id": "literal-table",
+      "arm": "tesseract-psm6",
+      "repeat": 2,
+      "disposition": "not_attempted",
+      "reason": "plan rejected before run directory and children"
+    }
+  ],
+  "correction": "Retain original plan, protocol, initial source blob, and start. Create a distinct plan/run identity; include empty receipt identity in integrity inventory but exclude zero-byte receipts from document_run artifact list. No source, reference, preprocessing, model, or evaluator tuning."
+}

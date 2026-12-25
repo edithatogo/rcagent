@@ -1,0 +1,34 @@
+{
+  "schema_version": "iam-admission-tdd-1.0",
+  "metadata_red": {
+    "chunk_id": "56626a",
+    "wall_time_seconds": 0.090799493,
+    "exit_code": 1,
+    "original_token_count": 290,
+    "output": "test_audit_metadata (unittest.loader._FailedTest.test_audit_metadata) ... ERROR\n\n======================================================================\nERROR: test_audit_metadata (unittest.loader._FailedTest.test_audit_metadata)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_audit_metadata\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/test_audit_metadata.py\", line 4, in <module>\n    from audit_metadata import audit_splits, select_records\nModuleNotFoundError: No module named 'audit_metadata'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+  },
+  "metadata_green": {
+    "chunk_id": "4ad392",
+    "wall_time_seconds": 0.006727313,
+    "exit_code": 0,
+    "original_token_count": 206,
+    "output": "test_different_lines_and_forms_do_not_hide_same_writer (test_audit_metadata.AdmissionTests.test_different_lines_and_forms_do_not_hide_same_writer) ... ok\ntest_duplicate_split_ids_are_rejected (test_audit_metadata.AdmissionTests.test_duplicate_split_ids_are_rejected) ... ok\ntest_exact_reference_overlap_is_reported_separately (test_audit_metadata.AdmissionTests.test_exact_reference_overlap_is_reported_separately) ... ok\ntest_selection_is_first_writer_and_first_bounded_line (test_audit_metadata.AdmissionTests.test_selection_is_first_writer_and_first_bounded_line) ... ok\ntest_unknown_form_is_not_assigned_an_invented_writer (test_audit_metadata.AdmissionTests.test_unknown_form_is_not_assigned_an_invented_writer) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  "archive_bound_red": {
+    "chunk_id": "d04198",
+    "wall_time_seconds": 0.041388517,
+    "exit_code": 1,
+    "original_token_count": 284,
+    "output": "test_acquire_lines (unittest.loader._FailedTest.test_acquire_lines) ... ERROR\n\n======================================================================\nERROR: test_acquire_lines (unittest.loader._FailedTest.test_acquire_lines)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_acquire_lines\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/test_acquire_lines.py\", line 6, in <module>\n    from acquire_lines import DigestReader\nModuleNotFoundError: No module named 'acquire_lines'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+  },
+  "archive_bound_green": {
+    "chunk_id": "bc9fe7",
+    "wall_time_seconds": 0.106981873,
+    "exit_code": 0,
+    "original_token_count": 91,
+    "output": "test_complete_stream_identity_and_tail_are_preserved (test_acquire_lines.ArchiveBoundTests.test_complete_stream_identity_and_tail_are_preserved) ... ok\ntest_oversized_stream_is_rejected (test_acquire_lines.ArchiveBoundTests.test_oversized_stream_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+  },
+  "tests": 7,
+  "recognizer_calls": 0,
+  "scope": "Synthetic guard tests for split leakage, writer identity, deterministic selection and archive bounds. No real-image recognition."
+}

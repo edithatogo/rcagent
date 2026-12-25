@@ -1,0 +1,26 @@
+F/workspace/scratch/103a1fbe9378/rcagent/.venv/lib/python3.12/site-packages/coverage/inorout.py:561: CoverageWarning: Module adapters.obs_chart_evidence was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.2/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_hidden_source_mutation_preserves_packet_and_fingerprint _________
+  + Exception Group Traceback (most recent call last):
+  |   File "/workspace/scratch/103a1fbe9378/rcagent/tests/test_death_review.py", line 133, in test_hidden_source_mutation_preserves_packet_and_fingerprint
+  |     def test_hidden_source_mutation_preserves_packet_and_fingerprint(suffix: str) -> None:
+  |                    ^^^
+  | hypothesis.errors.FlakyFailure: Hypothesis test_hidden_source_mutation_preserves_packet_and_fingerprint(suffix=' y') produces unreliable results: Failed on the first call but did not on a subsequent one (1 sub-exception)
+  | Failing test case: test_hidden_source_mutation_preserves_packet_and_fingerprint(
+  |     suffix=' y',
+  | )
+  | Unreliable test timings! On an initial run, this test took 253.06ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 88.43 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/workspace/scratch/103a1fbe9378/rcagent/tests/test_death_review.py", line 133, in test_hidden_source_mutation_preserves_packet_and_fingerprint
+    |     def test_hidden_source_mutation_preserves_packet_and_fingerprint(suffix: str) -> None:
+    |                    ^^^^^^^^^
+    |   File "/workspace/scratch/103a1fbe9378/rcagent/.venv/lib/python3.12/site-packages/hypothesis/core.py", line 1045, in test
+    |     raise DeadlineExceeded(
+    | hypothesis.errors.DeadlineExceeded: Test took 253.06ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+    +------------------------------------
+=========================== short test summary info ============================
+FAILED tests/test_death_review.py::test_hidden_source_mutation_preserves_packet_and_fingerprint
+1 failed in 8.88s

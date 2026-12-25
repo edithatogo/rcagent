@@ -1,0 +1,726 @@
+{
+  "receipt_type": "public_source_reconciliation_observation_not_policy_acceptance",
+  "schema_version": "1.0",
+  "local_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "retrieval_timestamp": null,
+  "date_basis": "Client date only; no individual HTTP response clock established.",
+  "track": "death-review_20261113",
+  "issue": "https://github.com/edithatogo/rcagent/issues/126",
+  "base": {
+    "commit": "5cf637410cb8d9472d7f4075f3686ca180e93ed6",
+    "master": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+    "source_register": "conductor/research/death-review/sources.json",
+    "source_register_blob": "ab8c5f464b7932366435677ec9e274d38f4af01e",
+    "source_register_sha256": "08dafdc44504a8ee08d28f3496132e1dcba4517e29610dd12cb5ecd9e10b95d3"
+  },
+  "historical_receipts": [
+    "conductor/research/death-review/policy-watch-20261207.json",
+    "conductor/research/death-review/policy-watch-20261207-historical-nsw.json",
+    "conductor/reconciliation/20261209-nsw-disclosure-hold.json"
+  ],
+  "method": {
+    "provider": "ChatGPT web search/retrieval",
+    "operations": [
+      "system1_search_query",
+      "open",
+      "click",
+      "find"
+    ],
+    "scope": "Official issuers/programme owners. Provider text snapshots and selected PDF passages; not every page inspected.",
+    "current_source_bytes_sha256": null,
+    "source_bytes_redistributed": false,
+    "branded_templates_copied": false,
+    "private_records_processed": false,
+    "automated_policy_watch_executed": false,
+    "source_register_modified": false,
+    "jurisdiction_registry_modified": false
+  },
+  "authority": {
+    "automatic_policy_acceptance": false,
+    "executable_deadline_changes": false,
+    "case_specific_applicability_accepted": false,
+    "operational_qualification": false,
+    "clinical_validation": false,
+    "effect": "Source observations inform review questions only. Existing holds and independently supported rules unchanged. Authorised care, communication and escalation continue independently."
+  },
+  "observations": [
+    {
+      "id": "NSW-IM",
+      "issuer": "NSW Health",
+      "document": "PD2026_036",
+      "title": "Incident Management",
+      "version": {
+        "publication": "2026-11-09",
+        "review": "2031-11-09",
+        "status": "Active",
+        "replaces": [
+          "PD2020_047"
+        ],
+        "pages": 64
+      },
+      "urls": [
+        "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_036.pdf"
+      ],
+      "refs": [
+        "turn258809599view0",
+        "turn105656617view3",
+        "turn636320267view2",
+        "turn636320267view3"
+      ],
+      "locators": [
+        "cover",
+        "revision history",
+        "contents",
+        "section 1.1",
+        "section 3.1.6, printed pages 23-24",
+        "Appendix B"
+      ],
+      "observed": "PDF text access recovered. Inspected SAER clock uses RIB Part A submission, calendar days and weekend/public-holiday adjustments.",
+      "unresolved": [
+        "Publication does not establish a separate effective date or retrospective applicability.",
+        "Current bytes not captured; equivalence with the retained 1 December hash unestablished.",
+        "Historical locators 3.9/3.11 differ from accessed section 3.1.6; retain without inferring a policy amendment."
+      ]
+    },
+    {
+      "id": "NSW-IM-UPDATES",
+      "issuer": "Clinical Excellence Commission",
+      "document": null,
+      "title": "Updates to incident management",
+      "version": {
+        "policy_publication": "2026-11-09",
+        "page_revision": null
+      },
+      "urls": [
+        "https://cec.health.nsw.gov.au/incident-management/policy/updates"
+      ],
+      "refs": [
+        "turn258809599view2"
+      ],
+      "locators": [
+        "Timeframes",
+        "SAER addendum process",
+        "Extensions to SAER timeframes"
+      ],
+      "observed": "Issuer identifies PD2026_036. Addendum/extension references use 3.19/3.10, while the accessed PDF contents use 3.1.9/3.1.10.",
+      "unresolved": [
+        "Prior PDS index date/status conflict remains historical evidence; its cause was not established.",
+        "Guidance does not prove local implementation or event-time applicability."
+      ]
+    },
+    {
+      "id": "NSW-OD",
+      "issuer": "NSW Health / Clinical Excellence Commission",
+      "document": "PD2026_053",
+      "title": "Open Disclosure",
+      "version": {
+        "publication_reported_by_issuer": "2026-11-09",
+        "effective": null,
+        "review": null,
+        "replacement_verified": null
+      },
+      "urls": [
+        "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_053.pdf",
+        "https://cec.health.nsw.gov.au/incident-management/open-disclosure/updates"
+      ],
+      "refs": [
+        "turn258809599view1",
+        "turn656824061view1"
+      ],
+      "locators": [
+        "CEC updates introduction and terminology"
+      ],
+      "observed": "PDF retrieval failed; CEC describes initial/facilitated disclosure terminology.",
+      "unresolved": [
+        "Full directive, replacement statement, effective arrangements, roles and timing unverified.",
+        "Existing source-verification hold retained; no legacy PD2023_034 deadline carried forward."
+      ]
+    },
+    {
+      "id": "NSW-DS",
+      "issuer": "Clinical Excellence Commission",
+      "document": null,
+      "title": "Death Screening and Database Project",
+      "version": {
+        "tool": null,
+        "completion_guideline": null,
+        "page_revision": null
+      },
+      "urls": [
+        "https://cec.health.nsw.gov.au/improving-practice-and-culture/end-of-life/death-screening-and-database-project"
+      ],
+      "refs": [
+        "turn356697154view0"
+      ],
+      "locators": [
+        "Death Screening and Review Tools",
+        "Death Review Database"
+      ],
+      "observed": "Overview identifies the Admitted Patient Death Screening Tool, completion guidance and intranet database without a controlled instrument version.",
+      "unresolved": [
+        "Applicable tool, completion/data-definition guidance and local approval remain unavailable."
+      ]
+    },
+    {
+      "id": "NSW-MM",
+      "issuer": "Clinical Excellence Commission",
+      "document": "SHPN (CEC) 200272",
+      "title": "Guidelines for Conducting and Reporting Morbidity and Mortality/Clinical Review Meetings",
+      "version": {
+        "publication": "2020-09",
+        "precision": "month",
+        "pages": 29
+      },
+      "urls": [
+        "https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/602697/Guidelines-for-Conducting-and-Reporting-Morbidity-and-Mortality.pdf",
+        "https://cec.health.nsw.gov.au/improving-practice-and-culture/evaluate/morbidity-mortality-meetings"
+      ],
+      "refs": [
+        "turn356697154view1",
+        "turn105656617view1"
+      ],
+      "locators": [
+        "PDF cover/copyright/contents",
+        "landing page six guiding principles"
+      ],
+      "observed": "Retrieved landing links the September 2020 guideline, cognitive-autopsy appendix and QIDS M&M support.",
+      "unresolved": [
+        "Older policy citations require independent verification. No mandatory local agenda/template inferred; appendices not copied."
+      ]
+    },
+    {
+      "id": "NSW-MAT",
+      "issuer": "NSW Health",
+      "document": "PD2026_019",
+      "title": "Identifying and Reporting of Maternal Deaths in New South Wales",
+      "version": {
+        "publication": "2026-04-09",
+        "review": "2031-04-09",
+        "status": "Active",
+        "replaces": [
+          "PD2021_006"
+        ],
+        "pages": 8
+      },
+      "urls": [
+        "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_019.pdf"
+      ],
+      "refs": [
+        "turn356697154view3",
+        "turn105656617view2",
+        "turn677136464view1"
+      ],
+      "locators": [
+        "cover",
+        "section 1.3",
+        "sections 3.1-3.2"
+      ],
+      "observed": "Names CEC notification, MP SIR under CRAG and MMCG classification; describes MPMRC dissolution in June 2024.",
+      "unresolved": [
+        "Electronic notification/local screening versions unavailable.",
+        "Perinatal and incident-report programme names differ; do not silently equate destinations."
+      ]
+    },
+    {
+      "id": "NSW-PERI",
+      "issuer": "NSW Health",
+      "document": "PD2022_046",
+      "title": "Investigation, Review and Reporting of Perinatal Deaths",
+      "version": {
+        "publication": "2022-09-26",
+        "review": "2027-09-26",
+        "status": "Active",
+        "replaces": [
+          "PD2022_026"
+        ],
+        "pages": 11
+      },
+      "urls": [
+        "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2022_046.pdf"
+      ],
+      "refs": [
+        "turn283541029view0"
+      ],
+      "locators": [
+        "cover",
+        "section 4"
+      ],
+      "observed": "Cover still names PMRC under MPMRC; local multidisciplinary review described.",
+      "unresolved": [
+        "Reconcile destination with PD2026_019/current CEC routing; no replacement or updated local submission process established."
+      ]
+    },
+    {
+      "id": "NSW-CHASM",
+      "issuer": "Clinical Excellence Commission",
+      "document": "D26/25576",
+      "title": "CHASM Redesign Project update",
+      "version": {
+        "publication": "2026-11",
+        "precision": "month",
+        "pages": 3,
+        "scheduled_pilot": "2026-11-26"
+      },
+      "urls": [
+        "https://cec.health.nsw.gov.au/__data/assets/pdf_file/0005/1082867/CHASM-Information-Sheet-November-2026.pdf",
+        "https://cec.health.nsw.gov.au/incident-management/committees/chasm"
+      ],
+      "refs": [
+        "turn356697154view2",
+        "turn105656617view0",
+        "turn656824061view2"
+      ],
+      "locators": [
+        "pages 1-3"
+      ],
+      "observed": "Describes a QIDS pilot using August 2026 deaths and planned 2027 use; says notification criteria remain unchanged.",
+      "unresolved": [
+        "Scheduled pilot is not observed rollout or local activation.",
+        "Approved current form, sites and operative instructions unverified; no pilot turnaround installed as a general deadline."
+      ]
+    },
+    {
+      "id": "NSW-SCIDUA",
+      "issuer": "Clinical Excellence Commission",
+      "document": "SCIDUA",
+      "title": "Special Committee Investigating Deaths Under Anaesthesia",
+      "version": {
+        "page_revision": null,
+        "linked_form": "SMR010511",
+        "form_version": null
+      },
+      "urls": [
+        "https://cec.health.nsw.gov.au/incident-management/committees/scidua"
+      ],
+      "refs": [
+        "turn560990427view0"
+      ],
+      "locators": [
+        "Reporting and review process"
+      ],
+      "observed": "Programme describes anaesthesia/sedation death review and identifies SMR010511 with a CEC submission pathway.",
+      "unresolved": [
+        "Scope is a candidate referral question; current controlled form and legal/local applicability unqualified. No causal or reportability determination."
+      ]
+    },
+    {
+      "id": "NSW-VD",
+      "issuer": "NSW Health",
+      "document": "PD2023_014",
+      "title": "Verification of death and medical certificate of cause of death",
+      "version": {
+        "publication": "2023-07-06",
+        "review": "2028-07-06",
+        "status": "Active",
+        "pages": 14
+      },
+      "urls": [
+        "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2023_014.pdf"
+      ],
+      "refs": [
+        "turn566143470view2"
+      ],
+      "locators": [
+        "cover",
+        "policy statement"
+      ],
+      "observed": "Directive identity and cover status re-observed.",
+      "unresolved": [
+        "Practitioner eligibility, certification, cause of death and statutory decisions remain with authorised humans."
+      ]
+    },
+    {
+      "id": "NSW-COR",
+      "issuer": "NSW Health",
+      "document": "PD2024_036",
+      "title": "Coroners Cases and Coroners Act 2009",
+      "version": {
+        "publication": "2024-12-19",
+        "review": "2029-12-19",
+        "status": "Active",
+        "replaces": [
+          "PD2010_054",
+          "IB2010_058"
+        ],
+        "pages": 40
+      },
+      "urls": [
+        "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2024_036.pdf"
+      ],
+      "refs": [
+        "turn566143470view3"
+      ],
+      "locators": [
+        "cover",
+        "revision history"
+      ],
+      "observed": "Replacement identity re-observed; history names SMR010513 and SMR010510.",
+      "unresolved": [
+        "Legislation, eligibility and controlled forms require authorised verification; no reporting or privilege decision."
+      ]
+    },
+    {
+      "id": "QLD-PS",
+      "issuer": "Queensland Health",
+      "document": "QH-HSD-032",
+      "title": "Patient safety",
+      "version": {
+        "version": "6.0",
+        "effective": "2024-10-09",
+        "review": "2027-10-09",
+        "supersedes": "5.0"
+      },
+      "urls": [
+        "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety"
+      ],
+      "refs": [
+        "turn267070435view0",
+        "turn566143470view1"
+      ],
+      "locators": [
+        "header",
+        "scope",
+        "mandatory requirements",
+        "version control"
+      ],
+      "observed": "Version 6.0 and separate mandatory requirements remain identifiable despite the guideline's authorising-reference conflict.",
+      "unresolved": [
+        "Incident class, trigger and responsible human remain case-specific; a death is not automatically SAC1. Existing supported rules unchanged."
+      ]
+    },
+    {
+      "id": "QLD-CIM",
+      "issuer": "Queensland Health",
+      "document": "QH-HSDGDL-032-2",
+      "title": "Clinical incident management guideline",
+      "version": {
+        "version": "4.0",
+        "version_date": "2026-03-13",
+        "header_effective": "2024-07-01",
+        "section_6_effective": "2027-07-01",
+        "review": "2027-07-01",
+        "approval": "2024-05-02",
+        "page_updated": "2026-06-18",
+        "supersedes": "3.0"
+      },
+      "urls": [
+        "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management"
+      ],
+      "refs": [
+        "turn258809599view3",
+        "turn566143470view0"
+      ],
+      "locators": [
+        "header",
+        "sections 3.1.3, 3.2, 3.3, 4, 6, 7"
+      ],
+      "observed": "Effective-date conflict persists. Authorising label 033:2014 links to 032. Notification references are 032-4 in section 3.1.3 and 033-3:2014 in section 4.",
+      "unresolved": [
+        "No correction/effective-date choice inferred.",
+        "QHEPS analysis resources and local mortality/M&M instruments unavailable. No new clock enabled."
+      ]
+    },
+    {
+      "id": "QLD-PSN",
+      "issuer": "Queensland Health",
+      "document": "QH-HSDGDL-032-3:2013",
+      "title": "Patient safety notification system",
+      "version": {
+        "version": "3.0",
+        "effective": "2024-03-01",
+        "review": "2027-03-01",
+        "approval": "2024-02-27",
+        "supersedes": "2.0"
+      },
+      "urls": [
+        "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/patient-safety-notification-system"
+      ],
+      "refs": [
+        "turn267070435view1",
+        "turn677136464view2"
+      ],
+      "locators": [
+        "header",
+        "approval and implementation",
+        "version control"
+      ],
+      "observed": "Linked notification guideline identifies 032-3:2013, retaining the CIM reference discrepancy.",
+      "unresolved": [
+        "No local notification/escalation rule or deadline authorised."
+      ]
+    },
+    {
+      "id": "QLD-MP",
+      "issuer": "Clinical Excellence Queensland",
+      "document": "QMPQC",
+      "title": "Queensland Maternal and Perinatal Quality Council",
+      "version": {
+        "page_updated_open": "2026-07",
+        "page_updated_search": "2026-08",
+        "precision": "month"
+      },
+      "urls": [
+        "https://www.clinicalexcellence.qld.gov.au/committees-and-networks/quality-assurance-committees/queensland-maternal-and-perinatal-quality-council"
+      ],
+      "refs": [
+        "turn501513831search1",
+        "turn267070435view2"
+      ],
+      "locators": [
+        "maternal/perinatal reporting",
+        "page footer"
+      ],
+      "observed": "Separate maternal/perinatal routes; improvement opportunities are distinguished from proven preventability.",
+      "unresolved": [
+        "Open/search update months differ; live byte identity unestablished.",
+        "Exact local workflow and instrument editions require confirmation."
+      ]
+    },
+    {
+      "id": "QLD-MP-FORMS",
+      "issuer": "Queensland Maternal and Perinatal Quality Council",
+      "document": null,
+      "title": "National Maternal Death Report form; Australian Perinatal Mortality Clinical Audit Tool",
+      "version": {
+        "maternal_form": null,
+        "perinatal_tool": null,
+        "maternal_page_counts": [
+          44,
+          42
+        ],
+        "perinatal_pages": 35
+      },
+      "urls": [
+        "https://www.clinicalexcellence.qld.gov.au/__data/assets/pdf_file/0026/385451/maternal-death-notification.pdf",
+        "https://www.clinicalexcellence.qld.gov.au/__data/assets/pdf_file/0029/385454/australian-perinatal-mortality-clinical-audit-tool.pdf"
+      ],
+      "refs": [
+        "turn350830921view0",
+        "turn880221004view2",
+        "turn880221004view0"
+      ],
+      "locators": [
+        "official programme links",
+        "covers",
+        "version-label searches"
+      ],
+      "observed": "Public blank-form links/text accessible; no controlled edition established from selected inspection.",
+      "unresolved": [
+        "Maternal page counts differ between retrievals; no equivalence or new edition inferred.",
+        "Linked-only; no reproduced form, clinical record or statutory submission."
+      ]
+    },
+    {
+      "id": "QLD-ANA",
+      "issuer": "Clinical Excellence Queensland",
+      "document": "QPPAMRC",
+      "title": "Queensland Perioperative and Periprocedural Anaesthetic Mortality Review Committee",
+      "version": {
+        "page_updated": "2025-03",
+        "precision": "month",
+        "form_versions": null
+      },
+      "urls": [
+        "https://www.clinicalexcellence.qld.gov.au/committees-and-networks/quality-assurance-committees/queensland-perioperative-and-periprocedural-anaesthetic-mortality-review-committee"
+      ],
+      "refs": [
+        "turn267070435view3"
+      ],
+      "locators": [
+        "Reporting and reviewing anaesthetic deaths",
+        "page footer"
+      ],
+      "observed": "Online register described with QA1/QA2 alternatives and separate attribution/unassessable classifications.",
+      "unresolved": [
+        "Temporal eligibility is not causality/reportability. Register/local instrument editions unverified."
+      ]
+    },
+    {
+      "id": "QLD-PAED",
+      "issuer": "Children's Health Queensland",
+      "document": "QPQC",
+      "title": "Queensland Paediatric Quality Council",
+      "version": {
+        "page_revision": null,
+        "terms_of_reference": null
+      },
+      "urls": [
+        "https://www.childrens.health.qld.gov.au/for-health-professionals/committees-and-groups/queensland-paediatric-quality-council"
+      ],
+      "refs": [
+        "turn560990427view1",
+        "turn560990427view3"
+      ],
+      "locators": [
+        "Our role",
+        "Subcommittees"
+      ],
+      "observed": "Official page and CEQ register identify QPQC, with infant mortality and clinical incident subcommittees.",
+      "unresolved": [
+        "No mandatory case-referral criterion, controlled submission instrument, local destination or deadline inferred."
+      ]
+    },
+    {
+      "id": "QLD-QASM",
+      "issuer": "Royal Australasian College of Surgeons",
+      "document": "QASM",
+      "title": "Queensland Audit of Surgical Mortality",
+      "version": {
+        "page_revision": null,
+        "local_instrument": null
+      },
+      "urls": [
+        "https://www.surgeons.org/research-audit/surgical-mortality-audits/regional-audits/qasm",
+        "https://www.clinicalexcellence.qld.gov.au/committees-and-networks/quality-assurance-committees"
+      ],
+      "refs": [
+        "turn677136464view0",
+        "turn560990427view3"
+      ],
+      "locators": [
+        "programme description",
+        "CEQ committee register"
+      ],
+      "observed": "CEQ links RACS programme describing surgical-death peer review and feedback.",
+      "unresolved": [
+        "Operational inclusion, local submission and rights require confirmation; programme privilege does not attach to rcagent output."
+      ]
+    },
+    {
+      "id": "QLD-COR-FORM",
+      "issuer": "Coroners Court of Queensland",
+      "document": "Form 1A",
+      "title": "Medical practitioner report of death to a coroner",
+      "version": {
+        "version": "12",
+        "printed_date": "2024-12-10",
+        "pages": 4
+      },
+      "urls": [
+        "https://www.coronerscourt.qld.gov.au/__data/assets/pdf_file/0011/814799/form-1a-medical-practitioner-report-of-a-death-to-a-coroner-v12-pdf-version.pdf",
+        "https://www.coronerscourt.qld.gov.au/for-health-professionals"
+      ],
+      "refs": [
+        "turn560990427view2",
+        "turn880221004view1",
+        "turn880221004view4"
+      ],
+      "locators": [
+        "landing-page form link",
+        "PDF first-page version header"
+      ],
+      "observed": "Court link targets version 12 dated 10 December 2024, differing from the historical register's 1 July 2024 URL/date.",
+      "unresolved": [
+        "Prior form identity preserved; no byte comparison or universal replacement chronology established.",
+        "Eligibility/reportability/submission remain human decisions; form not copied."
+      ]
+    }
+  ],
+  "missing_sources": [
+    {
+      "id": "CHHHS-MORTALITY-INSTRUMENT",
+      "required": "Applicable CHHHS mortality/death-screening procedure, screening form and completion/data-definition guidance.",
+      "missing": [
+        "formal title",
+        "document ID",
+        "approved version",
+        "effective/review dates",
+        "approving authority",
+        "service scope"
+      ],
+      "effect": "Local screening conformity and operational qualification withheld."
+    },
+    {
+      "id": "CHHHS-MM-INSTRUMENT",
+      "required": "Approved CHHHS M&M/clinical-review terms of reference, selection/reporting instrument and action/effectiveness process.",
+      "missing": [
+        "controlled versions",
+        "accountable roles",
+        "local destinations",
+        "due-date authority"
+      ],
+      "effect": "Original synthetic discussion/action output only."
+    },
+    {
+      "id": "CHHHS-INCIDENT-PROCESS",
+      "required": "Approved CHHHS incident/disclosure/coronial processes and issuer clarification of QH-HSDGDL-032-2 conflicts.",
+      "missing": [
+        "controlled instruments",
+        "operative dates",
+        "authority reconciliation",
+        "trigger and delegation"
+      ],
+      "effect": "No new local obligation or unresolved guideline clock enabled."
+    },
+    {
+      "id": "NSW-SCREENING-INSTRUMENT",
+      "required": "Admitted Patient Death Screening Tool, completion guidelines and applicable QIDS Death Review data definitions.",
+      "missing": [
+        "current versions",
+        "organisation scope",
+        "approval/effective evidence"
+      ],
+      "effect": "Screening questions remain original software content."
+    },
+    {
+      "id": "NSW-OPEN-DISCLOSURE-DIRECTIVE",
+      "required": "Complete verified PD2026_053 and replacement/effective arrangements.",
+      "missing": [
+        "full directive",
+        "replacement statement",
+        "operative date",
+        "roles and timing"
+      ],
+      "effect": "Existing disclosure source-verification hold retained."
+    },
+    {
+      "id": "NSW-SPECIALTY-TRANSITIONS",
+      "required": "Approved CHASM/QIDS rollout instructions and reconciled CEC maternal/perinatal destinations.",
+      "missing": [
+        "actual rollout receipt",
+        "site applicability",
+        "controlled forms",
+        "current destination mapping"
+      ],
+      "effect": "Candidate concurrent routes only."
+    },
+    {
+      "id": "QLD-SPECIALTY-INSTRUMENTS",
+      "required": "Controlled QMPQC/QPPAMRC/QPQC/QASM instruments and applicable CHHHS referral instructions.",
+      "missing": [
+        "form editions",
+        "local authority",
+        "eligibility and receiving pathway"
+      ],
+      "effect": "Programme descriptions cannot qualify local completion."
+    },
+    {
+      "id": "CLINICAL-QUALIFICATION",
+      "required": "Approved clinical dataset/use authority, prespecified evaluation and qualified clinician observations for deployment.",
+      "missing": [
+        "data authority",
+        "controlled access",
+        "actual performance",
+        "clinician correction burden",
+        "operational approval"
+      ],
+      "effect": "Clinical/operational qualification remains conditional."
+    }
+  ],
+  "bounded_local_search": {
+    "queries": [
+      "site.cairns-hinterland.health.qld.gov.au mortality review morbidity mortality policy screening",
+      "site.cairns-hinterland.health.qld.gov.au \"mortality\" \"review\" policy",
+      "site.health.qld.gov.au \"Cairns\" \"Morbidity and Mortality\" procedure"
+    ],
+    "result": "No controlled CHHHS instrument identified. A public training/service description mentions meetings but supplies no governing instrument.",
+    "limit": "Bounded search is not proof of absence. No QHEPS/controlled clinical system accessed."
+  },
+  "work_package_disposition": {
+    "DR-01": "Selected text/replacement identity progressed; byte identity, transitions and applicability open.",
+    "DR-02": "Versions rechecked; QLD conflicts/local instruments unresolved.",
+    "DR-03": "Specialty routes/CHASM transition clarified; operative destinations conditional.",
+    "DR-20": "Prerequisites listed; clinical and operational qualification withheld."
+  }
+}

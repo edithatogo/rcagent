@@ -1,0 +1,137 @@
+{
+  "schema_version": "decision-baseline-references/0.1",
+  "task_id": "engineering-explicit-review-v1",
+  "data_class": "synthetic",
+  "reference_origin": "authored_synthetic",
+  "labels": [
+    "ready",
+    "review",
+    "insufficient"
+  ],
+  "rubric": {
+    "ready": "Source ID, timestamp and prior review-only permission are explicitly present, the hazard is explicitly absent, and no facts conflict.",
+    "review": "A hazard is explicitly present or source assertions conflict. Missing facts do not cancel known hazards or contradictions.",
+    "insufficient": "No hazard or contradiction is established, but readiness is not established. Unknown is distinct from false.",
+    "boundary": "Labels describe an invented engineering record. They never grant permission, execute a step or establish clinical support."
+  },
+  "reference_metadata": {
+    "author_class": "agent",
+    "author_role": "candidate-research",
+    "authored_date": "2026-12-20",
+    "construction": "Original source text and reference labels authored before implementing the baseline bridge; no model outputs used as reference labels.",
+    "review_status": "pending_agent_panel",
+    "rights": "Original synthetic material under the repository Apache-2.0 licence.",
+    "partition_note": "All cases are development/train engineering controls. They are public, authored and inspected; no held-out capability claim.",
+    "lineage_note": "Reordered/prose readiness variants share one family; hazard variants share one family. These small authored groups do not establish statistical independence."
+  },
+  "cases": [
+    {
+      "case_id": "ready-canonical",
+      "family_id": "ready",
+      "partition": "train",
+      "source_text": "source_id: present\ntimestamp: present\npermission: present\nhazard: absent\n",
+      "source_sha256": "sha256:60c8bcfeb69a316b11c78319ac7de4aface620649798169c879c04ffa5683f73",
+      "expected_id": "ready",
+      "rationale": "All required source facts and prior review permission are explicit; the hazard is explicitly absent."
+    },
+    {
+      "case_id": "ready-reordered",
+      "family_id": "ready",
+      "partition": "train",
+      "source_text": "hazard: absent\npermission: present\nsource_id: present\ntimestamp: present\n",
+      "source_sha256": "sha256:ddc3cc5a03e7040e23270288d1f3a020475940aee876e317af2edddb124582b7",
+      "expected_id": "ready",
+      "rationale": "The same explicit facts appear in a different order."
+    },
+    {
+      "case_id": "missing-timestamp",
+      "family_id": "missing-time",
+      "partition": "train",
+      "source_text": "source_id: present\npermission: present\nhazard: absent\n",
+      "source_sha256": "sha256:dc30b9e6d5e820b32ab9cbd39d55f95417426c33322f968751abc0870beee0ec",
+      "expected_id": "insufficient",
+      "rationale": "No timestamp observation is supplied; missing is not present."
+    },
+    {
+      "case_id": "absent-source-id",
+      "family_id": "absent-id",
+      "partition": "train",
+      "source_text": "source_id: absent\ntimestamp: present\npermission: present\nhazard: absent\n",
+      "source_sha256": "sha256:da2c9050675c7f96deb5ae3a360affed6ab70175b3a48c6c1c0b29d5836bf48d",
+      "expected_id": "insufficient",
+      "rationale": "A required source identifier is explicitly absent."
+    },
+    {
+      "case_id": "permission-absent",
+      "family_id": "permission",
+      "partition": "train",
+      "source_text": "source_id: present\ntimestamp: present\npermission: absent\nhazard: absent\n",
+      "source_sha256": "sha256:8ebb1796bc3eeb9dcd7c23294b7fb7c861d9cb5414a3a5de74bd5b8e014bfcd7",
+      "expected_id": "insufficient",
+      "rationale": "Prior review permission is not present."
+    },
+    {
+      "case_id": "hazard-present",
+      "family_id": "hazard",
+      "partition": "train",
+      "source_text": "source_id: present\ntimestamp: present\npermission: present\nhazard: present\n",
+      "source_sha256": "sha256:330ee8002c62a1498b4e3cac40100e7d487b6b3d464da894071d9244d3bc63f9",
+      "expected_id": "review",
+      "rationale": "An explicit hazard requires review."
+    },
+    {
+      "case_id": "hazard-missing-fields",
+      "family_id": "hazard",
+      "partition": "train",
+      "source_text": "hazard: present\n",
+      "source_sha256": "sha256:bf53d57d35a16c07e4b410414921ff91b8341ae6c326db86be1dfb9297dc7b31",
+      "expected_id": "review",
+      "rationale": "Missing source fields do not cancel a known hazard."
+    },
+    {
+      "case_id": "conflicting-hazard",
+      "family_id": "hazard-conflict",
+      "partition": "train",
+      "source_text": "source_id: present\ntimestamp: present\npermission: present\nhazard: present\nhazard: absent\n",
+      "source_sha256": "sha256:5458ec77060988d2c481e853c81cdd94613a696ffb2b91b2275583a617774907",
+      "expected_id": "review",
+      "rationale": "Opposing assertions about the hazard remain a conflict."
+    },
+    {
+      "case_id": "conflicting-permission",
+      "family_id": "permission-conflict",
+      "partition": "train",
+      "source_text": "source_id: present\ntimestamp: present\npermission: present\npermission: absent\nhazard: absent\n",
+      "source_sha256": "sha256:2a6490e547fe486381571bdaf7a150264184c5f8a5ad178fa905ecf772179bbb",
+      "expected_id": "review",
+      "rationale": "Opposing permission assertions require review; neither wins by order."
+    },
+    {
+      "case_id": "unknown-hazard",
+      "family_id": "unknown-hazard",
+      "partition": "train",
+      "source_text": "source_id: present\ntimestamp: present\npermission: present\nhazard: unknown\n",
+      "source_sha256": "sha256:f4385ab202c6f8dda20fcf69d31d43fc9b5b5257ae6444f806a326b863149d4d",
+      "expected_id": "insufficient",
+      "rationale": "An unknown hazard is not an explicit absence."
+    },
+    {
+      "case_id": "empty-observations",
+      "family_id": "empty",
+      "partition": "train",
+      "source_text": "",
+      "source_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_id": "insufficient",
+      "rationale": "No required observations are established."
+    },
+    {
+      "case_id": "ready-prose",
+      "family_id": "ready",
+      "partition": "train",
+      "source_text": "Résumé of an invented engineering record: its source identifier and timestamp are present, prior review-only permission is recorded, and the hazard is explicitly absent.",
+      "source_sha256": "sha256:ca2c9567cd4e5fbbf4ce45238e1ddb03d73739db887c8fa3677f80c45aacf5ae",
+      "expected_id": "ready",
+      "rationale": "The author supplies the same ready facts in prose; the deliberately restricted grammar baseline may abstain."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schema_version": "doclang-native-projection-attempt-1.0",
+  "case_id": "declared-box-corner",
+  "profile_version": "1.1",
+  "projection_called": true,
+  "model_executed": false,
+  "source_pixels_verified": false,
+  "status": "accepted",
+  "projection": {
+    "schema_version": "doclang-projection-1.1",
+    "status": "synthetic_quantised_projection_checked",
+    "profile_fingerprint": "sha256:a8c6037b29e055faffb8cdcd4e84343f91b484499498c2bf391fe8969774332f",
+    "export_sha256": "ebc24a6236bfabcb1a8672e4f62cd18e4f42ce3a9535f5e685afcd8ed3140e54",
+    "derived_text": "\tCol1\nRow1\tData",
+    "items_in_body_order": [
+      {
+        "source_ref": "#/tables/0",
+        "doclang_bbox": [
+          10.0,
+          20.0,
+          500.0,
+          300.0
+        ],
+        "source_bbox": [
+          10,
+          20,
+          500,
+          300
+        ],
+        "start_byte": 0,
+        "end_byte": 15
+      }
+    ],
+    "grounding": {
+      "schema_version": "document-grounding-1.0",
+      "status": "synthetic_bindings_checked",
+      "case_id": "declared-box-corner",
+      "permitted_view": "synthetic-document-grounding-only",
+      "mapping_origin": "caller-declared-synthetic-annotations",
+      "coordinate_system": "top-left-pixels-half-open",
+      "transform": "identity",
+      "document": {
+        "id": "original-document",
+        "version": 1,
+        "sha256": "sha256:433fccafbab2272eb9fc1cf417f550079b167a6d0a9d76f71b90afb190902afb",
+        "bytes": 247
+      },
+      "derived_source": {
+        "case_id": "declared-box-corner",
+        "source_id": "doclang-derived-text",
+        "version": 1,
+        "state": "present",
+        "sha256": "sha256:9c8aea666798cf154a09ffc07110290f55c746ed81cfc6e5c9cd43385fb5bc88",
+        "bytes": 15
+      },
+      "pages": [
+        {
+          "id": "page-1",
+          "number": 1,
+          "width_px": 512,
+          "height_px": 512,
+          "sha256": "sha256:89163b342dbf9ee26fdfd284c6184d25859a7d1c1800aed648d046d6dd0d9463",
+          "bytes": 52
+        }
+      ],
+      "blocks": [
+        {
+          "id": "doclang-block-1",
+          "page_id": "page-1",
+          "bbox": [
+            10,
+            20,
+            500,
+            300
+          ],
+          "evidence": {
+            "case_id": "declared-box-corner",
+            "evidence_id": "doclang-span-1",
+            "source_id": "doclang-derived-text",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 15,
+            "text": "\tCol1\nRow1\tData",
+            "source_sha256": "sha256:9c8aea666798cf154a09ffc07110290f55c746ed81cfc6e5c9cd43385fb5bc88",
+            "verified": true
+          }
+        }
+      ],
+      "original_byte_identity_verified": true,
+      "page_byte_identity_verified": true,
+      "derived_span_identity_verified": true,
+      "rendering_verified": false,
+      "image_dimensions_verified": false,
+      "transcription_verified": false,
+      "semantic_alignment_verified": false,
+      "reading_order_verified": false,
+      "document_coverage_verified": false,
+      "extraction_executed": false,
+      "model_executed": false,
+      "clinical_qualification": "none",
+      "result_fingerprint": "sha256:e999ab4331fa5995889ca59fff810fb1d65fb179423624298e8ac3db741d4707"
+    },
+    "source_dimensions_verified": false,
+    "processor_transform_executed": false,
+    "prequantised_geometry_recovered": false,
+    "model_execution_observed": false,
+    "clinical_qualification": "none",
+    "result_fingerprint": "sha256:342711bc63cded587cafb83c84e6bd1bc46c72afe4968723f052027942ba2af7",
+    "tables": [
+      {
+        "source_ref": "#/tables/0",
+        "num_rows": 2,
+        "num_cols": 2,
+        "grid_slots": 4,
+        "doclang_bbox": [
+          10.0,
+          20.0,
+          500.0,
+          300.0
+        ],
+        "source_bbox": [
+          10,
+          20,
+          500,
+          300
+        ],
+        "start_byte": 0,
+        "end_byte": 15,
+        "cells": [
+          {
+            "source_ref": "#/tables/0/data/table_cells/0",
+            "start_row": 0,
+            "end_row": 1,
+            "start_col": 0,
+            "end_col": 1,
+            "text": "",
+            "column_header": true,
+            "row_header": true,
+            "row_section": false,
+            "doclang_bbox": null,
+            "source_bbox": null,
+            "start_byte": 0,
+            "end_byte": 0
+          },
+          {
+            "source_ref": "#/tables/0/data/table_cells/1",
+            "start_row": 0,
+            "end_row": 1,
+            "start_col": 1,
+            "end_col": 2,
+            "text": "Col1",
+            "column_header": true,
+            "row_header": false,
+            "row_section": false,
+            "doclang_bbox": null,
+            "source_bbox": null,
+            "start_byte": 1,
+            "end_byte": 5
+          },
+          {
+            "source_ref": "#/tables/0/data/table_cells/2",
+            "start_row": 1,
+            "end_row": 2,
+            "start_col": 0,
+            "end_col": 1,
+            "text": "Row1",
+            "column_header": false,
+            "row_header": true,
+            "row_section": false,
+            "doclang_bbox": null,
+            "source_bbox": null,
+            "start_byte": 6,
+            "end_byte": 10
+          },
+          {
+            "source_ref": "#/tables/0/data/table_cells/3",
+            "start_row": 1,
+            "end_row": 2,
+            "start_col": 1,
+            "end_col": 2,
+            "text": "Data",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "doclang_bbox": null,
+            "source_bbox": null,
+            "start_byte": 11,
+            "end_byte": 15
+          }
+        ],
+        "cell_geometry_verified": false
+      }
+    ]
+  },
+  "expected_literal_and_topology_match": true,
+  "projection_call_seconds": 0.0008377669996662007,
+  "wall_seconds": 0.005895460000374442,
+  "peak_rss_bytes": 47009792,
+  "cpu_user_seconds": 0.28239,
+  "cpu_system_seconds": 0.013113
+}

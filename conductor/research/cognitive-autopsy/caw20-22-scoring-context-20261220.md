@@ -1,0 +1,11 @@
+# CAW20–22 scoring context — 20 December 2026
+
+Status: implementation in progress. Track 12 [issue #116](https://github.com/edithatogo/rcagent/issues/116); source base `d67809c75f63098746b282b7cbc45c784ffc74ee`.
+
+Read AGENTS.md, CONSTRAINTS.md, Conductor index/workflow, selected specification/plan/metadata/work packages, evaluation-design and verification-and-reuse before modification. The parent inspected current open PRs #289–291 and their file lists. Their frozen studies, concern trace and condition preparation remain untouched.
+
+Fit-gap: existing D3 admits source/recipient/cutoff views; D4 and cognitive_autopsy_comparison score supplied class/temporal predictions but do not score material omissions or verifier losses or resample family uncertainty. Reuse D3, evidence_core fingerprints, json_shapes, and standard-library counting/statistics. Add only the domain scoring consumer, tests, contract and evidence; no new dependency, inference engine, framework, runner or study execution. Source-linked inventories and separate output-bound ratings remain caller-declared synthetic references, never clinical truth. Missing documentary coverage does not prove omitted care.
+
+Frozen manifest binds every visible concern plus declared critical inventory, materiality rubric, family/slot IDs and bootstrap settings. Full attempt ledgers distinguish unassessed failures from documentary omissions. Natural/injected labels remain separate supplied provenance. Paired equal-family estimates resample families rather than variants, withholding intervals below two families and all population qualification.
+
+TDD: tests preceded implementation; initial pytest collection failed because the new module did not exist. An executor outage erased the first temporary worktree; the restored rerun then failed because the interpreter path had disappeared. The original import-failure observation is retained; no green run is claimed. Exact runnable evidence is retained with the final source. Own only new scoring files; shared plan/metadata and PRs #289–291 are integration-agent responsibilities. No merge or pruning. Rollback removes the new files; replace the adapter if an admitted shared scorer meets the same contract.

@@ -1,0 +1,146 @@
+{
+  "schema_version": "cognitive-autopsy-conditions-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "payload_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+  "payload_tree": "79143fb5b716e6d3d5c5ccceefe41274d2946210",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "source_files": [
+    {
+      "path": "tools/cognitive_autopsy_conditions.py",
+      "bytes": 20473,
+      "sha256": "994362e9112f83e58220f28ef4202acf1ee24372850e78522e5a01e60209671b"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_conditions.py",
+      "bytes": 26370,
+      "sha256": "bd40be06ba4938abf23941fe0ccc1443c904393b097f08752f1c787998afb699"
+    },
+    {
+      "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+      "bytes": 68269,
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "bytes": 7253,
+      "sha256": "48d630d0f766632bf7f5c81d2db2a70daa23e7e777beef83251f4cd76e392bce"
+    }
+  ],
+  "python_version": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "tool_versions": [
+    {
+      "distribution": "pytest",
+      "version": "9.2.0"
+    },
+    {
+      "distribution": "pytest-cov",
+      "version": "7.1.0"
+    },
+    {
+      "distribution": "coverage",
+      "version": "7.15.2"
+    },
+    {
+      "distribution": "hypothesis",
+      "version": "6.170.28"
+    },
+    {
+      "distribution": "ruff",
+      "version": "0.17.4"
+    },
+    {
+      "distribution": "ty",
+      "version": "0.0.108"
+    },
+    {
+      "distribution": "basedpyright",
+      "version": "1.40.2"
+    },
+    {
+      "distribution": "bandit",
+      "version": "1.9.4"
+    },
+    {
+      "distribution": "vulture",
+      "version": "2.16"
+    }
+  ],
+  "scope": "Synthetic A-view condition preparation and existing D2/D3 regression; no model experiment",
+  "manifest_fingerprint": "sha256:0155bd0ee34a64b5cf9e506b4966ff518f912b556dfe986ff40e2687fc228963",
+  "observed_preparation_fingerprint": "sha256:5d7f668e8f4c57021a7e206e72749b5e5b80c117f9972095a71fee55f07b058e",
+  "focused_new_tests": 87,
+  "related_regression_tests": 275,
+  "total_tests_passed": 362,
+  "new_module_coverage": {
+    "covered_lines": 267,
+    "num_statements": 285,
+    "percent_covered": 91.53318077803203,
+    "percent_covered_display": "92",
+    "missing_lines": 18,
+    "excluded_lines": 0,
+    "percent_statements_covered": 93.6842105263158,
+    "percent_statements_covered_display": "94",
+    "num_branches": 152,
+    "num_partial_branches": 19,
+    "covered_branches": 133,
+    "missing_branches": 19,
+    "percent_branches_covered": 87.5,
+    "percent_branches_covered_display": "88"
+  },
+  "validation_commands": "commands.json",
+  "typing_followup": {
+    "receipt": "basedpyright-bounded.json",
+    "log": "basedpyright-bounded.log",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "notes": 0,
+    "node_max_old_space_mib": 256,
+    "scope": [
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ]
+  },
+  "failed_typing_replay": {
+    "retained_in": "commands.json",
+    "exit_code": 247,
+    "diagnostics_returned": false,
+    "cause_established": false,
+    "disposition": "Retained failed process observation; same unchanged source and tests subsequently passed with a smaller bounded Node heap. No baseline or rule changed."
+  },
+  "development_findings": [
+    {
+      "finding": "Explicit unknown D2 aggregates were initially assumed to have status unknown.",
+      "observed_failure": "Test author observed first positive fixture failures; initial traceback was reported, not retained as a complete log.",
+      "resolution": "Use existing unresolved/explicit_unknown/no-windows contract; reject other unresolved clocks."
+    },
+    {
+      "finding": "Strict checker identified untyped dictionary narrowing and six redundant truth assertions in tests.",
+      "resolution": "Use existing is_object guard and explicit cutoff-preservation assertions; no suppressions or allowances."
+    },
+    {
+      "finding": "A-view equality alone can hide an unintended change to a later cue timestamp.",
+      "observation": "Identified by source review; no pre-fix failing execution claimed for the added regressions.",
+      "resolution": "Compare full cases with only one factor masked; regressions retain source-valid late-clock and same-time different-span drift."
+    }
+  ],
+  "planned_slots": 6,
+  "declared_families": 1,
+  "all_slot_statuses": "unattempted",
+  "model_calls": 0,
+  "model_loads": 0,
+  "session_cache_isolation_observed": false,
+  "clinical_capability_qualified": false,
+  "protected_integration_performed": false,
+  "hosted_full_matrix_status": "not assessed by implementation lane; receiving agents own it",
+  "review_status": "three explicit roles pending aggregate",
+  "limitations": [
+    "The data class is caller-declared, not a private-data detector or source-rights clearance.",
+    "Labels and source entitlements do not prove semantic valence, actual receipt, comprehension or clinical coherence.",
+    "All fixtures are authored development cases, not independent clinical samples or a held-out study.",
+    "The namespace ledger specifies a future executor contract; no runtime isolation is observed.",
+    "No B/C retrospective packet, model result, clinical score or prospective benefit is established."
+  ]
+}

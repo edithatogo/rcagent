@@ -1,0 +1,713 @@
+{
+  "schema_version": "document-loss-replay-result-1.0",
+  "plan_sha256": "f7b0ac94112342b67e7a5d851dbd1e5764d712c1c9e97ef7d8d5a11c3af73295",
+  "source_sha256": "e5695e1437a43ac30405259831cb43aeda720354abde8db3dcdfbc3b175d8da3",
+  "design": "Post-hoc replay of all six visible 13 December development pages, one authored style family; not new samples or inference.",
+  "text_view": "No normalization: exact UTF-8 literal reference field, retained native text bytes, and unchanged profile-1.0 projection text from retained Docling exports.",
+  "planned_pairs": 12,
+  "completed_pair_records": 12,
+  "new_extractions": 0,
+  "new_model_calls": 0,
+  "new_samples": 0,
+  "clinical_records": 0,
+  "all_frozen_inputs_unchanged_after_replay": true,
+  "summaries": {
+    "native-pdfium": {
+      "planned_pairs": 6,
+      "retained_pair_records": 6,
+      "scoring_completed": 6,
+      "unscorable_planned_pairs": 0,
+      "complete_comparison_denominator": true,
+      "features": {
+        "date": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "clock": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "quantity_value": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "unit": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "polarity": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "attribution": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "observations": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "contexts": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        }
+      },
+      "chronology": {
+        "reference_pairs": 0,
+        "retained_pairs": 0,
+        "lost_pairs": 0,
+        "unscorable_pairs": 0,
+        "certainty_changes": 0,
+        "introduced_pairs_on_scorable_comparisons": 0,
+        "introduced_pairs_unavailable_cases": 0,
+        "statuses": {
+          "no_reference_pairs": 6
+        },
+        "retention_fraction": null
+      },
+      "linkage": {
+        "reference": {
+          "statuses": {
+            "recognised": 4,
+            "partial": 2
+          },
+          "segment_statuses": {
+            "recognised": 4,
+            "partial": 2
+          },
+          "segment_reasons": {
+            "missing_event_clock": 1,
+            "clock_ambiguous": 1
+          }
+        },
+        "derived": {
+          "statuses": {
+            "abstained": 6
+          },
+          "segment_statuses": {
+            "abstained": 21
+          },
+          "segment_reasons": {
+            "unsupported_clause": 21
+          }
+        }
+      },
+      "exact_raw_text_cases": 0,
+      "reading_order": {
+        "True": 0,
+        "False": 0,
+        "None": 6
+      },
+      "reading_order_unavailable_reasons": {
+        "no_reference_contexts": 6
+      },
+      "downstream_statuses": {
+        "parsed": 6
+      },
+      "scoring_seconds": 0.006083239000190588
+    },
+    "docling-500m": {
+      "planned_pairs": 6,
+      "retained_pair_records": 6,
+      "scoring_completed": 6,
+      "unscorable_planned_pairs": 0,
+      "complete_comparison_denominator": true,
+      "features": {
+        "date": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "clock": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "quantity_value": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "unit": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "polarity": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "attribution": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "observations": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        },
+        "contexts": {
+          "reference": 0,
+          "derived": 0,
+          "retained": 0,
+          "lost": 0,
+          "introduced": 0,
+          "retention_fraction": null,
+          "reference_supported_cases": 0,
+          "reference_zero_cases": 6
+        }
+      },
+      "chronology": {
+        "reference_pairs": 0,
+        "retained_pairs": 0,
+        "lost_pairs": 0,
+        "unscorable_pairs": 0,
+        "certainty_changes": 0,
+        "introduced_pairs_on_scorable_comparisons": 0,
+        "introduced_pairs_unavailable_cases": 0,
+        "statuses": {
+          "no_reference_pairs": 6
+        },
+        "retention_fraction": null
+      },
+      "linkage": {
+        "reference": {
+          "statuses": {
+            "recognised": 4,
+            "partial": 2
+          },
+          "segment_statuses": {
+            "recognised": 4,
+            "partial": 2
+          },
+          "segment_reasons": {
+            "missing_event_clock": 1,
+            "clock_ambiguous": 1
+          }
+        },
+        "derived": {
+          "statuses": {
+            "abstained": 6
+          },
+          "segment_statuses": {
+            "abstained": 21
+          },
+          "segment_reasons": {
+            "unsupported_clause": 21
+          }
+        }
+      },
+      "exact_raw_text_cases": 0,
+      "reading_order": {
+        "True": 0,
+        "False": 0,
+        "None": 6
+      },
+      "reading_order_unavailable_reasons": {
+        "no_reference_contexts": 6
+      },
+      "downstream_statuses": {
+        "parsed": 6
+      },
+      "scoring_seconds": 0.006237547000182531
+    }
+  },
+  "historical_extraction_measurements": {
+    "source": "evaluation/results/document-timeline-pilot-20261213/observed/execution-summary.json",
+    "source_identity": {
+      "bytes": 9056,
+      "sha256": "11a79974c6c4187cb0a40c3a9b14836dd9f403bef843d7aa56ebe4c4e99db406",
+      "git_blob_sha": "baa2c4a4f7a1858fcc92f2e1777fc5fbffcc74a7"
+    },
+    "measured_on": "13 December historical extraction/inference/postprocessing processes",
+    "measurements_by_attempt": [
+      {
+        "attempt_id": "infer-affirmed-clocks",
+        "mode": "infer",
+        "status": "generation_completed",
+        "wall_seconds": 17.65058495499943,
+        "peak_rss_bytes": 3837829120,
+        "cpu_user_seconds": 35.806886,
+        "cpu_system_seconds": 4.251229,
+        "generated_tokens": 91,
+        "generation_seconds": 8.64702268399924,
+        "ended_with_eos": true,
+        "hit_output_budget": false
+      },
+      {
+        "attempt_id": "infer-negated-event",
+        "mode": "infer",
+        "status": "generation_completed",
+        "wall_seconds": 9.63163498600079,
+        "peak_rss_bytes": 3847909376,
+        "cpu_user_seconds": 19.140764,
+        "cpu_system_seconds": 3.967527,
+        "generated_tokens": 42,
+        "generation_seconds": 4.147234613999899,
+        "ended_with_eos": true,
+        "hit_output_budget": false
+      },
+      {
+        "attempt_id": "infer-recording-only",
+        "mode": "infer",
+        "status": "generation_completed",
+        "wall_seconds": 12.790729042999374,
+        "peak_rss_bytes": 3850125312,
+        "cpu_user_seconds": 29.752563,
+        "cpu_system_seconds": 4.125876,
+        "generated_tokens": 72,
+        "generation_seconds": 7.308927112000674,
+        "ended_with_eos": true,
+        "hit_output_budget": false
+      },
+      {
+        "attempt_id": "infer-two-column",
+        "mode": "infer",
+        "status": "generation_completed",
+        "wall_seconds": 16.07736412899976,
+        "peak_rss_bytes": 3847991296,
+        "cpu_user_seconds": 39.623461,
+        "cpu_system_seconds": 4.914682,
+        "generated_tokens": 109,
+        "generation_seconds": 10.441344003000268,
+        "ended_with_eos": true,
+        "hit_output_budget": false
+      },
+      {
+        "attempt_id": "infer-uncertain-clock",
+        "mode": "infer",
+        "status": "generation_completed",
+        "wall_seconds": 12.687036989998887,
+        "peak_rss_bytes": 3849916416,
+        "cpu_user_seconds": 29.746598,
+        "cpu_system_seconds": 3.887957,
+        "generated_tokens": 82,
+        "generation_seconds": 7.206224958999883,
+        "ended_with_eos": true,
+        "hit_output_budget": false
+      },
+      {
+        "attempt_id": "infer-unicode-planned",
+        "mode": "infer",
+        "status": "generation_completed",
+        "wall_seconds": 10.355912504999651,
+        "peak_rss_bytes": 3851603968,
+        "cpu_user_seconds": 21.4905,
+        "cpu_system_seconds": 4.5673449999999995,
+        "generated_tokens": 45,
+        "generation_seconds": 4.771748002000095,
+        "ended_with_eos": true,
+        "hit_output_budget": false
+      },
+      {
+        "attempt_id": "native-affirmed-clocks",
+        "mode": "native",
+        "status": "native_extraction_completed",
+        "wall_seconds": 0.03496009800073807,
+        "peak_rss_bytes": 32313344,
+        "cpu_user_seconds": 0.039682999999999996,
+        "cpu_system_seconds": 0.038706
+      },
+      {
+        "attempt_id": "native-negated-event",
+        "mode": "native",
+        "status": "native_extraction_completed",
+        "wall_seconds": 0.0262326629999734,
+        "peak_rss_bytes": 33984512,
+        "cpu_user_seconds": 0.043121,
+        "cpu_system_seconds": 0.011606
+      },
+      {
+        "attempt_id": "native-recording-only",
+        "mode": "native",
+        "status": "native_extraction_completed",
+        "wall_seconds": 0.021277492998706293,
+        "peak_rss_bytes": 35471360,
+        "cpu_user_seconds": 0.037977,
+        "cpu_system_seconds": 0.011505
+      },
+      {
+        "attempt_id": "native-two-column",
+        "mode": "native",
+        "status": "native_extraction_completed",
+        "wall_seconds": 0.02857466800014663,
+        "peak_rss_bytes": 35889152,
+        "cpu_user_seconds": 0.042447,
+        "cpu_system_seconds": 0.01849
+      },
+      {
+        "attempt_id": "native-uncertain-clock",
+        "mode": "native",
+        "status": "native_extraction_completed",
+        "wall_seconds": 0.030756145999475848,
+        "peak_rss_bytes": 35749888,
+        "cpu_user_seconds": 0.050145999999999996,
+        "cpu_system_seconds": 0.017072
+      },
+      {
+        "attempt_id": "native-unicode-planned",
+        "mode": "native",
+        "status": "native_extraction_completed",
+        "wall_seconds": 0.028331063000223367,
+        "peak_rss_bytes": 35885056,
+        "cpu_user_seconds": 0.062445999999999995,
+        "cpu_system_seconds": 0.008601
+      },
+      {
+        "attempt_id": "post-affirmed-clocks",
+        "mode": "post",
+        "status": "upstream_deserialization_completed",
+        "wall_seconds": 1.4673906980005995,
+        "peak_rss_bytes": 106647552,
+        "cpu_user_seconds": 1.5391460000000001,
+        "cpu_system_seconds": 0.140845
+      },
+      {
+        "attempt_id": "post-negated-event",
+        "mode": "post",
+        "status": "upstream_deserialization_completed",
+        "wall_seconds": 0.45828768799947284,
+        "peak_rss_bytes": 99983360,
+        "cpu_user_seconds": 0.73419,
+        "cpu_system_seconds": 0.072947
+      },
+      {
+        "attempt_id": "post-recording-only",
+        "mode": "post",
+        "status": "upstream_deserialization_completed",
+        "wall_seconds": 0.542290186000173,
+        "peak_rss_bytes": 99684352,
+        "cpu_user_seconds": 0.691816,
+        "cpu_system_seconds": 0.208291
+      },
+      {
+        "attempt_id": "post-two-column",
+        "mode": "post",
+        "status": "upstream_deserialization_completed",
+        "wall_seconds": 0.35962984600155323,
+        "peak_rss_bytes": 99975168,
+        "cpu_user_seconds": 0.6733009999999999,
+        "cpu_system_seconds": 0.03222
+      },
+      {
+        "attempt_id": "post-uncertain-clock",
+        "mode": "post",
+        "status": "upstream_deserialization_completed",
+        "wall_seconds": 0.40478454799995234,
+        "peak_rss_bytes": 100003840,
+        "cpu_user_seconds": 0.726995,
+        "cpu_system_seconds": 0.031617
+      },
+      {
+        "attempt_id": "post-unicode-planned",
+        "mode": "post",
+        "status": "upstream_deserialization_completed",
+        "wall_seconds": 0.45183617799921194,
+        "peak_rss_bytes": 99889152,
+        "cpu_user_seconds": 0.659536,
+        "cpu_system_seconds": 0.1399
+      }
+    ]
+  },
+  "current_replay_measurements": {
+    "runtime": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "executable": "/workspace/scratch/8cc474556c72/rcagent/.venv/bin/python",
+      "executable_identity": {
+        "bytes": 13363368,
+        "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+        "git_blob_sha": "fc1b02c448b9d7b4e425bb1b33437054a674e437"
+      },
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "jsonschema": "4.26.0"
+    },
+    "elapsed_seconds": 0.153548654999895,
+    "scoring_seconds": 0.012320786000373118,
+    "admission_projection_seconds": 0.006664848000582424,
+    "peak_process_rss_bytes": 44613632,
+    "scope": "One local replay process; timings are scoring/admission only, never extraction or target-device qualification. Total starts after preflight input verification and includes helper imports/output writing."
+  },
+  "limitations": [
+    "All six reference cases use Z-suffix ISO clocks, outside D1 clock recognition in the retained regression.",
+    "Each reference is one event clause; pairwise chronology may have no reference pairs.",
+    "Original pilot used whitespace collapse; this raw-text condition does not supersede or normalize that historical result.",
+    "No actual values/units/table/handwriting/scanned-page challenge is added.",
+    "Post-hoc visible development replay; prior outputs were known before this plan.",
+    "Zero feature/pair denominators are unavailable, not perfect preservation.",
+    "All returned D1 observations and D2 linkage/segment abstentions remain in the twelve per-pair receipts.",
+    "No character/whitespace/clock repair, no rerun, no new rights or modality admission, no clinical or hardware qualification."
+  ],
+  "output_inventory": [
+    {
+      "path": "affirmed-clocks--docling-500m.json",
+      "bytes": 42337,
+      "sha256": "75231923a087854f3329d62109bced4f25e0632e4a6051b9ef5432c7d8644e54",
+      "git_blob_sha": "898262a51c7968114ab36b825a556c1b9ec8f5e7"
+    },
+    {
+      "path": "affirmed-clocks--docling-500m.txt",
+      "bytes": 138,
+      "sha256": "91aea221bcd97547e34ea75306e75afbefc6c31f0f3a9b12f2f8e44c5f57ff96",
+      "git_blob_sha": "f027f358fe9f4312990ff0a780c1dfb604b8cf04"
+    },
+    {
+      "path": "affirmed-clocks--native-pdfium.json",
+      "bytes": 34873,
+      "sha256": "d3574a324fb9dbdb3c52832b8389befdaa38c5822d64bbb1d0c5124b628d4bf5",
+      "git_blob_sha": "e4288ab3af72d59ca14e093c3c3c263f4e10d2b8"
+    },
+    {
+      "path": "affirmed-clocks--native-pdfium.txt",
+      "bytes": 141,
+      "sha256": "eddc76c4492c9db782e1027e54581cf099bd58ab4e91f9c24f593c62fb1c81ec",
+      "git_blob_sha": "612367f0910fc2308b994173e9d6334068449074"
+    },
+    {
+      "path": "affirmed-clocks--reference.txt",
+      "bytes": 138,
+      "sha256": "fd8493a488ad21d493f42d87e54c95fc4c2b8e780d378a38ded918dcc95b62bb",
+      "git_blob_sha": "a3ba385ef4f2d8eeb11f55a1e9a7c40bf79f7357"
+    },
+    {
+      "path": "negated-event--docling-500m.json",
+      "bytes": 28503,
+      "sha256": "2d35e4bb6e52eabf2bdd388f7afc19016c6bc02faabff38f16dff355eef14d44",
+      "git_blob_sha": "f8b60345df7476cef4d523ac46257897bdbb7a42"
+    },
+    {
+      "path": "negated-event--docling-500m.txt",
+      "bytes": 55,
+      "sha256": "97cf7304009ad4779535c8cfda9adaa6e5244a3a8f8b7034195d3bc9ce6632d2",
+      "git_blob_sha": "02e9e437ae2d27073a122199cb344cc132a5eb85"
+    },
+    {
+      "path": "negated-event--native-pdfium.json",
+      "bytes": 23252,
+      "sha256": "d43ad73d723e9e1da33f689cb15001bbe724cc31c37de4063ac91c06d48509db",
+      "git_blob_sha": "da152e8700b591667473e9903ac508022a77f89a"
+    },
+    {
+      "path": "negated-event--native-pdfium.txt",
+      "bytes": 56,
+      "sha256": "39f300ecbd7c421cda322473aa39d2ba161f64a50118ccc3331a56aae963448f",
+      "git_blob_sha": "6fd4dda71b5a2de8a3b42b423e3be3b9c47895af"
+    },
+    {
+      "path": "negated-event--reference.txt",
+      "bytes": 55,
+      "sha256": "47b992dcd06b9bbff079403ebe19a0cd0a383ca2a2192ea3a1b46bc9df579acd",
+      "git_blob_sha": "84e36ef79e316018b8c60999117fcc86e853fddb"
+    },
+    {
+      "path": "recording-only--docling-500m.json",
+      "bytes": 36228,
+      "sha256": "12796bdaa51db2e8de0ab83caf73bdc498b28bac3fcf5190acc9a3edb92fe2a6",
+      "git_blob_sha": "3b9e91bf7eac57eb51fcff8f60ef5cdb684a7919"
+    },
+    {
+      "path": "recording-only--docling-500m.txt",
+      "bytes": 112,
+      "sha256": "7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+      "git_blob_sha": "966909f8396fabe9db6f7307f30cb9a33a65db41"
+    },
+    {
+      "path": "recording-only--native-pdfium.json",
+      "bytes": 29840,
+      "sha256": "7fb9a703b208953cb42d645d370ceae144818676ff32a2078ba0ad952bab5ebb",
+      "git_blob_sha": "0864d01f4eec73e4871f0af42b852c618acc2952"
+    },
+    {
+      "path": "recording-only--native-pdfium.txt",
+      "bytes": 114,
+      "sha256": "e36d3a80577a73d19a57dc214ce99f01bac668654370c2bceadedbefa4d10848",
+      "git_blob_sha": "fb0b924463c4f119f8bfc17a8252771edaab5af7"
+    },
+    {
+      "path": "recording-only--reference.txt",
+      "bytes": 112,
+      "sha256": "004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+      "git_blob_sha": "32603d46a0a5895b9798ca94914978754b18c290"
+    },
+    {
+      "path": "started.json",
+      "bytes": 168,
+      "sha256": "770af7ecdb19534c5872bd90a808c7ca3cd17eb877eb1b18282e350a3f69670d",
+      "git_blob_sha": "9179e5e72c59b8c321ae47477edc2717b07335bd"
+    },
+    {
+      "path": "two-column--docling-500m.json",
+      "bytes": 47031,
+      "sha256": "9a6159a86507fc5ab8c295fa66ee90265d222ed23c60bae1ace8ed8659207bc6",
+      "git_blob_sha": "47d05e5b04fad32afa457b29ca97795fc5b48114"
+    },
+    {
+      "path": "two-column--docling-500m.txt",
+      "bytes": 135,
+      "sha256": "13dfea83663fd62ed6e21912f6edbb970a197d5e291a082454c3bc660b663424",
+      "git_blob_sha": "22d2f26aac88e43ffaea9156d74db33406b0c8a4"
+    },
+    {
+      "path": "two-column--native-pdfium.json",
+      "bytes": 36558,
+      "sha256": "c653ff22c340ba0e29e5ad30b6bcd8607539448e85c4de1c5dd776b010917707",
+      "git_blob_sha": "6e4a701b63e8b3f18baedffda052a7e3d43e6950"
+    },
+    {
+      "path": "two-column--native-pdfium.txt",
+      "bytes": 141,
+      "sha256": "2e1b86c789354ca08ea5f7dcf201170412b90606249f5c09a63aa82702a9a395",
+      "git_blob_sha": "6dbd02eff37bdb17506636295ca0e9957290eacb"
+    },
+    {
+      "path": "two-column--reference.txt",
+      "bytes": 135,
+      "sha256": "1767b43356bc7da63c9e3450287e47f9fad35caa30d83980f0f8fafa5f7b0efb",
+      "git_blob_sha": "191e3092d4d210d1292855f1536c5cd68f83ed0d"
+    },
+    {
+      "path": "uncertain-clock--docling-500m.json",
+      "bytes": 36213,
+      "sha256": "132b668a6d425d5f3c6103f24b84b6b7917cf871debed713546b47be586e8110",
+      "git_blob_sha": "36c453ecb1da4d9a2256df4fdf74fbd6c9e216be"
+    },
+    {
+      "path": "uncertain-clock--docling-500m.txt",
+      "bytes": 119,
+      "sha256": "5fe74debffbbd490d0157f045dd931ddf576d6428488279887adfd9bbb7c695a",
+      "git_blob_sha": "2cc1750f0e79ad6eaba1e7f50714f1f4fe4f8271"
+    },
+    {
+      "path": "uncertain-clock--native-pdfium.json",
+      "bytes": 29805,
+      "sha256": "dd585c4ee02f86de8b70ef7c003d7c52e5095c41dbe8dc5ae10084958fec2d37",
+      "git_blob_sha": "dea7e710c546efc464d9ffbde800d8b7a8966459"
+    },
+    {
+      "path": "uncertain-clock--native-pdfium.txt",
+      "bytes": 121,
+      "sha256": "6b3fbc904da072928e94c009bdecf51ffe619d162faf7efa5b905ced777acbdb",
+      "git_blob_sha": "0edab7e3b7426d56510f678d78030e0538cddf63"
+    },
+    {
+      "path": "uncertain-clock--reference.txt",
+      "bytes": 119,
+      "sha256": "dba4596ce29649151f59cd481e4d606f4a1311692c7084146bfeeb1ca62e7a72",
+      "git_blob_sha": "251a3c3e6054d3a51238152105a471695b83d86c"
+    },
+    {
+      "path": "unicode-planned--docling-500m.json",
+      "bytes": 28724,
+      "sha256": "46bc2f318d38a43f6de3282ec7d2ac156398bc4509df8898500cf3920a5ee403",
+      "git_blob_sha": "12ec63ada89ba0c619dc20262de2577df1e90d1c"
+    },
+    {
+      "path": "unicode-planned--docling-500m.txt",
+      "bytes": 64,
+      "sha256": "af8bb08a26aa1e5cc6a6294ca6170ebdbb6dfeab1f92dcced9943f0736e62c1b",
+      "git_blob_sha": "9248876d6cc312b018b98091e55c568c13b3ae2c"
+    },
+    {
+      "path": "unicode-planned--native-pdfium.json",
+      "bytes": 23448,
+      "sha256": "4c8307423923ea0f181d4ed8a1abb41bb3af1738b59321476c70e28429051923",
+      "git_blob_sha": "2ccf06337ae2672c9332193902e1fd04bd28fabf"
+    },
+    {
+      "path": "unicode-planned--native-pdfium.txt",
+      "bytes": 65,
+      "sha256": "813c762d2dee2637683cbb119d3d234494c21d3ab150c1b5728e794a299b995c",
+      "git_blob_sha": "5cedd2a360abcb1a64ab0305b42a328081337860"
+    },
+    {
+      "path": "unicode-planned--reference.txt",
+      "bytes": 64,
+      "sha256": "bdc79ed808a8f6bc1c975290347daab0b77421676624689a5df6e80b0dbe079e",
+      "git_blob_sha": "45e61448990d1d77798da9a6f9372b99684540f1"
+    }
+  ]
+}
