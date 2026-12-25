@@ -1,0 +1,217 @@
+{
+  "schema_version": "track12-folio-author-v0-complete-training-audit-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "track": "cognitive-autopsy_20261107",
+  "issue": 116,
+  "observer": "/root/scoring",
+  "condition_id": "folio-author-v0.0-train-20261220",
+  "pre_acquisition_manifest": "pre-acquisition-manifest.json",
+  "pre_acquisition_manifest_commit": "21497279b11a960232105b15bcc94bedb33ab997",
+  "acquisition_receipt": "acquisition.json",
+  "source": {
+    "repository": "Yale-LILY/FOLIO",
+    "revision": "5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d",
+    "path": "data/v0.0/folio-train.jsonl",
+    "bytes": 787496,
+    "git_blob_oid": "6b199ee52af24a6e74fda22f87760a8647c9dbbd",
+    "sha256": "008d34b750d31fa7f014e953228adf4db81ec34bbda9e7f67c96c60438d1e6b2"
+  },
+  "primary_metadata": {
+    "readme": {
+      "git_blob_oid": "bf95b333f23036ad80ba1c8120d6254280fd8f46",
+      "bytes": 2358,
+      "sha256": "ffbae99496ab9ef9b60b2a3c79991081779fece78f9eb9979a907685a40ace8d",
+      "git_identity_verified": true
+    },
+    "licence": {
+      "git_blob_oid": "33bec29d5181dfd57411f387bf7a0e60da1946d7",
+      "bytes": 20130,
+      "sha256": "da89f9867822be4b8adb1e601d9e9226c195016c6508015eb7593e68ead0c98a",
+      "git_identity_verified": true
+    }
+  },
+  "rights": {
+    "label": "CC-BY-SA-4.0",
+    "scope": "Pinned public author v0.0 TRAIN local research audit; source attribution and ShareAlike notice retained, raw redistribution not performed.",
+    "citation": "Han et al. (2022), FOLIO: Natural Language Reasoning with First-Order Logic, arXiv:2209.00840, https://arxiv.org/abs/2209.00840",
+    "correction_notice": "Pinned author README announces a newer quality/error-corrected version. This historical source is not corrected v2; native labels/formulas remain unverified."
+  },
+  "source_files": {
+    "audit_folio_author_v0.py": {
+      "git_blob_sha": "5b1b153ce78acccc9e9f3f833ea2fad16f8e6506",
+      "sha256": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+    },
+    "test_audit_folio_author_v0.py": {
+      "git_blob_sha": "286bb5089b48a68fd584e9faf418c0e41d174d9b",
+      "sha256": "c3aabb0d83ea434aab138b47333ceca267af2978c583632b02067bcd83f110c6"
+    }
+  },
+  "corpus_attempts": {
+    "planned": 1,
+    "attempted": 1,
+    "completed": 1,
+    "failed": 0
+  },
+  "observation": {
+    "observer": "/root/scoring",
+    "argv": [
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "-O",
+      "/tmp/rcagent-folio-author-v0-audit/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/audit_folio_author_v0.py",
+      "<private-scratch>/folio-train.jsonl",
+      "<private-scratch>/audit-20261220"
+    ],
+    "cwd": "/tmp/rcagent-folio-author-v0-audit",
+    "pythonpath": "/tmp/rcagent-folio-author-v0-audit",
+    "optimized_python": true,
+    "exit_code": 0,
+    "elapsed_seconds": 0.2558442909994483,
+    "stderr": "",
+    "report": {
+      "audit_script_sha256": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8",
+      "blank_conclusion_rows": 0,
+      "blank_formal_premise_slots": 6,
+      "blank_premise_slots": 4,
+      "collection_admitted": false,
+      "declared_stories": {
+        "formal_premise_variant_groups": 0,
+        "groups": 340,
+        "mixed_source_groups": 0,
+        "premise_variant_groups": 0,
+        "rows": 1004,
+        "size_histogram": {
+          "1": 53,
+          "2": 37,
+          "3": 183,
+          "4": 41,
+          "5": 12,
+          "6": 8,
+          "8": 1,
+          "9": 2,
+          "10": 3
+        }
+      },
+      "declared_story_ids_verified_as_independent_families": false,
+      "distinct_natural_inputs": 1003,
+      "duplicate_equality": "Exact parsed native values with canonical JSON key order; source line hashes preserve original bytes. No text, whitespace or Unicode normalization.",
+      "empty_formal_premise_rows": 0,
+      "empty_premise_rows": 0,
+      "evaluation_admitted": false,
+      "exact_predictor_duplicates": {
+        "conflicting_label_groups": 0,
+        "cross_story_groups": 0,
+        "groups": 1,
+        "reference_variant_groups": 0,
+        "rows": 2
+      },
+      "exact_premises_shared_across_stories": {
+        "groups": 0,
+        "story_ids": 0
+      },
+      "exact_row_duplicates": {
+        "groups": 0,
+        "rows": 0
+      },
+      "example_ids": {
+        "conflicting_content_groups": 0,
+        "distinct": 1004,
+        "duplicate_groups": 0,
+        "duplicate_rows": 0
+      },
+      "execution": {
+        "heldout_files_read": 0,
+        "model_calls": 0,
+        "solver_calls": 0
+      },
+      "formal_premise_slots": 5239,
+      "formalization_truth_verified": false,
+      "inventory": {
+        "bytes": 629405,
+        "individual_records_public": false,
+        "raw_text_included": false,
+        "rows": 1004,
+        "sha256": "1bb82fecd47b6e1323d605b5ca41ddd89b8b9ff414b2e63278ce88ccbee84f77"
+      },
+      "label_counts": {
+        "False": 286,
+        "True": 388,
+        "Unknown": 330
+      },
+      "missing_conclusion_fol_rows": 1004,
+      "native_fields": [
+        "conclusion",
+        "example_id",
+        "label",
+        "premises",
+        "premises-FOL",
+        "source",
+        "story_id"
+      ],
+      "negative_example_id_rows": 0,
+      "negative_story_id_rows": 0,
+      "payload_bytes": 787496,
+      "payload_sha256": "008d34b750d31fa7f014e953228adf4db81ec34bbda9e7f67c96c60438d1e6b2",
+      "premise_slots": 5237,
+      "readme_schema_difference": "Pinned README describes conclusion-FOL, but the selected native seven-field file has no such field. No formula is invented.",
+      "rows_matching_cardinality": 1002,
+      "rows_mismatching_cardinality": 2,
+      "schema_version": "folio-author-v0-train-structural-audit-1.0",
+      "source_bytes_unchanged_after_audit": true,
+      "source_category_counts": {
+        "hyb": 467,
+        "wiki": 537
+      },
+      "source_git_blob_oid": "6b199ee52af24a6e74fda22f87760a8647c9dbbd",
+      "source_identity_verified": true,
+      "source_lines": 1004,
+      "source_path": "data/v0.0/folio-train.jsonl",
+      "source_revision": "5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d",
+      "source_rows": 1004,
+      "story_grouping": "Native declared story_id only; group variants and shared premises are reported without merging, repair or independent family qualification.",
+      "unknown_label_rows": 0,
+      "unknown_source_category_rows": 0
+    },
+    "source_hashes_before": {
+      "source": "008d34b750d31fa7f014e953228adf4db81ec34bbda9e7f67c96c60438d1e6b2",
+      "script": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+    },
+    "source_hashes_after": {
+      "source": "008d34b750d31fa7f014e953228adf4db81ec34bbda9e7f67c96c60438d1e6b2",
+      "script": "86d26aa3cae56d9ba289f5d9260fb4de6d506dac9e9c66b6391e6072235872b8"
+    },
+    "source_and_script_unchanged": true,
+    "inventory_rows": 1004,
+    "inventory_bytes": 629405,
+    "inventory_sha256": "1bb82fecd47b6e1323d605b5ca41ddd89b8b9ff414b2e63278ce88ccbee84f77",
+    "new_directory_mode": "0o700",
+    "new_file_modes": {
+      "inventory.jsonl": "0o600",
+      "audit.json": "0o600"
+    },
+    "private_report_matches_stdout": true
+  },
+  "native_schema_notice": "Selected author file has1004 rows and seven fields including source; all rows lack README-described conclusion-FOL. The selected HF mirror's metadata and row counts were not substituted.",
+  "scope": {
+    "raw_payload_repaired": false,
+    "rows_dropped": 0,
+    "heldout_payloads": 0,
+    "model_calls": 0,
+    "solver_calls": 0,
+    "formalization_truth_verified": false,
+    "collection_admitted": false,
+    "evaluation_admitted": false,
+    "authoritative_family_independence": false,
+    "mirror_equivalence_claimed": false,
+    "corrected_v2_access": false,
+    "registry_or_frozen_study_changes": false
+  },
+  "blockers": [
+    "No conclusion-FOL annotation exists in this exact native source; no formula is inferred or generated.",
+    "Two premise/formula cardinality mismatches and blank premise/formula slots remain for explicit reference policy/adjudication.",
+    "Native labels and FOL annotations have not been independently checked for truth or semantic equivalence.",
+    "Declared story IDs and train-only exact comparisons do not establish upstream-family or cross-split independence.",
+    "The selected HF mirror mapping remains unresolved and corrected author v2 remains a separate gated condition."
+  ],
+  "privacy": "Raw source and complete per-row inventory remain in private outside-repository storage. This receipt contains aggregate counts and complete fingerprints only; it is not an anonymization or raw-release claim."
+}

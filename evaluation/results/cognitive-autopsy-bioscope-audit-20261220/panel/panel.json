@@ -1,0 +1,89 @@
+{
+  "schema_version": "track12-three-role-panel-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 313,
+  "implementation_revision": "349b35be6bcf8fc104b33ab067069c50a1ff896c",
+  "implementation_tree": "d0b7c75b708de03fe8b675b17f0670577e2aed4a",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "code_binding": {
+    "source_git_blob": "3c59deac52de4f12ec15cc8fe08fbc3493f5ec27",
+    "source_sha256": "c0e28b0996be975eed7379522e42c0a1b1bdbfe6463682b23e5497867a9398e3",
+    "test_git_blob": "78452a871dea305abf28ea0ef36f2b0bbea5c34a",
+    "test_sha256": "fc38497b2807208aa59fe8e88f6c30168eca29e7277f78fa27a9d3cf91d58fe9",
+    "remote_source_and_tests_refetched_equal_to_executed_bytes": true
+  },
+  "roles": [
+    {
+      "role": "acceptance_contract",
+      "reviewer": "/root",
+      "receipt": "acceptance.json",
+      "git_blob": "92e6b215009394b6879a47b4c6d2b0604d142422"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/scoring",
+      "receipt": "evidence-integrity.json",
+      "git_blob": "304b39bf8b34f84c490702cf740a18ef98a882cd"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/dataset_admission",
+      "receipt": "safety-privacy.json",
+      "git_blob": "dbfd4f94c8a6090f8b178fb5be3c01638d1ef158"
+    }
+  ],
+  "review_result": {
+    "required_roles": 3,
+    "completed_roles": 3,
+    "unresolved_source_findings": 0,
+    "disagreements": [],
+    "agent_review": true,
+    "independent_human_review": false,
+    "correlated_error_limit": "Different agent roles share parent context and model class; independence is limited."
+  },
+  "receipt_correction": {
+    "superseded_unpublished_ei_blob": "f249711bf34a092badc7440cf2bfdfaa4ee845f3",
+    "reason": "Author noticed a one-character test SHA256 transcription omission. Reviewer independently recomputed the retrieved test blob's digest and issued corrected immutable receipt; source and test content unchanged."
+  },
+  "validation": {
+    "observer": "/root/support",
+    "receipt": "../validation.json",
+    "focused_tests": 14,
+    "branch_inclusive_coverage": 98.84393063583815,
+    "coverage_floor": 90,
+    "strict_files": 2,
+    "strict_errors": 0,
+    "strict_warnings": 0,
+    "scoped_tools_exit_zero": [
+      "Ruff",
+      "format",
+      "ty",
+      "Bandit",
+      "Vulture confidence80"
+    ],
+    "complete_training_audit_exit_code": 0,
+    "complete_training_audit_rows": 22563,
+    "model_calls": 0
+  },
+  "qualifications": {
+    "three_role_review_complete": true,
+    "scoped_engineering_checks_passed": true,
+    "full_repository_or_current_head_hosted_pass_claimed": false,
+    "collection_admission": false,
+    "evaluation_admission": false,
+    "original_document_linkage_verified": false,
+    "cross_split_independence_established": false,
+    "clinical_qualification": false
+  },
+  "publication_scope": "This commit adds attributed review receipts and this aggregate panel only; the reviewed/executed source and tests remain unchanged.",
+  "remaining_prerequisites": [
+    "Authoritative train-only original-document linkage.",
+    "Reviewed handling of three exact contexts shared across declared document tokens.",
+    "Qualified task/reference mapping; cue/scope extraction is not direct three-way semantic-support gold.",
+    "Cross-split independence and scientific admission.",
+    "Full receiving repository and hosted validation."
+  ],
+  "protected_scope": "No merge, integration, branch pruning, protection change, ethics change or modification/execution of frozen PR289–291 studies."
+}
