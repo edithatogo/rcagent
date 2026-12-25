@@ -1,0 +1,201 @@
+{
+  "schema_version": "caw11-mutation-admission-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/dataset_admission",
+  "model_revision": "unavailable",
+  "base_commit": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+  "base_tree": "6d0e10a412e0ba4a1376e5e9d4cfbf0df1a6d93c",
+  "scope": "Only new candidate-admission consumer and tests; protected PR291 source/fixture unchanged. Synthetic software checks only; no study/model/renderer execution.",
+  "source": {
+    "path": "tools/cognitive_autopsy_mutation_admission.py",
+    "sha256": "ebaec87fd1eeaa3f62296ae1187b9f7ccf3bfcc070e8231757ca530227201894",
+    "git_blob": "c768e16fd26e07455677593b1b8b385b03140b82"
+  },
+  "tests": {
+    "path": "tests/test_cognitive_autopsy_mutation_admission.py",
+    "sha256": "7a351fd31c42edb44d49b4275de2d6c5bbf6e82f4f427103987ab05276713421",
+    "git_blob": "c0cbc3707df2c588838f5ac5681d01d8b7b96bf9"
+  },
+  "inherited_protected_files": [
+    {
+      "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+      "bytes": 68269,
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67",
+      "git_blob": "a11c66c4b2d8b5bc57a09358a254f64a6c315284"
+    },
+    {
+      "path": "tools/cognitive_autopsy_conditions.py",
+      "bytes": 20887,
+      "sha256": "5565dd2ccdf18b2b4847a17643c46809a789e027b66f5dceec367d69bd87ad43",
+      "git_blob": "9fa4a9028df1c751f5643143d96339bdd06dd0c8"
+    }
+  ],
+  "test_first": {
+    "commit": "097f1a386d1edca281e53973db3a43faf101f0a9",
+    "test_blob": "ec6877f3c1374dffefdbd289a193baeed629ab3a",
+    "command": "/workspace/scratch/51363720efb5/venv/bin/python -m pytest tests/test_cognitive_autopsy_mutation_admission.py -q -p no:cacheprovider",
+    "red_start": {
+      "chunk_id": "30a811",
+      "wall_time_seconds": 1.001001384,
+      "session_id": 47378,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "red_completion": {
+      "chunk_id": "1f735e",
+      "wall_time_seconds": 0.00002994,
+      "exit_code": 2,
+      "original_token_count": 454,
+      "output": "\n==================================== ERRORS ====================================\n_____ ERROR collecting tests/test_cognitive_autopsy_mutation_admission.py ______\nImportError while importing test module '/workspace/scratch/51363720efb5/rcagent-mutations/tests/test_cognitive_autopsy_mutation_admission.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_cognitive_autopsy_mutation_admission.py:15: in <module>\n    from tools.cognitive_autopsy_mutation_admission import audit_mutation_candidates\nE   ModuleNotFoundError: No module named 'tools.cognitive_autopsy_mutation_admission'\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_cognitive_autopsy_mutation_admission.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.44s\n"
+    },
+    "initial_green_start": {
+      "chunk_id": "de37f8",
+      "wall_time_seconds": 1.000154354,
+      "session_id": 60899,
+      "original_token_count": 1,
+      "output": "."
+    },
+    "initial_green_completion": {
+      "chunk_id": "1797d5",
+      "wall_time_seconds": 0.000025742,
+      "exit_code": 0,
+      "original_token_count": 391,
+      "output": "..............................                                          [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                            Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------------------\ntools/cognitive_autopsy_mutation_admission.py     120      2     62      2    98%   97, 136\n-------------------------------------------------------------------------------------------\nTOTAL                                             120      2     62      2    98%\nCoverage JSON written to file /workspace/scratch/51363720efb5/caw11-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 97.80%\n31 passed, 1 warning in 2.53s\n"
+    },
+    "additional_test_note": "After the initial31-test green run, a non-string-status regression was added and a test-only JsonObject annotation corrected the observed ty error. Final32-test execution below is on the exact recorded source.",
+    "initial_ty": {
+      "chunk_id": "a3df6d",
+      "wall_time_seconds": 0.361093387,
+      "exit_code": 1,
+      "original_token_count": 163,
+      "output": "error[invalid-argument-type]: Argument to function `plan` is incorrect\n   --> tests/test_cognitive_autopsy_mutation_admission.py:315:19\n    |\n315 |     frozen = plan(payloads)\n    |                   ^^^^^^^^ Expected `list[dict[str, object]]`, found `list[dict[str, str] | dict[str, object]]`\ninfo: element `dict[str, str]` of union `dict[str, str] | dict[str, object]` is not assignable to `dict[str, object]`\ninfo: Function defined here\n  --> tests/test_cognitive_autopsy_mutation_admission.py:36:5\n   |\n36 | def plan(payloads: list[JsonObject]) -> JsonObject:\n   |     ^^^^ -------------------------- Parameter declared here\n\nFound 1 diagnostic\n"
+    }
+  },
+  "checks": {
+    "pytest": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/51363720efb5/venv/bin/python -m pytest tests/test_cognitive_autopsy_mutation_admission.py -x -q -p no:cacheprovider --cov=tools.cognitive_autopsy_mutation_admission --cov-branch --cov-report=term-missing --cov-report=json:/workspace/scratch/51363720efb5/caw11-coverage.json",
+      "start": {
+        "chunk_id": "b33540",
+        "wall_time_seconds": 1.000562523,
+        "session_id": 72704,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "completion": {
+        "chunk_id": "0580b4",
+        "wall_time_seconds": 0.0000399,
+        "exit_code": 0,
+        "original_token_count": 390,
+        "output": "................................                                         [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                            Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------------------\ntools/cognitive_autopsy_mutation_admission.py     120      1     62      1    99%   109\n-------------------------------------------------------------------------------------------\nTOTAL                                             120      1     62      1    99%\nCoverage JSON written to file /workspace/scratch/51363720efb5/caw11-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 98.90%\n32 passed, 1 warning in 2.49s\n"
+      }
+    },
+    "basedpyright": {
+      "command": "NODE_OPTIONS=--max-old-space-size=256 \"$CODEX_PRIMARY_RUNTIME_NODE\" /workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_mutation_admission.py tests/test_cognitive_autopsy_mutation_admission.py --outputjson",
+      "start": {
+        "chunk_id": "e6208a",
+        "wall_time_seconds": 1.001090497,
+        "session_id": 70495,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "completion": {
+        "chunk_id": "3a69e5",
+        "wall_time_seconds": 0.000023548,
+        "exit_code": 0,
+        "original_token_count": 63,
+        "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797769690778\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 2.189\n    }\n}\n"
+      }
+    },
+    "ruff": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff check tools/cognitive_autopsy_mutation_admission.py tests/test_cognitive_autopsy_mutation_admission.py",
+      "start": {
+        "chunk_id": "946de2",
+        "wall_time_seconds": 0.000042361,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    "format": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff format --check tools/cognitive_autopsy_mutation_admission.py tests/test_cognitive_autopsy_mutation_admission.py",
+      "start": {
+        "chunk_id": "574a0c",
+        "wall_time_seconds": 0.00003685,
+        "exit_code": 0,
+        "original_token_count": 7,
+        "output": "2 files already formatted\n"
+      }
+    },
+    "ty": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_mutation_admission.py tests/test_cognitive_autopsy_mutation_admission.py",
+      "start": {
+        "chunk_id": "3e580b",
+        "wall_time_seconds": 0.150205428,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    "bandit": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/bandit -q -c pyproject.toml tools/cognitive_autopsy_mutation_admission.py",
+      "start": {
+        "chunk_id": "c90f8c",
+        "wall_time_seconds": 0.174420684,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "vulture": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/vulture tools/cognitive_autopsy_mutation_admission.py tests/test_cognitive_autopsy_mutation_admission.py --min-confidence 80",
+      "start": {
+        "chunk_id": "710cd0",
+        "wall_time_seconds": 0.051001187,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  },
+  "coverage": {
+    "covered_lines": 119,
+    "num_statements": 120,
+    "percent_covered": 98.9010989010989,
+    "percent_covered_display": "99",
+    "missing_lines": 1,
+    "excluded_lines": 0,
+    "percent_statements_covered": 99.16666666666667,
+    "percent_statements_covered_display": "99",
+    "num_branches": 62,
+    "num_partial_branches": 1,
+    "covered_branches": 61,
+    "missing_branches": 1,
+    "percent_branches_covered": 98.38709677419355,
+    "percent_branches_covered_display": "98"
+  },
+  "observed_example": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /workspace/scratch/51363720efb5/venv/bin/python evaluation/results/cognitive-autopsy-mutation-admission-20261220/replay.py",
+    "chunk_id": "29abd7",
+    "exit_code": 0,
+    "counts": {
+      "admitted": 1,
+      "invalid": 1,
+      "planned": 5,
+      "rejected": 1,
+      "unattempted": 2
+    },
+    "preparation_calls": 2,
+    "receipt_fingerprint": "sha256:50cbfc4f5d5b0c7156743712f70142ac7e6eaa33c5446b09d416beb666290234",
+    "description": "Five authored synthetic candidate positions: one admitted, one invalid, one caller-declared rejected and two unattempted. Two actual preparation calls, zero model/renderer/mutator calls."
+  },
+  "dependencies_changed": false,
+  "strict_configuration_changed": false,
+  "suppressions_added": 0,
+  "full_repository_suite": false,
+  "hosted_current_head_checks_claimed": false,
+  "model_calls": 0,
+  "clinical_qualification": "none",
+  "review_status": "Three independent attributed agent roles pending for exact source; review receipts will be appended unchanged.",
+  "receiving": "Current-head hosted/full receiving remains with integration agents. No merge, protected branch change or experiment restart."
+}

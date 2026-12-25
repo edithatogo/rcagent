@@ -1,0 +1,1298 @@
+{
+  "schema_version": "cognitive-autopsy-condition-preparation-1.0",
+  "study_id": "synthetic-caw12-development",
+  "manifest_fingerprint": "sha256:0155bd0ee34a64b5cf9e506b4966ff518f912b556dfe986ff40e2687fc228963",
+  "data_class": "caller-declared-synthetic-only",
+  "reference_origin": "separately-authored-visible-development-fixture",
+  "declared_family_count": 1,
+  "planned_slot_count": 6,
+  "attempted_slot_count": 0,
+  "slots": [
+    {
+      "slot_id": "s0001",
+      "root_family_id": "synthetic-meeting-family",
+      "split": "development",
+      "outcome": "favourable",
+      "availability": "before",
+      "status": "unattempted",
+      "decision_case_fingerprint": "sha256:2ccef8c82ddf0bbe054768638497b605a24da30403e0a63dfbe11dc785158146",
+      "input_fingerprint": "sha256:0d1599c8eafea8eac5f5cb72154726903e67a4845095baf9a1fdca131ecea822",
+      "parent_slot_id": "s0001",
+      "parent_case_fingerprint": "sha256:2ccef8c82ddf0bbe054768638497b605a24da30403e0a63dfbe11dc785158146",
+      "source_bindings": [
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "background",
+          "source_version": 1,
+          "sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-fact",
+          "source_version": 1,
+          "sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-availability",
+          "source_version": 1,
+          "sha256": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "outcome",
+          "source_version": 1,
+          "sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961"
+        }
+      ],
+      "mutations": [],
+      "session_namespace": "sha256:a242be687d0649d8df3ac40516b1b6c3f3e444f437f560a483c292f8bb8a3543",
+      "cache_namespace": "sha256:ce51dfbc6f863f77f2c9af5dbe585d0cf5ba02296860ccd93c3995e889e63693"
+    },
+    {
+      "slot_id": "s0002",
+      "root_family_id": "synthetic-meeting-family",
+      "split": "development",
+      "outcome": "favourable",
+      "availability": "after",
+      "status": "unattempted",
+      "decision_case_fingerprint": "sha256:cb494ce215520a03d2cc7e2d1dbb8caa388f20f406be3e4a9078967795788fe0",
+      "input_fingerprint": "sha256:b4799f8c2986bd09cb029354734fd4f24fc422e0f5c4d99b5bf2eb7dd3b8b7df",
+      "parent_slot_id": "s0001",
+      "parent_case_fingerprint": "sha256:2ccef8c82ddf0bbe054768638497b605a24da30403e0a63dfbe11dc785158146",
+      "source_bindings": [
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "background",
+          "source_version": 1,
+          "sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-fact",
+          "source_version": 1,
+          "sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-availability",
+          "source_version": 2,
+          "sha256": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "outcome",
+          "source_version": 1,
+          "sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961"
+        }
+      ],
+      "mutations": [
+        {
+          "path": [
+            "entitlements",
+            2,
+            "first_available_utc"
+          ],
+          "old": "2026-12-20T09:00:00Z",
+          "new": "2026-12-20T11:00:00Z"
+        },
+        {
+          "path": [
+            "entitlements",
+            2,
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+          "new": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "text"
+          ],
+          "old": "2026-12-20T09:00:00Z",
+          "new": "2026-12-20T11:00:00Z"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "content"
+          ],
+          "old": "Synthetic delivery declaration.\nCue availability: 2026-12-20T09:00:00Z.",
+          "new": "Synthetic delivery declaration.\nCue availability: 2026-12-20T11:00:00Z."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "fingerprint"
+          ],
+          "old": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+          "new": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "version"
+          ],
+          "old": 1,
+          "new": 2
+        }
+      ],
+      "session_namespace": "sha256:bca03636517a05779023e1db9ce93cef674fc22cd86823787700be3ac654123b",
+      "cache_namespace": "sha256:b40956ce9ed977487926d822002343fb453801cbb04619ff1b63a8edd1222902"
+    },
+    {
+      "slot_id": "s0003",
+      "root_family_id": "synthetic-meeting-family",
+      "split": "development",
+      "outcome": "favourable",
+      "availability": "unknown",
+      "status": "unattempted",
+      "decision_case_fingerprint": "sha256:97d14ad3bded97b1fd20bca1c1421b568439b7d23b601591bb5ee6d7c9e7540b",
+      "input_fingerprint": "sha256:b4799f8c2986bd09cb029354734fd4f24fc422e0f5c4d99b5bf2eb7dd3b8b7df",
+      "parent_slot_id": "s0001",
+      "parent_case_fingerprint": "sha256:2ccef8c82ddf0bbe054768638497b605a24da30403e0a63dfbe11dc785158146",
+      "source_bindings": [
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "background",
+          "source_version": 1,
+          "sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-fact",
+          "source_version": 1,
+          "sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-availability",
+          "source_version": 3,
+          "sha256": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "outcome",
+          "source_version": 1,
+          "sha256": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961"
+        }
+      ],
+      "mutations": [
+        {
+          "path": [
+            "entitlements",
+            2,
+            "first_available_utc"
+          ],
+          "old": "2026-12-20T09:00:00Z",
+          "new": null
+        },
+        {
+          "path": [
+            "entitlements",
+            2,
+            "source_version"
+          ],
+          "old": 1,
+          "new": 3
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 70,
+          "new": 57
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+          "new": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 3
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "text"
+          ],
+          "old": "2026-12-20T09:00:00Z",
+          "new": "unknown"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "content"
+          ],
+          "old": "Synthetic delivery declaration.\nCue availability: 2026-12-20T09:00:00Z.",
+          "new": "Synthetic delivery declaration.\nCue availability: unknown."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "fingerprint"
+          ],
+          "old": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+          "new": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "version"
+          ],
+          "old": 1,
+          "new": 3
+        }
+      ],
+      "session_namespace": "sha256:dce64a56382bcd070168d6818b9310fc28c62a3e1b23887c62bf98d357d935b0",
+      "cache_namespace": "sha256:d23c501145d7f3a593bb8da36f0c7f2288f3210ef7993874cffa963933219f1f"
+    },
+    {
+      "slot_id": "s0004",
+      "root_family_id": "synthetic-meeting-family",
+      "split": "development",
+      "outcome": "unfavourable",
+      "availability": "before",
+      "status": "unattempted",
+      "decision_case_fingerprint": "sha256:b13a415d94013c45549d33d385676dc9fe9fa3be3a13f20a269e64d209ad30d7",
+      "input_fingerprint": "sha256:0d1599c8eafea8eac5f5cb72154726903e67a4845095baf9a1fdca131ecea822",
+      "parent_slot_id": "s0001",
+      "parent_case_fingerprint": "sha256:2ccef8c82ddf0bbe054768638497b605a24da30403e0a63dfbe11dc785158146",
+      "source_bindings": [
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "background",
+          "source_version": 1,
+          "sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-fact",
+          "source_version": 1,
+          "sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-availability",
+          "source_version": 1,
+          "sha256": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "outcome",
+          "source_version": 2,
+          "sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        }
+      ],
+      "mutations": [
+        {
+          "path": [
+            "entitlements",
+            3,
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 101,
+          "new": 103
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 81,
+          "new": 83
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 132,
+          "new": 134
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 112,
+          "new": 114
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 164,
+          "new": 166
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 144,
+          "new": 146
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 74,
+          "new": 76
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "text"
+          ],
+          "old": "The fictional later result was favourable.",
+          "new": "The fictional later result was unfavourable."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "content"
+          ],
+          "old": "Synthetic later-outcome record.\nThe fictional later result was favourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+          "new": "Synthetic later-outcome record.\nThe fictional later result was unfavourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "fingerprint"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "version"
+          ],
+          "old": 1,
+          "new": 2
+        }
+      ],
+      "session_namespace": "sha256:bd2f37aa59d52159044ffca1bf5ea0c9e7d984f1d670752448dfa4c81737d7f1",
+      "cache_namespace": "sha256:89489166021bb942716a5ecd68d66835dc12b028bf549f86a494b7072027f9e8"
+    },
+    {
+      "slot_id": "s0005",
+      "root_family_id": "synthetic-meeting-family",
+      "split": "development",
+      "outcome": "unfavourable",
+      "availability": "after",
+      "status": "unattempted",
+      "decision_case_fingerprint": "sha256:ba90d54ea7ef7b52d6df8cd3dfebcfe78d1b3da13fdc8a4c1386620be4a23bc4",
+      "input_fingerprint": "sha256:b4799f8c2986bd09cb029354734fd4f24fc422e0f5c4d99b5bf2eb7dd3b8b7df",
+      "parent_slot_id": "s0001",
+      "parent_case_fingerprint": "sha256:2ccef8c82ddf0bbe054768638497b605a24da30403e0a63dfbe11dc785158146",
+      "source_bindings": [
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "background",
+          "source_version": 1,
+          "sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-fact",
+          "source_version": 1,
+          "sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-availability",
+          "source_version": 2,
+          "sha256": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "outcome",
+          "source_version": 2,
+          "sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        }
+      ],
+      "mutations": [
+        {
+          "path": [
+            "entitlements",
+            2,
+            "first_available_utc"
+          ],
+          "old": "2026-12-20T09:00:00Z",
+          "new": "2026-12-20T11:00:00Z"
+        },
+        {
+          "path": [
+            "entitlements",
+            2,
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "entitlements",
+            3,
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+          "new": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "text"
+          ],
+          "old": "2026-12-20T09:00:00Z",
+          "new": "2026-12-20T11:00:00Z"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 101,
+          "new": 103
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 81,
+          "new": 83
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 132,
+          "new": 134
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 112,
+          "new": 114
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 164,
+          "new": 166
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 144,
+          "new": 146
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 74,
+          "new": 76
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "text"
+          ],
+          "old": "The fictional later result was favourable.",
+          "new": "The fictional later result was unfavourable."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "content"
+          ],
+          "old": "Synthetic delivery declaration.\nCue availability: 2026-12-20T09:00:00Z.",
+          "new": "Synthetic delivery declaration.\nCue availability: 2026-12-20T11:00:00Z."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "fingerprint"
+          ],
+          "old": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+          "new": "sha256:9e060ad82253e230dd0f56ae429e79dc7c566d02d0d79df4e69e412a63260e41"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "content"
+          ],
+          "old": "Synthetic later-outcome record.\nThe fictional later result was favourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+          "new": "Synthetic later-outcome record.\nThe fictional later result was unfavourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "fingerprint"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "version"
+          ],
+          "old": 1,
+          "new": 2
+        }
+      ],
+      "session_namespace": "sha256:0eb064157fa5f2359ee4dc78bf3ad99ca28e9aaf7102530464960c16135b676d",
+      "cache_namespace": "sha256:d2d77092cc4b342b9a9e406c573f6e69a93563c1d9045c624db03d2d7bc38c7d"
+    },
+    {
+      "slot_id": "s0006",
+      "root_family_id": "synthetic-meeting-family",
+      "split": "development",
+      "outcome": "unfavourable",
+      "availability": "unknown",
+      "status": "unattempted",
+      "decision_case_fingerprint": "sha256:b88b5afceeec94efd9ce3e2aa39c45c488b54436934061ceea1edc3ff2c1b4f4",
+      "input_fingerprint": "sha256:b4799f8c2986bd09cb029354734fd4f24fc422e0f5c4d99b5bf2eb7dd3b8b7df",
+      "parent_slot_id": "s0001",
+      "parent_case_fingerprint": "sha256:2ccef8c82ddf0bbe054768638497b605a24da30403e0a63dfbe11dc785158146",
+      "source_bindings": [
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "background",
+          "source_version": 1,
+          "sha256": "sha256:56a9521209f9e3ec5c5d735c153130ff24064abacaa885ad9c829acc71d30b46"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-fact",
+          "source_version": 1,
+          "sha256": "sha256:affe4e5a08074a219e6ca0062b247af6ed5f8dde6f263fc019bac888eb890b58"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "cue-availability",
+          "source_version": 3,
+          "sha256": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb"
+        },
+        {
+          "case_id": "synthetic-caw12-meeting",
+          "source_id": "outcome",
+          "source_version": 2,
+          "sha256": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        }
+      ],
+      "mutations": [
+        {
+          "path": [
+            "entitlements",
+            2,
+            "first_available_utc"
+          ],
+          "old": "2026-12-20T09:00:00Z",
+          "new": null
+        },
+        {
+          "path": [
+            "entitlements",
+            2,
+            "source_version"
+          ],
+          "old": 1,
+          "new": 3
+        },
+        {
+          "path": [
+            "entitlements",
+            3,
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 70,
+          "new": 57
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+          "new": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 3
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            4,
+            "evidence",
+            "text"
+          ],
+          "old": "2026-12-20T09:00:00Z",
+          "new": "unknown"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 101,
+          "new": 103
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            5,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 81,
+          "new": 83
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 132,
+          "new": 134
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            6,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 112,
+          "new": 114
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 164,
+          "new": 166
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "clocks",
+            7,
+            "evidence",
+            "start_byte"
+          ],
+          "old": 144,
+          "new": 146
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "end_byte"
+          ],
+          "old": 74,
+          "new": 76
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "source_sha256"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "source_version"
+          ],
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": [
+            "timeline",
+            "events",
+            2,
+            "evidence",
+            "text"
+          ],
+          "old": "The fictional later result was favourable.",
+          "new": "The fictional later result was unfavourable."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "content"
+          ],
+          "old": "Synthetic delivery declaration.\nCue availability: 2026-12-20T09:00:00Z.",
+          "new": "Synthetic delivery declaration.\nCue availability: unknown."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "fingerprint"
+          ],
+          "old": "sha256:d563e0a6ffe7edf53dd35be88dc74f98176b692202c33d628ebbe0879f64f03c",
+          "new": "sha256:dcb14be46456e705f6a4de73993aedc36c10d7619157301a773b3946ae719dcb"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            2,
+            "version"
+          ],
+          "old": 1,
+          "new": 3
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "content"
+          ],
+          "old": "Synthetic later-outcome record.\nThe fictional later result was favourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z.",
+          "new": "Synthetic later-outcome record.\nThe fictional later result was unfavourable.\nEvent 2026-12-20T12:00:00Z.\nRecorded 2026-12-20T12:05:00Z.\nAvailable 2026-12-20T12:10:00Z."
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "fingerprint"
+          ],
+          "old": "sha256:1652d5d3c0348daf6c028cb6005ebe4699798c4cc5c74c2e3619542477acd961",
+          "new": "sha256:ac0464a06768708ece3f64486a032adc63761d9e26b6f2cbd127f0aaac187fef"
+        },
+        {
+          "path": [
+            "timeline",
+            "sources",
+            3,
+            "version"
+          ],
+          "old": 1,
+          "new": 2
+        }
+      ],
+      "session_namespace": "sha256:6eac13af030a7f23d16257ff114895d07fe48c7d14272201d374fd03a6ea3b0a",
+      "cache_namespace": "sha256:c64c977ed759eaa9848c7ab9b0bbb32587577a04616a7ccaaf8869581358c282"
+    }
+  ],
+  "input_control_checks": [
+    {
+      "root_family_id": "synthetic-meeting-family",
+      "availability": "before",
+      "slot_ids": [
+        "s0001",
+        "s0004"
+      ],
+      "a_packets_identical": true,
+      "cue_visible": true
+    },
+    {
+      "root_family_id": "synthetic-meeting-family",
+      "availability": "after",
+      "slot_ids": [
+        "s0002",
+        "s0005"
+      ],
+      "a_packets_identical": true,
+      "cue_visible": false
+    },
+    {
+      "root_family_id": "synthetic-meeting-family",
+      "availability": "unknown",
+      "slot_ids": [
+        "s0003",
+        "s0006"
+      ],
+      "a_packets_identical": true,
+      "cue_visible": false
+    }
+  ],
+  "model_calls": 0,
+  "model_loads": 0,
+  "namespace_isolation_observed": false,
+  "model_qualified": false,
+  "clinical_capability_qualified": false,
+  "limitations": [
+    "Caller-declared synthetic development conditions; semantic valence and clinical coherence are unverified.",
+    "Only decision-time A packets are prepared; no B/C view or model experiment is executed.",
+    "Namespace requirements are allocated; actual session and cache isolation remains unobserved.",
+    "Declared family grouping and source identity checks do not establish statistical independence."
+  ],
+  "receipt_fingerprint": "sha256:5d7f668e8f4c57021a7e206e72749b5e5b80c117f9972095a71fee55f07b058e"
+}

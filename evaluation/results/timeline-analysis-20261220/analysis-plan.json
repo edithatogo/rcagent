@@ -1,0 +1,180 @@
+{
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "clinical_qualification": "none",
+  "consumed_studies_restarted": false,
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "differences": "right minus left; equal cases within declared family then equal families; unknown-only cases undefined, not zero",
+  "estimands": [
+    "supplied-clock-slot extraction",
+    "oracle D3 reasoning: authored predictions",
+    "oracle D3 reasoning: observed neural run",
+    "gold-endpoint positive relation typing",
+    "Track19 document-ingestion ablation"
+  ],
+  "frontier_execution": "held: approved no-cost endpoint and pinned configuration not supplied",
+  "grouping": "Original authoring family for synthetic cases; selected MAVEN document/title/text identifiers audited before document-unit resampling. No generator-family, topic, pretrained-contamination or clinical independence assumed.",
+  "inputs": {
+    "authored_evaluation": {
+      "bytes": 125013,
+      "format": "json",
+      "path": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/observed-receiving/evaluation.json",
+      "sha256": "d6a70b350636c2460f43ee123fe9b303f0452c5fb83c601b9033ec2b63c43b77"
+    },
+    "authored_observations": {
+      "bytes": 3767,
+      "format": "json",
+      "path": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/observed-receiving/observations.json",
+      "sha256": "20df39991556fff79d8d35d5fd5f874f1e4efb5122050ba1356a8cdb9542ba97"
+    },
+    "authored_protocol": {
+      "bytes": 1875,
+      "format": "json",
+      "path": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/protocol.json",
+      "sha256": "f34b62a5b89e484b5b7a6a09036150fb88f44155a60d8a47f12468eeb5d04b38"
+    },
+    "clock_initial": {
+      "bytes": 94208,
+      "format": "json",
+      "path": "evaluation/results/timeline-generator-20261213/observed/evaluation.json",
+      "sha256": "edde0ca959af9683b41fd066286a55b64f003a7d6878e31e3d41910615352442"
+    },
+    "clock_manifest": {
+      "bytes": 79877,
+      "format": "json",
+      "path": "evaluation/results/timeline-generator-20261213/repair-01/manifest.json",
+      "sha256": "0c514bf209c0315d1351d84f3cf0e895ef1857bdbfbc2c1fa98a4d2409fcb4ee"
+    },
+    "clock_observed": {
+      "bytes": 144694,
+      "format": "json",
+      "path": "evaluation/results/timeline-generator-20261213/repair-01/observed/evaluation.json",
+      "sha256": "aa0dbbeadd7ca7e593672ef27a7597ba3754dfb9d04a125739a1ed259ce11557"
+    },
+    "clock_protocol": {
+      "bytes": 3472,
+      "format": "json",
+      "path": "evaluation/results/timeline-generator-20261213/repair-01/protocol.json",
+      "sha256": "567a97f542aa82815c672b083f6a8b0949f23aa79df44db06606eeed7277040e"
+    },
+    "code_cognitive_autopsy_comparison": {
+      "bytes": 22888,
+      "format": "bytes",
+      "path": "tools/cognitive_autopsy_comparison.py",
+      "sha256": "087ae208d7daf00ea79b5be1607cb2e781332033475fb2a60b74498766d129d3"
+    },
+    "code_evidence_core": {
+      "bytes": 17161,
+      "format": "bytes",
+      "path": "tools/evidence_core.py",
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee"
+    },
+    "code_faw09_d2_timeline": {
+      "bytes": 34040,
+      "format": "bytes",
+      "path": "tools/faw09_d2_timeline.py",
+      "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020"
+    },
+    "code_faw10_d3_decision_view": {
+      "bytes": 27281,
+      "format": "bytes",
+      "path": "tools/faw10_d3_decision_view.py",
+      "sha256": "6099c53c6eabff8a0abb926b20e54fe306f37070fa419a039908fb1fe21447dd"
+    },
+    "code_json_shapes": {
+      "bytes": 1505,
+      "format": "bytes",
+      "path": "tools/json_shapes.py",
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5"
+    },
+    "code_timeline_analysis": {
+      "bytes": 16914,
+      "format": "bytes",
+      "path": "tools/timeline_analysis.py",
+      "sha256": "69a0b1f4e8a60d3f87bf5c868d700e18ff297a3cf1352c3105489e33108ea29f"
+    },
+    "code_timeline_comparison": {
+      "bytes": 16915,
+      "format": "bytes",
+      "path": "tools/timeline_comparison.py",
+      "sha256": "bae6d181e703d1918daa41077b56fdcabf0db2b84383e907fe350b5c19dedb1e"
+    },
+    "cognitive_manifest": {
+      "bytes": 86138,
+      "format": "json",
+      "path": "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/manifest.json",
+      "sha256": "2eae15fa2b8eba0e651269a86470714102922a295ff40651739adaa59cb0bafa"
+    },
+    "document_evaluation": {
+      "bytes": 457491,
+      "format": "json",
+      "path": "evaluation/results/document-timeline-pilot-20261213/observed/evaluation.json",
+      "sha256": "76d5679509431fa6be8178acb1b6b482c8e95dfb7ed0555e2936e6a50b7cf4f4"
+    },
+    "learning_observed": {
+      "bytes": 162308,
+      "format": "json",
+      "path": "evaluation/results/timeline-learning-20261213/observed/evaluation.json",
+      "sha256": "d84a6426dd552708fb1c3b7115eb62b0c446ab164d04cf0a46a3930be966d5bf"
+    },
+    "maven_document_ledger": {
+      "bytes": 104145,
+      "format": "json",
+      "path": "evaluation/results/temporal-data-review-20261213/classical-observed/document-ledger.json",
+      "sha256": "b08c65fe9ef485f3a4521cfe97baca2971ab5dc453a9025b89b60a7be3a31ee5"
+    },
+    "maven_document_scores": {
+      "bytes": 9005,
+      "format": "json",
+      "path": "evaluation/results/temporal-data-review-20261213/classical-observed/per-document-scores.json",
+      "sha256": "c9edebc73e19ecb8a00f1b551f62ff06199db012192eb48d77468dc22345058c"
+    },
+    "maven_summary": {
+      "bytes": 13529,
+      "format": "json",
+      "path": "evaluation/results/temporal-data-review-20261213/classical-observed/summary.json",
+      "sha256": "95e3972cfdfcb60b54b375aa38b04cbce3707c0384f9dc52cca5ed9e96910bd6"
+    },
+    "neural_evaluation": {
+      "bytes": 124745,
+      "format": "json",
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/observed/evaluation.json",
+      "sha256": "6ac1316766a353155cb612913e72e7116e89aa297981302b764c43bb8b71ffeb"
+    },
+    "neural_execution": {
+      "bytes": 26476,
+      "format": "json",
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/observed/execution-evidence.json",
+      "sha256": "91b226775e91a8e18e773a59dcfbe781c5a8f28391ef4f1a57a385bade8922a7"
+    },
+    "neural_observations": {
+      "bytes": 2823,
+      "format": "json",
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/observed/observations.json",
+      "sha256": "982a0d9357c9f739e22eda5bb27a80578eb1b19af8da27d93ad863095b100671"
+    },
+    "neural_protocol": {
+      "bytes": 2559,
+      "format": "json",
+      "path": "evaluation/results/cognitive-autopsy-neural-20261216/frozen/protocol.json",
+      "sha256": "62d3975894e074ce1b2b6186af3b5139e8b47f948f22da1531022efac2bcdf23"
+    },
+    "recipe": {
+      "bytes": 13597,
+      "format": "bytes",
+      "path": "evaluation/results/timeline-analysis-20261220/analyse.py",
+      "sha256": "f8b5dca0e68a1154fba24b5d4a66916f536b84b275d774bf7a7767b1d0909a00"
+    }
+  },
+  "intervals": "conditional exploratory percentile intervals; null for fewer than two declared families with defined differences",
+  "new_clinical_cases": 0,
+  "new_model_calls_authorized": false,
+  "new_statistical_fits_authorized": false,
+  "output_policy": "new exclusive output directory; every original status retained; source hashes and original comparison fingerprints must agree",
+  "resampling": {
+    "resamples": 2000,
+    "seed": 227
+  },
+  "schema_version": "timeline-post-hoc-analysis-plan-1.0",
+  "status": "frozen_before_this_report_execution_after_original_results_were_visible"
+}

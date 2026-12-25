@@ -1,0 +1,36 @@
+{
+  "schema_version": "document-modalities-ocr-producer-1.0",
+  "mode": "ocr",
+  "status": "failed",
+  "input_sha256": "ae488c13020e86d7ccff0a47e22d85cd82171dd3f4c2e4bafaa4c7e293ca4cff",
+  "pretrained_ocr_page_attempt": true,
+  "pretrained_ocr_completion": false,
+  "recognizer_execution_observed": true,
+  "docling_vlm_calls": 0,
+  "labels_read_by_producer": false,
+  "clinical_qualification": false,
+  "target_laptop_or_runner_qualification": false,
+  "python": "3.12.16",
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "existing_extract_image_call_seconds": 0.2789506639992396,
+  "error_type": "ValueError",
+  "error": "OCR produced no usable text",
+  "wall_seconds": 0.5454961039995396,
+  "peak_self_rss_bytes": 48353280,
+  "peak_child_rss_bytes": 28016640,
+  "rss_scope": "Separate process maxima including producer validation/imports; child maximum includes version probe and OCR child. Do not add self/child maxima.",
+  "wall_scope": "Whole producer including runtime verification/imports; existing_extract_image_call_seconds isolates the existing OCR seam.",
+  "cpu_user_seconds": 0.330374,
+  "cpu_system_seconds": 0.09954099999999999,
+  "child_cpu_user_seconds": 0.139354,
+  "child_cpu_system_seconds": 0.046016999999999995
+}

@@ -1,0 +1,21 @@
+
+=================================== FAILURES ===================================
+____________ test_distance_budget_does_not_discard_valid_projection ____________
+
+harness = <module 'hosted_modality_composition' from '/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-docling-20261220/hosted.py'>
+tmp_path = PosixPath('/tmp/rcagent-hosted-metric-temp/test_distance_budget_does_not_0')
+
+    def test_distance_budget_does_not_discard_valid_projection(harness: Harness, tmp_path: Path) -> None:
+        prose = "[Patient A] received 5 mg on 2026-12-20. " + "x" * 4096
+        completed_output(tmp_path, "native-prose", 1, prose=prose)
+        scored = harness.score_slot(REPO, tmp_path, "native-prose", 1)
+>       assert scored["status"] == "completed"
+E       AssertionError: assert 'unsupported' == 'completed'
+E         
+E         - completed
+E         + unsupported
+
+evaluation/results/document-modalities-docling-20261220/test_hosted.py:484: AssertionError
+=========================== short test summary info ============================
+FAILED evaluation/results/document-modalities-docling-20261220/test_hosted.py::test_distance_budget_does_not_discard_valid_projection
+1 failed, 29 deselected in 1.05s

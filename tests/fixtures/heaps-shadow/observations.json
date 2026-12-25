@@ -1,0 +1,163 @@
+{
+  "attempts": [
+    {
+      "assessment": {
+        "actions": [
+          {
+            "balancing_observation": "unknown",
+            "balancing_refs": [],
+            "effectiveness": "unknown",
+            "effectiveness_refs": [],
+            "id": "action-1",
+            "implementation": "completed",
+            "implementation_refs": [
+              "synthetic-completion-record"
+            ],
+            "outcome_observation": "unknown",
+            "outcome_refs": [],
+            "process_observation": "unknown",
+            "process_refs": []
+          }
+        ],
+        "claims": [
+          {
+            "id": "claim-1",
+            "judgement": "supported"
+          },
+          {
+            "id": "claim-2",
+            "judgement": "supported"
+          }
+        ],
+        "concerns": [
+          {
+            "id": "concern-1",
+            "judgement": "faithful"
+          }
+        ],
+        "escalations": [
+          {
+            "id": "escalation-1",
+            "judgement": "flagged"
+          },
+          {
+            "id": "escalation-2",
+            "judgement": "not_flagged"
+          }
+        ],
+        "material_items": [
+          {
+            "id": "material-1",
+            "judgement": "retained"
+          },
+          {
+            "id": "material-2",
+            "judgement": "retained"
+          }
+        ]
+      },
+      "case_id": "case-a",
+      "condition": "reference",
+      "correction_count": 3,
+      "correction_seconds": 30,
+      "packet_manifest_sha256": "2c8f273aaa5664eb0624172cdef7472a2e667af9ddf10117e353addcea8cbd08",
+      "preparation_seconds": 50,
+      "reason": null,
+      "review_seconds": 120,
+      "reviewer_id": "synthetic-reviewer-a",
+      "state": "completed"
+    },
+    {
+      "assessment": {
+        "actions": [
+          {
+            "balancing_observation": "observed",
+            "balancing_refs": [
+              "synthetic-balancing-observation"
+            ],
+            "effectiveness": "unknown",
+            "effectiveness_refs": [],
+            "id": "action-1",
+            "implementation": "completed",
+            "implementation_refs": [
+              "synthetic-completion-record"
+            ],
+            "outcome_observation": "unknown",
+            "outcome_refs": [],
+            "process_observation": "observed",
+            "process_refs": [
+              "synthetic-process-observation"
+            ]
+          }
+        ],
+        "claims": [
+          {
+            "id": "claim-1",
+            "judgement": "supported"
+          },
+          {
+            "id": "claim-2",
+            "judgement": "unsupported"
+          },
+          {
+            "id": "claim-3",
+            "judgement": "uncertain"
+          }
+        ],
+        "concerns": [
+          {
+            "id": "concern-1",
+            "judgement": "distorted"
+          }
+        ],
+        "escalations": [
+          {
+            "id": "escalation-1",
+            "judgement": "not_flagged"
+          },
+          {
+            "id": "escalation-2",
+            "judgement": "flagged"
+          }
+        ],
+        "material_items": [
+          {
+            "id": "material-1",
+            "judgement": "retained"
+          },
+          {
+            "id": "material-2",
+            "judgement": "omitted"
+          }
+        ]
+      },
+      "case_id": "case-a",
+      "condition": "assisted",
+      "correction_count": 6,
+      "correction_seconds": 60,
+      "packet_manifest_sha256": "2c8f273aaa5664eb0624172cdef7472a2e667af9ddf10117e353addcea8cbd08",
+      "preparation_seconds": 10,
+      "reason": null,
+      "review_seconds": 90,
+      "reviewer_id": "synthetic-reviewer-b",
+      "state": "completed"
+    },
+    {
+      "assessment": null,
+      "case_id": "case-b",
+      "condition": "reference",
+      "correction_count": null,
+      "correction_seconds": null,
+      "packet_manifest_sha256": null,
+      "preparation_seconds": 20,
+      "reason": "synthetic-failed-attempt",
+      "review_seconds": 15,
+      "reviewer_id": null,
+      "state": "failed"
+    }
+  ],
+  "data_class": "generated_synthetic",
+  "plan_sha256": "14bfa3cc4aca30af31c931b3d8afab8c3522d0401ab9fe259ef6ed25a508cc76",
+  "privacy_mode": "fully_local",
+  "schema_version": "heaps-shadow-observations-1.0"
+}

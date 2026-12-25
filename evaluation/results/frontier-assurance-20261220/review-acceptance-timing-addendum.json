@@ -1,0 +1,53 @@
+{
+  "schema_version": "frontier-agent-review-addendum-1.0",
+  "reviewer_id": "/root/review_acceptance",
+  "reviewer_role": "independent_acceptance_engineering",
+  "reviewer_class": "agent",
+  "reviewer_authored": true,
+  "repository": "edithatogo/rcagent",
+  "issue": 125,
+  "track": "frontier-assurance_20261113",
+  "original_receipt_blob_sha": "3555ab459362f44ee4e071b5e85c8338f7383ba7",
+  "original_receipt_preserved": true,
+  "previous_approved_commit": "624644aebdd15283104b065d134dcab5cd128438",
+  "reviewed_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+  "scope": "Exact GitHub commit diff for a timing-only change in tests/test_frontier_assurance.py.",
+  "verified_diff": [
+    "Import hypothesis.settings.",
+    "Set deadline=1000 and max_examples=100 on test_input_order_does_not_change_composition.",
+    "The generator, assertions and production code are unchanged."
+  ],
+  "assessment": {
+    "approval": "approved_for_the_reviewed_bounded_source_scope",
+    "actionable_findings": [],
+    "rationale": "The finite deadline remains enabled, the example cap remains 100, and no generator, assertion, health check or application timeout is removed or weakened. The reported timing discrepancy supports this bounded shared-runner adjustment. This test-runner setting does not establish application performance or resource qualification."
+  },
+  "evidence": {
+    "independently_observed": "Exact-commit metadata and unified diff only. No independent final-revision test execution.",
+    "author_reported_prior_failure": {
+      "commit": "624644aebdd15283104b065d134dcab5cd128438",
+      "outcome": "1 timing failure and 156 passing tests.",
+      "initial_elapsed_ms": 341.67,
+      "replay_elapsed_ms": 28.01,
+      "previous_deadline_ms": 200,
+      "disposition": "Preserved as a failed observation, not converted into a pass."
+    },
+    "author_reported_successor_run": {
+      "commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+      "outcome": "157 passed in 25.64s.",
+      "combined_branch_coverage_percent": 94.96,
+      "independently_executed_by_this_reviewer": false
+    },
+    "historical_independent_execution": "The original receipt retains the independently observed 74 passing tests at ed49d402; that evidence is not relabelled as a final-revision run."
+  },
+  "retained_limits": [
+    "All scope, qualification, full-validation and hosted-receiving limits in the original receipt remain in force.",
+    "The approval does not establish empirical model, clinical, containment or performance qualification.",
+    "The panel uses agents from the same model family; correlated reviewer errors remain possible and this is not independent human review."
+  ],
+  "actions": {
+    "production_edits": false,
+    "branch_reference_changes": false,
+    "review_artifact_write": "A separate reviewer-authored addendum blob only."
+  }
+}

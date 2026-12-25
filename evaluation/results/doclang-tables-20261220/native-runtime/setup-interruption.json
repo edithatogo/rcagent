@@ -1,0 +1,71 @@
+{
+  "schema_version": "doclang-native-setup-interruption-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "status": "optional_environment_and_receipt_absent_after_reconnection",
+  "bounded_additional_setup_attempts": 1,
+  "setup_script_git_blob": "8567cf4b8e703f0970c0934a09734ec2dbc36cb9",
+  "setup_session_id": 28638,
+  "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python evaluation/results/doclang-tables-20261220/native-runtime/setup.py",
+  "observed_launch": {
+    "session_returned": true,
+    "initial_output": "",
+    "process_exit_code": null
+  },
+  "preflight": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "tmp_available_bytes": 3110010880,
+    "workspace_available_bytes": 498499584,
+    "host_available_memory_bytes": 1929076736,
+    "swap_total_bytes": 0,
+    "docling_core_in_core_env": false
+  },
+  "configured_caps": {
+    "task_owned_file_bytes": 419430400,
+    "sampled_installer_root_rss_bytes": 419430400,
+    "host_memory_reserve_bytes": 536870912,
+    "seconds_per_stage": 180,
+    "http_retries": 0,
+    "no_package_source_builds": true
+  },
+  "limits": "The configured monitor sampled installer-root RSS and task-directory bytes; it does not establish hard descendant memory containment. No observed setup receipt is available to establish whether installation finished or whether any package bytes were retained.",
+  "observed_blockers": [
+    {
+      "stage": "fixture_staging",
+      "process_created": false,
+      "error": "failed to query exec-server capabilities: websocket connection returned HTTP 502 Bad Gateway"
+    },
+    {
+      "stage": "one_existing_setup_session_poll",
+      "error": "write_stdin failed: Unified exec process failed: network approval was cancelled before a decision was returned"
+    }
+  ],
+  "retry_after_interruption": false,
+  "native_deserializer_calls": 0,
+  "model_calls": 0,
+  "denominator_snapshot": {
+    "planned_native_cases": 10,
+    "attempted_native_cases": 0,
+    "unattempted_native_cases": 10,
+    "planned_projection_slots_per_profile": 10,
+    "attempted_projection_slots_per_profile": 0,
+    "unattempted_projection_slots_per_profile": 10
+  },
+  "qualification": {
+    "native_runtime": false,
+    "extraction_fidelity": false,
+    "source_pixel_alignment": false,
+    "clinical": false
+  },
+  "prior_retained_setup_attempts": "../source-review.json",
+  "next_action": "This attempt is stopped without reinstalling. Native compatibility remains unqualified; a separately authorized future execution must retain this incomplete attempt and its full unattempted denominator.",
+  "after_reconnection_inspection": {
+    "command": "Read-only existence check of /tmp/rcagent-doclang-native-20261220, setup.json and venv/bin/python",
+    "exit_code": 0,
+    "root_exists": false,
+    "setup_receipt_exists": false,
+    "python_exists": false
+  },
+  "initial_interruption_git_blob": "1cf497b0a2727d0b6e05574c66f9fe7d65e9affe"
+}

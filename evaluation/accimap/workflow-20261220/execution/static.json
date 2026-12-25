@@ -1,0 +1,104 @@
+{
+  "files": {
+    "tools/accimap.py": "d3cd944a362093e2cbf6a2ac2633c88d3471ba9e4aaa58feefa6287fd9bf1ca9",
+    "tools/accimap_evaluation.py": "b9e74981243f45be8491236812043f144b6d0fd813677638549f1c1e990bd7ea",
+    "tests/test_accimap.py": "1a1f0221b10d1e1a946ca56bd73b10a942a500505dd245a78b6780e0e89619cd",
+    "tests/test_accimap_boundaries.py": "2ba4cd0164c7dad691282ebacf4ca134ab73000d7f6ec80f7f1e2227e2e0e6f0",
+    "tests/test_accimap_workflow.py": "87a40b974e5d271d5d9893524aa544350e945517ba03dc4159681cd6561a93d1",
+    "tests/test_accimap_evaluation.py": "58e0c1c5bb6a5b77157584d39bd6718e7779589f3b8948e5f2ff694427757c0b"
+  },
+  "results": [
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "tools/accimap.py",
+        "tools/accimap_evaluation.py",
+        "tests/test_accimap.py",
+        "tests/test_accimap_boundaries.py",
+        "tests/test_accimap_workflow.py",
+        "tests/test_accimap_evaluation.py",
+        "evaluation/accimap/workflow-20261220/prepare.py"
+      ],
+      "exit_code": 1,
+      "log": "quality-artifacts/accimap-20261220/static-0.log"
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "tools/accimap.py",
+        "tools/accimap_evaluation.py",
+        "tests/test_accimap.py",
+        "tests/test_accimap_boundaries.py",
+        "tests/test_accimap_workflow.py",
+        "tests/test_accimap_evaluation.py",
+        "evaluation/accimap/workflow-20261220/prepare.py"
+      ],
+      "exit_code": 0,
+      "log": "quality-artifacts/accimap-20261220/static-1.log"
+    },
+    {
+      "command": [
+        ".venv/bin/ty",
+        "check",
+        "tools/accimap.py",
+        "tools/accimap_evaluation.py",
+        "tests/test_accimap.py",
+        "tests/test_accimap_boundaries.py",
+        "tests/test_accimap_workflow.py",
+        "tests/test_accimap_evaluation.py"
+      ],
+      "exit_code": 0,
+      "log": "quality-artifacts/accimap-20261220/static-2.log"
+    },
+    {
+      "command": [
+        ".venv/bin/basedpyright",
+        "tools/accimap.py",
+        "tools/accimap_evaluation.py",
+        "tests/test_accimap.py",
+        "tests/test_accimap_boundaries.py",
+        "tests/test_accimap_workflow.py",
+        "tests/test_accimap_evaluation.py"
+      ],
+      "exit_code": 0,
+      "log": "quality-artifacts/accimap-20261220/static-3.log"
+    },
+    {
+      "command": [
+        ".venv/bin/bandit",
+        "-q",
+        "tools/accimap.py",
+        "tools/accimap_evaluation.py"
+      ],
+      "exit_code": 0,
+      "log": "quality-artifacts/accimap-20261220/static-4.log"
+    },
+    {
+      "command": [
+        ".venv/bin/vulture",
+        "tools/accimap.py",
+        "tools/accimap_evaluation.py",
+        "tests/test_accimap.py",
+        "tests/test_accimap_boundaries.py",
+        "tests/test_accimap_workflow.py",
+        "tests/test_accimap_evaluation.py",
+        "--min-confidence",
+        "80"
+      ],
+      "exit_code": 0,
+      "log": "quality-artifacts/accimap-20261220/static-5.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "quality-artifacts/accimap-20261220/static-6.log"
+    }
+  ]
+}

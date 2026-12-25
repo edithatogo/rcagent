@@ -1,0 +1,307 @@
+{
+  "schema_version": "caw09-strict-final-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/support",
+  "parent_revision": "d6c51e2f9aa1b28e18244a8731bf937f04af8d38",
+  "source": {
+    "path": "tools/cognitive_autopsy_support.py",
+    "blob_sha": "b56c09d461bc197e6c90451178c6389b79f3c52e",
+    "sha256": "f033cb4fc21472b9904531c6b8bd9f3dc133d4e374d895a3dfaa9e8807b2cb92"
+  },
+  "tests": {
+    "path": "tests/test_cognitive_autopsy_support.py",
+    "blob_sha": "7bb6c50de8e5dc51febce058c88ad462a1e49a1b",
+    "sha256": "0a47f816388c2260eb3ef45ba71c2b9dac7c1c80b9992cae893c3d86cc34a5c0"
+  },
+  "changes": [
+    "Run existing is_array/is_object TypeGuards before exact builtin type comparisons to preserve strict narrowing.",
+    "Remove a redundant isinstance following exact str type equality.",
+    "Annotate the existing opaque-reference test accumulator; no acceptance assertion or production admission was removed."
+  ],
+  "configuration_changed": false,
+  "dependencies_changed": false,
+  "zero_debt_policy_waived": false,
+  "coverage_threshold_percent": 90,
+  "environment": {
+    "python": "3.12.16",
+    "working_directory": "/tmp/rcagent-support-strict",
+    "python_path": "/workspace/scratch/51363720efb5/venv/bin/python",
+    "versions": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "hypothesis": "6.170.28",
+      "coverage": "7.15.2",
+      "ruff": "0.17.4",
+      "ty": "0.0.108",
+      "bandit": "1.9.4",
+      "vulture": "2.16",
+      "jsonschema": "4.26.0"
+    },
+    "basedpyright": "1.40.2",
+    "dependency_scope": "Small validation environment; full locked-workspace sync and full-repository suite are not claimed."
+  },
+  "strict_red": {
+    "source_blob": "d299cb8fa601a465beda695b3c9d592924847df3",
+    "test_blob": "4e9f194949fb75f8bea78f9c7c91070f2928a0c7",
+    "command": "\"$CODEX_PRIMARY_RUNTIME_NODE\" --max-old-space-size=512 /workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python --project pyproject.toml tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py --outputjson",
+    "result": {
+      "chunk_id": "fc7992",
+      "wall_time_seconds": 0.000024279,
+      "exit_code": 1,
+      "original_token_count": 1139,
+      "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797768735883\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/tmp/rcagent-support-strict/tests/test_cognitive_autopsy_support.py\",\n            \"severity\": \"error\",\n            \"message\": \"Type of \\\"append\\\" is partially unknown\\n  Type of \\\"append\\\" is \\\"(object: Unknown, /) -> None\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 270,\n                    \"character\": 8\n                },\n                \"end\": {\n                    \"line\": 270,\n                    \"character\": 22\n                }\n            },\n            \"rule\": \"reportUnknownMemberType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py\",\n            \"severity\": \"error\",\n            \"message\": \"Unnecessary isinstance call; \\\"str\\\" is always an instance of \\\"str\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 35,\n                    \"character\": 38\n                },\n                \"end\": {\n                    \"line\": 35,\n                    \"character\": 62\n                }\n            },\n            \"rule\": \"reportUnnecessaryIsInstance\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_array\\\"\\n  Argument type is \\\"list[Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 43,\n                    \"character\": 48\n                },\n                \"end\": {\n                    \"line\": 43,\n                    \"character\": 55\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"o\\\" in function \\\"__init__\\\"\\n  Argument type is \\\"object | list[Unknown] | list[object]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 46,\n                    \"character\": 18\n                },\n                \"end\": {\n                    \"line\": 46,\n                    \"character\": 25\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_object\\\"\\n  Argument type is \\\"dict[Unknown, Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 46,\n                    \"character\": 49\n                },\n                \"end\": {\n                    \"line\": 46,\n                    \"character\": 56\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_object\\\"\\n  Argument type is \\\"dict[Unknown, Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 59,\n                    \"character\": 48\n                },\n                \"end\": {\n                    \"line\": 59,\n                    \"character\": 53\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"value\\\" in function \\\"is_array\\\"\\n  Argument type is \\\"list[Unknown]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 65,\n                    \"character\": 47\n                },\n                \"end\": {\n                    \"line\": 65,\n                    \"character\": 52\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 7,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 5.016\n    }\n}\n"
+    },
+    "diagnostics": {
+      "version": "1.40.2",
+      "time": "1797768735883",
+      "generalDiagnostics": [
+        {
+          "file": "/tmp/rcagent-support-strict/tests/test_cognitive_autopsy_support.py",
+          "severity": "error",
+          "message": "Type of \"append\" is partially unknown\n  Type of \"append\" is \"(object: Unknown, /) -> None\"",
+          "range": {
+            "start": {
+              "line": 270,
+              "character": 8
+            },
+            "end": {
+              "line": 270,
+              "character": 22
+            }
+          },
+          "rule": "reportUnknownMemberType"
+        },
+        {
+          "file": "/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py",
+          "severity": "error",
+          "message": "Unnecessary isinstance call; \"str\" is always an instance of \"str\"",
+          "range": {
+            "start": {
+              "line": 35,
+              "character": 38
+            },
+            "end": {
+              "line": 35,
+              "character": 62
+            }
+          },
+          "rule": "reportUnnecessaryIsInstance"
+        },
+        {
+          "file": "/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"value\" in function \"is_array\"\n  Argument type is \"list[Unknown]\"",
+          "range": {
+            "start": {
+              "line": 43,
+              "character": 48
+            },
+            "end": {
+              "line": 43,
+              "character": 55
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        },
+        {
+          "file": "/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"o\" in function \"__init__\"\n  Argument type is \"object | list[Unknown] | list[object]\"",
+          "range": {
+            "start": {
+              "line": 46,
+              "character": 18
+            },
+            "end": {
+              "line": 46,
+              "character": 25
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        },
+        {
+          "file": "/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"value\" in function \"is_object\"\n  Argument type is \"dict[Unknown, Unknown]\"",
+          "range": {
+            "start": {
+              "line": 46,
+              "character": 49
+            },
+            "end": {
+              "line": 46,
+              "character": 56
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        },
+        {
+          "file": "/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"value\" in function \"is_object\"\n  Argument type is \"dict[Unknown, Unknown]\"",
+          "range": {
+            "start": {
+              "line": 59,
+              "character": 48
+            },
+            "end": {
+              "line": 59,
+              "character": 53
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        },
+        {
+          "file": "/tmp/rcagent-support-strict/tools/cognitive_autopsy_support.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"value\" in function \"is_array\"\n  Argument type is \"list[Unknown]\"",
+          "range": {
+            "start": {
+              "line": 65,
+              "character": 47
+            },
+            "end": {
+              "line": 65,
+              "character": 52
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        }
+      ],
+      "summary": {
+        "filesAnalyzed": 2,
+        "errorCount": 7,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 5.016
+      }
+    }
+  },
+  "focused": {
+    "result": {
+      "chunk_id": "6d4a62",
+      "wall_time_seconds": 0.000035396,
+      "exit_code": 0,
+      "original_token_count": 383,
+      "output": ".............................................................            [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                 Stmts   Miss Branch BrPart  Cover   Missing\n--------------------------------------------------------------------------------\ntools/cognitive_autopsy_support.py     229     10    106     11    94%   50, 56, 73, 80, 97, 167, 171, 184->191, 206, 272, 297\n--------------------------------------------------------------------------------\nTOTAL                                  229     10    106     11    94%\nCoverage JSON written to file /tmp/caw09-typing-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 93.73%\n61 passed, 1 warning in 14.85s\n"
+    },
+    "passed": 61,
+    "failed": 0,
+    "seconds": 14.85,
+    "coverage": {
+      "covered_lines": 219,
+      "num_statements": 229,
+      "percent_covered": 93.73134328358209,
+      "percent_covered_display": "94",
+      "missing_lines": 10,
+      "excluded_lines": 0,
+      "percent_statements_covered": 95.63318777292577,
+      "percent_statements_covered_display": "96",
+      "num_branches": 106,
+      "num_partial_branches": 11,
+      "covered_branches": 95,
+      "missing_branches": 11,
+      "percent_branches_covered": 89.62264150943396,
+      "percent_branches_covered_display": "90"
+    },
+    "full_coverage_json": "coverage-typing-final.json",
+    "command": "COVERAGE_FILE=/tmp/caw09-typing-coverage PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw09-hypothesis /workspace/scratch/51363720efb5/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_cognitive_autopsy_support.py --cov=tools.cognitive_autopsy_support --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw09-typing-coverage.json",
+    "warning": "One inherited anyio pytest-plugin CallSpec2 deprecation warning."
+  },
+  "checks": {
+    "ruff": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff check tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "1c3bd2",
+        "wall_time_seconds": 0.000030316,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    "format": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff format --check tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "151991",
+        "wall_time_seconds": 0.000030316,
+        "exit_code": 0,
+        "original_token_count": 7,
+        "output": "2 files already formatted\n"
+      }
+    },
+    "bandit": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/bandit -q -c pyproject.toml tools/cognitive_autopsy_support.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "56d4a3",
+        "wall_time_seconds": 0.364473175,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "vulture": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/vulture --min-confidence 80 tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "c30be4",
+        "wall_time_seconds": 0.016073576,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "ty": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "23760f",
+          "wall_time_seconds": 0.74790467,
+          "exit_code": 0,
+          "original_token_count": 5,
+          "output": "All checks passed!\n"
+        }
+      },
+      "completion": null
+    },
+    "basedpyright": {
+      "command": "\"$CODEX_PRIMARY_RUNTIME_NODE\" --max-old-space-size=512 /workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python --project pyproject.toml tools/cognitive_autopsy_support.py tests/test_cognitive_autopsy_support.py --outputjson",
+      "result": {
+        "chunk_id": "a0538c",
+        "wall_time_seconds": 6.703892752,
+        "exit_code": 0,
+        "original_token_count": 63,
+        "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797768959746\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 5.346\n    }\n}\n"
+      },
+      "diagnostics": {
+        "version": "1.40.2",
+        "time": "1797768959746",
+        "generalDiagnostics": [],
+        "summary": {
+          "filesAnalyzed": 2,
+          "errorCount": 0,
+          "warningCount": 0,
+          "informationCount": 0,
+          "timeInSec": 5.346
+        }
+      }
+    }
+  },
+  "history": "Earlier TDD red/green, formatter and failed-launcher receipts remain unchanged. The prior wrong public launcher exit137 was not a strict typing pass. Correct index.js launcher produced retained diagnostics, now repaired without suppressions.",
+  "review_status": "Original three-role reviews retained; exact-final-typing followups requested separately.",
+  "remaining_gates": [
+    "Current-head full hosted/receiving repository gates.",
+    "Scientific/model/calibration/clinical prerequisites stated in the contract."
+  ],
+  "disposition": "Focused tests, branch coverage and all scoped quality tools including strict basedpyright passed on these exact source/test blobs. This is scoped engineering evidence, not a full repository or scientific completion claim.",
+  "science": {
+    "model_calls": 0,
+    "clinical_data_used": false,
+    "empirical_calibration": false,
+    "frozen_studies_restarted": false
+  }
+}

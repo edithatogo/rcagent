@@ -1,0 +1,161 @@
+{
+  "schema_version": "frontier-engineering-review-1.0",
+  "reviewer_role": "evidence_integrity",
+  "reviewer_class": "independent_agent_engineering_review",
+  "reviewer_task": "/root/review_integrity",
+  "review_date": "2026-12-20",
+  "repository": "edithatogo/rcagent",
+  "track": "frontier-assurance_20261113",
+  "issue": 125,
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "approved_commit": "624644aebdd15283104b065d134dcab5cd128438",
+  "production_source_approved_at": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+  "reviewed_commits": [
+    "d826af55caaa1d56ddb103f921eacacb50065615",
+    "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+    "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+    "624644aebdd15283104b065d134dcab5cd128438"
+  ],
+  "decision": "approved_for_bounded_synthetic_source_scope",
+  "open_findings": [],
+  "scope": [
+    "Frontier claim composition, bounded correction, critical omissions and source-withdrawal propagation",
+    "Opposing-evidence retention and scoped lexical retrieval",
+    "Native D2 clock and asserted-relation provenance selected through the admitted D3 projection",
+    "Reference-free comparison inputs, frozen designs, four matched declared roles and complete attempt denominators",
+    "Precision, recall, useful abstention, material-error accounting and reproducible qualification/rejection cards",
+    "Independent Checkpoint B oracle, projection metrics and execution-failure accounting",
+    "Bounded research and recurrence handoffs",
+    "Composition contract and bounded context documentation",
+    "Final two-test-file static-quality delta"
+  ],
+  "findings": [
+    {
+      "id": "INT-01",
+      "severity": "P2",
+      "identified_at": "d826af55caaa1d56ddb103f921eacacb50065615",
+      "finding": "Opposing evidence did not participate in claim and derived-output identities.",
+      "disposition": "resolved",
+      "resolved_by_reviewed_commit": "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+      "evidence": "Claim identities include declared opposing events and their scoped clock support. Correction and withdrawal regressions retain an unaffected output while invalidating the affected claim and its transitive derivatives."
+    },
+    {
+      "id": "INT-02",
+      "severity": "P2",
+      "identified_at": "d826af55caaa1d56ddb103f921eacacb50065615",
+      "finding": "A separate clock-source version could change without invalidating a dependent claim when the interpreted instant remained unchanged.",
+      "disposition": "resolved",
+      "resolved_by_reviewed_commit": "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+      "evidence": "Native D2 clock binding/evidence records are selected solely through clock IDs exposed by scoped D3 summaries and incorporated into claim identities. The regression preserves the D3 packet and interpreted time, changes the supporting source version, and distinguishes affected from unaffected outputs."
+    },
+    {
+      "id": "INT-03",
+      "severity": "P2",
+      "identified_at": "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+      "finding": "An asserted relation-source version could change without changing the emitted process-view identity.",
+      "disposition": "resolved",
+      "resolved_by_reviewed_commit": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+      "evidence": "The packet binds native relation binding/evidence records selected solely through D3-exposed asserted-edge support IDs. Reconciliation separately reports invalidated_process_view and includes relation provenance in source-change classification. The regression changes a separate relation-source version while preserving the D3 packet and quote-only output identities."
+    }
+  ],
+  "cross_review_confirmations": [
+    {
+      "subject": "Unavailable critical obligations after withdrawal",
+      "disposition": "source_resolution_confirmed",
+      "evidence": "Unavailable obligations remain explicit, prevent completeness, and cannot be silently removed during reconciliation. Withheld candidates keep the packet incomplete."
+    },
+    {
+      "subject": "Failed verification and conditional-miss denominators",
+      "disposition": "source_resolution_confirmed",
+      "evidence": "Comparison receipt schema 1.1 distinguishes observed joint-error rate from conservative conditional miss. Generator-error outcomes are exhaustively partitioned into joint, corrected, blocked and unassessed-by-failure categories, with a runtime invariant and generated tests."
+    },
+    {
+      "subject": "Bounded recurrence input and evidence identity",
+      "disposition": "evidence_integrity_aspects_confirmed",
+      "evidence": "The handoff accepts exact bytes of at most 65536 bytes through the existing strict decoder, validates its top-level contract and zoned evaluation instant, retains native action evidence and authority checks, and binds the complete bundle, action and evaluation instant. Safety-finding ownership remains with the safety reviewer."
+    }
+  ],
+  "final_delta": {
+    "from": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+    "to": "624644aebdd15283104b065d134dcab5cd128438",
+    "changed_files": [
+      "tests/test_frontier_assurance.py",
+      "tests/test_frontier_propagation.py"
+    ],
+    "production_changed": false,
+    "historical_raw_fixtures_changed": false,
+    "assessment": "The unused variadic-keyword rename does not change the test guard. Public synthetic source/span helpers retain the same fields, content-based SHA-256 witnesses and UTF-8 byte offsets; explicit case_id overrides preserve the intended synthetic case. The propagation assertions and independently frozen oracle bytes are unchanged. No new finding."
+  },
+  "validation_actually_performed_by_reviewer": [
+    "Read exact-commit source, tests, contracts and relevant native D2/D3/action/decoder interfaces through the GitHub connector.",
+    "Verified the final GitHub comparison contains one successor commit and exactly the two reported test-file changes.",
+    "Inspected the complete final patch and the replacement public fixture helpers, including case identity, source version, digest and byte-span semantics.",
+    "Reviewed propagation regressions for opposing-source correction, opposing-source withdrawal, unchanged-value clock-source revision and unchanged-order relation-source revision.",
+    "Reviewed complete failure-denominator partitioning and Checkpoint B induced execution-failure accounting.",
+    "Independently checked the literal four-arm fixture arithmetic during the initial review.",
+    "Verified that the independent oracle, comparison fixture, native comparison helper and oracle-author receipt retained their original Git blob identities at ed49d402; later exact-commit comparisons show those paths unchanged.",
+    "Reviewed the composition contract and bounded context documentation at ca126837; the final delta leaves them unchanged."
+  ],
+  "immutable_artifacts": [
+    {
+      "path": "tests/fixtures/frontier-assurance/checkpoint-b.json",
+      "git_blob": "2617e259f437be5ba0fad4a9e775abf0cb831856"
+    },
+    {
+      "path": "tests/fixtures/frontier-assurance/comparison.json",
+      "git_blob": "ef4550c4c4309da6851ba88c9678fd410948dabc"
+    },
+    {
+      "path": "tools/timeline_comparison.py",
+      "git_blob": "66b2e2263d87f2872c6064c11a1fe4f7757ade95"
+    },
+    {
+      "path": "evaluation/results/frontier-assurance-20261220/checkpoint-oracle-author.md",
+      "git_blob": "eed73fbc0647af9e802b9a14bca3ec574389a150"
+    }
+  ],
+  "execution_evidence": {
+    "python_tests_independently_executed_by_this_reviewer": false,
+    "reported_by_coordinator_not_independently_reexecuted_or_certified": [
+      {
+        "scope": "production-source successor",
+        "commit": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+        "tdd_red_failures": 2,
+        "successor_tests_passed": 157,
+        "elapsed_seconds": 10.86,
+        "combined_branch_coverage_percent": 94.96
+      },
+      {
+        "scope": "final test-only static-quality successor",
+        "commit": "624644aebdd15283104b065d134dcab5cd128438",
+        "affected_tests_passed": 31,
+        "elapsed_seconds": 1.84,
+        "basedpyright_errors": 0,
+        "basedpyright_warnings": 0,
+        "basedpyright_information": 0,
+        "reported_heap_mib": 256
+      }
+    ]
+  },
+  "evidence_boundaries": [
+    "The fixtures remain visible synthetic development material.",
+    "Prospective separate authoring does not establish a sealed empirical holdout or independent clinical samples.",
+    "Declared model families and resource figures do not establish execution, equal observed compute or independent errors.",
+    "Failed, timed-out, invalid and over-budget attempts remain in eligible denominators and cannot earn useful-abstention credit.",
+    "Qualification cards retain empirical qualification as unqualified, clinical qualification as none and model execution as unverified.",
+    "The research handoff is a bounded missingness-based question interface without inferred process conformance, evidence acquisition or transferred replication qualification.",
+    "The recurrence handoff retains native action-review scope without establishing recurrence measurement, causal effectiveness or external-action authority."
+  ],
+  "review_limits": [
+    "This is exact-source engineering approval, not hosted CI, receiving, integration, merge or deployment approval.",
+    "Final execution artifacts and publication evidence require separate evidence review.",
+    "No production execution, Python test execution or repository source/test edit was performed by this reviewer.",
+    "This reviewer-authored JSON is the only authorised write in the final review step; it is stored as an unattached Git blob for the coordinator to include unchanged.",
+    "Any successor source changes require an appropriately scoped delta review."
+  ],
+  "common_model_limits": [
+    "The reviewers are agents from the same underlying model family and share repository contracts and task context.",
+    "Separate review roles reduce task overlap but do not establish statistically independent judgement or independent scientific replication.",
+    "Agent agreement supplies neither clinical validation nor clinical, legal, cultural or organisational authority."
+  ]
+}

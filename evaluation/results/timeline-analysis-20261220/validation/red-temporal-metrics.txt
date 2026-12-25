@@ -1,0 +1,42 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_symbolic_report_retains_same_predictions_and_unknown_only_case ______
+
+    def test_symbolic_report_retains_same_predictions_and_unknown_only_case() -> None:
+        base = "evaluation/results/cognitive-autopsy-neurosymbolic-20261216/"
+        manifest = read(base + "manifest.json")
+        observations = read(base + "observed-receiving/observations.json")
+        frozen = read(base + "protocol.json")["manifest_fingerprint"]
+        result = analyse_cognitive_autopsy(
+            manifest, observations, expected_fingerprint=frozen, resamples=100
+        )
+        assert result["analysis_scope"] == "oracle_input_d3_temporal_reasoning"
+        assert result["attempts"] == 42
+        assert result["declared_families"] == 1
+        candidate = obj(obj(result["scores"])["candidate"])
+        checked = obj(obj(result["scores"])["candidate_plus_symbolic"])
+        assert candidate["correct_known"] == checked["correct_known"] == 4
+        assert candidate["incorrect_answered_known"] == 4
+        assert checked["incorrect_answered_known"] == 0
+        assert (candidate["unknown_overclaims"], checked["unknown_overclaims"]) == (1, 0)
+        assert checked["useful_coverage"] == pytest.approx(4 / 13)
+        pair = next(
+            p
+            for p in rows(result["paired_differences"])
+            if p["left_arm"] == "candidate" and p["right_arm"] == "candidate_plus_symbolic"
+        )
+        assert pair["direction"] == "right_minus_left"
+        assert pair["mean_family_difference"] == 0
+        assert pair["interval_95"] is None
+        assert pair["case_count"] == 14
+        assert pair["cases_with_defined_difference"] == 13
+        assert result["same_predictions_verified"] is True
+        assert obj(result["unmeasured"])["source_retraction"]
+>       temporal = obj(result["temporal_metrics"])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'temporal_metrics'
+
+tests/test_timeline_analysis.py:197: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_timeline_analysis.py::test_symbolic_report_retains_same_predictions_and_unknown_only_case
+1 failed, 36 deselected in 0.92s

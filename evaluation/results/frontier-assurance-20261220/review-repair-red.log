@@ -1,0 +1,95 @@
+..................F...........F                                          [100%]
+=================================== FAILURES ===================================
+_______________ test_recurrence_uses_existing_effectiveness_gate _______________
+
+    def test_recurrence_uses_existing_effectiveness_gate() -> None:
+        case = case_input()
+        action = recommendation()
+        action["evidence_ids"] = ["early"]
+        action["status"] = "implemented"
+        action["effectiveness_state"] = "pending_evidence"
+>       result = recurrence_handoff(case, recurrence_input(action), evaluated_at="2026-12-20T00:00:00Z")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_frontier_assurance.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = {'permitted_view': 'synthetic-d3-decision-only', 'recipient_id': 'rn-a', 'cutoff_utc': '2026-11-17T10:00:00Z', 'timeli...ynthetic-decision-case', 'id': 'b', 'version': 1, 'state': 'present', ...}], 'recipients': ['rn-a', 'rn-b'], ...}, ...}
+action = b'{"action":{"assurance_evidence":["implementation receipt"],"balancing_measure":"staff burden","dependencies":["train...roval":null,"effectiveness_records":null,"effectiveness_review":null,"schema_version":"frontier-recurrence-input-1.0"}'
+evaluated_at = '2026-12-20T00:00:00Z', effectiveness_review = None
+effectiveness_approval = None, effectiveness_records = None
+
+    def recurrence_handoff(
+        case: object,
+        action: object,
+        *,
+        evaluated_at: str,
+        effectiveness_review: object = None,
+        effectiveness_approval: object = None,
+        effectiveness_records: object = None,
+    ) -> JsonObject:
+        """Bind recurrence observations through the native action-effectiveness gate.
+    
+        A referenced account is not proof of a recurrent mechanism or causal effect.
+        The existing action contract retains outcome, balancing and authority checks.
+        """
+        try:
+            packet = assemble_decision_packet(case)
+            record = require_object(action, context="action")
+            if validate_recommendation(
+                record,
+                effectiveness_review=effectiveness_review,
+                effectiveness_approval=effectiveness_approval,
+                effectiveness_records=effectiveness_records,
+                evaluated_at=evaluated_at,
+            ):
+                raise ValueError(ERROR)
+            identities = _ids(record["evidence_ids"], 16)
+            if not identities or not set(identities) <= {
+                event["event_id"] for event in packet["events"]
+            }:
+                raise ValueError(ERROR)
+        except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+>           raise ValueError("invalid recurrence handoff") from None
+E           ValueError: invalid recurrence handoff
+
+tools/frontier_assurance.py:590: ValueError
+_ test_relation_source_change_invalidates_process_without_invalidating_quote_only_outputs _
+
+    def test_relation_source_change_invalidates_process_without_invalidating_quote_only_outputs() -> None:
+        old = case_input()
+        old["cutoff_utc"] = "2026-11-17T13:00:00Z"
+        timeline = require_object(old["timeline"], context="timeline")
+        quote = "Early before result."
+        case_id = "synthetic-decision-case"
+        timeline["sources"] = [*rows(timeline["sources"]), _source(case_id, "relation-source", quote)]
+        rows(timeline["relations"])[0]["evidence"] = _span(case_id, "relation-source", quote, quote)
+        old["entitlements"] = [*rows(old["entitlements"]), {
+            "source_id": "relation-source", "source_version": 1, "recipient_id": "rn-a",
+            "first_available_utc": "2026-11-17T09:00:00Z",
+        }]
+        current = deepcopy(old)
+        new_timeline = require_object(current["timeline"], context="timeline")
+        for source in rows(new_timeline["sources"]):
+            if source["id"] == "relation-source":
+                source["version"] = 2
+        require_object(rows(new_timeline["relations"])[0]["evidence"], context="evidence")["source_version"] = 2
+        for entitlement in rows(current["entitlements"]):
+            if entitlement["source_id"] == "relation-source":
+                entitlement["source_version"] = 2
+        assert assemble_decision_packet(old) == assemble_decision_packet(current)
+        spec = specification(old)
+        change = reconcile_packet_change(
+            old, spec, candidates(), current, spec, candidates(),
+            expected_previous_fingerprint=fingerprint(spec),
+            expected_current_fingerprint=fingerprint(spec),
+        )
+>       assert change["invalidated_process_view"] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'invalidated_process_view'
+
+tests/test_frontier_propagation.py:210: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_frontier_assurance.py::test_recurrence_uses_existing_effectiveness_gate
+FAILED tests/test_frontier_propagation.py::test_relation_source_change_invalidates_process_without_invalidating_quote_only_outputs
+2 failed, 29 passed in 1.47s

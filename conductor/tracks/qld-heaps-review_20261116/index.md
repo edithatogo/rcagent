@@ -1,7 +1,12 @@
 # Queensland HEAPS review profile
 
-Status: H2/H3 prerequisites and H4 deterministic synthetic consumer are merged through PR #142 and accepted for bounded engineering delivery. [The observed acceptance](./h4-acceptance-20261117.md) binds source `0597567`, merge `006d98c` and passing hosted checks. H5 independent qualification is next; H6 local alignment and clinical/operational claims remain unaccepted.
+Status: H2/H3 prerequisites and H4 deterministic synthetic consumer are merged through PR #142 and accepted for bounded engineering delivery. [The observed acceptance](./h4-acceptance-20261117.md) binds source `0597567`, merge `006d98c` and passing hosted checks. H5 public-interface qualification is delivered through PR #154; see [H5 reconciliation](./h5-reconciliation-20261220.md). H6 synthetic reporting and shadow-measurement controls are implemented and reviewed for publication; source gates remain incomplete, while current local conformity and operational acceptance remain unverified.
 
+- [H5 delivered-source reconciliation](./h5-reconciliation-20261220.md)
+- [H6 implementation and three-role review](./h6-implementation-review-20261220.md)
+- [H6 machine-readable implementation evidence](./h6-implementation-review-20261220.json)
+- [H6 source alignment and precise blockers](./h6-source-alignment-20261220.md)
+- [H6 synthetic shadow protocol](../../../evaluation/heaps/h6-shadow-protocol.md)
 - [H4 observed acceptance](./h4-acceptance-20261117.md)
 - [H4 machine-readable acceptance](./h4-acceptance-20261117.json)
 - [H4 hosted review repair receipt](./h4-hosted-review-repair.md)

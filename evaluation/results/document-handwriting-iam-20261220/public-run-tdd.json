@@ -1,0 +1,27 @@
+{
+  "schema_version": "iam-public-run-tdd-1.0",
+  "initial_red": {
+    "chunk_id": "744fa2",
+    "wall_time_seconds": 0.000029443,
+    "exit_code": 1,
+    "original_token_count": 286,
+    "output": "test_public_run (unittest.loader._FailedTest.test_public_run) ... ERROR\n\n======================================================================\nERROR: test_public_run (unittest.loader._FailedTest.test_public_run)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_public_run\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/test_public_run.py\", line 3, in <module>\n    from public_run import LINE_IDS, character_score, validate_slots\nModuleNotFoundError: No module named 'public_run'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+  },
+  "green_after_implementation": {
+    "chunk_id": "1d7740",
+    "wall_time_seconds": 0.431461834,
+    "exit_code": 0,
+    "original_token_count": 183,
+    "output": "test_completed_raw_changes_are_counted_without_repair (test_public_run.PublicLineTests.test_completed_raw_changes_are_counted_without_repair) ... ok\ntest_exact_eight_slots_cannot_drop_or_duplicate_a_line (test_public_run.PublicLineTests.test_exact_eight_slots_cannot_drop_or_duplicate_a_line) ... ok\ntest_failed_correct_looking_text_gets_no_completed_recovery (test_public_run.PublicLineTests.test_failed_correct_looking_text_gets_no_completed_recovery) ... ok\ntest_missing_or_different_plan_review_cannot_authorise_execution (test_public_run.PublicLineTests.test_missing_or_different_plan_review_cannot_authorise_execution) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+  },
+  "final_formatted_source_green": {
+    "chunk_id": "44b914",
+    "wall_time_seconds": 0.194038643,
+    "exit_code": 0,
+    "original_token_count": 183,
+    "output": "test_completed_raw_changes_are_counted_without_repair (test_public_run.PublicLineTests.test_completed_raw_changes_are_counted_without_repair) ... ok\ntest_exact_eight_slots_cannot_drop_or_duplicate_a_line (test_public_run.PublicLineTests.test_exact_eight_slots_cannot_drop_or_duplicate_a_line) ... ok\ntest_failed_correct_looking_text_gets_no_completed_recovery (test_public_run.PublicLineTests.test_failed_correct_looking_text_gets_no_completed_recovery) ... ok\ntest_missing_or_different_plan_review_cannot_authorise_execution (test_public_run.PublicLineTests.test_missing_or_different_plan_review_cannot_authorise_execution) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+  },
+  "tests": 4,
+  "ocr_recognizer_calls": 0,
+  "scope": "Synthetic full-denominator/fidelity/review-binding tests only; no real handwriting recognition."
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "death-review-agent-review-1.0",
+  "role": "evidence_integrity",
+  "reviewer": "/root/evidence_review",
+  "reviewer_class": "agent",
+  "model_revision": null,
+  "date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "task": "Independent bounded evidence-integrity review of the synthetic NSW/Queensland death-review composer, source projection and prospective development evaluation. No implementation or branch/ref changes.",
+  "reviewed_commit": "522969d69d10715c27f7d8e2fd4a7968158153ae",
+  "reviewed_tree": "8aa6ada31efe6f29e43562d76923452d24026b53",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 298,
+  "authorship": {
+    "implementation": false,
+    "tests": false,
+    "fixtures": false,
+    "source_receipts": false,
+    "evaluation_protocol": false
+  },
+  "peer_visibility": "Full inherited context included prior acceptance/safety findings and implementation reasoning. This is unblinded agent engineering review, not blinded numerical study scoring or independent human review.",
+  "input_blobs": {
+    "tools/death_review.py": "0bf0908ff3c547d1c5e003b92b889efd91a5bf45",
+    "tools/death_review_evaluation.py": "196565d747bc08da19bd03e67f09209defb1d44e",
+    "tests/test_death_review.py": "632a21da077cc6b184846bac5a15828a27f585f2",
+    "tests/test_death_review_evaluation.py": "98417c4b62247645bf1b450fc5af8102b2e67d9a",
+    "conductor/schemas/death-review-profile.schema.json": "7471430b840d2461ca8ceb2664b875143d5aa935",
+    "tests/fixtures/death-review/profile-cases.json": "691dc75faa802a65533923c0940d1f429283d4ae",
+    "conductor/research/death-review/evaluation-preparation-20261220.json": "65fd3a2c9b2372977f8fe0fa4e001631b6263b8c",
+    "conductor/research/death-review/policy-watch-20261220.json": "6731c0b2bcf19fb09aa2efc4dfe08e3843450cc6",
+    "conductor/research/death-review/packet-contract.md": "5e2eb8cb563b8bbb281d7b8da190822691c641a4",
+    "tools/faw11_d4_comparison.py": "7a31b15266e7f0bba64348e00e2ae3e5a3b9c0b2",
+    "tools/faw11_b1_evaluation.py": "c95451794d1e4e57970d03ff9e0ef04226eaa60f",
+    "tools/faw08_d1_extraction.py": "d955035f90d4dff8254799229dc600afea7fdd52",
+    "tools/cognitive_autopsy_concerns.py": "03ad93600dec08293210403bbf3845ae146d5722",
+    "tools/faw10_d3_decision_view.py": "b6bd187cbc81c3d42eb398fdd49a0bd5e7939623",
+    "tools/interface_actions.py": "2f0b24a730617b4368423ef9bd30070d6c3166f9"
+  },
+  "instructions_read": [
+    "AGENTS.md",
+    "CONSTRAINTS.md",
+    "conductor/index.md",
+    "conductor/workflow.md",
+    "conductor/product-guidelines.md",
+    "conductor/tracks/death-review_20261113/spec.md",
+    "conductor/tracks/death-review_20261113/plan.md",
+    "conductor/tracks/death-review_20261113/metadata.json",
+    "conductor/context-packs/death-review-profiles-20261220.md",
+    "conductor/decisions/20260830-001-legacy-agent-review.md",
+    "conductor/decisions/20260830-002-prospective-agent-study.md"
+  ],
+  "findings": [
+    {
+      "id": "EI-01",
+      "priority": "P2",
+      "state": "open",
+      "kind": "test_fixture_mismatch",
+      "path": "tests/test_death_review.py",
+      "test": "test_latest_source_observations_retain_history_and_unresolved_dates",
+      "evidence": "The test assembles fixture() (case index0), whose routes list contains only mortality_screening,morbidity_mortality,clinical_incident,certification,coronial. Its final assertions index paediatric and surgical routes, so the supplied fixture cannot satisfy them.",
+      "consequence": "The required focused suite cannot pass at this exact head, independently of source projection correctness.",
+      "repair": "Use fixture(2), which declares all11 routes, or explicitly add the two specialty routes to a test-owned fixture copy. Preserve the frozen fixture itself.",
+      "verification": "Static cross-check of fetched exact test and fixture blobs; no Python execution claim."
+    },
+    {
+      "id": "EI-02",
+      "priority": "P3",
+      "state": "open",
+      "kind": "stale_contract_description",
+      "path": "conductor/research/death-review/packet-contract.md",
+      "evidence": "The contract describes topics as source-linked or an explicit not-documented/unresolved state. Current core intentionally names empty caller inventories no_caller_linked_evidence to avoid inferring documentary absence.",
+      "repair": "Update the sentence to distinguish no caller links from unavailable/inadmissible references and from documentary absence.",
+      "verification": "Static exact-file comparison."
+    }
+  ],
+  "supported_boundaries": [
+    "D3 remains sole packet factual ingress, and CAW20 replays the same scoped case; no D1 whole-source result flows into packet construction or classification.",
+    "D4 make_view strips labels to exact source-backed text fields. Both existing deterministic classifiers replay that view before using its text; evaluation expected labels are used for comparisons only.",
+    "All admitted manifest case slots remain attempts. Packet rejection becomes invalid with null reference comparison and increases unscored_packet_cases. D1 source rejection/unavailability remains an explicit source slot.",
+    "Every completed classifier observation is retained, including abstention and all mismatches. Missing or duplicated prediction identities fail that method slot.",
+    "The three fixtures explicitly share one development family. No clinical independence, holdout, confidence interval, model run, clinician correction time or patient benefit is claimed.",
+    "Current source observations and historical registered observations are separate; current-watch identity and exact missing-source categories are exposed. Effective-date conflicts are retained without enabling deadlines.",
+    "Mortality screening, care-quality, causal hypotheses and preventability stay distinct with null findings; statutory decisions remain empty.",
+    "Empty topic state and detached proposal copies address the inherited panel findings by static inspection; actual repaired-head execution remains unobserved."
+  ],
+  "prospective_order": {
+    "independently_read_commit_chain": [
+      "5d9ac5281feca89681e5174b285f12593e6e6853",
+      "c898dfc4bd55d1a164b2336160d9ea325888c20b",
+      "522969d69d10715c27f7d8e2fd4a7968158153ae"
+    ],
+    "observed": "GitHub commits show fixture, prospective evaluation protocol and evaluation tests added at5d9; regression tests changed atc898; evaluator implementation added at522. This verifies commit ordering, not historical local execution timing.",
+    "raw_fixture_sha256_independently_recomputed": false
+  },
+  "independent_public_source_spot_checks": [
+    {
+      "url": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_036.pdf",
+      "provider_ref": "turn725951821view0",
+      "observed": "Cover identifies PD2026_036,9November2026,Active,replacesPD2020_047,review9November2031.",
+      "scope": "Selected cover text; no source-byte capture or applicability attestation."
+    },
+    {
+      "url": "https://www.health.qld.gov.au/system-governance/policies-standards/health-service-directives/patient-safety/clinical-incident-management",
+      "provider_refs": [
+        "turn725951821view1",
+        "turn234045610view0"
+      ],
+      "observed": "Header effective1July2024; section6 effective1July2027; version4.0 dated13March2026. Conflict matches receipt.",
+      "scope": "Selected official text; no operative-date choice."
+    },
+    {
+      "url": "https://www.coronerscourt.qld.gov.au/__data/assets/pdf_file/0011/814799/form-1a-medical-practitioner-report-of-a-death-to-a-coroner-v12-pdf-version.pdf",
+      "provider_ref": "turn234045610view1",
+      "observed": "Header identifies Form1A version12,10December2024.",
+      "scope": "Version spot-check only; no universal replacement chronology, case eligibility or statutory determination."
+    }
+  ],
+  "execution": {
+    "tests_run": 0,
+    "tests_passed": null,
+    "static_fixture_counts": {
+      "cases": 3,
+      "declared_root_families": 1,
+      "source_records": 25,
+      "event_records": 25,
+      "clock_records": 46,
+      "declared_visible_events": 22,
+      "declared_family_concerns": 3
+    },
+    "runtime_status": "not_executed_by_this_reviewer",
+    "other_lane_results": "Acceptance pre-fix32pass and evaluator import-red were reported in inherited context; not independently reproduced here."
+  },
+  "disposition": "request_changes",
+  "gate": "Fix EI-01, reconcile EI-02, then retain actual exact-input focused/full-gate and evaluation execution receipts before positive completion recommendation.",
+  "disagreements": "No substantive disagreement with prior acceptance/safety findings. Their repairs are reviewed statically, not by a vote overriding missing execution.",
+  "abstentions": [
+    "clinical validation",
+    "policy applicability",
+    "statutory decisions",
+    "cultural authority",
+    "controlled clinical data use",
+    "operational approval",
+    "source-byte equivalence",
+    "unobserved execution",
+    "independent semantic adjudication"
+  ],
+  "limitations": [
+    "Same model family and shared inherited context create correlated-error risk.",
+    "Exact deployed model revision unavailable.",
+    "A fixture fingerprint establishes identity, not historical freeze timing or semantic truth.",
+    "Selected implementation hashes in evaluator receipts are not a full environment identity; final receipt must bind exact Git revision and actual executed inputs.",
+    "This review found no additional blocking algorithmic evidence-integrity defect within the inspected bounded scope; it does not prove absence of other defects."
+  ]
+}
