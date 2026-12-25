@@ -1,0 +1,56 @@
+{
+  "schema_version": "track12-secret-scan-finding-classification-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane client date",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 317,
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "role": "safety_privacy",
+    "class": "agent_peer_review",
+    "exact_model_revision": "unavailable"
+  },
+  "scanner_observation": {
+    "reported_by": "/root",
+    "tool": "Gitleaks",
+    "version": "8.30.1",
+    "commit_range": "d67809c75f63098746b282b7cbc45c784ffc74ee..342e3e8cb557625c46e120053936fcf9fa8fbe1a",
+    "original_exit_code": 1,
+    "reported_finding_count": 1,
+    "rule_id": "generic-api-key",
+    "path": "evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/panel/safety-privacy.json",
+    "line": 44,
+    "field": "shared_duplicate_key_helper",
+    "reviewer_reran_scanner": false,
+    "attribution": "Scanner execution and exit are parent-reported; this reviewer independently verified the flagged occurrence against public repository metadata."
+  },
+  "classification": {
+    "outcome": "false_positive_public_git_blob_identity",
+    "verified_value": "fc53fb0c071eff1308cb775493ced1319c11e893",
+    "basis": "The flagged field identifies the existing shared duplicate-key parser source. Its 40-hex value exactly matches the public Git blob SHA returned by fetch_file for tools/evaluation_preflight.py at the scanned final commit. Fetching that Git blob returned identical complete source content containing def unique_object_pairs. This occurrence is a public source identity, not a credential.",
+    "scope": "This single reported occurrence only; no repository-wide absence-of-secrets claim or scanner exit-zero claim."
+  },
+  "verification": {
+    "commit": "342e3e8cb557625c46e120053936fcf9fa8fbe1a",
+    "original_review_receipt_blob": "b98132d881878eb73cc3810a003e99e346e1c9d9",
+    "published_receipt_blob": "b98132d881878eb73cc3810a003e99e346e1c9d9",
+    "published_receipt_matches_original_content": true,
+    "actual_field_line": 44,
+    "public_helper_path": "tools/evaluation_preflight.py",
+    "public_helper_blob": "fc53fb0c071eff1308cb775493ced1319c11e893",
+    "git_blob_endpoint_content_matches_file": true,
+    "public_helper_url": "https://github.com/edithatogo/rcagent/blob/342e3e8cb557625c46e120053936fcf9fa8fbe1a/tools/evaluation_preflight.py",
+    "public_git_blob_url": "https://api.github.com/repos/edithatogo/rcagent/git/blobs/fc53fb0c071eff1308cb775493ced1319c11e893",
+    "public_receipt_url": "https://github.com/edithatogo/rcagent/blob/342e3e8cb557625c46e120053936fcf9fa8fbe1a/evaluation/results/cognitive-autopsy-folio-author-v0-audit-20261220/panel/safety-privacy.json"
+  },
+  "disposition": {
+    "original_scanner_exit_preserved": 1,
+    "original_receipt_altered": false,
+    "history_rewritten": false,
+    "ignore_or_suppression_added": false,
+    "baseline_added": false,
+    "branch_changes": false,
+    "new_experiments_or_source_work": false,
+    "action": "Retain the original scan and exact review receipt; attach this classification as separate evidence without converting the scan to a clean result."
+  }
+}

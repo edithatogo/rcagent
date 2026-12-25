@@ -1,0 +1,707 @@
+{
+  "schema_version": "document-modalities-protocol-1.0",
+  "prepared_at_utc": "2026-12-20T12:21:55.300238+00:00",
+  "plan_fingerprint": "sha256:8204dba987dd0557a019c4461edb46f0eb79cbc2686f01867fa780b6ff9095f0",
+  "unique_pdf_variants": 4,
+  "unique_content_families": 1,
+  "process_repeats": 2,
+  "planned_attempts": 16,
+  "planned_native_extractions": 8,
+  "planned_pretrained_ocr_page_attempts": 8,
+  "new_docling_or_vlm_calls": 0,
+  "attempts": [
+    {
+      "id": "r1-native-prose-native-pdfium",
+      "case_id": "native-prose",
+      "arm": "native-pdfium",
+      "repeat": 1,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/native-prose.pdf",
+        "bytes": 926,
+        "sha256": "930b9d7632c54271d2645b53273e717d8db2974785c444aa8166bcd135bcdcc2",
+        "git_blob_sha": "3d1463751ed56ebaf0f634e92180ba7f31dce9a3"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r1-native-prose-native-pdfium"
+    },
+    {
+      "id": "r1-native-prose-tesseract-psm6",
+      "case_id": "native-prose",
+      "arm": "tesseract-psm6",
+      "repeat": 1,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/native-prose.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+        "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r1-native-prose-tesseract-psm6"
+    },
+    {
+      "id": "r1-image-only-native-pdfium",
+      "case_id": "image-only",
+      "arm": "native-pdfium",
+      "repeat": 1,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/image-only.pdf",
+        "bytes": 35250,
+        "sha256": "3293e45c80ff072eac079383e03117233f7bd4fac63d887599a25568692ec3e7",
+        "git_blob_sha": "a1fedc942fe5f43db0a71fe6a2651a9831648eaf"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r1-image-only-native-pdfium"
+    },
+    {
+      "id": "r1-image-only-tesseract-psm6",
+      "case_id": "image-only",
+      "arm": "tesseract-psm6",
+      "repeat": 1,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/image-only.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+        "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r1-image-only-tesseract-psm6"
+    },
+    {
+      "id": "r1-mixed-page-native-pdfium",
+      "case_id": "mixed-page",
+      "arm": "native-pdfium",
+      "repeat": 1,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/mixed-page.pdf",
+        "bytes": 18217,
+        "sha256": "02bc9778fbc82c2fff3fc203cc08a36e7edf0d9ce67dcb0915cb1cf2f467f564",
+        "git_blob_sha": "b318c28323f8b53ed813b9c56e36c0cb3644a8c0"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r1-mixed-page-native-pdfium"
+    },
+    {
+      "id": "r1-mixed-page-tesseract-psm6",
+      "case_id": "mixed-page",
+      "arm": "tesseract-psm6",
+      "repeat": 1,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/mixed-page.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+        "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r1-mixed-page-tesseract-psm6"
+    },
+    {
+      "id": "r1-literal-table-native-pdfium",
+      "case_id": "literal-table",
+      "arm": "native-pdfium",
+      "repeat": 1,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/literal-table.pdf",
+        "bytes": 1471,
+        "sha256": "ae5738e2a623db46071416d49e771dcafa5b90b723c79cd6f4be8a21682bd2c6",
+        "git_blob_sha": "493de441fc47ff8b858a71b04e887480e735d4a4"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r1-literal-table-native-pdfium"
+    },
+    {
+      "id": "r1-literal-table-tesseract-psm6",
+      "case_id": "literal-table",
+      "arm": "tesseract-psm6",
+      "repeat": 1,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/literal-table.png",
+        "bytes": 46576,
+        "sha256": "3dae5bff6223d6c4a140bd893e45c6774221a69c9d646d94ebfe0ba241ecbb49",
+        "git_blob_sha": "6c90101b220c4b8cd34151b73bc77fcb90e6aba0"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r1-literal-table-tesseract-psm6"
+    },
+    {
+      "id": "r2-native-prose-native-pdfium",
+      "case_id": "native-prose",
+      "arm": "native-pdfium",
+      "repeat": 2,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/native-prose.pdf",
+        "bytes": 926,
+        "sha256": "930b9d7632c54271d2645b53273e717d8db2974785c444aa8166bcd135bcdcc2",
+        "git_blob_sha": "3d1463751ed56ebaf0f634e92180ba7f31dce9a3"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-native-prose-native-pdfium"
+    },
+    {
+      "id": "r2-native-prose-tesseract-psm6",
+      "case_id": "native-prose",
+      "arm": "tesseract-psm6",
+      "repeat": 2,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/native-prose.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+        "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-native-prose-tesseract-psm6"
+    },
+    {
+      "id": "r2-image-only-native-pdfium",
+      "case_id": "image-only",
+      "arm": "native-pdfium",
+      "repeat": 2,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/image-only.pdf",
+        "bytes": 35250,
+        "sha256": "3293e45c80ff072eac079383e03117233f7bd4fac63d887599a25568692ec3e7",
+        "git_blob_sha": "a1fedc942fe5f43db0a71fe6a2651a9831648eaf"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-image-only-native-pdfium"
+    },
+    {
+      "id": "r2-image-only-tesseract-psm6",
+      "case_id": "image-only",
+      "arm": "tesseract-psm6",
+      "repeat": 2,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/image-only.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+        "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-image-only-tesseract-psm6"
+    },
+    {
+      "id": "r2-mixed-page-native-pdfium",
+      "case_id": "mixed-page",
+      "arm": "native-pdfium",
+      "repeat": 2,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/mixed-page.pdf",
+        "bytes": 18217,
+        "sha256": "02bc9778fbc82c2fff3fc203cc08a36e7edf0d9ce67dcb0915cb1cf2f467f564",
+        "git_blob_sha": "b318c28323f8b53ed813b9c56e36c0cb3644a8c0"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-mixed-page-native-pdfium"
+    },
+    {
+      "id": "r2-mixed-page-tesseract-psm6",
+      "case_id": "mixed-page",
+      "arm": "tesseract-psm6",
+      "repeat": 2,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/mixed-page.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+        "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-mixed-page-tesseract-psm6"
+    },
+    {
+      "id": "r2-literal-table-native-pdfium",
+      "case_id": "literal-table",
+      "arm": "native-pdfium",
+      "repeat": 2,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/literal-table.pdf",
+        "bytes": 1471,
+        "sha256": "ae5738e2a623db46071416d49e771dcafa5b90b723c79cd6f4be8a21682bd2c6",
+        "git_blob_sha": "493de441fc47ff8b858a71b04e887480e735d4a4"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-literal-table-native-pdfium"
+    },
+    {
+      "id": "r2-literal-table-tesseract-psm6",
+      "case_id": "literal-table",
+      "arm": "tesseract-psm6",
+      "repeat": 2,
+      "content_family": "authored-patients-a-b-two-events",
+      "input": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/literal-table.png",
+        "bytes": 46576,
+        "sha256": "3dae5bff6223d6c4a140bd893e45c6774221a69c9d646d94ebfe0ba241ecbb49",
+        "git_blob_sha": "6c90101b220c4b8cd34151b73bc77fcb90e6aba0"
+      },
+      "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-literal-table-tesseract-psm6"
+    }
+  ],
+  "frozen_artifacts_with_git_identities": [
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/document_information_loss.py",
+      "bytes": 12461,
+      "sha256": "b2b199e3609b7cd4c93d6179aaa6ca57695d4e4128b34575acbbab16cabcd96d",
+      "git_blob_sha": "3ced03637de9e5fdf7f7da1e77e68341f03f31b5"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/faw08_d1_extraction.py",
+      "bytes": 31834,
+      "sha256": "e03eeaa2ab5d235bdc8f20048c3bd9d15c7369a324f4575d865a7d893551e119",
+      "git_blob_sha": "d955035f90d4dff8254799229dc600afea7fdd52"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/faw07_d0_demo.py",
+      "bytes": 15279,
+      "sha256": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+      "git_blob_sha": "b81d98a676ac4d8ca41bee095ada2bc659c0ce89"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/faw09_d2_timeline.py",
+      "bytes": 34040,
+      "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+      "git_blob_sha": "4e689a9145e1b25fc68b521aa052508d078f195b"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/faw09_d2_clock.py",
+      "bytes": 6007,
+      "sha256": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+      "git_blob_sha": "7c29b3a6e0ce2dbe1fd75ccbe869f7aaab1a435b"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/timeline_linkage.py",
+      "bytes": 12669,
+      "sha256": "18e45a3dc5262b923da28de3c00a963a52e06693b1fa9409c26f6ec95c67a993",
+      "git_blob_sha": "0ce171b2ad3200250443431f7e21d224da007585"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/evidence_core.py",
+      "bytes": 17161,
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+      "git_blob_sha": "e2e6b61d5217b30023f48009e98c30b578a63b36"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/json_shapes.py",
+      "bytes": 1505,
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+      "git_blob_sha": "28e4f7f93deb7ebbdd806e9d37c547d385f99740"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/doclang_projection.py",
+      "bytes": 21977,
+      "sha256": "ac250437d43b2bbc30b66e644be3a3b7b86cbe7ac04f7d6ed7c7257a378a23ef",
+      "git_blob_sha": "69b76d252a1e33261cf730e2f84e4e6e3733372e"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/document_grounding.py",
+      "bytes": 11391,
+      "sha256": "5706b691bb8e4c30184331f5c06debd18806a035020fdbb0a46c81c8d65e884c",
+      "git_blob_sha": "e77185cc2c320341d285f0a5ccf2dcc7551d2b3f"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/document_run.py",
+      "bytes": 21685,
+      "sha256": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e",
+      "git_blob_sha": "b84d795b5194bb2e220f9e039e6926431f1078e7"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/server_process.py",
+      "bytes": 18054,
+      "sha256": "4f5f96d0e0bbd11535c939a2be66693fc9dacd511838f9deaafc089e2f634e79",
+      "git_blob_sha": "3f46e1910a3f3a8a5f82f6e5d12ab671de0f5804"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/prospective_observation_admission.py",
+      "bytes": 18479,
+      "sha256": "17aa3c7686be4dc1f918ec33a364fb20b34fe0e0389900e61e433d1d0b13c0cc",
+      "git_blob_sha": "003ad594f77abc763d597ced29865f3ece9412d7"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/prospective_server_session.py",
+      "bytes": 22511,
+      "sha256": "bdc8fd34412adde063d02902cb8082eb1cc23ed41b9e066c062e9c5b106b8672",
+      "git_blob_sha": "cec6a75f5059cd7df427e8f1f24c3532abad2a06"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/prospective_study_controller.py",
+      "bytes": 16064,
+      "sha256": "d9af5691d8697c74204c2f8702464da3a57d8f5858317c68164942e887ee2a9f",
+      "git_blob_sha": "8fbc59ff183d53451a1c30a7e266d7d19fe0c98b"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/evaluation_preflight.py",
+      "bytes": 5628,
+      "sha256": "a74ec2bfe36953897d1b6f8ea1ae94bd58e3ef21674a1dfb8a2e97133b30536d",
+      "git_blob_sha": "fc53fb0c071eff1308cb775493ced1319c11e893"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/adapters/blood_gas_evidence/__init__.py",
+      "bytes": 84,
+      "sha256": "b2270fdcd66eea1fee1d64fee80f5b7e40a331553c409414beadac0cb60b9e4b",
+      "git_blob_sha": "8539e659a1ec100c2a04fc42969b597013b96847"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/adapters/blood_gas_evidence/imaging.py",
+      "bytes": 16554,
+      "sha256": "9101dadac0ce5bad267fd0549e9ef2df6a19b79b63677f692b811a7d96b56415",
+      "git_blob_sha": "012a6a69382fde2621ba3893aef2fcad8c2d4a6c"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/granite-docling-500m-20261202/experiment.py",
+      "bytes": 10184,
+      "sha256": "63f9028c4a6054eef315d8c0560ef03fafad3c424d745819f481bf03537335e3",
+      "git_blob_sha": "0827ec68bdffd76112072316d1baa692e40f8e60"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+      "bytes": 11565,
+      "sha256": "c856ffa343243806e3ebdbad14c964731726d5925bf3cce6126d851934ed894c",
+      "git_blob_sha": "381b82aa0c9ba8473632ac8de3e0544e4f32a963"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/generate_fixture.py",
+      "bytes": 3931,
+      "sha256": "5596d5b428b876547c0777b28d5ce43401252b39b47777f7d4c9fb14e8a3714d",
+      "git_blob_sha": "79ecf57f04b6e995e25e1c97d124bc07840dd890"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/evaluate.py",
+      "bytes": 11086,
+      "sha256": "8e4e423c52cd47ca7d330e7b39d3b60a387db9ffa1003a96854fe8f0f789366c",
+      "git_blob_sha": "ba7df6948427673d01121394c03edf8e5772dd5f"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/inspect_runtime.py",
+      "bytes": 2135,
+      "sha256": "5da8bd33ea5cea8c663e62c971e8827a24f281b3bfc3bc29dcdebe86f0564259",
+      "git_blob_sha": "bf647456102453822806e517623bb622f0066cbd"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tests/test_document_information_loss.py",
+      "bytes": 12177,
+      "sha256": "3d0ad7c85a418b253a66ebbf37c64112cb8eccf2390bf5038cbcc79151dfcc67",
+      "git_blob_sha": "0f9a295ee63525913365ff343452300e737ebc16"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tests/test_document_run.py",
+      "bytes": 18913,
+      "sha256": "e0e78a9d50b685d7b7d86626d3b1905ddf170ba848ae7e8f077afd3d7856f321",
+      "git_blob_sha": "0a2408f6dc8294b3b759306df872ad4cb594d7ea"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/conductor/schemas/safety-work.schema.json",
+      "bytes": 11085,
+      "sha256": "ccf454138863d98af6337703a874f8e8a90f819e1fbdeb1f4f97c684d36f53d5",
+      "git_blob_sha": "d7f6c2c2f2ecf0f604aa96679db07ef2682cd253"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/pyproject.toml",
+      "bytes": 4993,
+      "sha256": "c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483",
+      "git_blob_sha": "59f40b44465213c6f274d02cad9586599d2fb3a9"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/uv.lock",
+      "bytes": 307502,
+      "sha256": "9d69fda57f9918989937217823c32469694305a061facc30a64dc48a55252822",
+      "git_blob_sha": "5215122f2e2871878951a87d2c660a5ddd6a7e85"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/experiment.py",
+      "bytes": 31928,
+      "sha256": "5c74314560996ca0808470396d5deeeb06cab0f9db6e73e44e6df040f9f6b3a5",
+      "git_blob_sha": "c35f5c40fe6763d449ed5e96b643cb2084eb80af"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/ocr_produce.py",
+      "bytes": 6393,
+      "sha256": "fa0cd291a2df3a293adf44d9849a181b1680e816a2166107f655fba817025c6a",
+      "git_blob_sha": "7bea7cc440da95c629532edf5a9aff82304d75e2"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/author_sources.py",
+      "bytes": 7920,
+      "sha256": "d62ba19f2f95f88051e7a1b32d27a7d1ebdb06fcb16d735bba19461b3a4f4fd2",
+      "git_blob_sha": "b586c32c47f5e4045fe8d1e3a55d6e32c5c4a530"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/collect_runtime.py",
+      "bytes": 5370,
+      "sha256": "245e3e94ba91c120492f5c6095521f5e1f2343740c66ea990ebb2fca7d5a21a7",
+      "git_blob_sha": "665daccf160ca41994e8e3657aab10e0fa5210ef"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/test_experiment.py",
+      "bytes": 4364,
+      "sha256": "95f8d50d7b64aeab373bcc9427972787f98f09a8ab5f00dc042f9035f8822c10",
+      "git_blob_sha": "626abf5314165c489300cb36db18b3a9dc5454dd"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/authoring.json",
+      "bytes": 4560,
+      "sha256": "6bf397067cb3876c6fff32bd415d2cdc17ee9b0c6dedc4d8f63330fecbcf1041",
+      "git_blob_sha": "09b8ce16343dc05501dcaccf09baa810f5f70c17"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/image-only.pdf",
+      "bytes": 35250,
+      "sha256": "3293e45c80ff072eac079383e03117233f7bd4fac63d887599a25568692ec3e7",
+      "git_blob_sha": "a1fedc942fe5f43db0a71fe6a2651a9831648eaf"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/image-only.png",
+      "bytes": 40057,
+      "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+      "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/literal-table.pdf",
+      "bytes": 1471,
+      "sha256": "ae5738e2a623db46071416d49e771dcafa5b90b723c79cd6f4be8a21682bd2c6",
+      "git_blob_sha": "493de441fc47ff8b858a71b04e887480e735d4a4"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/literal-table.png",
+      "bytes": 46576,
+      "sha256": "3dae5bff6223d6c4a140bd893e45c6774221a69c9d646d94ebfe0ba241ecbb49",
+      "git_blob_sha": "6c90101b220c4b8cd34151b73bc77fcb90e6aba0"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/mixed-page.pdf",
+      "bytes": 18217,
+      "sha256": "02bc9778fbc82c2fff3fc203cc08a36e7edf0d9ce67dcb0915cb1cf2f467f564",
+      "git_blob_sha": "b318c28323f8b53ed813b9c56e36c0cb3644a8c0"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/mixed-page.png",
+      "bytes": 40057,
+      "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+      "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/mixed-source-crop.png",
+      "bytes": 19789,
+      "sha256": "9127bed1721e26ffc6cd31809ee50535e42f2982922e8c4e4ae706bfb501c452",
+      "git_blob_sha": "dca8c5be13de18288607a099d6ec8e4f9232170f"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/native-prose.pdf",
+      "bytes": 926,
+      "sha256": "930b9d7632c54271d2645b53273e717d8db2974785c444aa8166bcd135bcdcc2",
+      "git_blob_sha": "3d1463751ed56ebaf0f634e92180ba7f31dce9a3"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/native-prose.png",
+      "bytes": 40057,
+      "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+      "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/reference.json",
+      "bytes": 8506,
+      "sha256": "9d53351235c08bfbb10248917eeb4b10b4c3ab955a4aded0a86062889ffa3b3e",
+      "git_blob_sha": "91c035fceb561c362a6815648c870d5116f20a43"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/runtime/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/runtime/eng-traineddata-copyright.txt",
+      "bytes": 1245,
+      "sha256": "33fb8161898e34fcf5c6b8585d6be97642d7e8f34a922e783c6c5c970d0b09ad",
+      "git_blob_sha": "5e6b1a4e3e3193ff372f2c5df62a1f8b48340db7"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/runtime/identity.json",
+      "bytes": 21332,
+      "sha256": "6cb044b4bf393c97fcb96b77b5a63b7271a86947178571b8071542f8ac871462",
+      "git_blob_sha": "4744391be920c1a25f3d0a161fec80c9dbe4cb8d"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/runtime/installed-runtime-verification.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/runtime/installed-runtime-verification.stdout.json",
+      "bytes": 9502,
+      "sha256": "0a1c5bc4ccb39ed341220208f698597dffebb5b5457c0f1b9c9d909eb552b153",
+      "git_blob_sha": "be7f9c2081565f75416fb0176abc62b0906f3e78"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/runtime/tesseract-copyright.txt",
+      "bytes": 2473,
+      "sha256": "88a60e74ee421a24f89b5a33ede6300bf51fc12f0144f41cd311909f9445d346",
+      "git_blob_sha": "d8101f14ed5b192cd8a889d6617649ce3f9ada11"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+      "git_blob_sha": "fc1b02c448b9d7b4e425bb1b33437054a674e437"
+    },
+    {
+      "path": "/usr/bin/tesseract",
+      "bytes": 51536,
+      "sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+      "git_blob_sha": "36fc984677f12185dac15deb56fa297e4ded7ef0"
+    },
+    {
+      "path": "/usr/share/tesseract-ocr/5/tessdata/eng.traineddata",
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "git_blob_sha": "bbef4675053b5b468cdb477053e28b1c698ba08e"
+    },
+    {
+      "path": "/usr/share/tesseract-ocr/5/tessdata/configs/tsv",
+      "bytes": 22,
+      "sha256": "59d079bb75d8b3d7c839a3564580cb559e362c93a9d70f234e421c0c3e767e04",
+      "git_blob_sha": "dc52478177fd6fb7b1fe278e1374c2054f3e2442"
+    }
+  ],
+  "reference_contracts": {
+    "native-prose": {
+      "reference_sha256": "553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+      "reference_characters": 192,
+      "feature_denominators": {
+        "date": 4,
+        "clock": 2,
+        "quantity_value": 2,
+        "unit": 2,
+        "polarity": 3,
+        "attribution": 4,
+        "observations": 8,
+        "contexts": 4
+      },
+      "chronology_reference_pairs": 1,
+      "d1_observation_statuses": {
+        "resolved": 8
+      },
+      "d2_reference_segment_states": {
+        "abstained": 2,
+        "recognised": 2
+      },
+      "d2_reference_segment_reasons": {
+        "unsupported_clause": 2
+      }
+    },
+    "image-only": {
+      "reference_sha256": "553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+      "reference_characters": 192,
+      "feature_denominators": {
+        "date": 4,
+        "clock": 2,
+        "quantity_value": 2,
+        "unit": 2,
+        "polarity": 3,
+        "attribution": 4,
+        "observations": 8,
+        "contexts": 4
+      },
+      "chronology_reference_pairs": 1,
+      "d1_observation_statuses": {
+        "resolved": 8
+      },
+      "d2_reference_segment_states": {
+        "abstained": 2,
+        "recognised": 2
+      },
+      "d2_reference_segment_reasons": {
+        "unsupported_clause": 2
+      }
+    },
+    "mixed-page": {
+      "reference_sha256": "553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+      "reference_characters": 192,
+      "feature_denominators": {
+        "date": 4,
+        "clock": 2,
+        "quantity_value": 2,
+        "unit": 2,
+        "polarity": 3,
+        "attribution": 4,
+        "observations": 8,
+        "contexts": 4
+      },
+      "chronology_reference_pairs": 1,
+      "d1_observation_statuses": {
+        "resolved": 8
+      },
+      "d2_reference_segment_states": {
+        "abstained": 2,
+        "recognised": 2
+      },
+      "d2_reference_segment_reasons": {
+        "unsupported_clause": 2
+      }
+    },
+    "literal-table": {
+      "reference_sha256": "d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+      "reference_characters": 217,
+      "feature_denominators": {
+        "date": 4,
+        "clock": 2,
+        "quantity_value": 2,
+        "unit": 2,
+        "polarity": 0,
+        "attribution": 0,
+        "observations": 8,
+        "contexts": 4
+      },
+      "chronology_reference_pairs": 1,
+      "d1_observation_statuses": {
+        "resolved": 8
+      },
+      "d2_reference_segment_states": {
+        "abstained": 3,
+        "recognised": 2
+      },
+      "d2_reference_segment_reasons": {
+        "unsupported_clause": 3
+      }
+    }
+  },
+  "runtime_receipt": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/runtime/identity.json",
+    "bytes": 21332,
+    "sha256": "6cb044b4bf393c97fcb96b77b5a63b7271a86947178571b8071542f8ac871462",
+    "git_blob_sha": "4744391be920c1a25f3d0a161fec80c9dbe4cb8d"
+  },
+  "source_authoring": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/authoring.json",
+    "bytes": 4560,
+    "sha256": "6bf397067cb3876c6fff32bd415d2cdc17ee9b0c6dedc4d8f63330fecbcf1041",
+    "git_blob_sha": "09b8ce16343dc05501dcaccf09baa810f5f70c17"
+  },
+  "reference_view": "Exact UTF-8 reference_text fields: LF between complete clauses/rows; tabs between literal table cells. No changes after extraction.",
+  "downstream_view": "Exact completed native-text.txt or existing OCR TSV line transcript bytes, unchanged. compare_document_text(compare_chronology=True).",
+  "fidelity_views": [
+    "Raw exact bytes and existing pilot Levenshtein code-point edits.",
+    "Separately labelled whitespace-only paragraph view using existing pilot paragraph(); never fed to D1/D2."
+  ],
+  "table_context_measurement": "Literal whole-row text containment under the declared whitespace view; retains row and cell authoring reference. This does not infer cells, assign source glyphs, or prove table structure.",
+  "failure_policy": "Keep all sixteen slots; incomplete/failed output retained but never credited as completed downstream recovery. Report raw fidelity only when completed; zero known-character recovery for absent/failed outputs.",
+  "resource_policy": "Per-call producer wall time, existing OCR seam time, and separate self/child peak RSS. Native producer has self RSS only. Do not sum nonconcurrent RSS maxima. Report scoring time separately. No first-call deletion or repeats pooled as independent cases.",
+  "grouping": "Image-only and mixed derive from native-prose; all three rendered PNGs have identical bytes. Table reuses the same facts. One visible authored family, four document variants, two process repeats.",
+  "fixed_ocr": "--oem 1 --psm 6 -l eng; thermal-local-mean-1.0; existing seam; no tuning.",
+  "coordinate_policy": "Retain source PDF/page bytes and declared authoring/crop/embed transforms. OCR boxes name processed image coordinates; preserve processed PNG/TSV/lines, dimensions and deskew angle. No verified inverse source-to-processed glyph alignment.",
+  "preflight_predecessor": {
+    "plan_blob": "8c94fcfefdbf73d90398750de470e8ec5bc318cc",
+    "protocol_blob": "24b49daeb804ad2093cfe08608ee162d6628b1cc",
+    "disposition": "admission rejected before any child invocation; all sixteen earlier slots not attempted",
+    "reason": "Empty runtime stderr receipt was listed as a positive-size execution artifact.",
+    "preserved_at": "preflight-rejection.json and preflight-rejected/; original plan.json and protocol.json remain unchanged"
+  },
+  "empty_inventory_policy": "Empty receipt remains hash-bound in full protocol inventory and is checked before/after execution. Existing document_run positive-size artifact gate is unchanged.",
+  "scope_limits": [
+    "Synthetic raster-in-PDF is not an observed physical scan.",
+    "No handwriting, photographs, clinical data, held-out evaluation family, general layout qualification or model architecture comparison.",
+    "Tesseract eng is a pretrained recognizer: eight planned OCR attempts are model use, not zero-model work.",
+    "Traineddata upstream commit and training membership are unknown; SHA256 identifies installed bytes.",
+    "D1/D2 parser unsupported cases remain measurement limits; chronology and reading order are different.",
+    "Local container only; no named laptop or free public runner qualification, no paid service.",
+    "Existing bounded ledger is single-owner file evidence, not an attested sandbox or hard total-memory bound."
+  ]
+}

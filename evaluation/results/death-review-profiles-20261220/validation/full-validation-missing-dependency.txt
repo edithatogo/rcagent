@@ -1,0 +1,28 @@
++ /workspace/scratch/103a1fbe9378/rcagent/.venv/bin/python -m ruff check tools tests adapters/blood_gas_evidence adapters/ctg_evidence adapters/cxr_evidence adapters/obs_chart_evidence adapters/spirometry_evidence
+All checks passed!
++ /workspace/scratch/103a1fbe9378/rcagent/.venv/bin/python -m ruff format --check tools tests adapters/blood_gas_evidence adapters/ctg_evidence adapters/cxr_evidence adapters/obs_chart_evidence adapters/spirometry_evidence
+360 files already formatted
++ /workspace/scratch/103a1fbe9378/rcagent/.venv/bin/python -m ty check tools tests adapters/blood_gas_evidence adapters/ctg_evidence adapters/cxr_evidence adapters/obs_chart_evidence adapters/spirometry_evidence
+error[import-not-found]: Cannot resolve imported module `models_lang_decisions`
+  --> tests/test_native_decision_trial.py:12:6
+   |
+12 | from models_lang_decisions import contract as shared
+   |      ^^^^^^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /workspace/scratch/103a1fbe9378/rcagent (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /workspace/scratch/103a1fbe9378/rcagent/.venv/lib/python3.12/site-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `models_lang_decisions`
+  --> tools/native_decision_trial.py:13:6
+   |
+13 | from models_lang_decisions import contract as shared
+   |      ^^^^^^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /workspace/scratch/103a1fbe9378/rcagent (first-party code)
+info:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)
+info:   3. /workspace/scratch/103a1fbe9378/rcagent/.venv/lib/python3.12/site-packages (site-packages)
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+Found 2 diagnostics

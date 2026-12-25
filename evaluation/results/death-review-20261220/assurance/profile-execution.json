@@ -1,0 +1,50 @@
+{
+  "schema_version": "death-review-profile-execution-1.0",
+  "command": [
+    "timeout",
+    "--kill-after=15s",
+    "180s",
+    "/workspace/scratch/103a1fbe9378/rcagent/.venv/bin/python",
+    "-m",
+    "scalene",
+    "run",
+    "-o",
+    "/workspace/scratch/103a1fbe9378/rcagent/evaluation/results/death-review-20261220/assurance/scalene-profile.json",
+    "tools/death_review_evaluation.py"
+  ],
+  "cwd": "/workspace/scratch/103a1fbe9378/rcagent",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/workspace/scratch/103a1fbe9378/rcagent"
+  },
+  "client_date": "2026-12-20",
+  "executor_started_utc": "2026-12-20T12:19:06.404135+00:00",
+  "executor_finished_utc": "2026-12-20T12:19:12.444556+00:00",
+  "wall_seconds_including_profiler_startup": 6.040388819999862,
+  "exit_code": 0,
+  "bound_input_checks_before": {
+    "tools/death_review.py": true,
+    "tools/death_review_evaluation.py": true,
+    "tests/test_death_review.py": true,
+    "tests/test_death_review_evaluation.py": true,
+    "tests/fixtures/death-review/profile-cases.json": true,
+    "conductor/schemas/death-review-profile.schema.json": true,
+    "conductor/research/death-review/sources.json": true,
+    "conductor/research/death-review/policy-watch-20261220.json": true,
+    "conductor/research/death-review/evaluation-preparation-20261220.json": true,
+    "tools/faw07_d0_demo.py": true,
+    "tools/faw08_d1_extraction.py": true,
+    "tools/faw09_d2_timeline.py": true,
+    "tools/faw09_d2_clock.py": true,
+    "tools/faw10_d3_decision_view.py": true,
+    "tools/cognitive_autopsy_concerns.py": true,
+    "tools/interface_actions.py": true,
+    "tools/evidence_core.py": true,
+    "uv.lock": true
+  },
+  "planned_workload_runs": 1,
+  "actual_workload_launches": 1,
+  "mode": "Scalene default CPU and memory; no cpu-only override",
+  "required_repository_profile_gate": false,
+  "synthetic_only": true
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "cognitive-autopsy-conditions-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "payload_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+  "payload_tree": "5a81ac8463f568d318ac9589e351b1e1f7f3deae",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "source_files": [
+    {
+      "path": "tools/cognitive_autopsy_conditions.py",
+      "bytes": 20822,
+      "sha256": "be4b2d0fa43710201352f128eb574bf92963b29f9ec59b5aad68d8aed66c98ec"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_conditions.py",
+      "bytes": 27829,
+      "sha256": "983d40b1e8bdb9238cd538a17857b7ac8fc5858fef6e15e936961655b89352ea"
+    },
+    {
+      "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+      "bytes": 68269,
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "bytes": 7817,
+      "sha256": "6a0e64e932ebc2ac742babbbe79a0c3583ccd4a86fe1cd02206aadf11ca841e8"
+    }
+  ],
+  "python_version": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "tool_versions": [
+    {
+      "distribution": "pytest",
+      "version": "9.2.0"
+    },
+    {
+      "distribution": "pytest-cov",
+      "version": "7.1.0"
+    },
+    {
+      "distribution": "coverage",
+      "version": "7.15.2"
+    },
+    {
+      "distribution": "hypothesis",
+      "version": "6.170.28"
+    },
+    {
+      "distribution": "ruff",
+      "version": "0.17.4"
+    },
+    {
+      "distribution": "ty",
+      "version": "0.0.108"
+    },
+    {
+      "distribution": "basedpyright",
+      "version": "1.40.2"
+    },
+    {
+      "distribution": "bandit",
+      "version": "1.9.4"
+    },
+    {
+      "distribution": "vulture",
+      "version": "2.16"
+    }
+  ],
+  "scope": "Synthetic A-view condition preparation and existing D2/D3 regression; no model experiment",
+  "manifest_fingerprint": "sha256:0155bd0ee34a64b5cf9e506b4966ff518f912b556dfe986ff40e2687fc228963",
+  "observed_preparation_fingerprint": "sha256:5d7f668e8f4c57021a7e206e72749b5e5b80c117f9972095a71fee55f07b058e",
+  "focused_new_tests": 91,
+  "related_regression_tests": 275,
+  "total_tests_passed": 366,
+  "new_module_coverage": {
+    "covered_lines": 271,
+    "num_statements": 287,
+    "percent_covered": 92.44851258581235,
+    "percent_covered_display": "92",
+    "missing_lines": 16,
+    "excluded_lines": 0,
+    "percent_statements_covered": 94.42508710801394,
+    "percent_statements_covered_display": "94",
+    "num_branches": 150,
+    "num_partial_branches": 17,
+    "covered_branches": 133,
+    "missing_branches": 17,
+    "percent_branches_covered": 88.66666666666667,
+    "percent_branches_covered_display": "89"
+  },
+  "validation_commands": "commands.json",
+  "typing_followup": {
+    "receipt": "basedpyright-standalone.json",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "notes": 0,
+    "node_max_old_space_mib": 256,
+    "scope": [
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ]
+  },
+  "failed_typing_replay": {
+    "retained_in": "commands.json",
+    "exit_code": 247,
+    "diagnostics_returned": false,
+    "cause_established": false,
+    "disposition": "Retained failed process observation. The same unchanged source and tests subsequently passed a separate standalone invocation with the same 256 MiB Node heap. The cause of exit 247 is unestablished; no baseline or rule changed."
+  },
+  "development_findings": [
+    {
+      "finding": "Explicit unknown D2 aggregates were initially assumed to have status unknown.",
+      "observed_failure": "Test author observed first positive fixture failures; initial traceback was reported, not retained as a complete log.",
+      "resolution": "Use existing unresolved/explicit_unknown/no-windows contract; reject other unresolved clocks."
+    },
+    {
+      "finding": "Strict checker identified untyped dictionary narrowing and six redundant truth assertions in tests.",
+      "resolution": "Use existing is_object guard and explicit cutoff-preservation assertions; no suppressions or allowances."
+    },
+    {
+      "finding": "A-view equality alone can hide an unintended change to a later cue timestamp.",
+      "observation": "Identified by source review; no pre-fix failing execution claimed for the added regressions.",
+      "resolution": "Compare full cases with only one factor masked; regressions retain source-valid late-clock and same-time different-span drift."
+    },
+    {
+      "finding": "The initial total-size check followed whole-manifest serialization despite per-item/node caps.",
+      "source_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "observation": "Identified by review; no large allocation or exhaustion reproduced.",
+      "resolution": "Count aggregate canonical bytes including escaping before complete encoding/fingerprinting. Four small encoder-spy regressions fail if the combined allocation is attempted."
+    }
+  ],
+  "planned_slots": 6,
+  "declared_families": 1,
+  "all_slot_statuses": "unattempted",
+  "model_calls": 0,
+  "model_loads": 0,
+  "session_cache_isolation_observed": false,
+  "clinical_capability_qualified": false,
+  "protected_integration_performed": false,
+  "hosted_full_matrix_status": "not assessed by implementation lane; receiving agents own it",
+  "review_status": "three explicit roles pending aggregate",
+  "limitations": [
+    "The data class is caller-declared, not a private-data detector or source-rights clearance.",
+    "Labels and source entitlements do not prove semantic valence, actual receipt, comprehension or clinical coherence.",
+    "All fixtures are authored development cases, not independent clinical samples or a held-out study.",
+    "The namespace ledger specifies a future executor contract; no runtime isolation is observed.",
+    "No B/C retrospective packet, model result, clinical score or prospective benefit is established.",
+    "After and unknown have identical A inputs in this fixture; distinct controller labels are not an observable A-only scoring target."
+  ],
+  "prior_validation": "initial/validation.json",
+  "additional_checks": [
+    {
+      "name": "bandit",
+      "command": [
+        "/tmp/rcagent-ca20-project-venv/bin/bandit",
+        "-q",
+        "tools/cognitive_autopsy_conditions.py"
+      ],
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "name": "vulture",
+      "command": [
+        "/tmp/rcagent-ca20-project-venv/bin/vulture",
+        "tools/cognitive_autopsy_conditions.py",
+        "--min-confidence",
+        "80"
+      ],
+      "exit_code": 0,
+      "diagnostics": []
+    }
+  ]
+}

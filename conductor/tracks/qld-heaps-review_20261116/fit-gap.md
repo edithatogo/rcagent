@@ -32,3 +32,22 @@ Current report-view and participation functions deliberately admit generated_syn
 ## H1 observed consumption gaps
 
 The [H1 diagnostic](./h1.md) reproduces PR #143's renderer/domain-validation mismatch and an absent date-time checker in the unchanged lock. It also establishes separate Unicode hash domains and the lack of a heaps_packet approval scope. These are concrete interface/qualification inputs, not a reason to fork the core. The coordinator owns generic validator/renderer/dependency repairs and approval-contract changes; H3 freezes explicit bindings and a distinct synthetic-draft packet decision without changing shared approval scopes. H4 qualifies the actual composition. D0 is now accepted upstream, but no HEAPS span composition is implemented by H3.
+
+## H6 genuine gaps — 20 December 2026
+
+Existing source/reference admission, detached packet approvals, canonical action
+owners, participation states, action measures and outcomes already meet the
+bounded synthetic contract. H6 adds derived report joins for authors/roles and
+participant-linked statements, plus named missing finding/action context.
+It adds an offline measurement adapter over supplied synthetic assessments,
+reusing existing JSON/byte admission helpers and standard-library arithmetic.
+No dependency, schema, policy registry, workflow engine or approval framework
+is added.
+
+The public-source/code crosswalk is in [source alignment](./h6-source-alignment-20261220.md).
+The [shadow protocol](../../../evaluation/heaps/h6-shadow-protocol.md) freezes
+all planned slots, item opportunities and missingness rules. D1–D4 composition
+has no demonstrated need for these prestructured joins and supplied measurements;
+its existing owner/acceptance boundaries remain unchanged. Removing this
+increment reverts only the report additions and scorer, retaining canonical
+records, H3/H5 contracts and historical evidence.

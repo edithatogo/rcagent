@@ -1,0 +1,196 @@
+{
+  "schema_version": "doclang-native-compatibility-plan-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "status": "fixtures_frozen_before_native_execution_setup_result_unavailable",
+  "upstream": {
+    "repository": "docling-project/docling-core",
+    "revision": "b33fc1ff4fed61061c09c2fd84e9b6e304d363d3",
+    "licence": "MIT",
+    "license_path": "fixtures/UPSTREAM-LICENSE.txt",
+    "license_git_blob": "671b116e543b17720685f3868800226e84b1ce12"
+  },
+  "cases": [
+    {
+      "id": "upstream-cross-page",
+      "origin": "official_upstream_software_test_fixture",
+      "upstream_path": "tests/data/doc/cross_page_table/serialized.dclg.xml",
+      "upstream_git_blob": "4e5c7e3303b7967e0f89e47e86c21eb648f22132",
+      "expected_projection": "reject",
+      "negative_reason": "multiple_pages_or_provenance",
+      "path": "fixtures/upstream-cross-page.dclg.xml",
+      "git_blob": "4e5c7e3303b7967e0f89e47e86c21eb648f22132",
+      "utf8_bytes": 449
+    },
+    {
+      "id": "upstream-corner",
+      "origin": "official_upstream_software_test_fixture",
+      "upstream_path": "tests/data/doc/table_corn.gt.dclg.xml",
+      "upstream_git_blob": "1c9fee160dc375de9be135ea44ad20321d6e539e",
+      "expected_projection": "reject",
+      "negative_reason": "missing_location",
+      "path": "fixtures/upstream-corner.dclg.xml",
+      "git_blob": "1c9fee160dc375de9be135ea44ad20321d6e539e",
+      "utf8_bytes": 137
+    },
+    {
+      "id": "upstream-span",
+      "origin": "official_upstream_software_test_fixture",
+      "upstream_path": "tests/data/doc/table_xcel.gt.dclg.xml",
+      "upstream_git_blob": "dccc2f635a7be6cc60b8de90b74069bc0050f2d8",
+      "expected_projection": "reject",
+      "negative_reason": "missing_location",
+      "path": "fixtures/upstream-span.dclg.xml",
+      "git_blob": "dccc2f635a7be6cc60b8de90b74069bc0050f2d8",
+      "utf8_bytes": 116
+    },
+    {
+      "id": "upstream-rich",
+      "origin": "official_upstream_software_test_fixture",
+      "upstream_path": "tests/data/doc/rich_table.out.dclg.xml",
+      "upstream_git_blob": "ca63e80d81823354c38bcc3ddc48a5da092c19fb",
+      "expected_projection": "reject",
+      "negative_reason": "rich_nested_structure_and_missing_location",
+      "path": "fixtures/upstream-rich.dclg.xml",
+      "git_blob": "ca63e80d81823354c38bcc3ddc48a5da092c19fb",
+      "utf8_bytes": 806
+    },
+    {
+      "id": "upstream-form",
+      "origin": "official_upstream_software_test_fixture",
+      "upstream_path": "tests/data/doc/kv_form_with_table.out.dclg.xml",
+      "upstream_git_blob": "165dd28fbc215a65eb3b02df63e922485c86c3fe",
+      "expected_projection": "reject",
+      "negative_reason": "form_structure_and_missing_location",
+      "path": "fixtures/upstream-form.dclg.xml",
+      "git_blob": "165dd28fbc215a65eb3b02df63e922485c86c3fe",
+      "utf8_bytes": 859
+    },
+    {
+      "id": "declared-box-corner",
+      "origin": "declared_fixture_derivative",
+      "parent": "upstream-corner",
+      "change": "Insert one authored table location [10,20,500,300] in a declared 512-square frame; no source pixel claim.",
+      "expected_projection": "accept",
+      "expected_text": "\tCol1\nRow1\tData",
+      "expected_rows": 2,
+      "expected_cols": 2,
+      "expected_physical_cells": 4,
+      "path": "fixtures/declared-box-corner.dclg.xml",
+      "git_blob": "9b8619502b4873bc203fe8580b9cb7319dde8505",
+      "utf8_bytes": 247
+    },
+    {
+      "id": "declared-box-span",
+      "origin": "declared_fixture_derivative",
+      "parent": "upstream-span",
+      "change": "Insert one authored table location [10,20,500,300] in a declared 512-square frame; no source pixel claim.",
+      "expected_projection": "accept",
+      "expected_text": "A\t\n\t",
+      "expected_rows": 2,
+      "expected_cols": 2,
+      "expected_physical_cells": 1,
+      "path": "fixtures/declared-box-span.dclg.xml",
+      "git_blob": "5c1acd73db3d9d1bf24ad5c3c762cf464589172e",
+      "utf8_bytes": 226
+    },
+    {
+      "id": "authored-literal",
+      "origin": "authored_synthetic_control",
+      "expected_projection": "accept",
+      "expected_text": "Person\tValue\tUnit\tRecorded\n[Patient A]\t5\tmg\t2026-12-20\n[Patient B]\t\tµg\tnot given",
+      "expected_rows": 3,
+      "expected_cols": 4,
+      "expected_physical_cells": 12,
+      "path": "fixtures/authored-literal.dclg.xml",
+      "git_blob": "150366302e5da7c375ffedd3e049fc48540511ed",
+      "utf8_bytes": 314
+    },
+    {
+      "id": "authored-ragged",
+      "origin": "authored_synthetic_control",
+      "expected_projection": "observation_only",
+      "negative_reason": "Ragged two-row source with three literal cells; retain native normalization or failure explicitly.",
+      "authored_literal_cells": 3,
+      "authored_row_lengths": [
+        2,
+        1
+      ],
+      "path": "fixtures/authored-ragged.dclg.xml",
+      "git_blob": "58f7ea0694c13478ce41498f4df6d9c5105f4c89",
+      "utf8_bytes": 179
+    },
+    {
+      "id": "authored-unescaped",
+      "origin": "authored_synthetic_control",
+      "expected_projection": "native_failure",
+      "negative_reason": "Unescaped ampersand with repair_unescaped_text false.",
+      "path": "fixtures/authored-unescaped.dclg.xml",
+      "git_blob": "1e13683102945e781bfbfd6be79a68a41ae3e316",
+      "utf8_bytes": 162
+    }
+  ],
+  "selection": "Five fixed upstream software fixtures, two explicit coordinate derivatives, three authored controls; selected before native outcomes.",
+  "planned_case_count": 10,
+  "profiles": [
+    "doclang-projection-profile-1.0",
+    "doclang-projection-profile-1.1"
+  ],
+  "planned_projection_slots_per_profile": 10,
+  "fixture_family_limit": "The two coordinate derivatives share their original fixture family. Three authored controls are one visible author family, not independent clinical examples.",
+  "input_transformation": "Preserve each raw XML fixture exactly. For the existing post entry point, append exactly one terminal <|end_of_text|> in a separately retained input; the entry point removes only that terminal marker. No XML repair.",
+  "source_binding": "Original XML software fixture bytes and separately authored NONRASTER page witnesses are byte-bound. Declared 512-square geometry is not a document raster or verified source dimension.",
+  "parser_options": {
+    "page_no": 1,
+    "max_xml_bytes": 16384,
+    "max_xml_depth": 16,
+    "max_xml_elements": 256,
+    "repair_unescaped_text": false
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "docling-core": "2.109.0",
+    "doclang": "0.10.1"
+  },
+  "unchanged_sources": [
+    {
+      "path": "evaluation/results/document-timeline-pilot-20261213/produce.py",
+      "git_blob": "381b82aa0c9ba8473632ac8de3e0544e4f32a963",
+      "use": "post entry point only"
+    },
+    {
+      "path": "evaluation/results/granite-docling-500m-20261202/postprocess.py",
+      "git_blob": "16458730dd62392e8926110eccd316a66a13b5b4",
+      "use": "historical maintained-deserializer API/options reference; frozen input/output paths remain unchanged"
+    },
+    {
+      "path": "evaluation/results/granite-docling-500m-20261202/requirements-post.lock",
+      "git_blob": "d5d45a7f6704f0b6168db41e506982d9f7123055",
+      "use": "unchanged 37-distribution hash-locked separate runtime"
+    },
+    {
+      "path": "tools/doclang_projection.py",
+      "git_blob": "69b76d252a1e33261cf730e2f84e4e6e3733372e",
+      "use": "matched profile 1.0 and explicit table profile 1.1"
+    }
+  ],
+  "intended_observations": [
+    "Exact lock/distribution/installed-file identities",
+    "Native exports without hand editing",
+    "All native failures and unsupported projection slots",
+    "Literal cell text, topology, fresh UTF-8 intervals and missing geometry",
+    "Per-process wall time, CPU time and peak RSS separated from setup",
+    "Native normalization or rejection of ragged structure"
+  ],
+  "no_new_parser": true,
+  "no_model_acquisition": true,
+  "model_calls": 0,
+  "clinical_records": 0,
+  "excluded_claims": [
+    "OCR/model extraction accuracy",
+    "Source pixel alignment",
+    "Laptop or free public runner qualification",
+    "General tables or handwriting support",
+    "Clinical-information completeness or clinical accuracy"
+  ]
+}

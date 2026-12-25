@@ -1,0 +1,251 @@
+{
+  "schema_version": "death-review-supplemental-profile-receipt-1.0",
+  "client_date": "2026-12-20",
+  "data_scope": "existing_public_generated_synthetic_fixture_only",
+  "dependency_export_command": "uv export --locked --extra validate --extra profile --no-dev --no-emit-project --format requirements.txt --output-file evaluation/results/death-review-20261220/assurance/profile-requirements.txt",
+  "dependency_export_exit_code": 0,
+  "dependency_install_command": "UV_CACHE_DIR=/tmp/rcagent-death-review-profile-cache timeout --kill-after=15s 180s uv pip install --python .venv/bin/python --require-hashes --no-deps -r evaluation/results/death-review-20261220/assurance/profile-requirements.txt",
+  "dependency_install_exit_code": 0,
+  "dependency_hash_verification": "uv --require-hashes; exported from unchanged uv.lock with --locked",
+  "packages_added": {
+    "Jinja2": "3.1.6",
+    "MarkupSafe": "3.0.4",
+    "annotated-types": "0.8.0",
+    "cloudpickle": "3.1.2",
+    "nvidia-ml-py": "13.615.71",
+    "psutil": "7.2.2",
+    "pydantic": "2.14.3",
+    "pydantic_core": "2.50.4",
+    "scalene": "2.4.0",
+    "typing-inspection": "0.4.5"
+  },
+  "existing_packages_changed": {},
+  "packages_removed": {},
+  "scalene_version": "2.4.0",
+  "execution": {
+    "schema_version": "death-review-profile-execution-1.0",
+    "command": [
+      "timeout",
+      "--kill-after=15s",
+      "180s",
+      "/workspace/scratch/103a1fbe9378/rcagent/.venv/bin/python",
+      "-m",
+      "scalene",
+      "run",
+      "-o",
+      "/workspace/scratch/103a1fbe9378/rcagent/evaluation/results/death-review-20261220/assurance/scalene-profile.json",
+      "tools/death_review_evaluation.py"
+    ],
+    "cwd": "/workspace/scratch/103a1fbe9378/rcagent",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/workspace/scratch/103a1fbe9378/rcagent"
+    },
+    "client_date": "2026-12-20",
+    "executor_started_utc": "2026-12-20T12:19:06.404135+00:00",
+    "executor_finished_utc": "2026-12-20T12:19:12.444556+00:00",
+    "wall_seconds_including_profiler_startup": 6.040388819999862,
+    "exit_code": 0,
+    "bound_input_checks_before": {
+      "tools/death_review.py": true,
+      "tools/death_review_evaluation.py": true,
+      "tests/test_death_review.py": true,
+      "tests/test_death_review_evaluation.py": true,
+      "tests/fixtures/death-review/profile-cases.json": true,
+      "conductor/schemas/death-review-profile.schema.json": true,
+      "conductor/research/death-review/sources.json": true,
+      "conductor/research/death-review/policy-watch-20261220.json": true,
+      "conductor/research/death-review/evaluation-preparation-20261220.json": true,
+      "tools/faw07_d0_demo.py": true,
+      "tools/faw08_d1_extraction.py": true,
+      "tools/faw09_d2_timeline.py": true,
+      "tools/faw09_d2_clock.py": true,
+      "tools/faw10_d3_decision_view.py": true,
+      "tools/cognitive_autopsy_concerns.py": true,
+      "tools/interface_actions.py": true,
+      "tools/evidence_core.py": true,
+      "uv.lock": true
+    },
+    "planned_workload_runs": 1,
+    "actual_workload_launches": 1,
+    "mode": "Scalene default CPU and memory; no cpu-only override",
+    "required_repository_profile_gate": false,
+    "synthetic_only": true
+  },
+  "profile_summary": {
+    "program": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review_evaluation.py",
+    "elapsed_time_sec": 2.5069806575775146,
+    "memory": true,
+    "gpu": false,
+    "alloc_samples": 9,
+    "max_footprint_mb": 4.0812883377075195,
+    "max_footprint_fname": "/workspace/scratch/103a1fbe9378/rcagent/tools/evidence_core.py",
+    "max_footprint_lineno": 274
+  },
+  "profiled_files": [
+    {
+      "path": "tools/death_review.py",
+      "percent_cpu_time": 48.538191908283636,
+      "measured_line_count": 4,
+      "measured_lines": [
+        {
+          "lineno": 14,
+          "python_percent": 2.428291932795132,
+          "native_percent": 25.1647114029807,
+          "system_percent": 10.640207907538894
+        },
+        {
+          "lineno": 16,
+          "python_percent": 0.2805654924800675,
+          "native_percent": 0.7933462460988243,
+          "system_percent": 0.24170320454354938
+        },
+        {
+          "lineno": 102,
+          "python_percent": 0.5474296652484367,
+          "native_percent": 7.84227271730852,
+          "system_percent": 0.1608651068825501
+        },
+        {
+          "lineno": 107,
+          "python_percent": 0.43879823240695814,
+          "native_percent": 0.0,
+          "system_percent": 0.0
+        }
+      ]
+    },
+    {
+      "path": "tools/evidence_core.py",
+      "percent_cpu_time": 5.409801857646415,
+      "measured_line_count": 1,
+      "measured_lines": [
+        {
+          "lineno": 274,
+          "python_percent": 1.7603882632744883,
+          "native_percent": 3.5658675171458256,
+          "system_percent": 0.0835460772261012
+        }
+      ]
+    },
+    {
+      "path": "tools/faw08_d1_extraction.py",
+      "percent_cpu_time": 10.563909139956678,
+      "measured_line_count": 2,
+      "measured_lines": [
+        {
+          "lineno": 112,
+          "python_percent": 0.4291581271771349,
+          "native_percent": 3.0992155981377802,
+          "system_percent": 0.2843520018573689
+        },
+        {
+          "lineno": 127,
+          "python_percent": 0.09663494343664819,
+          "native_percent": 6.654548469347744,
+          "system_percent": 0.0
+        }
+      ]
+    },
+    {
+      "path": "tools/faw09_d2_clock.py",
+      "percent_cpu_time": 12.5981618711482,
+      "measured_line_count": 2,
+      "measured_lines": [
+        {
+          "lineno": 42,
+          "python_percent": 0.0,
+          "native_percent": 1.7431894288262528,
+          "system_percent": 0.15258194765079486
+        },
+        {
+          "lineno": 46,
+          "python_percent": 0.0,
+          "native_percent": 9.849460501891842,
+          "system_percent": 0.8529299927793087
+        }
+      ]
+    },
+    {
+      "path": "tools/faw09_d2_timeline.py",
+      "percent_cpu_time": 2.4454025795268044,
+      "measured_line_count": 1,
+      "measured_lines": [
+        {
+          "lineno": 479,
+          "python_percent": 0.32586921689706294,
+          "native_percent": 1.9165338995350112,
+          "system_percent": 0.20299946309473033
+        }
+      ]
+    },
+    {
+      "path": "tools/json_shapes.py",
+      "percent_cpu_time": 18.378922777044142,
+      "measured_line_count": 1,
+      "measured_lines": [
+        {
+          "lineno": 21,
+          "python_percent": 1.548507349210302,
+          "native_percent": 15.970609170778738,
+          "system_percent": 0.8598062570551006
+        }
+      ]
+    }
+  ],
+  "raw_profile_stack_entry_counts": {
+    "samples": 4,
+    "stacks": 18,
+    "combined_stacks": 28,
+    "memory_stacks": 2
+  },
+  "profile_observation_status": "completed_single_short_development_workload_with_cpu_and_allocation_samples",
+  "bound_inputs_unchanged_after": true,
+  "changed_bound_inputs": {},
+  "evaluation_stdout": {
+    "bytes_identical_to_preserved_evaluation": true,
+    "receipt_fingerprint": "sha256:874be4ce4bc28267eb1e244278e8b88276088273f6905ea188b9a2166e64efbd",
+    "planned_case_count": 3,
+    "attempted_case_count": 3,
+    "unscored_packet_cases": 0,
+    "declared_case_families": 1,
+    "model_runs": 0,
+    "clinical_qualification": "none",
+    "operational_authority": false
+  },
+  "complete_raw_profile": {
+    "repository_artifact": "scalene-profile.json.gz",
+    "compression": "gzip, mtime=0",
+    "decompressed_filename": "scalene-profile.json",
+    "uncompressed_bytes": 4145978,
+    "uncompressed_sha256": "f57654516f776b7f4b001d4c0ea2dd68259c1184589d6caac3d0e198daeb7719",
+    "compressed_bytes": 104734,
+    "verified_lossless_round_trip": true
+  },
+  "required_repository_profile_gate_status": "not_assessed_by_this_supplemental_run",
+  "required_repository_gates_changed": false,
+  "broader_repository_full_validation": "not_passed; separate root-owned interrupted run",
+  "limitations": [
+    "Exactly one existing three-case evaluator invocation was profiled. There were no repeats, independent case families, load tests, model calls or controlled clinical records.",
+    "The reported 2.507 seconds is this profiler-instrumented workload including imports; the 6.040-second outer execution also includes profiler startup. Neither is an uninstrumented latency benchmark or per-case service-level bound.",
+    "The short run produced nine allocation samples. The reported 4.081 MB is Scalene sampled allocation footprint, not peak process RSS.",
+    "The raw report attributes CPU samples to six source files but no separate line in tools/death_review_evaluation.py; the evaluator did execute and its complete stdout is byte-identical to the preserved receipt.",
+    "Sample proportions include import and validation work and are insufficient to select a steady-state optimisation or estimate clinician correction effort.",
+    "No performance threshold, comparative improvement, clinical risk estimate or operational qualification is claimed.",
+    "The existing required profile gate uses tools/profile_workload.py with 300 iterations and tools/evidence_core.py assertions. This supplemental one-shot evaluator profile does not replace or satisfy that gate."
+  ],
+  "artifacts_sha256": {
+    "input-receipt.json": "52f587383e57edcaa803b97530bd0263b3942d9c195c94d8fdb45be27b05aa82",
+    "profile-requirements.txt": "8dfa30e1c5d092443235ca4a68503d8713e716c6e516549a9e4571ce6e9cc27d",
+    "profile-export.log": "bc125cc9d3758be3d4a2322116cfd7c17079cfb253407a913f42512a4f41cd1a",
+    "profile-install.log": "1a38d5d946a1e637e53f4029864cd9e5ea53a9b0d9be5581722af099f6db230a",
+    "profile-packages-before.json": "da38c21aebdcf92ec6ef4014b00a9978ceb0b4c24474b6b21a1f57aa944c267b",
+    "profile-packages-after.json": "3cb2dfcb6eb867c80202dae95ffe845e716ff07cf95652923faa20f3d4c4e6ca",
+    "profile-help.txt": "597e9e83ccf69aee9d0be8b95f2c5a5bbe57cf6546e76a9e6407d66123476acb",
+    "profile-execution.json": "65f6187cba7ef1d8a1a425d95ae7bbd4ad779c935b673f1246d11b862e9c5874",
+    "profile-stdout.json": "839c6af2d1c5499c491e74ac9f44db9ab1e9205f49e3079b7d2245635286a15b",
+    "profile-stderr.txt": "921d48d822f43e39066ae44c99b0f2ac0181822a534b615bb57f9e0d893306e7",
+    "scalene-profile.json.gz": "8d6bdcf1557842aabf57454501c8160d84d0d2a6c058e5104740af17c7a5db2d"
+  },
+  "clinical_qualification": "none",
+  "operational_authority": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "caw20-22-safety-privacy-20261220-final",
+  "prior_review_id": "caw20-22-safety-privacy-20261220-c775",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 293,
+  "reviewed_head_sha": "7652c47e6b0aaf6650a73fef6a44ef43bd45a557",
+  "role": "safety_privacy",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human review"
+  },
+  "instructions": "Review final verifier-target clarification, separate non-support states, regression and formatter-only changes against prior exact reviewed source. Retain all prior execution and clinical limitations.",
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_scoring.py",
+      "blob_sha": "9f9028ac840f693e15e935ffe78c72a3e9dfa763"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_scoring.py",
+      "blob_sha": "2984fb0984f4dc1d3cffc0890f5919a097369ec1"
+    }
+  ],
+  "observations": "Fetched and manually inspected exact final blobs. Verifier outputs now name the reference-non-support target explicitly and separate contradicted and insufficient-evidence evaluated/retained counts. Supported but misleading-learning material errors remain a separate scoring dimension, as the new regression demonstrates. Failure withholding, full planned-slot denominator, source witnesses and family uncertainty gates remain. Other changes wrap existing structures and normalize test style; no source/data authority expands.",
+  "findings": [],
+  "disagreement": [],
+  "tests": {
+    "source_inspected": true,
+    "executed_by_reviewer": false,
+    "execution_attribution": "Reported 54 tests, coverage and quality-tool results belong to separately retained root/author execution receipts; this reviewer does not attest an unobserved run."
+  },
+  "abstention": "Prior empirical calibration, clinical truth, population validity, actual inference/runtime and full scientific-completion abstentions remain. This addendum does not close basedpyright exit137 or current-head hosted gates.",
+  "disposition": "No new safety/privacy hard-gate finding; prior scoped static acceptance extends to exact final listed source/test blobs.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/dataset_admission",
+    "cryptographic_signature": false
+  }
+}

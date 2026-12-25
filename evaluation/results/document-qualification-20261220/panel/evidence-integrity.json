@@ -1,0 +1,153 @@
+{
+  "schema_version": "document-evidence-agent-review-1.0",
+  "role": "evidence-integrity",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "reviewed_commit": "6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+  "reviewer": {
+    "type": "agent",
+    "task": "/root/qualification_audit",
+    "human_review": false,
+    "authorship_conflict": "This agent authored the DocLang table projection and its tests; those files are excluded from this independent evidence-integrity assessment. This agent suggested reuse of existing D1/D2 interfaces but did not author document_information_loss.py or the public-data audit."
+  },
+  "instructions": [
+    "Review exact input identities and complete denominators; preserve negative and unsupported observations.",
+    "Separate software verification, metadata audits, extraction fidelity, downstream parser retention and clinical accuracy.",
+    "Do not merge, integrate, release or prune branches. Use no private clinical material or paid services.",
+    "Do not credit own authored table implementation as independently reviewed."
+  ],
+  "inputs": [
+    {
+      "path": "tools/document_information_loss.py",
+      "git_blob": "cd81e743f7db3c10b240cd8ba87ce5787f94dc2b"
+    },
+    {
+      "path": "tests/test_document_information_loss.py",
+      "git_blob": "6f72ed5b63be7758964c80b6622f625ea3c90657"
+    },
+    {
+      "path": ".github/workflows/document-evidence-qualification.yml",
+      "git_blob": "8072746972af7312224eafcc69d45a8c6a894fab"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/tdd.json",
+      "git_blob": "e4b9ae7b15020be713731840f0305954f5c97ec9"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/audit_filelists.py",
+      "git_blob": "c65932c2c7d9459ce0d32810e7a909c9891ead39"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/test_audit_filelists.py",
+      "git_blob": "b1c2830f8c186db6ccc99ba4fea069cf9d1e2ce8"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/README.md",
+      "git_blob": "86fa8a61dee387ab3176b0b68064f85a0e580a21"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/source-review.json",
+      "git_blob": "44125ef5b91bd2ed4547b918721e03e9dde223a0"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/test-receipt.json",
+      "git_blob": "ffb795f1ce5a03a4be3b2f69b62c418a935c9e34"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/observed/plan.json",
+      "git_blob": "32a52c165263bbf5da570595fecaeaa4964737b3"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/observed/acquisition.json",
+      "git_blob": "1fbf6e5b4313b3049eb8103222ba1112fe580d7d"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/observed/summary.json",
+      "git_blob": "2263c706289ed2f897feb11c64c55081368cb952"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/pubtables-card.md",
+      "git_blob": "9627bf8bdfa425aa966a29a5c7239fdfb3be82a4"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/vidore-card.md",
+      "git_blob": "889539db9b2e66f88419bffb22075540d8298b97"
+    },
+    {
+      "path": "evaluation/results/document-data-audit-20261220/vidore-rights.md",
+      "git_blob": "878f041185780832c8b64e31d08a7be2ea12f845"
+    },
+    {
+      "path": "conductor/context-packs/document-evidence-qualification_20261220.md",
+      "git_blob": "27241ca89d2d21bb80ff218d7e08047d8db23a61"
+    }
+  ],
+  "verdict": "changes_requested",
+  "findings": [
+    {
+      "id": "EI-01",
+      "severity": "medium",
+      "status": "open",
+      "path": "tools/document_information_loss.py",
+      "symbol": "compare_document_text / reading_order_preserved",
+      "finding": "The named reading-order metric compares full context signatures, including values, units, polarity and attribution. A content-only error makes it false even when both source lines retain their order.",
+      "reproduction": {
+        "reference": "[Patient A] received 5 mg.\n[Patient B] received 2 mg.",
+        "derived": "[Patient A] received 6 mg.\n[Patient B] received 2 mg.",
+        "observed_reading_order_preserved": false,
+        "execution_source_git_blob": "a939d30b05da3cc1fc7c4c124b4d3359d2fb994f",
+        "execution_exit_code": 0
+      },
+      "impact": "The receipt claims separate ordering and semantic-retention measurements but currently conflates them; a reader could classify a value error as an order error.",
+      "required_change": "Use a precise context-sequence-equality name and document that content is part of equality, or establish an independently justified alignment before claiming a pure order measure. Add a regression for content changes with unchanged line order."
+    },
+    {
+      "id": "EI-02",
+      "severity": "medium",
+      "status": "open",
+      "path": "tools/document_information_loss.py",
+      "symbol": "_chronology / no_reference_pairs early return",
+      "finding": "With zero supported reference pairs, chronology returns introduced_pairs=0 before examining supported derivative pairs.",
+      "reproduction": {
+        "reference": "Administrative checklist completed.",
+        "derived": "[RN A] performed \"first\" at 2024-04-14T09:00+00:00.\n[RN A] performed \"second\" at 2024-04-14T10:00+00:00.",
+        "observed_status": "no_reference_pairs",
+        "observed_reference_pairs": 0,
+        "observed_introduced_pairs": 0,
+        "observed_derived_linkage_pair_count": 1,
+        "execution_source_git_blob": "a939d30b05da3cc1fc7c4c124b4d3359d2fb994f",
+        "execution_exit_code": 0
+      },
+      "impact": "A generated pair is hidden behind a numeric zero and would undercount introduced chronology in an aggregate, even though reference retention is unavailable.",
+      "required_change": "Keep the zero reference denominator and no-reference status, but count supported unique derivative pairs as introduced. Where identities are ambiguous or output unavailable, expose an explicit unscorable/unavailable value rather than an observed zero. Add a zero-reference/two-derived-events regression."
+    }
+  ],
+  "positive_observations": [
+    "D1 feature counters use multisets and preserve duplicate reference occurrences; non-completed extraction outcomes keep reference loss denominators.",
+    "Observation and context signatures include interpretation, polarity, subject and reporter, so numeric bags alone cannot pass actor or dose/date swaps.",
+    "Duplicate chronology identities explicitly abstain instead of guessing an event match.",
+    "Both complete PubTables filelist archives have pinned publisher identities; every split and image-list row contributes to the recorded denominator.",
+    "Data audit source SHA256 was independently recomputed from reviewed blob c65932c2c7d9459ce0d32810e7a909c9891ead39 as 8dd538db8636193d9381a9b9a79ba47d81f7bbe17d7bade8bbd83336921e511f and matches the execution receipts.",
+    "The metadata audit reports same-split cross-task PMC overlap and rejects an unseen-model conclusion from zero different-split source-ID overlap.",
+    "The rights review distinguishes annotation licensing from publisher document terms, retains ViDoRe metadata discrepancies, and admits no original image/document payload.",
+    "Local metadata timing and RSS are explicitly not extraction, laptop or hosted-runner measurements.",
+    "TDD receipts retain initial failures and executor/setup interruptions without claiming unobserved green results."
+  ],
+  "checks_performed": [
+    "Read exact listed source, tests and receipts at the reviewed commit.",
+    "Executed two synthetic loss-metric counterexamples in the available locked Python 3.12.16 environment; the observed local source blob is recorded above.",
+    "Recomputed executed metadata-script SHA256 from the exact fetched Git blob and checked consistency with the plan, summary and test receipt.",
+    "Checked arithmetic of eight complete metadata lists and distinction between repeated image identities and independent documents."
+  ],
+  "abstentions": [
+    "No independent rerun of the 15,530,407-byte original metadata archives; the execution receipt remains the dataset implementation agent's observation.",
+    "No independent certification of all publisher licences, third-party credit lines or payload correspondence; the submitted evidence deliberately leaves payload admission held.",
+    "No native deserializer, model, OCR, extraction fidelity, laptop or public-runner qualification is established by this review.",
+    "No clinical accuracy or reference-parser completeness is established.",
+    "Table source authored by this agent requires a different acceptance reviewer."
+  ],
+  "correlation_limits": "Reviewers share the repository, task history, tooling and model family. This is a separate agent pass, not independent human review or statistically independent validation.",
+  "disagreement": "Two evidence-metric defects require corrections before acceptance; metadata-only conclusions are supported within their stated limits.",
+  "followup_required": "Review the exact corrected source/test blobs and actual regression results. Do not silently replace this finding snapshot with an unconditional acceptance."
+}

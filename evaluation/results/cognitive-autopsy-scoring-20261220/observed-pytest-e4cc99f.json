@@ -1,0 +1,46 @@
+{
+  "schema_version": "cognitive-autopsy-scoring-validation-1.0",
+  "revision": "e4cc99f96137dce75e94aa0afc2a6c197202d3ba",
+  "tree": "954fefee8943172fe3dcbea36d8088d3c9e00e56",
+  "observer": "/root",
+  "recorded_by": "/root/scoring",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "command_argv": [
+    "/workspace/scratch/51363720efb5/venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_cognitive_autopsy_scoring.py",
+    "-x",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--cov=tools.cognitive_autopsy_scoring",
+    "--cov-branch",
+    "--cov-report=term-missing"
+  ],
+  "environment_overrides": {
+    "COVERAGE_FILE": "/tmp/caw-scoring.coverage",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "working_directory": "/tmp/rcagent-scoring-final",
+  "observed_result": {
+    "exit_code": 0,
+    "tests_passed": 52,
+    "duration_seconds": 1.9,
+    "statements": 292,
+    "missed_statements": 12,
+    "branches": 112,
+    "partial_branches": 12,
+    "coverage_display": "94%",
+    "warning": "External anyio pytest CallSpec deprecation"
+  },
+  "observation_basis": "Parent agent's direct successful tool observation relayed to the scoring lane. This receipt does not invent missing raw stdout or coverage database.",
+  "raw_stdout_retained_here": false,
+  "limitations": [
+    "Scope is the focused synthetic scoring test file, not the complete repository suite.",
+    "These results bind e4cc99f only, before the additive category-reporting follow-up.",
+    "Ruff formatting/check attempt subsequently lost its execution session with no output; no formatting pass is claimed.",
+    "Strict static checks and final-head rerun remain separate required gates."
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "schema_version": "document-modalities-result-1.0",
+  "plan_sha256": "d52957b23ceb478cf4ba6aefe26d433120d6686b11355f6b53c69c9abd05b59b",
+  "protocol_sha256": "53d433b52110dca17a967e0fbb4742146282fb3357b93669343e64e703a37740",
+  "plan_fingerprint": "sha256:8204dba987dd0557a019c4461edb46f0eb79cbc2686f01867fa780b6ff9095f0",
+  "completed_at_utc": "2026-12-20T12:22:50.363210+00:00",
+  "unique_pdf_variants": 4,
+  "unique_content_families": 1,
+  "process_repeats": 2,
+  "planned_attempts": 16,
+  "rows": 16,
+  "native_attempt_slots": 8,
+  "pretrained_ocr_attempt_slots": 8,
+  "new_docling_or_vlm_calls": 0,
+  "scoring_wall_seconds": 0.40881613800002015,
+  "comparison_call_seconds": 0.053874914999141765,
+  "scoring_peak_self_rss_bytes": 56274944,
+  "frozen_artifacts_unchanged_after_scoring": true,
+  "inspection": {
+    "schema_version": "document-run-inspection-1.0",
+    "run_id": "document-modalities-20261220-v2",
+    "plan_fingerprint": "sha256:8204dba987dd0557a019c4461edb46f0eb79cbc2686f01867fa780b6ff9095f0",
+    "expected_attempts": 16,
+    "attempts": [
+      {
+        "attempt_id": "r1-native-prose-native-pdfium",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:0f903f8e19422999711fad9feca87126800ea78b0d73ae1a317f7a27f084634c"
+      },
+      {
+        "attempt_id": "r1-native-prose-tesseract-psm6",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:0b64620541647c13e34dec65d81f88bdef9cb6d0e50edc65069b8043e48ca143"
+      },
+      {
+        "attempt_id": "r1-image-only-native-pdfium",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:65a9c73a1ac96bd43e0ab46935b56eba608408d241e5b0f832c2df1f690a4787"
+      },
+      {
+        "attempt_id": "r1-image-only-tesseract-psm6",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:879656c597bddfa109c983e91441e813273ec7632d4cb89392882690e54196bb"
+      },
+      {
+        "attempt_id": "r1-mixed-page-native-pdfium",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:6c6c574a9f93c78d5a1f34cee0d3e2e403d6a20727af8fe9e6bf38ec2ae29ef1"
+      },
+      {
+        "attempt_id": "r1-mixed-page-tesseract-psm6",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:b1e75aee31301aa1eceee4e250774f6be6c1d32217fb0b66a30cf096aee705e1"
+      },
+      {
+        "attempt_id": "r1-literal-table-native-pdfium",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:f668c462e494240ffc6d6a84222f1c61d7e4ee9247dffc20c6aeb64bbea31674"
+      },
+      {
+        "attempt_id": "r1-literal-table-tesseract-psm6",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:ebc7335e0e07f44691b2597818c033ec6d2034f962d6436c0563098af670aa24"
+      },
+      {
+        "attempt_id": "r2-native-prose-native-pdfium",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:50d06e0ad3556ce491751ea4d87ebe993fea500d6472df9f15c42fd655d5cfcf"
+      },
+      {
+        "attempt_id": "r2-native-prose-tesseract-psm6",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:98222444a7cc3b78f5d3577ed019b89de3087cf488375cf6024e30d49553087d"
+      },
+      {
+        "attempt_id": "r2-image-only-native-pdfium",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:96c04c1853289f0f60821c7318ad17f8760d1a002c19d205b5abe623da361517"
+      },
+      {
+        "attempt_id": "r2-image-only-tesseract-psm6",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:4a06040e2e19985a45fe200fa82b6053f32954011224eb89a88cb15fe707ea99"
+      },
+      {
+        "attempt_id": "r2-mixed-page-native-pdfium",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:aac6b46c2f082789ff1d32e087e5f524f9ad2c71ef3f88280f0e38625560fab6"
+      },
+      {
+        "attempt_id": "r2-mixed-page-tesseract-psm6",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:dfc8410d523918dca0b1b0fc9a21b8056b7d7e9f5dd42d047ebc4514ddf8aa21"
+      },
+      {
+        "attempt_id": "r2-literal-table-native-pdfium",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:617f0d1e3684856063a0d56d41e821303f1dbeedfcb4ff2d82eadcfe391b81cc"
+      },
+      {
+        "attempt_id": "r2-literal-table-tesseract-psm6",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:68bbb9117cc46105da0152a07c3ea5e60ea542596668ad51fbb70fad2519578c"
+      }
+    ],
+    "all_results_retained": true,
+    "model_identity_verified": false,
+    "network_isolation_verified": false,
+    "descendant_containment_verified": false,
+    "hard_memory_limit_enforced": false,
+    "clinical_qualification": "none"
+  },
+  "summaries": {
+    "native-pdfium": {
+      "planned_attempts": 8,
+      "pdf_variants": 4,
+      "content_families": 1,
+      "process_repeats": 2,
+      "completed": 8,
+      "not_completed": 0,
+      "comparisons": 8,
+      "complete_comparison_denominator": true,
+      "dispositions": {
+        "captured": 8
+      },
+      "features": {
+        "date": {
+          "reference": 32,
+          "derived": 20,
+          "retained": 20,
+          "lost": 12,
+          "introduced": 0,
+          "reference_with_completed_scoring": 32,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.625
+        },
+        "clock": {
+          "reference": 16,
+          "derived": 8,
+          "retained": 8,
+          "lost": 8,
+          "introduced": 0,
+          "reference_with_completed_scoring": 16,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.5
+        },
+        "quantity_value": {
+          "reference": 16,
+          "derived": 12,
+          "retained": 12,
+          "lost": 4,
+          "introduced": 0,
+          "reference_with_completed_scoring": 16,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.75
+        },
+        "unit": {
+          "reference": 16,
+          "derived": 12,
+          "retained": 12,
+          "lost": 4,
+          "introduced": 0,
+          "reference_with_completed_scoring": 16,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.75
+        },
+        "polarity": {
+          "reference": 18,
+          "derived": 12,
+          "retained": 12,
+          "lost": 6,
+          "introduced": 0,
+          "reference_with_completed_scoring": 18,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.6666666666666666
+        },
+        "attribution": {
+          "reference": 24,
+          "derived": 16,
+          "retained": 16,
+          "lost": 8,
+          "introduced": 0,
+          "reference_with_completed_scoring": 24,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.6666666666666666
+        },
+        "observations": {
+          "reference": 64,
+          "derived": 40,
+          "retained": 40,
+          "lost": 24,
+          "introduced": 0,
+          "reference_with_completed_scoring": 64,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.625
+        },
+        "contexts": {
+          "reference": 32,
+          "derived": 20,
+          "retained": 20,
+          "lost": 12,
+          "introduced": 0,
+          "reference_with_completed_scoring": 32,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.625
+        }
+      },
+      "chronology": {
+        "reference_pairs": 8,
+        "retained_pairs": 4,
+        "lost_pairs": 4,
+        "unscorable_pairs": 0,
+        "certainty_changes": 0,
+        "reference_pairs_with_completed_scoring": 8,
+        "introduced_pairs": 0,
+        "introduced_pairs_unavailable_comparisons": 2,
+        "retention_fraction": 0.5,
+        "statuses": {
+          "scored": 6,
+          "derived_unavailable": 2
+        }
+      },
+      "linkage": {
+        "reference": {
+          "unavailable": 0,
+          "annotations": 16,
+          "segment_states": {
+            "abstained": 18,
+            "recognised": 16
+          },
+          "segment_reasons": {
+            "unsupported_clause": 18
+          }
+        },
+        "derived": {
+          "unavailable": 2,
+          "annotations": 8,
+          "segment_states": {
+            "abstained": 14,
+            "recognised": 8
+          },
+          "segment_reasons": {
+            "unsupported_clause": 14
+          }
+        }
+      },
+      "reading_order": {
+        "True": 4,
+        "False": 0,
+        "None": 4
+      },
+      "reading_order_unavailable_reasons": {
+        "derived_contexts_unavailable": 2,
+        "context_content_changed": 2
+      },
+      "raw_exact_attempts": 0,
+      "whitespace_view_exact_attempts": 4,
+      "reference_characters_all_attempts": 1586,
+      "character_edits_with_failed_as_full_deletion": 634,
+      "producer_wall_seconds": [
+        0.06667250200007402,
+        0.11058512199997494,
+        0.038462075000097684,
+        0.03902629300000626,
+        0.037768554000194854,
+        0.023458717999801593,
+        0.03633892800007743,
+        0.035152735000338
+      ],
+      "producer_wall_seconds_sum_all_eight": 0.3874649270005648,
+      "completed_pages_per_producer_second": 20.64703007296539,
+      "throughput_scope": "All eight producer wall times when available; startup/verification included. One content family and repeated rasters; not document-population throughput.",
+      "peak_self_rss_bytes_by_attempt": [
+        54710272,
+        54710272,
+        54710272,
+        54710272,
+        54710272,
+        54710272,
+        54710272,
+        54710272
+      ],
+      "peak_child_rss_bytes_by_attempt": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pretrained_ocr_page_attempts": 0,
+      "recognizer_execution_observed_true": 0,
+      "new_docling_or_vlm_calls": 0
+    },
+    "tesseract-psm6": {
+      "planned_attempts": 8,
+      "pdf_variants": 4,
+      "content_families": 1,
+      "process_repeats": 2,
+      "completed": 8,
+      "not_completed": 0,
+      "comparisons": 8,
+      "complete_comparison_denominator": true,
+      "dispositions": {
+        "captured": 8
+      },
+      "features": {
+        "date": {
+          "reference": 32,
+          "derived": 26,
+          "retained": 26,
+          "lost": 6,
+          "introduced": 0,
+          "reference_with_completed_scoring": 32,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.8125
+        },
+        "clock": {
+          "reference": 16,
+          "derived": 16,
+          "retained": 16,
+          "lost": 0,
+          "introduced": 0,
+          "reference_with_completed_scoring": 16,
+          "unscorable_reference": 0,
+          "retention_fraction": 1.0
+        },
+        "quantity_value": {
+          "reference": 16,
+          "derived": 16,
+          "retained": 14,
+          "lost": 2,
+          "introduced": 2,
+          "reference_with_completed_scoring": 16,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.875
+        },
+        "unit": {
+          "reference": 16,
+          "derived": 16,
+          "retained": 16,
+          "lost": 0,
+          "introduced": 0,
+          "reference_with_completed_scoring": 16,
+          "unscorable_reference": 0,
+          "retention_fraction": 1.0
+        },
+        "polarity": {
+          "reference": 18,
+          "derived": 18,
+          "retained": 18,
+          "lost": 0,
+          "introduced": 0,
+          "reference_with_completed_scoring": 18,
+          "unscorable_reference": 0,
+          "retention_fraction": 1.0
+        },
+        "attribution": {
+          "reference": 24,
+          "derived": 24,
+          "retained": 24,
+          "lost": 0,
+          "introduced": 0,
+          "reference_with_completed_scoring": 24,
+          "unscorable_reference": 0,
+          "retention_fraction": 1.0
+        },
+        "observations": {
+          "reference": 64,
+          "derived": 58,
+          "retained": 56,
+          "lost": 8,
+          "introduced": 2,
+          "reference_with_completed_scoring": 64,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.875
+        },
+        "contexts": {
+          "reference": 32,
+          "derived": 32,
+          "retained": 24,
+          "lost": 8,
+          "introduced": 8,
+          "reference_with_completed_scoring": 32,
+          "unscorable_reference": 0,
+          "retention_fraction": 0.75
+        }
+      },
+      "chronology": {
+        "reference_pairs": 8,
+        "retained_pairs": 0,
+        "lost_pairs": 8,
+        "unscorable_pairs": 0,
+        "certainty_changes": 0,
+        "reference_pairs_with_completed_scoring": 8,
+        "introduced_pairs": 0,
+        "introduced_pairs_unavailable_comparisons": 0,
+        "retention_fraction": 0.0,
+        "statuses": {
+          "scored": 8
+        }
+      },
+      "linkage": {
+        "reference": {
+          "unavailable": 0,
+          "annotations": 16,
+          "segment_states": {
+            "abstained": 18,
+            "recognised": 16
+          },
+          "segment_reasons": {
+            "unsupported_clause": 18
+          }
+        },
+        "derived": {
+          "unavailable": 0,
+          "annotations": 2,
+          "segment_states": {
+            "abstained": 32,
+            "recognised": 2
+          },
+          "segment_reasons": {
+            "unsupported_clause": 32
+          }
+        }
+      },
+      "reading_order": {
+        "True": 0,
+        "False": 0,
+        "None": 8
+      },
+      "reading_order_unavailable_reasons": {
+        "context_content_changed": 8
+      },
+      "raw_exact_attempts": 0,
+      "whitespace_view_exact_attempts": 0,
+      "reference_characters_all_attempts": 1586,
+      "character_edits_with_failed_as_full_deletion": 48,
+      "producer_wall_seconds": [
+        0.7452985229997466,
+        0.6968366109999806,
+        0.6678975779996108,
+        0.7927113920000011,
+        0.6956868030001715,
+        0.7634219599999597,
+        0.6045736750002106,
+        0.7122827889998007
+      ],
+      "producer_wall_seconds_sum_all_eight": 5.678709330999482,
+      "completed_pages_per_producer_second": 1.4087708198637383,
+      "throughput_scope": "All eight producer wall times when available; startup/verification included. One content family and repeated rasters; not document-population throughput.",
+      "peak_self_rss_bytes_by_attempt": [
+        54710272,
+        54710272,
+        54710272,
+        54710272,
+        54710272,
+        54710272,
+        54710272,
+        54710272
+      ],
+      "peak_child_rss_bytes_by_attempt": [
+        43884544,
+        44113920,
+        43929600,
+        44040192,
+        43995136,
+        44032000,
+        44101632,
+        44138496
+      ],
+      "pretrained_ocr_page_attempts": 8,
+      "recognizer_execution_observed_true": 8,
+      "new_docling_or_vlm_calls": 0
+    }
+  },
+  "scope_limits": [
+    "Synthetic raster-in-PDF is not an observed physical scan.",
+    "No handwriting, photographs, clinical data, held-out evaluation family, general layout qualification or model architecture comparison.",
+    "Tesseract eng is a pretrained recognizer: eight planned OCR attempts are model use, not zero-model work.",
+    "Traineddata upstream commit and training membership are unknown; SHA256 identifies installed bytes.",
+    "D1/D2 parser unsupported cases remain measurement limits; chronology and reading order are different.",
+    "Local container only; no named laptop or free public runner qualification, no paid service.",
+    "Existing bounded ledger is single-owner file evidence, not an attested sandbox or hard total-memory bound."
+  ],
+  "all_attempt_details": [
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r1-native-prose-native-pdfium.json",
+      "bytes": 83542,
+      "sha256": "672fd6b15b6ced93742329cb6a4e03df4169e1e6f544cdc16c79fe24d7d3bed2",
+      "git_blob_sha": "3a47ede073bbb297e488a4265ae914622552ff9e"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r1-native-prose-tesseract-psm6.json",
+      "bytes": 64486,
+      "sha256": "5f6ed3310b5123a502dfe29c30a59ebadebab046b97fab00202c7e5e76a59c69",
+      "git_blob_sha": "db694f28e8d80bdedccd9374682876a5e1c4c89c"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r1-image-only-native-pdfium.json",
+      "bytes": 44955,
+      "sha256": "cb22471b850c02f1f325b0935c1878a7a9b0c6d2c1fa08d7e6c7562f2dfeec2d",
+      "git_blob_sha": "826b0f1a6954e079a3e42800702432cbed8882be"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r1-image-only-tesseract-psm6.json",
+      "bytes": 64328,
+      "sha256": "f3a52adff890fa8b3d9e2521e0c4bf2f85b67a2c60811334ceb8592f06f5373c",
+      "git_blob_sha": "3952a3731d76bbf6cbe2d2509401e7aa0df81863"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r1-mixed-page-native-pdfium.json",
+      "bytes": 56963,
+      "sha256": "a2c10339c57ba437415485f864ac783ad291db8d3b86ef416a4452960fdb68f3",
+      "git_blob_sha": "baabbeb7274beca476db144374214befd9df34b8"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r1-mixed-page-tesseract-psm6.json",
+      "bytes": 64327,
+      "sha256": "86bd883660711ea030127bb467ceac06996713c6bad406023f07c31a4d4db41e",
+      "git_blob_sha": "e9c5faf71482724b495f5d6fbd5983d59649515c"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r1-literal-table-native-pdfium.json",
+      "bytes": 86039,
+      "sha256": "c0c7c1f4ab9a0afe4cbdb2104bdb54b64fbce5802d5420e8ac59f6bc9e27e04c",
+      "git_blob_sha": "fadc232b0fbe77a4ed9bc3c42854144bb4e34a16"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r1-literal-table-tesseract-psm6.json",
+      "bytes": 77444,
+      "sha256": "e996185c56c8a1648f75bf753f0b023de30aa8c62dc5052f8eac14bc518886ce",
+      "git_blob_sha": "976afd0cd15c26ef5207bc7c60d03fba85e0e710"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r2-native-prose-native-pdfium.json",
+      "bytes": 83543,
+      "sha256": "85baa06bdc7a9cd52463b1fe9eb4f2ea8e6b3076d32255deeead7d77408cd27a",
+      "git_blob_sha": "83b230cb313f130702304e9650ee7915c5ae7135"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r2-native-prose-tesseract-psm6.json",
+      "bytes": 64486,
+      "sha256": "94ab3e6710edfb9125f12e260072e83e98511ca0e8215d5dfb0da22f8d9ea596",
+      "git_blob_sha": "d0c7533b8c4aa49dd95d1006f3c7f0e0a7d72bec"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r2-image-only-native-pdfium.json",
+      "bytes": 44955,
+      "sha256": "6e0835a4f4099bf7a2d319dea2e4317f61530d41d82f1b4ac0e2282012bd0ab5",
+      "git_blob_sha": "ca2769a1dcae30c6a982c1400f396b4ca096c512"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r2-image-only-tesseract-psm6.json",
+      "bytes": 64328,
+      "sha256": "871392cd93483c6b768fa60d690ddd951a20cdc315fe0eecff99199efd65740d",
+      "git_blob_sha": "239c1f8ded7fa534d9859df7f52b5e13c865bc42"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r2-mixed-page-native-pdfium.json",
+      "bytes": 56961,
+      "sha256": "c5c1bd5b59b1a6dbdc6d81af3db3675c14052427f290f050e47aa2acb311c4a7",
+      "git_blob_sha": "a47f62947a5cc44ec365c754449a0715dad04747"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r2-mixed-page-tesseract-psm6.json",
+      "bytes": 64327,
+      "sha256": "42a0250f94a8cdd17dbedcca8dc51bd3a0e066fe2cf4b6cd71709aa930c2dd83",
+      "git_blob_sha": "3fc0445736de87fce26bf92b4db7fdc9bdcad134"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r2-literal-table-native-pdfium.json",
+      "bytes": 86036,
+      "sha256": "90b38e5310b0b594c7c3f3bb134f966a40a0e2d1ec37f3a8462baeff72cb9012",
+      "git_blob_sha": "b4fc6a20acf80a2807b00520b8d1d614d4e77a49"
+    },
+    {
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/scored/r2-literal-table-tesseract-psm6.json",
+      "bytes": 77445,
+      "sha256": "961bd538323ff4adff32a292baa65887842cb0d957ee5d422e56053ff69cca49",
+      "git_blob_sha": "a2b130b04c183ac7146b5fb1dd84ba099cc5012a"
+    }
+  ],
+  "errors": [],
+  "qualification_complete": false
+}

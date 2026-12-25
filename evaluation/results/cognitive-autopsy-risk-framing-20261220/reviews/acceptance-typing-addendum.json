@@ -1,0 +1,43 @@
+{
+  "schema_version": "caw13-acceptance-review-addendum-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 304,
+  "reviewed_revision": "c9c4944e808618b539457085d39500cff73a3fa9",
+  "reviewed_tree": "a19914f65edc9dc82ee871bbf96fa7cd3cb2a538",
+  "prior_review_blob_sha": "5da6c6fc3524f591a909fe663f1c27383338230a",
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root/scoring",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false
+  },
+  "source_before": "6673fac5a886a0ed95f07457b27f7b2551c415d7",
+  "source_after": "8f44693c3844186f32052db1f8d53f63dd8e9041",
+  "tests_unchanged": "d058e5d818c5134771dfe58ec94a1fbf31688293",
+  "instructions": "Review the strict-typing container narrowing repair against original accepted arithmetic/source/denominator behavior, without weakening validation or claiming the pending strict run passed.",
+  "method": "Fetched exact new source and compared complete text with the prior source after the two declared substitutions. Exact expected-delta equality observed true.",
+  "observations": [
+    "The existing is_object TypeGuard now precedes exact-dict validation; same required keys and native-dict restriction remain.",
+    "Optional attempts now narrow through is_array into list[object] before exact-list validation. None still maps to the empty supplied set, and the same maximum-four bound applies.",
+    "No arithmetic, frozen source/qualifier binding, four-slot or six-pair scoring, producer metadata, state validation or clinical/model claim changed."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "validation": {
+    "reviewer_runtime": false,
+    "author_reported_tests": 36,
+    "author_reported_seconds": 3.49,
+    "author_reported_combined_coverage_percent": 94.9044586,
+    "strict_basedpyright": "awaiting serial rerun; no pass inferred"
+  },
+  "abstentions": "All original empirical, clinical, session-isolation, independent human and required receiving limitations remain.",
+  "disposition": "No new source-level acceptance finding; original scoped acceptance extends to exact narrowed source. Strict typing and current-head receiving gates remain separate.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  }
+}

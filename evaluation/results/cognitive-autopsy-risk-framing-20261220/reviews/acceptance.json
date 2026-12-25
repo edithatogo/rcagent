@@ -1,0 +1,64 @@
+{
+  "schema_version": "caw13-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 304,
+  "reviewed_revision": "f88468b2c2c32e56b8af1f9aee8570c00e28636f",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root/scoring",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human adjudication"
+  },
+  "input_blobs": {
+    "tools/cognitive_autopsy_risk_framing.py": "6673fac5a886a0ed95f07457b27f7b2551c415d7",
+    "tests/test_cognitive_autopsy_risk_framing.py": "d058e5d818c5134771dfe58ec94a1fbf31688293",
+    "conductor/research/cognitive-autopsy/caw13-risk-framing-contract.md": "a9fd5d72aa0f289b5d204d47e6fae4c2fbde49b4",
+    "evaluation/results/cognitive-autopsy-risk-framing-20261220/validation.json": "b263fc932758ca937632e18cf3b59e6d01322f63"
+  },
+  "instructions": "Inspect exact arithmetic, complete source/population/horizon/denominator/binary-complement binding, producer/controller separation, complete four-slot and six-pair denominators, failure handling and the distinction between response invariance and truth. Do not author implementation or promote synthetic engineering checks to clinical or model performance.",
+  "method": "Read every production function, the tests, contract and attributed executed-validation receipt through GitHub; manually traced reference validation, four exact encodings, response parsing and all-planned scoring. No reviewer runtime or model execution.",
+  "findings": [],
+  "disagreement": [],
+  "acceptance_observations": [
+    "The reference is fingerprint-bound and matches the complete admitted D3 event text, including population, horizon, original numerator/denominator and explicit binary complement. Changed qualifiers cannot silently retain the source binding.",
+    "Fraction supplies mortality/survival complement arithmetic and exact rational percentages, including nonterminating decimals; parsing bounds exclude booleans, floats, zero denominators and out-of-range responses.",
+    "Producer inputs omit source-view identities, family labels and answer-reference metadata. Controller-only receipts retain exact source and representation lineage.",
+    "All four planned slots remain present. Missing responses become unattempted; six explicit noncompleted states retain null correctness/error and zero completed coverage, without converting failures to successful judgements.",
+    "Six planned pairs remain explicit even with fewer evaluable responses. Equivalent wrong answers produce equivalence but no correct-and-equivalent success; absolute numerical errors remain exact rational strings.",
+    "One declared family yields no confidence interval. No clinical probability, utility-based action choice, model execution or session-isolation claim is made.",
+    "Property and adverse tests cover complement invariance, incorrect invariance, partial/failure denominators, source/qualifier changes, stale bindings, late source exclusion and malformed observations."
+  ],
+  "execution_attribution": {
+    "author_receipt": "validation.json",
+    "reported_tests_passed": 36,
+    "reported_seconds": 1.15,
+    "reported_combined_coverage": "95.97%",
+    "reported_scoped_tools": [
+      "Ruff check",
+      "Ruff format --check",
+      "ty",
+      "Bandit",
+      "Vulture"
+    ],
+    "reviewer_executed_tests": false,
+    "strict_basedpyright": "pending; not inferred passed",
+    "full_repository_suite": false
+  },
+  "abstentions": [
+    "Independent run reproduction, strict basedpyright and current-head required hosted receiving gates remain separate requirements.",
+    "Historical freezing, randomized presentation and real session/cache isolation are not established by generated names or fingerprints.",
+    "No empirical framing sensitivity, clinical risk calibration, clinical benefit, action optimality or population inference is qualified.",
+    "Four authored representations are not four independent scientific cases; future empirical comparisons need admitted independent family-level data and complete execution outcomes."
+  ],
+  "disposition": "No source-level acceptance finding in the exact bounded CAW13 arithmetic/preparation/scoring scope. Scoped static acceptance with required engineering receiving gates and scientific qualification explicitly held.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "schema_version": "document-qualification-full-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane client task date",
+  "repository": "edithatogo/rcagent",
+  "source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+  "baseline_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "status": "FAILED_NO_GATE_WAIVER",
+  "command": "python -m tools.full_validation",
+  "cwd": "/tmp/rcagent-document-validation-b620cdd-r2",
+  "runtime": {
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "python_path": "/workspace/scratch/8cc474556c72/rcagent/.venv/bin/python",
+    "python_real_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+    "artifacts": {
+      "uv.lock": {
+        "bytes": 307502,
+        "sha256": "9d69fda57f9918989937217823c32469694305a061facc30a64dc48a55252822"
+      },
+      "tools/doclang_projection.py": {
+        "bytes": 21977,
+        "sha256": "ac250437d43b2bbc30b66e644be3a3b7b86cbe7ac04f7d6ed7c7257a378a23ef"
+      },
+      "tools/document_information_loss.py": {
+        "bytes": 12461,
+        "sha256": "b2b199e3609b7cd4c93d6179aaa6ca57695d4e4128b34575acbbab16cabcd96d"
+      },
+      "tests/test_doclang_table_projection.py": {
+        "bytes": 13671,
+        "sha256": "c7b0a994993883456f62ce56a06e0b878b580a8d3217537508add11825dbea17"
+      },
+      "tests/test_document_information_loss.py": {
+        "bytes": 12177,
+        "sha256": "3d0ad7c85a418b253a66ebbf37c64112cb8eccf2390bf5038cbcc79151dfcc67"
+      }
+    },
+    "installed_distributions": [
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "bandit",
+        "version": "1.9.4"
+      },
+      {
+        "name": "basedpyright",
+        "version": "1.40.2"
+      },
+      {
+        "name": "coverage",
+        "version": "7.15.2"
+      },
+      {
+        "name": "hypothesis",
+        "version": "6.170.28"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.0"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "markdown-it-py",
+        "version": "4.3.0"
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2"
+      },
+      {
+        "name": "models-lang-decisions",
+        "version": "0.1.0"
+      },
+      {
+        "name": "nodejs-wheel-binaries",
+        "version": "24.19.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.4.6"
+      },
+      {
+        "name": "opencv-python-headless",
+        "version": "4.13.0.92"
+      },
+      {
+        "name": "packaging",
+        "version": "26.2"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "name": "pydicom",
+        "version": "3.0.2"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.20.0"
+      },
+      {
+        "name": "pypdfium2",
+        "version": "5.13.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "pytest-cov",
+        "version": "7.1.0"
+      },
+      {
+        "name": "pytest-gremlins",
+        "version": "1.13.2"
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.4"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "rich",
+        "version": "15.0.0"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.6.3"
+      },
+      {
+        "name": "ruff",
+        "version": "0.17.4"
+      },
+      {
+        "name": "safety-systems-workbench",
+        "version": "0.0.0"
+      },
+      {
+        "name": "sortedcontainers",
+        "version": "2.4.0"
+      },
+      {
+        "name": "stevedore",
+        "version": "5.10.0"
+      },
+      {
+        "name": "ty",
+        "version": "0.0.108"
+      },
+      {
+        "name": "types-jsonschema",
+        "version": "4.26.0.20261006"
+      },
+      {
+        "name": "types-PyYAML",
+        "version": "6.0.12.20261111"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      },
+      {
+        "name": "vulture",
+        "version": "2.16"
+      }
+    ]
+  },
+  "exit_code": 1,
+  "checks": {
+    "ruff": "passed",
+    "ruff_format": {
+      "status": "passed",
+      "files": 357
+    },
+    "ty": "passed",
+    "basedpyright": {
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0
+    },
+    "strict_baseline_debt": 0,
+    "bandit": "passed_with_retained_warnings",
+    "vulture": "passed",
+    "gremlins": "passed",
+    "repository_governance": "passed",
+    "benchmark_registry": "passed",
+    "deterministic_regression": {
+      "passed": 7,
+      "total": 7
+    },
+    "pytest": {
+      "collected": 7100,
+      "passed": 7030,
+      "failed": 59,
+      "skipped": 11,
+      "seconds": 855.95
+    },
+    "coverage": {
+      "percent": 94.85,
+      "minimum_percent": 90,
+      "branch_enabled": true,
+      "status": "threshold_met_not_test_success"
+    }
+  },
+  "full_log": {
+    "path": "validation/full-validation-b620cdd.log",
+    "git_blob": "fb4865191accc8ddb93292d84bf9e6ccfbaaf3e1",
+    "bytes": 164661,
+    "sha256": "19ebf5da8127b75a41d3bfac615012619ae760d34cbb123dc01ceed8f50bf88c"
+  },
+  "failure_analysis": {
+    "unix_socket_dependent": {
+      "count": 52,
+      "nodes": [
+        "tests/test_prospective_primary_session.py::test_primary_uses_exact_selected_request_and_persists_candidate",
+        "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[identity-drift]",
+        "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[missing-package]",
+        "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[interrupt]",
+        "tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[exit]",
+        "tests/test_prospective_primary_session.py::test_primary_failure_never_masks_http_or_cleanup_failure",
+        "tests/test_prospective_primary_session.py::test_http_failure_with_successful_gate_stays_failed",
+        "tests/test_prospective_primary_session.py::test_cleanup_failure_and_postflight_failure_both_retained",
+        "tests/test_prospective_primary_session.py::test_real_guarded_git_child_http_and_decoder_composition",
+        "tests/test_prospective_server_session.py::test_fixed_session_reserved_and_locked",
+        "tests/test_prospective_server_session.py::test_health_attempt_budget_stops_without_completion",
+        "tests/test_prospective_server_session.py::test_interrupted_health_keeps_failure_after_worker_cleanup",
+        "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[duplicate]",
+        "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[malformed]",
+        "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[status]",
+        "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[oversize]",
+        "tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[http]",
+        "tests/test_prospective_server_session.py::test_loading_health_retries_on_same_socket",
+        "tests/test_prospective_server_session.py::test_completion_failure_is_not_erased_by_successful_stop",
+        "tests/test_prospective_server_session.py::test_socket_replacement_between_health_and_completion_is_rejected",
+        "tests/test_prospective_server_session.py::test_real_synthetic_child_http_and_graceful_stop",
+        "tests/test_prospective_server_session.py::test_delayed_socket_creation_does_not_consume_health_attempts",
+        "tests/test_prospective_server_session.py::test_completion_request_hash_mismatch_rejected",
+        "tests/test_prospective_server_session.py::test_worker_join_failure_preserves_paths_and_blocks_next_run",
+        "tests/test_prospective_server_session.py::test_unexpected_directory_content_is_not_recursively_removed",
+        "tests/test_prospective_server_session.py::test_shared_deadline_expiry_stops_readiness_without_completion",
+        "tests/test_prospective_study_controller.py::test_two_real_synthetic_children_transport_and_admission",
+        "tests/test_unix_http_capture.py::test_exact_body_and_locked_receipt",
+        "tests/test_unix_http_capture.py::test_post_request_bound_by_digest",
+        "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[301]",
+        "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[400]",
+        "tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[500]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\n]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Length: 2\\r\\n]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: text/plain\\r\\nContent-Length: 2\\r\\n]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: -1\\r\\n]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 9999999\\r\\n]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nContent-Length: 2\\r\\n]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Type: application/json\\r\\nContent-Length: 2\\r\\n]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nTransfer-Encoding: chunked\\r\\n]",
+        "tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\\r\\nContent-Length: 2\\r\\nContent-Encoding: gzip\\r\\n]",
+        "tests/test_unix_http_capture.py::test_short_body_retained",
+        "tests/test_unix_http_capture.py::test_bad_http",
+        "tests/test_unix_http_capture.py::test_absolute_deadline_stops_trickling_headers",
+        "tests/test_unix_http_capture.py::test_body_deadline_retains_partial_bytes",
+        "tests/test_unix_http_capture.py::test_shared_directory_rejected",
+        "tests/test_unix_http_capture.py::test_connection_setup_expiry_returns_receipt",
+        "tests/test_unix_http_capture.py::test_connect_failure_returns_receipt",
+        "tests/test_unix_http_capture.py::test_socket_replacement_rejected",
+        "tests/test_unix_http_capture.py::test_socket_symlink_and_foreign_owner_rejected",
+        "tests/test_unix_http_capture.py::test_http_header_line_bound",
+        "tests/test_unix_http_capture.py::test_malformed_header_not_silently_ignored"
+      ],
+      "cause": "AF_UNIX socket creation denied with PermissionError errno 1; propagated session failures; all reproduce on unchanged baseline."
+    },
+    "existing_workflow_assertions": {
+      "count": 2,
+      "nodes": [
+        "tests/test_maintenance_workflows.py::test_colab_preflight_is_manual_opt_in_and_credential_free",
+        "tests/test_maintenance_workflows.py::test_maintenance_plan_reuses_pinned_central_code_without_write_authority"
+      ],
+      "cause": "Expected workflow step counts disagree with unchanged checked-in workflows: 3 vs 4 and 6 vs 7. Both reproduce on unchanged baseline."
+    },
+    "hypothesis_timing": {
+      "count": 5,
+      "nodes": [
+        "tests/test_accimap.py::test_label_changes_preserve_topology_and_inputs",
+        "tests/test_accimap.py::test_label_rendering_preserves_text_and_inputs",
+        "tests/test_accimap.py::test_unresolved_evidence_never_produces_a_valid_graph",
+        "tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates",
+        "tests/test_timeline_execution.py::test_evidence_and_query_ids_are_opaque"
+      ],
+      "cause": "All five failures are FlakyFailure/DeadlineExceeded at existing 200 ms deadlines; three also fail in baseline replay, two pass. This is timing evidence, not a semantic correctness pass.",
+      "deadlines_changed": false
+    },
+    "test_source_identities": [
+      {
+        "path": "tests/test_accimap.py",
+        "baseline_git_blob": "ddf956e9e7ecad2b082e49c63bc3789dce3af03f",
+        "tested_git_blob": "ddf956e9e7ecad2b082e49c63bc3789dce3af03f",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_blood_gas_clock_review.py",
+        "baseline_git_blob": "92d7a2d4e8c2e96740ed9dacbea06e8265905bfe",
+        "tested_git_blob": "92d7a2d4e8c2e96740ed9dacbea06e8265905bfe",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_maintenance_workflows.py",
+        "baseline_git_blob": "8f808ebbb4f9e8d0c8dd6325e65e9650b314aa3c",
+        "tested_git_blob": "8f808ebbb4f9e8d0c8dd6325e65e9650b314aa3c",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_prospective_primary_session.py",
+        "baseline_git_blob": "1aed328fdfbbb2fa1b3244d0cb7343539ccb6383",
+        "tested_git_blob": "1aed328fdfbbb2fa1b3244d0cb7343539ccb6383",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_prospective_server_session.py",
+        "baseline_git_blob": "4f152421e1f2da74800b092cedae4f2c5c89d5c3",
+        "tested_git_blob": "4f152421e1f2da74800b092cedae4f2c5c89d5c3",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_prospective_study_controller.py",
+        "baseline_git_blob": "19af284b73479678d672b337b8d66f7f0989e2fc",
+        "tested_git_blob": "19af284b73479678d672b337b8d66f7f0989e2fc",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_timeline_execution.py",
+        "baseline_git_blob": "a53964d5b9d53f837bde6fd3f355052e413a4210",
+        "tested_git_blob": "a53964d5b9d53f837bde6fd3f355052e413a4210",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_unix_http_capture.py",
+        "baseline_git_blob": "9b53a08be0598ae340c59d88758cdedb23bc2f7f",
+        "tested_git_blob": "9b53a08be0598ae340c59d88758cdedb23bc2f7f",
+        "unchanged": true
+      }
+    ]
+  },
+  "baseline_replay": {
+    "command": "python -m pytest --no-cov -q <all 59 exact failed node IDs>",
+    "collected": 59,
+    "passed": 2,
+    "failed": 57,
+    "seconds": 28.85,
+    "exit_code": 1,
+    "log": {
+      "path": "validation/baseline-d67809c-failed-nodes.log",
+      "git_blob": "6ee52f269f6bda33adde591cb78b380f35ecfbd2"
+    },
+    "passed_nodes": [
+      "tests/test_accimap.py::test_label_rendering_preserves_text_and_inputs",
+      "tests/test_blood_gas_clock_review.py::test_ascii_deletion_conserves_characters_and_confidence_gates"
+    ],
+    "full_suite_repeated": false,
+    "coverage_disabled_for_focused_diagnosis": true,
+    "limit": "Focused baseline replay diagnoses observed failures; it does not replace or waive the full required gate.",
+    "initial_collection_error": {
+      "exit_code": 4,
+      "tests_run": 0,
+      "reason": "Initial node-list extraction split parameter IDs at spaces. Corrected to preserve entire IDs before the 59-test replay.",
+      "log_path": "validation/baseline-node-collection-error.log"
+    }
+  },
+  "earlier_gate_attempts": [
+    {
+      "status": "setup_failure",
+      "reason": "Clean worktree initially lacked the expected virtualenv mapping, producing import diagnostics. Configured existing locked environment without changing dependencies."
+    },
+    {
+      "status": "interrupted",
+      "exit_code": 247,
+      "reason": "Workspace disconnected during basedpyright after lint/format/ty; no complete gate result."
+    },
+    {
+      "status": "interrupted_by_author",
+      "exit_code": 130,
+      "reason": "Global COVERAGE_FILE/PYTEST_ADDOPTS altered existing nested coverage-combine tests. Removed overrides; both affected tests then passed (2 passed,40 deselected). The standard full attempt above uses neither override."
+    }
+  ],
+  "hosted_observation": {
+    "source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+    "focused_run": 50621686718,
+    "focused_status": "queued",
+    "quality_run": 50621686703,
+    "quality_status": "queued",
+    "dependency_review": "success",
+    "qualification_inferred": false
+  },
+  "limits": [
+    "This is Linux workspace software verification, not laptop/free-public-runner qualification or extraction throughput.",
+    "The full repository gate remains failed. No unrelated Track 20, AcciMap, maintenance or network permission change was made.",
+    "The scoped document implementation and independent probes have separate passing receipts; software test counts are not empirical page denominators.",
+    "Only the exact core source above is covered. Later evidence/documentation changes must preserve these source hashes and receive their own scoped checks."
+  ]
+}

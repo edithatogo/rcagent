@@ -6,7 +6,7 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-12T20:03:13Z",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-20",
   "workstream": "data-models-evaluation",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/126",
@@ -25,41 +25,34 @@
   ],
   "description": "Plan and incrementally qualify evidence-grounded mortality screening, M&M and death-review packets with NSW/QLD source mapping, human statutory/clinical authority and honest uncertainty.",
   "verification": {
-    "status": "planning_and_source_integration_complete",
-    "scope": "planning_guidance_and_jurisdiction_source_transition_guards",
+    "status": "synthetic_profile_development_executed_full_gate_pending",
+    "scope": "D3/CAW20 synthetic profile composition, boundary tests and authored development evaluation",
     "model_runs": 0,
     "qualified_capabilities": 0,
-    "clinical_validation": "not_performed",
     "real_cases_processed": 0,
-    "receipt": "./planning-evidence.md",
-    "checked_files": 10,
-    "source_entries": 19,
-    "synthetic_design_cases": 8,
-    "local_link_errors": 0,
-    "agent_review": "completed_shared_context_agent_panel_and_root_integration_review",
-    "jurisdiction_tests_passed": 28,
-    "registry_validation": "passed",
-    "scoped_ruff": "passed",
-    "local_mypy": "unavailable_module_not_installed",
-    "integration_delivery_receipt": "../frontier-assurance_20261113/delivery-evidence.md",
-    "integration_review_receipt": "../frontier-assurance_20261113/review.md",
-    "integrated_local_checks": {
-      "strict_basedpyright": "1.40.2 passed with non-growth baseline",
-      "ty": "passed",
-      "ruff_and_format": "passed",
-      "repository_and_benchmark_contracts": "passed; seven deterministic benchmark cases",
-      "full_validation": "1890 passed, 11 skipped, 53 failed; 52 AF_UNIX environment restrictions and one timing flake subsequently resolved by focused rerun",
-      "property_followup": "four properties passed under coverage after finite deadline adjustment; no disabled health checks or reduced generated ranges",
-      "scope": "root-recorded integrated engineering verification; not clinical validation"
+    "clinical_validation": "not_performed",
+    "operational_authority": false,
+    "receipt": "../../../evaluation/results/death-review-profiles-20261220/implementation.json",
+    "core_tests_passed": 36,
+    "evaluator_tests_passed": 13,
+    "agent_review": "three_agent_roles; bounded_source_reviews_with_no_open_code_findings; execution_and_receiving_gates_separate",
+    "scientific_track_status": "open; synthetic demonstrations executed, clinical holdout, clinician burden and qualification unobserved",
+    "final_focused_tests_passed": 49,
+    "final_focused_seconds": 30.63,
+    "final_focused_scope": "two new test modules with full-source instrumentation; no complete-repository coverage pass",
+    "full_gate": "static checks and seven benchmarks passed after pinned dependency recovery; full pytest interrupted after failures; no full pass",
+    "mutation": {
+      "generated": 38,
+      "real_kills": 32,
+      "errors": 6,
+      "qualified": false
     },
-    "hosted_ci": {
-      "status": "queued",
-      "head_commit": "d0771fc4670552a4785d2ac56666561379f44eff",
-      "pull_request": "https://github.com/edithatogo/rcagent/pull/127",
-      "source": "integration_owner_delivery_state",
-      "pass_claim": false
-    },
-    "scientific_track_status": "open; design cases and component studies remain unexecuted"
+    "profiling": {
+      "invocations": 1,
+      "exit_code": 0,
+      "qualified": false,
+      "receipt": "../../../evaluation/results/death-review-20261220/assurance/profile-receipt.json"
+    }
   },
   "decision_gates": [
     "Only genuinely new data-use or disclosure scope beyond existing authority",
@@ -68,13 +61,13 @@
   ],
   "source_register": "../../research/death-review/sources.json",
   "open_source_questions": [
-    "PD2026_036: 1 December full-text capture and hash retained; 7 December re-verification failed, indexed dates/status conflict with CEC; effective arrangements and incident-specific applicability remain open.",
-    "PD2020_047: SESLHD-hosted historical PDF text available; cover review date/status differ from central indexed cover, raw bytes unavailable, exact incident-time edition unresolved.",
-    "QH-HSDGDL-032-2 effective-date and authorising-directive identifier conflicts",
-    "Current local HHS M&M/mortality instrument and NSW screening-tool version",
-    "Current specialty destinations during NSW programme/committee transitions",
-    "PD2026_053: CEC identifies revised Open Disclosure policy published 9 November 2026; full directive, effective arrangements, roles and timing unverified. Draft candidate source hold; no operational admission.",
-    "QH-HSDGDL-032-2 patient safety notification cross-reference 032-4 / 033-3 differs from official 032-3 identifier; reconcile without changing directive-supported obligations."
+    "PD2026_036 current text access recovered; exact current PDF bytes/equivalence, historical locator discrepancy, effective arrangements and incident-time applicability remain unresolved.",
+    "PD2026_053 complete directive, replacement/effective arrangements, roles and timing remain unverified.",
+    "QH-HSDGDL-032-2 version 4.0 header/section-6 effective dates and authorising/notification identifiers conflict; no correction chosen.",
+    "Applicable controlled CHHHS mortality/screening, M&M, action/effectiveness and incident/disclosure/coronial instruments with exact editions, scope and authorised owners.",
+    "Controlled NSW admitted-patient screening tool and completion/QIDS definitions.",
+    "Current NSW specialty transition destinations and actual CHASM rollout; controlled Queensland specialty forms and applicable CHHHS pathways.",
+    "Future clinical-data authority, exact operational scope, qualified clinician evaluation and actual correction burden remain unestablished."
   ],
   "historical_publication_state": {
     "issue": "https://github.com/edithatogo/rcagent/issues/126",
@@ -83,16 +76,7 @@
     "pull_request": "https://github.com/edithatogo/rcagent/pull/127",
     "head_commit": "d0771fc4670552a4785d2ac56666561379f44eff"
   },
-  "latest_reconciliation": {
-    "date": "2026-12-13",
-    "receipt": "../../reconciliation/20261213-open-pr-integration.md",
-    "machine_receipt": "../../reconciliation/20261213-open-pr-integration.json",
-    "status": "combined_integration_prepared_pending_hosted_receiving",
-    "nsw_full_text": "The 1 December PD2026_036 capture remains historical; the 7 December re-verification gap and NSW/Queensland applicability questions remain open.",
-    "scientific_track_complete": false,
-    "profile_implementation_owner": "existing Track 14 / #126 lane; software receiving does not admit an operational death-review profile",
-    "historical_verification_fields": "Earlier preparation receipts, queued CI fields and isolated test observations are historical. The dated receiving reconciliation separates observed execution from pending combined integration."
-  },
+  "latest_reconciliation": "../../reconciliation/20261220-death-review-profiles.md",
   "source_question_history": [
     {
       "observed_on": "2026-11-12",
@@ -110,6 +94,19 @@
         "QH-HSDGDL-032-2 effective-date conflict",
         "Current local HHS M&M/mortality instrument and NSW screening-tool version",
         "Current specialty destinations during NSW programme/committee transitions"
+      ]
+    },
+    {
+      "recorded_on": "2026-12-20",
+      "basis": "Preserved previous active source questions before this reconciliation.",
+      "questions": [
+        "PD2026_036: 1 December full-text capture and hash retained; 7 December re-verification failed, indexed dates/status conflict with CEC; effective arrangements and incident-specific applicability remain open.",
+        "PD2020_047: SESLHD-hosted historical PDF text available; cover review date/status differ from central indexed cover, raw bytes unavailable, exact incident-time edition unresolved.",
+        "QH-HSDGDL-032-2 effective-date and authorising-directive identifier conflicts",
+        "Current local HHS M&M/mortality instrument and NSW screening-tool version",
+        "Current specialty destinations during NSW programme/committee transitions",
+        "PD2026_053: CEC identifies revised Open Disclosure policy published 9 November 2026; full directive, effective arrangements, roles and timing unverified. Draft candidate source hold; no operational admission.",
+        "QH-HSDGDL-032-2 patient safety notification cross-reference 032-4 / 033-3 differs from official 032-3 identifier; reconcile without changing directive-supported obligations."
       ]
     }
   ],
@@ -211,5 +208,62 @@
     "operational_authority": false,
     "clinical_validation": false,
     "scientific_track_complete": false
+  },
+  "historical_verification_before_20261220": {
+    "status": "planning_and_source_integration_complete",
+    "scope": "planning_guidance_and_jurisdiction_source_transition_guards",
+    "model_runs": 0,
+    "qualified_capabilities": 0,
+    "clinical_validation": "not_performed",
+    "real_cases_processed": 0,
+    "receipt": "./planning-evidence.md",
+    "checked_files": 10,
+    "source_entries": 19,
+    "synthetic_design_cases": 8,
+    "local_link_errors": 0,
+    "agent_review": "completed_shared_context_agent_panel_and_root_integration_review",
+    "jurisdiction_tests_passed": 28,
+    "registry_validation": "passed",
+    "scoped_ruff": "passed",
+    "local_mypy": "unavailable_module_not_installed",
+    "integration_delivery_receipt": "../frontier-assurance_20261113/delivery-evidence.md",
+    "integration_review_receipt": "../frontier-assurance_20261113/review.md",
+    "integrated_local_checks": {
+      "strict_basedpyright": "1.40.2 passed with non-growth baseline",
+      "ty": "passed",
+      "ruff_and_format": "passed",
+      "repository_and_benchmark_contracts": "passed; seven deterministic benchmark cases",
+      "full_validation": "1890 passed, 11 skipped, 53 failed; 52 AF_UNIX environment restrictions and one timing flake subsequently resolved by focused rerun",
+      "property_followup": "four properties passed under coverage after finite deadline adjustment; no disabled health checks or reduced generated ranges",
+      "scope": "root-recorded integrated engineering verification; not clinical validation"
+    },
+    "hosted_ci": {
+      "status": "queued",
+      "head_commit": "d0771fc4670552a4785d2ac56666561379f44eff",
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/127",
+      "source": "integration_owner_delivery_state",
+      "pass_claim": false
+    },
+    "scientific_track_status": "open; design cases and component studies remain unexecuted"
+  },
+  "latest_policy_watch": {
+    "observed_on": "2026-12-20",
+    "receipt": "../../research/death-review/policy-watch-20261220.json",
+    "observed_sources": 20,
+    "automatic_policy_admission": false,
+    "clinical_qualification": "none",
+    "supersedes_historical_records": false
+  },
+  "profile_increment": {
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/298",
+    "base_dependency_pr": 290,
+    "base_dependency_commit": "5cf637410cb8d9472d7f4075f3686ca180e93ed6",
+    "schema_version": "death-review-profile-1.0",
+    "packet_version": "death-review-packet-1.0",
+    "cases": 3,
+    "construction_families": 1,
+    "partition": "development",
+    "complete_track": false,
+    "merge_authorised_in_this_task": false
   }
 }
