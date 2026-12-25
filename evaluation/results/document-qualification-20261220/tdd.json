@@ -1,0 +1,59 @@
+{
+  "schema_version": "document-qualification-tdd-1.0",
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "tests_commit": "585e231d85afa46f65151343ef48c006d8b2caa4",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "environment": {
+    "python": "3.12.16",
+    "lock": "uv.lock unchanged",
+    "hosted": false
+  },
+  "stages": [
+    {
+      "scope": "document_information_loss",
+      "status": "red_observed",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest tests/test_document_information_loss.py tests/test_doclang_table_projection.py -q -o cache_dir=/tmp/rcagent-document-pytest-cache --basetemp=/tmp/rcagent-document-pytest-temp",
+      "exit_code": 2,
+      "result": "ModuleNotFoundError: No module named 'tools.document_information_loss'",
+      "duration_seconds": 1.4
+    },
+    {
+      "scope": "doclang_table_projection",
+      "status": "red_observed",
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest tests/test_doclang_table_projection.py -q -o cache_dir=/tmp/rcagent-document-pytest-cache --basetemp=/tmp/rcagent-document-pytest-temp",
+      "exit_code": 1,
+      "passed": 15,
+      "failed": 3,
+      "duration_seconds": 1.36,
+      "failures": [
+        "literal_cells_and_empty_slot_have_fresh_offsets_without_cell_geometry",
+        "cell_locations_are_only_supplied_locations",
+        "spanned_cell_is_not_repeated_in_derived_text"
+      ]
+    },
+    {
+      "scope": "document_information_loss_first_implementation",
+      "status": "partial_not_green",
+      "passed": 21,
+      "failed": 2,
+      "duration_seconds": 1.19,
+      "failures": [
+        "reading_order_preserved was null for original Z-suffix fixture",
+        "D1 clock count was zero for original Z-suffix fixture"
+      ],
+      "disposition": "Existing D1 does not recognise Z-suffix ISO clocks. Change chronology regression to a supported explicit +00:00 form and retain separate test of the Z-suffix limitation; do not modify D1."
+    }
+  ],
+  "environment_failures": [
+    "initial executor transport error",
+    "full persistent workspace prevented clone",
+    "temporary checkout lost across repeated executor resets",
+    "ephemeral Python3.14 interpreter disappeared; recreated locked core with provisioned Python3.12.16",
+    "pytest plugin bytecode write failed ENOSPC; cleared only task-owned uv cache and disabled bytecode writes",
+    "subsequent coverage command rejected before process creation by disconnected executor"
+  ],
+  "empirical_model_calls": 0,
+  "clinical_records": 0,
+  "current_state": "implementation_and_extended_tests_await_actual_green_static_checks_and_independent_panel"
+}

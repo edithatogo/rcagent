@@ -1,0 +1,184 @@
+{
+  "schema_version": "cognitive-autopsy-conditions-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "payload_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+  "payload_tree": "620c9212123f94469a600538869fa37e375df557",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "source_files": [
+    {
+      "path": "tools/cognitive_autopsy_conditions.py",
+      "bytes": 20887,
+      "sha256": "5565dd2ccdf18b2b4847a17643c46809a789e027b66f5dceec367d69bd87ad43"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_conditions.py",
+      "bytes": 28445,
+      "sha256": "5ee2d9c51a54159e56705caa579fc6599f45bf910565f8f7654ab6e9c30006a1"
+    },
+    {
+      "path": "tests/fixtures/cognitive-autopsy-conditions.json",
+      "bytes": 68269,
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "bytes": 7817,
+      "sha256": "6a0e64e932ebc2ac742babbbe79a0c3583ccd4a86fe1cd02206aadf11ca841e8"
+    }
+  ],
+  "python_version": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "tool_versions": [
+    {
+      "distribution": "pytest",
+      "version": "9.2.0"
+    },
+    {
+      "distribution": "pytest-cov",
+      "version": "7.1.0"
+    },
+    {
+      "distribution": "coverage",
+      "version": "7.15.2"
+    },
+    {
+      "distribution": "hypothesis",
+      "version": "6.170.28"
+    },
+    {
+      "distribution": "ruff",
+      "version": "0.17.4"
+    },
+    {
+      "distribution": "ty",
+      "version": "0.0.108"
+    },
+    {
+      "distribution": "basedpyright",
+      "version": "1.40.2"
+    },
+    {
+      "distribution": "bandit",
+      "version": "1.9.4"
+    },
+    {
+      "distribution": "vulture",
+      "version": "2.16"
+    }
+  ],
+  "scope": "Synthetic A-view condition preparation and existing D2/D3 regression; no model experiment",
+  "manifest_fingerprint": "sha256:0155bd0ee34a64b5cf9e506b4966ff518f912b556dfe986ff40e2687fc228963",
+  "observed_preparation_fingerprint": "sha256:5d7f668e8f4c57021a7e206e72749b5e5b80c117f9972095a71fee55f07b058e",
+  "focused_new_tests": 93,
+  "related_regression_tests": {
+    "passed": 275,
+    "revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+    "full_run_passed": 366,
+    "evidence": "resource-followup/pytest.log",
+    "scope": "Existing D2/D3 files unchanged by final two-line object guard and two new tests; this earlier run is not relabelled as final-head execution."
+  },
+  "total_tests_passed": 93,
+  "new_module_coverage": {
+    "covered_lines": 273,
+    "num_statements": 289,
+    "percent_covered": 92.51700680272108,
+    "percent_covered_display": "93",
+    "missing_lines": 16,
+    "excluded_lines": 0,
+    "percent_statements_covered": 94.4636678200692,
+    "percent_statements_covered_display": "94",
+    "num_branches": 152,
+    "num_partial_branches": 17,
+    "covered_branches": 135,
+    "missing_branches": 17,
+    "percent_branches_covered": 88.8157894736842,
+    "percent_branches_covered_display": "89"
+  },
+  "validation_commands": "final-checks.json",
+  "typing_followup": {
+    "receipt": "final-checks.json",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "notes": 0,
+    "node_max_old_space_mib": 256
+  },
+  "failed_typing_replay": {
+    "retained_in": "resource-followup/commands.json",
+    "exit_code": 247,
+    "diagnostics_returned": false,
+    "cause_established": false,
+    "disposition": "Retain the prior revision process failure separately from its successful standalone replay and the final revision successful standalone check. All use256MiB Nodeheap in the latest phase. Exit247 cause remains unestablished."
+  },
+  "development_findings": [
+    {
+      "finding": "Explicit unknown D2 aggregates were initially assumed to have status unknown.",
+      "observed_failure": "Test author observed first positive fixture failures; initial traceback was reported, not retained as a complete log.",
+      "resolution": "Use existing unresolved/explicit_unknown/no-windows contract; reject other unresolved clocks."
+    },
+    {
+      "finding": "Strict checker identified untyped dictionary narrowing and six redundant truth assertions in tests.",
+      "resolution": "Use existing is_object guard and explicit cutoff-preservation assertions; no suppressions or allowances."
+    },
+    {
+      "finding": "A-view equality alone can hide an unintended change to a later cue timestamp.",
+      "observation": "Identified by source review; no pre-fix failing execution claimed for the added regressions.",
+      "resolution": "Compare full cases with only one factor masked; regressions retain source-valid late-clock and same-time different-span drift."
+    },
+    {
+      "finding": "The initial total-size check followed whole-manifest serialization despite per-item/node caps.",
+      "source_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+      "observation": "Identified by review; no large allocation or exhaustion reproduced.",
+      "resolution": "Count aggregate canonical bytes including escaping before complete encoding/fingerprinting. Four small encoder-spy regressions fail if the combined allocation is attempted."
+    },
+    {
+      "finding": "Oversized object child lists were constructed before checking the existing container count limit.",
+      "review_role": "safety_privacy",
+      "observation": "Static review; no stress/allocation experiment performed.",
+      "resolution": "Check object entry count before child enumeration; two bounded items-spy API tests discriminate ordering."
+    }
+  ],
+  "planned_slots": 6,
+  "declared_families": 1,
+  "all_slot_statuses": "unattempted",
+  "model_calls": 0,
+  "model_loads": 0,
+  "session_cache_isolation_observed": false,
+  "clinical_capability_qualified": false,
+  "protected_integration_performed": false,
+  "hosted_full_matrix_status": "not assessed by implementation lane; receiving agents own it",
+  "review_status": "three explicit roles pending aggregate",
+  "limitations": [
+    "The data class is caller-declared, not a private-data detector or source-rights clearance.",
+    "Labels and source entitlements do not prove semantic valence, actual receipt, comprehension or clinical coherence.",
+    "All fixtures are authored development cases, not independent clinical samples or a held-out study.",
+    "The namespace ledger specifies a future executor contract; no runtime isolation is observed.",
+    "No B/C retrospective packet, model result, clinical score or prospective benefit is established.",
+    "After and unknown have identical A inputs in this fixture; distinct controller labels are not an observable A-only scoring target."
+  ],
+  "prior_validation": "resource-followup/validation.json",
+  "additional_checks": [
+    {
+      "name": "bandit",
+      "command": [
+        "/tmp/rcagent-ca20-project-venv/bin/bandit",
+        "-q",
+        "tools/cognitive_autopsy_conditions.py"
+      ],
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "name": "vulture",
+      "command": [
+        "/tmp/rcagent-ca20-project-venv/bin/vulture",
+        "tools/cognitive_autopsy_conditions.py",
+        "--min-confidence",
+        "80"
+      ],
+      "exit_code": 0,
+      "diagnostics": []
+    }
+  ]
+}

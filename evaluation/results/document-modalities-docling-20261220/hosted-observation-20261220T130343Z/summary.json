@@ -1,0 +1,206 @@
+{
+  "schema_version": "document-modalities-hosted-queue-observation-1.0",
+  "observation_window_utc": {
+    "first": "2026-12-20 13:01:22 UTC",
+    "final": "2026-12-20 13:03:43 UTC"
+  },
+  "final_observation_Australia_Brisbane": "2026-12-20 23:03:43 AEST",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 294,
+  "source_head": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+  "github_provisional_merge_commit": "3ec350d725d79985878eda53a6dcd79bff1d57a7",
+  "label": {
+    "name": "document-modality-cpu-qualification",
+    "observed_event_id": 40020620058,
+    "observed_event_created_at": "2026-12-20T13:00:08Z",
+    "observed_labeled_events": 1,
+    "query_page_size": 100,
+    "returned_events": 1,
+    "observer_changed_labels": false
+  },
+  "workflow": {
+    "id": 461363159,
+    "path": ".github/workflows/document-modalities-docling.yml",
+    "state": "active",
+    "reviewed_blob": "638bac21322cafcd84e7d05f50448336a6167113"
+  },
+  "run": {
+    "id": 50628358310,
+    "url": "https://github.com/edithatogo/rcagent/actions/runs/50628358310",
+    "event": "pull_request",
+    "run_attempt": 1,
+    "created_at": "2026-12-20T13:00:11Z",
+    "status_first": "queued",
+    "status_final": "queued",
+    "conclusion": null,
+    "updated_at_final": "2026-12-20T13:00:11Z",
+    "trigger_and_run_creation_observed": true
+  },
+  "job": {
+    "id": 156221320384,
+    "name": "qualify",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "status": "queued",
+    "runner_id": 0,
+    "runner_name": "",
+    "steps": [],
+    "completed_at": null
+  },
+  "artifacts": {
+    "first_total_count": 0,
+    "final_total_count": 0,
+    "artifact_audit_possible": false
+  },
+  "logs": {
+    "attempts": 1,
+    "result": "404 BlobNotFound",
+    "error_preserved": "job-log-fetch-unavailable.json",
+    "log_bytes_available": false
+  },
+  "execution": {
+    "planned_inference_slots": 8,
+    "planned_strict_post_slots": 8,
+    "observed_model_invocations": 0,
+    "actual_model_invocations": null,
+    "model_execution_observed": false,
+    "runner_step_execution_observed": false,
+    "model_runtime_acquisition_observed": false,
+    "scoring_status": "not_attempted_no_hosted_results",
+    "model_extraction_fidelity": null,
+    "downstream_information_loss": null,
+    "latency_memory_throughput": null,
+    "hosted_runtime_qualified": false,
+    "laptop_runtime_qualified": false,
+    "clinical_qualification": false
+  },
+  "interpretation": [
+    "The dedicated labeled event and exact-head optional workflow run are observed; this is no longer a non-trigger observation.",
+    "The run and job remain queued in both snapshots. No runner assignment, steps, output artifact or log is observed.",
+    "API run_started_at and job.started_at are populated with creation time even while status is queued; they are not evidence of child execution or usable benchmark latency.",
+    "Actual model invocation count is unobserved, not inferred as a measured zero from absent artifacts.",
+    "Planned unexecuted slots are pending, not eight measured extraction failures. No accuracy or downstream-loss rate is computed.",
+    "Queue cause is not supplied by these responses; no capacity, billing, permission or service-outage explanation is asserted.",
+    "Stopped after two bounded observation rounds. No labels, reruns, workflow dispatches, branch writes or permission changes were performed by this observer."
+  ],
+  "source_bindings": [
+    {
+      "name": "workflow_head",
+      "repository": "edithatogo/rcagent",
+      "path": ".github/workflows/document-modalities-docling.yml",
+      "ref": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+      "expected_git_blob_sha": "638bac21322cafcd84e7d05f50448336a6167113",
+      "observed_git_blob_sha": "638bac21322cafcd84e7d05f50448336a6167113",
+      "matched": true
+    },
+    {
+      "name": "workflow_merge",
+      "repository": "edithatogo/rcagent",
+      "path": ".github/workflows/document-modalities-docling.yml",
+      "ref": "3ec350d725d79985878eda53a6dcd79bff1d57a7",
+      "expected_git_blob_sha": "638bac21322cafcd84e7d05f50448336a6167113",
+      "observed_git_blob_sha": "638bac21322cafcd84e7d05f50448336a6167113",
+      "matched": true
+    },
+    {
+      "name": "protocol",
+      "repository": "edithatogo/rcagent",
+      "path": "evaluation/results/document-modalities-docling-20261220/protocol.json",
+      "ref": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+      "expected_git_blob_sha": "8d5c27e7d213335b89003b70ee8e71553b926201",
+      "observed_git_blob_sha": "8d5c27e7d213335b89003b70ee8e71553b926201",
+      "matched": true
+    },
+    {
+      "name": "controller",
+      "repository": "edithatogo/rcagent",
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted.py",
+      "ref": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+      "expected_git_blob_sha": "89a1724fbcbf5225121de10e40985abc2395c927",
+      "observed_git_blob_sha": "89a1724fbcbf5225121de10e40985abc2395c927",
+      "matched": true
+    }
+  ],
+  "prior_review_acceptance_git_blob": "cc064e8b27921fe937f2fea9f91c3761bddc200e",
+  "prior_reviewed_index_git_blob": "e7b7a1c6c2a56232db9dd939787e6abde562db28",
+  "source_files": [
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/pull-request.json",
+      "bytes": 21154,
+      "sha256": "1c3fd2d1419255320f67f9983e5ce7d2e730404d8d73dc151c5c82cb9a39ec23",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/pulls/294",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/label-events.json",
+      "bytes": 3040,
+      "sha256": "80a159cec9bb41397d8b1e9ebeb4b45f56fb6ebd85fc3c8ef3204b76aedf32e8",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/issues/294/events?per_page=100",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/head-runs.json",
+      "bytes": 117876,
+      "sha256": "fe002c2c0ba7e6a904778104d207643e5d1f7ecb6a95a3c68431f4e9acc5d9f6",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/runs?head_sha=2271b4b21577985b4180c0a30b0ea6a877a529ee&event=pull_request&per_page=100",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/workflow-registration.json",
+      "bytes": 589,
+      "sha256": "830e942ce3237bb301ee1969b7ebd79c6da07863d9ec2866ffe38e8f259fba6e",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/workflows/document-modalities-docling.yml",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/snapshot-1-run.json",
+      "bytes": 13077,
+      "sha256": "b6e1f7d68f379e8652a8afc75a808a91af0dc9ff98cf12ee99cd831254659dbb",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/runs/50628358310",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/snapshot-1-jobs.json",
+      "bytes": 907,
+      "sha256": "889a299895830a6c1fe884183d33b77373eea2558672683053574cf066db59b1",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/runs/50628358310/jobs?filter=latest&per_page=100",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/snapshot-1-artifacts.json",
+      "bytes": 32,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/runs/50628358310/artifacts?per_page=100",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/snapshot-2-run.json",
+      "bytes": 13077,
+      "sha256": "b6e1f7d68f379e8652a8afc75a808a91af0dc9ff98cf12ee99cd831254659dbb",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/runs/50628358310",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/snapshot-2-jobs.json",
+      "bytes": 907,
+      "sha256": "889a299895830a6c1fe884183d33b77373eea2558672683053574cf066db59b1",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/runs/50628358310/jobs?filter=latest&per_page=100",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/snapshot-2-artifacts.json",
+      "bytes": 32,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/runs/50628358310/artifacts?per_page=100",
+      "representation": "Unchanged UTF-8 response text returned by GitHub connector"
+    },
+    {
+      "path": "evaluation/results/document-modalities-docling-20261220/hosted-observation-20261220T130343Z/job-log-fetch-unavailable.json",
+      "bytes": 948,
+      "sha256": "a35975d884ec50b05aebaaf77a722c4b660ead98e105a7535623d6f2ef3da8fd",
+      "url": "https://api.github.com/repos/edithatogo/rcagent/actions/jobs/156221320384/logs",
+      "representation": "Serialized complete connector error result, not a workflow log"
+    }
+  ]
+}
