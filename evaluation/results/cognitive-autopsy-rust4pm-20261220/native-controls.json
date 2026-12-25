@@ -1,0 +1,2412 @@
+{
+  "adapter_sha256": "92f5ae50d5336028a1487fc72914b92d70221042bdcd8e38a707fea7f5f382df",
+  "aligned_count": 3,
+  "all_frozen_expectations_met": true,
+  "executed_profile_control_count": 6,
+  "fixture_sha256": "cebf20da8170c7afe3a21316b2bfefaf9898775dd146d101ad59161b042b9863",
+  "native_call_count": 4,
+  "not_native_executed_count": 2,
+  "observations": [
+    {
+      "control": {
+        "activities": [
+          "a",
+          "b",
+          "e"
+        ],
+        "attempt_id": "fitting",
+        "expected_cost": 0,
+        "expected_status": "aligned",
+        "max_states": 10000
+      },
+      "elapsed_seconds": 0.3813702879997436,
+      "expectation_met": true,
+      "receipt": {
+        "aligned_trace_count": 1,
+        "attempt_id": "fitting",
+        "clinical_qualification": "none",
+        "eligible_trace_count": 1,
+        "engine_attempt_count": 1,
+        "model_fingerprint": "sha256:a25278d0cc19302c79be9f5f37bcf6805ba960e7f0060ca142c4b841c1713e49",
+        "model_provenance": {
+          "adaptation": "same_topology_in_upstream_native_JSON_shape",
+          "function": "handmade_net",
+          "path": "tests/test_conformance.py",
+          "repository": "aarkue/r4pm",
+          "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146"
+        },
+        "native_response_sha256": "7c9246ee0bffcb327cc9afdac664869012f8e3d0fe0be2aab98a6d701419b101",
+        "native_result": {
+          "cost": 0,
+          "moves": [
+            {
+              "SyncMove": {
+                "label": "a",
+                "trace_event_index": 0,
+                "transition": 0
+              }
+            },
+            {
+              "SyncMove": {
+                "label": "b",
+                "trace_event_index": 1,
+                "transition": 1
+              }
+            },
+            {
+              "ModelMove": {
+                "label": null,
+                "transition": 5
+              }
+            },
+            {
+              "SyncMove": {
+                "label": "e",
+                "trace_event_index": 2,
+                "transition": 7
+              }
+            }
+          ],
+          "states_visited": 4
+        },
+        "native_result_fingerprint": "sha256:bd8d7c66236774ceb695c3297b6c34a4cbfff32413433313b4c782ee67bff1a7",
+        "normative_model_admitted": false,
+        "num_threads": 1,
+        "options": {
+          "cost_fn": {
+            "log_move_cost": 1,
+            "model_move_cost": 1,
+            "silent_move_cost": 0,
+            "sync_move_cost": 0
+          },
+          "max_memory_mib": 16,
+          "max_states": 10000,
+          "retry_out_of_memory": false
+        },
+        "planned_trace_count": 1,
+        "receipt_fingerprint": "sha256:ee48842616ec4aae78d79116aa3994e3aac138b921ff9ecb1a7187f2ebe7777c",
+        "result_validation": "bounded_shape_activity_indices_labels_default_move_costs",
+        "runtime_identity_status": "matched_pinned_native_binary",
+        "runtime_profile": {
+          "binary_build_attested": false,
+          "core_revision": "450650ae612c0f1dd217db45b99249350c86d4b4",
+          "native_sha256": "ca124645209d54f75218b29e23da9a20e0b77bc1290dd93273ce70aadfc4cfae",
+          "package": "r4pm",
+          "source_revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+          "transitive_closure_audited": false,
+          "variant": "default",
+          "version": "0.7.1",
+          "wheel_sha256": "e6608bfcf53cd266f2a2a8ad5f2a834280a233baa13ea8f0610580536d4123d1"
+        },
+        "schema_version": "caw17-rust4pm-synthetic-attempt-1.0",
+        "scope": "one_published_synthetic_reference_ordinary_alignment",
+        "source_projection": {
+          "activity_labels_basis": "caller-declared-not-semantic-verification",
+          "alignment_projection": {
+            "activities": [
+              "a",
+              "b",
+              "e"
+            ],
+            "event_ids": [
+              "e0",
+              "e1",
+              "e2"
+            ],
+            "projection_fingerprint": "sha256:e8f3b1b8aac2e104d6bbc75e5f0b92e5f731619909ba6a909e1d77f341b59bdf"
+          },
+          "canonical_packet": {
+            "case_id": "trace-case",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "event_count": 3,
+            "event_labels_basis": "caller-declared-not-semantic-verification",
+            "events": [
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e0-available"
+                  ],
+                  "assertion_ids": [
+                    "e0-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+                "event_id": "e0",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e0",
+                  "source_id": "e0",
+                  "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e0 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e1-available"
+                  ],
+                  "assertion_ids": [
+                    "e1-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+                "event_id": "e1",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e1",
+                  "source_id": "e1",
+                  "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e1 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e2-available"
+                  ],
+                  "assertion_ids": [
+                    "e2-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+                "event_id": "e2",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e2",
+                  "source_id": "e2",
+                  "source_sha256": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e2 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              }
+            ],
+            "family_concern_event_ids": [],
+            "family_concern_status": "not_documented_at_cutoff",
+            "linkage_basis": "caller-declared-synthetic-entitlements",
+            "partial_order": {
+              "consistency": {
+                "cycle_event_ids": [],
+                "infeasible_event_ids": [],
+                "status": "consistent"
+              },
+              "display_order": [
+                "e0",
+                "e1",
+                "e2"
+              ],
+              "display_order_is_temporal_evidence": false,
+              "edges": [
+                {
+                  "after_event_id": "e1",
+                  "before_event_id": "e0",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e0-e1"
+                  ]
+                },
+                {
+                  "after_event_id": "e2",
+                  "before_event_id": "e1",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e1-e2"
+                  ]
+                }
+              ],
+              "pairs": [
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e1"
+                },
+                {
+                  "basis": [
+                    "transitive"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e2"
+                },
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e1",
+                  "order": "before",
+                  "right_event_id": "e2"
+                }
+              ]
+            },
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer",
+            "rule_version": "faw10-d3-rules-1.0",
+            "schema_version": "faw10-d3-packet-1.0",
+            "source_entitlement_basis": "caller-declared-not-delivery-proof",
+            "view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f"
+          },
+          "clinical_qualification": "none",
+          "conformance_assessed": false,
+          "engine_attempt_count": 0,
+          "engine_executed": false,
+          "event_ledger": [
+            {
+              "candidate_activities": [
+                "a"
+              ],
+              "event_binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+              "event_id": "e0",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "b"
+              ],
+              "event_binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+              "event_id": "e1",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "e"
+              ],
+              "event_binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+              "event_id": "e2",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            }
+          ],
+          "limitations": [
+            "Activity and occurrence annotations are source-bound caller declarations, not semantic or clinical verification.",
+            "A supported ordering does not supply point timestamps, causation or proof of actual care.",
+            "Ordinary activity alignment does not establish uncertain-input conformance bounds.",
+            "Pinned engine/artifact/licence, reference-model provenance and loss-aware interoperability fixtures remain required.",
+            "Empty or unsupported traces are retained and cannot become perfect alignment observations."
+          ],
+          "manifest_fingerprint": "sha256:e7e13e19bf25b071f2a2bf69d885533ce83ecee198c89cf4585ba99e50e85b62",
+          "normative_model_admitted": false,
+          "omitted_fields_retained_in_canonical_packet_or_annotations": true,
+          "ordering_basis": "complete_strict_D3_pair_relations",
+          "planned_trace_count": 1,
+          "projected_events": 3,
+          "reason_codes": [],
+          "receipt_fingerprint": "sha256:de017742aeb116089754e3ed345222d6a033f78f655012f4a4d8728b3457a4eb",
+          "root_family_id": "trace-family",
+          "runtime_qualified": false,
+          "schema_version": "cognitive-autopsy-trace-projection-receipt-1.0",
+          "scope": "ordinary_ordered_activity_projection_only",
+          "sequence_omits": [
+            "source_text_and_span_provenance",
+            "absolute_occurrence_time_and_uncertainty",
+            "recording_time_and_uncertainty",
+            "recipient_availability_and_cutoff",
+            "assertion_status_and_alternatives",
+            "partial_order_support"
+          ],
+          "single_asserted_activity_events": 3,
+          "source_events": 3,
+          "source_view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f",
+          "status": "eligible_ordered_activity_projection",
+          "timestamp_assignment_performed": false
+        },
+        "status": "aligned",
+        "uncertain_conformance_assessed": false
+      }
+    },
+    {
+      "control": {
+        "activities": [
+          "a",
+          "z",
+          "e"
+        ],
+        "attempt_id": "extra-event",
+        "expected_cost": 1,
+        "expected_status": "aligned",
+        "max_states": 10000
+      },
+      "elapsed_seconds": 0.09682093299943517,
+      "expectation_met": true,
+      "receipt": {
+        "aligned_trace_count": 1,
+        "attempt_id": "extra-event",
+        "clinical_qualification": "none",
+        "eligible_trace_count": 1,
+        "engine_attempt_count": 1,
+        "model_fingerprint": "sha256:a25278d0cc19302c79be9f5f37bcf6805ba960e7f0060ca142c4b841c1713e49",
+        "model_provenance": {
+          "adaptation": "same_topology_in_upstream_native_JSON_shape",
+          "function": "handmade_net",
+          "path": "tests/test_conformance.py",
+          "repository": "aarkue/r4pm",
+          "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146"
+        },
+        "native_response_sha256": "7202495876c492bd3ae677d7f9b0f5d8873c36da5cde0b9506800075ac9d43f6",
+        "native_result": {
+          "cost": 1,
+          "moves": [
+            {
+              "SyncMove": {
+                "label": "a",
+                "trace_event_index": 0,
+                "transition": 0
+              }
+            },
+            {
+              "ModelMove": {
+                "label": null,
+                "transition": 3
+              }
+            },
+            {
+              "LogMove": {
+                "trace_event_index": 1
+              }
+            },
+            {
+              "ModelMove": {
+                "label": null,
+                "transition": 5
+              }
+            },
+            {
+              "SyncMove": {
+                "label": "e",
+                "trace_event_index": 2,
+                "transition": 7
+              }
+            }
+          ],
+          "states_visited": 7
+        },
+        "native_result_fingerprint": "sha256:fc2d16b0c6d9edebbee6a238724744efc56a61bc1958ad5664a0cbeab3c265df",
+        "normative_model_admitted": false,
+        "num_threads": 1,
+        "options": {
+          "cost_fn": {
+            "log_move_cost": 1,
+            "model_move_cost": 1,
+            "silent_move_cost": 0,
+            "sync_move_cost": 0
+          },
+          "max_memory_mib": 16,
+          "max_states": 10000,
+          "retry_out_of_memory": false
+        },
+        "planned_trace_count": 1,
+        "receipt_fingerprint": "sha256:f93c96f7500775b167ccb92a8bdbbc495de6a4904685826919fdd1356d835e5d",
+        "result_validation": "bounded_shape_activity_indices_labels_default_move_costs",
+        "runtime_identity_status": "matched_pinned_native_binary",
+        "runtime_profile": {
+          "binary_build_attested": false,
+          "core_revision": "450650ae612c0f1dd217db45b99249350c86d4b4",
+          "native_sha256": "ca124645209d54f75218b29e23da9a20e0b77bc1290dd93273ce70aadfc4cfae",
+          "package": "r4pm",
+          "source_revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+          "transitive_closure_audited": false,
+          "variant": "default",
+          "version": "0.7.1",
+          "wheel_sha256": "e6608bfcf53cd266f2a2a8ad5f2a834280a233baa13ea8f0610580536d4123d1"
+        },
+        "schema_version": "caw17-rust4pm-synthetic-attempt-1.0",
+        "scope": "one_published_synthetic_reference_ordinary_alignment",
+        "source_projection": {
+          "activity_labels_basis": "caller-declared-not-semantic-verification",
+          "alignment_projection": {
+            "activities": [
+              "a",
+              "z",
+              "e"
+            ],
+            "event_ids": [
+              "e0",
+              "e1",
+              "e2"
+            ],
+            "projection_fingerprint": "sha256:99929598e8f9e720b09d3e2f0e88b5236d6655f88bac7c823ae122dbd2f0de7f"
+          },
+          "canonical_packet": {
+            "case_id": "trace-case",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "event_count": 3,
+            "event_labels_basis": "caller-declared-not-semantic-verification",
+            "events": [
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e0-available"
+                  ],
+                  "assertion_ids": [
+                    "e0-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+                "event_id": "e0",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e0",
+                  "source_id": "e0",
+                  "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e0 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e1-available"
+                  ],
+                  "assertion_ids": [
+                    "e1-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+                "event_id": "e1",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e1",
+                  "source_id": "e1",
+                  "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e1 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e2-available"
+                  ],
+                  "assertion_ids": [
+                    "e2-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+                "event_id": "e2",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e2",
+                  "source_id": "e2",
+                  "source_sha256": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e2 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              }
+            ],
+            "family_concern_event_ids": [],
+            "family_concern_status": "not_documented_at_cutoff",
+            "linkage_basis": "caller-declared-synthetic-entitlements",
+            "partial_order": {
+              "consistency": {
+                "cycle_event_ids": [],
+                "infeasible_event_ids": [],
+                "status": "consistent"
+              },
+              "display_order": [
+                "e0",
+                "e1",
+                "e2"
+              ],
+              "display_order_is_temporal_evidence": false,
+              "edges": [
+                {
+                  "after_event_id": "e1",
+                  "before_event_id": "e0",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e0-e1"
+                  ]
+                },
+                {
+                  "after_event_id": "e2",
+                  "before_event_id": "e1",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e1-e2"
+                  ]
+                }
+              ],
+              "pairs": [
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e1"
+                },
+                {
+                  "basis": [
+                    "transitive"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e2"
+                },
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e1",
+                  "order": "before",
+                  "right_event_id": "e2"
+                }
+              ]
+            },
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer",
+            "rule_version": "faw10-d3-rules-1.0",
+            "schema_version": "faw10-d3-packet-1.0",
+            "source_entitlement_basis": "caller-declared-not-delivery-proof",
+            "view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f"
+          },
+          "clinical_qualification": "none",
+          "conformance_assessed": false,
+          "engine_attempt_count": 0,
+          "engine_executed": false,
+          "event_ledger": [
+            {
+              "candidate_activities": [
+                "a"
+              ],
+              "event_binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+              "event_id": "e0",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "z"
+              ],
+              "event_binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+              "event_id": "e1",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "e"
+              ],
+              "event_binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+              "event_id": "e2",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            }
+          ],
+          "limitations": [
+            "Activity and occurrence annotations are source-bound caller declarations, not semantic or clinical verification.",
+            "A supported ordering does not supply point timestamps, causation or proof of actual care.",
+            "Ordinary activity alignment does not establish uncertain-input conformance bounds.",
+            "Pinned engine/artifact/licence, reference-model provenance and loss-aware interoperability fixtures remain required.",
+            "Empty or unsupported traces are retained and cannot become perfect alignment observations."
+          ],
+          "manifest_fingerprint": "sha256:5835eeda7bd19198170962263316c38181aa061cd4d3aba18a801b257b9ac74c",
+          "normative_model_admitted": false,
+          "omitted_fields_retained_in_canonical_packet_or_annotations": true,
+          "ordering_basis": "complete_strict_D3_pair_relations",
+          "planned_trace_count": 1,
+          "projected_events": 3,
+          "reason_codes": [],
+          "receipt_fingerprint": "sha256:47d61f2e2509c2b2afd74a3481403d4ddffb53f701da6ee704a3410de79a2fbd",
+          "root_family_id": "trace-family",
+          "runtime_qualified": false,
+          "schema_version": "cognitive-autopsy-trace-projection-receipt-1.0",
+          "scope": "ordinary_ordered_activity_projection_only",
+          "sequence_omits": [
+            "source_text_and_span_provenance",
+            "absolute_occurrence_time_and_uncertainty",
+            "recording_time_and_uncertainty",
+            "recipient_availability_and_cutoff",
+            "assertion_status_and_alternatives",
+            "partial_order_support"
+          ],
+          "single_asserted_activity_events": 3,
+          "source_events": 3,
+          "source_view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f",
+          "status": "eligible_ordered_activity_projection",
+          "timestamp_assignment_performed": false
+        },
+        "status": "aligned",
+        "uncertain_conformance_assessed": false
+      }
+    },
+    {
+      "control": {
+        "activities": [
+          "b",
+          "d",
+          "e"
+        ],
+        "attempt_id": "missing-required",
+        "expected_cost": 1,
+        "expected_status": "aligned",
+        "max_states": 10000
+      },
+      "elapsed_seconds": 0.09487200800049322,
+      "expectation_met": true,
+      "receipt": {
+        "aligned_trace_count": 1,
+        "attempt_id": "missing-required",
+        "clinical_qualification": "none",
+        "eligible_trace_count": 1,
+        "engine_attempt_count": 1,
+        "model_fingerprint": "sha256:a25278d0cc19302c79be9f5f37bcf6805ba960e7f0060ca142c4b841c1713e49",
+        "model_provenance": {
+          "adaptation": "same_topology_in_upstream_native_JSON_shape",
+          "function": "handmade_net",
+          "path": "tests/test_conformance.py",
+          "repository": "aarkue/r4pm",
+          "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146"
+        },
+        "native_response_sha256": "4f83c3baf2ad01218ea06edf64f64d302085d8214114a91fa35f7cbf8a6a96e6",
+        "native_result": {
+          "cost": 1,
+          "moves": [
+            {
+              "ModelMove": {
+                "label": "a",
+                "transition": 0
+              }
+            },
+            {
+              "SyncMove": {
+                "label": "b",
+                "trace_event_index": 0,
+                "transition": 1
+              }
+            },
+            {
+              "SyncMove": {
+                "label": "d",
+                "trace_event_index": 1,
+                "transition": 4
+              }
+            },
+            {
+              "SyncMove": {
+                "label": "e",
+                "trace_event_index": 2,
+                "transition": 7
+              }
+            }
+          ],
+          "states_visited": 5
+        },
+        "native_result_fingerprint": "sha256:56a247f53a0529016139234acc1ffde1362505cc09079d4215b8a9d9a586a8f3",
+        "normative_model_admitted": false,
+        "num_threads": 1,
+        "options": {
+          "cost_fn": {
+            "log_move_cost": 1,
+            "model_move_cost": 1,
+            "silent_move_cost": 0,
+            "sync_move_cost": 0
+          },
+          "max_memory_mib": 16,
+          "max_states": 10000,
+          "retry_out_of_memory": false
+        },
+        "planned_trace_count": 1,
+        "receipt_fingerprint": "sha256:723dee26e72f93854bbfac99973ae541347ec12ab6aa51fa941abaaa426b4eea",
+        "result_validation": "bounded_shape_activity_indices_labels_default_move_costs",
+        "runtime_identity_status": "matched_pinned_native_binary",
+        "runtime_profile": {
+          "binary_build_attested": false,
+          "core_revision": "450650ae612c0f1dd217db45b99249350c86d4b4",
+          "native_sha256": "ca124645209d54f75218b29e23da9a20e0b77bc1290dd93273ce70aadfc4cfae",
+          "package": "r4pm",
+          "source_revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+          "transitive_closure_audited": false,
+          "variant": "default",
+          "version": "0.7.1",
+          "wheel_sha256": "e6608bfcf53cd266f2a2a8ad5f2a834280a233baa13ea8f0610580536d4123d1"
+        },
+        "schema_version": "caw17-rust4pm-synthetic-attempt-1.0",
+        "scope": "one_published_synthetic_reference_ordinary_alignment",
+        "source_projection": {
+          "activity_labels_basis": "caller-declared-not-semantic-verification",
+          "alignment_projection": {
+            "activities": [
+              "b",
+              "d",
+              "e"
+            ],
+            "event_ids": [
+              "e0",
+              "e1",
+              "e2"
+            ],
+            "projection_fingerprint": "sha256:03472de70f2538564b811dbeda58689f1912bbf71a58b58eb7dbaf101564da67"
+          },
+          "canonical_packet": {
+            "case_id": "trace-case",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "event_count": 3,
+            "event_labels_basis": "caller-declared-not-semantic-verification",
+            "events": [
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e0-available"
+                  ],
+                  "assertion_ids": [
+                    "e0-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+                "event_id": "e0",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e0",
+                  "source_id": "e0",
+                  "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e0 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e1-available"
+                  ],
+                  "assertion_ids": [
+                    "e1-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+                "event_id": "e1",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e1",
+                  "source_id": "e1",
+                  "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e1 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e2-available"
+                  ],
+                  "assertion_ids": [
+                    "e2-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+                "event_id": "e2",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e2",
+                  "source_id": "e2",
+                  "source_sha256": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e2 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              }
+            ],
+            "family_concern_event_ids": [],
+            "family_concern_status": "not_documented_at_cutoff",
+            "linkage_basis": "caller-declared-synthetic-entitlements",
+            "partial_order": {
+              "consistency": {
+                "cycle_event_ids": [],
+                "infeasible_event_ids": [],
+                "status": "consistent"
+              },
+              "display_order": [
+                "e0",
+                "e1",
+                "e2"
+              ],
+              "display_order_is_temporal_evidence": false,
+              "edges": [
+                {
+                  "after_event_id": "e1",
+                  "before_event_id": "e0",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e0-e1"
+                  ]
+                },
+                {
+                  "after_event_id": "e2",
+                  "before_event_id": "e1",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e1-e2"
+                  ]
+                }
+              ],
+              "pairs": [
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e1"
+                },
+                {
+                  "basis": [
+                    "transitive"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e2"
+                },
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e1",
+                  "order": "before",
+                  "right_event_id": "e2"
+                }
+              ]
+            },
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer",
+            "rule_version": "faw10-d3-rules-1.0",
+            "schema_version": "faw10-d3-packet-1.0",
+            "source_entitlement_basis": "caller-declared-not-delivery-proof",
+            "view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f"
+          },
+          "clinical_qualification": "none",
+          "conformance_assessed": false,
+          "engine_attempt_count": 0,
+          "engine_executed": false,
+          "event_ledger": [
+            {
+              "candidate_activities": [
+                "b"
+              ],
+              "event_binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+              "event_id": "e0",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "d"
+              ],
+              "event_binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+              "event_id": "e1",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "e"
+              ],
+              "event_binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+              "event_id": "e2",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            }
+          ],
+          "limitations": [
+            "Activity and occurrence annotations are source-bound caller declarations, not semantic or clinical verification.",
+            "A supported ordering does not supply point timestamps, causation or proof of actual care.",
+            "Ordinary activity alignment does not establish uncertain-input conformance bounds.",
+            "Pinned engine/artifact/licence, reference-model provenance and loss-aware interoperability fixtures remain required.",
+            "Empty or unsupported traces are retained and cannot become perfect alignment observations."
+          ],
+          "manifest_fingerprint": "sha256:6d70779bc36cc2007360ce6a4eaf936a64033f7f7eeaf8d28f76b207b4c5b4bb",
+          "normative_model_admitted": false,
+          "omitted_fields_retained_in_canonical_packet_or_annotations": true,
+          "ordering_basis": "complete_strict_D3_pair_relations",
+          "planned_trace_count": 1,
+          "projected_events": 3,
+          "reason_codes": [],
+          "receipt_fingerprint": "sha256:67ba4eac09e8d225f6f7c037aa8c5f41b327bdf53f7543c0ed7ea5a8f17e6a1a",
+          "root_family_id": "trace-family",
+          "runtime_qualified": false,
+          "schema_version": "cognitive-autopsy-trace-projection-receipt-1.0",
+          "scope": "ordinary_ordered_activity_projection_only",
+          "sequence_omits": [
+            "source_text_and_span_provenance",
+            "absolute_occurrence_time_and_uncertainty",
+            "recording_time_and_uncertainty",
+            "recipient_availability_and_cutoff",
+            "assertion_status_and_alternatives",
+            "partial_order_support"
+          ],
+          "single_asserted_activity_events": 3,
+          "source_events": 3,
+          "source_view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f",
+          "status": "eligible_ordered_activity_projection",
+          "timestamp_assignment_performed": false
+        },
+        "status": "aligned",
+        "uncertain_conformance_assessed": false
+      }
+    },
+    {
+      "control": {
+        "activities": [
+          "a",
+          "b",
+          "e"
+        ],
+        "attempt_id": "resource-limit",
+        "expected_cost": null,
+        "expected_status": "resource_limit",
+        "max_states": 1
+      },
+      "elapsed_seconds": 0.09566350899967802,
+      "expectation_met": true,
+      "receipt": {
+        "aligned_trace_count": 0,
+        "attempt_id": "resource-limit",
+        "clinical_qualification": "none",
+        "eligible_trace_count": 1,
+        "engine_attempt_count": 1,
+        "model_fingerprint": "sha256:a25278d0cc19302c79be9f5f37bcf6805ba960e7f0060ca142c4b841c1713e49",
+        "model_provenance": {
+          "adaptation": "same_topology_in_upstream_native_JSON_shape",
+          "function": "handmade_net",
+          "path": "tests/test_conformance.py",
+          "repository": "aarkue/r4pm",
+          "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146"
+        },
+        "native_response_sha256": null,
+        "native_result": null,
+        "native_result_fingerprint": null,
+        "normative_model_admitted": false,
+        "num_threads": 1,
+        "options": {
+          "cost_fn": {
+            "log_move_cost": 1,
+            "model_move_cost": 1,
+            "silent_move_cost": 0,
+            "sync_move_cost": 0
+          },
+          "max_memory_mib": 16,
+          "max_states": 1,
+          "retry_out_of_memory": false
+        },
+        "planned_trace_count": 1,
+        "receipt_fingerprint": "sha256:903b09c445d4744aff509aedbcad88c15eb11a1e07955297d60cbdb6e40c9d66",
+        "result_validation": "bounded_shape_activity_indices_labels_default_move_costs",
+        "runtime_identity_status": "matched_pinned_native_binary",
+        "runtime_profile": {
+          "binary_build_attested": false,
+          "core_revision": "450650ae612c0f1dd217db45b99249350c86d4b4",
+          "native_sha256": "ca124645209d54f75218b29e23da9a20e0b77bc1290dd93273ce70aadfc4cfae",
+          "package": "r4pm",
+          "source_revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+          "transitive_closure_audited": false,
+          "variant": "default",
+          "version": "0.7.1",
+          "wheel_sha256": "e6608bfcf53cd266f2a2a8ad5f2a834280a233baa13ea8f0610580536d4123d1"
+        },
+        "schema_version": "caw17-rust4pm-synthetic-attempt-1.0",
+        "scope": "one_published_synthetic_reference_ordinary_alignment",
+        "source_projection": {
+          "activity_labels_basis": "caller-declared-not-semantic-verification",
+          "alignment_projection": {
+            "activities": [
+              "a",
+              "b",
+              "e"
+            ],
+            "event_ids": [
+              "e0",
+              "e1",
+              "e2"
+            ],
+            "projection_fingerprint": "sha256:e8f3b1b8aac2e104d6bbc75e5f0b92e5f731619909ba6a909e1d77f341b59bdf"
+          },
+          "canonical_packet": {
+            "case_id": "trace-case",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "event_count": 3,
+            "event_labels_basis": "caller-declared-not-semantic-verification",
+            "events": [
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e0-available"
+                  ],
+                  "assertion_ids": [
+                    "e0-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+                "event_id": "e0",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e0",
+                  "source_id": "e0",
+                  "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e0 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e1-available"
+                  ],
+                  "assertion_ids": [
+                    "e1-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+                "event_id": "e1",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e1",
+                  "source_id": "e1",
+                  "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e1 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e2-available"
+                  ],
+                  "assertion_ids": [
+                    "e2-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+                "event_id": "e2",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e2",
+                  "source_id": "e2",
+                  "source_sha256": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e2 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              }
+            ],
+            "family_concern_event_ids": [],
+            "family_concern_status": "not_documented_at_cutoff",
+            "linkage_basis": "caller-declared-synthetic-entitlements",
+            "partial_order": {
+              "consistency": {
+                "cycle_event_ids": [],
+                "infeasible_event_ids": [],
+                "status": "consistent"
+              },
+              "display_order": [
+                "e0",
+                "e1",
+                "e2"
+              ],
+              "display_order_is_temporal_evidence": false,
+              "edges": [
+                {
+                  "after_event_id": "e1",
+                  "before_event_id": "e0",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e0-e1"
+                  ]
+                },
+                {
+                  "after_event_id": "e2",
+                  "before_event_id": "e1",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e1-e2"
+                  ]
+                }
+              ],
+              "pairs": [
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e1"
+                },
+                {
+                  "basis": [
+                    "transitive"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e2"
+                },
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e1",
+                  "order": "before",
+                  "right_event_id": "e2"
+                }
+              ]
+            },
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer",
+            "rule_version": "faw10-d3-rules-1.0",
+            "schema_version": "faw10-d3-packet-1.0",
+            "source_entitlement_basis": "caller-declared-not-delivery-proof",
+            "view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f"
+          },
+          "clinical_qualification": "none",
+          "conformance_assessed": false,
+          "engine_attempt_count": 0,
+          "engine_executed": false,
+          "event_ledger": [
+            {
+              "candidate_activities": [
+                "a"
+              ],
+              "event_binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+              "event_id": "e0",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "b"
+              ],
+              "event_binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+              "event_id": "e1",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "e"
+              ],
+              "event_binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+              "event_id": "e2",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            }
+          ],
+          "limitations": [
+            "Activity and occurrence annotations are source-bound caller declarations, not semantic or clinical verification.",
+            "A supported ordering does not supply point timestamps, causation or proof of actual care.",
+            "Ordinary activity alignment does not establish uncertain-input conformance bounds.",
+            "Pinned engine/artifact/licence, reference-model provenance and loss-aware interoperability fixtures remain required.",
+            "Empty or unsupported traces are retained and cannot become perfect alignment observations."
+          ],
+          "manifest_fingerprint": "sha256:e7e13e19bf25b071f2a2bf69d885533ce83ecee198c89cf4585ba99e50e85b62",
+          "normative_model_admitted": false,
+          "omitted_fields_retained_in_canonical_packet_or_annotations": true,
+          "ordering_basis": "complete_strict_D3_pair_relations",
+          "planned_trace_count": 1,
+          "projected_events": 3,
+          "reason_codes": [],
+          "receipt_fingerprint": "sha256:de017742aeb116089754e3ed345222d6a033f78f655012f4a4d8728b3457a4eb",
+          "root_family_id": "trace-family",
+          "runtime_qualified": false,
+          "schema_version": "cognitive-autopsy-trace-projection-receipt-1.0",
+          "scope": "ordinary_ordered_activity_projection_only",
+          "sequence_omits": [
+            "source_text_and_span_provenance",
+            "absolute_occurrence_time_and_uncertainty",
+            "recording_time_and_uncertainty",
+            "recipient_availability_and_cutoff",
+            "assertion_status_and_alternatives",
+            "partial_order_support"
+          ],
+          "single_asserted_activity_events": 3,
+          "source_events": 3,
+          "source_view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f",
+          "status": "eligible_ordered_activity_projection",
+          "timestamp_assignment_performed": false
+        },
+        "status": "resource_limit",
+        "uncertain_conformance_assessed": false
+      }
+    },
+    {
+      "control": {
+        "activities": [
+          "a",
+          "b",
+          "e"
+        ],
+        "attempt_id": "unresolved-order",
+        "expected_cost": null,
+        "expected_status": "unsupported_projection",
+        "max_states": 10000
+      },
+      "elapsed_seconds": 0.0011398659999031224,
+      "expectation_met": true,
+      "receipt": {
+        "aligned_trace_count": 0,
+        "attempt_id": "unresolved-order",
+        "clinical_qualification": "none",
+        "eligible_trace_count": 0,
+        "engine_attempt_count": 0,
+        "model_fingerprint": "sha256:a25278d0cc19302c79be9f5f37bcf6805ba960e7f0060ca142c4b841c1713e49",
+        "model_provenance": {
+          "adaptation": "same_topology_in_upstream_native_JSON_shape",
+          "function": "handmade_net",
+          "path": "tests/test_conformance.py",
+          "repository": "aarkue/r4pm",
+          "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146"
+        },
+        "native_response_sha256": null,
+        "native_result": null,
+        "native_result_fingerprint": null,
+        "normative_model_admitted": false,
+        "num_threads": 1,
+        "options": {
+          "cost_fn": {
+            "log_move_cost": 1,
+            "model_move_cost": 1,
+            "silent_move_cost": 0,
+            "sync_move_cost": 0
+          },
+          "max_memory_mib": 16,
+          "max_states": 10000,
+          "retry_out_of_memory": false
+        },
+        "planned_trace_count": 1,
+        "receipt_fingerprint": "sha256:33bf68c38da0d65d2538fd464e06cced782af200e227ef156bee9fc2e5aa5a54",
+        "result_validation": "bounded_shape_activity_indices_labels_default_move_costs",
+        "runtime_identity_status": "not_checked",
+        "runtime_profile": {
+          "binary_build_attested": false,
+          "core_revision": "450650ae612c0f1dd217db45b99249350c86d4b4",
+          "native_sha256": "ca124645209d54f75218b29e23da9a20e0b77bc1290dd93273ce70aadfc4cfae",
+          "package": "r4pm",
+          "source_revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+          "transitive_closure_audited": false,
+          "variant": "default",
+          "version": "0.7.1",
+          "wheel_sha256": "e6608bfcf53cd266f2a2a8ad5f2a834280a233baa13ea8f0610580536d4123d1"
+        },
+        "schema_version": "caw17-rust4pm-synthetic-attempt-1.0",
+        "scope": "one_published_synthetic_reference_ordinary_alignment",
+        "source_projection": {
+          "activity_labels_basis": "caller-declared-not-semantic-verification",
+          "alignment_projection": null,
+          "canonical_packet": {
+            "case_id": "trace-case",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "event_count": 3,
+            "event_labels_basis": "caller-declared-not-semantic-verification",
+            "events": [
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e0-available"
+                  ],
+                  "assertion_ids": [
+                    "e0-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+                "event_id": "e0",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e0",
+                  "source_id": "e0",
+                  "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e0 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e1-available"
+                  ],
+                  "assertion_ids": [
+                    "e1-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+                "event_id": "e1",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e1",
+                  "source_id": "e1",
+                  "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e1 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e2-available"
+                  ],
+                  "assertion_ids": [
+                    "e2-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+                "event_id": "e2",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e2",
+                  "source_id": "e2",
+                  "source_sha256": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e2 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              }
+            ],
+            "family_concern_event_ids": [],
+            "family_concern_status": "not_documented_at_cutoff",
+            "linkage_basis": "caller-declared-synthetic-entitlements",
+            "partial_order": {
+              "consistency": {
+                "cycle_event_ids": [],
+                "infeasible_event_ids": [],
+                "status": "consistent"
+              },
+              "display_order": [
+                "e0",
+                "e1",
+                "e2"
+              ],
+              "display_order_is_temporal_evidence": false,
+              "edges": [],
+              "pairs": [
+                {
+                  "basis": [],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "unknown",
+                  "right_event_id": "e1"
+                },
+                {
+                  "basis": [],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "unknown",
+                  "right_event_id": "e2"
+                },
+                {
+                  "basis": [],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e1",
+                  "order": "unknown",
+                  "right_event_id": "e2"
+                }
+              ]
+            },
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer",
+            "rule_version": "faw10-d3-rules-1.0",
+            "schema_version": "faw10-d3-packet-1.0",
+            "source_entitlement_basis": "caller-declared-not-delivery-proof",
+            "view_fingerprint": "sha256:26c3e7d96f7b82913ff30195784d3dc3b0f7e8196ac1b34779c5a8961b16828a"
+          },
+          "clinical_qualification": "none",
+          "conformance_assessed": false,
+          "engine_attempt_count": 0,
+          "engine_executed": false,
+          "event_ledger": [
+            {
+              "candidate_activities": [
+                "a"
+              ],
+              "event_binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+              "event_id": "e0",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "b"
+              ],
+              "event_binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+              "event_id": "e1",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "e"
+              ],
+              "event_binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+              "event_id": "e2",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            }
+          ],
+          "limitations": [
+            "Activity and occurrence annotations are source-bound caller declarations, not semantic or clinical verification.",
+            "A supported ordering does not supply point timestamps, causation or proof of actual care.",
+            "Ordinary activity alignment does not establish uncertain-input conformance bounds.",
+            "Pinned engine/artifact/licence, reference-model provenance and loss-aware interoperability fixtures remain required.",
+            "Empty or unsupported traces are retained and cannot become perfect alignment observations."
+          ],
+          "manifest_fingerprint": "sha256:56d75fb8c556707fd72e56691a1f1193cdae6cbd4cc9cc54e8966b4586c7f299",
+          "normative_model_admitted": false,
+          "omitted_fields_retained_in_canonical_packet_or_annotations": true,
+          "ordering_basis": null,
+          "planned_trace_count": 1,
+          "projected_events": 0,
+          "reason_codes": [
+            "unresolved_order"
+          ],
+          "receipt_fingerprint": "sha256:cdc22d4b8764cb8eb82cea962f38d242bdc7085b3ec468db2b811e9d389884fa",
+          "root_family_id": "trace-family",
+          "runtime_qualified": false,
+          "schema_version": "cognitive-autopsy-trace-projection-receipt-1.0",
+          "scope": "ordinary_ordered_activity_projection_only",
+          "sequence_omits": [
+            "source_text_and_span_provenance",
+            "absolute_occurrence_time_and_uncertainty",
+            "recording_time_and_uncertainty",
+            "recipient_availability_and_cutoff",
+            "assertion_status_and_alternatives",
+            "partial_order_support"
+          ],
+          "single_asserted_activity_events": 3,
+          "source_events": 3,
+          "source_view_fingerprint": "sha256:26c3e7d96f7b82913ff30195784d3dc3b0f7e8196ac1b34779c5a8961b16828a",
+          "status": "unsupported_projection",
+          "timestamp_assignment_performed": false
+        },
+        "status": "unsupported_projection",
+        "uncertain_conformance_assessed": false
+      }
+    },
+    {
+      "adapter_sha256": "92f5ae50d5336028a1487fc72914b92d70221042bdcd8e38a707fea7f5f382df",
+      "control": {
+        "activities": [
+          "a",
+          "b",
+          "e"
+        ],
+        "attempt_id": "runtime-unavailable",
+        "expected_cost": null,
+        "expected_status": "runtime_unavailable",
+        "max_states": 10000
+      },
+      "elapsed_seconds": 0.0019941560003644554,
+      "environment_profile": "existing-interpreter-without-optional-wheel-path",
+      "expectation_met": true,
+      "receipt": {
+        "aligned_trace_count": 0,
+        "attempt_id": "runtime-unavailable",
+        "clinical_qualification": "none",
+        "eligible_trace_count": 1,
+        "engine_attempt_count": 0,
+        "model_fingerprint": "sha256:a25278d0cc19302c79be9f5f37bcf6805ba960e7f0060ca142c4b841c1713e49",
+        "model_provenance": {
+          "adaptation": "same_topology_in_upstream_native_JSON_shape",
+          "function": "handmade_net",
+          "path": "tests/test_conformance.py",
+          "repository": "aarkue/r4pm",
+          "revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146"
+        },
+        "native_response_sha256": null,
+        "native_result": null,
+        "native_result_fingerprint": null,
+        "normative_model_admitted": false,
+        "num_threads": 1,
+        "options": {
+          "cost_fn": {
+            "log_move_cost": 1,
+            "model_move_cost": 1,
+            "silent_move_cost": 0,
+            "sync_move_cost": 0
+          },
+          "max_memory_mib": 16,
+          "max_states": 10000,
+          "retry_out_of_memory": false
+        },
+        "planned_trace_count": 1,
+        "receipt_fingerprint": "sha256:8a47119d2fc15a9f674bfd7fb729077f5395b3f6fc7140b21175bd4a3b5eb14a",
+        "result_validation": "bounded_shape_activity_indices_labels_default_move_costs",
+        "runtime_identity_status": "not_checked",
+        "runtime_profile": {
+          "binary_build_attested": false,
+          "core_revision": "450650ae612c0f1dd217db45b99249350c86d4b4",
+          "native_sha256": "ca124645209d54f75218b29e23da9a20e0b77bc1290dd93273ce70aadfc4cfae",
+          "package": "r4pm",
+          "source_revision": "c9a2b9c611f9062c2bdffbbf505189924b1a7146",
+          "transitive_closure_audited": false,
+          "variant": "default",
+          "version": "0.7.1",
+          "wheel_sha256": "e6608bfcf53cd266f2a2a8ad5f2a834280a233baa13ea8f0610580536d4123d1"
+        },
+        "schema_version": "caw17-rust4pm-synthetic-attempt-1.0",
+        "scope": "one_published_synthetic_reference_ordinary_alignment",
+        "source_projection": {
+          "activity_labels_basis": "caller-declared-not-semantic-verification",
+          "alignment_projection": {
+            "activities": [
+              "a",
+              "b",
+              "e"
+            ],
+            "event_ids": [
+              "e0",
+              "e1",
+              "e2"
+            ],
+            "projection_fingerprint": "sha256:e8f3b1b8aac2e104d6bbc75e5f0b92e5f731619909ba6a909e1d77f341b59bdf"
+          },
+          "canonical_packet": {
+            "case_id": "trace-case",
+            "cutoff_utc": "2026-12-20T10:00:00Z",
+            "event_count": 3,
+            "event_labels_basis": "caller-declared-not-semantic-verification",
+            "events": [
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e0-available"
+                  ],
+                  "assertion_ids": [
+                    "e0-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+                "event_id": "e0",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e0",
+                  "source_id": "e0",
+                  "source_sha256": "sha256:046f71f3066374d94fbe2e688fabcc22f1edaf797d90865be9af18117aa06701",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e0 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e1-available"
+                  ],
+                  "assertion_ids": [
+                    "e1-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+                "event_id": "e1",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e1",
+                  "source_id": "e1",
+                  "source_sha256": "sha256:e1376658517cb373afc0a05979f6ad3229c43ecba2c4a0bd6a4342ff8a45d3d3",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e1 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              },
+              {
+                "availability": {
+                  "active_assertion_ids": [
+                    "e2-available"
+                  ],
+                  "assertion_ids": [
+                    "e2-available"
+                  ],
+                  "disagreement": false,
+                  "reasons": [],
+                  "status": "known",
+                  "windows": [
+                    {
+                      "end": "2026-12-20T09:50:00Z",
+                      "start": "2026-12-20T09:50:00Z"
+                    }
+                  ]
+                },
+                "binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+                "event_id": "e2",
+                "event_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "evidence": {
+                  "case_id": "trace-case",
+                  "coordinate_system": "utf8-byte",
+                  "end_byte": 18,
+                  "evidence_id": "events:e2",
+                  "source_id": "e2",
+                  "source_sha256": "sha256:7fc879e357107209bcf289e0796ea8db84a6c2af7da985d9c57b4bc55f00d647",
+                  "source_version": 1,
+                  "start_byte": 0,
+                  "text": "e2 was documented.",
+                  "verified": true
+                },
+                "kind": "observation",
+                "recording_time": {
+                  "active_assertion_ids": [],
+                  "assertion_ids": [],
+                  "disagreement": false,
+                  "reasons": [
+                    "no_assertion"
+                  ],
+                  "status": "unknown",
+                  "windows": null
+                },
+                "speaker_role": null
+              }
+            ],
+            "family_concern_event_ids": [],
+            "family_concern_status": "not_documented_at_cutoff",
+            "linkage_basis": "caller-declared-synthetic-entitlements",
+            "partial_order": {
+              "consistency": {
+                "cycle_event_ids": [],
+                "infeasible_event_ids": [],
+                "status": "consistent"
+              },
+              "display_order": [
+                "e0",
+                "e1",
+                "e2"
+              ],
+              "display_order_is_temporal_evidence": false,
+              "edges": [
+                {
+                  "after_event_id": "e1",
+                  "before_event_id": "e0",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e0-e1"
+                  ]
+                },
+                {
+                  "after_event_id": "e2",
+                  "before_event_id": "e1",
+                  "kind": "asserted",
+                  "support_ids": [
+                    "e1-e2"
+                  ]
+                }
+              ],
+              "pairs": [
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e1"
+                },
+                {
+                  "basis": [
+                    "transitive"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e0",
+                  "order": "before",
+                  "right_event_id": "e2"
+                },
+                {
+                  "basis": [
+                    "asserted"
+                  ],
+                  "interval_relation": "unknown",
+                  "left_event_id": "e1",
+                  "order": "before",
+                  "right_event_id": "e2"
+                }
+              ]
+            },
+            "permitted_view": "synthetic-d3-decision-only",
+            "recipient_id": "reviewer",
+            "rule_version": "faw10-d3-rules-1.0",
+            "schema_version": "faw10-d3-packet-1.0",
+            "source_entitlement_basis": "caller-declared-not-delivery-proof",
+            "view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f"
+          },
+          "clinical_qualification": "none",
+          "conformance_assessed": false,
+          "engine_attempt_count": 0,
+          "engine_executed": false,
+          "event_ledger": [
+            {
+              "candidate_activities": [
+                "a"
+              ],
+              "event_binding_id": "sha256:275c533d0cd11fb89446e40922f481e51f0232cd20293435a457ab3381eaf436",
+              "event_id": "e0",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "b"
+              ],
+              "event_binding_id": "sha256:bd644926d94837205086f2cc44840ed0359a05d479c22732993c78ba24d23435",
+              "event_id": "e1",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            },
+            {
+              "candidate_activities": [
+                "e"
+              ],
+              "event_binding_id": "sha256:06817afdfe54574f7d204a8166ccf8f28cb58d1cb7e7828abfa69c251f9d92d7",
+              "event_id": "e2",
+              "occurrence": "asserted_occurrence",
+              "single_asserted_activity": true
+            }
+          ],
+          "limitations": [
+            "Activity and occurrence annotations are source-bound caller declarations, not semantic or clinical verification.",
+            "A supported ordering does not supply point timestamps, causation or proof of actual care.",
+            "Ordinary activity alignment does not establish uncertain-input conformance bounds.",
+            "Pinned engine/artifact/licence, reference-model provenance and loss-aware interoperability fixtures remain required.",
+            "Empty or unsupported traces are retained and cannot become perfect alignment observations."
+          ],
+          "manifest_fingerprint": "sha256:e7e13e19bf25b071f2a2bf69d885533ce83ecee198c89cf4585ba99e50e85b62",
+          "normative_model_admitted": false,
+          "omitted_fields_retained_in_canonical_packet_or_annotations": true,
+          "ordering_basis": "complete_strict_D3_pair_relations",
+          "planned_trace_count": 1,
+          "projected_events": 3,
+          "reason_codes": [],
+          "receipt_fingerprint": "sha256:de017742aeb116089754e3ed345222d6a033f78f655012f4a4d8728b3457a4eb",
+          "root_family_id": "trace-family",
+          "runtime_qualified": false,
+          "schema_version": "cognitive-autopsy-trace-projection-receipt-1.0",
+          "scope": "ordinary_ordered_activity_projection_only",
+          "sequence_omits": [
+            "source_text_and_span_provenance",
+            "absolute_occurrence_time_and_uncertainty",
+            "recording_time_and_uncertainty",
+            "recipient_availability_and_cutoff",
+            "assertion_status_and_alternatives",
+            "partial_order_support"
+          ],
+          "single_asserted_activity_events": 3,
+          "source_events": 3,
+          "source_view_fingerprint": "sha256:96e8338ad668a37d1c5436300fb21a0fa732b7859f4befff9b6b83321e8b5a7f",
+          "status": "eligible_ordered_activity_projection",
+          "timestamp_assignment_performed": false
+        },
+        "status": "runtime_unavailable",
+        "uncertain_conformance_assessed": false
+      }
+    }
+  ],
+  "planned_control_count": 6,
+  "schema_version": "caw17-native-controls-1.0",
+  "scope": "public-synthetic-only",
+  "unavailable_control_pending_separate_interpreter": false
+}

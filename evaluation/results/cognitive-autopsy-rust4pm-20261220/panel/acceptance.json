@@ -1,0 +1,124 @@
+{
+  "schema_version": "track12-agent-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": "/root",
+  "role": "acceptance",
+  "repository": "edithatogo/rcagent",
+  "findings": [],
+  "decision": "accepted_with_stated_scientific_and_receiving_limits",
+  "independence": "Reviewer authored the separate CAW13 risk-framing implementation and MedEinst component audit, and coordinated reuse/typing/output-safety patterns. Reviewer did not author either implementation reviewed here. Test reruns share the author's existing environment/checkouts; this is agent review, not an independent host or human/clinical qualification.",
+  "pr": 316,
+  "reviewed_head": "a393b149fa4df11f19cd912e3039ff3f7c926af1",
+  "reviewed_tree": "f9eda74d2118028602175c88e11642fa3e6e6aca",
+  "base_pr": 306,
+  "base_head": "b149f0273379852c51336615592400a3e4a2b2bf",
+  "source_blob": "2cbf6d0c62431bbde9611772aee916716b60f0ab",
+  "tests_blob": "946ef9347d90915c825ca5404ccb42bbc6ba61cc",
+  "fixture_blob": "b2a3dfbf1edc1bcb013d1700cf84ea295a3c62ff",
+  "validation_blob": "9fed19250f48bab5fa5df4e0a0c456960c756699",
+  "native_receipt_blob": "f757a0e9277f6885c08159f918f32f887a15120c",
+  "reviewed": [
+    "Complete source/tests; exact contract and README; final validation, original red attribution and all six native-control records/summaries.",
+    "Unchanged source projection, fixed synthetic reference, request minimisation, runtime version/variant/binary hash check and complete attempt counters.",
+    "Native result is bounded shape/index/label/default-cost validation, explicitly not independent token replay or optimality verification.",
+    "Source, tests, frozen fixture and inherited projection Git identities verified before and after independent focused tests."
+  ],
+  "independent_test_execution": {
+    "observer": "/root",
+    "scope": "Independent synthetic unit-test rerun only; no native/corpus/model replay",
+    "command": [
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_cognitive_autopsy_rust4pm.py",
+      "--hypothesis-seed=20261220"
+    ],
+    "cwd": "/tmp/rcagent-caw17",
+    "exit_code": 0,
+    "elapsed_seconds": 1.3431860419996156,
+    "stdout": "......................................                                   [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n38 passed, 1 warning in 0.26s\n",
+    "stderr": "",
+    "source_hashes_before": {
+      "tools/cognitive_autopsy_rust4pm.py": {
+        "git_blob": "2cbf6d0c62431bbde9611772aee916716b60f0ab",
+        "sha256": "92f5ae50d5336028a1487fc72914b92d70221042bdcd8e38a707fea7f5f382df"
+      },
+      "tests/test_cognitive_autopsy_rust4pm.py": {
+        "git_blob": "946ef9347d90915c825ca5404ccb42bbc6ba61cc",
+        "sha256": "0a98a6bc3ea929cb7c515e7906f6d74bf7911c5a68bab19c73c93a59e018898b"
+      },
+      "tests/fixtures/cognitive_autopsy_rust4pm_controls.json": {
+        "git_blob": "b2a3dfbf1edc1bcb013d1700cf84ea295a3c62ff",
+        "sha256": "cebf20da8170c7afe3a21316b2bfefaf9898775dd146d101ad59161b042b9863"
+      },
+      "tools/cognitive_autopsy_trace_projection.py": {
+        "git_blob": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+        "sha256": "45da6e0d85056516d0d741358c3a58353a853a57862a3d4220b1f47e261bb2df"
+      }
+    },
+    "source_hashes_after": {
+      "tools/cognitive_autopsy_rust4pm.py": {
+        "git_blob": "2cbf6d0c62431bbde9611772aee916716b60f0ab",
+        "sha256": "92f5ae50d5336028a1487fc72914b92d70221042bdcd8e38a707fea7f5f382df"
+      },
+      "tests/test_cognitive_autopsy_rust4pm.py": {
+        "git_blob": "946ef9347d90915c825ca5404ccb42bbc6ba61cc",
+        "sha256": "0a98a6bc3ea929cb7c515e7906f6d74bf7911c5a68bab19c73c93a59e018898b"
+      },
+      "tests/fixtures/cognitive_autopsy_rust4pm_controls.json": {
+        "git_blob": "b2a3dfbf1edc1bcb013d1700cf84ea295a3c62ff",
+        "sha256": "cebf20da8170c7afe3a21316b2bfefaf9898775dd146d101ad59161b042b9863"
+      },
+      "tools/cognitive_autopsy_trace_projection.py": {
+        "git_blob": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+        "sha256": "45da6e0d85056516d0d741358c3a58353a853a57862a3d4220b1f47e261bb2df"
+      }
+    },
+    "wrapper_correction": "Initial reviewer precheck used an incorrectly escaped Git object separator and stopped before pytest. Replaced that calculation with the existing git hash-object command; no source was edited."
+  },
+  "precheck_wrapper_failure": {
+    "chunk_id": "04a280",
+    "wall_time_seconds": 0.016421729,
+    "exit_code": 1,
+    "original_token_count": 49,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"<stdin>\", line 8, in hashes\nRuntimeError: Reviewed source identity mismatch: tools/cognitive_autopsy_rust4pm.py\n"
+  },
+  "author_observations": {
+    "focused_passed": 38,
+    "combined_coverage_percent": 94.85714285714286,
+    "strict_errors": 0,
+    "strict_warnings": 0,
+    "native_controls": {
+      "planned": 6,
+      "executed_profile_slots": 6,
+      "native_calls": 4,
+      "aligned": 3,
+      "costs": [
+        0,
+        1,
+        1
+      ],
+      "visited_states": [
+        4,
+        7,
+        5
+      ],
+      "native_resource_failures": 1,
+      "unsupported_projection": 1,
+      "separate_missing_runtime": 1,
+      "all_predeclared_expectations_met": true
+    }
+  },
+  "limits": [
+    "No reviewer native-control replay, native installation or source-corpus acquisition was performed; the four actual native calls are attributed to /root/support.",
+    "One published synthetic net and one exact Linux/Python/wheel profile only; no arbitrary-model, uncertainty-capable or clinical qualification.",
+    "Import precedes binary checking; no tamper-proof loader, sandbox, hard deadline, total-process memory bound, reproducible-build attestation or realized transitive closure audit.",
+    "The 492 declared Cargo.lock entries are not an audited realized binary SBOM.",
+    "No whole-repository/current-head hosted receiving pass is inferred."
+  ]
+}
