@@ -223,3 +223,31 @@ false-merge and resource outcomes. Dataset/model registers remain candidate-only
 The initial linkage grammar and fixture results are engineering development
 evidence, not a held-out or clinical language study. Policy sources and recurrent
 search feed Track 14 applicability review rather than changing clinical rules.
+
+## CAW20 deterministic concern trace — 20 December 2026
+
+The [bounded context](../../research/cognitive-autopsy/caw20-concern-trace-context-20261220.md)
+and [contract](../../research/cognitive-autopsy/caw20-concern-trace-contract.md)
+define a model-free, synthetic-only implementation of CAW20's first trace slice.
+This increment is separate from the frozen 28-slot study in PR #289.
+
+- [x] Reuse public D3 admission and canonical packet replay; bind each admitted
+  concern and caller-declared response to the permitted case, source version,
+  source bytes, recipient and cutoff. Existing D0/D2/D3 sources are unchanged.
+- [x] Preserve unknown supplied slots, competing accounts and explicit supplied
+  versus visible-concern denominators. Expose omitted visible concerns without
+  inferring preferences, response relevance or adequacy of care.
+- [x] Validate the new module with 74 focused tests, including hidden-source
+  noninterference and selective-inventory controls; 100% statement/branch
+  coverage of the new module. Ruff, ty, strict basedpyright, Bandit and Vulture
+  passed in the existing environment.
+- [x] Complete the required [three-role engineering panel](../../../evaluation/results/cognitive-autopsy-concerns-20261220/panel/record.json):
+  distinct acceptance, evidence-integrity and safety/privacy reviewers retain
+  their instructions, exact input, findings, disagreement and abstention. The
+  original 74-test/31-probe receipt is preserved. The later panel record closes
+  the initial missing-panel finding; it does not establish hosted CI acceptance.
+- [~] Complete current-head hosted checks, normal protected integration and
+  receiving verification.
+- [ ] Perform comparative material-omission scoring only with an admitted
+  concern inventory and appropriate adjudication. No clinical or model
+  capability is qualified by these synthetic software checks.

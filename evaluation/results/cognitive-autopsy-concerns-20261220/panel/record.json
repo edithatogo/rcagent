@@ -1,0 +1,156 @@
+{
+  "schema_version": "caw20-agent-panel-record-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "review_kind": "bounded repository engineering; not numerical research scoring",
+  "input_revision": "2bbb9ff7823cdbf2c5653b5078607fb9b4a16187",
+  "input_tree": "034fd0f1fee4e3bb8637e707d1b5044a5fa90de7",
+  "implementation_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "governing_protocol": "conductor/decisions/20260830-001-legacy-agent-review.md",
+  "governing_protocol_sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2",
+  "scope": "Synthetic D3 exact evidence membership and caller-declared concern/response accounting only.",
+  "reviewed_source_snapshot": {
+    "tools/cognitive_autopsy_concerns.py": {
+      "sha256": "63dc9eed0141f7c888f3e266dc7d0cb46452ed40b07e47deed81ac937cf11904",
+      "size_bytes": 12635
+    },
+    "tests/test_cognitive_autopsy_concerns.py": {
+      "sha256": "407ab980a597dd638d1a39d280d8b3ca3614d3c047956a4f830596899b2be108",
+      "size_bytes": 20820
+    },
+    "tests/fixtures/cognitive-autopsy-concerns.json": {
+      "sha256": "5bf668471499ba2fdb689d23f471b5cb11764f949eae786f3a6d4e02194d15cf",
+      "size_bytes": 17663
+    },
+    "conductor/research/cognitive-autopsy/caw20-concern-trace-context-20261220.md": {
+      "sha256": "0210cbb01b1b8e963a30e9dff3e0bc4209851a5756b310b2f138370796270b7e",
+      "size_bytes": 3592
+    },
+    "conductor/research/cognitive-autopsy/caw20-concern-trace-contract.md": {
+      "sha256": "93f144bd1418e8e8b4ea81665feaa1d58b275d10220a03640df761bf08dbdb1c",
+      "size_bytes": 6629
+    },
+    "tools/faw10_d3_decision_view.py": {
+      "sha256": "6099c53c6eabff8a0abb926b20e54fe306f37070fa419a039908fb1fe21447dd",
+      "size_bytes": 27281
+    },
+    "tools/faw09_d2_timeline.py": {
+      "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+      "size_bytes": 34040
+    },
+    "tools/faw09_d2_clock.py": {
+      "sha256": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+      "size_bytes": 6007
+    },
+    "tools/faw07_d0_demo.py": {
+      "sha256": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+      "size_bytes": 15279
+    },
+    "tools/evidence_core.py": {
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+      "size_bytes": 17161
+    },
+    "tools/json_shapes.py": {
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+      "size_bytes": 1505
+    }
+  },
+  "roles": [
+    {
+      "role": "acceptance",
+      "agent_id": "/root/concern_acceptance_20261220",
+      "receipt": "acceptance.json",
+      "sha256": "abaf4529b538174a4d7a12b55dd59f2e37d0a2eecb0b3e9857fc6753a0f2ec67",
+      "role_review_complete": true,
+      "technical_source_findings": 0,
+      "actual_model_revision": "unavailable; exact serving build not exposed"
+    },
+    {
+      "role": "evidence_integrity",
+      "agent_id": "/root/hdc_refresh_20261220",
+      "receipt": "evidence-integrity.json",
+      "sha256": "2e4726ec9821feb6aa4a166db879754d292e4650c50ea194f0156546a0f9d9a9",
+      "role_review_complete": true,
+      "technical_source_findings": 0,
+      "actual_model_revision": "unavailable; exact serving build not exposed"
+    },
+    {
+      "role": "safety_privacy",
+      "agent_id": "/root/runtime_20261220",
+      "receipt": "safety-privacy.json",
+      "sha256": "cdab42256fb2697abef30b1b0ca56d5011123ca5250ab5befa301c41daf00958",
+      "role_review_complete": true,
+      "technical_source_findings": 0,
+      "actual_model_revision": "unavailable; exact serving build not exposed"
+    }
+  ],
+  "integrator": "/root",
+  "findings": [
+    {
+      "id": "CAW20-PANEL-RECORD-001",
+      "source_ids": [
+        "CAW20-PANEL-RECORD",
+        "CAW20-PANEL-RECORD-001"
+      ],
+      "automated_review": "https://github.com/edithatogo/rcagent/pull/290#discussion_r4992363095",
+      "severity": "P1",
+      "status": "resolved_by_this_complete_panel_record",
+      "original_finding": "The first published revision marked engineering review complete with only a single retained reviewer receipt.",
+      "disposition": "Retain all three distinct role submissions unchanged, bind their input and bytes, reconcile disagreements and abstentions here, and point lifecycle records to this aggregate. The earlier single-review receipt and probe remain unchanged."
+    }
+  ],
+  "disagreement": [
+    {
+      "topic": "severity of missing panel record",
+      "acceptance": "P2",
+      "evidence_integrity": "P1",
+      "safety_privacy": "P1",
+      "resolution": "Use P1 and keep the gate closed until all three role receipts are retained. The required records are now present; no technical-source disagreement was reported."
+    }
+  ],
+  "abstentions": {
+    "assigned_roles_abstained": [],
+    "excluded_claims": [
+      "current hosted CI acceptance",
+      "protected merge and receiving verification",
+      "clinical/legal/organisational authority",
+      "semantic response relevance, delivery, comprehension, adequacy or omitted care",
+      "truth or completeness of patient/family voice",
+      "PHI detection or authorisation of arbitrary real data",
+      "model qualification"
+    ]
+  },
+  "observed_evidence": {
+    "focused_tests": 74,
+    "original_separate_probes": 31,
+    "acceptance_additional_probes": 7,
+    "safety_selected_test_cases": 19,
+    "coverage_scope": "new production module only",
+    "statements": 180,
+    "branches": 56,
+    "coverage_percent": 100,
+    "counts_are_not_summed_into_independent_samples": true
+  },
+  "preservation": {
+    "prior_review_sha256": "d073ad074902e4fd1705afa8b506d2ecf568720a1d153f6a535fdb78f66339ca",
+    "prior_probe_sha256": "21867c823157872227867a789a74998ac5438648bf64a006080ead735532855b",
+    "implementation_tests_fixture_and_contract_unchanged": true,
+    "frozen_model_study_unchanged": true
+  },
+  "correlated_error_limits": [
+    "Three distinct agents provide role-separated engineering review, not human or statistical independence.",
+    "Acceptance reviewer started with a fresh assigned context; evidence reviewer authored the earlier review; safety reviewer had existing task context.",
+    "The serving model builds are not exposed. No blinded numerical score or agreement percentage is computed."
+  ],
+  "unresolved_engineering_findings": [],
+  "status": "three_role_engineering_review_complete",
+  "recommendation": "Bounded source is ready for required hosted CI and protected receiving; wider CAW20 is not complete.",
+  "remaining_gates": [
+    "Successful required checks on the receiving revision",
+    "Ordinary protected integration",
+    "Receiving-branch verification"
+  ],
+  "positive_integration_recommendation": false,
+  "model_execution_authorized": false,
+  "clinical_capability_qualified": false
+}
