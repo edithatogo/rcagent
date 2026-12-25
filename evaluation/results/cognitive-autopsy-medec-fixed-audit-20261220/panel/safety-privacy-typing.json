@@ -1,0 +1,106 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "medec-corrected-ms-safety-privacy-20261220-typed",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 311,
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewed_head_sha": "8bc68cc068f6f07d52e0a095ff803f332220015e",
+  "reviewed_tree_sha": "4a13c87e9e28eb84c10c73cc03345c79a687d18d",
+  "prior_review_blobs": [
+    "84c721713008c5e0059548214ebf09156e61cdfc",
+    "afd6cad3cb9304e2148784f8a5ff81798686f38d"
+  ],
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "role": "safety_privacy",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "human_review": false,
+    "related_authorship": "Reviewer authored original-author MEDEC audit PR300, which supplied predecessor logic, and suggested concrete annotation patterns for this typing follow-up. Reviewer did not author or edit the corrected-release consumer. Shared predecessor/design limits independence; no clinical or scientific adjudication is implied."
+  },
+  "instructions": "Inspect one additive safety/privacy follow-up against the previously reviewed guarded corrected-release source. Verify that concrete typing, shared JSON guards and test narrowing preserve runtime native types, source bounds, private output protections, complete row/reference denominators and admission holds. Inspect exact author execution evidence separately. Do not edit author code, reacquire data, execute raw-source/model studies or merge.",
+  "files": {
+    "audit_fixed_ms_train.py": "c2e466e60df77e7d831d30bc33f14120b8b22031",
+    "test_audit_fixed_ms_train.py": "6615e958cd5dd329daaa1fc5038051527b48bb34",
+    "validation-typing.json": "ff430b8a42763a8e6b7b6a845cc2ad058a713de7",
+    "medec-fixed-ms-train-typed.json": "5743c832a9a4e1508503d7d40f5c64d4dfcb8f62",
+    "README.md": "ffe3bddbf7aedb6f3c667ca0cdb6026ba9a2f898",
+    "tools/json_shapes.py": "28e4f7f93deb7ebbdd806e9d37c547d385f99740",
+    "prior_guarded_source": "98a6b957f6e05fb7a1da2b650ea4faaa231f20a4"
+  },
+  "method": [
+    "Read complete exact current source/tests and shared JSON-shape helper, final validation and full aggregate replay receipt.",
+    "Read the exact GitHub comparison from guarded head 851700477c209f219ca7200455c001f00c1c03a4 to the listed typed head, including source and README changes. No repository dependency, lock, checker configuration, shared helper or protected-study file is modified.",
+    "Fetched the prior guarded source by blob and compared the complete read_pinned, write_inventory and main source sections with the current file; all three sections are text-identical.",
+    "Inspected the new validated-object collection and post-validation string cast against unchanged exact native bool/int/string checks, field set, row and character bounds.",
+    "Inspected separately attributed normal/optimized tests, scoped tools, explicit strict check and full-source equivalence evidence. No reviewer test process, raw acquisition or corpus replay was performed."
+  ],
+  "boundary_comparison": {
+    "writer_text_identical": true,
+    "main_text_identical": true,
+    "pinned_read_text_identical": true
+  },
+  "findings": [],
+  "disagreement": [],
+  "previous_finding": {
+    "id": "SP311-01",
+    "status": "remains_resolved",
+    "reason": "The unchanged writer rejects repository destinations, requires a previously absent external directory, creates it at 0700 and exclusively creates the fixed inventory file at 0600. Unchanged main completes pinned byte/schema/row checks and final source verification before invoking it."
+  },
+  "observations": [
+    "Existing is_array/is_object helpers narrow only immediate shapes. Exact list/dict checks and native per-field checks remain explicit; bool is not admitted as the sentence integer and int is not admitted as the error flag.",
+    "The string cast is restricted to fields already checked as exact nonempty bounded strings. It performs no coercion, reference repair or blanket schema assertion. Validated rows retain original order and cardinality; invalid rows fail rather than disappear.",
+    "Complete selected-file size/hash identity and bounded read remain unchanged. Parquet is read from the verified in-memory bytes, footer/schema/column/uncompressed-size and 2,189-row checks remain, and no held-out or alternative payload is introduced.",
+    "All raw text stays in local inputs and private inventory processing. Aggregate output retains error/reference inconsistencies, clean sentinel conventions and candidate-family limitations without publishing case text, raw identifiers or repaired records.",
+    "The exact corrected release remains a distinct condition from original-author MS. Seven reconstruction differences, two corrected-reference exceptions, 495 candidate pairs and all 2,189 rows remain visible; none becomes clinical truth or independently verified source families.",
+    "The temporary matching stub wheel is a static typing dependency outside the repository, installed with --no-deps and --require-hashes. Its BSD-2-Clause declaration and exact digest are recorded separately; static declarations do not verify native parser runtime.",
+    "Historical source execution and prior reviews remain attributed to their original heads. The final receipt retains search-path mistakes and strict failures rather than turning them into current acceptance evidence."
+  ],
+  "author_execution_read": {
+    "observer": "/root/scoring",
+    "normal_pytest": {
+      "tests_passed": 12,
+      "subtests_passed": 4,
+      "seconds": 0.23
+    },
+    "optimized_pytest": {
+      "tests_passed": 12,
+      "subtests_passed": 4,
+      "seconds": 0.82
+    },
+    "scoped_checks": "Ruff check/format, ty, Bandit and Vulture confidence 80 exit0 on exact unchanged before/after source/test hashes.",
+    "strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "analysis_seconds": 3.102,
+      "project_config_sha256": "c3ec402832ac2a6c86039238e144bfb14e6a60780ef5673b08392dafbd7a6483"
+    },
+    "temporary_stubs": {
+      "package": "pyarrow-stubs",
+      "version": "26.0.1.20261216",
+      "wheel_sha256": "dcdb437a3f012472c62fb902da229ee08a30b3ef008fd018a48e2408fd5016f4",
+      "repository_dependency_changed": false
+    },
+    "complete_optimized_replay": {
+      "exit_code": 0,
+      "seconds": 1.1136532600003193,
+      "rows": 2189,
+      "all_aggregates_except_script_digest_identical": true,
+      "inventory_sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b",
+      "new_inventory_identical": true,
+      "prior_source_inventory_and_script_unchanged": true
+    },
+    "reviewer_executed_tests_or_raw_replay": false
+  },
+  "abstention": [
+    "No independent raw-data or runtime-parser verification, test rerun or full-source replay by this reviewer.",
+    "No new full-script unit coverage, whole-repository, platform, mutation or hosted receiving pass.",
+    "No independent medical/reference adjudication, authoritative MedQA family linkage, held-out leakage test, three-way semantic gold or legal opinion.",
+    "Review is by an agent with related predecessor authorship and shared context; correlated design errors remain possible."
+  ],
+  "disposition": "No new safety/privacy finding on the exact typed increment. SP311-01 remains resolved and private output/source-preservation boundaries are unchanged. Collection/evaluation, family/split independence, task-reference and full receiving prerequisites remain held."
+}

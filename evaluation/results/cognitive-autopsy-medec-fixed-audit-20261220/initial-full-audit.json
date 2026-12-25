@@ -1,0 +1,126 @@
+{
+  "audit_script_sha256": "bff29e1d0ca2731d832a9db29b68830d16d7025b8fdd68e28e82b8b8ab85874b",
+  "authoritative_parent_families": false,
+  "checks": {
+    "clean_reference_sentinel_rows": 0,
+    "clean_rows_matching_multiple_error_contexts": 0,
+    "clean_rows_with_masked_context_matches": 495,
+    "corrected_sentence_occurs_in_corrected_text": 1217,
+    "error_error_context_links": 0,
+    "error_id_present_in_numbered_sentences": 1219,
+    "error_reference_matches_numbered_body_after_outer_whitespace_strip": 1219,
+    "error_rows_all_reference_fields_present": 1219,
+    "error_rows_known_type": 1219,
+    "error_rows_nonnegative_sentence_id": 1219,
+    "error_sentence_absent_from_text": 0,
+    "error_sentence_differs_from_correction": 1219,
+    "error_sentence_occurs_exactly_once_in_text": 1219,
+    "error_sentence_occurs_multiple_times_in_text": 0,
+    "exact_one_replacement_reconstructs_corrected_text": 1212,
+    "integer_error_sentence_ids": 2189,
+    "known_error_flags": 2189,
+    "mismatches_explained_by_nfkc_plus_whitespace": 1,
+    "mismatches_explained_by_whitespace_collapse": 1,
+    "non_numbered_nonempty_lines": 0,
+    "rows_numbered_text_starts_at_zero": 2189,
+    "rows_numbering_contiguous_from_zero": 2189,
+    "rows_numbering_unique": 2189,
+    "rows_with_non_numbered_nonempty_lines": 0,
+    "single_replacement_exact_mismatches": 7,
+    "text_differs_from_corrected_text": 1219
+  },
+  "columns": [
+    "text_id",
+    "text",
+    "sentences",
+    "error_flag",
+    "error_type",
+    "error_sentence_id",
+    "error_sentence",
+    "corrected_sentence",
+    "corrected_text"
+  ],
+  "derived_inventory": {
+    "bytes": 1188921,
+    "raw_text_included": false,
+    "rows": 2189,
+    "sha256": "6a9ee3165458149abf62d968dacde5f5064b0e4431e5ebcbf092433bfb709b3b"
+  },
+  "error_flag_counts": {
+    "0": 970,
+    "1": 1219
+  },
+  "error_type_counts": {
+    "NA": 970,
+    "causalOrganism": 63,
+    "diagnosis": 331,
+    "management": 589,
+    "pharmacotherapy": 120,
+    "treatment": 116
+  },
+  "evaluation_admitted": false,
+  "exact_predictor_duplicate_groups": 0,
+  "execution": {
+    "holdout_files_read": 0,
+    "model_calls": 0,
+    "raw_text_logged": false
+  },
+  "identical_predictor_conflicting_reference_groups": 0,
+  "label_limitations": [
+    "Binary medical-error references are not three-way source-entailment labels.",
+    "These are formatting/reference checks, not independent medical correctness adjudication.",
+    "The corrected-format release is a distinct condition; original-author results are not silently substituted."
+  ],
+  "parser": {
+    "name": "pyarrow",
+    "threads": false,
+    "version": "26.0.1"
+  },
+  "raw_exact_text_and_correction_components": {
+    "components": 2189,
+    "components_with_both_error_flags": 0,
+    "singleton_rows": 2189,
+    "size_histogram": {
+      "1": 2189
+    }
+  },
+  "reference_masked_context_candidate_audit": {
+    "authoritative_parent_families": false,
+    "component_size_histogram": {
+      "1": 1199,
+      "2": 495
+    },
+    "components": 1694,
+    "components_with_both_error_flags": 495,
+    "counts": {
+      "clean_rows_matching_multiple_error_contexts": 0,
+      "clean_rows_with_masked_context_matches": 495,
+      "error_error_context_links": 0,
+      "mismatches_explained_by_nfkc_plus_whitespace": 1,
+      "mismatches_explained_by_whitespace_collapse": 1,
+      "single_replacement_exact_mismatches": 7
+    },
+    "limitations": [
+      "Requires authoritative MedQA source linkage or separately reviewed family mapping before split independence or full admission.",
+      "Reference-derived context grouping is scorer/curation metadata, never predictor input.",
+      "No held-out files inspected; no cross-split audit."
+    ],
+    "method": "Reference-derived candidate grouping: remove the labelled error sentence from each numbered error narrative; match the ordered whitespace-collapsed remaining sentence sequence to each possible one-sentence removal from clean narratives. Match shared error contexts too. No fuzzy/semantic inference. Corrected-release data unchanged.",
+    "rows_in_multirow_components": 990
+  },
+  "rows_in_exact_predictor_duplicate_groups": 0,
+  "schema_version": "medec-corrected-ms-train-audit-1.0",
+  "source_bytes": 1895954,
+  "source_bytes_unchanged_after_audit": true,
+  "source_rows": 2189,
+  "source_sha256": "6eace2976083541c6a13b21af4c2a0230ee3d3c8191cd98444723bee47adcf34",
+  "unique_identifiers": 2189,
+  "whitespace_candidate_text_and_correction_components": {
+    "components": 2189,
+    "components_with_both_error_flags": 0,
+    "singleton_rows": 2189,
+    "size_histogram": {
+      "1": 2189
+    }
+  }
+}
