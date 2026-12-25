@@ -1,5 +1,11 @@
 # HEAPS synthetic contract fixtures
 
+The [H6 shadow-evaluation protocol](./h6-shadow-protocol.md) adds bounded
+measurement of supplied synthetic assessments using the existing packet
+boundary. It keeps material omissions, unsupported claims, concern fidelity,
+reviewer effort, workload, escalation and action observations separate.
+Local instrument conformity and operational acceptance remain unverified.
+
 This directory contains the H3 contract for a generated-synthetic Queensland
 HEAPS preparation profile: four standalone Draft 2020-12 JSON Schemas. The H4
 consumer is implemented separately in `tools/heaps.py`; its public interface and
