@@ -1,0 +1,82 @@
+{
+  "schema_version": "ponytail-agent-review-1.0",
+  "role": "acceptance_contract",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "independent_of_author": true,
+    "human_review": false
+  },
+  "repository": "edithatogo/rcagent",
+  "pull_request": 310,
+  "reviewed_commit": "fa0c314a0fb08ac6c881fb3f41b466f8618f1bb3",
+  "reviewed_tree": "99a62f2b049259bfdf0fd313d8dab668300b16c4",
+  "reviewed_artifacts": {
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py": "b6b0ed5cb92e5205da56d21cf8b9d328aedb1830",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py": "ab610acf525f3601206d5ab3e5e52c2ffef0b182",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/medeinst-components.json": "63350286c9417d4ed4bc81d0f51a0d2e438b604f",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/validation.json": "53346899123e2d3521b6a3cb62d472279d7f061f",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/README.md": "416ddb169aa84c6a7a1c3485ccdf9bcdc1fac52a",
+    "conductor/research/cognitive-autopsy/medeinst-components-context-20261220.md": "0e8a328ec8e8bfcad8224aafda6db4c1a91499b5"
+  },
+  "instructions_received": "Independent acceptance review of the exact dataset-specific complete family-component audit. Preserve the prior full-source audit and frozen32-family development slice; assess reuse, full denominators, deterministic transitive grouping, conflicts, exact validation and bounded scientific claims. No author code edits or raw training/holdout acquisition.",
+  "method": "Read complete source, synthetic tests, context, README, aggregate and execution receipt and current PR file list. Inspected the reused public prepare_medeinst_train validator and its bounded complete-file and pair checks. Independently executed the seven synthetic tests after exact Git-blob and SHA256 verification.",
+  "observations": [
+    "The added deliverable is a complete exact-input connected-component inventory; it does not rebrand the previously known full-file counts or first32-family slice as new findings.",
+    "The existing public full-source parser validates the pinned train source and all control/trap pairs. Its one-family in-memory selection is unused; no frozen producer/scorer export is written.",
+    "Source stat, bounded byte read and exact pinned SHA256 precede parsing. Existing validation also bounds full-file bytes and rows. The recursive SQLite query uses parameterized values, UNION termination, bidirectional edges and a maximum512 shared-family nodes.",
+    "Canonical predictor equality includes narrative, age and sex. All declared family nodes, including singletons, remain in the transitive closure. Sorted family membership yields deterministic component identities; a transitive synthetic case and reversed-order regression passed.",
+    "Conflict counts retain within-family and cross-family reference disagreement separately without correction, truth adjudication or automatic exclusion.",
+    "The author aggregate retains all21218 source records and10609 family rows. Nine cross-family duplicate-input groups form five two-family components, giving10604 components. The28 known within-family conflicts remain; zero cross-family conflicting-reference groups are reported.",
+    "The full metadata inventory remains outside the repository with exclusive new-output creation and owner-only file permissions; published artifacts contain aggregate/digests and synthetic tests. No raw labels or source-family IDs enter the derived inventory.",
+    "Existing source/development receipts, the old32-family slice and protected PR289-291 are unchanged in the observed added-file scope. No model, heldout or clinical data run is part of this increment."
+  ],
+  "findings": [],
+  "finding_severity_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "reviewer_execution": {
+    "raw_source_or_holdout_read": false,
+    "materialization_note": "The initial local copy had one extra trailing newline per file. That non-exact preliminary seven-test run is not used to bind acceptance. The newline was removed, both exact Git blobs and SHA256 values were verified, then all seven tests were rerun.",
+    "exact_hash_observation": {
+      "chunk_id": "48fd22",
+      "wall_time_seconds": 0.024689631,
+      "exit_code": 0,
+      "original_token_count": 111,
+      "output": "{\"path\": \"audit_medeinst_components.py\", \"git_blob\": \"b6b0ed5cb92e5205da56d21cf8b9d328aedb1830\", \"sha256\": \"5905e1ce63aa1107093095f5754c5c37cac026e827e060b6db9ca8438492a682\", \"materialization_trailing_newlines_removed\": 1}\n{\"path\": \"test_audit_components.py\", \"git_blob\": \"ab610acf525f3601206d5ab3e5e52c2ffef0b182\", \"sha256\": \"7e1581095f3fa86eddb03bbafc2cf7aa0b3b57e6cbbece1cf5cc0f31d7b94206\", \"materialization_trailing_newlines_removed\": 1}\n"
+    },
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/51363720efb5/rcagent-mutations /workspace/scratch/51363720efb5/venv/bin/python -m pytest /tmp/caw310-acceptance-review/evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py -q -p no:cacheprovider",
+    "result": {
+      "chunk_id": "550f23",
+      "wall_time_seconds": 0.823466937,
+      "exit_code": 0,
+      "original_token_count": 201,
+      "output": ".......                                                                  [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 1 warning in 0.23s\n"
+    },
+    "passed": 7,
+    "seconds": 0.23,
+    "full_dataset_component_audit_rerun": false,
+    "model_calls": 0
+  },
+  "author_evidence_separate": "The full-source21218-record execution, private inventory hash304f485f88e93771059e97eaacf3a331ef3e9953fe605251d32581d785e5e68a,93.877551% coverage and scoped/strict checks are author/root observations retained in the exact receipt; this reviewer did not acquire or independently replay the raw training file.",
+  "limitations": [
+    "Exact-input components impose a conservative future grouping constraint; they do not establish independent DDXPlus parent cases.",
+    "Near-duplicate, cross-version, upstream-parent and train/holdout overlap audits remain absent.",
+    "Conflicting publisher diagnoses require a separate task-specific reference/adjudication policy; no clinical diagnostic gold is established.",
+    "Collection, split, evaluation, model and clinical admission remain false.",
+    "Agent acceptance and synthetic regressions are not independent human scientific validation; current-head full/hosted receiving remains separately owned."
+  ],
+  "disagreement": [],
+  "abstentions": [
+    "clinical truth",
+    "independent raw-source empirical replay",
+    "split independence",
+    "heldout performance"
+  ],
+  "disposition": "Accepted as a source-bound, metadata-only complete exact-input component-inventory engineering increment. No unresolved acceptance finding; no scientific or clinical admission."
+}

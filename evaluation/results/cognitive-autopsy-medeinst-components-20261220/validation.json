@@ -1,0 +1,148 @@
+{
+  "schema_version": "medeinst-components-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "tests_first_revision": "bc75c586e195855e9ab3b0c42325a5cc5b70f11c",
+  "tested_sha256": {
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py": "7e1581095f3fa86eddb03bbafc2cf7aa0b3b57e6cbbece1cf5cc0f31d7b94206",
+    "evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py": "5905e1ce63aa1107093095f5754c5c37cac026e827e060b6db9ca8438492a682"
+  },
+  "tdd_red": {
+    "chunk_id": "e2bdf3",
+    "wall_time_seconds": 1.214452073,
+    "exit_code": 2,
+    "original_token_count": 451,
+    "output": "\n==================================== ERRORS ====================================\n_ ERROR collecting evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py _\nevaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py:16: in <module>\n    SPEC.loader.exec_module(AUDIT)\n<frozen importlib._bootstrap_external>:995: in exec_module\n    ???\n<frozen importlib._bootstrap_external>:1132: in get_code\n    ???\n<frozen importlib._bootstrap_external>:1190: in get_data\n    ???\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/51363720efb5/rcagent-medeinst/evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py'\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.31s\n"
+  },
+  "initial_green": {
+    "chunk_id": "0d3c52",
+    "wall_time_seconds": 0.810950336,
+    "exit_code": 0,
+    "original_token_count": 201,
+    "output": ".......                                                                  [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 1 warning in 0.20s\n"
+  },
+  "final_pytest": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/medeinst-component-coverage /workspace/scratch/51363720efb5/venv/bin/python -m pytest evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py -q -x -p no:cacheprovider --cov=audit_medeinst_components --cov-branch --cov-report=term-missing --cov-report=json:/tmp/medeinst-component-coverage.json",
+    "chunk_id": "3ac262",
+    "wall_time_seconds": 1.214261188,
+    "exit_code": 0,
+    "original_token_count": 450,
+    "output": ".......                                                                  [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                                                                             Stmts   Miss Branch BrPart  Cover   Missing\n--------------------------------------------------------------------------------------------------------------------------------------------\nevaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py      78      3     20      3    94%   28, 121, 187\n--------------------------------------------------------------------------------------------------------------------------------------------\nTOTAL                                                                                               78      3     20      3    94%\nCoverage JSON written to file /tmp/medeinst-component-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 93.88%\n7 passed, 1 warning in 0.38s\n",
+    "passed": 7,
+    "combined_coverage_percent": 93.87755102040816
+  },
+  "basedpyright": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--max-old-space-size=512",
+      "/workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js",
+      "--pythonpath",
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "--project",
+      "pyproject.toml",
+      "evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py",
+      "evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py",
+      "--outputjson"
+    ],
+    "exit_code": 0,
+    "seconds": 2.0112440210000386,
+    "stdout": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797769738530\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.289\n    }\n}\n",
+    "stderr": ""
+  },
+  "scoped_checks": {
+    "ruff": {
+      "chunk_id": "99d5e4",
+      "wall_time_seconds": 0.000030597,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    "ty": {
+      "chunk_id": "3b6d2c",
+      "wall_time_seconds": 0.05325771,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    "vulture": {
+      "chunk_id": "c6c2e3",
+      "wall_time_seconds": 0.00003842,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "format": {
+      "chunk_id": "dcc2b8",
+      "wall_time_seconds": 0.000033504,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "2 files already formatted\n"
+    },
+    "bandit": {
+      "chunk_id": "249176",
+      "wall_time_seconds": 0.124205955,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "history": {
+    "first_lint": {
+      "chunk_id": "0572be",
+      "wall_time_seconds": 0.000037772,
+      "exit_code": 1,
+      "original_token_count": 244,
+      "output": "PT018 Assertion should be broken down into multiple parts\n  --> evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py:14:1\n   |\n12 | SCRIPT = Path(__file__).with_name(\"audit_medeinst_components.py\")\n13 | SPEC = importlib.util.spec_from_file_location(\"audit_medeinst_components\", SCRIPT)\n14 | assert SPEC is not None and SPEC.loader is not None\n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n15 | AUDIT = importlib.util.module_from_spec(SPEC)\n16 | SPEC.loader.exec_module(AUDIT)\n   |\nhelp: Break down assertion into multiple parts\n   |\n13 | SPEC = importlib.util.spec_from_file_location(\"audit_medeinst_components\", SCRIPT)\n   - assert SPEC is not None and SPEC.loader is not None\n14 + assert SPEC is not None\n15 + assert SPEC.loader is not None\n16 | AUDIT = importlib.util.module_from_spec(SPEC)\n   |\nnote: This is an unsafe fix and may change runtime behavior\n\nFound 1 error.\n1 unsafe fix available with `--fix --unsafe-fixes`.\n"
+    },
+    "coverage_target_error": {
+      "chunk_id": "8a3a3e",
+      "wall_time_seconds": 0.772193059,
+      "exit_code": 1,
+      "original_token_count": 505,
+      "output": "......./workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/coverage/inorout.py:561: CoverageWarning: Module evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.15.2/messages.html#warning-module-not-imported\n  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")\n/workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/coverage/control.py:955: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.15.2/messages.html#warning-no-data-collected\n  self._warn(\"No data was collected.\", slug=\"no-data-collected\")\n/workspace/scratch/51363720efb5/venv/lib/python3.12/site-packages/pytest_cov/plugin.py:366: CovReportWarning: Failed to generate report: No data to report.\n\n  warnings.warn(CovReportWarning(message), stacklevel=1)\n\nWARNING: Failed to generate report: No data to report.\n\n\nERROR: Coverage failure: total of 0 is less than fail-under=90\n                                                                         [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\nFAIL Required test coverage of 90.0% not reached. Total coverage: 0.00%\n7 passed, 1 warning in 0.28s\n"
+    },
+    "lowercase_import_style_error": {
+      "chunk_id": "b02bdd",
+      "wall_time_seconds": 0.00002797,
+      "exit_code": 1,
+      "original_token_count": 88,
+      "output": "N812 Lowercase `audit_medeinst_components` imported as non-lowercase `AUDIT`\n  --> evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py:9:8\n   |\n 7 | from pathlib import Path\n 8 |\n 9 | import audit_medeinst_components as AUDIT\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n10 | import pytest\n   |\n\nFound 1 error.\n"
+    },
+    "ty_test_sum_diagnostic": {
+      "chunk_id": "ca3f33",
+      "wall_time_seconds": 0.000034529,
+      "exit_code": 1,
+      "original_token_count": 322,
+      "output": "error[no-matching-overload]: No overload of function `sum` matches arguments\n  --> evaluation/results/cognitive-autopsy-medeinst-components-20261220/test_audit_components.py:46:12\n   |\n46 |     assert sum(row[\"has_conflicting_input_reference\"] for row in rows) == 2\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ninfo: First overload defined here\n    --> stdlib/builtins.pyi:4812:1\n     |\n4812 | / @overload\n4813 | | def sum(iterable: Iterable[bool | _LiteralInteger], /, start: int = 0) -> int:\n4814 | |     \"\"\"Return the sum of a 'start' value (default: 0) plus an iterable of numbers\n4815 | |\n4816 | |     When the iterable is empty, return the start value.\n4817 | |     This function is intended specifically for use with numeric values and\n4818 | |     may reject non-numeric types.\n4819 | |     \"\"\"\n     | |_______^ First overload defined here\ninfo: Possible overloads for function `sum`:\ninfo:   (iterable: Iterable[bool | Literal[1, 2, 3, 4, 5, ... omitted 41 literals]], /, start: int = 0) -> int\ninfo:   [_SupportsSumNoDefaultT](iterable: Iterable[_SupportsSumNoDefaultT], /) -> _SupportsSumNoDefaultT | Literal[0]\ninfo:   [_AddableT1, _AddableT2](iterable: Iterable[_AddableT1], /, start: _AddableT2) -> _AddableT1 | _AddableT2\n\nFound 1 diagnostic\n"
+    },
+    "resolution": "Use a normal sibling-module import and the actual imported module name for coverage; use a lowercase alias and compare the boolean object explicitly in the test. No production rule, coverage floor or exclusion was changed."
+  },
+  "public_source_acquisition": {
+    "status": "downloaded_verified",
+    "bytes": 23136893,
+    "sha256": "f3e8a72d321d9dff7b9d0fda5bf28bb5ecdf5705bfa0ba088acabb9ea1712de8",
+    "seconds": 16.08458177700004,
+    "repository_data_written": false,
+    "revision": "354f4b527e764a8f2bebea8f71be55e0a6966402",
+    "file": "train.jsonl",
+    "url": "https://huggingface.co/datasets/zhui711/MedEinst/resolve/354f4b527e764a8f2bebea8f71be55e0a6966402/train.jsonl",
+    "tls_verified": true,
+    "credentials_supplied": false
+  },
+  "full_source_component_audit": {
+    "command": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/51363720efb5/venv/bin/python evaluation/results/cognitive-autopsy-medeinst-components-20261220/audit_medeinst_components.py /workspace/scratch/51363720efb5/private-data/medeinst/train.jsonl /workspace/scratch/51363720efb5/private-data/medeinst/components-20261220",
+    "chunk_id": "c61997",
+    "wall_time_seconds": 0.000036704,
+    "exit_code": 0,
+    "original_token_count": 463,
+    "output": "{\"automatic_exclusions\": 0, \"clinical_qualification\": false, \"collection_admitted\": false, \"cross_family_conflicting_input_groups\": 0, \"cross_family_input_groups\": 9, \"dataset\": \"zhui711/MedEinst\", \"declared_families\": 10609, \"exact_input_components\": 10604, \"families_in_shared_input_components\": 10, \"families_with_conflicting_input_references\": 28, \"frozen_development_slice_exported_or_overwritten\": false, \"heldout_files_read\": [], \"input_groups_with_conflicting_reference_digests\": 28, \"inventory_bytes\": 2588568, \"inventory_rows\": 10609, \"inventory_sha256\": \"304f485f88e93771059e97eaacf3a331ef3e9953fe605251d32581d785e5e68a\", \"limitations\": [\"Exact predictor input includes narrative, age and sex; equality is not semantic equivalence.\", \"Components constrain future grouping but do not establish independent DDXPlus parent cases.\", \"Conflicting publisher references remain unadjudicated and no family is silently excluded.\", \"No holdout, near-duplicate, upstream-parent or cross-version linkage audit was performed.\", \"The prior complete-file quality audit and first32-family development slice remain unchanged.\"], \"model_executed\": false, \"non_singleton_component_sizes\": [2, 2, 2, 2, 2], \"raw_text_or_reference_labels_in_inventory\": false, \"records_retained\": 21218, \"reused_validator_sha256\": \"f054f2b487c28f84f839fc938eb09b151988a73b6bb4903f824661bf4e496ef9\", \"revision\": \"354f4b527e764a8f2bebea8f71be55e0a6966402\", \"schema_version\": \"medeinst-exact-input-components-audit-1.0\", \"script_sha256\": \"5905e1ce63aa1107093095f5754c5c37cac026e827e060b6db9ca8438492a682\", \"source_bytes\": 23136893, \"source_rows\": 21218, \"source_sha256\": \"f3e8a72d321d9dff7b9d0fda5bf28bb5ecdf5705bfa0ba088acabb9ea1712de8\", \"source_split\": \"train\", \"split_independence_established\": false, \"sqlite_version\": \"3.55.0\", \"within_family_conflicting_input_groups\": 28}\n",
+    "receipt": "medeinst-components.json"
+  },
+  "model_calls": 0,
+  "heldout_files_read": [],
+  "full_repository_suite": false,
+  "scientific_admission": false,
+  "interpretation": "This new component inventory uses the unchanged complete-file validator and does not rerun a model experiment, export the frozen development slice or present prior full-file quality counts as newly discovered."
+}
