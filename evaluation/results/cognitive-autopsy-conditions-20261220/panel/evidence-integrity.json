@@ -1,0 +1,423 @@
+{
+  "schema_version": "caw12-engineering-agent-role-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "role": "evidence_integrity",
+  "agent_id": "/root/scoring_gap",
+  "actual_serving_model_revision": "unavailable; exact serving revision not exposed",
+  "input_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+  "input_tree": "620c9212123f94469a600538869fa37e375df557",
+  "source_parent": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+  "instructions": [
+    "Perform evidence-integrity review on the exact frozen CAW12 source revision and tree.",
+    "Disclose authorship of the synthetic fixture and tests; do not claim independent review of authored tests. Separate acceptance and safety reviewers cover them.",
+    "Verify source/fixture identities, manifest/producer separation, source/parent/mutation/slot bindings and honest validation scope.",
+    "Inspect initial/final test evidence and typing resource limits. Replay only preparation/evidence bindings; do not rerun the full authored test suite.",
+    "Do not edit source/tests/fixtures, use network/model/CI, publish, merge or integrate.",
+    "Re-review the final 40db0a25 source/resource delta and final evidence, retaining the original e9468d1 review and held disposition. No full-suite rerun is necessary.",
+    "Review final fa3fe8b3 two-line pre-enumeration object-width guard and two items-spy cases. Preserve40db/e946 review history; verify current evidence and unchanged prepared outputs without rerunning full suites."
+  ],
+  "authorship_disclosure": {
+    "authored_files": [
+      "tests/test_cognitive_autopsy_conditions.py",
+      "tests/fixtures/cognitive-autopsy-conditions.json"
+    ],
+    "production_author": "/root",
+    "independent_review_of_authored_tests": false,
+    "original_test_delta_before_resource_followup": {
+      "authored_test_sha256": "13e4163332c944c2c990680f3a83cd9d79c8419fee3b8fa266cd359fa4a6eeb2",
+      "final_test_sha256": "bd40be06ba4938abf23941fe0ccc1443c904393b097f08752f1c787998afb699",
+      "change": "Exactly six truth assertions strengthened to returned cutoff_utc equality with original case cutoff_utc. Reversing those six replacements in memory reproduces the authored source hash."
+    },
+    "current_test_sha256": "5ee2d9c51a54159e56705caa579fc6599f45bf910565f8f7654ab6e9c30006a1",
+    "root_aggregate_byte_tests": {
+      "parameterized_cases": 4,
+      "purpose": "Small scalar-encoder/fingerprint spies check aggregate normal and escaped strings are rejected before whole-value encoding in both public APIs.",
+      "author": "/root",
+      "independent_test_execution_by_this_role": false,
+      "source_delta_reviewed_by_this_role": true
+    },
+    "root_object_entry_tests": {
+      "parameterized_cases": 2,
+      "author": "/root",
+      "purpose": "An items-spy verifies oversized object rejection before child-list construction in both public APIs.",
+      "source_delta_reviewed_by_this_role": true,
+      "independent_test_execution_by_this_role": false
+    }
+  },
+  "source_identities": [
+    {
+      "path": "/tmp/rcagent-caw12-20261220/tools/cognitive_autopsy_conditions.py",
+      "bytes": 20887,
+      "sha256": "5565dd2ccdf18b2b4847a17643c46809a789e027b66f5dceec367d69bd87ad43"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/tests/test_cognitive_autopsy_conditions.py",
+      "bytes": 28445,
+      "sha256": "5ee2d9c51a54159e56705caa579fc6599f45bf910565f8f7654ab6e9c30006a1"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/tests/fixtures/cognitive-autopsy-conditions.json",
+      "bytes": 68269,
+      "sha256": "3f36f33f82acce2bc8a6f38472b0783a40614ed79bb191fd3023877528ce9e67"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md",
+      "bytes": 7817,
+      "sha256": "6a0e64e932ebc2ac742babbbe79a0c3583ccd4a86fe1cd02206aadf11ca841e8"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/conductor/research/cognitive-autopsy/caw12-condition-preparation-context-20261220.md",
+      "bytes": 3002,
+      "sha256": "90df2d86afbbebf01787d2098f985f270d9834a0e026f30c0b418cd31b6db19c"
+    }
+  ],
+  "validation_evidence_identities": [
+    {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/final-checks.json",
+      "bytes": 3288,
+      "sha256": "f3240778036a001e637cb5fa89cd1a44497ff47ef13afa9f4de8d2c0876d8a4e"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/coverage.json",
+      "bytes": 21857,
+      "sha256": "00d1370b15ec56d67ab4efbc99eeb79fe6bda61ef0e32d9fd6318855e9e072db"
+    }
+  ],
+  "retained_evidence_identities": [
+    {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/validation.json",
+      "bytes": 7312,
+      "sha256": "de402776f226c0289f84ba3115bef14970f55583507c76aa52fb5071415eee90"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/observed-preparation.json",
+      "bytes": 36086,
+      "sha256": "30dc0cc76680b0e947c1b2134ce87ecc0cce8f18c6398f1520742a45cdedc930"
+    },
+    {
+      "path": "/tmp/rcagent-caw12-20261220/evaluation/results/cognitive-autopsy-conditions-20261220/producer-inputs.json",
+      "bytes": 26245,
+      "sha256": "602feb918d38e9707537b688f4f7a9725ba4fc14a96f1249e3add793fddbf2ed"
+    }
+  ],
+  "checks_performed": [
+    "Verified final exact commit/tree and all five owned source identities. Only two production guard lines and the two new object-items spy test cases/import differ from40db0a25. Fixture, contract and context remain unchanged; source base D2/D3, frozen studies, authorizations, shared plans/workflows/dependencies are unchanged.",
+    "Replayed both public preparation/input APIs on the frozen fixture without executing a model.",
+    "Recomputed manifest, full receipt, six decision cases, original parent, source-content and producer-input fingerprints.",
+    "Reconstructed every complete decision_case from the original parent using every old/new/path mutation, checking each old value before substitution.",
+    "Verified all 24 slot-source binding rows against original bytes and all producer packets against unchanged public D3 assembly.",
+    "Verified each producer has exactly schema_version, packet and input_fingerprint; family identity, manifest digest and hidden outcome source digests are absent.",
+    "Verified three exact favourable/unfavourable input pairs, cue visibility only before, complete six-slot denominator and distinct session/cache namespaces.",
+    "Verified zero attempted slots/model loads/model calls, false isolation/qualification flags and no input mutation.",
+    "Compared newly retained observed-preparation.json and producer-inputs.json with the fresh replay; they are canonically identical.",
+    "Compared copied validation logs with their original temporary logs; every inspected copied file is byte-identical and validation.json source hashes match the frozen source.",
+    "Inspected final test/coverage/style/type logs, preserving the unsuccessful unbounded basedpyright attempt separately from the bounded successful replay.",
+    "Reviewed the three-file resource follow-up: aggregate canonical byte count occurs before complete encoding/fingerprinting, four small spy-test cases were added and contract describes the observable limits.",
+    "Executed 12 small exact byte-accounting checks over scalars, escaped/Unicode strings, nested containers and the full admitted fixture; computed bytes exactly match canonical encoding sizes.",
+    "Freshly replayed final public preparation/input APIs, all six parent/mutation/source/packet bindings and retained receipt/input equality; the preparation artifact bytes and fingerprint are unchanged from initial/.",
+    "Verified all original initial validation logs by the hashes recorded in the held role receipt; no old failure evidence was overwritten.",
+    "Verified the final copied command/test/coverage/lint/type logs against the original followup temporary logs.",
+    "Flagged and confirmed correction of typing-replay wording: final failed-loop and successful standalone invocations both used the same256MiB heap; no cause for exit247 is inferred.",
+    "Reviewed len(obj)>1024 rejection before child-list construction and the two small public-API items-spy regressions; no stress/allocation experiment was performed.",
+    "Verified ordinary1024-entry object byte accounting and1025-entry rejection with small bounded inputs; these are two focused accounting observations, not a full suite.",
+    "Freshly replayed all six final source/parent/mutation/producer bindings; retained preparation and producer bytes are identical to initial/ and resource-followup/.",
+    "Verified every retained40db validation/log/preparation identity against hashes in the preserved40db role record.",
+    "Verified final validation accurately distinguishes93 tests atfa3fe8b3 from275 existing D2/D3 regressions in the earlier366-test run at40db0a25; no synthetic combined current-head total is reported."
+  ],
+  "replay": {
+    "manifest_fingerprint": "sha256:0155bd0ee34a64b5cf9e506b4966ff518f912b556dfe986ff40e2687fc228963",
+    "receipt_fingerprint": "sha256:5d7f668e8f4c57021a7e206e72749b5e5b80c117f9972095a71fee55f07b058e",
+    "declared_families": 1,
+    "prepared_slots": 6,
+    "source_binding_rows": 24,
+    "mutations_per_slot": [
+      {
+        "slot_id": "s0001",
+        "count": 0
+      },
+      {
+        "slot_id": "s0002",
+        "count": 8
+      },
+      {
+        "slot_id": "s0003",
+        "count": 9
+      },
+      {
+        "slot_id": "s0004",
+        "count": 20
+      },
+      {
+        "slot_id": "s0005",
+        "count": 28
+      },
+      {
+        "slot_id": "s0006",
+        "count": 29
+      }
+    ],
+    "attempted_slots": 0,
+    "model_loads": 0,
+    "model_calls": 0,
+    "namespace_isolation_observed": false,
+    "model_qualified": false,
+    "clinical_capability_qualified": false
+  },
+  "validation": {
+    "final_head_focused_run": {
+      "revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+      "passed": 93,
+      "exit_code": 0,
+      "elapsed_seconds": 7.09,
+      "execution_observed_by_this_role": false,
+      "basis": "Retained final-checks.json pytest tool observation; coverage JSON matches the original temporary final-coverage.json."
+    },
+    "earlier_related_regression_run": {
+      "revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "related_D2_D3_tests": 275,
+      "full_run_passed": 366,
+      "evidence": "resource-followup/pytest.log",
+      "not_final_head_execution": true,
+      "original_D2_D3_sources_unchanged_in_final_delta": true
+    },
+    "new_module_coverage": {
+      "covered_statements": 273,
+      "statements": 289,
+      "covered_branches": 135,
+      "branches": 152,
+      "combined_statement_branch_percent": 92.51700680272108,
+      "statement_percent": 94.4636678200692,
+      "branch_percent": 88.8157894736842,
+      "excluded_lines": 0,
+      "repository_wide_coverage_claim": false
+    },
+    "ruff": "passed",
+    "format": "passed",
+    "ty": "passed",
+    "bandit": "passed",
+    "vulture": "passed",
+    "basedpyright_final": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "node_max_old_space_mib": 256,
+      "wall_seconds": 3.998852757,
+      "source_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+      "source_tree": "620c9212123f94469a600538869fa37e375df557"
+    },
+    "prior_failed_typing_attempts": "Retained under initial/ and resource-followup/; exit247 is not success and its cause remains unestablished. Latest phase failed-loop and standalone checks used256MiB heap."
+  },
+  "development_findings_preserved": [
+    {
+      "id": "CAW12-D2-UNKNOWN-AGGREGATE",
+      "status": "resolved_before_frozen_revision",
+      "observed_by_this_agent": true,
+      "original_result": "Initial positive run stopped after5failures/1pass because production expected unknown; D2 explicit_unknown aggregate is unresolved with windows null. Complete initial raw log is not retained in repository evidence.",
+      "resolution": "Root adopted the existing D2 aggregate and added rejection of other unresolved clock forms."
+    },
+    {
+      "id": "CAW12-FACTORIAL-CONTROL-DRIFT",
+      "status": "resolved_before_frozen_revision",
+      "pre_fix_failing_execution_observed": false,
+      "origin": "Root source review.",
+      "resolution": "Per-factor full-case controls with valid-source regressions for hidden after-time/entitlement drift and same-time duplicate-span drift despite unchanged A packets."
+    },
+    {
+      "id": "CAW12-PRECANONICAL-BYTE-BUDGET",
+      "status": "resolved_in_40db0a25",
+      "origin": "Root source review; prior held role receipt retained.",
+      "resolution": "Canonical byte accounting includes escaping/container punctuation before complete manifest encoding/fingerprinting. Four small spy tests retained; this role verified12small exact accounting examples without large allocation."
+    },
+    {
+      "id": "CAW12-TYPING-REPLAY-WORDING",
+      "status": "resolved_in_final_evidence",
+      "origin": "This evidence-integrity role.",
+      "finding": "Final receipt initially described a smaller heap despite both latest attempts specifying256MiB.",
+      "resolution": "Receipt now states separate standalone replay with the same256MiB heap and unestablished cause of exit247. Original initial/ history remains distinct."
+    },
+    {
+      "id": "CAW12-OBJECT-CHILD-ALLOCATION-ORDER",
+      "status": "resolved_in_fa3fe8b3",
+      "origin": "Separate safety/privacy role static review.",
+      "resolution": "Pre-enumeration1024-entry guard plus two items-spy API regressions; this role reviewed the exact delta and small boundary behavior without stress testing."
+    }
+  ],
+  "findings": [],
+  "disagreement": {
+    "peer_findings_received": false,
+    "technical_disagreement_identified_in_role": false,
+    "note": "No claim about future aggregate consensus or human independence."
+  },
+  "abstention": [
+    "Independent final review of this agent-authored fixture/tests.",
+    "Attestation of prior validation execution beyond inspected logs; this role freshly replayed only preparation and evidence binding.",
+    "Clinical/semantic truth of outcome valence, cue relevance or source entitlements; statistical independence and true model performance.",
+    "Actual session/cache/runtime isolation, patient benefit, hosted CI, operational deployment or integration acceptance.",
+    "Diagnosis of exit247 or inference of available host memory from empty measurement objects."
+  ],
+  "correlated_error_limits": [
+    "The reviewer authored the fixture/tests and shares assumptions with the implementation; this is disclosed authorship, not independent test review.",
+    "Separate acceptance and safety/privacy reviews remain necessary.",
+    "Agent reviews may share serving models and systematic errors; exact serving revision is unavailable. No human-agreement or independent-sample claim is made."
+  ],
+  "disposition": "evidence_integrity_pass_with_authorship_and_scope_limits",
+  "unresolved_evidence_integrity_findings": [],
+  "remaining_gates": [
+    "Complete separate acceptance and safety/privacy roles and aggregate all dispositions.",
+    "Receiving agents own hosted CI, integration and protected merges.",
+    "B/C views, judgment scoring, actual isolated execution and scientific/clinical qualification remain separate future work."
+  ],
+  "working_tree_note": "Frozen tracked source files were unchanged during final evidence review. Root-owned evaluation evidence remains untracked and is reviewed at the recorded file identities. This role performs no publication or integration.",
+  "source_changed_by_review": false,
+  "model_execution_authorized_by_review": false,
+  "integration_authorized_by_review": false,
+  "source_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "prior_review_receipts": [
+    {
+      "path": "/tmp/caw12-evidence-integrity-review-20261220-e9468d1-before-followup.json",
+      "bytes": 12511,
+      "sha256": "c418111ad3a87fa8119ec0305ff48145b4da1e1ef7274c8c80f510a5d41b0a44"
+    },
+    {
+      "path": "/tmp/caw12-evidence-integrity-review-20261220-e9468d1-held.json",
+      "bytes": 13616,
+      "sha256": "096857b42c34bd50d1cd3cebac19bf2397686e9d31b5df681d9c6d82695c3975"
+    },
+    {
+      "path": "/tmp/caw12-evidence-integrity-review-20261220-40db0a25.json",
+      "bytes": 18548,
+      "sha256": "90f648efb4b12efa9070d62dff6facfb214bc1a39eed42d6690130af9afabe92"
+    }
+  ],
+  "initial_validation_preserved": {
+    "author_run_before_final_six_strengthenings": {
+      "passed": 87,
+      "elapsed_seconds": 2.41,
+      "observed_by_this_agent": true
+    },
+    "final_root_run": {
+      "passed": 362,
+      "new_module_tests": 87,
+      "related_D2_D3_tests": 275,
+      "pytest_seconds": 10.72,
+      "command_wall_seconds": 11.702,
+      "exit_code": 0,
+      "execution_observed_by_this_role": false,
+      "basis": "Inspected retained logs; this role did not rerun that full suite."
+    },
+    "new_module_coverage": {
+      "covered_statements": 267,
+      "statements": 285,
+      "covered_branches": 133,
+      "branches": 152,
+      "combined_statement_branch_percent": 91.53318077803203,
+      "statement_percent": 93.6842105263158,
+      "branch_percent": 87.5,
+      "excluded_lines": 0,
+      "repository_wide_coverage_claim": false
+    },
+    "ruff": "passed",
+    "format": "passed",
+    "ty": "passed",
+    "basedpyright_initial": {
+      "exit_code": 247,
+      "log_bytes": 0,
+      "diagnostics_observed": false,
+      "cause_established": false,
+      "not_treated_as_success": true
+    },
+    "basedpyright_bounded_replay": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "node_max_old_space_mib": 256,
+      "child_peak_rss_kb": 326888,
+      "core_dumps": false,
+      "elapsed_seconds": 3.052,
+      "limits": "Heap bound is not a total RSS bound; empty before/after memory objects establish no available-host-memory measurement."
+    }
+  },
+  "validation_at_40db0a25_preserved": {
+    "final_root_run": {
+      "passed": 366,
+      "new_module_tests": 91,
+      "related_D2_D3_tests": 275,
+      "pytest_seconds": 10.84,
+      "command_wall_seconds": 11.608,
+      "exit_code": 0,
+      "execution_observed_by_this_role": false,
+      "basis": "Inspected exact retained logs and compared to original followup temporary files. This role did not rerun the full suite."
+    },
+    "new_module_coverage": {
+      "covered_statements": 271,
+      "statements": 287,
+      "covered_branches": 133,
+      "branches": 150,
+      "combined_statement_branch_percent": 92.44851258581235,
+      "statement_percent": 94.42508710801394,
+      "branch_percent": 88.66666666666667,
+      "excluded_lines": 0,
+      "repository_wide_coverage_claim": false
+    },
+    "ruff": "passed",
+    "format": "passed",
+    "ty": "passed",
+    "basedpyright_loop_attempt": {
+      "exit_code": 247,
+      "log_bytes": 0,
+      "node_max_old_space_mib": 256,
+      "cause_established": false,
+      "not_treated_as_success": true
+    },
+    "basedpyright_standalone_replay": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0,
+      "node_max_old_space_mib": 256,
+      "wall_seconds": 3.725307851,
+      "source_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+      "source_tree": "5a81ac8463f568d318ac9589e351b1e1f7f3deae",
+      "limits": "Same heap configuration as the failed final loop attempt; failure cause remains unknown. The older initial unbounded/bounded history remains separately retained."
+    },
+    "bandit_and_vulture": "Final validation receipt reports both exit0 with no diagnostics; this role did not rerun those commands."
+  },
+  "resource_followup_40db0a25_preserved": {
+    "previous_revision": "e9468d1adf2190370b43c551b341a0e349f755c9",
+    "previous_tree": "79143fb5b716e6d3d5c5ccceefe41274d2946210",
+    "final_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+    "final_tree": "5a81ac8463f568d318ac9589e351b1e1f7f3deae",
+    "changed_files": [
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py",
+      "conductor/research/cognitive-autopsy/caw12-condition-preparation-contract.md"
+    ],
+    "small_exact_byte_accounting_checks": 12,
+    "checks_passed": 12,
+    "large_allocation_or_exhaustion_experiment_performed": false,
+    "fixture_bytes_unchanged": true,
+    "preparation_output_bytes_unchanged": true,
+    "root_resource_spy_cases": 4,
+    "after_unknown_nonidentifiability": "Both have identical A inputs in this fixture. Distinct controller labels are not an observable A-only target; this is now explicit in contract and validation limits."
+  },
+  "object_container_followup": {
+    "previous_revision": "40db0a25e86f7ed8c490603843728dec70cf0be6",
+    "previous_tree": "5a81ac8463f568d318ac9589e351b1e1f7f3deae",
+    "final_revision": "fa3fe8b3f18bdb56f1967636b30409f468fe93c1",
+    "final_tree": "620c9212123f94469a600538869fa37e375df557",
+    "changed_files": [
+      "tools/cognitive_autopsy_conditions.py",
+      "tests/test_cognitive_autopsy_conditions.py"
+    ],
+    "production_added_lines": 2,
+    "new_parameterized_test_cases": 2,
+    "finding_origin": "Separate safety/privacy role; source review, no large allocation or exhaustion experiment.",
+    "resolution": "Reject objects above1024entries before constructing the flattened child list, retaining the existing2048child bound.",
+    "fixture_and_contract_bytes_unchanged": true,
+    "preparation_output_bytes_unchanged": true,
+    "small_followup_checks": 2
+  }
+}

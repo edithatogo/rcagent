@@ -1,0 +1,33 @@
+{
+  "schema_version": "caw09-acceptance-review-addendum-1.0",
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root/scoring",
+    "authorship": "Did not author CAW09 source or tests; authored separate CAW20–22 scoring lane."
+  },
+  "reviewed_source_before": {
+    "revision": "6d764aed7ec944e354c3fd14d3fe54e747dbff24",
+    "blob_sha": "2ff55391934181974d901d8a8db2b32c01213faf"
+  },
+  "reviewed_source_after": {
+    "blob_sha": "d299cb8fa601a465beda695b3c9d592924847df3"
+  },
+  "instructions": "Recheck final formatted source against previously reviewed implementation without upgrading unobserved execution or clinical claims.",
+  "method": "Fetched both exact source contents via GitHub and executed stdlib ast.parse / ast.dump(include_attributes=False) comparison.",
+  "observed_result": {
+    "exit_code": 0,
+    "identical_production_ast": true,
+    "prior_source_lines": 343,
+    "formatted_source_lines": 357
+  },
+  "findings": [],
+  "disagreement": [],
+  "disposition": "Earlier static acceptance finding resolutions carry forward: final formatting preserves production AST. Engineering acceptance remains held on unresolved strict basedpyright/current-head hosted gates.",
+  "abstention": [
+    "No independent pytest or static-tool rerun; author's reported 61-test/coverage and Ruff/ty/Bandit/Vulture receipts remain separately attributed.",
+    "Basedpyright exit137 with no diagnostic result is not a pass.",
+    "No empirical calibration, model execution, clinical validation, population inference or human-review claim."
+  ],
+  "limits": "Agent review with shared-context/model correlation; no independent human reviewer."
+}

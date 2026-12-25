@@ -1,0 +1,25 @@
+Task: death-review_20261113 / DR13-DR20 evaluation preparation
+Phase: test-first collection before evaluator implementation
+Command: .venv/bin/python -m pytest -q tests/test_death_review_evaluation.py
+Python: 3.12.16
+Test source origin Git blob: 98417c4b62247645bf1b450fc5af8102b2e67d9a
+Prospective protocol Git blob: 65fd3a2c9b2372977f8fe0fa4e001631b6263b8c
+Exit code: 2
+Scope: actual local collection failure; not a passing execution or clinical qualification.
+
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/test_death_review_evaluation.py ____________
+ImportError while importing test module '/workspace/scratch/103a1fbe9378/rcagent/tests/test_death_review_evaluation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_death_review_evaluation.py:12: in <module>
+    from tools import death_review_evaluation as evaluation
+E   ImportError: cannot import name 'death_review_evaluation' from 'tools' (/workspace/scratch/103a1fbe9378/rcagent/tools/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_death_review_evaluation.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 36.77s

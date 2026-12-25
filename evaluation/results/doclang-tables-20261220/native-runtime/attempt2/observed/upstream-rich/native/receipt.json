@@ -1,0 +1,44 @@
+{
+  "schema_version": "document-timeline-producer-1.0",
+  "mode": "post",
+  "input_sha256": "0c8c7575719dae25b6d8e1ceb19d222f6eca55c1767df63fff0cedde209caacd",
+  "model_executed": false,
+  "python": "3.12.16",
+  "device": "cpu",
+  "dtype": null,
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "consumer_laptop_or_actions_measurement": false,
+  "clinical_qualification": false,
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "status": "upstream_deserialization_completed",
+  "labels_read_by_producer": false,
+  "parser_options": {
+    "page_no": 1,
+    "max_xml_bytes": 16384,
+    "max_xml_depth": 16,
+    "max_xml_elements": 256,
+    "repair_unescaped_text": false
+  },
+  "transformation": "remove exactly one terminal <|end_of_text|>; no XML repair",
+  "export": {
+    "filename": "docling-document.json",
+    "bytes": 18981,
+    "sha256": "d614399307728267bce763c38815132010ee20410dfd08f64114ca158bb49f69"
+  },
+  "wall_seconds": 4.090617089000261,
+  "peak_rss_bytes": 102854656,
+  "cpu_user_seconds": 2.707105,
+  "cpu_system_seconds": 0.10588399999999999
+}

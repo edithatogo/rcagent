@@ -1,0 +1,212 @@
+{
+  "schema_version": "death-review-agent-review-1.0",
+  "role": "evidence_integrity",
+  "reviewer": "/root/evidence_review",
+  "reviewer_class": "agent",
+  "model_revision": null,
+  "date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "reviewed_commit": "bab92222a69d620cbf3dcd5e10a88241e66ab198",
+  "reviewed_tree": "3fbc885b97eaa35f5b62dbb021517ee968359e0d",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 298,
+  "review_type": "bounded_final_delta_and_execution_receipt_review",
+  "previous_review": {
+    "git_blob": "bd9a2348e0805037d83c18a1589290dd8c71c5c7",
+    "commit": "522969d69d10715c27f7d8e2fd4a7968158153ae",
+    "disposition": "request_changes",
+    "preserved": true
+  },
+  "task": "Verify EI-01/EI-02 repairs, inspect final composer/evaluator/test changes and retained execution receipt, cross-check denominators and negative results. No further local tests while integrator runs full validation.",
+  "authorship": {
+    "implementation": false,
+    "tests": false,
+    "fixtures": false,
+    "source_receipts": false,
+    "evaluation_protocol": false
+  },
+  "peer_visibility": "Full inherited context included prior acceptance/safety findings and implementation reasoning. This is unblinded agent engineering review, not blinded numerical study scoring or independent human review.",
+  "input_blobs": {
+    "tools/death_review.py": "0e1ec902dfe1377be6b80a81abcf71c1fb296d7b",
+    "tools/death_review_evaluation.py": "460558a8dd475ef591571db6923f4b74883ef438",
+    "tests/test_death_review.py": "a290521910f2cdcd8110eda7728d53937cc7285b",
+    "tests/test_death_review_evaluation.py": "67cc5b2624f7c3cb598d647c05a5ca99a2f9b1be",
+    "conductor/schemas/death-review-profile.schema.json": "7471430b840d2461ca8ceb2664b875143d5aa935",
+    "tests/fixtures/death-review/profile-cases.json": "691dc75faa802a65533923c0940d1f429283d4ae",
+    "conductor/research/death-review/evaluation-preparation-20261220.json": "65fd3a2c9b2372977f8fe0fa4e001631b6263b8c",
+    "conductor/research/death-review/policy-watch-20261220.json": "6731c0b2bcf19fb09aa2efc4dfe08e3843450cc6",
+    "conductor/research/death-review/packet-contract.md": "e5cfd2e52adf54cb26e2555a0444b6b5d79daec8",
+    "tools/faw11_d4_comparison.py": "7a31b15266e7f0bba64348e00e2ae3e5a3b9c0b2",
+    "tools/faw11_b1_evaluation.py": "c95451794d1e4e57970d03ff9e0ef04226eaa60f",
+    "tools/faw08_d1_extraction.py": "d955035f90d4dff8254799229dc600afea7fdd52",
+    "tools/cognitive_autopsy_concerns.py": "03ad93600dec08293210403bbf3845ae146d5722",
+    "tools/faw10_d3_decision_view.py": "b6bd187cbc81c3d42eb398fdd49a0bd5e7939623",
+    "tools/interface_actions.py": "2f0b24a730617b4368423ef9bd30070d6c3166f9",
+    "evaluation/results/death-review-20261220/evaluation.json": "489c091e2bd935fdbda76164f3d78188524ab9d0",
+    "evaluation/results/death-review-20261220/tdd-evaluation-history.txt": "017b3ed4c28e5bfe76947f3490579589e0e26d39",
+    "evaluation/results/death-review-20261220/tdd-evaluation-red.txt": "6a33aae123265417b6d3c4e8001d1cc6df9d6e04",
+    "uv.lock": "5215122f2e2871878951a87d2c660a5ddd6a7e85"
+  },
+  "changed_previously_reviewed_inputs": [
+    {
+      "path": "tools/death_review.py",
+      "prior": "0bf0908ff3c547d1c5e003b92b889efd91a5bf45",
+      "current": "0e1ec902dfe1377be6b80a81abcf71c1fb296d7b"
+    },
+    {
+      "path": "tools/death_review_evaluation.py",
+      "prior": "196565d747bc08da19bd03e67f09209defb1d44e",
+      "current": "460558a8dd475ef591571db6923f4b74883ef438"
+    },
+    {
+      "path": "tests/test_death_review.py",
+      "prior": "632a21da077cc6b184846bac5a15828a27f585f2",
+      "current": "a290521910f2cdcd8110eda7728d53937cc7285b"
+    },
+    {
+      "path": "tests/test_death_review_evaluation.py",
+      "prior": "98417c4b62247645bf1b450fc5af8102b2e67d9a",
+      "current": "67cc5b2624f7c3cb598d647c05a5ca99a2f9b1be"
+    },
+    {
+      "path": "conductor/research/death-review/packet-contract.md",
+      "prior": "5e2eb8cb563b8bbb281d7b8da190822691c641a4",
+      "current": "e5cfd2e52adf54cb26e2555a0444b6b5d79daec8"
+    }
+  ],
+  "finding_dispositions": [
+    {
+      "id": "EI-01",
+      "priority": "P2",
+      "state": "resolved",
+      "evidence": "The exact final regression now calls fixture(2), whose frozen profile declares all11 routes including paediatric and surgical. Frozen fixture blob remains691dc75faa802a65533923c0940d1f429283d4ae.",
+      "method": "Static test/fixture cross-check; no independent Python rerun."
+    },
+    {
+      "id": "EI-02",
+      "priority": "P3",
+      "state": "resolved",
+      "evidence": "The exact final contract names no_caller_linked_evidence, distinguishes empty caller inventory from documentary absence, retains outside-topic admitted events, and explains separate historical/latest source observations.",
+      "method": "Exact-file review."
+    }
+  ],
+  "new_findings": [],
+  "delta_assessment": [
+    "Final composer changes preserve substantive D3/CAW20/source-watch/deep-copy controls. The typed Protocol cast is applied to the existing jsonschema validator API, not to unvalidated profile content; runtime schema and scope checks remain.",
+    "The evaluator adds a narrow OSError branch at packet composition. It returns failed with null reference comparison and a fixed non-sensitive reason. It does not recategorise dependency failure as successful zero-error output.",
+    "The new unavailable-packet-dependency regression injects FileNotFoundError and requires all3 failed/unscored slots to remain. Existing invalid-contract behavior remains distinct.",
+    "The evaluator still keeps D1 whole-source audits separate from D3-classifier inputs, uses the two established classifiers, and retains explicit unattempted methods.",
+    "The committed execution history preserves the original red collection failure, subsequent missing-dependency failures, the new regression's red/green sequence, typing repairs, and ENOSPC failure. Failed receipt writes are expressly excluded from accepted evidence."
+  ],
+  "receipt_inspection": {
+    "path": "evaluation/results/death-review-20261220/evaluation.json",
+    "git_blob": "489c091e2bd935fdbda76164f3d78188524ab9d0",
+    "receipt_fingerprint": "sha256:874be4ce4bc28267eb1e244278e8b88276088273f6905ea188b9a2166e64efbd",
+    "fixture_raw_sha256": "afc0a3e57dc24a487c1bc33d36e44a5d89f1601cdce972ef71df7d50e58a1840",
+    "fixture_fingerprint": "sha256:524f8e00b6252c2923e9eb2f9a352dcbb2471a714e79c69fef86dd27dbff5405",
+    "preparation_fingerprint": "sha256:4f33cd218386c7b1365af691c8c497ec0cf682a68097fd1e5d3aee912edb38f4",
+    "recorded_python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "code_and_lock_sha256_recorded": true,
+    "independent_git_blob_identity_check": true,
+    "raw_sha256_independently_recomputed": false,
+    "method": "Parsed exact GitHub blob and independently recomputed all attempt/coverage/mismatch accounting in JavaScript. Python evaluator and source hashes were not independently rerun in this review.",
+    "counts": {
+      "planned": 3,
+      "attempted": 3,
+      "sourceCount": 25,
+      "sourceStatus": {
+        "completed": 25
+      },
+      "methods": {
+        "regex": {
+          "cases": 3,
+          "eligible": 22,
+          "covered": 22,
+          "abstentions": 0,
+          "mismatches": 3,
+          "wrongNonAbstaining": 3
+        },
+        "token_section_context": {
+          "cases": 3,
+          "eligible": 22,
+          "covered": 11,
+          "abstentions": 11,
+          "mismatches": 14,
+          "wrongNonAbstaining": 3
+        }
+      },
+      "failures": [],
+      "unrepresentedConcerns": [
+        {
+          "case": "syn-dr-expected-concern",
+          "ids": []
+        },
+        {
+          "case": "syn-dr-unexpected-insufficient",
+          "ids": []
+        },
+        {
+          "case": "syn-dr-conflicting-accounts",
+          "ids": [
+            "family-symptom"
+          ]
+        }
+      ]
+    },
+    "no_dropped_attempts_observed": true,
+    "observation_counts_match_denominators": true,
+    "stored_mismatch_lists_equal_all_expected_vs_predicted_differences": true,
+    "packet_comparison": "All22 declared visible events and all3 declared family concerns remain visible. The deliberately unlisted family-symptom concern remains in the inventory-omission result.",
+    "interpretation": "Regex has3 non-abstaining label mismatches of22. Token/section context has3 non-abstaining mismatches plus11 abstentions of22. Its14 stored differences include abstentions; this is not14 confident errors or a clinical severe-error estimate.",
+    "source_audit": "All25 source slots are retained as completed source audits. Completion does not establish extraction recall or adequate clinical NLP.",
+    "scope": "3 authored development cases in1 declared construction family; no holdout or clinical independence.",
+    "clinical_qualification": "none",
+    "operational_authority": false,
+    "null_observations": [
+      "semantic_material_error_rate",
+      "confidence_intervals",
+      "compute_measurements",
+      "clinician active_review_seconds",
+      "clinician corrections"
+    ],
+    "no_model_run_claim": true
+  },
+  "test_evidence": {
+    "reviewer_python_tests_run": 0,
+    "evaluator_other_lane_receipt": {
+      "path": "evaluation/results/death-review-20261220/tdd-evaluation-history.txt",
+      "git_blob": "017b3ed4c28e5bfe76947f3490579589e0e26d39",
+      "reported": "13passed in3.07s; Ruff format/check,ty,basedpyright passed for the two evaluation Python files.",
+      "independently_reproduced": false
+    },
+    "core_other_lane_report": {
+      "source": "Integrator message",
+      "reported": "36passed in6.99s.",
+      "independently_reproduced": false
+    },
+    "full_repository_gate": "Not established by this reviewer; integrator reported it running. No full-suite, coverage, mutation, profile, matrix or hosted-check pass is inferred."
+  },
+  "disposition": "no_open_evidence_integrity_findings_in_bounded_review",
+  "recommendation": "The inspected synthetic implementation delta and retained development results can proceed to the integrator's ordinary gate assessment. This is not a positive full-track or release-completion recommendation; required full validation and receiving evidence remain separate.",
+  "disagreements": "No unresolved disagreement with the initial evidence-integrity findings. Both are repaired; no vote overrides unobserved required gates.",
+  "abstentions": [
+    "clinical validation",
+    "policy applicability",
+    "statutory decisions",
+    "cultural authority",
+    "controlled clinical data use",
+    "operational approval",
+    "source-byte equivalence",
+    "unobserved execution",
+    "independent semantic adjudication"
+  ],
+  "limitations": [
+    "Agent engineering review only; no clinical, statutory, policy-applicability, cultural, organisational, operational or privacy-risk authority.",
+    "This follow-up is unblinded and shares inherited context/model family with other agents; correlated-error limits remain.",
+    "Exact deployed model revision is unavailable.",
+    "Retained execution receipts are inspected evidence from another lane, not independently reproduced test runs.",
+    "GitHub blob identities and exact reviewed tree are checked; raw SHA256 fields were not independently recomputed.",
+    "The three development cases do not establish a clinical risk estimate, independent semantic adjudication, clinician workload, patient benefit or fullDR01-DR20 completion.",
+    "A later code, schema, fixture, policy-watch or dependency change requires scope-appropriate revalidation; this review is pinned to the stated commit."
+  ]
+}

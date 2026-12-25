@@ -1,0 +1,547 @@
+{
+  "schema_version": "document-run-plan-1.0",
+  "privacy_mode": "generated-synthetic-only",
+  "run_id": "native-post-attempt2",
+  "artifacts": [
+    {
+      "id": "python",
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+      "bytes": 13363368
+    },
+    {
+      "id": "harness",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/run.py",
+      "sha256": "3b71fc325b98efd5411d7446aa05e2df3ce92810eef6be5ca122712bbf6bad2d",
+      "bytes": 13058
+    },
+    {
+      "id": "producer",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+      "sha256": "c856ffa343243806e3ebdbad14c964731726d5925bf3cce6126d851934ed894c",
+      "bytes": 11565
+    },
+    {
+      "id": "network-helper",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/granite-docling-500m-20261202/experiment.py",
+      "sha256": "63f9028c4a6054eef315d8c0560ef03fafad3c424d745819f481bf03537335e3",
+      "bytes": 10184
+    },
+    {
+      "id": "projection",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/doclang_projection.py",
+      "sha256": "ac250437d43b2bbc30b66e644be3a3b7b86cbe7ac04f7d6ed7c7257a378a23ef",
+      "bytes": 21977
+    },
+    {
+      "id": "grounding",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/document_grounding.py",
+      "sha256": "5706b691bb8e4c30184331f5c06debd18806a035020fdbb0a46c81c8d65e884c",
+      "bytes": 11391
+    },
+    {
+      "id": "evidence",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/evidence_core.py",
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+      "bytes": 17161
+    },
+    {
+      "id": "json-shapes",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/json_shapes.py",
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+      "bytes": 1505
+    },
+    {
+      "id": "runner",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/document_run.py",
+      "sha256": "262f377dbe1f082d83338a418ec2d365cd56397c0e1b8ac9f98a5655abf0de5e",
+      "bytes": 21685
+    },
+    {
+      "id": "capture",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/tools/server_process.py",
+      "sha256": "4f5f96d0e0bbd11535c939a2be66693fc9dacd511838f9deaafc089e2f634e79",
+      "bytes": 18054
+    },
+    {
+      "id": "post-lock",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/granite-docling-500m-20261202/requirements-post.lock",
+      "sha256": "429d9f966d9da6b2f29bb739bce7f1ff7887f7d76580fd75238070bb4a451a7c",
+      "bytes": 82273
+    },
+    {
+      "id": "runtime",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/runtime-inventory.json",
+      "sha256": "af8645233e7e75eca05953ff2b5cd5a6a4b6529c980844065f583a158f6702f2",
+      "bytes": 11883
+    },
+    {
+      "id": "fixture-plan",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/plan.json",
+      "sha256": "e2a1f895e503aff27f29f519796322c35593eb2ab01b8510a22da8671c2219e5",
+      "bytes": 8221
+    },
+    {
+      "id": "raw-upstream-cross-page",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/upstream-cross-page.dclg.xml",
+      "sha256": "20995b200b3ddaa46c99b5bff04ed9c8afd142ea85b96eafc18b9dd59e60dd83",
+      "bytes": 449
+    },
+    {
+      "id": "post-upstream-cross-page",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-cross-page/post-input.txt",
+      "sha256": "ce8b8bff67d035d496e2d0e0ee2f5b0df1921f72ff24e79879c464790b7b7b19",
+      "bytes": 464
+    },
+    {
+      "id": "page-upstream-cross-page",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-cross-page/page-witness.txt",
+      "sha256": "230fcd6cb193e2cd01a9bffefcf39ee43236d448a5d3505230596fdd4bff591c",
+      "bytes": 52
+    },
+    {
+      "id": "raw-upstream-corner",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/upstream-corner.dclg.xml",
+      "sha256": "d7debd1841255297aaf0d9fe66af3c28a88421d1f7dab01a725a97a490fe81ca",
+      "bytes": 137
+    },
+    {
+      "id": "post-upstream-corner",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-corner/post-input.txt",
+      "sha256": "bc4045638869e11215fcef84975a48a4ef9c75cf6bb81e521d1b5c95ae657d0f",
+      "bytes": 152
+    },
+    {
+      "id": "page-upstream-corner",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-corner/page-witness.txt",
+      "sha256": "4940394a814654addc459be2922f5dd1faa166030e3d9c9116333e09d869bfc4",
+      "bytes": 48
+    },
+    {
+      "id": "raw-upstream-span",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/upstream-span.dclg.xml",
+      "sha256": "e4a7e2210d649b9a726abeb41d422667e432de8a4c411e1f98efc341102ff606",
+      "bytes": 116
+    },
+    {
+      "id": "post-upstream-span",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-span/post-input.txt",
+      "sha256": "519fc97a5013f894cc405c7a6f6282b9a5f85abc8310f714c82d0826aa40b514",
+      "bytes": 131
+    },
+    {
+      "id": "page-upstream-span",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-span/page-witness.txt",
+      "sha256": "665dcc692d56c3605fab4d97e3d7fe899e0772ac72ed9006bbe5e235f27fedfd",
+      "bytes": 46
+    },
+    {
+      "id": "raw-upstream-rich",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/upstream-rich.dclg.xml",
+      "sha256": "3765ba37c428f002ef1f272ee00597706e85fb16e1a6e294766577f35a8bb226",
+      "bytes": 806
+    },
+    {
+      "id": "post-upstream-rich",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-rich/post-input.txt",
+      "sha256": "0c8c7575719dae25b6d8e1ceb19d222f6eca55c1767df63fff0cedde209caacd",
+      "bytes": 821
+    },
+    {
+      "id": "page-upstream-rich",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-rich/page-witness.txt",
+      "sha256": "41bbd674bad1473b6b8b656ad8b497078e5143ca1297f6b071c1e7d72270f0c2",
+      "bytes": 46
+    },
+    {
+      "id": "raw-upstream-form",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/upstream-form.dclg.xml",
+      "sha256": "f25704d13521e66371f6f7d4ddf4b7b4aedcfcb41ca824b14e19f715f0bfd08c",
+      "bytes": 859
+    },
+    {
+      "id": "post-upstream-form",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-form/post-input.txt",
+      "sha256": "3044d6d2b589f68c33b66ff3f7f2454e90c7849d5a36f2c2d5b30793997a598d",
+      "bytes": 874
+    },
+    {
+      "id": "page-upstream-form",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-form/page-witness.txt",
+      "sha256": "9d015c9ecb4e0f474bd867b1ea71cad521eadc44e0625accbf8bb707760ea026",
+      "bytes": 46
+    },
+    {
+      "id": "raw-declared-box-corner",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/declared-box-corner.dclg.xml",
+      "sha256": "433fccafbab2272eb9fc1cf417f550079b167a6d0a9d76f71b90afb190902afb",
+      "bytes": 247
+    },
+    {
+      "id": "post-declared-box-corner",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/declared-box-corner/post-input.txt",
+      "sha256": "5bf8fa2493e989e666a829caaa6b20064965d787e986d085e2ef5cbbf33cf5b7",
+      "bytes": 262
+    },
+    {
+      "id": "page-declared-box-corner",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/declared-box-corner/page-witness.txt",
+      "sha256": "89163b342dbf9ee26fdfd284c6184d25859a7d1c1800aed648d046d6dd0d9463",
+      "bytes": 52
+    },
+    {
+      "id": "raw-declared-box-span",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/declared-box-span.dclg.xml",
+      "sha256": "b0c7d6ffabb972bb36b79152338aa2e2c7b8a4a90fe6a77ae34db44c3ced0e49",
+      "bytes": 226
+    },
+    {
+      "id": "post-declared-box-span",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/declared-box-span/post-input.txt",
+      "sha256": "c4f8301f45aa859a7c2f16fcf63ff5f937e99429eefc8dedffd75e465c6c17be",
+      "bytes": 241
+    },
+    {
+      "id": "page-declared-box-span",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/declared-box-span/page-witness.txt",
+      "sha256": "916e48ec78b023cd565ea039b99917a92d91a77fdb15f5f4681e2808de243085",
+      "bytes": 50
+    },
+    {
+      "id": "raw-authored-literal",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/authored-literal.dclg.xml",
+      "sha256": "e4ef7543845d3b618b47cb585ef6abe73fefa0f116b168876c8c253992e74b11",
+      "bytes": 314
+    },
+    {
+      "id": "post-authored-literal",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-literal/post-input.txt",
+      "sha256": "4c1779c4cfc4c2f1c40a428f695c31ae6ad1d919117dc4e7787e8334265c33a5",
+      "bytes": 329
+    },
+    {
+      "id": "page-authored-literal",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-literal/page-witness.txt",
+      "sha256": "11243d1f53b9cfaa3941b2849b518870288440813dbec2e7c18792dadda91670",
+      "bytes": 49
+    },
+    {
+      "id": "raw-authored-ragged",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/authored-ragged.dclg.xml",
+      "sha256": "ef955d2f9d9dd351708a0b54a8420f14b3532f6600b642c69bf0c1a258ad1997",
+      "bytes": 179
+    },
+    {
+      "id": "post-authored-ragged",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-ragged/post-input.txt",
+      "sha256": "ee56a50c8f2f85e2587b432acd1e0cc57156262a813b30bab22a432d7ad1f1f8",
+      "bytes": 194
+    },
+    {
+      "id": "page-authored-ragged",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-ragged/page-witness.txt",
+      "sha256": "6f97c5b6b2b4096e3e1693343b80ea6976b0f576e23de42afe3a92c89bd2159d",
+      "bytes": 48
+    },
+    {
+      "id": "raw-authored-unescaped",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/fixtures/authored-unescaped.dclg.xml",
+      "sha256": "70d6cde99a1a03ec7e006a9060eecc1fdf1a2949f453eaa6f24062d3524a5cb3",
+      "bytes": 162
+    },
+    {
+      "id": "post-authored-unescaped",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-unescaped/post-input.txt",
+      "sha256": "10abcd4ffd586bd63a549d699f828dae091fcef0068bf4b141e3e285a51f59d8",
+      "bytes": 177
+    },
+    {
+      "id": "page-authored-unescaped",
+      "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-unescaped/page-witness.txt",
+      "sha256": "273b45328c530b683719d09462fdbd90d6f98a8ed0092305afc126512012267f",
+      "bytes": 51
+    }
+  ],
+  "attempts": [
+    {
+      "id": "upstream-cross-page",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-cross-page/post-input.txt",
+        "--input-sha256",
+        "ce8b8bff67d035d496e2d0e0ee2f5b0df1921f72ff24e79879c464790b7b7b19",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-cross-page/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "upstream-corner",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-corner/post-input.txt",
+        "--input-sha256",
+        "bc4045638869e11215fcef84975a48a4ef9c75cf6bb81e521d1b5c95ae657d0f",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-corner/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "upstream-span",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-span/post-input.txt",
+        "--input-sha256",
+        "519fc97a5013f894cc405c7a6f6282b9a5f85abc8310f714c82d0826aa40b514",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-span/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "upstream-rich",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-rich/post-input.txt",
+        "--input-sha256",
+        "0c8c7575719dae25b6d8e1ceb19d222f6eca55c1767df63fff0cedde209caacd",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-rich/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "upstream-form",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-form/post-input.txt",
+        "--input-sha256",
+        "3044d6d2b589f68c33b66ff3f7f2454e90c7849d5a36f2c2d5b30793997a598d",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/upstream-form/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "declared-box-corner",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/declared-box-corner/post-input.txt",
+        "--input-sha256",
+        "5bf8fa2493e989e666a829caaa6b20064965d787e986d085e2ef5cbbf33cf5b7",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/declared-box-corner/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "declared-box-span",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/declared-box-span/post-input.txt",
+        "--input-sha256",
+        "c4f8301f45aa859a7c2f16fcf63ff5f937e99429eefc8dedffd75e465c6c17be",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/declared-box-span/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "authored-literal",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-literal/post-input.txt",
+        "--input-sha256",
+        "4c1779c4cfc4c2f1c40a428f695c31ae6ad1d919117dc4e7787e8334265c33a5",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-literal/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "authored-ragged",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-ragged/post-input.txt",
+        "--input-sha256",
+        "ee56a50c8f2f85e2587b432acd1e0cc57156262a813b30bab22a432d7ad1f1f8",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-ragged/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    },
+    {
+      "id": "authored-unescaped",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-S",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-timeline-pilot-20261213/produce.py",
+        "post",
+        "--input",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-unescaped/post-input.txt",
+        "--input-sha256",
+        "10abcd4ffd586bd63a549d699f828dae091fcef0068bf4b141e3e285a51f59d8",
+        "--output",
+        "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/doclang-tables-20261220/native-runtime/attempt2/observed/authored-unescaped/native"
+      ],
+      "environment": {
+        "PYTHONPATH": "/tmp/rcagent-doclang-native-20261220-attempt2/venv/lib/python3.12/site-packages:/workspace/scratch/8cc474556c72/rcagent",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "timeout_seconds": 60,
+      "output_limit_bytes": 65536
+    }
+  ]
+}

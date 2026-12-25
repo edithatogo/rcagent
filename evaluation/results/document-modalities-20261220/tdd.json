@@ -1,0 +1,35 @@
+{
+  "schema_version": "document-modalities-tdd-receipt-1.0",
+  "scope": "Synthetic harness regression tests only; no extraction/OCR attempts.",
+  "initial_red": {
+    "chunk_id": "0042b8",
+    "wall_time_seconds": 0.294467664,
+    "exit_code": 1,
+    "original_token_count": 241,
+    "output": "test_experiment (unittest.loader._FailedTest.test_experiment) ... ERROR\n\n======================================================================\nERROR: test_experiment (unittest.loader._FailedTest.test_experiment)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_experiment\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/test_experiment.py\", line 5, in <module>\n    from experiment import ARMS, CASES, REPEATS, score_case, validate_grid\nModuleNotFoundError: No module named 'experiment'\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+  },
+  "aggregate_denominator_red": {
+    "chunk_id": "e8b1b9",
+    "wall_time_seconds": 0.686790927,
+    "exit_code": 1,
+    "original_token_count": 387,
+    "output": "test_empty_native_completion_has_full_reference_loss (test_experiment.ModalityExperimentTests.test_empty_native_completion_has_full_reference_loss) ... ok\ntest_exact_complete_sixteen_attempt_grid_is_required (test_experiment.ModalityExperimentTests.test_exact_complete_sixteen_attempt_grid_is_required) ... ok\ntest_failed_or_incomplete_output_never_counts_as_recovered (test_experiment.ModalityExperimentTests.test_failed_or_incomplete_output_never_counts_as_recovered) ... ok\ntest_not_attempted_is_retained_with_missing_output (test_experiment.ModalityExperimentTests.test_not_attempted_is_retained_with_missing_output) ... ok\ntest_scoring_failure_keeps_frozen_reference_denominator (test_experiment.ModalityExperimentTests.test_scoring_failure_keeps_frozen_reference_denominator) ... FAIL\n\n======================================================================\nFAIL: test_scoring_failure_keeps_frozen_reference_denominator (test_experiment.ModalityExperimentTests.test_scoring_failure_keeps_frozen_reference_denominator)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/test_experiment.py\", line 49, in test_scoring_failure_keeps_frozen_reference_denominator\n    self.assertEqual(summary[\"native-pdfium\"][\"features\"][\"quantity_value\"][\"reference\"], 8)\nAssertionError: 0 != 8\n\n----------------------------------------------------------------------\nRan 5 tests in 0.009s\n\nFAILED (failures=1)\n"
+  },
+  "final_green": {
+    "chunk_id": "8c48c6",
+    "wall_time_seconds": 0.559462025,
+    "exit_code": 0,
+    "original_token_count": 222,
+    "output": "test_empty_native_completion_has_full_reference_loss (test_experiment.ModalityExperimentTests.test_empty_native_completion_has_full_reference_loss) ... ok\ntest_exact_complete_sixteen_attempt_grid_is_required (test_experiment.ModalityExperimentTests.test_exact_complete_sixteen_attempt_grid_is_required) ... ok\ntest_failed_or_incomplete_output_never_counts_as_recovered (test_experiment.ModalityExperimentTests.test_failed_or_incomplete_output_never_counts_as_recovered) ... ok\ntest_not_attempted_is_retained_with_missing_output (test_experiment.ModalityExperimentTests.test_not_attempted_is_retained_with_missing_output) ... ok\ntest_scoring_failure_keeps_frozen_reference_denominator (test_experiment.ModalityExperimentTests.test_scoring_failure_keeps_frozen_reference_denominator) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nOK\n"
+  },
+  "initial_test_sha256": "66ce97877297dba29ebcb9ce905bb299d3a3719d3c011a42bb1ae731630d3ddc",
+  "initial_red_reason": "New experiment module did not yet exist.",
+  "aggregate_red_reason": "Missing scoring records incorrectly removed the frozen feature denominator (observed 0 instead of 8).",
+  "fix": "Retain complete frozen feature and chronology reference denominators, report unscorable reference counts, and null retention if scoring is incomplete.",
+  "final_tests": 5,
+  "fixture_extractions_in_tests": 0,
+  "ocr_recognizer_calls_in_tests": 0,
+  "empirical_extraction_attempts_before_freeze": 0,
+  "source_render_review": "Viewed native-prose.png and literal-table.png before extraction. Confirmed expected four prose clauses and explicit 3x5 table; no reference/source changes made.",
+  "raw_receipts_preserved": true
+}

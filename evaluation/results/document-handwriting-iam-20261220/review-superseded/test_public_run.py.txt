@@ -1,0 +1,40 @@
+"""Synthetic full-denominator checks for the eight-line public experiment."""
+
+import unittest
+from public_run import LINE_IDS, character_score, require_review, validate_slots
+
+
+class PublicLineTests(unittest.TestCase):
+    def test_exact_eight_slots_cannot_drop_or_duplicate_a_line(self):
+        rows = [{"line_id": line} for line in LINE_IDS]
+        validate_slots(rows)
+        for altered in (rows[:-1], rows[:-1] + [rows[0]], rows + [rows[0]]):
+            with self.assertRaisesRegex(ValueError, "eight"):
+                validate_slots(altered)
+
+    def test_failed_correct_looking_text_gets_no_completed_recovery(self):
+        result = character_score(b"synthetic words", b"synthetic words", False)
+        self.assertEqual(result["reference_characters"], 15)
+        self.assertEqual(result["all_slots_edits"], 15)
+        self.assertIsNone(result["observed_character_edits"])
+        self.assertFalse(result["raw_exact"])
+
+    def test_completed_raw_changes_are_counted_without_repair(self):
+        result = character_score(b"Ab c", b"AB c\n", True)
+        self.assertEqual(result["observed_character_edits"], 2)
+        self.assertEqual(result["reference_characters"], 4)
+
+    def test_missing_or_different_plan_review_cannot_authorise_execution(self):
+        for review in (
+            {},
+            {
+                "decision": "accept_bounded_noncommercial_eight_line_run",
+                "reviewed_plan_sha256": "wrong",
+            },
+        ):
+            with self.assertRaisesRegex(ValueError, "review"):
+                require_review(review, "expected")
+
+
+if __name__ == "__main__":
+    unittest.main()

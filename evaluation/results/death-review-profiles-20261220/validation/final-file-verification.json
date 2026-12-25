@@ -1,0 +1,54 @@
+{
+  "schema_version": "death-review-final-file-verification-1.0",
+  "observed_on": "2026-12-20",
+  "tree_verification": {
+    "checked_remote_commit": "7b5ca625c4df247fb9e1ae95290c1a6b019d1805",
+    "actual_tree": "bda3f82609e8445500c29253916fed22a82658b4",
+    "expected_tree": "bda3f82609e8445500c29253916fed22a82658b4",
+    "tree_matches": true,
+    "files_verified": 49
+  },
+  "checks": [
+    {
+      "command": ".venv/bin/python -m ruff check --no-cache tools/death_review.py tools/death_review_evaluation.py tests/test_death_review.py tests/test_death_review_evaluation.py",
+      "chunk_id": "9a8c64",
+      "wall_time_seconds": 0.016888364,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": ".venv/bin/python -m ruff format --check tools/death_review.py tools/death_review_evaluation.py tests/test_death_review.py tests/test_death_review_evaluation.py",
+      "chunk_id": "3bd81d",
+      "wall_time_seconds": 0.023970404,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "4 files already formatted\n"
+    },
+    {
+      "command": ".venv/bin/ty check tools/death_review.py tools/death_review_evaluation.py tests/test_death_review.py tests/test_death_review_evaluation.py",
+      "chunk_id": "75cd08",
+      "wall_time_seconds": 0.196543798,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": ".venv/bin/basedpyright tools/death_review.py tools/death_review_evaluation.py tests/test_death_review.py tests/test_death_review_evaluation.py",
+      "chunk_id": "1a2db5",
+      "wall_time_seconds": 0.000021882,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "0 errors, 0 warnings, 0 notes\n"
+    }
+  ],
+  "previous_metadata_checks": {
+    "repository_governance": "passed",
+    "gremlins_text_scan": "passed",
+    "scope": "materialised final documentation and artifacts"
+  },
+  "semantic_scope": "Exact files and static checks; no new full test, mutation or clinical qualification implied.",
+  "clinical_qualification": "none",
+  "operational_authority": false,
+  "complete_repository_gate_pass": false
+}
