@@ -1,0 +1,122 @@
+{
+  "schema_version": "document-qualification-panel-empirical-review-1.0",
+  "role": "acceptance",
+  "reviewer": {
+    "class": "independent_ai_engineering_review_agent",
+    "task": "/root/independent_review",
+    "model_revision": null,
+    "model_revision_reason": "Exact served model revision is not exposed.",
+    "implementation_authorship": false,
+    "audit_authorship": true
+  },
+  "date": "2026-12-20",
+  "date_basis": "client task date Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 294,
+  "scope": "Post-hoc raw-text replay of the six retained 13 December development pages, twelve original/derivative pairs; no new extraction or model execution.",
+  "reviewed_core_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+  "input_blobs": {
+    "replay_driver": "953cb729255818870d8fff9710b8b1574fdb7b0a",
+    "replay_tests": "eaec2afcc6588a9af411921a6be272ef3b227c76",
+    "held_plan": "aebf4aa4dda8626303efc41b4435e469bccb534f",
+    "started": "9179e5e72c59b8c321ae47477edc2717b07335bd",
+    "summary": "8ec98b13bf147b21161c37fbba1cade1f7eac3a3",
+    "execution_receipt": "654e5918e6abda344c75d473a1a1de88956be65a",
+    "artifact_index": "beac694680a94c38d39607a96b6a49c3647c360d",
+    "readme": "742a93beac3fee406bd45ee1c40ecb0085fd5c83",
+    "retained_evaluation_helper": "ba7df6948427673d01121394c03edf8e5772dd5f",
+    "retained_historical_evaluation": "2684773d9543f5fe32457bc0a22e11bceb657473",
+    "loss_evaluator": "3ced03637de9e5fdf7f7da1e77e68341f03f31b5",
+    "projection": "69b76d252a1e33261cf730e2f84e4e6e3733372e"
+  },
+  "instructions": [
+    "Review the exact frozen replay harness, tests, plan and all twelve pair receipts without changing implementation or tuning retained inputs.",
+    "Verify complete case/method accounting, raw byte lineage, zero denominators, retained unsupported observations and separation of historical/current resource measurements.",
+    "Determine whether conclusions support only the declared synthetic raw-text view; do not infer clinical-information loss, extraction-model superiority or target-device qualification."
+  ],
+  "method": {
+    "source_review": "Full driver, tests, plan, retained helper, README and execution receipt read; all twelve per-pair result records retrieved by exact Git blob.",
+    "runtime_verification": "Independent stdlib byte/accounting audit executed successfully against the published local artifacts after Git blob verification. It did not call the replay scorer, parser, extractor or model.",
+    "audit_script_git_blob": "c7656dbea59152713ec2aa703b8c9b7c9ea26d4f",
+    "audit_script_suggested_path": "evaluation/results/document-qualification-20261220/panel/acceptance-replay-audit.py",
+    "audit_exit_code": 0,
+    "audit_result": {
+      "status": "passed",
+      "runtime": {
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "artifact_files_verified": 38,
+      "frozen_inputs_verified": 78,
+      "output_inventory_files_verified": 31,
+      "extra_dependency_verified": "tools/workbench.py",
+      "pairs_verified": 12,
+      "source_bytes_match_all_witnesses": true,
+      "per_arm_reconciliation": {
+        "native-pdfium": {
+          "pairs": 6,
+          "reference_annotations": 6,
+          "reference_recognised": 4,
+          "reference_partial": 2,
+          "derived_annotations": 0,
+          "derived_abstained_pages": 6,
+          "derived_unsupported_segments": 21
+        },
+        "docling-500m": {
+          "pairs": 6,
+          "reference_annotations": 6,
+          "reference_recognised": 4,
+          "reference_partial": 2,
+          "derived_annotations": 0,
+          "derived_abstained_pages": 6,
+          "derived_unsupported_segments": 21
+        }
+      },
+      "boundary_tests": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_all_twelve_distinct_case_method_pairs_are_required (test_replay.ReplayBoundaryTests.test_all_twelve_distinct_case_method_pairs_are_required) ... ok\ntest_missing_or_nontext_reference_rejects (test_replay.ReplayBoundaryTests.test_missing_or_nontext_reference_rejects) ... ok\ntest_modified_frozen_input_is_rejected (test_replay.ReplayBoundaryTests.test_modified_frozen_input_is_rejected) ... ok\ntest_reference_field_encoding_preserves_unicode_and_whitespace (test_replay.ReplayBoundaryTests.test_reference_field_encoding_preserves_unicode_and_whitespace) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+      },
+      "scope": "Independent byte/accounting reconciliation and repetition of four author boundary tests; no model, extraction, or replay scoring repeated."
+    },
+    "test_independence": "The four replay boundary tests were authored by the replay author and independently repeated here; they are software checks, not independent document samples."
+  },
+  "findings": [],
+  "verified_observations": [
+    "All 38 indexed artifacts, 78 frozen inputs and 31 output-inventory entries match their stored byte lengths, SHA256 digests and Git blob identities. One additional consumed workbench dependency matches the earlier reviewed baseline blob.",
+    "All twelve case/method pairs are present exactly once with successful comparisons and no acquisition or scoring exception. Every current reference/derivative text matches its standalone raw witness and held plan identity.",
+    "For both arms, all eight D1 feature categories have zero reference and derivative observations on every page. Retention fractions are null and reading-order measurements abstain with no_reference_contexts.",
+    "Every reference has one D2 event annotation; each arm has four recognised and two partial reference clauses. There are zero reference event pairs, so pairwise chronology cannot be assessed.",
+    "Both retained raw derivative arms produce zero event annotations, six abstained pages and twenty-one unsupported-clause segments. Those parser-input negatives remain in full per-pair receipts.",
+    "The historical whitespace-collapse condition separately reports 23 of 23 known slots recovered and seven unknown slots abstained per arm. Its exact frozen evaluation/helper were retained and not altered by this replay.",
+    "Current replay wall/RSS are labelled as one local scoring/admission process and kept separate from the original extraction/inference/postprocessing measurements. No new extraction or model call appears in the reviewed driver."
+  ],
+  "interpretation": {
+    "supported": "A bounded negative observation about compatibility of retained raw line-wrapped text with the unchanged downstream parser, plus confirmation that these fixtures cannot estimate D1-feature retention or pairwise chronology.",
+    "not_supported": [
+      "Clinical-information-loss rates or clinical accuracy.",
+      "Perfect preservation, zero information loss or successful chronology from zero denominators.",
+      "An extraction-quality ranking between native PDFium and Docling, or a reason to run a larger extraction model.",
+      "New independent document samples, public-dataset qualification, scanned/handwritten/table challenge coverage, laptop or free public runner qualification."
+    ],
+    "historical_relationship": "The raw and whitespace-collapse views are different declared conditions. Their results coexist; neither is relabelled as the other.",
+    "missingness_ceiling": "The driver reports failed scoring calls explicitly and flags incomplete comparison denominators. In this exact run all twelve comparisons completed; no unavailable case was dropped from the measured totals."
+  },
+  "disposition": "ACCEPT_WITHIN_DECLARED_RAW_REPLAY_SCOPE",
+  "overall_engineering_gate": "Repository-wide final-source Quality remains a separate gate; not asserted by this receipt.",
+  "disagreement": {
+    "with_implementation_owner": "No unsupported claim or unresolved source disagreement identified within the supplied replay artifacts.",
+    "peer_reviews_seen": false
+  },
+  "abstentions": [
+    "The reviewer did not rerun extraction, model inference or replay scoring and did not independently repeat historical model timings.",
+    "All six pages are visible development material from one author/style family; twelve method pairs do not make twelve independent pages.",
+    "The code and artifact reconciliation do not authenticate source pixels, event truth, clinical accuracy or an exhaustive installed-environment dependency closure."
+  ],
+  "correlated_error_limits": [
+    "The reviewer shares task context and may share a model family with the authors; this is not independent human or clinical validation.",
+    "Both arms are assessed using the same unchanged D1/D2 parsers, so common parser limitations can produce common failures.",
+    "Boundary-test repetition and byte/count reconciliation verify execution records and accounting, not representativeness or model generalisation."
+  ],
+  "historical_records_preserved": true
+}

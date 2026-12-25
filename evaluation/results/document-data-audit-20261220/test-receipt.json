@@ -1,0 +1,25 @@
+{
+  "schema_version": "document-data-audit-test-receipt-1.0",
+  "date": "2026-12-20",
+  "red": {
+    "command": "python3 -m unittest -v test_audit_filelists",
+    "result": "ModuleNotFoundError: No module named 'audit_filelists'",
+    "observed": true
+  },
+  "green": {
+    "command": "python3 -m unittest -v test_audit_filelists",
+    "tests_run": 5,
+    "failures": 0,
+    "errors": 0,
+    "observed": true
+  },
+  "source_sha256": "8dd538db8636193d9381a9b9a79ba47d81f7bbe17d7bade8bbd83336921e511f",
+  "reviewer_independence": "These tests were authored and executed by the dataset-audit implementation agent; independent engineering panel review remains separate.",
+  "scope": [
+    "parent grouping and duplicate denominators",
+    "malformed and wrong-split rows retained",
+    "table/image identity correspondence",
+    "parent overlap counts",
+    "unsupported schema and invalid UTF-8"
+  ]
+}

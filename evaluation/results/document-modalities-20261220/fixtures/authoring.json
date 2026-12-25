@@ -1,0 +1,185 @@
+{
+  "schema_version": "document-modalities-authoring-1.0",
+  "reference": {
+    "path": "reference.json",
+    "bytes": 8506,
+    "sha256": "9d53351235c08bfbb10248917eeb4b10b4c3ab955a4aded0a86062889ffa3b3e"
+  },
+  "author_script": {
+    "path": "author_sources.py",
+    "bytes": 7920,
+    "sha256": "d62ba19f2f95f88051e7a1b32d27a7d1ebdb06fcb16d735bba19461b3a4f4fd2"
+  },
+  "existing_pdf_writer": {
+    "path": "generate_fixture.py",
+    "bytes": 3931,
+    "sha256": "5596d5b428b876547c0777b28d5ce43401252b39b47777f7d4c9fb14e8a3714d"
+  },
+  "files": [
+    {
+      "case_id": "native-prose",
+      "pdf": {
+        "path": "native-prose.pdf",
+        "bytes": 926,
+        "sha256": "930b9d7632c54271d2645b53273e717d8db2974785c444aa8166bcd135bcdcc2"
+      },
+      "png": {
+        "path": "native-prose.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a"
+      },
+      "reference_text_sha256": "553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+      "pdf_to_page": {
+        "scale": 2,
+        "pdf_origin": "bottom-left",
+        "page_origin": "top-left",
+        "page_width": 1024,
+        "page_height": 1024,
+        "rotation": 0,
+        "crop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "image-only",
+      "pdf": {
+        "path": "image-only.pdf",
+        "bytes": 35250,
+        "sha256": "3293e45c80ff072eac079383e03117233f7bd4fac63d887599a25568692ec3e7"
+      },
+      "png": {
+        "path": "image-only.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a"
+      },
+      "reference_text_sha256": "553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+      "pdf_to_page": {
+        "scale": 2,
+        "pdf_origin": "bottom-left",
+        "page_origin": "top-left",
+        "page_width": 1024,
+        "page_height": 1024,
+        "rotation": 0,
+        "crop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "mixed-page",
+      "pdf": {
+        "path": "mixed-page.pdf",
+        "bytes": 18217,
+        "sha256": "02bc9778fbc82c2fff3fc203cc08a36e7edf0d9ce67dcb0915cb1cf2f467f564"
+      },
+      "png": {
+        "path": "mixed-page.png",
+        "bytes": 40057,
+        "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a"
+      },
+      "reference_text_sha256": "553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+      "pdf_to_page": {
+        "scale": 2,
+        "pdf_origin": "bottom-left",
+        "page_origin": "top-left",
+        "page_width": 1024,
+        "page_height": 1024,
+        "rotation": 0,
+        "crop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case_id": "literal-table",
+      "pdf": {
+        "path": "literal-table.pdf",
+        "bytes": 1471,
+        "sha256": "ae5738e2a623db46071416d49e771dcafa5b90b723c79cd6f4be8a21682bd2c6"
+      },
+      "png": {
+        "path": "literal-table.png",
+        "bytes": 46576,
+        "sha256": "3dae5bff6223d6c4a140bd893e45c6774221a69c9d646d94ebfe0ba241ecbb49"
+      },
+      "reference_text_sha256": "d69343b6050f995f2ba56cb288af4703753dc4d1b5c2d9d01cf7a5d2b8cabda5",
+      "pdf_to_page": {
+        "scale": 2,
+        "pdf_origin": "bottom-left",
+        "page_origin": "top-left",
+        "page_width": 1024,
+        "page_height": 1024,
+        "rotation": 0,
+        "crop": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "mixed_source_crop": {
+    "path": "mixed-source-crop.png",
+    "bytes": 19789,
+    "sha256": "9127bed1721e26ffc6cd31809ee50535e42f2982922e8c4e4ae706bfb501c452"
+  },
+  "source_image_embedding": {
+    "image-only": {
+      "parent_page": "native-prose.png",
+      "source_crop_pixels": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pdf_box": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "mixed-page": {
+      "parent_page": "native-prose.png",
+      "source_crop_pixels": [
+        0,
+        260,
+        1024,
+        440
+      ],
+      "pdf_box": [
+        0,
+        292,
+        512,
+        382
+      ],
+      "native_lines": [
+        0,
+        1
+      ],
+      "raster_lines": [
+        2,
+        3
+      ]
+    }
+  },
+  "runtime": {
+    "pypdfium2": "5.13.0",
+    "pdfium": "153.0.7999.0",
+    "pillow": "13.0.0"
+  },
+  "document_extractions": 0,
+  "ocr_recognizer_calls": 0,
+  "docling_vlm_calls": 0
+}

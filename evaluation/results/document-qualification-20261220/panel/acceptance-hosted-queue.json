@@ -1,0 +1,132 @@
+{
+  "schema_version": "document-independent-hosted-observation-acceptance-1.0",
+  "decision": "accept_bounded_queue_observation_only",
+  "reviewed_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/independent_review",
+    "role": "Independent repository-agent acceptance reviewer",
+    "served_model_revision": null
+  },
+  "scope": "Verify retained public workflow-trigger and queue observations, their byte identities, source bindings and conservative interpretation. This is not hosted runtime or model acceptance.",
+  "instructions": [
+    "Read the exact frozen observation receipts and source pins; do not rerun models, extraction, setup or the workflow.",
+    "Distinguish observed trigger/queue state from actual model invocation counts, completed benchmark denominators and platform support.",
+    "Retain unavailable logs and previous preparation reviews; do not waive the full repository gate or infer merge authority."
+  ],
+  "reviewed_inputs": {
+    "source_head": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+    "provisional_merge_commit": "3ec350d725d79985878eda53a6dcd79bff1d57a7",
+    "observation_index_git_blob": "ea6cb22bd1c32a0003cf4840ecfbf8b008f861e3",
+    "summary_git_blob": "e788d1139a62b858487a7e55fd4e26764cf33a89",
+    "preparation_acceptance_git_blob": "cc064e8b27921fe937f2fea9f91c3761bddc200e",
+    "prepared_package_index_git_blob": "e7b7a1c6c2a56232db9dd939787e6abde562db28",
+    "workflow_git_blob": "638bac21322cafcd84e7d05f50448336a6167113",
+    "controller_git_blob": "89a1724fbcbf5225121de10e40985abc2395c927",
+    "protocol_git_blob": "8d5c27e7d213335b89003b70ee8e71553b926201",
+    "prospective_publication_tree": "f359e11b78ccf0d56f60b78ecd14c8aa2a99bf31"
+  },
+  "independent_validation": {
+    "audit_source_git_blob": "af60189f27e5b093abf5d0b0d44f9da7fb9ee3a7",
+    "actual_execution": {
+      "chunk_id": "03ea15",
+      "wall_time_seconds": 0.000029393,
+      "exit_code": 0,
+      "original_token_count": 241,
+      "output": "{\n  \"status\": \"passed\",\n  \"files\": 12,\n  \"bytes\": 181667,\n  \"matching_label_events\": 1,\n  \"matching_workflow_runs\": 1,\n  \"public_same_repo_task_head_bound\": true,\n  \"snapshots\": [\n    {\n      \"snapshot\": 1,\n      \"run_status\": \"queued\",\n      \"job_status\": \"queued\",\n      \"runner_id\": 0,\n      \"steps\": 0,\n      \"artifacts\": 0,\n      \"run_created_at\": \"2026-12-20T13:00:11Z\",\n      \"run_started_at\": \"2026-12-20T13:00:11Z\",\n      \"job_started_at\": \"2026-12-20T13:00:11Z\"\n    },\n    {\n      \"snapshot\": 2,\n      \"run_status\": \"queued\",\n      \"job_status\": \"queued\",\n      \"runner_id\": 0,\n      \"steps\": 0,\n      \"artifacts\": 0,\n      \"run_created_at\": \"2026-12-20T13:00:11Z\",\n      \"run_started_at\": \"2026-12-20T13:00:11Z\",\n      \"job_started_at\": \"2026-12-20T13:00:11Z\"\n    }\n  ],\n  \"logs404_retained\": true,\n  \"actual_model_invocations\": null,\n  \"planned_inference_and_post_slots_pending\": [\n    8,\n    8\n  ],\n  \"no_execution_or_platform_qualification\": true\n}\n"
+    },
+    "indexed_files": 12,
+    "indexed_bytes": 181667,
+    "index_includes_itself": false,
+    "source_bindings": [
+      {
+        "name": "workflow_head",
+        "ref": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+        "path": ".github/workflows/document-modalities-docling.yml",
+        "expected": "638bac21322cafcd84e7d05f50448336a6167113",
+        "observed": "638bac21322cafcd84e7d05f50448336a6167113"
+      },
+      {
+        "name": "workflow_merge",
+        "ref": "3ec350d725d79985878eda53a6dcd79bff1d57a7",
+        "path": ".github/workflows/document-modalities-docling.yml",
+        "expected": "638bac21322cafcd84e7d05f50448336a6167113",
+        "observed": "638bac21322cafcd84e7d05f50448336a6167113"
+      },
+      {
+        "name": "protocol",
+        "ref": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+        "path": "evaluation/results/document-modalities-docling-20261220/protocol.json",
+        "expected": "8d5c27e7d213335b89003b70ee8e71553b926201",
+        "observed": "8d5c27e7d213335b89003b70ee8e71553b926201"
+      },
+      {
+        "name": "controller",
+        "ref": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+        "path": "evaluation/results/document-modalities-docling-20261220/hosted.py",
+        "expected": "89a1724fbcbf5225121de10e40985abc2395c927",
+        "observed": "89a1724fbcbf5225121de10e40985abc2395c927"
+      }
+    ],
+    "all_source_bindings_matched": true,
+    "retained_index_and_all_12_artifacts_match_prospective_tree": true,
+    "new_model_ocr_extraction_calls": 0,
+    "workflow_mutations": 0
+  },
+  "findings": [
+    {
+      "id": "Q1",
+      "severity": "information",
+      "disposition": "accepted_with_explicit_scope",
+      "finding": "One dedicated label event and one matching exact-head workflow run are present in the retained public-repository API responses. Both snapshots have run/job status queued, runner_id zero, no job steps and no artifacts."
+    },
+    {
+      "id": "Q2",
+      "severity": "information",
+      "disposition": "correctly_unobserved",
+      "finding": "The populated API run_started_at/job.started_at equal creation time while status remains queued. They do not establish child execution or usable benchmark latency. Actual model invocations remain null; observed invocations are zero."
+    },
+    {
+      "id": "Q3",
+      "severity": "information",
+      "disposition": "retained_negative",
+      "finding": "The one log fetch returned 404 BlobNotFound. The complete serialized connector error is retained and does not establish queue cause, billing state, runner capacity or model failure."
+    }
+  ],
+  "accepted_observation": {
+    "window_utc": {
+      "first": "2026-12-20 13:01:22 UTC",
+      "final": "2026-12-20 13:03:43 UTC"
+    },
+    "run_id": 50628358310,
+    "run_attempt": 1,
+    "job_id": 156221320384,
+    "label_event_id": 40020620058,
+    "observed_model_invocations": 0,
+    "actual_model_invocations": null,
+    "planned_pending_inference_slots": 8,
+    "planned_pending_strict_post_slots": 8,
+    "scored_slots": 0,
+    "extraction_fidelity": null,
+    "downstream_loss": null,
+    "latency_memory_throughput": null,
+    "hosted_runtime_qualified": false,
+    "laptop_qualified": false
+  },
+  "abstentions": [
+    "No live state after the frozen final observation is certified.",
+    "No runner setup, dependency acquisition, model inference, postprocessing, artifact retention during execution or runtime success is observed.",
+    "Pending slots are not measured extraction failures and receive no accuracy credit or error rate.",
+    "No cause for the queue/log absence is inferred.",
+    "No full-suite gate, clinical capability, supported-laptop/public-CPU qualification, merge, integration or release approval is granted."
+  ],
+  "correlated_error_limits": [
+    "The observer and reviewer share the repository-agent system and task context; separate agent authorship does not establish independent human review.",
+    "API captures were collected by the qualification author. The reviewer independently checked their retained exact bytes and internal consistency, and fetched the source files at immutable head/merge refs; this is not a second independent capture of queue timing.",
+    "The source protocol remains one visible synthetic content family with repeated/duplicate images. Preparation and queue evidence cannot establish model generalization."
+  ],
+  "remaining_open_blockers": [
+    "Hosted runtime outputs and exact installed/model receipts have not been observed.",
+    "The full repository quality gate remains red under its separate retained receipt."
+  ]
+}

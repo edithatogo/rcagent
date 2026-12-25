@@ -1,0 +1,32 @@
+{
+  "schema_version": "independent-table-test-attempt-1.0",
+  "role": "acceptance",
+  "reviewed_commit": "6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+  "source_git_blob_sha": "bb05013d085d6d0181169a0ba94fa896ba7d6db0",
+  "test_git_blob_sha": "636823ef453e712c9559a7015c1902472a6dfd4c",
+  "planned_command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--import-mode=importlib",
+    "tests/test_doclang_table_projection.py"
+  ],
+  "planned_test_cases": 42,
+  "scope": "Copied task-owned source snapshot; no shared source changes.",
+  "execution_observation": "Outer executor script returned a running session and no output. No inner pytest startup, test result or completion was observed before environment reconnection.",
+  "command_timeout_seconds_requested": 60,
+  "timeout_enforcement_observed": false,
+  "outcome": "unobserved",
+  "tests_passed": null,
+  "tests_failed": null,
+  "disposition": "not_acceptance_evidence",
+  "retained_red_receipt": "a25e310d3a44d585cbc415fd766c538a1baa6676",
+  "limitations": [
+    "This is an attempted verification record, not an executed test claim.",
+    "The earlier two independent RED probes have a separate actual completed receipt."
+  ],
+  "final_outcome": "executor_session_lost_during_recovery",
+  "final_error": "exec-server transport disconnected; executor key changed during session recovery",
+  "result_recovered": false
+}

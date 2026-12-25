@@ -1,0 +1,88 @@
+{
+  "schema_version": "document-loss-replay-execution-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "source_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+  "replay_source_git_blob": "953cb729255818870d8fff9710b8b1574fdb7b0a",
+  "replay_source_sha256": "e5695e1437a43ac30405259831cb43aeda720354abde8db3dcdfbc3b175d8da3",
+  "evaluator_git_blob": "3ced03637de9e5fdf7f7da1e77e68341f03f31b5",
+  "projection_git_blob": "69b76d252a1e33261cf730e2f84e4e6e3733372e",
+  "plan": {
+    "path": "plan.json",
+    "git_blob_sha": "aebf4aa4dda8626303efc41b4435e469bccb534f",
+    "sha256": "f7b0ac94112342b67e7a5d851dbd1e5764d712c1c9e97ef7d8d5a11c3af73295",
+    "prepared_at_utc": "2026-12-20T12:00:10.625874+00:00",
+    "git_blob_created_before_scoring": true,
+    "input_artifacts": 78,
+    "pairs": 12
+  },
+  "boundary_tests": {
+    "source": "test_replay.py",
+    "git_blob_sha": "eaec2afcc6588a9af411921a6be272ef3b227c76",
+    "red_receipt": "preparation-interruption.json",
+    "green_observed": true,
+    "command": "PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/8cc474556c72/rcagent/.venv/bin/python -m unittest -v test_replay",
+    "exit_code": 0,
+    "stdout_stderr": "test_all_twelve_distinct_case_method_pairs_are_required (test_replay.ReplayBoundaryTests.test_all_twelve_distinct_case_method_pairs_are_required) ... ok\ntest_missing_or_nontext_reference_rejects (test_replay.ReplayBoundaryTests.test_missing_or_nontext_reference_rejects) ... ok\ntest_modified_frozen_input_is_rejected (test_replay.ReplayBoundaryTests.test_modified_frozen_input_is_rejected) ... ok\ntest_reference_field_encoding_preserves_unicode_and_whitespace (test_replay.ReplayBoundaryTests.test_reference_field_encoding_preserves_unicode_and_whitespace) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n",
+    "tests": 4
+  },
+  "replay": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python evaluation/results/document-loss-replay-20261220/replay.py run --plan evaluation/results/document-loss-replay-20261220/plan.json --plan-sha256 f7b0ac94112342b67e7a5d851dbd1e5764d712c1c9e97ef7d8d5a11c3af73295 --output-dir evaluation/results/document-loss-replay-20261220/observed",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-20T12:00:25.690866+00:00",
+    "summary_git_blob_sha": "8ec98b13bf147b21161c37fbba1cade1f7eac3a3",
+    "summary_sha256": "0b94630964c550f5c39d2b7079a06e7f520464f47c4e934b9b7904f9440a3951",
+    "planned_pairs": 12,
+    "pair_records": 12,
+    "successful_comparison_calls": 12,
+    "acquisition_errors": 0,
+    "scoring_errors": 0,
+    "inputs_unchanged_after": true
+  },
+  "current_scoring_measurements": {
+    "runtime": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "executable": "/workspace/scratch/8cc474556c72/rcagent/.venv/bin/python",
+      "executable_identity": {
+        "bytes": 13363368,
+        "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+        "git_blob_sha": "fc1b02c448b9d7b4e425bb1b33437054a674e437"
+      },
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "jsonschema": "4.26.0"
+    },
+    "elapsed_seconds": 0.153548654999895,
+    "scoring_seconds": 0.012320786000373118,
+    "admission_projection_seconds": 0.006664848000582424,
+    "peak_process_rss_bytes": 44613632,
+    "scope": "One local replay process; timings are scoring/admission only, never extraction or target-device qualification. Total starts after preflight input verification and includes helper imports/output writing."
+  },
+  "interpretation": {
+    "reference_support": "All eight D1 feature categories have zero reference observations on every page. All retention fractions are null. The fixture's Z-suffix clocks are outside D1 recognition; quantities/units are not challenged.",
+    "pairwise_chronology": "Every reference has one annotated event and zero event pairs. Pairwise retention is null, not perfect.",
+    "linkage_counts_per_arm": {
+      "reference_pages": 6,
+      "reference_recognised_clauses": 4,
+      "reference_partial_clauses": 2,
+      "reference_event_annotations": 6,
+      "derived_pages": 6,
+      "derived_abstained_pages": 6,
+      "derived_unsupported_clause_segments": 21,
+      "derived_event_annotations": 0
+    },
+    "raw_text": "Neither retained raw method matches the single-paragraph reference bytes on any page. The raw native CRLF and Docling projected LF boundaries are retained.",
+    "historical_relationship": "The historical whitespace-collapse condition recovered 23/23 known slots and abstained on 7 unknown slots. It remains unchanged. The new unnormalised condition exposes an input-contract limitation, not a new failure of the historical normalized experiment or evidence for a larger model."
+  },
+  "new_samples": 0,
+  "new_document_extractions": 0,
+  "new_model_calls": 0,
+  "clinical_records": 0,
+  "independence": "This replay and its boundary tests were authored and executed by the dataset-audit agent. Independent evidence/acceptance review remains separate.",
+  "limits": [
+    "Same six visible pages from one authored family; post-hoc evaluation with prior outcomes known.",
+    "Zero D1 and chronology denominators cannot support a no-loss, perfect-retention or clinical-accuracy claim.",
+    "Current scoring wall/RSS are local replay observations; historical extraction/inference/postprocessing resources remain separately labelled.",
+    "No normalization, source alteration, model/inference call, new public payload, private clinical record or target-device qualification.",
+    "The initial executor interruption is retained. A later oversized evidence-export read was truncated before JSON decoding; the completed replay was not rerun. Smaller reads preserved exact Git blob identities."
+  ]
+}
