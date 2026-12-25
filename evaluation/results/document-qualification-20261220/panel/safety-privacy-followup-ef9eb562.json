@@ -1,0 +1,152 @@
+{
+  "schema_version": "document-qualification-agent-review-supplement-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "role": "safety_privacy_rights",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "class": "repository_agent_panel",
+    "model_revision": null,
+    "model_revision_status": "not_exposed",
+    "human_independence": false
+  },
+  "repository": "edithatogo/rcagent",
+  "pull_request": 294,
+  "base_reviewed_commit": "6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+  "reviewed_commit": "ef9eb56235d0f7db32da60d89443b272228b8697",
+  "original_review": {
+    "path": "evaluation/results/document-qualification-20261220/panel/safety-privacy.json",
+    "git_blob_sha": "4c88ab71f19d3f7b19cee901898793887d5c323b",
+    "verified_unchanged": true
+  },
+  "instructions": "Review the exact delta: A1/A2 counter/order fixes, formatted projection/tests and the 200-pass receipt, original panel/RED receipts, focused workflow probe and grounding coverage. Preserve audit/review history and do not mark DE03-DE06 complete.",
+  "changed_inputs": [
+    {
+      "path": ".github/workflows/document-evidence-qualification.yml",
+      "git_blob_sha": "f8c3e851c45f19239ad69da68d482567115bcdaf"
+    },
+    {
+      "path": "evaluation/results/doclang-tables-20261220/test-receipt.json",
+      "git_blob_sha": "96659d15caf152ebe3d53bc33e23911d36372086"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/panel/acceptance-red-execution.json",
+      "git_blob_sha": "a25e310d3a44d585cbc415fd766c538a1baa6676"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/panel/acceptance.json",
+      "git_blob_sha": "723a701302252d53292e1ad3cef8c757760b192a"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/panel/evidence-integrity.json",
+      "git_blob_sha": "de00d6abb98d674dd6fdce22fa611fc25c127119"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/panel/independent_acceptance_probe.py",
+      "git_blob_sha": "a11397bda03d38b62c00d56ddfca0d508393c284"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/panel/safety-privacy.json",
+      "git_blob_sha": "4c88ab71f19d3f7b19cee901898793887d5c323b"
+    },
+    {
+      "path": "tests/test_doclang_table_projection.py",
+      "git_blob_sha": "0e8e97f70aa0108c7a6cb9c8a702a4deb71facb2"
+    },
+    {
+      "path": "tests/test_document_information_loss.py",
+      "git_blob_sha": "d5e95fdc8d642b34bae6e77107f27dca11a2def0"
+    },
+    {
+      "path": "tools/doclang_projection.py",
+      "git_blob_sha": "69b76d252a1e33261cf730e2f84e4e6e3733372e"
+    },
+    {
+      "path": "tools/document_information_loss.py",
+      "git_blob_sha": "f48d9fe71e2defa195b545d19f477a4f91727a4f"
+    }
+  ],
+  "method": "Static exact-commit GitHub reads and base/head comparison. No test, inference, download or new dependency execution by this reviewer during this supplement.",
+  "authorship_disclosure": "This reviewer authored the unchanged document-data-audit-20261220 subtree. Its independent code/count/provenance review belongs to other panel roles. This supplement does not convert self-review into independence.",
+  "findings": [],
+  "blocking_findings_count": 0,
+  "delta_assessment": [
+    {
+      "id": "SPS1",
+      "scope": "A1 / introduced chronology",
+      "assessment": "The revised control flow examines supported derivative pairs even when the reference pair set is empty. It retains no_reference_pairs status and counts introduced pairs. Ambiguous identities and unavailable derivative linkage now expose introduced_pairs=null rather than measured zero.",
+      "disposition": "Statically addresses the identified measurement-safety concern. Actual exact-source green regression and acceptance disposition remain separate."
+    },
+    {
+      "id": "SPS2",
+      "scope": "A2 / context order",
+      "assessment": "Reading order is reported only when D1 context-signature multisets are equal. Content changes, missing reference contexts and unavailable derivative contexts return null with a distinct reason. The basis is explicitly unchanged_D1_context_signatures.",
+      "disposition": "Statically addresses content/order conflation without inferring alignment or changing D1/D2."
+    },
+    {
+      "id": "SPS3",
+      "scope": "Table implementation and local test receipt",
+      "assessment": "The projection delta is formatting; combined assertions were split without dropping their conditions. The new receipt binds projection blob 69b76d252a1e33261cf730e2f84e4e6e3733372e and table-test blob 0e8e97f70aa0108c7a6cb9c8a702a4deb71facb2, matching the reviewed source.",
+      "limits": "The recorded 200 passed tests and 99.07 percent branch-enabled projection coverage are local implementation verification supplied by their author. They are not 200 document examples, new loss-evaluator green evidence, extraction metrics, native deserialization, model calls, target-device or clinical qualification."
+    },
+    {
+      "id": "SPS4",
+      "scope": "Focused public workflow and probe",
+      "assessment": "The added probe uses authored synthetic strings and the existing in-memory evaluator. It imports from the checked-out repository, invokes two unittest assertions and introduces no model/download/private-data path. Adding unchanged document_grounding tests broadens the focused test seam. Metadata-test wording no longer implies reviewer independence.",
+      "limits": "The public/same-repository/task-branch restrictions, contents:read permission, pinned Actions, locked dependencies, timeout and named JUnit artifact remain unchanged. The separately run unittest probe is covered by job status/logs; it is not included in the pytest JUnit file."
+    },
+    {
+      "id": "SPS5",
+      "scope": "Historical negative and panel receipts",
+      "assessment": "All three original panel records retain their old reviewed-source identity and original HOLD/changes-requested/abstention statements. The original safety receipt is byte-for-byte unchanged. The separate acceptance RED receipt records both actual failures against the original source; it does not relabel the failing source as green.",
+      "limits": "Peer submissions have now been read for this follow-up. The original review's statement that peer submissions had not yet been seen remains historical."
+    },
+    {
+      "id": "SPS6",
+      "scope": "Rights/privacy/qualification delta",
+      "assessment": "No data-audit source or receipt, dataset licence, payload admission, document/model runtime, dependency lock, privacy/quality gate or clinical authority changes occur in this delta. Synthetic/public-metadata limits continue. No new static privacy or rights blocker was found.",
+      "limits": "The returned synthetic label remains a caller contract rather than automatic private-data detection. The original safety review's qualification abstentions remain in force."
+    }
+  ],
+  "hosted_state_observed": {
+    "query_commit": "ef9eb56235d0f7db32da60d89443b272228b8697",
+    "focused": {
+      "run_id": 50621301259,
+      "status": "queued",
+      "conclusion": null
+    },
+    "quality": {
+      "run_id": 50621301936,
+      "status": "pending",
+      "conclusion": null
+    },
+    "privacy": {
+      "run_id": 50621301335,
+      "status": "queued",
+      "conclusion": null
+    },
+    "scope": "Live snapshot at review; no hosted success inferred."
+  },
+  "disagreement": "No disagreement with the direction of the A1/A2 fixes. This role does not override the separate acceptance/evidence-integrity findings or their exact-source closure requirements.",
+  "continuing_abstentions": [
+    "Independent authorship review of this reviewer's unchanged dataset audit.",
+    "Actual green execution of the corrected loss evaluator and acceptance probe.",
+    "Full Quality/hosted success or branch-protection verification.",
+    "Pinned Docling/deserializer, OCR/model fidelity or extraction-induced corpus measurements.",
+    "Laptop/free-public-runner resource qualification, handwriting/scanned/mixed-layout empirical capability.",
+    "Unseen-model contamination clearance, new source-document rights admission or clinical accuracy.",
+    "Human independence, clinical/legal/regulatory authority, merge/integration/release/pruning authority."
+  ],
+  "recommendation": "No new static blocking finding for the bounded synthetic/public-metadata delta. Retain original findings and this supplement; complete exact-source acceptance and actual required gates separately.",
+  "DE03_DE06_complete": false,
+  "correlation_limit": "Same repository/task context and potentially shared model family; this is agent review, not statistically independent evidence or human review.",
+  "reconciliation_proposal": {
+    "plan_path": "conductor/tracks/document-evidence_20261202/plan.md",
+    "plan_git_blob_sha": "51c5381661e83234f0c85214b26e72143fc654e5",
+    "metadata_path": "conductor/tracks/document-evidence_20261202/metadata.json",
+    "metadata_git_blob_sha": "c66a7df802b646c46d41d35211dcb5fdc6cd8b48",
+    "status": "Both files remain unchanged at the reviewed commit; proposal only.",
+    "plan_addition": "The 20 December bounded engineering increment in PR #294 adds opt-in literal-table projection and a downstream information-retention evaluator composed from unchanged D1/linkage/D2. A local 200-test table/projection/grounding receipt is separate from document extraction and from the corrected loss evaluator's acceptance checks. The complete pinned PubTables filelist audit measures source-ID split overlap only; no original table/OCR/retrieval payload or new model is admitted. Preserve all original panel findings and subsequent exact-source dispositions. DE03, DE04 and DE06 remain partial; DE05 remains conditional. Runtime/reference-page coverage, actual public payload evaluation and repeated laptop/free-public-CPU extraction measurements remain open.",
+    "metadata_guidance": "Append a separate engineering_increment_20261220 verification object with PR/source/receipt identities, zero new model calls and clinical records, bounded local software checks, metadata-only audit scope and actual current hosted/panel status. Preserve the earlier empirical increment, completed_work_packages=[DE01,DE02], partial DE03/DE04/DE06 and zero qualified capabilities. Do not aggregate software-test counts as document or model-attempt denominators."
+  }
+}

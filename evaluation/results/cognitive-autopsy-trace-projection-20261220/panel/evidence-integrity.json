@@ -1,0 +1,78 @@
+{
+  "schema_version": "caw16-trace-projection-evidence-integrity-review-1.0",
+  "review_id": "caw16-ei-20261220-final",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 306,
+  "reviewed_revision": "9fb9213faf951850cee062674bf073d7832df1b2",
+  "reviewed_tree": "a9f0b17026e18b0b423763940d19ee5a028044b4",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "reviewer": {
+    "role": "evidence_integrity",
+    "class": "agent",
+    "identity": "/root/support",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "authorship_disclosure": "Authored separate CAW09 support and CAW12 compartment consumers; no CAW16 authorship. Shared parent context/model class can correlate errors."
+  },
+  "instructions": "Inspect canonical evidence retention, exact source and annotation bindings, complete denominators, uncertainty/order eligibility, explicit projection losses and declared versus executed capability. Do not edit code or run protected studies.",
+  "input_blobs": {
+    "tools/cognitive_autopsy_trace_projection.py": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+    "tests/test_cognitive_autopsy_trace_projection.py": "d24b632fdfe396cd9496654d5b7ba56489e346e5",
+    "conductor/research/cognitive-autopsy/caw16-trace-projection-contract.md": "806da55f661f0a229a5b4cadc780ade0d369e968",
+    "evaluation/results/cognitive-autopsy-trace-projection-20261220/strict-validation.json": "acf558a270912e6715229062c5bf39e1213249e9"
+  },
+  "method": [
+    "Read the entire original production source, focused tests, contract and validation receipt at86b5f6a2545d29032eaf55e3b6310ecbfd929c29.",
+    "Read exact final source and strict validation; exact string comparison confirms only the three enumerated TypeGuard-before-native-type reorderings from original3680dd source.",
+    "Traced public D3 reuse, view/event binding admission, all-pairs eligibility, retained ledger/counts, no timestamp assignment and no engine execution claims."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "observations": [
+    "A separately supplied bounded manifest must bind the recomputed recipient/cutoff D3 view and exactly every admitted event. Missing, duplicate, extra or changed bindings reject; annotations remain explicitly caller declarations.",
+    "The canonical D3 packet remains intact. Unknown event/recording times and recipient availability do not become invented point timestamps; ordering can be complete through source-linked precedence alone.",
+    "A projection requires nonempty consistent D3 chronology, a single asserted activity per event and a strict before/after relation for every pair. Unknown, tied, ambiguous and inconsistent order cannot be converted into one allegedly observed sequence.",
+    "An unsupported or empty trace retains planned_trace_count=1 and all source/annotation ledger entries, with projected_events=0 and no alignment/conformance observation. An empty filtered collection is not perfect fitness.",
+    "The alignment projection explicitly lists information omitted by a plain sequence while preserving the source record and annotations in controller evidence. A projection fingerprint binds its source view and frozen declaration, not the truth of those declarations.",
+    "No source parsing, graph/order algorithm, serializer, model runner, process engine or dependency was added. The receipt always declares zero engine attempts, no runtime qualification and no admitted normative model."
+  ],
+  "comparison": {
+    "equal": true,
+    "old_blob": "3680dd243040a970b95568105151eaf379a24016",
+    "new_blob": "f40c7977a605010974d227340a8fcaa1c7f0bf3b",
+    "method": "Exact string equality after the three enumerated existing guard-order substitutions."
+  },
+  "execution_evidence": {
+    "reviewer_executed_tests": false,
+    "reviewer_observed_exact_source_comparison": true,
+    "author_observed": {
+      "tests_passed": 28,
+      "seconds": 1.44,
+      "combined_coverage_percent": 98.34710743801652,
+      "basedpyright_version": "1.40.2",
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "strict_seconds": 3.732,
+      "ruff": 0,
+      "format": 0,
+      "ty": 0,
+      "bandit": 0,
+      "vulture": 0
+    },
+    "attribution": "Runtime results were read from the author's exact-source receipt, not independently rerun by this reviewer."
+  },
+  "abstentions": [
+    "No independent verification of clinical event occurrence, activity semantics, normative process validity, historical freezing or human annotation agreement.",
+    "The plain activity-sequence eligibility adapter does not establish Rust4PM uncertain-input conformance, installed artifact provenance, licence admission, engine resource behaviour or serialization round-trip fidelity.",
+    "Upstream API capability conclusions were inspected as contract claims; this reviewer did not install or execute Rust4PM and does not certify every upstream component.",
+    "Current-head full hosted/receiving gates and empirical process experiments remain separate; no model/clinical/full repository pass is inferred."
+  ],
+  "disposition": "No source-level evidence-integrity finding in the bounded canonical-packet/ordered-activity projection scope. Scoped static acceptance at the listed final blobs; runtime results separately attributed and scientific/receiving prerequisites remain explicit.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/support",
+    "cryptographic_signature": false
+  }
+}

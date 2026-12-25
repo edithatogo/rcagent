@@ -1,0 +1,54 @@
+{
+  "schema_version": "track12-final-agent-panel-1.0",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 293,
+  "reviewed_source_head": "07badbe55968ed7036eb813b2d5c2889f797a485",
+  "source_blobs": {
+    "tools/cognitive_autopsy_scoring.py": "4a432f68e2b3062780a7e7f20bbcab63cddafcbf",
+    "tests/test_cognitive_autopsy_scoring.py": "2984fb0984f4dc1d3cffc0890f5919a097369ec1"
+  },
+  "author": "/root/scoring",
+  "roles": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root",
+      "receipt": "acceptance-typing.json",
+      "blob_sha": "8337d55cf0f37b11ff05fd3a79eaa63bd6d916cc"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/support",
+      "receipt": "evidence-integrity-typing.json",
+      "blob_sha": "a5476b4e0cf53900fc4b41ba96dc5a0b29ebc40f"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/dataset_admission",
+      "receipt": "safety-privacy-typing.json",
+      "blob_sha": "de71da47c5ec0f7d475bb228a2ded908541a2be3"
+    }
+  ],
+  "original_panel": "panel.json",
+  "all_three_roles_completed": true,
+  "new_unresolved_source_findings": [],
+  "prior_findings": "Visible source witness, distinct material categories and verifier non-support target fixed and re-reviewed. Strict narrowing diagnostics fixed without weakening checks.",
+  "tests": {
+    "observer": "/root/scoring",
+    "passed": 54,
+    "seconds": 2.78,
+    "combined_coverage_percent": 94.11764705882354,
+    "strict_errors": 0,
+    "strict_warnings": 0,
+    "strict_files": 2,
+    "strict_seconds": 4.914
+  },
+  "independent_human_review": false,
+  "model_revision": "not_exposed",
+  "disagreement": [],
+  "limitations": [
+    "Agent review may share correlated errors.",
+    "No matched empirical generator/verifier model study or independent clinical reference qualification.",
+    "No full repository suite or current-head hosted receiving pass inferred."
+  ],
+  "disposition": "All three scoped agent reviews and focused/scoped strict engineering checks complete. Required full current-head receiving and scientific prerequisites remain open. No merge, integration or clinical authorisation."
+}

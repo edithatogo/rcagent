@@ -1,0 +1,251 @@
+{
+  "schema_version": "caw12-strict-final-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/support",
+  "parent_revision": "cfb0688523d663100a27bc88905c2924391fd442",
+  "source": {
+    "path": "tools/cognitive_autopsy_compartments.py",
+    "blob_sha": "c72473a2f982553cacf1fdf06a606d505f32ecea",
+    "sha256": "71100e603d22525d01c6305a4ea955580b06ead183f04b53b9c715afe9170d2e"
+  },
+  "tests": {
+    "path": "tests/test_cognitive_autopsy_compartments.py",
+    "blob_sha": "6ab504c3a21be5bb1e3bd8d68d6571e70f934acd",
+    "sha256": "abe9c31287ae154c7838fc14c00007e8988ae41e9cde36fadcb1d7e88e4dd708"
+  },
+  "changes": [
+    "Check isinstance before exact builtin str identity to preserve existing cutoff admission and satisfy strict narrowing.",
+    "Annotate the existing malformed-manifest mutation tuple with JsonObject; no acceptance assertion or production admission was removed."
+  ],
+  "configuration_changed": false,
+  "dependencies_changed": false,
+  "zero_debt_policy_waived": false,
+  "coverage_threshold_percent": 90,
+  "environment": {
+    "python": "3.12.16",
+    "working_directory": "/tmp/rcagent-compartments",
+    "python_path": "/workspace/scratch/51363720efb5/venv/bin/python",
+    "versions": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "hypothesis": "6.170.28",
+      "coverage": "7.15.2",
+      "ruff": "0.17.4",
+      "ty": "0.0.108",
+      "bandit": "1.9.4",
+      "vulture": "2.16",
+      "jsonschema": "4.26.0"
+    },
+    "basedpyright": "1.40.2",
+    "dependency_scope": "Small validation environment; full locked-workspace sync and full-repository suite are not claimed."
+  },
+  "strict_red": {
+    "source_blob": "b463060d90b11bcaf91a3eb986a1350886b5e55c",
+    "test_blob": "dddd7d2df623f592b76af4195ae0e5a6fb96b8ed",
+    "command": "\"$CODEX_PRIMARY_RUNTIME_NODE\" --max-old-space-size=512 /workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python --project pyproject.toml tools/cognitive_autopsy_compartments.py tests/test_cognitive_autopsy_compartments.py --outputjson",
+    "result": {
+      "chunk_id": "e7beb0",
+      "wall_time_seconds": 0.000025793,
+      "exit_code": 1,
+      "original_token_count": 518,
+      "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797768749185\",\n    \"generalDiagnostics\": [\n        {\n            \"file\": \"/tmp/rcagent-compartments/tests/test_cognitive_autopsy_compartments.py\",\n            \"severity\": \"error\",\n            \"message\": \"Type of \\\"mutation\\\" is partially unknown\\n  Type of \\\"mutation\\\" is \\\"dict[str, str] | dict[str, list[Unknown]]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 301,\n                    \"character\": 8\n                },\n                \"end\": {\n                    \"line\": 301,\n                    \"character\": 16\n                }\n            },\n            \"rule\": \"reportUnknownVariableType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-compartments/tests/test_cognitive_autopsy_compartments.py\",\n            \"severity\": \"error\",\n            \"message\": \"Argument type is partially unknown\\n  Argument corresponds to parameter \\\"m\\\" in function \\\"update\\\"\\n  Argument type is \\\"dict[str, str] | dict[str, list[Unknown]]\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 307,\n                    \"character\": 24\n                },\n                \"end\": {\n                    \"line\": 307,\n                    \"character\": 32\n                }\n            },\n            \"rule\": \"reportUnknownArgumentType\"\n        },\n        {\n            \"file\": \"/tmp/rcagent-compartments/tools/cognitive_autopsy_compartments.py\",\n            \"severity\": \"error\",\n            \"message\": \"Unnecessary isinstance call; \\\"str\\\" is always an instance of \\\"str\\\"\",\n            \"range\": {\n                \"start\": {\n                    \"line\": 126,\n                    \"character\": 19\n                },\n                \"end\": {\n                    \"line\": 126,\n                    \"character\": 42\n                }\n            },\n            \"rule\": \"reportUnnecessaryIsInstance\"\n        }\n    ],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 3,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 4.938\n    }\n}\n"
+    },
+    "diagnostics": {
+      "version": "1.40.2",
+      "time": "1797768749185",
+      "generalDiagnostics": [
+        {
+          "file": "/tmp/rcagent-compartments/tests/test_cognitive_autopsy_compartments.py",
+          "severity": "error",
+          "message": "Type of \"mutation\" is partially unknown\n  Type of \"mutation\" is \"dict[str, str] | dict[str, list[Unknown]]\"",
+          "range": {
+            "start": {
+              "line": 301,
+              "character": 8
+            },
+            "end": {
+              "line": 301,
+              "character": 16
+            }
+          },
+          "rule": "reportUnknownVariableType"
+        },
+        {
+          "file": "/tmp/rcagent-compartments/tests/test_cognitive_autopsy_compartments.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"m\" in function \"update\"\n  Argument type is \"dict[str, str] | dict[str, list[Unknown]]\"",
+          "range": {
+            "start": {
+              "line": 307,
+              "character": 24
+            },
+            "end": {
+              "line": 307,
+              "character": 32
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        },
+        {
+          "file": "/tmp/rcagent-compartments/tools/cognitive_autopsy_compartments.py",
+          "severity": "error",
+          "message": "Unnecessary isinstance call; \"str\" is always an instance of \"str\"",
+          "range": {
+            "start": {
+              "line": 126,
+              "character": 19
+            },
+            "end": {
+              "line": 126,
+              "character": 42
+            }
+          },
+          "rule": "reportUnnecessaryIsInstance"
+        }
+      ],
+      "summary": {
+        "filesAnalyzed": 2,
+        "errorCount": 3,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 4.938
+      }
+    }
+  },
+  "focused": {
+    "result": {
+      "chunk_id": "cdab21",
+      "wall_time_seconds": 4.479989848,
+      "exit_code": 0,
+      "original_token_count": 379,
+      "output": ".....................                                                    [100%]\n=============================== warnings summary ===============================\n../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                      Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------------\ntools/cognitive_autopsy_compartments.py     101      4     34      4    94%   26, 32, 40, 99\n-------------------------------------------------------------------------------------\nTOTAL                                       101      4     34      4    94%\nCoverage JSON written to file /tmp/caw12-typing-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 94.07%\n21 passed, 1 warning in 20.25s\n"
+    },
+    "passed": 21,
+    "failed": 0,
+    "seconds": 20.25,
+    "coverage": {
+      "covered_lines": 97,
+      "num_statements": 101,
+      "percent_covered": 94.07407407407408,
+      "percent_covered_display": "94",
+      "missing_lines": 4,
+      "excluded_lines": 0,
+      "percent_statements_covered": 96.03960396039604,
+      "percent_statements_covered_display": "96",
+      "num_branches": 34,
+      "num_partial_branches": 4,
+      "covered_branches": 30,
+      "missing_branches": 4,
+      "percent_branches_covered": 88.23529411764706,
+      "percent_branches_covered_display": "88"
+    },
+    "full_coverage_json": "coverage-typing-final.json",
+    "command": "COVERAGE_FILE=/tmp/caw12-typing-coverage PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw12-hypothesis /workspace/scratch/51363720efb5/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_cognitive_autopsy_compartments.py --cov=tools.cognitive_autopsy_compartments --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw12-typing-coverage.json",
+    "warning": "One inherited anyio pytest-plugin CallSpec2 deprecation warning."
+  },
+  "checks": {
+    "ruff": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff check tools/cognitive_autopsy_compartments.py tests/test_cognitive_autopsy_compartments.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "dd3268",
+        "wall_time_seconds": 0.000062857,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "All checks passed!\n"
+      }
+    },
+    "format": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ruff format --check tools/cognitive_autopsy_compartments.py tests/test_cognitive_autopsy_compartments.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "041497",
+        "wall_time_seconds": 0.000038763,
+        "exit_code": 0,
+        "original_token_count": 7,
+        "output": "2 files already formatted\n"
+      }
+    },
+    "bandit": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/bandit -q -c pyproject.toml tools/cognitive_autopsy_compartments.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "7ddd8b",
+        "wall_time_seconds": 0.353100101,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "vulture": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/vulture --min-confidence 80 tools/cognitive_autopsy_compartments.py tests/test_cognitive_autopsy_compartments.py",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "05be60",
+        "wall_time_seconds": 0.042265488,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "ty": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_compartments.py tests/test_cognitive_autopsy_compartments.py",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "ce1ace",
+          "wall_time_seconds": 1.001406911,
+          "session_id": 17124,
+          "original_token_count": 5,
+          "output": "All checks passed!\n"
+        }
+      },
+      "completion": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "5e56e9",
+          "wall_time_seconds": 0.000030571,
+          "exit_code": 0,
+          "original_token_count": 0,
+          "output": ""
+        }
+      }
+    },
+    "basedpyright": {
+      "command": "\"$CODEX_PRIMARY_RUNTIME_NODE\" --max-old-space-size=512 /workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python --project pyproject.toml tools/cognitive_autopsy_compartments.py tests/test_cognitive_autopsy_compartments.py --outputjson",
+      "result": {
+        "chunk_id": "805812",
+        "wall_time_seconds": 5.666195152,
+        "exit_code": 0,
+        "original_token_count": 63,
+        "output": "\n{\n    \"version\": \"1.40.2\",\n    \"time\": \"1797768967731\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 2,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 4.41\n    }\n}\n"
+      },
+      "diagnostics": {
+        "version": "1.40.2",
+        "time": "1797768967731",
+        "generalDiagnostics": [],
+        "summary": {
+          "filesAnalyzed": 2,
+          "errorCount": 0,
+          "warningCount": 0,
+          "informationCount": 0,
+          "timeInSec": 4.41
+        }
+      }
+    }
+  },
+  "history": "Earlier TDD red/green, formatter and failed-launcher receipts remain unchanged. The prior wrong public launcher exit137 was not a strict typing pass. Correct index.js launcher produced retained diagnostics, now repaired without suppressions.",
+  "review_status": "Original three-role reviews retained; exact-final-typing followups requested separately.",
+  "remaining_gates": [
+    "Current-head full hosted/receiving repository gates.",
+    "Scientific/model/calibration/clinical prerequisites stated in the contract."
+  ],
+  "disposition": "Focused tests, branch coverage and all scoped quality tools including strict basedpyright passed on these exact source/test blobs. This is scoped engineering evidence, not a full repository or scientific completion claim.",
+  "science": {
+    "model_calls": 0,
+    "clinical_data_used": false,
+    "empirical_calibration": false,
+    "frozen_studies_restarted": false
+  }
+}

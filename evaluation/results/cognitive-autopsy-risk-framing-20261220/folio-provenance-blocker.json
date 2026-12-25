@@ -1,0 +1,118 @@
+{
+  "schema_version": "track12-folio-version-provenance-check-1.0",
+  "checked_on": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/scoring",
+  "repository": "edithatogo/rcagent",
+  "track": "cognitive-autopsy_20261107",
+  "issue": 116,
+  "registry_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "registry_path": "conductor/research/cognitive-autopsy/component-datasets.json",
+  "scope": "Metadata-only check of the registered older public mirror against official public v0.0; no payload admission or intake implementation.",
+  "selected_mirror": {
+    "repository": "tasksource/folio",
+    "revision": "04c740613c4973cdecfce8b198d12dda85828e1d",
+    "visibility": "public",
+    "gated": false,
+    "disabled": false,
+    "card": {
+      "path": "README.md",
+      "git_blob_oid": "a2883f36cb9b6a1c00feb35bf8f1ad8eb5fa914e",
+      "bytes": 869,
+      "declared_license": "cc",
+      "url": "https://huggingface.co/datasets/tasksource/folio/blob/04c740613c4973cdecfce8b198d12dda85828e1d/README.md"
+    },
+    "training_file": {
+      "path": "folio_v2_train.jsonl",
+      "bytes": 1013321,
+      "git_blob_oid": "e7f2072db776ebe689629a7510426ab341278d90",
+      "lfs": false,
+      "url": "https://huggingface.co/datasets/tasksource/folio/blob/04c740613c4973cdecfce8b198d12dda85828e1d/folio_v2_train.jsonl",
+      "payload_read": false,
+      "sha256": null
+    },
+    "legacy_helper": {
+      "path": "folio.txt",
+      "git_blob_oid": "a0762142c13641e6dba9ea6dfd819a8219cb8eae",
+      "bytes": 2122,
+      "observed": "Refers to unpinned metaeval/folio main and folio-train.jsonl / folio-validation.jsonl names, not the selected file names. It does not establish exact author provenance.",
+      "executed": false
+    }
+  },
+  "official_public_v0": {
+    "repository": "Yale-LILY/FOLIO",
+    "revision": "5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d",
+    "tree_sha": "2c37c0e9bc86cfae1de4d62fea8be41c51d4e6e0",
+    "tree_truncated": false,
+    "readme": {
+      "git_blob_oid": "bf95b333f23036ad80ba1c8120d6254280fd8f46",
+      "url": "https://github.com/Yale-LILY/FOLIO/blob/5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d/README.md",
+      "observed": "Identifies data/v0.0 as public train/validation release and separately announces a newer corrected release at yale-nlp/FOLIO."
+    },
+    "licence": {
+      "name": "CC-BY-SA-4.0",
+      "git_blob_oid": "33bec29d5181dfd57411f387bf7a0e60da1946d7",
+      "url": "https://github.com/Yale-LILY/FOLIO/blob/5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d/LICENSE",
+      "exact_pinned_text_read": true
+    },
+    "training_file": {
+      "path": "data/v0.0/folio-train.jsonl",
+      "bytes": 787496,
+      "git_blob_oid": "6b199ee52af24a6e74fda22f87760a8647c9dbbd",
+      "url": "https://github.com/Yale-LILY/FOLIO/blob/5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d/data/v0.0/folio-train.jsonl",
+      "payload_read": false,
+      "sha256": null
+    }
+  },
+  "bounded_history_checks": [
+    {
+      "url": "https://api.github.com/repos/Yale-LILY/FOLIO/commits?path=data/v0.0/folio-train.jsonl&per_page=100",
+      "returned_commits": [
+        "266c382ca2173f56338f407fff2fd58b9fc1d0ef"
+      ],
+      "message": "update v0.0"
+    },
+    {
+      "url": "https://api.github.com/repos/Yale-LILY/FOLIO/commits?path=folio_v2_train.jsonl&per_page=100",
+      "returned_commits": []
+    },
+    {
+      "url": "https://api.github.com/repos/Yale-LILY/FOLIO/commits?path=data/folio_v2_train.jsonl&per_page=100",
+      "returned_commits": []
+    }
+  ],
+  "finding": {
+    "status": "blocked_before_payload_acquisition",
+    "first_missing_prerequisite": "An authoritative version-specific mapping and applicable licence for the selected mirror training object is not established.",
+    "basis": [
+      "Selected mirror and official v0.0 have different training names, byte counts and Git object identities. Byte identity is false; row-level or transformation equivalence has not been assessed.",
+      "The mirror card's generic cc label and unpinned legacy helper do not specify an exact licensed author release for its selected folio_v2_train.jsonl.",
+      "The filename v2 does not prove equivalence to the separately gated corrected author v2. Neither current v2 terms nor v0.0 rights are silently substituted."
+    ],
+    "needed": "Exact licensed author version/source or authoritative, auditable derivation/equivalence documentation for the selected mirror, followed by complete-byte pinning and source-preserving row audit before any task admission."
+  },
+  "limits": [
+    "Bounded current-main path history queries do not prove no other author release or branch exists.",
+    "A metadata mismatch alone does not prove malicious or unauthorised distribution; this receipt records missing admission evidence and makes no legal opinion.",
+    "No inference, solver, semantic label evaluation or clinical conclusion."
+  ],
+  "execution": {
+    "training_payloads_read": 0,
+    "heldout_payloads_read": 0,
+    "remote_helpers_executed": 0,
+    "formal_solver_calls": 0,
+    "model_calls": 0,
+    "new_dependencies": 0,
+    "new_credentials": 0,
+    "new_expenditure": 0,
+    "gated_author_terms_accepted": false
+  },
+  "admission": {
+    "payload_admitted": false,
+    "collection_admitted": false,
+    "evaluation_admitted": false,
+    "v0_label_substitution": false,
+    "corrected_v2_substitution": false
+  },
+  "status": "Metadata-only provenance blocker retained; existing registry admission flags unchanged."
+}

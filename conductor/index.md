@@ -15,6 +15,16 @@
 11. [Portfolio Roadmap](./roadmap.md)
 12. [Machine-Readable Roadmap](./roadmap.json)
 13. [Track Registry](./tracks.md)
+14. [Remaining-track completion plan and Ponytail prompts](./reconciliation/20261220-remaining-track-plan.md)
+
+## Remaining-track completion plan — 20 December 2026
+
+The [completion plan and separate Ponytail prompts](./reconciliation/20261220-remaining-track-plan.md)
+cover active Tracks 12–20 and optional legacy evaluation reconciliation.
+They preserve the two-implementation-lane limit, exact research/resource gates
+and existing accepted evidence. Implementation agents prepare reviewed changes;
+other agents retain merging and integration. Saving the plan does not dispatch
+workers, execute studies or close tracks.
 
 ## Current issue reconciliation
 
@@ -105,7 +115,7 @@ claims; the actual case-text and annotation dependency remains open.
 
 - [Track 13 — frontier assurance](./tracks/frontier-assurance_20261113/index.md), [#125](https://github.com/edithatogo/rcagent/issues/125): repair evidence/export/template defects, strengthen CI, then demonstrate source-linked extraction, timelines and decision-time packets before comparative model research.
 - Current delivery: [FAW10 / D3 bounded synthetic acceptance](./tracks/frontier-assurance_20261113/faw10-d3-acceptance-20261117.md), source PR #155 at `54c6755`, following nine exact-head Quality successes and successful automatic master conformance. Earlier D0–D2 receipts remain authoritative; [D4 bounded comparator software accepted](./tracks/frontier-assurance_20261113/faw11-d4-infrastructure-acceptance-20261117.md) through PR #156; PR #160 adds ConText-style rules and a sparse perceptron on frozen synthetic labels; generation and empirical/clinical qualification remain open. [D5 bounded synthetic provenance component accepted](./tracks/frontier-assurance_20261113/faw12-d5-bounded-acceptance-20261118.md) through merged PR #158; actual OCR/process execution not performed. Checkpoint B remains open.
-- [Track 14 — death reviews](./tracks/death-review_20261113/index.md), [#126](https://github.com/edithatogo/rcagent/issues/126): NSW/Queensland mortality-learning profiles and source transitions, composed from the same qualified components.
+- [Track 14 — death reviews](./tracks/death-review_20261113/index.md), [#126](https://github.com/edithatogo/rcagent/issues/126): NSW/Queensland mortality-learning profiles and source transitions, composed from shared components. The [20 December synthetic increment](./reconciliation/20261220-death-review-profiles.md) retains source/authority gaps, complete development results and three-role engineering review; full qualification and integration remain separate.
 - [Capability ladder](./research/frontier-assurance/capability-ladder.md), [triangulation](./research/frontier-assurance/triangulation.md), [claim admission](./research/frontier-assurance/claim-admission.md), [engineering](./research/frontier-assurance/engineering.md) and [selective Rust assessment](./architecture/0013-selective-rust-evidence-core.md).
 - [16 November review incorporation and implementation order](./tracks/frontier-assurance_20261113/recommendations-20261116.md): renderer follow-up, dependency reuse, D0–D3 product path, selected profile composition and comparative research. Existing AcciMap [#139](https://github.com/edithatogo/rcagent/issues/139) and HEAPS [#140](https://github.com/edithatogo/rcagent/issues/140) owners retain their separate scopes. The received mapping allocates Tracks 15 and 16 through merged PR #143; current source and scientific acceptance remain distinct.
 

@@ -1,0 +1,43 @@
+{
+  "schema_version": "caw13-evidence-integrity-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "class": "agent",
+    "role": "evidence-integrity",
+    "identity": "/root/support",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "other_authorship": "Authored separate CAW09 and CAW12 compartment lanes."
+  },
+  "reviewed_revision": "f88468b2c2c32e56b8af1f9aee8570c00e28636f",
+  "input_blobs": {
+    "tools/cognitive_autopsy_risk_framing.py": "6673fac5a886a0ed95f07457b27f7b2551c415d7",
+    "tests/test_cognitive_autopsy_risk_framing.py": "d058e5d818c5134771dfe58ec94a1fbf31688293",
+    "conductor/research/cognitive-autopsy/caw13-risk-framing-contract.md": "a9fd5d72aa0f289b5d204d47e6fae4c2fbde49b4",
+    "evaluation/results/cognitive-autopsy-risk-framing-20261220/validation.json": "b263fc932758ca937632e18cf3b59e6d01322f63"
+  },
+  "instructions": "Inspect exact rational numerical witness, source/version/recipient/cutoff binding, separate oracle and producer lineage, all four attempts and six planned pairs, and scientific/clinical assumption limits; preserve protected studies.",
+  "method": "Fetched complete exact-revision module, tests, contract and validation receipt; manually traced reference admission, Fraction encodings, producer fields and complete-attempt/pair scoring. No reviewer-executed model or source test run.",
+  "verified_by_inspection": [
+    "Frozen reference must match the exact admitted D3 event quote including population, horizon, numerator, denominator and explicit binary complement. Missing/future events and stale source-view/reference bindings fail.",
+    "Integer bounds reject booleans, negative numerator and zero/oversized denominator; Fraction preserves rational percentage and complement exactly without rounding.",
+    "Four generated inputs retain common population, horizon, frequency denominator and stipulated exact uncertainty while reference/source/family identities remain controller-only.",
+    "Controller receipt retains source evidence and original/derived representation text; producer prompts include numerical evidence, not a separate answer-reference field.",
+    "Completed observations are exact bounded rational strings in [0,1] and bind the exact input; duplicate/unknown/stale/malformed observations fail rather than disappear from denominators.",
+    "All four planned slots remain explicit even when absent or failed. Six planned representation pairs are retained separately from evaluable, equivalent and jointly correct/equivalent pair counts.",
+    "Consistent wrong responses remain equivalent but numerically wrong; all-planned accuracy and useful output coverage are separate.",
+    "One declared family produces no family-level interval, model execution claim, clinical risk estimate or utility-dependent action-optimality score."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "execution_attribution": "The exact author receipt reports36 tests,95.97% combined coverage and scoped Ruff/format/ty/Bandit/Vulture passes. This review inspected that retained evidence and does not relabel it as independent reviewer execution.",
+  "abstentions": [
+    "Strict basedpyright, Gitleaks and current-head hosted gates remain pending at reviewed revision.",
+    "Clinical correctness, empirical framing performance, calibration, model/session isolation, historical preregistration and independent case-family inference."
+  ],
+  "disposition": "No source-level evidence-integrity finding in this bounded synthetic arithmetic consumer. Strict/hosted engineering gates and empirical CAW13 prerequisites remain separate.",
+  "limitations": [
+    "Agent roles can share correlated errors; this is not independent human, clinical or statistical-reference validation."
+  ]
+}

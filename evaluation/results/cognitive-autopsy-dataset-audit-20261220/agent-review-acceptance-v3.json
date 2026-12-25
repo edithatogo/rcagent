@@ -1,0 +1,79 @@
+{
+  "schema_version": "track12-acceptance-review-addendum-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 300,
+  "reviewed_commit": "226fce6912597c0f0c223f38ff396d0ebc3cb234",
+  "reviewed_tree": "dd4c8d734b6df96f05e8c5336c693aecbe7aeea7",
+  "previous_acceptance_git_blob": "71739cb090b65f25c5e0d8b27dbd5929aee57e1a",
+  "previous_review_retained": true,
+  "reviewer": {
+    "agent": "/root",
+    "role": "acceptance_contract",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "human_review": false
+  },
+  "instructions": "Recheck the original-MEDEC versioned v3 output-boundary repair, concrete typing, exact guard tests and complete-source equivalence replay. Preserve all v1/v2 source/receipts and scientific limits. Review the analogue of SP311-01 rather than assuming earlier acceptance covers changed source.",
+  "input_blobs": {
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train_v3.py": "72e9f5efc3aefa089f0e84a81b9927f8fb68b744",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/test_audit_output_guard.py": "0cae4580fe637027217eae7b8d891a4d9859a881",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/validation-output-v3.json": "be62f1b7cb1fbab8585d9c8719a7e8a61bc920c8",
+    "evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train-v3.json": "22d08a5783313b0056cf78e4868e09922e782174",
+    "conductor/research/cognitive-autopsy/dataset-audit-20261220.md": "63cf4bb72ce62d2078a0ba90cbf17b2ac6658919"
+  },
+  "method": "Read complete exact v3 source and all synthetic output/input guard tests, updated reproduction document, complete aggregate and exact final checks/equivalence/prior-artifact fingerprints. Static acceptance; full raw-source execution is attributed to the author and was not rerun by this reviewer.",
+  "resolved_findings": [
+    {
+      "id": "DATA-SP-02",
+      "status": "resolved",
+      "evidence": "Explicit new outside-repository destination, mkdir0700 with exist_ok=False, exclusive0600 fixed-name output files, and a final complete pinned-source verification before writing."
+    },
+    {
+      "id": "STRICT-V3",
+      "status": "resolved",
+      "evidence": "Concrete standard-library function/container annotations close the retained 140-diagnostic initial check. Final explicit unchanged-project two-file strict check reports zero errors/warnings/information diagnostics."
+    }
+  ],
+  "observations": [
+    "v3 is a new source artifact. Original v1/v2 audit scripts, guard tests, receipts and reviewer blobs remain unchanged, with current reproduction directed to v3.",
+    "The input is bounded to exact expected size plus one byte and validated against both full SHA256 and original Git-object identity before CSV parsing. Exact fields, 2,189 rows and nonempty primitive cells are required.",
+    "An existing destination is rejected without changing any old inventory or report. Paths resolving inside the repository are rejected; parent directories are not recursively created. No arbitrary caller output filenames are accepted.",
+    "All analysis results and complete record/candidate-family inventories remain source-preserving. Missing parent mapping, 180 exact correction differences, two numbering anomalies and binary-reference limits remain explicit; no evaluation admission follows from the guard fix.",
+    "The nine focused tests check private output permissions, repository exclusion, existing-output preservation, required CLI arguments, missing-parent behavior and wrong complete-size/hash rejection under normal and optimized Python. Synthetic sentinel content is absent from failure output.",
+    "Final source/test fingerprints are identical before and after the focused checks. A separately observed full optimized replay reproduces every previous aggregate except the script digest and both complete inventory hashes.",
+    "Before/after fingerprints show the original raw source and all three prior artifacts unchanged. The new two inventories each retain 2,189 rows and the prior exact digests.",
+    "Ruff/format, ty, Bandit, Vulture80 and explicit basedpyright strict all return zero. The actual test-first missing-module failure, intermediate unbound run and strict failures are retained and not relabelled as final acceptance evidence."
+  ],
+  "author_execution": {
+    "observer": "/root/dataset_admission",
+    "guard_tests": 9,
+    "normal_seconds": 0.59,
+    "optimized_seconds": 1.26,
+    "strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "seconds": 1.858
+    },
+    "complete_source_replay_exit_code": 0,
+    "complete_source_replay_seconds": 0.9032395770000221,
+    "derived_inventory_sha256": "50fb881fa2f2a6689075fa45b35014792b2f3f68c1ca2454ac370a8d80534271",
+    "context_inventory_sha256": "cfa22ffb1e63e71667ae642f3b28448f1f203bea152d900266b44b525572e85d",
+    "prior_source_and_artifacts_unchanged": true,
+    "reviewer_execution": false
+  },
+  "findings": [],
+  "unresolved_source_findings": 0,
+  "disagreements": [],
+  "abstentions": [
+    "No new full-script unit-coverage percentage or full repository/matrix/mutation/hosted pass is asserted.",
+    "No independent medical correctness, source-parent family mapping or held-out leakage verification.",
+    "No raw dataset reviewer replay, model execution, clinical data qualification or scientific admission uplift.",
+    "Agent review is not independent human adjudication; shared context can correlate errors."
+  ],
+  "disposition": "Accepted at the listed exact v3 source as an output-preserving, source-bound original-training ingestion audit. DATA-SP-02 and retained strict findings are resolved; earlier source-read/optimized-guard resolutions persist. Full receiving and scientific prerequisites remain open."
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "document-handwriting-model-discovery-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "scope": "Metadata-only follow-up to the public IAM line admission; no new model pipeline or inference.",
+  "query": {
+    "query": "trocr-small-handwritten",
+    "authorsAny": [
+      "microsoft"
+    ],
+    "returned_count": 1,
+    "complete": true
+  },
+  "model": {
+    "repo_id": "microsoft/trocr-small-handwritten",
+    "revision": "b4648cfa171985a6745f37ddd637e98c0da958ac",
+    "gated": false,
+    "visibility": "public"
+  },
+  "card": {
+    "url": "https://huggingface.co/microsoft/trocr-small-handwritten/blob/b4648cfa171985a6745f37ddd637e98c0da958ac/README.md",
+    "git_object_id": "3fb36eb516f0cdd19874ee0dde1bbb90f3a66a1f",
+    "bytes": 2832,
+    "complete_text_read": true
+  },
+  "file_tree": {
+    "revision": "b4648cfa171985a6745f37ddd637e98c0da958ac",
+    "files": 9,
+    "complete": true,
+    "licence_file_present": false
+  },
+  "weight_metadata": {
+    "filename": "pytorch_model.bin",
+    "bytes": 245933041,
+    "git_object_id": "50aa711ddf5bb06a0b269e5cd4e5f03323f58691",
+    "sha256": null,
+    "lfs": true,
+    "not_acquired": true
+  },
+  "publisher_disclosures": {
+    "task": "Single handwritten text-line recognition",
+    "architecture": "Vision encoder/text decoder; DeiT/UniLM initialization",
+    "fine_tuning": "IAM is explicitly disclosed in the pinned card",
+    "exact_training_line_or_writer_ids": "not supplied by this card",
+    "weight_licence": "No licence field in the pinned card, no licence file in the complete nine-file tree; upstream code permission is not inferred to license the weights."
+  },
+  "decision": "HELD_FOR_WEIGHT_RIGHTS_AND_EXACT_TRAINING_PARTITION",
+  "evaluation_limits": [
+    "The official IAM task split audit does not establish this model's exact training membership.",
+    "Do not infer that every IAM test line was in training; do not call the selected lines unseen to this model without the actual training partition.",
+    "A single-line model is not a full-page parser, layout model or clinical evidence authority.",
+    "File-tree Git object ID is not a payload SHA256."
+  ],
+  "weights_acquired": 0,
+  "model_calls": 0,
+  "runtime_installed": false,
+  "paid_services_used": false,
+  "reference_link": "https://huggingface.co/microsoft/trocr-small-handwritten/blob/b4648cfa171985a6745f37ddd637e98c0da958ac/README.md"
+}

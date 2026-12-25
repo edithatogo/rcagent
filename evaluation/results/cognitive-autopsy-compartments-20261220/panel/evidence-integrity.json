@@ -1,0 +1,61 @@
+{
+  "schema_version": "caw12-compartment-evidence-integrity-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 302,
+  "reviewed_revision": "cfb0688523d663100a27bc88905c2924391fd442",
+  "reviewed_tree": "be08d33fac97186f338d85b43a7bebff42bac999",
+  "base_revision": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+  "protected_parent_pr": 291,
+  "reviewer": {
+    "class": "agent",
+    "role": "evidence_integrity",
+    "identity": "/root/scoring",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human or clinical review"
+  },
+  "input_blobs": {
+    "tools/cognitive_autopsy_compartments.py": "b463060d90b11bcaf91a3eb986a1350886b5e55c",
+    "tests/test_cognitive_autopsy_compartments.py": "dddd7d2df623f592b76af4195ae0e5a6fb96b8ed",
+    "conductor/research/cognitive-autopsy/caw12-compartments-contract.md": "14745f282d85cf69a295f7b7ca67b5f9446085cd",
+    "conductor/research/cognitive-autopsy/caw12-compartments-context-20261220.md": "0ef23b147d723072c9d0089458c2190cb31f3878",
+    "evaluation/results/cognitive-autopsy-compartments-20261220/validation.json": "96837b9a1755e69e4ffe7b9641b019edf1c7dd86"
+  },
+  "instructions": "Review exact source/test/context/contract and execution receipt for source-provenance fidelity, A/B/C noninterference, complete planned-slot denominator, controller-only labels and honest separation of preparation from observations. Do not modify code or execute protected studies.",
+  "method": "Retrieved and manually traced all production functions and focused tests; inspected exact current PR file list and author validation metadata. No reviewer runtime execution.",
+  "findings": [],
+  "disagreement": [],
+  "observations": [
+    "Existing six-cell preparation admits the full bounded condition manifest before outer hashing; D3 remains the source and recipient/cutoff replay boundary.",
+    "Each payload copies the exact original A packet with its original cutoff. Retrospective cutoffs appear only in the separately labelled B/C additions.",
+    "Appraisal source/version entitlements are removed before A+B replay. Evidence sources are classified across event, clock, relation and amendment annotations; mixed appraisal roles and cross-compartment endpoints are rejected.",
+    "Each original A event must remain byte-identical in both later replays; full replay's non-appraisal events must equal the C-excluded replay. Later clock/source changes that revise or remove A fail visibly.",
+    "B/C event records retain source identity, version, verified spans and clock uncertainty. Their partial orders explicitly refer to A+B and A+B+C views respectively.",
+    "No parent manifest/family/mutation/session/cache identity enters producer_input. Controller dispatch envelopes must not be passed wholesale to a model.",
+    "Every six-cell slot expands to three conditions; all18 fixture slots remain unattempted, with zero model calls. Unique planned namespaces do not claim observed isolation.",
+    "Hidden C changes leave A and A+B unchanged in the property test, outcome valence leaves A unchanged, unknown availability stays withheld, and hidden after-versus-unknown labels are not demanded from identical A inputs.",
+    "No judgment rubric or empirical score is fabricated; missing annotation, clinical qualification and actual execution remain explicit prerequisites."
+  ],
+  "validation": {
+    "author_observed_tests_passed": 21,
+    "author_observed_combined_coverage_percent": 94.07407407407408,
+    "author_observed_seconds": 4.89,
+    "reviewer_executed_tests": false,
+    "strict_basedpyright": "pending",
+    "current_head_hosted_gates": "separate required receiving checks"
+  },
+  "abstentions": [
+    "The source-disjoint synthetic ceiling is not semantic redaction or a general HDC compartment partitioner; unannotated meaning and rights are not independently certified.",
+    "Actual independent sessions, cache isolation, generator execution, field-level judgment scoring and clinical appraisal correctness were not observed.",
+    "Authored source labels and fixture references are not independent human adjudication, historical preregistration or empirical outcome-bias findings.",
+    "Strict basedpyright and full required current-head repository checks remain separate gates."
+  ],
+  "disposition": "No source-level evidence-integrity finding in the exact bounded retrospective preparation scope. Scoped static acceptance; empirical and required strict receiving gates remain held.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  }
+}

@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_timeline_analysis.py _______________
+ImportError while importing test module '/workspace/scratch/bafdbfd77386/rcagent/tests/test_timeline_analysis.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/agent/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_timeline_analysis.py:15: in <module>
+    from tools.timeline_analysis import (
+E   ModuleNotFoundError: No module named 'tools.timeline_analysis'
+=========================== short test summary info ============================
+ERROR tests/test_timeline_analysis.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 4.04s

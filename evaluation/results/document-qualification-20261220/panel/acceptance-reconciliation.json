@@ -1,0 +1,155 @@
+{
+  "schema_version": "document-qualification-reconciliation-acceptance-1.0",
+  "review_date": "2026-12-20",
+  "role": "independent-acceptance",
+  "reviewer_agent": "/root/independent_review",
+  "reviewer_model_revision": null,
+  "decision": "ACCEPT_SCOPED_DOCUMENTATION_AND_REGISTER_SNAPSHOT",
+  "scope": "Claim/scope consistency review of the ready documentation/register snapshot before any optional IAM or additional Docling 500M results. Does not approve a full repository gate, merge or device qualification.",
+  "instructions": [
+    "Read exact proposed plan/index/metadata/register/narrative/reconciliation/evidence-map blobs.",
+    "Check counts and claims against retained empirical and software receipts.",
+    "Keep old records and negative results, licence holds, null measurements and unsupported modalities explicit.",
+    "Do not alter implementation, rerun experiments, merge or infer later optional outcomes."
+  ],
+  "initial_reviewed_blobs": {
+    "plan": "2f3660edf8b949a41756c6ece74220a652bbde16",
+    "track_index": "98113c5cb3bf92021e558240aa62f5b2729e00f3",
+    "track_metadata": "1836b6fd44b72c4c989f8d49354c905685dd49fc",
+    "dataset_register": "9f8910b1f0770fe9f8ac46d695616cac9d3e4496",
+    "model_narrative": "6f938896b93fdc9bc204a8b79c1042d2c655ae23",
+    "reconciliation": "b2ef9354eead157fe8d18b81a607f73bec4305c5",
+    "evidence_readme": "bc2ce9b297d261fe9bc98237d8abfc2fc762d393"
+  },
+  "final_accepted_blobs": {
+    "plan": "2f3660edf8b949a41756c6ece74220a652bbde16",
+    "track_index": "98113c5cb3bf92021e558240aa62f5b2729e00f3",
+    "track_metadata": "1836b6fd44b72c4c989f8d49354c905685dd49fc",
+    "dataset_register": "a598298d452bd8accd25400510e71c245698685d",
+    "model_narrative": "eee8647740b8ccff90e688a9f664bdc962705ae3",
+    "reconciliation": "b2ef9354eead157fe8d18b81a607f73bec4305c5",
+    "evidence_readme": "0ceb4020afa6c6159f23aa1b0f7b0082eb104939",
+    "previously_reviewed_unchanged_model_register": "d762df0f477c91ffe1a345916cf5d125378e65cf"
+  },
+  "evidence_used": {
+    "baseline_dataset_register": {
+      "commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+      "blob": "abebf1365be1688b9c1116ba1d23a3a0765824b5"
+    },
+    "pubtables_summary_blob": "2263c706289ed2f897feb11c64c55081368cb952",
+    "source_review_blob": "44125ef5b91bd2ed4547b918721e03e9dde223a0",
+    "vidore_rights_note_blob": "878f041185780832c8b64e31d08a7be2ea12f845",
+    "independent_modality_acceptance": "6244a8d8e858839c4b5d6e64ed9fccd647b05192",
+    "independent_native_table_acceptance": "0f712ed74bfe3e35c486382ba175efb62095f5ed",
+    "independent_raw_replay_acceptance": "249c14bada923d8511cd2b7059aa2fe253d1caa4",
+    "independent_model_metadata_acceptance": "7970f8f303fe10830bd72aed5d1718a1a889e020",
+    "independent_full_gate_accounting": "abecb7316db2d9c39b842a1bab373207a8f8036b",
+    "primary_hf_cards_read_by_reviewer": [
+      {
+        "repository": "docling-project/doclang-synth-ocr",
+        "revision": "57e951f9690ae1958b8b7c99f75a24522962042d",
+        "path": "README.md",
+        "bytes": 1360,
+        "verified_claims": "104973 original train pages, parent revision ec37cd847d203cee1b5f6e73fa06f9b31fc3b781, Apache-2.0 card, DocLang0.12 conversion with normalized geometry; no admission inferred."
+      },
+      {
+        "repository": "docling-project/docling-dpbench",
+        "revision": "8fb4a3b9a57ae119f27f42ce223dbc55f43f0e55",
+        "path": "README.md",
+        "bytes": 151,
+        "verified_claims": "Apache-2.0 frontmatter and second CDLA-Permissive-2.0 fragment both present; conflicting metadata remains held."
+      }
+    ]
+  },
+  "checks": {
+    "dataset_records_before": 27,
+    "dataset_records_after": 29,
+    "original_records_unchanged": 25,
+    "modified_original_records": [
+      "pubtables_1m",
+      "vidore_v3_pharmaceuticals"
+    ],
+    "new_held_records": [
+      "doclang_synth_ocr",
+      "docling_dpbench"
+    ],
+    "document_payload_dataset_count_retained": 3,
+    "collection_admitted_ids": [],
+    "qualified_capabilities": [],
+    "pubtables_filelist_total_recomputed": 3045894,
+    "pubtables_source_id_only_limits_preserved": true,
+    "model_payload_hashes_not_invented": true,
+    "cumulative_track19_pretrained_calls": 15,
+    "cumulative_breakdown": {
+      "historical_docling": 7,
+      "current_tesseract": 8
+    },
+    "new_docling_calls_in_this_snapshot": 0,
+    "new_public_handwriting_calls_in_this_snapshot": 0,
+    "work_packages": {
+      "DE01": "previously_complete",
+      "DE02": "previously_complete",
+      "DE03": "partial",
+      "DE04": "partial",
+      "DE05": "conditional",
+      "DE06": "partial"
+    },
+    "full_repository_gate": "failed",
+    "clinical_qualified": false,
+    "laptop_qualified": false,
+    "free_public_cpu_runner_qualified": false,
+    "exact_wording_delta_checks": {
+      "dataset_only_split_group_change": true,
+      "model_only_two_wording_changes": true,
+      "readme_only_added_gate_link": true
+    }
+  },
+  "findings_and_dispositions": [
+    {
+      "id": "R1",
+      "finding": "DocLayNet layout/cell wording could imply table-cell gold.",
+      "disposition": "resolved",
+      "correction": "Final model narrative explicitly says layout and embedded PDF text-cell mapping."
+    },
+    {
+      "id": "R2",
+      "finding": "ViDoRe split grouping still named FDA despite book-rights correction.",
+      "disposition": "resolved",
+      "correction": "Final dataset register groups parent source document/book/slide deck plus original query family; six translations remain one query."
+    },
+    {
+      "id": "R3",
+      "finding": "Unqualified SROIE overlap wording lacked an evaluation condition.",
+      "disposition": "resolved",
+      "correction": "Final narrative states disclosed SROIE fine-tuning and overlap if evaluating on SROIE."
+    },
+    {
+      "id": "R4",
+      "finding": "Full-gate review needed a direct evidence-map link.",
+      "disposition": "resolved",
+      "correction": "Final evidence README links acceptance-full-gate.json and retains failed-gate status."
+    }
+  ],
+  "acceptance_basis": [
+    "Actual native table, raw replay and synthetic modality counts agree with previously independently audited immutable evidence.",
+    "Reference-zero limitations, complete attempt denominators, one-family repeated raster dependence, separate resource timing and additive errata remain explicit.",
+    "PubTables filename grouping is not promoted to payload evaluation, semantic deduplication or pretrained-contamination clearance.",
+    "ViDoRe unpinned viewer metadata and lost raw parquet copy remain disclosed; source-document rights remain held and no blanket reuse grant is asserted.",
+    "The original historical 23/23 paragraph-view result is preserved separately from the zero-denominator raw-view replay.",
+    "Conditional model discovery, local capacity blocker, queued hosted work and historical successful model runs do not become runtime/device qualification.",
+    "Track19 ingestion/projection, Track20 temporal comparisons and Track12 clinical/scientific ownership remain distinct.",
+    "Publication is a reviewed implementation/evidence handoff, with no merging, integration, release or pruning authority."
+  ],
+  "abstentions": [
+    "This is a scoped claim review of listed blobs, not verification of every file in a future assembled publication commit.",
+    "No optional IAM admission/extraction or additional Docling generation is included; each needs its own freeze, actual outcomes and review.",
+    "No new full test suite, metadata archive traversal, model or OCR execution was performed for this snapshot review.",
+    "Primary book/source-page rights and the PubTables archive execution were not independently repeated in this snapshot review; retained source-review receipts were read and conservative holds remain.",
+    "No unrestricted clinical, unseen-test, training-overlap, laptop, free-public-CPU or merge qualification is granted."
+  ],
+  "correlated_error_limits": [
+    "Register/docs and earlier receipts share authors, parser contracts and visible synthetic references.",
+    "Reviewer is a repository agent sharing task context/model family; exact served-model revision is unavailable.",
+    "Independent source reads and claim reconciliation do not substitute for independent human, clinical or target-hardware evaluation."
+  ]
+}

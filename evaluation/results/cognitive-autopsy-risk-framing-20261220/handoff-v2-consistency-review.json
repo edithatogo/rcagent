@@ -1,0 +1,96 @@
+{
+  "schema_version": "track12-handoff-consistency-review-2.0",
+  "review_id": "track12-handoff-v2-consistency-20261220",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 304,
+  "reviewer": {
+    "agent": "/root/scoring",
+    "role": "handoff_consistency",
+    "independent_human_review": false,
+    "author_of_reviewed_handoff": false,
+    "related_authorship": "Reviewer authored PRs293,306,311,317 and reviewed other source panels. Shared parent/model context and related implementation authorship limit independence."
+  },
+  "reviewed_blobs": {
+    "markdown": "3be65e8742b45634b1c02d362a2e14bfcb0f96e2",
+    "json": "b6be46a6530c531b5585d5defecbb96302ba1e08",
+    "readme": "4b5e7c2cc4fbda16053d2faad4cbc48ee7c43993",
+    "scoped_secret_scan": "d9b67e4920c82c3b922e87e4adc2f3d000b8b593",
+    "independent_flag_classification": "9dec287d75494b12316627679e50a3ba2ad9f88d",
+    "bounded_provenance_reassessment": "d42f6123cfa1eb623882d51d14b266cdaf687b3d"
+  },
+  "method": "Read complete Markdown, JSON, README, scan/triage and referenced provenance receipts. Recomputed totals and matched all scan heads to the handoff. Independently fetched all twelve current branch heads and all twenty-four source/test files at their declared heads; each Git identity matched. Rechecked protected branches/master and the flagged public helper identity. No tests, scanner, native engine, model, solver, corpus acquisition or experiment executed during this review.",
+  "resolved_findings": [
+    {
+      "id": "H2-C01",
+      "severity": "P2",
+      "area": "receiving dependency instruction",
+      "initial_json_blob": "b1bd3c8e8f8470f2fdc2893b6c5f1d8696c29d31",
+      "finding": "The initial JSON named PR302/309 dependencies on PR291 but said all other PRs target master, contradicting PR316's explicit stack on PR306.",
+      "resolution": "Corrected JSON explicitly retains PR302/309 to PR291 and PR316 to PR306, with other new PRs targeting master.",
+      "verification": "Only receiving_instruction changed between the two JSON objects. Markdown and the final README also name the PR316 dependency.",
+      "status": "resolved"
+    }
+  ],
+  "checks": {
+    "totals": {
+      "implementation_prs": 7,
+      "audit_prs": 5,
+      "distinct_prs": 12,
+      "implementation_tests": 270,
+      "audit_tests": 67,
+      "total_focused_tests": 337,
+      "additional_subtests": 4,
+      "counting": "One final test inventory per PR; repeated normal/optimized/reviewer runs are not summed."
+    },
+    "native_fixture": "PR316 retains six planned, five eligible, four native attempts and three aligned results with costs0/1/1 and visited states4/7/5; resource/order/runtime outcomes remain visible. Exact binary/source declarations, post-import identity check, search-resource scope, single-net scope and missing replay/optimality/build/transitive/uncertainty/clinical qualification are explicit.",
+    "folio": "PR317 remains the separately pinned author v0.0 TRAIN condition:1004 rows/340 declared stories, native labels388/286/330, two cardinality mismatches, blank slots4/6 and1004 absent conclusion formulas. Mirror mapping and corrected-v2 access remain separate; source labels/formulas are not adjudicated.",
+    "caw09": "Re-read the declared-profile and support-gate source at b56c09d461bc197e6c90451178c6389b79f3c52e. Handoff distinguishes finite cited-witness rules from supplied semantic declarations, and explicitly withholds model execution, empirical calibration and semantic truth verification. Fingerprint declarations are not presented as independently verified model artifacts.",
+    "secret_scan": "Twelve retained introduced-range receipts sum to eleven exit0/no-finding scans and one PR317 exit1/one finding. All scan heads match the handoff. The flagged helper value independently resolves to public tools/evaluation_preflight.py Git blob fc53fb0c071eff1308cb775493ced1319c11e893 at the scanned PR317 head. Exit1 remains unchanged; no suppression or clean-scan substitution is claimed.",
+    "scope_exception": "The two ProofWriter capped response reads are disclosed as1000001+2500001=3500002 bytes, with no complete archive/record parsing or evaluation. The handoff does not relabel this as zero-payload or entirely metadata-only access.",
+    "remaining_work": "CAW14/15 and part of CAW19 are identified as unfinished design/implementation. Corpus, runtime, rights, empirical, clinical and receiving prerequisites remain separately qualified; no general scientific-completion claim.",
+    "identity_checks": {
+      "prs": [
+        292,
+        293,
+        300,
+        302,
+        304,
+        306,
+        309,
+        310,
+        311,
+        313,
+        316,
+        317
+      ],
+      "branch_heads_matched": 12,
+      "source_blobs_matched": 12,
+      "test_blobs_matched": 12,
+      "protected_289_290_291_unchanged": true,
+      "master_unchanged": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+      "pr304_pre_v2_head": "e526385d9e416055bebb41b78f93ffce74c27a59"
+    },
+    "historical_review": "The v1 review remains historical and is not represented as reviewing new v2 text.",
+    "receiving": "Full repository, platform, mutation and hosted receiving gates remain outstanding. A later PR304 documentation head requires its own receiving scan."
+  },
+  "findings_remaining": [],
+  "disagreement": [],
+  "disposition": "Accepted for exact-blob documentation consistency after the single dependency-instruction correction. This does not supersede source panels or confer whole-repository, security, dataset-admission or scientific acceptance.",
+  "reviewer_actions": {
+    "branch_edits": false,
+    "source_changes": false,
+    "experiments": 0,
+    "raw_data_acquisitions": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "test_reruns": 0,
+    "scanner_reruns": 0
+  },
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  }
+}

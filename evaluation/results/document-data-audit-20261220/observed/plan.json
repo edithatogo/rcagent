@@ -1,0 +1,26 @@
+{
+  "schema_version": "document-data-audit-plan-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "dataset": "bsmock/pubtables-1m",
+  "revision": "35b1c097807e0b07ec5313879b85956b7b3890db",
+  "input_files": {
+    "detection": [
+      "PubTables-1M-Detection_Filelists.tar.gz",
+      5864934,
+      "6ce0dcee04c2231d3ecc24131d7df4b95f7f0c0b665a29b522410068a6627983"
+    ],
+    "structure": [
+      "PubTables-1M-Structure_Filelists.tar.gz",
+      9665473,
+      "7d9d609b063c080209bc7c12625ccacb8e038b297cf02bdee83b89c1b5596273"
+    ]
+  },
+  "selection": "Both complete author archives, every train/val/test/images row; exact PMC parent grouping; no sampling.",
+  "licence": "CDLA-Permissive-2.0 declared by the author card linked by Microsoft table-transformer.",
+  "source_sha256": "8dd538db8636193d9381a9b9a79ba47d81f7bbe17d7bade8bbd83336921e511f",
+  "model_calls": 0,
+  "clinical_cases": 0,
+  "prior_observation": "Archive member names and first 170 bytes per member inspected for format; no prior split counts or overlaps.",
+  "previous_attempts": "Two acquisitions hash-verified then lost with executor resets before audit; this is the third bounded acquisition, first intended split audit."
+}

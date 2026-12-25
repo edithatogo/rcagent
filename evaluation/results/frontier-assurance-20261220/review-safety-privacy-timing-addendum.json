@@ -1,0 +1,62 @@
+{
+  "schema_version": "frontier-engineering-review-addendum-1.0",
+  "review_date": "2026-12-20",
+  "repository": "edithatogo/rcagent",
+  "issue": 125,
+  "track": "frontier-assurance_20261113",
+  "reviewer_role": "safety_privacy",
+  "reviewer_kind": "ai_agent",
+  "full_review_blob_sha": "b48f9d862b246881843bff9654af1b6c4dc217c1",
+  "full_review_unchanged": true,
+  "previous_approved_commit": "624644aebdd15283104b065d134dcab5cd128438",
+  "approved_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+  "verified_parent": "624644aebdd15283104b065d134dcab5cd128438",
+  "disposition": "approved_for_bounded_synthetic_engineering_scope",
+  "reviewed_delta": {
+    "path": "tests/test_frontier_assurance.py",
+    "blob_sha": "bf7fe8eaeda9919e3094539e24027bee509871dd",
+    "changes": [
+      "Import hypothesis.settings.",
+      "Set deadline=1000 and max_examples=100 on the existing input-order property."
+    ],
+    "unchanged": [
+      "Permutation generator over sources, events, clocks and relations.",
+      "Property assertions and test body.",
+      "Production source, native gates, fixtures and composition contract."
+    ],
+    "assessment": "The documented timing-only failure supports a finite per-example deadline adjustment. The property retains its discriminating invariants and its input space; no safety-boundary test or production resource gate is removed."
+  },
+  "finding_dispositions": {
+    "SAF-01": "closed; unchanged from full review",
+    "SAF-02": "closed; unchanged from full review",
+    "SAF-03": "closed; unchanged from full review"
+  },
+  "outstanding_findings": [],
+  "independent_reviewer_execution": {
+    "approved_commit_check_invocations": 0,
+    "method": "Exact GitHub commit-parent and two-hunk source-diff review only.",
+    "final_source_execution_claim": false,
+    "prior_execution": "The full receipt retains reviewer-observed executions at d826af55, ed49d402 and ca126837, including 54 checks at ed49d402. This addendum does not relabel those runs as final-source execution."
+  },
+  "coordinator_reported_execution": {
+    "independently_reexecuted_by_reviewer": false,
+    "preceding_commit": "624644aebdd15283104b065d134dcab5cd128438",
+    "preceding_observation": {
+      "timing_failure_ms": 341.67,
+      "replay_ms": 28.01,
+      "previous_deadline_ms": 200,
+      "other_selected_tests_passed": 156
+    },
+    "successor_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+    "successor_observation": {
+      "selected_tests_passed": 157,
+      "elapsed_seconds": 25.64,
+      "combined_selected_branch_coverage_percent": 94.96
+    }
+  },
+  "limitations": [
+    "All scientific, clinical, privacy/host-containment, authority, full-suite and receiving limitations in the unchanged full receipt continue to apply.",
+    "This addendum is agent source review, not an independent execution receipt or an independent human review.",
+    "No branch/reference mutation, source edit, GitHub comment, CI receiving or merge was performed by this reviewer."
+  ]
+}

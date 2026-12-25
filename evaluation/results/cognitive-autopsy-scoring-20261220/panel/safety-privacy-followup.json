@@ -1,0 +1,43 @@
+{
+  "schema_version": "track12-agent-review-addendum-1.0",
+  "review_id": "caw20-22-safety-privacy-20261220-c775",
+  "prior_review_id": "caw20-22-safety-privacy-20261220-e4",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 293,
+  "reviewed_head_sha": "c7753d0011033d2fc99d87717d0865477c16f649",
+  "role": "safety_privacy",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false
+  },
+  "instructions": "Review additive category reporting and test at exact new revision; retain all prior safety/privacy limitations.",
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_scoring.py",
+      "blob_sha": "94dcb70c6b6ac34e4ce1d2ddc700622f977c93e0"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_scoring.py",
+      "blob_sha": "729a8f16eb2e0540867315c7c3e7b79a4bf32347"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw20-22-scoring-contract.md",
+      "blob_sha": "ae6836661ed3e0e84de8726ea409685dc5974e9e"
+    }
+  ],
+  "inspected": "Separate contradicted/insufficient claim and unsupported-attribution/misleading-learning counts are additive views of admitted labels. A claim with two material-error labels contributes once to material_claim_errors. Dataclass construction, status/denominator and arm paths remain aligned. Regression checks category separation and no union double count. No input, data, authority or execution scope expands.",
+  "findings": [],
+  "disagreement": [],
+  "tests": {
+    "source_inspected": true,
+    "executed_by_reviewer": false
+  },
+  "abstention": "All prior empirical/clinical/runtime and unobserved-execution abstentions retained.",
+  "disposition": "No new safety/privacy hard-gate finding; scoped static acceptance at exact additive source. Actual 53-test/strict validation remains a separate required receipt.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/dataset_admission",
+    "cryptographic_signature": false
+  }
+}

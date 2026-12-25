@@ -2,7 +2,30 @@
 
 Date: 17 November 2026, Australia/Brisbane.
 
-## Current allocation — 15 December 2026
+
+## Receiving reconciliation — 20 December 2026
+
+The bounded shared mapping and package implementation is received through
+[PR #277](https://github.com/edithatogo/rcagent/pull/277), source
+`a29904c02900ca8257103df0c0ef902b8b83c28b`, receiving commit
+`ab23efb92ca988519341071470bd84dbf8fecaf0`.
+The [receiving native run](https://github.com/edithatogo/rcagent/actions/runs/49475209902)
+passed Linux, macOS and Windows, including extraction and repeated binary
+parity. The [receiving Quality run](https://github.com/edithatogo/rcagent/actions/runs/49475209824)
+passed all nine jobs. Current master at the inspected base retains the same
+mapping implementation and this contract's accepted semantics.
+
+This closes the pending model-free mapping/package receiving statement below.
+The existing nine-way statuses, copied canonical payload, request binding,
+non-retryable mapping and descriptive registry semantics remain the accepted
+boundary. Provider execution, runtime registration and model qualification
+retain their own admission evidence. The original scanner failures and optional
+scanner's incomplete outcome remain in their historical receipts.
+
+The [20 December receipt](../implementation-review-20261220.md) records this
+reconciliation and the separate advisory composition continuation in PR #297.
+
+## Historical allocation — 15 December 2026
 
 The user's current instruction, **“Complete any remaining work”**, authorises
 this reversible continuation. The current portfolio integrator has allocated
@@ -31,7 +54,8 @@ alongside the existing rcagent Track 13/17 issues #125 and #207.
   remain outside this implementation allocation.
 
 The integrator accepted the following model-free mapping semantics on this
-date; the implementation and its receiving evidence remain under review.
+date; the dated receiving reconciliation above now records completion of this
+bounded model-free package.
 `runtime_route_eligible` remains false; no provider dispatch, model execution,
 clinical authority, device deployment or production-registry promotion follows
 from this allocation. Reverting these opt-in additions leaves existing callers
@@ -215,7 +239,7 @@ promotion or irreversible action is required. A future DM03 adapter must
 supply its own compatibility tests and expiry/removal test; a model-free
 pass cannot enable it.
 
-## Receiving checkpoint
+## Historical receiving checkpoint — 17 November 2026
 
 The current shared coordinator remains the sole owner of shared interface
 allocation and production mapping. The DM02 proposal asks that owner to

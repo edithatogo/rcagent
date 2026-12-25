@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "coordinator_summary_of_recorded_agent_submissions",
+  "scope": "Source acceptance, evidence integrity and safety/privacy; runtime gates remain separate.",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 295,
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "initial_review_commit": "70ac659b655765ee46326d81fa2ae3ad13d1ea45",
+  "initial_review_tree": "4ebb374700b4edca591b48e0ce8194f276a20ebe",
+  "final_review_commit": "62fbe9ab665b3c3ee3aad09759dffa8e8b311cd3",
+  "final_review_tree": "523b81351c9fe373dc65eb8719058a812b2155ab",
+  "reviewed_implementation_blobs": {
+    "tools/legacy_evaluation.py": "68c920d4032f061f0d7f9b2e23f2200afbaa643b",
+    "tests/test_legacy_evaluation.py": "6e8753658b020e0472f04e57f7885dd3a32c706a"
+  },
+  "common_instructions": [
+    "Read exact-commit files through GitHub.",
+    "Do not write, post comments, execute models, merge or archive.",
+    "Separate observed source evidence, parent-reported execution and independently executed validation.",
+    "Record findings, disagreement, abstention, authorship and disposition."
+  ],
+  "reviewer_class": "agent",
+  "exact_model_revision": null,
+  "model_revision_status": "unavailable",
+  "correlated_error_limit": "All reviewers inherited parent context and contributed to read-only audit inputs. None authored implementation/tests. This is agent review, not independent human review or inter-rater agreement.",
+  "reviews": [
+    {
+      "role": "acceptance",
+      "agent": "/root/canonical_mapping",
+      "prior_contribution": "Read-only canonical-contract audit; recommended additive sidecar and frozen-registry preservation.",
+      "instructions": "Review scope fulfilment, canonical compatibility, complete planned slots/CSV records, root behavior and test intent.",
+      "initial": {
+        "commit": "70ac659b655765ee46326d81fa2ae3ad13d1ea45",
+        "source_scope": "accepted",
+        "substantive_source_findings": [],
+        "open_gate": "ACCEPTANCE-01: exact-revision tests and applicable quality evidence absent"
+      },
+      "followup": {
+        "commit": "62fbe9ab665b3c3ee3aad09759dffa8e8b311cd3",
+        "method": "Exact two-file delta and complete module/test reads through connector.",
+        "observations": [
+          "Only module/tests changed in the delta.",
+          "Mandatory roots, complete shared entry cap and error redaction preserve canonical compatibility.",
+          "225 planned slots, original CSV fields, unmatched record and non-admission are unchanged."
+        ],
+        "source_scope": "accepted",
+        "source_findings": [],
+        "open_gate": "ACCEPTANCE-01 remains open; parent replay is not a test-suite/quality pass."
+      },
+      "disagreement": [],
+      "abstention": [
+        "No independent runtime replay, pytest, lint, formatting, strict typing, coverage or hosted-Quality acceptance.",
+        "No historical, private-custody, H8 human, clinical or operational attestation."
+      ]
+    },
+    {
+      "role": "evidence-integrity",
+      "agent": "/root/legacy_runs",
+      "prior_contribution": "Read-only H0-H8 inventory audit used by the report.",
+      "instructions": "Verify all historical source identities, report claims, 225 planned slots, 55 unadmitted rows, unmatched record 8, negative outcome and provenance preservation.",
+      "initial": {
+        "commit": "70ac659b655765ee46326d81fa2ae3ad13d1ea45",
+        "method": "Compared complete recursive base/candidate trees and original sources; both tree responses untruncated.",
+        "observations": [
+          "All 186 inventory path/blob/size tuples match base; no scope omissions or extras.",
+          "Exactly six new files; no existing blob modified/deleted.",
+          "All 55 CSV records and unmatched record 8 retained; report correctly distinguishes historical assertions and current templates.",
+          "118/298 table totals versus 149/325 prose conflict preserved; H8 placeholder and H8P separation are accurate.",
+          "0/2 prospective negative outcome remains separate from planning inventory."
+        ],
+        "source_findings": [],
+        "disposition": "accepted"
+      },
+      "followup": {
+        "commit": "62fbe9ab665b3c3ee3aad09759dffa8e8b311cd3",
+        "method": "Exact commit parent and two-file delta checked through connector.",
+        "observations": [
+          "Report, inventory and historical bytes unchanged.",
+          "Missing-root/traversal/redaction changes retain all identity and non-admission semantics."
+        ],
+        "source_findings": [],
+        "disposition": "accepted"
+      },
+      "disagreement": [
+        "Initial advice to edit H8 registry wording was superseded by accepted additive correction to preserve receipt hashes."
+      ],
+      "abstention": [
+        "No independent Python/pytest/static/hosted execution.",
+        "No authentication of unavailable historical raw bodies, source rights, private custody, human participation or statistical comparability."
+      ]
+    },
+    {
+      "role": "safety-privacy",
+      "agent": "/root/legacy_support",
+      "prior_contribution": "Read-only supporting-track audit used by the report.",
+      "instructions": "Review bounded filesystem traversal, symlinks, missing/empty artifacts, path output, CSV validation, no-admission semantics and rights/H8 boundaries.",
+      "initial": {
+        "commit": "70ac659b655765ee46326d81fa2ae3ad13d1ea45",
+        "disposition": "request_changes",
+        "findings": [
+          {
+            "id": "SP-01",
+            "severity": "P2",
+            "status": "open_at_initial_review",
+            "evidence": "File cap did not bound root discovery or empty-directory traversal.",
+            "requested_fix": "Bound every visited entry/root before further collection/descent."
+          },
+          {
+            "id": "SP-02",
+            "severity": "P2",
+            "status": "open_at_initial_review",
+            "evidence": "Raw str(OSError) could expose local absolute paths.",
+            "requested_fix": "Emit a stable filesystem_error reason."
+          },
+          {
+            "id": "SP-03",
+            "severity": "P2",
+            "status": "open_at_initial_review",
+            "evidence": "Glob-only roots could omit an entire missing condition/track.",
+            "requested_fix": "Explicit mandatory roots with missing-root rejection or records."
+          }
+        ]
+      },
+      "followup": {
+        "commit": "62fbe9ab665b3c3ee3aad09759dffa8e8b311cd3",
+        "method": "Both complete files and exact two-file comparison re-read.",
+        "disposition": "accepted_source_review",
+        "findings": [
+          {
+            "id": "SP-01",
+            "status": "resolved_in_source",
+            "evidence": "Finite SOURCE_ROOTS plus one counter for mandatory roots, streaming discovery and all descendant entries; targeted cap tests added."
+          },
+          {
+            "id": "SP-02",
+            "status": "resolved_in_source",
+            "evidence": "OSError emits only filesystem_error; synthetic redaction regression added."
+          },
+          {
+            "id": "SP-03",
+            "status": "resolved_in_source",
+            "evidence": "All 15 active historical tracks, archived protocol and nine canonical condition roots explicitly required; missing H2 and alternate H8P tests added."
+          }
+        ],
+        "remaining_source_findings": []
+      },
+      "disagreement": [],
+      "abstention": [
+        "No independent runtime tests, lint/type or scanner execution.",
+        "Stable trusted-checkout assumption; no concurrent-filesystem replacement or OS isolation attestation.",
+        "No clinical, source-rights, historical-execution or formal-archival approval."
+      ]
+    }
+  ],
+  "disposition": {
+    "source_reviews": "accepted_after_bounded_fixes",
+    "unresolved_source_findings": 0,
+    "runtime_acceptance": "pending",
+    "full_software_completion_claimed": false,
+    "formal_archiving_merging_and_integration": "receiving_agents"
+  }
+}
