@@ -1,0 +1,391 @@
+{
+  "schema_version": "iam-eight-line-observed-interpretation-1.0",
+  "purpose": "Post-run arithmetic and retained-artifact inspection only; no recognition or preprocessing rerun. Raw results and frozen sources unchanged.",
+  "plan_sha256": "1af60df9306bfd9c99a7694927d998665342205eb89a6617c21d867c82cd8c4a",
+  "source_summary": {
+    "path": "evaluation/results/document-handwriting-iam-20261220/observed-v2/scored/summary.json",
+    "bytes": 5442,
+    "sha256": "ef83308e0d26c63bb98e60cf16146465b935339a3531146fd57cec212fe40c15",
+    "git_blob_sha": "e2c0aec6db5f2bd0ac214fcd3bd17c1aada3af83"
+  },
+  "execution": {
+    "path": "evaluation/results/document-handwriting-iam-20261220/observed-v2/execution.json",
+    "bytes": 403,
+    "sha256": "cd0fbdf965ec10d80138371c9009d0e5b9a41202264cd21f2da73aea7a697ea5",
+    "git_blob_sha": "645c23220e14ee304db8ebe8a18a6605bc4e1efc"
+  },
+  "completed": 6,
+  "attempts": 8,
+  "observed_recognizer_executions": 8,
+  "completed_only_edits": 124,
+  "completed_only_reference_characters": 279,
+  "completed_only_cer": 0.4444444444444444,
+  "failed_lines": 2,
+  "failed_line_reference_characters": 89,
+  "failure_equivalent_edits": 89,
+  "all_slots_edits_or_failure_equivalent_edits": 213,
+  "all_slots_reference_characters": 368,
+  "all_slots_error_or_failure_rate": 0.5788043478260869,
+  "exact_transcripts": 0,
+  "latency_seconds": {
+    "capture_elapsed_seconds": {
+      "minimum": 0.41025251199971535,
+      "median": 0.5559556419998444,
+      "maximum": 0.7650897719995555,
+      "sum": 4.486375500999202
+    },
+    "producer_in_main_wall_seconds": {
+      "minimum": 0.3309616209999149,
+      "median": 0.4595595635000791,
+      "maximum": 0.6257454329997927,
+      "sum": 3.650467043999015
+    },
+    "existing_extract_image_call_seconds": {
+      "minimum": 0.23858543500045926,
+      "median": 0.30684158349959034,
+      "maximum": 0.5307393230004891,
+      "sum": 2.638703737000469
+    }
+  },
+  "batch_seconds": 4.900668060000498,
+  "scoring_seconds": 0.052247329999772774,
+  "attempts_per_capture_second": 1.7831766418611743,
+  "completed_outputs_per_capture_second": 1.3373824813958808,
+  "attempts_per_batch_second": 1.6324304976491688,
+  "completed_outputs_per_batch_second": 1.2243228732368765,
+  "peak_self_rss_bytes_range": [
+    48316416,
+    48357376
+  ],
+  "peak_child_rss_bytes_range": [
+    27885568,
+    28020736
+  ],
+  "rss_maxima_are_nonadditive": true,
+  "separate_acquisition_costs": {
+    "archive_stream_wall_seconds": 470.71833708099985,
+    "acquisition_peak_self_rss_bytes": 40869888
+  },
+  "no_retry_or_tuning": true,
+  "rows": [
+    {
+      "line_id": "m01-049-00",
+      "writer_id": "506",
+      "form_id": "m01-049",
+      "segmentation": "ok",
+      "reference_characters": 37,
+      "completed": true,
+      "producer_status": "ocr_extraction_completed",
+      "producer_error": null,
+      "recognizer_execution_observed": true,
+      "observed_edits": 27,
+      "all_slots_edits": 27,
+      "source_size": [
+        1724,
+        125
+      ],
+      "processed_size_observed": [
+        1724,
+        125
+      ],
+      "processed_mode_observed": "1",
+      "processed_png_structural_verification": "passed",
+      "processed_png": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-049-00/ocr-evidence/processed.png",
+        "bytes": 4643,
+        "sha256": "aa979eb1458f78edf2e4cbf64594e0efd48498a3117879c293376d4111dce12c",
+        "git_blob_sha": "87df163d58564d3008874bf07fc89996c2816b17"
+      },
+      "raw_tsv": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-049-00/ocr-evidence/ocr.tsv",
+        "bytes": 515,
+        "sha256": "0b72a049ffada345a16ceb28b7d8c490867477862197190609a3d02b6fd74252",
+        "git_blob_sha": "a4aa2ede5c7cc0fb775859383e5d3e8060e0330b"
+      },
+      "raw_text_exists": true,
+      "geometry_receipt_present": true,
+      "declared_deskew_angle": 0.0,
+      "missing_geometry_limitation": null
+    },
+    {
+      "line_id": "m01-060-00",
+      "writer_id": "508",
+      "form_id": "m01-060",
+      "segmentation": "err",
+      "reference_characters": 54,
+      "completed": true,
+      "producer_status": "ocr_extraction_completed",
+      "producer_error": null,
+      "recognizer_execution_observed": true,
+      "observed_edits": 18,
+      "all_slots_edits": 18,
+      "source_size": [
+        1919,
+        192
+      ],
+      "processed_size_observed": [
+        1921,
+        210
+      ],
+      "processed_mode_observed": "1",
+      "processed_png_structural_verification": "passed",
+      "processed_png": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-060-00/ocr-evidence/processed.png",
+        "bytes": 5537,
+        "sha256": "1645c0b082fe2956e75b1ac02ab9e966799b83ed3bc8e5ad8f42f739d183288d",
+        "git_blob_sha": "18435cff938c50fade7b631aee9522db9f331797"
+      },
+      "raw_tsv": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-060-00/ocr-evidence/ocr.tsv",
+        "bytes": 660,
+        "sha256": "b6378df38e1344dcb05b7f063b1f870aab617104490aa4fc5d365239c1587974",
+        "git_blob_sha": "891506a8e83488ebb71b5b758f61f66e09d696fa"
+      },
+      "raw_text_exists": true,
+      "geometry_receipt_present": true,
+      "declared_deskew_angle": 0.5,
+      "missing_geometry_limitation": null
+    },
+    {
+      "line_id": "m01-079-00",
+      "writer_id": "509",
+      "form_id": "m01-079",
+      "segmentation": "ok",
+      "reference_characters": 51,
+      "completed": true,
+      "producer_status": "ocr_extraction_completed",
+      "producer_error": null,
+      "recognizer_execution_observed": true,
+      "observed_edits": 23,
+      "all_slots_edits": 23,
+      "source_size": [
+        1831,
+        163
+      ],
+      "processed_size_observed": [
+        1831,
+        163
+      ],
+      "processed_mode_observed": "1",
+      "processed_png_structural_verification": "passed",
+      "processed_png": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-079-00/ocr-evidence/processed.png",
+        "bytes": 8126,
+        "sha256": "9b46a9a739fff5e7c407fa6e68e72739d1fd9a755e516729db0aa60b0b03dbda",
+        "git_blob_sha": "fac11f6af1eeb4e12a9ca61fd5d3af1becdd4b80"
+      },
+      "raw_tsv": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-079-00/ocr-evidence/ocr.tsv",
+        "bytes": 577,
+        "sha256": "41620df21fbdfaeab0803041ec0637e7f6d6b39d4b442274aa66eea3cebb8f1e",
+        "git_blob_sha": "b0316035a990e264d5357634cffef160de104149"
+      },
+      "raw_text_exists": true,
+      "geometry_receipt_present": true,
+      "declared_deskew_angle": 0.0,
+      "missing_geometry_limitation": null
+    },
+    {
+      "line_id": "m01-084-00",
+      "writer_id": "510",
+      "form_id": "m01-084",
+      "segmentation": "ok",
+      "reference_characters": 35,
+      "completed": true,
+      "producer_status": "ocr_extraction_completed",
+      "producer_error": null,
+      "recognizer_execution_observed": true,
+      "observed_edits": 8,
+      "all_slots_edits": 8,
+      "source_size": [
+        1391,
+        140
+      ],
+      "processed_size_observed": [
+        1391,
+        140
+      ],
+      "processed_mode_observed": "1",
+      "processed_png_structural_verification": "passed",
+      "processed_png": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-084-00/ocr-evidence/processed.png",
+        "bytes": 3989,
+        "sha256": "a14a79a7e6ba7373454ce23dfefb1ed7656c9a75b941b5516b5d9034e6d9ef3a",
+        "git_blob_sha": "0d9312158b1c59c020194a165f123e1dc5f0c218"
+      },
+      "raw_tsv": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-084-00/ocr-evidence/ocr.tsv",
+        "bytes": 411,
+        "sha256": "a00b85e7daabde28e58821f5aa28f410654740234ea0f0fad2bb34d211dce6ea",
+        "git_blob_sha": "d2cc2e7498f9345a480c014860029ba227c47f27"
+      },
+      "raw_text_exists": true,
+      "geometry_receipt_present": true,
+      "declared_deskew_angle": 0.0,
+      "missing_geometry_limitation": null
+    },
+    {
+      "line_id": "m01-090-00",
+      "writer_id": "511",
+      "form_id": "m01-090",
+      "segmentation": "ok",
+      "reference_characters": 59,
+      "completed": true,
+      "producer_status": "ocr_extraction_completed",
+      "producer_error": null,
+      "recognizer_execution_observed": true,
+      "observed_edits": 34,
+      "all_slots_edits": 34,
+      "source_size": [
+        1761,
+        128
+      ],
+      "processed_size_observed": [
+        1761,
+        128
+      ],
+      "processed_mode_observed": "1",
+      "processed_png_structural_verification": "passed",
+      "processed_png": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-090-00/ocr-evidence/processed.png",
+        "bytes": 5193,
+        "sha256": "d0c4198df1129e34c344185120a28ccf17b38fda10070354d210fa5951f511bf",
+        "git_blob_sha": "1fa5c60f4e271ac271c2216e251b1347c18c34a8"
+      },
+      "raw_tsv": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-090-00/ocr-evidence/ocr.tsv",
+        "bytes": 613,
+        "sha256": "a1adf1a1d8d88b11960122f47d3bd9643c9d156dee9cdaf6c598415b7512e50d",
+        "git_blob_sha": "ad4d10cd5c8bc7410fd44824edec5f529d443636"
+      },
+      "raw_text_exists": true,
+      "geometry_receipt_present": true,
+      "declared_deskew_angle": 0.0,
+      "missing_geometry_limitation": null
+    },
+    {
+      "line_id": "m01-095-00",
+      "writer_id": "512",
+      "form_id": "m01-095",
+      "segmentation": "ok",
+      "reference_characters": 43,
+      "completed": true,
+      "producer_status": "ocr_extraction_completed",
+      "producer_error": null,
+      "recognizer_execution_observed": true,
+      "observed_edits": 14,
+      "all_slots_edits": 14,
+      "source_size": [
+        1801,
+        136
+      ],
+      "processed_size_observed": [
+        1803,
+        152
+      ],
+      "processed_mode_observed": "1",
+      "processed_png_structural_verification": "passed",
+      "processed_png": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-095-00/ocr-evidence/processed.png",
+        "bytes": 5141,
+        "sha256": "fd5723ebc85864e7b09764e3173bc67cb8504983ac9224a742b509d8c410c6fd",
+        "git_blob_sha": "48ea22dc6aa6030c32d0be4060bb38175851ee8b"
+      },
+      "raw_tsv": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-095-00/ocr-evidence/ocr.tsv",
+        "bytes": 531,
+        "sha256": "5e9bccea05ef6684f8d5ec5aa9153e957090c4ca38a5c5111575d08fabf0d3f0",
+        "git_blob_sha": "1f28e232af6fd056e5e3f0e910fe073038799509"
+      },
+      "raw_text_exists": true,
+      "geometry_receipt_present": true,
+      "declared_deskew_angle": 0.5,
+      "missing_geometry_limitation": null
+    },
+    {
+      "line_id": "m01-104-00",
+      "writer_id": "513",
+      "form_id": "m01-104",
+      "segmentation": "ok",
+      "reference_characters": 52,
+      "completed": false,
+      "producer_status": "failed",
+      "producer_error": "OCR produced no usable text",
+      "recognizer_execution_observed": true,
+      "observed_edits": null,
+      "all_slots_edits": 52,
+      "source_size": [
+        1786,
+        150
+      ],
+      "processed_size_observed": [
+        1788,
+        166
+      ],
+      "processed_mode_observed": "1",
+      "processed_png_structural_verification": "passed",
+      "processed_png": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-104-00/ocr-evidence/processed.png",
+        "bytes": 7802,
+        "sha256": "123564ff6b7e3ea88106ec317a1d6ae2a849e36ac0e9d3174ae61287acf1df26",
+        "git_blob_sha": "80ff704070b526c8a82e25052d9c84689b4256b9"
+      },
+      "raw_tsv": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-104-00/ocr-evidence/ocr.tsv",
+        "bytes": 112,
+        "sha256": "aef210e66bf587a816a2bb0f899e55e6a20b8aa4c85080cd491badf24d1ea604",
+        "git_blob_sha": "fe0c6fc7707fef332fa6408f7770da6b5715bf1b"
+      },
+      "raw_text_exists": false,
+      "geometry_receipt_present": false,
+      "declared_deskew_angle": null,
+      "missing_geometry_limitation": "Existing extract_image raised on no usable text before returning its geometry/line object. Original and processed PNG bytes/dimensions and raw TSV remain, but the executed deskew angle/line rectangles were not returned; not inferred or reconstructed post hoc."
+    },
+    {
+      "line_id": "m01-110-00",
+      "writer_id": "514",
+      "form_id": "m01-110",
+      "segmentation": "ok",
+      "reference_characters": 37,
+      "completed": false,
+      "producer_status": "failed",
+      "producer_error": "OCR produced no usable text",
+      "recognizer_execution_observed": true,
+      "observed_edits": null,
+      "all_slots_edits": 37,
+      "source_size": [
+        1573,
+        118
+      ],
+      "processed_size_observed": [
+        1575,
+        132
+      ],
+      "processed_mode_observed": "1",
+      "processed_png_structural_verification": "passed",
+      "processed_png": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-110-00/ocr-evidence/processed.png",
+        "bytes": 3850,
+        "sha256": "552fc4047b450ea5de017bc29896c870f665f0a43dbab1e483546ec7a1918053",
+        "git_blob_sha": "f8f42f71449e5ab01c2d1b86d8dba34501fd6ab6"
+      },
+      "raw_tsv": {
+        "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/observed-v2/producer-output/m01-110-00/ocr-evidence/ocr.tsv",
+        "bytes": 112,
+        "sha256": "8ef5f199ee47e2658f47698179f2c6206af6d720df58b984b8bb0e3d0e1d5e72",
+        "git_blob_sha": "54c9f66f4fdf0be76937282eeccb70772707594a"
+      },
+      "raw_text_exists": false,
+      "geometry_receipt_present": false,
+      "declared_deskew_angle": null,
+      "missing_geometry_limitation": "Existing extract_image raised on no usable text before returning its geometry/line object. Original and processed PNG bytes/dimensions and raw TSV remain, but the executed deskew angle/line rectangles were not returned; not inferred or reconstructed post hoc."
+    }
+  ],
+  "limits": [
+    "One existing fixed baseline, eight writer/form lines, one m01 prefix, one process repetition per line; no representative population estimate.",
+    "Unknown pretrained training membership; no unseen-data claim.",
+    "Character fidelity only; public handwriting never entered synthetic-only D1/D2 evaluator.",
+    "Two failed line outputs have no returned deskew/line object. Their artifact bytes/dimensions are retained without invented coordinates or transforms.",
+    "No laptop, hosted CPU, clinical, production, or commercial qualification."
+  ]
+}

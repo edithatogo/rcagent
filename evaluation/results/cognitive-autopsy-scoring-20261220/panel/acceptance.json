@@ -1,0 +1,85 @@
+{
+  "schema_version": "caw20-22-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "class": "agent",
+    "role": "acceptance",
+    "identity": "/root",
+    "model_revision": "not_exposed",
+    "authorship": "Directed scope and review findings; did not author scoring source/tests. Authored separate risk-framing consumer."
+  },
+  "reviewed_revision": "7652c47e6b0aaf6650a73fef6a44ef43bd45a557",
+  "reviewed_tree": "c20a594a9d076cfa475e6c837ca426557031e64b",
+  "input_blobs": {
+    "tools/cognitive_autopsy_scoring.py": "9f9028ac840f693e15e935ffe78c72a3e9dfa763",
+    "tests/test_cognitive_autopsy_scoring.py": "2984fb0984f4dc1d3cffc0890f5919a097369ec1",
+    "conductor/research/cognitive-autopsy/caw20-22-scoring-contract.md": "c12ab5bf5104564669fc54f139e2251a5d2bba53",
+    "evaluation/results/cognitive-autopsy-scoring-20261220/validation.json": "a1bbe07adad16c60a062dd25dfd5a404d0720023"
+  },
+  "instructions": "Assess CAW20–22 bounded acceptance against evaluation design: source-linked concern/material inventory, full attempt denominators, separate material-error categories and non-support labels, matched verifier quality/coverage and family-paired uncertainty. Preserve frozen experiments and make scientific/engineering gates explicit.",
+  "method": "Exact source, final tests, contract, executed validation receipt and prior review diffs inspected through GitHub. Root independently executed the earlier e4cc99f52-test94% run. Final54-test94.117647% execution was observed by the author and retained separately; not relabelled as root execution.",
+  "findings": [
+    {
+      "id": "SC-AC-01",
+      "severity": "P2",
+      "finding": "Initial aggregate material_claim_errors concealed unsupported-attribution versus misleading-learning counts required by evaluation design.",
+      "status": "resolved",
+      "resolution": "Distinct claim counts added while preserving one union material-error contribution for a multiply-labelled claim; dedicated regression retained.",
+      "revision": "c7753d0011033d2fc99d87717d0865477c16f649"
+    },
+    {
+      "id": "SC-AC-02",
+      "severity": "P2",
+      "finding": "Verifier 'error' labels combined contradiction and insufficient evidence and could be read as factual falsehood or all material error.",
+      "status": "resolved",
+      "resolution": "Target explicitly declares reference non-support; separate contradicted and insufficient evaluated/retained counts, renamed non-support totals/rate and supported-but-misleading-learning regression.",
+      "revision": "76c76fb9de1765d9a96394ab83599720daa59d56"
+    }
+  ],
+  "acceptance_observations": [
+    "D3 is reconstructed, exact source witnesses and inventory spans are checked, and every visible patient/family concern must be represented.",
+    "All frozen slots have one attempt and one rating container; completed claims/decisions are complete and exact fingerprint-bound.",
+    "Failed, cancelled, invalid, abstained and unattempted outputs remain explicit. Documentary omissions and unassessed inventory are not conflated.",
+    "Useful coverage accompanies precision and reference non-support removal; an all-abstaining result cannot pass a zero or positive coverage floor.",
+    "Natural and injected strata are separate, with unverified provenance stated rather than treated as observed natural prevalence.",
+    "Within-family paired differences are averaged and families receive equal weight. Bootstrap samples families, not variants. Single-family intervals are withheld.",
+    "Receipt declares agent-authored synthetic references, no verified model execution, no clinical qualification and no population inference.",
+    "Protected PR289–291 heads remain unchanged; no new runner, dependency or protection change."
+  ],
+  "executed_evidence": {
+    "parent_observed_prior": {
+      "revision": "e4cc99f96137dce75e94aa0afc2a6c197202d3ba",
+      "passed": 52,
+      "coverage_display": "94%"
+    },
+    "author_observed_current": {
+      "source_blob": "9f9028ac840f693e15e935ffe78c72a3e9dfa763",
+      "tests_blob": "2984fb0984f4dc1d3cffc0890f5919a097369ec1",
+      "passed": 54,
+      "combined_coverage_percent": 94.11764705882354,
+      "ruff": 0,
+      "format": 0,
+      "ty": 0,
+      "bandit": 0,
+      "vulture": 0
+    },
+    "basedpyright": {
+      "exit_code": 137,
+      "diagnostics_observed": false,
+      "disposition": "unavailable_not_passed"
+    },
+    "current_head_hosted_gates": "pending_or_queued; no pass asserted"
+  },
+  "disagreement": [],
+  "abstentions": [
+    "Strict basedpyright, full repository suite and current-head hosted receiving remain required; no waiver or baseline/exclusion change.",
+    "No matched empirical generator/verifier study, calibrated semantic support or pilot precision admission established.",
+    "Clinical materiality, real concern adequacy, human inter-rater reliability, source rights and case-family independence remain unverified scientific prerequisites."
+  ],
+  "disposition": "Three-role acceptance review completed for the bounded scoring implementation; source-level findings resolved. Final engineering acceptance held for strict typing and required receiving gates; CAW20–22 scientific completion is not claimed.",
+  "limitations": [
+    "Agent reviews can share correlated errors. This is not independent human review or clinical validation.",
+    "Synthetic test counts are engineering observations, not independent scientific case denominators."
+  ]
+}

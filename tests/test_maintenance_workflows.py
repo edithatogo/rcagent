@@ -58,9 +58,9 @@ def test_colab_preflight_is_manual_opt_in_and_credential_free() -> None:
         "cancel-in-progress": False,
     }
     steps = _pinned_steps(job)
-    assert len(steps) == 4
+    assert len(steps) == 3
     assert all("env" not in step for step in steps)
-    assert steps[1]["with"] == {
+    assert steps[0]["with"] == {
         "repository": "edithatogo/liquid-finetune",
         "ref": COLAB_SOURCE,
         "path": "colab-qualification",
@@ -68,15 +68,15 @@ def test_colab_preflight_is_manual_opt_in_and_credential_free() -> None:
         "submodules": False,
         "fetch-depth": 1,
     }
-    python_setup = require_object(steps[2]["with"], context="Python setup")
+    python_setup = require_object(steps[1]["with"], context="Python setup")
     assert set(python_setup) == {"python-version"}
     python_version = python_setup["python-version"]
     assert isinstance(python_version, str)
     # Permit stable patch pins from Renovate within the qualified Python minor.
     assert re.fullmatch(r"3\.12(?:\.(?:0|[1-9][0-9]*))?", python_version)
-    assert steps[3]["working-directory"] == "colab-qualification"
-    assert steps[3]["shell"] == "bash"
-    assert steps[3]["run"] == "\n".join(
+    assert steps[2]["working-directory"] == "colab-qualification"
+    assert steps[2]["shell"] == "bash"
+    assert steps[2]["run"] == "\n".join(
         [
             "set -euo pipefail",
             "umask 077",
@@ -117,8 +117,8 @@ def test_maintenance_plan_reuses_pinned_central_code_without_write_authority() -
         "cancel-in-progress": False,
     }
     steps = _pinned_steps(job)
-    assert len(steps) == 7
-    assert steps[1]["with"] == {
+    assert len(steps) == 6
+    assert steps[0]["with"] == {
         "repository": "edithatogo/repository-standards",
         "ref": STANDARDS,
         "persist-credentials": False,
@@ -126,19 +126,19 @@ def test_maintenance_plan_reuses_pinned_central_code_without_write_authority() -
         "fetch-depth": 1,
         "path": "standards",
     }
-    assert steps[3]["run"] == (
+    assert steps[2]["run"] == (
         "set -euo pipefail\n"
         f"test \"$(git -C standards rev-parse HEAD)\" = '{STANDARDS}'\n"
         "PYTHONPATH=standards/scripts python -m unittest discover -s standards/tests "
         "-p test_pr_integration_plan.py -v\n"
     )
-    assert steps[4]["env"] == {"GH_TOKEN": "${{ github.token }}"}
-    observation = steps[4]["run"]
+    assert steps[3]["env"] == {"GH_TOKEN": "${{ github.token }}"}
+    observation = steps[3]["run"]
     assert isinstance(observation, str)
     assert 'gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 101' in observation
     assert 'head -c 4194305 > "$RUNNER_TEMP/pr-observations.json"' in observation
-    assert steps[5]["env"] == {"DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}"}
-    plan = steps[5]["run"]
+    assert steps[4]["env"] == {"DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}"}
+    plan = steps[4]["run"]
     assert isinstance(plan, str)
     assert "python standards/scripts/pr_integration_plan.py" in plan
     assert '--revision "$(git -C standards rev-parse HEAD)"' in plan
@@ -147,7 +147,7 @@ def test_maintenance_plan_reuses_pinned_central_code_without_write_authority() -
         assert "gh pr merge" not in str(step)
         assert "gh run rerun" not in str(step)
         assert "git push" not in str(step)
-    assert require_object(steps[6]["with"], context="artifact")["path"] == (
+    assert require_object(steps[5]["with"], context="artifact")["path"] == (
         "${{ runner.temp }}/pr-integration-plan.json"
     )
 

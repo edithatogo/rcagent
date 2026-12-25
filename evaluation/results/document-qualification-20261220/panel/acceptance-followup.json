@@ -1,0 +1,188 @@
+{
+  "schema_version": "document-qualification-panel-review-followup-1.0",
+  "role": "acceptance",
+  "reviewer": {
+    "class": "independent_ai_engineering_review_agent",
+    "task": "/root/independent_review",
+    "model_revision": null,
+    "model_revision_reason": "Exact served model revision is not exposed.",
+    "implementation_authorship": false,
+    "probe_authorship": true
+  },
+  "date": "2026-12-20",
+  "date_basis": "client task date Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 294,
+  "reviewed_commit": "ef9eb56235d0f7db32da60d89443b272228b8697",
+  "reviewed_tree": "e05e88991d01659417c169f58bc961949a5e27da",
+  "baseline_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "historical_review": {
+    "path": "evaluation/results/document-qualification-20261220/panel/acceptance.json",
+    "git_blob_sha": "723a701302252d53292e1ad3cef8c757760b192a",
+    "disposition": "HOLD",
+    "preserved_unchanged": true
+  },
+  "instructions": [
+    "Review changed engineering code/tests and consumed D1/D2/projection interfaces at the supplied immutable commit.",
+    "Check fixed denominators, byte identities, local context binding, chronology versus reading order, table occupancy and absent cell geometry.",
+    "Do not modify implementation, merge, prune, run models or claim unobserved tests.",
+    "Preserve historical failures and record instructions, findings, disagreement, abstention and dispositions."
+  ],
+  "input_files": [
+    {
+      "path": "tools/document_information_loss.py",
+      "git_blob_sha": "f48d9fe71e2defa195b545d19f477a4f91727a4f"
+    },
+    {
+      "path": "tests/test_document_information_loss.py",
+      "git_blob_sha": "d5e95fdc8d642b34bae6e77107f27dca11a2def0"
+    },
+    {
+      "path": "tools/doclang_projection.py",
+      "git_blob_sha": "69b76d252a1e33261cf730e2f84e4e6e3733372e"
+    },
+    {
+      "path": "tests/test_doclang_table_projection.py",
+      "git_blob_sha": "0e8e97f70aa0108c7a6cb9c8a702a4deb71facb2"
+    },
+    {
+      "path": ".github/workflows/document-evidence-qualification.yml",
+      "git_blob_sha": "f8c3e851c45f19239ad69da68d482567115bcdaf"
+    },
+    {
+      "path": "evaluation/results/doclang-tables-20261220/test-receipt.json",
+      "git_blob_sha": "96659d15caf152ebe3d53bc33e23911d36372086"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/panel/independent_acceptance_probe.py",
+      "git_blob_sha": "a11397bda03d38b62c00d56ddfca0d508393c284"
+    }
+  ],
+  "method": {
+    "source_review": "Read the exact immutable fix and tests, checked the A1/A2 control-flow changes, and compared the table implementation delta against the original review. Its sole source delta is formatting parentheses around the existing grid-cell comparison.",
+    "independent_runtime": "Executed the unchanged two-case acceptance probe in isolated task-owned snapshots for both the original and corrected commits; verified reviewed source blobs and eight unchanged dependency blobs before execution.",
+    "independent_dependency_inputs": [
+      {
+        "path": "tools/faw08_d1_extraction.py",
+        "git_blob_sha": "d955035f90d4dff8254799229dc600afea7fdd52",
+        "matches_baseline": true
+      },
+      {
+        "path": "tools/timeline_linkage.py",
+        "git_blob_sha": "0ce171b2ad3200250443431f7e21d224da007585",
+        "matches_baseline": true
+      },
+      {
+        "path": "tools/faw09_d2_timeline.py",
+        "git_blob_sha": "4e689a9145e1b25fc68b521aa052508d078f195b",
+        "matches_baseline": true
+      },
+      {
+        "path": "tools/faw09_d2_clock.py",
+        "git_blob_sha": "7c29b3a6e0ce2dbe1fd75ccbe869f7aaab1a435b",
+        "matches_baseline": true
+      },
+      {
+        "path": "tools/evidence_core.py",
+        "git_blob_sha": "e2e6b61d5217b30023f48009e98c30b578a63b36",
+        "matches_baseline": true
+      },
+      {
+        "path": "tools/json_shapes.py",
+        "git_blob_sha": "28e4f7f93deb7ebbdd806e9d37c547d385f99740",
+        "matches_baseline": true
+      },
+      {
+        "path": "tools/faw07_d0_demo.py",
+        "git_blob_sha": "b81d98a676ac4d8ca41bee095ada2bc659c0ce89",
+        "matches_baseline": true
+      },
+      {
+        "path": "tools/workbench.py",
+        "git_blob_sha": "e7cca7bbf5a79fc8e6cbc8fcfd710e8533a49b00",
+        "matches_baseline": true
+      }
+    ],
+    "independent_probe": {
+      "git_blob_sha": "a11397bda03d38b62c00d56ddfca0d508393c284",
+      "cases": 2,
+      "red": {
+        "git_blob_sha": "a25e310d3a44d585cbc415fd766c538a1baa6676",
+        "reviewed_commit": "6a5535c3bb53164ccd0fa4280048b1facd6eafa0",
+        "passed": 0,
+        "failed": 2,
+        "exit_code": 1
+      },
+      "green": {
+        "git_blob_sha": "9b103f76d72492aefd44443cf2348118ef467344",
+        "reviewed_commit": "ef9eb56235d0f7db32da60d89443b272228b8697",
+        "passed": 2,
+        "failed": 0,
+        "exit_code": 0,
+        "elapsed_seconds": 0.008
+      }
+    },
+    "independent_table_repetition": {
+      "status": "unobserved",
+      "receipt_git_blob_sha": "632f951eea9e7fb6154ad817f3b2f19ecb1dc594",
+      "reason": "Executor transport/session key changed before pytest start or completion was observed.",
+      "passed": null
+    },
+    "author_table_validation": {
+      "receipt_git_blob_sha": "96659d15caf152ebe3d53bc33e23911d36372086",
+      "evidence_class": "author-executed receipt independently read, not independently repeated",
+      "passed": 200,
+      "failed": 0,
+      "exit_code": 0,
+      "scoped_branch_coverage_percent": 99.07,
+      "source_blobs_match_reviewed_sources": true
+    }
+  },
+  "findings": [
+    {
+      "id": "A1",
+      "priority": "P1",
+      "status": "resolved_at_reviewed_commit",
+      "resolution": "Derived chronology pairs are inspected even when the reference has zero pairs. The counterexample now records one introduced pair; unavailable or ambiguous identity is reported as null instead of a measured zero.",
+      "verification": "Exact-source review and unchanged independent regression, observed failing before the fix and passing after it."
+    },
+    {
+      "id": "A2",
+      "priority": "P2",
+      "status": "resolved_at_reviewed_commit",
+      "resolution": "Reading-order comparison is limited to equal multisets of unchanged D1 context signatures. Content changes or unavailable contexts produce null with an explicit reason. The value-mutation counterexample no longer claims a reordering.",
+      "verification": "Exact-source review and unchanged independent regression, observed failing before the fix and passing after it."
+    }
+  ],
+  "additional_source_findings": [],
+  "observations": [
+    "The corrected workflow names metadata checks as regression checks and separately executes the independent acceptance probe; it also includes document grounding tests.",
+    "The author-run 200-test table receipt binds exact source/test blobs and explicitly limits its claim to exported-JSON contract checks. It does not establish native upstream deserialization, document accuracy, model execution or device qualification.",
+    "The table source retains the previously reviewed opt-in, fail-closed occupancy and geometry boundaries; the reviewed delta does not alter semantics.",
+    "Reading-order measurement remains a D1 context-signature measurement. It does not identify ordering changes in unrecognized material or establish document-level reading order.",
+    "The independent two-case regression result resolves the two identified defects; it is not a substitute for the existing repository-wide Quality gate."
+  ],
+  "disagreement": {
+    "with_implementation_owner": "The owner agreed with A1/A2 and the reviewed fixes match the agreed bounded remedies. No unresolved source disagreement remains within this review.",
+    "peer_reviews_seen": false
+  },
+  "engineering_source_disposition": "SOURCE_FINDINGS_RESOLVED",
+  "disposition": "HOLD_PENDING_REQUIRED_VALIDATION",
+  "rationale": "Both identified source defects are independently reproduced and resolved. Final acceptance still requires current final-source full Quality and any later implementation delta review; those outcomes are not observed in this receipt.",
+  "abstentions": [
+    "No final-source repository-wide Quality, combined coverage or hosted completion is attested here.",
+    "A later formatted loss source and updated strict-type test were reported by the owner but are outside this reviewed commit until separately inspected.",
+    "The interrupted independent table-suite attempt is not treated as a pass; the 200-test result is author-run evidence.",
+    "No pinned DocLang deserialization, OCR/model execution, laptop or free public runner resource qualification is established.",
+    "No broad DE03-DE06 completion, dataset admission, pretraining-overlap absence, clinical validation or private-record assessment is asserted."
+  ],
+  "limitations": [
+    "Agent review is neither independent human review nor clinical validation.",
+    "The reviewer shared the task context and may share a model family with authors; correlated errors remain possible.",
+    "Engineering test counts are not independent empirical samples.",
+    "The reviewer used the same existing D1/D2 machinery as the implementation, so shared parser errors are outside these retention checks.",
+    "Synthetic regressions are deliberately small witnesses, not representative document denominators or estimates of clinical information loss.",
+    "The review cannot make an empirical runtime claim from a queued workflow, authored export fixture or static source comparison."
+  ],
+  "re_review_required": "Inspect later source changes and the current repository-wide Quality outcome. Retain original HOLD, actual RED, actual GREEN and this follow-up as distinct immutable records."
+}

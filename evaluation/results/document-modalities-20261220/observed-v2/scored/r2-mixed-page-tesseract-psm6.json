@@ -1,0 +1,1663 @@
+{
+  "id": "r2-mixed-page-tesseract-psm6",
+  "case_id": "mixed-page",
+  "arm": "tesseract-psm6",
+  "repeat": 2,
+  "content_family": "authored-patients-a-b-two-events",
+  "input": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/fixtures/mixed-page.png",
+    "bytes": 40057,
+    "sha256": "a14f8ed9965a069c1e6720578b04a146d8c5dce6c8a6c5cd7a1fdde21ae68f8a",
+    "git_blob_sha": "10561134ec8754deb8f27d5e61daf318a86412e4"
+  },
+  "output_directory": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-mixed-page-tesseract-psm6",
+  "disposition": "captured",
+  "producer_completed": true,
+  "reference_contract": {
+    "reference_sha256": "553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+    "reference_characters": 192,
+    "feature_denominators": {
+      "date": 4,
+      "clock": 2,
+      "quantity_value": 2,
+      "unit": 2,
+      "polarity": 3,
+      "attribution": 4,
+      "observations": 8,
+      "contexts": 4
+    },
+    "chronology_reference_pairs": 1,
+    "d1_observation_statuses": {
+      "resolved": 8
+    },
+    "d2_reference_segment_states": {
+      "abstained": 2,
+      "recognised": 2
+    },
+    "d2_reference_segment_reasons": {
+      "unsupported_clause": 2
+    }
+  },
+  "producer_receipt": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-mixed-page-tesseract-psm6/receipt.json",
+    "bytes": 3522,
+    "sha256": "72196571240324ae2b89fabca9a0ea1f0e4df201b8f65cf7dec5cc8de1e1a466",
+    "git_blob_sha": "c996b69c94dee0e50c618360f416b2ec2e66e249"
+  },
+  "raw_output": {
+    "path": "/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-modalities-20261220/observed-v2/producer-output/r2-mixed-page-tesseract-psm6/ocr-text.txt",
+    "bytes": 194,
+    "sha256": "af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+    "git_blob_sha": "686d3aa33330a283a6ba60f95adab1d84ab8e00e"
+  },
+  "measurement": {
+    "producer_wall_seconds": 0.6045736750002106,
+    "existing_extract_image_call_seconds": 0.4730897819999882,
+    "peak_self_rss_bytes": 54710272,
+    "peak_child_rss_bytes": 44101632,
+    "native_child_rss_limitation": null,
+    "rss_scope": "Separate non-additive process maxima; includes producer setup/verification.",
+    "ocr_wall_scope": "Producer includes runtime verification; separate existing_extract_image_call_seconds measures the OCR seam."
+  },
+  "acquisition_error": null,
+  "scoring_error": null,
+  "comparison": {
+    "schema_version": "document-information-loss-1.0",
+    "case_id": "r2-mixed-page-tesseract-psm6",
+    "privacy_mode": "generated-synthetic-only",
+    "reference": {
+      "sha256": "553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+      "bytes": 192,
+      "text": "[Patient A] received 5 mg on 2026-12-20.\n[Patient B] did not receive 2 g on 2026-12-21.\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+      "d1": {
+        "schema_version": "faw08-d1-case-1.0",
+        "case_id": "r2-mixed-page-tesseract-psm6",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "source_admission": "verified-full-source-witnesses-not-observations",
+        "sources": [
+          {
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "version": 1,
+            "state": "present",
+            "sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "bytes": 192
+          }
+        ],
+        "observations": [
+          {
+            "observation_id": "sha256:ebc35205d0ec8e0164c8c624e8673e8f79e8f6da994dd0c7ff9964665b0e5f69",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 21,
+            "end_byte": 25,
+            "text": "5 mg",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "5",
+              "unit": "mg"
+            },
+            "reason": null,
+            "polarity": "affirmed",
+            "subject": "[Patient A]",
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-0",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 39,
+              "text": "[Patient A] received 5 mg on 2026-12-20",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:a7415300b64a6f9342bf60a2c0dddbf1be359bfe37201d7540dc2956e0885c04",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 29,
+            "end_byte": 39,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": "[Patient A]",
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-1",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 39,
+              "text": "[Patient A] received 5 mg on 2026-12-20",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:f3b3d4e8c07f72889ad5d9e5980576116787c2d256ab3d566cd565fb66b3178a",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 69,
+            "end_byte": 72,
+            "text": "2 g",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "2",
+              "unit": "g"
+            },
+            "reason": null,
+            "polarity": "negated",
+            "subject": "[Patient B]",
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-2",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 41,
+              "end_byte": 86,
+              "text": "[Patient B] did not receive 2 g on 2026-12-21",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:ac45f8919d536baa3a126f74ec3207c7f60c9cdb432d0ba95bef14d4bc032670",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 76,
+            "end_byte": 86,
+            "text": "2026-12-21",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 21,
+              "iso": "2026-12-21",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "uncertain",
+            "subject": "[Patient B]",
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-3",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 41,
+              "end_byte": 86,
+              "text": "[Patient B] did not receive 2 g on 2026-12-21",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "unsupported_assertion_scope"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:e43024fdc3f42ae93cc1a6f78733272e23f2a676e33004cdb84517de35a56d3f",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 116,
+            "end_byte": 126,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-4",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 88,
+              "end_byte": 138,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:40602b0881c09f9a4882484445560a135d1db786d8acaabe6fb881e509fa9861",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 127,
+            "end_byte": 132,
+            "text": "09:00",
+            "kind": "time",
+            "status": "resolved",
+            "normalized": {
+              "time": "09:00:00",
+              "precision": "minute"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-5",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 88,
+              "end_byte": 138,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:7b57790db67b3cb7e40b9d0219d7190e5fb38196eb17ec947bcd32552cd245af",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 169,
+            "end_byte": 179,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-6",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 140,
+              "end_byte": 191,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:0fed8d85b2050c43700088bd65017bd9bfabc45d272dc004867ef98db174dbe5",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "reference",
+            "source_version": 1,
+            "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 180,
+            "end_byte": 185,
+            "text": "10:00",
+            "kind": "time",
+            "status": "resolved",
+            "normalized": {
+              "time": "10:00:00",
+              "precision": "minute"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-7",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 140,
+              "end_byte": 191,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          }
+        ],
+        "observation_count": 8,
+        "no_supported_observation": false
+      }
+    },
+    "derived": {
+      "sha256": "af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+      "bytes": 194,
+      "text": "[Patient A] received 5 mg on 2026-12-20.\n[Patient B] did not receive 2 g on 2026-12-21.\nIRN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[IRN A] performed \"second\" at 2026-12-20T 10:00+00:00.",
+      "d1": {
+        "schema_version": "faw08-d1-case-1.0",
+        "case_id": "r2-mixed-page-tesseract-psm6",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "source_admission": "verified-full-source-witnesses-not-observations",
+        "sources": [
+          {
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "derived",
+            "version": 1,
+            "state": "present",
+            "sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+            "bytes": 194
+          }
+        ],
+        "observations": [
+          {
+            "observation_id": "sha256:7ba151365d210658ec56f6c5f94b93ca3e3bfd11afa656c1f3bf3d0193e1d3e6",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 21,
+            "end_byte": 25,
+            "text": "5 mg",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "5",
+              "unit": "mg"
+            },
+            "reason": null,
+            "polarity": "affirmed",
+            "subject": "[Patient A]",
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-0",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 39,
+              "text": "[Patient A] received 5 mg on 2026-12-20",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:fe4f0c8dd399494132e003a10efddd01e9f7373a00e8ab82039199ec723dff2e",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 29,
+            "end_byte": 39,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": "[Patient A]",
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-1",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 39,
+              "text": "[Patient A] received 5 mg on 2026-12-20",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:a6ebe66314bd10bb916b349cd75bef1137fc4f67c4119c0d3a97ff51c74fa9dd",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 69,
+            "end_byte": 72,
+            "text": "2 g",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "2",
+              "unit": "g"
+            },
+            "reason": null,
+            "polarity": "negated",
+            "subject": "[Patient B]",
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-2",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 41,
+              "end_byte": 86,
+              "text": "[Patient B] did not receive 2 g on 2026-12-21",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:d4a60d70640842a012a9099c01cbd09f3c9cb54c9573e43c864447888f8ebf74",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 76,
+            "end_byte": 86,
+            "text": "2026-12-21",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 21,
+              "iso": "2026-12-21",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "uncertain",
+            "subject": "[Patient B]",
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-3",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 41,
+              "end_byte": 86,
+              "text": "[Patient B] did not receive 2 g on 2026-12-21",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "unsupported_assertion_scope"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:6037e4fa32b64f84d6b935b59737080faa887a240edea3b75a7945fd6af11b38",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 116,
+            "end_byte": 126,
+            "text": "2026-12-20",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2026,
+              "month": 12,
+              "day": 20,
+              "iso": "2026-12-20",
+              "alternatives": []
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-4",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 88,
+              "end_byte": 138,
+              "text": "IRN A] performed \"first\" at 2026-12-20T09:00+00:00",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:2d448ae0d00c6ce5c910a831a38691f3c652107a58435025bbd01c3b0861582d",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 127,
+            "end_byte": 132,
+            "text": "09:00",
+            "kind": "time",
+            "status": "resolved",
+            "normalized": {
+              "time": "09:00:00",
+              "precision": "minute"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-5",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 88,
+              "end_byte": 138,
+              "text": "IRN A] performed \"first\" at 2026-12-20T09:00+00:00",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          },
+          {
+            "observation_id": "sha256:57ba24208b140961d8edfd0999297d7c8a7136d21d35bbe609e8ad5fe4464d86",
+            "case_id": "r2-mixed-page-tesseract-psm6",
+            "source_id": "derived",
+            "source_version": 1,
+            "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 182,
+            "end_byte": 187,
+            "text": "10:00",
+            "kind": "time",
+            "status": "resolved",
+            "normalized": {
+              "time": "10:00:00",
+              "precision": "minute"
+            },
+            "reason": null,
+            "polarity": "unknown",
+            "subject": null,
+            "reporter": null,
+            "context": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "context-6",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 140,
+              "end_byte": 193,
+              "text": "[IRN A] performed \"second\" at 2026-12-20T 10:00+00:00",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "anchor": null,
+            "timezone": null,
+            "recording_time": null,
+            "availability_time": null,
+            "event_linkage": null,
+            "context_reasons": [
+              "polarity_not_explicit"
+            ],
+            "method": "deterministic-stdlib-rules",
+            "rule_version": "faw08-d1-rules-1.0"
+          }
+        ],
+        "observation_count": 7,
+        "no_supported_observation": false
+      }
+    },
+    "extraction_status": "completed",
+    "downstream_status": "parsed",
+    "downstream_error": null,
+    "features": {
+      "date": {
+        "reference": 4,
+        "derived": 3,
+        "retained": 3,
+        "lost": 1,
+        "introduced": 0,
+        "retention_fraction": 0.75
+      },
+      "clock": {
+        "reference": 2,
+        "derived": 2,
+        "retained": 2,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "quantity_value": {
+        "reference": 2,
+        "derived": 2,
+        "retained": 2,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "unit": {
+        "reference": 2,
+        "derived": 2,
+        "retained": 2,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "polarity": {
+        "reference": 3,
+        "derived": 3,
+        "retained": 3,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "attribution": {
+        "reference": 4,
+        "derived": 4,
+        "retained": 4,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": 1.0
+      },
+      "observations": {
+        "reference": 8,
+        "derived": 7,
+        "retained": 7,
+        "lost": 1,
+        "introduced": 0,
+        "retention_fraction": 0.875
+      },
+      "contexts": {
+        "reference": 4,
+        "derived": 4,
+        "retained": 3,
+        "lost": 1,
+        "introduced": 1,
+        "retention_fraction": 0.75
+      }
+    },
+    "reading_order_preserved": null,
+    "reading_order_basis": "unchanged_D1_context_signatures",
+    "reading_order_unavailable_reason": "context_content_changed",
+    "chronology": {
+      "status": "scored",
+      "reference_pairs": 1,
+      "retained_pairs": 0,
+      "lost_pairs": 1,
+      "unscorable_pairs": 0,
+      "introduced_pairs": 0,
+      "certainty_changes": 0,
+      "reference_linkage": {
+        "schema_version": "timeline-linkage-1.0",
+        "case_id": "r2-mixed-page-tesseract-psm6",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "rule_version": "synthetic-clause-linkage-1.0",
+        "status": "partial",
+        "source_line_count": 4,
+        "recognised_claim_count": 2,
+        "segments": [
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0001:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 41,
+              "text": "[Patient A] received 5 mg on 2026-12-20.\n",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0002:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 41,
+              "end_byte": 88,
+              "text": "[Patient B] did not receive 2 g on 2026-12-21.\n",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "recognised",
+            "event_id": "event-0003",
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0003:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 88,
+              "end_byte": 140,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "reasons": []
+          },
+          {
+            "status": "recognised",
+            "event_id": "event-0004",
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0004:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 140,
+              "end_byte": 192,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "reasons": []
+          }
+        ],
+        "annotations": [
+          {
+            "event_id": "event-0003",
+            "actor": "[RN A]",
+            "assertion": "affirmed",
+            "action": "first",
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0003:event",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 88,
+              "end_byte": 139,
+              "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "actor_evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0003:actor",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 88,
+              "end_byte": 94,
+              "text": "[RN A]",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "action_evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0003:action",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 106,
+              "end_byte": 111,
+              "text": "first",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "assertion_evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0003:assertion",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 95,
+              "end_byte": 104,
+              "text": "performed",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "clock_links": [
+              {
+                "clock_id": "event-0003:clock-0",
+                "kind": "event",
+                "recipient_id": null,
+                "time_evidence": {
+                  "case_id": "r2-mixed-page-tesseract-psm6",
+                  "evidence_id": "event-0003:time-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 116,
+                  "end_byte": 138,
+                  "text": "2026-12-20T09:00+00:00",
+                  "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+                  "verified": true
+                },
+                "clause_evidence": {
+                  "case_id": "r2-mixed-page-tesseract-psm6",
+                  "evidence_id": "event-0003:role-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 113,
+                  "end_byte": 138,
+                  "text": "at 2026-12-20T09:00+00:00",
+                  "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+                  "verified": true
+                },
+                "recipient_evidence": null,
+                "normalisation": {
+                  "status": "resolved",
+                  "reason": null,
+                  "windows": [
+                    {
+                      "local_start": "2026-12-20T09:00:00",
+                      "local_end": "2026-12-20T09:00:59",
+                      "utc_start": "2026-12-20T09:00:00Z",
+                      "utc_end": "2026-12-20T09:00:59Z",
+                      "precision": "minute",
+                      "timezone": "+00:00"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "event_id": "event-0004",
+            "actor": "[RN A]",
+            "assertion": "affirmed",
+            "action": "second",
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0004:event",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 140,
+              "end_byte": 192,
+              "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "actor_evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0004:actor",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 140,
+              "end_byte": 146,
+              "text": "[RN A]",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "action_evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0004:action",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 158,
+              "end_byte": 164,
+              "text": "second",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "assertion_evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0004:assertion",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 147,
+              "end_byte": 156,
+              "text": "performed",
+              "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "verified": true
+            },
+            "clock_links": [
+              {
+                "clock_id": "event-0004:clock-0",
+                "kind": "event",
+                "recipient_id": null,
+                "time_evidence": {
+                  "case_id": "r2-mixed-page-tesseract-psm6",
+                  "evidence_id": "event-0004:time-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 169,
+                  "end_byte": 191,
+                  "text": "2026-12-20T10:00+00:00",
+                  "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+                  "verified": true
+                },
+                "clause_evidence": {
+                  "case_id": "r2-mixed-page-tesseract-psm6",
+                  "evidence_id": "event-0004:role-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 166,
+                  "end_byte": 191,
+                  "text": "at 2026-12-20T10:00+00:00",
+                  "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+                  "verified": true
+                },
+                "recipient_evidence": null,
+                "normalisation": {
+                  "status": "resolved",
+                  "reason": null,
+                  "windows": [
+                    {
+                      "local_start": "2026-12-20T10:00:00",
+                      "local_end": "2026-12-20T10:00:59",
+                      "utc_start": "2026-12-20T10:00:00Z",
+                      "utc_end": "2026-12-20T10:00:59Z",
+                      "precision": "minute",
+                      "timezone": "+00:00"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "d2_input": {
+          "case_id": "r2-mixed-page-tesseract-psm6",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "reference",
+              "version": 1,
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "state": "present",
+              "content": "[Patient A] received 5 mg on 2026-12-20.\n[Patient B] did not receive 2 g on 2026-12-21.\n[RN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+              "fingerprint": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38"
+            }
+          ],
+          "recipients": [],
+          "events": [
+            {
+              "id": "event-0003",
+              "evidence": {
+                "case_id": "r2-mixed-page-tesseract-psm6",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 88,
+                "end_byte": 139,
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38"
+              }
+            },
+            {
+              "id": "event-0004",
+              "evidence": {
+                "case_id": "r2-mixed-page-tesseract-psm6",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 140,
+                "end_byte": 192,
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38"
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-0003:clock-0",
+              "event_id": "event-0003",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-mixed-page-tesseract-psm6",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 116,
+                "end_byte": 138,
+                "text": "2026-12-20T09:00+00:00",
+                "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38"
+              }
+            },
+            {
+              "id": "event-0004:clock-0",
+              "event_id": "event-0004",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-mixed-page-tesseract-psm6",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 169,
+                "end_byte": 191,
+                "text": "2026-12-20T10:00+00:00",
+                "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "timeline": {
+          "schema_version": "faw09-d2-case-1.0",
+          "case_id": "r2-mixed-page-tesseract-psm6",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "linkage_basis": "caller-declared-synthetic-annotations",
+          "rule_version": "faw09-d2-rules-1.0",
+          "source_admission": "verified-full-source-witnesses-not-events",
+          "sources": [
+            {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "source_id": "reference",
+              "version": 1,
+              "state": "present",
+              "sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+              "bytes": 192
+            }
+          ],
+          "recipients": [],
+          "events": [
+            {
+              "id": "event-0003",
+              "binding_id": "sha256:f1aa317f8d05f23d59eacfc805b5cf7c9873db4c45fe5bcfa14e095348d7f34e",
+              "evidence": {
+                "case_id": "r2-mixed-page-tesseract-psm6",
+                "evidence_id": "events:event-0003",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 88,
+                "end_byte": 139,
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+                "verified": true
+              },
+              "assertion": {
+                "text": "[RN A] performed \"first\" at 2026-12-20T09:00+00:00.",
+                "actor": null,
+                "subject": null,
+                "polarity": "not_interpreted"
+              },
+              "event_time": {
+                "assertion_ids": [
+                  "event-0003:clock-0"
+                ],
+                "active_assertion_ids": [
+                  "event-0003:clock-0"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-20T09:00:00Z",
+                    "end": "2026-12-20T09:00:59Z"
+                  }
+                ]
+              },
+              "recording_time": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              },
+              "availability": []
+            },
+            {
+              "id": "event-0004",
+              "binding_id": "sha256:ba5cd56d5a5067edb5aff38e5f49f6ef12bb557ba7f143b4fd58f275ae2dcb3a",
+              "evidence": {
+                "case_id": "r2-mixed-page-tesseract-psm6",
+                "evidence_id": "events:event-0004",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 140,
+                "end_byte": 192,
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+                "verified": true
+              },
+              "assertion": {
+                "text": "[RN A] performed \"second\" at 2026-12-20T10:00+00:00.",
+                "actor": null,
+                "subject": null,
+                "polarity": "not_interpreted"
+              },
+              "event_time": {
+                "assertion_ids": [
+                  "event-0004:clock-0"
+                ],
+                "active_assertion_ids": [
+                  "event-0004:clock-0"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-20T10:00:00Z",
+                    "end": "2026-12-20T10:00:59Z"
+                  }
+                ]
+              },
+              "recording_time": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              },
+              "availability": []
+            }
+          ],
+          "clock_assertions": [
+            {
+              "id": "event-0003:clock-0",
+              "binding_id": "sha256:d66e4004115354acd4533e332f3625a8ae47c60d6e149d667fe8b119420cfa91",
+              "event_id": "event-0003",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-mixed-page-tesseract-psm6",
+                "evidence_id": "clocks:event-0003:clock-0",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 116,
+                "end_byte": 138,
+                "text": "2026-12-20T09:00+00:00",
+                "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+                "verified": true
+              },
+              "interpretation": {
+                "status": "resolved",
+                "reason": null,
+                "windows": [
+                  {
+                    "local_start": "2026-12-20T09:00:00",
+                    "local_end": "2026-12-20T09:00:59",
+                    "utc_start": "2026-12-20T09:00:00Z",
+                    "utc_end": "2026-12-20T09:00:59Z",
+                    "precision": "minute",
+                    "timezone": "+00:00"
+                  }
+                ]
+              },
+              "active": true,
+              "superseded_by": []
+            },
+            {
+              "id": "event-0004:clock-0",
+              "binding_id": "sha256:aa918f763d95f47fa4ed936eda517b0f6871e98021e94e37f51f124bfa7528c5",
+              "event_id": "event-0004",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "r2-mixed-page-tesseract-psm6",
+                "evidence_id": "clocks:event-0004:clock-0",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 169,
+                "end_byte": 191,
+                "text": "2026-12-20T10:00+00:00",
+                "source_sha256": "sha256:553ae574a57b0a44dc0f223dc7a42f09b1fb3743c51609ccd86dca4cc36fad38",
+                "verified": true
+              },
+              "interpretation": {
+                "status": "resolved",
+                "reason": null,
+                "windows": [
+                  {
+                    "local_start": "2026-12-20T10:00:00",
+                    "local_end": "2026-12-20T10:00:59",
+                    "utc_start": "2026-12-20T10:00:00Z",
+                    "utc_end": "2026-12-20T10:00:59Z",
+                    "precision": "minute",
+                    "timezone": "+00:00"
+                  }
+                ]
+              },
+              "active": true,
+              "superseded_by": []
+            }
+          ],
+          "relations": [],
+          "amendments": [],
+          "edges": [
+            {
+              "before_event_id": "event-0003",
+              "after_event_id": "event-0004",
+              "kind": "interval",
+              "support_ids": [
+                "event-0003:clock-0",
+                "event-0004:clock-0"
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "left_event_id": "event-0003",
+              "right_event_id": "event-0004",
+              "interval_relation": "before",
+              "order": "before",
+              "basis": [
+                "interval"
+              ]
+            }
+          ],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "event-0003",
+            "event-0004"
+          ],
+          "display_order_is_temporal_evidence": false,
+          "event_count": 2
+        },
+        "d2_input_provenance": {
+          "origin": "caller-declared-adapter-output",
+          "adapter_rule_version": "synthetic-clause-linkage-1.0",
+          "input_fingerprint": "sha256:4f6b8aa3aca72e737169bf22139d220979040fb2539cbc6347aadd45790f142f",
+          "semantic_validation": "not-established"
+        },
+        "limitations": [
+          "Invented controlled clauses only; visible development tests are not qualification.",
+          "A recognised assertion is not verified occurrence, reading or understanding.",
+          "Unsupported text is abstention, not evidence that no event occurred.",
+          "No coreference, source reconciliation, causal inference or duration extraction.",
+          "D2 clock windows describe uncertainty about instants, not activity duration."
+        ]
+      },
+      "derived_linkage": {
+        "schema_version": "timeline-linkage-1.0",
+        "case_id": "r2-mixed-page-tesseract-psm6",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "rule_version": "synthetic-clause-linkage-1.0",
+        "status": "abstained",
+        "source_line_count": 4,
+        "recognised_claim_count": 0,
+        "segments": [
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0001:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 41,
+              "text": "[Patient A] received 5 mg on 2026-12-20.\n",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0002:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 41,
+              "end_byte": 88,
+              "text": "[Patient B] did not receive 2 g on 2026-12-21.\n",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0003:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 88,
+              "end_byte": 140,
+              "text": "IRN A] performed \"first\" at 2026-12-20T09:00+00:00.\n",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "evidence_id": "event-0004:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 140,
+              "end_byte": 194,
+              "text": "[IRN A] performed \"second\" at 2026-12-20T 10:00+00:00.",
+              "source_sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          }
+        ],
+        "annotations": [],
+        "d2_input": {
+          "case_id": "r2-mixed-page-tesseract-psm6",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "derived",
+              "version": 1,
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "state": "present",
+              "content": "[Patient A] received 5 mg on 2026-12-20.\n[Patient B] did not receive 2 g on 2026-12-21.\nIRN A] performed \"first\" at 2026-12-20T09:00+00:00.\n[IRN A] performed \"second\" at 2026-12-20T 10:00+00:00.",
+              "fingerprint": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971"
+            }
+          ],
+          "recipients": [],
+          "events": [],
+          "clocks": [],
+          "relations": [],
+          "amendments": []
+        },
+        "timeline": {
+          "schema_version": "faw09-d2-case-1.0",
+          "case_id": "r2-mixed-page-tesseract-psm6",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "linkage_basis": "caller-declared-synthetic-annotations",
+          "rule_version": "faw09-d2-rules-1.0",
+          "source_admission": "verified-full-source-witnesses-not-events",
+          "sources": [
+            {
+              "case_id": "r2-mixed-page-tesseract-psm6",
+              "source_id": "derived",
+              "version": 1,
+              "state": "present",
+              "sha256": "sha256:af9a524c149d71f0d4f1fe79ddd9e95abc8dd6f35ae76217a967e2e9f0bb8971",
+              "bytes": 194
+            }
+          ],
+          "recipients": [],
+          "events": [],
+          "clock_assertions": [],
+          "relations": [],
+          "amendments": [],
+          "edges": [],
+          "pairs": [],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [],
+          "display_order_is_temporal_evidence": false,
+          "event_count": 0
+        },
+        "d2_input_provenance": {
+          "origin": "caller-declared-adapter-output",
+          "adapter_rule_version": "synthetic-clause-linkage-1.0",
+          "input_fingerprint": "sha256:52dbabf72a1fef4d4108de3afa55bb5adc11bbc39c72a89923ef8baa2adca534",
+          "semantic_validation": "not-established"
+        },
+        "limitations": [
+          "Invented controlled clauses only; visible development tests are not qualification.",
+          "A recognised assertion is not verified occurrence, reading or understanding.",
+          "Unsupported text is abstention, not evidence that no event occurred.",
+          "No coreference, source reconciliation, causal inference or duration extraction.",
+          "D2 clock windows describe uncertainty about instants, not activity duration."
+        ]
+      },
+      "display_order_used_as_chronology": false
+    },
+    "text_fidelity": {
+      "exact": false,
+      "reference_characters": 192,
+      "derived_characters": 194,
+      "normalisation": "none"
+    },
+    "clinical_accuracy_established": false,
+    "limitations": [
+      "Reference-parser retention, not authored clinical gold or clinical accuracy.",
+      "D1 lexical uncertainty and unsupported observations remain explicit.",
+      "Contexts preserve local co-occurrence; they do not assemble clinical events.",
+      "Reading order is not event chronology; D2 is used only for supported clauses.",
+      "No field alignment is guessed and duplicate event identities are unscorable.",
+      "No original-document rendering, transcription, runtime or model is authenticated."
+    ],
+    "result_fingerprint": "sha256:fc8bec0c821aabf6799eb8346687d96ab0ac4b4928b000d1ae6cae1b94c2629f"
+  },
+  "recognizer_execution_observed": true,
+  "ocr_geometry": {
+    "word_and_line_frame": "processed image, top-left pixel coordinates",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "processed_size": [
+      1024,
+      1024
+    ],
+    "deskew_rotation_degrees": 0.0,
+    "preprocessing": "thermal-local-mean-1.0",
+    "source_to_processed_mapping": "Recorded existing preprocessing and dimensions; no inverse PDF/glyph projection asserted.",
+    "source_pixel_alignment_verified": false
+  },
+  "scoring_seconds": 0.003066058999593224,
+  "fidelity": {
+    "reference_characters": 192,
+    "raw_exact": false,
+    "raw_character_edits": 3,
+    "raw_derived_characters": 194,
+    "whitespace_view_exact": false,
+    "whitespace_view_character_edits": 3,
+    "whitespace_view_reference_characters": 192,
+    "failed_output_policy": "Incomplete output receives no transcription recovery; raw bytes are retained separately.",
+    "downstream_scored_on_whitespace_view": false
+  }
+}

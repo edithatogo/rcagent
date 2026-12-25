@@ -1000,6 +1000,201 @@
         "native_profile": "evaluation/results/timeline-generator-20261213/repair-01/native-load-profile.json"
       },
       "observed_on": "2026-12-13"
+    },
+    {
+      "candidate_id": "trocr_small_printed",
+      "priority": "conditional_printed_line_ocr",
+      "repo_id": "microsoft/trocr-small-printed",
+      "model_revision": "04e994ab854b0089d4929f48c2b4dbe2ce78a340",
+      "task_roles": [
+        "Printed single-line OCR on frozen source-linked crops"
+      ],
+      "parameters": {
+        "observed_parameter_count": 61448832
+      },
+      "license": {
+        "id": null,
+        "source": "Pinned publisher card has no licence metadata; complete root file listing contains no LICENSE file.",
+        "rights_review_status": "held_pending_weight_licence_verification"
+      },
+      "native_format": "safetensors; VisionEncoderDecoderModel and TrOCRProcessor",
+      "observed_artifacts": [
+        {
+          "filename": "model.safetensors",
+          "size_bytes": 245839136,
+          "git_object_id": "f4089084547f17789079c32791d19b5a9466fec9",
+          "sha256": null,
+          "checksum_status": "publisher_file_metadata_only_no_payload_acquisition"
+        }
+      ],
+      "runtime_notes": [
+        "Use maintained Transformers through the existing bounded runner only after licence and runtime admission.",
+        "Requires single-line crops; do not treat as a full-page layout or handwriting recognizer."
+      ],
+      "evidence_limits": [
+        "Publisher identifies SROIE fine-tuning; it cannot supply an unseen SROIE test claim.",
+        "Training provenance beyond the publisher description remains incomplete.",
+        "No execution, latency, memory or clinical accuracy has been measured."
+      ],
+      "status": "candidate_held_rights",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null,
+      "sources": [
+        "https://huggingface.co/microsoft/trocr-small-printed/blob/04e994ab854b0089d4929f48c2b4dbe2ce78a340/README.md"
+      ],
+      "publisher_card": {
+        "git_object_id": "3ead5472d081db3ed77e5e1d7d03369058c5a64e",
+        "bytes": 2836,
+        "revision": "04e994ab854b0089d4929f48c2b4dbe2ce78a340"
+      }
+    },
+    {
+      "candidate_id": "pp_doclayout_s",
+      "priority": "conditional_layout_residual",
+      "repo_id": "PaddlePaddle/PP-DocLayout-S",
+      "model_revision": "8ac289e66575bb9bba6e15c53719d8b15cc9b3b2",
+      "task_roles": [
+        "Bounded document-region detection where existing extraction has demonstrated a localization deficiency"
+      ],
+      "parameters": {
+        "observed_parameter_count": null,
+        "architecture_label": "PicoDet-S"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "Pinned publisher card declaration",
+        "rights_review_status": "candidate_metadata_only"
+      },
+      "native_format": "Paddle inference.pdiparams with graph and configuration",
+      "observed_artifacts": [
+        {
+          "filename": "inference.pdiparams",
+          "size_bytes": 4804904,
+          "git_object_id": "fb54fd635511c098a8a7eccc81a1dda5fd0baaea",
+          "sha256": null,
+          "checksum_status": "publisher_file_metadata_only_no_payload_acquisition"
+        }
+      ],
+      "runtime_notes": [
+        "A separate pinned Paddle runtime would require admission; no dependency is added here.",
+        "Freeze class mapping and count unsupported labels before comparison with DocLayNet; do not add a parallel document pipeline."
+      ],
+      "evidence_limits": [
+        "Publisher describes 23 categories and an internally constructed training/evaluation corpus.",
+        "Training overlap and external benchmark equivalence are unknown.",
+        "Weight-file size is not resident memory or evidence of laptop support."
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null,
+      "sources": [
+        "https://huggingface.co/PaddlePaddle/PP-DocLayout-S/blob/8ac289e66575bb9bba6e15c53719d8b15cc9b3b2/README.md"
+      ],
+      "publisher_card": {
+        "git_object_id": "e08620abd7706f53567c6123596b02809e5a9b91",
+        "bytes": 7298,
+        "revision": "8ac289e66575bb9bba6e15c53719d8b15cc9b3b2"
+      }
+    },
+    {
+      "candidate_id": "paddleocr_vl_16",
+      "priority": "conditional_targeted_ocr_table_residual",
+      "repo_id": "PaddlePaddle/PaddleOCR-VL-1.6",
+      "model_revision": "806a2faf97cd343d5b5072a34f38bcb8dc3fe2be",
+      "task_roles": [
+        "Targeted OCR, table and text-spotting comparison after a frozen residual analysis"
+      ],
+      "parameters": {
+        "observed_parameter_count": 958588736,
+        "publisher_weight_dtype": "BF16"
+      },
+      "license": {
+        "id": "apache-2.0",
+        "source": "Pinned publisher card and LICENSE blob 0491a00e80b424eb709078b57e35d8b83ffee985",
+        "rights_review_status": "candidate_metadata_only"
+      },
+      "native_format": "safetensors; PaddleOCRVLForConditionalGeneration",
+      "observed_artifacts": [
+        {
+          "filename": "model.safetensors",
+          "size_bytes": 1917255968,
+          "git_object_id": "04667d00268d801a65293c1041e0fa4ad2ef573b",
+          "sha256": null,
+          "checksum_status": "publisher_file_metadata_only_no_payload_acquisition"
+        }
+      ],
+      "runtime_notes": [
+        "The publisher Transformers example covers element recognition/spotting; its full-page pipeline is a different runtime.",
+        "Pin and review required model/processor code and dtype behavior before execution; use only a separately frozen local/free-public-CPU plan, with no paid inference services."
+      ],
+      "evidence_limits": [
+        "Publisher OmniDocBench scores are not matched local results and do not establish uncontaminated evaluation.",
+        "The model card contains inherited 1.5 wording in its 1.6 usage section; retain version ambiguity rather than infer compatibility.",
+        "No payload, CPU/laptop runtime or clinical qualification has been performed."
+      ],
+      "status": "candidate_unqualified",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null,
+      "sources": [
+        "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/blob/806a2faf97cd343d5b5072a34f38bcb8dc3fe2be/README.md"
+      ],
+      "publisher_card": {
+        "git_object_id": "58e9801f72ad5f992f0fc2e397ccf0fb014e5e5f",
+        "bytes": 21424,
+        "revision": "806a2faf97cd343d5b5072a34f38bcb8dc3fe2be"
+      }
+    },
+    {
+      "candidate_id": "trocr_small_handwritten",
+      "priority": "conditional_handwritten_line_residual_after_rights_and_training_partition_admission",
+      "repo_id": "microsoft/trocr-small-handwritten",
+      "model_revision": "b4648cfa171985a6745f37ddd637e98c0da958ac",
+      "task_roles": [
+        "Single handwritten line OCR; scoped public research development comparison only after exact rights/runtime admission"
+      ],
+      "parameters": {
+        "observed_parameter_count": null,
+        "publisher_size_designation": "small"
+      },
+      "license": {
+        "id": null,
+        "source": "Pinned card/root tree do not identify a weight licence",
+        "rights_review_status": "held_unresolved_weight_licence"
+      },
+      "native_format": "PyTorch .bin; VisionEncoderDecoderModel",
+      "observed_artifacts": [
+        {
+          "filename": "pytorch_model.bin",
+          "size_bytes": 245933041,
+          "git_object_id": "50aa711ddf5bb06a0b269e5cd4e5f03323f58691",
+          "sha256": null,
+          "checksum_status": "publisher_file_metadata_only_no_payload_acquisition"
+        }
+      ],
+      "runtime_notes": [
+        "Requires the appropriate processor and VisionEncoderDecoderModel; no additional inference pipeline or runtime has been introduced.",
+        "Use only a separately frozen, admitted local/free-public-CPU plan; no paid inference services."
+      ],
+      "evidence_limits": [
+        "The pinned card discloses IAM fine-tuning; exact training line/writer membership is not verified.",
+        "Official split disjointness does not prove absence from this pretrained recognizer's training. No claim that all test lines overlap is made.",
+        "Single-line scope does not establish full-page handwriting, layout or clinical fidelity."
+      ],
+      "status": "held_rights_and_training_partition",
+      "inference_performed": false,
+      "weights_downloaded": false,
+      "actual_device_metrics": null,
+      "sources": [
+        "https://huggingface.co/microsoft/trocr-small-handwritten/blob/b4648cfa171985a6745f37ddd637e98c0da958ac/README.md"
+      ],
+      "publisher_card": {
+        "git_object_id": "3fb36eb516f0cdd19874ee0dde1bbb90f3a66a1f",
+        "bytes": 2832,
+        "revision": "b4648cfa171985a6745f37ddd637e98c0da958ac"
+      }
     }
   ],
   "document_candidate_observation": {
@@ -1009,7 +1204,7 @@
     "source_payloads": "public model metadata only",
     "weights_downloaded": false
   },
-  "updated_on": "2026-12-13",
+  "updated_on": "2026-12-20",
   "update_scope": "Preserve historical metadata and execution; add actual paired six-page Docling, twelve GLiNER clock calls and twelve compact Qwen generations with all initial native-load failures retained. All models remain unqualified.",
   "document_execution_observation": {
     "date": "2026-12-02",
@@ -1023,5 +1218,30 @@
   "previous_register_update_20261202": {
     "updated_on": "2026-12-02",
     "update_scope": "Prior candidate metadata preserved; pinned 500M payload verification and one invented-page CPU feasibility run added on 2 December 2026 Australia/Brisbane. All candidates remain unqualified."
+  },
+  "document_discovery_20261220": {
+    "scope": "Bounded Hugging Face publisher discovery for Track19; existing executed Granite identities unchanged.",
+    "candidate_ids": [
+      "trocr_small_printed",
+      "pp_doclayout_s",
+      "paddleocr_vl_16"
+    ],
+    "weights_downloaded": false,
+    "inference_performed": false,
+    "qualified_capabilities_added": 0,
+    "search_completeness": "TrOCR exact-name search exhausted; PaddleOCR/layout searches bounded, not exhaustive.",
+    "newer_version_observed": {
+      "repo_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "revision": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+      "disposition": "Observed in search; not substituted into any frozen candidate or run."
+    },
+    "selection_rule": "Require demonstrated residual, verified rights, exact runtime/artifacts, source-family controls and matched denominators. No larger candidate is triggered by raw-text/parser-contract incompatibility alone."
+  },
+  "document_handwriting_discovery_20261220": {
+    "receipt": "evaluation/results/document-qualification-20261220/handwriting-model-discovery.json",
+    "new_candidates": 1,
+    "weights_acquired": 0,
+    "model_calls": 0,
+    "qualified_models": 0
   }
 }

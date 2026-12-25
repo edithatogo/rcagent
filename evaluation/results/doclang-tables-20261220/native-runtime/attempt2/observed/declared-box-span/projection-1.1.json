@@ -1,0 +1,157 @@
+{
+  "schema_version": "doclang-native-projection-attempt-1.0",
+  "case_id": "declared-box-span",
+  "profile_version": "1.1",
+  "projection_called": true,
+  "model_executed": false,
+  "source_pixels_verified": false,
+  "status": "accepted",
+  "projection": {
+    "schema_version": "doclang-projection-1.1",
+    "status": "synthetic_quantised_projection_checked",
+    "profile_fingerprint": "sha256:04e5a1dc0941e72bf31f14f0626a18347a9942181eaf6adb703d8a101e1c3a55",
+    "export_sha256": "b5c830079b57627e1eeffa56539b5d7512005bc5f0727107f9e5a3c56fd0a4e8",
+    "derived_text": "A\t\n\t",
+    "items_in_body_order": [
+      {
+        "source_ref": "#/tables/0",
+        "doclang_bbox": [
+          10.0,
+          20.0,
+          500.0,
+          300.0
+        ],
+        "source_bbox": [
+          10,
+          20,
+          500,
+          300
+        ],
+        "start_byte": 0,
+        "end_byte": 4
+      }
+    ],
+    "grounding": {
+      "schema_version": "document-grounding-1.0",
+      "status": "synthetic_bindings_checked",
+      "case_id": "declared-box-span",
+      "permitted_view": "synthetic-document-grounding-only",
+      "mapping_origin": "caller-declared-synthetic-annotations",
+      "coordinate_system": "top-left-pixels-half-open",
+      "transform": "identity",
+      "document": {
+        "id": "original-document",
+        "version": 1,
+        "sha256": "sha256:b0c7d6ffabb972bb36b79152338aa2e2c7b8a4a90fe6a77ae34db44c3ced0e49",
+        "bytes": 226
+      },
+      "derived_source": {
+        "case_id": "declared-box-span",
+        "source_id": "doclang-derived-text",
+        "version": 1,
+        "state": "present",
+        "sha256": "sha256:1a177b6c9bdf421f765cdcc925a8e6829e7c440ce280df890188968780029eff",
+        "bytes": 4
+      },
+      "pages": [
+        {
+          "id": "page-1",
+          "number": 1,
+          "width_px": 512,
+          "height_px": 512,
+          "sha256": "sha256:916e48ec78b023cd565ea039b99917a92d91a77fdb15f5f4681e2808de243085",
+          "bytes": 50
+        }
+      ],
+      "blocks": [
+        {
+          "id": "doclang-block-1",
+          "page_id": "page-1",
+          "bbox": [
+            10,
+            20,
+            500,
+            300
+          ],
+          "evidence": {
+            "case_id": "declared-box-span",
+            "evidence_id": "doclang-span-1",
+            "source_id": "doclang-derived-text",
+            "source_version": 1,
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 4,
+            "text": "A\t\n\t",
+            "source_sha256": "sha256:1a177b6c9bdf421f765cdcc925a8e6829e7c440ce280df890188968780029eff",
+            "verified": true
+          }
+        }
+      ],
+      "original_byte_identity_verified": true,
+      "page_byte_identity_verified": true,
+      "derived_span_identity_verified": true,
+      "rendering_verified": false,
+      "image_dimensions_verified": false,
+      "transcription_verified": false,
+      "semantic_alignment_verified": false,
+      "reading_order_verified": false,
+      "document_coverage_verified": false,
+      "extraction_executed": false,
+      "model_executed": false,
+      "clinical_qualification": "none",
+      "result_fingerprint": "sha256:9c51698f9055bf58e5fbaebb7e2acc274fc96d969ff025828a0b4cf66455cb33"
+    },
+    "source_dimensions_verified": false,
+    "processor_transform_executed": false,
+    "prequantised_geometry_recovered": false,
+    "model_execution_observed": false,
+    "clinical_qualification": "none",
+    "result_fingerprint": "sha256:8a9d3cce4e17b8f468d03f157468f4c49bf19d8fd8c3f041790143261623bcd5",
+    "tables": [
+      {
+        "source_ref": "#/tables/0",
+        "num_rows": 2,
+        "num_cols": 2,
+        "grid_slots": 4,
+        "doclang_bbox": [
+          10.0,
+          20.0,
+          500.0,
+          300.0
+        ],
+        "source_bbox": [
+          10,
+          20,
+          500,
+          300
+        ],
+        "start_byte": 0,
+        "end_byte": 4,
+        "cells": [
+          {
+            "source_ref": "#/tables/0/data/table_cells/0",
+            "start_row": 0,
+            "end_row": 2,
+            "start_col": 0,
+            "end_col": 2,
+            "text": "A",
+            "column_header": false,
+            "row_header": false,
+            "row_section": false,
+            "doclang_bbox": null,
+            "source_bbox": null,
+            "start_byte": 0,
+            "end_byte": 1
+          }
+        ],
+        "cell_geometry_verified": false
+      }
+    ]
+  },
+  "expected_literal_and_topology_match": true,
+  "projection_call_seconds": 0.000893268999789143,
+  "wall_seconds": 0.0051866869998775655,
+  "peak_rss_bytes": 47009792,
+  "cpu_user_seconds": 0.31899099999999997,
+  "cpu_system_seconds": 0.042443999999999996
+}

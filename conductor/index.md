@@ -15,6 +15,16 @@
 11. [Portfolio Roadmap](./roadmap.md)
 12. [Machine-Readable Roadmap](./roadmap.json)
 13. [Track Registry](./tracks.md)
+14. [Remaining-track completion plan and Ponytail prompts](./reconciliation/20261220-remaining-track-plan.md)
+
+## Remaining-track completion plan — 20 December 2026
+
+The [completion plan and separate Ponytail prompts](./reconciliation/20261220-remaining-track-plan.md)
+cover active Tracks 12–20 and optional legacy evaluation reconciliation.
+They preserve the two-implementation-lane limit, exact research/resource gates
+and existing accepted evidence. Implementation agents prepare reviewed changes;
+other agents retain merging and integration. Saving the plan does not dispatch
+workers, execute studies or close tracks.
 
 ## Current issue reconciliation
 
