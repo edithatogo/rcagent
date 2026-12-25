@@ -1,0 +1,232 @@
+{
+  "schema_version": "track12-original-medec-guarded-audit-3.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "track": "cognitive-autopsy_20261107",
+  "issue": 116,
+  "pull_request": 300,
+  "scope": "Original-author public MEDEC-MS training ingestion audit; output-preservation repair and concrete typing only. No collection, evaluation, family, split or model admission.",
+  "source": {
+    "repository": "abachaa/MEDEC",
+    "revision": "e9173f861b39706946b6a127394992c00535b1e3",
+    "tree_sha": "ca311abbe66ddebce1db8df0c1d19777382eecb4",
+    "path": "MEDEC-MS/MEDEC-Full-TrainingSet-with-ErrorType.csv",
+    "git_blob_oid": "7c669e9e5ec511ec5af4e56703b21465a80f5612",
+    "bytes": 4682637,
+    "sha256": "abce3a65ec526cc092a394a0741dc2b667ca93b861f92127ca5b351bfe4a8a94",
+    "git_blob_verified_against_complete_author_tree": true,
+    "source_url": "https://raw.githubusercontent.com/abachaa/MEDEC/e9173f861b39706946b6a127394992c00535b1e3/MEDEC-MS/MEDEC-Full-TrainingSet-with-ErrorType.csv"
+  },
+  "rights": {
+    "primary_readme_url": "https://github.com/abachaa/MEDEC/blob/e9173f861b39706946b6a127394992c00535b1e3/README.md",
+    "primary_readme_git_blob_oid": "992603531ae15d6bed4df5d92d7680a3b3210424",
+    "licence": "CC-BY-4.0",
+    "access": "Public MS collection; no gate acceptance, credentials or requests for controlled UW data.",
+    "attribution": "Ben Abacha et al. (2025), MEDEC: A Benchmark for Medical Error Detection and Correction in Clinical Notes, Findings of ACL 2025, pp. 22539–22550.",
+    "paper_url": "https://aclanthology.org/2025.findings-acl.1159/",
+    "provenance": "Public MS narratives derive from MedQA medical-board examination scenarios with author-injected correct/incorrect answers; distinct from the controlled UW collection of real clinical notes.",
+    "raw_redistribution_performed": false
+  },
+  "source_script": {
+    "path": "audit_original_ms_train_v3.py",
+    "git_blob_sha": "72e9f5efc3aefa089f0e84a81b9927f8fb68b744",
+    "sha256": "f375330b9cea237a8f8ce50827ca129f1a32393d653c799e890b1055f23c2e75"
+  },
+  "finding": {
+    "id": "DATA-SP-02",
+    "severity": "P2",
+    "origin": "Analogous boundary identified during corrected-MEDEC PR311 safety review, then parent requested explicit recheck of original audit.",
+    "historical_behavior": "v2 derives output paths beside the supplied source and may replace existing inventory/report files; it does not reject repository output destinations.",
+    "historical_actual_scope": "Previously observed source and outputs were private scratch and remain valid historical evidence. No historical raw publication or overwrite is inferred from the latent boundary gap.",
+    "fix": "Versioned v3 requires an explicit new output directory outside the repository, creates it with mode0700 and all three outputs using O_EXCL mode0600 after complete input checks. Existing output directories are rejected before replacement.",
+    "status": "author_fixed_with_exact_execution; reviewer_addenda_pending"
+  },
+  "observed_audit": {
+    "acquisition_complete": true,
+    "audit_script_sha256": "f375330b9cea237a8f8ce50827ca129f1a32393d653c799e890b1055f23c2e75",
+    "checks": {
+      "clean_reference_sentinel_rows": 970,
+      "corrected_sentence_occurs_in_corrected_text": 1219,
+      "error_id_present_in_numbered_sentences": 1219,
+      "error_reference_matches_numbered_body_after_outer_whitespace_strip": 1219,
+      "error_rows_all_reference_fields_present": 1219,
+      "error_rows_known_type": 1219,
+      "error_rows_nonnegative_sentence_id": 1219,
+      "error_sentence_absent_from_text": 0,
+      "error_sentence_differs_from_correction": 1219,
+      "error_sentence_occurs_exactly_once_in_text": 1219,
+      "error_sentence_occurs_multiple_times_in_text": 0,
+      "exact_one_replacement_reconstructs_corrected_text": 1039,
+      "integer_error_sentence_ids": 2189,
+      "known_error_flags": 2189,
+      "non_numbered_nonempty_lines": 1131,
+      "rows_numbered_text_starts_at_zero": 2189,
+      "rows_numbering_contiguous_from_zero": 2187,
+      "rows_numbering_unique": 2189,
+      "rows_with_non_numbered_nonempty_lines": 336,
+      "text_differs_from_corrected_text": 1219
+    },
+    "columns": [
+      "Text ID",
+      "Text",
+      "Sentences",
+      "Error Flag",
+      "Error Type",
+      "Error Sentence ID",
+      "Error Sentence",
+      "Corrected Sentence",
+      "Corrected Text"
+    ],
+    "derived_inventory": {
+      "authoritative_case_families": false,
+      "bytes": 770822,
+      "raw_text_included": false,
+      "rows": 2189,
+      "sha256": "50fb881fa2f2a6689075fa45b35014792b2f3f68c1ca2454ac370a8d80534271"
+    },
+    "error_flag_counts": {
+      "0": 970,
+      "1": 1219
+    },
+    "error_type_counts": {
+      "NA": 970,
+      "causalOrganism": 63,
+      "diagnosis": 331,
+      "management": 589,
+      "pharmacotherapy": 120,
+      "treatment": 116
+    },
+    "exact_predictor_duplicate_groups": 0,
+    "execution": {
+      "dependencies": "Python standard library only",
+      "holdout_files_read": 0,
+      "model_calls": 0,
+      "raw_text_logged": false,
+      "source_bytes_unchanged_after_audit": true
+    },
+    "family_limitations": [
+      "No parent MedQA question identifier is provided in the nine-column file.",
+      "Exact content/correction connected components and whitespace-collapsed candidate components are deterministic derivations, not validated parent case families.",
+      "No validation/test files read; cross-split overlap, author family completeness and true split independence remain unassessed."
+    ],
+    "identical_predictor_conflicting_reference_groups": 0,
+    "identifier_shape_counts": {
+      "A-A-A": 2189
+    },
+    "ingestion_admitted": false,
+    "label_limitations": [
+      "Error flags are binary medical-error references, not three-way source-entailment labels.",
+      "Sentence text checks assess formatting/reference consistency only; medical correctness and full-context support are not independently adjudicated.",
+      "Original bytes are preserved; no mirror correction, label repair or silent row exclusion."
+    ],
+    "raw_exact_text_and_correction_components": {
+      "components": 2189,
+      "components_with_both_error_flags": 0,
+      "singleton_rows": 2189,
+      "size_histogram": {
+        "1": 2189
+      }
+    },
+    "reference_masked_context_candidate_audit": {
+      "authoritative_parent_families": false,
+      "component_size_histogram": {
+        "1": 1269,
+        "2": 460
+      },
+      "components": 1729,
+      "components_with_both_error_flags": 460,
+      "counts": {
+        "clean_rows_matching_multiple_error_contexts": 0,
+        "clean_rows_with_masked_context_matches": 460,
+        "error_error_context_links": 0,
+        "mismatches_explained_by_nfkc_plus_whitespace": 167,
+        "mismatches_explained_by_whitespace_collapse": 167,
+        "single_replacement_exact_mismatches": 180
+      },
+      "inventory": {
+        "bytes": 270329,
+        "raw_text_included": false,
+        "rows": 2189,
+        "sha256": "cfa22ffb1e63e71667ae642f3b28448f1f203bea152d900266b44b525572e85d"
+      },
+      "limitations": [
+        "Requires authoritative MedQA source linkage or separately reviewed family mapping before split independence or full admission.",
+        "Reference-derived context grouping is scorer/curation metadata, never predictor input.",
+        "No held-out files inspected; no cross-split audit."
+      ],
+      "method": "Reference-derived candidate grouping: remove the labelled error sentence from each numbered error narrative; match the ordered whitespace-collapsed remaining sentence sequence to each possible one-sentence removal from clean narratives. Match shared error contexts too. No fuzzy/semantic inference. Original data unchanged.",
+      "rows_in_multirow_components": 920
+    },
+    "rows_in_exact_predictor_duplicate_groups": 0,
+    "schema_version": "medec-original-train-audit-1.0",
+    "source_bytes": 4682637,
+    "source_rows": 2189,
+    "source_sha256": "abce3a65ec526cc092a394a0741dc2b667ca93b861f92127ca5b351bfe4a8a94",
+    "unique_identifiers": 2189,
+    "whitespace_candidate_text_and_correction_components": {
+      "components": 2189,
+      "components_with_both_error_flags": 0,
+      "singleton_rows": 2189,
+      "size_histogram": {
+        "1": 2189
+      }
+    }
+  },
+  "validation_receipt": "validation-output-v3.json",
+  "execution": {
+    "observer": "/root/dataset_admission",
+    "optimized_python": true,
+    "exit_code": 0,
+    "elapsed_seconds": 0.9032395770000221,
+    "aggregate_equal_except_script_sha256": true,
+    "derived_inventory_hash_identical": true,
+    "context_inventory_hash_identical": true,
+    "old_source_and_three_artifacts_unchanged": true,
+    "new_directory_mode": "0700",
+    "new_file_modes": "0600",
+    "raw_text_logged": false,
+    "model_calls": 0,
+    "holdout_files_read": 0
+  },
+  "historical": {
+    "v1_script": "audit_original_ms_train.py",
+    "v1_receipt": "medec-original-ms-train.json",
+    "v2_script": "audit_original_ms_train_v2.py",
+    "v2_receipt": "medec-original-ms-train-v2.json",
+    "v2_reviews": "agent-review-panel.json",
+    "all_retained_unchanged": true,
+    "current_reproduction": "Use audit_original_ms_train_v3.py with exact source plus a fresh private output directory."
+  },
+  "admission": {
+    "acquired_verified": true,
+    "aggregate_ingestion_audited": true,
+    "collection_admitted": false,
+    "evaluation_admitted": false,
+    "split_independence_established": false,
+    "authoritative_family_mapping": false,
+    "three_way_semantic_gold_qualified": false
+  },
+  "retained_observations": [
+    "All 2,189 rows retained: 970 clean and 1,219 error-labelled.",
+    "180 exact correction reconstruction differences remain; 167 are explained by whitespace and 13 remain after NFKC plus whitespace.",
+    "Two numbering anomalies and 336 rows with continuation lines remain.",
+    "460 masked-context candidate pairs do not establish authoritative MedQA parents or split independence."
+  ],
+  "protected_scope": {
+    "frozen_studies_restarted": false,
+    "PRs_289_291_changed": false,
+    "prior_MedEinst_slice_changed": false,
+    "ethics_approval_changed": false,
+    "raw_text_published": false,
+    "private_HDC_metadata_published": false,
+    "new_expenditure": false,
+    "new_credentials": false,
+    "clinical_deployment": false
+  },
+  "blockers": [
+    "Authoritative MedQA parent-question linkage or independently reviewed family mapping is missing. Exact-input hashes yielded singletons, while reference-masked context comparisons found 460 candidate pairs; singleton hashes cannot establish independence.",
+    "The 180 correction reconstruction differences and two numbering anomalies require an explicit source-preserving adapter policy and retained negative tests before evaluation. Original data have not been repaired or substituted with the corrected HF condition.",
+    "No train/development/test family disjointness or held-out leakage audit was performed; no held-out files were read.",
+    "Binary medical-error flags and corrections do not directly supply supported/contradicted/insufficient source-evidence gold labels. No three-way clinical entailment or omission qualification is claimed."
+  ]
+}
