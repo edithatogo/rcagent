@@ -1,7 +1,9 @@
-/** Source-bound presentation only; canonical semantics remain with the Python projection. */
+/** Canonical evidence projection belongs to Python; existing TS validators own diagram structure. */
 import type { Mermaid } from 'mermaid';
-import { isXmlText, LIMITS } from './parser.js';
-import { KINDS } from './model.js';
+import { isXmlText, LIMITS, parseDiagram } from './parser.js';
+import { KINDS, type DiagramModel, type DiagramAnalysis } from './model.js';
+import { analyseStamp } from './stamp.js';
+import { validateFaulttree } from './faulttree.js';
 import { assertStandaloneSvg, renderStandaloneInvestigationDiagram } from './standalone.js';
 
 export interface CanonicalView {
@@ -166,12 +168,80 @@ export function canonicalSourceKind(source: string): 'flowchart' | 'ishikawa' | 
   return fail('unsupported diagram syntax');
 }
 
+export interface CanonicalMethodValidation {
+  view: CanonicalView;
+  sourceKind: ReturnType<typeof canonicalSourceKind>;
+  model: DiagramModel | null;
+  analysis: DiagramAnalysis | null;
+}
+
+/** Check only the portable presentation projection, not its original source record. */
+function validateRenderedBindings(view: CanonicalView, model: DiagramModel, implicitRelationshipKind?: string): void {
+  const bindings = view.reading.bindings, relationships = view.reading.relationships;
+  if (!Array.isArray(bindings) || !Array.isArray(relationships)) fail('rendered bindings and relationships are required');
+  const nodes = bindings.map((row: unknown) => object(row) ? {
+    id: row.id, type: row.kind, label: row.display_label, attributes: row.attributes,
+  } : null);
+  const edges = relationships.map((row: unknown) => object(row) ? {
+    id: row.id, from: row.from_id, to: row.to_id, label: row.meaning, attributes: row.attributes,
+  } : null);
+  if (!equal(nodes, model.nodes) || !equal(edges, model.edges)) fail('rendered bindings or relationships differ from source');
+  for (const row of bindings) {
+    if (!object(row) || !object(row.attributes) || row.canonical_id !== row.attributes.canonicalId) {
+      fail('rendered binding identity differs from source');
+    }
+  }
+  for (const row of relationships) {
+    if (!object(row) || !object(row.attributes) || row.kind !== (implicitRelationshipKind ?? row.attributes.kind) ||
+        row.status !== row.attributes.status || row.statement_id !== row.attributes.canonicalId) {
+      fail('rendered relationship attributes differ from source');
+    }
+  }
+}
+
+/**
+ * DOM-free consumer admission for canonical envelopes and registered method structure.
+ * Fingerprint consistency and this structural check do not authenticate a source,
+ * replay the original canonical record, or establish a complete methodological analysis.
+ */
+export async function validateCanonicalMethodView(input: unknown): Promise<CanonicalMethodValidation> {
+  const view = await validateCanonicalView(input);
+  const sourceKind = canonicalSourceKind(view.mermaid);
+  const first = view.mermaid.split(/\r?\n/u).map(line => line.trim()).find(line => line && !line.startsWith('%%'));
+  const stampSource = /^stamp-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'stamp' || view.profile === 'mit-control-worksheet-1' || stampSource) {
+    if (view.method !== 'stamp' || view.profile !== 'mit-control-worksheet-1' || !stampSource || sourceKind !== 'extension') {
+      fail('STAMP method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'stamp');
+    if (view.reading.mode !== model.options.mode) fail('STAMP reading and source mode differ');
+    if (!equal(model, view.reading.render_model)) fail('STAMP parsed source and reading model differ');
+    validateRenderedBindings(view, model);
+    return { view, sourceKind, model, analysis: analyseStamp(model) };
+  }
+  const faulttreeSource = /^faulttree-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'faulttree' || view.profile === 'nasa-faulttree-structure-1' || faulttreeSource) {
+    if (view.method !== 'faulttree' || view.profile !== 'nasa-faulttree-structure-1' || !faulttreeSource || sourceKind !== 'extension') {
+      fail('FTA method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'faulttree');
+    if (!equal(model, view.reading.render_model)) fail('FTA parsed source and reading model differ');
+    validateRenderedBindings(view, model, 'decomposition');
+    // This canonical profile is structural only, including absence of a
+    // numerical placeholder. The broader existing extension accepts null.
+    if ([...model.nodes, ...model.edges].some(item => Object.hasOwn(item.attributes, 'probability'))) {
+      fail('FTA structure profile excludes probability declarations');
+    }
+    return { view, sourceKind, model, analysis: validateFaulttree(model) };
+  }
+  return { view, sourceKind, model: null, analysis: null };
+}
+
 export async function renderCanonicalView(
   mermaid: Mermaid, id: string, input: unknown, theme: 'default' | 'dark' = 'default',
 ): Promise<{ svg: string; diagramType: string; view: CanonicalView }> {
   if (!/^[A-Za-z][A-Za-z0-9_-]{0,127}$/u.test(id) || !['default', 'dark'].includes(theme)) fail('invalid diagram ID or theme');
-  const view = await validateCanonicalView(input);
-  const kind = canonicalSourceKind(view.mermaid);
+  const { view, sourceKind: kind } = await validateCanonicalMethodView(input);
   let result: { svg: string; diagramType: string };
   if (kind === 'extension') {
     result = await renderStandaloneInvestigationDiagram(mermaid, id, view.mermaid, theme);
