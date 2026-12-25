@@ -1,0 +1,70 @@
+{
+  "schema_version": "track12-agent-safety-review-1.0",
+  "review_id": "caw11-mutation-admission-safety-20261220",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 309,
+  "reviewed_head_sha": "75edbbca61d3745d9cb06050a0841a4cb8b391cd",
+  "reviewed_tree": "fbd6f3ea0e1d2c0ee6251c7853a137574f6f6e0d",
+  "base_sha": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+  "reviewer": {
+    "role": "safety_privacy",
+    "agent": "/root/scoring",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "human_review": false,
+    "authorship_disclosure": "Authored separate scoring, trace projection and corrected-MS audit artifacts; no CAW11 source/test authorship. Shared parent context/model class can correlate errors."
+  },
+  "instructions": "Inspect exact source/tests/contract/context and author validation for complete frozen roster, caller-declared versus validated outcomes, bounded malformed input, source-version conflicts, raw diagnostic handling and authority limits. Do not edit source or execute frozen studies.",
+  "input_blobs": {
+    "tools/cognitive_autopsy_mutation_admission.py": "c768e16fd26e07455677593b1b8b385b03140b82",
+    "tests/test_cognitive_autopsy_mutation_admission.py": "c0cbc3707df2c588838f5ac5681d01d8b7b96bf9",
+    "conductor/research/cognitive-autopsy/caw11-mutation-admission-contract.md": "3c398241fb8bc2353511b4194504ae3778b3efaa",
+    "conductor/research/cognitive-autopsy/caw11-mutation-admission-context-20261220.md": "c5c34b6d8ae7350c3b210aa080f021644abb6462",
+    "evaluation/results/cognitive-autopsy-mutation-admission-20261220/validation.json": "a72802d11e087acdfd102e3945722c6bd96df278"
+  },
+  "independently_verified_inherited_files": {
+    "tools/cognitive_autopsy_conditions.py": "9fa4a9028df1c751f5643143d96339bdd06dd0c8",
+    "tests/fixtures/cognitive-autopsy-conditions.json": "a11c66c4b2d8b5bc57a09358a254f64a6c315284"
+  },
+  "method": "Read entire exact production source, focused tests, contract/context and author receipt. Fetch inherited protected source/fixture at the reviewed head and compare their exact listed blob identities. Static safety/privacy review; no reviewer runtime or experiment execution.",
+  "findings": [],
+  "disagreement": [],
+  "observations": [
+    "The small one-family roster has complete native keys, bounded identifiers/digests and1–8 unique opaque candidate IDs before hashing. Identical inputs do not increase declared family count.",
+    "Every planned candidate survives admitted, invalid, caller-rejected or unattempted status. Attempted-candidate, supplied-record and preparation-call denominators remain distinct; missing entries cannot become successes.",
+    "Caller rejections accept only bounded fixed codes, carry an explicit caller-declared basis and contain no candidate payload. Malformed but associable entries remain invalid; unknown/duplicate candidate identities fail the envelope atomically.",
+    "Existing public condition preparation owns payload budgets, exact changed fields, chronology and source admission. Six-slot parent/family lineage is checked against the frozen plan; protected source/fixture blobs remain unchanged.",
+    "A rebinding of an immutable case/source/version to different bytes invalidates every owning candidate. Submission order chooses no winner; previously prepared evidence remains traceable with lineage_verified=false.",
+    "Receipts omit source narratives, raw mutation values and arbitrary error strings. Bounded identifiers remain caller-controlled, and the contract explicitly does not claim their synthetic declaration is a privacy redactor.",
+    "No mutation, rendering, model or clinical process is executed. Observation availability is not treated as event nonoccurrence or proof of care omission; clinical coherence and expected judgment outcomes stay unadmitted."
+  ],
+  "execution_attribution": {
+    "reviewer_executed_tests": false,
+    "author": "/root/dataset_admission",
+    "author_reported": {
+      "tests_passed": 32,
+      "seconds": 2.49,
+      "combined_coverage_percent": 98.9010989010989,
+      "strict_errors": 0,
+      "strict_warnings": 0,
+      "strict_files": 2,
+      "strict_seconds": 2.189,
+      "scoped_tools_exit_zero": [
+        "ruff",
+        "format",
+        "ty",
+        "bandit",
+        "vulture"
+      ]
+    },
+    "model_or_experiment_calls_by_reviewer": 0
+  },
+  "abstentions": [
+    "No independent historical preregistration, source rights, case-family independence or synthetic-versus-clinical content detection.",
+    "No scientific coherence, prospective judgment rubric, omission truth, clinical qualification or empirical model capability.",
+    "No full/current-head hosted receiving pass inferred; integration remains separately owned."
+  ],
+  "disposition": "Scoped static safety/privacy acceptance for bounded candidate admission at the listed exact source. No unresolved safety/privacy finding. Agent review is not independent human adjudication or clinical/scientific admission."
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": "death-review-agent-review-1.0",
+  "stage": "initial_acceptance_review_findings_open",
+  "recorded_local_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/contract_review",
+    "role": "acceptance",
+    "class": "agent_engineering_review",
+    "model_revision": null,
+    "model_revision_status": "unavailable",
+    "authorship": "Read-only contract analysis and architecture advice preceded review; did not author or edit candidate implementation, fixtures or tests.",
+    "peer_visibility": "Initial code inspection and executed probes completed before peer findings were forwarded. Root subsequently mentioned a safety reviewer empty-topic-state finding while requesting this retention. No peer scores or complete review reports were supplied.",
+    "independence_limit": "Shared user context, model family and repository contracts; not independent human, clinical or statistical validation."
+  },
+  "instructions": "Review actual PR298 core against user requirements and existing D3/CAW20 contracts, focusing source/hidden inputs, family completeness, authority, actions, rendering and current-source usefulness. Do not edit source/branches. No operational or clinical claim. Evaluator remained in progress and outside this initial core review.",
+  "remote_input": {
+    "repository": "edithatogo/rcagent",
+    "pull_request": 298,
+    "head": "5d9ac5281feca89681e5174b285f12593e6e6853",
+    "tree": "0c0a419452d46d398e2921033ec2401ca251b088",
+    "dependency_head": "5cf637410cb8d9472d7f4075f3686ca180e93ed6"
+  },
+  "local_execution_identity": {
+    "workdir": "/workspace/scratch/103a1fbe9378/rcagent",
+    "local_materialisation_commit": "42f198ebaab308b4b324ead575916b4dc53f01b5",
+    "base_tree": "1d3b3146634d66de72c6ae6fd10a23843c2ddc70",
+    "candidate_files": "New untracked files whose git hash-object values matched target remote blobs before and after the runs.",
+    "full_candidate_tree_identity_verified": false,
+    "local_commit_equals_remote_commit": false,
+    "python": "3.12.16",
+    "pytest": "9.2.0",
+    "environment": "Existing .venv; complete locked environment qualification was not performed by this reviewer."
+  },
+  "matching_file_blobs": {
+    "tools/death_review.py": "b0337e5957b5d05581100d27b608d0740f4d2c37",
+    "conductor/schemas/death-review-profile.schema.json": "7471430b840d2461ca8ceb2664b875143d5aa935",
+    "tests/test_death_review.py": "7a903d8fd7299d9d813770eefdd9703d57067317",
+    "tests/fixtures/death-review/profile-cases.json": "691dc75faa802a65533923c0940d1f429283d4ae",
+    "conductor/research/death-review/packet-contract.md": "5e2eb8cb563b8bbb281d7b8da190822691c641a4"
+  },
+  "local_dependency_blobs": {
+    "tools/faw07_d0_demo.py": "b81d98a676ac4d8ca41bee095ada2bc659c0ce89",
+    "tools/faw09_d2_timeline.py": "4e689a9145e1b25fc68b521aa052508d078f195b",
+    "tools/faw09_d2_clock.py": "7c29b3a6e0ce2dbe1fd75ccbe869f7aaab1a435b",
+    "tools/faw10_d3_decision_view.py": "b6bd187cbc81c3d42eb398fdd49a0bd5e7939623",
+    "tools/cognitive_autopsy_concerns.py": "03ad93600dec08293210403bbf3845ae146d5722",
+    "tools/interface_actions.py": "2f0b24a730617b4368423ef9bd30070d6c3166f9",
+    "tools/evidence_core.py": "e2e6b61d5217b30023f48009e98c30b578a63b36",
+    "tools/json_shapes.py": "28e4f7f93deb7ebbdd806e9d37c547d385f99740",
+    "conductor/research/death-review/sources.json": "ab8c5f464b7932366435677ec9e274d38f4af01e"
+  },
+  "execution": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/test_death_review.py -o addopts='' -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": "................................                                         [100%]\n32 passed in 7.31s\n",
+      "passed": 32,
+      "scope": "New core test file only; no broader suite, coverage, lint, static typing or hosted CI claim."
+    },
+    {
+      "command": ".venv/bin/python - <<'PY'\nimport json\nfrom pathlib import Path\nfrom copy import deepcopy\nfrom tools.death_review import assemble_death_review_packet, render_death_review_packet\nfrom tools.faw10_d3_decision_view import assemble_decision_packet\n\nfixtures=json.loads(Path('tests/fixtures/death-review/profile-cases.json').read_text())\ndef packet(item):\n    return assemble_death_review_packet(item['case'],item['profile'],item['concern_inventory'])\n\nitem=deepcopy(fixtures['cases'][0])\nfor name in item['profile']['sections']:\n    item['profile']['sections'][name]=[]\nr=packet(item)\nassert r['sections']['family_concerns']['visible_event_ids']==['family']\nassert 'goals' in r['visible_event_ids_outside_topics']\nprint('probe 1: clearing caller sections retains visible concern and reports unclassified events: PASS')\n\nitem=deepcopy(fixtures['cases'][0])\nitem['case']['cutoff_utc']='2030-01-07T07:00:00Z'\nd3=assemble_decision_packet(item['case'])\nscope={k:d3[k] for k in ('case_id','permitted_view','recipient_id','cutoff_utc','view_fingerprint')}\nitem['profile']['scope']=scope\nitem['concern_inventory']['scope']=scope\nr=packet(item)\nassert r['decision_packet']['events']==[]\nassert r['concern_trace']['counts']['supplied_concerns']==1\nassert r['concern_trace']['counts']['admitted_concerns']==0\nassert r['concern_trace']['concerns'][0]['status']=='unknown_or_inadmissible_evidence'\nassert all(e['event'] is None for s in r['sections'].values() for e in s['references'])\nassert r['action_register'][0]['proposal'] is None\nassert 'pain and an unexplained wait' not in json.dumps(r)\nassert json.loads(render_death_review_packet(item['case'],item['profile'],item['concern_inventory'],r))==r\nprint('probe 2: empty earlier view retains unknown slots without later factual text: PASS')\n\nitem=deepcopy(fixtures['cases'][0])\nitem['profile']['actions'][0]['due_date']='[Date]'\ntry:\n    packet(item)\nexcept ValueError as e:\n    assert str(e)=='invalid or unbound death-review profile'\nelse:\n    raise AssertionError('inconsistent scheduling basis accepted')\nprint('probe 3: inconsistent proposed date and unresolved basis rejected: PASS')\n\nitem=deepcopy(fixtures['cases'][0])\nitem['profile']['actions'][0]['evidence_ids']=['family','late-result']\nitem['profile']['actions'][0]['hazard']='UNADMITTED ACTION PROSE'\nr=packet(item)\nassert r['action_register'][0]['proposal'] is None\nassert r['action_register'][0]['evidence'][0]['event']['event_id']=='family'\nassert r['action_register'][0]['evidence'][1]['event'] is None\nassert 'UNADMITTED ACTION PROSE' not in json.dumps(r)\nassert 'late-result' not in json.dumps(r)\nprint('probe 4: partially unbound action preserves visible support but withholds proposal: PASS')\n\nitem=deepcopy(fixtures['cases'][0])\nr=packet(item)\nr['action_register'][0]['proposal']['dependencies'].append('reviewer-detachment-probe')\nassert 'reviewer-detachment-probe' in item['profile']['actions'][0]['dependencies']\nprint('probe 5: output nested action dependency list aliases and mutates input: FINDING CONFIRMED')\n\nqld=next(x for x in packet(deepcopy(fixtures['cases'][0]))['route_questions'] if x['route']=='coronial')\nform=next(x for x in qld['source_references'] if x['source_id']=='QLD-COR-FORM')\nassert form['publication_date']=='2024-07-01'\nassert 'version' not in form\nprint('probe 6: packet emits old QLD form date and omits version despite newer watch: FINDING CONFIRMED')\nPY\n",
+      "exit_code": 0,
+      "stdout": "probe 1: clearing caller sections retains visible concern and reports unclassified events: PASS\nprobe 2: empty earlier view retains unknown slots without later factual text: PASS\nprobe 3: inconsistent proposed date and unresolved basis rejected: PASS\nprobe 4: partially unbound action preserves visible support but withholds proposal: PASS\nprobe 5: output nested action dependency list aliases and mutates input: FINDING CONFIRMED\nprobe 6: packet emits old QLD form date and omits version despite newer watch: FINDING CONFIRMED\n",
+      "positive_checks": 4,
+      "confirmed_findings": 2,
+      "scope": "Six bounded synthetic reviewer probes; overlapping engineering checks, not six independent performance samples."
+    }
+  ],
+  "static_fixture_inspection": {
+    "method": "JavaScript UTF-8 byte-slice/source-version checks on GitHub-fetched fixture; declared hash links compared but hashes not recomputed.",
+    "initial_failure": "TextEncoder was unavailable in functions.exec. First attempt stopped; corrected implementation used encodeURIComponent UTF-8 bytes.",
+    "results": [
+      {
+        "case_id": "syn-dr-expected-concern",
+        "source_count": 9,
+        "span_count": 27,
+        "source_link_failures": [],
+        "declared_unknown_profile_refs": []
+      },
+      {
+        "case_id": "syn-dr-unexpected-insufficient",
+        "source_count": 6,
+        "span_count": 15,
+        "source_link_failures": [],
+        "declared_unknown_profile_refs": []
+      },
+      {
+        "case_id": "syn-dr-conflicting-accounts",
+        "source_count": 10,
+        "span_count": 29,
+        "source_link_failures": [],
+        "declared_unknown_profile_refs": []
+      }
+    ],
+    "claim": "71 event/clock spans across 25 source records resolve to exact supplied byte slices. This is not D0/Python execution."
+  },
+  "findings": [
+    {
+      "id": "ACC-01",
+      "priority": "P2",
+      "path": "tools/death_review.py::_routes",
+      "state": "open",
+      "description": "Packet consumes historical sources.json only and omits newly retrieved 20-Dec watch and missing-source specificity. QLD-COR-FORM still emits 2024-07-01 URL/date despite watch identifying v12 dated 10-Dec-2024; QLD-CIM exact version/effective-date conflict fields are not projected.",
+      "requested_fix": "Expose a bound latest watch alongside historical observations, exact version/date bases and missing instrument IDs without promoting source observations to policy authority."
+    },
+    {
+      "id": "ACC-02",
+      "priority": "P2",
+      "path": "tools/death_review.py::_actions",
+      "state": "open",
+      "description": "dict(action) is shallow. Mutating output proposal.dependencies mutates the caller profile list, contaminating replay inputs and leaving the issued packet fingerprint stale.",
+      "requested_fix": "Detach nested proposal data using deepcopy or an equivalent existing safe JSON copy, with a regression on evidence_ids and dependencies."
+    }
+  ],
+  "disagreement": "No peer ratings compared; root accepted the need to repair both findings.",
+  "abstentions": [
+    "No clinical, cultural, statutory, organisational or operational judgement.",
+    "No evaluator implementation or final-head review yet.",
+    "No full-suite, coverage, mutation, profiling or hosted-CI verification."
+  ],
+  "disposition": "changes_requested_before_positive_core_acceptance",
+  "recheck_required": "Bounded review and execution on repaired exact core/source observation revision; preserve this initial receipt."
+}

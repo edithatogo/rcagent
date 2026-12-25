@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-20T12:07:53.668588+00:00",
+  "invalid_run": "remaining-gates-01.txt",
+  "log_sha256": "b5c9e840c031702069177dd7fc962b8fab4ab460771b24ff5811e23b2cea3828",
+  "process_exit_code": 130,
+  "action": "interrupted via task-owned command session",
+  "reason": "Root supplied absolute COVERAGE_FILE, inherited by nested combine tests expecting their fixture-local default. Full run was stopped after this orchestration defect was identified; it is not a successful full-suite result.",
+  "focused_default_environment_diagnosis": {
+    "command": "python -m pytest tests/test_coverage_inputs.py -q",
+    "tests_passed": 42,
+    "seconds": 3.85
+  },
+  "next_action": "unchanged full_validation with default coverage path, no exclusions/threshold changes",
+  "model_or_consumed_study_restarted": false
+}

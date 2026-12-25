@@ -1,0 +1,106 @@
+{
+  "acceptance_gate_or_deadline_changed": false,
+  "clinical_qualification": false,
+  "deterministic_benchmark_cases_passed": 7,
+  "earlier_attempts_retained": [
+    "full-validation-01.json",
+    "whole-repository-types-02.json",
+    "whole-repository-types-03.json",
+    "coverage-environment-correction.json",
+    "analysis-execution.txt",
+    "analysis-execution-02.txt"
+  ],
+  "focused": {
+    "branch_coverage_percent": 96.93877551020408,
+    "combined_statement_branch_coverage_percent": 98.06295399515739,
+    "exit_code": 0,
+    "line_coverage_percent": 98.41269841269842,
+    "modules": {
+      "tools/temporal_dataset_admission.py": {
+        "covered_branches": 40,
+        "covered_lines": 146,
+        "excluded_lines": 0,
+        "missing_branches": 0,
+        "missing_lines": 0,
+        "num_branches": 40,
+        "num_partial_branches": 0,
+        "num_statements": 146,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100",
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "tools/timeline_analysis.py": {
+        "covered_branches": 55,
+        "covered_lines": 164,
+        "excluded_lines": 0,
+        "missing_branches": 3,
+        "missing_lines": 5,
+        "num_branches": 58,
+        "num_partial_branches": 3,
+        "num_statements": 169,
+        "percent_branches_covered": 94.82758620689656,
+        "percent_branches_covered_display": "95",
+        "percent_covered": 96.47577092511013,
+        "percent_covered_display": "96",
+        "percent_statements_covered": 97.0414201183432,
+        "percent_statements_covered_display": "97"
+      }
+    },
+    "pytest_seconds": 1.84,
+    "receipt": "focused-final.json",
+    "tests_passed": 82
+  },
+  "full_gate": {
+    "collected": 7105,
+    "coverage": null,
+    "elapsed_seconds": 641.3842785270003,
+    "exit_code": 247,
+    "final_failed": null,
+    "final_passed": null,
+    "final_skipped": null,
+    "last_progress_percent": 89,
+    "log_sha256": "a17da17d921ec688ec2903dc658b9da7d77e1e36321f1bd5b402c27c96de6ed9",
+    "marker_semantics": "Observed markers in an interrupted log, not a completed-suite count or a diagnosis of all causes.",
+    "new_test_files_reached_before_termination": false,
+    "observed_failure_markers": {
+      "tests/test_accimap.py": 3,
+      "tests/test_blood_gas_evidence.py": 1,
+      "tests/test_maintenance_workflows.py": 2,
+      "tests/test_prospective_primary_session.py": 9,
+      "tests/test_prospective_server_session.py": 17,
+      "tests/test_prospective_study_controller.py": 1,
+      "tests/test_prospective_study_inputs.py": 1
+    },
+    "observed_partial_failure_marker_total": 34,
+    "receipt": "full-validation-02.json",
+    "termination_cause": "not_established",
+    "unchanged_test_file_git_blobs": {
+      "tests/test_accimap.py": "ddf956e9e7ecad2b082e49c63bc3789dce3af03f",
+      "tests/test_blood_gas_evidence.py": "d4377c46b84fb87b94639e5dd0f8661ea7c627d5",
+      "tests/test_maintenance_workflows.py": "8f808ebbb4f9e8d0c8dd6325e65e9650b314aa3c",
+      "tests/test_prospective_primary_session.py": "1aed328fdfbbb2fa1b3244d0cb7343539ccb6383",
+      "tests/test_prospective_server_session.py": "4f152421e1f2da74800b092cedae4f2c5c89d5c3",
+      "tests/test_prospective_study_controller.py": "19af284b73479678d672b337b8d66f7f0989e2fc",
+      "tests/test_prospective_study_inputs.py": "356117c50406d323a87e53c6b09b9b609fd2bdfe"
+    }
+  },
+  "independent_supplemental_review": {
+    "accimap_diagnosis": "Separate diagnostic confirms three DeadlineExceeded/FlakyFailure outcomes around unchanged200ms deadlines; other causes are unclassified.",
+    "agent": "/root/acceptance_review",
+    "findings": "The full gate remains held. No final test total or full-suite coverage can be claimed. Source/report acceptance remains separate.",
+    "method": "Read-only log/receipt/source comparison; no session interaction or tests."
+  },
+  "new_model_calls": 0,
+  "new_statistical_fits": 0,
+  "public_source_commit": "faa7a3c87c384f63b0461e9652ee2a942580a403",
+  "pull_request": "https://github.com/edithatogo/rcagent/pull/308",
+  "quality_and_receiving_disposition": "held_pending_complete_passing_repository_and_required_hosted_gates",
+  "recorded_at_utc": "2026-12-20T12:23:17.691704+00:00",
+  "schema_version": "timeline-final-engineering-validation-1.0",
+  "source_commit": "aa9e74a9c5cff54a7ffcf27832e440a13d6b7d32",
+  "source_tree": "16bdfc3afcf0eb0b87fbdb82df5757533a2e9680",
+  "whole_repository_static_gates": "Ruff, formatting, ty, strict basedpyright, zero typing debt, security, Vulture, gremlins, repository validation and benchmark gates progressed successfully to pytest in the unchanged full command."
+}

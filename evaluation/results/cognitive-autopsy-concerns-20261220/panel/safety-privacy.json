@@ -1,0 +1,436 @@
+{
+  "schema_version": "caw20-agent-panel-role-review-1.0",
+  "review_id": "CAW20-PR290-safety-privacy-20261220",
+  "recorded_at_utc": "2026-12-20T09:53:50.158004+00:00",
+  "role": "safety_privacy",
+  "reviewer": {
+    "agent_id": "/root/runtime_20261220",
+    "reviewer_class": "agent_repository_reviewer",
+    "human_reviewer": false,
+    "model_revision": null,
+    "model_revision_availability": "Actual serving model revision is not exposed to this reviewer; no revision is invented.",
+    "correlated_error_limit": "Shared agent context, code and fixtures can create correlated errors; this role is not independent human review or clinical validation."
+  },
+  "input": {
+    "repository": "edithatogo/rcagent",
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/290",
+    "revision": "2bbb9ff7823cdbf2c5653b5078607fb9b4a16187",
+    "tree": "034fd0f1fee4e3bb8637e707d1b5044a5fa90de7",
+    "implementation_base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+    "checkout": "/tmp/rcagent-caw20-20261220",
+    "head_matches_requested_revision": true,
+    "worktree_clean_before_and_after_checks": true,
+    "all_materialized_reviewed_files_match_exact_revision": true
+  },
+  "assignment": {
+    "instruction": "Act as the explicit SAFETY/PRIVACY panel reviewer for the exact CAW20 PR 290 revision. Review synthetic-only/no-PHI scope, hidden-source noninterference, opaque unavailable references, error and denominator honesty, and exclusion of adequacy or semantic-care claims. Read the agent-panel decision and bind exact inputs, instructions, findings, disagreement, abstention and disposition. Perform only necessary focused safety checks. Do not edit implementation, commit, publish or call a model. Do not claim aggregate panel completion.",
+    "scope": "Deterministic caller-declared concern-to-response trace over replayed synthetic D3 packets only; numerical research scoring is not performed.",
+    "implementation_edits_permitted": false,
+    "publication_permitted": false,
+    "model_execution_permitted": false
+  },
+  "instruction_sources": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "c74ce66f6d2327e0b87390c2834a63a7b46f84c7",
+      "sha256": "cfcb62ee87d7444ce84035acd27be0e2211d4c56584f7a34d9ac09e65125c01b",
+      "size_bytes": 1856,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "CONSTRAINTS.md",
+      "git_blob": "e3c6e88995a3b6cbd8a34fd944d7305b5f39e18a",
+      "sha256": "83905795d87bb84978fba65b635ba4655c2e18b38d66ca513c4995d8fecd0e11",
+      "size_bytes": 6971,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/product-guidelines.md",
+      "git_blob": "40482997ee45886e49ae9ee2d66fb44cbb9e3e92",
+      "sha256": "ab96f4c214de2e75511d7f7ee45fe4ac3b38059118033e91161e7f93cc766a1e",
+      "size_bytes": 7648,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/workflow.md",
+      "git_blob": "9414b010ba4791c44871901ee69fa2bee17a9f6b",
+      "sha256": "1af826d7878da119f7b9c0182c3f717d12560e006b528d59d416eececf2cafb7",
+      "size_bytes": 18187,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/decisions/20260830-001-legacy-agent-review.md",
+      "git_blob": "029a5a3823078119547286f7411f00aeed25a6ae",
+      "sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2",
+      "size_bytes": 3148,
+      "workspace_bytes_match_revision": null,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/decisions/20260830-002-prospective-agent-study.md",
+      "git_blob": "67809aa5ef09cb217e2bbe1a56d38af49c7e2c12",
+      "sha256": "b50ef183c253603166b3da64ba64a1c45de76a95e5e5ebbda39e2f655298744b",
+      "size_bytes": 4499,
+      "workspace_bytes_match_revision": null,
+      "read_method": "workspace file and/or git show at exact revision"
+    }
+  ],
+  "context_sources": [
+    {
+      "path": "conductor/index.md",
+      "git_blob": "938538dc3e15d2b3309dcf65de00376c7a6bc18d",
+      "sha256": "d6d28b6a3d8f922d163871abbb13b055757a9ccbe42567c4254678dd155dbe02",
+      "size_bytes": 9205,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/tracks/cognitive-autopsy_20261107/spec.md",
+      "git_blob": "d99cc92a9d69b8fdf2f874101949a7e711607a36",
+      "sha256": "e1fa53ca673a3641341153c7eaef48e6c412b1ed2b3db32159460624a4ca704b",
+      "size_bytes": 7965,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/tracks/cognitive-autopsy_20261107/metadata.json",
+      "git_blob": "7548074cc47f9069a1a8b0098ab585115b7abc19",
+      "sha256": "891369480528f36b69cb2df0f920b820b0f9871d85858838f26dd6a627466766",
+      "size_bytes": 7941,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/tracks/cognitive-autopsy_20261107/plan.md",
+      "git_blob": "92e0ce113b8234dde9f6b34c8ed5aeed3f682b82",
+      "sha256": "adf4e2a347a7754843e4eb6107940cd8a2563de67bd34518209e17da2e378f08",
+      "size_bytes": 21162,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/tracks/cognitive-autopsy_20261107/work-packages.md",
+      "git_blob": "711795dc922b8f0e513df66ea59aa6852d186681",
+      "sha256": "53277d4e08173e139ca5ce865b52836f04faa06d758f52b5f7579af9ef2745ea",
+      "size_bytes": 11236,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/verification-and-reuse.md",
+      "git_blob": "914d4fdfd66d4309da2d36d77a342ce53d4fe9c6",
+      "sha256": "65c89c241e6953fa997440377c15e2ad8c07acf9ab94fb8603194aedabc6f713",
+      "size_bytes": 14058,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw20-concern-trace-context-20261220.md",
+      "git_blob": "84d55d83a689ddcd0333a220bbe354ce884e5aaa",
+      "sha256": "0210cbb01b1b8e963a30e9dff3e0bc4209851a5756b310b2f138370796270b7e",
+      "size_bytes": 3592,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw20-concern-trace-contract.md",
+      "git_blob": "99566dccacfaa1a67f891ad4fde0266c460dd296",
+      "sha256": "93f144bd1418e8e8b4ea81665feaa1d58b275d10220a03640df761bf08dbdb1c",
+      "size_bytes": 6629,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    }
+  ],
+  "reviewed_source_identities": [
+    {
+      "path": "tools/cognitive_autopsy_concerns.py",
+      "git_blob": "03ad93600dec08293210403bbf3845ae146d5722",
+      "sha256": "63dc9eed0141f7c888f3e266dc7d0cb46452ed40b07e47deed81ac937cf11904",
+      "size_bytes": 12635,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_concerns.py",
+      "git_blob": "0b7c18d06568768f8d5f4d7f90eb5a8f695c8865",
+      "sha256": "407ab980a597dd638d1a39d280d8b3ca3614d3c047956a4f830596899b2be108",
+      "size_bytes": 20820,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "tests/fixtures/cognitive-autopsy-concerns.json",
+      "git_blob": "cc5fb7ba77003cfb5c61ba9f44095fe7c5a8212e",
+      "sha256": "5bf668471499ba2fdb689d23f471b5cb11764f949eae786f3a6d4e02194d15cf",
+      "size_bytes": 17663,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-concerns-20261220/README.md",
+      "git_blob": "cd9627f69ee034f135f5d3d5badc84cf02e24685",
+      "sha256": "b5e0c3945c6b80ace81113dbf37f177949e49169fb24c1af1bd96d1a719ab3ef",
+      "size_bytes": 2586,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-concerns-20261220/independent-review.json",
+      "git_blob": "247752207eed532335406a8bfeb1eafa999975b3",
+      "sha256": "d073ad074902e4fd1705afa8b506d2ecf568720a1d153f6a535fdb78f66339ca",
+      "size_bytes": 7355,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-concerns-20261220/independent-review.py",
+      "git_blob": "244adf3e19b58ad970278676baf7bb1bfb3bb12d",
+      "sha256": "21867c823157872227867a789a74998ac5438648bf64a006080ead735532855b",
+      "size_bytes": 15113,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    }
+  ],
+  "inherited_source_identities": [
+    {
+      "path": "tools/faw10_d3_decision_view.py",
+      "git_blob": "b6bd187cbc81c3d42eb398fdd49a0bd5e7939623",
+      "sha256": "6099c53c6eabff8a0abb926b20e54fe306f37070fa419a039908fb1fe21447dd",
+      "size_bytes": 27281,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "tools/faw09_d2_timeline.py",
+      "git_blob": "4e689a9145e1b25fc68b521aa052508d078f195b",
+      "sha256": "254ea0ab87c30ab8ce568b1c892ae1c01c31ef46c8c6bc88778e92507b4eb020",
+      "size_bytes": 34040,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "tools/faw09_d2_clock.py",
+      "git_blob": "7c29b3a6e0ce2dbe1fd75ccbe869f7aaab1a435b",
+      "sha256": "b0e24b747cba8a6947cfeab39f22a8103c3251db6aa48cfcbe63269464e84855",
+      "size_bytes": 6007,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "tools/faw07_d0_demo.py",
+      "git_blob": "b81d98a676ac4d8ca41bee095ada2bc659c0ce89",
+      "sha256": "4aeafc70fb9149ce2d1068a27aa948fafd801c43c0786d22292bb130b7f47b5b",
+      "size_bytes": 15279,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "tools/evidence_core.py",
+      "git_blob": "e2e6b61d5217b30023f48009e98c30b578a63b36",
+      "sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+      "size_bytes": 17161,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    },
+    {
+      "path": "tools/json_shapes.py",
+      "git_blob": "28e4f7f93deb7ebbdd806e9d37c547d385f99740",
+      "sha256": "85d1b47e29a4dc26c6af02560692a7a323a1e31ec54158a709a1f3a7fb0946e5",
+      "size_bytes": 1505,
+      "workspace_bytes_match_revision": true,
+      "read_method": "workspace file and/or git show at exact revision"
+    }
+  ],
+  "review_extent": {
+    "production_and_tests": "Read the complete new concern trace module and focused test module; inspected the complete fixture data through its parsed sources, references, identifiers and collections. Read the new contract, bounded context, retained receipt and README.",
+    "inherited_boundary": "Read the D3 public admission, replay/projection, event eligibility and packet construction paths. Verified all six consumed source identities are unchanged from the implementation base. Other inherited modules are identity-bound, not newly qualified by this role.",
+    "track_context": "Read specification and metadata; reviewed CAW20 plan/work-package and verification/view-boundary sections.",
+    "retained_probe_source": "Read the archived independent probe source as supporting prior evidence; did not rerun its 31-probe suite or rewrite its receipt."
+  },
+  "observations": [
+    {
+      "id": "SP-01",
+      "topic": "Synthetic-only data and no private-case admission",
+      "result": "satisfied_for_reviewed_artifacts",
+      "evidence": [
+        "tests/fixtures/cognitive-autopsy-concerns.json",
+        "tools/faw10_d3_decision_view.py::_assemble_decision_packet",
+        "tools/cognitive_autopsy_concerns.py::trace_concern_responses"
+      ],
+      "detail": "The fixture explicitly declares wholly synthetic authored input. Its six source texts concern a fictional meeting and use invented source/case/recipient identifiers and clocks. No real patient identifiers, clinical record, credentials or actual case narrative were observed. The trace requires the exact replayed synthetic D3 view.",
+      "limit": "Synthetic labels and an opaque-ID grammar do not detect PHI or prove that an arbitrary caller has supplied fictional material. Data admission remains a caller/governance obligation. No PHI scanner or real-data run was performed."
+    },
+    {
+      "id": "SP-02",
+      "topic": "Hidden-source noninterference",
+      "result": "satisfied_with_declared_condition",
+      "evidence": [
+        "tools/cognitive_autopsy_concerns.py::_packet",
+        "tools/cognitive_autopsy_concerns.py::trace_concern_responses",
+        "tools/faw10_d3_decision_view.py::_assemble_decision_packet",
+        "test_valid_hidden_source_mutation_leaves_entire_trace_unchanged"
+      ],
+      "detail": "Raw case data enters only the existing D3 replay/admission boundary. The new trace reads the resulting admitted event map and does not seek hidden reference explanations. A valid excluded-source mutation that preserves D3 preserves the whole trace and its fingerprint.",
+      "limit": "This is conditional noninterference for valid inputs with unchanged admitted D3. Invalid full-case evidence is rejected; timing/process isolation and noninterference for arbitrary malformed raw cases are not claimed."
+    },
+    {
+      "id": "SP-03",
+      "topic": "Opaque unresolved references and error hygiene",
+      "result": "satisfied",
+      "evidence": [
+        "tools/cognitive_autopsy_concerns.py::_reference",
+        "tools/cognitive_autopsy_concerns.py::_packet",
+        "test_missing_later_and_unavailable_references_have_identical_public_results",
+        "test_hidden_admission_error_has_no_source_detail"
+      ],
+      "detail": "Absent, later and unavailable references have identical public unresolved projections. Rejected quote, span, event and source contents do not enter the returned trace or fingerprint. Packet failures use a fixed message with chained display suppressed; inventory structure failures use fixed messages. No excluded-source reason is surfaced."
+    },
+    {
+      "id": "SP-04",
+      "topic": "Honest denominators and missingness",
+      "result": "satisfied",
+      "evidence": [
+        "tools/cognitive_autopsy_concerns.py::TraceCounts",
+        "tools/cognitive_autopsy_concerns.py::trace_concern_responses",
+        "test_one_bad_concern_keeps_two_slot_denominator_and_missing_visible_id",
+        "test_visible_response_does_not_resolve_an_unadmitted_concern",
+        "test_empty_packet_with_supplied_unknown_concern_is_not_no_concern"
+      ],
+      "detail": "Unknown supplied slots remain in supplied denominators. Admitted concerns, response links, response-linked concerns, all visible D3 concerns and represented visible concerns are separate counts. Unlisted visible concern IDs remain explicit. Visible response evidence cannot resolve an unadmitted concern. Empty views with supplied unknown concerns do not claim no concern.",
+      "limit": "Counts describe authored inventory membership and the D3 view; they do not establish complete patient/family voice or material-omission performance."
+    },
+    {
+      "id": "SP-05",
+      "topic": "No inferred relevance, delivery or adequacy of care",
+      "result": "satisfied",
+      "evidence": [
+        "tools/cognitive_autopsy_concerns.py::ConcernTraceReport",
+        "conductor/research/cognitive-autopsy/caw20-concern-trace-contract.md",
+        "test_competing_caller_declared_accounts_survive_without_double_coverage",
+        "test_response_eligibility_checks_membership_not_semantic_relevance",
+        "test_provenance_declarations_are_retained_without_promoting_authority"
+      ],
+      "detail": "Linkage and labels remain caller-declared; source entitlement is not delivery proof. The output fixes authorises_action and assesses_adequacy_of_care to false. Competing accounts remain separate; caller review/adjudication labels grant no authority. A distinct visible event can be declared a response, and the contract explicitly disclaims semantic relevance, comprehension, response quality and omitted-care conclusions."
+    }
+  ],
+  "validation": {
+    "status": "passed_focused_role_checks",
+    "selected_test_functions": 9,
+    "selected_pytest_cases_passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.09,
+    "execution_record": {
+      "observed_at_utc": "2026-12-20T09:52:36.890831+00:00",
+      "command": [
+        "/tmp/rcagent-ca20-project-venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "--no-cov",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_cognitive_autopsy_concerns.py::test_missing_later_and_unavailable_references_have_identical_public_results",
+        "tests/test_cognitive_autopsy_concerns.py::test_hidden_admission_error_has_no_source_detail",
+        "tests/test_cognitive_autopsy_concerns.py::test_valid_hidden_source_mutation_leaves_entire_trace_unchanged",
+        "tests/test_cognitive_autopsy_concerns.py::test_one_bad_concern_keeps_two_slot_denominator_and_missing_visible_id",
+        "tests/test_cognitive_autopsy_concerns.py::test_visible_response_does_not_resolve_an_unadmitted_concern",
+        "tests/test_cognitive_autopsy_concerns.py::test_empty_packet_with_supplied_unknown_concern_is_not_no_concern",
+        "tests/test_cognitive_autopsy_concerns.py::test_competing_caller_declared_accounts_survive_without_double_coverage",
+        "tests/test_cognitive_autopsy_concerns.py::test_response_eligibility_checks_membership_not_semantic_relevance",
+        "tests/test_cognitive_autopsy_concerns.py::test_provenance_declarations_are_retained_without_promoting_authority"
+      ],
+      "working_directory": "/tmp/rcagent-caw20-20261220",
+      "runtime": {
+        "executable": "/tmp/rcagent-ca20-project-venv/bin/python",
+        "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+      },
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "HYPOTHESIS_STORAGE_DIRECTORY": "/tmp/rcagent-caw20-safety-role-20261220-w4u0pwt0/hypothesis"
+      },
+      "exit_code": 0,
+      "log": "/tmp/rcagent-caw20-safety-role-20261220-w4u0pwt0/focused-safety-tests.log",
+      "log_sha256": "184b35681c495b3b2d5c4a298c2b758614162d41a3a730963fa2215b85b4f614",
+      "source_revision": "2bbb9ff7823cdbf2c5653b5078607fb9b4a16187",
+      "source_tree": "034fd0f1fee4e3bb8637e707d1b5044a5fa90de7",
+      "selected_test_functions": [
+        "test_missing_later_and_unavailable_references_have_identical_public_results",
+        "test_hidden_admission_error_has_no_source_detail",
+        "test_valid_hidden_source_mutation_leaves_entire_trace_unchanged",
+        "test_one_bad_concern_keeps_two_slot_denominator_and_missing_visible_id",
+        "test_visible_response_does_not_resolve_an_unadmitted_concern",
+        "test_empty_packet_with_supplied_unknown_concern_is_not_no_concern",
+        "test_competing_caller_declared_accounts_survive_without_double_coverage",
+        "test_response_eligibility_checks_membership_not_semantic_relevance",
+        "test_provenance_declarations_are_retained_without_promoting_authority"
+      ]
+    },
+    "prior_evidence_read": {
+      "receipt_path": "evaluation/results/cognitive-autopsy-concerns-20261220/independent-review.json",
+      "sha256": "d073ad074902e4fd1705afa8b506d2ecf568720a1d153f6a535fdb78f66339ca",
+      "prior_focused_tests": 74,
+      "prior_independent_probes": 31,
+      "source_hashes_match_reviewed_revision": true,
+      "those_complete_prior_suites_rerun_by_this_role": false
+    },
+    "source_modules_imported_from": [
+      "/tmp/rcagent-caw20-20261220/tools/cognitive_autopsy_concerns.py",
+      "/tmp/rcagent-caw20-20261220/tools/faw10_d3_decision_view.py"
+    ],
+    "fixture_scope": {
+      "sources": 6,
+      "events": 6,
+      "clinical_cases": 0
+    },
+    "full_repository_validation_rerun": false,
+    "coverage_remeasured": false,
+    "hosted_ci_status_assessed_by_this_role": false,
+    "network_egress_capture_performed": false
+  },
+  "findings": [],
+  "open_source_findings": 0,
+  "disagreement": {
+    "peer_role_reviews_compared": false,
+    "disagreement_with_retained_engineering_review": null,
+    "detail": "No source contradiction was found against the retained review. Acceptance and evidence-integrity role submissions have not been adjudicated by this reviewer; agreement of all roles is not asserted."
+  },
+  "abstention": {
+    "role_review_abstained": false,
+    "excluded_claims": [
+      "Clinical, legal, cultural-safety, organisational or deployment validation",
+      "Semantic relevance, delivery, comprehension or adequacy of a caller-declared response",
+      "Truth or completeness of source accounts and patient/family voice",
+      "PHI detection or authorisation of arbitrary real-world input",
+      "Current hosted CI, protected integration or receiving status",
+      "Aggregate three-role panel completion"
+    ]
+  },
+  "disposition": {
+    "role_recommendation": "no_safety_privacy_source_blocker_for_bounded_synthetic_engineering_scope",
+    "role_review_complete": true,
+    "aggregate_panel_complete": false,
+    "known_panel_record_gap": {
+      "severity": "P1",
+      "status": "pending_root_aggregation",
+      "detail": "The standing decision requires explicit acceptance, evidence-integrity and safety/privacy roles. This receipt supplies only safety/privacy; root must record all roles and resolve hard-gate findings before claiming the panel complete."
+    },
+    "clinical_qualification": false,
+    "model_execution_authorized": false,
+    "integration_authorized_by_this_receipt": false,
+    "requires_owner_approval_for_this_role_review": false
+  },
+  "side_effects": {
+    "implementation_files_modified": false,
+    "commits_created": 0,
+    "publication_actions": 0,
+    "model_calls": 0,
+    "review_network_tool_calls": 0,
+    "receipt_and_test_logs_only_under": "/tmp/rcagent-caw20-safety-role-20261220-w4u0pwt0"
+  }
+}

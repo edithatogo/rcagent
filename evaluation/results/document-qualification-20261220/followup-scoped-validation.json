@@ -1,0 +1,105 @@
+{
+  "schema_version": "document-followup-scoped-validation-1.1",
+  "observed_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "parent_published_head": "2271b4b21577985b4180c0a30b0ea6a877a529ee",
+  "tested_core_source": "b620cdd787d1fcc155adaadb77152440faa2178f",
+  "scope": "Additive data/reconciliation/fixed-experiment evidence; no change to four tested core implementation/test blobs or uv.lock. Does not replace the retained failed full-repository gate.",
+  "documents": [
+    {
+      "path": "conductor/research/cognitive-autopsy/component-datasets.json",
+      "bytes": 84603,
+      "sha256": "8fcd91e55ab0b5ef767375eb376a5a6b93791c6686886ceaa7decffb5b6c2555",
+      "git_blob_sha": "aa81fcfb53dafb9f1d0f1508f3e3b6fbb4598ecc"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/timeline-model-candidates.json",
+      "bytes": 60248,
+      "sha256": "6cbaa5b5a347344f3d284f09356b34cf8aa1b01e9bcd4ccad33f3ea3d0dbc3f0",
+      "git_blob_sha": "ace5e8ef77b6831640807ff570fa79dc2d622180"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/document-models.md",
+      "bytes": 14581,
+      "sha256": "9b513c7acd61abbc8a9cfdfc2d6ee839c86d4b821d6dabab79c88cac5ff4e5ca",
+      "git_blob_sha": "1587fdef23d623dbed218107814bfb2082d984d3"
+    },
+    {
+      "path": "conductor/tracks/document-evidence_20261202/plan.md",
+      "bytes": 11886,
+      "sha256": "fd0f046cbdd8f5a9a4b568e9aa296d0bbcb76cd16255e07d230dc12fac90cadf",
+      "git_blob_sha": "98a613dbaaac739d7e30a223b208fea268f0cf50"
+    },
+    {
+      "path": "conductor/tracks/document-evidence_20261202/index.md",
+      "bytes": 3692,
+      "sha256": "a2d7f257bf257495aeafc96235a668fdc179dfcac80c2b3a153d31e14f8f735c",
+      "git_blob_sha": "62c3cc77b898abce3ff1aaced7343ccfc8c4dc6d"
+    },
+    {
+      "path": "conductor/tracks/document-evidence_20261202/metadata.json",
+      "bytes": 15525,
+      "sha256": "0093a199e333b4dcbcddb2c2905a9a3922a36a56e65ddece9545683ba4958944",
+      "git_blob_sha": "9cb17cd2fa37da0ed8ba50f4be782c66653d9475"
+    },
+    {
+      "path": "conductor/reconciliation/20261220-document-evidence-qualification.md",
+      "bytes": 22188,
+      "sha256": "50fe09dfdb6722f0b320a68d65ca96462b925fa2ab890d438247046337f336d9",
+      "git_blob_sha": "e6aba47a9d926ff22983315e3575b13fc21e9341"
+    },
+    {
+      "path": "evaluation/results/document-qualification-20261220/README.md",
+      "bytes": 6752,
+      "sha256": "4a1e0dba3220e674742ba6e4c2138f873234a0cf2ba579bf3f0288ca1c62558e",
+      "git_blob_sha": "a91b6528a7d280674e361c90ada5ec5cc86369fe"
+    }
+  ],
+  "governance": {
+    "command": ".venv/bin/python -m tools.validate_repository",
+    "result": {
+      "chunk_id": "14345f",
+      "wall_time_seconds": 0.031195441,
+      "exit_code": 0,
+      "original_token_count": 11,
+      "output": "Repository governance validation passed.\n"
+    }
+  },
+  "source_and_json_validation": {
+    "chunk_id": "f7c114",
+    "wall_time_seconds": 0.048820279,
+    "exit_code": 0,
+    "original_token_count": 79,
+    "output": "{\"status\": \"passed\", \"core_blobs_unchanged\": 4, \"runtime_lock_unchanged\": true, \"json_documents_checked\": 3, \"dataset_candidates\": 30, \"development_slices\": 4, \"model_candidates\": 20, \"cumulative_document_recognizer_calls\": 23, \"new_recognizer_calls\": 16, \"private_clinical_cases\": 0, \"qualified_capabilities\": 0}\n"
+  },
+  "relative_links": {
+    "count": 87,
+    "missing": [],
+    "tree": "72929e9ec6db54ed4f5818dd8d63ea586fe1ecd6",
+    "pending_files": 156,
+    "semantics": "Targets checked against untruncated remote tree plus exact prospective publication paths; no live external-link success claim."
+  },
+  "whitespace_diff_check": {
+    "chunk_id": "31e536",
+    "wall_time_seconds": 0.000030304,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "full_quality_gate_passed": false,
+  "new_model_or_ocr_calls_during_checks": 0,
+  "clinical_capability_promotion": false,
+  "precision_check": {
+    "chunk_id": "2bcda1",
+    "wall_time_seconds": 0.000052157,
+    "exit_code": 0,
+    "original_token_count": 58,
+    "output": "{\"status\": \"passed\", \"metadata_git_blob\": \"9cb17cd2fa37da0ed8ba50f4be782c66653d9475\", \"coverage_labels\": \"combined\", \"pending_actual_invocations\": null, \"observed_cumulative_calls\": 23, \"observation_utc\": \"2026-12-20T13:03:43Z\"}\n"
+  },
+  "initial_validation_git_blob": "19a0af6b65fc52ef17327de5967a044a82745957",
+  "precision_corrections": [
+    "Coverage fields explicitly name branch-enabled combined percentages, not branch-only percentages.",
+    "Queued actual model invocations are null; observed calls are separately zero. Cumulative23 counts observed receipts only.",
+    "Plan and metadata observation aligned to retained13:03:43UTC source."
+  ]
+}

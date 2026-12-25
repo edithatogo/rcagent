@@ -1,0 +1,119 @@
+{
+  "schema_version": "accimap-agent-review-1.0",
+  "review_date": "2026-12-20",
+  "role": "acceptance",
+  "reviewer_class": "agent",
+  "reviewer_id": "/root/browser_qualification",
+  "model_identity": "Inherited ChatGPT agent; exact provider runtime snapshot not exposed to this reviewer",
+  "instructions": "Independently review the Python AcciMap connector, Track 18 projection and descriptive analyst interfaces against AM04-AM06. Reuse current contracts, preserve uncertainty and action authority, and distinguish static review from runtime, clinical and facilitator qualification.",
+  "input_revision": {
+    "remote_checkpoint": "3cd601143c3d3c7ed87597ef204c78782d99726a",
+    "working_tree": "Formatted local follow-up with the additional whitespace-only edge-label guard; reviewed bytes identified below, not represented as unchanged checkpoint bytes",
+    "files": [
+      {
+        "path": "tools/accimap.py",
+        "sha256": "d3cd944a362093e2cbf6a2ac2633c88d3471ba9e4aaa58feefa6287fd9bf1ca9",
+        "git_blob": "058ccadc04af090477f70aded7e68eefffab309e"
+      },
+      {
+        "path": "tools/accimap_evaluation.py",
+        "sha256": "b9e74981243f45be8491236812043f144b6d0fd813677638549f1c1e990bd7ea",
+        "git_blob": "47bb3a8d5797557daac8db46ece6360c73f550a7"
+      }
+    ],
+    "reference_contracts": [
+      {
+        "path": "packages/mermaid-investigation-diagrams/src/standalone.ts",
+        "git_blob": "7fc7de710b2d60c4ceb0b9d68de68da65a666b76"
+      },
+      {
+        "path": "packages/mermaid-investigation-diagrams/src/parser.ts",
+        "git_blob": "662cba75bf6fe3ca5fa5bf025d2eae0c681bb34e"
+      },
+      {
+        "path": "evaluation/accimap/accimap.schema.json",
+        "git_blob": "16646c79bc70bd9c49a9199e09dd2d2fc17e776e"
+      }
+    ]
+  },
+  "authorship": {
+    "authored_files": [
+      "packages/mermaid-investigation-diagrams/test/accimap-qualification-fixtures.mjs",
+      "packages/mermaid-investigation-diagrams/test/accimap-qualification.test.mjs",
+      "packages/mermaid-investigation-diagrams/test/browser/accimap.spec.mjs"
+    ],
+    "excluded_from_independent_acceptance": "The three authored browser/DOM test files. Their correctness and the later fixture correction require the other panel roles and actual execution.",
+    "reviewed_production_authorship": "Did not author the reviewed Python connector, projection or analyst-evaluation implementation. Proposed bounded compatibility repairs as review feedback."
+  },
+  "findings": [
+    {
+      "id": "AM-ACCEPT-001",
+      "severity": "P2",
+      "status": "resolved_by_source_reinspection",
+      "original": "Projection accepted source up to the extension byte ceiling while the unchanged Mermaid renderer has a lower default text-size ceiling.",
+      "resolution": "Output rejects more than 50000 UTF-16 code units as well as more than 262144 UTF-8 bytes, with explicit complete-native-flowchart fallback.",
+      "evidence": "Reviewed tools/accimap.py SHA256 identified above; installed Mermaid 12.4 source earlier inspected showed default maxTextSize=50000."
+    },
+    {
+      "id": "AM-ACCEPT-002",
+      "severity": "P2",
+      "status": "resolved_by_source_reinspection",
+      "original": "Projection source admission did not fully align with the existing standalone configuration/frontmatter rejection and cross-runtime whitespace semantics.",
+      "resolution": "Generated source checks the existing directive pattern including U+FEFF, multiline frontmatter including U+2028/U+2029, and edge rationales that are empty under JavaScript whitespace rules. DEL and XML/text/token boundaries remain explicit.",
+      "evidence": "Reviewed tools/accimap.py SHA256 identified above and the unchanged standalone/parser reference blobs."
+    }
+  ],
+  "static_acceptance": [
+    "Exact graph/canonical-record validation precedes projection and connection; D1/D2 results undergo their existing deterministic verifier replay.",
+    "Raw source-byte hashes and canonical JSON-text fingerprints remain distinct; linked spans require exact source, version, content and evidence binding.",
+    "The complete chronology remains a labelled retrospective synthetic view, with asserted and interval ordering preserved; it does not grant D3 recipient or cutoff access.",
+    "Context links do not create AcciMap causal edges or claim semantic support. Competing evidence, unlinked nodes and uncertainty remain visible.",
+    "The existing canonical action register supplies linked action fields, with implementation and effectiveness states preserved separately.",
+    "Only the two existing named hierarchies are projected. Unassigned placement and unsupported text/size fail explicitly without automatic reassignment or truncation.",
+    "Analyst agreement retains expected denominators and missing, invalid and abstained responses. Correction counts and caller-declared time do not assert correctness or measured human burden.",
+    "The implementation uses existing graph contracts, renderers, verifier interfaces and standard-library functionality; no new graph or investigation engine was introduced."
+  ],
+  "execution_observations": [
+    {
+      "source": "reviewer-observed earlier local commands",
+      "environment": "Node v24.24.0; package declares v26.15.0; runtime/version qualification is separate",
+      "observations": [
+        "NODE_OPTIONS=--max-old-space-size=256 npm run build returned exit 0.",
+        "The existing browser-host strict type check completed before the chained legacy test command started.",
+        "An interrupted sequential legacy AcciMap/render/standalone Node run logged 25 passing cases; its final process outcome was not observed."
+      ],
+      "limitations": "These are earlier source/build observations, not final-head runtime acceptance. Executor disconnects and failed recovery interrupted execution; the cause was not established."
+    },
+    {
+      "source": "root agent report during review",
+      "scope": "New accimap-qualification.test.mjs DOM tests",
+      "observed_counts": {
+        "passed": 3,
+        "failed": 1
+      },
+      "failure": "The long-heading fixture unintentionally retained trailing whitespace while the rendered level heading was normalised.",
+      "correction": "Root reported adding trimEnd() to the repeated synthetic level-heading construction, retaining every word and the long label; no renderer change or assertion relaxation.",
+      "corrected_rerun": "pending_at_this_receipt",
+      "limitations": "This report was not independently executed by the reviewer and is not an actual browser-layout pass. It does not establish arbitrary source-whitespace preservation."
+    }
+  ],
+  "disposition": "accept_source_for_reviewed_implementation_PR",
+  "open_source_findings": [],
+  "disagreement": "Initial compatibility findings required changes and were resolved in the reviewed local bytes. No remaining disagreement on the reviewed Python source; no claim of statistical independence between agents.",
+  "abstentions": [
+    "No independent acceptance judgement on the reviewer's own browser/DOM tests.",
+    "No final-head full-suite, hosted-browser, layout, visual, export-client or portable-release qualification is established by this static receipt.",
+    "No clinical, facilitator, cultural, organisational, legal or real-data authority assessment.",
+    "No actual human analyst-agreement or correction-burden study."
+  ],
+  "required_followthrough": [
+    "Bind publication to the reviewed source hashes and refresh review if those bytes materially change.",
+    "Complete fresh regression and corrected DOM execution with exact source/fixture receipts.",
+    "Execute the unchanged hosted browser workflow and inspect its geometry, accessibility, images and export evidence.",
+    "Record portable packaging and client-conformance results using the existing release process without creating a release."
+  ],
+  "runtime_acceptance": false,
+  "clinical_or_facilitator_qualification": false,
+  "independent_human_evaluation": false,
+  "correlated_error_limit": "Agents share foundation models and task context; this panel is engineering review, not an independent human study."
+}

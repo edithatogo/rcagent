@@ -1,0 +1,159 @@
+{
+  "schema_version": "death-review-agent-review-1.0",
+  "stage": "final_bounded_core_acceptance",
+  "recorded_local_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 298,
+  "track": "death-review_20261113",
+  "issue": 126,
+  "reviewer": {
+    "agent_id": "/root/contract_review",
+    "role": "acceptance",
+    "reviewer_kind": "AI engineering reviewer; not a human clinician or policy authority",
+    "model_revision": null,
+    "model_revision_basis": "No independently inspectable exact model revision was available.",
+    "independence": {
+      "candidate_code_authorship": false,
+      "candidate_test_authorship": false,
+      "architecture_advice_before_review": true,
+      "architecture_advice_scope": "Read-only advice on direct D3/CAW20 composition, separate D1/D4 evaluation, existing action gates and avoiding duplicate policy/diagram engines.",
+      "peer_visibility": "Initial checks and findings were completed before root forwarded the safety reviewer's empty-topic-state finding. During repairs this reviewer saw root's descriptions of fixes, peer topic-state feedback and root-reported checks. This is a role-separated engineering review, not a blinded independent clinical study."
+    }
+  },
+  "input": {
+    "ref": "6c2a397340a79ed0567cfa0844b06674dd1f1a0c",
+    "tree": "5aca10458e936452055def7217305c0438ae2ec1",
+    "tree_identity_basis": "Exact tree supplied by root; this reviewer fetched the listed files at the exact commit ref, but did not independently establish whole-tree identity.",
+    "fetched_file_blobs": [
+      {
+        "path": "tools/death_review.py",
+        "blob": "0e1ec902dfe1377be6b80a81abcf71c1fb296d7b"
+      },
+      {
+        "path": "tests/test_death_review.py",
+        "blob": "a290521910f2cdcd8110eda7728d53937cc7285b"
+      },
+      {
+        "path": "conductor/research/death-review/packet-contract.md",
+        "blob": "e5cfd2e52adf54cb26e2555a0444b6b5d79daec8"
+      }
+    ],
+    "prior_repair_ref": "522969d69d10715c27f7d8e2fd4a7968158153ae",
+    "prior_initial_review_ref": "5d9ac5281feca89681e5174b285f12593e6e6853",
+    "initial_review_receipt_blob": "f5691d33e5c5ffbd1512e47a7391d25f1fe45240"
+  },
+  "method": {
+    "final_pass": "Bounded static rereview of exact-ref GitHub connector content; no final-ref local execution.",
+    "compared_changes": "Compared repaired and final module source after ignoring blank/indentation-only differences; examined typed validator Protocol/cast, source-gap member guard, detached action proposal, topic state, route/watch projection and corrected regression fixture.",
+    "retained_prior_review": "Initial full core/schema/test/fixture/contract inspection, focused execution, six independent synthetic probes and exact file-blob checks remain in the initial receipt; those results are not promoted to final-ref execution evidence.",
+    "scope": "Synthetic packet contract composition, source-reference preservation, caller/hidden inputs, family completeness, authority boundaries, action proposal behaviour, canonical rendering and integration of current public source observations.",
+    "no_repo_mutation": "This reviewer made no candidate source, test, branch or commit changes. The review receipt is retained as a standalone Git blob for root to add through its normal review process."
+  },
+  "findings": [
+    {
+      "id": "ACC-01",
+      "severity": "P2",
+      "initial_status": "confirmed",
+      "title": "Current policy observations were disconnected from route output",
+      "location": "tools/death_review.py::_routes",
+      "final_status": "closed_by_static_reinspection",
+      "repair_evidence": "Route references now retain separate deep-copied registered_observation and latest_watch_observation fields, the historical register and dated watch are both fingerprinted, and known missing instruments are projected. Exact Form 1A v12/2024-12-10 and conflicting QLD-CIM dates can reach the packet without replacing history or resolving applicability.",
+      "final_test_evidence": "test_latest_source_observations_retain_history_and_unresolved_dates and test_nsw_latest_directive_watch_does_not_resolve_applicability exist in final test blob; final-ref execution not independently observed."
+    },
+    {
+      "id": "ACC-02",
+      "severity": "P2",
+      "initial_status": "confirmed_by_independent_probe",
+      "title": "Nested action proposal output aliased caller input",
+      "location": "tools/death_review.py::_actions",
+      "final_status": "closed_by_static_reinspection",
+      "repair_evidence": "Linked action proposals now use deepcopy(action). The new regression mutates both dependencies and evidence_ids and checks the original fixture remains unchanged.",
+      "final_test_evidence": "test_action_output_is_detached_from_caller_owned_lists exists in final test blob; final-ref execution not independently observed."
+    },
+    {
+      "id": "ACC-03",
+      "severity": "P2",
+      "initial_status": "confirmed_in_prior_repair_static_review",
+      "title": "Source-watch regression selected a fixture lacking specialty routes",
+      "location": "tests/test_death_review.py::test_latest_source_observations_retain_history_and_unresolved_dates",
+      "final_status": "closed_by_static_reinspection",
+      "repair_evidence": "Final test explicitly assembles fixture(2), whose declared route set contains paediatric and surgical routes used by the assertions; prior repair used fixture() and would access absent keys.",
+      "final_test_evidence": "Corrected call independently observed in final fetched test blob."
+    },
+    {
+      "id": "PEER-TOPIC-STATE",
+      "severity": "P2",
+      "attribution": "Safety reviewer finding forwarded by root, not claimed as this reviewer's original finding",
+      "final_status": "closed_by_static_reinspection",
+      "title": "An empty caller topic list must not assert documentary absence",
+      "location": "tools/death_review.py::assemble_death_review_packet",
+      "repair_evidence": "Empty caller topic lists now emit no_caller_linked_evidence; admitted events remain in decision_packet and visible_event_ids_outside_topics. Final contract documents this distinction.",
+      "final_test_evidence": "test_omitted_topic_links_do_not_claim_documentary_absence exists in final test blob; final-ref execution not independently observed."
+    }
+  ],
+  "contract_observations": [
+    "D3 remains factual ingress and the existing CAW20 concern tracer remains a direct dependency; no second evidence/time/policy engine was introduced in the reviewed core.",
+    "Topic/support/contrary/alternative labels remain caller declarations. Exact source-reference visibility and replay do not become independent semantic verification.",
+    "The inherited concern projection retains visible family concerns independently of topic assignment and does not infer an undocumented response from absent evidence.",
+    "Screening, care quality, causal hypotheses and preventability questions remain separate; statutory decisions are empty and route applicability, deadlines and responsible authority remain unresolved.",
+    "Action proposals retain shared recommendation validation and lifecycle references, remain unaccepted with effectiveness unestablished, and unknown-reference proposals remain opaque.",
+    "Current policy observations retain history, exact observed versions, conflicting effective-date evidence and missing local-instrument detail. Newness does not automatically establish replacement, incident-time applicability, deadlines or local obligations.",
+    "Canonical JSON rendering is bound to replay of the supplied case/profile/concern inventory; it makes no meeting, clinical adequacy, statutory submission or operational qualification claim."
+  ],
+  "verification": {
+    "independently_observed_initial_revision": {
+      "receipt_blob": "f5691d33e5c5ffbd1512e47a7391d25f1fe45240",
+      "python": "3.12.16",
+      "pytest": "9.2.0",
+      "command": ".venv/bin/python -m pytest -q tests/test_death_review.py -o addopts='' -p no:cacheprovider",
+      "result": "32 passed in 7.31s",
+      "exit_code": 0,
+      "six_synthetic_probes": "Four bounded invariants passed; two concrete findings confirmed. Exact script, output and file identities are retained in the initial receipt.",
+      "identity_limit": "Five relevant initial files matched remote blobs before and after execution. The local materialisation commit was not the remote commit and no whole-tree equality was asserted.",
+      "static_fixture_inspection": "25 source records and 71 event/clock spans were examined for source/version/hash-link/UTF-8 slice consistency; no mismatch found. Source hashes were not recomputed, and this was not D0/Python execution. First failed TextEncoder attempt is retained."
+    },
+    "root_reports_not_independently_observed": {
+      "focused_tests": "36 tests passed in 6.99s before the final small typed validator Protocol/member-guard change.",
+      "checks": "Root reports Ruff, ty and basedpyright with zero issues after those changes.",
+      "caveat": "These are attributed root reports, not this reviewer's observed final-ref test execution. No full validation gate has been claimed."
+    },
+    "final_ref": {
+      "static_source_rereview": true,
+      "focused_tests_executed_by_this_reviewer": false,
+      "integration_regressions_executed_by_this_reviewer": false,
+      "full_gate_executed_by_this_reviewer": false,
+      "hosted_ci_observed_by_this_reviewer": false
+    },
+    "remaining_gates": [
+      "Run and retain focused tests against the final reviewed code revision after all typing and evaluator changes.",
+      "Retain required D0-D3, concern, action and existing DR11 regression receipts against the integration candidate.",
+      "Complete required repository gates/hosted CI, or state their precise blockers without treating partial checks as a full pass."
+    ]
+  },
+  "evaluator_boundary": {
+    "preliminary_static_ref": "522969d69d10715c27f7d8e2fd4a7968158153ae",
+    "preliminary_blob": "196565d747bc08da19bd03e67f09209defb1d44e",
+    "observation": "Preliminary source read found D1 audits separate from packet inputs and D4 regex/ConText development comparisons on the same D3 view, with explicit unavailable/failed slots and authored development labels.",
+    "final_acceptance": false,
+    "reason": "A separate agent is still updating evaluator OSError retention. Final evaluator revision and execution are outside this core acceptance receipt.",
+    "limitation": "No clinician correction burden, independent semantic truth, model qualification or clinical risk-rate observation follows from authored synthetic development comparisons."
+  },
+  "disagreement": {
+    "unresolved_core_correctness_findings": [],
+    "scope_disagreements": [],
+    "clinical_or_operational_authority_supplied": false
+  },
+  "abstentions": [
+    "No clinical, legal, cultural or organisational qualification is supplied by this agent review.",
+    "Public source applicability and missing controlled CHHHS/local instruments require their authorised resolution; review does not invent that authority.",
+    "No private clinical records or model service were used in this review.",
+    "No claim that DR01-DR20 are complete, that the final full suite passed, or that operational use is qualified.",
+    "No blanket acceptance of the separately changing evaluator or any later candidate commit."
+  ],
+  "disposition": {
+    "recommendation": "core_source_review_accepted_pending_final_revision_validation",
+    "reason": "All three concrete acceptance findings and the attributed peer empty-topic finding are repaired in the final inspected core/test/contract blobs; no additional concrete core correctness hold was found in the bounded static rereview. Final revision execution and integration gates remain open.",
+    "merge_authorisation": false
+  }
+}

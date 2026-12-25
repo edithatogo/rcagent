@@ -1,0 +1,134 @@
+{
+  "schema_version": "temporal-dataset-admission-validation-1.0",
+  "reviewed_on": "2026-12-20",
+  "python_version": "3.14.11",
+  "scope": "Reader, authored tests and reproducibility recipes; not model qualification",
+  "test_development": [
+    {
+      "phase": "RED",
+      "command": ".venv/bin/python -m pytest tests/test_temporal_dataset_admission.py -q --no-cov",
+      "result": "missing-module collection error before implementation",
+      "exit_code": 2
+    },
+    {
+      "phase": "initial_GREEN",
+      "command": ".venv/bin/python -m pytest tests/test_temporal_dataset_admission.py -q --no-cov",
+      "result": "25 passed in 1.71s",
+      "exit_code": 0
+    },
+    {
+      "phase": "coverage_failure",
+      "receipt": "coverage-initial.json",
+      "coverage_percent": 89.78,
+      "gate_passed": false
+    },
+    {
+      "phase": "expanded_GREEN",
+      "result": "39 passed; 100% statement and branch coverage",
+      "exit_code": 0
+    }
+  ],
+  "final_checks": [
+    {
+      "command": "COVERAGE_FILE=/workspace/scratch/bafdbfd77386/temporal-admission-final.coverage .venv/bin/python -m pytest tests/test_temporal_dataset_admission.py -q --cov=tools.temporal_dataset_admission --cov-branch --cov-report=term-missing --cov-fail-under=90",
+      "chunk_id": "885d0e",
+      "wall_time_seconds": 1.140167996,
+      "exit_code": 0,
+      "original_token_count": 129,
+      "output": ".......................................                                  [100%]\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.11-final-0 _______________\n\nName    Stmts   Miss Branch BrPart  Cover   Missing\n---------------------------------------------------\nTOTAL     146      0     40      0   100%\n\n1 file skipped due to complete coverage.\nRequired test coverage of 90% reached. Total coverage: 100.00%\n39 passed in 0.44s\n"
+    },
+    {
+      "command": ".venv/bin/ty check tools/temporal_dataset_admission.py tests/test_temporal_dataset_admission.py evaluation/results/temporal-dataset-admission-20261220/audit-source.py evaluation/results/temporal-dataset-admission-20261220/acquire-source.py",
+      "chunk_id": "0b4bbe",
+      "wall_time_seconds": 0.213524712,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": ".venv/bin/basedpyright tools/temporal_dataset_admission.py tests/test_temporal_dataset_admission.py",
+      "chunk_id": "0be083",
+      "wall_time_seconds": 1.957122459,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "0 errors, 0 warnings, 0 notes\n"
+    },
+    {
+      "command": ".venv/bin/ruff check tools/temporal_dataset_admission.py tests/test_temporal_dataset_admission.py evaluation/results/temporal-dataset-admission-20261220/acquire-source.py evaluation/results/temporal-dataset-admission-20261220/audit-source.py",
+      "chunk_id": "7341ea",
+      "wall_time_seconds": 0.043889721,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": ".venv/bin/ruff format --check tools/temporal_dataset_admission.py tests/test_temporal_dataset_admission.py evaluation/results/temporal-dataset-admission-20261220/acquire-source.py evaluation/results/temporal-dataset-admission-20261220/audit-source.py",
+      "chunk_id": "c85ff9",
+      "wall_time_seconds": 0.07353889,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "4 files already formatted\n"
+    },
+    {
+      "command": ".venv/bin/bandit -q tools/temporal_dataset_admission.py evaluation/results/temporal-dataset-admission-20261220/acquire-source.py evaluation/results/temporal-dataset-admission-20261220/audit-source.py",
+      "chunk_id": "48ad73",
+      "wall_time_seconds": 0.776258661,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "command": ".venv/bin/vulture tools/temporal_dataset_admission.py tests/test_temporal_dataset_admission.py evaluation/results/temporal-dataset-admission-20261220/acquire-source.py evaluation/results/temporal-dataset-admission-20261220/audit-source.py --min-confidence 80",
+      "chunk_id": "f5f66e",
+      "wall_time_seconds": 0.199059997,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "corrected_findings": [
+    {
+      "tool": "Ruff",
+      "findings": [
+        "PT006 parametrisation tuple style",
+        "C420 dictionary construction"
+      ],
+      "disposition": "corrected before final checks"
+    },
+    {
+      "tool": "ty",
+      "finding": "audit tuple needed explicit JsonObject annotation",
+      "disposition": "corrected before final checks"
+    },
+    {
+      "tool": "basedpyright",
+      "finding": "empty-list default passed to next() had unknown element type",
+      "disposition": "changed to empty tuple; final check zero errors"
+    }
+  ],
+  "environment_events": [
+    {
+      "event": "Several executor disconnects interrupted format/test command completion",
+      "disposition": "Unobserved completions were not credited; completed final checks above replace them"
+    },
+    {
+      "event": ".venv/bin/python exit127 after interpreter target vanished across executor reconnect",
+      "disposition": "Root restored locked Python3.14.11; lane installed no dependencies"
+    },
+    {
+      "event": "Direct source acquisition failed DNS before data arrived",
+      "receipt": "acquisition-attempt-1.json",
+      "disposition": "Pinned connector fallback locally verified6files against exact Git IDs and bytes"
+    },
+    {
+      "event": "Final README write failed at100% /workspace use",
+      "disposition": "Removed only5,052,799bytes of redundant task-owned base64 transport copies after rechecking decoded raw SHA-256. Decoded source and every receipt retained; README write then completed"
+    }
+  ],
+  "model_calls": 0,
+  "controlled_clinical_rows_fetched": 0,
+  "paid_compute": false,
+  "clinical_qualification": false,
+  "held_out_qualification": false,
+  "three_role_review": "root-coordinated; separate review receipt required"
+}

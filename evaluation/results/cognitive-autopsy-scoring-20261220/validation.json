@@ -1,0 +1,147 @@
+{
+  "schema_version": "caw20-22-executed-validation-1.0",
+  "repository": "edithatogo/rcagent",
+  "source_parent_revision": "76c76fb9de1765d9a96394ab83599720daa59d56",
+  "tested_blobs": {
+    "tools/cognitive_autopsy_scoring.py": "9f9028ac840f693e15e935ffe78c72a3e9dfa763",
+    "tests/test_cognitive_autopsy_scoring.py": "2984fb0984f4dc1d3cffc0890f5919a097369ec1"
+  },
+  "observer": "/root/scoring",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "working_directory": "/tmp/scoring-validation",
+  "scope": "Focused synthetic scoring contract tests and scoped source/test static tools",
+  "pytest": {
+    "argv": [
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/test_cognitive_autopsy_scoring.py",
+      "-x",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--cov=tools.cognitive_autopsy_scoring",
+      "--cov-branch",
+      "--cov-report=term-missing",
+      "--cov-report=json:/tmp/caw-scoring-final-coverage.json"
+    ],
+    "env": {
+      "COVERAGE_FILE": "/tmp/caw-scoring-final.coverage",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "tests_passed": 54,
+    "seconds": 1.69,
+    "warnings": 1,
+    "stdout": "pytest.log",
+    "coverage": "coverage.json",
+    "combined_coverage_percent": 94.11764705882354
+  },
+  "static_checks": [
+    {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/ruff",
+        "check",
+        "tools/cognitive_autopsy_scoring.py",
+        "tests/test_cognitive_autopsy_scoring.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/ruff",
+        "format",
+        "--check",
+        "tools/cognitive_autopsy_scoring.py",
+        "tests/test_cognitive_autopsy_scoring.py"
+      ],
+      "exit_code": 0,
+      "stdout": "2 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/ty",
+        "check",
+        "--python",
+        "/workspace/scratch/51363720efb5/venv/bin/python",
+        "tools/cognitive_autopsy_scoring.py",
+        "tests/test_cognitive_autopsy_scoring.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/bandit",
+        "-q",
+        "-c",
+        "pyproject.toml",
+        "tools/cognitive_autopsy_scoring.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "[manager]\tWARNING\tTest in comment: reproducible is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: statistical is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: resampling is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: never is not a test name or id, ignoring\n[manager]\tWARNING\tTest in comment: security is not a test name or id, ignoring\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/51363720efb5/venv/bin/vulture",
+        "tools/cognitive_autopsy_scoring.py",
+        "tests/test_cognitive_autopsy_scoring.py",
+        "--min-confidence",
+        "80"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "initial_style_findings": {
+    "command": "ruff check tools/cognitive_autopsy_scoring.py tests/test_cognitive_autopsy_scoring.py",
+    "exit_code": 1,
+    "findings": [
+      "RUF002: en dash in test docstring",
+      "PT006: comma-separated string parametrize names should be a tuple"
+    ],
+    "resolution": "Corrected both and reran Ruff/format/ty/tests successfully on the recorded blobs."
+  },
+  "basedpyright": {
+    "command": "NODE_OPTIONS=--max-old-space-size=256 \"$CODEX_PRIMARY_RUNTIME_NODE\" /tmp/rcagent-checktools/basedpyright/dist/pyright.js --pythonpath /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_scoring.py tests/test_cognitive_autopsy_scoring.py --outputjson",
+    "tool_version": "1.40.2",
+    "exit_code": 137,
+    "stderr": "Killed",
+    "diagnostics_observed": false,
+    "status": "unavailable_not_passed",
+    "source_difference_from_tested_blob": "Explanatory non-security RNG comment moved above the same nosec marker; no executable-code change. That comment cleanup is not published because the retained full pass applies to the exact tested blob.",
+    "cause": "not established",
+    "required_gate": "Strict basedpyright must still complete successfully; no baseline, rule, exclusion or allowance changes."
+  },
+  "model_calls": 0,
+  "clinical_qualification": "none",
+  "full_repository_suite_run": false,
+  "engineering_acceptance": "held_for_strict_basedpyright_and_current_head_hosted_gates",
+  "limitations": [
+    "These are unit/contract observations, not an empirical model-performance study.",
+    "Author-labelled fixture outcomes do not estimate clinical error, patient benefit or natural hallucination prevalence.",
+    "Native Bandit exited0 with no findings; its non-security RNG explanatory comment triggered parser warnings retained verbatim.",
+    "Exact prior52-test evidence remains separately bound to e4cc99f; it is not relabelled as this54-test run."
+  ],
+  "runtime_versions": {
+    "python": "3.12.16",
+    "packages": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "coverage": "7.15.2",
+      "ruff": "0.17.4",
+      "ty": "0.0.108",
+      "bandit": "1.9.4",
+      "vulture": "2.16",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.5"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "date_basis": "2026-12-20 Australia/Brisbane",
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "implementation_commit": "62fbe9ab665b3c3ee3aad09759dffa8e8b311cd3",
+  "production_module_git_blob": "68c920d4032f061f0d7f9b2e23f2200afbaa643b",
+  "observations": [
+    {
+      "name": "source_materialization",
+      "status": "passed",
+      "method": "Fetched exact-commit source files through GitHub connector, then independently computed Git blob identities with Python hashlib usedforsecurity=False.",
+      "exact_source_blobs": 198,
+      "selected_historical_blobs": 186,
+      "tool_exit_code": 0,
+      "observed_output": "Exact source blobs verified: 198",
+      "limit": "A bounded source slice for targeted checks, not a complete repository checkout."
+    },
+    {
+      "name": "adapter_cli_replay",
+      "status": "passed",
+      "command": "python -m tools.legacy_evaluation",
+      "tool_exit_code": 0,
+      "observed": {
+        "source_files": 186,
+        "slots": 225,
+        "historical_rows": 55,
+        "unmatched_record_numbers": [
+          8
+        ],
+        "admitted_observations": 0
+      },
+      "limit": "Successful production-module invocation and observed counts; not a pytest, quality, authenticity or admission pass."
+    },
+    {
+      "name": "full_locked_dependency_sync",
+      "status": "blocked",
+      "command": "uv sync --locked --extra validate --extra test --extra lint --extra assurance",
+      "reason": "Existing models-lang Git dependency TLS certificate verification failed.",
+      "gate_weakened": false
+    },
+    {
+      "name": "focused_pytest",
+      "status": "result_unobserved",
+      "command": "uv run --no-project --with pytest==9.2.0 --with hypothesis==6.170.28 --with pytest-cov==7.1.0 --with jsonschema==4.26.0 --with ruff==0.17.4 python -m pytest tests/test_legacy_evaluation.py tests/test_evaluation_preflight.py tests/test_benchmark_harness.py --cov=tools.legacy_evaluation --cov-branch --cov-report=term-missing -q",
+      "dependency_installation": "15 packages installed; reported 11.97 seconds",
+      "reason": "Execution transport disconnected during environment reset; recovery timed out. No test summary or exit status received.",
+      "pass_claimed": false,
+      "source_scope": "Adapter replay source; final added test refinements were not executed."
+    },
+    {
+      "name": "strict_lint_format_types_security",
+      "status": "not_executed_to_completion",
+      "pass_claimed": false
+    },
+    {
+      "name": "initial_head_hosted_quality",
+      "status": "queued_at_observation",
+      "commit": "70ac659b655765ee46326d81fa2ae3ad13d1ea45",
+      "run_id": 50619910218,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50619910218",
+      "limit": "Initial-head queued state is not validation of the repaired head."
+    },
+    {
+      "name": "initial_head_model_workflow",
+      "status": "skipped",
+      "commit": "70ac659b655765ee46326d81fa2ae3ad13d1ea45",
+      "run_id": 50619910239,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50619910239",
+      "new_model_calls": 0
+    },
+    {
+      "name": "focused_pytest_retry_reviewed_source",
+      "status": "result_unobserved",
+      "source_module_git_blob": "68c920d4032f061f0d7f9b2e23f2200afbaa643b",
+      "source_test_git_blob": "6e8753658b020e0472f04e57f7885dd3a32c706a",
+      "source_verification": "Both local Git blob identities matched the reviewed remote files; verification exit code 0.",
+      "command": "uv run --no-project --with pytest==9.2.0 --with hypothesis==6.170.28 --with pytest-cov==7.1.0 --with jsonschema==4.26.0 --with ruff==0.17.4 python -m pytest tests/test_legacy_evaluation.py tests/test_evaluation_preflight.py tests/test_benchmark_harness.py --cov=tools.legacy_evaluation --cov-branch --cov-report=term-missing -q",
+      "reason": "Execution environment entered reconnecting state after launch. No test summary or exit status was received.",
+      "pass_claimed": false
+    },
+    {
+      "name": "reviewed_implementation_hosted_quality",
+      "status": "pending_at_observation",
+      "commit": "62fbe9ab665b3c3ee3aad09759dffa8e8b311cd3",
+      "run_id": 50620646211,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/50620646211",
+      "limit": "Pending is not validation; final evidence-only commit must retain its own current-head outcomes."
+    }
+  ],
+  "historical_and_new_negative_results_preserved": true,
+  "reserved_actions_performed": {
+    "archiving": false,
+    "merging": false,
+    "model_execution": false,
+    "private_source_acquisition": false,
+    "paid_compute": false,
+    "history_rewrite": false
+  },
+  "next_gate": "Run the recorded focused/strict checks on a supported stable checkout; retain actual current-head public-runner outcomes before receiving acceptance."
+}

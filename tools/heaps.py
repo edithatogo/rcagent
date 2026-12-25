@@ -142,6 +142,15 @@ def _reports(case: JsonObject, profile: JsonObject) -> dict[str, bytes]:
         "",
     ]
     statements = rows(case.get("statements"))
+    statement_index = {text(row["statement_id"]): row for row in statements}
+    role_values: dict[str, list[object]] = {
+        text(row["role_id"]): [
+            row["role_id"],
+            row["role_type"],
+            row.get("authority") or "Not supplied; authority remains unverified",
+        ]
+        for row in rows(case.get("roles"))
+    }
     usable_count = sum(_statement_usable(row) for row in statements)
     preparation = "prepared" if usable_count else ("all_abstain" if statements else "empty")
     report.extend(
@@ -172,6 +181,7 @@ def _reports(case: JsonObject, profile: JsonObject) -> dict[str, bytes]:
                     "Kind",
                     "Text",
                     "Source",
+                    "Author role",
                     "Review state",
                     "Draft eligibility",
                     "Uncertainty",
@@ -182,6 +192,7 @@ def _reports(case: JsonObject, profile: JsonObject) -> dict[str, bytes]:
                         row["kind"],
                         row["text"],
                         obj(row["provenance"])["source_id"],
+                        obj(row["provenance"])["author_role_id"],
                         obj(row["provenance"])["review_state"],
                         "usable in recorded epistemic kind"
                         if _statement_usable(row)
@@ -196,6 +207,17 @@ def _reports(case: JsonObject, profile: JsonObject) -> dict[str, bytes]:
     _context(
         report, "Finding support, contrary evidence and alternatives", profile["finding_context"]
     )
+    contextual_findings = {
+        text(obj(row["finding_ref"])["id"]) for row in rows(profile["finding_context"])
+    }
+    for statement in statements:
+        if statement["kind"] == "finding" and statement["statement_id"] not in contextual_findings:
+            report.extend(
+                [
+                    f"{_markdown(statement['statement_id'])}: HEAPS finding context not supplied; canonical relationships remain separately recorded.",
+                    "",
+                ]
+            )
     _context(report, "Factors: function and current status", case.get("factors", []))
     _context(report, "Factor taxonomy mapping", profile["factor_assignments"])
     _context(report, "Participation and unresolved agreement", profile["participation"])
@@ -205,6 +227,70 @@ def _reports(case: JsonObject, profile: JsonObject) -> dict[str, bytes]:
             "",
         ]
     )
+    report.extend(
+        [
+            "## Participant-linked statements",
+            "",
+            "These are recorded participant-level associations. They do not establish that a response addresses each account, resolves a concern or records agreement. Statement text is retained without paraphrase; source and review states remain separate.",
+            "",
+        ]
+    )
+    participation_values: list[list[object]] = []
+    for participant in rows(profile["participation"]):
+        role_id = obj(participant["role_ref"])["id"]
+        for association in ("account", "response", "disagreement"):
+            references = rows(participant[f"{association}_refs"])
+            if not references:
+                participation_values.append(
+                    [
+                        role_id,
+                        association,
+                        f"None recorded; no {association} is inferred",
+                        *[""] * 7,
+                        participant["state"],
+                    ]
+                )
+            for ref in references:
+                statement = statement_index[text(ref["id"])]
+                provenance = obj(statement["provenance"])
+                participation_values.append(
+                    [
+                        role_id,
+                        association,
+                        statement["statement_id"],
+                        statement["kind"],
+                        statement["text"],
+                        provenance["source_id"],
+                        provenance["author_role_id"],
+                        provenance["review_state"],
+                        "usable in recorded epistemic kind"
+                        if _statement_usable(statement)
+                        else "abstained: withdrawn or rejected; retained for history",
+                        statement.get("uncertainty", "Not supplied"),
+                        participant["state"],
+                    ]
+                )
+    report.extend(
+        _table(
+            [
+                "Participant",
+                "Association",
+                "Statement",
+                "Kind",
+                "Recorded text",
+                "Source",
+                "Author role",
+                "Review state",
+                "Draft eligibility",
+                "Uncertainty",
+                "Participation state",
+            ],
+            participation_values,
+        )
+    )
+    report.extend(["## Canonical roles and declared authority", ""])
+    report.extend(_table(["Role", "Role type", "Declared authority"], list(role_values.values())))
+    report.extend(["Role definitions record supplied claims; they do not verify authority.", ""])
     _context(report, "Review responsibilities and incident involvement", profile["roles"])
     _context(report, "Review-process selection", profile["selection"])
     _context(report, "Applicability and protection", profile["applicability"])
@@ -269,6 +355,28 @@ def _reports(case: JsonObject, profile: JsonObject) -> dict[str, bytes]:
             ]
         )
     _context(actions, "Canonical actions", case.get("actions", []))
+    action_rows = rows(case.get("actions"))
+    owner_ids = {text(row["owner_role_id"]) for row in action_rows}
+    actions.extend(["## Action owner roles and declared authority", ""])
+    actions.extend(
+        _table(
+            ["Role", "Role type", "Declared authority"],
+            [value for identifier, value in role_values.items() if identifier in owner_ids],
+        )
+    )
+    action_contexts = {text(obj(row["action_ref"])["id"]): row for row in contexts}
+    for action in action_rows:
+        action_id = text(action["action_id"])
+        context = action_contexts.get(action_id)
+        if context is None:
+            actions.extend(
+                [
+                    f"{_markdown(action_id)}: HEAPS action plan and evaluation timing not supplied; implementation and effectiveness remain separately recorded.",
+                    "",
+                ]
+            )
+        elif context["evaluation_at"] is None:
+            actions.extend([f"{_markdown(action_id)}: evaluation time not supplied.", ""])
     _context(actions, "Action mechanisms, measures and residual risk", profile["action_context"])
     _context(actions, "Outcome observations", case.get("outcomes", []))
     _context(actions, "Review records", case.get("reviews", []))

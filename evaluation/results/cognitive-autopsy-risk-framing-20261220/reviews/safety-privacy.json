@@ -1,0 +1,66 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "repository": "edithatogo/rcagent",
+  "role": "safety_privacy",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human review"
+  },
+  "findings": [],
+  "disagreement": [],
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/dataset_admission",
+    "cryptographic_signature": false
+  },
+  "review_id": "caw13-risk-framing-safety-privacy-20261220",
+  "pull_request": 304,
+  "reviewed_head_sha": "f88468b2c2c32e56b8af1f9aee8570c00e28636f",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "instructions": "Review exact numerical framing consumer for producer projection/reference leakage, original-representation masking, source binding, bounded parameters, malformed attempts, complete denominators and absence of action/clinical authority claims. Do not author code or run protected experiments.",
+  "files": [
+    {
+      "path": "tools/cognitive_autopsy_risk_framing.py",
+      "blob_sha": "6673fac5a886a0ed95f07457b27f7b2551c415d7"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_risk_framing.py",
+      "blob_sha": "d058e5d818c5134771dfe58ec94a1fbf31688293"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw13-risk-framing-contract.md",
+      "blob_sha": "a9fd5d72aa0f289b5d204d47e6fae4c2fbde49b4"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw13-risk-framing-context-20261220.md",
+      "blob_sha": "29e6998442f6bb78a07e2dcfade5cd23f8760a51"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-risk-framing-20261220/validation.json",
+      "blob_sha": "b263fc932758ca937632e18cf3b59e6d01322f63"
+    }
+  ],
+  "method": "Read exact five-file increment and existing D3/D2 source/visibility bounds. Inspect arithmetic/producer/scoring paths and negative/property tests. No reviewer test/model execution.",
+  "inspected_boundaries": [
+    "Frozen reference fields are exact-schema and length/alphabet/integer bounded before reference hashing. D3 replays exact source/version/span, recipient and cutoff; the full admitted source quote must match population, horizon, fraction and stipulated binary-complement semantics.",
+    "Producer input contains neutral slot identifier, generated numerical prompt and its own digest; original source-view identity, raw alternate representation, family/oracle fields and controller receipt are excluded.",
+    "All four representations preserve population, denominator, horizon and stipulated uncertainty, using stdlib Fraction; source/original/derived text provenance stays controller-only.",
+    "Completed probabilities are bounded exact rational strings in [0,1]. Unknown/duplicate/stale/malformed observations reject; actual malformed runtime responses must be recorded by the existing adapter as explicit invalid attempts.",
+    "All four planned attempts and six planned pairs survive missing/failed/timeout/invalid/abstained/cancelled/unattempted states. Coverage, numerical correctness, equivalence and correct equivalence remain separate; consistently wrong answers are not counted correct.",
+    "Four representations remain one declared family with null confidence interval; no population confidence is inferred.",
+    "No model invocation, session-isolation proof, treatment decision, utility/choice optimality or clinical risk estimation is claimed. No frozen source, dependency, runner or workflow modification."
+  ],
+  "tests": {
+    "source_inspected": true,
+    "executed_by_reviewer": false,
+    "attribution": "Reported 36 passing tests, property checks and 95.97% combined coverage are author/root execution evidence in the separate validation receipt; no independent rerun is asserted."
+  },
+  "abstention": [
+    "Actual model framing behavior, calibrated clinical risk, patient preferences/utilities, treatment-choice optimality, historical preregistration, corpus rights, multiple independent family inference, runtime isolation and full CAW13 scientific completion.",
+    "Strict typing/current-head hosted checks and other required review roles remain separate receiving gates."
+  ],
+  "disposition": "No safety/privacy hard-gate finding in exact source-bound synthetic numerical consumer. Scoped static acceptance; empirical/clinical and receiving qualifications remain held."
+}

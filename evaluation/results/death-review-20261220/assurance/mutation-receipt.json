@@ -1,0 +1,421 @@
+{
+  "schema_version": "death-review-supplemental-mutation-receipt-1.0",
+  "client_date": "2026-12-20",
+  "data_scope": "existing_public_generated_synthetic_fixture_only",
+  "command": "PYTHONDONTWRITEBYTECODE=1 timeout --kill-after=15s 600s .venv/bin/python -m pytest tests/test_death_review.py tests/test_death_review_evaluation.py -q --gremlins --gremlin-targets=tools/death_review.py --gremlin-no-coverage-filter --gremlin-report=json --gremlin-workers=2 --gremlin-mutant-timeout=10 --gremlin-coverage-timeout=60 --strict-pardons --max-pardons=0",
+  "exit_code": 0,
+  "pytest_reported_tests_passed": 49,
+  "pytest_reported_duration_seconds": 187.31,
+  "separate_baseline_tests_passed": 49,
+  "separate_baseline_duration_seconds": 10.77,
+  "mutant_timeout_seconds": 10,
+  "coverage_timeout_seconds": 60,
+  "workers": 2,
+  "strict_pardons": true,
+  "max_pardons": 0,
+  "coverage_based_test_filter": false,
+  "target": "tools/death_review.py",
+  "report_summary": {
+    "total": 38,
+    "zapped": 32,
+    "survived": 0,
+    "timeout": 0,
+    "error": 6,
+    "pardoned": 0,
+    "percentage": 84.21052631578947
+  },
+  "status_counts": {
+    "zapped": 32,
+    "survived": 0,
+    "timeout": 0,
+    "error": 6,
+    "pardoned": 0
+  },
+  "operator_counts": {
+    "arithmetic": 6,
+    "boolean": 13,
+    "comparison": 9,
+    "return": 10
+  },
+  "timeout_warning": {
+    "downgraded": 6,
+    "mutant_timeout": 10,
+    "message": "6 timeouts counted as errors, not kills: without the mutant, their tests do not finish within half the 10s timeout. Raise the timeout with --gremlin-mutant-timeout or [tool.pytest-gremlins].mutant_timeout, or speed up those tests."
+  },
+  "results_accounting": [
+    {
+      "gremlin_id": "death_review_dd04_g001",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 23,
+      "status": "zapped",
+      "operator": "arithmetic",
+      "description": "/ to *",
+      "execution_time_ms": 1969.1959490000954
+    },
+    {
+      "gremlin_id": "death_review_dd04_g002",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 24,
+      "status": "zapped",
+      "operator": "arithmetic",
+      "description": "/ to *",
+      "execution_time_ms": 1827.6821389999895
+    },
+    {
+      "gremlin_id": "death_review_dd04_g003",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 25,
+      "status": "zapped",
+      "operator": "arithmetic",
+      "description": "/ to *",
+      "execution_time_ms": 1998.4114019998742
+    },
+    {
+      "gremlin_id": "death_review_dd04_g004",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 77,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 3501.610219000213
+    },
+    {
+      "gremlin_id": "death_review_dd04_g005",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 81,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "not x to x",
+      "execution_time_ms": 2074.9148929999137
+    },
+    {
+      "gremlin_id": "death_review_dd04_g006",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 83,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 2315.312532000007
+    },
+    {
+      "gremlin_id": "death_review_dd04_g007",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 87,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "not x to x",
+      "execution_time_ms": 2387.36671200013
+    },
+    {
+      "gremlin_id": "death_review_dd04_g008",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 87,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "not x to x",
+      "execution_time_ms": 2455.646278000131
+    },
+    {
+      "gremlin_id": "death_review_dd04_g009",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 87,
+      "status": "error",
+      "operator": "boolean",
+      "description": "or to and",
+      "execution_time_ms": 10033.55769000018
+    },
+    {
+      "gremlin_id": "death_review_dd04_g010",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 89,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 1992.013192000286
+    },
+    {
+      "gremlin_id": "death_review_dd04_g011",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 93,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 1879.4959659999222
+    },
+    {
+      "gremlin_id": "death_review_dd04_g012",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 107,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "not x to x",
+      "execution_time_ms": 2592.9255049995845
+    },
+    {
+      "gremlin_id": "death_review_dd04_g013",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 109,
+      "status": "zapped",
+      "operator": "comparison",
+      "description": "!= to ==",
+      "execution_time_ms": 2563.6040009999306
+    },
+    {
+      "gremlin_id": "death_review_dd04_g014",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 112,
+      "status": "zapped",
+      "operator": "comparison",
+      "description": "!= to ==",
+      "execution_time_ms": 2298.7768520001737
+    },
+    {
+      "gremlin_id": "death_review_dd04_g015",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 115,
+      "status": "zapped",
+      "operator": "comparison",
+      "description": "== to !=",
+      "execution_time_ms": 2455.89583400033
+    },
+    {
+      "gremlin_id": "death_review_dd04_g016",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 115,
+      "status": "zapped",
+      "operator": "comparison",
+      "description": "!= to ==",
+      "execution_time_ms": 2939.7408169998016
+    },
+    {
+      "gremlin_id": "death_review_dd04_g017",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 118,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 2856.224139999995
+    },
+    {
+      "gremlin_id": "death_review_dd04_g018",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 126,
+      "status": "zapped",
+      "operator": "arithmetic",
+      "description": "+ to -",
+      "execution_time_ms": 4459.646928999973
+    },
+    {
+      "gremlin_id": "death_review_dd04_g019",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 124,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 5462.101296999663
+    },
+    {
+      "gremlin_id": "death_review_dd04_g020",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 141,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "not x to x",
+      "execution_time_ms": 2618.2827460002045
+    },
+    {
+      "gremlin_id": "death_review_dd04_g021",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 170,
+      "status": "error",
+      "operator": "comparison",
+      "description": "== to !=",
+      "execution_time_ms": 10025.004412000271
+    },
+    {
+      "gremlin_id": "death_review_dd04_g022",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 175,
+      "status": "error",
+      "operator": "comparison",
+      "description": "== to !=",
+      "execution_time_ms": 10027.698322000106
+    },
+    {
+      "gremlin_id": "death_review_dd04_g023",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 175,
+      "status": "error",
+      "operator": "boolean",
+      "description": "or to and",
+      "execution_time_ms": 10023.734899000374
+    },
+    {
+      "gremlin_id": "death_review_dd04_g024",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 174,
+      "status": "error",
+      "operator": "boolean",
+      "description": "and to or",
+      "execution_time_ms": 10024.149331999979
+    },
+    {
+      "gremlin_id": "death_review_dd04_g025",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 186,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 2392.98408500008
+    },
+    {
+      "gremlin_id": "death_review_dd04_g026",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 193,
+      "status": "error",
+      "operator": "boolean",
+      "description": "and to or",
+      "execution_time_ms": 10019.723674000033
+    },
+    {
+      "gremlin_id": "death_review_dd04_g027",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 200,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "not x to x",
+      "execution_time_ms": 3090.8173289999468
+    },
+    {
+      "gremlin_id": "death_review_dd04_g028",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 208,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "False to True",
+      "execution_time_ms": 5510.9689420000905
+    },
+    {
+      "gremlin_id": "death_review_dd04_g029",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 209,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "False to True",
+      "execution_time_ms": 2961.4281180001853
+    },
+    {
+      "gremlin_id": "death_review_dd04_g030",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 213,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 3111.5832509999564
+    },
+    {
+      "gremlin_id": "death_review_dd04_g031",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 228,
+      "status": "zapped",
+      "operator": "comparison",
+      "description": "== to !=",
+      "execution_time_ms": 3238.6760599997615
+    },
+    {
+      "gremlin_id": "death_review_dd04_g032",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 229,
+      "status": "zapped",
+      "operator": "arithmetic",
+      "description": "- to +",
+      "execution_time_ms": 2125.6144109997877
+    },
+    {
+      "gremlin_id": "death_review_dd04_g033",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 235,
+      "status": "zapped",
+      "operator": "comparison",
+      "description": "!= to ==",
+      "execution_time_ms": 3119.513260999611
+    },
+    {
+      "gremlin_id": "death_review_dd04_g034",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 265,
+      "status": "zapped",
+      "operator": "arithmetic",
+      "description": "- to +",
+      "execution_time_ms": 3153.474257000198
+    },
+    {
+      "gremlin_id": "death_review_dd04_g035",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 283,
+      "status": "zapped",
+      "operator": "boolean",
+      "description": "False to True",
+      "execution_time_ms": 2735.2990399999726
+    },
+    {
+      "gremlin_id": "death_review_dd04_g036",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 287,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 2246.4975259999846
+    },
+    {
+      "gremlin_id": "death_review_dd04_g037",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 296,
+      "status": "zapped",
+      "operator": "comparison",
+      "description": "!= to ==",
+      "execution_time_ms": 6857.176137000351
+    },
+    {
+      "gremlin_id": "death_review_dd04_g038",
+      "file_path": "/workspace/scratch/103a1fbe9378/rcagent/tools/death_review.py",
+      "line_number": 300,
+      "status": "zapped",
+      "operator": "return",
+      "description": "return value to None",
+      "execution_time_ms": 6684.271239999816
+    }
+  ],
+  "integrity_checks": {
+    "result_count_equals_summary_total": true,
+    "status_counts_equal_summary": true,
+    "summary_counts_sum_to_total": true,
+    "unique_result_ids": true,
+    "result_paths_match_target": true,
+    "file_summary_has_exact_target": true,
+    "no_skipped_files": true,
+    "bound_input_hashes_unchanged": true
+  },
+  "changed_bound_inputs": {},
+  "all_generated_mutants_zapped": false,
+  "mutation_assurance_status": "incomplete_six_execution_errors",
+  "required_repository_gate_status": "not_assessed_by_this_supplemental_run",
+  "required_repository_gates_changed": false,
+  "broader_repository_full_validation": "not_passed; separate root-owned interrupted run",
+  "limitations": [
+    "The plugin returned exit code 0 despite six error results; process completion is not mutation-gate success.",
+    "Six initial timeouts were downgraded by pytest-gremlins to errors because their unmutated selected tests did not finish within half the unchanged 10-second timeout. They are not kills and remain unresolved.",
+    "All 38 mutations generated by the installed plugin for the single target were attempted; this population does not cover all possible defects or reused dependencies.",
+    "No survivor, timeout, error or pardon has been hidden, waived or reclassified by this receipt.",
+    "The existing required mutation gate targets tools/release_admission.py; this additional target does not replace that gate.",
+    "Synthetic software tests cannot establish clinical validity, preventability, statutory authority or patient-risk estimates."
+  ],
+  "artifacts_sha256": {
+    "input-receipt.json": "52f587383e57edcaa803b97530bd0263b3942d9c195c94d8fdb45be27b05aa82",
+    "baseline.txt": "ccb910e730179dc537dd5d55f54d4789a9eb95902d92299837c16464114a8e3d",
+    "mutation.log": "10118dc73e7111c975c19ac805974762495e186b37ec660781aa26939a7f2bfc",
+    "mutation-report.json": "6cac550d5dd3dd6b5344ebebebb13b4201bdc2c05d93582a72df9d8fb126d988"
+  },
+  "clinical_qualification": "none",
+  "operational_authority": false
+}

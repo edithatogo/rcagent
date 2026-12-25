@@ -1,0 +1,71 @@
+{
+  "schema_version": "caw20-22-evidence-integrity-review-1.0",
+  "reviewer": {
+    "class": "agent",
+    "role": "evidence-integrity",
+    "identity": "/root/support",
+    "model_revision": "not_exposed",
+    "authorship": "Did not author scoring code/tests; authored separate CAW09 support lane."
+  },
+  "reviewed_revision": "23c1fc46e4d0adc6cf8840ef560309df37a53725",
+  "reviewed_tree": "73e846cf4a2ccc6757685c33f2af6562c34bb264",
+  "inputs": [
+    {
+      "path": "tools/cognitive_autopsy_scoring.py",
+      "blob_sha": "8f480d451f3a9e82b34d040d130d647c2af94701"
+    },
+    {
+      "path": "tests/test_cognitive_autopsy_scoring.py",
+      "blob_sha": "6ec05d667ab54871d9a66ccba21c1c57aecbda57"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/caw20-22-scoring-contract.md",
+      "blob_sha": "2063cac2dec4c3ced7b3a0edca4b5dc87cc26f9f"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-scoring-20261220/authoring.json",
+      "blob_sha": "c38bf6b2e0db8e8793f866002de930993ce75a1e"
+    }
+  ],
+  "instructions": "Independently assess exact source/rubric/output bindings, complete denominators, source-supported metrics, paired family uncertainty, evidence claims, and separation of synthetic/empirical authority. Do not alter protected PR289-291 or fabricate test/clinical evidence.",
+  "method": "Static source/test/contract inspection through exact-revision GitHub connector; no local test or model execution performed by this reviewer.",
+  "findings": [
+    {
+      "id": "SC-EI-01",
+      "severity": "P2",
+      "status": "resolved_static_runtime_pending",
+      "location": "tools/cognitive_autopsy_scoring.py:_attempts and _metrics",
+      "finding": "A supported rating with empty evidence_event_ids and empty covered_item_ids is admitted, yet its claim contributes to supported_claims and supported_precision. There is no source witness for this claim to audit.",
+      "suggested_fix": "Require at least one admitted visible evidence_event_id for a supported claim, preserving empty references for contradicted/insufficient where appropriate, and add a focused regression; alternatively explicitly label the metric solely author-rated support and retain source-grounding as unavailable.",
+      "evidence": "_ids accepts empty sets; support validation requires source linkage only for covered inventory items. _metrics counts every support=='supported'.",
+      "reproduction_status": "Static counterexample, not executed."
+    }
+  ],
+  "verified_by_inspection": [
+    "Manifest external fingerprint binds versioned rubric, source-linked inventory, family and slot identities.",
+    "Every slot, rating slot and completed verifier decision is accounted for; all noncompleted outputs remain unassessed in a named error-or-unusable composite.",
+    "Natural and injected strata are separate; external origin and model execution are explicitly unverified.",
+    "Paired estimand weights family means equally. Bootstrap resamples family pairs, not variant rows; one-family interval withheld.",
+    "Coverage floor and zero-coverage rejection prevent an all-abstain winner; no winner or clinical qualification emitted.",
+    "Initial preimplementation red execution and subsequent lost-environment limitations are distinguished in authoring evidence."
+  ],
+  "disagreement": [],
+  "abstentions": [
+    "Executed correctness, branch coverage and strict quality gates: environment repeatedly reset; no execution evidence available at reviewed revision.",
+    "Scientific/clinical validity, empirical calibration and case-family independence: outside bounded synthetic scoring proof."
+  ],
+  "disposition": "No remaining source-level evidence-integrity finding; hold engineering acceptance until executed focused/strict validation.",
+  "limitations": [
+    "Agent review has correlated model-error risk; it is not independent human clinical validation."
+  ],
+  "followup": {
+    "reviewed_revision": "e4cc99f96137dce75e94aa0afc2a6c197202d3ba",
+    "reviewed_tree": "954fefee8943172fe3dcbea36d8088d3c9e00e56",
+    "source_blob_sha": "40b7185a50c020d52970511e3455608a062954e5",
+    "tests_blob_sha": "511874d56b846d6e481bc873da3c057e8cdcd8b9",
+    "test_first_commit": "8f4231305d6369262e6eced86ca476df74af9e9d",
+    "source_difference": "Exactly one runtime guard rejecting supported ratings without a visible source witness.",
+    "regression": "test_supported_rating_requires_a_visible_source_witness preserves zero-coverage counterexample.",
+    "status": "SC-EI-01 resolved by static source review; runtime confirmation pending."
+  }
+}
