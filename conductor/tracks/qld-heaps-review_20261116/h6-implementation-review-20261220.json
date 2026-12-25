@@ -1,0 +1,203 @@
+{
+  "schema_version": "heaps-h6-implementation-review-1.0",
+  "recorded_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "track_id": "qld-heaps-review_20261116",
+  "issue": 140,
+  "scope": "bounded_generated_synthetic_engineering_source_review_and_implementation",
+  "reviewed_commit": "5fddbfc1c7e3cd8bef471d5b4cc50d0bf60b9475",
+  "reviewed_tree": "683de8da174c5b2f35816a86b7a81ebfed20fb0c",
+  "source_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "branch": "feat/heaps-h6-shadow-controls-20261220",
+  "disposition": "publish_reviewed_implementation_with_incomplete_repository_gates_explicit",
+  "authority": {
+    "implementation_and_PR_publication": "authorised_by_current_user_instruction",
+    "merging_integration_receiving_and_pruning": "reserved_to_other_agents",
+    "clinical_records_processed": 0,
+    "model_runs": 0,
+    "clinical_deployment": false,
+    "local_conformity": "unverified",
+    "clinical_acceptance": "not_established",
+    "operational_acceptance": "not_established"
+  },
+  "identities": {
+    "tools/heaps.py": "efdd0ed14d9777a77856c4cd24d92725110c969baac55f65c16af6dba8f59792",
+    "tools/heaps_shadow_evaluation.py": "9125caf05a7110595c0a54dee820b825cf9117648983aa22ca1be70a98aa495f",
+    "tests/test_heaps_h6_reporting.py": "f8fad105e311095506db5378cbf2728e155ce5af7de0db7105baee4dd139f0b6",
+    "tests/test_heaps_shadow_evaluation.py": "ac72023908235da3039677839129ab45564e447d386327d90d07afb142ea5173",
+    "evaluation/heaps/h6-shadow-protocol.md": "e333750ac029dc36adaf1bc361d1c1f8e814899e9e7b041a69fed006f7292737",
+    "tests/fixtures/heaps-shadow/plan.json": "14bfa3cc4aca30af31c931b3d8afab8c3522d0401ab9fe259ef6ed25a508cc76",
+    "tests/fixtures/heaps-shadow/observations.json": "c666089c112e17c0250696903d8d84d89cbe52f39ae15d07d7cf96389a961649"
+  },
+  "identity_algorithm": "sha256_raw_bytes",
+  "final_delta": {
+    "production_bytes_changed_after_review": false,
+    "edits": [
+      "Historical H3/H5 sentence and historical socket gate wording in plan.md",
+      "Protocol wording describes qualification scope without claiming final gate success",
+      "One Ruff-required blank line in shadow test module; AST equality confirmed"
+    ],
+    "reviewed_by": "/root/heaps_acceptance",
+    "disposition": "no_new_P1_P2_publication_disposition_unchanged"
+  },
+  "panel": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root/heaps_acceptance",
+      "reviewed": "immutable source, tests, protocol, conductor scope; final three-file delta",
+      "instructions": "Find substantive behavioural or evidential gaps; distinguish synthetic arithmetic from qualified workflow or clinical acceptance.",
+      "unresolved_P1_P2": 0,
+      "disposition": "support_source_publication",
+      "findings_repaired": [
+        "The effectiveness-negative test initially rejected on missing references before exercising intended prerequisites; use nonempty references and separately exercise implementation, outcome and balancing prerequisites, plus a supplied positive control.",
+        "Historical H5 sentence, qualification wording and Ruff blank line corrected."
+      ],
+      "execution_scope": "Two earlier local synthetic uncertainty/abstention probes; not final-commit qualification. Immutable-source and final-delta reviews were source-only."
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/heaps_h5",
+      "reviewed": "immutable production/tests/protocol identities, denominators, missingness, family grouping, supplied-reference limits and current metadata",
+      "instructions": "Check complete attempt denominators, immutable identities, uncertainty, action separation and limits; exclude own authored H5 reconciliation documents from self-approval.",
+      "unresolved_P1_P2": 0,
+      "disposition": "support_source_publication",
+      "findings_repaired": [
+        "Historical H5 status sentence clarified."
+      ],
+      "execution_scope": "No final-commit tests executed; earlier independent probe did not start because executor transport disconnected."
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/heaps_sources",
+      "reviewed": "immutable renderer/scorer/tests/protocol and source/authority boundaries; existing admission and detached binding remain",
+      "instructions": "Check synthetic/local boundary, disclosure, rights, declared authority, unsupported inference and non-operational status.",
+      "unresolved_P1_P2": 0,
+      "disposition": "support_source_publication",
+      "optional_followup": "Repeating the declared-authority disclaimer beside the standalone action table is nonblocking; existing heading and limits retained.",
+      "execution_scope": "Three earlier local synthetic rejection probes (unexpected field, inadmissible privacy label, malformed JSON) rejected without canary echo; not final-commit qualification."
+    }
+  ],
+  "review_limits": [
+    "Repository agents are not independent human, clinical, cultural, legal or organisational authorities.",
+    "Exact underlying model-build revision was not exposed. Reviewers share model/context; correlated error remains possible.",
+    "Review disposition is not a GitHub approval, completed CI gate, receiving verification or operational acceptance.",
+    "The H5 author did not self-approve authored reconciliation documents; other panel roles inspected scope and claims."
+  ],
+  "test_driven_development": [
+    {
+      "stage": "reporting_initial_RED",
+      "result": "six new report API tests failed before implementation"
+    },
+    {
+      "stage": "reporting_GREEN",
+      "result": "six new report API tests passed after implementation"
+    },
+    {
+      "stage": "scorer_initial_RED",
+      "result": "collection failed before the missing evaluator module was implemented"
+    },
+    {
+      "stage": "integer_bound_RED",
+      "result": "huge supplied integer reproduced OverflowError; comparison before math.isfinite repaired it"
+    },
+    {
+      "stage": "scoped_coverage_initial",
+      "result": "83.03_percent_failed_the_unchanged_90_percent_floor"
+    },
+    {
+      "stage": "meaningful_additional_controls",
+      "result": "CLI, input-boundary, effectiveness, uncertainty and unsuccessful-attempt effort tests added; no floor reduction"
+    },
+    {
+      "stage": "typing_initial",
+      "result": "four inferred-dictionary typing errors repaired by explicit annotation; no suppressions or allowance changes"
+    }
+  ],
+  "verification": {
+    "locked_environment": "uv sync --locked --extra validate --extra test --extra lint --extra assurance",
+    "new_test_coverage": {
+      "command": "uv run --no-sync pytest -q tests/test_heaps_shadow_evaluation.py tests/test_heaps_h6_reporting.py --cov=tools.heaps_shadow_evaluation --cov-branch --cov-fail-under=90 --cov-report=term-missing",
+      "source_commit": "5fddbfc1c7e3cd8bef471d5b4cc50d0bf60b9475",
+      "exit_code": 0,
+      "passed": 51,
+      "elapsed_seconds": 3.58,
+      "statements": 220,
+      "missing_statements": 4,
+      "branches": 110,
+      "partial_branches": 4,
+      "scope": "scorer and six report controls; not repository-wide coverage or clinical performance",
+      "scorer_statement_and_branch_coverage_percent": 97.58
+    },
+    "full_repository_gate": {
+      "command": "uv run --no-sync python -m tools.full_validation",
+      "status": "incomplete",
+      "prior_format_failure_repaired": true,
+      "observed_stages": {
+        "ruff": "passed",
+        "ruff_format": "passed_358_files",
+        "ty": "passed",
+        "basedpyright": "terminated_exit_247_no_completed_result"
+      },
+      "exit_code": 247,
+      "exit_cause": "not_established",
+      "later_stages": "not_reached_by_this_full_gate_attempt",
+      "no_gate_or_allowance_weakened": true
+    },
+    "all_HEAPS_regressions": {
+      "command": "uv run --no-sync pytest -q tests/test_heaps*.py",
+      "source": "5fddbfc1c7e3cd8bef471d5b4cc50d0bf60b9475 plus the three reviewed documentation/formatting edits",
+      "exit_code": 0,
+      "passed": 591,
+      "elapsed_seconds": 78.91,
+      "scope": "all existing and new HEAPS test modules; not the full repository suite"
+    },
+    "focused_basedpyright": {
+      "command": "NODE_OPTIONS=--max-old-space-size=768 uv run --no-sync basedpyright --baselinemode=discard tools/heaps.py tools/heaps_shadow_evaluation.py tests/test_heaps_h6_reporting.py tests/test_heaps_shadow_evaluation.py",
+      "status": "terminated_no_completed_result",
+      "exit_code": 247,
+      "exit_cause": "not_established",
+      "scope": "attempted diagnostic on four changed Python modules; not a pass"
+    },
+    "hosted_source_checks": {
+      "status": "pending_PR_publication_not_a_pass"
+    },
+    "interrupted_followups": "Additional local attempts lost their execution sessions when the executor key changed; no completion result inferred.",
+    "documentation": {
+      "repository_governance": {
+        "command": "uv run --no-sync python -m tools.validate_repository",
+        "exit_code": 0,
+        "result": "passed"
+      },
+      "whitespace": {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "result": "passed"
+      },
+      "receipt_identity_bindings": {
+        "raw_sha256_identities_checked": 7,
+        "result": "all_matched"
+      },
+      "changed_JSON_records": "parse_successfully"
+    }
+  },
+  "remaining_blockers": [
+    "Authorised current blank Queensland HEAPS instrument with controlled ID/version/effective status and exact inspection/adaptation/redistribution rights.",
+    "Controlled CHHHS procedure and local adaptation, with applicability, mandatory/conditional fields, roles, review/approval, escalation and closure/monitoring requirements.",
+    "Accountable local disposition of the field/step mapping.",
+    "Authorised operational data/use/evaluators and actual bounded shadow observations.",
+    "Complete applicable source gates before any receiving agent determines integration readiness."
+  ],
+  "historical_H5_receipt": "./h5-reconciliation-20261220.md",
+  "source_alignment": "./h6-source-alignment-20261220.md",
+  "shadow_protocol": "../../../evaluation/heaps/h6-shadow-protocol.md",
+  "final_receipt_audit": {
+    "reviewer": "/root/heaps_acceptance",
+    "scope": "identity and evidence-claim audit; no independent execution",
+    "outcome": "supports source-only publication",
+    "clarifications_applied": [
+      "97.58 is combined statement-and-branch coverage, not a branch-only percentage",
+      "125 H5 passing public-interface test cases are distinct from 25 catalogue cases and 38 variants",
+      "Reviewer identified and verified author corrections; reviewer did not edit implementation"
+    ]
+  }
+}

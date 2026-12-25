@@ -1,0 +1,58 @@
+{
+  "schema_version": "iam-public-run-review-correction-1.0",
+  "purpose": "Preserve actual I1 RED and correction before any public handwriting recognition.",
+  "old_plan": {
+    "path": "evaluation/results/document-handwriting-iam-20261220/plan.json",
+    "git_blob_sha": "85d0cfcf41dc00060936f8a945cf43874f95d540",
+    "sha256": "516a2b4fa9a92550af45a44586708057410339bd922f82465c9bd5070b910335",
+    "planned_attempts": 8,
+    "recognizer_calls": 0,
+    "disposition": "superseded_unexecuted_after_independent_hold"
+  },
+  "historical_sources": {
+    "driver_path": "evaluation/results/document-handwriting-iam-20261220/review-superseded/public_run.py.txt",
+    "driver_blob": "acb4ee793e08741df9b16c25d6dc2d1bab49f2ca",
+    "test_path": "evaluation/results/document-handwriting-iam-20261220/review-superseded/test_public_run.py.txt",
+    "test_blob": "c31164125f6049455322c2f561b8f762408053f0"
+  },
+  "independent_hold_blob": "f3342d552e41a92a81ee377f67fde6964e872470",
+  "independent_probe_blob": "f4af5557f9f24b03b51604bfee3463afe752fb93",
+  "independent_actual_red": "Two failure-state assertions failed and one pre-capture control passed; zero real child/OCR/model calls. Exact result retained in the HOLD receipt.",
+  "author_added_regressions_red": {
+    "chunk_id": "29d302",
+    "wall_time_seconds": 0.408329944,
+    "exit_code": 1,
+    "original_token_count": 857,
+    "output": "test_capture_exception_after_entry_has_unknown_execution (test_public_run.PublicLineTests.test_capture_exception_after_entry_has_unknown_execution) ... ERROR\ntest_completed_raw_changes_are_counted_without_repair (test_public_run.PublicLineTests.test_completed_raw_changes_are_counted_without_repair) ... ok\ntest_exact_eight_slots_cannot_drop_or_duplicate_a_line (test_public_run.PublicLineTests.test_exact_eight_slots_cannot_drop_or_duplicate_a_line) ... ok\ntest_failed_correct_looking_text_gets_no_completed_recovery (test_public_run.PublicLineTests.test_failed_correct_looking_text_gets_no_completed_recovery) ... ok\ntest_missing_or_different_plan_review_cannot_authorise_execution (test_public_run.PublicLineTests.test_missing_or_different_plan_review_cannot_authorise_execution) ... ok\ntest_preverification_failure_does_not_enter_capture (test_public_run.PublicLineTests.test_preverification_failure_does_not_enter_capture) ... ERROR\ntest_started_without_result_is_unknown_not_unattempted (test_public_run.PublicLineTests.test_started_without_result_is_unknown_not_unattempted) ... ERROR\n\n======================================================================\nERROR: test_capture_exception_after_entry_has_unknown_execution (test_public_run.PublicLineTests.test_capture_exception_after_entry_has_unknown_execution)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/test_public_run.py\", line 10, in test_capture_exception_after_entry_has_unknown_execution\n    from public_run import capture_slot\nImportError: cannot import name 'capture_slot' from 'public_run' (/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/public_run.py)\n\n======================================================================\nERROR: test_preverification_failure_does_not_enter_capture (test_public_run.PublicLineTests.test_preverification_failure_does_not_enter_capture)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/test_public_run.py\", line 20, in test_preverification_failure_does_not_enter_capture\n    from public_run import capture_slot\nImportError: cannot import name 'capture_slot' from 'public_run' (/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/public_run.py)\n\n======================================================================\nERROR: test_started_without_result_is_unknown_not_unattempted (test_public_run.PublicLineTests.test_started_without_result_is_unknown_not_unattempted)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/test_public_run.py\", line 29, in test_started_without_result_is_unknown_not_unattempted\n    from public_run import incomplete_slot_disposition\nImportError: cannot import name 'incomplete_slot_disposition' from 'public_run' (/workspace/scratch/8cc474556c72/rcagent/evaluation/results/document-handwriting-iam-20261220/public_run.py)\n\n----------------------------------------------------------------------\nRan 7 tests in 0.022s\n\nFAILED (errors=3)\n"
+  },
+  "author_first_green": {
+    "chunk_id": "aa5d9b",
+    "wall_time_seconds": 0.212803054,
+    "exit_code": 0,
+    "original_token_count": 296,
+    "output": "test_capture_exception_after_entry_has_unknown_execution (test_public_run.PublicLineTests.test_capture_exception_after_entry_has_unknown_execution) ... ok\ntest_completed_raw_changes_are_counted_without_repair (test_public_run.PublicLineTests.test_completed_raw_changes_are_counted_without_repair) ... ok\ntest_exact_eight_slots_cannot_drop_or_duplicate_a_line (test_public_run.PublicLineTests.test_exact_eight_slots_cannot_drop_or_duplicate_a_line) ... ok\ntest_failed_correct_looking_text_gets_no_completed_recovery (test_public_run.PublicLineTests.test_failed_correct_looking_text_gets_no_completed_recovery) ... ok\ntest_missing_or_different_plan_review_cannot_authorise_execution (test_public_run.PublicLineTests.test_missing_or_different_plan_review_cannot_authorise_execution) ... ok\ntest_preverification_failure_does_not_enter_capture (test_public_run.PublicLineTests.test_preverification_failure_does_not_enter_capture) ... ok\ntest_started_without_result_is_unknown_not_unattempted (test_public_run.PublicLineTests.test_started_without_result_is_unknown_not_unattempted) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n"
+  },
+  "author_final_green": {
+    "chunk_id": "e6fa73",
+    "wall_time_seconds": 0.529956526,
+    "exit_code": 0,
+    "original_token_count": 296,
+    "output": "test_capture_exception_after_entry_has_unknown_execution (test_public_run.PublicLineTests.test_capture_exception_after_entry_has_unknown_execution) ... ok\ntest_completed_raw_changes_are_counted_without_repair (test_public_run.PublicLineTests.test_completed_raw_changes_are_counted_without_repair) ... ok\ntest_exact_eight_slots_cannot_drop_or_duplicate_a_line (test_public_run.PublicLineTests.test_exact_eight_slots_cannot_drop_or_duplicate_a_line) ... ok\ntest_failed_correct_looking_text_gets_no_completed_recovery (test_public_run.PublicLineTests.test_failed_correct_looking_text_gets_no_completed_recovery) ... ok\ntest_missing_or_different_plan_review_cannot_authorise_execution (test_public_run.PublicLineTests.test_missing_or_different_plan_review_cannot_authorise_execution) ... ok\ntest_preverification_failure_does_not_enter_capture (test_public_run.PublicLineTests.test_preverification_failure_does_not_enter_capture) ... ok\ntest_started_without_result_is_unknown_not_unattempted (test_public_run.PublicLineTests.test_started_without_result_is_unknown_not_unattempted) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nOK\n"
+  },
+  "author_repeat_of_unchanged_independent_probe": {
+    "chunk_id": "975b0a",
+    "wall_time_seconds": 0.600943388,
+    "exit_code": 0,
+    "original_token_count": 25,
+    "output": "...                                                                      [100%]\n3 passed in 0.23s\n"
+  },
+  "corrections": [
+    "Capture-entry exceptions retain outcome_unknown and execution_observed null; pre-capture verification failure remains known not_invoked.",
+    "A started or result-present slot without a valid completion remains outcome_unknown, with the complete character denominator.",
+    "Execution and scoring observation paths derive from the common frozen slot output directory.",
+    "The corrected plan and output namespace are plan-v2.json and observed-v2; original plan/source/reference witnesses remain unchanged."
+  ],
+  "unchanged_scope": "Same eight official test writers/lines, exact PNGs, references, wrapper, fixed OCR configuration and runtime. No reacquisition, tuning, new model, clinical or synthetic-only downstream evaluator calls.",
+  "tests_scope": "Unit controls and failure injection only; no actual OCR invocation.",
+  "review_required_before_execution": true
+}

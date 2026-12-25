@@ -1,0 +1,82 @@
+{
+  "schema_version": "document-modalities-ocr-producer-1.0",
+  "mode": "ocr",
+  "status": "ocr_extraction_completed",
+  "input_sha256": "2b33bde4f84bc1e02a7a9103a193dfb1e6e618bce15961cc5e9b69d0ef74d719",
+  "pretrained_ocr_page_attempt": true,
+  "pretrained_ocr_completion": true,
+  "recognizer_execution_observed": true,
+  "docling_vlm_calls": 0,
+  "labels_read_by_producer": false,
+  "clinical_qualification": false,
+  "target_laptop_or_runner_qualification": false,
+  "python": "3.12.16",
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "existing_extract_image_call_seconds": 0.37141939100001764,
+  "output": {
+    "filename": "ocr-text.txt",
+    "bytes": 56,
+    "sha256": "c49bf1485d408bd4c119564e8a8ac6c8da1eb8c264d871e67b418b60ebc158e1"
+  },
+  "extraction": {
+    "source_sha256": "2b33bde4f84bc1e02a7a9103a193dfb1e6e618bce15961cc5e9b69d0ef74d719",
+    "processed_sha256": "d0c4198df1129e34c344185120a28ccf17b38fda10070354d210fa5951f511bf",
+    "transcript_sha256": "c49bf1485d408bd4c119564e8a8ac6c8da1eb8c264d871e67b418b60ebc158e1",
+    "lines": [
+      {
+        "text": "Yor Wlewd Letctd Air Aunsolne fered of rpebhin, Mle wice",
+        "confidence": 0.0,
+        "bbox": [
+          0,
+          0,
+          1761,
+          128
+        ]
+      }
+    ],
+    "width": 1761,
+    "height": 128,
+    "rotation_degrees": 0.0,
+    "engine_version": "tesseract 5.5.0",
+    "source_width": 1761,
+    "source_height": 128,
+    "tsv_sha256": "a1adf1a1d8d88b11960122f47d3bd9643c9d156dee9cdaf6c598415b7512e50d",
+    "preprocessing_version": "thermal-local-mean-1.0",
+    "ocr_configuration": "--oem 1 --psm 6 -l eng",
+    "simulation": "none",
+    "parent_transcript_sha256": null
+  },
+  "geometry": {
+    "word_and_line_frame": "processed image, top-left pixel coordinates",
+    "source_size": [
+      1761,
+      128
+    ],
+    "processed_size": [
+      1761,
+      128
+    ],
+    "deskew_rotation_degrees": 0.0,
+    "preprocessing": "thermal-local-mean-1.0",
+    "source_to_processed_mapping": "Recorded existing preprocessing and dimensions; no inverse PDF/glyph projection asserted.",
+    "source_pixel_alignment_verified": false
+  },
+  "wall_seconds": 0.46657363600024837,
+  "peak_self_rss_bytes": 48345088,
+  "peak_child_rss_bytes": 28012544,
+  "rss_scope": "Separate process maxima including producer validation/imports; child maximum includes version probe and OCR child. Do not add self/child maxima.",
+  "wall_scope": "Whole producer including runtime verification/imports; existing_extract_image_call_seconds isolates the existing OCR seam.",
+  "cpu_user_seconds": 0.18334499999999998,
+  "cpu_system_seconds": 0.041491,
+  "child_cpu_user_seconds": 0.18417,
+  "child_cpu_system_seconds": 0.11544199999999999
+}

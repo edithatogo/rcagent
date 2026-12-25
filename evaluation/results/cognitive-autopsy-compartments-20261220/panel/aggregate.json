@@ -1,0 +1,53 @@
+{
+  "schema_version": "caw12-compartment-panel-aggregate-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "review_mode": "Three separately attributed agent roles; correlated errors possible; not independent human or clinical review.",
+  "reviewed_revision": "cfb0688523d663100a27bc88905c2924391fd442",
+  "submissions": [
+    {
+      "role": "acceptance",
+      "path": "panel/acceptance.json",
+      "blob_sha": "87b3b1deeae78c9dd75946426ae5432b8d433992"
+    },
+    {
+      "role": "evidence_integrity",
+      "path": "panel/evidence-integrity.json",
+      "blob_sha": "24d0b0904d56b3526c0c74dc87d9264c0d985f96"
+    },
+    {
+      "role": "safety_privacy",
+      "path": "panel/safety-privacy.json",
+      "blob_sha": "5583fa25446e1a5554dc2776373f839b7bb362e3"
+    },
+    {
+      "role": "acceptance_typing_followup",
+      "path": "panel/acceptance-typing-followup.json",
+      "blob_sha": "118ef5f3df2636c4b287e39d043483453c2a4fc3",
+      "reviewed_revision": "69f9e0c4475f2a0f557846310337924964ca156f"
+    },
+    {
+      "role": "evidence_integrity_typing_followup",
+      "path": "panel/evidence-integrity-typing-followup.json",
+      "blob_sha": "94513c3171cc8bad7404f6423d5c04a0baea16f7",
+      "reviewed_revision": "69f9e0c4475f2a0f557846310337924964ca156f"
+    },
+    {
+      "role": "safety_privacy_typing_followup",
+      "path": "panel/safety-privacy-typing-followup.json",
+      "blob_sha": "54ba186ca4d46ca922166f6c2634111e486d120c",
+      "reviewed_revision": "69f9e0c4475f2a0f557846310337924964ca156f"
+    }
+  ],
+  "findings": [],
+  "current_source_blob": "c72473a2f982553cacf1fdf06a606d505f32ecea",
+  "current_test_blob": "6ab504c3a21be5bb1e3bd8d68d6571e70f934acd",
+  "author_response": "No source-level review finding. Subsequent correct strict run reported three narrowing/annotation diagnostics; reordered existing cutoff checks and annotated the malformed-manifest test tuple, retaining exact-type checks, assertions and all configuration.",
+  "validation": "Exact final21-pass and94.074074% combined coverage; Ruff/format/ty/Bandit/Vulture and basedpyright1.40.2 strict0diagnostics in validation-typing-final.json. Reviewer statements remain attributed and historically unchanged.",
+  "remaining_gates": [
+    "Current-head full hosted/receiving repository gates.",
+    "Empirical prerequisites: separately frozen field-level rubric, selected method/run tuple, complete observed outcomes and verified session/cache isolation.",
+    "Clinical/HDC source and appraisal qualification remain absent."
+  ],
+  "disposition": "All three roles reviewed the exact final source/test blobs with no source-level finding; all scoped engineering checks pass. Full receiving and scientific prerequisites remain separate."
+}

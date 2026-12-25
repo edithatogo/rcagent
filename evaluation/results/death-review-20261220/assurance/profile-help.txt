@@ -1,0 +1,22 @@
+usage: scalene run [-h] [-o OUTFILE] [--cpu-only] [-c CONFIG_FILE]
+                   [--help-advanced]
+
+Profile a Python program with Scalene.
+
+examples:
+  % scalene run prog.py                 # profile, save to scalene-profile.json
+  % scalene run -o my.json prog.py      # save to custom file
+  % scalene run --cpu-only prog.py      # profile CPU only (faster)
+  % scalene run -c scalene.yaml prog.py # load options from config file
+  % scalene run prog.py --- --arg       # pass args to program
+  % scalene run --help-advanced         # show advanced options
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --outfile OUTFILE
+                        output file (default: scalene-profile.json)
+  --cpu-only            only profile CPU time (no memory/GPU)
+  -c CONFIG_FILE, --config CONFIG_FILE
+                        load options from YAML config file
+  --help-advanced       show advanced options
+

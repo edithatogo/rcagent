@@ -1,0 +1,66 @@
+{
+  "schema_version": "track12-agent-review-1.0",
+  "review_id": "dataset-audit-safety-privacy-20261220-60ce",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 300,
+  "reviewed_head_sha": "60ce38289d5fd5d17a8eaae207e4a7d04d3abb7e",
+  "base_sha": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "role": "safety_privacy",
+  "review_date": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/scoring",
+    "model_revision": "unavailable",
+    "author_of_reviewed_code": false,
+    "claim": "agent review; not independent human review"
+  },
+  "instructions": "Independently inspect the exact three-file dataset audit increment, original pinned author access/licence text, committed disclosure boundaries, reference-derived candidate grouping and explicit admission limitations. Do not obtain raw records, execute or restart frozen studies, accept gates, request credentials, modify author files or merge.",
+  "files": [
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/medec-original-ms-train.json",
+      "blob_sha": "25af7425b855726466c0d46aee4ad440b8bff91c"
+    },
+    {
+      "path": "evaluation/results/cognitive-autopsy-dataset-audit-20261220/audit_original_ms_train.py",
+      "blob_sha": "226d4c4a5758b447cac0b7679a429e0fe93fba10"
+    },
+    {
+      "path": "conductor/research/cognitive-autopsy/dataset-audit-20261220.md",
+      "blob_sha": "8badba6076c814dcc0b7da08ef4af55998a7805b"
+    }
+  ],
+  "primary_access_source": {
+    "repository": "abachaa/MEDEC",
+    "blob_sha": "992603531ae15d6bed4df5d92d7680a3b3210424",
+    "inspected": true,
+    "observed": "Author README explicitly identifies public MS files, separate UW pre-approval/DUA access, original-versus-corrected formatting conditions, CC-BY-4.0 and dataset attribution."
+  },
+  "inspected_boundaries": [
+    "PR file inventory contains exactly the three new audit files; no shared registry, study, workflow, protection or prior PR source edits.",
+    "Committed material contains metadata, aggregate checks and hashes, with no narrative, correction, row identifier, derived row inventory or private HDC source inventory/path.",
+    "The script uses the standard library and exact complete size/digest guards before CSV parsing; it performs local audit I/O only and no network, model, credentials or controlled-data request.",
+    "Derived inventories retain public-source row indexes and hashes locally; published outputs are aggregate counts and whole-inventory digests. Reference-derived context components are explicitly curation metadata, never predictor features.",
+    "All 2,189 rows remain in the declared audit denominator; source anomalies are retained, not repaired, substituted or silently dropped. Original author and corrected HF payloads remain separate conditions.",
+    "Collection/evaluation/model admission and split independence remain false. Candidate pairs are not authoritative families; binary medical error labels are not three-way source entailment.",
+    "The HDC statement preserves existing ethics approval and requires missing text plus annotation snapshot. Synthetic historical fixtures are not represented as clinical data."
+  ],
+  "findings": [],
+  "disagreement": [],
+  "validation": {
+    "source_inspected": true,
+    "raw_payload_acquired_by_reviewer": false,
+    "script_executed_by_reviewer": false,
+    "execution_claim": "The author's completed audit and interrupted attempts are read as attributed evidence; this reviewer does not independently attest the acquisition or runtime results."
+  },
+  "abstention": [
+    "No independent legal opinion or downstream clinical/data-use authorisation.",
+    "No raw-data medical adjudication, corpus-wide privacy certification or audit of uncommitted scratch permissions.",
+    "No authoritative case-family mapping, held-out overlap audit, predictor/reference separation at a future consumer, model qualification or clinical deployment.",
+    "Current-head engineering checks and the other two review roles remain separate requirements."
+  ],
+  "disposition": "No safety/privacy hard-gate finding in the exact reviewed metadata-only audit scope. Scoped static safety/privacy acceptance; full dataset admission and scientific/clinical qualifications remain held.",
+  "signing": {
+    "kind": "agent_attribution",
+    "agent": "/root/scoring",
+    "cryptographic_signature": false
+  }
+}

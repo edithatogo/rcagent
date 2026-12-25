@@ -1,0 +1,452 @@
+{
+  "schema_version": "doclang-native-compatibility-summary-1.0",
+  "run_id": "doclang-native-20261220-attempt2",
+  "planned_cases": 10,
+  "cases": [
+    {
+      "id": "upstream-cross-page",
+      "planned": true,
+      "expected_projection": "reject",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 5.660168801000054,
+      "native_peak_rss_bytes": 102748160,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00016141000014613383,
+          "wall_seconds": 0.0010317350001969317,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.0001650350000090839,
+          "wall_seconds": 0.005589116000010108,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 2,
+          "num_cols": 2,
+          "physical_cells": 4,
+          "cell_texts": [
+            "H1",
+            "H2",
+            "A",
+            "B"
+          ],
+          "provenance_count": 2
+        }
+      ],
+      "native_page_count": 2
+    },
+    {
+      "id": "upstream-corner",
+      "planned": true,
+      "expected_projection": "reject",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 3.656882085000234,
+      "native_peak_rss_bytes": 102752256,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.0005946039996160835,
+          "wall_seconds": 0.007909286999620235,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00030799800015302026,
+          "wall_seconds": 0.005408737999914592,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 2,
+          "num_cols": 2,
+          "physical_cells": 4,
+          "cell_texts": [
+            "",
+            "Col1",
+            "Row1",
+            "Data"
+          ],
+          "provenance_count": 0
+        }
+      ],
+      "native_page_count": 1
+    },
+    {
+      "id": "upstream-span",
+      "planned": true,
+      "expected_projection": "reject",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 3.443516660000114,
+      "native_peak_rss_bytes": 102887424,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00016956199988271692,
+          "wall_seconds": 0.0008587180000176886,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.0002121560000887257,
+          "wall_seconds": 0.006406122000043979,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 2,
+          "num_cols": 2,
+          "physical_cells": 1,
+          "cell_texts": [
+            "A"
+          ],
+          "provenance_count": 0
+        }
+      ],
+      "native_page_count": 1
+    },
+    {
+      "id": "upstream-rich",
+      "planned": true,
+      "expected_projection": "reject",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 4.090617089000261,
+      "native_peak_rss_bytes": 102854656,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.0019402470002205519,
+          "wall_seconds": 0.008927954000228056,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00027231500007474096,
+          "wall_seconds": 0.0010191659998781688,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 5,
+          "num_cols": 2,
+          "physical_cells": 10,
+          "cell_texts": [
+            "cell 0,0",
+            "cell 0,1",
+            "cell 1,0",
+            "text in italic",
+            "list item 1list item 2",
+            "cell 2,1",
+            "cell 3,0",
+            "inner cell 0,0inner cell 0,1inner cell 0,2inner cell 1,0inner cell 1,1inner cell 1,2",
+            "Some text in a generic group.More text in the group.",
+            "cell 4,1"
+          ],
+          "provenance_count": 0
+        },
+        {
+          "num_rows": 2,
+          "num_cols": 3,
+          "physical_cells": 6,
+          "cell_texts": [
+            "inner cell 0,0",
+            "inner cell 0,1",
+            "inner cell 0,2",
+            "inner cell 1,0",
+            "inner cell 1,1",
+            "inner cell 1,2"
+          ],
+          "provenance_count": 0
+        }
+      ],
+      "native_page_count": 1
+    },
+    {
+      "id": "upstream-form",
+      "planned": true,
+      "expected_projection": "reject",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 5.651833417000034,
+      "native_peak_rss_bytes": 102825984,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00025629099991419935,
+          "wall_seconds": 0.0016509860001860943,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00024337200011359528,
+          "wall_seconds": 0.001016562000131671,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 3,
+          "num_cols": 3,
+          "physical_cells": 9,
+          "cell_texts": [
+            "Description of property",
+            "Cost or other basis, plus improvements and expense of sale",
+            "Gain or loss",
+            "",
+            "gain",
+            "150,997",
+            "",
+            "loss",
+            "114,676"
+          ],
+          "provenance_count": 0
+        }
+      ],
+      "native_page_count": 1
+    },
+    {
+      "id": "declared-box-corner",
+      "planned": true,
+      "expected_projection": "accept",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 4.347318390000055,
+      "native_peak_rss_bytes": 102854656,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.0001515150001978327,
+          "wall_seconds": 0.006082385999889084,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "accepted",
+          "projection_called": true,
+          "projection_call_seconds": 0.0008377669996662007,
+          "wall_seconds": 0.005895460000374442,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": true
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 2,
+          "num_cols": 2,
+          "physical_cells": 4,
+          "cell_texts": [
+            "",
+            "Col1",
+            "Row1",
+            "Data"
+          ],
+          "provenance_count": 1
+        }
+      ],
+      "native_page_count": 1
+    },
+    {
+      "id": "declared-box-span",
+      "planned": true,
+      "expected_projection": "accept",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 2.843240695000077,
+      "native_peak_rss_bytes": 102993920,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00017855600026450702,
+          "wall_seconds": 0.005842901000050915,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "accepted",
+          "projection_called": true,
+          "projection_call_seconds": 0.000893268999789143,
+          "wall_seconds": 0.0051866869998775655,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": true
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 2,
+          "num_cols": 2,
+          "physical_cells": 1,
+          "cell_texts": [
+            "A"
+          ],
+          "provenance_count": 1
+        }
+      ],
+      "native_page_count": 1
+    },
+    {
+      "id": "authored-literal",
+      "planned": true,
+      "expected_projection": "accept",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 2.3263589790003607,
+      "native_peak_rss_bytes": 102162432,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00018481500001144013,
+          "wall_seconds": 0.0012321540002631082,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "accepted",
+          "projection_called": true,
+          "projection_call_seconds": 0.0021935030003987777,
+          "wall_seconds": 0.01643615300008605,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": true
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 3,
+          "num_cols": 4,
+          "physical_cells": 12,
+          "cell_texts": [
+            "Person",
+            "Value",
+            "Unit",
+            "Recorded",
+            "[Patient A]",
+            "5",
+            "mg",
+            "2026-12-20",
+            "[Patient B]",
+            "",
+            "µg",
+            "not given"
+          ],
+          "provenance_count": 1
+        }
+      ],
+      "native_page_count": 1
+    },
+    {
+      "id": "authored-ragged",
+      "planned": true,
+      "expected_projection": "observation_only",
+      "native_status": "upstream_deserialization_completed",
+      "native_wall_seconds": 2.819003649000024,
+      "native_peak_rss_bytes": 103030784,
+      "profiles": {
+        "1.0": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.00015752400031487923,
+          "wall_seconds": 0.005404341000030399,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "rejected",
+          "projection_called": true,
+          "projection_call_seconds": 0.0002718139999160485,
+          "wall_seconds": 0.0016297550000672345,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        }
+      },
+      "native_tables": [
+        {
+          "num_rows": 2,
+          "num_cols": 2,
+          "physical_cells": 3,
+          "cell_texts": [
+            "A",
+            "B",
+            "C"
+          ],
+          "provenance_count": 1
+        }
+      ],
+      "native_page_count": 1
+    },
+    {
+      "id": "authored-unescaped",
+      "planned": true,
+      "expected_projection": "native_failure",
+      "native_status": "failed",
+      "native_wall_seconds": 5.642354525999963,
+      "native_peak_rss_bytes": 102780928,
+      "profiles": {
+        "1.0": {
+          "status": "unavailable_native_export",
+          "projection_called": false,
+          "projection_call_seconds": null,
+          "wall_seconds": 0.0005107100000714127,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        },
+        "1.1": {
+          "status": "unavailable_native_export",
+          "projection_called": false,
+          "projection_call_seconds": null,
+          "wall_seconds": 0.000419904999944265,
+          "peak_rss_bytes": 47009792,
+          "expected_literal_and_topology_match": null
+        }
+      }
+    }
+  ],
+  "native_status_counts": {
+    "upstream_deserialization_completed": 9,
+    "failed": 1
+  },
+  "profile_status_counts": {
+    "1.0": {
+      "rejected": 9,
+      "unavailable_native_export": 1
+    },
+    "1.1": {
+      "rejected": 6,
+      "accepted": 3,
+      "unavailable_native_export": 1
+    }
+  },
+  "model_calls": 0,
+  "clinical_records": 0,
+  "limits": [
+    "Software fixtures only; no OCR/model, clinical, source-pixel or target-device qualification.",
+    "Original and derivative XML remain separate; authored boxes are declarations.",
+    "Native insertion/normalization is not authenticated original table topology.",
+    "Process peak RSS includes imports; call timing and batch timing are separate.",
+    "10 cases include related fixture derivatives and one authored control family."
+  ]
+}

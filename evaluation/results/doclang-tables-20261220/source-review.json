@@ -1,0 +1,102 @@
+{
+  "schema_version": "doclang-table-source-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "status": "source_contract_reviewed_runtime_not_executed",
+  "author_role": "implementation_agent_not_independent_acceptance",
+  "repository_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "upstream": {
+    "repository": "https://github.com/docling-project/docling-core",
+    "tag": "v2.109.0",
+    "revision": "b33fc1ff4fed61061c09c2fd84e9b6e304d363d3",
+    "license": {
+      "declared": "MIT",
+      "path": "LICENSE",
+      "git_blob_sha": "671b116e543b17720685f3868800226e84b1ce12"
+    },
+    "files": [
+      {
+        "path": "docling_core/types/doc/document.py",
+        "git_blob_sha": "c554ff242aefd70b21ac2f984b943ca92e33ccec",
+        "immutable_commit_read_matches_tag_read": true
+      },
+      {
+        "path": "docling_core/transforms/deserializer/doclang.py",
+        "git_blob_sha": "aa308adf034b5ee125651567264dca3f1e468141",
+        "immutable_commit_read_matches_tag_read": true
+      },
+      {
+        "path": "docling_core/types/doc/items/table/table.py",
+        "git_blob_sha": "63311bcd4153bf2716272b349f06b19c2f63ad48",
+        "immutable_commit_read_matches_tag_read": true
+      },
+      {
+        "path": "docling_core/types/doc/items/table/table_data.py",
+        "git_blob_sha": "ae58e56c8f413a610fb036d8e7ec8f626fb0d558",
+        "immutable_commit_read_matches_tag_read": true
+      },
+      {
+        "path": "tests/data/doc/cross_page_table/deserialized.json",
+        "git_blob_sha": "df126ce8992d2f0d91ead5cabde1b5dcac605a87",
+        "immutable_commit_read_matches_tag_read": true
+      }
+    ]
+  },
+  "observed_contracts": [
+    "Default export_to_dict uses JSON mode, aliases, and excludes None fields.",
+    "Plain cells have half-open row and column extents and an optional supplied bbox.",
+    "The upstream computed grid repeats spanned cells, fills gaps and permits last-cell-wins overlap.",
+    "The adapter therefore checks raw occupancy and exported-grid consistency before deriving text.",
+    "Rich cell refs, nonempty satellites and annotations remain outside this bounded profile.",
+    "Optional cell boxes remain separate from the table box; absent cell geometry is not reconstructed."
+  ],
+  "fixtures": {
+    "authored": true,
+    "public_dataset": false,
+    "model_outputs": false,
+    "source": "tests/test_doclang_table_projection.py",
+    "source_pixels_verified": false
+  },
+  "validation": {
+    "red_tests": {
+      "git_blob_sha": "5cdda5efaf669a92aac95f71e17cebd7748c205d",
+      "execution": "root_tracks_actual_red_run_separately"
+    },
+    "extended_tests": {
+      "git_blob_sha": "636823ef453e712c9559a7015c1902472a6dfd4c",
+      "planned_cases": 42,
+      "execution": "not_observed_by_author"
+    },
+    "draft_implementation_git_blob": "bb05013d085d6d0181169a0ba94fa896ba7d6db0",
+    "independent_review": "required_after_tested_source",
+    "pinned_deserializer_execution": "not_performed"
+  },
+  "retained_setup_outcomes": [
+    {
+      "stage": "first_optional_environment_attempt",
+      "outcome": "no_process_created",
+      "reason": "executor transport disconnected; recovery timed out"
+    },
+    {
+      "stage": "second_optional_environment_attempt",
+      "outcome": "empty_venv_created_install_command_rejected",
+      "reason": "uv pip sync does not accept --no-deps; no dependencies installed"
+    },
+    {
+      "stage": "local_recovery",
+      "outcome": "temporary_workspace_reset_then_repeated_disconnect",
+      "model_loads": 0,
+      "model_calls": 0
+    }
+  ],
+  "qualification": {
+    "byte_and_topology_contract": "awaiting_executed_test_and_independent_review",
+    "native_doclang_runtime": false,
+    "extraction_fidelity": false,
+    "source_pixel_alignment": false,
+    "tables_general": false,
+    "handwriting": false,
+    "target_device": false,
+    "clinical": false
+  }
+}

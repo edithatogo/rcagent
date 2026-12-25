@@ -1,0 +1,176 @@
+"""No-network regressions for the optional fixed public model experiment."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import shutil
+from hashlib import sha256
+from pathlib import Path
+from typing import Protocol, cast
+
+import pytest
+
+from tools.document_run import Attempt
+from tools.json_shapes import JsonObject, is_array, require_object
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+CASES = ("native-prose", "image-only", "mixed-page", "literal-table")
+
+
+class Harness(Protocol):
+    def setup_commands(self, work: Path, python: str, uv: str) -> list[tuple[str, list[str], int]]: ...
+    def check_frozen(self, repo: Path) -> None: ...
+    def make_attempts(self, repo: Path, work: Path, mode: str) -> tuple[list[Attempt], list[JsonObject]]: ...
+    def score_slot(self, repo: Path, work: Path, case_id: str, repeat: int) -> JsonObject: ...
+    def check_runtime(self, observed: object, expected: object) -> None: ...
+
+
+@pytest.fixture
+def harness() -> Harness:
+    spec = importlib.util.spec_from_file_location("hosted_modality_composition", HERE / "hosted.py")
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return cast("Harness", cast("object", module))
+
+
+def obj(value: object) -> JsonObject:
+    return require_object(value, context="test receipt")
+
+
+def read(path: Path) -> JsonObject:
+    value: object = json.loads(path.read_bytes())
+    return obj(value)
+
+
+def write(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value), encoding="utf-8")
+
+
+def raw_output(work: Path, case: str, repeat: int, raw: bytes, *, ended: bool = True) -> Path:
+    directory = work / "outputs" / f"infer-r{repeat}-{case}"
+    directory.mkdir(parents=True)
+    target = directory / "raw-doclang.txt"
+    target.write_bytes(raw)
+    png = REPO / "evaluation/results/document-modalities-20261220/fixtures" / f"{case}.png"
+    write(directory / "receipt.json", {
+        "mode": "infer", "status": "generation_completed", "model_executed": True,
+        "input_sha256": sha256(png.read_bytes()).hexdigest(),
+        "model_revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+        "ended_with_eos": ended, "hit_output_budget": not ended,
+        "raw_doclang": {"filename": target.name, "bytes": len(raw), "sha256": sha256(raw).hexdigest()},
+        "wall_seconds": 12.0, "generation_seconds": 9.0, "generated_tokens": 90,
+        "peak_rss_bytes": 123456,
+    })
+    return directory
+
+
+def test_setup_never_resolves_or_changes_existing_budgets(harness: Harness, tmp_path: Path) -> None:
+    stages = harness.setup_commands(tmp_path, "/usr/bin/python3.12", "/usr/bin/uv")
+    assert [name for name, _, _ in stages] == ["venv", "install", "freeze", "post-venv", "post-install", "post-freeze"]
+    assert [timeout for _, _, timeout in stages] == [30, 420, 30, 30, 420, 30]
+    assert all("compile" not in argv for _, argv, _ in stages)
+    installs = [argv for name, argv, _ in stages if name in ("install", "post-install")]
+    assert all("--require-hashes" in argv for argv in installs)
+    assert all("--no-cache" in argv for argv in installs)
+    assert installs[0][-1] == "requirements.lock"
+    assert installs[1][-1] == "requirements-post.lock"
+
+
+def test_exact_frozen_sources_and_fixtures_are_accepted(harness: Harness) -> None:
+    harness.check_frozen(REPO)
+
+
+@pytest.mark.parametrize("changed", [
+    "evaluation/results/document-modalities-20261220/fixtures/literal-table.png",
+    "evaluation/results/granite-docling-500m-20261202/requirements.lock",
+    "tools/doclang_projection.py",
+])
+def test_frozen_byte_drift_is_rejected(harness: Harness, tmp_path: Path, changed: str) -> None:
+    pins = read(HERE / "protocol.json")["pins"]
+    assert is_array(pins)
+    for row in pins:
+        name = obj(row)["path"]
+        assert isinstance(name, str)
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / name, target)
+    path = tmp_path / changed
+    path.write_bytes(path.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="frozen input changed"):
+        harness.check_frozen(tmp_path)
+
+
+def test_eight_inference_slots_bind_exact_pngs_and_no_reference_arguments(harness: Harness, tmp_path: Path) -> None:
+    attempts, slots = harness.make_attempts(REPO, tmp_path, "infer")
+    assert len(attempts) == len(slots) == 8
+    assert [row["id"] for row in attempts] == [f"infer-r{repeat}-{case}" for repeat in (1, 2) for case in CASES]
+    assert len({row["argv"][row["argv"].index("--input-sha256") + 1] for row in attempts}) == 2
+    for row in attempts:
+        assert row["timeout_seconds"] == 120
+        assert row["output_limit_bytes"] == 262144
+        assert row["environment"]["HF_HUB_OFFLINE"] == "1"
+        assert row["environment"]["OMP_NUM_THREADS"] == "4"
+        assert "reference.json" not in " ".join(row["argv"])
+        assert "-S" in row["argv"]
+        source = Path(row["argv"][row["argv"].index("--input") + 1])
+        assert source.suffix == ".png"
+        assert sha256(source.read_bytes()).hexdigest() == row["argv"][row["argv"].index("--input-sha256") + 1]
+
+
+def test_missing_post_inputs_keep_all_eight_unattempted_slots(harness: Harness, tmp_path: Path) -> None:
+    attempts, slots = harness.make_attempts(REPO, tmp_path, "post")
+    assert attempts == []
+    assert len(slots) == 8
+    assert all(row["status"] == "not_invoked" for row in slots)
+    assert all(row["remains_in_denominator"] is True for row in slots)
+
+
+def test_truncated_raw_is_bound_to_one_strict_post_attempt(harness: Harness, tmp_path: Path) -> None:
+    raw_output(tmp_path, "native-prose", 1, b"<doclang><page>", ended=False)
+    attempts, slots = harness.make_attempts(REPO, tmp_path, "post")
+    assert len(slots) == 8
+    assert len(attempts) == 1
+    assert attempts[0]["id"] == "post-r1-native-prose"
+    assert attempts[0]["timeout_seconds"] == 30
+    assert sum(row["status"] == "not_invoked" for row in slots) == 7
+
+
+def test_tampered_raw_is_not_admitted_to_post(harness: Harness, tmp_path: Path) -> None:
+    directory = raw_output(tmp_path, "native-prose", 1, b"<doclang/>")
+    (directory / "raw-doclang.txt").write_bytes(b"changed")
+    attempts, slots = harness.make_attempts(REPO, tmp_path, "post")
+    assert attempts == []
+    assert slots[0]["reason"] == "raw_output_identity_mismatch"
+
+
+def test_missing_output_keeps_nonzero_d1_and_d2_denominators(harness: Harness, tmp_path: Path) -> None:
+    scored = harness.score_slot(REPO, tmp_path, "native-prose", 1)
+    assert scored["status"] == "missing"
+    comparison = obj(scored["comparison"])
+    features = obj(comparison["features"])
+    assert obj(features["date"])["reference"] == 4
+    assert obj(features["quantity_value"])["lost"] == 2
+    assert obj(features["polarity"])["lost"] == 3
+    assert obj(features["attribution"])["lost"] == 4
+    assert obj(comparison["chronology"])["reference_pairs"] == 1
+    assert obj(comparison["chronology"])["lost_pairs"] == 1
+
+
+def test_truncation_is_not_scored_as_completed_text(harness: Harness, tmp_path: Path) -> None:
+    raw_output(tmp_path, "native-prose", 1, b"<doclang><page>", ended=False)
+    scored = harness.score_slot(REPO, tmp_path, "native-prose", 1)
+    assert scored["status"] == "truncated"
+    assert obj(scored["comparison"])["downstream_status"] == "not_attempted"
+
+
+def test_runtime_uses_exact_distribution_versions(harness: Harness) -> None:
+    expected = {"python": "3.12.16", "distributions": [{"name": "example", "version": "1.0", "verified_record_hashed_files": 1}]}
+    harness.check_runtime(expected, expected)
+    changed = {"python": "3.12.16", "distributions": [{"name": "example", "version": "1.1", "verified_record_hashed_files": 1}]}
+    with pytest.raises(ValueError, match="runtime distribution identities changed"):
+        harness.check_runtime(changed, expected)

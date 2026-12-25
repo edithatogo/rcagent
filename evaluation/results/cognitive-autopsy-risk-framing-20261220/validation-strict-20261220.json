@@ -1,0 +1,278 @@
+{
+  "schema_version": "caw13-strict-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root",
+  "source_revision": "c9c4944e808618b539457085d39500cff73a3fa9",
+  "source_tree": "a19914f65edc9dc82ee871bbf96fa7cd3cb2a538",
+  "tested_blobs": {
+    "tools/cognitive_autopsy_risk_framing.py": "8f44693c3844186f32052db1f8d53f63dd8e9041",
+    "tests/test_cognitive_autopsy_risk_framing.py": "d058e5d818c5134771dfe58ec94a1fbf31688293"
+  },
+  "tested_sha256": {
+    "tools/cognitive_autopsy_risk_framing.py": "4e648afaba398167843a12192fc12e3d370b88a8cda3f809cff2b4f3c7951320",
+    "tests/test_cognitive_autopsy_risk_framing.py": "da16fa53bc3d60019ce28eca409839607393f6ec1a64be1b01a2d67059ac56c5"
+  },
+  "pytest": {
+    "argv": [
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/test_cognitive_autopsy_risk_framing.py",
+      "-x",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--hypothesis-seed=20261220",
+      "--cov=tools.cognitive_autopsy_risk_framing",
+      "--cov-branch",
+      "--cov-report=term-missing",
+      "--cov-report=json:/tmp/caw13-final-coverage.json"
+    ],
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "COVERAGE_FILE": "/tmp/caw13-final-coverage",
+      "HYPOTHESIS_STORAGE_DIRECTORY": "/tmp/caw13-final-hypothesis"
+    },
+    "cwd": "/workspace/scratch/51363720efb5/rcagent-framing",
+    "source_revision": "c9c4944e808618b539457085d39500cff73a3fa9",
+    "exit_code": 0,
+    "seconds": 6.069434984000054,
+    "stdout": "....................................                                     [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                      Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------------\ntools/cognitive_autopsy_risk_framing.py     117      5     40      3    95%   50, 56, 180-181, 194\n-------------------------------------------------------------------------------------\nTOTAL                                       117      5     40      3    95%\nCoverage JSON written to file /tmp/caw13-final-coverage.json\nRequired test coverage of 90.0% reached. Total coverage: 94.90%\n36 passed, 1 warning in 2.56s\n",
+    "stderr": "",
+    "passed": 36,
+    "combined_coverage_percent": 94.90445859872611
+  },
+  "coverage_receipt": "coverage-final.json",
+  "strict_red": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--max-old-space-size=512",
+      "/workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js",
+      "--pythonpath",
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "--project",
+      "pyproject.toml",
+      "tools/cognitive_autopsy_risk_framing.py",
+      "tests/test_cognitive_autopsy_risk_framing.py",
+      "--outputjson"
+    ],
+    "exit_code": 1,
+    "seconds": 4.254040266000175,
+    "max_rss_kib": 279612,
+    "stdout_sha256": "8058361c7b5b4aa374c1380e058543f57490e02267f71b53f43f39c54aaeee2b",
+    "stderr": "",
+    "result": {
+      "version": "1.40.2",
+      "time": "1797768579685",
+      "generalDiagnostics": [
+        {
+          "file": "/workspace/scratch/51363720efb5/rcagent-framing/tools/cognitive_autopsy_risk_framing.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"value\" in function \"is_object\"\n  Argument type is \"dict[Unknown, Unknown]\"",
+          "range": {
+            "start": {
+              "line": 37,
+              "character": 25
+            },
+            "end": {
+              "line": 37,
+              "character": 30
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        },
+        {
+          "file": "/workspace/scratch/51363720efb5/rcagent-framing/tools/cognitive_autopsy_risk_framing.py",
+          "severity": "error",
+          "message": "Type of \"supplied\" is partially unknown\n  Type of \"supplied\" is \"object | list[Unknown]\"",
+          "range": {
+            "start": {
+              "line": 190,
+              "character": 8
+            },
+            "end": {
+              "line": 190,
+              "character": 16
+            }
+          },
+          "rule": "reportUnknownVariableType"
+        },
+        {
+          "file": "/workspace/scratch/51363720efb5/rcagent-framing/tools/cognitive_autopsy_risk_framing.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"o\" in function \"__init__\"\n  Argument type is \"object | list[Unknown]\"",
+          "range": {
+            "start": {
+              "line": 191,
+              "character": 16
+            },
+            "end": {
+              "line": 191,
+              "character": 24
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        },
+        {
+          "file": "/workspace/scratch/51363720efb5/rcagent-framing/tools/cognitive_autopsy_risk_framing.py",
+          "severity": "error",
+          "message": "Argument type is partially unknown\n  Argument corresponds to parameter \"value\" in function \"is_array\"\n  Argument type is \"list[Unknown]\"",
+          "range": {
+            "start": {
+              "line": 191,
+              "character": 54
+            },
+            "end": {
+              "line": 191,
+              "character": 62
+            }
+          },
+          "rule": "reportUnknownArgumentType"
+        }
+      ],
+      "summary": {
+        "filesAnalyzed": 2,
+        "errorCount": 4,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 3.399
+      }
+    }
+  },
+  "strict_green": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--max-old-space-size=512",
+      "/workspace/scratch/51363720efb5/caw-checktools/basedpyright/index.js",
+      "--pythonpath",
+      "/workspace/scratch/51363720efb5/venv/bin/python",
+      "--project",
+      "pyproject.toml",
+      "tools/cognitive_autopsy_risk_framing.py",
+      "tests/test_cognitive_autopsy_risk_framing.py",
+      "--outputjson"
+    ],
+    "cwd": "/workspace/scratch/51363720efb5/rcagent-framing",
+    "source_revision": "c9c4944e808618b539457085d39500cff73a3fa9",
+    "exit_code": 0,
+    "seconds": 5.849780614999872,
+    "max_rss_kib": 260032,
+    "stdout_sha256": "a573e736563c7cf041e97b3bd29362028f9651b67b58be3572dbe4102089d85c",
+    "stderr": "",
+    "result": {
+      "version": "1.40.2",
+      "time": "1797768786629",
+      "generalDiagnostics": [],
+      "summary": {
+        "filesAnalyzed": 2,
+        "errorCount": 0,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 4.446
+      }
+    }
+  },
+  "strict_resolution": "Use the installed package's public index.js launcher, which sets its bundled type-library root. Retain the unchanged project strict rules. Four real unknown-container findings were fixed through shared TypeGuard ordering and an explicit list[object] variable; no suppressions, baseline, rules or debt changes.",
+  "static_checks": {
+    "ruff": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/python -m ruff check tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py",
+      "chunk_id": "b7e669",
+      "wall_time_seconds": 0.086581531,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    "format": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/python -m ruff format --check tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py",
+      "chunk_id": "35994a",
+      "wall_time_seconds": 0.10015857,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "2 files already formatted\n"
+    },
+    "ty_misconfigured_attempt": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/python -m ty check tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py",
+      "chunk_id": "f42357",
+      "wall_time_seconds": 0.420597423,
+      "exit_code": 1,
+      "original_token_count": 476,
+      "output": "error[import-not-found]: Cannot resolve imported module `pytest`\n --> tests/test_cognitive_autopsy_risk_framing.py:9:8\n  |\n9 | import pytest\n  |        ^^^^^^\ninfo: Searched in the following paths during module resolution:\ninfo:   1. /workspace/scratch/51363720efb5/rcagent-framing (first-party code)\ninfo:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)\ninfo:   3. /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (site-packages)\ninfo: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment\n\nerror[import-not-found]: Cannot resolve imported module `hypothesis`\n  --> tests/test_cognitive_autopsy_risk_framing.py:10:6\n   |\n10 | from hypothesis import given\n   |      ^^^^^^^^^^\ninfo: Searched in the following paths during module resolution:\ninfo:   1. /workspace/scratch/51363720efb5/rcagent-framing (first-party code)\ninfo:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)\ninfo:   3. /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (site-packages)\ninfo: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment\n\nerror[import-not-found]: Cannot resolve imported module `hypothesis`\n  --> tests/test_cognitive_autopsy_risk_framing.py:11:6\n   |\n11 | from hypothesis import strategies as st\n   |      ^^^^^^^^^^\ninfo: Searched in the following paths during module resolution:\ninfo:   1. /workspace/scratch/51363720efb5/rcagent-framing (first-party code)\ninfo:   2. vendored://stdlib (stdlib typeshed stubs vendored by ty)\ninfo:   3. /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (site-packages)\ninfo: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment\n\nFound 3 diagnostics\n"
+    },
+    "bandit": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/python -m bandit -q tools/cognitive_autopsy_risk_framing.py",
+      "chunk_id": "8b6df1",
+      "wall_time_seconds": 0.718726518,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "vulture": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/python -m vulture tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py --min-confidence 80",
+      "chunk_id": "e441f4",
+      "wall_time_seconds": 0.129528456,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "ty": {
+      "command": "/workspace/scratch/51363720efb5/venv/bin/python -m ty check --python /workspace/scratch/51363720efb5/venv/bin/python tools/cognitive_autopsy_risk_framing.py tests/test_cognitive_autopsy_risk_framing.py",
+      "chunk_id": "708055",
+      "exit_code": 0,
+      "output": "All checks passed!\n",
+      "attribution": "Observed by /root; --python explicitly selects the tested venv instead of ty's runtime environment."
+    }
+  },
+  "full_repository_suite": false,
+  "local_environment_fully_locked": false,
+  "local_environment_limit": "Focused checks used exact installed test/lint tool versions, but inherited dependencies were not a full uv sync --locked environment. These passes do not substitute for the complete receiving workflow.",
+  "gitleaks": "not installed locally; Privacy and secrets receiving gate required",
+  "model_calls": 0,
+  "clinical_qualification": false,
+  "historical_validation": "validation.json remains the unchanged initial red/green and pre-strict history.",
+  "hosted_observed_at_source_revision": [
+    {
+      "id": 50623449728,
+      "name": "Dependency Review",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 50623449972,
+      "name": "OpenGrep SAST pilot",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 50623449960,
+      "name": "Offline AI security",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 50623449741,
+      "name": "Cognitive autopsy bounded structured study",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 50623449726,
+      "name": "Privacy and secrets",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "id": 50623449966,
+      "name": "Mermaid diagram extensions",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 50623449781,
+      "name": "Quality",
+      "status": "pending",
+      "conclusion": null
+    }
+  ],
+  "disposition": "Final source passes focused tests, configured scoped strict typing and scoped Ruff/format/ty/Bandit/Vulture. Full current-head receiving and scientific/empirical acceptance remain held."
+}

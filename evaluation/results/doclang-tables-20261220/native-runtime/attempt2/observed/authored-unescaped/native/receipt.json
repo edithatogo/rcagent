@@ -1,0 +1,32 @@
+{
+  "schema_version": "document-timeline-producer-1.0",
+  "mode": "post",
+  "input_sha256": "10abcd4ffd586bd63a549d699f828dae091fcef0068bf4b141e3e285a51f59d8",
+  "model_executed": false,
+  "python": "3.12.16",
+  "device": "cpu",
+  "dtype": null,
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "consumer_laptop_or_actions_measurement": false,
+  "clinical_qualification": false,
+  "network": {
+    "mechanism": "kernel-seccomp",
+    "denied_syscalls": [
+      "socket",
+      "socketpair",
+      "connect"
+    ],
+    "ipv4_and_ipv6_creation_probe": "EPERM",
+    "inherited_socket_fds": "none passed by supervisor"
+  },
+  "status": "failed",
+  "error_type": "ValueError",
+  "error": "Invalid DocLang XML: not well-formed (invalid token): line 5, column 37\n--- XML context ---\n     3:     <location value=\"20\"/>\n     4:     <location value=\"500\"/>\n     5:     <location value=\"300\"/><fcel/>A & B<nl/></table></doclang>\n                                            ^",
+  "wall_seconds": 5.642354525999963,
+  "peak_rss_bytes": 102780928,
+  "cpu_user_seconds": 2.370317,
+  "cpu_system_seconds": 0.24753899999999998
+}
