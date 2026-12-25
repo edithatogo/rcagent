@@ -1,0 +1,119 @@
+{
+  "schema_version": "death-review-evaluation-preparation-1.0",
+  "prepared_on": "2026-12-20",
+  "status": "prospective_synthetic_development_protocol",
+  "work_packages": [
+    "DR-06",
+    "DR-13",
+    "DR-14",
+    "DR-15",
+    "DR-16",
+    "DR-19",
+    "DR-20"
+  ],
+  "data_classification": "caller-declared-wholly-synthetic",
+  "fixture_path": "tests/fixtures/death-review/profile-cases.json",
+  "fixture_binding": "The evaluator requires an externally frozen canonical fixture fingerprint; equality verifies identity, not historical freeze timing. Retain the fixture Git blob and commit before execution.",
+  "reference_origin": "D3 scope fingerprints and expected visibility are derived through the existing API; event classes are authored development labels, not independent semantic validation.",
+  "partition": "development",
+  "grouping": "All current cases and variants share synthetic-death-review-authored-20261220. Repeated cases, source bytes and renderings are dependent; no held-out population or clinical independence is claimed.",
+  "eligibility": "Every case in the frozen manifest is planned; metadata admission failures reject the manifest and component failures remain explicit attempted slots.",
+  "methods": [
+    {
+      "id": "death_review_packet",
+      "api": "tools.death_review.assemble_death_review_packet",
+      "scope": "Existing source/chronology/concern contracts composed into a synthetic packet",
+      "planned_state": "ready"
+    },
+    {
+      "id": "source_d1_audit",
+      "api": "tools.faw08_d1_extraction.extract_case",
+      "scope": "One source per call; full-source development audit, not recipient/cutoff-scoped and never a packet input",
+      "planned_state": "ready"
+    },
+    {
+      "id": "regex",
+      "api": "tools.faw11_d4_comparison.regex_predictions",
+      "scope": "D3-projected D4 event classification",
+      "planned_state": "ready"
+    },
+    {
+      "id": "token_section_context",
+      "api": "tools.faw11_b1_evaluation.context_predictions",
+      "scope": "ConText-style lexical/section rules; no medspaCy execution claim",
+      "planned_state": "ready"
+    },
+    {
+      "id": "linear_classifier",
+      "planned_state": "unattempted",
+      "reason": "No separately frozen training pool or independent held-out family."
+    },
+    {
+      "id": "structured_generation",
+      "planned_state": "unattempted",
+      "reason": "No admitted exact model/runtime and no model execution in this increment."
+    },
+    {
+      "id": "independent_semantic_verifier",
+      "planned_state": "unattempted",
+      "reason": "Exact source replay and authored references do not provide independent semantic verification."
+    }
+  ],
+  "endpoints": {
+    "engineering_primary": "Per-case source-visible event and explicit-family-concern differences against the authored fixture reference; every missing and unexpected ID retained.",
+    "classification": "Every visible event has expected fixture label, prediction and explicit mismatch; report coverage and abstention separately.",
+    "all_attempts": "Retain every planned case and every D1 source. Invalid packets have null reference scores and count as unscored, never zero-error successes.",
+    "severe_error_dimensions": [
+      "invented_material_fact",
+      "wrong_case_source_version_or_actor",
+      "later_information_leakage",
+      "unsupported_temporal_precision",
+      "omitted_material_fact_or_family_concern",
+      "suppressed_conflicting_account",
+      "missing_record_promoted_to_absent_care",
+      "care_quality_promoted_to_causality_or_preventability",
+      "unauthorised_statutory_decision",
+      "invented_cultural_need_or_family_consultation",
+      "action_completion_promoted_to_patient_benefit"
+    ],
+    "severity_reference": "These are prospective patient-relevant error categories. Current exact-reference checks and boundary tests do not independently classify every semantic severe error.",
+    "primary_clinical_material_error_rate": null,
+    "clinical_risk_estimate": null,
+    "confidence_intervals": null
+  },
+  "holdout": {
+    "status": "not_created",
+    "sample_size": null,
+    "clinical_thresholds": null,
+    "useful_coverage_floor": null
+  },
+  "clinician_correction_burden": {
+    "status": "not_observed",
+    "observations": 0,
+    "active_review_seconds": null,
+    "corrections": null,
+    "future_fields": [
+      "reviewer_class",
+      "case_and_view_revision",
+      "measurement_method",
+      "active_and_elapsed_seconds",
+      "correction_category",
+      "source_support",
+      "materiality",
+      "accepted_output_revision"
+    ],
+    "limitation": "Agent review and developer debugging are engineering observations, not clinician time or patient benefit."
+  },
+  "stopping_rule": "Retain an invalid component result without automatic repair or retry; continue the other frozen cases. Do not declare qualification from a finite synthetic pass.",
+  "optional_comparison_gate": "Model, OCR or independent-model comparison requires an observed residual defect, matched permissible evidence, a prospectively frozen benefit criterion and appropriate existing data/runtime authority.",
+  "clinical_qualification": "none",
+  "operational_authority": false,
+  "local_dependencies": [
+    "Exact applicable CHHHS mortality/M&M instrument and approval/version.",
+    "Current controlled NSW screening instrument and applicable local workflow.",
+    "Incident-specific NSW/Queensland policy and specialty applicability.",
+    "Controlled-data use and clinical reviewer observations for any operational claim."
+  ],
+  "fixture_git_blob_sha1": "691dc75faa802a65533923c0940d1f429283d4ae",
+  "fixture_sha256": "afc0a3e57dc24a487c1bc33d36e44a5d89f1601cdce972ef71df7d50e58a1840"
+}

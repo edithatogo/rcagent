@@ -1,0 +1,143 @@
+{
+  "schema_version": "death-review-agent-review-1.0",
+  "review_id": "death-review-20261220-safety-privacy-initial",
+  "phase": "initial",
+  "role": "safety_privacy_engineering",
+  "reviewer": {
+    "class": "agent",
+    "task": "/root/policy_sources",
+    "exact_model_revision": null,
+    "exact_model_revision_status": "not_exposed",
+    "authored_inputs": [
+      "conductor/research/death-review/policy-watch-20261220.json",
+      "conductor/research/death-review/policy-watch-20261220.md"
+    ],
+    "independence": "Independent of implementation/schema/fixture/test authorship only; not an independent source-receipt review or human review."
+  },
+  "date": {
+    "local_date": "2026-12-20",
+    "timezone": "Australia/Brisbane",
+    "exact_review_timestamp": null
+  },
+  "repository": "edithatogo/rcagent",
+  "pull_request": 298,
+  "input_revision": {
+    "commit": "5d9ac5281feca89681e5174b285f12593e6e6853",
+    "tree": "0c0a419452d46d398e2921033ec2401ca251b088",
+    "commit_verification": "GitHub get_pr_info and fetch_commit at initial review",
+    "tree_verification": "Supplied by integrator; fetch_commit connector did not expose tree.",
+    "publication_state_observed": "draft_open_unmerged"
+  },
+  "receipt_provenance": {
+    "construction": "Durable serialization reconstructed from the retained initial review tool call and final response after functions store was unavailable on the follow-up turn.",
+    "original_review_reexecuted": false,
+    "prior_durable_blob": null,
+    "preserves_initial_disposition": true
+  },
+  "instructions": [
+    "Review synthetic-only boundary, D3 late-evidence projection, inert source instructions, cultural/family unknowns, action/statutory/causal distinctions and no admitted policy deadlines.",
+    "Use Ponytail full and the repository product guidelines, constraints, workflow and standing agent-review decisions.",
+    "No branch/ref changes or root-file edits; no clinical/privacy residual-risk authority."
+  ],
+  "reviewed_inputs": [
+    {
+      "path": "tools/death_review.py",
+      "git_blob": "b0337e5957b5d05581100d27b608d0740f4d2c37"
+    },
+    {
+      "path": "conductor/schemas/death-review-profile.schema.json",
+      "git_blob": "7471430b840d2461ca8ceb2664b875143d5aa935"
+    },
+    {
+      "path": "tests/test_death_review.py",
+      "git_blob": "7a903d8fd7299d9d813770eefdd9703d57067317"
+    },
+    {
+      "path": "tests/fixtures/death-review/profile-cases.json",
+      "git_blob": "691dc75faa802a65533923c0940d1f429283d4ae"
+    },
+    {
+      "path": "conductor/research/death-review/packet-contract.md",
+      "git_blob": "5e2eb8cb563b8bbb281d7b8da190822691c641a4"
+    },
+    {
+      "path": "tools/cognitive_autopsy_concerns.py",
+      "git_blob": "03ad93600dec08293210403bbf3845ae146d5722"
+    },
+    {
+      "path": "tools/faw10_d3_decision_view.py",
+      "git_blob": "b6bd187cbc81c3d42eb398fdd49a0bd5e7939623"
+    },
+    {
+      "path": "tools/interface_actions.py",
+      "git_blob": "2f0b24a730617b4368423ef9bd30070d6c3166f9"
+    },
+    {
+      "path": "conductor/research/death-review/sources.json",
+      "git_blob": "ab8c5f464b7932366435677ec9e274d38f4af01e"
+    },
+    {
+      "path": "conductor/research/death-review/policy-watch-20261220.json",
+      "git_blob": "6731c0b2bcf19fb09aa2efc4dfe08e3843450cc6"
+    },
+    {
+      "path": "conductor/research/death-review/policy-watch-20261220.md",
+      "git_blob": "a752f99fc675eb202ce1b714161eccec7ce89769"
+    }
+  ],
+  "method": "Read-only static control-flow, schema, fixture, regression and dependency inspection through GitHub at the exact ref; no test execution.",
+  "findings": [
+    {
+      "id": "SP-01",
+      "priority": "P2",
+      "status_at_review": "open",
+      "path": "tools/death_review.py",
+      "lines": [
+        183,
+        190
+      ],
+      "problem": "An empty caller topic inventory is labelled not_documented_in_permitted_view although an admitted source event can exist outside the caller's topic links.",
+      "consequence": "May misstate documentary absence for cultural/access needs, goals or other review topics.",
+      "smallest_fix": "Use no_caller_linked_evidence or not_supplied_in_profile; retain admitted D3 and outside-topic evidence; add one omission regression.",
+      "evidence_kind": "static_control_flow_not_executed_test"
+    },
+    {
+      "id": "SP-02",
+      "priority": "P2",
+      "status_at_review": "known_integrator_repair_pending",
+      "path": "tools/death_review.py",
+      "lines": [
+        116,
+        146
+      ],
+      "problem": "Runtime source projection reads only historical sources.json and cannot display the new dated current-watch observations or fingerprint.",
+      "consequence": "Generated packets cannot distinguish historical source status from later public observations; changed specialty/form observations are absent.",
+      "smallest_fix": "Add a separately fingerprinted dated watch projection with observation date and unresolved applicability; preserve historical identity and null deadline/decision.",
+      "evidence_kind": "static_control_flow_and_input_identity"
+    }
+  ],
+  "positive_static_observations": [
+    "D3 is the sole factual ingress; downstream topics and actions use the admitted event dictionary.",
+    "Unknown and late references emit opaque positional slots without excluded identifiers or content.",
+    "All visible D3 family concerns are retained despite caller inventory/topic omissions.",
+    "Four assessment channels remain requires_authorised_review with null findings; statutory_decisions remains empty.",
+    "Actions are schema-locked to proposed with unassessed effectiveness; shared transition_action remains the authority gate.",
+    "sanitize_export validates or raises; its safe return is value-preserving.",
+    "Source text is JSON data; the composer has no execution, network, model or command-dispatch path.",
+    "Inspected fixture text is original fictional development material with synthetic identifiers and dates."
+  ],
+  "execution": {
+    "reviewer_tests_run": 0,
+    "reviewer_test_pass_claim": false,
+    "status": "static_review_only",
+    "limitation": "Executor disconnections prevented local execution; exact-head actual focused/full receipts remained required."
+  },
+  "disagreement": "SP-01 rejects the empty-topic absence claim. SP-02 agrees with the integrator's already identified source freshness gap. No peer votes were inspected.",
+  "abstentions": [
+    "No independent attestation of this reviewer's policy receipts.",
+    "Evaluator implementation was outside the initial review increment.",
+    "No actual test-run attestation.",
+    "No clinical validation, cultural authority, legal applicability, operational approval or privacy residual-risk acceptance."
+  ],
+  "disposition": "request_changes"
+}
