@@ -1,0 +1,384 @@
+{
+  "abstentions": [
+    "No acceptance of historical execution authenticity beyond the retained receipts, frozen bytes and reproduced scoring.",
+    "No clinical, unseen/held-out, generator-family, topic, pretraining-contamination or recipient-availability qualification.",
+    "No conclusion of learned verifier benefit from the nine failed and five invalid neural attempts.",
+    "No passing overall gate, hosted receiving, merge, release or complete TC03-TC06 disposition while required evidence remains outstanding."
+  ],
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "considered_peer_findings": [
+    {
+      "finding": "Integer resource extrema lost precision through float conversion.",
+      "origin": "evidence-integrity reviewer",
+      "status": "resolved in reviewed implementation; acceptance endpoint probes also confirmed exact extrema"
+    },
+    {
+      "evidence": "The executed runner snapshot matches the original receipt; actual source/derived paths resolve outside the repository; the separate synthetic regression and 40-test GREEN are retained. No actual exposure observed.",
+      "finding": "The dataset runner could write derived text under a declared repository directory whose CSVs resolved externally.",
+      "origin": "safety/privacy reviewer",
+      "status": "resolved before this acceptance; the current runner resolves and rejects repository-contained source directories before output creation."
+    }
+  ],
+  "date_basis": "Australia/Brisbane",
+  "disagreement": {
+    "resolved": "Acceptance raised a distinct degenerate-quantile issue after the extrema repair; implementation reproduced the failure and repaired it. No unresolved source/report disagreement.",
+    "unresolved": []
+  },
+  "disposition": {
+    "gate_override": false,
+    "overall_receiving": "pending_complete_quality_gate_and_required_hosted_receiving",
+    "re_review_condition": "Any production code, recipe, frozen input, report, dataset summary or qualification-claim change requires delta review. Later truthful gate/panel metadata may be bound separately without implying this reviewer witnessed future execution.",
+    "source_and_report_scope": "accepted_at_identified_implementation_commit",
+    "unresolved_source_or_report_blockers": []
+  },
+  "findings": [
+    {
+      "id": "ACCEPTANCE-01",
+      "location": "tools/timeline_analysis.py::_quantile",
+      "regression_evidence": "evaluation/results/timeline-analysis-20261220/validation/red-quantile-precision.txt",
+      "resolution": "Return exact samples for singleton/equal-endpoint/exact-index quantiles and bound interpolated estimates by their observed endpoints.",
+      "severity": "medium",
+      "status": "resolved",
+      "summary": "Degenerate resource quantiles changed exact admitted integer observations through float conversion; the largest allowed singleton could be reported above its observed range.",
+      "verification": "The retained three-regression RED was inspected. Independent read-only probes at 2**53+1 and 2**63-1 now preserve exact singleton minimum, maximum, p50 and p95 and the failed-attempt state.",
+      "verification_tool_chunk": "ae47e8"
+    }
+  ],
+  "implementation_changed_file_inventory": {
+    "conductor/context-packs/temporal-dataset-admission-20261220.md": {
+      "bytes": 3991,
+      "sha256": "1c2c03cfde6a8a56a40fa4948d6f0cdd8eaa571afa66bdec8d6d69707e8bb676"
+    },
+    "conductor/context-packs/timeline-analysis-20261220.md": {
+      "bytes": 2803,
+      "sha256": "4cd0a6d9761338a27e613dec14456cb282fd6ee4335bccdd83b5e511d2986d7e"
+    },
+    "conductor/reconciliation/20261220-timeline-comparison.md": {
+      "bytes": 5109,
+      "sha256": "5573e19ada65d99b1159ee25b6e7e10ac1d241ac10bdbe65a36cf5a232853256"
+    },
+    "conductor/tracks/timeline-comparison_20261202/metadata.json": {
+      "bytes": 11292,
+      "sha256": "5b1b53179ba9687e037dfd85a9eff0ec3c3c6f3f163d065e9047c07475d77a62"
+    },
+    "conductor/tracks/timeline-comparison_20261202/plan.md": {
+      "bytes": 10514,
+      "sha256": "9ea00922c5c45bd7180d700ee45abd6963fdfa2a662b4269027a41d5636b9f62"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/README.md": {
+      "bytes": 11454,
+      "sha256": "7fde3dbf49b0d2b040ad0e719b6dcd7f4effb4ec16346e8dd51523f8906b5835"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/acquire-source.py": {
+      "bytes": 5108,
+      "sha256": "6e537ed2ee9c063f7895b5694d6144ec4b71484bd716a2e5574479c0152608b5"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/acquisition-attempt-1.json": {
+      "bytes": 1519,
+      "sha256": "55d724fd7a28dbb7102a1ee364cb1908ffd38418afaae2dce4099abd0c78c889"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/acquisition-plan.json": {
+      "bytes": 2224,
+      "sha256": "cd3eff04b12f65db9dfbec4af901334487fdae0f80eb33f5ab8611de246b0663"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/artifact-check-attempt-1.json": {
+      "bytes": 580,
+      "sha256": "b0ac275e7ffdeed83965c3bc224ecd45ad46a31ee220d66e8382c3951be509d1"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/artifact-check.json": {
+      "bytes": 555,
+      "sha256": "023dafae3fd7fa3381dd2354255970181f1cdd285c2d98bdc0296c365a6bb634"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/artifact-manifest.json": {
+      "bytes": 4682,
+      "sha256": "799d39a367538c4024ef1a374df33bb00e14ee77d27549a70683c5c2c48253d0"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/audit-attempt-1/execution.json": {
+      "bytes": 1523,
+      "sha256": "8c0069b07c05e65494f5db6d4b3da1c65c64ab8dcfdd8c3a51b57291bc17392f"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/audit-attempt-1/row-audit.jsonl.gz": {
+      "bytes": 2812997,
+      "sha256": "b73a43a9cf151f7d41f28c9385aaad4280f583b7dbcd6bc5c6db5a1fb6bfa3dd"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/audit-attempt-1/summary.json": {
+      "bytes": 2122,
+      "sha256": "751928e3793cde53562150902a1fe2cd7773222e85358923039a35954d44137f"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/audit-source-executed-01.py.txt": {
+      "bytes": 5093,
+      "sha256": "1f69cd2d76deed2dad98f6a9fdb7cffe699a001829fb8ee6849da3e8382c85d1"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/audit-source.py": {
+      "bytes": 5308,
+      "sha256": "6275d499527e4d269f788918e385b8029c56102b080e46b0586feb94477cacf2"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/connector-acquisition-attempt-2.json": {
+      "bytes": 3134,
+      "sha256": "4bbde100e2db4bbbc874ac50c286efe0e07bd6905ae9898d0b082e437af7fb5c"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/connector-acquisition-plan.json": {
+      "bytes": 1770,
+      "sha256": "2cb5e6ebf2b3e32a35f544321678a454fcc5c756612a1447a92b877036204e28"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/coverage-initial.json": {
+      "bytes": 708,
+      "sha256": "f7d3c915d404b3b3d86d7fcc1f20a2504a4f6143492d1661e7328a836a682efa"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/postrun-safety-repair.json": {
+      "bytes": 3660,
+      "sha256": "04dc3139b2a7ee015aeb117e7146ec116f968464bc72c2cf1b61c6d46520f53d"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/safety-boundary-red.json": {
+      "bytes": 3877,
+      "sha256": "dcffaecbafc242d90f306f97e58039aa39f7ae7f4159ef263c85c3ec4c1ec727"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/source-supplement.json": {
+      "bytes": 8328,
+      "sha256": "aac8653680dc7cabae222687a4c58bb0ba7ed1e0e1493ebea0f4eadcdb83f760"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/tdd-red.json": {
+      "bytes": 395,
+      "sha256": "4711246319ea369117dec57efba884536f90c0642aa6410eebc6a882ca8f04ee"
+    },
+    "evaluation/results/temporal-dataset-admission-20261220/validation-receipt.json": {
+      "bytes": 6162,
+      "sha256": "bf85964d5c9a3e30c36e9b5a04f01da8a36671488e1e9d916ecd5ec28cbb60ac"
+    },
+    "evaluation/results/timeline-analysis-20261220/README.md": {
+      "bytes": 9334,
+      "sha256": "d9dab7aa9d1bfccf06ebfe77618d346564be9a1bd6a07a841dc3f614dfb05807"
+    },
+    "evaluation/results/timeline-analysis-20261220/analyse.py": {
+      "bytes": 13597,
+      "sha256": "f8b5dca0e68a1154fba24b5d4a66916f536b84b275d774bf7a7767b1d0909a00"
+    },
+    "evaluation/results/timeline-analysis-20261220/analysis-plan.json": {
+      "bytes": 7687,
+      "sha256": "ed22d2775de762ca0eae8b825f8b957312c6187269c8d4b9a8cc014c1054442a"
+    },
+    "evaluation/results/timeline-analysis-20261220/observed/comparison.json": {
+      "bytes": 99662,
+      "sha256": "a4392ee0adae13ae687a28417b1894d4f0790c84e6520e2943d858fa019d4beb"
+    },
+    "evaluation/results/timeline-analysis-20261220/observed/receipt.json": {
+      "bytes": 7022,
+      "sha256": "ece5f334b577842278ec0a507162d926818294135489c3e3a292613426f4bf0f"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/analysis-execution-02.txt": {
+      "bytes": 131,
+      "sha256": "fd5a8eaef2671938310911fbf8e43bfca6eb70ea6350d33f4bd82ab11d17bf35"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/analysis-execution.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/full-validation-01.json": {
+      "bytes": 552,
+      "sha256": "bcd27d0828ae0626c0493b9c2dcb176ebd8ae5511c8456f0d73ee3af146fe661"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/full-validation-01.txt": {
+      "bytes": 813,
+      "sha256": "64b171ade7034cbc1aa3d498c4a736e4f0d461e83f2ed7c488fe24afe1d63d56"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/green-coverage.txt": {
+      "bytes": 1140,
+      "sha256": "13be8526a592b65fa1c214dbb032c5e19052ac31032858a1e66e66ccbc718e26"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/green-first-run.txt": {
+      "bytes": 99,
+      "sha256": "e806d0b8c00736a5750559d00623d1649fc8b7bfaeb3b6b6408b142cde41899a"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/green-initial.txt": {
+      "bytes": 63,
+      "sha256": "1c20d31a1d938012bf3458c1dff3e32f4ef5fade0c9272ad494cb7999ffd09a2"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/green-report-first.txt.gz": {
+      "bytes": 847,
+      "sha256": "bef441a74f3f045258063618de809caba3502aeb3627f31f61dc1c3e719f03cb"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/green-report-second.txt": {
+      "bytes": 456,
+      "sha256": "140e2eaf8b645c5d4bb97eead2f1ca98a9ec76bc7eb7fbcf2d9494bbb8f0eed4"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/install.txt": {
+      "bytes": 2351,
+      "sha256": "e8f51c32bdf3d7e1e780d4d9e515ff4a3169b1e4044b637a9425c05cb451ff82"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/log-storage.json": {
+      "bytes": 1259,
+      "sha256": "8bb673500ab1913e5693b8cf434820de38c98b2ecc4eb274d4e098fb75827cbf"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/red-integer-precision.txt": {
+      "bytes": 876,
+      "sha256": "3456a4de7b900a0bf69fc4fa01c7f798523a6be12dc5d977da279721762b4028"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/red-quantile-precision.txt": {
+      "bytes": 3464,
+      "sha256": "89602f9832bfba5027d2785cf3eb92a5f0324ed3d2a92e763065de96a0eb5575"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/red-report.txt.gz": {
+      "bytes": 1270,
+      "sha256": "63153e109cf9f32d47ffa758ab36bb2f97db546739724d8ca40236eba4796fa8"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/red-temporal-metrics.txt": {
+      "bytes": 2349,
+      "sha256": "cb89712856e908cca97b2404382b55453b0de250c2f2b539f2177e393a9bb232"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/red.txt": {
+      "bytes": 985,
+      "sha256": "a3db758b18f63f29bcc1cf7eef701f822b537ff0c214b39038b9ff59f72bdf34"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/runtime-recovery.txt": {
+      "bytes": 56,
+      "sha256": "a8aab088d3f55857a66125239385a8e2dc6226352d2450ce7ba34d30207aacb1"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/whole-repository-types-02.json": {
+      "bytes": 582,
+      "sha256": "4e1404de6b985ed7df23b2a36f8b1887eba1fd3903eee99ec84a67a0eb446765"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/whole-repository-types-02.txt.gz": {
+      "bytes": 508,
+      "sha256": "9ff9200b6a35c0a1e220dc729a950e6dadf10e446514e64f6043f710b410fdc4"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/whole-repository-types-03.json": {
+      "bytes": 581,
+      "sha256": "bda414374c9a0ee448e5a937559566d1733a27f23fe3d98f15fe052b12d152a3"
+    },
+    "evaluation/results/timeline-analysis-20261220/validation/whole-repository-types-03.txt": {
+      "bytes": 30,
+      "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+    },
+    "tests/test_temporal_dataset_admission.py": {
+      "bytes": 14561,
+      "sha256": "aba3b43fdf66484ff225a2cedec63218c5753f6d436759af862da4082b56e5a7"
+    },
+    "tests/test_timeline_analysis.py": {
+      "bytes": 11766,
+      "sha256": "2366599b9eebae66d8690c1a9c6e7c5e5d0840e29e4babe7fc56b83b6b79c205"
+    },
+    "tests/test_timeline_reanalysis_report.py": {
+      "bytes": 3372,
+      "sha256": "2e05056779318cc4c8fd3394411368f11d27e2b284505fda75f801988d78b199"
+    },
+    "tools/temporal_dataset_admission.py": {
+      "bytes": 12334,
+      "sha256": "06b839794a37325c43eb0063f9dcc86e692b3b4674829560cf99d48bf6d0587e"
+    },
+    "tools/timeline_analysis.py": {
+      "bytes": 16914,
+      "sha256": "69a0b1f4e8a60d3f87bf5c868d700e18ff297a3cf1352c3105489e33108ea29f"
+    }
+  },
+  "implementation_commit": "aa9e74a9c5cff54a7ffcf27832e440a13d6b7d32",
+  "implementation_tree": "16bdfc3afcf0eb0b87fbdb82df5757533a2e9680",
+  "independent_checks": [
+    {
+      "check": "Numerical and grouping counterexamples",
+      "details": "Adding an undefined-only family leaves the numerical interval unchanged while preserving declared-family counts. Overlapping template-prefix matches remain unresolved. Backward-role matching retains the original template family. Exact integer resource endpoints remain exact.",
+      "exit_code": 0,
+      "result": "pass",
+      "tool_chunk": "ae47e8"
+    },
+    {
+      "check": "Frozen report reconstruction",
+      "details": "Verified all 25 input/code identities, rebuilt the report entirely in memory, and matched serialized bytes exactly. All three comparator receipts match. The six consumed core files match base bytes.",
+      "exit_code": 0,
+      "report_sha256": "a4392ee0adae13ae687a28417b1894d4f0790c84e6520e2943d858fa019d4beb",
+      "result": "pass",
+      "tool_chunk": "c68b26"
+    },
+    {
+      "canonical_audit_sha256": "a2a2b00af3f1198d7ec745e4893faa72c8bfb53e9cfb8a217209e205665d6068",
+      "check": "External acquisition and retained CS1 artefacts",
+      "details": "Six external objects match recorded byte counts, Git object IDs and SHA256. Verified the opaque field allowlist, unique record IDs, partition/family/duplicate counts, cross-partition separation, producer/scorer digests and complete selected families. This inspected retained artefacts; it did not repeat the corpus audit or acquisition.",
+      "duplicate_test_inputs": 25,
+      "duplicate_train_inputs": 74,
+      "exit_code": 0,
+      "opaque_rows": 23120,
+      "result": "pass",
+      "selected_families": 4,
+      "selected_rows": 2040,
+      "source_bytes": 3727465,
+      "test_families": 16,
+      "test_rows": 6140,
+      "tool_chunk": "7c4343",
+      "train_families": 51,
+      "train_rows": 16980
+    },
+    {
+      "check": "Claims and work-package state",
+      "details": "Clock extraction, authored oracle reasoning, actual-neural oracle reasoning, gold-endpoint relation typing and document ingestion remain separate. All 72/42/42/18 relevant rows remain counted. One-family intervals are unavailable; MAVEN document intervals remain conditional development evidence. TC03/TC04/TC06 stay partial, TC05 open; clinical, retraction, material-error, correction-burden and frontier gaps remain explicit.",
+      "result": "pass"
+    },
+    {
+      "check": "Post-run repair and log preservation",
+      "details": "Current reader unchanged from audit; original executed runner snapshot retained separately from repair. All three deterministic gzip log archives reproduce their original byte lengths and SHA256. No negative log was edited to pass a gate.",
+      "result": "pass"
+    }
+  ],
+  "instructions": [
+    "Independently review acceptance correctness and user requirements for the TC03 source-admission and TC06 frozen-observation analysis increment.",
+    "Prioritise template/source grouping, duplicate and shared-source leakage, bootstrap weighting and direction, full attempt denominators, numerical resource precision and qualification boundaries.",
+    "Reuse existing D2/D3 and frozen comparators; reject held-out, clinical, independent-family, frontier-execution or whole-package completion claims unsupported by evidence.",
+    "Do not edit production code, invoke models, restart consumed studies, duplicate PR #289, merge or prune. The parent separately authorised writing this role record.",
+    "Bind review inputs to exact implementation revision and file hashes. Separate source/report acceptance from the overall receiving and quality gates.",
+    "Apply Ponytail full, AGENTS.md, CONSTRAINTS.md, the selected Track20 contract and the standing three-role engineering-agent review decisions."
+  ],
+  "issue": 227,
+  "recorded_at_utc": "2026-12-20T12:07:34.367406+00:00",
+  "repository": "edithatogo/rcagent",
+  "review_actions": {
+    "consumed_study_restarts": 0,
+    "corpus_audit_repetitions": 0,
+    "fresh_acquisitions": 0,
+    "integration_or_merge": false,
+    "model_calls": 0,
+    "paid_compute": false,
+    "production_edits": 0,
+    "statistical_fits": 0,
+    "writes": "This authorised review record only."
+  },
+  "reviewed_on": "2026-12-20",
+  "reviewer": {
+    "agent": "/root/acceptance_review",
+    "exact_model_revision": null,
+    "model_revision_status": "not exposed; no revision invented",
+    "panel_limit": "Separate engineering agent review, not independent human or clinical review. Same-model/shared-context correlated errors remain possible.",
+    "reviewer_class": "agent"
+  },
+  "role": "acceptance",
+  "schema_version": "timeline-engineering-role-review-1.0",
+  "scope": {
+    "accepted": "New source-admission/analysis implementations, their tests and recipes, retained acquisition/audit/report artefacts, and accurate bounded interpretation in the Track20 documents at the identified implementation commit.",
+    "changed_file_count": 56,
+    "excluded": [
+      "Independent authentication of historical model execution",
+      "Clinical annotation validity or patient-data authority",
+      "Sealed or unseen evaluation",
+      "Generator/topic/pretraining independence",
+      "New frontier or paid execution",
+      "Overall green validation or hosted receiving",
+      "Integration, merge and pruning"
+    ],
+    "frozen_consumed_core_files_checked_against_base": [
+      "tools/cognitive_autopsy_comparison.py",
+      "tools/evidence_core.py",
+      "tools/faw09_d2_timeline.py",
+      "tools/faw10_d3_decision_view.py",
+      "tools/json_shapes.py",
+      "tools/timeline_comparison.py"
+    ],
+    "historical_source_files_changed": false,
+    "inventory_semantics": "All changed files are hash-bound below. The substantive source, tests, recipes, reports, acquisition/audit receipts, safety repair and Track20 documents were inspected; remaining retained logs are evidence inventory, not a claim that every historical execution was witnessed."
+  },
+  "track": "timeline-comparison_20261202",
+  "validation_observed": {
+    "analysis_intermediate_coverage": "37-test intermediate GREEN at 96.40 percent retained; it is not relabelled as a final whole-suite result.",
+    "dataset_final_focused": "40 passing tests; 100 percent statement/branch coverage for reader, in postrun-safety-repair.json; repaired runner included in the regression.",
+    "earlier_gate_failures": "Initial full gate exit247 and 512MB type retry exit250 are retained; neither counts as a pass.",
+    "remaining_full_gate": "Still running at submission; no passing whole-gate claim. The implementation agent reported two intermediate coverage-input failures and a passing focused diagnosis; final gate evidence was not yet available to this reviewer.",
+    "report_focused": "Three report tests pass in green-report-second.txt.",
+    "whole_repository_types": "Exit0, zero errors/warnings/notes, unchanged strict scope and 1536MB runtime heap; receipt and log digests verified."
+  }
+}

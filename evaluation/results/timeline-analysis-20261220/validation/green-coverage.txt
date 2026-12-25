@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.6.0
+rootdir: /workspace/scratch/bafdbfd77386/rcagent
+configfile: pyproject.toml
+plugins: hypothesis-6.170.28, cov-7.1.0, gremlins-1.13.2
+collected 37 items
+
+tests/test_timeline_analysis.py .....................................    [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.11-final-0 _______________
+
+Name                         Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------
+tools/timeline_analysis.py     166      5     56      3    96%   27, 44-46, 107
+------------------------------------------------------------------------
+TOTAL                          166      5     56      3    96%
+Coverage JSON written to file /workspace/scratch/bafdbfd77386/timeline-analysis-coverage.json
+Required test coverage of 90.0% reached. Total coverage: 96.40%
+============================== 37 passed in 1.30s ==============================
