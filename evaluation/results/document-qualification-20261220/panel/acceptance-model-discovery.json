@@ -1,0 +1,139 @@
+{
+  "schema_version": "document-qualification-panel-model-metadata-review-1.0",
+  "role": "acceptance",
+  "reviewer": {
+    "class": "independent_ai_engineering_review_agent",
+    "task": "/root/independent_review",
+    "model_revision": null,
+    "model_revision_reason": "Exact served model revision is not exposed.",
+    "implementation_authorship": false
+  },
+  "date": "2026-12-20",
+  "date_basis": "client task date Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 294,
+  "input_blobs": {
+    "discovery": "e1c62665eca902fb42e05fca66fe685418cb4654",
+    "updated_register": "d762df0f477c91ffe1a345916cf5d125378e65cf",
+    "baseline_register": "fbcfff933cbeef8c0d6b8134ecde326df978864c"
+  },
+  "baseline_commit": "b620cdd787d1fcc155adaadb77152440faa2178f",
+  "register_path": "conductor/research/cognitive-autopsy/timeline-model-candidates.json",
+  "instructions": [
+    "Review field boundaries, licence evidence and training/evaluation overlap claims for the three metadata-only additions.",
+    "Independently read pinned publisher cards and repository metadata; do not download weights, execute models, introduce a runtime or promote qualification."
+  ],
+  "method": "Read all three complete publisher cards, exact-revision repository metadata and complete root file listings through the Hugging Face connector. Independently read the PaddleOCR-VL Apache licence file. Compared every pre-existing candidate object with the register at the baseline commit.",
+  "primary_checks": [
+    {
+      "candidate_id": "trocr_small_printed",
+      "repo_id": "microsoft/trocr-small-printed",
+      "revision": "04e994ab854b0089d4929f48c2b4dbe2ce78a340",
+      "card_uri": "hf://models/microsoft/trocr-small-printed@04e994ab854b0089d4929f48c2b4dbe2ce78a340/README.md",
+      "card_git_object_id": "3ead5472d081db3ed77e5e1d7d03369058c5a64e",
+      "card_bytes": 2836,
+      "complete_card_read": true,
+      "root_file_listing_complete": true,
+      "root_entries": 10,
+      "weight_metadata": {
+        "filename": "model.safetensors",
+        "size_bytes": 245839136,
+        "git_object_id": "f4089084547f17789079c32791d19b5a9466fec9",
+        "lfs": true,
+        "payload_acquired": false,
+        "payload_sha256": null
+      },
+      "parameter_metadata": {
+        "total": 61448832,
+        "parameters": {
+          "F32": 61448832
+        }
+      },
+      "licence_metadata": null
+    },
+    {
+      "candidate_id": "pp_doclayout_s",
+      "repo_id": "PaddlePaddle/PP-DocLayout-S",
+      "revision": "8ac289e66575bb9bba6e15c53719d8b15cc9b3b2",
+      "card_uri": "hf://models/PaddlePaddle/PP-DocLayout-S@8ac289e66575bb9bba6e15c53719d8b15cc9b3b2/README.md",
+      "card_git_object_id": "e08620abd7706f53567c6123596b02809e5a9b91",
+      "card_bytes": 7298,
+      "complete_card_read": true,
+      "root_file_listing_complete": true,
+      "root_entries": 6,
+      "weight_metadata": {
+        "filename": "inference.pdiparams",
+        "size_bytes": 4804904,
+        "git_object_id": "fb54fd635511c098a8a7eccc81a1dda5fd0baaea",
+        "lfs": true,
+        "payload_acquired": false,
+        "payload_sha256": null
+      },
+      "parameter_metadata": null,
+      "licence_metadata": "apache-2.0"
+    },
+    {
+      "candidate_id": "paddleocr_vl_16",
+      "repo_id": "PaddlePaddle/PaddleOCR-VL-1.6",
+      "revision": "806a2faf97cd343d5b5072a34f38bcb8dc3fe2be",
+      "card_uri": "hf://models/PaddlePaddle/PaddleOCR-VL-1.6@806a2faf97cd343d5b5072a34f38bcb8dc3fe2be/README.md",
+      "card_git_object_id": "58e9801f72ad5f992f0fc2e397ccf0fb014e5e5f",
+      "card_bytes": 21424,
+      "complete_card_read": true,
+      "root_file_listing_complete": true,
+      "root_entries": 20,
+      "weight_metadata": {
+        "filename": "model.safetensors",
+        "size_bytes": 1917255968,
+        "git_object_id": "04667d00268d801a65293c1041e0fa4ad2ef573b",
+        "lfs": true,
+        "payload_acquired": false,
+        "payload_sha256": null
+      },
+      "parameter_metadata": {
+        "total": 958588736,
+        "parameters": {
+          "BF16": 958588736
+        }
+      },
+      "licence_metadata": "apache-2.0"
+    }
+  ],
+  "register_delta": {
+    "old_blob": "fbcfff933cbeef8c0d6b8134ecde326df978864c",
+    "old_count": 16,
+    "new_count": 19,
+    "changedExisting": [],
+    "missingExisting": [],
+    "old_qualified": [],
+    "new_qualified": []
+  },
+  "findings": [],
+  "observations": [
+    "All sixteen pre-existing candidate objects are unchanged; exactly three candidate objects are added and qualified_model_ids remains empty.",
+    "TrOCR's pinned card describes SROIE fine-tuning and single text-line OCR. Its card/API provide no licence field and its complete root listing has no licence file. The weight-rights hold is appropriately retained rather than borrowing a code licence.",
+    "PP-DocLayout-S carries an Apache-2.0 publisher-card declaration. Its 4,804,904-byte weight-file size is recorded as metadata, not parameters, resident memory or device feasibility. The self-built 23-category corpus does not establish absence of overlap with external benchmarks.",
+    "PaddleOCR-VL-1.6 has Apache-2.0 card metadata and an explicit licence file at Git object 0491a00e80b424eb709078b57e35d8b83ffee985. Its Transformers element-recognition/spotting example and page-level pipeline remain separate; the inherited 1.5 wording in the card is acknowledged.",
+    "Parameter counts and dtypes agree with pinned Hub metadata. LFS Git object identities are not presented as payload SHA256 checksums; payload checksums and measured device metrics remain null.",
+    "Publisher benchmark scores are not treated as matched local comparisons or uncontaminated evaluation. Training overlap remains unknown and model execution requires a demonstrated residual and separately admitted data/runtime.",
+    "The added candidates do not change the existing visual-retrieval pin or replace a frozen identity with the observed newer PaddleOCR version."
+  ],
+  "disposition": "ACCEPT_METADATA_ONLY_ADDITIONS",
+  "qualification_effect": "No supported model, runtime, device, clinical capability or dataset is added.",
+  "disagreement": {
+    "with_implementation_owner": "No unresolved factual or scope discrepancy identified in the three additions.",
+    "peer_reviews_seen": false
+  },
+  "abstentions": [
+    "No weight payload, tokenizer/config closure, remote model code or runtime execution was reviewed.",
+    "No independent inference, latency, memory, accuracy, training-overlap audit or model ranking was performed.",
+    "Publisher licence declarations are recorded evidence; this review does not expand them into a general legal assurance."
+  ],
+  "correlated_error_limits": [
+    "Publisher cards and Hub metadata are not independent empirical observations of training or performance.",
+    "The reviewer shares task context and may share a model family with authors; this is not independent human review."
+  ],
+  "model_calls": 0,
+  "weights_downloaded": false,
+  "paid_services_used": false
+}

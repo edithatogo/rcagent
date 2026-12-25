@@ -1,0 +1,31 @@
+[
+  {
+    "command": [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "test/accimap-qualification.test.mjs"
+    ],
+    "exit_code": 0,
+    "log": "quality-artifacts/accimap-20261220/node-final-0.log"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "check:browser"
+    ],
+    "exit_code": 0,
+    "log": "quality-artifacts/accimap-20261220/node-final-1.log"
+  },
+  {
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "--list"
+    ],
+    "exit_code": 0,
+    "log": "quality-artifacts/accimap-20261220/node-final-2.log"
+  }
+]

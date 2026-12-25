@@ -1,0 +1,21 @@
+......................................................                   [100%]
+=============================== warnings summary ===============================
+../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                 Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------
+tools/cognitive_autopsy_scoring.py     296     12    112     12    94%   33, 53, 64, 70, 77, 89, 171, 194, 217, 220, 234, 520
+--------------------------------------------------------------------------------
+TOTAL                                  296     12    112     12    94%
+Coverage JSON written to file /tmp/caw-scoring-final-coverage.json
+Required test coverage of 90.0% reached. Total coverage: 94.12%
+54 passed, 1 warning in 1.69s

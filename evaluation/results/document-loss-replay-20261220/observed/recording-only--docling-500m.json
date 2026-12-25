@@ -1,0 +1,970 @@
+{
+  "case_id": "recording-only",
+  "arm": "docling-500m",
+  "reference_field": "cases[2].reference_text",
+  "reference_sha256": "004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+  "reference_bytes": 112,
+  "retained_raw_text_sha256": "7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+  "historical_paragraph_source": {
+    "id": "docling-500m-paragraph",
+    "version": 1,
+    "case_id": "recording-only",
+    "state": "present",
+    "content": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+    "fingerprint": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8"
+  },
+  "historical_paragraph_is_replay_input": false,
+  "extraction_status": "completed",
+  "comparison": {
+    "schema_version": "document-information-loss-1.0",
+    "case_id": "recording-only",
+    "privacy_mode": "generated-synthetic-only",
+    "reference": {
+      "sha256": "004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+      "bytes": 112,
+      "text": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+      "d1": {
+        "schema_version": "faw08-d1-case-1.0",
+        "case_id": "recording-only",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "source_admission": "verified-full-source-witnesses-not-observations",
+        "sources": [
+          {
+            "case_id": "recording-only",
+            "source_id": "reference",
+            "version": 1,
+            "state": "present",
+            "sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+            "bytes": 112
+          }
+        ],
+        "observations": [],
+        "observation_count": 0,
+        "no_supported_observation": true
+      }
+    },
+    "derived": {
+      "sha256": "7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+      "bytes": 112,
+      "text": "[Clinician D] performed \"review\";\nrecorded at 2026-12-13T10:20:00Z;\navailable to [RN E] at 2026-12-13T10:30:00Z.",
+      "d1": {
+        "schema_version": "faw08-d1-case-1.0",
+        "case_id": "recording-only",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "source_admission": "verified-full-source-witnesses-not-observations",
+        "sources": [
+          {
+            "case_id": "recording-only",
+            "source_id": "derived",
+            "version": 1,
+            "state": "present",
+            "sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+            "bytes": 112
+          }
+        ],
+        "observations": [],
+        "observation_count": 0,
+        "no_supported_observation": true
+      }
+    },
+    "extraction_status": "completed",
+    "downstream_status": "parsed",
+    "downstream_error": null,
+    "features": {
+      "date": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "clock": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "quantity_value": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "unit": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "polarity": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "attribution": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "observations": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      },
+      "contexts": {
+        "reference": 0,
+        "derived": 0,
+        "retained": 0,
+        "lost": 0,
+        "introduced": 0,
+        "retention_fraction": null
+      }
+    },
+    "reading_order_preserved": null,
+    "reading_order_basis": "unchanged_D1_context_signatures",
+    "reading_order_unavailable_reason": "no_reference_contexts",
+    "chronology": {
+      "status": "no_reference_pairs",
+      "reference_pairs": 0,
+      "retained_pairs": 0,
+      "lost_pairs": 0,
+      "unscorable_pairs": 0,
+      "introduced_pairs": 0,
+      "certainty_changes": 0,
+      "reference_linkage": {
+        "schema_version": "timeline-linkage-1.0",
+        "case_id": "recording-only",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "rule_version": "synthetic-clause-linkage-1.0",
+        "status": "partial",
+        "source_line_count": 1,
+        "recognised_claim_count": 1,
+        "segments": [
+          {
+            "status": "partial",
+            "event_id": "event-0001",
+            "evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "event-0001:segment",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 112,
+              "text": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+              "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+              "verified": true
+            },
+            "reasons": [
+              "missing_event_clock"
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "event_id": "event-0001",
+            "actor": "[Clinician D]",
+            "assertion": "affirmed",
+            "action": "review",
+            "evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "event-0001:event",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 112,
+              "text": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+              "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+              "verified": true
+            },
+            "actor_evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "event-0001:actor",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 13,
+              "text": "[Clinician D]",
+              "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+              "verified": true
+            },
+            "action_evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "event-0001:action",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 25,
+              "end_byte": 31,
+              "text": "review",
+              "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+              "verified": true
+            },
+            "assertion_evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "event-0001:assertion",
+              "source_id": "reference",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 14,
+              "end_byte": 23,
+              "text": "performed",
+              "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+              "verified": true
+            },
+            "clock_links": [
+              {
+                "clock_id": "event-0001:clock-0",
+                "kind": "recording",
+                "recipient_id": null,
+                "time_evidence": {
+                  "case_id": "recording-only",
+                  "evidence_id": "event-0001:time-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 46,
+                  "end_byte": 66,
+                  "text": "2026-12-13T10:20:00Z",
+                  "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+                  "verified": true
+                },
+                "clause_evidence": {
+                  "case_id": "recording-only",
+                  "evidence_id": "event-0001:role-0",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 34,
+                  "end_byte": 66,
+                  "text": "recorded at 2026-12-13T10:20:00Z",
+                  "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+                  "verified": true
+                },
+                "recipient_evidence": null,
+                "normalisation": {
+                  "status": "resolved",
+                  "reason": null,
+                  "windows": [
+                    {
+                      "local_start": "2026-12-13T10:20:00",
+                      "local_end": "2026-12-13T10:20:00",
+                      "utc_start": "2026-12-13T10:20:00Z",
+                      "utc_end": "2026-12-13T10:20:00Z",
+                      "precision": "second",
+                      "timezone": "Z"
+                    }
+                  ]
+                }
+              },
+              {
+                "clock_id": "event-0001:clock-1",
+                "kind": "availability",
+                "recipient_id": "[RN E]",
+                "time_evidence": {
+                  "case_id": "recording-only",
+                  "evidence_id": "event-0001:time-1",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 91,
+                  "end_byte": 111,
+                  "text": "2026-12-13T10:30:00Z",
+                  "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+                  "verified": true
+                },
+                "clause_evidence": {
+                  "case_id": "recording-only",
+                  "evidence_id": "event-0001:role-1",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 68,
+                  "end_byte": 111,
+                  "text": "available to [RN E] at 2026-12-13T10:30:00Z",
+                  "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+                  "verified": true
+                },
+                "recipient_evidence": {
+                  "case_id": "recording-only",
+                  "evidence_id": "event-0001:recipient-1",
+                  "source_id": "reference",
+                  "source_version": 1,
+                  "coordinate_system": "utf8-byte",
+                  "start_byte": 81,
+                  "end_byte": 87,
+                  "text": "[RN E]",
+                  "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+                  "verified": true
+                },
+                "normalisation": {
+                  "status": "resolved",
+                  "reason": null,
+                  "windows": [
+                    {
+                      "local_start": "2026-12-13T10:30:00",
+                      "local_end": "2026-12-13T10:30:00",
+                      "utc_start": "2026-12-13T10:30:00Z",
+                      "utc_end": "2026-12-13T10:30:00Z",
+                      "precision": "second",
+                      "timezone": "Z"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "d2_input": {
+          "case_id": "recording-only",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "reference",
+              "version": 1,
+              "case_id": "recording-only",
+              "state": "present",
+              "content": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+              "fingerprint": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8"
+            }
+          ],
+          "recipients": [
+            "[RN E]"
+          ],
+          "events": [
+            {
+              "id": "event-0001",
+              "evidence": {
+                "case_id": "recording-only",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 112,
+                "text": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+                "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8"
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-0001:clock-0",
+              "event_id": "event-0001",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "recording-only",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 46,
+                "end_byte": 66,
+                "text": "2026-12-13T10:20:00Z",
+                "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8"
+              }
+            },
+            {
+              "id": "event-0001:clock-1",
+              "event_id": "event-0001",
+              "kind": "availability",
+              "recipient_id": "[RN E]",
+              "evidence": {
+                "case_id": "recording-only",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 91,
+                "end_byte": 111,
+                "text": "2026-12-13T10:30:00Z",
+                "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "timeline": {
+          "schema_version": "faw09-d2-case-1.0",
+          "case_id": "recording-only",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "linkage_basis": "caller-declared-synthetic-annotations",
+          "rule_version": "faw09-d2-rules-1.0",
+          "source_admission": "verified-full-source-witnesses-not-events",
+          "sources": [
+            {
+              "case_id": "recording-only",
+              "source_id": "reference",
+              "version": 1,
+              "state": "present",
+              "sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+              "bytes": 112
+            }
+          ],
+          "recipients": [
+            "[RN E]"
+          ],
+          "events": [
+            {
+              "id": "event-0001",
+              "binding_id": "sha256:b45143ee0a3ff53e77f8625528012624bfecebdad7cfe01a8549ab05fefd1c64",
+              "evidence": {
+                "case_id": "recording-only",
+                "evidence_id": "events:event-0001",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 112,
+                "text": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+                "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+                "verified": true
+              },
+              "assertion": {
+                "text": "[Clinician D] performed \"review\"; recorded at 2026-12-13T10:20:00Z; available to [RN E] at 2026-12-13T10:30:00Z.",
+                "actor": null,
+                "subject": null,
+                "polarity": "not_interpreted"
+              },
+              "event_time": {
+                "assertion_ids": [],
+                "active_assertion_ids": [],
+                "status": "unknown",
+                "reasons": [
+                  "no_assertion"
+                ],
+                "disagreement": false,
+                "windows": null
+              },
+              "recording_time": {
+                "assertion_ids": [
+                  "event-0001:clock-0"
+                ],
+                "active_assertion_ids": [
+                  "event-0001:clock-0"
+                ],
+                "status": "known",
+                "reasons": [],
+                "disagreement": false,
+                "windows": [
+                  {
+                    "start": "2026-12-13T10:20:00Z",
+                    "end": "2026-12-13T10:20:00Z"
+                  }
+                ]
+              },
+              "availability": [
+                {
+                  "recipient_id": "[RN E]",
+                  "clock": {
+                    "assertion_ids": [
+                      "event-0001:clock-1"
+                    ],
+                    "active_assertion_ids": [
+                      "event-0001:clock-1"
+                    ],
+                    "status": "known",
+                    "reasons": [],
+                    "disagreement": false,
+                    "windows": [
+                      {
+                        "start": "2026-12-13T10:30:00Z",
+                        "end": "2026-12-13T10:30:00Z"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "clock_assertions": [
+            {
+              "id": "event-0001:clock-0",
+              "binding_id": "sha256:5de7433775a5f584abe884aca41aa493d32a25295c347faa8d3dcbead181a986",
+              "event_id": "event-0001",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "recording-only",
+                "evidence_id": "clocks:event-0001:clock-0",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 46,
+                "end_byte": 66,
+                "text": "2026-12-13T10:20:00Z",
+                "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+                "verified": true
+              },
+              "interpretation": {
+                "status": "resolved",
+                "reason": null,
+                "windows": [
+                  {
+                    "local_start": "2026-12-13T10:20:00",
+                    "local_end": "2026-12-13T10:20:00",
+                    "utc_start": "2026-12-13T10:20:00Z",
+                    "utc_end": "2026-12-13T10:20:00Z",
+                    "precision": "second",
+                    "timezone": "Z"
+                  }
+                ]
+              },
+              "active": true,
+              "superseded_by": []
+            },
+            {
+              "id": "event-0001:clock-1",
+              "binding_id": "sha256:7d46d8663f603ddda34fbcb8c9ea2c51bea5339e8dc8dfcb810f91749500c0bd",
+              "event_id": "event-0001",
+              "kind": "availability",
+              "recipient_id": "[RN E]",
+              "evidence": {
+                "case_id": "recording-only",
+                "evidence_id": "clocks:event-0001:clock-1",
+                "source_id": "reference",
+                "source_version": 1,
+                "coordinate_system": "utf8-byte",
+                "start_byte": 91,
+                "end_byte": 111,
+                "text": "2026-12-13T10:30:00Z",
+                "source_sha256": "sha256:004735b7dbfa9946f48d1b9c7db924cc9587852765445638c63a36e1258e9cd8",
+                "verified": true
+              },
+              "interpretation": {
+                "status": "resolved",
+                "reason": null,
+                "windows": [
+                  {
+                    "local_start": "2026-12-13T10:30:00",
+                    "local_end": "2026-12-13T10:30:00",
+                    "utc_start": "2026-12-13T10:30:00Z",
+                    "utc_end": "2026-12-13T10:30:00Z",
+                    "precision": "second",
+                    "timezone": "Z"
+                  }
+                ]
+              },
+              "active": true,
+              "superseded_by": []
+            }
+          ],
+          "relations": [],
+          "amendments": [],
+          "edges": [],
+          "pairs": [],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [
+            "event-0001"
+          ],
+          "display_order_is_temporal_evidence": false,
+          "event_count": 1
+        },
+        "d2_input_provenance": {
+          "origin": "caller-declared-adapter-output",
+          "adapter_rule_version": "synthetic-clause-linkage-1.0",
+          "input_fingerprint": "sha256:a93d8476bd174ef86012dd7bddf7d6198fbee0793b3e67eed2805fe42089b94b",
+          "semantic_validation": "not-established"
+        },
+        "limitations": [
+          "Invented controlled clauses only; visible development tests are not qualification.",
+          "A recognised assertion is not verified occurrence, reading or understanding.",
+          "Unsupported text is abstention, not evidence that no event occurred.",
+          "No coreference, source reconciliation, causal inference or duration extraction.",
+          "D2 clock windows describe uncertainty about instants, not activity duration."
+        ]
+      },
+      "derived_linkage": {
+        "schema_version": "timeline-linkage-1.0",
+        "case_id": "recording-only",
+        "permitted_view": "synthetic-timeline-linkage-only",
+        "rule_version": "synthetic-clause-linkage-1.0",
+        "status": "abstained",
+        "source_line_count": 3,
+        "recognised_claim_count": 0,
+        "segments": [
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "event-0001:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 34,
+              "text": "[Clinician D] performed \"review\";\n",
+              "source_sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "event-0002:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 34,
+              "end_byte": 68,
+              "text": "recorded at 2026-12-13T10:20:00Z;\n",
+              "source_sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          },
+          {
+            "status": "abstained",
+            "event_id": null,
+            "evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "event-0003:segment",
+              "source_id": "derived",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 68,
+              "end_byte": 112,
+              "text": "available to [RN E] at 2026-12-13T10:30:00Z.",
+              "source_sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+              "verified": true
+            },
+            "reasons": [
+              "unsupported_clause"
+            ]
+          }
+        ],
+        "annotations": [],
+        "d2_input": {
+          "case_id": "recording-only",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "derived",
+              "version": 1,
+              "case_id": "recording-only",
+              "state": "present",
+              "content": "[Clinician D] performed \"review\";\nrecorded at 2026-12-13T10:20:00Z;\navailable to [RN E] at 2026-12-13T10:30:00Z.",
+              "fingerprint": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed"
+            }
+          ],
+          "recipients": [],
+          "events": [],
+          "clocks": [],
+          "relations": [],
+          "amendments": []
+        },
+        "timeline": {
+          "schema_version": "faw09-d2-case-1.0",
+          "case_id": "recording-only",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "linkage_basis": "caller-declared-synthetic-annotations",
+          "rule_version": "faw09-d2-rules-1.0",
+          "source_admission": "verified-full-source-witnesses-not-events",
+          "sources": [
+            {
+              "case_id": "recording-only",
+              "source_id": "derived",
+              "version": 1,
+              "state": "present",
+              "sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+              "bytes": 112
+            }
+          ],
+          "recipients": [],
+          "events": [],
+          "clock_assertions": [],
+          "relations": [],
+          "amendments": [],
+          "edges": [],
+          "pairs": [],
+          "consistency": {
+            "status": "consistent",
+            "cycle_event_ids": [],
+            "infeasible_event_ids": []
+          },
+          "display_order": [],
+          "display_order_is_temporal_evidence": false,
+          "event_count": 0
+        },
+        "d2_input_provenance": {
+          "origin": "caller-declared-adapter-output",
+          "adapter_rule_version": "synthetic-clause-linkage-1.0",
+          "input_fingerprint": "sha256:12a7cd6e7241b419e03f98f6e1319e8a9f6f5cc419c8f4b280d91a862df1210a",
+          "semantic_validation": "not-established"
+        },
+        "limitations": [
+          "Invented controlled clauses only; visible development tests are not qualification.",
+          "A recognised assertion is not verified occurrence, reading or understanding.",
+          "Unsupported text is abstention, not evidence that no event occurred.",
+          "No coreference, source reconciliation, causal inference or duration extraction.",
+          "D2 clock windows describe uncertainty about instants, not activity duration."
+        ]
+      },
+      "display_order_used_as_chronology": false
+    },
+    "text_fidelity": {
+      "exact": false,
+      "reference_characters": 112,
+      "derived_characters": 112,
+      "normalisation": "none"
+    },
+    "clinical_accuracy_established": false,
+    "limitations": [
+      "Reference-parser retention, not authored clinical gold or clinical accuracy.",
+      "D1 lexical uncertainty and unsupported observations remain explicit.",
+      "Contexts preserve local co-occurrence; they do not assemble clinical events.",
+      "Reading order is not event chronology; D2 is used only for supported clauses.",
+      "No field alignment is guessed and duplicate event identities are unscorable.",
+      "No original-document rendering, transcription, runtime or model is authenticated."
+    ],
+    "result_fingerprint": "sha256:e6fbe1ae68cc0a1c42b1360002cc05cbed5ed8a8083aa22c4aa18d8f33c5e255"
+  },
+  "acquisition_error": null,
+  "scoring_error": null,
+  "scoring_seconds": 0.0008419920000051206,
+  "provenance": {
+    "export_sha256": "d2641b0e710acddfcc0e3e1539a48fe0416ae4ceedd9c5275ffc784629c4e52c",
+    "raw_doclang_sha256": "a44a91b9c3c7bf42671127fbdf64ae5f59e2abcc17d9399d8870cb518fdac555",
+    "infer_receipt_sha256": "e4f965752b93398de50905c792857613c63a728ebdb8a869bb9d40d1526b6930",
+    "post_receipt_sha256": "1195ad570f641f26092915d6b547a79541a3ae6e1e30986943543ec25022ea55",
+    "profile": {
+      "schema_version": "doclang-projection-profile-1.0",
+      "case_id": "recording-only",
+      "privacy_mode": "generated-synthetic-only",
+      "transform": "full-page-resize-no-crop-padding-rotation",
+      "source_width_px": 1024,
+      "source_height_px": 1024,
+      "doclang_resolution": 512,
+      "document_sha256": "4ff94024b3f0d63c1a25c5db22cbfb574fa70b92b3dcf41a68ed99465ae68b06",
+      "page_sha256": "2d5dbc2b687390dbeb973204f1f9ab1ba9d9c849a87cc79df6830d0a31d98fe0",
+      "export_sha256": "d2641b0e710acddfcc0e3e1539a48fe0416ae4ceedd9c5275ffc784629c4e52c"
+    },
+    "projection": {
+      "schema_version": "doclang-projection-1.0",
+      "status": "synthetic_quantised_projection_checked",
+      "profile_fingerprint": "sha256:7c8473721d2d1baf6b2e22d268de836472bd6d3401c6f064f7459cecf6ef8e05",
+      "export_sha256": "d2641b0e710acddfcc0e3e1539a48fe0416ae4ceedd9c5275ffc784629c4e52c",
+      "derived_text": "[Clinician D] performed \"review\";\nrecorded at 2026-12-13T10:20:00Z;\navailable to [RN E] at 2026-12-13T10:30:00Z.",
+      "items_in_body_order": [
+        {
+          "source_ref": "#/texts/0",
+          "doclang_bbox": [
+            17.0,
+            24.0,
+            120.0,
+            29.0
+          ],
+          "source_bbox": [
+            34,
+            48,
+            240,
+            58
+          ],
+          "start_byte": 0,
+          "end_byte": 33
+        },
+        {
+          "source_ref": "#/texts/1",
+          "doclang_bbox": [
+            17.0,
+            31.0,
+            127.0,
+            36.0
+          ],
+          "source_bbox": [
+            34,
+            62,
+            254,
+            72
+          ],
+          "start_byte": 34,
+          "end_byte": 67
+        },
+        {
+          "source_ref": "#/texts/2",
+          "doclang_bbox": [
+            17.0,
+            38.0,
+            158.0,
+            43.0
+          ],
+          "source_bbox": [
+            34,
+            76,
+            316,
+            86
+          ],
+          "start_byte": 68,
+          "end_byte": 112
+        }
+      ],
+      "grounding": {
+        "schema_version": "document-grounding-1.0",
+        "status": "synthetic_bindings_checked",
+        "case_id": "recording-only",
+        "permitted_view": "synthetic-document-grounding-only",
+        "mapping_origin": "caller-declared-synthetic-annotations",
+        "coordinate_system": "top-left-pixels-half-open",
+        "transform": "identity",
+        "document": {
+          "id": "original-document",
+          "version": 1,
+          "sha256": "sha256:4ff94024b3f0d63c1a25c5db22cbfb574fa70b92b3dcf41a68ed99465ae68b06",
+          "bytes": 807
+        },
+        "derived_source": {
+          "case_id": "recording-only",
+          "source_id": "doclang-derived-text",
+          "version": 1,
+          "state": "present",
+          "sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+          "bytes": 112
+        },
+        "pages": [
+          {
+            "id": "page-1",
+            "number": 1,
+            "width_px": 1024,
+            "height_px": 1024,
+            "sha256": "sha256:2d5dbc2b687390dbeb973204f1f9ab1ba9d9c849a87cc79df6830d0a31d98fe0",
+            "bytes": 34391
+          }
+        ],
+        "blocks": [
+          {
+            "id": "doclang-block-1",
+            "page_id": "page-1",
+            "bbox": [
+              34,
+              48,
+              240,
+              58
+            ],
+            "evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "doclang-span-1",
+              "source_id": "doclang-derived-text",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 33,
+              "text": "[Clinician D] performed \"review\";",
+              "source_sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+              "verified": true
+            }
+          },
+          {
+            "id": "doclang-block-2",
+            "page_id": "page-1",
+            "bbox": [
+              34,
+              62,
+              254,
+              72
+            ],
+            "evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "doclang-span-2",
+              "source_id": "doclang-derived-text",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 34,
+              "end_byte": 67,
+              "text": "recorded at 2026-12-13T10:20:00Z;",
+              "source_sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+              "verified": true
+            }
+          },
+          {
+            "id": "doclang-block-3",
+            "page_id": "page-1",
+            "bbox": [
+              34,
+              76,
+              316,
+              86
+            ],
+            "evidence": {
+              "case_id": "recording-only",
+              "evidence_id": "doclang-span-3",
+              "source_id": "doclang-derived-text",
+              "source_version": 1,
+              "coordinate_system": "utf8-byte",
+              "start_byte": 68,
+              "end_byte": 112,
+              "text": "available to [RN E] at 2026-12-13T10:30:00Z.",
+              "source_sha256": "sha256:7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+              "verified": true
+            }
+          }
+        ],
+        "original_byte_identity_verified": true,
+        "page_byte_identity_verified": true,
+        "derived_span_identity_verified": true,
+        "rendering_verified": false,
+        "image_dimensions_verified": false,
+        "transcription_verified": false,
+        "semantic_alignment_verified": false,
+        "reading_order_verified": false,
+        "document_coverage_verified": false,
+        "extraction_executed": false,
+        "model_executed": false,
+        "clinical_qualification": "none",
+        "result_fingerprint": "sha256:277ec823982c0317f14afa4df599bf83eefc3fdbd9d1bc7d37ffdb4e4b69b907"
+      },
+      "source_dimensions_verified": false,
+      "processor_transform_executed": false,
+      "prequantised_geometry_recovered": false,
+      "model_execution_observed": false,
+      "clinical_qualification": "none",
+      "result_fingerprint": "sha256:46d48789612e76156bce71fce841905b47e4311154e057188dcf264c63422fe0"
+    },
+    "source_attempt_id": "infer-recording-only",
+    "post_attempt_id": "post-recording-only"
+  },
+  "admission_projection_seconds": 0.0006984700000884914,
+  "source_id_mapping": {
+    "evaluator_reference": "reference",
+    "literal_origin": "cases[2].reference_text",
+    "evaluator_derived": "derived",
+    "historical_source_id": "docling-500m-paragraph",
+    "historical_source_is_different_text_view": true
+  },
+  "derived_witness": {
+    "path": "recording-only--docling-500m.txt",
+    "bytes": 112,
+    "sha256": "7934e96aaa07361136bafee2229e9c118370a6ab894f95b669cc75386a38a1ed",
+    "git_blob_sha": "966909f8396fabe9db6f7307f30cb9a33a65db41"
+  }
+}

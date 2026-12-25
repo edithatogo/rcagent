@@ -1,0 +1,2338 @@
+F.F.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF              [100%]
+=================================== FAILURES ===================================
+_______________ test_label_changes_preserve_topology_and_inputs ________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/tmp/rcagent-document-baseline-d67809c/tests/test_accimap.py", line 451, in test_label_changes_preserve_topology_and_inputs
+  |     def test_label_changes_preserve_topology_and_inputs(text: str) -> None:
+  |                    ^^^
+  | hypothesis.errors.FlakyFailure: Hypothesis test_label_changes_preserve_topology_and_inputs(text="𬇙¡Ë'\x0bIß¸\x85m¢§\U00082a96") produces unreliable results: Failed on the first call but did not on a subsequent one (1 sub-exception)
+  | Failing test case: test_label_changes_preserve_topology_and_inputs(
+  |     text="𬇙¡Ë'\x0bIß¸\x85m¢§\U00082a96",
+  | )
+  | Unreliable test timings! On an initial run, this test took 306.84ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 73.06 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/tmp/rcagent-document-baseline-d67809c/tests/test_accimap.py", line 451, in test_label_changes_preserve_topology_and_inputs
+    |     def test_label_changes_preserve_topology_and_inputs(text: str) -> None:
+    |                    ^^^^^^^
+    |   File "/workspace/scratch/8cc474556c72/rcagent/.venv/lib/python3.12/site-packages/hypothesis/core.py", line 1045, in test
+    |     raise DeadlineExceeded(
+    | hypothesis.errors.DeadlineExceeded: Test took 306.84ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+    +------------------------------------
+____________ test_unresolved_evidence_never_produces_a_valid_graph _____________
+  + Exception Group Traceback (most recent call last):
+  |   File "/tmp/rcagent-document-baseline-d67809c/tests/test_accimap.py", line 476, in test_unresolved_evidence_never_produces_a_valid_graph
+  |     def test_unresolved_evidence_never_produces_a_valid_graph(suffix: str) -> None:
+  |                    ^^^
+  | hypothesis.errors.FlakyFailure: Hypothesis test_unresolved_evidence_never_produces_a_valid_graph(suffix='else') produces unreliable results: Failed on the first call but did not on a subsequent one (1 sub-exception)
+  | Failing test case: test_unresolved_evidence_never_produces_a_valid_graph(
+  |     suffix='else',
+  | )
+  | Unreliable test timings! On an initial run, this test took 356.79ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 57.91 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/tmp/rcagent-document-baseline-d67809c/tests/test_accimap.py", line 476, in test_unresolved_evidence_never_produces_a_valid_graph
+    |     def test_unresolved_evidence_never_produces_a_valid_graph(suffix: str) -> None:
+    |                    ^^^^^^^^^
+    |   File "/workspace/scratch/8cc474556c72/rcagent/.venv/lib/python3.12/site-packages/hypothesis/core.py", line 1045, in test
+    |     raise DeadlineExceeded(
+    | hypothesis.errors.DeadlineExceeded: Test took 356.79ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+    +------------------------------------
+__________ test_colab_preflight_is_manual_opt_in_and_credential_free ___________
+
+    def test_colab_preflight_is_manual_opt_in_and_credential_free() -> None:
+        workflow = _workflow("colab-qualification-preflight.yml")
+        assert workflow["on"] == {"workflow_dispatch": None}
+        assert workflow["permissions"] == {"contents": "read"}
+        job = _job(workflow, "preflight")
+        assert job["if"] == (
+            "github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/master' && "
+            "github.event_name == 'workflow_dispatch' && github.run_attempt == 1 && "
+            "vars.COLAB_PREFLIGHT_ENABLED == 'true'"
+        )
+        assert job["timeout-minutes"] == 8
+        assert "permissions" not in job
+        assert workflow["concurrency"] == {
+            "group": "optional-colab-qualification-preflight",
+            "cancel-in-progress": False,
+        }
+        steps = _pinned_steps(job)
+>       assert len(steps) == 4
+E       assert 3 == 4
+E        +  where 3 = len([{'name': 'Checkout reviewed public qualification source', 'uses': 'actions/checkout@3d3c42e5aac5ba805825da76410c18127...NNER_TEMP" PYTHONNOUSERSITE=1 \\\n    timeout --kill-after=10s 180s python -B "fork-qualification/$suite" -v\ndone\n'}])
+
+tests/test_maintenance_workflows.py:61: AssertionError
+___ test_maintenance_plan_reuses_pinned_central_code_without_write_authority ___
+
+    def test_maintenance_plan_reuses_pinned_central_code_without_write_authority() -> None:
+        workflow = _workflow("pr-integration-plan.yml")
+        assert workflow["on"] == {
+            "schedule": [{"cron": "17 */6 * * *"}],
+            "workflow_dispatch": None,
+            "push": {"branches": ["master"]},
+        }
+        assert workflow["permissions"] == {"contents": "read"}
+        job = _job(workflow, "plan")
+        assert job["if"] == (
+            "github.repository == 'edithatogo/rcagent' && github.ref == 'refs/heads/master' && "
+            "github.event.repository.default_branch == 'master'"
+        )
+        assert job["permissions"] == {
+            "contents": "read",
+            "pull-requests": "read",
+            "checks": "read",
+            "statuses": "read",
+        }
+        assert job["timeout-minutes"] == 10
+        assert workflow["concurrency"] == {
+            "group": "pr-integration-plan",
+            "cancel-in-progress": False,
+        }
+        steps = _pinned_steps(job)
+>       assert len(steps) == 7
+E       AssertionError: assert 6 == 7
+E        +  where 6 = len([{'name': 'Checkout central deterministic planner', 'uses': 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1...tempt }}', 'path': '${{ runner.temp }}/pr-integration-plan.json', 'retention-days': 30, 'if-no-files-found': 'error'}}])
+
+tests/test_maintenance_workflows.py:120: AssertionError
+_______ test_primary_uses_exact_selected_request_and_persists_candidate ________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_primary_uses_exact_select0'), PosixPath('/tmp/pytest-of-agent/pytest-1...st-18/test_primary_uses_exact_select0'), PosixPath('/tmp/pytest-of-agent/pytest-18/test_primary_uses_exact_select0'))])
+
+    def test_primary_uses_exact_selected_request_and_persists_candidate(
+        synthetic: PrimaryFixture,
+    ) -> None:
+        _root, receipt, calls, processes, plan, checks = synthetic
+        result = run(synthetic)
+>       assert result["status"] == "primary_session_captured"
+E       AssertionError: assert 'session_failed' == 'primary_session_captured'
+E         
+E         - primary_session_captured
+E         + session_failed
+
+tests/test_prospective_primary_session.py:134: AssertionError
+_________ test_postflight_failure_retains_raw_capture[identity-drift] __________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_postflight_failure_retain0'), PosixPath('/tmp/pytest-of-agent/pytest-1...56":"7066d4d7a2a6605d894b817f435ced887eaef9d01e7362476be78d1041d21249"},"version":"native-runner-candidate-v1"}}'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60851c49b0>
+failure = ValueError('drift')
+
+    @pytest.mark.parametrize(
+        "failure",
+        [ValueError("drift"), ImportError("missing dependency"), KeyboardInterrupt(), SystemExit()],
+        ids=["identity-drift", "missing-package", "interrupt", "exit"],
+    )
+    def test_postflight_failure_retains_raw_capture(
+        synthetic: PrimaryFixture, monkeypatch: pytest.MonkeyPatch, failure: BaseException
+    ) -> None:
+        _, receipt, _, _, plan, _ = synthetic
+        count = 0
+    
+        def verify(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: str,
+            argument_5: Path,
+            argument_6: Path,
+            /,
+        ) -> Plan:
+            nonlocal count
+            count += 1
+            if count == 3:
+                raise failure
+            return plan
+    
+        monkeypatch.setattr(primary.gate, "verify_execution_plan", verify)
+        result = run(synthetic)
+>       assert result["error"] == "primary_postflight_failed"
+E       AssertionError: assert 'worker_ended...re_completion' == 'primary_postflight_failed'
+E         
+E         - primary_postflight_failed
+E         + worker_ended_before_completion
+
+tests/test_prospective_primary_session.py:237: AssertionError
+_________ test_postflight_failure_retains_raw_capture[missing-package] _________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_postflight_failure_retain1'), PosixPath('/tmp/pytest-of-agent/pytest-1...56":"7066d4d7a2a6605d894b817f435ced887eaef9d01e7362476be78d1041d21249"},"version":"native-runner-candidate-v1"}}'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60851c5580>
+failure = ImportError('missing dependency')
+
+    @pytest.mark.parametrize(
+        "failure",
+        [ValueError("drift"), ImportError("missing dependency"), KeyboardInterrupt(), SystemExit()],
+        ids=["identity-drift", "missing-package", "interrupt", "exit"],
+    )
+    def test_postflight_failure_retains_raw_capture(
+        synthetic: PrimaryFixture, monkeypatch: pytest.MonkeyPatch, failure: BaseException
+    ) -> None:
+        _, receipt, _, _, plan, _ = synthetic
+        count = 0
+    
+        def verify(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: str,
+            argument_5: Path,
+            argument_6: Path,
+            /,
+        ) -> Plan:
+            nonlocal count
+            count += 1
+            if count == 3:
+                raise failure
+            return plan
+    
+        monkeypatch.setattr(primary.gate, "verify_execution_plan", verify)
+        result = run(synthetic)
+>       assert result["error"] == "primary_postflight_failed"
+E       AssertionError: assert 'worker_ended...re_completion' == 'primary_postflight_failed'
+E         
+E         - primary_postflight_failed
+E         + worker_ended_before_completion
+
+tests/test_prospective_primary_session.py:237: AssertionError
+____________ test_postflight_failure_retains_raw_capture[interrupt] ____________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_postflight_failure_retain2'), PosixPath('/tmp/pytest-of-agent/pytest-1...56":"7066d4d7a2a6605d894b817f435ced887eaef9d01e7362476be78d1041d21249"},"version":"native-runner-candidate-v1"}}'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085339460>
+failure = KeyboardInterrupt()
+
+    @pytest.mark.parametrize(
+        "failure",
+        [ValueError("drift"), ImportError("missing dependency"), KeyboardInterrupt(), SystemExit()],
+        ids=["identity-drift", "missing-package", "interrupt", "exit"],
+    )
+    def test_postflight_failure_retains_raw_capture(
+        synthetic: PrimaryFixture, monkeypatch: pytest.MonkeyPatch, failure: BaseException
+    ) -> None:
+        _, receipt, _, _, plan, _ = synthetic
+        count = 0
+    
+        def verify(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: str,
+            argument_5: Path,
+            argument_6: Path,
+            /,
+        ) -> Plan:
+            nonlocal count
+            count += 1
+            if count == 3:
+                raise failure
+            return plan
+    
+        monkeypatch.setattr(primary.gate, "verify_execution_plan", verify)
+        result = run(synthetic)
+>       assert result["error"] == "primary_postflight_failed"
+E       AssertionError: assert 'worker_ended...re_completion' == 'primary_postflight_failed'
+E         
+E         - primary_postflight_failed
+E         + worker_ended_before_completion
+
+tests/test_prospective_primary_session.py:237: AssertionError
+______________ test_postflight_failure_retains_raw_capture[exit] _______________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_postflight_failure_retain3'), PosixPath('/tmp/pytest-of-agent/pytest-1...56":"7066d4d7a2a6605d894b817f435ced887eaef9d01e7362476be78d1041d21249"},"version":"native-runner-candidate-v1"}}'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085356db0>
+failure = SystemExit()
+
+    @pytest.mark.parametrize(
+        "failure",
+        [ValueError("drift"), ImportError("missing dependency"), KeyboardInterrupt(), SystemExit()],
+        ids=["identity-drift", "missing-package", "interrupt", "exit"],
+    )
+    def test_postflight_failure_retains_raw_capture(
+        synthetic: PrimaryFixture, monkeypatch: pytest.MonkeyPatch, failure: BaseException
+    ) -> None:
+        _, receipt, _, _, plan, _ = synthetic
+        count = 0
+    
+        def verify(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: str,
+            argument_5: Path,
+            argument_6: Path,
+            /,
+        ) -> Plan:
+            nonlocal count
+            count += 1
+            if count == 3:
+                raise failure
+            return plan
+    
+        monkeypatch.setattr(primary.gate, "verify_execution_plan", verify)
+        result = run(synthetic)
+>       assert result["error"] == "primary_postflight_failed"
+E       AssertionError: assert 'worker_ended...re_completion' == 'primary_postflight_failed'
+E         
+E         - primary_postflight_failed
+E         + worker_ended_before_completion
+
+tests/test_prospective_primary_session.py:237: AssertionError
+___________ test_primary_failure_never_masks_http_or_cleanup_failure ___________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_primary_failure_never_mas0'), PosixPath('/tmp/pytest-of-agent/pytest-1...56":"7066d4d7a2a6605d894b817f435ced887eaef9d01e7362476be78d1041d21249"},"version":"native-runner-candidate-v1"}}'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60853567e0>
+
+    def test_primary_failure_never_masks_http_or_cleanup_failure(
+        synthetic: PrimaryFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        _, receipt, _, _, plan, _ = synthetic
+        capture: HttpCapture = primary.session.transport.capture
+    
+        def failed_http(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(capture(*args, **kwargs))
+            if args[2] == "/completion":
+                value["status"] = "transport_failed"
+            return value
+    
+        monkeypatch.setattr(primary.session.transport, "capture", failed_http)
+        count = 0
+    
+        def verify(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: str,
+            argument_5: Path,
+            argument_6: Path,
+            /,
+        ) -> Plan:
+            nonlocal count
+            count += 1
+            if count == 3:
+                raise ValueError("postflight")
+            return plan
+    
+        monkeypatch.setattr(primary.gate, "verify_execution_plan", verify)
+        result = run(synthetic)
+>       assert result["error"] == "completion_transport_failed"
+E       AssertionError: assert 'worker_ended...re_completion' == 'completion_transport_failed'
+E         
+E         - completion_transport_failed
+E         + worker_ended_before_completion
+
+tests/test_prospective_primary_session.py:285: AssertionError
+_____________ test_http_failure_with_successful_gate_stays_failed ______________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_http_failure_with_success0'), PosixPath('/tmp/pytest-of-agent/pytest-1...st-18/test_http_failure_with_success0'), PosixPath('/tmp/pytest-of-agent/pytest-18/test_http_failure_with_success0'))])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60850333b0>
+
+    def test_http_failure_with_successful_gate_stays_failed(
+        synthetic: PrimaryFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        capture: HttpCapture = primary.session.transport.capture
+    
+        def failed(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            result = mapping(capture(*args, **kwargs))
+            if args[2] == "/completion":
+                result["status"] = "transport_failed"
+            return result
+    
+        monkeypatch.setattr(primary.session.transport, "capture", failed)
+        result = run(synthetic)
+>       assert result["error"] == "completion_transport_failed"
+E       AssertionError: assert 'worker_ended...re_completion' == 'completion_transport_failed'
+E         
+E         - completion_transport_failed
+E         + worker_ended_before_completion
+
+tests/test_prospective_primary_session.py:323: AssertionError
+__________ test_cleanup_failure_and_postflight_failure_both_retained ___________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_cleanup_failure_and_postf0'), PosixPath('/tmp/pytest-of-agent/pytest-1...56":"7066d4d7a2a6605d894b817f435ced887eaef9d01e7362476be78d1041d21249"},"version":"native-runner-candidate-v1"}}'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f608535ad20>
+
+    def test_cleanup_failure_and_postflight_failure_both_retained(
+        synthetic: PrimaryFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        _, receipt, _, _, plan, _ = synthetic
+    
+        def fail_cleanup(*args: object) -> None:
+            raise OSError("synthetic cleanup failure")
+    
+        monkeypatch.setattr(primary.session, "remove_owned_path", fail_cleanup)
+        count = 0
+    
+        def verify(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: str,
+            argument_5: Path,
+            argument_6: Path,
+            /,
+        ) -> Plan:
+            nonlocal count
+            count += 1
+            if count == 3:
+                raise ValueError("synthetic postflight failure")
+            return plan
+    
+        monkeypatch.setattr(primary.gate, "verify_execution_plan", verify)
+        result = run(synthetic)
+        try:
+>           assert result["error"] == "postflight_failed"
+E           AssertionError: assert 'worker_ended...re_completion' == 'postflight_failed'
+E             
+E             - postflight_failed
+E             + worker_ended_before_completion
+
+tests/test_prospective_primary_session.py:358: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_cleanup_failure_and_postf0'), PosixPath('/tmp/pytest-of-agent/pytest-1...56":"7066d4d7a2a6605d894b817f435ced887eaef9d01e7362476be78d1041d21249"},"version":"native-runner-candidate-v1"}}'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f608535ad20>
+
+    def test_cleanup_failure_and_postflight_failure_both_retained(
+        synthetic: PrimaryFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        _, receipt, _, _, plan, _ = synthetic
+    
+        def fail_cleanup(*args: object) -> None:
+            raise OSError("synthetic cleanup failure")
+    
+        monkeypatch.setattr(primary.session, "remove_owned_path", fail_cleanup)
+        count = 0
+    
+        def verify(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: str,
+            argument_5: Path,
+            argument_6: Path,
+            /,
+        ) -> Plan:
+            nonlocal count
+            count += 1
+            if count == 3:
+                raise ValueError("synthetic postflight failure")
+            return plan
+    
+        monkeypatch.setattr(primary.gate, "verify_execution_plan", verify)
+        result = run(synthetic)
+        try:
+            assert result["error"] == "postflight_failed"
+            assert result["primary_postflight_error"] == "primary_postflight_failed"
+            assert "socket_resources_preserved" in sequence(result["cleanup_errors"])
+            assert result["worker_joined"]
+            assert mapping(result["process"])["reaped"]
+            assert json.loads(receipt.read_bytes()) == result
+        finally:
+            socket_path = Path(text_value(result["socket_path"]))
+>           socket_path.unlink()
+
+tests/test_prospective_primary_session.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/rca-session-wb35tj6s/server.sock'), missing_ok = False
+
+    def unlink(self, missing_ok=False):
+        """
+        Remove this file or link.
+        If the path is a directory, use rmdir() instead.
+        """
+        try:
+>           os.unlink(self)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/rca-session-wb35tj6s/server.sock'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1342: FileNotFoundError
+___________ test_real_guarded_git_child_http_and_decoder_composition ___________
+
+gate_fixture = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_real_guarded_git_child_ht0'), PosixPath('/tmp/pytest-of-agent/pytest-1...439'}, {'path': 'prompt.txt', 'sha256': '5c312de7b6c1e606f24ea47f08f87e9ce6d45a848123593284498cc2c06ed823'}, ...], ...)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60853593a0>
+
+    def test_real_guarded_git_child_http_and_decoder_composition(
+        gate_fixture: GateFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Only eligibility/profile/environment/import-origin are synthetic boundaries."""
+        if os.name != "posix":
+            pytest.skip("Real synthetic Unix child composition")
+        root, path, value, _, _, _, _, admission = gate_fixture
+        source, review = commit_review(gate_fixture)
+        monkeypatch.setattr(primary.gate.freeze, "git_bytes", REAL_GIT)
+        monkeypatch.setattr(primary.gate.freeze, "committed_files", REAL_FILES)
+        admission["profile_sha256"] = mapping(value["condition"])["profile_sha256"]
+        monkeypatch.setattr(primary.session, "_blocked", False)
+        monkeypatch.setattr(primary.session, "source_pins", lambda: {"synthetic": "a" * 64})
+        monkeypatch.setattr(
+            primary.session.profile, "profile_digest", lambda: admission["profile_sha256"]
+        )
+        monkeypatch.setattr(
+            primary.session.profile,
+            "profile_environment",
+            lambda: {"PATH": "/usr/bin:/bin", "LANG": "C"},
+        )
+    
+        def loaded_images(raw: bytes) -> list[str]:
+            return ["/synthetic/server"]
+    
+        monkeypatch.setattr(primary.session.profile, "verify_loaded_images", loaded_images)
+        body = mapping(response())
+        body["model"] = admission["model_id"]
+        body["content"] = "Synthetic exact content\r\n"
+        raw_body = json.dumps(body).encode()
+        script = """
+    import os, signal, socket, sys
+    def stop(signum, frame):
+        raise SystemExit(0)
+    signal.signal(signal.SIGTERM, stop)
+    sys.stderr.write('dyld[%d]: <12345678-1234-1234-1234-123456789ABC> /synthetic/server\\n' % os.getpid())
+    sys.stderr.flush()
+    listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    listener.bind(sys.argv[1])
+    listener.listen(2)
+    while True:
+        connection, _ = listener.accept()
+        with connection:
+            data = b''
+            while b'\\r\\n\\r\\n' not in data:
+                data += connection.recv(4096)
+            header, received = data.split(b'\\r\\n\\r\\n', 1)
+            length = 0
+            for line in header.split(b'\\r\\n')[1:]:
+                if line.lower().startswith(b'content-length:'):
+                    length = int(line.split(b':', 1)[1])
+            while len(received) < length:
+                received += connection.recv(4096)
+            payload = b'{"status":"ok"}' if header.startswith(b'GET /health ') else bytes.fromhex(sys.argv[2])
+            connection.sendall(b'HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nContent-Length: ' + str(len(payload)).encode() + b'\\r\\nConnection: close\\r\\n\\r\\n' + payload)
+    """
+    
+        def arguments(admission: object, socket_path: Path) -> list[str]:
+            return [sys.executable, "-c", script, str(socket_path), raw_body.hex()]
+    
+        monkeypatch.setattr(primary.session, "fixed_server_arguments", arguments)
+        receipt = root / "synthetic-primary-receipt.json"
+        result = mapping(
+            primary.run_primary(
+                path,
+                pin(path),
+                text_value(sequence(value["expected_slots"])[0]),
+                review,
+                root,
+                root / "synthetic-cache",
+                receipt,
+            )
+        )
+>       assert result["status"] == "primary_session_captured"
+E       AssertionError: assert 'session_failed' == 'primary_session_captured'
+E         
+E         - primary_session_captured
+E         + session_failed
+
+tests/test_prospective_primary_session.py:454: AssertionError
+____________________ test_fixed_session_reserved_and_locked ____________________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_fixed_session_reserved_an0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+
+    def test_fixed_session_reserved_and_locked(synthetic: SessionFixture) -> None:
+        root, receipt, calls, processes, _ = synthetic
+        result = run_session(root, receipt)
+>       assert result["status"] == "session_captured"
+E       AssertionError: assert 'session_failed' == 'session_captured'
+E         
+E         - session_captured
+E         + session_failed
+
+tests/test_prospective_server_session.py:225: AssertionError
+_____________ test_health_attempt_budget_stops_without_completion ______________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_health_attempt_budget_sto0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085358f20>
+
+    def test_health_attempt_budget_stops_without_completion(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def loading(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            value.update(status="transport_failed", http_status=503)
+            return value
+    
+        monkeypatch.setattr(session, "HEALTH_ATTEMPTS", 1)
+        monkeypatch.setattr(session.transport, "capture", loading)
+        result = run_session(root, receipt)
+>       assert result["error"] == "health_attempts_exhausted"
+E       AssertionError: assert 'worker_ended...re_completion' == 'health_attempts_exhausted'
+E         
+E         - health_attempts_exhausted
+E         + worker_ended_before_completion
+
+tests/test_prospective_server_session.py:294: AssertionError
+__________ test_interrupted_health_keeps_failure_after_worker_cleanup __________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_interrupted_health_keeps_0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f608506d520>
+
+    def test_interrupted_health_keeps_failure_after_worker_cleanup(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, _, _, _ = synthetic
+    
+        def interrupted(*args: object, **kwargs: object) -> None:
+            raise KeyboardInterrupt
+    
+        monkeypatch.setattr(session.transport, "capture", interrupted)
+        result = run_session(root, receipt)
+>       assert result["error"] == "session_interrupted"
+E       AssertionError: assert 'worker_ended...re_completion' == 'session_interrupted'
+E         
+E         - session_interrupted
+E         + worker_ended_before_completion
+
+tests/test_prospective_server_session.py:312: AssertionError
+________ test_bad_health_cannot_be_replaced_by_later_success[duplicate] ________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_bad_health_cannot_be_repl0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f608506c5f0>
+damage = 'duplicate'
+
+    @pytest.mark.parametrize("damage", ["duplicate", "malformed", "status", "oversize", "http"])
+    def test_bad_health_cannot_be_replaced_by_later_success(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch, damage: str
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            raw = {
+                "duplicate": b'{"status":"bad","status":"ok"}',
+                "malformed": b"{",
+                "status": b'{"status":"wrong"}',
+                "oversize": b" " * 4097,
+                "http": b'{"error":"bad"}',
+            }[damage]
+            value.update(
+                body_base64=base64.b64encode(raw).decode(),
+                body_bytes=len(raw),
+                body_sha256=hashlib.sha256(raw).hexdigest(),
+            )
+            if damage == "http":
+                value.update(status="transport_failed", http_status=500)
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+        result = run_session(root, receipt)
+        assert result["status"] == "session_failed"
+>       assert len(calls) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_prospective_server_session.py:357: AssertionError
+________ test_bad_health_cannot_be_replaced_by_later_success[malformed] ________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_bad_health_cannot_be_repl1'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085356480>
+damage = 'malformed'
+
+    @pytest.mark.parametrize("damage", ["duplicate", "malformed", "status", "oversize", "http"])
+    def test_bad_health_cannot_be_replaced_by_later_success(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch, damage: str
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            raw = {
+                "duplicate": b'{"status":"bad","status":"ok"}',
+                "malformed": b"{",
+                "status": b'{"status":"wrong"}',
+                "oversize": b" " * 4097,
+                "http": b'{"error":"bad"}',
+            }[damage]
+            value.update(
+                body_base64=base64.b64encode(raw).decode(),
+                body_bytes=len(raw),
+                body_sha256=hashlib.sha256(raw).hexdigest(),
+            )
+            if damage == "http":
+                value.update(status="transport_failed", http_status=500)
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+        result = run_session(root, receipt)
+        assert result["status"] == "session_failed"
+>       assert len(calls) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_prospective_server_session.py:357: AssertionError
+_________ test_bad_health_cannot_be_replaced_by_later_success[status] __________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_bad_health_cannot_be_repl2'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085359c40>
+damage = 'status'
+
+    @pytest.mark.parametrize("damage", ["duplicate", "malformed", "status", "oversize", "http"])
+    def test_bad_health_cannot_be_replaced_by_later_success(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch, damage: str
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            raw = {
+                "duplicate": b'{"status":"bad","status":"ok"}',
+                "malformed": b"{",
+                "status": b'{"status":"wrong"}',
+                "oversize": b" " * 4097,
+                "http": b'{"error":"bad"}',
+            }[damage]
+            value.update(
+                body_base64=base64.b64encode(raw).decode(),
+                body_bytes=len(raw),
+                body_sha256=hashlib.sha256(raw).hexdigest(),
+            )
+            if damage == "http":
+                value.update(status="transport_failed", http_status=500)
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+        result = run_session(root, receipt)
+        assert result["status"] == "session_failed"
+>       assert len(calls) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_prospective_server_session.py:357: AssertionError
+________ test_bad_health_cannot_be_replaced_by_later_success[oversize] _________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_bad_health_cannot_be_repl3'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f608535b290>
+damage = 'oversize'
+
+    @pytest.mark.parametrize("damage", ["duplicate", "malformed", "status", "oversize", "http"])
+    def test_bad_health_cannot_be_replaced_by_later_success(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch, damage: str
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            raw = {
+                "duplicate": b'{"status":"bad","status":"ok"}',
+                "malformed": b"{",
+                "status": b'{"status":"wrong"}',
+                "oversize": b" " * 4097,
+                "http": b'{"error":"bad"}',
+            }[damage]
+            value.update(
+                body_base64=base64.b64encode(raw).decode(),
+                body_bytes=len(raw),
+                body_sha256=hashlib.sha256(raw).hexdigest(),
+            )
+            if damage == "http":
+                value.update(status="transport_failed", http_status=500)
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+        result = run_session(root, receipt)
+        assert result["status"] == "session_failed"
+>       assert len(calls) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_prospective_server_session.py:357: AssertionError
+__________ test_bad_health_cannot_be_replaced_by_later_success[http] ___________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_bad_health_cannot_be_repl4'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085358680>
+damage = 'http'
+
+    @pytest.mark.parametrize("damage", ["duplicate", "malformed", "status", "oversize", "http"])
+    def test_bad_health_cannot_be_replaced_by_later_success(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch, damage: str
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            raw = {
+                "duplicate": b'{"status":"bad","status":"ok"}',
+                "malformed": b"{",
+                "status": b'{"status":"wrong"}',
+                "oversize": b" " * 4097,
+                "http": b'{"error":"bad"}',
+            }[damage]
+            value.update(
+                body_base64=base64.b64encode(raw).decode(),
+                body_bytes=len(raw),
+                body_sha256=hashlib.sha256(raw).hexdigest(),
+            )
+            if damage == "http":
+                value.update(status="transport_failed", http_status=500)
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+        result = run_session(root, receipt)
+        assert result["status"] == "session_failed"
+>       assert len(calls) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_prospective_server_session.py:357: AssertionError
+__________________ test_loading_health_retries_on_same_socket __________________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_loading_health_retries_on0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085359df0>
+
+    def test_loading_health_retries_on_same_socket(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            if len(calls) == 1:
+                value.update(status="transport_failed", http_status=503)
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+>       assert run_session(root, receipt)["status"] == "session_captured"
+E       AssertionError: assert 'session_failed' == 'session_captured'
+E         
+E         - session_captured
+E         + session_failed
+
+tests/test_prospective_server_session.py:382: AssertionError
+___________ test_completion_failure_is_not_erased_by_successful_stop ___________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_completion_failure_is_not0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6086075bb0>
+
+    def test_completion_failure_is_not_erased_by_successful_stop(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, _, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            path: Path, method: str, route: str, body: bytes, **kwargs: Unpack[HttpOptions]
+        ) -> ObjectMap:
+            value = mapping(original(path, method, route, body, **kwargs))
+            if route == "/completion":
+                value.update(status="transport_failed", http_status=500)
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+        result = run_session(root, receipt)
+>       assert result["error"] == "completion_transport_failed"
+E       AssertionError: assert 'worker_ended...re_completion' == 'completion_transport_failed'
+E         
+E         - completion_transport_failed
+E         + worker_ended_before_completion
+
+tests/test_prospective_server_session.py:402: AssertionError
+______ test_socket_replacement_between_health_and_completion_is_rejected _______
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_socket_replacement_betwee0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6086b6c6b0>
+
+    def test_socket_replacement_between_health_and_completion_is_rejected(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+>       replacement = unix_socket()
+                      ^^^^^^^^^^^^^
+
+tests/test_prospective_server_session.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_prospective_server_session.py:94: in unix_socket
+    return socket.socket(family, socket.SOCK_STREAM)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_______________ test_real_synthetic_child_http_and_graceful_stop _______________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_real_synthetic_child_http0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085144b90>
+
+    def test_real_synthetic_child_http_and_graceful_stop(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Profile/eligibility and decoder remain labelled fixtures, while process,
+        # worker, HTTP framing, Unix socket and TERM-drain composition execute for real.
+        root, receipt, _, _, _ = synthetic
+        # The fixture patched module globals; restore functions from explicitly saved
+        # unpatched references below rather than importing those patched attributes.
+        monkeypatch.setattr(session.process, "capture_child", REAL_CAPTURE_CHILD)
+        monkeypatch.setattr(session.transport, "capture", REAL_HTTP_CAPTURE)
+        script = """import os,signal,socket,sys
+    path=sys.argv[1]
+    print('dyld[%s]: <12345678-1234-1234-1234-123456789ABC> /synthetic/server'%os.getpid(),file=sys.stderr,flush=True)
+    def stop(*args): raise SystemExit(0)
+    signal.signal(signal.SIGTERM,stop)
+    with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as listener:
+     listener.bind(path); listener.listen(2)
+     while True:
+      conn,_=listener.accept()
+      with conn:
+       request=b''
+       while b'\\r\\n\\r\\n' not in request: request+=conn.recv(4096)
+       headers,payload=request.split(b'\\r\\n\\r\\n',1)
+       length=next((int(line.split(b':',1)[1]) for line in headers.split(b'\\r\\n') if line.lower().startswith(b'content-length:')),0)
+       while len(payload)<length: payload+=conn.recv(length-len(payload))
+       body=b'{"status":"ok"}' if request.startswith(b'GET ') else b'{"synthetic":"completion"}'
+       conn.sendall(b'HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nContent-Length: '+str(len(body)).encode()+b'\\r\\n\\r\\n'+body)
+    """
+    
+        def arguments(admission: object, path: Path) -> list[str]:
+            return [str(Path(sys.executable).resolve()), "-c", script, str(path)]
+    
+        monkeypatch.setattr(session, "fixed_server_arguments", arguments)
+        result = run_session(root, receipt)
+>       assert result["status"] == "session_captured"
+E       AssertionError: assert 'session_failed' == 'session_captured'
+E         
+E         - session_captured
+E         + session_failed
+
+tests/test_prospective_server_session.py:587: AssertionError
+________ test_delayed_socket_creation_does_not_consume_health_attempts _________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_delayed_socket_creation_d0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085147770>
+
+    def test_delayed_socket_creation_does_not_consume_health_attempts(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: ProcessCapture = session.process.capture_child
+    
+        def delayed(
+            argument_1: list[str], argument_2: dict[str, str], /, **kwargs: Unpack[ProcessOptions]
+        ) -> ObjectMap:
+            args: ProcessArgs = (argument_1, argument_2)
+            threading.Event().wait(0.25)
+            return mapping(original(*args, **kwargs))
+    
+        monkeypatch.setattr(session.process, "capture_child", delayed)
+        monkeypatch.setattr(session, "HEALTH_ATTEMPTS", 1)
+>       assert run_session(root, receipt)["status"] == "session_captured"
+E       AssertionError: assert 'session_failed' == 'session_captured'
+E         
+E         - session_captured
+E         + session_failed
+
+tests/test_prospective_server_session.py:608: AssertionError
+________________ test_completion_request_hash_mismatch_rejected ________________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_completion_request_hash_m0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6086b6d820>
+
+    def test_completion_request_hash_mismatch_rejected(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, _, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            if args[2] == "/completion":
+                value["request_body_sha256"] = "changed"
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+>       assert run_session(root, receipt)["error"] == "completion_request_mismatch"
+E       AssertionError: assert 'worker_ended...re_completion' == 'completion_request_mismatch'
+E         
+E         - completion_request_mismatch
+E         + worker_ended_before_completion
+
+tests/test_prospective_server_session.py:633: AssertionError
+_________ test_worker_join_failure_preserves_paths_and_blocks_next_run _________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_worker_join_failure_prese0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60860765a0>
+
+    def test_worker_join_failure_preserves_paths_and_blocks_next_run(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, _, _, _ = synthetic
+        original: ProcessCapture = session.process.capture_child
+        release = threading.Event()
+        workers: list[threading.Thread] = []
+    
+        def capture(
+            argument_1: list[str], argument_2: dict[str, str], /, **kwargs: Unpack[ProcessOptions]
+        ) -> ObjectMap:
+            args: ProcessArgs = (argument_1, argument_2)
+            workers.append(threading.current_thread())
+            value = mapping(original(*args, **kwargs))
+            release.wait(5)
+            return value
+    
+        monkeypatch.setattr(session.process, "capture_child", capture)
+        monkeypatch.setattr(session, "JOIN_SECONDS", 0.01)
+        try:
+            result = run_session(root, receipt)
+>           assert result["worker_joined"] is False
+E           assert True is False
+
+tests/test_prospective_server_session.py:657: AssertionError
+_________ test_unexpected_directory_content_is_not_recursively_removed _________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_unexpected_directory_cont0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f608535a1e0>
+
+    def test_unexpected_directory_content_is_not_recursively_removed(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, _, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            path: Path,
+            argument_1: str,
+            argument_2: str,
+            argument_3: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: tuple[str, str, bytes] = (argument_1, argument_2, argument_3)
+            value = mapping(original(path, *args, **kwargs))
+            (path.parent / "unexpected.txt").write_bytes(b"preserve")
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+        result = run_session(root, receipt)
+        assert result["status"] == "session_failed"
+        assert result["resources_removed"] is False
+        directory = Path(text_value(result["socket_path"])).parent
+>       assert (directory / "unexpected.txt").read_bytes() == b"preserve"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prospective_server_session.py:696: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/rca-session-n_vdc0xh/unexpected.txt'), mode = 'rb'
+buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/rca-session-n_vdc0xh/unexpected.txt'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+________ test_shared_deadline_expiry_stops_readiness_without_completion ________
+
+synthetic = (PosixPath('/tmp/pytest-of-agent/pytest-18/test_shared_deadline_expiry_st0'), PosixPath('/tmp/pytest-of-agent/pytest-1..., 'model_id': 'synthetic-model', 'profile_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f608535a990>
+
+    def test_shared_deadline_expiry_stops_readiness_without_completion(
+        synthetic: SessionFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root, receipt, calls, _, _ = synthetic
+        original: HttpCapture = session.transport.capture
+    
+        def capture(
+            argument_1: Path,
+            argument_2: str,
+            argument_3: str,
+            argument_4: bytes,
+            /,
+            **kwargs: Unpack[HttpOptions],
+        ) -> ObjectMap:
+            args: HttpArgs = (argument_1, argument_2, argument_3, argument_4)
+            value = mapping(original(*args, **kwargs))
+            value.update(status="transport_failed", http_status=503)
+            return value
+    
+        monkeypatch.setattr(session.transport, "capture", capture)
+        monkeypatch.setattr(session, "TIMEOUT", 0.2)
+        result = run_session(root, receipt)
+        assert result["status"] == "session_failed"
+>       assert result["error"] == "session_deadline_exceeded"
+E       AssertionError: assert 'worker_ended...re_completion' == 'session_deadline_exceeded'
+E         
+E         - session_deadline_exceeded
+E         + worker_ended_before_completion
+
+tests/test_prospective_server_session.py:781: AssertionError
+___________ test_two_real_synthetic_children_transport_and_admission ___________
+
+capture_fixture = ((PosixPath('/tmp/pytest-of-agent/pytest-18/test_two_real_synthetic_childr0/protocol.json'), 'ef5997197408d2d870e0b1a4...test-18/test_two_real_synthetic_childr0/evidence')), [], <function capture_fixture.<locals>.capture at 0x7f6084ff85e0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6085355cd0>
+
+    def test_two_real_synthetic_children_transport_and_admission(
+        capture_fixture: CaptureFixture, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Real process/HTTP/decoder/controller; Git/profile/model/origins/environment mocked."""
+        args, _, _ = capture_fixture
+        monkeypatch.setattr(controller.primary, "run_primary", REAL_PRIMARY)
+        monkeypatch.setattr(session, "_blocked", False)
+        body = mapping(response())
+        body["model"] = gate.model.MODEL_ID
+        encoded = json.dumps(body).encode().hex()
+        script = r"""
+    import os,signal,socket,sys
+    signal.signal(signal.SIGTERM,lambda *args: sys.exit(0))
+    print('dyld[%d]: <AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE> /synthetic/server'%os.getpid(),file=sys.stderr,flush=True)
+    s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+    s.bind(sys.argv[1]);s.listen(2)
+    while True:
+     c,_=s.accept()
+     with c:
+      data=b''
+      while b'\r\n\r\n' not in data: data+=c.recv(4096)
+      header,content=data.split(b'\r\n\r\n',1)
+      length=0
+      for row in header.split(b'\r\n')[1:]:
+       if row.lower().startswith(b'content-length:'): length=int(row.split(b':',1)[1])
+      while len(content)<length: content+=c.recv(4096)
+      body=b'{"status":"ok"}' if header.startswith(b'GET ') else bytes.fromhex(sys.argv[2])
+      c.sendall(b'HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: '+str(len(body)).encode()+b'\r\nConnection: close\r\n\r\n'+body)
+    """
+    
+        def arguments(admission: object, path: Path) -> list[str]:
+            return [sys.executable, "-c", script, str(path), encoded]
+    
+        monkeypatch.setattr(session, "fixed_server_arguments", arguments)
+        result = run_study(*args)
+>       assert result["status"] == "controller_admitted_before_blinding", result
+E       AssertionError: {'status': 'controller_failed', 'error': 'capture_or_admission_failed', 'admitted': False, 'admission_before_blinding': False, ...}
+E       assert 'controller_failed' == 'controller_a...fore_blinding'
+E         
+E         - controller_admitted_before_blinding
+E         + controller_failed
+
+tests/test_prospective_study_controller.py:306: AssertionError
+____________________ test_evidence_and_query_ids_are_opaque ____________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/tmp/rcagent-document-baseline-d67809c/tests/test_timeline_execution.py", line 312, in test_evidence_and_query_ids_are_opaque
+  |     def test_evidence_and_query_ids_are_opaque(prefix: str) -> None:
+  |                    ^^^
+  | hypothesis.errors.FlakyFailure: Hypothesis test_evidence_and_query_ids_are_opaque(prefix='b36eeh2802j42ch1e65g6') produces unreliable results: Failed on the first call but did not on a subsequent one (1 sub-exception)
+  | Failing test case: test_evidence_and_query_ids_are_opaque(
+  |     prefix='b36eeh2802j42ch1e65g6',
+  | )
+  | Unreliable test timings! On an initial run, this test took 341.22ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 116.01 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/tmp/rcagent-document-baseline-d67809c/tests/test_timeline_execution.py", line 312, in test_evidence_and_query_ids_are_opaque
+    |     def test_evidence_and_query_ids_are_opaque(prefix: str) -> None:
+    |                    ^^^^^^^^^
+    |   File "/workspace/scratch/8cc474556c72/rcagent/.venv/lib/python3.12/site-packages/hypothesis/core.py", line 1045, in test
+    |     raise DeadlineExceeded(
+    | hypothesis.errors.DeadlineExceeded: Test took 341.22ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+    +------------------------------------
+______________________ test_exact_body_and_locked_receipt ______________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f608505a840>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60851e89b0>
+
+    def test_exact_body_and_locked_receipt(server: Server, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv("HTTP_PROXY", "http://invalid.example:1")
+        raw = b' {"synthetic": "a\\n"} \r\n'
+>       result = capture(server(wire(raw)))
+                         ^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+______________________ test_post_request_bound_by_digest _______________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60851ebfe0>
+
+    def test_post_request_bound_by_digest(server: Server) -> None:
+        body = b'{"prompt":"synthetic"}'
+        result = subject.capture(
+>           server(wire()), "POST", "/completion", body, deadline=time.monotonic() + 2
+            ^^^^^^^^^^^^^^
+        )
+
+tests/test_unix_http_capture.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+________ test_http_error_preserves_body_without_following_redirect[301] ________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60851ebce0>
+status = 301
+
+    @pytest.mark.parametrize("status", [301, 400, 500])
+    def test_http_error_preserves_body_without_following_redirect(server: Server, status: int) -> None:
+>       result = capture(server(wire(status=status, extra=b"Location: http://invalid.example\r\n")))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+________ test_http_error_preserves_body_without_following_redirect[400] ________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60851c47a0>
+status = 400
+
+    @pytest.mark.parametrize("status", [301, 400, 500])
+    def test_http_error_preserves_body_without_following_redirect(server: Server, status: int) -> None:
+>       result = capture(server(wire(status=status, extra=b"Location: http://invalid.example\r\n")))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+________ test_http_error_preserves_body_without_following_redirect[500] ________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60860173b0>
+status = 500
+
+    @pytest.mark.parametrize("status", [301, 400, 500])
+    def test_http_error_preserves_body_without_following_redirect(server: Server, status: int) -> None:
+>       result = capture(server(wire(status=status, extra=b"Location: http://invalid.example\r\n")))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_____ test_ambiguous_framing_rejected[Content-Type: application/json\r\n] ______
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6086b6d250>
+headers = b'Content-Type: application/json\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+____________ test_ambiguous_framing_rejected[Content-Length: 2\r\n] ____________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085339940>
+headers = b'Content-Length: 2\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_ test_ambiguous_framing_rejected[Content-Type: text/plain\r\nContent-Length: 2\r\n] _
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085356fc0>
+headers = b'Content-Type: text/plain\r\nContent-Length: 2\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_ test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: -1\r\n] _
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60850332c0>
+headers = b'Content-Type: application/json\r\nContent-Length: -1\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_ test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: 9999999\r\n] _
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085357950>
+headers = b'Content-Type: application/json\r\nContent-Length: 9999999\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_ test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n] _
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085339070>
+headers = b'Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_ test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n] _
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085357710>
+headers = b'Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_ test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n] _
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085033f80>
+headers = b'Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_ test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n] _
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085032cf0>
+headers = b'Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n'
+
+    @pytest.mark.parametrize(
+        "headers",
+        [
+            b"Content-Type: application/json\r\n",
+            b"Content-Length: 2\r\n",
+            b"Content-Type: text/plain\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: -1\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 9999999\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n",
+            b"Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n",
+        ],
+    )
+    def test_ambiguous_framing_rejected(server: Server, headers: bytes) -> None:
+>       result = capture(server(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n{}"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+___________________________ test_short_body_retained ___________________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085058f20>
+
+    def test_short_body_retained(server: Server) -> None:
+        result = capture(
+>           server(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 10\r\n\r\n{}")
+        )
+
+tests/test_unix_http_capture.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+________________________________ test_bad_http _________________________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085030350>
+
+    def test_bad_http(server: Server) -> None:
+>       assert capture(server(b"not HTTP\r\n"))["error"] == "http_protocol_error"
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+________________ test_absolute_deadline_stops_trickling_headers ________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60851c6b40>
+
+    def test_absolute_deadline_stops_trickling_headers(server: Server) -> None:
+>       path = server([b"HTTP/1.1 200 OK\r\n", b"X-A: a\r\n"] * 8, delay=0.025)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+___________________ test_body_deadline_retains_partial_bytes ___________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6086017e30>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60860179b0>
+
+    def test_body_deadline_retains_partial_bytes(
+        server: Server, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        headers = b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 100\r\n\r\n"
+>       path = server(headers + b"abc")
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+________________________ test_shared_directory_rejected ________________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60851e9400>
+
+    def test_shared_directory_rejected(server: Server) -> None:
+>       path = server(wire())
+               ^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:262: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_________________ test_connection_setup_expiry_returns_receipt _________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60851eb6b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60851e9e20>
+
+    def test_connection_setup_expiry_returns_receipt(
+        server: Server, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       path = server(wire())
+               ^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:279: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_____________________ test_connect_failure_returns_receipt _____________________
+
+    def test_connect_failure_returns_receipt() -> None:
+        with tempfile.TemporaryDirectory(prefix="rca-", dir="/tmp") as name:
+            path = Path(name).resolve() / "closed.sock"
+            family = getattr(socket, "AF_UNIX", None)
+            assert family is not None
+>           with socket.socket(family, socket.SOCK_STREAM) as listener:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_______________________ test_socket_replacement_rejected _______________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60851e9940>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60851e87d0>
+
+    def test_socket_replacement_rejected(server: Server, monkeypatch: pytest.MonkeyPatch) -> None:
+>       path = server(wire())
+               ^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+________________ test_socket_symlink_and_foreign_owner_rejected ________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f60863f57f0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60863f5910>
+
+    def test_socket_symlink_and_foreign_owner_rejected(
+        server: Server, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       path = server(wire())
+               ^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+_________________________ test_http_header_line_bound __________________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f6085033f80>
+
+    def test_http_header_line_bound(server: Server) -> None:
+        raw = b"HTTP/1.1 200 OK\r\nX-Large: " + b"x" * 65536 + b"\r\n\r\n"
+>       assert capture(server(raw))["error"] == "http_protocol_error"
+                       ^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+__________________ test_malformed_header_not_silently_ignored __________________
+
+server = <tests.test_unix_http_capture.Server object at 0x7f608506fb90>
+
+    def test_malformed_header_not_silently_ignored(server: Server) -> None:
+>       result = capture(server(wire(extra=b"not-a-header\r\n")))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_unix_http_capture.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unix_http_capture.py:33: in __call__
+    listener = socket.socket(family, socket.SOCK_STREAM)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_UNIX: 1>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:233: PermissionError
+=========================== short test summary info ============================
+FAILED tests/test_accimap.py::test_label_changes_preserve_topology_and_inputs
+FAILED tests/test_accimap.py::test_unresolved_evidence_never_produces_a_valid_graph
+FAILED tests/test_maintenance_workflows.py::test_colab_preflight_is_manual_opt_in_and_credential_free
+FAILED tests/test_maintenance_workflows.py::test_maintenance_plan_reuses_pinned_central_code_without_write_authority
+FAILED tests/test_prospective_primary_session.py::test_primary_uses_exact_selected_request_and_persists_candidate
+FAILED tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[identity-drift]
+FAILED tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[missing-package]
+FAILED tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[interrupt]
+FAILED tests/test_prospective_primary_session.py::test_postflight_failure_retains_raw_capture[exit]
+FAILED tests/test_prospective_primary_session.py::test_primary_failure_never_masks_http_or_cleanup_failure
+FAILED tests/test_prospective_primary_session.py::test_http_failure_with_successful_gate_stays_failed
+FAILED tests/test_prospective_primary_session.py::test_cleanup_failure_and_postflight_failure_both_retained
+FAILED tests/test_prospective_primary_session.py::test_real_guarded_git_child_http_and_decoder_composition
+FAILED tests/test_prospective_server_session.py::test_fixed_session_reserved_and_locked
+FAILED tests/test_prospective_server_session.py::test_health_attempt_budget_stops_without_completion
+FAILED tests/test_prospective_server_session.py::test_interrupted_health_keeps_failure_after_worker_cleanup
+FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[duplicate]
+FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[malformed]
+FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[status]
+FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[oversize]
+FAILED tests/test_prospective_server_session.py::test_bad_health_cannot_be_replaced_by_later_success[http]
+FAILED tests/test_prospective_server_session.py::test_loading_health_retries_on_same_socket
+FAILED tests/test_prospective_server_session.py::test_completion_failure_is_not_erased_by_successful_stop
+FAILED tests/test_prospective_server_session.py::test_socket_replacement_between_health_and_completion_is_rejected
+FAILED tests/test_prospective_server_session.py::test_real_synthetic_child_http_and_graceful_stop
+FAILED tests/test_prospective_server_session.py::test_delayed_socket_creation_does_not_consume_health_attempts
+FAILED tests/test_prospective_server_session.py::test_completion_request_hash_mismatch_rejected
+FAILED tests/test_prospective_server_session.py::test_worker_join_failure_preserves_paths_and_blocks_next_run
+FAILED tests/test_prospective_server_session.py::test_unexpected_directory_content_is_not_recursively_removed
+FAILED tests/test_prospective_server_session.py::test_shared_deadline_expiry_stops_readiness_without_completion
+FAILED tests/test_prospective_study_controller.py::test_two_real_synthetic_children_transport_and_admission
+FAILED tests/test_timeline_execution.py::test_evidence_and_query_ids_are_opaque
+FAILED tests/test_unix_http_capture.py::test_exact_body_and_locked_receipt - ...
+FAILED tests/test_unix_http_capture.py::test_post_request_bound_by_digest - P...
+FAILED tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[301]
+FAILED tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[400]
+FAILED tests/test_unix_http_capture.py::test_http_error_preserves_body_without_following_redirect[500]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\r\n]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Length: 2\r\n]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: text/plain\r\nContent-Length: 2\r\n]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: -1\r\n]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: 9999999\r\n]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: 2\r\nContent-Length: 2\r\n]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Type: application/json\r\nContent-Length: 2\r\n]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n]
+FAILED tests/test_unix_http_capture.py::test_ambiguous_framing_rejected[Content-Type: application/json\r\nContent-Length: 2\r\nContent-Encoding: gzip\r\n]
+FAILED tests/test_unix_http_capture.py::test_short_body_retained - Permission...
+FAILED tests/test_unix_http_capture.py::test_bad_http - PermissionError: [Err...
+FAILED tests/test_unix_http_capture.py::test_absolute_deadline_stops_trickling_headers
+FAILED tests/test_unix_http_capture.py::test_body_deadline_retains_partial_bytes
+FAILED tests/test_unix_http_capture.py::test_shared_directory_rejected - Perm...
+FAILED tests/test_unix_http_capture.py::test_connection_setup_expiry_returns_receipt
+FAILED tests/test_unix_http_capture.py::test_connect_failure_returns_receipt
+FAILED tests/test_unix_http_capture.py::test_socket_replacement_rejected - Pe...
+FAILED tests/test_unix_http_capture.py::test_socket_symlink_and_foreign_owner_rejected
+FAILED tests/test_unix_http_capture.py::test_http_header_line_bound - Permiss...
+FAILED tests/test_unix_http_capture.py::test_malformed_header_not_silently_ignored
+57 failed, 2 passed in 28.85s

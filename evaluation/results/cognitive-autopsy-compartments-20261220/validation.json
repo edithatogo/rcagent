@@ -1,0 +1,130 @@
+{
+  "schema_version": "caw12-compartment-validation-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "base_revision": "083a7b0e5df88a1dd81c5fecd00c245f72770f41",
+  "protected_parent_pr": 291,
+  "test_first_revision": "66a52e1dff9c1fb0cc9e11815d3f20d867b399c1",
+  "source": {
+    "path": "tools/cognitive_autopsy_compartments.py",
+    "blob_sha": "b463060d90b11bcaf91a3eb986a1350886b5e55c",
+    "sha256": "06ea793fc8629161cd8023c05133ce9f3fa0bc90af3a7c95089b07e14c013189"
+  },
+  "tests": {
+    "path": "tests/test_cognitive_autopsy_compartments.py",
+    "blob_sha": "dddd7d2df623f592b76af4195ae0e5a6fb96b8ed",
+    "sha256": "bff7610390245bd7ca877464814b3517747b29bc3faf3b6a5b043a9a9a2537a6"
+  },
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "versions": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "hypothesis": "6.170.28",
+      "coverage": "7.15.2",
+      "ruff": "0.17.4",
+      "ty": "0.0.108",
+      "bandit": "1.9.4",
+      "vulture": "2.16",
+      "jsonschema": "4.26.0"
+    },
+    "working_directory": "/tmp/rcagent-compartments",
+    "dependency_scope": "Small validation venv; full locked workspace sync not claimed after repeated executor resets. Lockfile/dependencies unchanged."
+  },
+  "red": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw12-hypothesis /workspace/scratch/51363720efb5/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_cognitive_autopsy_compartments.py",
+    "exit_code": 2,
+    "result": "ModuleNotFoundError: tools.cognitive_autopsy_compartments",
+    "elapsed_seconds": 0.39,
+    "log": "red-missing-module.log"
+  },
+  "initial_green": {
+    "exit_code": 0,
+    "tests_passed": 21,
+    "elapsed_seconds": 3.03,
+    "scope": "Local pre-format implementation; final exact source binding is supplied by the subsequent formatted-source validation.",
+    "log": "initial-green.log"
+  },
+  "final_focused": {
+    "command": "COVERAGE_FILE=/tmp/caw12-coverage PYTHONDONTWRITEBYTECODE=1 HYPOTHESIS_STORAGE_DIRECTORY=/tmp/caw12-hypothesis /workspace/scratch/51363720efb5/venv/bin/python -m pytest -q -p no:cacheprovider tests/test_cognitive_autopsy_compartments.py --cov=tools.cognitive_autopsy_compartments --cov-branch --cov-report=term-missing --cov-report=json:/tmp/caw12-coverage.json",
+    "exit_code": 0,
+    "passed": 21,
+    "failed": 0,
+    "elapsed_seconds": 4.89,
+    "coverage": {
+      "covered_lines": 97,
+      "num_statements": 101,
+      "percent_covered": 94.07407407407408,
+      "percent_covered_display": "94",
+      "missing_lines": 4,
+      "excluded_lines": 0,
+      "percent_statements_covered": 96.03960396039604,
+      "percent_statements_covered_display": "96",
+      "num_branches": 34,
+      "num_partial_branches": 4,
+      "covered_branches": 30,
+      "missing_branches": 4,
+      "percent_branches_covered": 88.23529411764706,
+      "percent_branches_covered_display": "88"
+    },
+    "threshold_percent": 90,
+    "warnings": [
+      {
+        "category": "PytestRemovedIn10Warning",
+        "source": "Inherited anyio pytest plugin CallSpec2 import."
+      }
+    ],
+    "log": "pytest-coverage.log",
+    "coverage_json": "coverage.json"
+  },
+  "checks": [
+    {
+      "name": "ruff_initial_fix",
+      "exit_code": 0,
+      "stdout": "Found 1 error (1 fixed, 0 remaining).\n"
+    },
+    {
+      "name": "ruff_format_action",
+      "exit_code": 0,
+      "stdout": "2 files reformatted\n"
+    },
+    {
+      "name": "ruff_check",
+      "exit_code": 0,
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "name": "ruff_format_check",
+      "exit_code": 0,
+      "stdout": "2 files already formatted\n"
+    },
+    {
+      "name": "ty",
+      "exit_code": 0,
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "name": "bandit",
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "name": "vulture_80",
+      "exit_code": 0,
+      "stdout": ""
+    }
+  ],
+  "pending": [
+    "Strict basedpyright with unchanged noAny/zero-debt policy.",
+    "Current-head hosted repository gates.",
+    "Three-role exact-source agent review and any resulting repairs."
+  ],
+  "science": {
+    "model_calls": 0,
+    "clinical_data_used": false,
+    "empirical_judgment_scoring": false,
+    "namespace_isolation_observed": false,
+    "frozen_studies_restarted": false
+  },
+  "disposition": "Implemented and focused/scoped checks passed; strict validation, panel and hosted gates remain separate."
+}

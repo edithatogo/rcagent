@@ -1,0 +1,78 @@
+{
+  "inspection": {
+    "schema_version": "document-run-inspection-1.0",
+    "run_id": "native-post-attempt2",
+    "plan_fingerprint": "sha256:ba1cc9305a8709bde7854247f8a1d05c383040bcd5737e829e400a72a5ece236",
+    "expected_attempts": 10,
+    "attempts": [
+      {
+        "attempt_id": "upstream-cross-page",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:96c3e01b9135890860983b46e794dac351ae32f290404d83b424cd9872b337ea"
+      },
+      {
+        "attempt_id": "upstream-corner",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:cdfb93ff2da30c05e755f47fd3878ac5964f9172956cc826488f4847df57cda7"
+      },
+      {
+        "attempt_id": "upstream-span",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:4dc451cb72dedc83867abc711384af7f50ec19b6d83be3cc502416f8cc8bfd99"
+      },
+      {
+        "attempt_id": "upstream-rich",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:bcfd55da69e919f463191084fd5957fb6d7680060c257aef267eb2c6e0f11a9f"
+      },
+      {
+        "attempt_id": "upstream-form",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:248644206d5c9e5ebbe80e11b4eef5ad6252a899422bddc870612e9e565ead70"
+      },
+      {
+        "attempt_id": "declared-box-corner",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:7194c3a74e537498ac17d3f1e2d798729f102243efafe00abde0795cddf06ed7"
+      },
+      {
+        "attempt_id": "declared-box-span",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:3df0b09f22334c6b68071b766bf8af928efe886e429c372d7d951211d9473fdb"
+      },
+      {
+        "attempt_id": "authored-literal",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:912a5ed3d7768f992e94a68b0af6765ec1a26074a6b9cc64ae1a5e7d5b2d3d30"
+      },
+      {
+        "attempt_id": "authored-ragged",
+        "disposition": "captured",
+        "execution_observed": true,
+        "result_sha256": "sha256:4844635d89a88a35c418f49d35d9e823b57b907c60eb6cf3af47d700d3a42bd6"
+      },
+      {
+        "attempt_id": "authored-unescaped",
+        "disposition": "failed",
+        "execution_observed": true,
+        "result_sha256": "sha256:6fbd625fd0ce14317fa9525f0fff53698e6f8d17aa92b896ec220933e56b3d81"
+      }
+    ],
+    "all_results_retained": true,
+    "model_identity_verified": false,
+    "network_isolation_verified": false,
+    "descendant_containment_verified": false,
+    "hard_memory_limit_enforced": false,
+    "clinical_qualification": "none"
+  },
+  "batch_wall_seconds": 48.04123478400015,
+  "timing_scope": "Existing batch runner including artifact checks and child start/capture; not model or OCR throughput."
+}

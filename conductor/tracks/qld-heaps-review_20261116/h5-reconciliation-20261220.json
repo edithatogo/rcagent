@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "track_id": "qld-heaps-review_20261116",
+  "observation_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "scope": "historical_bounded_synthetic_H5_source_and_execution_reconciliation",
+  "inspected_base": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "current_increment_acceptance": "not_established_by_historical_H5_evidence",
+  "pull_request": {
+    "number": 154,
+    "url": "https://github.com/edithatogo/rcagent/pull/154",
+    "source_head": "460e1ce3167f1d20d48543ce54364a3b2fa56a0e",
+    "merge_commit": "9a1308ca6245f9669e5c75cbd7f7dc95a50b0bc6",
+    "merged_at": "2026-11-30T13:12:27Z",
+    "earlier_checked_source_in_PR_description": "fe8bd8610f836151ac500dd7849c8042e6348b4d"
+  },
+  "public_interface_qualification": {
+    "api": "tools.heaps.assemble_packet",
+    "cli": "python -m tools.heaps",
+    "independent_expected_results": "tests/fixtures/heaps/oracle.json",
+    "acceptance_cases": 25,
+    "frozen_variants": 38,
+    "test_functions": 15,
+    "assertions": 149,
+    "executed_h5_pytest_cases_passed": 125,
+    "count_basis": "Final-source Python 3.15.2 job progress lines contain 35 + 72 + 18 passing H5 cases; no rerun performed",
+    "repository_tests_passed_in_that_job": 3578,
+    "displayed_coverage_percent": 95,
+    "coverage_precision": "rounded_log_display_only",
+    "python_job_id": 141873006628,
+    "python_result_timestamp": "2026-11-30T13:15:04.0077809Z",
+    "protocol": "../../../evaluation/heaps/h5-qualification-protocol.md"
+  },
+  "final_source_workflows": [
+    {
+      "id": 46426009055,
+      "name": "Quality",
+      "conclusion": "success"
+    },
+    {
+      "id": 46426008964,
+      "name": "Dependency Review",
+      "conclusion": "success"
+    },
+    {
+      "id": 46426009124,
+      "name": "Privacy and secrets",
+      "conclusion": "success"
+    },
+    {
+      "id": 46426009947,
+      "name": "Offline AI security",
+      "conclusion": "cancelled",
+      "completed_scan": false
+    }
+  ],
+  "final_source_quality_jobs": [
+    {
+      "id": 141873005879,
+      "name": "Synthetic CPU and memory profile",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873006402,
+      "name": "Python validation (3.11)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873006414,
+      "name": "Prose lint (Vale)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873006491,
+      "name": "validate (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873006550,
+      "name": "validate (macos-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873006551,
+      "name": "Release boundary mutation gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873006628,
+      "name": "Python validation (3.15.2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 141876405735,
+      "name": "Complete matrix branch coverage",
+      "conclusion": "success",
+      "matrix_artifacts": 4,
+      "displayed_coverage_percent": 95,
+      "result_timestamp": "2026-11-30T13:18:22.3125203Z"
+    },
+    {
+      "id": 141876660165,
+      "name": "validate (ubuntu-latest)",
+      "conclusion": "success"
+    }
+  ],
+  "other_final_source_jobs": [
+    {
+      "id": 141873005367,
+      "name": "dependency-review",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873005867,
+      "name": "privacy-and-secrets",
+      "conclusion": "success"
+    },
+    {
+      "id": 141873008758,
+      "name": "offline-ai-security / offline-security",
+      "conclusion": "cancelled",
+      "steps": null,
+      "completed_scan": false
+    }
+  ],
+  "final_source_commit_status": {
+    "context": "codecov/patch",
+    "state": "success",
+    "target_url": "https://app.codecov.io/gh/edithatogo/rcagent/pull/154"
+  },
+  "historical_merge_commit_workflows": [
+    {
+      "id": 46426065140,
+      "name": "Quality",
+      "conclusion": "success"
+    },
+    {
+      "id": 46426065080,
+      "name": "Agent Skill Conformance",
+      "conclusion": "success"
+    },
+    {
+      "id": 46426065060,
+      "name": "Privacy and secrets",
+      "conclusion": "success"
+    },
+    {
+      "id": 46426065634,
+      "name": "Offline AI security",
+      "conclusion": "cancelled",
+      "completed_scan": false
+    }
+  ],
+  "timing_caveat": {
+    "final_source_tests_completed_after_recorded_merge": true,
+    "final_source_combined_coverage_completed_after_recorded_merge": true,
+    "premerge_final_source_success_established": false,
+    "earlier_source_results_not_relabelled": true
+  },
+  "unchanged_identity_comparison": {
+    "scope": "Inspected base before H6 edits compared with final H5 source",
+    "method": "Local git hash-object equals GitHub fetch_file blob SHA; local SHA256 computed separately",
+    "files": [
+      {
+        "path": "tests/test_heaps_h5_qualification.py",
+        "git_blob": "9ea8f788bcb82a5630071b9e0d7eceb4974c2767",
+        "sha256": "2d806f798a533c6878daa9858ff2fc7c3238b9e60924505f2d8735eaa8f561d9"
+      },
+      {
+        "path": "evaluation/heaps/h5-qualification-protocol.md",
+        "git_blob": "93aa4b8dbdf8e6ef3cbb28aaed04e54ca8b371e0",
+        "sha256": "d708fc80d293ccb5b12489f25fd09a449268f1e1b51c83964e666296057236b3"
+      },
+      {
+        "path": "tests/fixtures/heaps/oracle.json",
+        "git_blob": "a6c72a425377c6aed3d5c9e8515c835aee2489d2",
+        "sha256": "fd38b4844220f6ea702ee6c6ffde25ab9d912f8d4eb02f7ab57999eed7e57556"
+      },
+      {
+        "path": "tools/heaps.py",
+        "git_blob": "49e908c11f8e986216195f47c99c5e8e964a0f1e",
+        "sha256": "ea9fe374ae7f387d92d11ab7800bd2c636d947f5e62a03e88d5ed75c504dd55b"
+      },
+      {
+        "path": "tools/heaps_validation.py",
+        "git_blob": "0aea377e04d4f2f5352b33a7c0a8ce71021ba5a9",
+        "sha256": "b927daa9f6e5edcbc4a1139349405fa73ffaa070601b7631d6bc052261235a4c"
+      }
+    ]
+  },
+  "state_reconciliation": {
+    "existing_receiving_record": "../../reconciliation/20261201-timeline.md",
+    "stale_current_documents": [
+      "plan.md",
+      "metadata.json",
+      "delivery-plan.json",
+      "index.md introductory status"
+    ],
+    "observed_delivery": "H5_public_interface_qualification_merged_and_executed_for_bounded_synthetic_scope",
+    "historical_failures": "Preserved in PR154 and earlier receipts; no failures or queued/cancelled scans relabelled as passes",
+    "fresh_receiving_or_integration_performed": false
+  },
+  "held_claims": [
+    "current CHHHS/QHEPS instrument conformity",
+    "authorised local field mapping",
+    "actual reviewer or organisational authority",
+    "clinical validation",
+    "action effectiveness or patient benefit",
+    "operational acceptance",
+    "release or deployment"
+  ],
+  "fresh_test_runs": 0,
+  "clinical_records_processed": 0,
+  "model_runs": 0,
+  "new_merge_or_submission": false
+}
