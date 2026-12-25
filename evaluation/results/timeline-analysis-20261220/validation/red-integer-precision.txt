@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_integer_resource_extrema_keep_the_admitted_exact_count __________
+
+    def test_integer_resource_extrema_keep_the_admitted_exact_count() -> None:
+        exact = 2**53 + 1
+        result = summarise_resources([resource("a", "completed", 1, exact, exact)])
+        for field in ("peak_rss_bytes", "generated_tokens"):
+>           assert obj(result[field])["minimum"] == exact
+E           assert 9007199254740992.0 == 9007199254740993
+
+tests/test_timeline_analysis.py:232: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_timeline_analysis.py::test_integer_resource_extrema_keep_the_admitted_exact_count
+1 failed, 36 deselected in 0.45s

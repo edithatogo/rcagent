@@ -1,0 +1,57 @@
+{
+  "schema_version": "ponytail-agent-review-addendum-1.0",
+  "role": "safety_privacy",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "/root/dataset_admission",
+    "model_revision": "unavailable",
+    "independent_of_corrected_consumer_author": true,
+    "human_review": false,
+    "related_authorship": "Authored original-author CSV audit PR300; did not author corrected-release consumer. Shared predecessor logic and reciprocal agent context limit independence."
+  },
+  "repository": "edithatogo/rcagent",
+  "pull_request": 311,
+  "reviewed_commit": "851700477c209f219ca7200455c001f00c1c03a4",
+  "source_blob": "98a6b957f6e05fb7a1da2b650ea4faaa231f20a4",
+  "tests_blob": "2e5fba6cf88ba93154277b93f32a5e203855fc1e",
+  "guarded_validation_blob": "00d11cc410de83f30c1a49541b7a096e7c4f9e5d",
+  "guarded_full_audit_blob": "cdaed7b1250fed38da91e92249fd250cee68ebe1",
+  "prior_review_blob": "84c721713008c5e0059548214ebf09156e61cdfc",
+  "instructions_received": "Review only the exact output-boundary fix and new regressions; preserve previous source/acquisition/aggregate evidence and predecessor-authorship disclosure; no author edits or raw-source read.",
+  "method": "Inspected complete initial-to-guarded source/test patch and separately attributed guarded validation/full-audit comparison receipt. No independent reviewer execution.",
+  "observations": [
+    "The CLI now requires an explicit new output directory.",
+    "write_inventory rejects a resolved repository-contained destination before creation, creates a new owner-only directory with exist_ok=False, and creates inventory.jsonl using O_EXCL and owner-only permissions. It cannot truncate the earlier inventory.",
+    "Three synthetic regressions cover repository containment, conflicting existing output preservation and fresh directory/file permissions.",
+    "The source/row/schema/reference/candidate analysis algorithm is unchanged; guarded execution has a separate script identity and receipt. Historical initial source/audit/test evidence remains retained.",
+    "Author's new private-directory full optimized audit reports all2189 rows and identical aggregates/inventory hash except script identity; prior private inventory hash was separately checked unchanged."
+  ],
+  "findings": [
+    {
+      "id": "SP311-01",
+      "severity": "P2",
+      "status": "resolved",
+      "resolution": "Explicit outside-repository new-output directory and exclusive file creation; prior observed receipts and inventory preserved."
+    }
+  ],
+  "unresolved_findings": [],
+  "disagreement": [],
+  "execution_attribution": {
+    "reviewer_executed_tests": false,
+    "reviewer_raw_source_or_holdout_reads": 0,
+    "author_evidence": "Author reports12 tests plus4 parameter subtests pass normally and under -O; scoped tools pass; final full optimized audit1.210708569s. Reviewer inspected the exact receipts and code delta without rerunning the raw source.",
+    "strict_full_or_hosted_pass_claimed": false
+  },
+  "abstentions": [
+    "clinical correctness",
+    "independent full-source empirical replay",
+    "family/split independence"
+  ],
+  "limitations": [
+    "All prior review limitations and shared-predecessor authorship disclosure remain.",
+    "Acquisition and aggregate ingestion audit do not admit collection, evaluation, model or clinical use.",
+    "Required current-head receiving remains separate."
+  ],
+  "disposition": "SP311-01 resolved; scoped static safety/privacy acceptance carries to these exact guarded bytes. No unresolved safety/privacy finding."
+}

@@ -1,5 +1,16 @@
 # Track 13: Frontier assurance and incremental capability evidence
 
+## 20 December 2026 implementation continuation
+
+The [reviewed composition continuation](./implementation-20261220.md) adds
+Checkpoint B replay, four-arm assurance accounting, bounded claim/process
+composition, passive local canaries and D8/later handoff interfaces. See the
+[contract](./composition-contract-20261220.md) and
+[exact evidence](../../../evaluation/results/frontier-assurance-20261220/README.md).
+Source is reviewed; current-head receiving and wider empirical/clinical
+qualification remain open. Earlier acceptance below remains historical.
+
+
 Status: FAW06, FAW07/D0, FAW08/D1, FAW09/D2 and FAW10/D3 are accepted for bounded software evidence only. [D3 merge #155](https://github.com/edithatogo/rcagent/pull/155) at `54c67551db71` passed nine exact-head Quality jobs, dependency/privacy and subsequent master conformance. [D3 acceptance](./faw10-d3-acceptance-20261117.md). FAW11/D4 bounded comparison infrastructure is merged through [PR #156](https://github.com/edithatogo/rcagent/pull/156) and [accepted as software only](./faw11-d4-infrastructure-acceptance-20261117.md); its three non-regex methods, full empirical comparison and model/clinical qualification remain open. FAW12/D5 [bounded synthetic provenance software accepted](./faw12-d5-bounded-acceptance-20261118.md) through merged PR #158, while actual OCR, structured-log execution and scientific validation remain open. The wider Track 13 is in progress.
 
 - [Specification and MoSCoW requirements](./spec.md)

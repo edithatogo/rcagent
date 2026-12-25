@@ -1,0 +1,154 @@
+{
+  "schema_version": "frontier-engineering-review-1.0",
+  "review_date": "2026-12-20",
+  "repository": "edithatogo/rcagent",
+  "issue": 125,
+  "track": "frontier-assurance_20261113",
+  "reviewer": {
+    "role": "safety_privacy",
+    "kind": "ai_agent",
+    "agent": "review_safety",
+    "independence": "separate engineering review role; not independent human or clinical review"
+  },
+  "approved_commit": "624644aebdd15283104b065d134dcab5cd128438",
+  "production_source_unchanged_from": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+  "base_commit": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "disposition": "approved_for_bounded_synthetic_engineering_scope",
+  "outstanding_findings": [],
+  "review_chain": [
+    "d826af55caaa1d56ddb103f921eacacb50065615",
+    "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+    "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+    "624644aebdd15283104b065d134dcab5cd128438"
+  ],
+  "scope": [
+    "Case, recipient and cutoff admission through the existing D3 boundary.",
+    "Unavailable-evidence nondisclosure, bounded correction and replayed public-summary allowlist.",
+    "Opposing-account, clock-source and scoped relation provenance propagation.",
+    "Bounded specification, rendered-result and recurrence-bundle admission.",
+    "Reuse of native deterministic and action-effectiveness gates without new clinical authority.",
+    "Passive local synthetic canary tests and truthful containment limitations.",
+    "Composition contract, failure accounting and explicit scientific-qualification exclusions."
+  ],
+  "source_blob_ids": {
+    "tools/frontier_assurance.py": "1e1d0e309783c1b5eb98e24cd892c238e881b223",
+    "tools/frontier_checkpoint.py": "794644b3ea10dd79a4d338bf05ba3755049765e2",
+    "tools/frontier_comparison.py": "c0d47513f3393c3c9e7bbd591ad740604f34e59f",
+    "tools/timeline_comparison.py": "66b2e2263d87f2872c6064c11a1fe4f7757ade95",
+    "tests/test_frontier_assurance.py": "11b38b308e0324cbf8d34eda75b743f254dfaef3",
+    "tests/test_frontier_propagation.py": "caeae10f1911ff5b61d85330c5084629f6a974d6",
+    "tests/test_frontier_privacy.py": "d38f7c0e493a2bc3e46cf31e6c2ff8d200895f39",
+    "conductor/tracks/frontier-assurance_20261113/composition-contract-20261220.md": "fcfef3353d0823ae91be93d54aad65c12042a5b0",
+    "conductor/context-packs/frontier-assurance-20261220.md": "e65d475baf8bad689234f4ebbf31dfee0cd86704"
+  },
+  "findings": [
+    {
+      "id": "SAF-01",
+      "severity": "P1",
+      "first_observed_commit": "d826af55caaa1d56ddb103f921eacacb50065615",
+      "location": "tools/frontier_assurance.py: original claim content fingerprint and opposition assembly",
+      "finding": "Opposing evidence was outside dependent claim/output identities, so an opposing-account change or withdrawal could leave dependent derivatives classified unchanged.",
+      "status": "closed",
+      "repaired_commit": "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+      "disposition": "Claim identities now bind retained opposing events and scoped native clock-source evidence. Direct checks at ca126837 confirm opponent correction/withdrawal and clock-source revision invalidate dependent claims, views, exports and action justifications while unaffected quote-only derivatives remain unchanged."
+    },
+    {
+      "id": "SAF-02",
+      "severity": "P2",
+      "first_observed_commit": "d826af55caaa1d56ddb103f921eacacb50065615",
+      "location": "tools/frontier_assurance.py: original specification hashing and render_packet",
+      "finding": "The specification was hashed before output definitions were bounded; render_packet serialised arbitrary supplied results before establishing their bounded expected shape.",
+      "status": "closed",
+      "repaired_commit": "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+      "disposition": "Output definitions and graph dependencies are checked before specification hashing. Received results are compared against freshly replayed exact types, lengths, keys and values; only expected output is serialised. Both pre-serialisation regressions passed in the independent ed49d402 execution and the repaired production paths remain unchanged in the approved commit."
+    },
+    {
+      "id": "SAF-03",
+      "severity": "P2",
+      "first_observed_commit": "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+      "location": "tools/frontier_assurance.py: original recurrence_handoff action-object validation and hashing",
+      "finding": "Native recommendation validation did not bound the entire supplied action object before the new handoff hashed it.",
+      "status": "closed",
+      "repaired_commit": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+      "disposition": "The handoff now requires an exact bytes bundle of at most 64 KiB, uses the existing strict decoder and exact top-level fields, validates D3 observation membership, and then invokes the native gate. Evaluation time is bounded, zoned and retained. The receipt binds the bundle and explicitly identifies native action-review records as separate from D3 evidence. Narrow independent checks passed at ca126837."
+    }
+  ],
+  "independent_execution": [
+    {
+      "commit": "d826af55caaa1d56ddb103f921eacacb50065615",
+      "status": "passed",
+      "check_invocations": 18,
+      "method": "Direct benign invariant invocations using exact GitHub source/tests loaded in memory over unchanged base dependencies.",
+      "focus": "Original quote, omission, unavailable-evidence, bounded-repair, dependency, withdrawal, public-summary and recipient/cutoff checks."
+    },
+    {
+      "commit": "ed49d402811a2aea6e64c155f27af86b72ba01ea",
+      "status": "passed",
+      "check_invocations": 54,
+      "breakdown": {
+        "composition_and_regression_cases": 22,
+        "source_order_permutations": 24,
+        "passive_privacy_cases": 6,
+        "changed_recipient_and_cutoff_cases": 2
+      },
+      "method": "Exact GitHub source/tests loaded in memory; five reused native dependency files verified against GitHub blob identities; bytecode disabled; SQLite files and Hypothesis storage confined to a temporary directory outside the repository.",
+      "qualification": "These are direct invariant invocations, including finite exhaustive ordering permutations, not an independent full pytest or CI run."
+    },
+    {
+      "commit": "ca126837ca7d74b74a8d0f038eb4600d6ae1cc2d",
+      "status": "passed",
+      "check_invocations": 15,
+      "method": "Narrow exact-source invariant invocations; six reused native dependency files verified against GitHub blob identities before execution.",
+      "focus": [
+        "Native recurrence gate, pre-validation byte limit and malformed-bundle rejection.",
+        "Separate clock-source revision and opponent correction/withdrawal propagation.",
+        "Relation-source process-view invalidation with unchanged quote-only derivatives.",
+        "Invalid or unzoned evaluation time, oversized timestamp, raw-object and outside-D3 observation rejection.",
+        "Bundle/evaluation-time receipt binding, explicit native-review scope and no external action."
+      ]
+    },
+    {
+      "commit": "624644aebdd15283104b065d134dcab5cd128438",
+      "status": "source_delta_review_only",
+      "check_invocations": 0,
+      "method": "Verified exact parent and two-file GitHub diff; inspected replacement public source/span helpers.",
+      "finding": "Only an unused variadic test-argument rename and helper-import substitutions changed. The helpers preserve source fingerprints, versions, UTF-8 offsets and explicitly overridden case identity. Production and the composition contract are unchanged.",
+      "final_source_execution_claim": false
+    }
+  ],
+  "execution_setup_failures": [
+    {
+      "stage": "ed49d402 setup",
+      "outcome": "executor transport disconnected and recovery timed out after 45 seconds",
+      "test_outcome": "no tests executed"
+    },
+    {
+      "stage": "ed49d402 first in-memory invocation setup",
+      "outcome": "shell argument size rejected before process creation",
+      "test_outcome": "no tests executed",
+      "resolution": "Replaced embedded dependency contents with GitHub blob identities; the compact invocation then passed all 54 checks."
+    }
+  ],
+  "verified_native_dependency_blob_ids": {
+    "tools/faw09_d2_timeline.py": "4e689a9145e1b25fc68b521aa052508d078f195b",
+    "tools/faw10_d3_decision_view.py": "b6bd187cbc81c3d42eb398fdd49a0bd5e7939623",
+    "tools/interface_actions.py": "2f0b24a730617b4368423ef9bd30070d6c3166f9",
+    "tools/privacy_assurance.py": "894edb1cf0539d58ea376796b9aa01e1c0e52465",
+    "tools/retrieval_system.py": "a1ab09eec9cf4bea6f8560fed23d51949e11d5c8",
+    "tools/decision_model_contracts.py": "f02037a5db6d3ab509c8e15b447aaf038878988e"
+  },
+  "limitations": [
+    "No independent final-commit execution, full repository gate, hosted CI, protected receiving, integration or merge claim is made by this reviewer.",
+    "Root-reported final validation counts are not represented as this reviewer's execution.",
+    "Passive canaries establish only the observed logical local compartments, correction/deletion/search behaviour, diagnostic filtering and declared route policy; they do not qualify OS/process containment, firewall enforcement, arbitrary-secret recognition, secure disk erasure or a deployment host.",
+    "Synthetic fixtures and supplied comparison observations do not establish model execution, measured resource equality, semantic correctness, calibrated abstention, source/model independence or clinical effectiveness.",
+    "Native effectiveness records retain their separate declared review/approval scope; the handoff does not promote them to D3 decision-time evidence or infer causality.",
+    "Agent review does not supply independent human judgement, clinical/legal/organisational authority, source rights or empirical workflow qualification."
+  ],
+  "reviewer_actions": {
+    "repository_source_edits": false,
+    "github_comments": false,
+    "branch_or_ref_mutations": false,
+    "review_artifact_blob_creation": true
+  }
+}

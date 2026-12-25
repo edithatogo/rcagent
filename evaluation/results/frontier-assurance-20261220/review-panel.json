@@ -1,0 +1,90 @@
+{
+  "schema_version": "frontier-three-role-panel-1.0",
+  "source_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+  "decision": "three_roles_approve_bounded_synthetic_source",
+  "open_actionable_findings": [],
+  "receipts": [
+    {
+      "role": "acceptance_engineering",
+      "path": "evaluation/results/frontier-assurance-20261220/review-acceptance.json",
+      "sha": "3555ab459362f44ee4e071b5e85c8338f7383ba7",
+      "addendum_path": "evaluation/results/frontier-assurance-20261220/review-acceptance-timing-addendum.json",
+      "addendum_sha": "5797d0d6e67337c6044c33a95041d0337581b2d0"
+    },
+    {
+      "role": "evidence_integrity",
+      "path": "evaluation/results/frontier-assurance-20261220/review-evidence-integrity.json",
+      "sha": "1b74e9e8e8c2912429c8ed834c7f21b15d4038ca",
+      "addendum_path": "evaluation/results/frontier-assurance-20261220/review-evidence-integrity-timing-addendum.json",
+      "addendum_sha": "6c2def8e9839ad2cdedbd063dc7c3c33632c6e21"
+    },
+    {
+      "role": "safety_privacy",
+      "path": "evaluation/results/frontier-assurance-20261220/review-safety-privacy.json",
+      "sha": "b48f9d862b246881843bff9654af1b6c4dc217c1",
+      "addendum_path": "evaluation/results/frontier-assurance-20261220/review-safety-privacy-timing-addendum.json",
+      "addendum_sha": "50b80472b0977dd420f56f200ebd422b4b2d4d91"
+    }
+  ],
+  "full_receipt_commit": "624644aebdd15283104b065d134dcab5cd128438",
+  "addenda_commit": "fa877b2191305cbd3e89cf0ee19635f4575652f3",
+  "reviewer_authored_blobs_preserved_unchanged": true,
+  "dispositions": [
+    {
+      "id": "opposition_dependency",
+      "roles": [
+        "acceptance_engineering",
+        "evidence_integrity",
+        "safety_privacy"
+      ],
+      "repair": "Hash relevant opposing accounts and their scoped support into claim dependencies."
+    },
+    {
+      "id": "clock_provenance",
+      "roles": [
+        "evidence_integrity"
+      ],
+      "repair": "Select native clock bindings through scoped D3 assertion IDs."
+    },
+    {
+      "id": "critical_withdrawal_obligation",
+      "roles": [
+        "acceptance_engineering"
+      ],
+      "repair": "Retain missing obligations and reject silent inventory reduction."
+    },
+    {
+      "id": "verifier_failure_denominators",
+      "roles": [
+        "acceptance_engineering",
+        "evidence_integrity"
+      ],
+      "repair": "Retain unassessed failures and enforce exhaustive generator-error partition."
+    },
+    {
+      "id": "pre_serialisation_bounds",
+      "roles": [
+        "safety_privacy"
+      ],
+      "repair": "Validate output definitions before hashing; compare received result against bounded replay shape."
+    },
+    {
+      "id": "relation_provenance",
+      "roles": [
+        "evidence_integrity"
+      ],
+      "repair": "Select D3-exposed native asserted-relation bindings; separately invalidate process view."
+    },
+    {
+      "id": "recurrence_wire_bound",
+      "roles": [
+        "safety_privacy"
+      ],
+      "repair": "Use strict <=64KiB bytes bundle and bind zoned evaluation instant and native review scope."
+    }
+  ],
+  "reviewer_independence": "Separate agents and responsibilities; same underlying model family and shared task context. No statistical independence or human adjudication claim.",
+  "receipt_history": "Full receipts preserve earlier reviewed revisions, findings, role-specific observations, failures and abstentions. Addenda review only the final finite test-timing setting.",
+  "grants_clinical_or_operational_authority": false,
+  "certifies_hosted_ci": false
+}

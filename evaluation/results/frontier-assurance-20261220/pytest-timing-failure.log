@@ -1,0 +1,39 @@
+................F....................................................... [ 45%]
+........................................................................ [ 91%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+_________________ test_input_order_does_not_change_composition _________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/workspace/scratch/e065965f440c/rcagent/tests/test_frontier_assurance.py", line 270, in test_input_order_does_not_change_composition
+  |     def test_input_order_does_not_change_composition(order: list[str]) -> None:
+  |                    ^^^
+  | hypothesis.errors.FlakyFailure: Hypothesis test_input_order_does_not_change_composition(order=['relations', 'clocks', 'sources', 'events']) produces unreliable results: Failed on the first call but did not on a subsequent one (1 sub-exception)
+  | Failing test case: test_input_order_does_not_change_composition(
+  |     order=['relations', 'clocks', 'sources', 'events'],
+  | )
+  | Unreliable test timings! On an initial run, this test took 341.67ms, which exceeded the deadline of 200.00ms, but on a subsequent run it took 28.01 ms, which did not. If you expect this sort of variability in your test timings, consider turning deadlines off for this test by setting deadline=None.
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/workspace/scratch/e065965f440c/rcagent/tests/test_frontier_assurance.py", line 270, in test_input_order_does_not_change_composition
+    |     def test_input_order_does_not_change_composition(order: list[str]) -> None:
+    |                    ^^^^^^^^
+    |   File "/workspace/scratch/e065965f440c/rcagent/.venv/lib/python3.12/site-packages/hypothesis/core.py", line 1045, in test
+    |     raise DeadlineExceeded(
+    | hypothesis.errors.DeadlineExceeded: Test took 341.67ms, which exceeds the deadline of 200.00ms. If you expect test cases to take this long, you can use @settings(deadline=...) to either set a higher deadline, or to disable it with deadline=None.
+    +------------------------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                           Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------
+tools/frontier_assurance.py      238     16     84     15    90%   43, 46, 114, 165, 208, 212, 258->255, 358, 433, 526, 570, 576-577, 605, 617, 622, 629
+tools/frontier_checkpoint.py     135      5     60      5    95%   27, 81, 97, 108, 263
+tools/frontier_comparison.py     227      8     78      8    95%   38, 48, 54, 61, 93, 96, 184, 396
+tools/timeline_comparison.py     248      1    100      1    99%   79
+--------------------------------------------------------------------------
+TOTAL                            848     30    322     29    95%
+Coverage JSON written to file /tmp/frontier-final-coverage.json
+Required test coverage of 90.0% reached. Total coverage: 94.96%
+=========================== short test summary info ============================
+FAILED tests/test_frontier_assurance.py::test_input_order_does_not_change_composition
+1 failed, 156 passed in 36.05s

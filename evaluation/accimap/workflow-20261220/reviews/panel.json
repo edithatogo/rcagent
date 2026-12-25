@@ -1,0 +1,62 @@
+{
+  "schema_version": "accimap-three-role-review-1.0",
+  "track_id": "accimap-workflow_20261116",
+  "reviewed_implementation_commit": "6230644b4514238f33212d514f14242a65b390be",
+  "reviewed_tree": "eafcdf8a7278f871a4b0f7d57ab129e46434c705",
+  "reviewer_class": "agent",
+  "instructions": "Review original AM04-AM06 requirements, existing contracts, evidence integrity, source admission and privacy, canonical action reuse, bounded projection and evaluation claims. Record exact inputs, authorship, findings, repairs, uncertainty and abstentions.",
+  "roles": [
+    {
+      "role": "acceptance",
+      "agent": "/root/browser_qualification",
+      "receipt": "browser-acceptance.json",
+      "git_blob": "dda4a60f9d75d2fb5300471bf6c57d8cd89b62bd",
+      "disposition": "accept_source_for_reviewed_implementation_PR",
+      "own_authorship_excluded": [
+        "Three browser/DOM qualification test files"
+      ],
+      "source_identity": "Production SHA256 identities match the final implementation; the receipt's earlier runtime observation is superseded only by the separate root verification receipt."
+    },
+    {
+      "role": "methodology-and-evidence-integrity",
+      "agent": "/root/requirements_review",
+      "receipt": "methodology-evidence.json",
+      "git_blob": "a6c21fe1bbf4a0cd2532c204148ae85c3ab33bb6",
+      "disposition": "final_source_and_committed_artifact_review_accepted_for_reviewed_implementation_pr",
+      "own_authorship_excluded": [
+        "tools/accimap_evaluation.py",
+        "tests/test_accimap_evaluation.py"
+      ]
+    },
+    {
+      "role": "safety-and-privacy",
+      "agent": "/root/safety_review",
+      "receipt": "safety-privacy.json",
+      "git_blob": "30c7dc108d34c96c060db60ad4101beb0556feb0",
+      "disposition": "approve_with_explicit_scope",
+      "production_or_fixture_authorship": false
+    }
+  ],
+  "findings": {
+    "unresolved_source_findings": 0,
+    "resolved": [
+      "Separate chronology source preserves original outcome evidence",
+      "DEL/XML/Unicode/text/token/source compatibility guards",
+      "Retain both link permutations without timing-sensitive random enumeration",
+      "Commit generated artifacts with exact source identity",
+      "Remove accidental whitespace in authored long-heading fixture"
+    ]
+  },
+  "disposition": "Reviewed implementation suitable for draft PR handoff; runtime and empirical gates remain open",
+  "evidence_integrity": "Historical receipts and failed observations are retained verbatim. Final appendices resolve source findings without relabelling earlier tests. Root execution is separately attributed.",
+  "disagreements": "No unresolved source disagreement. All roles reject treating synthetic structure or agent review as clinical or facilitator qualification.",
+  "abstentions": [
+    "Actual hosted browser geometry/accessibility/export execution",
+    "Full supported-runner repository matrix",
+    "Actual target-client runtime",
+    "Human facilitation/analyst-agreement/correction-burden observations",
+    "Clinical, cultural, organisational and deployment authority"
+  ],
+  "correlation_limit": "Distinct agents share the same model family/context; these are not independent human reviewers.",
+  "no_merge_or_release": true
+}

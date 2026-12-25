@@ -1,0 +1,112 @@
+{
+  "schema_version": "track12-folio-author-v0-training-acquisition-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "observer": "/root/scoring",
+  "pre_acquisition_manifest_commit": "21497279b11a960232105b15bcc94bedb33ab997",
+  "condition_id": "folio-author-v0.0-train-20261220",
+  "source_revision": "5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d",
+  "source_path": "data/v0.0/folio-train.jsonl",
+  "observation": {
+    "manifest_commit": "21497279b11a960232105b15bcc94bedb33ab997",
+    "observer": "/root/scoring",
+    "url": "https://raw.githubusercontent.com/Yale-LILY/FOLIO/5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d/data/v0.0/folio-train.jsonl",
+    "final_url": "https://raw.githubusercontent.com/Yale-LILY/FOLIO/5d7bb84c7edab3fb358e057d2807f19cf5cf5e2d/data/v0.0/folio-train.jsonl",
+    "status": 200,
+    "bytes": 787496,
+    "git_blob_oid": "6b199ee52af24a6e74fda22f87760a8647c9dbbd",
+    "sha256": "008d34b750d31fa7f014e953228adf4db81ec34bbda9e7f67c96c60438d1e6b2",
+    "elapsed_seconds": 10.215005556000506,
+    "private_source": "<private-scratch>/folio-train.jsonl",
+    "private_directory_mode": "0o700",
+    "private_source_mode": "0o600",
+    "tls": "default verified SSL context; no verification bypass",
+    "credentials_used": false,
+    "selected_split": "train",
+    "other_payloads_read": 0,
+    "schema_profile_only": {
+      "rows": 1004,
+      "schemas": [
+        {
+          "fields": [
+            "conclusion",
+            "example_id",
+            "label",
+            "premises",
+            "premises-FOL",
+            "source",
+            "story_id"
+          ],
+          "rows": 1004
+        }
+      ],
+      "field_types": {
+        "conclusion": {
+          "str": 1004
+        },
+        "example_id": {
+          "int": 1004
+        },
+        "label": {
+          "str": 1004
+        },
+        "premises": {
+          "list": 1004
+        },
+        "premises-FOL": {
+          "list": 1004
+        },
+        "source": {
+          "str": 1004
+        },
+        "story_id": {
+          "int": 1004
+        }
+      },
+      "labels": {
+        "True": 388,
+        "False": 286,
+        "Unknown": 330
+      },
+      "premise_member_types": {
+        "str": 5237
+      },
+      "formal_premise_member_types": {
+        "str": 5239
+      },
+      "source_categories": {
+        "<unrecognised>": 467,
+        "wiki": 537
+      },
+      "final_newline": true
+    }
+  },
+  "primary_metadata_hashes": {
+    "readme": {
+      "git_blob_oid": "bf95b333f23036ad80ba1c8120d6254280fd8f46",
+      "bytes": 2358,
+      "sha256": "ffbae99496ab9ef9b60b2a3c79991081779fece78f9eb9979a907685a40ace8d",
+      "git_identity_verified": true
+    },
+    "licence": {
+      "git_blob_oid": "33bec29d5181dfd57411f387bf7a0e60da1946d7",
+      "bytes": 20130,
+      "sha256": "da89f9867822be4b8adb1e601d9e9226c195016c6508015eb7593e68ead0c98a",
+      "git_identity_verified": true
+    }
+  },
+  "native_source_category_counts": {
+    "hyb": 467,
+    "wiki": 537
+  },
+  "profile_note": "Initial acquisition profile used a narrow metadata whitelist that recognized wiki but not native hyb. A separate categorical-only check observed hyb467/wiki537. No record text, labels or source values were altered. Exact native file has seven fields and no conclusion-FOL; the README's broader schema declaration is not silently imposed.",
+  "privacy": "Raw source and individual inventory remain private; only metadata/categorical aggregates and fingerprints are public.",
+  "admission": {
+    "acquired_verified": true,
+    "complete_structural_audit_executed": false,
+    "collection_admitted": false,
+    "evaluation_admitted": false,
+    "formalization_truth_verified": false
+  },
+  "scope": "Author v0.0 TRAIN only. No HF mirror equivalence, corrected-v2 gate, heldout, solver/model execution, raw publication or frozen registry change."
+}

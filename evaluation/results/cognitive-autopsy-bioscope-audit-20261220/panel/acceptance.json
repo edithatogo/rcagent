@@ -1,0 +1,73 @@
+{
+  "schema_version": "track12-agent-acceptance-review-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 313,
+  "reviewed_commit": "349b35be6bcf8fc104b33ab067069c50a1ff896c",
+  "reviewed_tree": "d0b7c75b708de03fe8b675b17f0670577e2aed4a",
+  "reviewer": {
+    "agent": "/root",
+    "role": "acceptance_contract",
+    "model_revision": "not_exposed",
+    "author_of_reviewed_code": false,
+    "human_review": false,
+    "authorship_disclosure": "Authored separate Track12 risk-framing and MedEinst component increments; no BioScope audit implementation or test authorship. Shared context/model class can correlate review errors."
+  },
+  "input_blobs": {
+    "conductor/research/cognitive-autopsy/bioscope-audit-context-20261220.md": "02ec3ce5662ee652e43ea3cb8f34e806f93c5e2c",
+    "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/audit_abstracts.py": "3c59deac52de4f12ec15cc8fe08fbc3493f5ec27",
+    "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/test_audit_abstracts.py": "78452a871dea305abf28ea0ef36f2b0bbea5c34a",
+    "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/bioscope-abstracts-train.json": "65a0467c46afbaed26a5d018bfffd11c87107536",
+    "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/validation.json": "842326ece47d03cfab74ef483f0346ad07e725b3",
+    "evaluation/results/cognitive-autopsy-bioscope-audit-20261220/README.md": "7471ff26716a77eaea077610630f61c81a3faa2a"
+  },
+  "instructions": "Review the exact public abstracts training audit for source/representation identity, complete accounting, character-offset interpretation, cue/scope relationships, schema rejection and explicit family/label/rights limits. Verify reuse and test evidence; no raw/held-out acquisition, protected experiment restart or clinical inference.",
+  "method": "Read complete source, all fourteen synthetic tests, context and README, source/acquisition/materialization/aggregate receipt and final validation output. Static review with execution attributed to /root/support; no independent reviewer raw corpus or test execution.",
+  "observations": [
+    "Scope is one exact public abstracts training Parquet payload. The audit verifies both its pinned complete bytes and the separately pinned JSONL projection before parsing the latter, then enforces the full 22,563-row denominator.",
+    "The maintained-reader conversion is separately attributed, with exact PyArrow wheel/version, explicit lossless JSON serialization and projection digest. The standard-library audit does not itself rederive the Parquet-to-JSONL relation; it relies on that retained author materialization receipt.",
+    "Existing tools.json_shapes is reused. Record fields, metadata keys/namespace, bounded strings/lists and exact integer offsets are checked. Raw inputs inside the repository are refused; the audit is read-only and only prints aggregates.",
+    "Unicode character indices are distinguished from UTF-8 byte positions. Every answer span and scope cue remains counted; out-of-range/mismatched text or missing matching cue is reported rather than repaired or dropped.",
+    "Duplicate IDs, duplicate group-field tasks, conflicting sentence contexts, missing cue tasks and context sharing across document tokens are separately counted. Contexts are never published in the aggregate.",
+    "Observed complete-file counts retain 22,563 QA rows, 9,535 sentence groups, 1,019 declared document tokens, 7,043 answer spans, 3,550 scope-cue spans and 16,121 empty-answer rows. Invalid/unmatched spans and duplicate/context inconsistencies are zero. Three contexts occur across different declared document tokens.",
+    "The declared train CRC32 consistency check is explicitly limited to inspected token strings. Document tokens and sentence groups are not promoted into independently verified cases or cross-split independence.",
+    "Empty cue answers do not become absent clinical facts. Cue/scope extraction references are not three-way entailment truth labels; the audit leaves collection/evaluation admission false.",
+    "Rights/provenance are scoped to local research use of public abstracts; clinical CMC, full papers and held-out payloads are excluded. The declared upstream ZIP digest is not misreported as independently acquired or verified.",
+    "Tests-first missing-module failure and later environment/typing/lint/coverage corrections are retained. Final tests, exact source hashes, explicit two-file strict pass and required Vulture80 follow-up are separately evidenced; no repository rule or threshold was weakened."
+  ],
+  "findings": [],
+  "unresolved_source_findings": 0,
+  "disagreements": [],
+  "author_execution": {
+    "observer": "/root/support",
+    "focused_tests_passed": 14,
+    "seconds": 0.57,
+    "combined_coverage_percent": 98.84393063583815,
+    "strict": {
+      "version": "1.40.2",
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 1.481
+    },
+    "scoped_exit_zero": [
+      "Ruff",
+      "format",
+      "ty",
+      "Bandit",
+      "Vulture80"
+    ],
+    "full_training_audit_exit_code": 0,
+    "full_training_audit_seconds": 0.7888532230003875,
+    "model_calls": 0,
+    "reviewer_execution": false
+  },
+  "abstentions": [
+    "No independent verification of original XML document identity, declared upstream ZIP or train/held-out overlap.",
+    "No independent raw materialization or corpus replay by this reviewer.",
+    "No semantic label truth, clinical evidence, evaluation admission, calibration or model-performance claim.",
+    "No full repository, matrix, mutation or current-head hosted pass inferred from focused checks; no human scientific review."
+  ],
+  "disposition": "Accepted as a complete source-pinned public-abstract training structural audit with explicit source-document and task-reference prerequisites. No unresolved source-level acceptance finding; full receiving and scientific admission remain separate."
+}

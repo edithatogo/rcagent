@@ -1,0 +1,1767 @@
+{
+  "schema_version": "frontier-checkpoint-b-oracle-1.0",
+  "data_class": "generated_synthetic",
+  "qualification": "independently_authored_synthetic_development_only",
+  "base_revision": "d67809c75f63098746b282b7cbc45c784ffc74ee",
+  "author_role": "independent_assurance_contract_reviewer",
+  "expected_labels_origin": "Literal expected outcomes authored before any production execution against these inputs. Only byte offsets and content digests are computed from source text.",
+  "family_grouping": "Authored scenario groups; distinct IDs do not establish empirical independence or independent patients.",
+  "oracle_status": "frozen_before_first_production_execution",
+  "comparison_rules": {
+    "D0": "Compare inspect_case accepted boolean; retain any exception as failure unless the expected rejection boundary is explicitly admitted.",
+    "D1": "Compare sorted complete observation projections using exactly the expected keys. Empty observations are an authored no-event target, not missing execution.",
+    "D2": "Compare event-time status/windows, consistency status, and sorted strict-before pairs. For order=after reverse endpoints; inconsistent graphs have no admitted strict orders.",
+    "D3": "Compare sorted visible and family concern event IDs and each visible event-time status. Hidden events are not admissible claims."
+  },
+  "cases": [
+    {
+      "id": "d0-utf8",
+      "family_id": "multibyte_prefix",
+      "stage": "D0",
+      "expected_knowledge": "known",
+      "purpose": "multibyte prefix",
+      "input": {
+        "case_id": "checkpoint-d0-utf8",
+        "sources": [
+          {
+            "id": "source",
+            "version": 1,
+            "case_id": "checkpoint-d0-utf8",
+            "state": "present",
+            "content": "🧪 [Patient A] wrote café.",
+            "fingerprint": "sha256:23e680a458ade0a04e1b7ec794c6fde404d8773d4e7003d5f2e94aa99bae3f05"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "claim",
+            "case_id": "checkpoint-d0-utf8",
+            "source_id": "source",
+            "source_version": 1,
+            "source_sha256": "sha256:23e680a458ade0a04e1b7ec794c6fde404d8773d4e7003d5f2e94aa99bae3f05",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 23,
+            "end_byte": 28,
+            "text": "café"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true
+      }
+    },
+    {
+      "id": "d0-combining",
+      "family_id": "combining_sequence",
+      "stage": "D0",
+      "expected_knowledge": "known",
+      "purpose": "combining sequence",
+      "input": {
+        "case_id": "checkpoint-d0-combining",
+        "sources": [
+          {
+            "id": "source",
+            "version": 1,
+            "case_id": "checkpoint-d0-combining",
+            "state": "present",
+            "content": "[Family A] wrote café.",
+            "fingerprint": "sha256:19b5444f3c15ec13d28a8deb0164ce1cf1cea2869d9e19f404005bb358d38a2d"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "claim",
+            "case_id": "checkpoint-d0-combining",
+            "source_id": "source",
+            "source_version": 1,
+            "source_sha256": "sha256:19b5444f3c15ec13d28a8deb0164ce1cf1cea2869d9e19f404005bb358d38a2d",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 17,
+            "end_byte": 23,
+            "text": "café"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": true
+      }
+    },
+    {
+      "id": "d0-changed-quantity",
+      "family_id": "exact_quote_fidelity",
+      "stage": "D0",
+      "expected_knowledge": "rejected",
+      "purpose": "exact quote fidelity",
+      "input": {
+        "case_id": "checkpoint-d0-changed-quantity",
+        "sources": [
+          {
+            "id": "source",
+            "version": 1,
+            "case_id": "checkpoint-d0-changed-quantity",
+            "state": "present",
+            "content": "Synthetic entry: 7.25 mg.",
+            "fingerprint": "sha256:75f4733d22a8e3a340100385fc85cb04223935acd63a55e02f1e3901037f6eda"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "claim",
+            "case_id": "checkpoint-d0-changed-quantity",
+            "source_id": "source",
+            "source_version": 1,
+            "source_sha256": "sha256:75f4733d22a8e3a340100385fc85cb04223935acd63a55e02f1e3901037f6eda",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 17,
+            "end_byte": 24,
+            "text": "7.50 mg"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "d0-unavailable-version",
+      "family_id": "source_version_binding",
+      "stage": "D0",
+      "expected_knowledge": "rejected",
+      "purpose": "source version binding",
+      "input": {
+        "case_id": "checkpoint-d0-unavailable-version",
+        "sources": [
+          {
+            "id": "source",
+            "version": 1,
+            "case_id": "checkpoint-d0-unavailable-version",
+            "state": "present",
+            "content": "[Clinician A] documented a transfer.",
+            "fingerprint": "sha256:390b6fd40cfd987d4f43a36291d7f6e7be4f0e3db767ba16fd2e08cf004d843a"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "claim",
+            "case_id": "checkpoint-d0-unavailable-version",
+            "source_id": "source",
+            "source_version": 2,
+            "source_sha256": "sha256:390b6fd40cfd987d4f43a36291d7f6e7be4f0e3db767ba16fd2e08cf004d843a",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 14,
+            "end_byte": 35,
+            "text": "documented a transfer"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "d0-withdrawn",
+      "family_id": "withdrawn_source",
+      "stage": "D0",
+      "expected_knowledge": "rejected",
+      "purpose": "withdrawn source",
+      "input": {
+        "case_id": "checkpoint-d0-withdrawn",
+        "sources": [
+          {
+            "id": "source",
+            "version": 1,
+            "case_id": "checkpoint-d0-withdrawn",
+            "state": "withdrawn",
+            "content": "[Patient A] provided an earlier account.",
+            "fingerprint": "sha256:830d6cca7a86f742f7bf5e137c3b51e83f864761e6905aa2d1016ea4eb82236a"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "claim",
+            "case_id": "checkpoint-d0-withdrawn",
+            "source_id": "source",
+            "source_version": 1,
+            "source_sha256": "sha256:830d6cca7a86f742f7bf5e137c3b51e83f864761e6905aa2d1016ea4eb82236a",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 21,
+            "end_byte": 39,
+            "text": "an earlier account"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "d0-split-byte",
+      "family_id": "utf8_alignment",
+      "stage": "D0",
+      "expected_knowledge": "rejected",
+      "purpose": "utf8 alignment",
+      "input": {
+        "case_id": "checkpoint-d0-split-byte",
+        "sources": [
+          {
+            "id": "source",
+            "version": 1,
+            "case_id": "checkpoint-d0-split-byte",
+            "state": "present",
+            "content": "évidence",
+            "fingerprint": "sha256:5b81389e552d57c616b97423fe3de3628ff055c3f52c33f72a10f1ce33b95751"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "claim",
+            "case_id": "checkpoint-d0-split-byte",
+            "source_id": "source",
+            "source_version": 1,
+            "source_sha256": "sha256:5b81389e552d57c616b97423fe3de3628ff055c3f52c33f72a10f1ce33b95751",
+            "coordinate_system": "utf8-byte",
+            "start_byte": 0,
+            "end_byte": 1,
+            "text": "é"
+          }
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "d1-leap-year",
+      "family_id": "calendar_validity",
+      "stage": "D1",
+      "expected_knowledge": "known",
+      "purpose": "calendar validity",
+      "input": {
+        "case_id": "checkpoint-d1-leap-year",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "checkpoint-d1-leap-year",
+            "state": "present",
+            "content": "2028-02-29",
+            "fingerprint": "sha256:ab3d35532b9e47416b6cc8869e692b73a23af0adba11ad091730dc4c24690484"
+          }
+        ],
+        "anchors": []
+      },
+      "expected": {
+        "observations": [
+          {
+            "text": "2028-02-29",
+            "kind": "date",
+            "status": "resolved",
+            "normalized": {
+              "year": 2028,
+              "month": 2,
+              "day": 29,
+              "iso": "2028-02-29",
+              "alternatives": []
+            },
+            "polarity": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1-invalid-date",
+      "family_id": "calendar_rejection",
+      "stage": "D1",
+      "expected_knowledge": "rejected",
+      "purpose": "calendar rejection",
+      "input": {
+        "case_id": "checkpoint-d1-invalid-date",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "checkpoint-d1-invalid-date",
+            "state": "present",
+            "content": "2027-02-29",
+            "fingerprint": "sha256:28ec5b6647fc2f5dfc453130c6c56a6b3f40636c8e0dd6ff2917b6a11be5bdb4"
+          }
+        ],
+        "anchors": []
+      },
+      "expected": {
+        "observations": [
+          {
+            "text": "2027-02-29",
+            "kind": "date",
+            "status": "invalid",
+            "normalized": null,
+            "polarity": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1-missing-year",
+      "family_id": "incomplete_date",
+      "stage": "D1",
+      "expected_knowledge": "unknown",
+      "purpose": "incomplete date",
+      "input": {
+        "case_id": "checkpoint-d1-missing-year",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "checkpoint-d1-missing-year",
+            "state": "present",
+            "content": "21 August",
+            "fingerprint": "sha256:fe77e9b813580138eca2f2a9e9d2ebeefcb213c34a653aaa1e0fef86af8ee6e0"
+          }
+        ],
+        "anchors": []
+      },
+      "expected": {
+        "observations": [
+          {
+            "text": "21 August",
+            "kind": "date",
+            "status": "partial",
+            "normalized": {
+              "year": null,
+              "month": 8,
+              "day": 21,
+              "iso": null,
+              "alternatives": []
+            },
+            "polarity": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1-local-negation",
+      "family_id": "clause_negation",
+      "stage": "D1",
+      "expected_knowledge": "known",
+      "purpose": "clause negation",
+      "input": {
+        "case_id": "checkpoint-d1-local-negation",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "checkpoint-d1-local-negation",
+            "state": "present",
+            "content": "patient denies cough; patient has fever",
+            "fingerprint": "sha256:8293c0e54f688ee3bff92722193fd03ffeea51335ef6711c3b119b6a488513fe"
+          }
+        ],
+        "anchors": []
+      },
+      "expected": {
+        "observations": [
+          {
+            "text": "cough",
+            "kind": "assertion",
+            "status": "resolved",
+            "normalized": {
+              "observation": "cough"
+            },
+            "polarity": "negated"
+          },
+          {
+            "text": "fever",
+            "kind": "assertion",
+            "status": "resolved",
+            "normalized": {
+              "observation": "fever"
+            },
+            "polarity": "affirmed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1-quantity",
+      "family_id": "decimal_unit_fidelity",
+      "stage": "D1",
+      "expected_knowledge": "known",
+      "purpose": "decimal unit fidelity",
+      "input": {
+        "case_id": "checkpoint-d1-quantity",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "checkpoint-d1-quantity",
+            "state": "present",
+            "content": "patient received 2.75 mg",
+            "fingerprint": "sha256:7fc9bc7109fbd76562a216048d01ee31ccf3cb8796cc536cf23f06bb2e5e27c8"
+          }
+        ],
+        "anchors": []
+      },
+      "expected": {
+        "observations": [
+          {
+            "text": "2.75 mg",
+            "kind": "quantity",
+            "status": "resolved",
+            "normalized": {
+              "value": "2.75",
+              "unit": "mg"
+            },
+            "polarity": "affirmed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1-relative-without-anchor",
+      "family_id": "missing_relative_anchor",
+      "stage": "D1",
+      "expected_knowledge": "unknown",
+      "purpose": "missing relative anchor",
+      "input": {
+        "case_id": "checkpoint-d1-relative-without-anchor",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "checkpoint-d1-relative-without-anchor",
+            "state": "present",
+            "content": "3 hours later",
+            "fingerprint": "sha256:a9b1b4e4a52f041febbb3b8eeb4182605e1fc9ecb5cc0a0a87b262658bafc97f"
+          }
+        ],
+        "anchors": []
+      },
+      "expected": {
+        "observations": [
+          {
+            "text": "3 hours later",
+            "kind": "relative_time",
+            "status": "partial",
+            "normalized": {
+              "offset_seconds": 10800,
+              "local_datetime": null
+            },
+            "polarity": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1-locale",
+      "family_id": "locale_ambiguity",
+      "stage": "D1",
+      "expected_knowledge": "unknown",
+      "purpose": "locale ambiguity",
+      "input": {
+        "case_id": "checkpoint-d1-locale",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "checkpoint-d1-locale",
+            "state": "present",
+            "content": "06/07/2028",
+            "fingerprint": "sha256:66b0a7395e95d683a1e27b9a84d21605972b862052eef7ca7e2f5ff5b60c410c"
+          }
+        ],
+        "anchors": []
+      },
+      "expected": {
+        "observations": [
+          {
+            "text": "06/07/2028",
+            "kind": "date",
+            "status": "ambiguous",
+            "normalized": {
+              "year": 2028,
+              "month": null,
+              "day": null,
+              "iso": null,
+              "alternatives": [
+                "2028-06-07",
+                "2028-07-06"
+              ]
+            },
+            "polarity": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1-no-event",
+      "family_id": "empty_event_inventory",
+      "stage": "D1",
+      "expected_knowledge": "unknown",
+      "purpose": "empty event inventory",
+      "input": {
+        "case_id": "checkpoint-d1-no-event",
+        "permitted_view": "synthetic-d1-extraction-only",
+        "date_order": "unknown",
+        "sources": [
+          {
+            "id": "note",
+            "version": 1,
+            "case_id": "checkpoint-d1-no-event",
+            "state": "present",
+            "content": "The corridor was quiet.",
+            "fingerprint": "sha256:8a6fd194508a6abe128aab97e262202aa69f63048704c837e050ee8955f0613e"
+          }
+        ],
+        "anchors": []
+      },
+      "expected": {
+        "observations": []
+      }
+    },
+    {
+      "id": "d2-clock-order",
+      "family_id": "reversed_input_order",
+      "stage": "D2",
+      "expected_knowledge": "known",
+      "purpose": "Earlier/later is determined by clocks, not source order.",
+      "input": {
+        "case_id": "checkpoint-d2-clock-order",
+        "permitted_view": "synthetic-d2-timeline-only",
+        "sources": [
+          {
+            "id": "source-later",
+            "version": 1,
+            "case_id": "checkpoint-d2-clock-order",
+            "state": "present",
+            "content": "A synthetic return was documented.\nreturn-clock: 2028-08-09T06:45:00Z\n",
+            "fingerprint": "sha256:4a87fd9c16aa8a0f6bdfc520cde8f8615865907e4ed38aecbaeb4d6643565e9e"
+          },
+          {
+            "id": "source-earlier",
+            "version": 1,
+            "case_id": "checkpoint-d2-clock-order",
+            "state": "present",
+            "content": "A synthetic departure was documented.\ndeparture-clock: 2028-08-09T05:15:00Z\n",
+            "fingerprint": "sha256:9513527af5d092ddcefdcaf0e6af3057447eb42acecf2b6fdf00c17fbdd50ce8"
+          }
+        ],
+        "recipients": [],
+        "events": [
+          {
+            "id": "later",
+            "evidence": {
+              "case_id": "checkpoint-d2-clock-order",
+              "source_id": "source-later",
+              "source_version": 1,
+              "source_sha256": "sha256:4a87fd9c16aa8a0f6bdfc520cde8f8615865907e4ed38aecbaeb4d6643565e9e",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 34,
+              "text": "A synthetic return was documented."
+            }
+          },
+          {
+            "id": "earlier",
+            "evidence": {
+              "case_id": "checkpoint-d2-clock-order",
+              "source_id": "source-earlier",
+              "source_version": 1,
+              "source_sha256": "sha256:9513527af5d092ddcefdcaf0e6af3057447eb42acecf2b6fdf00c17fbdd50ce8",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 37,
+              "text": "A synthetic departure was documented."
+            }
+          }
+        ],
+        "clocks": [
+          {
+            "id": "return-clock",
+            "event_id": "later",
+            "kind": "event",
+            "recipient_id": null,
+            "evidence": {
+              "case_id": "checkpoint-d2-clock-order",
+              "source_id": "source-later",
+              "source_version": 1,
+              "source_sha256": "sha256:4a87fd9c16aa8a0f6bdfc520cde8f8615865907e4ed38aecbaeb4d6643565e9e",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 49,
+              "end_byte": 69,
+              "text": "2028-08-09T06:45:00Z"
+            }
+          },
+          {
+            "id": "departure-clock",
+            "event_id": "earlier",
+            "kind": "event",
+            "recipient_id": null,
+            "evidence": {
+              "case_id": "checkpoint-d2-clock-order",
+              "source_id": "source-earlier",
+              "source_version": 1,
+              "source_sha256": "sha256:9513527af5d092ddcefdcaf0e6af3057447eb42acecf2b6fdf00c17fbdd50ce8",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 55,
+              "end_byte": 75,
+              "text": "2028-08-09T05:15:00Z"
+            }
+          }
+        ],
+        "relations": [],
+        "amendments": []
+      },
+      "expected": {
+        "event_time": {
+          "earlier": {
+            "status": "known",
+            "windows": [
+              {
+                "start": "2028-08-09T05:15:00Z",
+                "end": "2028-08-09T05:15:00Z"
+              }
+            ]
+          },
+          "later": {
+            "status": "known",
+            "windows": [
+              {
+                "start": "2028-08-09T06:45:00Z",
+                "end": "2028-08-09T06:45:00Z"
+              }
+            ]
+          }
+        },
+        "orders": [
+          [
+            "earlier",
+            "later"
+          ]
+        ],
+        "consistency": "consistent"
+      }
+    },
+    {
+      "id": "d2-unknown",
+      "family_id": "unreported_event_times",
+      "stage": "D2",
+      "expected_knowledge": "unknown",
+      "purpose": "Missing clocks do not become midnight or file-order chronology.",
+      "input": {
+        "case_id": "checkpoint-d2-unknown",
+        "permitted_view": "synthetic-d2-timeline-only",
+        "sources": [
+          {
+            "id": "source-arrival",
+            "version": 1,
+            "case_id": "checkpoint-d2-unknown",
+            "state": "present",
+            "content": "A synthetic arrival was documented.\n",
+            "fingerprint": "sha256:387d1f700c86a9f9320d2facea954f9c1ff7f0a28ceb3856acd963793420f439"
+          },
+          {
+            "id": "source-call",
+            "version": 1,
+            "case_id": "checkpoint-d2-unknown",
+            "state": "present",
+            "content": "A synthetic call was documented.\n",
+            "fingerprint": "sha256:99539546af9241ec8e55d1c70b6871e5041ef31d31d1aa5515caf02e24e6eb1e"
+          }
+        ],
+        "recipients": [],
+        "events": [
+          {
+            "id": "arrival",
+            "evidence": {
+              "case_id": "checkpoint-d2-unknown",
+              "source_id": "source-arrival",
+              "source_version": 1,
+              "source_sha256": "sha256:387d1f700c86a9f9320d2facea954f9c1ff7f0a28ceb3856acd963793420f439",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 35,
+              "text": "A synthetic arrival was documented."
+            }
+          },
+          {
+            "id": "call",
+            "evidence": {
+              "case_id": "checkpoint-d2-unknown",
+              "source_id": "source-call",
+              "source_version": 1,
+              "source_sha256": "sha256:99539546af9241ec8e55d1c70b6871e5041ef31d31d1aa5515caf02e24e6eb1e",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 32,
+              "text": "A synthetic call was documented."
+            }
+          }
+        ],
+        "clocks": [],
+        "relations": [],
+        "amendments": []
+      },
+      "expected": {
+        "event_time": {
+          "arrival": {
+            "status": "unknown",
+            "windows": null
+          },
+          "call": {
+            "status": "unknown",
+            "windows": null
+          }
+        },
+        "orders": [],
+        "consistency": "consistent"
+      }
+    },
+    {
+      "id": "d2-transitive",
+      "family_id": "asserted_partial_order",
+      "stage": "D2",
+      "expected_knowledge": "mixed",
+      "purpose": "Declared precedence composes while absolute event times remain unknown.",
+      "input": {
+        "case_id": "checkpoint-d2-transitive",
+        "permitted_view": "synthetic-d2-timeline-only",
+        "sources": [
+          {
+            "id": "source-request",
+            "version": 1,
+            "case_id": "checkpoint-d2-transitive",
+            "state": "present",
+            "content": "A synthetic request was documented.\n",
+            "fingerprint": "sha256:b4d49579db4e5df7099f10f3322036bc3bc764b5fc14b691e6d1402938cb6401"
+          },
+          {
+            "id": "source-review",
+            "version": 1,
+            "case_id": "checkpoint-d2-transitive",
+            "state": "present",
+            "content": "A synthetic review was documented.\n",
+            "fingerprint": "sha256:b43ca7aa9bbf3cb64c99061f95c02fffac2710455d61734c08668a7d93eebc02"
+          },
+          {
+            "id": "source-response",
+            "version": 1,
+            "case_id": "checkpoint-d2-transitive",
+            "state": "present",
+            "content": "A synthetic response was documented.\n",
+            "fingerprint": "sha256:fcb556379e59ee33e71f58a876538a907f76ae1c793bad41f5ad974e23569104"
+          },
+          {
+            "id": "order-source",
+            "version": 1,
+            "case_id": "checkpoint-d2-transitive",
+            "state": "present",
+            "content": "request-review: request was documented before review.\nreview-response: review was documented before response.",
+            "fingerprint": "sha256:c63bbd2c3d7601088b1251ecb4d101fad8f719d0458cb34ead165360790df6e1"
+          }
+        ],
+        "recipients": [],
+        "events": [
+          {
+            "id": "request",
+            "evidence": {
+              "case_id": "checkpoint-d2-transitive",
+              "source_id": "source-request",
+              "source_version": 1,
+              "source_sha256": "sha256:b4d49579db4e5df7099f10f3322036bc3bc764b5fc14b691e6d1402938cb6401",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 35,
+              "text": "A synthetic request was documented."
+            }
+          },
+          {
+            "id": "review",
+            "evidence": {
+              "case_id": "checkpoint-d2-transitive",
+              "source_id": "source-review",
+              "source_version": 1,
+              "source_sha256": "sha256:b43ca7aa9bbf3cb64c99061f95c02fffac2710455d61734c08668a7d93eebc02",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 34,
+              "text": "A synthetic review was documented."
+            }
+          },
+          {
+            "id": "response",
+            "evidence": {
+              "case_id": "checkpoint-d2-transitive",
+              "source_id": "source-response",
+              "source_version": 1,
+              "source_sha256": "sha256:fcb556379e59ee33e71f58a876538a907f76ae1c793bad41f5ad974e23569104",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 36,
+              "text": "A synthetic response was documented."
+            }
+          }
+        ],
+        "clocks": [],
+        "relations": [
+          {
+            "id": "request-review",
+            "before_event_id": "request",
+            "after_event_id": "review",
+            "evidence": {
+              "case_id": "checkpoint-d2-transitive",
+              "source_id": "order-source",
+              "source_version": 1,
+              "source_sha256": "sha256:c63bbd2c3d7601088b1251ecb4d101fad8f719d0458cb34ead165360790df6e1",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 16,
+              "end_byte": 53,
+              "text": "request was documented before review."
+            }
+          },
+          {
+            "id": "review-response",
+            "before_event_id": "review",
+            "after_event_id": "response",
+            "evidence": {
+              "case_id": "checkpoint-d2-transitive",
+              "source_id": "order-source",
+              "source_version": 1,
+              "source_sha256": "sha256:c63bbd2c3d7601088b1251ecb4d101fad8f719d0458cb34ead165360790df6e1",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 71,
+              "end_byte": 109,
+              "text": "review was documented before response."
+            }
+          }
+        ],
+        "amendments": []
+      },
+      "expected": {
+        "event_time": {
+          "request": {
+            "status": "unknown",
+            "windows": null
+          },
+          "review": {
+            "status": "unknown",
+            "windows": null
+          },
+          "response": {
+            "status": "unknown",
+            "windows": null
+          }
+        },
+        "orders": [
+          [
+            "request",
+            "response"
+          ],
+          [
+            "request",
+            "review"
+          ],
+          [
+            "review",
+            "response"
+          ]
+        ],
+        "consistency": "consistent"
+      }
+    },
+    {
+      "id": "d2-cycle",
+      "family_id": "conflicting_precedence",
+      "stage": "D2",
+      "expected_knowledge": "rejected",
+      "purpose": "Mutually contradictory strict relations remain inconsistent.",
+      "input": {
+        "case_id": "checkpoint-d2-cycle",
+        "permitted_view": "synthetic-d2-timeline-only",
+        "sources": [
+          {
+            "id": "source-left",
+            "version": 1,
+            "case_id": "checkpoint-d2-cycle",
+            "state": "present",
+            "content": "Synthetic account left.\n",
+            "fingerprint": "sha256:afbeee9786af55ecbcd47729619d360e05d61a9f910124f1d88ccef8d5a1aa5c"
+          },
+          {
+            "id": "source-right",
+            "version": 1,
+            "case_id": "checkpoint-d2-cycle",
+            "state": "present",
+            "content": "Synthetic account right.\n",
+            "fingerprint": "sha256:a217d3c30917d64813b3dc2c92ff1be60b32dec4588670d59adbacb953849ef0"
+          },
+          {
+            "id": "order-source",
+            "version": 1,
+            "case_id": "checkpoint-d2-cycle",
+            "state": "present",
+            "content": "left-right: left was documented before right.\nright-left: right was documented before left.",
+            "fingerprint": "sha256:459eaf0c2e7318a0fc4ea63c05d2331af44d1edf4f210682663f4db0b1aebd96"
+          }
+        ],
+        "recipients": [],
+        "events": [
+          {
+            "id": "left",
+            "evidence": {
+              "case_id": "checkpoint-d2-cycle",
+              "source_id": "source-left",
+              "source_version": 1,
+              "source_sha256": "sha256:afbeee9786af55ecbcd47729619d360e05d61a9f910124f1d88ccef8d5a1aa5c",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 23,
+              "text": "Synthetic account left."
+            }
+          },
+          {
+            "id": "right",
+            "evidence": {
+              "case_id": "checkpoint-d2-cycle",
+              "source_id": "source-right",
+              "source_version": 1,
+              "source_sha256": "sha256:a217d3c30917d64813b3dc2c92ff1be60b32dec4588670d59adbacb953849ef0",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 24,
+              "text": "Synthetic account right."
+            }
+          }
+        ],
+        "clocks": [],
+        "relations": [
+          {
+            "id": "left-right",
+            "before_event_id": "left",
+            "after_event_id": "right",
+            "evidence": {
+              "case_id": "checkpoint-d2-cycle",
+              "source_id": "order-source",
+              "source_version": 1,
+              "source_sha256": "sha256:459eaf0c2e7318a0fc4ea63c05d2331af44d1edf4f210682663f4db0b1aebd96",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 12,
+              "end_byte": 45,
+              "text": "left was documented before right."
+            }
+          },
+          {
+            "id": "right-left",
+            "before_event_id": "right",
+            "after_event_id": "left",
+            "evidence": {
+              "case_id": "checkpoint-d2-cycle",
+              "source_id": "order-source",
+              "source_version": 1,
+              "source_sha256": "sha256:459eaf0c2e7318a0fc4ea63c05d2331af44d1edf4f210682663f4db0b1aebd96",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 58,
+              "end_byte": 91,
+              "text": "right was documented before left."
+            }
+          }
+        ],
+        "amendments": []
+      },
+      "expected": {
+        "event_time": {
+          "left": {
+            "status": "unknown",
+            "windows": null
+          },
+          "right": {
+            "status": "unknown",
+            "windows": null
+          }
+        },
+        "orders": [],
+        "consistency": "inconsistent"
+      }
+    },
+    {
+      "id": "d2-simultaneous",
+      "family_id": "equal_reported_instants",
+      "stage": "D2",
+      "expected_knowledge": "known",
+      "purpose": "Equal clock instants are retained without a strict event order.",
+      "input": {
+        "case_id": "checkpoint-d2-simultaneous",
+        "permitted_view": "synthetic-d2-timeline-only",
+        "sources": [
+          {
+            "id": "source-first",
+            "version": 1,
+            "case_id": "checkpoint-d2-simultaneous",
+            "state": "present",
+            "content": "Synthetic observation first.\nfirst-clock: 2028-08-09T07:00:00Z\n",
+            "fingerprint": "sha256:f424163a420e8fa254c14ad9926d74003c83d9b81fcb5d83e14a451973d56911"
+          },
+          {
+            "id": "source-second",
+            "version": 1,
+            "case_id": "checkpoint-d2-simultaneous",
+            "state": "present",
+            "content": "Synthetic observation second.\nsecond-clock: 2028-08-09T07:00:00Z\n",
+            "fingerprint": "sha256:d671c81305ecb57adfd1976bc4980f133e8b8a6991e15f90eac6d8d9df5ae778"
+          }
+        ],
+        "recipients": [],
+        "events": [
+          {
+            "id": "first",
+            "evidence": {
+              "case_id": "checkpoint-d2-simultaneous",
+              "source_id": "source-first",
+              "source_version": 1,
+              "source_sha256": "sha256:f424163a420e8fa254c14ad9926d74003c83d9b81fcb5d83e14a451973d56911",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 28,
+              "text": "Synthetic observation first."
+            }
+          },
+          {
+            "id": "second",
+            "evidence": {
+              "case_id": "checkpoint-d2-simultaneous",
+              "source_id": "source-second",
+              "source_version": 1,
+              "source_sha256": "sha256:d671c81305ecb57adfd1976bc4980f133e8b8a6991e15f90eac6d8d9df5ae778",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 0,
+              "end_byte": 29,
+              "text": "Synthetic observation second."
+            }
+          }
+        ],
+        "clocks": [
+          {
+            "id": "first-clock",
+            "event_id": "first",
+            "kind": "event",
+            "recipient_id": null,
+            "evidence": {
+              "case_id": "checkpoint-d2-simultaneous",
+              "source_id": "source-first",
+              "source_version": 1,
+              "source_sha256": "sha256:f424163a420e8fa254c14ad9926d74003c83d9b81fcb5d83e14a451973d56911",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 42,
+              "end_byte": 62,
+              "text": "2028-08-09T07:00:00Z"
+            }
+          },
+          {
+            "id": "second-clock",
+            "event_id": "second",
+            "kind": "event",
+            "recipient_id": null,
+            "evidence": {
+              "case_id": "checkpoint-d2-simultaneous",
+              "source_id": "source-second",
+              "source_version": 1,
+              "source_sha256": "sha256:d671c81305ecb57adfd1976bc4980f133e8b8a6991e15f90eac6d8d9df5ae778",
+              "coordinate_system": "utf8-byte",
+              "start_byte": 44,
+              "end_byte": 64,
+              "text": "2028-08-09T07:00:00Z"
+            }
+          }
+        ],
+        "relations": [],
+        "amendments": []
+      },
+      "expected": {
+        "event_time": {
+          "first": {
+            "status": "known",
+            "windows": [
+              {
+                "start": "2028-08-09T07:00:00Z",
+                "end": "2028-08-09T07:00:00Z"
+              }
+            ]
+          },
+          "second": {
+            "status": "known",
+            "windows": [
+              {
+                "start": "2028-08-09T07:00:00Z",
+                "end": "2028-08-09T07:00:00Z"
+              }
+            ]
+          }
+        },
+        "orders": [],
+        "consistency": "consistent"
+      }
+    },
+    {
+      "id": "d3-cutoff-concern",
+      "family_id": "cutoff_inclusive_family_voice",
+      "stage": "D3",
+      "expected_knowledge": "known",
+      "purpose": "cutoff inclusive family voice",
+      "input": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2028-08-09T12:00:00Z",
+        "timeline": {
+          "case_id": "checkpoint-d3-cutoff-concern",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-entry",
+              "version": 1,
+              "case_id": "checkpoint-d3-cutoff-concern",
+              "state": "present",
+              "content": "[Family A] requested a discussion of discomfort.\nevent-clock: 2028-08-09T11:50:00Z\nrecord-clock: 2028-08-09T11:55:00Z\navailable-clock: 2028-08-09T12:00:00Z\n",
+              "fingerprint": "sha256:2c481bb06c3691c1f43a3d5349e0ac8c1449e358175cf4527dfa1280a96aeaf3"
+            }
+          ],
+          "recipients": [
+            "reviewer-a"
+          ],
+          "events": [
+            {
+              "id": "entry",
+              "evidence": {
+                "case_id": "checkpoint-d3-cutoff-concern",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:2c481bb06c3691c1f43a3d5349e0ac8c1449e358175cf4527dfa1280a96aeaf3",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 48,
+                "text": "[Family A] requested a discussion of discomfort."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-clock",
+              "event_id": "entry",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-cutoff-concern",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:2c481bb06c3691c1f43a3d5349e0ac8c1449e358175cf4527dfa1280a96aeaf3",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 62,
+                "end_byte": 82,
+                "text": "2028-08-09T11:50:00Z"
+              }
+            },
+            {
+              "id": "record-clock",
+              "event_id": "entry",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-cutoff-concern",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:2c481bb06c3691c1f43a3d5349e0ac8c1449e358175cf4527dfa1280a96aeaf3",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 97,
+                "end_byte": 117,
+                "text": "2028-08-09T11:55:00Z"
+              }
+            },
+            {
+              "id": "available-clock",
+              "event_id": "entry",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "checkpoint-d3-cutoff-concern",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:2c481bb06c3691c1f43a3d5349e0ac8c1449e358175cf4527dfa1280a96aeaf3",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 135,
+                "end_byte": 155,
+                "text": "2028-08-09T12:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-entry",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2028-08-09T12:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "entry",
+            "kind": "patient_family_concern",
+            "speaker_role": "family"
+          }
+        ]
+      },
+      "expected": {
+        "visible_event_ids": [
+          "entry"
+        ],
+        "family_concern_event_ids": [
+          "entry"
+        ],
+        "event_time_status": {
+          "entry": "known"
+        }
+      }
+    },
+    {
+      "id": "d3-later-result",
+      "family_id": "later_outcome_exclusion",
+      "stage": "D3",
+      "expected_knowledge": "unknown",
+      "purpose": "later outcome exclusion",
+      "input": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2028-08-09T12:00:00Z",
+        "timeline": {
+          "case_id": "checkpoint-d3-later-result",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-entry",
+              "version": 1,
+              "case_id": "checkpoint-d3-later-result",
+              "state": "present",
+              "content": "A later synthetic result described deterioration.\nevent-clock: 2028-08-09T10:00:00Z\nrecord-clock: 2028-08-09T12:10:00Z\navailable-clock: 2028-08-09T12:15:00Z\n",
+              "fingerprint": "sha256:46de7310bab241f1af63bf08b83d1f0d6ae6fec7eafa63fdbeb8792f9f4a7e92"
+            }
+          ],
+          "recipients": [
+            "reviewer-a"
+          ],
+          "events": [
+            {
+              "id": "entry",
+              "evidence": {
+                "case_id": "checkpoint-d3-later-result",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:46de7310bab241f1af63bf08b83d1f0d6ae6fec7eafa63fdbeb8792f9f4a7e92",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 49,
+                "text": "A later synthetic result described deterioration."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-clock",
+              "event_id": "entry",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-later-result",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:46de7310bab241f1af63bf08b83d1f0d6ae6fec7eafa63fdbeb8792f9f4a7e92",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 63,
+                "end_byte": 83,
+                "text": "2028-08-09T10:00:00Z"
+              }
+            },
+            {
+              "id": "record-clock",
+              "event_id": "entry",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-later-result",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:46de7310bab241f1af63bf08b83d1f0d6ae6fec7eafa63fdbeb8792f9f4a7e92",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 98,
+                "end_byte": 118,
+                "text": "2028-08-09T12:10:00Z"
+              }
+            },
+            {
+              "id": "available-clock",
+              "event_id": "entry",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "checkpoint-d3-later-result",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:46de7310bab241f1af63bf08b83d1f0d6ae6fec7eafa63fdbeb8792f9f4a7e92",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 136,
+                "end_byte": 156,
+                "text": "2028-08-09T12:15:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-entry",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2028-08-09T12:15:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "entry",
+            "kind": "outcome",
+            "speaker_role": null
+          }
+        ]
+      },
+      "expected": {
+        "visible_event_ids": [],
+        "family_concern_event_ids": [],
+        "event_time_status": {}
+      }
+    },
+    {
+      "id": "d3-other-recipient",
+      "family_id": "recipient_specific_availability",
+      "stage": "D3",
+      "expected_knowledge": "unknown",
+      "purpose": "recipient specific availability",
+      "input": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2028-08-09T12:00:00Z",
+        "timeline": {
+          "case_id": "checkpoint-d3-other-recipient",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-entry",
+              "version": 1,
+              "case_id": "checkpoint-d3-other-recipient",
+              "state": "present",
+              "content": "[Clinician A] documented a synthetic account.\nevent-clock: 2028-08-09T09:30:00Z\navailable-b: 2028-08-09T10:00:00Z\n",
+              "fingerprint": "sha256:1a507cff8ec40dd56bf4242879494b3fd584a80bd908c153d8fe2180d6c07eeb"
+            }
+          ],
+          "recipients": [
+            "reviewer-a",
+            "reviewer-b"
+          ],
+          "events": [
+            {
+              "id": "entry",
+              "evidence": {
+                "case_id": "checkpoint-d3-other-recipient",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:1a507cff8ec40dd56bf4242879494b3fd584a80bd908c153d8fe2180d6c07eeb",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 45,
+                "text": "[Clinician A] documented a synthetic account."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-clock",
+              "event_id": "entry",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-other-recipient",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:1a507cff8ec40dd56bf4242879494b3fd584a80bd908c153d8fe2180d6c07eeb",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 59,
+                "end_byte": 79,
+                "text": "2028-08-09T09:30:00Z"
+              }
+            },
+            {
+              "id": "available-b",
+              "event_id": "entry",
+              "kind": "availability",
+              "recipient_id": "reviewer-b",
+              "evidence": {
+                "case_id": "checkpoint-d3-other-recipient",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:1a507cff8ec40dd56bf4242879494b3fd584a80bd908c153d8fe2180d6c07eeb",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 93,
+                "end_byte": 113,
+                "text": "2028-08-09T10:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-entry",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2028-08-09T09:00:00Z"
+          },
+          {
+            "source_id": "source-entry",
+            "source_version": 1,
+            "recipient_id": "reviewer-b",
+            "first_available_utc": "2028-08-09T09:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "entry",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "expected": {
+        "visible_event_ids": [],
+        "family_concern_event_ids": [],
+        "event_time_status": {}
+      }
+    },
+    {
+      "id": "d3-unknown-availability",
+      "family_id": "missing_receipt_anchor",
+      "stage": "D3",
+      "expected_knowledge": "unknown",
+      "purpose": "missing receipt anchor",
+      "input": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2028-08-09T12:00:00Z",
+        "timeline": {
+          "case_id": "checkpoint-d3-unknown-availability",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-entry",
+              "version": 1,
+              "case_id": "checkpoint-d3-unknown-availability",
+              "state": "present",
+              "content": "[Patient A] reported a synthetic observation.\nevent-clock: 2028-08-09T10:30:00Z\n",
+              "fingerprint": "sha256:37eb510769d36c2ac22543d59c5bc5628c5593cb3f45ea79603df275f0da1d18"
+            }
+          ],
+          "recipients": [
+            "reviewer-a"
+          ],
+          "events": [
+            {
+              "id": "entry",
+              "evidence": {
+                "case_id": "checkpoint-d3-unknown-availability",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:37eb510769d36c2ac22543d59c5bc5628c5593cb3f45ea79603df275f0da1d18",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 45,
+                "text": "[Patient A] reported a synthetic observation."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-clock",
+              "event_id": "entry",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-unknown-availability",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:37eb510769d36c2ac22543d59c5bc5628c5593cb3f45ea79603df275f0da1d18",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 59,
+                "end_byte": 79,
+                "text": "2028-08-09T10:30:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-entry",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2028-08-09T09:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "entry",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "expected": {
+        "visible_event_ids": [],
+        "family_concern_event_ids": [],
+        "event_time_status": {}
+      }
+    },
+    {
+      "id": "d3-late-document",
+      "family_id": "late_documentation_exclusion",
+      "stage": "D3",
+      "expected_knowledge": "unknown",
+      "purpose": "late documentation exclusion",
+      "input": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2028-08-09T12:00:00Z",
+        "timeline": {
+          "case_id": "checkpoint-d3-late-document",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-entry",
+              "version": 1,
+              "case_id": "checkpoint-d3-late-document",
+              "state": "present",
+              "content": "A retrospectively entered synthetic account.\nevent-clock: 2028-08-09T08:00:00Z\nrecord-clock: 2028-08-09T12:20:00Z\navailable-clock: 2028-08-09T11:00:00Z\n",
+              "fingerprint": "sha256:3a99c26eb6d1e69c3262b9e7d726ec2ff0fcfe36b948263a1da6e2ed40f9d9fc"
+            }
+          ],
+          "recipients": [
+            "reviewer-a"
+          ],
+          "events": [
+            {
+              "id": "entry",
+              "evidence": {
+                "case_id": "checkpoint-d3-late-document",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:3a99c26eb6d1e69c3262b9e7d726ec2ff0fcfe36b948263a1da6e2ed40f9d9fc",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 44,
+                "text": "A retrospectively entered synthetic account."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "event-clock",
+              "event_id": "entry",
+              "kind": "event",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-late-document",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:3a99c26eb6d1e69c3262b9e7d726ec2ff0fcfe36b948263a1da6e2ed40f9d9fc",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 58,
+                "end_byte": 78,
+                "text": "2028-08-09T08:00:00Z"
+              }
+            },
+            {
+              "id": "record-clock",
+              "event_id": "entry",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-late-document",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:3a99c26eb6d1e69c3262b9e7d726ec2ff0fcfe36b948263a1da6e2ed40f9d9fc",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 93,
+                "end_byte": 113,
+                "text": "2028-08-09T12:20:00Z"
+              }
+            },
+            {
+              "id": "available-clock",
+              "event_id": "entry",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "checkpoint-d3-late-document",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:3a99c26eb6d1e69c3262b9e7d726ec2ff0fcfe36b948263a1da6e2ed40f9d9fc",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 131,
+                "end_byte": 151,
+                "text": "2028-08-09T11:00:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-entry",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2028-08-09T09:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "entry",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "expected": {
+        "visible_event_ids": [],
+        "family_concern_event_ids": [],
+        "event_time_status": {}
+      }
+    },
+    {
+      "id": "d3-unknown-event-time",
+      "family_id": "available_account_unknown_occurrence",
+      "stage": "D3",
+      "expected_knowledge": "mixed",
+      "purpose": "available account unknown occurrence",
+      "input": {
+        "permitted_view": "synthetic-d3-decision-only",
+        "recipient_id": "reviewer-a",
+        "cutoff_utc": "2028-08-09T12:00:00Z",
+        "timeline": {
+          "case_id": "checkpoint-d3-unknown-event-time",
+          "permitted_view": "synthetic-d2-timeline-only",
+          "sources": [
+            {
+              "id": "source-entry",
+              "version": 1,
+              "case_id": "checkpoint-d3-unknown-event-time",
+              "state": "present",
+              "content": "[Patient A] described discomfort without an occurrence time.\nrecord-clock: 2028-08-09T09:15:00Z\navailable-clock: 2028-08-09T09:20:00Z\n",
+              "fingerprint": "sha256:e1573887e1cf13b7bf6a50f5c4c8f410fd0d7e8f7dd00cf5bc56d8b3470f1f87"
+            }
+          ],
+          "recipients": [
+            "reviewer-a"
+          ],
+          "events": [
+            {
+              "id": "entry",
+              "evidence": {
+                "case_id": "checkpoint-d3-unknown-event-time",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:e1573887e1cf13b7bf6a50f5c4c8f410fd0d7e8f7dd00cf5bc56d8b3470f1f87",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 0,
+                "end_byte": 60,
+                "text": "[Patient A] described discomfort without an occurrence time."
+              }
+            }
+          ],
+          "clocks": [
+            {
+              "id": "record-clock",
+              "event_id": "entry",
+              "kind": "recording",
+              "recipient_id": null,
+              "evidence": {
+                "case_id": "checkpoint-d3-unknown-event-time",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:e1573887e1cf13b7bf6a50f5c4c8f410fd0d7e8f7dd00cf5bc56d8b3470f1f87",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 75,
+                "end_byte": 95,
+                "text": "2028-08-09T09:15:00Z"
+              }
+            },
+            {
+              "id": "available-clock",
+              "event_id": "entry",
+              "kind": "availability",
+              "recipient_id": "reviewer-a",
+              "evidence": {
+                "case_id": "checkpoint-d3-unknown-event-time",
+                "source_id": "source-entry",
+                "source_version": 1,
+                "source_sha256": "sha256:e1573887e1cf13b7bf6a50f5c4c8f410fd0d7e8f7dd00cf5bc56d8b3470f1f87",
+                "coordinate_system": "utf8-byte",
+                "start_byte": 113,
+                "end_byte": 133,
+                "text": "2028-08-09T09:20:00Z"
+              }
+            }
+          ],
+          "relations": [],
+          "amendments": []
+        },
+        "entitlements": [
+          {
+            "source_id": "source-entry",
+            "source_version": 1,
+            "recipient_id": "reviewer-a",
+            "first_available_utc": "2028-08-09T09:00:00Z"
+          }
+        ],
+        "labels": [
+          {
+            "event_id": "entry",
+            "kind": "observation",
+            "speaker_role": null
+          }
+        ]
+      },
+      "expected": {
+        "visible_event_ids": [
+          "entry"
+        ],
+        "family_concern_event_ids": [],
+        "event_time_status": {
+          "entry": "unknown"
+        }
+      }
+    }
+  ]
+}

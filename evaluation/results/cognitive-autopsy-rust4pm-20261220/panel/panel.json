@@ -1,0 +1,79 @@
+{
+  "schema_version": "track12-three-role-panel-1.0",
+  "review_date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 316,
+  "reviewed_head_sha": "a393b149fa4df11f19cd912e3039ff3f7c926af1",
+  "reviewed_tree_sha": "f9eda74d2118028602175c88e11642fa3e6e6aca",
+  "stacked_base": {
+    "pull_request": 306,
+    "head_sha": "b149f0273379852c51336615592400a3e4a2b2bf",
+    "branch": "codex/caw16-trace-projection-20261220",
+    "modified": false
+  },
+  "bindings": {
+    "tools/cognitive_autopsy_rust4pm.py": "2cbf6d0c62431bbde9611772aee916716b60f0ab",
+    "tests/test_cognitive_autopsy_rust4pm.py": "946ef9347d90915c825ca5404ccb42bbc6ba61cc",
+    "tests/fixtures/cognitive_autopsy_rust4pm_controls.json": "b2a3dfbf1edc1bcb013d1700cf84ea295a3c62ff"
+  },
+  "reviews": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root",
+      "path": "panel/acceptance.json",
+      "git_blob_sha": "d5f8e96f48d63ff48b0fdd5ae97ffcf526ee2b1b",
+      "unresolved_findings": 0,
+      "independent_execution": "38 focused synthetic tests; no native replay; original failed identity-wrapper precheck retained"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/scoring",
+      "path": "panel/evidence-integrity.json",
+      "git_blob_sha": "7b7aadcbecf83128433aad057ae4ef059f51e66e",
+      "unresolved_findings": 0,
+      "independent_execution": "Source/fixture hashes, eight topology tuples and all six receipt/projection/result fingerprints recomputed; no native or unit rerun"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/dataset_admission",
+      "path": "panel/safety-privacy.json",
+      "git_blob_sha": "930ebf88f7dc9514cf009a34d5f3e60b890f809f",
+      "unresolved_findings": 0,
+      "independent_execution": "Static boundary, primary upstream model/licence and complete attempt receipt review; no raw/native/unit execution"
+    }
+  ],
+  "disposition": "Three-role scoped engineering review complete at exact listed bytes; no unresolved finding. Final publication adds evidence and documentation only.",
+  "author_execution": {
+    "focused_tests": 38,
+    "branch_inclusive_coverage_percent": 94.85714285714286,
+    "strict_files": 2,
+    "strict_errors": 0,
+    "strict_warnings": 0,
+    "strict_information": 0,
+    "scoped_checks_exit_zero": true,
+    "planned_controls": 6,
+    "eligible_controls": 5,
+    "native_calls": 4,
+    "aligned_controls": 3,
+    "native_resource_limit": 1,
+    "unsupported_projection": 1,
+    "runtime_unavailable": 1,
+    "all_predefined_expectations_met": true
+  },
+  "correlation_limit": "Agent reviewers share parent context and model class; the evidence-integrity reviewer authored inherited CAW16, disclosed in that receipt. This is not independent human review.",
+  "holds": [
+    "Full repository/platform/mutation/hosted receiving validation is separate.",
+    "Exact upstream source/wheel observations do not attest reproducible builds or a realized transitive licence closure.",
+    "One synthetic model does not admit clinical pathways, arbitrary reference models or uncertainty-capable conformance.",
+    "No clinical validity, causal truth, action optimality, model benefit or deployment authority is established."
+  ],
+  "protections": {
+    "frozen_prs_289_291_modified": false,
+    "source_pr_306_modified": false,
+    "merge_or_integration": false,
+    "branches_pruned": false,
+    "repository_protections_changed": false
+  },
+  "publication_rule": "Reviewer JSON blobs are included unchanged; no reviewer execution is attributed to another role."
+}

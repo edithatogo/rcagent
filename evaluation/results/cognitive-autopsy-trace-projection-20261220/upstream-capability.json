@@ -1,0 +1,48 @@
+{
+  "schema_version": "caw18-reviewed-interface-capability-1.0",
+  "checked_on": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "candidate": "upstream Rust4PM",
+  "documentation_version_label": "v0.7.1",
+  "primary_documents": [
+    {
+      "url": "https://rust4pm.aarkue.eu/docs/process_mining/conformance/case_centric/alignments/",
+      "reviewed_interface": "align_trace(AcceptingPetriNet, Vec<String>, AlignmentOptions); align_variants(EventLogActivityProjection)",
+      "finding": "Ordinary ordered activity interfaces; no reviewed argument for uncertainty in time, order, activity, case membership or occurrence."
+    },
+    {
+      "url": "https://rust4pm.aarkue.eu/docs/how-to/check-conformance/",
+      "finding": "Documented search/memory failure outputs and limits; precision can exclude unaligned traces. A future consumer must retain those denominators and configure bounded resources."
+    },
+    {
+      "url": "https://rust4pm.aarkue.eu/docs/concepts/event-data/",
+      "finding": "EventLog and OCEL metadata/interchange support is distinct from an uncertainty-conformance algorithm."
+    },
+    {
+      "url": "https://rust4pm.aarkue.eu/docs/how-to/convert-formats/",
+      "finding": "Reuse upstream import/export after exact artifact and round-trip admission; no new local serializer."
+    }
+  ],
+  "demonstrated_by_this_increment": "D3 preserves the canonical uncertain packet; the local consumer prepares an ordinary sequence only for the supported finite subset.",
+  "unsupported_for_this_consumer": [
+    "empty visible trace",
+    "tied or unresolved pair order",
+    "inconsistent chronology",
+    "zero or multiple candidate activities",
+    "non-occurrence or uncertain occurrence annotations"
+  ],
+  "general_upstream_uncertain_conformance_verified": false,
+  "runtime_installed_by_this_increment": false,
+  "runtime_executed": false,
+  "artifact_pinned": false,
+  "reference_model_admitted": false,
+  "clinical_qualification": false,
+  "prerequisites": [
+    "Exact runtime artifact and transitive licence/compatibility audit.",
+    "Provenance-bound process model and independently frozen positive/negative consumer fixtures.",
+    "Explicit bounded resources and complete failed/empty attempt denominator.",
+    "Loss-aware export round-trip checks.",
+    "Pinned compatible published uncertainty comparator or an independently verified uncertainty-capable API."
+  ],
+  "scope_limit": "Documentation inspection of the named interfaces is not a universal claim about all upstream functionality or runtime correctness."
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": "temporal-artifact-integrity-attempt-1.0",
+  "status": "failed",
+  "exit_code": 1,
+  "finding": "The release checker incorrectly required bare 64-character hashes for record_id, input_sha256 and family_id. Existing tools.evidence_core.fingerprint intentionally returns sha256:<64 hex>.",
+  "observed_source_mismatch": false,
+  "disposition": "Correct the checker to recognise the existing canonical fingerprint format, preserve this failed check, and repeat only the release integrity inspection. No source audit, model run or consumed study is repeated."
+}

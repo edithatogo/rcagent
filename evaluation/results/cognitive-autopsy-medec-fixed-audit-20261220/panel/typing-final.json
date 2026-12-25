@@ -1,0 +1,101 @@
+{
+  "schema_version": "track12-final-agent-panel-1.0",
+  "date": "2026-12-20",
+  "date_basis": "Australia/Brisbane",
+  "repository": "edithatogo/rcagent",
+  "pull_request": 311,
+  "reviewed_source_head": "8bc68cc068f6f07d52e0a095ff803f332220015e",
+  "reviewed_source_tree": "4a13c87e9e28eb84c10c73cc03345c79a687d18d",
+  "prior_panel": "panel.json",
+  "historical_panel_unchanged": true,
+  "source_blobs": {
+    "audit_fixed_ms_train.py": "c2e466e60df77e7d831d30bc33f14120b8b22031",
+    "test_audit_fixed_ms_train.py": "6615e958cd5dd329daaa1fc5038051527b48bb34"
+  },
+  "author": "/root/scoring",
+  "roles": [
+    {
+      "role": "acceptance",
+      "reviewer": "/root",
+      "receipt": "acceptance-typing.json",
+      "blob_sha": "7e061c3daf19713622d8d42d84bc5edd0768e2e8"
+    },
+    {
+      "role": "evidence_integrity",
+      "reviewer": "/root/support",
+      "receipt": "evidence-integrity-typing.json",
+      "blob_sha": "a32f775779e0fba786bcf17d639e016991553ca8"
+    },
+    {
+      "role": "safety_privacy",
+      "reviewer": "/root/dataset_admission",
+      "receipt": "safety-privacy-typing.json",
+      "blob_sha": "5eb04e0ea6d805a767226353e69c2eaaa92999cb"
+    }
+  ],
+  "all_three_roles_completed": true,
+  "findings": [
+    {
+      "id": "SP311-01",
+      "severity": "P2",
+      "status": "resolved_and_preserved",
+      "resolution": "Exact read_pinned/write_inventory/main boundaries remain unchanged in this typed follow-up; initial finding and all prior reviews/receipts are retained."
+    },
+    {
+      "id": "explicit-typing-gap",
+      "status": "resolved",
+      "resolution": "The correct-project two-file baseline produced309 diagnostics; concrete annotations and checked JSON-shape narrowing now pass unchanged strict rules, with no metric/config changes."
+    }
+  ],
+  "unresolved_findings": [],
+  "disagreement": [],
+  "validation": {
+    "observer": "/root/scoring",
+    "source_rows": 2189,
+    "inventory_rows": 2189,
+    "tests_passed": 12,
+    "parameter_subtests_passed": 4,
+    "ordinary_seconds": 0.23,
+    "optimized_seconds": 0.82,
+    "explicit_strict": {
+      "version": "1.40.2",
+      "files_analyzed": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "time_seconds": 3.102
+    },
+    "scoped_tools_exit_zero": [
+      "ruff",
+      "format",
+      "ty",
+      "bandit",
+      "vulture confidence80"
+    ],
+    "full_training_audit_exit": 0,
+    "full_training_audit_seconds": 1.1136532600003193,
+    "all_aggregates_except_script_sha256_equal": true,
+    "inventory_byte_identical": true,
+    "source_and_prior_inventory_unchanged": true,
+    "exact_validation_receipt": "../validation-typing.json",
+    "exact_audit_receipt": "../medec-fixed-ms-train-typed.json",
+    "full_repository_or_hosted_pass_claimed": false,
+    "full_script_coverage_claimed": false
+  },
+  "temporary_typing_dependency": {
+    "package": "pyarrow-stubs",
+    "version": "26.0.1.20261216",
+    "wheel_sha256": "dcdb437a3f012472c62fb902da229ee08a30b3ef008fd018a48e2408fd5016f4",
+    "scope": "Pinned stub-only wheel outside repository, --no-deps and --require-hashes; no project dependency/configuration change."
+  },
+  "related_authorship": "Safety reviewer authored the predecessor original CSV audit and supplied shared annotation patterns, but did not author this corrected consumer. Reciprocal agent review and shared reused logic limit independence. These relationships remain explicit in role receipts.",
+  "independent_human_review": false,
+  "model_revision": "not_exposed",
+  "limitations": [
+    "Agent reviews can share correlated errors.",
+    "Corrected public training remains distinct from the original-author comparison condition; no reference repair or silent exclusion.",
+    "Acquisition and aggregate audit do not admit collection/evaluation, clinical truth, authoritative family mapping or split independence.",
+    "Strict evidence is an explicit two-file check. Full repository/platform/mutation/hosted receiving and full-script coverage are not claimed."
+  ],
+  "disposition": "All three exact-source scoped agent addenda are complete with no unresolved source/receipt finding. Current source passes explicit strict and scoped checks, with identical complete audit inventory. Scientific admission and current-head receiving remain separate. No merge or integration."
+}

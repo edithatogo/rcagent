@@ -12,7 +12,7 @@ retain scientific, clinical, policy and operational authority.
 
 - [x] TC01: Register ownership and frozen-manifest/attempt accounting contract.
 - [x] TC02: Implement and review the bounded reference-free input and labelled-slot scorer.
-- [ ] TC03: Admit selected HDC/clinical temporal sources, labels and family splits.
+- [~] TC03: Admit selected HDC/clinical temporal sources, labels and family splits.
 - [~] TC04: Execute rules/classical and qualified encoder/local arms with complete ledgers.
 - [ ] TC05: Execute matched frontier substitutions and separate whole-system ablations.
 - [~] TC06: Analyse calibration, critical errors, correction time/resources and adaptation value.
@@ -143,3 +143,25 @@ source-inspected planning under Track 12/13/20, not a new native experiment.
 The [shared context pack](../../context-packs/dm02-explanations.md) coordinates
 this small read API with DM02 explanations. It does not add a temporal engine,
 broaden a recipient view, or qualify a learned/clinical timeline capability.
+
+## 20 December 2026 — source admission and reproducible analysis
+
+The [follow-through receipt](../../reconciliation/20261220-timeline-comparison.md)
+adds an exact-revision CS1 audit and frozen-output reporting layer. The public
+synthetic source contributes 23,120 audited rows and a preselected four-family,
+2,040-row training development slice. Cross-partition family/premise/input
+checks pass; 99 duplicate input rows remain counted. Shared generation and absent
+clinical documentation/recipient labels remain explicit limits.
+
+The six-arm clock ledger, authored and observed-neural D3 comparisons, MAVEN
+gold-endpoint task and Track 19 ingestion ablation remain separate. Family-weighted
+uncertainty is reproducible, with null intervals for one-family studies. Failed,
+invalid, abstained and timed-out attempts and missing resources remain visible.
+No model call, fit, dependency or reasoner is added; consumed studies and PR #289
+are unchanged.
+
+TC03 is partial for public synthetic admission; clinical input remains open.
+TC04/TC06 retain empirical limits. TC05 still lacks an approved no-cost endpoint
+and configuration. Material-error and correction-burden adjudication, explicit
+source retraction and held-out clinical acceptance remain unavailable. Other
+agents own integration, merging and branch pruning.
