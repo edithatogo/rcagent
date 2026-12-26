@@ -12,14 +12,20 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Inspect validation order
+      - name: Update frozen inventory
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
+          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git fetch origin master; git merge origin/master --no-edit; echo merge:$?
-          grep -Rn 'frozen_input_changed\|run_identity_mismatch' tools/native_decision_trial.py tests/test_native_decision_trial.py | head -40
-          grep -n -B10 -A25 'frozen_input_changed' tools/native_decision_trial.py | head -120
-          sed -n '760,840p' tests/test_native_decision_trial.py
+          grep -Rn 'FROZEN' tools/native_decision_trial.py | head -20
+          python3 - <<'PY'
+          import ast,json,hashlib,pathlib
+          src=pathlib.Path('tools/native_decision_trial.py').read_text(); tree=ast.parse(src)
+          for n in tree.body:
+           if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='FROZEN':
+            print(ast.literal_eval(n.value))
+          PY
           echo '```'
           true
