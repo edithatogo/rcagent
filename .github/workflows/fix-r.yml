@@ -1,0 +1,27 @@
+name: Fix R
+on:
+  push: {branches: [fix/refreeze-trial]}
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with: {fetch-depth: 0}
+      - uses: astral-sh/setup-uv@v6
+        with: {enable-cache: false}
+      - name: Inspect frozen trial and mermaid
+        run: |
+          set +e
+          exec >> "$GITHUB_STEP_SUMMARY" 2>&1
+          echo '```'
+          git log --oneline -12
+          find . -iname '*analysis-plan*' -o -iname '*mermaid*' | grep -v .git | head -40
+          grep -Rln 'code_timeline_comparison\|frozen_input_changed' --exclude-dir=.git . | head -20
+          for f in $(grep -Rln 'code_timeline_comparison' --exclude-dir=.git . | head -5); do echo ==$f; grep -n -B3 -A30 'code_timeline_comparison' "$f" | head -80; done
+          grep -Rn -B5 -A30 'frozen_input_changed' tools/legacy_evaluation.py | head -100
+          ls .github/workflows/; grep -Rn 'audit:mermaid\|legacy_evaluation' .github/workflows/ package.json pyproject.toml 2>/dev/null | head -40
+          echo '```'
+          true
