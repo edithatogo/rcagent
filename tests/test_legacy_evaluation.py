@@ -238,7 +238,9 @@ def test_alternate_harness_remains_separate(tmp_path: Path) -> None:
 
 
 def test_filesystem_error_is_redacted(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     def blocked(root: Path) -> dict[str, object]:
         raise PermissionError(13, "synthetic error", str(root / "private-file"))
@@ -268,9 +270,7 @@ def test_mandatory_roots_and_unexpected_root_file_fail_closed(
         legacy.source_inventory(tmp_path)
 
 
-def test_symlink_guards_precede_file_read(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_symlink_guards_precede_file_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     def is_link(path: Path) -> bool:
         return path == tmp_path
 
@@ -284,8 +284,7 @@ def test_symlink_guards_precede_file_read(
 
 def test_csv_record_limit_retains_no_partial_success() -> None:
     records = [
-        {**row(), "relative_path": f"synthetic-{i}\\run-1\\raw-transcript.md"}
-        for i in range(501)
+        {**row(), "relative_path": f"synthetic-{i}\\run-1\\raw-transcript.md"} for i in range(501)
     ]
     with pytest.raises(ValueError, match="legacy_csv_shape_or_limit"):
         legacy.read_legacy_rows(csv_bytes(records))
