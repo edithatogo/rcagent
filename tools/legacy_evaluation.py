@@ -268,7 +268,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = reconcile(args.root)
     except OSError:
-        print(json.dumps({"status": "blocked", "reason": "filesystem_error", "study_unlocked": False}))
+        print(
+            json.dumps({"status": "blocked", "reason": "filesystem_error", "study_unlocked": False})
+        )
         return 1
     except ValueError as exc:
         print(json.dumps({"status": "blocked", "reason": str(exc), "study_unlocked": False}))
