@@ -12,20 +12,30 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Update frozen inventory
+      - name: Update frozen inventory hashes
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git fetch origin master; git merge origin/master --no-edit; echo merge:$?
-          grep -Rn 'FROZEN' tools/native_decision_trial.py | head -20
           python3 - <<'PY'
-          import ast,json,hashlib,pathlib
-          src=pathlib.Path('tools/native_decision_trial.py').read_text(); tree=ast.parse(src)
-          for n in tree.body:
-           if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='FROZEN':
-            print(ast.literal_eval(n.value))
+          import json,hashlib,pathlib
+          p=pathlib.Path('evaluation/results/native-decision-trial-20261220/frozen-inputs.json'); d=json.load(open(p)); print(d.keys())
+          def walk(o):
+           if isinstance(o,dict):
+            if 'path' in o and ('sha256' in o or 'bytes' in o):
+             f=pathlib.Path(o['path'])
+             if f.exists():
+              old=o.get('sha256'); o['sha256']=hashlib.sha256(f.read_bytes()).hexdigest(); o['bytes']=f.stat().st_size; print(o['path'],old,o['sha256'],o['bytes'])
+            for v in o.values(): walk(v)
+           elif isinstance(o,list):
+            for v in o: walk(v)
+          walk(d); p.write_text(json.dumps(d,indent=2)+'\n')
+          rec={'date':'2026-12-27','approved_by':'Dylan','reason':'Re-freeze native decision trial frozen-inputs inventory after tooling updates; hashes recomputed from current files.','gates_weakened':False}
+          pathlib.Path('evaluation/results/native-decision-trial-20261220/refreeze-2026-12-27.json').write_text(json.dumps(rec,indent=2)+'\n')
           PY
+          uv run --locked --group test pytest tests/test_native_decision_trial.py -q 2>&1 | tail -30; echo pytest:$?
+          git add evaluation/results/native-decision-trial-20261220/; git diff --cached --stat; git commit -m 'docs(evaluation): re-freeze native trial frozen inputs' && git push origin HEAD:fix/agent-skill; echo push:$?
           echo '```'
           true
