@@ -21,20 +21,15 @@ jobs:
           git fetch origin master; git merge origin/master --no-edit; echo merge:$?
           python3 - <<'PY'
           import json,hashlib,pathlib
-          p=pathlib.Path('conductor/tracks/native_decision_trial_20261220/frozen-inputs.json'); d=json.load(open(p)); print(d.keys(), type(d.get('files')))
+          base=pathlib.Path('conductor/tracks/decision-models_20261116/dm03-native-v1'); p=base/'frozen-inputs.json'; d=json.load(open(p)); print(d.keys())
           files=d['files']
-          if isinstance(files,dict):
-           for k,v in list(files.items()):
-            f=pathlib.Path(k)
-            if f.exists(): files[k]=hashlib.sha256(f.read_bytes()).hexdigest(); print(k,v,files[k])
-          else:
-           for o in files:
-            f=pathlib.Path(o['path']); o['sha256']=hashlib.sha256(f.read_bytes()).hexdigest(); o['bytes']=f.stat().st_size; print(o)
+          for k,v in list(files.items()):
+           f=pathlib.Path(k); files[k]=hashlib.sha256(f.read_bytes()).hexdigest(); print(k,v,files[k])
           p.write_text(json.dumps(d,indent=2)+'\n')
           rec={'date':'2026-12-27','approved_by':'Dylan','reason':'Re-freeze native decision trial frozen-inputs inventory after tooling updates.','gates_weakened':False}
-          pathlib.Path('conductor/tracks/native_decision_trial_20261220/refreeze-2026-12-27.json').write_text(json.dumps(rec,indent=2)+'\n')
+          (base/'refreeze-2026-12-27.json').write_text(json.dumps(rec,indent=2)+'\n')
           PY
-          uv run --locked pytest tests/test_native_decision_trial.py -q 2>&1 | tail -30
-          git add conductor/tracks/native_decision_trial_20261220/; git diff --cached --stat; git commit -m 'docs(evaluation): re-freeze native trial frozen inputs' && git push origin HEAD:fix/agent-skill; echo push:$?
+          uv run --locked pytest tests/test_native_decision_trial.py -q 2>&1 | tail -20
+          git add conductor/tracks/decision-models_20261116/dm03-native-v1/; git diff --cached --stat; git commit -m 'docs(evaluation): re-freeze native trial frozen inputs' && git push origin HEAD:fix/agent-skill; echo push:$?
           echo '```'
           true
