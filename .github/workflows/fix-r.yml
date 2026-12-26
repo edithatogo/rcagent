@@ -12,31 +12,28 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Inspect frozen hashes and mermaid
+      - name: Re-freeze trial plan
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
+          ls .github/workflows/ | grep -i mermaid; grep -Rln -i mermaid .github/workflows/ | head
           python3 - <<'PY'
           import json,hashlib,pathlib
-          p=pathlib.Path('evaluation/results/timeline-analysis-20261220/analysis-plan.json')
-          d=json.loads(p.read_text())
-          print(d.keys())
-          def walk(o,path=''):
-           if isinstance(o,dict):
-            if 'sha256' in o and 'path' in o:
-             f=pathlib.Path(o['path']); cur=hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else 'MISSING'
-             print(path,o['path'],'frozen',o['sha256'][:12],o.get('bytes'),'cur',cur[:12],f.stat().st_size if f.exists() else '-', 'OK' if cur==o['sha256'] else 'DRIFT')
-            for k,v in o.items(): walk(v,path+'/'+k)
-           elif isinstance(o,list):
-            for i,v in enumerate(o): walk(v,f'{path}[{i}]')
-          walk(d)
-          print({k:v for k,v in d.items() if not isinstance(v,(dict,list))})
+          plan=pathlib.Path('evaluation/results/timeline-analysis-20261220/analysis-plan.json')
+          d=json.loads(plan.read_text()); e=d['inputs']['code_timeline_comparison']
+          f=pathlib.Path(e['path']); new=hashlib.sha256(f.read_bytes()).hexdigest(); size=f.stat().st_size
+          raw=plan.read_text(); print('old',e); print('new',new,size,raw.count(e['sha256']),raw.count(str(e['bytes'])))
+          raw=raw.replace(e['sha256'],new).replace('"bytes": '+str(e['bytes']), '"bytes": '+str(size),1)
+          plan.write_text(raw)
+          rec={'schema_version':1,'record_type':'trial_plan_refreeze','date':'2026-12-26','approved_by':'Dylan','approval':'Owner approved legitimately re-freezing the trial plan on 2026-12-26.','reason':'tools/timeline_comparison.py changed after the 2026-12-20 freeze (uv/tooling update), so the frozen_input_changed gate correctly rejected the stale hash. Only that one frozen input drifted; all other frozen inputs verified unchanged.','plan':'evaluation/results/timeline-analysis-20261220/analysis-plan.json','changed_input':{'name':'code_timeline_comparison','path':e['path'],'previous_sha256':e['sha256'],'previous_bytes':e['bytes'],'new_sha256':new,'new_bytes':size},'gates_weakened':False}
+          pathlib.Path('evaluation/results/timeline-analysis-20261220/refreeze-2026-12-26.json').write_text(json.dumps(rec,indent=2)+'\n')
+          print(json.dumps(rec,indent=2))
           PY
-          uv run --locked python tools/native_decision_trial.py --help 2>&1 | head -60
-          sed -n '1,80p' tests/test_native_decision_trial.py
-          echo ---mermaid-wf---; cat .github/workflows/mermaid-browser-qualification.yml
-          grep -Rn 'mermaid' package.json | head
-          ls evaluation/results/timeline-analysis-20261220/
+          grep -Rln 'bae6' --exclude-dir=.git . | head
+          uv run --locked pytest tests/test_native_decision_trial.py -q; echo pytest:$?
+          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add evaluation/results/timeline-analysis-20261220/analysis-plan.json evaluation/results/timeline-analysis-20261220/refreeze-2026-12-26.json
+          git diff --cached --stat; git commit -m 'docs(evaluation): re-freeze trial plan after timeline tool update' && git push origin HEAD:fix/refreeze-trial; echo push:$?
           echo '```'
           true
