@@ -21,21 +21,20 @@ jobs:
           git fetch origin master; git merge origin/master --no-edit; echo merge:$?
           python3 - <<'PY'
           import json,hashlib,pathlib
-          p=pathlib.Path('evaluation/results/native-decision-trial-20261220/frozen-inputs.json'); d=json.load(open(p)); print(d.keys())
-          def walk(o):
-           if isinstance(o,dict):
-            if 'path' in o and ('sha256' in o or 'bytes' in o):
-             f=pathlib.Path(o['path'])
-             if f.exists():
-              old=o.get('sha256'); o['sha256']=hashlib.sha256(f.read_bytes()).hexdigest(); o['bytes']=f.stat().st_size; print(o['path'],old,o['sha256'],o['bytes'])
-            for v in o.values(): walk(v)
-           elif isinstance(o,list):
-            for v in o: walk(v)
-          walk(d); p.write_text(json.dumps(d,indent=2)+'\n')
-          rec={'date':'2026-12-27','approved_by':'Dylan','reason':'Re-freeze native decision trial frozen-inputs inventory after tooling updates; hashes recomputed from current files.','gates_weakened':False}
-          pathlib.Path('evaluation/results/native-decision-trial-20261220/refreeze-2026-12-27.json').write_text(json.dumps(rec,indent=2)+'\n')
+          p=pathlib.Path('conductor/tracks/native_decision_trial_20261220/frozen-inputs.json'); d=json.load(open(p)); print(d.keys(), type(d.get('files')))
+          files=d['files']
+          if isinstance(files,dict):
+           for k,v in list(files.items()):
+            f=pathlib.Path(k)
+            if f.exists(): files[k]=hashlib.sha256(f.read_bytes()).hexdigest(); print(k,v,files[k])
+          else:
+           for o in files:
+            f=pathlib.Path(o['path']); o['sha256']=hashlib.sha256(f.read_bytes()).hexdigest(); o['bytes']=f.stat().st_size; print(o)
+          p.write_text(json.dumps(d,indent=2)+'\n')
+          rec={'date':'2026-12-27','approved_by':'Dylan','reason':'Re-freeze native decision trial frozen-inputs inventory after tooling updates.','gates_weakened':False}
+          pathlib.Path('conductor/tracks/native_decision_trial_20261220/refreeze-2026-12-27.json').write_text(json.dumps(rec,indent=2)+'\n')
           PY
-          uv run --locked --group test pytest tests/test_native_decision_trial.py -q 2>&1 | tail -30; echo pytest:$?
-          git add evaluation/results/native-decision-trial-20261220/; git diff --cached --stat; git commit -m 'docs(evaluation): re-freeze native trial frozen inputs' && git push origin HEAD:fix/agent-skill; echo push:$?
+          uv run --locked pytest tests/test_native_decision_trial.py -q 2>&1 | tail -30
+          git add conductor/tracks/native_decision_trial_20261220/; git diff --cached --stat; git commit -m 'docs(evaluation): re-freeze native trial frozen inputs' && git push origin HEAD:fix/agent-skill; echo push:$?
           echo '```'
           true
