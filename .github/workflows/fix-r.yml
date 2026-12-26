@@ -12,16 +12,31 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Inspect frozen trial and mermaid
+      - name: Inspect frozen hashes and mermaid
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          git log --oneline -12
-          find . -iname '*analysis-plan*' -o -iname '*mermaid*' | grep -v .git | head -40
-          grep -Rln 'code_timeline_comparison\|frozen_input_changed' --exclude-dir=.git . | head -20
-          for f in $(grep -Rln 'code_timeline_comparison' --exclude-dir=.git . | head -5); do echo ==$f; grep -n -B3 -A30 'code_timeline_comparison' "$f" | head -80; done
-          grep -Rn -B5 -A30 'frozen_input_changed' tools/legacy_evaluation.py | head -100
-          ls .github/workflows/; grep -Rn 'audit:mermaid\|legacy_evaluation' .github/workflows/ package.json pyproject.toml 2>/dev/null | head -40
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path('evaluation/results/timeline-analysis-20261220/analysis-plan.json')
+          d=json.loads(p.read_text())
+          print(d.keys())
+          def walk(o,path=''):
+           if isinstance(o,dict):
+            if 'sha256' in o and 'path' in o:
+             f=pathlib.Path(o['path']); cur=hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else 'MISSING'
+             print(path,o['path'],'frozen',o['sha256'][:12],o.get('bytes'),'cur',cur[:12],f.stat().st_size if f.exists() else '-', 'OK' if cur==o['sha256'] else 'DRIFT')
+            for k,v in o.items(): walk(v,path+'/'+k)
+           elif isinstance(o,list):
+            for i,v in enumerate(o): walk(v,f'{path}[{i}]')
+          walk(d)
+          print({k:v for k,v in d.items() if not isinstance(v,(dict,list))})
+          PY
+          uv run --locked python tools/native_decision_trial.py --help 2>&1 | head -60
+          sed -n '1,80p' tests/test_native_decision_trial.py
+          echo ---mermaid-wf---; cat .github/workflows/mermaid-browser-qualification.yml
+          grep -Rn 'mermaid' package.json | head
+          ls evaluation/results/timeline-analysis-20261220/
           echo '```'
           true
