@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_type": "trial_plan_refreeze",
+  "date": "2026-12-26",
+  "approved_by": "Dylan",
+  "approval": "Owner approved legitimately re-freezing the trial plan on 2026-12-26.",
+  "reason": "tools/timeline_comparison.py changed after the 2026-12-20 freeze (uv/tooling update), so the frozen_input_changed gate correctly rejected the stale hash. Only that one frozen input drifted; all other frozen inputs verified unchanged.",
+  "plan": "evaluation/results/timeline-analysis-20261220/analysis-plan.json",
+  "changed_input": {
+    "name": "code_timeline_comparison",
+    "path": "tools/timeline_comparison.py",
+    "previous_sha256": "bae6d181e703d1918daa41077b56fdcabf0db2b84383e907fe350b5c19dedb1e",
+    "previous_bytes": 16915,
+    "new_sha256": "d45184ea584126e5b7f524dc4482c7a6c99f172f7f057dfcf420e27262e9a7ac",
+    "new_bytes": 17418
+  },
+  "gates_weakened": false
+}
