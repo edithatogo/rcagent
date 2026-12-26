@@ -99,7 +99,7 @@ def read_legacy_rows(data: bytes) -> list[dict[str, str]]:
         for values in reader:
             if len(values) != len(FIELDS) or len(records) >= 500:
                 raise ValueError("legacy_csv_shape_or_limit")
-            row = dict(zip(FIELDS, values, strict=True))
+            row: dict[str, str] = dict(zip(FIELDS, values, strict=True))
             if row["condition"] not in {"H0", "H1"} or not re.fullmatch(
                 r"[a-z0-9]+(?:-[a-z0-9]+)*\\run-[1-3]\\raw-transcript\.md",
                 row["relative_path"],
