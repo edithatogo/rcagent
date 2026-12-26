@@ -12,23 +12,17 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - uses: actions/setup-node@v4
-        with: {node-version: '24'}
-      - name: Fix rcagent format and diagnose frozen/mermaid
+      - name: Format with locked ruff and locate frozen/mermaid files
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          grep -n -B2 -A2 'name = "ruff"' uv.lock | head; grep -Rn 'ruff' pyproject.toml .github/workflows/quality.yml 2>/dev/null | head -30; ls .github/workflows/
-          uvx ruff format --check . 2>&1 | tail -20
-          uvx ruff format tools/legacy_evaluation.py; git diff --stat
-          echo ---frozen-plan---; python3 -c "import json; d=json.load(open('docs/research/native-decision-trial/analysis-plan.json')); print(json.dumps(d.get('code_timeline_comparison'),indent=2)[:4000])"
-          grep -Rn -B5 -A25 'frozen_input_changed' tools/legacy_evaluation.py | head -80
-          echo ---mermaid-audit---; sed -n '1,160p' tools/audit_mermaid_diagrams.mjs; grep -n 'audit:mermaid\|playwright\|mermaid' package.json
-          npm ci --ignore-scripts > /tmp/npm.log 2>&1; echo npm:$?; tail -5 /tmp/npm.log; npx playwright install --with-deps chromium > /tmp/pw.log 2>&1; echo pw:$?; tail -5 /tmp/pw.log; npm run audit:mermaid 2>&1 | tail -60; echo audit:$?
-          git checkout -- package-lock.json package.json 2>/dev/null; git status --short; git diff --stat
+          uv run --locked --group lint ruff format --check . 2>&1 | tail -20
+          uv run --locked --group lint ruff format . 2>&1 | tail -5; git diff --stat
+          echo ---files---; find . -iname '*analysis-plan*' -o -iname '*mermaid*' | grep -v .git | head -30; grep -Rln 'code_timeline_comparison\|frozen_input_changed' --exclude-dir=.git . | head -20; grep -Rn 'audit:mermaid' package.json
+          git status --short
           echo '```'
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A ':!.github/workflows'
-          git diff --cached --quiet || { git commit -m 'style: format legacy evaluation tool'; git push; }
+          git diff --cached --quiet || { git commit -m 'style: apply locked ruff formatting'; git push; }
           true
