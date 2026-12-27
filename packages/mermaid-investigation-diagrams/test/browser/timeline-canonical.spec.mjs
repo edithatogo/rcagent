@@ -1,3 +1,4 @@
+import { nativeDifferences, visibleText } from '../helpers/wrapped-text.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
@@ -20,15 +21,6 @@ test.beforeEach(async ({ page, baseURL }, testInfo) => {
     await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
   }
 });
-async function visibleText(locator) {
-  return locator.evaluateAll(elements => elements.map(element => {
-    const texts = element.matches('text') ? [element] : [...element.querySelectorAll('text')];
-    return texts.map(text => {
-      const spans = [...text.querySelectorAll('tspan')];
-      return spans.length ? spans.map(span => span.textContent).join(' ') : text.textContent;
-    }).join(' ');
-  }));
-}
 // Existing common canonical tests use genuine browser geometry, local contrast,
 // narrow/zoom overflow and exported SVG re-import for every required fixture.
 for (const { filename, view } of fixtures) for (const theme of ['default', 'dark']) {
@@ -38,10 +30,9 @@ for (const { filename, view } of fixtures) for (const theme of ['default', 'dark
     expect(actual).toEqual(view);
     const svg = page.locator('#diagram-viewport > svg');
     await expect(svg.locator('.node')).toHaveCount(view.reading.bindings.length);
-    expect((await visibleText(svg.locator('.node'))).map(normalise).sort())
-      .toEqual(view.reading.bindings.map(b => normalise(b.display_label)).sort());
-    expect((await visibleText(svg.locator('.edgeLabel text'))).map(normalise).sort())
-      .toEqual(view.reading.relationships.map(e => normalise(e.meaning)).sort());
+    const {nodes: nodeDiff, edges: edgeDiff} = await nativeDifferences(svg, view.reading);
+    expect(nodeDiff).toEqual({missing: [], unexpected: []});
+    expect(edgeDiff).toEqual({missing: [], unexpected: []});
     expect(JSON.parse(await svg.locator('desc[data-canonical-view]').textContent())).toEqual(view);
     await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
     await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(JSON.parse(view.reading_json), null, 2));

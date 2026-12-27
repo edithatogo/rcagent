@@ -126,6 +126,21 @@ test('classic native views discard only their two unused Mermaid shadow definiti
   await assert.rejects(()=>renderCanonicalView(withDefs(shadow('chart-drop-shadow') + '<rect fill="url(#chart-drop-shadow)"/>'),'chart',bind()),/unresolved local resource/);
 });
 
+test('native labels preserve literal punctuation split across lines without parsing markup',async()=>{
+  const text = '<tspan>State&amp;#5</tspan><tspan><tspan>8; &amp;#60;word&amp;#62; &amp;#38;#65;</tspan></tspan>';
+  const engine = renderer(safeSvg.replace('Synthetic candidate',text));
+  const {svg} = await renderCanonicalView(engine,'literal',bind(),'dark');
+  const doc = new dom.window.DOMParser().parseFromString(svg,'image/svg+xml');
+  assert.equal(engine.options.themeVariables.useGradient,false);
+  assert.equal(doc.querySelector('text').textContent,'State: <word> &#65;');
+  assert.equal(doc.querySelectorAll('tspan').length,3);
+  assert.equal(doc.querySelector('word'),null);
+  for (const code of ['0','55296','1114112']) {
+    const invalid = renderer(safeSvg.replace('Synthetic candidate','&amp;#'+code+';'));
+    await assert.rejects(()=>renderCanonicalView(invalid,'invalid',bind()),/invalid native label entity/);
+  }
+});
+
 test('native wrapper rejects forged identity and malformed or unsafe renderer output',async()=>{
   await assert.rejects(()=>renderCanonicalView(renderer(),'bad id',bind()),/ID or theme/);
   await assert.rejects(()=>renderCanonicalView(renderer(),'valid',bind(),'custom'),/ID or theme/);

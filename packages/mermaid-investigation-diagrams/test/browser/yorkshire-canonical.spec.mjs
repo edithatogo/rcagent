@@ -1,10 +1,10 @@
+import { labelDifferences, visibleLines } from '../helpers/wrapped-text.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 const fixture = 'yorkshire.json';
 // This generated fixture is required; absence must fail collection.
 const view = JSON.parse(await readFile(new URL('../../examples/canonical/' + fixture, import.meta.url), 'utf8'));
-const normalise = value => value.replace(/\s+/gu, ' ').trim();
 
 test.beforeEach(async ({ page, baseURL }, testInfo) => {
   await page.route('**/*', async route => {
@@ -31,13 +31,8 @@ for (const theme of ['default', 'dark']) test('Yorkshire keeps complete taxonomy
   }, { fixture, theme });
   expect(actual).toEqual(view);
   const svg = page.locator('#diagram-viewport > svg');
-  const visible = await svg.locator('.node').evaluateAll(nodes => nodes.map(node =>
-    [...node.querySelectorAll('text')].map(text => {
-      const spans = [...text.querySelectorAll('tspan')];
-      return spans.length ? spans.map(span => span.textContent).join(' ') : text.textContent;
-    }).join(' ')));
-  const expected = view.reading.bindings.map(binding => normalise(binding.display_label)).sort();
-  expect(visible.map(normalise).sort()).toEqual(expected);
+  const visible = await visibleLines(svg.locator('.node'));
+  expect(labelDifferences(visible,view.reading.bindings.map(b => b.display_label))).toEqual({missing: [], unexpected: []});
   expect(JSON.parse(await svg.locator('desc[data-canonical-view]').textContent())).toEqual(view);
   await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
   await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(JSON.parse(view.reading_json), null, 2));

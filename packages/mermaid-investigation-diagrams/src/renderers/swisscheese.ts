@@ -15,11 +15,13 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
   const pairs = new Map<string, string[]>();
   for (const edge of model.edges) { const key = JSON.stringify([edge.from, edge.to]); pairs.set(key, [...(pairs.get(key) ?? []), edge.id]); }
   const labelHeight = Math.max(45, ...model.edges.map(edge => wrapText(`[${edge.id}] ${edgeLabel(edge)} | gap alignment unknown`, 168).length * LINE_HEIGHT + 10));
-  const parallelRoom = labelHeight * Math.max(1, ...[...pairs.values()].map(ids => ids.length));
+  // Known-gap trajectories are centred on the plates. Reserve half of the
+  // wrapped label stack on each side, including the lane separation.
+  const sideRoom = (labelHeight + 20) * Math.max(1, ...[...pairs.values()].map(ids => ids.length)) / 2;
   const gapIds = new Set(nodes.filter(node => numberAttribute(node.attributes, 'gap') !== undefined).map(node => node.id));
   const external = model.edges.filter(edge => edge.attributes.kind === 'sequence' || !gapIds.has(edge.from) || !gapIds.has(edge.to));
   const externalRows = new Map(external.map((edge, index) => [edge.id, 65 + labelHeight / 2 + index * (labelHeight + 30)]));
-  const top = 65 + parallelRoom + external.length * (labelHeight + 30);
+  const top = 65 + sideRoom + external.length * (labelHeight + 30);
   heading(context, 'Declared defence layers; holes appear only where a gap position is supplied', 35, 25, width - 70);
   let height = top + 320;
   nodes.forEach((node, index) => {
@@ -44,7 +46,7 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
       plate.setAttribute('stroke-dasharray', '6 5');
       textBlock(group, '?', x + w / 2, y + h / 2 + 6, 25, context.palette, { anchor: 'middle', bold: true });
     }
-    let labelY = y + h + 35;
+    let labelY = y + h + sideRoom + 35;
     const lines = [`Order ${order}`, ...nodeLines(node), gap === undefined ? 'Gap position: not supplied' : `Gap position: ${gap}`];
     for (const line of lines) labelY += textBlock(group, line, x + w / 2, labelY, 250, context.palette, { anchor: 'middle' }) + 6;
     height = Math.max(height, labelY + 20);

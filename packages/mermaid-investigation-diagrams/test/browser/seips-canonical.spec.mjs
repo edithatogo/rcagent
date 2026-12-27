@@ -1,3 +1,4 @@
+import { nativeDifferences, visibleText } from '../helpers/wrapped-text.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
@@ -25,15 +26,6 @@ test.beforeEach(async ({ page, baseURL }, testInfo) => {
   }
 });
 
-async function visibleText(locator) {
-  return locator.evaluateAll(elements => elements.map(element => {
-    const texts = element.matches('text') ? [element] : [...element.querySelectorAll('text')];
-    return texts.map(text => {
-      const spans = [...text.querySelectorAll('tspan')];
-      return spans.length ? spans.map(span => span.textContent).join(' ') : text.textContent;
-    }).join(' ');
-  }));
-}
 
 // The common canonical browser lane additionally checks real SVG geometry,
 // clipping, collisions, local text contrast, viewport overflow and SVG re-import.
@@ -46,10 +38,9 @@ for (const { filename, profile, kind, view } of fixtures) for (const theme of ['
     expect(actual).toEqual(view);
     const svg = page.locator('#diagram-viewport > svg');
     if (kind === 'flowchart') {
-      const labels = (await visibleText(svg.locator('.node'))).map(normalise).sort();
-      expect(labels).toEqual(view.reading.bindings.map(binding => normalise(binding.display_label)).sort());
-      const edges = (await visibleText(svg.locator('.edgeLabel text'))).map(normalise).sort();
-      expect(edges).toEqual(view.reading.relationships.map(edge => normalise(edge.meaning)).sort());
+      const {nodes: nodeDiff, edges: edgeDiff} = await nativeDifferences(svg, view.reading);
+      expect(nodeDiff).toEqual({missing: [], unexpected: []});
+      expect(edgeDiff).toEqual({missing: [], unexpected: []});
     } else {
       await expect(svg.locator('[data-node-id]')).toHaveCount(view.reading.bindings.length);
       for (const binding of view.reading.bindings) {
