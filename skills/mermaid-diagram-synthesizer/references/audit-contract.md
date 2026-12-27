@@ -40,9 +40,11 @@ that the runner provides sandbox isolation.
   earlier run against different bytes is not current execution. The current
   suite has two themes and three presentation projects, including 200% CSS
   presentation; it does not test native browser zoom or all native diagram types.
-  The generated browser JSON report has a separate 32 MiB byte bound because it
-  embeds attachments. Source files and other retained evidence retain the 8 MiB
-  bound; a larger browser report still fails explicitly.
+  Each project must report all 134 passing cases with no retries, failures or skips.
+  The 402 cases include the original 84 diagram cases. SVGs and screenshots are
+  file attachments in the hosted artifact. The JSON report retains their paths
+  and the geometry receipts. Its limit remains 32 MiB. Source files and other
+  audit evidence retain the 8 MiB limit.
 - **Historical evidence:** link original qualification, resource repair and final
   receiving records with their exact sources. Do not relabel their counts or
   timestamps as the new audit's results.

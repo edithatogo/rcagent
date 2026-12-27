@@ -1,3 +1,4 @@
+import { attachRender } from '../helpers/attach-render.mjs';
 import { visibleText } from '../helpers/wrapped-text.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile, readdir } from 'node:fs/promises';
@@ -101,8 +102,8 @@ for(const fixture of fixtures)for(const theme of ['default','dark'])test(`canoni
     browser:browser.browserType().name(),browserVersion:browser.version(),viewport:page.viewportSize(),
     presentation:testInfo.project.metadata,view_fingerprint:view.view_fingerprint,
     source_sha256:sha(view.mermaid),svg_sha256:sha(serialized)},null,2),contentType:'application/json'});
-  await testInfo.attach('canonical-svg',{body:serialized,contentType:'image/svg+xml'});
-  await testInfo.attach('canonical-viewport',{body:await page.screenshot(),contentType:'image/png'});
+  await attachRender(testInfo, 'canonical-svg', serialized, 'image/svg+xml');
+  await attachRender(testInfo, 'canonical-viewport', await page.screenshot(), 'image/png');
   expect(report.texts).toBeGreaterThan(0);
   expect(report.minimumFont).toBeGreaterThanOrEqual(14);
   expect(report.displayWidth).toBeGreaterThanOrEqual(report.width-1);
