@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "record_type": "engineering_portability_review",
+  "date": "2026-12-27",
+  "base_commit": "a14c0ea3b10d4c2152a9ace17b147b6e81e12100",
+  "scope": "Cross-version reproduction of the existing timeline report. No new study, scoring rule, model call, fit, clinical qualification or owner decision.",
+  "prior_record": "refreeze-2026-12-26.json",
+  "change": "Apply math.fsum to the three floating-point reductions. Python 3.11 uses sequential addition for built-in sum. The original comparison failed with that reduction. Explicit compensated summation reproduces all three frozen fingerprints.",
+  "previous": {
+    "comparator_sha256": "d45184ea584126e5b7f524dc4482c7a6c99f172f7f057dfcf420e27262e9a7ac",
+    "plan_sha256": "91e270a6360dfd8a0cfb6b42edb525af867a0efa9465cf5da7a131a8522a0b6a"
+  },
+  "reviewed": {
+    "comparator_sha256": "93518a00f6d9a069245b8de6b9275a06f2b31f55ddaeec96a355ef4d2aec7fe3",
+    "plan_sha256": "8bf11eeacbd8d5ab910af82bf8c539682a66f8e20e1adf64661c7a2d900a0d4d"
+  },
+  "unchanged_report_sha256": "a4392ee0adae13ae687a28417b1894d4f0790c84e6520e2943d858fa019d4beb",
+  "agent_panel": {
+    "model_revision": "unavailable",
+    "reviews": [
+      {
+        "role": "acceptance",
+        "instruction": "Reproduce the cross-version failure and assess preservation of the scoring contract.",
+        "finding": "Reports agree byte for byte on Python 3.12.14 and 3.13.5. Simulated sequential summation fails before and passes after. Both versions reject modified source."
+      },
+      {
+        "role": "evidence_integrity",
+        "instruction": "Check the two source digests, frozen inputs and output bytes.",
+        "finding": "All 25 inputs match each plan. Only the comparator size and hash changed in the plan. The two 99,662-byte reports match."
+      },
+      {
+        "role": "safety_privacy",
+        "instruction": "Check privacy, study scope and authority boundaries.",
+        "finding": "No new personal data or authority. Both runs record zero calls and fits. Clinical qualification remains none."
+      }
+    ],
+    "disagreements": [],
+    "abstentions": [],
+    "disposition": "All three agents recommend the bounded portability repair. Agent agreement does not establish independent review or human approval.",
+    "limitations": "The simulation isolates the summation change. Native Python 3.11 confirmation requires the hosted matrix. These replays do not authenticate historical executions."
+  }
+}
