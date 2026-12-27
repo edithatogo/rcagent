@@ -174,7 +174,8 @@ def test_conflict_observer_keeps_completed_only_wakeup_and_read_only_pin() -> No
     } & set(names)
     assert workflow["permissions"] == {"contents": "read", "pull-requests": "read"}
     job = _job(workflow, "reconcile")
-    assert set(job) == {"if", "uses", "with"}
+    assert set(job) == {"if", "uses", "with", "cache-mode"}
+    assert job["cache-mode"] == "none"
     pin = require_object(job["with"], context="pin")["standards_revision"]
     assert isinstance(pin, str)
     assert re.fullmatch(r"[0-9a-f]{40}", pin)
