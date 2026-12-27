@@ -275,6 +275,14 @@ export async function renderCanonicalView(
   if (/<!doctype|<\?/iu.test(result.svg)) fail('SVG document instructions are unsupported');
   const document = new window.DOMParser().parseFromString(result.svg, 'image/svg+xml');
   if (document.querySelector('parsererror')) fail('malformed rendered SVG');
+  if (kind !== 'extension') {
+    // Mermaid inserts Neo shadows even for classic diagrams. Discard only
+    // the renderer's two unused definitions before validating the actual output.
+    for (const filter of Array.from(document.querySelectorAll('svg > defs > filter'))) {
+      if (filter.parentElement?.parentElement === document.documentElement &&
+          (filter.id === `${id}-drop-shadow` || filter.id === `${id}-drop-shadow-small`)) filter.remove();
+    }
+  }
   assertStandaloneSvg(document);
   const svg = document.documentElement;
   const box = (svg.getAttribute('viewBox') ?? '').trim().split(/[\s,]+/u).map(Number);

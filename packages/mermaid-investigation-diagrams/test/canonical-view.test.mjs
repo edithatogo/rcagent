@@ -114,6 +114,18 @@ test('native adapter pins safe config, retains complete reading and intrinsic SV
   assert.deepEqual(view,bind());
 });
 
+test('classic native views discard only their two unused Mermaid shadow definitions',async()=>{
+  const shadow = id => `<defs><filter id="${id}"><feDropShadow dx="4" dy="4"/></filter></defs>`;
+  const withDefs = defs => renderer(safeSvg.replace('</svg>', defs + '</svg>'));
+  const engine = withDefs(shadow('chart-drop-shadow') + shadow('chart-drop-shadow-small'));
+  const {svg} = await renderCanonicalView(engine,'chart',bind());
+  assert.equal(engine.options.look,'classic');
+  assert.doesNotMatch(svg,/<filter|<feDropShadow/);
+  assert.match(svg,/Synthetic candidate/);
+  await assert.rejects(()=>renderCanonicalView(withDefs(shadow('other-drop-shadow')),'chart',bind()),/element: filter/);
+  await assert.rejects(()=>renderCanonicalView(withDefs(shadow('chart-drop-shadow') + '<rect fill="url(#chart-drop-shadow)"/>'),'chart',bind()),/unresolved local resource/);
+});
+
 test('native wrapper rejects forged identity and malformed or unsafe renderer output',async()=>{
   await assert.rejects(()=>renderCanonicalView(renderer(),'bad id',bind()),/ID or theme/);
   await assert.rejects(()=>renderCanonicalView(renderer(),'valid',bind(),'custom'),/ID or theme/);
