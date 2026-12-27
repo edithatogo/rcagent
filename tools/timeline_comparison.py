@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from itertools import combinations
-from math import isfinite
+from math import fsum, isfinite
 
 from tools.evidence_core import canonical_bytes, fingerprint
 from tools.faw07_d0_demo import inspect_case
@@ -401,8 +401,10 @@ def _compare(manifest: object, attempts: object, expected: object) -> JsonObject
             - scores[right, case.identity].accuracy()
             for case in cases
         }
+        # Built-in float summation changed in Python 3.12. Keep the same
+        # reduction on every supported interpreter for exact receipt replay.
         grouped = {
-            family: sum(differences[case.identity] for case in cases if case.family == family)
+            family: fsum(differences[case.identity] for case in cases if case.family == family)
             / sum(case.family == family for case in cases)
             for family in families
         }
@@ -413,8 +415,8 @@ def _compare(manifest: object, attempts: object, expected: object) -> JsonObject
                 "difference": "left_minus_right_accuracy_full_denominator",
                 "case_differences": differences,
                 "family_differences": grouped,
-                "mean_case_difference": sum(differences.values()) / len(cases),
-                "mean_family_difference": sum(grouped.values()) / len(families),
+                "mean_case_difference": fsum(differences.values()) / len(cases),
+                "mean_family_difference": fsum(grouped.values()) / len(families),
             }
         )
     result: JsonObject = {
