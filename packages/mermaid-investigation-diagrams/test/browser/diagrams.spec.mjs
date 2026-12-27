@@ -1,3 +1,4 @@
+import { attachRender } from '../helpers/attach-render.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -142,8 +143,8 @@ for (const fixture of fixtureNames) for (const theme of ['default','dark']) {
     const source = await readFile(new URL(fixture,exampleDirectory),'utf8');
     const serialized = await svg.evaluate(node => new XMLSerializer().serializeToString(node));
     await testInfo.attach('geometry-and-environment', {body:JSON.stringify({...report,fixture,theme,browser:browser.browserType().name(),browserVersion:browser.version(),viewport:page.viewportSize(),presentation:testInfo.project.metadata,source_sha256:sha256(source),svg_sha256:sha256(serialized)},null,2),contentType:'application/json'});
-    await testInfo.attach('rendered-svg',{body:serialized,contentType:'image/svg+xml'});
-    await testInfo.attach('viewport',{body:await page.screenshot(),contentType:'image/png'});
+    await attachRender(testInfo, 'rendered-svg', serialized, 'image/svg+xml');
+    await attachRender(testInfo, 'viewport', await page.screenshot(), 'image/png');
     expect(report.textCount).toBeGreaterThan(0);
     expect(report.width).toBeGreaterThan(0); expect(report.height).toBeGreaterThan(0);
     expect(report.minimumFontSize).toBeGreaterThanOrEqual(14);

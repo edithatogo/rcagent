@@ -509,9 +509,21 @@ export function validateGateEvidence(root, directory, gate) {
     const relative = BROWSER_REPORT;
     const report = JSON.parse(readEvidence(root, relative));
     const stats = report.stats;
-    if (stats?.expected !== 84 || stats.unexpected !== 0 || stats.skipped !== 0 || stats.flaky !== 0 ||
-        (report.errors?.length ?? 0) !== 0 || !Array.isArray(report.suites) || !report.suites.length) {
-      throw new Error('Browser receipt must contain 84 expected cases and zero failed, skipped or flaky cases');
+    const projects = ['chromium-wide', 'chromium-narrow', 'chromium-css-zoom-200'];
+    const perProject = 134;
+    const tests = [];
+    function collect(suites) {
+      for (const suite of suites) {
+        for (const spec of suite.specs ?? []) tests.push(...spec.tests);
+        collect(suite.suites ?? []);
+      }
+    }
+    collect(report.suites ?? []);
+    if (stats?.expected !== projects.length * perProject || stats.unexpected !== 0 || stats.skipped !== 0 || stats.flaky !== 0 ||
+        (report.errors?.length ?? 0) !== 0 || tests.length !== stats.expected ||
+        projects.some(name => tests.filter(test => test.projectName === name).length !== perProject) ||
+        tests.some(test => test.status !== 'expected' || test.results?.length !== 1 || test.results[0].status !== 'passed')) {
+      throw new Error('Browser receipt requires 134 passing cases per Chromium project with no failures, retries or skips');
     }
     return { counts: stats, presentation: 'Chromium wide/narrow/200% CSS presentation; not native browser zoom',
       artifacts: [retainEvidence(root, directory, relative, 'browser-results.json')],

@@ -1,3 +1,4 @@
+import { nativeDifferences, visibleText } from '../helpers/wrapped-text.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
@@ -7,7 +8,6 @@ const fixtures = await Promise.all([
   view: JSON.parse(await readFile(new URL('../../examples/canonical/' + filename, import.meta.url), 'utf8')),
 })));
 const compact = value => value.replace(/\s/gu, '');
-const normalise = value => value.replace(/\s+/gu, ' ').trim();
 
 test.beforeEach(async ({ page, baseURL }, testInfo) => {
   await page.route('**/*', async route => {
@@ -21,15 +21,6 @@ test.beforeEach(async ({ page, baseURL }, testInfo) => {
     await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
   }
 });
-async function visibleText(locator) {
-  return locator.evaluateAll(elements => elements.map(element => {
-    const texts = element.matches('text') ? [element] : [...element.querySelectorAll('text')];
-    return texts.map(text => {
-      const spans = [...text.querySelectorAll('tspan')];
-      return spans.length ? spans.map(span => span.textContent).join(' ') : text.textContent;
-    }).join(' ');
-  }));
-}
 
 // Common canonical tests independently enforce actual geometry, contrast,
 // clipping, collisions, narrow/zoom overflow and serialized SVG re-import.
@@ -42,10 +33,9 @@ for (const { filename, kind, view } of fixtures) for (const theme of ['default',
     expect(actual).toEqual(view);
     const svg = page.locator('#diagram-viewport > svg');
     if (kind === 'flowchart') {
-      expect((await visibleText(svg.locator('.node'))).map(normalise).sort())
-        .toEqual(view.reading.bindings.map(b => normalise(b.display_label)).sort());
-      expect((await visibleText(svg.locator('.edgeLabel text'))).map(normalise).sort())
-        .toEqual(view.reading.relationships.map(e => normalise(e.meaning)).sort());
+      const {nodes: nodeDiff, edges: edgeDiff} = await nativeDifferences(svg, view.reading);
+      expect(nodeDiff).toEqual({missing: [], unexpected: []});
+      expect(edgeDiff).toEqual({missing: [], unexpected: []});
     } else {
       await expect(svg.locator('[data-node-id]')).toHaveCount(5);
       const nodes = new Map(view.reading.bindings.map(b => [b.id, b]));

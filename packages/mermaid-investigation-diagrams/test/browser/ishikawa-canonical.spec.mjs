@@ -1,3 +1,4 @@
+import { visibleLines, wrappedTextMatches } from '../helpers/wrapped-text.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -22,17 +23,14 @@ test.beforeEach(async ({page,baseURL},testInfo) => {
 });
 
 async function completeLabels(svg,bindings) {
-  const visible = await svg.locator('text').evaluateAll(elements => elements.map(element => {
-    const spans = [...element.querySelectorAll('tspan')];
-    return (spans.length ? spans.map(span => span.textContent).join(' ') : element.textContent).replace(/\s+/gu,' ').trim();
-  }));
+  const visible = await visibleLines(svg.locator('text'));
   const counts = new Map();
   for (const binding of bindings) {
     const label = normalise(binding.display_label);
     expect(label).not.toBe('');
     counts.set(label,(counts.get(label) ?? 0) + 1);
   }
-  for (const [label,count] of counts) expect(visible.filter(text => text === label),'Complete visible binding: '+label).toHaveLength(count);
+  for (const [label,count] of counts) expect(visible.filter(lines => wrappedTextMatches(lines, label)),'Complete visible binding: '+label).toHaveLength(count);
 }
 
 async function nativeContrast(svg) {

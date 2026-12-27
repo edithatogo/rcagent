@@ -237,6 +237,32 @@ export async function validateCanonicalMethodView(input: unknown): Promise<Canon
   return { view, sourceKind, model: null, analysis: null };
 }
 
+// Native SVG labels can retain decimal entities as visible text. Mermaid
+// wraps even inside an entity, so read across spans but write only text nodes.
+function restoreNativeLabels(document: Document): void {
+  const entity = /&#([0-9]{1,7});/uy;
+  for (const label of Array.from(document.querySelectorAll('text'))) {
+    const raw = label.textContent ?? '';
+    if (!raw.includes('&#')) continue;
+    const walker = document.createTreeWalker(label, 4); // SHOW_TEXT
+    let cursor = 0, end = 0;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      end += node.nodeValue?.length ?? 0;
+      let value = '';
+      while (cursor < end) {
+        entity.lastIndex = cursor;
+        const match = entity.exec(raw);
+        if (!match) { value += raw[cursor++]; continue; }
+        const code = Number(match[1]);
+        if (code > 0x10ffff || !isXmlText(String.fromCodePoint(code))) fail('invalid native label entity');
+        value += String.fromCodePoint(code);
+        cursor = entity.lastIndex;
+      }
+      node.nodeValue = value;
+    }
+  }
+}
+
 export async function renderCanonicalView(
   mermaid: Mermaid, id: string, input: unknown, theme: 'default' | 'dark' = 'default',
 ): Promise<{ svg: string; diagramType: string; view: CanonicalView }> {
@@ -251,7 +277,7 @@ export async function renderCanonicalView(
       ishikawa: { useMaxWidth: false, diagramPadding: 24 },
       maxEdges: 256, maxTextSize: LIMITS.sourceBytes,
       flowchart: { htmlLabels: false, useMaxWidth: false, curve: 'linear', wrappingWidth: 320 },
-      themeVariables: { fontFamily: 'Arial, sans-serif', fontSize: '16px',
+      themeVariables: { useGradient: false, fontFamily: 'Arial, sans-serif', fontSize: '16px',
         mainBkg: theme === 'dark' ? '#172554' : '#eff6ff',
         primaryColor: theme === 'dark' ? '#172554' : '#eff6ff',
         primaryTextColor: theme === 'dark' ? '#f8fafc' : '#111827',
@@ -275,11 +301,20 @@ export async function renderCanonicalView(
   if (/<!doctype|<\?/iu.test(result.svg)) fail('SVG document instructions are unsupported');
   const document = new window.DOMParser().parseFromString(result.svg, 'image/svg+xml');
   if (document.querySelector('parsererror')) fail('malformed rendered SVG');
+  if (kind !== 'extension') {
+    // Mermaid inserts Neo shadows even for classic diagrams. Discard only
+    // the renderer's two unused definitions before validating the actual output.
+    for (const filter of Array.from(document.querySelectorAll('svg > defs > filter'))) {
+      if (filter.parentElement?.parentElement === document.documentElement &&
+          (filter.id === `${id}-drop-shadow` || filter.id === `${id}-drop-shadow-small`)) filter.remove();
+    }
+  }
   assertStandaloneSvg(document);
   const svg = document.documentElement;
   const box = (svg.getAttribute('viewBox') ?? '').trim().split(/[\s,]+/u).map(Number);
   if (box.length !== 4 || !box.every(Number.isFinite) || (box[2] ?? 0) <= 0 || (box[3] ?? 0) <= 0) fail('SVG has no finite positive viewBox');
   if (kind !== 'extension') {
+    restoreNativeLabels(document);
     const background = document.createElementNS(SVG_NS, 'rect');
     background.setAttribute('x', String(box[0])); background.setAttribute('y', String(box[1]));
     background.setAttribute('width', String(box[2])); background.setAttribute('height', String(box[3]));

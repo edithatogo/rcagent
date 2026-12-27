@@ -27,13 +27,15 @@ function layout(context: SvgContext, model: DiagramModel): Dimensions {
   const width = 1750;
   const cast = model.options.mode === 'CAST';
   const boxes = new Map<string, Box>();
-  const labelHeight = Math.max(60, ...model.edges.map(edge => wrapText(edgeLabel(displayEdge(edge, cast)), 170).length * LINE_HEIGHT + 15));
+  const labelHeight = Math.max(60, ...model.edges.map(edge => wrapText(`[${edge.id}] ${edgeLabel(displayEdge(edge, cast))}`, 168).length * LINE_HEIGHT + 15));
   const pairs = new Map<string, string[]>();
   for (const edge of model.edges) {
     const key = JSON.stringify([edge.from, edge.to]);
     pairs.set(key, [...(pairs.get(key) ?? []), edge.id]);
   }
-  const rowGap = Math.max(170, labelHeight * Math.max(1, ...[...pairs.values()].map(group => group.length)) + 45);
+  // An outgoing relationship can share the column of an incoming parallel group.
+  const parallel = Math.max(1, ...[...pairs.values()].map(group => group.length));
+  const rowGap = Math.max(170, (labelHeight + 20) * (parallel + 1) + 45);
   function column(type: string, x: number, yStart: number, columns: number): number {
     const nodes = model.nodes.filter(node => node.type === type);
     let y = yStart;

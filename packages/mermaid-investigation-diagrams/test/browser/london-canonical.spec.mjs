@@ -1,10 +1,10 @@
+import { nativeDifferences } from '../helpers/wrapped-text.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 const filename = 'london_2024.json';
 // Required actual producer output: absence fails collection.
 const view = JSON.parse(await readFile(new URL('../../examples/canonical/' + filename, import.meta.url), 'utf8'));
-const normalise = value => value.replace(/\s+/gu, ' ').trim();
 
 test.beforeEach(async ({ page, baseURL }, testInfo) => {
   await page.route('**/*', async route => {
@@ -19,15 +19,6 @@ test.beforeEach(async ({ page, baseURL }, testInfo) => {
   }
 });
 
-async function visibleText(locator) {
-  return locator.evaluateAll(elements => elements.map(element => {
-    const texts = element.matches('text') ? [element] : [...element.querySelectorAll('text')];
-    return texts.map(text => {
-      const spans = [...text.querySelectorAll('tspan')];
-      return spans.length ? spans.map(span => span.textContent).join(' ') : text.textContent;
-    }).join(' ');
-  }));
-}
 
 // The common canonical lane separately measures actual geometry, local contrast,
 // clipping, text collisions, viewport overflow and exact exported SVG re-import.
@@ -39,10 +30,9 @@ for (const theme of ['default', 'dark']) test('London Protocol preserves complet
     window.canonicalQualification.renderFixture(filename, theme), { filename, theme });
   expect(actual).toEqual(view);
   const svg = page.locator('#diagram-viewport > svg');
-  expect((await visibleText(svg.locator('.node'))).map(normalise).sort()).toEqual(
-    view.reading.bindings.map(binding => normalise(binding.display_label)).sort());
-  expect((await visibleText(svg.locator('.edgeLabel text'))).map(normalise).sort()).toEqual(
-    view.reading.relationships.map(edge => normalise(edge.meaning)).sort());
+  const {nodes: nodeDiff, edges: edgeDiff} = await nativeDifferences(svg, view.reading);
+  expect(nodeDiff).toEqual({missing: [], unexpected: []});
+  expect(edgeDiff).toEqual({missing: [], unexpected: []});
   expect(JSON.parse(await svg.locator('desc[data-canonical-view]').textContent())).toEqual(view);
   await expect(page.locator('#source-declarations')).toHaveText(view.mermaid);
   await expect(page.locator('#reading-alternative')).toContainText(JSON.stringify(JSON.parse(view.reading_json), null, 2));

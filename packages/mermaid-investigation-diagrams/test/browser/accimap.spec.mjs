@@ -1,3 +1,4 @@
+import { attachRender } from '../helpers/attach-render.mjs';
 import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { accimapQualificationFixtures } from '../accimap-qualification-fixtures.mjs';
@@ -66,8 +67,8 @@ for (const fixture of accimapQualificationFixtures) for (const theme of ['defaul
       viewport: page.viewportSize(), presentation: testInfo.project.metadata, source_sha256: sha256(fixture.source), svg_sha256: sha256(serialized),
       nodeCount: expected.nodes.length, edgeCount: expected.edges.length, ...original,
     }, null, 2), contentType: 'application/json' });
-    await testInfo.attach('rendered-svg', { body: serialized, contentType: 'image/svg+xml' });
-    await testInfo.attach('viewport', { body: await page.screenshot(), contentType: 'image/png' });
+    await attachRender(testInfo, 'rendered-svg', serialized, 'image/svg+xml');
+    await attachRender(testInfo, 'viewport', await page.screenshot(), 'image/png');
     expect(original.outside, 'Measured labels must remain inside the canvas').toEqual([]);
     expect(original.collisions, 'Measured text must remain legible without label overlap').toEqual([]);
     expect(original.edgeOverNodes, 'Relationship labels must not cover nodes').toEqual([]);

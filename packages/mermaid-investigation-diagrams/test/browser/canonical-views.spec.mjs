@@ -1,3 +1,5 @@
+import { attachRender } from '../helpers/attach-render.mjs';
+import { visibleText } from '../helpers/wrapped-text.mjs';
 import { test, expect } from '@playwright/test';
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -76,14 +78,14 @@ for(const fixture of fixtures)for(const theme of ['default','dark'])test(`canoni
   const descriptionId=await svg.getAttribute('aria-describedby');
   await expect(svg.locator(`desc[id="${descriptionId}"]`)).toContainText(view.reading_json);
   if(view.method==='action_traceability') {
-    const visible=await svg.locator('text').allTextContents();
+    const visible=await visibleText(svg.locator('text'));
     for(const marker of ['withdrawn: true','implemented','ineffective','contradicts','harm_detected']) expect(visible.join(' ')).toContain(marker);
   }
   if(view.method==='five_whys') {
-    const visible=(await svg.locator('text').allTextContents()).join(' ');
+    const visible=(await visibleText(svg.locator('text'))).join(' ');
     for(const marker of ['why question','further why question','q6','declared stop:','Competing account remains unresolved.','no supplied statement','withdrawn: true','contradicts']) expect(visible).toContain(marker);
     const normalise=text=>text.replace(/\s+/gu,' ').trim();
-    const nodes=(await svg.locator('.node').allTextContents()).map(normalise);
+    const nodes=(await visibleText(svg.locator('.node'))).map(normalise);
     for(const question of view.reading.method_spec.questions) {
       const matched=nodes.filter(text=>text.includes(normalise(question.question)));
       expect(matched,`Complete visible question ${question.id}`).toHaveLength(1);
@@ -100,8 +102,8 @@ for(const fixture of fixtures)for(const theme of ['default','dark'])test(`canoni
     browser:browser.browserType().name(),browserVersion:browser.version(),viewport:page.viewportSize(),
     presentation:testInfo.project.metadata,view_fingerprint:view.view_fingerprint,
     source_sha256:sha(view.mermaid),svg_sha256:sha(serialized)},null,2),contentType:'application/json'});
-  await testInfo.attach('canonical-svg',{body:serialized,contentType:'image/svg+xml'});
-  await testInfo.attach('canonical-viewport',{body:await page.screenshot(),contentType:'image/png'});
+  await attachRender(testInfo, 'canonical-svg', serialized, 'image/svg+xml');
+  await attachRender(testInfo, 'canonical-viewport', await page.screenshot(), 'image/png');
   expect(report.texts).toBeGreaterThan(0);
   expect(report.minimumFont).toBeGreaterThanOrEqual(14);
   expect(report.displayWidth).toBeGreaterThanOrEqual(report.width-1);
