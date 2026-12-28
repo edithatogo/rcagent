@@ -7,9 +7,22 @@ import {
 
 function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnalysis): Dimensions {
   const nodeWidth = 230;
+  const edgeLabelWidth = 190;
+  const loopLabelWidth = 260;
+  const labelGap = 36;
   const maxHeight = Math.max(90, ...model.nodes.map(node => nodeSize(node, nodeWidth).height));
-  const radiusX = Math.max(320, model.nodes.length * (nodeWidth + 80) / (2 * Math.PI));
-  const radiusY = Math.max(280, model.loops.length * 50 + 80, model.nodes.length * (maxHeight + 70) / (2 * Math.PI));
+  const loopStackHeight = model.loops.length ? model.loops.length * 90 + 40 : 0;
+  const radiusX = Math.max(
+    320,
+    loopLabelWidth / 2 + edgeLabelWidth / 2 + labelGap,
+    model.nodes.length * (nodeWidth + 80) / (2 * Math.PI),
+  );
+  const radiusY = Math.max(
+    280,
+    model.loops.length * 50 + 80,
+    maxHeight / 2 + loopStackHeight / 2 + 40,
+    model.nodes.length * (maxHeight + 70) / (2 * Math.PI),
+  );
   const width = 2 * (radiusX + nodeWidth / 2 + 220);
   const height = 2 * (radiusY + maxHeight / 2 + 150);
   const origin = { x: width / 2, y: height / 2 };
@@ -39,12 +52,14 @@ function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnaly
     let dx = middle.x - origin.x; let dy = middle.y - origin.y;
     if (Math.hypot(dx, dy) < 10) { dx = end.y - start.y; dy = start.x - end.x; }
     const distance = Math.hypot(dx, dy) || 1;
-    const offset = 75 + (index % 3) * 30;
+    // Quadratic midpoint is halfway to the control point; clear nodes and loop badges.
+    const labelOffset = Math.max(75 + (index % 3) * 30, loopLabelWidth / 2 + edgeLabelWidth / 2 + labelGap);
+    const offset = labelOffset * 2;
     const control = { x: middle.x + dx / distance * offset, y: middle.y + dy / distance * offset };
     const labelPoint = { x: (start.x + 2 * control.x + end.x) / 4, y: (start.y + 2 * control.y + end.y) / 4 };
     const group = drawEdge(context, edge, start, end, {
       path: `M ${start.x} ${start.y} Q ${control.x} ${control.y} ${end.x} ${end.y}`,
-      label, labelPoint, labelWidth: 190,
+      label, labelPoint, labelWidth: edgeLabelWidth,
     });
     if (edge.attributes.delay === true || typeof edge.attributes.delay === 'string') {
       group.setAttribute('data-delay', 'true');
@@ -62,11 +77,11 @@ function layout(context: SvgContext, model: DiagramModel, analysis: DiagramAnaly
       }
     }
   });
-  let loopY = origin.y - model.loops.length * 45;
+  let loopY = origin.y - (model.loops.length - 1) * 45;
   for (const loop of model.loops) {
     const polarity = analysis.loops?.[loop.id] ?? 'unknown';
     const group = element(context.annotations, 'g', { 'data-loop-id': loop.id, 'data-polarity': polarity });
-    labelBox(context, group, `${loop.id}: ${polarity === 'reinforcing' ? 'R — reinforcing' : polarity === 'balancing' ? 'B — balancing' : '? — unknown polarity'}`, { x: origin.x, y: loopY }, 260);
+    labelBox(context, group, `${loop.id}: ${polarity === 'reinforcing' ? 'R — reinforcing' : polarity === 'balancing' ? 'B — balancing' : '? — unknown polarity'}`, { x: origin.x, y: loopY }, loopLabelWidth);
     loopY += 90;
   }
   return { width, height };
