@@ -152,6 +152,48 @@ def test_maintenance_plan_reuses_pinned_central_code_without_write_authority() -
     )
 
 
+def test_owner_maintenance_is_manual_and_defaults_to_a_preview() -> None:
+    workflow = _workflow("local-agent-maintenance.yml")
+    assert workflow["permissions"] == {}
+    events = require_object(workflow["on"], context="triggers")
+    assert set(events) == {"workflow_dispatch"}
+    dispatch = require_object(events["workflow_dispatch"], context="dispatch")
+    inputs = require_object(dispatch["inputs"], context="inputs")
+    for name, default in (("dry_run", True), ("allow_write_branch", False)):
+        option = require_object(inputs[name], context=name)
+        assert option["type"] == "boolean"
+        assert option["default"] is default
+
+    job = _job(workflow, "maintain")
+    pin = "06cbb4d763719f0ef00ea22b519c9f496482b8de"
+    assert job["uses"] == (
+        "edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml@" + pin
+    )
+    assert job["if"] == (
+        "github.event.repository.private == false && "
+        "github.repository_owner_id == '15080672' && "
+        "github.actor_id == github.repository_owner_id && "
+        "github.triggering_actor == github.repository_owner && "
+        "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
+    )
+    assert job["cache-mode"] == "read"
+    assert "secrets" not in job
+    assert job["permissions"] == {
+        "contents": "write",
+        "issues": "read",
+        "pull-requests": "read",
+    }
+    options = require_object(job["with"], context="maintenance inputs")
+    assert options["standards_ref"] == pin
+    assert options["runner_os"] == "ubuntu-latest"
+    assert options["dry_run"] == "${{ inputs.dry_run != false }}"
+    assert options["allow_write_branch"] == "${{ inputs.allow_write_branch == true }}"
+    assert "allow_write_pr" not in options
+    assert (
+        options["precheck_command"] == "python3 -B -m tools.validate_repository && git diff --check"
+    )
+
+
 def test_conflict_observer_keeps_completed_only_wakeup_and_read_only_pin() -> None:
     workflow = _workflow("merge-conflict-reconcile.yml")
     triggers = require_object(workflow["on"], context="triggers")
