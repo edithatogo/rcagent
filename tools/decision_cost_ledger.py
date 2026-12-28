@@ -23,7 +23,7 @@ _OPTIONAL_NUMERIC_FIELDS: tuple[str, ...] = (
 )
 
 
-def _validate_optional_non_negative(name: str, value: float | None) -> None:
+def _validate_optional_non_negative(name: str, value: object) -> None:
     if value is None:
         return
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -32,33 +32,41 @@ def _validate_optional_non_negative(name: str, value: float | None) -> None:
         raise ValueError(f"{name} must be finite and >= 0.0")
 
 
-def _validate_non_negative_int(name: str, value: int) -> None:
+def _validate_non_negative_int(name: str, value: object) -> None:
     if isinstance(value, bool) or not isinstance(value, int):
         raise TypeError(f"{name} must be a non-negative int")
     if value < 0:
         raise ValueError(f"{name} must be >= 0")
 
 
+def _require_bool(name: str, value: object) -> None:
+    if not isinstance(value, bool):
+        raise TypeError(f"{name} must be a bool")
+
+
+def _require_number(value: object, message: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(message)
+    return float(value)
+
+
 def percentile(values: Sequence[float], q: float) -> float | None:
     """Return the linear-interpolated percentile in [0, 100], or None if empty."""
-    if isinstance(q, bool) or not isinstance(q, (int, float)):
-        raise TypeError("q must be a float in [0, 100]")
-    if not math.isfinite(q) or q < 0.0 or q > 100.0:
+    q_val = _require_number(q, "q must be a float in [0, 100]")
+    if not math.isfinite(q_val) or q_val < 0.0 or q_val > 100.0:
         raise ValueError("q must be finite and within [0, 100]")
     if not values:
         return None
     cleaned: list[float] = []
     for item in values:
-        if isinstance(item, bool) or not isinstance(item, (int, float)):
-            raise TypeError("percentile values must be numeric")
-        fval = float(item)
+        fval = _require_number(item, "percentile values must be numeric")
         if not math.isfinite(fval):
             raise ValueError("percentile values must be finite")
         cleaned.append(fval)
     cleaned.sort()
     if len(cleaned) == 1:
         return cleaned[0]
-    rank = (q / 100.0) * (len(cleaned) - 1)
+    rank = (q_val / 100.0) * (len(cleaned) - 1)
     low = math.floor(rank)
     high = math.ceil(rank)
     weight = rank - low
@@ -89,10 +97,8 @@ class ResourceSample:
         _validate_optional_non_negative("vram_mb", self.vram_mb)
         _validate_optional_non_negative("human_review_seconds", self.human_review_seconds)
         _validate_non_negative_int("retries", self.retries)
-        if not isinstance(self.errored, bool):
-            raise TypeError("errored must be a bool")
-        if not isinstance(self.fell_back, bool):
-            raise TypeError("fell_back must be a bool")
+        _require_bool("errored", self.errored)
+        _require_bool("fell_back", self.fell_back)
 
 
 @dataclass(frozen=True, slots=True)
@@ -115,8 +121,7 @@ class PairedArmPlan:
             raise ValueError(f"Unsupported arm code: {self.arm!r}")
         if not self.arm_label.strip():
             raise ValueError("arm_label must be non-empty")
-        if not isinstance(self.is_ablation, bool):
-            raise TypeError("is_ablation must be a bool")
+        _require_bool("is_ablation", self.is_ablation)
         if not self.primary_metrics:
             raise ValueError("primary_metrics must be non-empty")
 
@@ -225,8 +230,7 @@ def build_paired_cost_ledger(
 
     ordered_plans = tuple(sorted(plans, key=lambda p: p.arm))
     summaries = tuple(
-        summarise_arm_cost(plan.arm, samples_by_arm.get(plan.arm, ()))
-        for plan in ordered_plans
+        summarise_arm_cost(plan.arm, samples_by_arm.get(plan.arm, ())) for plan in ordered_plans
     )
     payload = {
         "plans": [asdict(p) for p in ordered_plans],
