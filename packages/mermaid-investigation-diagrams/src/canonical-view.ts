@@ -4,6 +4,12 @@ import { isXmlText, LIMITS, parseDiagram } from './parser.js';
 import { KINDS, type DiagramModel, type DiagramAnalysis } from './model.js';
 import { analyseStamp } from './stamp.js';
 import { validateFaulttree } from './faulttree.js';
+import { validateEventtree } from './eventtree.js';
+import { validateCausalloop } from './causalloop.js';
+import { validateFram } from './fram.js';
+import { validateXmrchart } from './xmrchart.js';
+import { parseDomainstorytelling, validateDomainstorytelling } from './domainstorytelling.js';
+import { parseBpmn, validateBpmn } from './bpmn/index.js';
 import { assertStandaloneSvg, renderStandaloneInvestigationDiagram } from './standalone.js';
 
 export interface CanonicalView {
@@ -233,6 +239,62 @@ export async function validateCanonicalMethodView(input: unknown): Promise<Canon
       fail('FTA structure profile excludes probability declarations');
     }
     return { view, sourceKind, model, analysis: validateFaulttree(model) };
+  }
+  const eventtreeSource = /^eventtree-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'eventtree' || view.profile === 'iec-eventtree-structure-1' || eventtreeSource) {
+    if (view.method !== 'eventtree' || view.profile !== 'iec-eventtree-structure-1' || !eventtreeSource || sourceKind !== 'extension') {
+      fail('ETA method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'eventtree');
+    if (!equal(model, view.reading.render_model)) fail('ETA parsed source and reading model differ');
+    validateRenderedBindings(view, model, 'branch');
+    return { view, sourceKind, model, analysis: validateEventtree(model) };
+  }
+  const causalloopSource = /^causalloop-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'causalloop' || view.profile === 'system-dynamics-cld-1' || causalloopSource) {
+    if (view.method !== 'causalloop' || view.profile !== 'system-dynamics-cld-1' || !causalloopSource || sourceKind !== 'extension') {
+      fail('CLD method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'causalloop');
+    if (!equal(model, view.reading.render_model)) fail('CLD parsed source and reading model differ');
+    validateRenderedBindings(view, model, 'influence');
+    return { view, sourceKind, model, analysis: validateCausalloop(model) };
+  }
+  const framSource = /^fram-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'fram' || view.profile === 'hollnagel-fram-coupling-1' || framSource) {
+    if (view.method !== 'fram' || view.profile !== 'hollnagel-fram-coupling-1' || !framSource || sourceKind !== 'extension') {
+      fail('FRAM method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'fram');
+    if (!equal(model, view.reading.render_model)) fail('FRAM parsed source and reading model differ');
+    validateRenderedBindings(view, model, 'coupling');
+    return { view, sourceKind, model, analysis: validateFram(model) };
+  }
+  const xmrchartSource = /^xmrchart-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'xmrchart' || view.profile === 'wheeler-xmr-monitoring-1' || xmrchartSource) {
+    if (view.method !== 'xmrchart' || view.profile !== 'wheeler-xmr-monitoring-1' || !xmrchartSource || sourceKind !== 'extension') {
+      fail('XmR method, profile and source kind must agree');
+    }
+    const model = parseDiagram(view.mermaid, 'xmrchart');
+    if (!equal(model, view.reading.render_model)) fail('XmR parsed source and reading model differ');
+    return { view, sourceKind, model, analysis: validateXmrchart(model) };
+  }
+  const dstSource = /^domainstorytelling-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'domainstorytelling' || view.profile === 'domain-storytelling-narrative-1' || dstSource) {
+    if (view.method !== 'domainstorytelling' || view.profile !== 'domain-storytelling-narrative-1' || !dstSource || sourceKind !== 'extension') {
+      fail('Domain Storytelling method, profile and source kind must agree');
+    }
+    const model = parseDomainstorytelling(view.mermaid);
+    if (!equal(model, view.reading.render_model)) fail('Domain Storytelling parsed source and reading model differ');
+    return { view, sourceKind, model, analysis: validateDomainstorytelling(model) };
+  }
+  const bpmnSource = /^bpmn-beta(?:\s|$)/u.test(first ?? '');
+  if (view.method === 'bpmn' || view.profile === 'bpmn-review-process-1' || bpmnSource) {
+    if (view.method !== 'bpmn' || view.profile !== 'bpmn-review-process-1' || !bpmnSource || sourceKind !== 'extension') {
+      fail('BPMN method, profile and source kind must agree');
+    }
+    const model = parseBpmn(view.mermaid);
+    return { view, sourceKind, model, analysis: validateBpmn(model) };
   }
   return { view, sourceKind, model: null, analysis: null };
 }
