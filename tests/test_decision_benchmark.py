@@ -398,15 +398,11 @@ class DecisionBenchmarkTests(unittest.TestCase):
             abs_tol=1e-14,
         )
         with pytest.raises(ValueError, match="unknown reference label"):
-            multilabel_brier(
-                labels, {"harm": 0.8, "delay": 0.2, "escalation": 0.5}, {"unknown"}
-            )
+            multilabel_brier(labels, {"harm": 0.8, "delay": 0.2, "escalation": 0.5}, {"unknown"})
         with pytest.raises(ValueError, match="probability labels mismatch"):
             multilabel_brier(labels, {"harm": 0.8, "delay": 0.2}, {"harm"})
         with pytest.raises(ValueError, match="invalid probability"):
-            multilabel_brier(
-                labels, {"harm": 1.2, "delay": 0.2, "escalation": 0.5}, {"harm"}
-            )
+            multilabel_brier(labels, {"harm": 1.2, "delay": 0.2, "escalation": 0.5}, {"harm"})
 
 
 if __name__ == "__main__":
