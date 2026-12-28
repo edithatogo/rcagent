@@ -11,6 +11,8 @@ import pytest
 from tools.decision_benchmark import (
     apply_temperature,
     fit_temperature,
+    multilabel_brier,
+    ordinal_rps,
     paired_family_difference,
     score_decisions,
 )
@@ -340,6 +342,71 @@ class DecisionBenchmarkTests(unittest.TestCase):
         fit_temperature(source, ledger)
         paired_family_difference(source, ledger, ledger)
         assert ((source, ledger)) == (before)
+
+    def test_ordinal_rps_numerical_controls_and_validation(self) -> None:
+        labels = ["low", "medium", "high"]
+        # Perfect prediction -> 0.0
+        assert math.isclose(
+            ordinal_rps(labels, {"low": 0.0, "medium": 0.0, "high": 1.0}, "high"),
+            0.0,
+            rel_tol=0.0,
+            abs_tol=1e-14,
+        )
+        # Maximal tail error -> 1.0
+        assert math.isclose(
+            ordinal_rps(labels, {"low": 1.0, "medium": 0.0, "high": 0.0}, "high"),
+            1.0,
+            rel_tol=0.0,
+            abs_tol=1e-14,
+        )
+        # Ordered intermediate error is strictly less than tail error
+        # pred CDF: [0.2, 0.7, 1.0]; true CDF for "high": [0, 0, 1]
+        # RPS = (0.2^2 + 0.7^2) / 2 = (0.04 + 0.49) / 2 = 0.265
+        assert math.isclose(
+            ordinal_rps(labels, {"low": 0.2, "medium": 0.5, "high": 0.3}, "high"),
+            0.265,
+            rel_tol=0.0,
+            abs_tol=1e-14,
+        )
+        with pytest.raises(ValueError, match="unknown reference label"):
+            ordinal_rps(labels, {"low": 0.2, "medium": 0.5, "high": 0.3}, "critical")
+        with pytest.raises(ValueError, match="probabilities do not sum to one"):
+            ordinal_rps(labels, {"low": 0.5, "medium": 0.5, "high": 0.5}, "high")
+
+    def test_multilabel_brier_numerical_controls_and_validation(self) -> None:
+        labels = ["harm", "delay", "escalation"]
+        # Mean squared error across 3 independent binary labels:
+        # harm: (0.8 - 1)^2 = 0.04
+        # delay: (0.2 - 0)^2 = 0.04
+        # escalation: (0.5 - 1)^2 = 0.25
+        # mean = 0.33 / 3 = 0.11
+        assert math.isclose(
+            multilabel_brier(
+                labels,
+                {"harm": 0.8, "delay": 0.2, "escalation": 0.5},
+                {"harm", "escalation"},
+            ),
+            0.11,
+            rel_tol=0.0,
+            abs_tol=1e-14,
+        )
+        # Empty expected set is valid (all negative)
+        assert math.isclose(
+            multilabel_brier(labels, {"harm": 0.0, "delay": 0.0, "escalation": 0.0}, set()),
+            0.0,
+            rel_tol=0.0,
+            abs_tol=1e-14,
+        )
+        with pytest.raises(ValueError, match="unknown reference label"):
+            multilabel_brier(
+                labels, {"harm": 0.8, "delay": 0.2, "escalation": 0.5}, {"unknown"}
+            )
+        with pytest.raises(ValueError, match="probability labels mismatch"):
+            multilabel_brier(labels, {"harm": 0.8, "delay": 0.2}, {"harm"})
+        with pytest.raises(ValueError, match="invalid probability"):
+            multilabel_brier(
+                labels, {"harm": 1.2, "delay": 0.2, "escalation": 0.5}, {"harm"}
+            )
 
 
 if __name__ == "__main__":
