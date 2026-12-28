@@ -1,4 +1,4 @@
-"""Source-linked decision-time uncertainty, abstention and model-assistance displays."""
+"""Source-linked inventory of supplied decision-time and assistance declarations."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ COMPARTMENTS = frozenset({"available_at_decision_time", "retrospective_only", "u
 ASSIST_STATES = frozenset(
     {"abstained", "insufficient_evidence", "suggestion_unqualified", "human_only", "unavailable"}
 )
-TITLE = "Supplied decision-time uncertainty and abstention display"
+TITLE = "Supplied decision-time uncertainty and abstention inventory"
 
 
 def project_decision_display(
@@ -72,9 +72,7 @@ def project_decision_display(
     if not dp_rows:
         raise ValueError("decision display worksheet requires at least one decision point")
     nodes: list[tuple[str, str]] = []
-    edges: list[tuple[str, str, str]] = []
     bindings: list[JsonObject] = []
-    prev_id: str | None = None
     for row in sorted(dp_rows, key=lambda r: text(r.get("id"), "decision point id")):
         shape(
             row,
@@ -96,13 +94,10 @@ def project_decision_display(
             else None
         )
         label = (
-            assessed_label(f"Decision point [{compartment}]", claim, indexed)
+            assessed_label(f"Decision point [declared {compartment}]", claim, indexed)
             + f" | assist: {assist_state} | uncertainty: {uncertainty}"
         )
         nodes.append((claim["id"], label))
-        if prev_id is not None:
-            edges.append((prev_id, claim["id"], "declared sequence"))
-        prev_id = claim["id"]
         bindings.append(
             {
                 "id": claim["id"],
@@ -133,7 +128,9 @@ def project_decision_display(
         "source_linked_partial_inventory": True,
         "model_qualification_established": False,
         "clinical_authority_delegated": False,
-        "retrospective_leakage_prevented_by_compartment": True,
+        "chronology_inferred": False,
+        "decision_time_admission_performed": False,
+        "retrospective_leakage_prevented_by_compartment": False,
         "method_approval_inferred": False,
     }
     return make_view(
@@ -141,11 +138,13 @@ def project_decision_display(
         profile=DECISION_DISPLAY_PROFILE,
         record_fingerprint=expected_fingerprint,
         inputs={"canonical_record": source, "method_spec": supplied},
-        mermaid=flowchart(TITLE, nodes, edges, direction="TB"),
+        mermaid=flowchart(TITLE, nodes, [], direction="TB"),
         reading=reading,
         limitations=[
-            "Decision-time and retrospective information compartments remain explicitly separated.",
-            "No model is clinically qualified; abstention and human authority remain visible at every decision point.",
+            "Information compartments are supplied declarations; this inventory does not verify temporal availability or recipient entitlement.",
+            "Decision identifiers and presentation order do not establish chronological relationships.",
+            "Use the existing D3-admitted decision-time view for recipient/cutoff availability; this inventory performs no D3 admission.",
+            "Assistance states and selected human-authority roles are supplied annotations, not model qualification or delegated clinical authority.",
         ],
     )
 
