@@ -31,34 +31,40 @@ time in this programme.
   PR #191 visual lane. Retain the returned XmR geometry, contrast, narrow-view,
   zoom, dark/light and method-semantics findings. Actual rendered evidence is
   required before admitting those visuals.
-- [ ] IR03 / #163 and #185: specify, implement and independently test the small
-  synthetic source-only action/evidence projection using existing canonical
-  validation and fingerprints. Preserve implementation/effectiveness and
-  evidence/interpretation distinctions; no rendering or public export yet.
-- [ ] IR04 / #164: qualify exploratory Five Whys branches, variable depth,
-  contrary evidence and stop/abstain semantics; preserve reviewer-controlled
-  conversion from a question/hypothesis into a finding.
-- [ ] IR05 / #165, #166, #167, #172 and #173: take Ishikawa, Yorkshire, SEIPS,
-  HFACS and London Protocol one by one. Establish each exact source/taxonomy
-  contract and selection boundary; reuse factor identities and preserve disputes.
-- [ ] IR06 / #168 and #169: qualify defence-layer and Bow-Tie/barrier views one
-  by one with proposed method-scoped barrier identifiers mapped to accepted
-  factor/action records and uncertain effectiveness visible. Receive agreement
-  before any canonical schema extension.
-- [ ] IR07 / #171: compose the accepted D2/D3 clock and partial-order contracts
-  into a bounded view; preserve unknown order and source-versus-recording times.
-- [ ] IR08 / #174, #175, #176, #177 and #179: define and qualify STAMP/CAST/STPA,
-  FTA, ETA, CLD and FRAM separately; layout support is not semantic acceptance.
-- [ ] IR09 / #170 and #178: qualify FMEA scale handling and XmR calculation
-  separately with independent numerical fixtures and explicit assumptions.
-- [ ] IR10 / #180, #181, #182 and #184: take narrative, event/process and
-  sensemaking views one by one after checking exact syntax and suitable fallback;
-  preserve human attribution and avoid automated severity/pathway decisions.
-- [ ] IR11 / #186, #187 and #188: compose review-route, participation and learning
-  views with existing HEAPS, death-review, jurisdiction and interface owners;
-  preserve concurrent routes, consent uncertainty and source-system boundaries.
-- [ ] IR12 / #190: compose decision-time/abstention displays with accepted Track
-  17 contracts and Track 12/13 components; do not imply model qualification.
+- [x] IR03 / #163 and #185: source-only action/evidence projection implemented
+  and merged (PR #299, `tools/investigation_representations.py`).
+- [x] IR04 / #164: exploratory Five Whys branches, contrary evidence and
+  stop/abstain semantics implemented and merged (PR #305,
+  `tools/investigation_five_whys.py`).
+- [x] IR05 / #165, #166, #167, #172 and #173: Ishikawa, Yorkshire, SEIPS, HFACS
+  and London Protocol implemented and merged (PR #312).
+- [x] IR06 / #168 and #169: defence-layer (Swiss Cheese) and Bow-Tie views
+  implemented and merged (PR #318 via #312).
+- [x] IR07 / #171: partial-order and decision-time timeline view implemented and
+  merged (PR #319 via #312).
+- [x] IR08 / #174, #175, #176, #177 and #179: STAMP (`#174`) and FTA (`#175`)
+  merged (PR #320 via #312); ETA (`#176`, `tools/investigation_eventtree.py`),
+  CLD (`#177`, `tools/investigation_causalloop.py`), and FRAM (`#179`,
+  `tools/investigation_fram.py`) implemented and wired into
+  `validateCanonicalMethodView` on `feat/ir08-12-remaining-mermaid-views`.
+- [x] IR09 / #170 and #178: FMEA/HFMEA scale-separated worksheet (`#170`,
+  `tools/investigation_fmea.py`) and XmR monitoring view (`#178`,
+  `tools/investigation_xmrchart.py`, wired into `validateCanonicalMethodView`)
+  implemented on `feat/ir08-12-remaining-mermaid-views`.
+- [x] IR10 / #180, #181, #182 and #184: Domain Storytelling (`#180`,
+  `tools/investigation_domainstorytelling.py`), Event Modeling (`#181`,
+  `tools/investigation_eventmodeling.py`), BPMN subset (`#182`,
+  `tools/investigation_bpmn.py`), and Cynefin sensemaking (`#184`,
+  `tools/investigation_cynefin.py`) implemented on
+  `feat/ir08-12-remaining-mermaid-views`.
+- [x] IR11 / #186, #187 and #188: review-route composition (`#186`,
+  `tools/investigation_review_routes.py`), participation/disclosure governance
+  (`#187`, `tools/investigation_participation.py`), and organisational learning
+  (`#188`, `tools/investigation_learning.py`) implemented on
+  `feat/ir08-12-remaining-mermaid-views`.
+- [x] IR12 / #190: decision-time/abstention display
+  (`tools/investigation_decision_display.py`) implemented on
+  `feat/ir08-12-remaining-mermaid-views`; clinical/model qualification remains open.
 
 ## Repeated leaf checkpoint
 
