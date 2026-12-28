@@ -26,19 +26,31 @@ and their receipts are not reopened by this registration.
 
 ## Current receiving lanes
 
-The inventory [PR #192](https://github.com/edithatogo/rcagent/pull/192),
-visual-assurance [PR #191](https://github.com/edithatogo/rcagent/pull/191) and
-independent evidence [PR #201](https://github.com/edithatogo/rcagent/pull/201)
-were received on 30 November. Their exact source/merge identities are retained
-in metadata alongside the original registration observations. Track 13 R01 was
-received through [PR #208](https://github.com/edithatogo/rcagent/pull/208).
+All canonical Track 18 representation leaves (`IR03`–`IR12`, issues `#163`–`#190`)
+are now implemented and merged on `master` within generated-synthetic software scope:
+- `IR03` (`#163`, `#185`): [PR #299](https://github.com/edithatogo/rcagent/pull/299) (`45cdab2`)
+- `IR04` (`#164`): [PR #305](https://github.com/edithatogo/rcagent/pull/305) (`8cc90f0`)
+- `IR05` (`#165`–`#167`, `#172`, `#173`): [PR #312](https://github.com/edithatogo/rcagent/pull/312) (`5ae48ed`)
+- `IR06` (`#168`, `#169`): [PR #318](https://github.com/edithatogo/rcagent/pull/318) via `#312`
+- `IR07` (`#171`): [PR #319](https://github.com/edithatogo/rcagent/pull/319) via `#312`
+- `IR08` (`#174`, `#175` STAMP/FTA): [PR #320](https://github.com/edithatogo/rcagent/pull/320) via `#312`
+- `IR08` (`#176`, `#177`, `#179` ETA/CLD/FRAM), `IR09` (`#170`, `#178` FMEA/XmR),
+  `IR10` (`#180`–`#182`, `#184` DST/EventModel/BPMN/Cynefin),
+  `IR11` (`#186`–`#188`), and `IR12` (`#190`):
+  [PR #332](https://github.com/edithatogo/rcagent/pull/332) (`1d5ae96`), with
+  all 39 canonical fixtures qualified via Playwright (`canonical-views.spec.mjs`
+  and `remaining-canonical.spec.mjs`).
+- Browser qualification log separation and native label/overlap repairs:
+  [PR #328](https://github.com/edithatogo/rcagent/pull/328) (`a500f3c`).
 
-The complete fourteen-PR Mermaid stack was received through
-[PR #211](https://github.com/edithatogo/rcagent/pull/211), merge
-`b941289b0e9f291f16676f1cae2754565a513f6c`, after the source/resource and scanner-compatibility
-repairs and final hosted checks. The standalone package passed 471 Node and
-84 hosted browser cases. This accepts bounded drawing software, not all method
-leaves, canonical evidence mappings or a clinical workflow. See the
+Earlier receiving records remain preserved: inventory [PR #192](https://github.com/edithatogo/rcagent/pull/192),
+visual-assurance [PR #191](https://github.com/edithatogo/rcagent/pull/191),
+independent evidence [PR #201](https://github.com/edithatogo/rcagent/pull/201),
+Track 13 R01 [PR #208](https://github.com/edithatogo/rcagent/pull/208), and
+the standalone fourteen-PR Mermaid extension stack [PR #211](https://github.com/edithatogo/rcagent/pull/211)
+(`b941289b0e9f291f16676f1cae2754565a513f6c`). Clinical/operational qualification,
+dense-label legibility holds (native Ishikawa/FTA) and upstream Mermaid acceptance
+remain separate open gates. See the
 [receiving record](./mermaid-receiving-20261201.md) and
 [timeline study](../../research/cognitive-autopsy/timeline-study.md).
 

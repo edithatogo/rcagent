@@ -1,0 +1,500 @@
+{
+  "schema_version": "investigation-view-1",
+  "method": "causalloop",
+  "profile": "system-dynamics-cld-1",
+  "record_fingerprint": "sha256:1eb3d081a7363f4fabaf9f4d11d8473b499628dfa2cb378852f2c3b3707de781",
+  "input_fingerprint": "sha256:98682e18aea7a45cc172ec628e43101829ddc506376c28705ab86096ce58288b",
+  "data_class": "generated_synthetic",
+  "mermaid": "causalloop-beta\ntitle \"Supplied causal-loop feedback hypothesis\"\naccTitle \"Supplied causal-loop feedback hypothesis\"\naccDescr \"Generated synthetic source-linked causal-loop worksheet. Polarity signs and feedback loops represent supplied response-direction hypotheses, not empirical causal estimates or validated system dynamics models.\"\nnode n0 variable \"Supplied variable v1 | st-1 | statements | kind: hypothesis | text: Synthetic initiating condition. | review_state: reviewed | source_id: src-st-1 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-1\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.\" canonicalId=\"st-1\" version=\"v1\"\nnode n1 variable \"Supplied variable v2 | st-2 | statements | kind: hypothesis | text: Synthetic detection step. | review_state: reviewed | source_id: src-st-2 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-2\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.\" canonicalId=\"st-2\"\nedge e0 n0 -> n1 \"Supplied influence hypothesis l1 | st-3 | statements | kind: hypothesis | text: Synthetic outcome A. | review_state: reviewed | source_id: src-st-3 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-3\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: + | status: hypothesis\" canonicalId=\"st-3\" sign=\"+\" status=\"hypothesis\" delay=\"lag\"\nedge e1 n1 -> n0 \"Supplied influence hypothesis l2 | st-4 | statements | kind: hypothesis | text: Synthetic outcome B. | review_state: reviewed | source_id: src-st-4 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-4\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: ? | status: hypothesis\" canonicalId=\"st-4\" sign=\"?\" status=\"hypothesis\"\nloop l0 e0 e1\n",
+  "reading": {
+    "canonical_record": {
+      "schema_version": "1.1",
+      "case_id": "case-ir08-12-synthetic",
+      "version": 1,
+      "state": "investigation",
+      "jurisdiction": "synthetic-au",
+      "privacy_mode": "fully_local",
+      "authority": "generated synthetic worksheet",
+      "system_of_record": {
+        "kind": "generated-synthetic",
+        "external_case_id": "syn-001",
+        "reconciled_at": "2026-12-28T00:00:00Z",
+        "external_version": "1"
+      },
+      "roles": [
+        {
+          "role_id": "aut",
+          "role_type": "synthetic author"
+        },
+        {
+          "role_id": "rev",
+          "role_type": "synthetic reviewer"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "src-st-1",
+          "source_type": "record",
+          "title": "Synthetic st-1",
+          "fingerprint": "sha256:d8a4c80e1f9feee3f9260e3f21d188649411ceed17813d8a03abce67c02aa097",
+          "acquired_at": "2026-12-28T00:00:00Z",
+          "authority": "synthetic",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-st-2",
+          "source_type": "record",
+          "title": "Synthetic st-2",
+          "fingerprint": "sha256:1de2f0bfac00ce6edee83eb7d4bbb7a29a23ba8112ed3c2b8c89ec4baa6e26de",
+          "acquired_at": "2026-12-28T00:00:00Z",
+          "authority": "synthetic",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-st-3",
+          "source_type": "record",
+          "title": "Synthetic st-3",
+          "fingerprint": "sha256:4e732e9b071912c62c016dcf003ea5cb978a6cd8998a64a881ce0b63451560c5",
+          "acquired_at": "2026-12-28T00:00:00Z",
+          "authority": "synthetic",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-st-4",
+          "source_type": "record",
+          "title": "Synthetic st-4",
+          "fingerprint": "sha256:75b38347aef8d7fd4a19ce3b1563481b3fa3d942799949f57f8a18941efc0c9e",
+          "acquired_at": "2026-12-28T00:00:00Z",
+          "authority": "synthetic",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-st-scope",
+          "source_type": "record",
+          "title": "Synthetic st-scope",
+          "fingerprint": "sha256:4f1624a205d7c62072b330cdddf04fe657503a7ddca44e6eaf9812677443a341",
+          "acquired_at": "2026-12-28T00:00:00Z",
+          "authority": "synthetic",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-st-assump",
+          "source_type": "record",
+          "title": "Synthetic st-assump",
+          "fingerprint": "sha256:1bd80c9b0ba1c8254150dc313c5573326cbe87cebfa654432addef667aa9fda6",
+          "acquired_at": "2026-12-28T00:00:00Z",
+          "authority": "synthetic",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-st-dec",
+          "source_type": "record",
+          "title": "Synthetic st-dec",
+          "fingerprint": "sha256:f4f18fee97ac9ae5c45cb881f07f077a753ebed72f0f889deb2d49d5fac7677a",
+          "acquired_at": "2026-12-28T00:00:00Z",
+          "authority": "synthetic",
+          "screening_state": "included"
+        },
+        {
+          "source_id": "src-st-rec",
+          "source_type": "record",
+          "title": "Synthetic st-rec",
+          "fingerprint": "sha256:7715ad5545e8957da305e7b0a7d45e465336504a1a46046c8ab986792c354e59",
+          "acquired_at": "2026-12-28T00:00:00Z",
+          "authority": "synthetic",
+          "screening_state": "included"
+        }
+      ],
+      "artefacts": [],
+      "evidence": [],
+      "statements": [
+        {
+          "statement_id": "st-1",
+          "kind": "hypothesis",
+          "text": "Synthetic initiating condition.",
+          "provenance": {
+            "source_id": "src-st-1",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        },
+        {
+          "statement_id": "st-2",
+          "kind": "hypothesis",
+          "text": "Synthetic detection step.",
+          "provenance": {
+            "source_id": "src-st-2",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        },
+        {
+          "statement_id": "st-3",
+          "kind": "hypothesis",
+          "text": "Synthetic outcome A.",
+          "provenance": {
+            "source_id": "src-st-3",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        },
+        {
+          "statement_id": "st-4",
+          "kind": "hypothesis",
+          "text": "Synthetic outcome B.",
+          "provenance": {
+            "source_id": "src-st-4",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        },
+        {
+          "statement_id": "st-scope",
+          "kind": "hypothesis",
+          "text": "Synthetic non-operational scope.",
+          "provenance": {
+            "source_id": "src-st-scope",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        },
+        {
+          "statement_id": "st-assump",
+          "kind": "hypothesis",
+          "text": "Synthetic worksheet assumption.",
+          "provenance": {
+            "source_id": "src-st-assump",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        },
+        {
+          "statement_id": "st-dec",
+          "kind": "decision",
+          "text": "Synthetic recorded decision.",
+          "provenance": {
+            "source_id": "src-st-dec",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        },
+        {
+          "statement_id": "st-rec",
+          "kind": "recommendation",
+          "text": "Synthetic recommendation.",
+          "provenance": {
+            "source_id": "src-st-rec",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        }
+      ],
+      "relationships": [],
+      "factors": [],
+      "events": [],
+      "actions": [],
+      "reviews": [],
+      "outcomes": [],
+      "referrals": []
+    },
+    "method_spec": {
+      "schema_version": "causalloop-1",
+      "scope_statement_id": "st-scope",
+      "assumption_statement_ids": [
+        "st-assump"
+      ],
+      "review_ids": [],
+      "decision_statement_ids": [
+        "st-dec"
+      ],
+      "action_ids": [],
+      "nodes": [
+        {
+          "id": "v1",
+          "statement_id": "st-1",
+          "author_role_id": "aut",
+          "basis_statement_ids": [],
+          "counterevidence_statement_ids": [],
+          "uncertainty": "Generated synthetic assumption.",
+          "version": "v1"
+        },
+        {
+          "id": "v2",
+          "statement_id": "st-2",
+          "author_role_id": "aut",
+          "basis_statement_ids": [],
+          "counterevidence_statement_ids": [],
+          "uncertainty": "Generated synthetic assumption."
+        }
+      ],
+      "links": [
+        {
+          "id": "l1",
+          "statement_id": "st-3",
+          "author_role_id": "aut",
+          "basis_statement_ids": [],
+          "counterevidence_statement_ids": [],
+          "uncertainty": "Generated synthetic assumption.",
+          "from_id": "v1",
+          "to_id": "v2",
+          "sign": "+",
+          "status": "hypothesis",
+          "delay": "lag"
+        },
+        {
+          "id": "l2",
+          "statement_id": "st-4",
+          "author_role_id": "aut",
+          "basis_statement_ids": [],
+          "counterevidence_statement_ids": [],
+          "uncertainty": "Generated synthetic assumption.",
+          "from_id": "v2",
+          "to_id": "v1",
+          "sign": "?",
+          "status": "hypothesis"
+        }
+      ],
+      "loops": [
+        {
+          "id": "loop1",
+          "link_ids": [
+            "l1",
+            "l2"
+          ]
+        }
+      ]
+    },
+    "render_model": {
+      "kind": "causalloop",
+      "title": "Supplied causal-loop feedback hypothesis",
+      "description": "Generated synthetic source-linked causal-loop worksheet. Polarity signs and feedback loops represent supplied response-direction hypotheses, not empirical causal estimates or validated system dynamics models.",
+      "accessibilityTitle": "Supplied causal-loop feedback hypothesis",
+      "nodes": [
+        {
+          "id": "n0",
+          "type": "variable",
+          "label": "Supplied variable v1 | st-1 | statements | kind: hypothesis | text: Synthetic initiating condition. | review_state: reviewed | source_id: src-st-1 | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-1\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.",
+          "attributes": {
+            "canonicalId": "st-1",
+            "version": "v1"
+          }
+        },
+        {
+          "id": "n1",
+          "type": "variable",
+          "label": "Supplied variable v2 | st-2 | statements | kind: hypothesis | text: Synthetic detection step. | review_state: reviewed | source_id: src-st-2 | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-2\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.",
+          "attributes": {
+            "canonicalId": "st-2"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "n0",
+          "to": "n1",
+          "label": "Supplied influence hypothesis l1 | st-3 | statements | kind: hypothesis | text: Synthetic outcome A. | review_state: reviewed | source_id: src-st-3 | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-3\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: + | status: hypothesis",
+          "attributes": {
+            "canonicalId": "st-3",
+            "sign": "+",
+            "status": "hypothesis",
+            "delay": "lag"
+          }
+        },
+        {
+          "id": "e1",
+          "from": "n1",
+          "to": "n0",
+          "label": "Supplied influence hypothesis l2 | st-4 | statements | kind: hypothesis | text: Synthetic outcome B. | review_state: reviewed | source_id: src-st-4 | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-4\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: ? | status: hypothesis",
+          "attributes": {
+            "canonicalId": "st-4",
+            "sign": "?",
+            "status": "hypothesis"
+          }
+        }
+      ],
+      "loops": [
+        {
+          "id": "l0",
+          "edges": [
+            "e0",
+            "e1"
+          ]
+        }
+      ],
+      "options": {},
+      "series": null,
+      "baseline": null
+    },
+    "bindings": [
+      {
+        "id": "n0",
+        "kind": "variable",
+        "declaration_id": "v1",
+        "canonical_id": "st-1",
+        "display_label": "Supplied variable v1 | st-1 | statements | kind: hypothesis | text: Synthetic initiating condition. | review_state: reviewed | source_id: src-st-1 | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-1\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.",
+        "attributes": {
+          "canonicalId": "st-1",
+          "version": "v1"
+        }
+      },
+      {
+        "id": "n1",
+        "kind": "variable",
+        "declaration_id": "v2",
+        "canonical_id": "st-2",
+        "display_label": "Supplied variable v2 | st-2 | statements | kind: hypothesis | text: Synthetic detection step. | review_state: reviewed | source_id: src-st-2 | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-2\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.",
+        "attributes": {
+          "canonicalId": "st-2"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "e0",
+        "from_id": "n0",
+        "to_id": "n1",
+        "kind": "influence",
+        "source_link_id": "l1",
+        "from_declaration_id": "v1",
+        "to_declaration_id": "v2",
+        "statement_id": "st-3",
+        "status": "hypothesis",
+        "assessment": {
+          "author_role_id": "aut",
+          "basis_statement_ids": [],
+          "counterevidence_statement_ids": [],
+          "uncertainty": "Generated synthetic assumption."
+        },
+        "attributes": {
+          "canonicalId": "st-3",
+          "sign": "+",
+          "status": "hypothesis",
+          "delay": "lag"
+        },
+        "meaning": "Supplied influence hypothesis l1 | st-3 | statements | kind: hypothesis | text: Synthetic outcome A. | review_state: reviewed | source_id: src-st-3 | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-3\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: + | status: hypothesis"
+      },
+      {
+        "id": "e1",
+        "from_id": "n1",
+        "to_id": "n0",
+        "kind": "influence",
+        "source_link_id": "l2",
+        "from_declaration_id": "v2",
+        "to_declaration_id": "v1",
+        "statement_id": "st-4",
+        "status": "hypothesis",
+        "assessment": {
+          "author_role_id": "aut",
+          "basis_statement_ids": [],
+          "counterevidence_statement_ids": [],
+          "uncertainty": "Generated synthetic assumption."
+        },
+        "attributes": {
+          "canonicalId": "st-4",
+          "sign": "?",
+          "status": "hypothesis"
+        },
+        "meaning": "Supplied influence hypothesis l2 | st-4 | statements | kind: hypothesis | text: Synthetic outcome B. | review_state: reviewed | source_id: src-st-4 | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-4\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: ? | status: hypothesis"
+      }
+    ],
+    "loops": [
+      {
+        "id": "l0",
+        "declaration_id": "loop1",
+        "source_link_ids": [
+          "l1",
+          "l2"
+        ]
+      }
+    ],
+    "worksheet": {
+      "scope": {
+        "canonical_id": "st-scope",
+        "collection": "statements",
+        "display_label": "Selected existing canonical record | st-scope | statements | kind: hypothesis | text: Synthetic non-operational scope. | review_state: reviewed | source_id: src-st-scope | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-scope\"}",
+        "record": {
+          "statement_id": "st-scope",
+          "kind": "hypothesis",
+          "text": "Synthetic non-operational scope.",
+          "provenance": {
+            "source_id": "src-st-scope",
+            "author_role_id": "aut",
+            "recorded_at": "2026-12-28T00:00:00Z",
+            "review_state": "reviewed"
+          }
+        }
+      },
+      "assumptions": [
+        {
+          "canonical_id": "st-assump",
+          "collection": "statements",
+          "display_label": "Selected existing canonical record | st-assump | statements | kind: hypothesis | text: Synthetic worksheet assumption. | review_state: reviewed | source_id: src-st-assump | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-assump\"}",
+          "record": {
+            "statement_id": "st-assump",
+            "kind": "hypothesis",
+            "text": "Synthetic worksheet assumption.",
+            "provenance": {
+              "source_id": "src-st-assump",
+              "author_role_id": "aut",
+              "recorded_at": "2026-12-28T00:00:00Z",
+              "review_state": "reviewed"
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "decisions": [
+        {
+          "canonical_id": "st-dec",
+          "collection": "statements",
+          "display_label": "Selected existing canonical record | st-dec | statements | kind: decision | text: Synthetic recorded decision. | review_state: reviewed | source_id: src-st-dec | source screening_state: included | Stored provenance: {\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-dec\"}",
+          "record": {
+            "statement_id": "st-dec",
+            "kind": "decision",
+            "text": "Synthetic recorded decision.",
+            "provenance": {
+              "source_id": "src-st-dec",
+              "author_role_id": "aut",
+              "recorded_at": "2026-12-28T00:00:00Z",
+              "review_state": "reviewed"
+            }
+          }
+        }
+      ],
+      "actions": []
+    },
+    "missing_selections": {
+      "scope_statement_id": false,
+      "assumption_statement_ids": false,
+      "review_ids": true,
+      "decision_statement_ids": false,
+      "action_ids": true
+    },
+    "source_linked_partial_inventory": true,
+    "specialist_structural_validation_performed": false,
+    "specialist_structural_validation_required": "validateCausalloop in the public TypeScript consumer",
+    "complete_analysis_established": false,
+    "causation_established": false,
+    "simulation_performed": false,
+    "method_approval_inferred": false
+  },
+  "reading_json": "{\"bindings\":[{\"attributes\":{\"canonicalId\":\"st-1\",\"version\":\"v1\"},\"canonical_id\":\"st-1\",\"declaration_id\":\"v1\",\"display_label\":\"Supplied variable v1 | st-1 | statements | kind: hypothesis | text: Synthetic initiating condition. | review_state: reviewed | source_id: src-st-1 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-1\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.\",\"id\":\"n0\",\"kind\":\"variable\"},{\"attributes\":{\"canonicalId\":\"st-2\"},\"canonical_id\":\"st-2\",\"declaration_id\":\"v2\",\"display_label\":\"Supplied variable v2 | st-2 | statements | kind: hypothesis | text: Synthetic detection step. | review_state: reviewed | source_id: src-st-2 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-2\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.\",\"id\":\"n1\",\"kind\":\"variable\"}],\"canonical_record\":{\"actions\":[],\"artefacts\":[],\"authority\":\"generated synthetic worksheet\",\"case_id\":\"case-ir08-12-synthetic\",\"events\":[],\"evidence\":[],\"factors\":[],\"jurisdiction\":\"synthetic-au\",\"outcomes\":[],\"privacy_mode\":\"fully_local\",\"referrals\":[],\"relationships\":[],\"reviews\":[],\"roles\":[{\"role_id\":\"aut\",\"role_type\":\"synthetic author\"},{\"role_id\":\"rev\",\"role_type\":\"synthetic reviewer\"}],\"schema_version\":\"1.1\",\"sources\":[{\"acquired_at\":\"2026-12-28T00:00:00Z\",\"authority\":\"synthetic\",\"fingerprint\":\"sha256:d8a4c80e1f9feee3f9260e3f21d188649411ceed17813d8a03abce67c02aa097\",\"screening_state\":\"included\",\"source_id\":\"src-st-1\",\"source_type\":\"record\",\"title\":\"Synthetic st-1\"},{\"acquired_at\":\"2026-12-28T00:00:00Z\",\"authority\":\"synthetic\",\"fingerprint\":\"sha256:1de2f0bfac00ce6edee83eb7d4bbb7a29a23ba8112ed3c2b8c89ec4baa6e26de\",\"screening_state\":\"included\",\"source_id\":\"src-st-2\",\"source_type\":\"record\",\"title\":\"Synthetic st-2\"},{\"acquired_at\":\"2026-12-28T00:00:00Z\",\"authority\":\"synthetic\",\"fingerprint\":\"sha256:4e732e9b071912c62c016dcf003ea5cb978a6cd8998a64a881ce0b63451560c5\",\"screening_state\":\"included\",\"source_id\":\"src-st-3\",\"source_type\":\"record\",\"title\":\"Synthetic st-3\"},{\"acquired_at\":\"2026-12-28T00:00:00Z\",\"authority\":\"synthetic\",\"fingerprint\":\"sha256:75b38347aef8d7fd4a19ce3b1563481b3fa3d942799949f57f8a18941efc0c9e\",\"screening_state\":\"included\",\"source_id\":\"src-st-4\",\"source_type\":\"record\",\"title\":\"Synthetic st-4\"},{\"acquired_at\":\"2026-12-28T00:00:00Z\",\"authority\":\"synthetic\",\"fingerprint\":\"sha256:4f1624a205d7c62072b330cdddf04fe657503a7ddca44e6eaf9812677443a341\",\"screening_state\":\"included\",\"source_id\":\"src-st-scope\",\"source_type\":\"record\",\"title\":\"Synthetic st-scope\"},{\"acquired_at\":\"2026-12-28T00:00:00Z\",\"authority\":\"synthetic\",\"fingerprint\":\"sha256:1bd80c9b0ba1c8254150dc313c5573326cbe87cebfa654432addef667aa9fda6\",\"screening_state\":\"included\",\"source_id\":\"src-st-assump\",\"source_type\":\"record\",\"title\":\"Synthetic st-assump\"},{\"acquired_at\":\"2026-12-28T00:00:00Z\",\"authority\":\"synthetic\",\"fingerprint\":\"sha256:f4f18fee97ac9ae5c45cb881f07f077a753ebed72f0f889deb2d49d5fac7677a\",\"screening_state\":\"included\",\"source_id\":\"src-st-dec\",\"source_type\":\"record\",\"title\":\"Synthetic st-dec\"},{\"acquired_at\":\"2026-12-28T00:00:00Z\",\"authority\":\"synthetic\",\"fingerprint\":\"sha256:7715ad5545e8957da305e7b0a7d45e465336504a1a46046c8ab986792c354e59\",\"screening_state\":\"included\",\"source_id\":\"src-st-rec\",\"source_type\":\"record\",\"title\":\"Synthetic st-rec\"}],\"state\":\"investigation\",\"statements\":[{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-1\"},\"statement_id\":\"st-1\",\"text\":\"Synthetic initiating condition.\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-2\"},\"statement_id\":\"st-2\",\"text\":\"Synthetic detection step.\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-3\"},\"statement_id\":\"st-3\",\"text\":\"Synthetic outcome A.\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-4\"},\"statement_id\":\"st-4\",\"text\":\"Synthetic outcome B.\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-scope\"},\"statement_id\":\"st-scope\",\"text\":\"Synthetic non-operational scope.\"},{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-assump\"},\"statement_id\":\"st-assump\",\"text\":\"Synthetic worksheet assumption.\"},{\"kind\":\"decision\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-dec\"},\"statement_id\":\"st-dec\",\"text\":\"Synthetic recorded decision.\"},{\"kind\":\"recommendation\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-rec\"},\"statement_id\":\"st-rec\",\"text\":\"Synthetic recommendation.\"}],\"system_of_record\":{\"external_case_id\":\"syn-001\",\"external_version\":\"1\",\"kind\":\"generated-synthetic\",\"reconciled_at\":\"2026-12-28T00:00:00Z\"},\"version\":1},\"causation_established\":false,\"complete_analysis_established\":false,\"loops\":[{\"declaration_id\":\"loop1\",\"id\":\"l0\",\"source_link_ids\":[\"l1\",\"l2\"]}],\"method_approval_inferred\":false,\"method_spec\":{\"action_ids\":[],\"assumption_statement_ids\":[\"st-assump\"],\"decision_statement_ids\":[\"st-dec\"],\"links\":[{\"author_role_id\":\"aut\",\"basis_statement_ids\":[],\"counterevidence_statement_ids\":[],\"delay\":\"lag\",\"from_id\":\"v1\",\"id\":\"l1\",\"sign\":\"+\",\"statement_id\":\"st-3\",\"status\":\"hypothesis\",\"to_id\":\"v2\",\"uncertainty\":\"Generated synthetic assumption.\"},{\"author_role_id\":\"aut\",\"basis_statement_ids\":[],\"counterevidence_statement_ids\":[],\"from_id\":\"v2\",\"id\":\"l2\",\"sign\":\"?\",\"statement_id\":\"st-4\",\"status\":\"hypothesis\",\"to_id\":\"v1\",\"uncertainty\":\"Generated synthetic assumption.\"}],\"loops\":[{\"id\":\"loop1\",\"link_ids\":[\"l1\",\"l2\"]}],\"nodes\":[{\"author_role_id\":\"aut\",\"basis_statement_ids\":[],\"counterevidence_statement_ids\":[],\"id\":\"v1\",\"statement_id\":\"st-1\",\"uncertainty\":\"Generated synthetic assumption.\",\"version\":\"v1\"},{\"author_role_id\":\"aut\",\"basis_statement_ids\":[],\"counterevidence_statement_ids\":[],\"id\":\"v2\",\"statement_id\":\"st-2\",\"uncertainty\":\"Generated synthetic assumption.\"}],\"review_ids\":[],\"schema_version\":\"causalloop-1\",\"scope_statement_id\":\"st-scope\"},\"missing_selections\":{\"action_ids\":true,\"assumption_statement_ids\":false,\"decision_statement_ids\":false,\"review_ids\":true,\"scope_statement_id\":false},\"relationships\":[{\"assessment\":{\"author_role_id\":\"aut\",\"basis_statement_ids\":[],\"counterevidence_statement_ids\":[],\"uncertainty\":\"Generated synthetic assumption.\"},\"attributes\":{\"canonicalId\":\"st-3\",\"delay\":\"lag\",\"sign\":\"+\",\"status\":\"hypothesis\"},\"from_declaration_id\":\"v1\",\"from_id\":\"n0\",\"id\":\"e0\",\"kind\":\"influence\",\"meaning\":\"Supplied influence hypothesis l1 | st-3 | statements | kind: hypothesis | text: Synthetic outcome A. | review_state: reviewed | source_id: src-st-3 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-3\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: + | status: hypothesis\",\"source_link_id\":\"l1\",\"statement_id\":\"st-3\",\"status\":\"hypothesis\",\"to_declaration_id\":\"v2\",\"to_id\":\"n1\"},{\"assessment\":{\"author_role_id\":\"aut\",\"basis_statement_ids\":[],\"counterevidence_statement_ids\":[],\"uncertainty\":\"Generated synthetic assumption.\"},\"attributes\":{\"canonicalId\":\"st-4\",\"sign\":\"?\",\"status\":\"hypothesis\"},\"from_declaration_id\":\"v2\",\"from_id\":\"n1\",\"id\":\"e1\",\"kind\":\"influence\",\"meaning\":\"Supplied influence hypothesis l2 | st-4 | statements | kind: hypothesis | text: Synthetic outcome B. | review_state: reviewed | source_id: src-st-4 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-4\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: ? | status: hypothesis\",\"source_link_id\":\"l2\",\"statement_id\":\"st-4\",\"status\":\"hypothesis\",\"to_declaration_id\":\"v1\",\"to_id\":\"n0\"}],\"render_model\":{\"accessibilityTitle\":\"Supplied causal-loop feedback hypothesis\",\"baseline\":null,\"description\":\"Generated synthetic source-linked causal-loop worksheet. Polarity signs and feedback loops represent supplied response-direction hypotheses, not empirical causal estimates or validated system dynamics models.\",\"edges\":[{\"attributes\":{\"canonicalId\":\"st-3\",\"delay\":\"lag\",\"sign\":\"+\",\"status\":\"hypothesis\"},\"from\":\"n0\",\"id\":\"e0\",\"label\":\"Supplied influence hypothesis l1 | st-3 | statements | kind: hypothesis | text: Synthetic outcome A. | review_state: reviewed | source_id: src-st-3 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-3\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: + | status: hypothesis\",\"to\":\"n1\"},{\"attributes\":{\"canonicalId\":\"st-4\",\"sign\":\"?\",\"status\":\"hypothesis\"},\"from\":\"n1\",\"id\":\"e1\",\"label\":\"Supplied influence hypothesis l2 | st-4 | statements | kind: hypothesis | text: Synthetic outcome B. | review_state: reviewed | source_id: src-st-4 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-4\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption. | sign: ? | status: hypothesis\",\"to\":\"n0\"}],\"kind\":\"causalloop\",\"loops\":[{\"edges\":[\"e0\",\"e1\"],\"id\":\"l0\"}],\"nodes\":[{\"attributes\":{\"canonicalId\":\"st-1\",\"version\":\"v1\"},\"id\":\"n0\",\"label\":\"Supplied variable v1 | st-1 | statements | kind: hypothesis | text: Synthetic initiating condition. | review_state: reviewed | source_id: src-st-1 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-1\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.\",\"type\":\"variable\"},{\"attributes\":{\"canonicalId\":\"st-2\"},\"id\":\"n1\",\"label\":\"Supplied variable v2 | st-2 | statements | kind: hypothesis | text: Synthetic detection step. | review_state: reviewed | source_id: src-st-2 | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-2\\\"} | Supplied interpretation | Supplied assessment author role | aut | roles | role_type: synthetic author | No basis statement selected; this does not establish absence of evidence | No counterevidence statement selected; this does not establish absence of counterevidence | Supplied uncertainty: Generated synthetic assumption.\",\"type\":\"variable\"}],\"options\":{},\"series\":null,\"title\":\"Supplied causal-loop feedback hypothesis\"},\"simulation_performed\":false,\"source_linked_partial_inventory\":true,\"specialist_structural_validation_performed\":false,\"specialist_structural_validation_required\":\"validateCausalloop in the public TypeScript consumer\",\"worksheet\":{\"actions\":[],\"assumptions\":[{\"canonical_id\":\"st-assump\",\"collection\":\"statements\",\"display_label\":\"Selected existing canonical record | st-assump | statements | kind: hypothesis | text: Synthetic worksheet assumption. | review_state: reviewed | source_id: src-st-assump | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-assump\\\"}\",\"record\":{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-assump\"},\"statement_id\":\"st-assump\",\"text\":\"Synthetic worksheet assumption.\"}}],\"decisions\":[{\"canonical_id\":\"st-dec\",\"collection\":\"statements\",\"display_label\":\"Selected existing canonical record | st-dec | statements | kind: decision | text: Synthetic recorded decision. | review_state: reviewed | source_id: src-st-dec | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-dec\\\"}\",\"record\":{\"kind\":\"decision\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-dec\"},\"statement_id\":\"st-dec\",\"text\":\"Synthetic recorded decision.\"}}],\"reviews\":[],\"scope\":{\"canonical_id\":\"st-scope\",\"collection\":\"statements\",\"display_label\":\"Selected existing canonical record | st-scope | statements | kind: hypothesis | text: Synthetic non-operational scope. | review_state: reviewed | source_id: src-st-scope | source screening_state: included | Stored provenance: {\\\"author_role_id\\\":\\\"aut\\\",\\\"recorded_at\\\":\\\"2026-12-28T00:00:00Z\\\",\\\"review_state\\\":\\\"reviewed\\\",\\\"source_id\\\":\\\"src-st-scope\\\"}\",\"record\":{\"kind\":\"hypothesis\",\"provenance\":{\"author_role_id\":\"aut\",\"recorded_at\":\"2026-12-28T00:00:00Z\",\"review_state\":\"reviewed\",\"source_id\":\"src-st-scope\"},\"statement_id\":\"st-scope\",\"text\":\"Synthetic non-operational scope.\"}}}}",
+  "limitations": [
+    "Generated synthetic input only; its declaration is not proof of de-identification.",
+    "Source-declared relationships and states are not independently demonstrated causation or effectiveness.",
+    "Read-only local representation; no clinical, legal, employment or organisational decision.",
+    "Signed arrows and loops represent supplied feedback hypotheses, not empirical causal estimates or quantitative dynamics.",
+    "Python admission replays canonical references; validateCausalloop in the public TypeScript consumer owns loop closure and polarity calculation.",
+    "Unknown polarity '?' remains explicit and produces unknown loop polarity."
+  ],
+  "view_fingerprint": "sha256:4d3a8a31db2844b9ba40c1ee78665b99f6af358b5467962f8d2aa6632b38420a"
+}
