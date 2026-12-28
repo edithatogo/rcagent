@@ -6,7 +6,7 @@ and SVG layout. It is not a collection of hand-drawn SVGs or an upstream Mermaid
 release. GitHub Markdown and other hosts must load this package to recognise its
 new keywords; installing Mermaid alone does not install these extensions.
 
-The shared integration is pinned and tested against **Mermaid 12.4.0**. TypeScript
+The shared integration is pinned and tested against **Mermaid 12.4.1**. TypeScript
 uses strict checking, including unchecked-index and optional-property checks.
 The package is private and has not been published to npm. New types are delivered
 in separate pull requests. The existing Python safety-work and AcciMap contracts
@@ -106,7 +106,7 @@ output directory; add `--browser` for actual Playwright qualification. The
 [audit contract](../../skills/mermaid-diagram-synthesizer/references/audit-contract.md)
 separates inventory, execution, receiving and canonical acceptance.
 
-Use Node 24.22.3 (or a compatible runtime meeting the lockfile's requirements):
+Use Node 26.15.1, as required by the current package manifest:
 
 ```sh
 cd packages/mermaid-investigation-diagrams
@@ -147,6 +147,15 @@ are reserved for the corresponding analytical types and are validated there.
 Source size, label length and graph sizes are bounded. Labels are SVG text, never
 HTML, URLs, executable links or raw SVG. Metadata such as evidence, contrary
 evidence, uncertainty and recorded/available times is retained as supplied.
+
+## Upstream contribution status
+
+The current upstream development branch uses the Mermaid 13 plugin architecture.
+This package remains a Mermaid 12.4.1 external extension and is not a native
+Mermaid 13 implementation. The [submission record](../../conductor/tracks/investigation-representations_20261130/upstream-submissions-20261228.md)
+tracks the source listing, bounded port and focused contributions to existing
+upstream work. The [diagram improvement assessment](../../conductor/tracks/investigation-representations_20261130/diagram-improvements-20261228.md)
+separates extension syntax, richer canonical adapters and rendered qualification.
 
 ## Verification boundaries
 

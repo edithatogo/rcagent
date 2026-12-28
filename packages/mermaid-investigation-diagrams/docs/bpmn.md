@@ -5,7 +5,7 @@ This package registers an actual Mermaid external diagram with the keyword
 SVG renderer draws events, tasks, gateways, participant pools, lanes, sequence
 flows and message flows. It does not convert BPMN into a flowchart.
 
-The registered type is `rcagent-bpmn`. Mermaid 12.4.0 must load this extension
+The registered type is `rcagent-bpmn`. Mermaid 12.4.1 must load this extension
 before it can parse the keyword:
 
 ```js
