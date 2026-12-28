@@ -134,6 +134,11 @@ the corrected view fingerprint is
 `sha256:0d3803f1dbea8a7a55c4c3e51f21c6154b228b43cee51219668677768d5f44e8`.
 Independent agent review found no blocking semantic finding. Receiving checks
 are recorded separately in the [submission ledger](./upstream-submissions-20261228.md).
+Hosted Python 3.11/3.15.2, Linux/macOS/Windows validation, complete matrix
+branch coverage and parser/render checks subsequently passed at #336's head.
+The overall browser gate remains failed on the six unchanged Causal Loop
+collision cases recorded below; all nine decision-display cases passed.
+
 PR #333's original fixture must not be received independently of this correction.
 If #333 merges first, retarget #336 to master and repeat applicable receiving
 checks. Neither correction nor fixture is described as merged by this note.
@@ -149,6 +154,15 @@ explicit flowchart fallback remains necessary. Fault-tree screenshot inspection
 also retained a dense-provenance legibility hold after its new browser cases
 passed. The [FTA contract][R10] preserves complete labels and rejects oversized
 input; it does not permit silent truncation.
+
+The later [#336 hosted browser run](https://github.com/edithatogo/rcagent/actions/runs/52300383510/job/161746228246)
+adds a concrete Causal Loop layout hold: 513 cases passed and six
+`causalloop_hypothesis.json` cases failed the actual text-collision assertion,
+covering both themes and wide, narrow and 200% CSS zoom presentations. All nine
+decision-display cases passed. The CLD fixture and renderer were unchanged by
+#336. The [receiving note on #333](https://github.com/edithatogo/rcagent/pull/333#issuecomment-8151578176)
+preserves that result and the failure-log identity; this is an unresolved layout
+failure, distinct from the earlier screenshot-only legibility holds.
 
 **Smallest deliverable:** one layered presentation profile. Keep the substantive
 claim, supplied status, uncertainty and stable reference in the drawing. Place
@@ -350,7 +364,7 @@ The [submission ledger](./upstream-submissions-20261228.md) records the actual
 contributions: Mermaid [#9576](https://github.com/mermaid-js/mermaid/pull/9576)
 lists all twelve external extensions and has passed its applicable upstream
 checks; [#9577](https://github.com/mermaid-js/mermaid/pull/9577) is the bounded
-direct-registration Bowtie v13 draft. The focused author-branch follow-ups are
+Bowtie v13 draft with native registry, editor and SVG/ASCII/Unicode integration. The focused author-branch follow-ups are
 [bsydow/mermaid #2](https://github.com/bsydow/mermaid/pull/2) for Domain
 Storytelling and [filipsajdak/mermaid #3](https://github.com/filipsajdak/mermaid/pull/3)
 for BPMN. Their remaining qualification gates are explicit in those PRs.
@@ -361,7 +375,7 @@ for BPMN. Their remaining qualification gates are explicit in those PRs.
    fixture through #336, preserving the active #333 receiving lane.
 2. Reconcile present-tense compatibility and coverage documents without
    rewriting historical receipts.
-3. Complete the remaining qualification of the submitted upstream drafts and
+3. Complete the remaining qualification of the submitted upstream contributions and
    record actual receiving outcomes, distinguishing community discovery from
    native code ports.
 4. Address dense-label readability through a small presentation profile and

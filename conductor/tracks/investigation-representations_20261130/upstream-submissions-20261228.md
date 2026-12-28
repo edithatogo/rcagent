@@ -2,21 +2,78 @@
 
 This ledger records actual contributions for the **twelve completed external Mermaid 12.4.1 diagram implementations** and the remaining native Mermaid 13 work. The companion [JSON ledger](upstream-submissions-20261228.json) retains the source-pinned syntax, support modules, tests, dependency manifest and per-type provenance from the preparation packet.
 
-**Five PRs are confirmed in this snapshot:** one Mermaid directory contribution, two focused contributions to existing feature authors, one bounded native Bowtie draft, and one downstream semantics correction. The first submitted Bowtie head has a confirmed frozen-install CI failure. This is not a claim that all twelve native code ports have been submitted or accepted.
+**Six PRs are confirmed:** one Mermaid directory contribution, two focused contributions to existing feature authors, one bounded native Bowtie draft, one downstream semantics correction, and [this Conductor contribution #337](https://github.com/edithatogo/rcagent/pull/337). The directory and both author follow-ups are ready for review. Bowtie and the decision correction retain their receiving gates. This is not a claim that all twelve native code ports have been submitted or accepted.
 
 ## Actual PR submissions
 
 | Contribution | Destination and target | Inspected head | State |
 | --- | --- | --- | --- |
 | All-twelve community source listing | [mermaid-js/mermaid#9576](https://github.com/mermaid-js/mermaid/pull/9576), `develop` | `075d589df8ade82c2d1591198bf044a769e9ef9c` | Open, ready for review (`draft=false`), not merged |
-| Domain Storytelling continuation coverage | [bsydow/mermaid#2](https://github.com/bsydow/mermaid/pull/2), `feature/7942_domainstorytelling-diagram` | `7987e4edac91d6d5f33a6080f9d17690159b7a2d` | Open draft, not merged |
-| BPMN message-event endpoint validation | [filipsajdak/mermaid#3](https://github.com/filipsajdak/mermaid/pull/3), `bpmn/6-diagram` | `e73b6b9237784553d6dd6b712acf31858b147e6d` | Open draft, not merged |
+| Domain Storytelling continuation coverage | [bsydow/mermaid#2](https://github.com/bsydow/mermaid/pull/2), `feature/7942_domainstorytelling-diagram` | `7987e4edac91d6d5f33a6080f9d17690159b7a2d` | Open, ready for author review, not merged |
+| BPMN message-event endpoint validation | [filipsajdak/mermaid#3](https://github.com/filipsajdak/mermaid/pull/3), `bpmn/6-diagram` | `e73b6b9237784553d6dd6b712acf31858b147e6d` | Open, ready for author review, not merged |
 | Decision inventory semantics and regenerated fixture | [edithatogo/rcagent#336](https://github.com/edithatogo/rcagent/pull/336), PR #333's `feat/track18-canonical-browser-and-reconcile` branch | `d8601908edce737414f0dba5fbfcdd3ad18dffcc` | Open draft, not merged |
-| Bounded native Bowtie v13 port | [mermaid-js/mermaid#9577](https://github.com/mermaid-js/mermaid/pull/9577), `develop` | `c9ab0eede32a284985a6d80763325a3d70cdda03` | Open draft, not merged; frozen-install CI failed |
+| Bounded native Bowtie v13 port | [mermaid-js/mermaid#9577](https://github.com/mermaid-js/mermaid/pull/9577), `develop` | `78ec258df5e6ba323a45c84e532cd20f3903edcc` | Open draft, not merged; receiving repair published and major runtime/docs checks passed; remaining checks and visual/maintainer review open |
 
-The Bowtie receipt is independently verified at its initial submitted head and base `ef22d26f0e006097633e95145c004f625708b6da`. Its forty-two-file manifest has SHA-256 `c8b449c3496bac785889b9b4437e798f886988a784a47d747d02bb0290f0be1d`; the JSON ledger embeds all file digests. The port requires explicit registration. Twenty actual Node checks, a focused production TypeScript 5.9.3 check and static Inkscape visual review passed; nineteen Vitest cases are authored but not run under the locked upstream toolchain.
+## Native Bowtie history and receiving
 
-Receiving CI failed in [run 52301474212](https://github.com/mermaid-js/mermaid/actions/runs/52301474212) and [documentation run 52301474216](https://github.com/mermaid-js/mermaid/actions/runs/52301474216). Inspection of the lint/build/typecheck/docs logs confirmed `ERR_PNPM_PACKAGE_MANAGER_NO_IMPORTER`: the frozen lockfile lacks the `packages/diagram-bowtie` importer. Installation stopped before those jobs reached their checks. Scope, dependency review and validate-lockfile passed, but these do not clear the frozen-install failure. A proper lockfile regeneration is in progress; this snapshot records no correction head or successful rerun.
+The original submitted head `c9ab0eede32a284985a6d80763325a3d70cdda03` and base
+`ef22d26f0e006097633e95145c004f625708b6da` remain preserved. Its forty-two-file
+manifest has SHA-256 `c8b449c3496bac785889b9b4437e798f886988a784a47d747d02bb0290f0be1d`.
+The first [receiving run 52301474212](https://github.com/mermaid-js/mermaid/actions/runs/52301474212)
+and [docs run 52301474216](https://github.com/mermaid-js/mermaid/actions/runs/52301474216)
+stopped at `ERR_PNPM_PACKAGE_MANAGER_NO_IMPORTER`: the frozen lockfile lacked
+`packages/diagram-bowtie`. Lint, typecheck, build and tests did not execute after
+that installation failure. The original twenty Node checks and static visual
+review remain historical evidence, separate from later locked-toolchain runs.
+
+Published follow-up `0ca91f1f26af55c3217eef8e8636b8148f4bd5c1` regenerated the
+lockfile and added native registry/detectors, language-service coverage and
+CodeMirror/Monaco integration. Explicit registration is now optional. Its
+seventy-nine-path manifest has SHA-256
+`ba83e0fa943f4e141c61ab7ea441fb94e6e4837fae80c7f2aa2a53f80349c188`; every uploaded
+Git blob was independently matched before the branch advanced. The bounded
+v12 detector capture used the real pinned oracle and normal two-zone/clock guard,
+while preserving all 5,297 earlier records byte for byte.
+
+Forty-six targeted tests passed with pnpm 12.26.0, Vitest 4.1.12 and TypeScript
+6.0.3. Frozen installation, package typecheck/build, bounded lint/format and
+generator freshness also passed. [Receiving run 52304977259](https://github.com/mermaid-js/mermaid/actions/runs/52304977259)
+then passed full Build, Typecheck, Lint/static, benchmark gates, both smoke
+renders, DOM adapter and platform checks. Unit integration expectations,
+fixture-folder discovery, structural metrics and docs text-output coverage
+failed. The browser and visual jobs stopped at fixture discovery, before any
+successful screenshot/Argos result; they were not merely waiting for visual
+approval.
+
+Published receiving repair `78ec258df5e6ba323a45c84e532cd20f3903edcc` changes forty-nine paths relative to
+`0ca91f1f26af55c3217eef8e8636b8148f4bd5c1` (ten additions, thirty-nine updates). Its manifest has SHA-256
+`f7a094db1a54bdae347537caa9c2df1d02c17a270d49f174163148f0fc84d231`. The complete PR contains 122 changed files;
+all remote blob identities match the union of the three preserved manifests.
+The repair adds native ASCII/Unicode output and corrects fixture discovery,
+editor completions, shared labels, examples, package exports and structural
+contracts without changing gates or the bounded independent-path semantics.
+
+Final local validation passed **78 tests across eight files** with coverage and
+zero health findings across nineteen files and ninety-two functions. The
+overlapping completion/facet suite passed **343 cases**. Scoped lint/format,
+generator, dependency/licence and package-inclusion checks passed. These test
+counts overlap and must not be summed. The local docs Vitest startup and earlier
+heap/style failures remain recorded, separately from successful follow-ups.
+
+At **29 December 2026 at 00:02 AEST**, [receiving run 52309646485](https://github.com/mermaid-js/mermaid/actions/runs/52309646485)
+passed full Build, Typecheck, Lint/static, all six unit shards, structural audit,
+browser/dev explorer, both smoke renders, DOM adapter, platform, Check and build,
+and the Visual baseline job. The [docs build](https://github.com/mermaid-js/mermaid/actions/runs/52309646451)
+also passed. Remaining running checks: Bench gates, Analyze (javascript). There were no
+check-run failures in this observation. The separate `argos/mermaid` commit
+status is **failure**, reporting “1 added, waiting for your decision” at
+[Argos build 11385](https://app.argos-ci.com/mermaid/mermaid/builds/11385).
+Successful screenshot execution/upload is not image approval. The draft still
+requires remaining receiving checks, added-image approval and maintainer
+scope/Apache-attribution decisions.
+
+The preceding failures remain preserved in the JSON history. No overall native
+acceptance or release is claimed.
 
 ## What the directory PR establishes
 
@@ -32,7 +89,7 @@ Every row is implemented in the pinned external v12 package and is covered by th
 
 | Completed external type | Keyword | Additional contribution | Native v13 position |
 | --- | --- | --- | --- |
-| Bowtie | `bowtie-beta` | [native draft #9577](https://github.com/mermaid-js/mermaid/pull/9577) | Bounded explicit-registration port submitted; frozen-install CI failed; full integration unqualified |
+| Bowtie | `bowtie-beta` | [native draft #9577](https://github.com/mermaid-js/mermaid/pull/9577) | Native integration and receiving repair submitted; major hosted runtime/docs checks passed; remaining receiving and maintainer acceptance pending |
 | Fault tree | `faulttree-beta` | [posted evidence](https://github.com/mermaid-js/mermaid/issues/4422#issuecomment-8151087894) | No native port submission recorded |
 | Event tree | `eventtree-beta` | Directory listing | No native port submission recorded |
 | Causal loop | `causalloop-beta` | [posted evidence](https://github.com/mermaid-js/mermaid/issues/4453#issuecomment-8151088283) | No native port submission recorded |
@@ -57,7 +114,7 @@ These comments were fetched and their URLs verified:
 
 The FTA, CLD and XmR proposal comments distinguish the successful downstream v12 evidence from native v13 execution or acceptance, link directory PR #9576, and retain Apache-2.0 attribution.
 
-The [BPMN parent-PR comment](https://github.com/mermaid-js/mermaid/pull/8166#issuecomment-8151230608), also fetched and verified, records author follow-up PR #3 and the event-role-only scope. It states the twelve executed Node helper checks and the pending locked parser/Vitest/build/browser checks.
+The [BPMN parent-PR comment](https://github.com/mermaid-js/mermaid/pull/8166#issuecomment-8151230608), also fetched and verified, records author follow-up PR #3 and the event-role-only scope. It now records the 146 executed locked Vitest/helper/parser/database cases and the passing changed-file format/lint checks. Full build/typecheck/browser qualification remains separate.
 
 ## Verification boundaries
 
@@ -65,12 +122,12 @@ The [BPMN parent-PR comment](https://github.com/mermaid-js/mermaid/pull/8166#iss
 | --- | --- | --- |
 | Pinned external v12 package | [Workflow 52280987249](https://github.com/edithatogo/rcagent/actions/runs/52280987249) succeeded for parser/render and hosted browser jobs at `8c8f33db60c4af73520360531988fd625fbd097e`. Package tree `9433aa2f157795b7f111e460d6659c8d173425e1` is identical at that head and receiving commit `1d5ae969b39bbcce4831017b4251bc48814a74e2`. | No native-v13, blanket readability, clinical or operational acceptance follows. |
 | Directory PR #9576 | Applicable documentation lint/build/checks passed; moved out of draft. | Maintainer review/merge. |
-| Domain Storytelling author PR #2 | Original test blob `43dcc09246af42fe11de05e4d5ff8af20f96868e` verified; grammar and neighbouring specs reviewed; TypeScript 5.9.3 syntax transpilation had no syntactic diagnostics. | Pinned parser/Vitest execution, author integration and native-v13 migration. |
-| BPMN author PR #3 | Twelve actual plain-Node helper cases passed on Node 24.24.0; four-file syntax/transpile diagnostics were clean; diff check and independent source/scope review passed. | Twelve authored Vitest cases and two BpmnDb integration cases under the locked branch toolchain; semantic typecheck, lint/format, build, browser and author integration. |
-| rcagent PR #336 | Three local semantic regression tests passed using actual admission/projector/replay; original source/spec retained; regenerated fixture replay verified. Hosted [Mermaid parser/render job](https://github.com/edithatogo/rcagent/actions/runs/52300383510/job/161745514891) passed. | Hosted browser and Python/platform jobs were still running at observation; receiving gates and merge remain open. |
-| Native Bowtie PR #9577 | Actual draft receipt and frozen forty-two-file manifest verified; submitting coordinator reran twenty Node checks, all passed. Focused production TypeScript 5.9.3 and static Inkscape review passed. Receiving CI has a confirmed missing-importer frozen-install failure before lint/type/build/tests execution. | Lockfile correction and receiving reruns; nineteen authored Vitest cases under the locked toolchain; full registry integration, browser/accessibility qualification, attribution decision and maintainer acceptance. |
+| Domain Storytelling author PR #2 | Original test blob verified; **39/39 actual parser tests passed** with Node 24.16.0 / pnpm 10.30.3 / Vitest 3.2.7. Prettier 3.6.2 passed. Exact submitted 22-line overlay and lockfile unchanged. | Full project build/typecheck, author integration and native-v13 migration. Ready for author review. |
+| BPMN author PR #3 | **146/146 actual locked Vitest cases passed**: helper 12, BpmnDb 87 and parser 47, including both new integration cases. Node 24.16.0 / pnpm 10.30.3 / Vitest 4.1.12. Prettier five files and ESLint four files passed; submitted source and lockfile unchanged. | Full project build/typecheck, whole-repository suite, browser and author integration. Ready for author review. |
+| rcagent PR #336 | Three local semantic regression tests passed using actual admission/projector/replay; original source/spec retained; regenerated fixture replay verified. Hosted [Mermaid parser/render job](https://github.com/edithatogo/rcagent/actions/runs/52300383510/job/161745514891) passed. Browser run: 513 passed / 6 failed; all nine decision-display cases passed. | Six actual text-collision failures in the unchanged canonical Causal Loop fixture, both themes at wide/narrow/200% zoom. Python 3.11/3.15.2, Linux/macOS/Windows validation and complete matrix branch coverage passed. Overall browser acceptance and receiving integration/merge remain open. |
+| Native Bowtie PR #9577 | Initial and integration manifests/failures retained. Repair `78ec258` has 78 scoped passing tests and overlapping 343 completion/facet cases. Hosted full build/type/lint, all unit shards, structural, browser/dev, visual-baseline job and docs passed. | Remaining checks listed above; maintainer visual review, attribution decision and scope acceptance. |
 
-The BPMN plain-Node harness invokes the actual new helper with model-level fixtures; it does not execute the BPMN parser, BpmnDb or Vitest. Syntax transpilation is not semantic type checking. Independent agent review is not human review or hosted acceptance.
+The earlier BPMN plain-Node harness remains historical model-level evidence. Actual pinned Vitest now exercises the helper, BpmnDb and parser. Both author checkouts linked their complete frozen dependencies, but normal prepare then failed at the local tsx IPC `listen EPERM`; the install receipts remain exit 1. Domain Storytelling generated only its necessary parser prerequisite through existing production functions. Existing TS5055 JavaScript-input warnings are retained. Neither focused pass establishes a full project build or semantic typecheck. Independent agent review is not human review or hosted acceptance.
 
 ## Existing author branches remain the integration owners
 
@@ -94,10 +151,12 @@ At #336 head `d8601908edce737414f0dba5fbfcdd3ad18dffcc`, the regenerated fixture
 
 Integrate the correction with that receiving lane, or retarget after #333 merges. Do not receive the stale fixture independently. PR #333 retains ownership of the track metadata, index, roadmap and plan.
 
+The subsequent [hosted browser result](https://github.com/edithatogo/rcagent/actions/runs/52300383510/job/161746228246) completed with 513 passed and six Causal Loop text-collision failures; all nine decision-display cases passed. The CLD fixture and renderer are outside #336's three-file diff. The [#333 receiving comment](https://github.com/edithatogo/rcagent/pull/333#issuecomment-8151578176) records the remaining layout hold. Downloaded artifact `18053315684` contains `browser_execution.log`, 187,368 bytes, SHA-256 `8641c9096f9c2635fdbb083a32a62f492127e3fc84f2e9507b20bd21d2d456e6`. The overall browser gate remains failed.
+
 ## Ledger scope and next update
 
-This change adds only this ledger and its JSON companion. It does not edit #333's metadata/index/roadmap/plan, close issues, merge a receiving branch, or promote a qualification status.
+[PR #337](https://github.com/edithatogo/rcagent/pull/337) carries this ledger and its JSON companion, the improvement assessment and present-tense compatibility documentation. Its initial head `c8055b8160ec6203b4f8e9d4f14166d514c24e9d` passed applicable hosted Python/platform, coverage, parser/render, browser and prose checks. That historical pass is not a result for a later receipt-update commit. It does not edit #333's metadata/index/roadmap/plan, close issues or merge a receiving branch.
 
-The planned ledger contribution starts from rcagent master `f2e3e30dd283dd39cdf7ff5ead8438a4757d0378`, which advanced through unrelated PR #334. The source inventory remains pinned to `1d5ae969b39bbcce4831017b4251bc48814a74e2`; PR #333 remains the receiving owner for its existing files.
+The submitted ledger contribution starts from rcagent master `f2e3e30dd283dd39cdf7ff5ead8438a4757d0378`, which advanced through unrelated PR #334. The source inventory remains pinned to `1d5ae969b39bbcce4831017b4251bc48814a74e2`; PR #333 remains the receiving owner for its existing files.
 
-The next ledger update must bind any Bowtie lockfile correction to its new head and actual rerun results, refresh completed or failed checks on #336 and the author branches, and record any maintainer attribution decision. An open PR, a passing test or a complete external source implementation must retain its own meaning.
+Later ledger updates must bind each Bowtie correction to its new head and actual rerun results, preserve #336's unresolved Causal Loop browser hold, and record any maintainer acceptance or attribution decision. An open PR, a passing test or a complete external source implementation must retain its own meaning.
