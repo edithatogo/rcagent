@@ -1,0 +1,68 @@
+{
+  "schema_version": "change-comparison-selection-1",
+  "source_view_fingerprint": "sha256:8e928886f32a16a39220f53d8bf30e07bc0fd215330e8e519a5b846f17ebf9f8",
+  "incident": {
+    "snapshot_id": "done",
+    "author_role_id": "rva",
+    "basis_statement_ids": ["wsh"],
+    "counterevidence_statement_ids": [],
+    "uncertainty": "Original synthetic incident designation for display; no source truth established."
+  },
+  "baselines": [
+    {
+      "id": "design-plan",
+      "label": "Supplied design baseline at [Home A]",
+      "snapshot_id": "plan",
+      "kind": "designed",
+      "author_role_id": "rvb",
+      "basis_statement_ids": ["wsh", "prc"],
+      "counterevidence_statement_ids": [],
+      "uncertainty": "Synthetic baseline declaration; no design-conformance finding."
+    }
+  ],
+  "rows": [
+    {
+      "id": "tool-account-a",
+      "baseline_id": "design-plan",
+      "incident_placement_id": "tool",
+      "baseline_placement_id": "tool-plan",
+      "assessment_statement_ids": ["tol"],
+      "author_role_id": "rva",
+      "basis_statement_ids": ["tol"],
+      "counterevidence_statement_ids": ["ctr"],
+      "uncertainty": "The same factor identity appears on both sides. This withdrawn hypothesis does not establish a difference."
+    },
+    {
+      "id": "tool-account-b",
+      "baseline_id": "design-plan",
+      "incident_placement_id": "tool",
+      "baseline_placement_id": "tool-plan",
+      "assessment_statement_ids": ["ctr"],
+      "author_role_id": "rvb",
+      "basis_statement_ids": ["ctr"],
+      "counterevidence_statement_ids": ["tol"],
+      "uncertainty": "The alternative source account is retained without resolving the disagreement or inferring change."
+    },
+    {
+      "id": "process-unassessed",
+      "baseline_id": "design-plan",
+      "incident_placement_id": "process",
+      "baseline_placement_id": "process-plan",
+      "assessment_statement_ids": [],
+      "author_role_id": "rva",
+      "basis_statement_ids": [],
+      "counterevidence_statement_ids": []
+    },
+    {
+      "id": "task-unresolved",
+      "baseline_id": "design-plan",
+      "incident_placement_id": "task",
+      "baseline_placement_id": null,
+      "assessment_statement_ids": [],
+      "author_role_id": "rva",
+      "basis_statement_ids": ["tsk"],
+      "counterevidence_statement_ids": [],
+      "uncertainty": "No baseline placement selected; this is not a finding that the task was absent."
+    }
+  ]
+}
