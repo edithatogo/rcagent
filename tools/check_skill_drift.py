@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import urllib.error
 import urllib.request
 from contextlib import AbstractContextManager
@@ -44,6 +45,13 @@ def _read_json(url: str, opener: Opener) -> object:
         url,
         headers={"Accept": "application/vnd.github+json", "User-Agent": "rca-workbench"},
     )
+    if request.type == "https" and request.host == "api.github.com":
+        token = os.environ.get("GITHUB_TOKEN")
+        if token:
+            if any(not 33 <= ord(character) <= 126 for character in token):
+                raise ValueError("GITHUB_TOKEN must contain only non-whitespace printable ASCII.")
+            # Keep the job credential on this original API request, never on redirects.
+            request.add_unredirected_header("Authorization", f"Bearer {token}")
     with opener(request, timeout=30) as response:
         return json.loads(response.read().decode("utf-8"))
 

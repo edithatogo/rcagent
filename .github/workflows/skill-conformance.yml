@@ -42,6 +42,8 @@ jobs:
           python -m pip install --disable-pip-version-check uv==0.13.8
           uv sync --locked --extra validate --extra test --group conformance
       - name: Validate and emit current-conformance receipt
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: uv run --no-sync python -m tools.run_skill_conformance --output skill-conformance-receipt.json
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

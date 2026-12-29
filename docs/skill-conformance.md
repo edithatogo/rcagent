@@ -69,6 +69,22 @@ authority boundaries because a client supports broader tool permissions.
 
 ## Drift response
 
+The workflow passes its built-in `GITHUB_TOKEN` only to the conformance validation
+step, with the existing `contents: read` permission. The drift helper attaches
+the token only to original HTTPS requests with the exact `api.github.com`
+authority. It uses Python's
+[`Request.add_unredirected_header`](https://docs.python.org/3/library/urllib.request.html#urllib.request.Request.add_unredirected_header),
+so the credential is omitted from redirected requests. Tokens are not recorded
+in the conformance receipt or command line. A malformed token fails with a
+generic diagnostic before the request is opened.
+
+Without `GITHUB_TOKEN`, or with an empty value, local validation retains its
+existing unauthenticated fetch. No retry, alternate source or offline promotion
+is added. A token does not prove conformance: the same pinned validator, complete
+project profile and live drift conditions must still pass. See the
+[29 December transport maintenance contract](../conductor/tracks/frontier-assurance_20261113/conformance-auth-20261229.md)
+for the observed availability failure and bounded verification scope.
+
 The scheduled workflow compares the live upstream revision with the reviewed
 baseline. A changed revision requires:
 

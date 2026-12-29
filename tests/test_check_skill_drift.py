@@ -1,14 +1,24 @@
 from __future__ import annotations
 
 import json
+from http.client import HTTPMessage
+from io import BytesIO
 from pathlib import Path
 from types import TracebackType
 from typing import NoReturn, Self
-from urllib.request import Request
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, Request
 
 import pytest
 
+from tools import check_skill_drift as drift
 from tools.check_skill_drift import Opener, check_drift, main
+
+
+@pytest.fixture(autouse=True)
+def _isolate_job_token(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Synthetic request tests never consume an ambient credential."""
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
 
 
 def _baseline(path: Path) -> Path:
@@ -223,3 +233,174 @@ def test_cli_prints_failed_receipt(
     )
     assert main() == 2
     assert json.loads(capsys.readouterr().out)["status"] == "baseline_invalid"
+
+
+@pytest.mark.parametrize("token", [None, ""])
+def test_absent_or_empty_token_preserves_unauthenticated_request(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, token: str | None
+) -> None:
+    if token is not None:
+        monkeypatch.setenv("GITHUB_TOKEN", token)
+    calls: list[str] = []
+
+    def opener(request: Request, *, timeout: float) -> _Response:
+        calls.append(request.full_url)
+        assert request.get_header("Authorization") is None
+        assert request.get_header("Accept") == "application/vnd.github+json"
+        assert request.get_header("User-agent") == "rca-workbench"
+        assert timeout == 30
+        return _Response({"sha": "expected"})
+
+    code, receipt = check_drift(_baseline(tmp_path / "baseline.json"), opener=opener)
+    assert code == 0
+    assert receipt["current_conformance"] is True
+    assert calls == [drift.UPSTREAM_API]
+
+
+def test_job_token_authenticates_both_fixed_requests_without_entering_receipt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    token = "synthetic-job-token-for-contract-only"
+    monkeypatch.setenv("GITHUB_TOKEN", token)
+    calls: list[str] = []
+
+    def opener(request: Request, *, timeout: float) -> _Response:
+        calls.append(request.full_url)
+        assert request.get_header("Authorization") == "Bearer " + token
+        assert "Authorization" not in request.headers
+        assert dict(request.header_items())["Authorization"] == "Bearer " + token
+        assert timeout == 30
+        if request.full_url == drift.UPSTREAM_API:
+            return _Response({"sha": "changed"})
+        return _Response({"status": "ahead", "files": [{"filename": "README.md"}]})
+
+    code, receipt = check_drift(_baseline(tmp_path / "baseline.json"), opener=opener)
+    assert code == 0
+    assert receipt["status"] == "upstream_change_irrelevant"
+    assert calls == [drift.UPSTREAM_API, drift.COMPARE_API.format(base="expected", head="changed")]
+    assert token not in json.dumps(receipt)
+    assert "Authorization" not in json.dumps(receipt)
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://api.github.com/repos/agentskills/agentskills/commits/main",
+        "https://example.invalid/repos/agentskills/agentskills/commits/main",
+        "https://api.github.com.example.invalid/repos/agentskills/agentskills/commits/main",
+        "https://api.github.com:443/repos/agentskills/agentskills/commits/main",
+        "https://synthetic-user@api.github.com/repos/agentskills/agentskills/commits/main",
+    ],
+)
+def test_job_token_is_not_consumed_for_other_schemes_or_authorities(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, url: str
+) -> None:
+    # An invalid synthetic token also demonstrates that this branch does not validate/use it.
+    monkeypatch.setenv("GITHUB_TOKEN", "synthetic token with spaces")
+    monkeypatch.setattr(drift, "UPSTREAM_API", url)
+
+    def opener(request: Request, *, timeout: float) -> _Response:
+        assert request.full_url == url
+        assert request.get_header("Authorization") is None
+        return _Response({"sha": "expected"})
+
+    code, receipt = check_drift(_baseline(tmp_path / "baseline.json"), opener=opener)
+    assert code == 0
+    assert receipt["status"] == "current"
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "https://api.github.com/repos/agentskills/agentskills/commits/redirected",
+        "https://example.invalid/redirected",
+    ],
+)
+def test_standard_redirected_request_omits_job_token(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, target: str
+) -> None:
+    token = "synthetic-job-token-for-redirect-contract"
+    monkeypatch.setenv("GITHUB_TOKEN", token)
+
+    def opener(request: Request, *, timeout: float) -> _Response:
+        assert request.get_header("Authorization") == "Bearer " + token
+        redirected = HTTPRedirectHandler().redirect_request(
+            request, BytesIO(), 302, "Found", HTTPMessage(), target
+        )
+        assert redirected is not None
+        assert redirected.full_url == target
+        assert redirected.get_header("Authorization") is None
+        assert "Authorization" not in dict(redirected.header_items())
+        assert redirected.get_header("Accept") == "application/vnd.github+json"
+        return _Response({"sha": "expected"})
+
+    code, receipt = check_drift(_baseline(tmp_path / "baseline.json"), opener=opener)
+    assert code == 0
+    assert token not in json.dumps(receipt)
+
+
+@pytest.mark.parametrize(
+    "token",
+    [
+        "synthetic token",
+        "synthetic\ntoken",
+        "synthetic\rtoken",
+        "synthetic\x7ftoken",
+        "syntheticé-token",
+    ],
+)
+def test_malformed_job_token_fails_before_transport_without_echoing_its_value(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, token: str
+) -> None:
+    monkeypatch.setenv("GITHUB_TOKEN", token)
+
+    def opener(_request: Request, *, timeout: float) -> NoReturn:
+        raise AssertionError("malformed job token must fail before transport")
+
+    code, receipt = check_drift(_baseline(tmp_path / "baseline.json"), opener=opener)
+    assert code == 2
+    assert receipt["status"] == "upstream_unavailable"
+    assert receipt["current_conformance"] is False
+    assert receipt["message"] == "GITHUB_TOKEN must contain only non-whitespace printable ASCII."
+    assert token not in json.dumps(receipt, ensure_ascii=False)
+
+
+@pytest.mark.parametrize("fail_compare", [False, True])
+def test_authenticated_http_failure_remains_unavailable_without_retry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, fail_compare: bool
+) -> None:
+    token = "synthetic-job-token-for-failed-request"
+    monkeypatch.setenv("GITHUB_TOKEN", token)
+    calls: list[str] = []
+
+    def opener(request: Request, *, timeout: float) -> _Response:
+        calls.append(request.full_url)
+        assert request.get_header("Authorization") == "Bearer " + token
+        if fail_compare and request.full_url == drift.UPSTREAM_API:
+            return _Response({"sha": "changed"})
+        raise HTTPError(request.full_url, 403, "rate limit exceeded", HTTPMessage(), None)
+
+    code, receipt = check_drift(_baseline(tmp_path / "baseline.json"), opener=opener)
+    assert code == 2
+    assert receipt["status"] == "upstream_unavailable"
+    assert receipt["current_conformance"] is False
+    assert len(calls) == (2 if fail_compare else 1)
+    expected_message = "HTTP Error 403: rate limit exceeded"
+    if fail_compare:
+        expected_message = "Unable to classify upstream changes: " + expected_message
+    assert receipt["message"] == expected_message
+    assert token not in json.dumps(receipt)
+
+
+def test_offline_mode_does_not_consume_a_supplied_job_token(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("GITHUB_TOKEN", "synthetic token with spaces")
+
+    def opener(_request: Request, *, timeout: float) -> NoReturn:
+        raise AssertionError("offline mode must not open an upstream request")
+
+    code, receipt = check_drift(_baseline(tmp_path / "baseline.json"), offline=True, opener=opener)
+    assert code == 0
+    assert receipt["status"] == "offline_not_current"
+    assert receipt["current_conformance"] is False
