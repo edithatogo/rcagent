@@ -68,7 +68,35 @@ time in this programme.
 
 ## Repeated leaf checkpoint
 
+### A2 explicit change-analysis companion — 29 December 2026
+
+The next bounded IR05 increment implements the A2 recommendation under
+[#167](https://github.com/edithatogo/rcagent/issues/167). Its
+[contract](./ir05-change-analysis-20261229.md) and
+[generated comparison](../../../packages/mermaid-investigation-diagrams/examples/change-analysis/seips_2_0_comparison.md)
+define a separately attributed selection over one replay-valid SEIPS view.
+Incident and prior/typical/designed baseline declarations retain the original
+`as_done` / `as_imagined` meanings, placement identities and statement sources.
+Missing selections remain unresolved; no difference or causal verdict is
+computed. The source profile's lack of a structured snapshot observation window
+is visible, with recording and D2 clocks retaining their own meanings.
+
+The [receiving continuation](./receiving-followthrough-20261229.md) records the
+previous three completed merges and this next source checkpoint. The contract
+records focused validation; the continuation records the later agent-panel
+findings. The published A2 revision
+requires its own hosted checks and protected receiving. Keep issue #167 and
+the wider IR05 method-acceptance criteria open. A3's HFMEA decision path remains
+the next candidate under its existing IR09 owner.
+
 ### A1 barrier assurance companion — 29 December 2026
+
+Completion update: [PR #340](https://github.com/edithatogo/rcagent/pull/340) was
+received at `f6780564d736e8beefffc2154a48aac18e4ed5e6`, after 21 successful
+checks and two conditional skips. Its existing diagram browser suite passed
+519 cases. The [dated receiving continuation](./receiving-followthrough-20261229.md)
+retains exact identities and the scope of that evidence. The following
+paragraphs preserve the original prepublication source checkpoint.
 
 The next bounded IR06 increment implements the A1 recommendation in
 [PR #337](https://github.com/edithatogo/rcagent/pull/337). Its

@@ -1,5 +1,8 @@
 # Diagram receiving continuation — 29 December 2026
 
+Later dated continuation: [completed merges and the A2 comparison checkpoint](./receiving-followthrough-20261229.md).
+The observations below retain their original time and source context.
+
 PR/check snapshot observed at **11:56 AEST on 29 December 2026** (01:56 UTC).
 Later publication events are individually timed below. The
 [machine-readable receipt](./receiving-20261229.json) records exact identities,

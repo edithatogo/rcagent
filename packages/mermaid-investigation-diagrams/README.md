@@ -158,6 +158,24 @@ upstream work. The [diagram improvement assessment](../../conductor/tracks/inves
 separates extension syntax, richer canonical adapters and rendered qualification.
 The [29 December receiving update](../../conductor/tracks/investigation-representations_20261130/receiving-20261229.md)
 records subsequent integration, visual review and the barrier-assurance companion.
+The [later merge and receiving record](../../conductor/tracks/investigation-representations_20261130/receiving-followthrough-20261229.md)
+records the received rcagent changes and the next comparison checkpoint.
+
+## Canonical source companions
+
+Two Python formatters provide readable tables from existing replay-verified
+canonical views. They complement the drawings and preserve their source context.
+
+| Companion | Existing input | Example and contract |
+| --- | --- | --- |
+| Barrier assurance | Bowtie or Swiss Cheese view | [SRE example](examples/barrier-assurance-sre.md) · [IR06 contract](../../conductor/tracks/investigation-representations_20261130/ir06-barrier-assurance-20261229.md) |
+| Explicit change analysis | SEIPS view plus attributed incident/baseline and placement selection | [Paired example](examples/change-analysis/seips_2_0_comparison.md) · [IR05 contract](../../conductor/tracks/investigation-representations_20261130/ir05-change-analysis-20261229.md) |
+
+The first preserves shared barriers and separate supplied assessments. The
+second preserves the original viewpoints while identifying declared prior,
+typical or designed baselines. Missing information remains unresolved; neither
+table infers causality, effectiveness or independent evidence. These are bounded
+Markdown companions, with their publication and receiving recorded in Conductor.
 
 ## Verification boundaries
 
