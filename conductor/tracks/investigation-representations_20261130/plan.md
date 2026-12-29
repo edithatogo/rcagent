@@ -68,6 +68,32 @@ time in this programme.
 
 ## Repeated leaf checkpoint
 
+### A1 barrier assurance companion — 29 December 2026
+
+The next bounded IR06 increment implements the A1 recommendation in
+[PR #337](https://github.com/edithatogo/rcagent/pull/337). Its
+[contract and local qualification](./ir06-barrier-assurance-20261229.md) record
+the exact base, four-file implementation checkpoint, source identities and
+retained validation history. The generated
+[SRE example](../../../packages/mermaid-investigation-diagrams/examples/barrier-assurance-sre.md)
+shows the output from the unchanged canonical view.
+
+`render_barrier_assurance_matrix` replays one existing Bow-Tie or Swiss Cheese
+view before producing a Markdown companion. It retains shared barrier identity,
+separate placement assessments, full selected source wording and canonical
+action states. Missing presence, use, degradation, assessment dates and barrier
+ownership remain unspecified. No schema, renderer, dependency or workflow was
+added or changed.
+
+The four-file source checkpoint passed 33 focused cases, Ruff, ty and
+basedpyright. Three-role agent review found no blocking source finding:
+acceptance by the integration owner, evidence integrity by `upstream_receiving`,
+and safety/privacy by `rcagent_receiving`. This is engineering review with
+shared-context limitations, not clinical or operational approval. The
+implementation is frozen for publication; current receiving belongs to the
+coordinator's PR #337 continuation. Required checks on the published revision
+and protected receiving remain open until separately observed.
+
 ### Developer skill and audit increment — 2 December 2026
 
 - [x] Recover the original `mermaid-diagram-synthesizer` bundle and record exact
