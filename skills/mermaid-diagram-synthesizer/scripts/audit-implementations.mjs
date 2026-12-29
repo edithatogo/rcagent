@@ -510,7 +510,7 @@ export function validateGateEvidence(root, directory, gate) {
     const report = JSON.parse(readEvidence(root, relative));
     const stats = report.stats;
     const projects = ['chromium-wide', 'chromium-narrow', 'chromium-css-zoom-200'];
-    const perProject = 134;
+    const perProject = 173;
     const tests = [];
     function collect(suites) {
       for (const suite of suites) {
@@ -523,7 +523,7 @@ export function validateGateEvidence(root, directory, gate) {
         (report.errors?.length ?? 0) !== 0 || tests.length !== stats.expected ||
         projects.some(name => tests.filter(test => test.projectName === name).length !== perProject) ||
         tests.some(test => test.status !== 'expected' || test.results?.length !== 1 || test.results[0].status !== 'passed')) {
-      throw new Error('Browser receipt requires 134 passing cases per Chromium project with no failures, retries or skips');
+      throw new Error('Browser receipt requires 173 passing cases per Chromium project with no failures, retries or skips');
     }
     return { counts: stats, presentation: 'Chromium wide/narrow/200% CSS presentation; not native browser zoom',
       artifacts: [retainEvidence(root, directory, relative, 'browser-results.json')],

@@ -40,8 +40,8 @@ that the runner provides sandbox isolation.
   earlier run against different bytes is not current execution. The current
   suite has two themes and three presentation projects, including 200% CSS
   presentation; it does not test native browser zoom or all native diagram types.
-  Each project must report all 134 passing cases with no retries, failures or skips.
-  The 402 cases include the original 84 diagram cases. SVGs and screenshots are
+  Each project must report all 173 passing cases with no retries, failures or skips.
+  The 519 cases include the original 84 diagram cases. SVGs and screenshots are
   file attachments in the hosted artifact. The JSON report retains their paths
   and the geometry receipts. Its limit remains 32 MiB. Source files and other
   audit evidence retain the 8 MiB limit.

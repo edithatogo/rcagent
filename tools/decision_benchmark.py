@@ -245,6 +245,48 @@ def _brier(probabilities: dict[str, float], expected: str) -> float:
     )
 
 
+def ordinal_rps(labels: list[str], probabilities: object, expected_id: str) -> float:
+    """Ranked Probability Score normalized by the number of ordered intervals.
+
+    ``labels`` defines the ascending ordinal scale. Returns a score in ``[0, 1]``
+    where ``0.0`` is a perfect prediction and ``1.0`` is maximal tail error.
+    """
+    ordered = _labels(labels)
+    target = _text(expected_id)
+    if target not in ordered:
+        raise ValueError("unknown reference label")
+    checked = _probabilities(probabilities, ordered)
+    pred_cdf = 0.0
+    true_cdf = 0.0
+    squared_diffs: list[float] = []
+    for label in ordered[:-1]:
+        pred_cdf += checked[label]
+        true_cdf += float(label == target)
+        squared_diffs.append((pred_cdf - true_cdf) ** 2)
+    return math.fsum(squared_diffs) / (len(ordered) - 1)
+
+
+def multilabel_brier(
+    labels: list[str],
+    probabilities: object,
+    expected_ids: set[str] | frozenset[str],
+) -> float:
+    """Mean squared error across independent binary labels in ``[0, 1]``."""
+    ordered = _labels(labels)
+    label_set = set(ordered)
+    if not expected_ids.issubset(label_set):
+        raise ValueError("unknown reference label")
+    raw = require_object(probabilities, context="probabilities")
+    if set(raw) != label_set:
+        raise ValueError("probability labels mismatch")
+    checked = {label: _number(raw[label]) for label in ordered}
+    if any(not 0 <= number <= 1 for number in checked.values()):
+        raise ValueError("invalid probability")
+    return math.fsum(
+        (checked[label] - float(label in expected_ids)) ** 2 for label in ordered
+    ) / len(ordered)
+
+
 def score_decisions(
     manifest: object,
     observations: object,
