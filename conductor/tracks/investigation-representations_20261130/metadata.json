@@ -6,19 +6,81 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-30",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-28",
   "date_basis": "requested_client_date_Australia_Brisbane",
   "workstream": "product-interfaces-distribution",
-  "description": "One representation programme for catalogue #162 and proposal leaves #163-190. Bounded inventory, synthetic visual and optional Mermaid drawing code is received; canonical method/view integration remains open.",
+  "description": "One representation programme for catalogue #162 and proposal leaves #163-190. All bounded synthetic canonical views IR03-IR12 and 12 standalone Mermaid extensions are merged on master; clinical/operational qualification and upstream acceptance remain open.",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/162",
     "parent_issue": "https://github.com/edithatogo/rcagent/issues/4",
     "portfolio_issue": "https://github.com/edithatogo/rcagent/issues/1",
     "coordination_pull_request": "https://github.com/edithatogo/rcagent/pull/143",
-    "status": "bounded_drawing_code_received_canonical_integration_open",
+    "status": "canonical_ir03_ir12_merged_clinical_qualification_open",
     "drawing_pull_request": "https://github.com/edithatogo/rcagent/pull/211",
     "drawing_source_head": "5c8a47f3dd7490549318c7235982cf47eba958fb",
-    "drawing_merge_commit": "b941289b0e9f291f16676f1cae2754565a513f6c"
+    "drawing_merge_commit": "b941289b0e9f291f16676f1cae2754565a513f6c",
+    "canonical_receiving_prs": [
+      {
+        "leaves": [
+          "IR03"
+        ],
+        "pr": 299,
+        "merge_commit": "45cdab21bdf221bbb046b8296f8566f6f2f1ba2d"
+      },
+      {
+        "leaves": [
+          "IR04"
+        ],
+        "pr": 305,
+        "merge_commit": "8cc90f00b3f902dd1c4e44de65447f2dca937e69"
+      },
+      {
+        "leaves": [
+          "IR05"
+        ],
+        "pr": 312,
+        "merge_commit": "5ae48eddb44effdf3350230f817866a7d236c339"
+      },
+      {
+        "leaves": [
+          "IR06"
+        ],
+        "pr": 318,
+        "merge_commit": "c7cb4a7dadb8b38b3b864e3743aafe77848e5d1c"
+      },
+      {
+        "leaves": [
+          "IR07"
+        ],
+        "pr": 319,
+        "merge_commit": "a0d1cc1bf5873163852ab5ae44e549f12a920771"
+      },
+      {
+        "leaves": [
+          "IR08_stamp_fta"
+        ],
+        "pr": 320,
+        "merge_commit": "f89a391542bce3b16d46088d222cc49ecb11b082"
+      },
+      {
+        "leaves": [
+          "visual_browser_log_repair"
+        ],
+        "pr": 328,
+        "merge_commit": "a500f3c35d40466da8c4a19eef0977650fe8c7ca"
+      },
+      {
+        "leaves": [
+          "IR08_eta_cld_fram",
+          "IR09",
+          "IR10",
+          "IR11",
+          "IR12"
+        ],
+        "pr": 332,
+        "merge_commit": "1d5ae969b39bbcce4831017b4251bc48814a74e2"
+      }
+    ]
   },
   "autonomy": "continuous-autonomy-with-owner-decision-gates",
   "autonomy_contract": "../../autonomy.json",
@@ -132,15 +194,17 @@
         163,
         185
       ],
-      "status": "pending",
-      "scope": "source_only_action_traceability"
+      "status": "bounded_software_received",
+      "scope": "source_only_action_traceability",
+      "owner_pr": 299
     },
     {
       "id": "IR04",
       "issues": [
         164
       ],
-      "status": "pending"
+      "status": "bounded_software_received",
+      "owner_pr": 305
     },
     {
       "id": "IR05",
@@ -151,8 +215,9 @@
         172,
         173
       ],
-      "status": "pending",
-      "execution": "one_method_at_a_time"
+      "status": "bounded_software_received",
+      "execution": "one_method_at_a_time",
+      "owner_pr": 312
     },
     {
       "id": "IR06",
@@ -160,16 +225,18 @@
         168,
         169
       ],
-      "status": "pending",
-      "execution": "one_method_at_a_time"
+      "status": "bounded_software_received",
+      "execution": "one_method_at_a_time",
+      "owner_pr": 318
     },
     {
       "id": "IR07",
       "issues": [
         171
       ],
-      "status": "pending",
-      "consumes": "accepted_D2_D3_contracts"
+      "status": "bounded_software_received",
+      "consumes": "accepted_D2_D3_contracts",
+      "owner_pr": 319
     },
     {
       "id": "IR08",
@@ -180,8 +247,10 @@
         177,
         179
       ],
-      "status": "pending",
-      "execution": "one_method_at_a_time"
+      "status": "bounded_software_received",
+      "execution": "one_method_at_a_time",
+      "owner_pr": 332,
+      "prior_pr": 320
     },
     {
       "id": "IR09",
@@ -189,8 +258,9 @@
         170,
         178
       ],
-      "status": "pending",
-      "execution": "one_method_at_a_time"
+      "status": "bounded_software_received",
+      "execution": "one_method_at_a_time",
+      "owner_pr": 332
     },
     {
       "id": "IR10",
@@ -200,8 +270,9 @@
         182,
         184
       ],
-      "status": "pending",
-      "execution": "one_view_at_a_time"
+      "status": "bounded_software_received",
+      "execution": "one_view_at_a_time",
+      "owner_pr": 332
     },
     {
       "id": "IR11",
@@ -210,23 +281,25 @@
         187,
         188
       ],
-      "status": "pending",
-      "execution": "one_view_at_a_time"
+      "status": "bounded_software_received",
+      "execution": "one_view_at_a_time",
+      "owner_pr": 332
     },
     {
       "id": "IR12",
       "issues": [
         190
       ],
-      "status": "pending",
-      "consumes": "accepted_decision_model_and_decision_time_contracts"
+      "status": "bounded_software_received",
+      "consumes": "accepted_decision_model_and_decision_time_contracts",
+      "owner_pr": 332
     }
   ],
   "verification": {
-    "status": "bounded_drawing_software_received_canonical_views_pending",
+    "status": "all_canonical_views_merged_browser_fixtures_added_clinical_open",
     "scope": "optional_synthetic_diagram_library_and_supplied_hosts",
     "drawing_acceptance": true,
-    "canonical_contract_integration": false,
+    "canonical_contract_integration": true,
     "model_runs": 0,
     "real_cases_processed": 0,
     "native_mermaid_capability_claim": false,
@@ -235,10 +308,14 @@
     "hosted_quality_run": 46671556694,
     "hosted_mermaid_run": 46671556577,
     "hosted_source_analysis_run": 46671557757,
-    "node_tests_passed": 471,
+    "node_tests_passed": 655,
     "browser_cases_passed": 84,
     "receiving_record": "https://github.com/edithatogo/rcagent/pull/211",
-    "receipt": "./mermaid-receiving-20261201.md"
+    "receipt": "./mermaid-receiving-20261201.md",
+    "canonical_fixtures_count": 39,
+    "latest_merged_pr": "https://github.com/edithatogo/rcagent/pull/332",
+    "latest_mermaid_ci_run": 52280987249,
+    "latest_quality_ci_run": 52280987053
   },
   "decision_gates": [
     "Only genuinely new scope or reserved actions under the existing workflow",

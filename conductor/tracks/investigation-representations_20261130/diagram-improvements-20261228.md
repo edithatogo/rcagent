@@ -2,6 +2,11 @@
 
 Assessment date: **28 December 2026, Australia/Brisbane client date**.
 
+The [29 December continuation](./receiving-20261229.md) updates implementation
+and receiving status. The assessment and its earlier failed-check evidence below
+remain dated records; the subsequent receipt identifies which blockers were
+resolved and which acceptance decisions remain open.
+
 Prioritise semantic correctness and the retained dense-label legibility holds,
 then add small views over the existing source contracts. Barrier assurance,
 explicit change comparison and the remaining HFMEA decision-tree profile offer

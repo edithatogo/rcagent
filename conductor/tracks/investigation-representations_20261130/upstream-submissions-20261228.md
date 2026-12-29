@@ -1,5 +1,11 @@
 # Upstream submission ledger — 28 December 2026
 
+This is a historical receiving receipt. The
+[29 December continuation](./receiving-20261229.md) records the received Causal
+Loop repair, the reconciled decision-display branch, Bowtie's contributor visual
+review and its transition to ready for review. Pending states below retain their
+original observation dates.
+
 This ledger records actual contributions for the **twelve completed external Mermaid 12.4.1 diagram implementations** and the remaining native Mermaid 13 work. The companion [JSON ledger](upstream-submissions-20261228.json) retains the source-pinned syntax, support modules, tests, dependency manifest and per-type provenance from the preparation packet.
 
 **Six PRs are confirmed:** one Mermaid directory contribution, two focused contributions to existing feature authors, one bounded native Bowtie draft, one downstream semantics correction, and [this Conductor contribution #337](https://github.com/edithatogo/rcagent/pull/337). The directory and both author follow-ups are ready for review. Bowtie and the decision correction retain their receiving gates. This is not a claim that all twelve native code ports have been submitted or accepted.

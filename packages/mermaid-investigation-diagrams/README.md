@@ -156,6 +156,8 @@ Mermaid 13 implementation. The [submission record](../../conductor/tracks/invest
 tracks the source listing, bounded port and focused contributions to existing
 upstream work. The [diagram improvement assessment](../../conductor/tracks/investigation-representations_20261130/diagram-improvements-20261228.md)
 separates extension syntax, richer canonical adapters and rendered qualification.
+The [29 December receiving update](../../conductor/tracks/investigation-representations_20261130/receiving-20261229.md)
+records subsequent integration, visual review and the barrier-assurance companion.
 
 ## Verification boundaries
 

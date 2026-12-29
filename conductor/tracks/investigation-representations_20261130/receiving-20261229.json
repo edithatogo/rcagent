@@ -1,0 +1,1014 @@
+{
+  "schema_version": "investigation-receiving-1",
+  "record_date": "2026-12-29",
+  "timezone": "Australia/Brisbane",
+  "observed_at_utc": "2026-12-29T01:56:27Z",
+  "observed_at_local": "2026-12-29T11:56:27+10:00",
+  "purpose": "Dated continuation of existing diagram submissions and receiving; preserve all 28 December source inventories and historical results.",
+  "recording_source_head": "8433f12e6fd5568d63ed58f4f5facad734850763",
+  "inspected_master": "ca9f5168495c86b457549d9cbc28ee1b1d24065b",
+  "prior_file_identity_scope": "Hashes identify the prior 8433f12 versions. The JSON source inventory remains byte-identical; earlier Markdown retains its historical content with dated navigation-only additions.",
+  "prior_receipt_file_identities": [
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/upstream-submissions-20261228.md",
+      "bytes": 18965,
+      "sha256": "5b5075dd43617c7d903aa8d47599f7ada39b093c6ec903796b49d7dbbc178cd1"
+    },
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/upstream-submissions-20261228.json",
+      "bytes": 222912,
+      "sha256": "580bed19abaedb586ee24f3464dad001e330a54d79b26e59d8498d81399fe48e"
+    },
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/diagram-improvements-20261228.md",
+      "bytes": 27486,
+      "sha256": "2b854a956540af6767feeba7f33163980dfe8263a9952763333e558f83054d0a"
+    }
+  ],
+  "source_receipts": [
+    {
+      "name": "decision-reconciliation/publication.json",
+      "bytes": 1977,
+      "sha256": "f61e11e7c1f058426882ae590b8a96126678c3f7dc2b175415f0c7b1ed7a7d66"
+    },
+    {
+      "name": "decision-reconciliation/validation.json",
+      "bytes": 1180,
+      "sha256": "aec438798d4311e6b41f624bb0ba887ab89dc979d9b785c625a05f6a22ea2842"
+    },
+    {
+      "name": "decision-reconciliation/replay.json",
+      "bytes": 508,
+      "sha256": "3f80e71963199acc1dd6ddc4308e2cb820c07090215a57504c5b7a50754ebcaf"
+    },
+    {
+      "name": "decision-reconciliation-manifest.json",
+      "bytes": 969,
+      "sha256": "b4d159d123c83972a90ea9533ef8768d1c7d45b874bd5f60461a4361ed73070f"
+    },
+    {
+      "name": "upstream-receiving-20261229.json",
+      "bytes": 7595,
+      "sha256": "a8fd7c7daac9108efd5ab3cc48b5c9b4a5067da6a32172150d1043cc3447c6b2"
+    },
+    {
+      "name": "barrier-assurance-validation/freeze-manifest.json",
+      "bytes": 6004,
+      "sha256": "12ac55ee07637e61ae727a5208c1ba5fb21cf1e7a7416049ecbc1f9fe8c14549"
+    },
+    {
+      "name": "barrier-assurance-validation/publication.json",
+      "bytes": 3273,
+      "sha256": "49c035827d6463ee6b0c81c582212bb896ffcd5d09a6e72bbd4f0c8c25947637"
+    },
+    {
+      "name": "decision-reconciliation/receiving-cutoff.json",
+      "bytes": 5579,
+      "sha256": "b51f434a16285bab2f622a71900e9df32ead137039fd5e8a0f86494fa3e1a76d"
+    },
+    {
+      "name": "decision-reconciliation/receiving-final.json",
+      "bytes": 5903,
+      "sha256": "f524cdd3eb737b3609227ac4d8c9dbe4ac20144188e482b391e248ad177bc332"
+    }
+  ],
+  "cld_receiving": {
+    "pr_url": "https://github.com/edithatogo/rcagent/pull/333",
+    "state": "closed",
+    "merged": true,
+    "original_head": "bd67f21abfe336c06efbe2e570ec12f54680e723",
+    "repair_commit": "9b14b39136edcae96a7ef3bbeffd4504548bab01",
+    "final_head": "e06346292fce26eafd4bd2ccc29e4fab9989cb42",
+    "merge_commit": "60329026ac84cfcb56123b0a6032178fdf6070fd",
+    "renderer_path": "packages/mermaid-investigation-diagrams/src/renderers/causalloop.ts",
+    "renderer_git_blob": "5abc00e7a24c5360c436a99889a24ba2c2b1830c",
+    "current_master_contains_identical_renderer": true,
+    "final_head_checks": {
+      "success": 22,
+      "skipped": 2
+    },
+    "hosted_browser": {
+      "run_id": 52335670540,
+      "job_id": 161866252896,
+      "url": "https://github.com/edithatogo/rcagent/actions/runs/52335670540/job/161866252896",
+      "expected_and_passed": 519,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "presentation": "Chromium wide/narrow/200% CSS presentation; not native browser zoom.",
+      "log_name": "browser_execution.log",
+      "log_bytes": 86250,
+      "log_sha256": "62c1fe3462ff9192258574250b3ac5461a1bf10f16ff25e4027e341ce6b7bcba"
+    },
+    "later_master_browser_url": "https://github.com/edithatogo/rcagent/actions/runs/52411955429/job/162129688448",
+    "later_master_browser_result": "success",
+    "old_failure_disposition": "The six Causal Loop collisions from PR336's old receiving run are resolved by the received PR333 repair. Preserve the 513-pass/six-failure receipt as history; do not reimplement or attribute old failure to the corrected master.",
+    "acceptance_limit": "Specific synthetic cases and recorded CSS presentations; not blanket legibility, method, clinical or operational qualification."
+  },
+  "decision_reconciliation": {
+    "pr_url": "https://github.com/edithatogo/rcagent/pull/336",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "base_branch": "master",
+    "mergeable": true,
+    "head_sha": "089ee61857cbeaa9c3aa0dcc39e318c2c2f3f4dd",
+    "parents": [
+      "d8601908edce737414f0dba5fbfcdd3ad18dffcc",
+      "ca9f5168495c86b457549d9cbc28ee1b1d24065b"
+    ],
+    "tree_sha": "80462c7fe0cdb697727c643b930c4fdee630b16c",
+    "publication_observed_at_utc": "2026-12-29 01:55:03 UTC",
+    "original_implementation_bytes_unchanged": true,
+    "comparison_base": "ca9f5168495c86b457549d9cbc28ee1b1d24065b",
+    "changed_files": [
+      {
+        "path": "packages/mermaid-investigation-diagrams/examples/canonical/decision_display.json",
+        "sha": "dc02f2e11d0ea764fdcecf73049c339bde441c20",
+        "status": "modified"
+      },
+      {
+        "path": "tests/test_investigation_decision_display.py",
+        "sha": "2d48453e5d0e462644aed88eb7c9940e34de0f2a",
+        "status": "added"
+      },
+      {
+        "path": "tools/investigation_decision_display.py",
+        "sha": "ba246e6b20bc16785a281fdb1c7fedfcc726b70c",
+        "status": "modified"
+      }
+    ],
+    "manifest_files": [
+      {
+        "path": "tools/investigation_decision_display.py",
+        "bytes": 6115,
+        "sha256": "c8a5aa10e2d546a7cda56228bb3902474b305a97ea4e19d79367432d91b57db8",
+        "git_blob_sha": "ba246e6b20bc16785a281fdb1c7fedfcc726b70c"
+      },
+      {
+        "path": "tests/test_investigation_decision_display.py",
+        "bytes": 6756,
+        "sha256": "747204bd7e79a0148c5e9148ae9fa0b2d6867383c272922f6f8fc0976b0cf652",
+        "git_blob_sha": "2d48453e5d0e462644aed88eb7c9940e34de0f2a"
+      },
+      {
+        "path": "packages/mermaid-investigation-diagrams/examples/canonical/decision_display.json",
+        "bytes": 27572,
+        "sha256": "45bfbc0aa1b0012e9381243fc759de61d3bc582679d22a1e949c208572009e53",
+        "git_blob_sha": "dc02f2e11d0ea764fdcecf73049c339bde441c20"
+      }
+    ],
+    "expected_head_lease": true,
+    "force": false,
+    "scope": "Remove unsupported chronology/admission claims, retain declared compartments and regenerate the canonical decision inventory. No D3 policy, canonical schema, dependency or gate change.",
+    "preserved": {
+      "canonical_record": true,
+      "method_spec": true,
+      "worksheet": true,
+      "current_master_cld_fix": true,
+      "other_current_master_work": true
+    },
+    "local_validation": {
+      "base_sha": "ca9f5168495c86b457549d9cbc28ee1b1d24065b",
+      "original_head": "d8601908edce737414f0dba5fbfcdd3ad18dffcc",
+      "prepared_integration_head": "089ee61857cbeaa9c3aa0dcc39e318c2c2f3f4dd",
+      "source_bytes_unchanged_from_original_pr": true,
+      "runtime": "Python3.12.16",
+      "dependency_install": {
+        "command": "uv sync --python 3.12 --locked --extra validate --extra test --extra lint --extra assurance",
+        "result": "passed",
+        "lock_modified": false,
+        "earlier_attempt": "Default interpreter Python3.15.1 began building numpy from source; interrupted with exit130 before tests. Explicit supported Python3.12 install completed."
+      },
+      "tests": {
+        "command": ".venv/bin/python -m pytest tests/test_investigation_decision_display.py -q",
+        "passed": 3,
+        "failed": 0
+      },
+      "ruff_check": "passed",
+      "ruff_format": "2 files already formatted",
+      "ty": "passed",
+      "basedpyright": {
+        "errors": 0,
+        "warnings": 0,
+        "notes": 0
+      },
+      "replay_receipt": "replay.json",
+      "browser": "not run locally; fresh hosted receiving required",
+      "historical_browser_failure": "Retained; #333 subsequently received CLD correction with519 passing hosted cases."
+    },
+    "replay": {
+      "python": "3.12.16",
+      "source_preserved": true,
+      "spec_preserved": true,
+      "worksheet_preserved": true,
+      "exact_replay": true,
+      "record_fingerprint": "sha256:1eb3d081a7363f4fabaf9f4d11d8473b499628dfa2cb378852f2c3b3707de781",
+      "view_fingerprint": "sha256:0d3803f1dbea8a7a55c4c3e51f21c6154b228b43cee51219668677768d5f44e8",
+      "cld_unchanged_blob": "5abc00e7a24c5360c436a99889a24ba2c2b1830c"
+    },
+    "review_panel": {
+      "reviewer_class": "agent panel",
+      "model_revision": "not exposed",
+      "roles": [
+        {
+          "role": "acceptance",
+          "agent": "/root/rcagent_receiving",
+          "result": "no blocking source finding",
+          "scope": "exact three restored blobs, current-master compatibility, CLD preservation"
+        },
+        {
+          "role": "evidence_integrity",
+          "agent": "/root/upstream_receiving",
+          "result": "no blocker",
+          "scope": "source/spec/worksheet preservation, fingerprints and complete envelope/replay boundary"
+        },
+        {
+          "role": "safety_privacy",
+          "agent": "/root/barrier_contract",
+          "result": "no blocker",
+          "scope": "synthetic/local inputs, no manufactured chronology/admission/effectiveness, authority and uncertainty preserved"
+        }
+      ],
+      "correlated_error_limit": "Agents share tools and session context; agreement is not independent human or clinical validation.",
+      "disposition": "No blocking source finding; agent engineering agreement, not independent human review or clinical validation."
+    },
+    "hosted_receiving": {
+      "observed_at_utc": "2026-12-29 02:10:54 UTC",
+      "head_sha": "089ee61857cbeaa9c3aa0dcc39e318c2c2f3f4dd",
+      "draft": false,
+      "merged": false,
+      "counts": {
+        "success": 21,
+        "skipped": 2
+      },
+      "checks": [
+        {
+          "name": "Publish verified Python matrix coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162189846882"
+        },
+        {
+          "name": "validate (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162189846867"
+        },
+        {
+          "name": "Complete matrix branch coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162189484911"
+        },
+        {
+          "name": "Hosted Mermaid browser qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286/job/162183657678"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/runs/162183506744"
+        },
+        {
+          "name": "execute",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917258/job/162183228290"
+        },
+        {
+          "name": "opengrep-sast / OpenGrep SAST (Python)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917693/job/162183227132"
+        },
+        {
+          "name": "study",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917338/job/162183227087"
+        },
+        {
+          "name": "Qodana all tracked source (advisory findings)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917693/job/162183226589"
+        },
+        {
+          "name": "Python validation (3.15.2)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183226054"
+        },
+        {
+          "name": "Synthetic CPU and memory profile",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225997"
+        },
+        {
+          "name": "Prose lint (Vale)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225904"
+        },
+        {
+          "name": "validate (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225873"
+        },
+        {
+          "name": "validate (macos-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225770"
+        },
+        {
+          "name": "Python validation (3.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225758"
+        },
+        {
+          "name": "Release boundary mutation gate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225476"
+        },
+        {
+          "name": "Mermaid parsers and renderers",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286/job/162183225432"
+        },
+        {
+          "name": "privacy-and-secrets",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917230/job/162183225037"
+        },
+        {
+          "name": "dependency-review",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917222/job/162183225034"
+        },
+        {
+          "name": "Analyze (rust)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215776"
+        },
+        {
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215683"
+        },
+        {
+          "name": "Analyze (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215639"
+        },
+        {
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215320"
+        }
+      ],
+      "all_applicable_checks_complete": true,
+      "browser": {
+        "run_id": 52428917286,
+        "job_id": 162183657678,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286/job/162183657678",
+        "conclusion": "success",
+        "expected_and_passed": 519,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "executed_ref": "refs/pull/336/merge",
+        "executed_commit": "4f5427ec4c00acceaceed93d3cca9294cba0cc9b",
+        "executed_tree": "80462c7fe0cdb697727c643b930c4fdee630b16c",
+        "tree_equals_pr_head": true,
+        "artifact": {
+          "id": 18105709083,
+          "bytes": 70192842,
+          "uploader_reported_sha256": "86cb5dd62920a6f44b0c9545663333dbd219ea63d019861524d486924d0809be",
+          "downloaded": false
+        },
+        "evidence": "Decoded job log and GitHub commit metadata independently read by barrier_contract; coordinator check-run confirms success."
+      },
+      "status": "completed",
+      "quality_run_url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276",
+      "browser_run_url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286",
+      "acceptance": "All applicable hosted checks completed successfully; ready for review, not merged. Protected receiving and operational acceptance remain distinct."
+    },
+    "hosted_receiving_history": [
+      {
+        "observed_at_utc": "2026-12-29T01:56:27Z",
+        "head_sha": "089ee61857cbeaa9c3aa0dcc39e318c2c2f3f4dd",
+        "status": "in_progress",
+        "counts": {
+          "in_progress": 6,
+          "neutral": 1,
+          "skipped": 2,
+          "success": 11
+        },
+        "checks": [
+          {
+            "name": "Hosted Mermaid browser qualification",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286/job/162183657678"
+          },
+          {
+            "name": "CodeQL",
+            "status": "completed",
+            "conclusion": "neutral",
+            "url": "https://github.com/edithatogo/rcagent/runs/162183506744"
+          },
+          {
+            "name": "execute",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917258/job/162183228290"
+          },
+          {
+            "name": "opengrep-sast / OpenGrep SAST (Python)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917693/job/162183227132"
+          },
+          {
+            "name": "study",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917338/job/162183227087"
+          },
+          {
+            "name": "Qodana all tracked source (advisory findings)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917693/job/162183226589"
+          },
+          {
+            "name": "Python validation (3.15.2)",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183226054"
+          },
+          {
+            "name": "Synthetic CPU and memory profile",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225997"
+          },
+          {
+            "name": "Prose lint (Vale)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225904"
+          },
+          {
+            "name": "validate (windows-latest)",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225873"
+          },
+          {
+            "name": "validate (macos-latest)",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225770"
+          },
+          {
+            "name": "Python validation (3.11)",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225758"
+          },
+          {
+            "name": "Release boundary mutation gate",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225476"
+          },
+          {
+            "name": "Mermaid parsers and renderers",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286/job/162183225432"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917230/job/162183225037"
+          },
+          {
+            "name": "dependency-review",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917222/job/162183225034"
+          },
+          {
+            "name": "Analyze (rust)",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215776"
+          },
+          {
+            "name": "Analyze (python)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215683"
+          },
+          {
+            "name": "Analyze (javascript-typescript)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215639"
+          },
+          {
+            "name": "Analyze (actions)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215320"
+          }
+        ],
+        "quality_run_url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276",
+        "browser_run_url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286",
+        "acceptance": "Not yet established for the new integration head in this observation."
+      },
+      {
+        "observed_at_utc": "2026-12-29 02:09:37 UTC",
+        "head_sha": "089ee61857cbeaa9c3aa0dcc39e318c2c2f3f4dd",
+        "draft": true,
+        "merged": false,
+        "mergeable": true,
+        "counts": {
+          "in_progress": 1,
+          "success": 18,
+          "skipped": 2
+        },
+        "checks": [
+          {
+            "name": "Complete matrix branch coverage",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162189484911"
+          },
+          {
+            "name": "Hosted Mermaid browser qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286/job/162183657678"
+          },
+          {
+            "name": "CodeQL",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/runs/162183506744"
+          },
+          {
+            "name": "execute",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917258/job/162183228290"
+          },
+          {
+            "name": "opengrep-sast / OpenGrep SAST (Python)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917693/job/162183227132"
+          },
+          {
+            "name": "study",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917338/job/162183227087"
+          },
+          {
+            "name": "Qodana all tracked source (advisory findings)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917693/job/162183226589"
+          },
+          {
+            "name": "Python validation (3.15.2)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183226054"
+          },
+          {
+            "name": "Synthetic CPU and memory profile",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225997"
+          },
+          {
+            "name": "Prose lint (Vale)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225904"
+          },
+          {
+            "name": "validate (windows-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225873"
+          },
+          {
+            "name": "validate (macos-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225770"
+          },
+          {
+            "name": "Python validation (3.11)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225758"
+          },
+          {
+            "name": "Release boundary mutation gate",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276/job/162183225476"
+          },
+          {
+            "name": "Mermaid parsers and renderers",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286/job/162183225432"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917230/job/162183225037"
+          },
+          {
+            "name": "dependency-review",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917222/job/162183225034"
+          },
+          {
+            "name": "Analyze (rust)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215776"
+          },
+          {
+            "name": "Analyze (python)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215683"
+          },
+          {
+            "name": "Analyze (javascript-typescript)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215639"
+          },
+          {
+            "name": "Analyze (actions)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/rcagent/actions/runs/52428912140/job/162183215320"
+          }
+        ],
+        "pending_dependent_gates": [
+          "Publish verified Python matrix coverage",
+          "validate (ubuntu-latest)"
+        ],
+        "browser": {
+          "run_id": 52428917286,
+          "job_id": 162183657678,
+          "url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286/job/162183657678",
+          "conclusion": "success",
+          "expected_and_passed": 519,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "executed_ref": "refs/pull/336/merge",
+          "executed_commit": "4f5427ec4c00acceaceed93d3cca9294cba0cc9b",
+          "executed_tree": "80462c7fe0cdb697727c643b930c4fdee630b16c",
+          "tree_equals_pr_head": true,
+          "artifact": {
+            "id": 18105709083,
+            "bytes": 70192842,
+            "uploader_reported_sha256": "86cb5dd62920a6f44b0c9545663333dbd219ea63d019861524d486924d0809be",
+            "downloaded": false
+          },
+          "evidence": "Decoded job log and GitHub commit metadata independently read by barrier_contract; coordinator check-run confirms success."
+        },
+        "status": "in_progress",
+        "quality_run_url": "https://github.com/edithatogo/rcagent/actions/runs/52428917276",
+        "browser_run_url": "https://github.com/edithatogo/rcagent/actions/runs/52428917286",
+        "acceptance": "New-head browser passed519 cases with matching executed tree. Final aggregate receiving remains pending at this cutoff."
+      }
+    ],
+    "readiness_observed_at_utc": "2026-12-29 02:10:54 UTC"
+  },
+  "recording_pr": {
+    "url": "https://github.com/edithatogo/rcagent/pull/337",
+    "prior_head": "8433f12e6fd5568d63ed58f4f5facad734850763",
+    "prior_head_state": "open draft, mergeable",
+    "prior_head_checks": {
+      "success": 21,
+      "skipped": 2,
+      "pending": 0,
+      "failed": 0
+    },
+    "prior_quality_run_url": "https://github.com/edithatogo/rcagent/actions/runs/52311095387",
+    "prior_browser_job_url": "https://github.com/edithatogo/rcagent/actions/runs/52311095083/job/161783859945",
+    "this_update_boundary": "This receipt is identified by its containing commit. Prior-head checks do not qualify this next receipt-update commit; it requires its own applicable receiving checks.",
+    "integration": {
+      "parents": [
+        "8433f12e6fd5568d63ed58f4f5facad734850763",
+        "ca9f5168495c86b457549d9cbc28ee1b1d24065b"
+      ],
+      "clean_merge_tree_before_receipt_overlay": "79675ebc31578e943ce007b31daab4f6ea37d99a",
+      "clean_merge_verified": true,
+      "navigation_overlay_preserves_master": true,
+      "reviewer": "rcagent_receiving",
+      "scope": "Normal current-master reconciliation, three navigation additions and two new dated receiving files; nine documentation paths against inspected master. Source inventory JSON unchanged.",
+      "checkout_boundary": "Unchanged Quality and Mermaid workflows use the default PR-event checkout. Old run results remain associated with their original head and event merge context; the new commit needs its own receiving checks."
+    }
+  },
+  "upstream": {
+    "bowtie": {
+      "url": "https://github.com/mermaid-js/mermaid/pull/9577",
+      "head_sha": "78ec258df5e6ba323a45c84e532cd20f3903edcc",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "metadata_observed_at_utc": "2026-12-29T01:56:27Z",
+      "metadata_updated_at": "2026-12-29T01:53:28Z",
+      "labels": [
+        "plugin: autoload",
+        "area: several",
+        "vetting: needs human"
+      ],
+      "check_run_counts": {
+        "success": 30,
+        "skipped": 7,
+        "neutral": 1
+      },
+      "required_ci_run": {
+        "id": 52309646485,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "commit_statuses": [
+        {
+          "context": "netlify/mermaid-js/deploy-preview",
+          "state": "success",
+          "description": "Deploy Preview ready!",
+          "url": "https://deploy-preview-9577--mermaid-js.netlify.app",
+          "updated_at": "2026-12-28T14:01:09Z"
+        },
+        {
+          "context": "argos/mermaid",
+          "state": "failure",
+          "description": "1 added, waiting for your decision",
+          "url": "https://app.argos-ci.com/mermaid/mermaid/builds/11385",
+          "updated_at": "2026-12-28T14:02:11Z"
+        }
+      ],
+      "inspected_argos": {
+        "build_url": "https://app.argos-ci.com/mermaid/mermaid/builds/11385",
+        "image_detail_url": "https://app.argos-ci.com/mermaid/mermaid/builds/11385/683806841",
+        "added": 1,
+        "changed": 0,
+        "unchanged": 1370,
+        "total": 1371,
+        "fixture": "e2e/diagrams/bowtie/pr-check/notification.mmd",
+        "natural_width": 2760,
+        "natural_height": 606,
+        "inspection": "Actual full-size image reviewed through Browser. The six typed boxes, full labels, title and connectors are legible with no visible clipping or overlap. Hazard context is above the top event; the threat/preventive and mitigative/consequence path order matches the pinned fixture.",
+        "explanation": "The sole addition is expected for the newly registered Bowtie type and notification fixture, which has no baseline image. No existing image changed.",
+        "visual_approval": "No approval or rejection performed; maintainer decision remains outstanding."
+      },
+      "readiness_rule": {
+        "source_url": "https://github.com/mermaid-js/mermaid/blob/78ec258df5e6ba323a45c84e532cd20f3903edcc/AGENTS.md",
+        "requirement": "Open the Argos build before ready, explain every changed or added image, and put the counts in the PR body. An unexplained difference is a bug. The instructions do not make prior maintainer image approval a prerequisite for readiness.",
+        "prior_draft_receipt_preserved": true
+      },
+      "human_vetting_label": "vetting: needs human",
+      "human_vetting_disposition": "Current upstream human-vetting state is retained. Ready status does not resolve it or establish maintainer acceptance.",
+      "remaining_image_scope": {
+        "nightly": [
+          "bowtie/nightly-check/independent-paths.mmd",
+          "bowtie/nightly-check/label-syntax.mmd",
+          "bowtie/nightly-check/label-syntax-compat.mmd"
+        ],
+        "hosted_image_evidence_found": false,
+        "theme_gallery_has_bowtie": false,
+        "bounded_additional_run_executed": false
+      },
+      "attribution_and_scope": "Maintainer decisions remain outstanding; Apache notices preserved, no relicensing or release inferred."
+    },
+    "listing": {
+      "url": "https://github.com/mermaid-js/mermaid/pull/9576",
+      "head_sha": "075d589df8ade82c2d1591198bf044a769e9ef9c",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "check_run_counts": {
+        "skipped": 14,
+        "success": 18,
+        "neutral": 1
+      },
+      "statuses": [
+        {
+          "context": "argos/mermaid",
+          "state": "success",
+          "description": "Build skipped"
+        },
+        {
+          "context": "netlify/mermaid-js/deploy-preview",
+          "state": "success",
+          "description": "Deploy Preview ready!"
+        }
+      ],
+      "review": "github-actions[bot] APPROVED at the exact head, with 0 red and 0 yellow findings; no human review observed.",
+      "review_url": "https://github.com/mermaid-js/mermaid/pull/9576#pullrequestreview-6530789888"
+    },
+    "authors": [
+      {
+        "url": "https://github.com/bsydow/mermaid/pull/2",
+        "head_sha": "7987e4edac91d6d5f33a6080f9d17690159b7a2d",
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "checks": 0,
+        "reviews": 0,
+        "comments": 0,
+        "prior_local_qualification": {
+          "passed": 39,
+          "suite": "actual locked parser tests"
+        },
+        "qualification_boundary": "Retain prior local prepare failure and full-build/typecheck limits. No new tests were run for this receiving record."
+      },
+      {
+        "url": "https://github.com/filipsajdak/mermaid/pull/3",
+        "head_sha": "e73b6b9237784553d6dd6b712acf31858b147e6d",
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "checks": 0,
+        "reviews": 0,
+        "comments": 0,
+        "prior_local_qualification": {
+          "passed": 146,
+          "suite": "actual locked helper/database/parser tests"
+        },
+        "qualification_boundary": "Retain prior local prepare failure and full-build/typecheck limits. No new tests were run for this receiving record."
+      }
+    ]
+  },
+  "barrier_assurance_increment": {
+    "id": "A1",
+    "owner_leaf": "IR06",
+    "owner_issues": [
+      "https://github.com/edithatogo/rcagent/issues/168",
+      "https://github.com/edithatogo/rcagent/issues/169"
+    ],
+    "status": "published_pending_receiving",
+    "scope": "Companion formatter over existing canonical barrier bindings in an isolated worktree; no new diagram engine or canonical barrier identity.",
+    "qualification": "The bounded formatter passed local execution and three-role source review. Fresh hosted receiving remains pending at the publication observation; no browser, real-case, clinical or operational qualification is inferred.",
+    "pr_url": "https://github.com/edithatogo/rcagent/pull/340",
+    "head_sha": "d0c7792641d48cfbc8e438c0ce4ac083a03369b6",
+    "tree_sha": "2554be2a7d711cdd57e1b65fdef07b5dd40cb755",
+    "base_commit": "ca9f5168495c86b457549d9cbc28ee1b1d24065b",
+    "branch": "feat/ir06-barrier-assurance-20261229",
+    "draft": true,
+    "merged": false,
+    "published_observed_at_utc": "2026-12-29 02:05:04 UTC",
+    "source_upload_verified": true,
+    "files": [
+      {
+        "path": "tools/investigation_barrier_assurance.py",
+        "git_blob": "31dda5732b5f17eaf208a373435cef99f1988203",
+        "sha256": "190a21232f2a912e81a3253189d42513ca0c7971ca4d3caa89e9e89d9ea79b32",
+        "bytes": 14672
+      },
+      {
+        "path": "tests/test_investigation_barrier_assurance.py",
+        "git_blob": "7ea8d9e192edd8cc1c7032e173a821887c212068",
+        "sha256": "5971af04ba28532c50ef5400cdfd764f07e2b5722c738d66281c34730b565fbb",
+        "bytes": 14129
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/ir06-barrier-assurance-20261229.md",
+        "git_blob": "128b67e9833314abbaa077e16218336a3f7422bb",
+        "sha256": "58c936dae017ceefc40d208e0cf406228ed9b3dd1fada1aac7026d2ce5d44438",
+        "bytes": 10191
+      },
+      {
+        "path": "packages/mermaid-investigation-diagrams/examples/barrier-assurance-sre.md",
+        "git_blob": "e9b1f019e1ec5a1f67e9f2a4cae4801f8653f70a",
+        "sha256": "c9f9fc8863b54bbd864f91d338e5b3087c1fdad6fac13a49670247c644b0eb5c",
+        "bytes": 34183
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/plan.md",
+        "git_blob": "886757117c958b8a599b28d56bf7fece5aa606db",
+        "sha256": "348e6901b8e4e9f389eda29dd2e643d439f20a3f78e41beb2f14114eac507782",
+        "bytes": 8573
+      }
+    ],
+    "review_panel": {
+      "reviewer_class": "agent panel",
+      "model_revision": "not exposed",
+      "source_scope": "Four files in freeze-manifest.json; coordinator plan records the completed checkpoint.",
+      "roles": [
+        {
+          "role": "acceptance",
+          "agent": "/root",
+          "result": "no blocker",
+          "scope": "Existing replay, usable selected evidence table, source preservation and bounded contract; visibility finding resolved."
+        },
+        {
+          "role": "evidence_integrity",
+          "agent": "/root/upstream_receiving",
+          "result": "no blocker",
+          "scope": "All four identities, unchanged fixture, exact source appendix, selected statements and fingerprints."
+        },
+        {
+          "role": "safety_privacy",
+          "agent": "/root/rcagent_receiving",
+          "result": "no blocker",
+          "scope": "Existing synthetic/local admission, separate supplied states, missing fields, full literal context and bounded stdout-only formatter."
+        }
+      ],
+      "correlated_error_limit": "Reviewers share context and tools; no independent human, clinical or operational approval is claimed."
+    },
+    "local_validation": {
+      "passed": 33,
+      "failed": 0,
+      "ruff_check": "passed",
+      "ruff_format": "passed",
+      "ty": "passed",
+      "basedpyright": {
+        "errors": 0,
+        "warnings": 0,
+        "notes": 0
+      },
+      "example_matches_unchanged_fixture": true
+    },
+    "source_fixture": {
+      "path": "packages/mermaid-investigation-diagrams/examples/canonical/bowtie_sre.json",
+      "bytes": 141497,
+      "sha256": "154e292eb00ef8b5a861665133ee5acc864d2678427bbc62b6ff72e904f838b1",
+      "git_blob": "85e4e778c65bde14d200bfc59618fba0d40d775b"
+    },
+    "freeze_manifest_sha256": "12ac55ee07637e61ae727a5208c1ba5fb21cf1e7a7416049ecbc1f9fe8c14549"
+  },
+  "proposal_receiving_updates": [
+    {
+      "url": "https://github.com/mermaid-js/mermaid/issues/8839",
+      "updated_at_utc": "2026-12-29T01:58:58Z",
+      "scope": "Dated ready-state, CI, image-count and human-vetting receipt; original proposal history preserved."
+    },
+    {
+      "url": "https://github.com/mermaid-js/mermaid/issues/8841",
+      "updated_at_utc": "2026-12-29T01:59:00Z",
+      "scope": "Dated ready-state, CI, image-count and human-vetting receipt; original proposal history preserved."
+    }
+  ],
+  "remaining_scope": {
+    "external_v12_types": 12,
+    "native_bowtie_submitted": 1,
+    "native_bowtie_accepted": 0,
+    "other_native_ports": 9,
+    "other_native_types": [
+      "Fault Tree",
+      "Event Tree",
+      "Causal Loop",
+      "XmR",
+      "FRAM",
+      "AcciMap",
+      "STAMP",
+      "Swiss Cheese",
+      "SEIPS"
+    ],
+    "existing_author_migrations": [
+      "Domain Storytelling",
+      "BPMN"
+    ],
+    "clinical_qualification_claimed": false,
+    "release_claimed": false,
+    "real_cases_processed": 0,
+    "model_runs": 0
+  }
+}

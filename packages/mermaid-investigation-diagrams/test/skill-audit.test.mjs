@@ -339,9 +339,9 @@ test('successful command drains its complete large final stdout before retaining
 function syntheticBrowserReceipt() {
   // Receipt-reader fixture only: these declared counts are not browser execution evidence.
   return Buffer.from(JSON.stringify({
-    stats: { expected: 402, skipped: 0, unexpected: 0, flaky: 0 }, errors: [],
+    stats: { expected: 519, skipped: 0, unexpected: 0, flaky: 0 }, errors: [],
     suites: [{ title: 'Synthetic receipt validation fixture; no browser execution',
-      specs: Array.from({ length: 402 }, (_, index) => ({ title: `synthetic case ${index}`, ok: true,
+      specs: Array.from({ length: 519 }, (_, index) => ({ title: `synthetic case ${index}`, ok: true,
         tests: [{ projectName: ['chromium-wide','chromium-narrow','chromium-css-zoom-200'][index % 3],
           status: 'expected', results: [{ status: 'passed', attachments: index === 0
           ? [{ name: 'synthetic-padding', contentType: 'application/octet-stream', body: 'U1lOVEhFVElD'.repeat(786432) }]
@@ -364,7 +364,7 @@ test('browser report size: synthetic receipt over 8 MiB validates and retains ex
   assert.ok(bytes.length > 8 * 1024 * 1024 && bytes.length < 32 * 1024 * 1024);
   writeFileSync(filename, bytes);
   const evidence = validateGateEvidence(root, output, { id: 'browser_execution' });
-  assert.deepEqual(evidence.counts, { expected: 402, skipped: 0, unexpected: 0, flaky: 0 });
+  assert.deepEqual(evidence.counts, { expected: 519, skipped: 0, unexpected: 0, flaky: 0 });
   assert.equal(evidence.artifacts[0].bytes, bytes.length);
   assert.equal(evidence.artifacts[0].sha256, sha256(bytes));
   assert.deepEqual(readFileSync(path.join(output, 'browser-results.json')), bytes);
@@ -377,7 +377,7 @@ test('browser receipt rejects a partial matrix or hidden non-passing result even
   first.results[0].attachments = [];
   const reject = () => {
     writeFileSync(filename, JSON.stringify(report));
-    assert.throws(() => validateGateEvidence(root, output, { id: 'browser_execution' }), /134 passing cases/u);
+    assert.throws(() => validateGateEvidence(root, output, { id: 'browser_execution' }), /173 passing cases/u);
   };
   first.projectName = 'chromium-narrow';
   reject();
