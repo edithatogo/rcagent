@@ -1,5 +1,40 @@
 # Frontier assurance implementation plan
 
+## Current conformance transport maintenance — 29 December 2026
+
+FAW04 maintenance / [#125](https://github.com/edithatogo/rcagent/issues/125)
+owns the [bounded authentication repair](./conformance-auth-20261229.md).
+On master `28a710b21b0e7782e4d9eec4018178c931ff5ef0`, the pinned official
+validator and complete project profile passed, while the unauthenticated live
+GitHub lookup returned HTTP 403 with a rate-limit message. The receipt correctly
+retains `current_conformance: false`; this availability failure also appears in
+earlier retained receiving records.
+
+The repair uses the workflow's existing read-only job token only for the fixed
+HTTPS GitHub API requests. It preserves the pinned revision, mandatory live
+drift result, explicit unavailable/offline states and every acceptance threshold.
+The scoped source, synthetic request-contract cases and validation are recorded
+in the maintenance contract. The initial failed receiving artifact remains
+historical evidence; a successful local request test cannot replace live CI.
+
+The frozen source passed 68 focused drift/runner cases, Ruff check/format, ty
+and strict basedpyright with zero diagnostics. The preceding 10 failed / 58
+passed new-contract run remains preserved. Validation manifest SHA-256:
+`0970dddcefccf459aa9ef2a7e878b246ff8eae4135c2e149501f24204be97da2`.
+Independent transport/source review matched the five-file freeze and found no
+blocking finding. The contract records local execution; publication, hosted
+conformance and receiving-master observations remain later events.
+
+- [ ] Observe the repaired revision's actual hosted conformance receipt and
+  unchanged required checks, then complete ordinary protected receiving.
+- [ ] Confirm the receiving master with its own receipt before describing live
+  current conformance as restored.
+
+This maintenance leaf leaves the archived Track 00 conformance contract and
+all scientific, model and clinical qualification decisions intact. The
+concurrent IR05 change-analysis companion has its own Track 18 source and PR.
+See [#341](https://github.com/edithatogo/rcagent/pull/341) for that separate view.
+
 ## Current Codecov receiving result and branch alignment — 18 December 2026
 
 - [x] Receive PR #285 through the ordinary protected merge at
