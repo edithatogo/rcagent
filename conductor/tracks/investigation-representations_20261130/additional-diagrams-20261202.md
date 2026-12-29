@@ -3,6 +3,17 @@
 Assessment date: **2 December 2026, Australia/Brisbane**. Source inspected:
 `e7457040a0ad3bc63e7ee6fd16c07ceb856ad024`.
 
+## Current follow-up — 28 December 2026
+
+The original assessment below is retained as a dated record. Evidence-to-action,
+partial-order/decision-time and scale-separated FMEA/HFMEA adapters are now
+implemented in the bounded synthetic scope received through PRs #299, #319/#312
+and #332. They are extension and qualification opportunities, not missing
+replacement engines. See [the current improvement assessment](./diagram-improvements-20261228.md)
+for the remaining gaps and [the upstream submission record](./upstream-submissions-20261228.md)
+for the separate native-integration status. Historical runtime versions and
+acceptance limits below remain unchanged.
+
 ## Status and recommendation
 
 These are **ranked proposals**, not delivered capabilities or new implementation

@@ -36,7 +36,7 @@ the resulting model receives the semantic and text checks.
 The independent renderer and connector routing in `../renderer.ts` and
 `../routing.ts` do not import or copy the upstream renderer, layout pipeline or
 private Mermaid APIs. `chevrotain` is an explicit runtime dependency pinned to
-13.2.0, rather than an undeclared transitive dependency.
+13.6.0, rather than an undeclared transitive dependency.
 
 This compatibility extraction should be reviewed and removed once a released
 Mermaid BPMN implementation covers the documented supported subset. It is not a
