@@ -92,9 +92,7 @@ def _require_optional_text(value: str | None, name: str) -> str | None:
     return _require_text(value, name)
 
 
-def _require_probability(value: object, name: str, *, allow_none: bool) -> float | None:
-    if value is None and allow_none:
-        return None
+def _require_probability(value: object, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} must be a finite number in [0.0, 1.0]")
     numeric = float(value)
@@ -190,10 +188,13 @@ def _evaluate_candidates(
             )
             continue
 
-        prob = _require_probability(
-            candidate.found_probability,
-            f"candidate.{cid}.found_probability",
-            allow_none=True,
+        prob = (
+            None
+            if candidate.found_probability is None
+            else _require_probability(
+                candidate.found_probability,
+                f"candidate.{cid}.found_probability",
+            )
         )
         threshold = _require_threshold(candidate.threshold, f"candidate.{cid}.threshold")
         value = _validate_candidate_value(candidate.kind, candidate.value, cid)
@@ -289,15 +290,10 @@ def _evaluate_rubrics(
         if len(rubric.probabilities) != len(labels):
             raise ValueError(f"rubric.{rid}.probabilities length must match labels length")
 
-        probs: list[float] = []
-        for idx, raw_prob in enumerate(rubric.probabilities):
-            checked = _require_probability(
-                raw_prob,
-                f"rubric.{rid}.probabilities[{idx}]",
-                allow_none=False,
-            )
-            assert checked is not None
-            probs.append(checked)
+        probs = [
+            _require_probability(raw_prob, f"rubric.{rid}.probabilities[{idx}]")
+            for idx, raw_prob in enumerate(rubric.probabilities)
+        ]
 
         if not math.isclose(sum(probs), 1.0, abs_tol=PROBABILITY_TOLERANCE):
             raise ValueError(f"rubric.{rid}.probabilities must sum to 1.0")
