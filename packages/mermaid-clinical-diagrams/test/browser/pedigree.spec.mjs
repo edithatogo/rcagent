@@ -145,7 +145,17 @@ for (const theme of ['default', 'dark']) test(`maximum-length identifier retains
     };
   }));
   expect(observed.map(person => person.id).sort()).toEqual(['CHILD', id].sort());
-  expect(observed.find(person => person.id === id).labels.some(label => label.value === id)).toBe(true);
+  const identityLines = [];
+  let visibleId = '';
+  for (const label of observed.find(person => person.id === id).labels) {
+    if (visibleId.length >= id.length) break;
+    identityLines.push(label.value);
+    visibleId += label.value;
+  }
+  // A long identity is deliberately wrapped. Every character must remain visible
+  // in source order, and each actual rendered line must still fit its column.
+  expect(identityLines.length).toBeGreaterThan(1);
+  expect(visibleId).toBe(id);
   for (const person of observed) for (const label of person.labels) {
     expect(label.left).toBeGreaterThanOrEqual(-101); expect(label.right).toBeLessThanOrEqual(101); expect(label.height).toBeGreaterThan(0);
   }

@@ -4,7 +4,7 @@
 **Owning leaf:** CM01 in Track 18.  
 **Canonical issue:** [rcagent #162](https://github.com/edithatogo/rcagent/issues/162).  
 **Starting source:** [`2d15f86719b2380e748a62875e752c988450f5bf`](https://github.com/edithatogo/rcagent/commit/2d15f86719b2380e748a62875e752c988450f5bf), received through [foundation PR #352](https://github.com/edithatogo/rcagent/pull/352).  
-**Candidate branch:** `feat/mermaid-pedigree-plugin-20261231`.  
+**Candidate branch:** `feat/mermaid-pedigree-plugin-20261231`, [PR #355](https://github.com/edithatogo/rcagent/pull/355).  
 **State at preparation:** implemented candidate; final source-bound local checks, hosted qualification and receiving are recorded separately below.
 
 ## Authority and ownership
@@ -164,6 +164,23 @@ Final PR, run, artifact, source-digest and merge identities must be added from
 actual GitHub results. An implemented file, successful inventory or locally
 rendered SVG cannot populate those fields by inference. Earlier receipts keep
 their original source, command and result identities.
+
+## First native hosted attempt
+
+[Run 52975667031](https://github.com/edithatogo/rcagent/actions/runs/52975667031)
+tested candidate `ec0a9aef75e2dfc7766217e4009652d088297854` through native
+PR merge `c90f8d3b9ef4bcc8324b4471b4eed84bf30d54a2`. Both commits have tree
+`8a54bfd1e38c57e6563c7d069b42efa911bfb227`. The hosted Node job passed
+167 tests and produced all ten native SVGs without warnings; the manifest
+source digest is `8d7d81f706d33112bb1966d869664e97af3630e9829673dccfeb97316fa121b2`.
+
+The first browser attempt passed 42 of 48 cases. Six failures were the same
+maximum-length-identifier assertion across themes and viewport projects: the
+test expected one text element although the implementation deliberately wraps
+the identifier into three lines. The correction verifies every character in
+source order across those lines, while preserving each actual browser text
+bounding-box assertion. This failed attempt remains evidence; a subsequent
+successful exact-source hosted run is required before acceptance.
 
 ## Remaining programme scope
 
