@@ -414,10 +414,10 @@
   },
   "mermaid_conductor_workspace": {
     "requested_client_date": "2026-12-31",
-    "status": "installed_receiving_verified",
+    "status": "installed_infrastructure_qualified",
     "path": ".agents/workspaces/mermaid-conductor",
     "remote": "https://github.com/edithatogo/mermaid.git",
-    "commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+    "commit": "59baaad3910778091ea6f05c932940df7a129e67",
     "original_overlay_commit": "106c7227e9cec62bf9dd0b83e92bcfe063bc0a13",
     "context": "./mermaid-conductor-workspace-20261231.md",
     "record": "./mermaid-conductor-workspace-20261231.json",
@@ -426,15 +426,49 @@
     "existing_external_diagram_profile_unchanged": true,
     "production_diagram_acceptance": "not_established",
     "branch": "conductor/mermaid-plan-20261231",
-    "catalogue_sha256": "652bc815d659597823881a166f792fb8e6ec7dca824d9fc807c91240593529bc",
+    "catalogue_sha256": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4",
     "acceptance_directory": ".agents/workspaces/mermaid-conductor/conductor/acceptance/20261231",
     "receiving_receipt": "./mermaid-conductor-receiving-20261231/receipt.json",
     "installed_doctor": "pass",
     "t01_04": "pass",
     "local_passing_task_count": 25,
-    "hosted_mermaid_acceptance": "in_progress_at_publication_checkpoint",
-    "hosted_rcagent_receiving": "pending_pull_request_checks",
-    "commit_role": "current_gitlink_with_observed_local_receiving",
-    "receiving_workflow": ".github/workflows/mermaid-conductor-workspace.yml"
+    "hosted_mermaid_acceptance": "pass",
+    "hosted_rcagent_receiving": "required_current_pr_head_check",
+    "commit_role": "current_gitlink_with_hosted_infrastructure_qualification_and_local_receiving",
+    "receiving_workflow": ".github/workflows/mermaid-conductor-workspace.yml",
+    "tree": "bc06468ad85255ab4834004a2f2f3b400799f0a0",
+    "local_implementation_checkpoint_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+    "previous_receiving_receipt": "./mermaid-conductor-receiving-20261231/previous/0bc01776347881aeb676cdcae65990bca40575bd/receipt.json",
+    "prior_hosted_receiving": "./mermaid-conductor-receiving-20261231/hosted/52968529432/installation.json",
+    "hosted_mermaid_run": 52976203004,
+    "hosted_mermaid_run_url": "https://github.com/edithatogo/mermaid/actions/runs/52976203004",
+    "hosted_qualified_task_count": 30,
+    "installed_applicable_task_count": 39,
+    "hosted_harness_passed": 88,
+    "hosted_harness_skipped": 0,
+    "hosted_evidence": "./mermaid-conductor-hosted-20261231/52976203004/README.md",
+    "upstream_unit_workflow": "pass",
+    "upstream_unit_run": 52976203017,
+    "lint_workflow": "pass",
+    "lint_run": 52976203007,
+    "receiving_pull_request": "https://github.com/edithatogo/rcagent/pull/353",
+    "remaining_production_task_ids": [
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-09",
+      "T03-10"
+    ],
+    "remaining_provider_task_ids": [
+      "T04-07",
+      "T04-08",
+      "T04-09"
+    ],
+    "overlay_only_task_ids": [
+      "T04-10",
+      "T04-11",
+      "T04-12"
+    ]
   }
 }

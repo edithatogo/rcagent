@@ -8,8 +8,12 @@ to Track 18's existing repository engineering scope and catalogue
 [#162](https://github.com/edithatogo/rcagent/issues/162). It carries the original
 monorepo plan alongside the existing rcagent diagram profile.
 
-The inspected rcagent base is
-`29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068`. The current authorisation covers
+The original inspected rcagent base was
+`29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068`. This integration also preserves
+the clinical programme and pedigree foundation from master
+`2d15f86719b2380e748a62875e752c988450f5bf` (PR #352), including the concurrent
+PR-branch merge `482b5379bdad962cff042663ae71e5816865dbb9`.
+The current authorisation covers
 the requested submodule integration, implementation, verification and bounded
 rework. Existing release, private-data, provider and accountable-authority
 boundaries remain applicable. No model execution is required to install the
@@ -26,7 +30,7 @@ The separately versioned workspace is a real Git submodule at
 `.agents/workspaces/mermaid-conductor`, using the owner's existing
 [`edithatogo/mermaid`](https://github.com/edithatogo/mermaid) fork. The published
 workspace revision at the recorded receiving checkpoint is
-[`356c24b51a60ecf613c4005831618efa8d7b3bda`](https://github.com/edithatogo/mermaid/commit/356c24b51a60ecf613c4005831618efa8d7b3bda)
+[`59baaad3910778091ea6f05c932940df7a129e67`](https://github.com/edithatogo/mermaid/commit/59baaad3910778091ea6f05c932940df7a129e67)
 on `conductor/mermaid-plan-20261231`. The Gitlink pins that revision. The
 [receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json) records a
 clean rcagent submodule checkout, its installed doctor and fresh T01-01–04 passes.
@@ -75,20 +79,105 @@ milestone, T01-04, passed in the authentic Mermaid implementation checkout.
 A passing installed doctor and current T01-04 receipt establish that milestone;
 fixture bootstrap tests or the rcagent root Conductor submodule do not.
 
-## Recorded implementation and remaining work
+## Qualified installed infrastructure
 
-The [workspace acceptance record](../../../.agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/README.md)
-retains **25 current local passing task receipts**. Its
-[machine summary](../../../.agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/acceptance.json),
-[freshness check](../../../.agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/task-status.json),
-[installed doctor](../../../.agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/installed-doctor.json)
+The final pinned workspace passed all three triggered workflows at
+`59baaad3910778091ea6f05c932940df7a129e67`:
+
+| Qualification | Observed result | Source-bound evidence |
+| --- | --- | --- |
+| Installed task contracts | All 30 infrastructure tasks passed, including the final receipt-freshness check | [Acceptance run 52976203004](https://github.com/edithatogo/mermaid/actions/runs/52976203004) |
+| Full isolated harness with actual Chromium | 88 tests passed; zero failed, skipped or todo cases | [Actual harness report](./mermaid-conductor-hosted-20261231/52976203004/runner-evidence/harness-tests.json) |
+| Installer and provenance regressions | 57 Python tests and 9 independent Node tests passed | [Retained runner evidence](./mermaid-conductor-hosted-20261231/52976203004/README.md) |
+| Mermaid release build and built-package types | Passed | Acceptance run 52976203004 |
+| Upstream unit suite, California-timezone Gantt and out-of-tree TypeScript build | All required test/build steps passed; the branch-conditioned Codecov upload was skipped | [Unit run 52976203017](https://github.com/edithatogo/mermaid/actions/runs/52976203017) |
+| Full lint, schema synchronization, circular dependencies, docs and Docker lint | Passed | [Lint run 52976203007](https://github.com/edithatogo/mermaid/actions/runs/52976203007) |
+
+The [archived acceptance record](./mermaid-conductor-hosted-20261231/52976203004/runner-evidence/acceptance.json)
+and [workflow/job observations](./mermaid-conductor-hosted-20261231/52976203004/workflow-jobs.json)
+identify this exact source commit. All 84 artifact members are retained, with
+original member hashes and reversible log envelopes. The archive is recorded
+in rcagent so retaining the final result does not change the qualified Mermaid
+source. The current catalogue SHA-256 is
+`0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4`.
+
+| Current installed profile | Task IDs | Count |
+| --- | --- | --- |
+| Qualified context and installation | T01-01–08 | 8 |
+| Qualified grammar infrastructure | T02-01–08 | 8 |
+| Qualified geometry and quality infrastructure | T03-01–08 | 8 |
+| Qualified task and orchestration infrastructure | T04-01–06 | 6 |
+| Production diagram implementation and qualification remain open | T02-09–12, T03-09–10 | 6 |
+| Provider preflight, synthesis and archive sequence remain open | T04-07–09 | 3 |
+| Portable-overlay-only contracts; not applicable to this installed checkout | T04-10–12 | 3 |
+
+The original plan still contains 42 tasks: 39 apply to the installed profile,
+30 are qualified and 9 remain open. These infrastructure and synthetic-fixture
+passes do not establish production diagram acceptance or provider-backed
+synthesis. The broader rcagent clinical/pedigree programme retains its own
+owners, contracts and acceptance gates.
+
+The production chain needs a concrete target language, semantic expectations
+and independent examples. The workspace's `carepath` specification is an
+example; its production directory, validation manifest and target build
+snapshots do not exist at this pin. Begin the owning track and capture a
+pristine baseline before production edits. T03-10's task paths and the
+orchestrator's generated track paths must refer to that same real track.
+
+The provider sequence additionally needs an explicitly selected worker or
+provider/model configuration. Preflight checks configuration and a real
+browser probe; it does not authenticate or call the provider. For this source
+revision, preflight reads `CHROMIUM_EXECUTABLE_PATH`, while the browser gates
+read `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` or Playwright's managed browser.
+Set both variables to the same compatible binary when configuring that run.
+The production verifier inspects retained outputs; passing it alone is not
+evidence that synthesis was executed. These next-run requirements leave the
+current infrastructure qualification unchanged.
+
+### Integration repairs included in the qualified source
+
+The workspace validates authentic Git objects and pinned sources, binds context
+and receipts to declared file content, and preserves task progress only when
+the complete contract is unchanged. The browser runtime uses a native module
+loader that cannot capture Vitest's private transform helpers. The isolated
+Node/Chromium harness has a typed lint project and its own test environment;
+the upstream JSDOM runner no longer rediscovers those seven harness files.
+The dedicated acceptance workflow covers the same push, PR and merge-group
+events as upstream unit testing.
+
+The task-summary parser now ignores ANSI colour escapes only in its admission
+view, preserves the raw process streams and requires positive test-level
+counts. Failed, skipped, pending and todo cases still reject admission.
+Regression tests cover these repairs. Test thresholds, assertions, case counts
+and production acceptance gates were not relaxed.
+
+### rcagent receiving
+
+The [local receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json)
+passes the exact final Gitlink, nested official Conductor pin, clean workspace,
+installed doctor and fresh T01-01–04 prerequisite chain. These are fresh runtime
+receipts from the receiving checkout. The 30-task hosted result belongs to the
+identified Mermaid CI checkout and is archived evidence.
+
+[PR #353](https://github.com/edithatogo/rcagent/pull/353) is the authority for the
+published rcagent head and actual protected receiving. Its **Pinned workspace
+installation and T01-04** check must pass on the current head, alongside the
+repository's required checks, before merge. A prior rcagent receiving run is
+not proof for the final head. Existing rcagent package code, the clinical
+programme and the existing diagram workflow are preserved from the integrated
+master revision.
+
+## Historical local checkpoints and hosted attempts
+
+The [workspace acceptance record](https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/README.md)
+retains the recorded **25 passing local task receipts**. Its
+[machine summary](https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/acceptance.json),
+[freshness check](https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/task-status.json),
+[installed doctor](https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/installed-doctor.json)
 and individual `task-receipts/` belong to the genuine implementation checkout.
 They are archived evidence; a receiving checkout must produce its own runtime
-receipts. The separate [rcagent receiving record](./mermaid-conductor-receiving-20261231/receipt.json)
-now verifies the exact Gitlink, nested official Conductor pin, clean workspace,
-installed doctor and fresh T01-01–04 prerequisite chain. It does not rerun all
-25 implementation-checkpoint tasks. Full Mermaid hosted acceptance and
-rcagent's hosted receiving checks remain pending.
+receipts. This table preserves the earlier local result and does not replace
+the final 30-task hosted qualification above.
 
 | Status at the recorded local checkpoint | Task IDs | Count |
 | --- | --- | --- |
@@ -105,11 +194,12 @@ rcagent's hosted receiving checks remain pending.
 
 T02-05 recorded a valid parse taking **25.153 ms** against the unchanged
 exclusive **15 ms** limit. A separate successful diagnostic run does not replace
-that failed receipt; T02-06 remains blocked. Three browser tasks remain pending,
-and the local harness's three skipped browser cases do not count as passes.
-The current catalogue SHA-256 is
-`652bc815d659597823881a166f792fb8e6ec7dca824d9fc807c91240593529bc`;
-the recovered bundle's older catalogue hash remains separately recorded.
+that failed receipt. T02-06 was blocked and three browser tasks were pending
+at that checkpoint; the local harness's three skipped browser cases did not
+count as passes. Later hosted runs passed those contracts without changing
+the latency limit. The historical timing failure remains evidence of variation
+in the local environment, not a universal latency guarantee. The recovered
+bundle's older catalogue hash remains separately recorded.
 
 The initial hosted attempt
 [52967336400](https://github.com/edithatogo/mermaid/actions/runs/52967336400)
@@ -122,7 +212,17 @@ started a job but failed package-manager setup before tests: `pnpm/action-setup`
 rejected an explicit version alongside the integrity-suffixed `packageManager`
 pin. The current workspace removes the redundant input and asserts pnpm 10.30.3.
 [Run 52968156448](https://github.com/edithatogo/mermaid/actions/runs/52968156448)
-is the subsequent actual hosted attempt; its result remains a separate checkpoint.
+executed real Chromium and exposed the transformed-import defect: 80 of 83
+harness tests passed. After repair,
+[run 52972844172](https://github.com/edithatogo/mermaid/actions/runs/52972844172)
+passed all 88 harness tests and 27 task contracts, but the ANSI-summary admission
+defect rejected T03-06 and blocked its two dependants. After that repair,
+[run 52974357258](https://github.com/edithatogo/mermaid/actions/runs/52974357258)
+passed all 30 contracts; its separate upstream unit workflow exposed the
+incorrect JSDOM discovery of the isolated harness. The final pinned source
+fixes that environment boundary and passes all three workflows above.
+Each failure remains in the workspace's
+`conductor/acceptance/20261231/hosted-attempts.json` and retained evidence.
 
 ## Initialise and inspect
 
@@ -213,3 +313,15 @@ To roll back, revert the bounded rcagent Gitlink/navigation increment and, if
 needed, the isolated Mermaid workspace commits. Preserve the original bundle,
 prior receipts and existing contribution branches. Never remove a local
 submodule directory until its uncommitted work has been checked and preserved.
+
+### Receiving pin refresh
+
+The [source evidence history](https://github.com/edithatogo/mermaid/tree/59baaad3910778091ea6f05c932940df7a129e67/conductor/acceptance/20261231)
+is retained inside the pinned source. The final pin's
+[successful hosted qualification](./mermaid-conductor-hosted-20261231/52976203004/README.md)
+is archived here in rcagent. The
+[previous local receiving record](./mermaid-conductor-receiving-20261231/previous/0bc01776347881aeb676cdcae65990bca40575bd/receipt.json)
+remains bound to `0bc01776347881aeb676cdcae65990bca40575bd`, and the
+[prior hosted receiving result](./mermaid-conductor-receiving-20261231/hosted/52968529432/installation.json)
+remains bound to `356c24b51a60ecf613c4005831618efa8d7b3bda`. Neither is
+relabelled as a hosted rcagent result for the current PR head.

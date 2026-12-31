@@ -31,11 +31,6 @@ its lockfile. Use the original **Mermaid-monorepo profile** only in a separately
 verified upstream checkout with the companion harness. Read [provenance and
 profile differences](references/provenance.md) before transferring evidence.
 
-The optional `packages/mermaid-clinical-diagrams` increment is presently a
-**model/validator foundation**, with no Mermaid registration or renderer. Its
-future v13 target must have an independently checked runtime contract; the
-existing v12.4.1 package's tests do not establish v13 compatibility.
-
 The complete original plan is carried by the separate
 `.agents/workspaces/mermaid-conductor` submodule. Follow the
 [workspace integration record](../../conductor/tracks/investigation-representations_20261130/mermaid-conductor-workspace-20261231.md)
@@ -45,6 +40,11 @@ audit commands below continue to target the rcagent external-diagram package.
 The workspace's `conductor/acceptance/20261231/` retains the original-profile
 implementation results and unresolved gates. Read the integration record for
 the exact remote pin and receiving status before resuming either profile.
+
+The optional `packages/mermaid-clinical-diagrams` increment is presently a
+**model/validator foundation**, with no Mermaid registration or renderer. Its
+future v13 target must have an independently checked runtime contract; the
+existing v12.4.1 package's tests do not establish v13 compatibility.
 
 ## Hydrate a bounded context
 

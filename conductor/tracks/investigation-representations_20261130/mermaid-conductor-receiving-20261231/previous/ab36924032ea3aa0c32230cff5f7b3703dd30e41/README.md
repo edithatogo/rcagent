@@ -22,6 +22,8 @@ local harness results and the hosted browser/build workflow retain their own
 scope and source identities; this check does not claim a new diagram, provider
 execution or production acceptance.
 
-See the [integration record](../mermaid-conductor-workspace-20261231.md) for
+See the [integration record](../../../mermaid-conductor-workspace-20261231.md) for
 the complete 42-task mapping and the pinned workspace's
 `conductor/acceptance/20261231/README.md` for the implementation checkpoint.
+
+The integration link was adjusted after archival; receipt and process evidence bytes are unchanged.

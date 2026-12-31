@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T04-01",
+  "taskDigest": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+  "at": "2026-12-31T13:54:12.032567+00:00",
+  "status": "pass",
+  "inputs": {
+    "conductor/task-catalog.json": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4"
+  },
+  "reads": {
+    "conductor/task-catalog.json": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4"
+  },
+  "outputs": {
+    "conductor/task-catalog.json": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4",
+    "scripts/conductor-task.py": "d164daea1346c18b2927e09a1af69e43bdde88197e91b1cfdb15b17190cbaf60"
+  },
+  "testFirstRun": {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_conductor_tasks.py",
+      "-k",
+      "test_rejects_cyclic_task_dependencies",
+      "-v"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "test_rejects_cyclic_task_dependencies (test_conductor_tasks.TaskExecutorTests.test_rejects_cyclic_task_dependencies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.057s\n\nOK\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/conductor-task.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"schemaVersion\": 1, \"status\": \"valid\", \"tasks\": 42}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

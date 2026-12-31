@@ -2,7 +2,7 @@
 
 The actual rcagent submodule at `.agents/workspaces/mermaid-conductor` passed
 the installed doctor and the full T01-01–T01-04 installation prerequisite chain
-after a fresh recursive checkout from the declared remote.
+after verifying the caller-staged published commit and its recursive checkout.
 
 The [receipt](receipt.json) identifies the source commit, Git tree, catalogue
 hash, mode-160000 Gitlink, stored origin and nested official Conductor pin.
@@ -25,3 +25,9 @@ execution or production acceptance.
 See the [integration record](../mermaid-conductor-workspace-20261231.md) for
 the complete 42-task mapping and the pinned workspace's
 `conductor/acceptance/20261231/README.md` for the implementation checkpoint.
+
+
+
+Current workspace commit: `59baaad3910778091ea6f05c932940df7a129e67`.
+
+[Previous local checkpoint](previous/0bc01776347881aeb676cdcae65990bca40575bd/receipt.json) remains bound to `0bc01776347881aeb676cdcae65990bca40575bd`. The [prior hosted receiving](hosted/52968529432/installation.json) remains bound to `356c24b51a60ecf613c4005831618efa8d7b3bda`; neither accepts the new pin.

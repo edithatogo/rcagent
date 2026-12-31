@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T01-07",
+  "taskDigest": "9e57ca4bb2ce52bb80f5cfe1ff29fa31971545ab60056069c1c10a3ef043a2ff",
+  "at": "2026-12-31T13:52:45.336706+00:00",
+  "status": "pass",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts": "c6a700a4756f0ad09d2b9d035672fcfbc98dc1f4d08717f90fa8394520016f7d"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts": "c6a700a4756f0ad09d2b9d035672fcfbc98dc1f4d08717f90fa8394520016f7d"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/lint-diagram-ast.ts": "c6a700a4756f0ad09d2b9d035672fcfbc98dc1f4d08717f90fa8394520016f7d",
+    "skills/mermaid-diagram-synthesizer/tests/context.test.ts": "8de04d74a174ea303e5aed1d1fbe4d192206c3df762243ba911bf61b314ebcfe"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/context.test.ts",
+      "-t",
+      "AST anti-pattern checks"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/context.test.ts -t AST anti-pattern checks\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/context.test.ts \u001b[2m(\u001b[22m\u001b[2m23 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m14 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[33m 1544\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m requires a real production helper call and accepts direct and namespace aliases \u001b[33m 923\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m requires the exported diagram to use the actual DiagramDefinition contract \u001b[33m 374\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m14 skipped\u001b[39m\u001b[90m (23)\u001b[39m\n\u001b[2m   Start at \u001b[22m 13:52:45\n\u001b[2m   Duration \u001b[22m 2.08s\u001b[2m (transform 138ms, setup 0ms, import 409ms, tests 1.54s, environment 0ms)\u001b[22m\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/context.test.ts",
+        "-t",
+        "AST anti-pattern checks"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/context.test.ts -t AST anti-pattern checks\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/context.test.ts \u001b[2m(\u001b[22m\u001b[2m23 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m14 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[33m 1541\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m requires a real production helper call and accepts direct and namespace aliases \u001b[33m 904\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m requires the exported diagram to use the actual DiagramDefinition contract \u001b[33m 395\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m14 skipped\u001b[39m\u001b[90m (23)\u001b[39m\n\u001b[2m   Start at \u001b[22m 13:52:48\n\u001b[2m   Duration \u001b[22m 2.08s\u001b[2m (transform 135ms, setup 0ms, import 407ms, tests 1.54s, environment 0ms)\u001b[22m\n\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

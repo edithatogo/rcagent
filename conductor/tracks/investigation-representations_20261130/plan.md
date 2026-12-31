@@ -114,23 +114,30 @@ maps all four original tracks and 42 atomic contracts to
 Its task identifiers and receipts belong to that nested monorepo profile.
 
 - [x] Incorporate the recovered plan and harness in the pinned workspace,
-  verify rcagent receiving at published workspace commit `356c24b51a60ecf613c4005831618efa8d7b3bda`
+  verify rcagent receiving at published workspace commit `59baaad3910778091ea6f05c932940df7a129e67`
   and retain the [receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json).
-  The genuine implementation checkout records 25 passing tasks, including all
-  eight Track 01 contracts; the fresh rcagent checkout passes its installed
+  The hosted implementation checkout records 30 passing infrastructure tasks,
+  including all eight Track 01 contracts; the fresh rcagent checkout passes its installed
   doctor and T01-01–04 prerequisite chain with a clean submodule.
-- [ ] Reconcile final Mermaid hosted acceptance and rcagent hosted receiving
-  checks with the exact published commits before claiming hosted integration complete.
+- [x] Qualify final Mermaid commit `59baaad3910778091ea6f05c932940df7a129e67`:
+  all 30 task contracts, 88 harness tests with Chromium enabled and zero skips,
+  57 Python tests, 9 independent Node provenance tests, build/types, full lint
+  and upstream unit/timezone/out-of-tree TypeScript checks passed. Retain the
+  [actual hosted evidence](./mermaid-conductor-hosted-20261231/52976203004/README.md).
+- [ ] Receive the published rcagent head through its current required checks
+  and pinned-workspace installation/T01-04 check. [PR #353](https://github.com/edithatogo/rcagent/pull/353)
+  records the live head and actual protected merge; prior-head passes do not transfer.
 
 Continue through ready original tasks using their own declared dependencies
 and gates. Preserve rcagent's external-diagram profile, canonical IR leaves,
 prior acceptance records and existing upstream contribution branches. This
 increment does not change the meaning of the method checkpoints below.
-T02-05's latency failure, dependent T02-06, three actual browser tasks, six
-production-diagram tasks and three provider-sequence tasks remain open.
-T04-10–12 belong to the portable overlay profile. The workspace's
-`conductor/acceptance/20261231/` retains exact local results and failed attempts;
-local rcagent receiving has passed, while full hosted acceptance remains pending.
+Six production-diagram tasks (T02-09–12, T03-09–10) and three provider-sequence
+tasks (T04-07–09) remain open. T04-10–12 belong to the portable overlay profile.
+The workspace's `conductor/acceptance/20261231/` retains earlier local failures
+and hosted attempts, including the historical T02-05 timing failure. The final
+hosted acceptance above passes T02-05/06 and the three actual browser tasks.
+Local rcagent receiving has passed; the current PR checks establish hosted receiving.
 
 ### A2 explicit change-analysis companion — 29 December 2026
 
