@@ -13,6 +13,11 @@ The original inspected rcagent base was
 the clinical programme and pedigree foundation from master
 `2d15f86719b2380e748a62875e752c988450f5bf` (PR #352), including the concurrent
 PR-branch merge `482b5379bdad962cff042663ae71e5816865dbb9`.
+While receiving checks were running, the owner merged PR #354 at
+`7d2f68e162b38972aa862816eb709f7d34b00986`, adopting the Python 3.14/3.15
+consumer runtime policy. This integration preserves that migration exactly
+and requires fresh checks on the updated rcagent head. It does not change
+the separately qualified Mermaid source pin.
 The current authorisation covers
 the requested submodule integration, implementation, verification and bounded
 rework. Existing release, private-data, provider and accountable-authority
@@ -158,6 +163,14 @@ passes the exact final Gitlink, nested official Conductor pin, clean workspace,
 installed doctor and fresh T01-01–04 prerequisite chain. These are fresh runtime
 receipts from the receiving checkout. The 30-task hosted result belongs to the
 identified Mermaid CI checkout and is archived evidence.
+
+The [actual hosted receiving run 52978215330](https://github.com/edithatogo/rcagent/actions/runs/52978215330)
+also passed for Mermaid pin `59baaad3910778091ea6f05c932940df7a129e67` on the
+prior rcagent PR head `59241d3a776f8f375141355671a1fd915a4f9272`. Its
+[retained installation report](./mermaid-conductor-receiving-20261231/hosted/52978215330/installation.json)
+identifies the tested PR merge revision and all four passing task receipts.
+The subsequent master runtime-policy integration requires its own current-head
+checks; this earlier pass remains attached to its actual source identities.
 
 [PR #353](https://github.com/edithatogo/rcagent/pull/353) is the authority for the
 published rcagent head and actual protected receiving. Its **Pinned workspace

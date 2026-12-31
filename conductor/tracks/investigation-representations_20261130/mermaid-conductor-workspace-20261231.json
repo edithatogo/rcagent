@@ -803,6 +803,17 @@
         "workspace_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
         "rcagent_revision": "3fa1da7e2f30eb827b5369125d3cc6efc8c32e85",
         "record": "./mermaid-conductor-receiving-20261231/hosted/52968529432/installation.json"
+      },
+      {
+        "run_id": 52978215330,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/52978215330",
+        "status": "pass",
+        "workspace_commit": "59baaad3910778091ea6f05c932940df7a129e67",
+        "rcagent_head_commit": "59241d3a776f8f375141355671a1fd915a4f9272",
+        "rcagent_revision": "ebe2a4e4ab774d1fe4a33f9fb8c036b7a17ee6fe",
+        "record": "./mermaid-conductor-receiving-20261231/hosted/52978215330/installation.json",
+        "artifact_sha256": "7fb9db36a3c1f227f6a8ff08bd111c07e6954791620c8940457b6baa377645c2",
+        "scope": "Prior-head receiving before integration of the master Python runtime migration; not transferred to the next PR head."
       }
     ],
     "receiving_workspace_commit": "59baaad3910778091ea6f05c932940df7a129e67",
@@ -1029,6 +1040,14 @@
     "preserved_pr_branch_merge": "482b5379bdad962cff042663ae71e5816865dbb9",
     "clinical_programme_pr": "https://github.com/edithatogo/rcagent/pull/352",
     "clinical_programme_preserved": true,
-    "existing_package_code_and_mermaid_diagrams_workflow": "identical_to_master_commit"
+    "existing_package_code_and_mermaid_diagrams_workflow": "identical_to_master_commit",
+    "current_master_commit": "7d2f68e162b38972aa862816eb709f7d34b00986",
+    "runtime_policy_merge": {
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/354",
+      "master_commit": "7d2f68e162b38972aa862816eb709f7d34b00986",
+      "policy": "Python stable N/N-1; current consumer minors 3.14 and 3.15",
+      "preservation": "All ten files introduced by the owner-merged migration are preserved exactly; new current-head validation is required.",
+      "mermaid_source_pin_changed": false
+    }
   }
 }
