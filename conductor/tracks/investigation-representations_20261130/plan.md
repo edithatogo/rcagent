@@ -77,7 +77,7 @@ maps all four original tracks and 42 atomic contracts to
 Its task identifiers and receipts belong to that nested monorepo profile.
 
 - [x] Incorporate the recovered plan and harness in the pinned workspace,
-  verify rcagent receiving at published workspace commit `356c24b51a60ecf613c4005831618efa8d7b3bda`
+  verify rcagent receiving at published workspace commit `c5437a2f5f0f4b075f5b4d91d2c4ed223e590021`
   and retain the [receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json).
   The genuine implementation checkout records 25 passing tasks, including all
   eight Track 01 contracts; the fresh rcagent checkout passes its installed

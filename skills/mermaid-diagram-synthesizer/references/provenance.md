@@ -27,7 +27,7 @@ evidence are recorded separately. The adapted skill remains the rcagent
 external-diagram entry point; the workspace supplies the distinct monorepo
 profile and does not replace this adaptation's acceptance history.
 The continuation uses `edithatogo/mermaid:conductor/mermaid-plan-20261231`,
-published at `356c24b51a60ecf613c4005831618efa8d7b3bda`. The nested
+published at `c5437a2f5f0f4b075f5b4d91d2c4ed223e590021`. The nested
 `conductor/acceptance/20261231/` records 25 passing local task contracts,
 the retained timing failure and unexecuted browser/production/provider gates.
 The receiving receipt linked by the continuation verifies a clean rcagent

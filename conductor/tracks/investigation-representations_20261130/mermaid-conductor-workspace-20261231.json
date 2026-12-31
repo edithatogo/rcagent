@@ -17,7 +17,7 @@
     "path": ".agents/workspaces/mermaid-conductor",
     "remote": "https://github.com/edithatogo/mermaid.git",
     "gitlink_mode": "160000",
-    "commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+    "commit": "c5437a2f5f0f4b075f5b4d91d2c4ed223e590021",
     "mermaid_source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
     "mermaid_source_version": "12.3.0",
     "nested_conductor": {
@@ -26,9 +26,9 @@
       "commit": "6e8f9a860bcdd6a2c423473c12e745200688c633"
     },
     "branch": "conductor/mermaid-plan-20261231",
-    "tree": "d29cf9f82b391ea93dce6d50edaf7c5c4fab3f33",
+    "tree": "f0524b855f01b5f7b1d4bf4efe5cd95526a40ff0",
     "catalogue_path": "conductor/task-catalog.json",
-    "catalogue_sha256": "652bc815d659597823881a166f792fb8e6ec7dca824d9fc807c91240593529bc",
+    "catalogue_sha256": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4",
     "acceptance_directory": "conductor/acceptance/20261231",
     "commit_role": "current_gitlink_with_observed_local_receiving"
   },
@@ -525,9 +525,9 @@
     ],
     "receiving_workspace_clean": true,
     "local_checkpoint": {
-      "record": ".agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/acceptance.json",
-      "task_status": ".agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/task-status.json",
-      "receipt_directory": ".agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/task-receipts",
+      "record": "https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/acceptance.json",
+      "task_status": "https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/task-status.json",
+      "receipt_directory": "https://github.com/edithatogo/mermaid/tree/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/task-receipts",
       "passing_count": 25,
       "task_count": 42,
       "installed_applicable_count": 39,
@@ -617,7 +617,8 @@
           "count": 3
         }
       ],
-      "receipt_scope": "Current declared file hashes and dependency receipts in the authentic installed checkout; archived copies are evidence, not runtime receipts in a different checkout."
+      "receipt_scope": "Current declared file hashes and dependency receipts in the authentic installed checkout; archived copies are evidence, not runtime receipts in a different checkout.",
+      "workspace_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda"
     },
     "latency_failure": {
       "task_id": "T02-05",
@@ -626,10 +627,10 @@
       "threshold_changed": false,
       "diagnostic_rerun_replaces_failed_receipt": false
     },
-    "hosted_mermaid_acceptance": "in_progress_at_publication_checkpoint",
+    "hosted_mermaid_acceptance": "not_observed_for_current_workspace_commit",
     "hosted_mermaid_run": 52968156448,
     "hosted_mermaid_run_url": "https://github.com/edithatogo/mermaid/actions/runs/52968156448",
-    "hosted_rcagent_receiving": "pending_pull_request_checks",
+    "hosted_rcagent_receiving": "pending_for_current_workspace_commit",
     "initial_hosted_attempt": {
       "run_id": 52967336400,
       "url": "https://github.com/edithatogo/mermaid/actions/runs/52967336400",
@@ -657,7 +658,21 @@
         "repair_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda"
       }
     ],
-    "receiving_workflow": ".github/workflows/mermaid-conductor-workspace.yml"
+    "receiving_workflow": ".github/workflows/mermaid-conductor-workspace.yml",
+    "hosted_rcagent_receiving_history": [
+      {
+        "run_id": 52968529432,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/52968529432",
+        "status": "pass",
+        "workspace_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+        "rcagent_revision": "3fa1da7e2f30eb827b5369125d3cc6efc8c32e85",
+        "record": "./mermaid-conductor-receiving-20261231/hosted/52968529432/installation.json"
+      }
+    ],
+    "receiving_workspace_commit": "c5437a2f5f0f4b075f5b4d91d2c4ed223e590021",
+    "previous_local_receiving_checkpoint": "./mermaid-conductor-receiving-20261231/previous/356c24b51a60ecf613c4005831618efa8d7b3bda/receipt.json",
+    "current_workspace_evidence": "https://github.com/edithatogo/mermaid/tree/c5437a2f5f0f4b075f5b4d91d2c4ed223e590021/conductor/acceptance/20261231",
+    "hosted_mermaid_run_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda"
   },
   "rollback": "Revert the isolated workspace Gitlink and navigation increment; preserve uncommitted submodule work, source bundle, prior receipts and contribution branches."
 }

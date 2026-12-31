@@ -26,7 +26,7 @@ The separately versioned workspace is a real Git submodule at
 `.agents/workspaces/mermaid-conductor`, using the owner's existing
 [`edithatogo/mermaid`](https://github.com/edithatogo/mermaid) fork. The published
 workspace revision at the recorded receiving checkpoint is
-[`356c24b51a60ecf613c4005831618efa8d7b3bda`](https://github.com/edithatogo/mermaid/commit/356c24b51a60ecf613c4005831618efa8d7b3bda)
+[`c5437a2f5f0f4b075f5b4d91d2c4ed223e590021`](https://github.com/edithatogo/mermaid/commit/c5437a2f5f0f4b075f5b4d91d2c4ed223e590021)
 on `conductor/mermaid-plan-20261231`. The Gitlink pins that revision. The
 [receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json) records a
 clean rcagent submodule checkout, its installed doctor and fresh T01-01–04 passes.
@@ -77,11 +77,11 @@ fixture bootstrap tests or the rcagent root Conductor submodule do not.
 
 ## Recorded implementation and remaining work
 
-The [workspace acceptance record](../../../.agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/README.md)
-retains **25 current local passing task receipts**. Its
-[machine summary](../../../.agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/acceptance.json),
-[freshness check](../../../.agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/task-status.json),
-[installed doctor](../../../.agents/workspaces/mermaid-conductor/conductor/acceptance/20261231/installed-doctor.json)
+The [workspace acceptance record](https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/README.md)
+retains the recorded **25 passing local task receipts**. Its
+[machine summary](https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/acceptance.json),
+[freshness check](https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/task-status.json),
+[installed doctor](https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/installed-doctor.json)
 and individual `task-receipts/` belong to the genuine implementation checkout.
 They are archived evidence; a receiving checkout must produce its own runtime
 receipts. The separate [rcagent receiving record](./mermaid-conductor-receiving-20261231/receipt.json)
@@ -108,7 +108,7 @@ exclusive **15 ms** limit. A separate successful diagnostic run does not replace
 that failed receipt; T02-06 remains blocked. Three browser tasks remain pending,
 and the local harness's three skipped browser cases do not count as passes.
 The current catalogue SHA-256 is
-`652bc815d659597823881a166f792fb8e6ec7dca824d9fc807c91240593529bc`;
+`0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4`;
 the recovered bundle's older catalogue hash remains separately recorded.
 
 The initial hosted attempt
@@ -213,3 +213,7 @@ To roll back, revert the bounded rcagent Gitlink/navigation increment and, if
 needed, the isolated Mermaid workspace commits. Preserve the original bundle,
 prior receipts and existing contribution branches. Never remove a local
 submodule directory until its uncommitted work has been checked and preserved.
+
+### Receiving pin refresh
+
+The [current workspace evidence](https://github.com/edithatogo/mermaid/tree/c5437a2f5f0f4b075f5b4d91d2c4ed223e590021/conductor/acceptance/20261231) belongs to `c5437a2f5f0f4b075f5b4d91d2c4ed223e590021`. The new local receiving receipt covers only the installed doctor and T01-01–04. The broader task counts above retain their original checkpoint. The [previous local receiving record](./mermaid-conductor-receiving-20261231/previous/356c24b51a60ecf613c4005831618efa8d7b3bda/receipt.json) and [actual prior hosted receiving result](./mermaid-conductor-receiving-20261231/hosted/52968529432/installation.json) remain bound to `356c24b51a60ecf613c4005831618efa8d7b3bda`. Hosted qualification of the new pin is separate.

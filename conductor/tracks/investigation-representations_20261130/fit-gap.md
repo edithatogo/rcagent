@@ -73,7 +73,7 @@ Git-submodule bootstrap. Pin the resulting checkout at
 and nested Conductor revision are recorded in the
 [integration context](./mermaid-conductor-workspace-20261231.md).
 The published branch is `conductor/mermaid-plan-20261231`, with receiving pin
-`356c24b51a60ecf613c4005831618efa8d7b3bda`. The implementation checkout records
+`c5437a2f5f0f4b075f5b4d91d2c4ed223e590021`. The implementation checkout records
 25 passing task contracts; its archived acceptance directory retains the failed
 timing gate and unexecuted work. The
 [local receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json)
