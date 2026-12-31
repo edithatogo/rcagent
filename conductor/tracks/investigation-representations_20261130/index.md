@@ -23,10 +23,27 @@ and their receipts are not reopened by this registration.
 - [Skill integration and current audit evidence](./skill-integration-20261202.md)
 - [Skill audit review rounds and findings](./skill-audit-review-20261202.json)
 - [Additional diagram candidates and native/profile fit](./additional-diagrams-20261202.md)
+- [Original Mermaid Conductor plan and submodule workspace](./mermaid-conductor-workspace-20261231.md)
 - [Clinical and medical programme: pedigree first](./clinical-medical-programme-20261231.md)
 - [Clinical programme state and next milestone](./clinical-medical-programme.json)
 - [Clinical foundation verification and review receipt](./clinical-medical-receipt-20261231.md)
 - [Native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
+
+## Original Conductor workspace
+
+The original monorepo workspace is published on
+`edithatogo/mermaid:conductor/mermaid-plan-20261231` and incorporated at
+`.agents/workspaces/mermaid-conductor`. The final pinned source
+`59baaad3910778091ea6f05c932940df7a129e67` passes all **30 infrastructure task
+contracts**, all **88 harness tests with Chromium enabled and zero skips**, full
+lint, upstream unit tests and build/type checks. The
+[hosted evidence](./mermaid-conductor-hosted-20261231/52976203004/README.md)
+retains the source-bound result. The linked workspace record preserves earlier
+failures and keeps six production and three provider tasks open. The
+[local receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json)
+passes the exact workspace Gitlink, clean checkout, installed doctor and fresh
+T01-01–04 chain. [PR #353](https://github.com/edithatogo/rcagent/pull/353) records
+the current rcagent head, its required checks and actual receiving state.
 
 ## Clinical expansion — 31 December 2026
 

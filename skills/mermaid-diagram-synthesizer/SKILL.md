@@ -31,6 +31,16 @@ its lockfile. Use the original **Mermaid-monorepo profile** only in a separately
 verified upstream checkout with the companion harness. Read [provenance and
 profile differences](references/provenance.md) before transferring evidence.
 
+The complete original plan is carried by the separate
+`.agents/workspaces/mermaid-conductor` submodule. Follow the
+[workspace integration record](../../conductor/tracks/investigation-representations_20261130/mermaid-conductor-workspace-20261231.md)
+to initialise its exact pin, inspect its four tracks and run its installed
+doctor. Use its own task catalogue and receipts for monorepo work; the local
+audit commands below continue to target the rcagent external-diagram package.
+The workspace's `conductor/acceptance/20261231/` retains the original-profile
+implementation results and unresolved gates. Read the integration record for
+the exact remote pin and receiving status before resuming either profile.
+
 The optional `packages/mermaid-clinical-diagrams` package implements the bounded
 **pedigree-beta** plugin against pinned **Mermaid/core 13.0.0**. This is the native
 stateless `DiagramPlugin` parse/layout/checked-`SvgWriter` contract, not the v12
