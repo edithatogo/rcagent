@@ -107,7 +107,9 @@ show_missing = true
 skip_covered = true
 
 [tool.ruff]
-target-version = "py314"
+# Compatibility of source formatting is separate from the supported runtime.
+# Retain the established syntax/formatting profile until frozen inputs are requalified.
+target-version = "py311"
 line-length = 100
 extend-exclude = [
   "evaluations",

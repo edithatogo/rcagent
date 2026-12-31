@@ -103,6 +103,24 @@ Each `uv sync` selects a complete environment for that job. Re-run the full
 development sync before using the local full-validation command after profiling.
 The project follows the [Repository Standards Python runtime support policy](https://github.com/edithatogo/repository-standards/blob/main/docs/dependency-version-policy.md): support the current stable Python minor (N) and the immediately preceding stable minor (N-1). As of this migration, the floor is 3.14 and the current line is 3.15. Review the policy when a new stable minor is released; do not advance the floor based on a prerelease or without qualifying the replacement matrix. Historical runtime and research receipts remain bound to their original interpreters and bytes.
 
+The supported runtime floor is distinct from Ruff's established `py311` syntax
+and formatting profile. Keep that profile during the runtime migration:
+changing it would rewrite existing, sometimes digest-bound source without
+changing the runtime support contract. The complete Ruff rule set and format
+check remain enforced; basedpyright checks Python 3.14. Modernising source
+syntax is a separately reviewed change, with affected evidence requalified.
+
+The historical DM03 native-v1 offline adapter binds its exact dependency
+declaration and lock. Its regression tests retrieve the complete frozen source
+closure from immutable revision `2d15f86719b2380e748a62875e752c988450f5bf`
+using existing local Git history in both Quality and Conformance. They verify
+that the current runtime dependency inputs are rejected by the old trial and
+that the unchanged adapter can replay exact historical synthetic vectors under
+the current test runtime. The old manifest, protocol and adapter are unchanged;
+this is ordinary engineering compatibility, not a new scientific freeze, native
+model run or runtime-route admission. A new prospective DM03 release requires
+a separate reviewed identity and dependency closure.
+
 The profile gate checks the expected workload program, positive CPU measurements
 and samples in `tools/evidence_core.py`, and actual allocation samples. The
 versioned workload receipt must record 300 completed synthetic round-trips,
