@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "0.1.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "CASE_RECONNECT",
+  "title": "[Case ID] — synthetic cousin ancestry reconnect",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "[Synthetic source A]",
+      "kind": "synthetic-fixture"
+    }
+  ],
+  "persons": [
+    {
+      "id": "P1",
+      "label": "[Person A]",
+      "displaySymbol": "square",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "[Person B]",
+      "displaySymbol": "circle",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "[Person C]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P4",
+      "label": "[Person D]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P5",
+      "label": "[Person E]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P6",
+      "label": "[Person F]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P7",
+      "label": "[Person G]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P8",
+      "label": "[Person H]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P9",
+      "label": "[Person I]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "unions": [
+    {
+      "id": "U1",
+      "memberIds": [
+        "P1",
+        "P2"
+      ],
+      "certainty": "reported",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "U2",
+      "memberIds": [
+        "P3",
+        "P5"
+      ],
+      "certainty": "reported",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "U3",
+      "memberIds": [
+        "P4",
+        "P6"
+      ],
+      "certainty": "reported",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "U4",
+      "memberIds": [
+        "P7",
+        "P8"
+      ],
+      "certainty": "reported",
+      "consanguinity": {
+        "status": "present",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "parentages": [
+    {
+      "id": "R1",
+      "kind": "genetic",
+      "parentId": "P1",
+      "childId": "P3",
+      "certainty": "reported",
+      "unionId": "U1",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "genetic",
+      "parentId": "P2",
+      "childId": "P3",
+      "certainty": "reported",
+      "unionId": "U1",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "genetic",
+      "parentId": "P1",
+      "childId": "P4",
+      "certainty": "reported",
+      "unionId": "U1",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "genetic",
+      "parentId": "P2",
+      "childId": "P4",
+      "certainty": "reported",
+      "unionId": "U1",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R5",
+      "kind": "genetic",
+      "parentId": "P3",
+      "childId": "P7",
+      "certainty": "reported",
+      "unionId": "U2",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R6",
+      "kind": "genetic",
+      "parentId": "P5",
+      "childId": "P7",
+      "certainty": "reported",
+      "unionId": "U2",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R7",
+      "kind": "genetic",
+      "parentId": "P4",
+      "childId": "P8",
+      "certainty": "reported",
+      "unionId": "U3",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R8",
+      "kind": "genetic",
+      "parentId": "P6",
+      "childId": "P8",
+      "certainty": "reported",
+      "unionId": "U3",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R9",
+      "kind": "genetic",
+      "parentId": "P7",
+      "childId": "P9",
+      "certainty": "reported",
+      "unionId": "U4",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R10",
+      "kind": "genetic",
+      "parentId": "P8",
+      "childId": "P9",
+      "certainty": "reported",
+      "unionId": "U4",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "probandId": "P9"
+}

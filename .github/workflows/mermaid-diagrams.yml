@@ -14,6 +14,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  clinical-foundation:
+    name: Clinical diagram contracts and planned-profile inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pinned Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+      - name: Check the bounded pedigree model and profile inventory
+        run: >-
+          node --test --test-reporter=tap
+          packages/mermaid-clinical-diagrams/test/pedigree.test.mjs
+          packages/mermaid-investigation-diagrams/test/domain-profile-inventory.test.mjs
+          > "$RUNNER_TEMP/clinical-contract-tests.tap" 2>&1
+      - name: Retain clinical foundation test output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: clinical-diagram-contract-tests
+          path: ${{ runner.temp }}/clinical-contract-tests.tap
+          retention-days: 14
+
   test:
     name: Mermaid parsers and renderers
     runs-on: ubuntu-latest
@@ -76,3 +101,4 @@ jobs:
           name: mermaid-browser-failure-log
           path: packages/mermaid-investigation-diagrams/artifacts/skill-audit/**/browser_execution.log
           retention-days: 3
+

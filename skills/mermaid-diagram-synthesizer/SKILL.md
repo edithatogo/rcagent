@@ -20,12 +20,21 @@ make its custom keywords available in GitHub Markdown.
    the owning implementation and repeat the affected gates before acceptance.
 4. **Reconcile delivery:** inspect native GitHub PR merge fields and receiving
    ancestry, then update the owning issues using the checked source/PR mapping.
+5. **Clinical or anatomical scope:** read the [domain-profile contract](references/domain-profile-contract.md)
+   and [planned profiles](references/domain-profiles.json), then the owning
+   [Track 18 programme](../../conductor/tracks/investigation-representations_20261130/clinical-medical-programme-20261231.md).
+   Start with CM01 pedigree; a planned profile is not an implemented type.
 
 Use the **rcagent external-diagram profile** for this repository. Its package is
 `packages/mermaid-investigation-diagrams`, with Mermaid and tooling pinned by
 its lockfile. Use the original **Mermaid-monorepo profile** only in a separately
 verified upstream checkout with the companion harness. Read [provenance and
 profile differences](references/provenance.md) before transferring evidence.
+
+The optional `packages/mermaid-clinical-diagrams` increment is presently a
+**model/validator foundation**, with no Mermaid registration or renderer. Its
+future v13 target must have an independently checked runtime contract; the
+existing v12.4.1 package's tests do not establish v13 compatibility.
 
 The complete original plan is carried by the separate
 `.agents/workspaces/mermaid-conductor` submodule. Follow the
@@ -53,6 +62,12 @@ Use [the implementation catalogue](references/implementation-catalogue.json)
 to map the twelve existing types to source files, issues and implementation PRs.
 Reconcile the catalogue against registration and actual files; a catalogue row
 alone does not establish implementation or test coverage.
+
+Keep planned domain profiles outside that twelve-type catalogue. Their source
+editions, correction links, supported/unsupported semantics and acceptance cases
+are inventoried separately. The profile inventory checks metadata consistency;
+it never executes cases, verifies external source authority or establishes
+clinical/domain acceptance.
 
 ## Audit without changing source
 
@@ -120,6 +135,23 @@ Gemini bridge as a side effect of using this skill.
 
 ## Preserve evidence and authority
 
+For pedigree, use the project-owned NSGC 2008/2022/**2025 correction** source
+profile and declare the supported subset. Separate person identity, union,
+genetic parentage, displayed symbol, supplied gender/assigned-sex observations
+and clinical findings. Do not infer one from another. Directed ancestry cycles
+are invalid; consanguineous reconnections are not automatically cycles in that
+directed graph. Reject unsupported reproductive/adoption/twin constructs rather
+than silently approximating them. Independently specified relationships, glyphs
+and legends are required before claiming standards-aligned rendering.
+
+For anatomy, name the model/version, orientation, laterality and asset provenance.
+Coronary arterial segmentation, myocardial polar regions and cortical somatotopy
+are separate profiles. Preserve absent/unassessed/normal distinctions, and do not
+infer measured geometry, diagnosis or patient-specific vascular territories.
+Check source corrections and artwork rights separately from the software licence;
+use original geometry when figures cannot be adapted. Temporal profiles likewise
+keep uncertain occurrence windows distinct from activity durations.
+
 Keep observations, accounts, hypotheses, findings, recommendations, decisions,
 implementation and effectiveness separate. Preserve contrary evidence, missing
 values, uncertain order and source/recording/availability times. A supplied edge
@@ -158,4 +190,8 @@ access or a reserved decision is missing; retain a concrete resumable handoff.
 - `references/creation-workflow.md` defines the staged creation and repair workflow.
 - `references/audit-contract.md` defines audit execution, evidence and failure semantics.
 - `references/implementation-catalogue.json` maps the existing implementations to files and delivery records.
+- `references/domain-profiles.json` inventories planned medical profiles separately from implemented types.
+- `references/domain-profile-contract.md` defines versioned sources, corrections and non-executed domain acceptance cases.
+- `scripts/domain-profile-inventory.mjs` validates that planning metadata without qualifying a diagram.
 - `scripts/audit-implementations.mjs` performs the source inventory and optional execution gates.
+
