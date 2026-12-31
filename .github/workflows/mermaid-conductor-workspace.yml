@@ -1,0 +1,211 @@
+name: Mermaid Conductor workspace receiving
+
+on:
+  pull_request:
+    paths:
+      - '.gitmodules'
+      - '.agents/workspaces/mermaid-conductor'
+      - 'conductor/tracks/investigation-representations_20261130/mermaid-conductor-workspace-*'
+      - 'conductor/tracks/investigation-representations_20261130/metadata.json'
+      - '.github/workflows/mermaid-conductor-workspace.yml'
+  push:
+    branches: [master]
+    paths:
+      - '.gitmodules'
+      - '.agents/workspaces/mermaid-conductor'
+      - 'conductor/tracks/investigation-representations_20261130/mermaid-conductor-workspace-*'
+      - 'conductor/tracks/investigation-representations_20261130/metadata.json'
+      - '.github/workflows/mermaid-conductor-workspace.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  receive:
+    name: Pinned workspace installation and T01-04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      WORKSPACE_PATH: .agents/workspaces/mermaid-conductor
+      WORKSPACE_RECORD: conductor/tracks/investigation-representations_20261130/mermaid-conductor-workspace-20261231.json
+    steps:
+      - name: Check out rcagent without other submodules or persisted credentials
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+
+      - name: Set up the repository Python version
+        id: python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.3'
+
+      - name: Verify the recorded Gitlink and execute the real installation checks
+        id: installation
+        shell: bash
+        env:
+          RECEIVING_EVIDENCE: ${{ runner.temp }}/mermaid-conductor-workspace
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shlex
+          import subprocess
+
+          root = Path.cwd().resolve()
+          relative = os.environ['WORKSPACE_PATH']
+          workspace = root / relative
+          evidence = Path(os.environ['RECEIVING_EVIDENCE'])
+          evidence.mkdir(parents=True, exist_ok=True)
+          required = ['T01-01', 'T01-02', 'T01-03', 'T01-04']
+          result = {
+              'schemaVersion': 1,
+              'status': 'running',
+              'requiredTasks': required,
+              'limitations': ['Installation acceptance only; no npm, provider, browser or production diagram qualification.'],
+          }
+
+          def run(label, argv, cwd=root, timeout=180):
+              result['stage'] = label
+              log = evidence / f'{label}.log'
+              try:
+                  process = subprocess.run(argv, cwd=cwd, text=True, capture_output=True,
+                                           timeout=timeout, check=False)
+              except subprocess.TimeoutExpired as error:
+                  output = error.stdout or ''
+                  if isinstance(output, bytes):
+                      output = output.decode('utf8', errors='replace')
+                  log.write_text(shlex.join(argv) + '\n' + output + '\nTimed out.\n', encoding='utf8')
+                  raise RuntimeError(f'{label} exceeded {timeout} seconds') from error
+              log.write_text(shlex.join(argv) + '\n' + process.stdout + process.stderr,
+                             encoding='utf8')
+              print(f'{label}: exit {process.returncode}', flush=True)
+              if process.returncode:
+                  raise RuntimeError(f'{label} failed with exit {process.returncode}; see its log')
+              return process.stdout.strip()
+
+          def gitlink(label, repository, pathname, revision):
+              indexed = run(f'{label}-index', ['git', 'ls-files', '--stage', '--', pathname], repository)
+              if indexed != f'160000 {revision} 0\t{pathname}':
+                  raise ValueError(f'{label} must be the recorded stage-zero mode-160000 Gitlink')
+              committed = run(f'{label}-tree', ['git', 'ls-tree', 'HEAD', '--', pathname], repository)
+              if committed != f'160000 commit {revision}\t{pathname}':
+                  raise ValueError(f'{label} index and committed Gitlink differ')
+
+          try:
+              record_path = root / os.environ['WORKSPACE_RECORD']
+              if record_path.is_symlink() or (root / '.gitmodules').is_symlink():
+                  raise ValueError('Integration record and .gitmodules must be regular files')
+              record = json.loads(record_path.read_text(encoding='utf8'))
+              item = record.get('workspace')
+              if not isinstance(item, dict):
+                  raise ValueError('Integration record has no workspace object')
+              expected_remote = 'https://github.com/edithatogo/mermaid.git'
+              pin = item.get('commit')
+              if (item.get('path') != relative or item.get('remote') != expected_remote
+                      or item.get('gitlink_mode') != '160000'
+                      or not isinstance(pin, str) or not re.fullmatch('[a-f0-9]{40}', pin)):
+                  raise ValueError('Integration record must contain the exact workspace path, remote and commit')
+              nested = item.get('nested_conductor')
+              if (not isinstance(nested, dict)
+                      or nested.get('path') != '.agents/plugins/conductor'
+                      or nested.get('remote') != 'https://github.com/gemini-cli-extensions/conductor.git'
+                      or not isinstance(nested.get('commit'), str)
+                      or not re.fullmatch('[a-f0-9]{40}', nested['commit'])):
+                  raise ValueError('Integration record has invalid nested Conductor provenance')
+              registrations = run('workspace-registration', [
+                  'git', 'config', '-f', '.gitmodules', '--get-regexp', r'^submodule\..*\.path$'])
+              owners = [key.removesuffix('.path') for key, value in
+                        (line.split(None, 1) for line in registrations.splitlines()) if value == relative]
+              if len(owners) != 1:
+                  raise ValueError('Workspace requires one unique .gitmodules registration')
+              urls = run('workspace-registered-url', [
+                  'git', 'config', '-f', '.gitmodules', '--get-all', owners[0] + '.url']).splitlines()
+              if urls != [expected_remote]:
+                  raise ValueError('Registered workspace remote differs from the approved repository')
+              gitlink('workspace', root, relative, pin)
+              result['rcagentRevision'] = run('rcagent-revision', ['git', 'rev-parse', 'HEAD'])
+              result['workspaceRevision'] = pin
+              result['workspaceRemote'] = expected_remote
+              run('workspace-sync', ['git', 'submodule', 'sync', '--', relative])
+              run('workspace-initialise', ['git', 'submodule', 'update', '--init', '--recursive', '--', relative], timeout=300)
+              head = run('workspace-head', ['git', 'rev-parse', 'HEAD'], workspace)
+              remote = run('workspace-origin', ['git', 'config', '--local', '--get', 'remote.origin.url'], workspace)
+              if head != pin or remote != expected_remote:
+                  raise ValueError('Checked-out workspace HEAD or stored remote differs from its record')
+              if run('workspace-clean', ['git', 'status', '--porcelain=v1', '--untracked-files=all'], workspace):
+                  raise ValueError('Receiving requires a clean workspace')
+              gitlink('nested-conductor', workspace, nested['path'], nested['commit'])
+              plugin = workspace / nested['path']
+              plugin_head = run('nested-head', ['git', 'rev-parse', 'HEAD'], plugin)
+              plugin_remote = run('nested-origin', ['git', 'config', '--local', '--get', 'remote.origin.url'], plugin)
+              if plugin_head != nested['commit'] or plugin_remote != nested['remote']:
+                  raise ValueError('Nested Conductor checkout differs from the integration record')
+              result['nestedConductorRevision'] = plugin_head
+              run('installed-doctor', ['python3', 'scripts/conductor-doctor.py', '--mode', 'installed',
+                  '--report', str(evidence / 'installed-doctor.json')], workspace)
+              for task in required:
+                  run(task, ['python3', 'scripts/conductor-task.py', '--verify', task], workspace, timeout=300)
+              current = json.loads(run('current-tasks', ['python3', 'scripts/conductor-task.py', '--list'], workspace))
+              verified = {task['id']: task['verified'] for task in current['tasks']}
+              if not all(verified.get(task) is True for task in required):
+                  raise ValueError('The completed installation chain lacks current source-bound receipts')
+              result['status'] = 'pass'
+          except Exception as error:
+              result['status'] = 'fail'
+              result['error'] = str(error)
+              raise
+          finally:
+              (evidence / 'installation.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
+          PY
+
+      - name: Retain receipts and observed step outcomes even on failure
+        if: always()
+        shell: bash
+        env:
+          RECEIVING_EVIDENCE: ${{ runner.temp }}/mermaid-conductor-workspace
+          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+          PYTHON_OUTCOME: ${{ steps.python.outcome }}
+          INSTALLATION_OUTCOME: ${{ steps.installation.outcome }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+
+          root = Path.cwd().resolve()
+          evidence = Path(os.environ['RECEIVING_EVIDENCE'])
+          evidence.mkdir(parents=True, exist_ok=True)
+          outcomes = {name: os.environ[name] for name in
+                      ('CHECKOUT_OUTCOME', 'PYTHON_OUTCOME', 'INSTALLATION_OUTCOME')}
+          (evidence / 'step-outcomes.json').write_text(json.dumps(outcomes, indent=2) + '\n', encoding='utf8')
+          receipts = root / os.environ['WORKSPACE_PATH'] / 'conductor/.runtime/task-receipts'
+          for task in ('T01-01', 'T01-02', 'T01-03', 'T01-04'):
+              source = receipts / f'{task}.json'
+              paths = [source, *source.parents]
+              if source.is_file() and not any(item.is_symlink() for item in paths):
+                  shutil.copyfile(source, evidence / f'{task}-receipt.json')
+          PY
+
+      - name: Upload actual installation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mermaid-conductor-workspace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mermaid-conductor-workspace/
+          retention-days: 14
+          if-no-files-found: error

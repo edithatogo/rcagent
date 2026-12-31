@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T01-05",
+  "taskDigest": "04f8b86d77885f93ab668819951ca6ed95eae168078d9774ea030be3dfa417c1",
+  "at": "2026-12-31T13:52:39.141280+00:00",
+  "status": "pass",
+  "inputs": {
+    "packages/mermaid/src/diagram-api/diagram-orchestration.ts": "8cf1d4425574bb5d1096e31659d6e334e5dad2695c0b16ba01ddc7801da18a8f",
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5"
+  },
+  "reads": {
+    "conductor/sources.md": "7676d7d8b411305973a21c2512048040ad293f9937aaba15fbacdb45fa62f81d",
+    "skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts": "ca7aa3591219fdb4bbbddf48bd7139bbe145bf14cd99d9331888e1d62ae076bb",
+    "skills/mermaid-diagram-synthesizer/tests/context.test.ts": "8de04d74a174ea303e5aed1d1fbe4d192206c3df762243ba911bf61b314ebcfe"
+  },
+  "outputs": {
+    "conductor/ast-contracts.json": "824507cc33bf4841d6d3f489fc8b6f4568de87e2b9dc24f61fb7016dde02f368",
+    "skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts": "ca7aa3591219fdb4bbbddf48bd7139bbe145bf14cd99d9331888e1d62ae076bb",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/context.ts": "0ae638e5eff6ed11f94faa055e11fd75331c70fbeb1a36410d86e19762229814"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/context.test.ts",
+      "-t",
+      "extracts interfaces"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/context.test.ts -t extracts interfaces\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/context.test.ts \u001b[2m(\u001b[22m\u001b[2m23 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m22 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[33m 482\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m extracts interfaces and derives the theme type from the real factory \u001b[33m 479\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m22 skipped\u001b[39m\u001b[90m (23)\u001b[39m\n\u001b[2m   Start at \u001b[22m 13:52:39\n\u001b[2m   Duration \u001b[22m 1.03s\u001b[2m (transform 135ms, setup 0ms, import 412ms, tests 482ms, environment 0ms)\u001b[22m\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "skills/mermaid-diagram-synthesizer/scripts/extract-ast-contracts.ts",
+        "--root",
+        ".",
+        "--report",
+        "conductor/context-contracts-report.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"gate\": \"context-contracts\",\n  \"status\": \"pass\",\n  \"startedAt\": \"2026-12-31T13:52:41.228Z\",\n  \"finishedAt\": \"2026-12-31T13:52:42.490Z\",\n  \"diagnostics\": [],\n  \"measurements\": {\n    \"artifact\": \"conductor/ast-contracts.json\",\n    \"contracts\": 17,\n    \"sourceRevision\": \"7a027f757cbecf87d93cb7da591506b66f6f134d\",\n    \"checkoutRevision\": \"59baaad3910778091ea6f05c932940df7a129e67\",\n    \"lockfileSha256\": \"491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599\",\n    \"themeType\": \"derived from live JS factory; not a claimed upstream interface\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}
