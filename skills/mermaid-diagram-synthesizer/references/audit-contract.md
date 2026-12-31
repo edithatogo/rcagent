@@ -23,6 +23,15 @@ that the runner provides sandbox isolation.
 
 ## Interpret evidence precisely
 
+The separate `profile_inventory` follows the
+[planned-domain contract](domain-profile-contract.md). It validates versioned
+metadata and source/correction references, with `execution: not_run` and
+`domain_acceptance: not_established`. It does not add registered types, execute
+acceptance cases or validate an external standard. Missing or malformed current
+profile metadata makes the source audit incomplete. Historical source with no
+profile capability is explicitly `not_applicable`; it receives no new qualification
+claim. The imported helper is bound to the audited source alongside the runner.
+
 - **Inventory:** require every expected registered type, definition, renderer,
   documentation, example and focused test. Validate the declared keyword and
   catalogue/registry agreement. Hash the actual source, tests, scripts, lockfiles,
@@ -92,3 +101,4 @@ when canonical conversion, method qualification or deployment criteria remain.
 Re-read edited bodies and actual PR metadata. Do not infer native GitHub parent
 edges from Markdown cross-links. Keep upstream Mermaid issues and releases
 separate; updating rcagent's tracking does not authorise messages upstream.
+

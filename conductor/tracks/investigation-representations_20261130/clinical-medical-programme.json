@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "track_id": "investigation-representations_20261130",
+  "requested_client_date": "2026-12-31",
+  "timezone": "Australia/Brisbane",
+  "canonical_issue": "https://github.com/edithatogo/rcagent/issues/162",
+  "upstream_umbrella": "https://github.com/mermaid-js/mermaid/issues/8839",
+  "pedigree_discussion": "https://github.com/mermaid-js/mermaid/issues/1589",
+  "inspected_base": {
+    "branch": "master",
+    "commit": "29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068",
+    "local_source": "bounded_connector_snapshot_not_full_checkout"
+  },
+  "authorisation": {
+    "scope": "implement_bounded_clinical_foundation_refine_existing_skill_harness_and_expand_existing_issues",
+    "pedigree_priority": "highest",
+    "private_data": false,
+    "model_execution": false,
+    "release": false
+  },
+  "programme_document": "conductor/tracks/investigation-representations_20261130/clinical-medical-programme-20261231.md",
+  "domain_profile_registry": "skills/mermaid-diagram-synthesizer/references/domain-profiles.json",
+  "implemented_type_catalogue": "skills/mermaid-diagram-synthesizer/references/implementation-catalogue.json",
+  "existing_implemented_types": 12,
+  "new_renderers_implemented": 0,
+  "leaves": [
+    {
+      "id": "CM01",
+      "profile_id": "pedigree",
+      "title": "Clinical pedigree",
+      "priority": "highest",
+      "route": "new_type",
+      "status": "foundation_engineering_verified_renderer_open",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM02",
+      "profile_id": "cohort-flow",
+      "title": "CONSORT, PRISMA and cohort-selection flow profiles",
+      "priority": "subsequent",
+      "route": "native_profile",
+      "status": "planned",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM03",
+      "profile_id": "clinical-course",
+      "title": "Clinical course and event/interval lanes",
+      "priority": "subsequent",
+      "route": "existing_extension",
+      "status": "planned",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM04",
+      "profile_id": "decision-analysis",
+      "title": "Decision, chance and outcome trees",
+      "priority": "subsequent",
+      "route": "deferred",
+      "status": "deferred",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM05",
+      "profile_id": "biochemical-process",
+      "title": "Biochemical reaction/process maps",
+      "priority": "subsequent",
+      "route": "deferred",
+      "status": "deferred",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM06",
+      "profile_id": "coronary-schematic",
+      "title": "Coronary arterial schematic",
+      "priority": "subsequent",
+      "route": "new_type",
+      "status": "feasibility",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM07",
+      "profile_id": "lv-polar-map",
+      "title": "Left-ventricular 17-segment polar map",
+      "priority": "subsequent",
+      "route": "new_type",
+      "status": "feasibility",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM08",
+      "profile_id": "anatomical-body-map",
+      "title": "Anatomical body-region annotation maps",
+      "priority": "subsequent",
+      "route": "deferred",
+      "status": "feasibility",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM09",
+      "profile_id": "cortical-homunculus",
+      "title": "Cortical somatotopic educational profile",
+      "priority": "subsequent",
+      "route": "deferred",
+      "status": "deferred",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM10",
+      "profile_id": "gene-variant-tracks",
+      "title": "Gene and variant coordinate tracks",
+      "priority": "subsequent",
+      "route": "deferred",
+      "status": "deferred",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    },
+    {
+      "id": "CM11",
+      "profile_id": "compartment-flow",
+      "title": "Compartment and stock-flow profiles",
+      "priority": "subsequent",
+      "route": "native_profile",
+      "status": "deferred",
+      "renderer_status": "not_implemented",
+      "domain_acceptance": "not_established"
+    }
+  ],
+  "pedigree": {
+    "project_notation_profile": "nsgc-pedigree-2008-2022-2025corr",
+    "source_ids": [
+      "nsgc-2008",
+      "nsgc-2022",
+      "nsgc-2025-correction"
+    ],
+    "contract_id": "clinical-pedigree-contract-v0",
+    "package_path": "packages/mermaid-clinical-diagrams",
+    "contract_path": "packages/mermaid-clinical-diagrams/contract.json",
+    "validator_path": "packages/mermaid-clinical-diagrams/src/pedigree.mjs",
+    "test_path": "packages/mermaid-clinical-diagrams/test/pedigree.test.mjs",
+    "milestones": [
+      {
+        "id": "CM01.1",
+        "scope": "domain_contract_validator_original_synthetic_fixtures",
+        "status": "engineering_verified_receiving_pending"
+      },
+      {
+        "id": "CM01.2",
+        "scope": "production_grammar_and_fresh_database",
+        "status": "planned"
+      },
+      {
+        "id": "CM01.3",
+        "scope": "original_symbols_relationship_layout_and_accessible_output",
+        "status": "planned"
+      },
+      {
+        "id": "CM01.4",
+        "scope": "exact_runtime_browser_semantic_qualification_and_receiving",
+        "status": "planned"
+      },
+      {
+        "id": "CM01.5",
+        "scope": "expanded_nomenclature_and_explicit_loss_reporting_for_interchange",
+        "status": "planned"
+      }
+    ]
+  },
+  "verification": {
+    "status": "bounded_functional_tests_passed_receiving_pending",
+    "functional_commands": [
+      "node --test packages/mermaid-clinical-diagrams/test/pedigree.test.mjs",
+      "node --test packages/mermaid-investigation-diagrams/test/domain-profile-inventory.test.mjs"
+    ],
+    "full_existing_mermaid_suite": "not_run_in_bounded_snapshot",
+    "browser_qualification": "not_run",
+    "clinical_validation": "not_performed",
+    "upstream_acceptance": "not_established",
+    "receiving": "candidate_not_merged",
+    "local_tests": {
+      "node_version": "v24.24.0",
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independent_review": "no_remaining_findings_in_bounded_scope",
+    "receipt": "conductor/tracks/investigation-representations_20261130/clinical-medical-receipt-20261231.md",
+    "evidence": "conductor/tracks/investigation-representations_20261130/clinical-medical-evidence-20261231.json"
+  },
+  "next_action": "CM01.2: freeze exact Mermaid runtime and supported end-to-end pedigree subset; implement production grammar without expanding unrelated diagram scope"
+}
