@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rcagent:clinical-pedigree:0.1.0",
+  "title": "Bounded clinical pedigree domain contract 0.1.0",
+  "$comment": "Project-owned JSON structure. The domain validator also checks typed references, uniqueness, observation states and directed parentage topology. This is not an NSGC schema or a rendering-conformance claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "kind", "notationProfile", "dataClassification",
+    "id", "title", "sources", "persons", "unions", "parentages"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "kind": { "const": "pedigree" },
+    "notationProfile": { "const": "nsgc-pedigree-2008-2022-2025corr" },
+    "dataClassification": { "const": "synthetic" },
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "$ref": "#/$defs/text" },
+    "probandId": { "$ref": "#/$defs/id" },
+    "sources": {
+      "type": "array", "minItems": 1, "maxItems": 200,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "persons": {
+      "type": "array", "minItems": 1, "maxItems": 200,
+      "items": { "$ref": "#/$defs/person" }
+    },
+    "unions": {
+      "type": "array", "maxItems": 200,
+      "items": { "$ref": "#/$defs/union" }
+    },
+    "parentages": {
+      "type": "array", "maxItems": 400,
+      "items": { "$ref": "#/$defs/parentage" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string", "minLength": 1, "maxLength": 64,
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "text": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "sourceRefs": {
+      "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/id" }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "kind"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/text" },
+        "kind": { "const": "synthetic-fixture" }
+      }
+    },
+    "identityObservation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "sourceRefs"],
+      "properties": {
+        "status": { "enum": ["reported", "unknown", "not-recorded"] },
+        "value": { "$ref": "#/$defs/text" },
+        "sourceRefs": { "$ref": "#/$defs/sourceRefs" }
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "status", "sourceRefs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/text" },
+        "status": { "enum": ["present", "absent", "uncertain", "unknown"] },
+        "sourceRefs": { "$ref": "#/$defs/sourceRefs" }
+      }
+    },
+    "person": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "displaySymbol", "sourceRefs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/text" },
+        "displaySymbol": { "enum": ["square", "circle", "diamond"] },
+        "lifeStatus": { "enum": ["alive", "deceased", "unknown", "not-recorded"] },
+        "gender": { "$ref": "#/$defs/identityObservation" },
+        "sexAssignedAtBirth": { "$ref": "#/$defs/identityObservation" },
+        "findings": {
+          "type": "array", "maxItems": 32,
+          "items": { "$ref": "#/$defs/finding" }
+        },
+        "sourceRefs": { "$ref": "#/$defs/sourceRefs" }
+      }
+    },
+    "consanguinityObservation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "sourceRefs"],
+      "properties": {
+        "status": { "enum": ["present", "absent", "unknown"] },
+        "sourceRefs": { "$ref": "#/$defs/sourceRefs" }
+      }
+    },
+    "union": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "memberIds", "certainty", "sourceRefs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "memberIds": {
+          "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "certainty": { "enum": ["reported", "uncertain", "unknown"] },
+        "consanguinity": { "$ref": "#/$defs/consanguinityObservation" },
+        "sourceRefs": { "$ref": "#/$defs/sourceRefs" }
+      }
+    },
+    "parentage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "parentId", "childId", "certainty", "sourceRefs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "const": "genetic" },
+        "parentId": {
+          "type": ["string", "null"], "minLength": 1, "maxLength": 64,
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "childId": { "$ref": "#/$defs/id" },
+        "certainty": { "enum": ["reported", "uncertain", "unknown"] },
+        "unionId": { "$ref": "#/$defs/id" },
+        "sourceRefs": { "$ref": "#/$defs/sourceRefs" }
+      }
+    }
+  }
+}

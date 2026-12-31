@@ -7,7 +7,8 @@ its 28 proposal issues with current Conductor ownership, then implement small
 representations of existing evidence contracts in sequence. The user's current
 instruction authorises sequential implementation; the original proposal-only
 issue text remains historical scope, not a runtime acceptance receipt. This
-registration records a plan only.
+original registration recorded a plan only; dated increments carry their own
+bounded implementation and receiving evidence.
 
 Use [the portable method guides](../../../skills/rca-investigation/references/methods/),
 [current Mermaid templates](../../../skills/rca-investigation/assets/templates/mermaid/),
@@ -16,6 +17,23 @@ Use [the portable method guides](../../../skills/rca-investigation/references/me
 Their existence does not establish current external method authority, native
 Mermaid support, clinical validity or visual accessibility. Verify any external
 source/version and reuse rights when its consuming leaf starts.
+
+## Clinical and medical expansion — 31 December 2026
+
+The owner's current instruction extends catalogue #162 with the
+[clinical/medical programme](./clinical-medical-programme-20261231.md) and
+[machine record](./clinical-medical-programme.json). **CM01 pedigree is the highest
+priority**. Its selected nomenclature baseline is NSGC 2008 plus the 2022 focused
+revision and 2025 correction; the project profile ID is
+`nsgc-pedigree-2008-2022-2025corr`. The new bounded model/validator is an optional
+foundation, with grammar, renderer and standards acceptance still open.
+
+The programme distinguishes new types, native profiles and exploratory anatomy.
+Coronary arterial schematics and the AHA 17-segment LV polar map have separate
+models; cortical homunculus remains a sourced educational exploration. Planned
+domain profiles are inventoried separately from the twelve implemented external
+types. Current issue-expansion authority supersedes historical proposal-only
+language for this bounded scope and leaves prior IR receipts intact.
 
 ## Canonical issue ownership
 
@@ -124,3 +142,4 @@ New data, external actions, licences, deployment or residual-risk acceptance
 remain subject to the existing [workflow](../../workflow.md). Revert a leaf's
 new adapter/assets without altering source records, historical receipts or
 accepted core contracts.
+
