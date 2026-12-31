@@ -1,0 +1,1287 @@
+{
+  "schema_version": 1,
+  "contract_id": "rcagent-diagram-standards-contracts",
+  "scope": "twelve registered investigation types and clinical pedigree; other planned clinical profiles remain in the domain profile registry",
+  "profiles": [
+    {
+      "id": "bowtie",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "iec31010",
+          "title": "IEC 31010 Risk management — Risk assessment techniques",
+          "url": "https://webstore.iec.ch/en/publication/59809",
+          "edition": "2019 edition 2",
+          "authority": "formal-standard",
+          "access": "metadata-only"
+        },
+        {
+          "id": "caa",
+          "title": "UK Civil Aviation Authority bowtie method guidance",
+          "url": "https://www.caa.co.uk/safety-initiatives/working-with-industry/bowtie/about-bowtie/how-does-bowtie-work/",
+          "edition": "observed 2027-01-01",
+          "authority": "authoritative-guidance",
+          "access": "reviewed-excerpt"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "bt-central-path",
+          "source": "caa",
+          "anchor": "How does bowtie work: hazard, top event, and controls",
+          "requirement": "Distinguish the central loss-of-control event, causal routes, and potential consequences; preserve supplied prevention and recovery barriers.",
+          "test": {
+            "file": "test/bowtie.test.mjs",
+            "name": "implements the proposed typed Bowtie grammar including serial and absent barriers"
+          }
+        },
+        {
+          "id": "bt-svg",
+          "source": "caa",
+          "anchor": "How does bowtie work: safety risk picture",
+          "requirement": "Render the declared nodes and control paths, including unknown effectiveness.",
+          "test": {
+            "file": "test/bowtie.test.mjs",
+            "name": "actual Mermaid detects, parses and renders dedicated Bowtie SVG"
+          }
+        },
+        {
+          "id": "bt-escalation",
+          "source": "caa",
+          "anchor": "How does bowtie work: escalation factors",
+          "requirement": "Represent factors reducing safeguards and their controls distinctly; enumerate permitted and rejected relationships.",
+          "test": null
+        }
+      ],
+      "gaps": [
+        "Obtain authorised IEC 31010 clauses and reconcile with the CAA guidance; review escalation/control notation and independently check all supported routes."
+      ]
+    },
+    {
+      "id": "faulttree",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "iec61025",
+          "title": "IEC 61025 Fault tree analysis",
+          "url": "https://webstore.iec.ch/en/publication/4311",
+          "edition": "2006 edition 2",
+          "authority": "formal-standard",
+          "access": "metadata-only"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "fta-boolean",
+          "source": "iec61025",
+          "anchor": "Clause mapping pending; public scope confirms FTA assumptions and event symbols",
+          "requirement": "Candidate bounded rule: distinguish typed events and Boolean gates without inventing event probabilities.",
+          "test": {
+            "file": "test/faulttree.test.mjs",
+            "name": "FTA validates typed Boolean structure without inferring probability"
+          }
+        },
+        {
+          "id": "fta-acyclic",
+          "source": "iec61025",
+          "anchor": "Clause mapping pending",
+          "requirement": "Candidate bounded rule: reject recursive fault logic.",
+          "test": {
+            "file": "test/faulttree.test.mjs",
+            "name": "FTA rejects a reachable cycle instead of rendering recursive fault logic"
+          }
+        },
+        {
+          "id": "fta-identity",
+          "source": "iec61025",
+          "anchor": "Clause mapping pending",
+          "requirement": "Candidate bounded rule: preserve shared basic-event identity.",
+          "test": {
+            "file": "test/faulttree.test.mjs",
+            "name": "FTA supports a shared basic event identity in a DAG"
+          }
+        }
+      ],
+      "gaps": [
+        "Authorised standard text and symbol/gate taxonomy mapping required; include unsupported gate variants, transfer/repeated events, numeric assumptions and rendering acceptance."
+      ]
+    },
+    {
+      "id": "eventtree",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "iec62502",
+          "title": "IEC 62502 Event tree analysis",
+          "url": "https://webstore.iec.ch/en/publication/7131",
+          "edition": "2010 edition 1",
+          "authority": "formal-standard",
+          "access": "metadata-only"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "eta-history",
+          "source": "iec62502",
+          "anchor": "Clause mapping pending; public scope confirms initiating-event consequences",
+          "requirement": "Candidate bounded rule: conditional branch values multiply along the full history, not across unrelated histories.",
+          "test": {
+            "file": "test/eventtree.test.mjs",
+            "name": "ETA probabilities condition on each full history, never a shared stage"
+          }
+        },
+        {
+          "id": "eta-unknown",
+          "source": "iec62502",
+          "anchor": "Clause mapping pending",
+          "requirement": "Candidate bounded rule: absent conditional probabilities remain unquantified.",
+          "test": {
+            "file": "test/eventtree.test.mjs",
+            "name": "ETA retains unknown conditional probabilities without inventing complements"
+          }
+        },
+        {
+          "id": "eta-early",
+          "source": "iec62502",
+          "anchor": "Clause mapping pending",
+          "requirement": "Candidate bounded rule: distinguish explicitly skipped events from observed branch histories.",
+          "test": {
+            "file": "test/eventtree.test.mjs",
+            "name": "ETA requires explicit skipped stages for early outcomes"
+          }
+        }
+      ],
+      "gaps": [
+        "Authorised clauses, branch/exhaustiveness distinctions, symbol and scenario coverage, independent numerical oracle and rendered termination tests."
+      ]
+    },
+    {
+      "id": "causalloop",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "sterman2000",
+          "title": "John Sterman, Business Dynamics",
+          "url": "https://mitmgmtfaculty.mit.edu/jsterman/business-dynamics/",
+          "edition": "2000 chapter 5",
+          "authority": "original-method",
+          "access": "metadata-only"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "cld-reinforcing",
+          "source": "sterman2000",
+          "anchor": "Chapter 5 causal loop diagrams; detailed source review pending",
+          "requirement": "Candidate rule: a closed loop of three positive influences is reinforcing.",
+          "test": {
+            "file": "test/causalloop.test.mjs",
+            "name": "CLD +++ has reinforcing structural polarity"
+          }
+        },
+        {
+          "id": "cld-balancing",
+          "source": "sterman2000",
+          "anchor": "Chapter 5 causal loop diagrams; detailed source review pending",
+          "requirement": "Candidate rule: a closed loop with one negative influence is balancing.",
+          "test": {
+            "file": "test/causalloop.test.mjs",
+            "name": "CLD +-+ has balancing structural polarity"
+          }
+        },
+        {
+          "id": "cld-uncertain",
+          "source": "sterman2000",
+          "anchor": "Chapter 5 causal loop diagrams; project extension for unknown polarity",
+          "requirement": "A loop with an unresolved sign cannot have a definite polarity.",
+          "test": {
+            "file": "test/causalloop.test.mjs",
+            "name": "CLD +?- has unknown structural polarity"
+          }
+        },
+        {
+          "id": "cld-cycle",
+          "source": "sterman2000",
+          "anchor": "Section 5.2 guidelines; detailed source review pending",
+          "requirement": "Candidate rule: a figure-eight walk is not one simple directed feedback loop.",
+          "test": {
+            "file": "test/causalloop.test.mjs",
+            "name": "CLD rejects a figure-eight walk masquerading as one simple loop"
+          }
+        }
+      ],
+      "gaps": [
+        "Review the original chapter before normative claims; qualify link polarity, loop naming, delay marks and stock/flow distinctions."
+      ]
+    },
+    {
+      "id": "xmrchart",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "iso7870",
+          "title": "ISO 7870-2 Shewhart control charts",
+          "url": "https://www.iso.org/standard/78859.html",
+          "edition": "2023 edition 2",
+          "authority": "formal-standard",
+          "access": "metadata-only"
+        },
+        {
+          "id": "nist",
+          "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+          "url": "https://itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm",
+          "edition": "section 6.3.2.2 Individuals Control Charts, observed 2027-01-01",
+          "authority": "authoritative-guidance",
+          "access": "reviewed-excerpt"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "xmr-oracle",
+          "source": "nist",
+          "anchor": "Moving range and individuals control limits",
+          "requirement": "Use consecutive differences and the frozen baseline to calculate limits; compare literal numerical expectations.",
+          "test": {
+            "file": "test/xmrchart.test.mjs",
+            "name": "XmR frozen baseline agrees with the independent rational oracle"
+          }
+        },
+        {
+          "id": "xmr-gap",
+          "source": "nist",
+          "anchor": "Consecutive observations; project missing-data extension",
+          "requirement": "Do not replace missing values by zero or bridge an absent observation.",
+          "test": {
+            "file": "test/xmrchart.test.mjs",
+            "name": "XmR monitoring gaps never become zero or bridge a missing observation"
+          }
+        },
+        {
+          "id": "xmr-zero",
+          "source": "nist",
+          "anchor": "Moving range and variability; project degenerate-case handling",
+          "requirement": "A zero-variability baseline must remain explicit, not invent signals.",
+          "test": {
+            "file": "test/xmrchart.test.mjs",
+            "name": "XmR zero variability is explicit and supplies no inferred signals"
+          }
+        }
+      ],
+      "gaps": [
+        "Obtain authorised ISO clauses; verify stability assumptions, chart/rule boundaries, control-limit labels, nonstandard signals and both rendered panels."
+      ]
+    },
+    {
+      "id": "fram",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "hollnagel",
+          "title": "Hollnagel FRAM methodology and glossary",
+          "url": "https://functionalresonance.com/introduction-to-fram/",
+          "edition": "2012 method, author-site introduction observed 2027-01-01",
+          "authority": "original-method",
+          "access": "reviewed-excerpt"
+        },
+        {
+          "id": "fram2018",
+          "title": "FRAM Handbook",
+          "url": "https://functionalresonance.com/wp-content/uploads/2024/08/FRAM-Handbook-2018-v5.pdf",
+          "edition": "2018 v5",
+          "authority": "original-method",
+          "access": "reviewed-excerpt"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "fram-ports",
+          "source": "fram2018",
+          "anchor": "Function aspects and coupling descriptions",
+          "requirement": "Preserve input, output, precondition, resource, control and time aspects and legal coupling endpoints.",
+          "test": {
+            "file": "test/fram.test.mjs",
+            "name": "FRAM validates aspect endpoints and permits cyclic functional dependencies"
+          }
+        },
+        {
+          "id": "fram-boundaries",
+          "source": "hollnagel",
+          "anchor": "Description of essential functions and aspects",
+          "requirement": "Represent explicitly unfilled source/sink aspects without inventing couplings.",
+          "test": {
+            "file": "test/fram.test.mjs",
+            "name": "FRAM preserves explicitly unfilled ports for source and sink boundary functions"
+          }
+        },
+        {
+          "id": "fram-variability",
+          "source": "hollnagel",
+          "anchor": "Characterise variability and possible actual instantiations",
+          "requirement": "Qualify variability/instantiation descriptions separately; do not claim calculated resonance from graph layout.",
+          "test": null
+        }
+      ],
+      "gaps": [
+        "Review the complete method text and selected FRAM/FM data conventions; verify coupling cardinality, variability/instantiation and aspect-port geometry."
+      ]
+    },
+    {
+      "id": "accimap",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "rasmussen2000",
+          "title": "Rasmussen and Svedung, Proactive Risk Management in a Dynamic Society",
+          "url": "https://www.msb.se/RibData/Filer/pdf/16252.pdf",
+          "edition": "2000 chapter 3",
+          "authority": "original-method",
+          "access": "reviewed-excerpt"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "am-levels",
+          "source": "rasmussen2000",
+          "anchor": "Chapter 3: multilevel accident mapping",
+          "requirement": "Preserve explicit levels and cross-level contributory relationships; show contested evidence separately.",
+          "test": {
+            "file": "test/accimap.test.mjs",
+            "name": "AcciMap preserves explicit levels, edge meanings, contested evidence and disconnected factors"
+          }
+        },
+        {
+          "id": "am-partial",
+          "source": "rasmussen2000",
+          "anchor": "Chapter 3; project epistemic extension",
+          "requirement": "Do not invent missing nodes, events or connections to fill levels.",
+          "test": {
+            "file": "test/accimap.test.mjs",
+            "name": "AcciMap permits a partial inventory without invented events or relationships"
+          }
+        },
+        {
+          "id": "am-render",
+          "source": "rasmussen2000",
+          "anchor": "Chapter 3 diagram layout; project named-level profile",
+          "requirement": "Render each declared level band and explicit connections, including empty levels.",
+          "test": {
+            "file": "test/accimap.test.mjs",
+            "name": "actual Mermaid registers, detects and renders the AcciMap example with named level bands"
+          }
+        }
+      ],
+      "gaps": [
+        "Review source-specific system levels and actor-map distinctions, terminology and display; distinguish project extensions from the original method."
+      ]
+    },
+    {
+      "id": "stamp",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "stamp2018",
+          "title": "Leveson and Thomas, STPA Handbook",
+          "url": "https://psas.mit.edu/get_file1.php?name=STPA_Handbook.pdf",
+          "edition": "March 2018",
+          "authority": "original-method",
+          "access": "reviewed-excerpt"
+        },
+        {
+          "id": "cast",
+          "title": "MIT PSAS CAST Handbook",
+          "url": "https://psas.mit.edu/handbooks",
+          "edition": "CAST handbook 2019; source content review pending",
+          "authority": "original-method",
+          "access": "metadata-only"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "stamp-controls",
+          "source": "stamp2018",
+          "anchor": "Control structure and feedback, pp. 35–40",
+          "requirement": "Retain controller, control action and feedback distinctions; missing feedback is not a successful control loop.",
+          "test": {
+            "file": "test/stamp.test.mjs",
+            "name": "STAMP retains explicit control and absent feedback without inventing a successful loop"
+          }
+        },
+        {
+          "id": "stpa-not-provided",
+          "source": "stamp2018",
+          "anchor": "STPA unsafe control-action categories",
+          "requirement": "Recognise an unsafe control action not provided in the relevant context.",
+          "test": {
+            "file": "test/stamp.test.mjs",
+            "name": "STPA accepts the not_provided UCA class"
+          }
+        },
+        {
+          "id": "stpa-provided",
+          "source": "stamp2018",
+          "anchor": "STPA unsafe control-action categories",
+          "requirement": "Recognise an unsafe control action provided in the relevant context.",
+          "test": {
+            "file": "test/stamp.test.mjs",
+            "name": "STPA accepts the provided UCA class"
+          }
+        },
+        {
+          "id": "stpa-timing",
+          "source": "stamp2018",
+          "anchor": "STPA unsafe control-action categories",
+          "requirement": "Distinguish unsafe action timing or order from duration.",
+          "test": {
+            "file": "test/stamp.test.mjs",
+            "name": "STPA accepts the timing_order UCA class"
+          }
+        },
+        {
+          "id": "stpa-duration",
+          "source": "stamp2018",
+          "anchor": "STPA unsafe control-action categories",
+          "requirement": "Distinguish unsafe action duration from timing/order.",
+          "test": {
+            "file": "test/stamp.test.mjs",
+            "name": "STPA accepts the duration UCA class"
+          }
+        },
+        {
+          "id": "cast-scope",
+          "source": "cast",
+          "anchor": "Complete handbook review pending",
+          "requirement": "Validate CAST incident-analysis roles distinctly from prospective STPA; no claim of full method from diagram structure.",
+          "test": null
+        }
+      ],
+      "gaps": [
+        "Read complete selected handbooks; qualify loss/hazard/constraint/control-context distinctions and separate STAMP, STPA and CAST conformance profiles."
+      ]
+    },
+    {
+      "id": "domainstorytelling",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "dst",
+          "title": "Domain Storytelling author-maintained Quick-Start Guide",
+          "url": "https://domainstorytelling.org/quick-start-guide",
+          "edition": "observed 2027-01-01; freeze reviewed edition snapshot",
+          "authority": "original-method",
+          "access": "reviewed-excerpt"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "dst-grammar",
+          "source": "dst",
+          "anchor": "Actors, activities, work objects",
+          "requirement": "Represent activity and work-object instances bound to actor identity and ordering.",
+          "test": {
+            "file": "test/domainstorytelling.test.mjs",
+            "name": "proposed numbered-sentence grammar retains actor, activity and object with unspecified viewpoint"
+          }
+        },
+        {
+          "id": "dst-context",
+          "source": "dst",
+          "anchor": "Annotations, work objects and scope",
+          "requirement": "Keep nested contexts and instance-specific explanations.",
+          "test": {
+            "file": "test/domainstorytelling.test.mjs",
+            "name": "declarations, forward/reverse chains, nested contexts and exact instance annotations"
+          }
+        },
+        {
+          "id": "dst-concurrency",
+          "source": "dst",
+          "anchor": "Activity sequence; project concurrent-step extension",
+          "requirement": "Disambiguate parallel explicit activities without fabricating chronology.",
+          "test": {
+            "file": "test/domainstorytelling.test.mjs",
+            "name": "explicit sentence IDs disambiguate concurrent activities and unused actors remain declared"
+          }
+        }
+      ],
+      "gaps": [
+        "Verify the complete author-defined pictographic language and scope conventions; distinguish project concurrency/grammar choices, original icon rights and upstream v13 compatibility."
+      ]
+    },
+    {
+      "id": "bpmn",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "omg202",
+          "title": "OMG BPMN formal specification",
+          "url": "https://www.omg.org/spec/BPMN/2.0.2",
+          "edition": "2.0.2 January 2014",
+          "authority": "formal-standard",
+          "access": "metadata-only"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "bpmn-boundaries",
+          "source": "omg202",
+          "anchor": "Collaboration/Process flow semantics; complete normative clause review pending",
+          "requirement": "Verify sequence and message flows respect process and participant boundaries.",
+          "test": {
+            "file": "test/bpmn.test.mjs",
+            "name": "flow and containment validation preserves participant boundaries"
+          }
+        },
+        {
+          "id": "bpmn-message",
+          "source": "omg202",
+          "anchor": "Events and message flows; complete normative clause review pending",
+          "requirement": "Preserve event catch/throw roles and message endpoint cardinality within the supported subset.",
+          "test": {
+            "file": "test/bpmn.test.mjs",
+            "name": "message event endpoints retain OMG catch/throw and cardinality constraints"
+          }
+        },
+        {
+          "id": "bpmn-render",
+          "source": "omg202",
+          "anchor": "BPMN graphical notation; complete normative clause review pending",
+          "requirement": "Render participant frames, attached events and distinct sequence/message connectors.",
+          "test": {
+            "file": "test/bpmn.test.mjs",
+            "name": "SVG has nested participant frames, attached boundary events and distinct connector symbols"
+          }
+        },
+        {
+          "id": "bpmn-event-variants",
+          "source": "omg202",
+          "anchor": "Events, gateways, activity and collaboration conformance classes",
+          "requirement": "Qualify every supported and unsupported event trigger, multiple-event combination and gateway semantics against applicable conformance classes.",
+          "test": null
+        }
+      ],
+      "gaps": [
+        "Review complete normative spec and relevant machine schema; full BPMN conformance requires nominated conformance class, interoperability and unsupported feature matrix. Preserve upstream v13 multiple-trigger owner."
+      ]
+    },
+    {
+      "id": "seips",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "carayon2006",
+          "title": "Carayon et al., Work system design for patient safety",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2464868/",
+          "edition": "2006, DOI 10.1136/qshc.2005.015842",
+          "authority": "original-method",
+          "access": "reviewed-excerpt"
+        },
+        {
+          "id": "holden2013",
+          "title": "Holden et al., SEIPS 2.0",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3835697/",
+          "edition": "2013",
+          "authority": "original-method",
+          "access": "reviewed-excerpt"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "seips-components",
+          "source": "carayon2006",
+          "anchor": "Work system, process and outcome framework",
+          "requirement": "Preserve supplied work-system components and relationships without changing their causal status.",
+          "test": {
+            "file": "test/seips.test.mjs",
+            "name": "SEIPS validates only supplied components and relations without changing causal status"
+          }
+        },
+        {
+          "id": "seips-feedback",
+          "source": "holden2013",
+          "anchor": "Work-system interactions, processes and outcomes",
+          "requirement": "Represent explicit interactions and outcome feedback without fabricating relationships.",
+          "test": {
+            "file": "test/seips.test.mjs",
+            "name": "SEIPS accepts explicit feedback cycles, process-process links and outcome interactions"
+          }
+        },
+        {
+          "id": "seips-partial",
+          "source": "carayon2006",
+          "anchor": "Work-system components; project epistemic extension",
+          "requirement": "A partial supplied inventory must not imply evidence of missing components.",
+          "test": {
+            "file": "test/seips.test.mjs",
+            "name": "SEIPS accepts a partial work-system inventory without fabricating missing categories"
+          }
+        }
+      ],
+      "gaps": [
+        "Freeze specific SEIPS version and distinguish SEIPS 1.0/2.0/3.0, configuration, adaptation and work-as-done extensions; validate complete component and feedback semantics."
+      ]
+    },
+    {
+      "id": "swisscheese",
+      "scope": "bounded external Mermaid 12.4.1 implementation",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "reason2000",
+          "title": "Reason, Human error: models and management",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1117770/",
+          "edition": "2000 BMJ model",
+          "authority": "original-method",
+          "access": "reviewed-excerpt"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "sc-layer",
+          "source": "reason2000",
+          "anchor": "Swiss cheese model: defence layers and accident trajectories",
+          "requirement": "Differentiate layer arrangement from an asserted failure trajectory.",
+          "test": {
+            "file": "test/swisscheese.test.mjs",
+            "name": "Swiss Cheese preserves supplied layer states and distinguishes ordering from a failure trajectory"
+          }
+        },
+        {
+          "id": "sc-gap",
+          "source": "reason2000",
+          "anchor": "Swiss cheese model: changing gaps; project geometry convention",
+          "requirement": "Unknown gap location stays unknown instead of generating false geometry.",
+          "test": {
+            "file": "test/swisscheese.test.mjs",
+            "name": "Swiss Cheese gap endpoints 0 and 1 are display positions, while null stays unknown"
+          }
+        },
+        {
+          "id": "sc-no-invent",
+          "source": "reason2000",
+          "anchor": "Swiss cheese model: accidental alignment; project epistemic extension",
+          "requirement": "Ordering layers or recording effective safeguards must not imply a failure trajectory.",
+          "test": {
+            "file": "test/swisscheese.test.mjs",
+            "name": "Swiss Cheese sequencing can include effective layers and does not manufacture a trajectory"
+          }
+        }
+      ],
+      "gaps": [
+        "Verify sources for conceptual layers and gaps; distinguish project geometry/time assumptions, active versus latent conditions and avoid implied causation or risk probabilities."
+      ]
+    },
+    {
+      "id": "pedigree",
+      "scope": "native Mermaid 13 clinical plugin; current implementation/receiving separate",
+      "claim": "unqualified",
+      "requirements_complete": false,
+      "sources": [
+        {
+          "id": "nsgc2008",
+          "title": "Bennett et al., Standardized human pedigree nomenclature",
+          "url": "https://doi.org/10.1007/s10897-008-9169-9",
+          "edition": "2008 updated nomenclature",
+          "authority": "authoritative-guidance",
+          "access": "reviewed-excerpt"
+        },
+        {
+          "id": "nsgc2022",
+          "title": "Bennett et al., Focused inclusive nomenclature revision",
+          "url": "https://doi.org/10.1002/jgc4.1621",
+          "edition": "2022 focused revision",
+          "authority": "authoritative-guidance",
+          "access": "reviewed-excerpt"
+        },
+        {
+          "id": "nsgc2025",
+          "title": "Steinhaus French et al., correction",
+          "url": "https://doi.org/10.1002/jgc4.2020",
+          "edition": "2025 correction",
+          "authority": "authoritative-guidance",
+          "access": "reviewed-excerpt"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "ped-gender-shape",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "Separate supplied gender, sex and displayed symbol. Strict profile checks congruence with the supplied gender while never inferring biological sex.",
+          "test": null
+        },
+        {
+          "id": "ped-sex-annotation",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 1 and 2022 Box 1",
+          "requirement": "Visible and accessible AMAB/AFAB/UAAB annotations when applicable; unknown/not-disclosed and VSC/karyotype distinctions.",
+          "test": null
+        },
+        {
+          "id": "ped-grouped",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 1",
+          "requirement": "Known and unknown counts of grouped individuals, with supported identity annotations.",
+          "test": null
+        },
+        {
+          "id": "ped-life",
+          "source": "nsgc2025",
+          "anchor": "Corrected Figs. 1–2",
+          "requirement": "Deceased slash, stillbirth, supplied age/years of life and death without fabricated information.",
+          "test": null
+        },
+        {
+          "id": "ped-proband",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 2",
+          "requirement": "Proband marker links to the specific affected condition; consultand and overlapping roles retained; reject or flag unsupported assertion.",
+          "test": null
+        },
+        {
+          "id": "ped-evaluation",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and section 4.2",
+          "requirement": "Supplied documented evaluation and molecular results, distinguish verified records; E label historical only.",
+          "test": null
+        },
+        {
+          "id": "ped-multifinding",
+          "source": "nsgc2022",
+          "anchor": "Section 4.5 and Fig. 2",
+          "requirement": "Distinct affected clinical conditions, multiple patterns and matching legend; preserve uncertain/not assessed.",
+          "test": null
+        },
+        {
+          "id": "ped-carriers",
+          "source": "nsgc2022",
+          "anchor": "Section 4.5 and Fig. 2",
+          "requirement": "Presymptomatic and carrier observations, distinct pattern sectors for multiple or co-occurring results; legacy central dot only in separately labelled historic profile.",
+          "test": null
+        },
+        {
+          "id": "ped-numbering",
+          "source": "nsgc2022",
+          "anchor": "Box 1",
+          "requirement": "Supplied age and pedigree numbering, ordered notes, clinical indications, source and confidentiality boundaries.",
+          "test": null
+        },
+        {
+          "id": "ped-relationships",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Relationship/descent/sibship/individual line types; previous relationships, explicit multiple unions and sibling order; never infer parentage.",
+          "test": null
+        },
+        {
+          "id": "ped-consanguinity",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Known consanguinity double relationship line; degree if not obvious, unasserted relationship remains unknown.",
+          "test": null
+        },
+        {
+          "id": "ped-twins",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Express mono-, di-, tri-zygosity and unknown for multiple gestation; retain each individual identity and uncertainty.",
+          "test": null
+        },
+        {
+          "id": "ped-childlessness",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Differentiate no children by choice/reason unknown and infertility; include supplied reasons only.",
+          "test": null
+        },
+        {
+          "id": "ped-adoption",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Adoption in/out/by relatives; bracket and distinct genetic/adoptive line semantics; optional distinct social/foster roles not falsely labelled normative.",
+          "test": null
+        },
+        {
+          "id": "ped-ongoing-pregnancy",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Ongoing pregnancy, known or unknown fetal sex, gestational age and supplied evaluation provenance, affected pregnancy.",
+          "test": null
+        },
+        {
+          "id": "ped-loss",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Miscarriage, affected loss, termination, affected termination and ectopic pregnancy with corrected slash; stillbirth separately.",
+          "test": null
+        },
+        {
+          "id": "ped-art-donor",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5",
+          "requirement": "Gamete contributors, donated embryo, single and partnered parents; separate genetic, gestational and intended roles without fabricated unions.",
+          "test": null
+        },
+        {
+          "id": "ped-art-carrier",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5 and correction text",
+          "requirement": "Gestational carrier label G and donor label only for actual gamete contribution; all corrected configurations including donor-plus-carrier and intended parents.",
+          "test": null
+        },
+        {
+          "id": "ped-extensions",
+          "source": "nsgc2022",
+          "anchor": "Section 4.3",
+          "requirement": "Frozen embryos and beyond-standard reproductive variants are not standard symbols; explicit unsupported/extension handling.",
+          "test": null
+        },
+        {
+          "id": "ped-privacy",
+          "source": "nsgc2008",
+          "anchor": "Publication of pedigrees and confidentiality",
+          "requirement": "Use synthetic fixtures and explicit release/redaction boundary; source metadata must not disclose withheld clinical information.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-man-male-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported man identity and male-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-man-female-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported man identity and female-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-man-unassigned-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported man identity and unassigned-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-woman-male-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported woman identity and male-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-woman-female-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported woman identity and female-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-woman-unassigned-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported woman identity and unassigned-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-nonbinary-male-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported nonbinary identity and male-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-nonbinary-female-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported nonbinary identity and female-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-nonbinary-unassigned-at-birth",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An explicitly reported nonbinary identity and unassigned-at-birth assignment produce the appropriate glyph and applicable visible annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-gender-shape-unknown-identity",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and Fig. 1",
+          "requirement": "An unspecified identity renders as unknown without inferring a sex or gender.",
+          "test": null
+        },
+        {
+          "id": "ped-grouped-known-count",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 1",
+          "requirement": "A grouped symbol displays a supplied count.",
+          "test": null
+        },
+        {
+          "id": "ped-grouped-unknown-count",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 1",
+          "requirement": "A grouped symbol displays unknown multiplicity distinctly from a known count.",
+          "test": null
+        },
+        {
+          "id": "ped-life-deceased",
+          "source": "nsgc2025",
+          "anchor": "Corrected Figs. 1–2",
+          "requirement": "Deceased slash and supplied age at death.",
+          "test": null
+        },
+        {
+          "id": "ped-life-stillbirth",
+          "source": "nsgc2025",
+          "anchor": "Corrected Figs. 1–2",
+          "requirement": "Stillbirth with supplied gestational age and identity annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-proband-proband-only",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 2",
+          "requirement": "Affected ascertainment condition and explicit proband marker.",
+          "test": null
+        },
+        {
+          "id": "ped-proband-consultand-only",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 2",
+          "requirement": "Consultand independent of affected status.",
+          "test": null
+        },
+        {
+          "id": "ped-proband-both-roles",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 2",
+          "requirement": "Both roles on a person are accurately preserved.",
+          "test": null
+        },
+        {
+          "id": "ped-proband-contradiction",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 2",
+          "requirement": "An absent ascertainment condition does not become affected in strict mode.",
+          "test": null
+        },
+        {
+          "id": "ped-evaluation-verified-record",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and section 4.2",
+          "requirement": "Supplied verified evaluation marking.",
+          "test": null
+        },
+        {
+          "id": "ped-evaluation-unverified-record",
+          "source": "nsgc2022",
+          "anchor": "Box 1 and section 4.2",
+          "requirement": "Unverified report does not receive the verified marking.",
+          "test": null
+        },
+        {
+          "id": "ped-multifinding-one-condition",
+          "source": "nsgc2022",
+          "anchor": "Section 4.5 and Fig. 2",
+          "requirement": "Affected status represented and explained in legend.",
+          "test": null
+        },
+        {
+          "id": "ped-multifinding-multiple-conditions",
+          "source": "nsgc2022",
+          "anchor": "Section 4.5 and Fig. 2",
+          "requirement": "Multiple distinct supplied clinical states retained in separate regions.",
+          "test": null
+        },
+        {
+          "id": "ped-carriers-presymptomatic",
+          "source": "nsgc2022",
+          "anchor": "Section 4.5 and Fig. 2",
+          "requirement": "Presymptomatic status distinct from symptomatic disease.",
+          "test": null
+        },
+        {
+          "id": "ped-carriers-multiple-carriers",
+          "source": "nsgc2022",
+          "anchor": "Section 4.5 and Fig. 2",
+          "requirement": "Different carrier results retained with independent patterns.",
+          "test": null
+        },
+        {
+          "id": "ped-carriers-carrier-plus-condition",
+          "source": "nsgc2022",
+          "anchor": "Section 4.5 and Fig. 2",
+          "requirement": "Co-occurring carrier result and clinical condition remain visible.",
+          "test": null
+        },
+        {
+          "id": "ped-carriers-legacy-dot",
+          "source": "nsgc2022",
+          "anchor": "Section 4.5 and Fig. 2",
+          "requirement": "Modern mode does not silently use the obsolete carrier dot.",
+          "test": null
+        },
+        {
+          "id": "ped-relationships-former-union",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Prior relationship visually distinguished.",
+          "test": null
+        },
+        {
+          "id": "ped-relationships-half-siblings",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Explicit different parentage and separate sibling groups.",
+          "test": null
+        },
+        {
+          "id": "ped-relationships-birth-order",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Oldest-to-youngest supplied order, missing order not invented.",
+          "test": null
+        },
+        {
+          "id": "ped-relationships-unavailable-history",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Unknown familial history distinct from assessed absence.",
+          "test": null
+        },
+        {
+          "id": "ped-twins-mono",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Monozygotic relation with applicable connecting line.",
+          "test": null
+        },
+        {
+          "id": "ped-twins-di",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Dizygotic relation without monozygotic marker.",
+          "test": null
+        },
+        {
+          "id": "ped-twins-tri",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Trizygotic group shares the declared birth branch.",
+          "test": null
+        },
+        {
+          "id": "ped-twins-unknown",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Unknown zygosity explicitly indicated.",
+          "test": null
+        },
+        {
+          "id": "ped-twins-mixed-status",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Co-gestational individuals retain their own clinical states.",
+          "test": null
+        },
+        {
+          "id": "ped-childlessness-no-child",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "No children reported, reason unknown or supplied.",
+          "test": null
+        },
+        {
+          "id": "ped-childlessness-infertility",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Infertility distinct from voluntarily having no children.",
+          "test": null
+        },
+        {
+          "id": "ped-adoption-in",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Adopted into family represented without fabricated genetic parentage.",
+          "test": null
+        },
+        {
+          "id": "ped-adoption-out",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Adopted out retains genetic relationship and adoption marker.",
+          "test": null
+        },
+        {
+          "id": "ped-adoption-relative",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 3",
+          "requirement": "Adoption by relative preserves both relationships.",
+          "test": null
+        },
+        {
+          "id": "ped-ongoing-pregnancy-unknown-fetal-sex",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Ongoing pregnancy with unknown fetal sex.",
+          "test": null
+        },
+        {
+          "id": "ped-ongoing-pregnancy-known-fetal-sex",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Known supplied fetal sex and ascertainment method.",
+          "test": null
+        },
+        {
+          "id": "ped-ongoing-pregnancy-affected",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Affected pregnancy shading and legend.",
+          "test": null
+        },
+        {
+          "id": "ped-loss-miscarriage",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Miscarriage and known gestational age.",
+          "test": null
+        },
+        {
+          "id": "ped-loss-affected-miscarriage",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Affected miscarriage retains condition.",
+          "test": null
+        },
+        {
+          "id": "ped-loss-termination",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Termination variant.",
+          "test": null
+        },
+        {
+          "id": "ped-loss-affected-termination",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Affected termination retains condition.",
+          "test": null
+        },
+        {
+          "id": "ped-loss-ectopic",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 4",
+          "requirement": "Ectopic pregnancy uses corrected slash and annotation.",
+          "test": null
+        },
+        {
+          "id": "ped-art-donor-sperm-partnered",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5",
+          "requirement": "Partnered pregnancy from donor sperm without invented partnership.",
+          "test": null
+        },
+        {
+          "id": "ped-art-donor-sperm-unpartnered",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5",
+          "requirement": "Unpartnered gestational parent and separate gamete donor.",
+          "test": null
+        },
+        {
+          "id": "ped-art-donor-same-donor-siblings",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5",
+          "requirement": "Siblings conceived with a common donor retain the same donor identity.",
+          "test": null
+        },
+        {
+          "id": "ped-art-donor-egg-donor",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5",
+          "requirement": "Egg donation and distinct gestational relationship.",
+          "test": null
+        },
+        {
+          "id": "ped-art-donor-embryo-donation",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5",
+          "requirement": "Donated embryo and intended parents, genetic contributions explicit.",
+          "test": null
+        },
+        {
+          "id": "ped-art-donor-diverse-partners",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5",
+          "requirement": "Sex/gender annotations preserve diverse partner configurations.",
+          "test": null
+        },
+        {
+          "id": "ped-art-carrier-carrier-only",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5 and correction text",
+          "requirement": "Gestational carrier without genetic contribution uses current designation.",
+          "test": null
+        },
+        {
+          "id": "ped-art-carrier-donor-and-carrier",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5 and correction text",
+          "requirement": "A person contributing a gamete and carrying the pregnancy retains both relationships.",
+          "test": null
+        },
+        {
+          "id": "ped-art-carrier-relative-carrier",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5 and correction text",
+          "requirement": "Related gestational carrier distinct from genetic parent if not contributing gamete.",
+          "test": null
+        },
+        {
+          "id": "ped-art-carrier-dual-donor",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5 and correction text",
+          "requirement": "Two gamete donors and distinct gestational/intended parent roles.",
+          "test": null
+        },
+        {
+          "id": "ped-art-carrier-intended-not-donor",
+          "source": "nsgc2025",
+          "anchor": "Corrected Fig. 5 and correction text",
+          "requirement": "Intended parent without gamete donation is not labelled donor.",
+          "test": null
+        }
+      ],
+      "gaps": [
+        "Full corrected figure/Box 1 source-to-requirement inventory and independent clinical notation expectations required. Existing bounded v0.2 plugin cannot claim standards conformance until these requirements are qualified. Coordinate current CM01.5 owner; no remote source modifications."
+      ]
+    }
+  ]
+}

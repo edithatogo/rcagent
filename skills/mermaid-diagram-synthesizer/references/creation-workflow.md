@@ -17,6 +17,12 @@ AcciMap, timeline, HEAPS or decision-model implementations.
 
 ## Freeze the smallest contract
 
+Every existing or new type must use the [standards-backed diagram contract](standards-contracts.md).
+Start from the pinned published standard or original authoritative method (where
+no formal standard exists); record clause-level applicable semantics, independent
+case identities, unsupported scope and actual executed outcomes. A generic
+renderer pass or source-only catalogue does not establish conformance.
+
 Clinical and anatomical candidates first select an entry in
 [the planned domain registry](domain-profiles.json) and follow
 [its contract](domain-profile-contract.md). Keep an exact source edition and

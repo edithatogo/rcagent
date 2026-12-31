@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from tests.prospective_fixture_types import ObjectMap, mapping, sequence, text_value
+from tools import evidence_core
 from tools.evidence_core import (
     AuditReceipt,
     append_audit_receipt,
@@ -519,3 +520,55 @@ def test_additive_migration_retains_already_registered_sources() -> None:
     assert migrated["schema_version"] == "1.1"
     assert validate_record(migrated) == []
     assert legacy == original
+
+
+def test_validate_record_reuses_validator_and_isolates_schema_mutation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    checks = 0
+    real_check_schema = evidence_core.Draft202012Validator.check_schema
+
+    def counting_check_schema(schema: ObjectMap | bool) -> None:
+        nonlocal checks
+        checks += 1
+        real_check_schema(schema)
+
+    monkeypatch.setattr(evidence_core.Draft202012Validator, "check_schema", counting_check_schema)
+    value = record()
+    # Warm up once (may hit an already-cached validator from earlier tests), then
+    # assert repeated validations do not re-check or rebuild the schema.
+    assert validate_record(value) == []
+    checks_after_first = checks
+    assert validate_record(value) == []
+    assert validate_record(value) == []
+    assert checks == checks_after_first
+
+    loaded = load_schema()
+    loaded["required"] = ["nonexistent_field"]
+    assert validate_record(value) == []
+
+
+def test_validate_record_recompiles_when_schema_file_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    original_schema = json.loads(evidence_core.SCHEMA_PATH.read_text(encoding="utf-8"))
+    modified_schema = deepcopy(original_schema)
+    required = sequence(modified_schema["required"])
+    required.append("faw06_sentinel_required_field")
+    schema_file = tmp_path / "modified-safety-work.schema.json"
+    schema_file.write_text(json.dumps(modified_schema), encoding="utf-8")
+
+    monkeypatch.setattr(evidence_core, "SCHEMA_PATH", schema_file)
+    errors = validate_record(record())
+    assert any("faw06_sentinel_required_field" in error for error in errors)
+
+
+def test_duplicate_ids_across_collections_and_triples_report_once_each() -> None:
+    value = record()
+    role = deepcopy(_row(value, "roles"))
+    sequence(value["roles"]).extend([deepcopy(role), deepcopy(role)])
+    dup_source = deepcopy(_row(value, "sources"))
+    dup_source["source_id"] = "role-reviewer"
+    sequence(value["sources"]).append(dup_source)
+    errors = validate_record(value)
+    assert errors.count("identifiers: duplicate 'role-reviewer'") == 1
