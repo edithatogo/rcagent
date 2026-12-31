@@ -1,0 +1,66 @@
+[
+  {
+    "file": "basic.json",
+    "valid": true,
+    "diagnostics": []
+  },
+  {
+    "file": "multiple-unions.json",
+    "valid": true,
+    "diagnostics": []
+  },
+  {
+    "file": "consanguinity.json",
+    "valid": true,
+    "diagnostics": []
+  },
+  {
+    "file": "explicit-unknowns.json",
+    "valid": true,
+    "diagnostics": []
+  },
+  {
+    "file": "unknown-reference.json",
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "UNKNOWN_PERSON",
+        "path": "/parentages/0/parentId"
+      }
+    ]
+  },
+  {
+    "file": "duplicate-id.json",
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "DUPLICATE_ID",
+        "path": "/persons/1/id"
+      }
+    ]
+  },
+  {
+    "file": "directed-cycle.json",
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "DIRECTED_PARENTAGE_CYCLE",
+        "path": "/parentages"
+      }
+    ]
+  },
+  {
+    "file": "unknown-field.json",
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/persons/0/carrier"
+      },
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/renderOptions"
+      }
+    ]
+  }
+]

@@ -23,6 +23,25 @@ and their receipts are not reopened by this registration.
 - [Skill integration and current audit evidence](./skill-integration-20261202.md)
 - [Skill audit review rounds and findings](./skill-audit-review-20261202.json)
 - [Additional diagram candidates and native/profile fit](./additional-diagrams-20261202.md)
+- [Clinical and medical programme: pedigree first](./clinical-medical-programme-20261231.md)
+- [Clinical programme state and next milestone](./clinical-medical-programme.json)
+- [Clinical foundation verification and review receipt](./clinical-medical-receipt-20261231.md)
+
+## Clinical expansion — 31 December 2026
+
+The owner prioritised **CM01 pedigree** and authorised the medical plan, engineering
+skill/harness refinement and expansion of existing catalogue #162. The present
+candidate implements a bounded pedigree model/validator and planned-domain
+inventory. The source baseline combines NSGC 2008, 2022 and its 2025 correction;
+this does not establish a conformant renderer. CM01.2–CM01.4 cover production
+grammar, original symbols/layout and exact-runtime qualification.
+
+CM02 cohort flows reuse native flowchart; CM03 clinical-course work first proves
+the Gantt/timeline gap while preserving D2/D3 semantics. Coronary arteries, AHA
+LV polar maps, body regions and cortical homunculus remain separate anatomy
+feasibility/exploration leaves. No new keyword is registered by this increment.
+The [programme](./clinical-medical-programme-20261231.md) defines all eleven
+medical candidates, standards, supported boundaries and acceptance gates.
 
 ## Current receiving lanes
 
@@ -60,3 +79,4 @@ a thin source-only action projection. The safe default is an inspectable
 synthetic record with unresolved evidence and unsupported representations
 visible. Clinical decisions, private records, model execution and releases are
 outside this planning increment.
+

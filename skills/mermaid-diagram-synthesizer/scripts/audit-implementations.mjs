@@ -6,14 +6,20 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSy
   opendirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inventoryDomainProfiles } from './domain-profile-inventory.mjs';
 
 const PACKAGE = 'packages/mermaid-investigation-diagrams';
 const BROWSER_REPORT = `${PACKAGE}/artifacts/browser-results.json`;
 const SKILL = 'skills/mermaid-diagram-synthesizer';
 const CATALOGUE = `${SKILL}/references/implementation-catalogue.json`;
+const DOMAIN_PROFILES = `${SKILL}/references/domain-profiles.json`;
 const AUDITOR = `${SKILL}/scripts/audit-implementations.mjs`;
+const PROFILE_INVENTORY = `${SKILL}/scripts/domain-profile-inventory.mjs`;
+const PROFILE_CONTRACT = `${SKILL}/references/domain-profile-contract.md`;
 const RUNNING_AUDITOR_PATH = realpathSync(fileURLToPath(import.meta.url));
 const RUNNING_AUDITOR_HASH = createHash('sha256').update(readFileSync(RUNNING_AUDITOR_PATH)).digest('hex');
+const RUNNING_PROFILE_PATH = realpathSync(fileURLToPath(new URL('./domain-profile-inventory.mjs', import.meta.url)));
+const RUNNING_PROFILE_HASH = createHash('sha256').update(readFileSync(RUNNING_PROFILE_PATH)).digest('hex');
 const WORKFLOW = '.github/workflows/mermaid-diagrams.yml';
 const IGNORED = new Set(['node_modules', 'dist', 'artifacts', 'test-results', 'playwright-report']);
 const MAX_FILE = 8 * 1024 * 1024;
@@ -136,6 +142,31 @@ function arrayNames(source, variable, quoted = false) {
   });
 }
 
+function profileInventory(root, source) {
+  try {
+    const profileFiles = [DOMAIN_PROFILES, PROFILE_INVENTORY, PROFILE_CONTRACT];
+    const declaresProfiles = source.files.some(file => profileFiles.includes(file.path)) ||
+      readSource(root, AUDITOR).toString().includes('domain-profile-inventory.mjs');
+    if (!declaresProfiles) {
+      return { status: 'not_applicable', scope: 'planning_metadata_only',
+        reason: 'Historical target checkout does not declare the domain-profile inventory',
+        programme_reference_verification: 'navigation_only', observed_profiles: 0, profiles: [],
+        execution: 'not_run', domain_acceptance: 'not_established', findings: [],
+        catalogue_path: DOMAIN_PROFILES, catalogue_sha256: null };
+    }
+    readSource(root, PROFILE_INVENTORY);
+    readSource(root, PROFILE_CONTRACT);
+    const bytes = readSource(root, DOMAIN_PROFILES);
+    return { ...inventoryDomainProfiles(JSON.parse(bytes)),
+      catalogue_path: DOMAIN_PROFILES, catalogue_sha256: hash(bytes) };
+  } catch (error) {
+    return { ...inventoryDomainProfiles(null), catalogue_path: DOMAIN_PROFILES,
+      catalogue_sha256: null, findings: [`Domain-profile inventory: ${error.message}`] };
+  }
+}
+
+const profileInventoryComplete = inventory => ['passed', 'not_applicable'].includes(inventory.status);
+
 /** Collect source evidence only. File presence never asserts executable behaviour. */
 export function auditSource(repository) {
   const root = realpathSync(repository);
@@ -224,7 +255,7 @@ export function auditSource(repository) {
       `${PACKAGE}/src/standalone.ts`, `${PACKAGE}/test/examples.test.mjs`, `${PACKAGE}/test/native-reuse.test.mjs`,
       `${PACKAGE}/test/browser/diagrams.spec.mjs`, `${PACKAGE}/playwright.config.mjs`, WORKFLOW]) readSource(root, file);
   } catch (error) { errors.push(`Inventory validation: ${error.message}`); }
-  return { root, git, source, inventory: { status: errors.length ? 'failed' : 'passed',
+  return { root, git, source, profile_inventory: profileInventory(root, source), inventory: { status: errors.length ? 'failed' : 'passed',
     expected_types: EXPECTED.length, observed_types: types.length, types, findings: [...new Set(errors)] },
     declared_versions: { node: process.version, mermaid: packageJson?.devDependencies?.mermaid ?? null,
       typescript: packageJson?.devDependencies?.typescript ?? null, playwright: packageJson?.devDependencies?.['@playwright/test'] ?? null },
@@ -322,11 +353,18 @@ function buildEvidence(root, source) {
 
 function auditorIdentity(source) {
   const target = source.files.find(file => file.path === AUDITOR);
+  const profileTarget = source.files.find(file => file.path === PROFILE_INVENTORY);
   let unchanged = false;
+  let profileUnchanged = false;
   try { unchanged = hash(readFileSync(RUNNING_AUDITOR_PATH)) === RUNNING_AUDITOR_HASH; } catch { /* Report an unavailable running file. */ }
+  try { profileUnchanged = hash(readFileSync(RUNNING_PROFILE_PATH)) === RUNNING_PROFILE_HASH; } catch { /* Report an unavailable helper. */ }
+  const profileMatches = profileTarget?.sha256 === RUNNING_PROFILE_HASH;
   return { path: RUNNING_AUDITOR_PATH, sha256: RUNNING_AUDITOR_HASH, target_path: AUDITOR,
-    target_sha256: target?.sha256 ?? null, matches_target: target?.sha256 === RUNNING_AUDITOR_HASH,
-    unchanged_on_disk: unchanged };
+    target_sha256: target?.sha256 ?? null, matches_target: target?.sha256 === RUNNING_AUDITOR_HASH && profileMatches,
+    unchanged_on_disk: unchanged && profileUnchanged,
+    support_modules: [{ path: RUNNING_PROFILE_PATH, sha256: RUNNING_PROFILE_HASH,
+      target_path: PROFILE_INVENTORY, target_sha256: profileTarget?.sha256 ?? null,
+      matches_target: profileMatches, unchanged_on_disk: profileUnchanged }] };
 }
 
 function processTable() {
@@ -543,7 +581,8 @@ export async function runAudit({ repo, output = null, execute = false, browser =
   const report = { schema_version: 1, audited_at: new Date().toISOString(), repository: 'edithatogo/rcagent',
     scope: 'rcagent external-diagram source inventory and explicitly requested local engineering checks',
     source_revision: before.git, source_snapshot: before.source, declared_versions: before.declared_versions,
-    inventory: before.inventory, installed_versions: null, auditor: auditorIdentity(before.source),
+    inventory: before.inventory, profile_inventory: before.profile_inventory,
+    installed_versions: null, auditor: auditorIdentity(before.source),
     fresh_build: { id: FRESH_BUILD.id, script: FRESH_BUILD.script, requested: execute, status: 'not_run', reason: 'Not requested' },
     gates: GATES.map(gate => ({ id: gate.id, script: gate.script,
       requested: execute && (gate.id !== 'browser_execution' || browser), status: 'not_run', reason: 'Not requested' })),
@@ -552,6 +591,7 @@ export async function runAudit({ repo, output = null, execute = false, browser =
       release_or_deployment_verified: false, github_receiving_verified: false, general_diagram_qualification: false },
     limitations: [
       'Inventory checks structural presence and bindings; they do not prove method semantics or rendering correctness.',
+      'Domain-profile inventory checks planned metadata and supplied source links; it does not execute acceptance cases, review external sources or qualify a clinical diagram.',
       'The offline audit does not query GitHub, upstream acceptance, clinical approval or deployment.',
       'Execution reuses existing synthetic tests and their finite scope; a pass does not qualify all possible inputs.',
       'npm offline mode prevents dependency fetching; this is not network sandboxing. The browser harness uses local loopback.',
@@ -559,7 +599,7 @@ export async function runAudit({ repo, output = null, execute = false, browser =
       'POSIX cleanup supervises observed process identities; descendants reparented before observation and hostile PID races are outside this trusted-code boundary.',
       'Generated-output checks precede commands but do not isolate the checkout from concurrent filesystem changes; do not edit or run another producer during the audit.',
     ], findings: [] };
-  let stopped = before.inventory.status !== 'passed';
+  let stopped = before.inventory.status !== 'passed' || !profileInventoryComplete(before.profile_inventory);
   let cli;
   if (execute && !stopped) {
     try {
@@ -610,10 +650,14 @@ export async function runAudit({ repo, output = null, execute = false, browser =
     }
   }
   const after = auditSource(before.root);
-  report.auditor.unchanged_on_disk = auditorIdentity(before.source).unchanged_on_disk;
+  const afterAuditor = auditorIdentity(before.source);
+  report.auditor.unchanged_on_disk = afterAuditor.unchanged_on_disk;
+  report.auditor.support_modules = afterAuditor.support_modules;
   if (execute && !report.auditor.unchanged_on_disk) report.findings.push('Executing auditor changed or became unavailable during the audit');
   report.source_unchanged = before.source.sha256 === after.source.sha256 && before.git.commit === after.git.commit;
-  if (!report.source_unchanged || after.inventory.status !== 'passed') report.findings.push('Audited source changed or became incomplete during the audit');
+  if (!report.source_unchanged || after.inventory.status !== 'passed' || !profileInventoryComplete(after.profile_inventory)) {
+    report.findings.push('Audited source or planned domain-profile metadata changed or is incomplete');
+  }
   report.compiled_output_unchanged = null;
   if (report.fresh_build.status === 'passed') {
     try {
@@ -632,8 +676,8 @@ export async function runAudit({ repo, output = null, execute = false, browser =
   }
   report.claims.requested_checks_passed = execute && report.fresh_build.status === 'passed' && report.compiled_output_unchanged &&
     requested.length > 0 && requested.every(gate => gate.status === 'passed') &&
-    before.inventory.status === 'passed' && report.source_unchanged && !report.findings.length;
-  report.status = before.inventory.status === 'passed' && report.source_unchanged && !report.findings.length &&
+    before.inventory.status === 'passed' && profileInventoryComplete(before.profile_inventory) && report.source_unchanged && !report.findings.length;
+  report.status = before.inventory.status === 'passed' && profileInventoryComplete(before.profile_inventory) && report.source_unchanged && !report.findings.length &&
     (!execute || report.claims.requested_checks_passed) ? (execute ? 'requested_checks_passed' : 'inventory_only') : 'incomplete';
   if (directory) writeFileSync(path.join(directory, 'audit-report.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
   return report;
@@ -667,3 +711,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exitCode = 2;
   }
 }
+

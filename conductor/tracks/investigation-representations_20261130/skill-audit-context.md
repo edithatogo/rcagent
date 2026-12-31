@@ -1,5 +1,26 @@
 # Mermaid skill integration context
 
+## Current medical extension — 31 December 2026
+
+The owner has now authorised the [clinical/medical programme](./clinical-medical-programme-20261231.md),
+pedigree-first implementation, skill/harness refinement and expansion of the
+existing rcagent #162 and linked upstream umbrella. This dated scope supersedes
+the older increment's no-new-engine/no-upstream-message limits only for the
+explicitly requested work; its historical receipts remain unchanged.
+
+Current inspected base is `29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068` on `master`.
+The candidate branch is `feat/clinical-diagrams-pedigree-20261231`. One worker
+owns the pedigree model foundation, another the planned-domain inventory, and
+the integrator owns Conductor, workflow and issue receiving. Recheck live source
+before writing shared records. The existing twelve-type catalogue, portable
+skill, dependency locks and exact runtime/browser acceptance remain separate.
+
+Read the [machine programme](./clinical-medical-programme.json),
+[domain-profile contract](../../../skills/mermaid-diagram-synthesizer/references/domain-profile-contract.md)
+and [pedigree contract](../../../packages/mermaid-clinical-diagrams/contract.json).
+Source completeness and executed model tests do not establish a pedigree renderer
+or full NSGC conformance. Include the 2025 correction in the source baseline.
+
 ## Purpose, source and authority
 
 On 2 December 2026 (Australia/Brisbane client date), the owner asked to integrate
@@ -69,3 +90,4 @@ mapping, not a new implementation claim.
 
 Revert the isolated skill/tooling increment and its navigation links to remove
 the change. Preserve all previous sources, tests, receipts and issue history.
+

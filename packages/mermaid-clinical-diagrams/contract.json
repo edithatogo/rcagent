@@ -1,0 +1,63 @@
+{
+  "contract_id": "clinical-pedigree-contract-v0",
+  "version": "0.1.0",
+  "programme_leaf": "CM01",
+  "created_on": "2026-12-31",
+  "date_basis": "Australia/Brisbane",
+  "input_format": "JSON",
+  "schema_path": "schema/pedigree.schema.json",
+  "validator_path": "src/pedigree.mjs",
+  "test_path": "test/pedigree.test.mjs",
+  "fixture_manifest_path": "test/fixtures/expectations.json",
+  "notation_profile": {
+    "id": "nsgc-pedigree-2008-2022-2025corr",
+    "id_authority": "project-owned identifier; not an NSGC identifier",
+    "issuing_body": "National Society of Genetic Counselors",
+    "references": [
+      {
+        "id": "nsgc-pedigree-2008",
+        "year": 2008,
+        "doi": "10.1007/s10897-008-9169-9",
+        "url": "https://doi.org/10.1007/s10897-008-9169-9"
+      },
+      {
+        "id": "nsgc-pedigree-2022",
+        "year": 2022,
+        "doi": "10.1002/jgc4.1621",
+        "url": "https://doi.org/10.1002/jgc4.1621"
+      },
+      {
+        "id": "nsgc-pedigree-correction-2025",
+        "published_on": "2025-03-21",
+        "doi": "10.1002/jgc4.2020",
+        "url": "https://doi.org/10.1002/jgc4.2020"
+      }
+    ],
+    "scope": "Source baseline for subsequent symbol and notation mapping; the JSON contract is project-owned.",
+    "rights_handling": "Links only. No source figures or adapted source figures are included. All examples are original synthetic records.",
+    "conformance_status": "not_qualified"
+  },
+  "capabilities": {
+    "bounded_domain_validation": "implemented",
+    "synthetic_fixtures": "implemented",
+    "mermaid_text_grammar": "not_implemented",
+    "layout": "not_implemented",
+    "renderer": "not_implemented",
+    "mermaid_registration": "not_implemented",
+    "clinical_calculation": "not_implemented",
+    "clinical_qualification": "not_qualified",
+    "release": "not_released"
+  },
+  "deferred": [
+    "standards-qualified symbol mapping and legends",
+    "twins and multiple births",
+    "adoption, fostering and social parentage",
+    "assisted reproduction, gamete contribution and gestational carriage",
+    "pregnancy, pregnancy loss and ectopic pregnancy annotations",
+    "more than two declared genetic-parent slots per child",
+    "alternative parentage hypotheses and temporal relationship episodes",
+    "carrier-specific, genotype and molecular-variant notation",
+    "inheritance, kinship, risk and diagnostic calculations",
+    "clinical-data admission, source retrieval and EHR interoperability"
+  ]
+}

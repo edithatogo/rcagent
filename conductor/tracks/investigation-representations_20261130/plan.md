@@ -16,7 +16,44 @@ claims until their own gates pass.
   before new method rendering. This priority is recorded here and implemented
   by its existing owner, not duplicated in Track 18.
 
-## Sequential leaf queue
+## Clinical and medical queue — 31 December 2026
+
+Follow the [expanded programme](./clinical-medical-programme-20261231.md) and
+[machine state](./clinical-medical-programme.json). The current owner instruction
+prioritises pedigree. Keep one active diagram leaf; a separate shared-harness
+lane may work within the existing two-implementation-lane portfolio limit.
+
+- [x] CM00: assess existing Mermaid types and relevant open proposals, distinguish
+  native/profile reuse from new geometry, and record source/correction and anatomy
+  boundaries in the programme. This is a design decision, not renderer acceptance.
+- [~] CM01.1: implement the bounded pedigree model/validator, versioned contract
+  and original synthetic fixtures. The combined 54 functional tests pass;
+  receive the candidate through the normal repository gates.
+- [ ] CM01.2: freeze the exact runtime and supported subset; production grammar
+  and fresh database state mapped to the same canonical pedigree model.
+- [ ] CM01.3: deterministic multigeneration/union/sibship layout, original NSGC
+  subset glyphs, independently expected geometry and accessible reading output.
+- [ ] CM01.4: actual Mermaid and browser qualification, source-bound three-role
+  review, hosted receiving and a bounded upstream pedigree proposal.
+- [ ] CM01.5: explicit later contracts for twins, adoption, reproductive cases,
+  richer findings and loss-reporting interchange; never imply full conformance.
+- [ ] CM02: typed CONSORT/PRISMA/cohort profiles using native flowchart and tables.
+- [ ] CM03: clinical event/interval gap study against native timeline/Gantt and
+  relative-time work; preserve accepted occurrence-window and clock semantics.
+- [ ] CM06/CM07: separate coronary arterial and LV polar-map feasibility fixtures,
+  with model namespaces, original geometry, orientation and missingness checks.
+- [ ] CM08/CM09: one concrete body-map profile and a sourced educational cortical
+  somatotopy exploration; rights and laterality checks precede asset admission.
+- [ ] CM04/CM05/CM10/CM11: retain decision-analysis, SBGN, genomic-track and
+  compartment candidates for their explicit fit/standard gates.
+- [~] Shared harness: implemented and independently reviewed planned-domain
+  inventory, correction-linked sources
+  and acceptance-case metadata; preserve the twelve-type catalogue and distinguish
+  source inventory from executed semantics/rendering and clinical acceptance.
+- [~] Receiving: update existing rcagent #162 and upstream #8839 with the actual
+  candidate, completed bounded evidence and remaining gates; preserve history.
+
+## Historical sequential IR leaf queue
 
 The order below is a dispatch order, not a claim that each earlier entire leaf
 is a hard dependency of every later leaf. A blocked scope releases its WIP slot.
@@ -169,3 +206,4 @@ IR03–12 retain their canonical contracts, taxonomy, source, numerical and
 operational acceptance tasks. Drawing a method does not close those leaves.
 IR07 consumes the D2/D3 contracts and the bounded narrative-linkage baseline
 from the [timeline study](../../research/cognitive-autopsy/timeline-study.md).
+

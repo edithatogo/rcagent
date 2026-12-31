@@ -17,6 +17,20 @@ AcciMap, timeline, HEAPS or decision-model implementations.
 
 ## Freeze the smallest contract
 
+Clinical and anatomical candidates first select an entry in
+[the planned domain registry](domain-profiles.json) and follow
+[its contract](domain-profile-contract.md). Keep an exact source edition and
+correction chain, a supported-feature matrix, original/licensed asset provenance
+and independently authored semantic expectations. The current CM01 source bundle
+includes the NSGC 2025 correction. Neither a model validator nor a familiar-looking
+symbol establishes nomenclature conformance.
+
+Declare runtime selection explicitly: existing rcagent v12 external extensions,
+a separately qualified v13 plugin, and the new pedigree model foundation have
+different integration evidence. Do not add a planned profile to the implemented
+catalogue or borrow another runtime's browser result. Complete the highest-priority
+pedigree subset end to end before starting another new diagram engine.
+
 Record supported node/edge kinds, IDs, direction, topology, references, optional
 metadata and input/resource limits. State which missing values remain unknown
 and which malformed inputs fail. Explicitly list unsupported features and the
@@ -71,3 +85,4 @@ No lower layer implies a later one. Update issues with the completed bounded
 layer and concrete remaining criteria. Roll back by removing the optional type
 or adapter while preserving case records, historical evidence and existing
 template admission. A generic upstream contribution remains a separate action.
+

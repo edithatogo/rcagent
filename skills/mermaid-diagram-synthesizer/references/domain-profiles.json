@@ -1,0 +1,658 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rcagent",
+  "programme_document": "conductor/tracks/investigation-representations_20261130/clinical-medical-programme-20261231.md",
+  "programme_registry": "conductor/tracks/investigation-representations_20261130/clinical-medical-programme.json",
+  "profiles": [
+    {
+      "id": "pedigree",
+      "revision": 1,
+      "title": "Clinical pedigree",
+      "state": "planned",
+      "route": "new_type",
+      "target_runtime": "Node standard-library model foundation; Mermaid 13 plugin target requires separate integration qualification",
+      "source_basis": [
+        {
+          "id": "nsgc-2008",
+          "url": "https://doi.org/10.1007/s10897-008-9169-9",
+          "edition": "2008 updated nomenclature",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        },
+        {
+          "id": "nsgc-2022",
+          "url": "https://doi.org/10.1002/jgc4.1621",
+          "edition": "2022 focused practice-resource revision",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        },
+        {
+          "id": "nsgc-2025-correction",
+          "url": "https://doi.org/10.1002/jgc4.2020",
+          "edition": "21 March 2025 correction",
+          "role": "correction",
+          "review_status": "reviewed",
+          "corrects": "nsgc-2022"
+        },
+        {
+          "id": "phenopackets-pedigree",
+          "url": "https://phenopacket-schema.readthedocs.io/en/latest/pedigree.html",
+          "edition": "Pedigree documentation inspected 31 December 2026",
+          "role": "implementation",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Project-owned nomenclature profile nsgc-pedigree-2008-2022-2025corr with a declared supported subset",
+        "Stable person identity; union membership and explicit genetic parentage are separate",
+        "Separate display symbol, supplied gender and assigned-sex observations, findings and sources",
+        "Unknown findings remain unknown; no diagnosis, inheritance or parent-role inference",
+        "Multiple unions and consanguineous reconnection; cycle rejection applies to directed ancestry",
+        "Independent topology, symbol, legend, accessibility and layout expectations before renderer acceptance"
+      ],
+      "unsupported_semantics": [
+        "Foundation v0 has no DSL, SVG renderer or Mermaid registration",
+        "Twins, adoption/fostering, pregnancy/loss and assisted reproduction require later explicit contracts",
+        "No lossless PED/Phenopackets interchange claim and no clinical risk calculation",
+        "No full NSGC conformance claim or copying/adaptation of restricted figure plates"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "unknown-preserved",
+          "purpose": "Unknown clinical status and unknown parent slots must not become unaffected or fabricated persons",
+          "expected": "preserve",
+          "source_refs": [
+            "nsgc-2022"
+          ]
+        },
+        {
+          "id": "consanguinity-valid",
+          "purpose": "Ancestral reconnection remains valid when the directed parentage graph is acyclic",
+          "expected": "accept",
+          "source_refs": [
+            "nsgc-2008"
+          ]
+        },
+        {
+          "id": "ancestry-cycle-invalid",
+          "purpose": "A directed parentage cycle is rejected independently of the drawing layout",
+          "expected": "reject",
+          "source_refs": [
+            "nsgc-2008"
+          ]
+        },
+        {
+          "id": "gender-symbol-separation",
+          "purpose": "Changing a supplied display symbol must not change supplied identity, gender, assigned-sex data or parentage",
+          "expected": "preserve",
+          "source_refs": [
+            "nsgc-2022"
+          ]
+        },
+        {
+          "id": "correction-baseline",
+          "purpose": "The 2025 correction must remain linked to the 2022 source; unsupported reproductive cases cannot silently degrade",
+          "expected": "reject",
+          "source_refs": [
+            "nsgc-2022",
+            "nsgc-2025-correction"
+          ]
+        },
+        {
+          "id": "junction-and-legend",
+          "purpose": "The future renderer must have independently checked generations, union/sibship junctions, proband/consultand and generated legends",
+          "expected": "render",
+          "source_refs": [
+            "nsgc-2008",
+            "nsgc-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cohort-flow",
+      "revision": 1,
+      "title": "CONSORT, PRISMA and cohort-selection flow profiles",
+      "state": "planned",
+      "route": "native_profile",
+      "target_runtime": "Native Mermaid flowchart plus accompanying structured table; exact runtime to be pinned",
+      "source_basis": [
+        {
+          "id": "consort-2025",
+          "url": "https://www.consort-spirit.org/",
+          "edition": "CONSORT 2025",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        },
+        {
+          "id": "prisma-2020",
+          "url": "https://www.prisma-statement.org/prisma-2020-flow-diagram",
+          "edition": "PRISMA 2020 flow templates",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Versioned study-design profile, population unit, count, denominator and exclusion reason",
+        "Participants, encounters, specimens, records, reports and studies have distinct units",
+        "Reconcile counts only where branches are explicitly disjoint and exhaustive",
+        "Display discrepancies and source references without silently changing supplied values"
+      ],
+      "unsupported_semantics": [
+        "No generic new renderer before a native-layout gap is demonstrated",
+        "No arithmetic assumptions about overlapping exclusions or report-to-study multiplicity"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "mixed-unit-rejected",
+          "purpose": "A participant count cannot be summed with a report count",
+          "expected": "reject",
+          "source_refs": [
+            "consort-2025",
+            "prisma-2020"
+          ]
+        },
+        {
+          "id": "overlapping-reasons",
+          "purpose": "Overlapping exclusion reasons remain explicit without automatic total reconciliation",
+          "expected": "preserve",
+          "source_refs": [
+            "prisma-2020"
+          ]
+        },
+        {
+          "id": "design-specific-flow",
+          "purpose": "Render a declared design with its supplied counts and an accessible companion table",
+          "expected": "render",
+          "source_refs": [
+            "consort-2025",
+            "prisma-2020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-course",
+      "revision": 1,
+      "title": "Clinical course and event/interval lanes",
+      "state": "planned",
+      "route": "existing_extension",
+      "target_runtime": "Native Gantt/timeline comparison first; optional event-and-interval renderer only after a demonstrated gap",
+      "source_basis": [
+        {
+          "id": "care-timeline",
+          "url": "https://www.care-statement.org/checklist",
+          "edition": "CARE checklist inspected 31 December 2026",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        },
+        {
+          "id": "trio-2018",
+          "url": "https://jitc.bmj.com/content/6/1/108",
+          "edition": "ASCO/SITC TRIO 2018",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        },
+        {
+          "id": "rcagent-ir07",
+          "url": "https://github.com/edithatogo/rcagent/blob/29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068/conductor/tracks/investigation-representations_20261130/ir07-timeline-contract-20261220.md",
+          "edition": "IR07 at inspected rcagent source",
+          "role": "implementation",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Separate exact points, true durations and possible-occurrence windows",
+        "Unknown endpoint differs from known ongoing activity",
+        "Preserve occurrence, recording and recipient-availability clocks",
+        "Retain partial order and conflicting alternatives without invented metric timestamps"
+      ],
+      "unsupported_semantics": [
+        "No reinterpretation of D2 occurrence uncertainty as duration",
+        "No patient-state or causal inference from visual position"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "uncertainty-not-duration",
+          "purpose": "A D2 single-occurrence window stays a possible point time rather than a treatment bar",
+          "expected": "preserve",
+          "source_refs": [
+            "rcagent-ir07"
+          ]
+        },
+        {
+          "id": "unknown-versus-ongoing",
+          "purpose": "Unknown activity end and explicitly ongoing activity have different encodings",
+          "expected": "render",
+          "source_refs": [
+            "care-timeline",
+            "trio-2018"
+          ]
+        },
+        {
+          "id": "partial-order",
+          "purpose": "Preserve an unordered pair without fabricating dates for alignment",
+          "expected": "preserve",
+          "source_refs": [
+            "rcagent-ir07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision-analysis",
+      "revision": 1,
+      "title": "Decision, chance and outcome trees",
+      "state": "planned",
+      "route": "deferred",
+      "target_runtime": "Compare existing rcagent event-tree profile; any new Mermaid type requires its own contract",
+      "source_basis": [
+        {
+          "id": "rcagent-eventtree",
+          "url": "https://github.com/edithatogo/rcagent/blob/29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068/packages/mermaid-investigation-diagrams/docs/eventtree.md",
+          "edition": "Conditional event-tree contract at inspected source",
+          "role": "implementation",
+          "review_status": "reviewed",
+          "corrects": null
+        },
+        {
+          "id": "ispor-state-transition",
+          "url": "https://www.ispor.org/heor-resources/good-practices/article/state-transition-modeling",
+          "edition": "ISPOR-SMDM modelling guidance; broader modelling source",
+          "role": "primary",
+          "review_status": "metadata_only",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Keep choice nodes, conditional chance events and terminal outcomes distinct",
+        "Display supplied probabilities, costs, utilities and assumptions with provenance",
+        "Numerical calculations remain with separately tested model owners"
+      ],
+      "unsupported_semantics": [
+        "No implicit expected-value, optimisation or cost-effectiveness engine",
+        "Existing event-tree acceptance does not establish decision-analysis semantics"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "choice-versus-chance",
+          "purpose": "Choice branches cannot be treated as mutually exclusive stochastic branches without an explicit model",
+          "expected": "reject",
+          "source_refs": [
+            "rcagent-eventtree"
+          ]
+        },
+        {
+          "id": "supplied-outcomes",
+          "purpose": "Preserve supplied terminal values and calculation provenance",
+          "expected": "preserve",
+          "source_refs": [
+            "ispor-state-transition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biochemical-process",
+      "revision": 1,
+      "title": "Biochemical reaction/process maps",
+      "state": "planned",
+      "route": "deferred",
+      "target_runtime": "Optional specialist Mermaid plugin after a selected SBGN subset",
+      "source_basis": [
+        {
+          "id": "sbgn-specifications",
+          "url": "https://sbgn.github.io/specifications",
+          "edition": "SBGN specification index inspected 31 December 2026; consuming leaf must pin selected language/version",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Name one SBGN language and edition",
+        "Distinguish entity, process, consumption, production, modulation and compartment",
+        "Unsupported glyphs fail explicitly and independently authored fixtures bind source rules"
+      ],
+      "unsupported_semantics": [
+        "No mixing Process Description, Activity Flow and Entity Relationship as interchangeable notation",
+        "No biochemical simulation, inferred stoichiometry or full SBGN conformance claim"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "process-versus-modulation",
+          "purpose": "Consumption/production and catalytic or inhibitory influence retain distinct edge semantics",
+          "expected": "preserve",
+          "source_refs": [
+            "sbgn-specifications"
+          ]
+        },
+        {
+          "id": "unsupported-glyph",
+          "purpose": "A glyph outside the declared subset is rejected rather than approximated without disclosure",
+          "expected": "reject",
+          "source_refs": [
+            "sbgn-specifications"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coronary-schematic",
+      "revision": 1,
+      "title": "Coronary arterial schematic",
+      "state": "planned",
+      "route": "new_type",
+      "target_runtime": "Feasibility only: optional Mermaid schematic plugin with fixed original geometry and explicit anatomical topology",
+      "source_basis": [
+        {
+          "id": "scct-2026",
+          "url": "https://doi.org/10.1016/j.jcct.2026.08.014",
+          "edition": "SCCT 2026 CCTA interpretation/reporting consensus; 18-segment model",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        },
+        {
+          "id": "dicom-coronary",
+          "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_cid_3014.html",
+          "edition": "DICOM PS3.16 2026e observed at current URL on 31 December 2026; CID 3014 version 20260320",
+          "role": "implementation",
+          "review_status": "reviewed",
+          "corrects": null
+        },
+        {
+          "id": "syntax-definitions",
+          "url": "https://www.syntaxscore.org/index.php/tutorial/definitions",
+          "edition": "Official SYNTAX definitions inspected 31 December 2026",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Namespaced segment model/version with readable anatomical names",
+        "Explicit supplied branches, dominance, variants and assessed status",
+        "Absent, unassessed and assessed-normal remain distinct",
+        "Original schematic geometry does not imply measured lengths, angles or fixed myocardial supply territories",
+        "Checked mappings are required between SCCT, SYNTAX and BARI/DICOM identifiers"
+      ],
+      "unsupported_semantics": [
+        "No score calculation or patient-specific arterial-to-myocardial inference",
+        "Grafts, stents, collaterals and anomalous origins require separate supported contracts"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "segment-namespace",
+          "purpose": "A bare segment number without an anatomical model/version is rejected",
+          "expected": "reject",
+          "source_refs": [
+            "scct-2026",
+            "dicom-coronary"
+          ]
+        },
+        {
+          "id": "dominance-preserved",
+          "purpose": "Right, left and co-dominant declared anatomy remains distinct where the selected model supports it",
+          "expected": "preserve",
+          "source_refs": [
+            "scct-2026",
+            "syntax-definitions"
+          ]
+        },
+        {
+          "id": "unassessed-not-normal",
+          "purpose": "An unassessed segment does not receive a normal-result overlay",
+          "expected": "preserve",
+          "source_refs": [
+            "scct-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lv-polar-map",
+      "revision": 1,
+      "title": "Left-ventricular 17-segment polar map",
+      "state": "planned",
+      "route": "new_type",
+      "target_runtime": "Feasibility only: optional deterministic region-map profile; renderer not implemented",
+      "source_basis": [
+        {
+          "id": "aha-lv-2002",
+          "url": "https://doi.org/10.1161/hc0402.102975",
+          "edition": "AHA 2002 myocardial segmentation and nomenclature",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Seventeen named myocardial regions with explicit conventional view orientation",
+        "Independent basal/mid/apical/cap region identity and geometry fixtures",
+        "Supplied values, units, legends and missing-data encoding",
+        "Keep myocardial regions separate from arterial segment graphs"
+      ],
+      "unsupported_semantics": [
+        "No default normal value for missing data",
+        "No fixed patient-specific artery-to-myocardium mapping or inferred diagnosis"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "region-position",
+          "purpose": "All 17 region labels match independently specified positions and orientation",
+          "expected": "render",
+          "source_refs": [
+            "aha-lv-2002"
+          ]
+        },
+        {
+          "id": "missing-value",
+          "purpose": "Missing regional observations remain missing rather than normal",
+          "expected": "preserve",
+          "source_refs": [
+            "aha-lv-2002"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anatomical-body-map",
+      "revision": 1,
+      "title": "Anatomical body-region annotation maps",
+      "state": "planned",
+      "route": "deferred",
+      "target_runtime": "Feasibility: one original or appropriately licensed fixed asset with region overlays",
+      "source_basis": [
+        {
+          "id": "isncsci-worksheet",
+          "url": "https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/",
+          "edition": "ASIA current worksheet/permissions page inspected 31 December 2026; rights constraint example",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Stable region IDs and explicit view, orientation and laterality",
+        "Per-asset origin/licence manifest distinct from software licence",
+        "Unknown region observation differs from no abnormality",
+        "One concrete profile must justify shared anatomical infrastructure"
+      ],
+      "unsupported_semantics": [
+        "No copying of restricted worksheet artwork into generic open assets",
+        "No dermatome, dental or neurological scoring claims without the respective profile"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "laterality-mirroring",
+          "purpose": "A mirrored view retains anatomical left/right identity",
+          "expected": "preserve",
+          "source_refs": [
+            "isncsci-worksheet"
+          ]
+        },
+        {
+          "id": "asset-permission",
+          "purpose": "An asset without compatible reuse/adaptation permission cannot be admitted",
+          "expected": "reject",
+          "source_refs": [
+            "isncsci-worksheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cortical-homunculus",
+      "revision": 1,
+      "title": "Cortical somatotopic educational profile",
+      "state": "planned",
+      "route": "deferred",
+      "target_runtime": "Exploratory sourced static-map profile; no renderer or clinical localisation model",
+      "source_basis": [
+        {
+          "id": "penfield-boldrey-1937",
+          "url": "https://doi.org/10.1093/brain/60.4.389",
+          "edition": "Penfield and Boldrey 1937 primary map",
+          "role": "primary",
+          "review_status": "metadata_only",
+          "corrects": null
+        },
+        {
+          "id": "gordon-motor-2023",
+          "url": "https://doi.org/10.1038/s41586-023-05964-2",
+          "edition": "Gordon et al. 2023 motor-cortex study",
+          "role": "primary",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Explicit motor versus sensory model, source edition, hemisphere and orientation",
+        "Schematic educational depiction with named limitations",
+        "Distinguish cortical somatotopy from a clinical examination body outline"
+      ],
+      "unsupported_semantics": [
+        "No universal quantitative cortical geometry or patient-specific lesion localisation",
+        "Motor-cortex findings cannot silently redefine sensory maps"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "model-required",
+          "purpose": "An unspecified motor/sensory and hemisphere model cannot be presented as a universal homunculus",
+          "expected": "reject",
+          "source_refs": [
+            "penfield-boldrey-1937",
+            "gordon-motor-2023"
+          ]
+        },
+        {
+          "id": "model-provenance",
+          "purpose": "Source and educational limitations remain in the diagram's reading alternative",
+          "expected": "preserve",
+          "source_refs": [
+            "gordon-motor-2023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gene-variant-tracks",
+      "revision": 1,
+      "title": "Gene and variant coordinate tracks",
+      "state": "planned",
+      "route": "deferred",
+      "target_runtime": "Later specialist coordinate-track plugin; assess upstream genome proposal first",
+      "source_basis": [
+        {
+          "id": "mermaid-genome-proposal",
+          "url": "https://github.com/mermaid-js/mermaid/issues/7624",
+          "edition": "Open Wolvercote genome-diagram proposal inspected 31 December 2026",
+          "role": "implementation",
+          "review_status": "metadata_only",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Explicit assembly, coordinate convention, reference sequence and strand",
+        "Distinct transcript/exon/domain/variant feature semantics and provenance",
+        "Independent off-by-one, strand and clipping fixtures before rendering"
+      ],
+      "unsupported_semantics": [
+        "No clinical variant interpretation",
+        "No assumption that the upstream genome-structure proposal supplies a clinical coordinate model"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "coordinate-mismatch",
+          "purpose": "A feature lacking its required reference/coordinate convention is rejected",
+          "expected": "reject",
+          "source_refs": [
+            "mermaid-genome-proposal"
+          ]
+        },
+        {
+          "id": "strand-preserved",
+          "purpose": "Changing view orientation preserves strand and feature identity",
+          "expected": "preserve",
+          "source_refs": [
+            "mermaid-genome-proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compartment-flow",
+      "revision": 1,
+      "title": "Compartment and stock-flow profiles",
+      "state": "planned",
+      "route": "native_profile",
+      "target_runtime": "Native flowchart/block profile first; specialist geometry only after a demonstrated gap",
+      "source_basis": [
+        {
+          "id": "mermaid-flowchart",
+          "url": "https://mermaid.js.org/syntax/flowchart.html",
+          "edition": "Mermaid native flowchart documentation inspected 31 December 2026",
+          "role": "implementation",
+          "review_status": "reviewed",
+          "corrects": null
+        }
+      ],
+      "required_semantics": [
+        "Separate quantities/pools from transfer rates and supplied units",
+        "Conservation assertions require explicit boundary and model assumptions",
+        "Display supplied model equations and provenance without solving them"
+      ],
+      "unsupported_semantics": [
+        "No implicit ODE solver, pharmacokinetic estimation or conservation inference",
+        "A causal influence edge is not automatically a mass-transfer flow"
+      ],
+      "acceptance_cases": [
+        {
+          "id": "quantity-rate-distinction",
+          "purpose": "Pool quantities and transfer rates retain separate unit-bearing fields",
+          "expected": "preserve",
+          "source_refs": [
+            "mermaid-flowchart"
+          ]
+        },
+        {
+          "id": "conservation-assumptions",
+          "purpose": "No conservation result is inferred without a declared model boundary",
+          "expected": "reject",
+          "source_refs": [
+            "mermaid-flowchart"
+          ]
+        }
+      ]
+    }
+  ]
+}

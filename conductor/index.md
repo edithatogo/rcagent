@@ -28,6 +28,19 @@ workers, execute studies or close tracks.
 
 ## Current issue reconciliation
 
+### Clinical and medical representations — 31 December 2026
+
+[Track 18's clinical and medical programme](./tracks/investigation-representations_20261130/clinical-medical-programme-20261231.md)
+and [machine record](./tracks/investigation-representations_20261130/clinical-medical-programme.json)
+extend the existing catalogue [#162](https://github.com/edithatogo/rcagent/issues/162).
+Pedigree is the highest-priority new diagram, using a versioned NSGC source bundle
+including the 2025 correction. This candidate adds its bounded model/validator
+foundation and the planned-domain inventory; grammar, renderer, browser/domain
+qualification and receiving remain separate. Coronary arterial schematics,
+LV polar maps and body/somatotopic maps have distinct feasibility leaves.
+The existing twelve-type implementation catalogue and received IR leaves retain
+their original evidence. Start CM01 before another new diagram engine.
+
 [30 November issue/track mapping](./reconciliation/20261130-issues.md) and its
 [machine-readable snapshot](./reconciliation/20261130-issues.json) supersede
 the historical dispatch cursor without rewriting accepted D0–D5 receipts.
@@ -132,4 +145,5 @@ The [SAGO reference continuation](./reconciliation/20261202-obs-chart-reference.
 records the completed adapter merge and a separate exact-source blank-form
 structure probe. Reference structure, synthetic marks and clinical handwriting
 retain distinct acceptance evidence.
+
 
