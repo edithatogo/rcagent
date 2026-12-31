@@ -35,13 +35,17 @@ and [machine record](./tracks/investigation-representations_20261130/clinical-me
 extend the existing catalogue [#162](https://github.com/edithatogo/rcagent/issues/162).
 Pedigree is the highest-priority new diagram, using a versioned NSGC source bundle
 including the 2025 correction. [PR #355](https://github.com/edithatogo/rcagent/pull/355)
-implements its optional native Mermaid 13 grammar, original layout/SVG renderer,
-CLI and accessible reading output. The [plugin receipt](./tracks/investigation-representations_20261130/pedigree-plugin-20261231.md)
-records exact-source qualification and receiving separately from implementation.
+received the documented optional native Mermaid 13 pedigree subset at
+`f23e79cf4125299d46cc20ca82b006f78dcf1f0c`: production grammar, original layout/SVG, CLI and accessible
+reading output. The [plugin receipt](./tracks/investigation-representations_20261130/pedigree-plugin-20261231.md)
+binds the final 171 hosted Node tests, 48 browser cases and ten native SVG
+renders to their source, runtime and receiving identities.
 Coronary arterial schematics,
 LV polar maps and body/somatotopic maps have distinct feasibility leaves.
 The existing twelve-type implementation catalogue and received IR leaves retain
-their original evidence. Start CM01 before another new diagram engine.
+their original evidence. CM01.1–CM01.4 are complete for the documented software
+subset; CM01.5 and the other medical diagram leaves retain their explicit scope
+and future acceptance gates.
 
 [30 November issue/track mapping](./reconciliation/20261130-issues.md) and its
 [machine-readable snapshot](./reconciliation/20261130-issues.json) supersede

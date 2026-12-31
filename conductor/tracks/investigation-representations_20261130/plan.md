@@ -28,13 +28,15 @@ lane may work within the existing two-implementation-lane portfolio limit.
   boundaries in the programme. This is a design decision, not renderer acceptance.
 - [x] CM01.1: foundation received in PR #352 at `2d15f867`.
 - [x] CM01.2: native Mermaid/core 13.0.0 stateless parser/model contract and
-  retained prepare/render isolation implemented; exact-source gates in progress.
+  retained prepare/render isolation qualified and received through PR #355.
 - [x] CM01.3: multigeneration/union/sibship layout, original bounded symbols,
   explicit finding shading and accessible full-source reading output implemented.
   Independent geometry regressions cover sibling alignment and routed long edges.
-- [~] CM01.4: native parse/render/CLI and manifest checks implemented; qualify
-  default/dark, narrow/wide and CSS-zoom-200 in hosted Chromium, then normal
-  protected receiving. See [the plugin receipt](./pedigree-plugin-20261231.md).
+- [x] CM01.4: final native run passed 171 Node tests, 48 default/dark,
+  narrow/wide/CSS-zoom-200 browser cases and ten source-bound SVG renders;
+  PR #355 received at `f23e79cf4125299d46cc20ca82b006f78dcf1f0c`. See
+  [the plugin receipt](./pedigree-plugin-20261231.md) for exact identities and
+  required-check evidence. Clinical qualification remains separate.
 - [ ] CM01.5: explicit later contracts for twins, adoption, reproductive cases,
   richer findings and loss-reporting interchange; never imply full conformance.
 - [ ] CM02: typed CONSORT/PRISMA/cohort profiles using native flowchart and tables.
@@ -46,12 +48,14 @@ lane may work within the existing two-implementation-lane portfolio limit.
   somatotopy exploration; rights and laterality checks precede asset admission.
 - [ ] CM04/CM05/CM10/CM11: retain decision-analysis, SBGN, genomic-track and
   compartment candidates for their explicit fit/standard gates.
-- [~] Shared harness: implemented and independently reviewed planned-domain
-  inventory, correction-linked sources
-  and acceptance-case metadata; preserve the twelve-type catalogue and distinguish
-  source inventory from executed semantics/rendering and clinical acceptance.
-- [~] Receiving: update existing rcagent #162 and upstream #8839 with the actual
-  candidate, completed bounded evidence and remaining gates; preserve history.
+- [x] Shared harness: planned-domain inventory, correction-linked sources and
+  acceptance-case metadata received through PR #352 and replayed by the 34
+  inventory checks in the native plugin run. The twelve-type catalogue remains
+  separate; source inventory does not establish rendered or clinical acceptance.
+- [x] Catalogue reconciliation: existing rcagent #162 and upstream #8839
+  expanded with received PR #355, bounded evidence and remaining gates. Both
+  exact body readbacks were verified on 31 December 2026; preceding content and
+  open umbrella states are preserved. Software receiving is recorded in CM01.4.
 
 ## Historical sequential IR leaf queue
 

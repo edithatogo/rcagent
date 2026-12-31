@@ -5,7 +5,56 @@
 **Canonical issue:** [rcagent #162](https://github.com/edithatogo/rcagent/issues/162).  
 **Starting source:** [`2d15f86719b2380e748a62875e752c988450f5bf`](https://github.com/edithatogo/rcagent/commit/2d15f86719b2380e748a62875e752c988450f5bf), received through [foundation PR #352](https://github.com/edithatogo/rcagent/pull/352).  
 **Candidate branch:** `feat/mermaid-pedigree-plugin-20261231`, [PR #355](https://github.com/edithatogo/rcagent/pull/355).  
-**State at preparation:** implemented candidate; final source-bound local checks, hosted qualification and receiving are recorded separately below.
+**Current state:** the documented bounded plugin is qualified and received at `f23e79cf4125299d46cc20ca82b006f78dcf1f0c`. The preparation checkpoint and earlier native attempts below retain their original evidence states.
+
+## Final software qualification and receiving
+
+[PR #355](https://github.com/edithatogo/rcagent/pull/355) received the documented
+bounded pedigree plugin at
+[`f23e79cf4125299d46cc20ca82b006f78dcf1f0c`](https://github.com/edithatogo/rcagent/commit/f23e79cf4125299d46cc20ca82b006f78dcf1f0c).
+CM01.1–CM01.4 are complete for this software subset. The final clinical run
+[52986114417](https://github.com/edithatogo/rcagent/actions/runs/52986114417)
+passed **171 Node tests, 48 browser cases and ten native SVG renders**.
+
+| Identity or gate | Observed final record |
+| --- | --- |
+| Software head | `9d95a69dbf6b3896d8e0c25177c76b413969cde5` |
+| Software tree | `bae3c8d467153f1967b96a0327a77b29ee44814e` |
+| Native hosted checkout | `6bafa9740e0616e25e86ee1abf59786714f97b80` |
+| Render source SHA-256 | `c7c3a57d4d4858684b0b5b4f8ea420deda14668a38a23f9cff6f91c8166df58b` |
+| Receiving merge | `f23e79cf4125299d46cc20ca82b006f78dcf1f0c` |
+| Final required-check summary | 27 completed checks: 25 successful and 2 conditional skips; none failed or pending |
+| Quality run | [52986114295](https://github.com/edithatogo/rcagent/actions/runs/52986114295) |
+| Pinned workspace installation | [52986114214](https://github.com/edithatogo/rcagent/actions/runs/52986114214): installed doctor and T01-01–04 passed |
+| Existing v12 browser result | 519 passed; zero skipped, unexpected or flaky cases |
+
+The receiving record is admitted only after native merge/check verification and
+comparison of the received production bytes with the qualified software source.
+The branch incorporated the Python-policy PR #354 and workspace PR #353. All
+4,257 leaves of the combined candidate tree were verified against current master
+and the 53 delivery files. The four overlapping planning/skill files received a
+three-way merge and independent preservation review. The workspace Gitlink
+remains `59baaad3910778091ea6f05c932940df7a129e67`; its nested Conductor pin
+remains `6e8f9a860bcdd6a2c423473c12e745200688c633`.
+The following Conductor reconciliation is documentation-only; it does not claim
+that the received tree has the same hash after these record changes. Local and
+hosted test counts describe overlapping suites and must not be added together.
+
+The preceding integrated head `c0b20fcf9210a863b160c83746290682362ab3a6`
+passed all 27 checks (25 successful and two conditional skips), including native
+run [52983233267](https://github.com/edithatogo/rcagent/actions/runs/52983233267).
+PR #356 advanced master before receiving. The final head integrates its upstream
+receipts through a clean merge of two Conductor files; the clinical package and
+workspace metadata are unchanged. That earlier qualification is retained
+separately from the final exact-head run above.
+
+The first failed identifier assertion, its subsequent successful repair and the
+later word-boundary visual refinement remain recorded below. Earlier successful
+runs do not substitute for this final source. The existing v12 investigation
+runtime and PR #353's Conductor/submodule lane retain their separate source and
+receiving identities. CM01.5 advanced nomenclature remains deferred, with no
+clinical qualification, full NSGC conformance, npm release or upstream acceptance
+implied by this software receiving.
 
 ## Authority and ownership
 
@@ -195,9 +244,9 @@ strict public-consumer types and all ten native SVG examples also passed.
 
 ## Remaining programme scope
 
-CM01.2 and CM01.3 implement the production grammar and rendered software subset.
-CM01.4 remains the exact-runtime qualification and receiving gate until its
-actual results are recorded. **CM01.5 is a separate extension programme** for
+CM01.2 and CM01.3 supply the production grammar and rendered software subset.
+CM01.4 is complete under the final qualification and receiving record above.
+**CM01.5 is a separate extension programme** for
 twins/zygosity, adoption/fostering, carrier/presymptomatic notation, assisted
 reproduction, pregnancy/loss and explicit-loss interchange. Those unsupported
 constructs do not prevent completion of the documented bounded plugin, and
@@ -207,3 +256,13 @@ Roll back by reverting the isolated clinical plugin increment and its current
 navigation links, preserving foundation source, original receipts and the
 other investigation types. Do not alter family source records or historical
 GitHub issue content as part of software rollback.
+
+## Catalogue receiving
+
+Existing [rcagent #162](https://github.com/edithatogo/rcagent/issues/162) and
+[Mermaid #8839](https://github.com/mermaid-js/mermaid/issues/8839) were expanded
+with the implemented subset, final native results and protected receiving. Both
+exact issue-body readbacks were verified; preceding content and open umbrella
+states are preserved. The machine programme records the observed update times
+and body SHA-256 values. Upstream pedigree #1589 remains linked, with no duplicate
+issue or acceptance claim.
