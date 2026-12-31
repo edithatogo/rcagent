@@ -21,6 +21,13 @@ Before this continuation's receiving changes, the working branch advanced to
 pedigree implementation from PR #355. Its clinical package, diagram workflow
 and owned programme records are unchanged by this continuation.
 
+Publication also integrates master
+`fb1fc72c2ec00486279bd853d747bda2dffded71`, which received the pedigree
+qualification/catalogue documentation in PR #358. Those received clinical
+records are preserved. The local receiving receipt retains `f23e79cf…` as
+the base actually inspected; the new publication requires fresh current-head
+hosted checks after this integration.
+
 ## Ownership and fit
 
 This leaf owns two repairs in the separately versioned Mermaid workspace,

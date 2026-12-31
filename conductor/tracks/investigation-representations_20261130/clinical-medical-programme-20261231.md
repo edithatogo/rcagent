@@ -6,13 +6,16 @@ The owner has subsequently requested completion of the pedigree plugin. The
 [implementation and qualification receipt](./pedigree-plugin-20261231.md)
 now supersedes the foundation-only capability statements retained below.
 Starting from [received PR #352](https://github.com/edithatogo/rcagent/pull/352)
-at `2d15f86719b2380e748a62875e752c988450f5bf`, branch
-`feat/mermaid-pedigree-plugin-20261231` implements the documented pedigree subset
-through the actual native Mermaid 13.0.0 plugin interface, with strict 0.2.0/legacy
-0.1.0 model handling, original layout/SVG, five synthetic examples and separate
-runtime/browser evidence. Final hosted qualification and receiving remain
-pending until recorded from actual results. CM01.5 advanced nomenclature remains
-explicitly unsupported; no full NSGC or clinical-validation claim is made.
+at `2d15f86719b2380e748a62875e752c988450f5bf`,
+[PR #355](https://github.com/edithatogo/rcagent/pull/355) completed and received the
+documented pedigree subset at `f23e79cf4125299d46cc20ca82b006f78dcf1f0c`. Its native Mermaid 13.0.0 plugin
+provides strict 0.2.0/legacy 0.1.0 model handling, original layout/SVG and five
+synthetic examples. The final source passed 171 hosted Node tests, 48 browser
+cases and ten native SVG renders in
+[run 52986114417](https://github.com/edithatogo/rcagent/actions/runs/52986114417).
+CM01.1–CM01.4 are complete for this bounded software subset. CM01.5 advanced
+nomenclature remains explicitly unsupported; no full NSGC or clinical-validation
+claim is made.
 
 The existing twelve v12 investigation types and concurrent
 [PR #353](https://github.com/edithatogo/rcagent/pull/353) Conductor/submodule lane

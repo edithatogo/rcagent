@@ -7,17 +7,21 @@ foundation in [PR #352](https://github.com/edithatogo/rcagent/pull/352). Start w
 [the current plugin receipt](./pedigree-plugin-20261231.md), the
 [package README](../../../packages/mermaid-clinical-diagrams/README.md) and the
 [0.2.0 grammar contract](../../../packages/mermaid-clinical-diagrams/docs/pedigree-v0.md).
-The starting base is `2d15f86719b2380e748a62875e752c988450f5bf`; the candidate branch
-is `feat/mermaid-pedigree-plugin-20261231`.
+The starting base is `2d15f86719b2380e748a62875e752c988450f5bf`.
+[PR #355](https://github.com/edithatogo/rcagent/pull/355) is received at
+`f23e79cf4125299d46cc20ca82b006f78dcf1f0c`; its final software head is
+`9d95a69dbf6b3896d8e0c25177c76b413969cde5`.
 
 The clinical package now implements a native stateless Mermaid 13.0.0 plugin;
 its independent runtime/lock and checked SVG-writer evidence must not be replaced
 by the existing twelve-type Mermaid 12.4.1 evidence. Parser/model, runtime/host,
 independent domain review and root receiving have separately scoped ownership.
-The final source-bound local report, hosted browser run and normal receiving
-must still be read from actual results; source or model checks alone cannot
-establish them. The 2025 source correction and explicitly supported notation
-subset remain mandatory references.
+The final native source passed 171 hosted Node tests, 48 browser cases and ten
+SVG renders in [run 52986114417](https://github.com/edithatogo/rcagent/actions/runs/52986114417).
+The current receipt records the source digest, hosted checkout and actual
+receiving/check evidence. Source inventory alone remains non-executing. The
+2025 source correction and explicitly supported notation subset remain
+mandatory references; CM01.5 and clinical qualification remain separate.
 
 Preserve [PR #353](https://github.com/edithatogo/rcagent/pull/353)'s separate
 Conductor workspace/submodule lane and all earlier receipts. The historical

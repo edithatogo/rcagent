@@ -416,17 +416,60 @@
     "canonical_issue": "https://github.com/edithatogo/rcagent/issues/162",
     "upstream_umbrella": "https://github.com/mermaid-js/mermaid/issues/8839",
     "priority_leaf": "CM01",
-    "active_scope": "native_Mermaid_13_pedigree_plugin",
-    "status": "implementation_qualification_in_progress",
+    "active_scope": "maintenance_of_received_bounded_native_Mermaid_13_pedigree_plugin",
+    "status": "bounded_software_qualified_and_received_PR_355",
     "notation_profile": "nsgc-pedigree-2008-2022-2025corr",
     "new_renderers_implemented": 1,
     "existing_implemented_type_count": 12,
-    "renderer_acceptance": "local_and_hosted_gates_in_progress",
+    "renderer_acceptance": "documented_subset_hosted_Node_SVG_browser_qualified",
     "clinical_validation": "not_performed",
     "authorisation": "owner_requested_implementation_track_and_system_integration_harness_skill_review_and_existing_issue_expansion",
     "historical_receipts": "preserved",
     "receipt": "./pedigree-plugin-20261231.md",
-    "foundation_receiving": "https://github.com/edithatogo/rcagent/pull/352"
+    "foundation_receiving": "https://github.com/edithatogo/rcagent/pull/352",
+    "receiving": {
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/355",
+      "merge_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
+      "software_head": "9d95a69dbf6b3896d8e0c25177c76b413969cde5",
+      "software_tree": "bae3c8d467153f1967b96a0327a77b29ee44814e",
+      "hosted_checkout": "6bafa9740e0616e25e86ee1abf59786714f97b80",
+      "source_digest_sha256": "c7c3a57d4d4858684b0b5b4f8ea420deda14668a38a23f9cff6f91c8166df58b",
+      "clinical_mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114417",
+      "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114295",
+      "required_check_summary": "27 completed checks: 25 successful and 2 conditional skips; none failed or pending",
+      "existing_v12_browser_result": "519 passed; zero skipped, unexpected or flaky cases",
+      "workspace_installation_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114214"
+    },
+    "hosted_pedigree_results": {
+      "node_tests_passed": 171,
+      "browser_cases_passed": 48,
+      "native_svg_renders": 10
+    },
+    "issue_reconciliation": {
+      "status": "both_existing_issue_bodies_updated_and_readback_verified",
+      "receipts": [
+        {
+          "repository": "edithatogo/rcagent",
+          "issue": 162,
+          "url": "https://github.com/edithatogo/rcagent/issues/162",
+          "updated_at": "2026-12-31T15:13:22Z",
+          "body_sha256": "38e301237329da89408a510effd802870e7240aa6afd9a5d446844f618eddf5d",
+          "prior_body_preserved": true,
+          "exact_readback_verified": true,
+          "state": "open"
+        },
+        {
+          "repository": "mermaid-js/mermaid",
+          "issue": 8839,
+          "url": "https://github.com/mermaid-js/mermaid/issues/8839",
+          "updated_at": "2026-12-31T15:13:30Z",
+          "body_sha256": "ce3946f540661a76022da5319636fadc3a0a853ac6c2d4db6b090915a7dd0321",
+          "prior_body_preserved": true,
+          "exact_readback_verified": true,
+          "state": "open"
+        }
+      ]
+    }
   },
   "mermaid_conductor_workspace": {
     "requested_client_date": "2026-12-31",
@@ -602,7 +645,10 @@
       "historical_pr353_receiving": "./mermaid-conductor-receiving-20270101/prior-hosted/52980008297/installation.json",
       "receiving_status": "required_current_pr_head_check",
       "provider_invoked": false,
-      "production_diagram_acceptance": false
-    }
+      "production_diagram_acceptance": false,
+      "publication_base_commit": "fb1fc72c2ec00486279bd853d747bda2dffded71",
+      "preserved_concurrent_receiving": "https://github.com/edithatogo/rcagent/pull/358"
+    },
+    "publication_base_commit": "fb1fc72c2ec00486279bd853d747bda2dffded71"
   }
 }

@@ -53,18 +53,20 @@ records the changes and the current-head hosted receiving requirement.
 
 The owner prioritised **CM01 pedigree** and authorised the medical plan, engineering
 skill/harness refinement and expansion of existing catalogue #162.
-[PR #355](https://github.com/edithatogo/rcagent/pull/355) implements the documented
-pedigree subset with optional `pedigree-beta` registration through native
-Mermaid 13.0.0, a production grammar, original symbols/layout, CLI and accessible
-reading output. The [plugin receipt](./pedigree-plugin-20261231.md) records
-exact-source qualification and receiving. The source baseline combines NSGC
+[PR #355](https://github.com/edithatogo/rcagent/pull/355) received the documented
+pedigree subset at `f23e79cf4125299d46cc20ca82b006f78dcf1f0c`, with optional `pedigree-beta` registration
+through native Mermaid 13.0.0, production grammar, original symbols/layout,
+CLI and accessible reading output. The [plugin receipt](./pedigree-plugin-20261231.md)
+records 171 hosted Node tests, 48 browser cases, ten native SVG renders and the
+verified source/runtime/receiving identities. The source baseline combines NSGC
 2008, 2022 and its 2025 correction; full nomenclature conformance and clinical
 qualification remain unestablished. CM01.5 retains the advanced notation scope.
 
 CM02 cohort flows reuse native flowchart; CM03 clinical-course work first proves
 the Gantt/timeline gap while preserving D2/D3 semantics. Coronary arteries, AHA
 LV polar maps, body regions and cortical homunculus remain separate anatomy
-feasibility/exploration leaves. No new keyword is registered by this increment.
+feasibility/exploration leaves. Their additional diagram keywords remain
+unimplemented; the received pedigree keyword belongs to its optional plugin.
 The [programme](./clinical-medical-programme-20261231.md) defines all eleven
 medical candidates, standards, supported boundaries and acceptance gates.
 
