@@ -88,7 +88,7 @@ for this small boundary. The typing pass adds one mutant and requires all 24 kil
 
 ## Performance claims require measurements
 
-The Linux/Python 3.12 profiling job runs Scalene with CPU and memory measurement
+The Linux/Python 3.14 profiling job runs Scalene with CPU and memory measurement
 on 300 actual synthetic schema-validation/provenance round-trips. It retains a
 JSON profile and workload receipt for 14 days. Missing or invalid measurements
 fail. The gate requires the intended workload program, positive CPU measurements
