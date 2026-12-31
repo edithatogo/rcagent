@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T04-02",
+  "taskDigest": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+  "at": "2026-12-31T15:22:36.675648+00:00",
+  "status": "pass",
+  "inputs": {
+    "scripts/conductor-task.py": "906adc02e70eb643ceec92e1ece1d797564d103f086fedb74f3fa6948733ee5e",
+    "tests/test_conductor_tasks.py": "f2c80cd89f15e4c9a60e98b980f168f9cc265ce3f153e6686e649697342842fe"
+  },
+  "reads": {
+    "scripts/conductor-task.py": "906adc02e70eb643ceec92e1ece1d797564d103f086fedb74f3fa6948733ee5e",
+    "tests/test_conductor_tasks.py": "f2c80cd89f15e4c9a60e98b980f168f9cc265ce3f153e6686e649697342842fe"
+  },
+  "outputs": {
+    "scripts/conductor-task.py": "906adc02e70eb643ceec92e1ece1d797564d103f086fedb74f3fa6948733ee5e",
+    "tests/test_conductor_tasks.py": "f2c80cd89f15e4c9a60e98b980f168f9cc265ce3f153e6686e649697342842fe"
+  },
+  "testFirstRun": {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_conductor_tasks.py",
+      "-k",
+      "test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass",
+      "-v"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass (test_conductor_tasks.TaskExecutorTests.test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.101s\n\nOK\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_conductor_tasks.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass (test_conductor_tasks.TaskExecutorTests.test_a_failing_test_first_command_blocks_verification_even_if_verify_would_pass) ... ok\ntest_a_passing_test_first_command_is_bound_to_receipt (test_conductor_tasks.TaskExecutorTests.test_a_passing_test_first_command_is_bound_to_receipt) ... ok\ntest_browser_environment_is_forwarded_to_the_check (test_conductor_tasks.TaskExecutorTests.test_browser_environment_is_forwarded_to_the_check) ... ok\ntest_browser_tasks_require_explicit_allowed_environment (test_conductor_tasks.TaskExecutorTests.test_browser_tasks_require_explicit_allowed_environment) ... ok\ntest_bundle_manifest_field_requires_a_declared_normalized_input (test_conductor_tasks.TaskExecutorTests.test_bundle_manifest_field_requires_a_declared_normalized_input) ... ok\ntest_bundle_receipt_binds_exact_generated_track_snapshots (test_conductor_tasks.TaskExecutorTests.test_bundle_receipt_binds_exact_generated_track_snapshots) ... ok\ntest_bundle_snapshot_drift_invalidates_receipt_and_dependents (test_conductor_tasks.TaskExecutorTests.test_bundle_snapshot_drift_invalidates_receipt_and_dependents) ... ok\ntest_coloured_test_counts_preserve_strict_execution_admission (test_conductor_tasks.TaskExecutorTests.test_coloured_test_counts_preserve_strict_execution_admission) ... ok\ntest_dependencies_require_verified_evidence_not_metadata (test_conductor_tasks.TaskExecutorTests.test_dependencies_require_verified_evidence_not_metadata) ... ok\ntest_eval_style_tsx_command_is_not_permitted (test_conductor_tasks.TaskExecutorTests.test_eval_style_tsx_command_is_not_permitted) ... ok\ntest_executes_real_check_then_records_input_hash (test_conductor_tasks.TaskExecutorTests.test_executes_real_check_then_records_input_hash) ... ok\ntest_execution_scope_values_are_strictly_validated (test_conductor_tasks.TaskExecutorTests.test_execution_scope_values_are_strictly_validated) ... ok\ntest_failed_verification_does_not_write_a_passing_receipt (test_conductor_tasks.TaskExecutorTests.test_failed_verification_does_not_write_a_passing_receipt) ... ok\ntest_installed_checkout_excludes_overlay_only_maintenance_tasks (test_conductor_tasks.TaskExecutorTests.test_installed_checkout_excludes_overlay_only_maintenance_tasks) ... ok\ntest_invalid_bundle_manifest_bindings_fail_closed (test_conductor_tasks.TaskExecutorTests.test_invalid_bundle_manifest_bindings_fail_closed) ... ok\ntest_linked_or_directory_bundle_snapshots_cannot_be_accepted (test_conductor_tasks.TaskExecutorTests.test_linked_or_directory_bundle_snapshots_cannot_be_accepted) ... ok\ntest_missing_bundle_snapshots_block_verification_and_report_their_roles (test_conductor_tasks.TaskExecutorTests.test_missing_bundle_snapshots_block_verification_and_report_their_roles) ... ok\ntest_missing_input_is_blocked_and_fails_closed (test_conductor_tasks.TaskExecutorTests.test_missing_input_is_blocked_and_fails_closed) ... ok\ntest_missing_owned_output_blocks_even_with_a_passing_command (test_conductor_tasks.TaskExecutorTests.test_missing_owned_output_blocks_even_with_a_passing_command) ... ok\ntest_missing_read_only_context_is_a_blocker_not_a_ready_task (test_conductor_tasks.TaskExecutorTests.test_missing_read_only_context_is_a_blocker_not_a_ready_task) ... ok\ntest_mutated_owned_output_invalidates_receipt (test_conductor_tasks.TaskExecutorTests.test_mutated_owned_output_invalidates_receipt) ... ok\ntest_next_lists_ready_implementation_even_before_outputs_exist (test_conductor_tasks.TaskExecutorTests.test_next_lists_ready_implementation_even_before_outputs_exist) ... ok\ntest_node_builtin_contract_verification_allowed_but_not_arbitrary_scripts (test_conductor_tasks.TaskExecutorTests.test_node_builtin_contract_verification_allowed_but_not_arbitrary_scripts) ... ok\ntest_node_tsx_loader_accepts_only_owned_gate_scripts (test_conductor_tasks.TaskExecutorTests.test_node_tsx_loader_accepts_only_owned_gate_scripts) ... ok\ntest_read_only_context_change_invalidates_old_receipt (test_conductor_tasks.TaskExecutorTests.test_read_only_context_change_invalidates_old_receipt) ... ok\ntest_rejects_ambiguous_double_separator_path (test_conductor_tasks.TaskExecutorTests.test_rejects_ambiguous_double_separator_path) ... ok\ntest_rejects_cyclic_task_dependencies (test_conductor_tasks.TaskExecutorTests.test_rejects_cyclic_task_dependencies) ... ok\ntest_rejects_redundant_dot_segment_in_owned_path (test_conductor_tasks.TaskExecutorTests.test_rejects_redundant_dot_segment_in_owned_path) ... ok\ntest_rejects_shell_commands_and_path_escape (test_conductor_tasks.TaskExecutorTests.test_rejects_shell_commands_and_path_escape) ... ok\ntest_reported_skipped_browser_test_cannot_pass (test_conductor_tasks.TaskExecutorTests.test_reported_skipped_browser_test_cannot_pass) ... ok\ntest_source_changed_invalidates_prior_verification (test_conductor_tasks.TaskExecutorTests.test_source_changed_invalidates_prior_verification) ... ok\ntest_unready_queue_reports_missing_inputs_not_just_task_names (test_conductor_tasks.TaskExecutorTests.test_unready_queue_reports_missing_inputs_not_just_task_names) ... ok\ntest_verification_cannot_mutate_manifest_bound_snapshots (test_conductor_tasks.TaskExecutorTests.test_verification_cannot_mutate_manifest_bound_snapshots) ... ok\n\n----------------------------------------------------------------------\nRan 33 tests in 14.075s\n\nOK\n"
+    }
+  ],
+  "diagnostics": []
+}
