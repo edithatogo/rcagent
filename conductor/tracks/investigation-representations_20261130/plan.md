@@ -68,6 +68,33 @@ time in this programme.
 
 ## Repeated leaf checkpoint
 
+### Original monorepo workspace — 31 December 2026
+
+The owner requested the original Mermaid Conductor plan as an rcagent
+submodule, followed by implementation. The [workspace integration record](./mermaid-conductor-workspace-20261231.md)
+maps all four original tracks and 42 atomic contracts to
+`.agents/workspaces/mermaid-conductor`, backed by the existing Mermaid fork.
+Its task identifiers and receipts belong to that nested monorepo profile.
+
+- [x] Incorporate the recovered plan and harness in the pinned workspace,
+  verify rcagent receiving at published workspace commit `356c24b51a60ecf613c4005831618efa8d7b3bda`
+  and retain the [receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json).
+  The genuine implementation checkout records 25 passing tasks, including all
+  eight Track 01 contracts; the fresh rcagent checkout passes its installed
+  doctor and T01-01–04 prerequisite chain with a clean submodule.
+- [ ] Reconcile final Mermaid hosted acceptance and rcagent hosted receiving
+  checks with the exact published commits before claiming hosted integration complete.
+
+Continue through ready original tasks using their own declared dependencies
+and gates. Preserve rcagent's external-diagram profile, canonical IR leaves,
+prior acceptance records and existing upstream contribution branches. This
+increment does not change the meaning of the method checkpoints below.
+T02-05's latency failure, dependent T02-06, three actual browser tasks, six
+production-diagram tasks and three provider-sequence tasks remain open.
+T04-10–12 belong to the portable overlay profile. The workspace's
+`conductor/acceptance/20261231/` retains exact local results and failed attempts;
+local rcagent receiving has passed, while full hosted acceptance remains pending.
+
 ### A2 explicit change-analysis companion — 29 December 2026
 
 The next bounded IR05 increment implements the A2 recommendation under

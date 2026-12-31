@@ -23,6 +23,17 @@ and their receipts are not reopened by this registration.
 - [Skill integration and current audit evidence](./skill-integration-20261202.md)
 - [Skill audit review rounds and findings](./skill-audit-review-20261202.json)
 - [Additional diagram candidates and native/profile fit](./additional-diagrams-20261202.md)
+- [Original Mermaid Conductor plan and submodule workspace](./mermaid-conductor-workspace-20261231.md)
+
+The original monorepo workspace is published on
+`edithatogo/mermaid:conductor/mermaid-plan-20261231` and incorporated at
+`.agents/workspaces/mermaid-conductor`. Its local acceptance checkpoint records
+25 passing atomic tasks, including T01-04 and all eight Track 01 contracts.
+The linked workspace record preserves the T02-05 latency failure and remaining
+browser, production and provider gates. The
+[local receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json)
+passes the exact workspace Gitlink, clean checkout, installed doctor and fresh
+T01-01–04 chain. Full hosted acceptance remains a separate pending result.
 
 ## Current receiving lanes
 

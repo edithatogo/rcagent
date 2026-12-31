@@ -19,6 +19,21 @@ overlay's hosted installation or production gates passed.
 
 ## What was adapted
 
+The following profile mapping records the 2 December adaptation. The separate
+[31 December workspace continuation](../../../conductor/tracks/investigation-representations_20261130/mermaid-conductor-workspace-20261231.md)
+carries the complete original plan and harness in a pinned Mermaid submodule
+at `.agents/workspaces/mermaid-conductor`. Its installation and execution
+evidence are recorded separately. The adapted skill remains the rcagent
+external-diagram entry point; the workspace supplies the distinct monorepo
+profile and does not replace this adaptation's acceptance history.
+The continuation uses `edithatogo/mermaid:conductor/mermaid-plan-20261231`,
+published at `356c24b51a60ecf613c4005831618efa8d7b3bda`. The nested
+`conductor/acceptance/20261231/` records 25 passing local task contracts,
+the retained timing failure and unexecuted browser/production/provider gates.
+The receiving receipt linked by the continuation verifies a clean rcagent
+submodule, its installed doctor and fresh T01-01–04 passes. Full hosted
+acceptance remains a separate pending result.
+
 Retain the original four-stage context/grammar/layout/quality workflow, scoped
 agent tasks, instance-owned state, real parser/renderer execution, source hashes,
 explicit failed/unavailable gates and finite-evidence reporting. Add an audit
