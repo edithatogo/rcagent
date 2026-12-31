@@ -1,5 +1,8 @@
 # Upstream submission ledger — 28 December 2026
 
+Current upstream observations, published refinements and the BPMN v13 handoff are recorded in the
+[31 December continuation](./upstream-receiving-20261231.md).
+
 This is a historical receiving receipt. The
 [29 December continuation](./receiving-20261229.md) records the received Causal
 Loop repair, the reconciled decision-display branch, Bowtie's contributor visual
