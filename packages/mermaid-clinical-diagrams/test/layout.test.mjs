@@ -26,6 +26,36 @@ test('wrapping preserves paragraphs, combining marks, wide Unicode and tab spaci
   assert.deepEqual(wrapPedigreeText('a\r\nb\rc', 90), ['a', 'b', 'c']);
 });
 
+test('ordinary legend words move together at supplied spaces', () => {
+  assert.deepEqual(wrapPedigreeText('choices. See detail', 90), ['choices. ', 'See detail']);
+  assert.deepEqual(wrapPedigreeText('Shading selects only supplied findings.', 90),
+    ['Shading ', 'selects ', 'only ', 'supplied ', 'findings.']);
+  assert.deepEqual(wrapPedigreeText('ab cd', 45), ['ab cd']);
+});
+
+test('word wrapping preserves repeated spaces, expanded tabs and explicit empty paragraphs', () => {
+  const source = 'alpha  beta\tgamma';
+  const lines = wrapPedigreeText(source, 72);
+  assert.deepEqual(lines, ['alpha  ', 'beta    ', 'gamma']);
+  assert.equal(lines.join(''), source.replaceAll('\t', '    '));
+  assert.deepEqual(wrapPedigreeText('\t  ab', 36), ['    ', '  ab']);
+  assert.deepEqual(wrapPedigreeText('ab\n\ncd\n', 90), ['ab', '', 'cd', '']);
+});
+
+test('word wrapping keeps combining marks attached and retains wide Unicode cell bounds', () => {
+  assert.deepEqual(wrapPedigreeText('e\u0301界界 z\u0301👪', 54), ['e\u0301界界 ', 'z\u0301👪']);
+  assert.deepEqual(wrapPedigreeText('ab \u0301cdef', 36), ['ab \u0301', 'cdef']);
+  assert.deepEqual(wrapPedigreeText('甲乙丙丁戊', 36), ['甲乙', '丙丁', '戊']);
+});
+
+test('unbroken maximum-length identifiers still hard-wrap without lost or inserted characters', () => {
+  const id = `P${'x'.repeat(63)}`;
+  const lines = wrapPedigreeText(id, 200);
+  assert.deepEqual(lines, [id.slice(0, 22), id.slice(22, 44), id.slice(44)]);
+  assert.equal(lines.join(''), id);
+  assert.ok(lines.every(line => line.length <= 22));
+});
+
 test('glyph boundary geometry independently satisfies each supplied shape equation', () => {
   for (const symbol of ['circle', 'square', 'diamond']) {
     const node = { x: 20, y: 30, symbol };

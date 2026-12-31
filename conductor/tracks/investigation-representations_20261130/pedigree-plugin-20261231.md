@@ -152,7 +152,7 @@ related implementation assumptions remain limitations of the review process.
 | Starting source | Foundation receiving commit and PR identified above |
 | Development execution | Parser/domain tests and all five native-rendered example sources exercised locally |
 | Local environment | Node v24.24.0; npm 11.21.3 observed |
-| Final combined Node/coverage/type run | 167 passed; zero failures/skips; 99.90% lines, 98.06% branches, 100% functions; strict consumer and browser build passed |
+| Final combined Node/coverage/type run | 171 passed; zero failures/skips; 99.90% lines, 98.08% branches, 100% functions; strict consumer passed; browser build separately exercised |
 | Source-bound example manifest | 10 actual SVGs from five examples in two themes passed locally; final source digest is retained in generated evidence and the candidate Actions artifact |
 | Hosted browser qualification | Pending actual exact-source workflow result |
 | Required repository checks | Pending actual candidate PR checks |
@@ -181,6 +181,17 @@ the identifier into three lines. The correction verifies every character in
 source order across those lines, while preserving each actual browser text
 bounding-box assertion. This failed attempt remains evidence; a subsequent
 successful exact-source hosted run is required before acceptance.
+
+The assertion correction was then exercised in [run 52976489160](https://github.com/edithatogo/rcagent/actions/runs/52976489160)
+on candidate `4aedfa43589d120b0c94887f323613a9e7859c49`: **48 browser cases
+passed**, alongside 167 Node tests and ten warning-free native SVGs. Its native
+PR merge `a3e475c62fe53aa1301324764820046f2b34bde1` has the same candidate tree
+`67c99281b54322ec20be2434e681a6e8ae3858f8`. A subsequent visual review identified
+mid-word wrapping in ordinary legend prose; the minimal word-boundary refinement
+retains hard wrapping for unbroken identifiers and requires its own final-source
+hosted results. Four focused wrapping regressions were added, including three
+that failed before the repair. The final local full suite passed 171 tests;
+strict public-consumer types and all ten native SVG examples also passed.
 
 ## Remaining programme scope
 

@@ -10,13 +10,22 @@ const RADIUS = 18;
 export function wrapPedigreeText(value, width) {
   const columns = Math.max(4, Math.floor(width / 9));
   const result = [];
+  const cellWidth = character => /\p{Mark}/u.test(character) ? 0
+    : character.codePointAt(0) >= 0x1100 ? 2 : character === '\t' ? 4 : 1;
   for (const paragraph of value.replace(/\r\n?/gu, '\n').split('\n')) {
     let line = ''; let cells = 0;
-    for (const character of paragraph) {
-      const point = character.codePointAt(0);
-      const size = /\p{Mark}/u.test(character) ? 0 : point >= 0x1100 ? 2 : character === '\t' ? 4 : 1;
-      if (cells + size > columns && line) { result.push(line); line = ''; cells = 0; }
-      line += character === '\t' ? '    ' : character; cells += size;
+    // Keep fitting words together, retaining every supplied space and tab.
+    // A mark attached to whitespace stays with that whitespace when wrapping.
+    for (const token of paragraph.match(/[ \t]\p{Mark}*|[^ \t]+/gu) ?? []) {
+      const tokenWidth = Array.from(token).reduce((sum, character) => sum + cellWidth(character), 0);
+      if (!/^[ \t]/u.test(token) && tokenWidth <= columns && cells + tokenWidth > columns && line) {
+        result.push(line); line = ''; cells = 0;
+      }
+      for (const character of token) {
+        const size = cellWidth(character);
+        if (cells + size > columns && line) { result.push(line); line = ''; cells = 0; }
+        line += character === '\t' ? '    ' : character; cells += size;
+      }
     }
     result.push(line);
   }
