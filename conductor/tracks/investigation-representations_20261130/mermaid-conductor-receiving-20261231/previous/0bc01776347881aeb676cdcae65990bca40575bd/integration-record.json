@@ -1,0 +1,678 @@
+{
+  "schema_version": "1.0",
+  "record_kind": "mermaid_conductor_workspace_integration",
+  "requested_client_date": "2026-12-31",
+  "date_basis": "Australia/Brisbane client date",
+  "owner_track": "investigation-representations_20261130",
+  "catalogue_issue": "https://github.com/edithatogo/rcagent/issues/162",
+  "authorisation": {
+    "instruction": "Ensure you've incorporated the plan into my rcagent repo, as a submodule, then implement as much as possible.",
+    "scope": "requested_submodule_integration_and_implementation_with_existing_gates",
+    "model_execution": false,
+    "private_data": false,
+    "release": false
+  },
+  "rcagent_base": "29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068",
+  "workspace": {
+    "path": ".agents/workspaces/mermaid-conductor",
+    "remote": "https://github.com/edithatogo/mermaid.git",
+    "gitlink_mode": "160000",
+    "commit": "0bc01776347881aeb676cdcae65990bca40575bd",
+    "mermaid_source_revision": "7a027f757cbecf87d93cb7da591506b66f6f134d",
+    "mermaid_source_version": "12.3.0",
+    "nested_conductor": {
+      "path": ".agents/plugins/conductor",
+      "remote": "https://github.com/gemini-cli-extensions/conductor.git",
+      "commit": "6e8f9a860bcdd6a2c423473c12e745200688c633"
+    },
+    "branch": "conductor/mermaid-plan-20261231",
+    "tree": "807e6a69b32db28e05bcfc3be2db1fc0d4ff5e83",
+    "catalogue_path": "conductor/task-catalog.json",
+    "catalogue_sha256": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4",
+    "acceptance_directory": "conductor/acceptance/20261231",
+    "commit_role": "current_gitlink_with_observed_local_receiving"
+  },
+  "recovered_overlay": {
+    "bundle": "mermaid-conductor-T01-04.bundle",
+    "commit": "106c7227e9cec62bf9dd0b83e92bcfe063bc0a13",
+    "sha256": "9d978153da52f5203380eb13344de9c907266581685747c30f69d6864304ecf4",
+    "catalogue_path": "conductor/task-catalog.json",
+    "catalogue_sha256": "b9a9ca033767aa1a5aa0ef2b459ffcdbb8d177a83ba679ab19269432422470e2"
+  },
+  "profile_boundary": {
+    "workspace_profile": "pinned_mermaid_monorepo",
+    "existing_rcagent_profile": "external_diagrams",
+    "existing_package": "packages/mermaid-investigation-diagrams",
+    "existing_skill": "skills/mermaid-diagram-synthesizer/SKILL.md",
+    "task_ids_are_workspace_local": true,
+    "execution_evidence_transfers_between_profiles": false
+  },
+  "task_count": 42,
+  "tracks": [
+    {
+      "id": "track_01_context_engine_ast",
+      "plan": "conductor/tracks/track_01_context_engine_ast/plan.md",
+      "task_count": 8,
+      "tasks": [
+        {
+          "id": "T01-01",
+          "title": "Native Conductor track discovery",
+          "contract": "conductor/tasks/T01-01.md",
+          "depends_on": [],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T01-02",
+          "title": "Atomic Gemini bridge preflight",
+          "contract": "conductor/tasks/T01-02.md",
+          "depends_on": [
+            "T01-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T01-03",
+          "title": "Bootstrap syntax and pin contract",
+          "contract": "conductor/tasks/T01-03.md",
+          "depends_on": [
+            "T01-02"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T01-04",
+          "title": "Install pinned Conductor in real Mermaid worktree",
+          "contract": "conductor/tasks/T01-04.md",
+          "depends_on": [
+            "T01-03"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T01-05",
+          "title": "Extract and hash live TypeScript contracts",
+          "contract": "conductor/tasks/T01-05.md",
+          "depends_on": [
+            "T01-04"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T01-06",
+          "title": "Route all spatial topologies",
+          "contract": "conductor/tasks/T01-06.md",
+          "depends_on": [
+            "T01-05"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T01-07",
+          "title": "AST anti-pattern and helper-call lint",
+          "contract": "conductor/tasks/T01-07.md",
+          "depends_on": [
+            "T01-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T01-08",
+          "title": "Context freshness and stage air-gap",
+          "contract": "conductor/tasks/T01-08.md",
+          "depends_on": [
+            "T01-05"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        }
+      ]
+    },
+    {
+      "id": "track_02_formal_grammar_harness",
+      "plan": "conductor/tracks/track_02_formal_grammar_harness/plan.md",
+      "task_count": 12,
+      "tasks": [
+        {
+          "id": "T02-01",
+          "title": "Define production parser adapter contract",
+          "contract": "conductor/tasks/T02-01.md",
+          "depends_on": [
+            "T01-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T02-02",
+          "title": "Shadowed-token rejection",
+          "contract": "conductor/tasks/T02-02.md",
+          "depends_on": [
+            "T02-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T02-03",
+          "title": "LL(k) ambiguity rejection",
+          "contract": "conductor/tasks/T02-03.md",
+          "depends_on": [
+            "T02-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T02-04",
+          "title": "Structured error span enforcement",
+          "contract": "conductor/tasks/T02-04.md",
+          "depends_on": [
+            "T02-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T02-05",
+          "title": "Valid-input fuzz and semantic oracle",
+          "contract": "conductor/tasks/T02-05.md",
+          "depends_on": [
+            "T02-02",
+            "T02-03",
+            "T02-04"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "failed_latency"
+        },
+        {
+          "id": "T02-06",
+          "title": "Single-token mutation safety",
+          "contract": "conductor/tasks/T02-06.md",
+          "depends_on": [
+            "T02-05"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "blocked_by_failed_prerequisite"
+        },
+        {
+          "id": "T02-07",
+          "title": "Bounded parser process supervisor",
+          "contract": "conductor/tasks/T02-07.md",
+          "depends_on": [
+            "T02-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T02-08",
+          "title": "Instance-scoped accessibility state isolation",
+          "contract": "conductor/tasks/T02-08.md",
+          "depends_on": [
+            "T02-04"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T02-09",
+          "title": "Real diagram tokens and lexer",
+          "contract": "conductor/tasks/T02-09.md",
+          "depends_on": [
+            "T01-05",
+            "T02-03"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_production_implementation_and_qualification"
+        },
+        {
+          "id": "T02-10",
+          "title": "Real diagram CST parser and visitor",
+          "contract": "conductor/tasks/T02-10.md",
+          "depends_on": [
+            "T02-09"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_production_implementation_and_qualification"
+        },
+        {
+          "id": "T02-11",
+          "title": "Production DB and parser helper binding",
+          "contract": "conductor/tasks/T02-11.md",
+          "depends_on": [
+            "T02-10"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_production_implementation_and_qualification"
+        },
+        {
+          "id": "T02-12",
+          "title": "Qualify real diagram grammar and DB",
+          "contract": "conductor/tasks/T02-12.md",
+          "depends_on": [
+            "T02-11"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_production_implementation_and_qualification"
+        }
+      ]
+    },
+    {
+      "id": "track_03_geometry_visual_quality",
+      "plan": "conductor/tracks/track_03_geometry_visual_quality/plan.md",
+      "task_count": 10,
+      "tasks": [
+        {
+          "id": "T03-01",
+          "title": "Exact SVG coordinates and transform tests",
+          "contract": "conductor/tasks/T03-01.md",
+          "depends_on": [
+            "T01-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T03-02",
+          "title": "R-tree and polygon collision tests",
+          "contract": "conductor/tasks/T03-02.md",
+          "depends_on": [
+            "T03-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T03-03",
+          "title": "Endpoint error envelope",
+          "contract": "conductor/tasks/T03-03.md",
+          "depends_on": [
+            "T03-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T03-04",
+          "title": "WCAG contrast and compositing",
+          "contract": "conductor/tasks/T03-04.md",
+          "depends_on": [
+            "T01-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T03-05",
+          "title": "Real bundle provenance and lazy boundaries",
+          "contract": "conductor/tasks/T03-05.md",
+          "depends_on": [
+            "T01-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T03-06",
+          "title": "Live Chromium geometry smoke",
+          "contract": "conductor/tasks/T03-06.md",
+          "depends_on": [
+            "T03-01",
+            "T03-02",
+            "T03-03"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_actual_browser"
+        },
+        {
+          "id": "T03-07",
+          "title": "Eight-cell look/theme matrix",
+          "contract": "conductor/tasks/T03-07.md",
+          "depends_on": [
+            "T03-04",
+            "T03-06"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_actual_browser"
+        },
+        {
+          "id": "T03-08",
+          "title": "Adversarial XSS and prototype regression",
+          "contract": "conductor/tasks/T03-08.md",
+          "depends_on": [
+            "T03-07"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_actual_browser"
+        },
+        {
+          "id": "T03-09",
+          "title": "Real carepath renderer and registration",
+          "contract": "conductor/tasks/T03-09.md",
+          "depends_on": [
+            "T02-12",
+            "T03-02"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_production_implementation_and_qualification"
+        },
+        {
+          "id": "T03-10",
+          "title": "Real baseline/candidate build and browser qualification",
+          "contract": "conductor/tasks/T03-10.md",
+          "depends_on": [
+            "T03-05",
+            "T03-07",
+            "T03-08",
+            "T03-09"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_production_implementation_and_qualification"
+        }
+      ]
+    },
+    {
+      "id": "track_04_autonomous_mermaid_skill",
+      "plan": "conductor/tracks/track_04_autonomous_mermaid_skill/plan.md",
+      "task_count": 12,
+      "tasks": [
+        {
+          "id": "T04-01",
+          "title": "Validate acyclic atomic task catalog",
+          "contract": "conductor/tasks/T04-01.md",
+          "depends_on": [
+            "T01-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T04-02",
+          "title": "Execute task verifier fail-closed",
+          "contract": "conductor/tasks/T04-02.md",
+          "depends_on": [
+            "T04-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T04-03",
+          "title": "Synchronize per-task agent pages",
+          "contract": "conductor/tasks/T04-03.md",
+          "depends_on": [
+            "T04-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T04-04",
+          "title": "Bound worker response and file mutation",
+          "contract": "conductor/tasks/T04-04.md",
+          "depends_on": [
+            "T01-01"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T04-05",
+          "title": "Resume exact failed stage",
+          "contract": "conductor/tasks/T04-05.md",
+          "depends_on": [
+            "T04-04"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T04-06",
+          "title": "Reject incomplete gate sequences",
+          "contract": "conductor/tasks/T04-06.md",
+          "depends_on": [
+            "T04-04"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "passed_local_checkpoint"
+        },
+        {
+          "id": "T04-07",
+          "title": "Verify provider and browser preflight",
+          "contract": "conductor/tasks/T04-07.md",
+          "depends_on": [
+            "T01-04",
+            "T04-02"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_provider_sequence"
+        },
+        {
+          "id": "T04-08",
+          "title": "Run provider-backed sequential synthesis",
+          "contract": "conductor/tasks/T04-08.md",
+          "depends_on": [
+            "T02-12",
+            "T03-10",
+            "T04-05",
+            "T04-06",
+            "T04-07"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_provider_sequence"
+        },
+        {
+          "id": "T04-09",
+          "title": "Archive and publish acceptance evidence",
+          "contract": "conductor/tasks/T04-09.md",
+          "depends_on": [
+            "T04-08"
+          ],
+          "execution_scope": "both",
+          "local_verification_status": "pending_provider_sequence"
+        },
+        {
+          "id": "T04-10",
+          "title": "Enforce pinned CI integration without skipped browser tests",
+          "contract": "conductor/tasks/T04-10.md",
+          "depends_on": [
+            "T04-03"
+          ],
+          "execution_scope": "overlay",
+          "local_verification_status": "not_applicable_installed_profile"
+        },
+        {
+          "id": "T04-11",
+          "title": "Install regression tests and isolate overlay-only tasks",
+          "contract": "conductor/tasks/T04-11.md",
+          "depends_on": [
+            "T04-03"
+          ],
+          "execution_scope": "overlay",
+          "local_verification_status": "not_applicable_installed_profile"
+        },
+        {
+          "id": "T04-12",
+          "title": "Reconcile complete SHA-256 overlay source manifest",
+          "contract": "conductor/tasks/T04-12.md",
+          "depends_on": [
+            "T04-10",
+            "T04-11"
+          ],
+          "execution_scope": "overlay",
+          "local_verification_status": "not_applicable_installed_profile"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "installed_receiving_verified",
+    "installed_doctor": "pass",
+    "t01_04": "pass",
+    "durable_receipt": "./mermaid-conductor-receiving-20261231/receipt.json",
+    "receiving_task_ids": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04"
+    ],
+    "receiving_workspace_clean": true,
+    "local_checkpoint": {
+      "record": "https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/acceptance.json",
+      "task_status": "https://github.com/edithatogo/mermaid/blob/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/task-status.json",
+      "receipt_directory": "https://github.com/edithatogo/mermaid/tree/356c24b51a60ecf613c4005831618efa8d7b3bda/conductor/acceptance/20261231/task-receipts",
+      "passing_count": 25,
+      "task_count": 42,
+      "installed_applicable_count": 39,
+      "categories": [
+        {
+          "status": "passed_local_checkpoint",
+          "task_ids": [
+            "T01-01",
+            "T01-02",
+            "T01-03",
+            "T01-04",
+            "T01-05",
+            "T01-06",
+            "T01-07",
+            "T01-08",
+            "T02-01",
+            "T02-02",
+            "T02-03",
+            "T02-04",
+            "T02-07",
+            "T02-08",
+            "T03-01",
+            "T03-02",
+            "T03-03",
+            "T03-04",
+            "T03-05",
+            "T04-01",
+            "T04-02",
+            "T04-03",
+            "T04-04",
+            "T04-05",
+            "T04-06"
+          ],
+          "count": 25
+        },
+        {
+          "status": "failed_latency",
+          "task_ids": [
+            "T02-05"
+          ],
+          "count": 1
+        },
+        {
+          "status": "blocked_by_failed_prerequisite",
+          "task_ids": [
+            "T02-06"
+          ],
+          "count": 1
+        },
+        {
+          "status": "pending_actual_browser",
+          "task_ids": [
+            "T03-06",
+            "T03-07",
+            "T03-08"
+          ],
+          "count": 3
+        },
+        {
+          "status": "pending_production_implementation_and_qualification",
+          "task_ids": [
+            "T02-09",
+            "T02-10",
+            "T02-11",
+            "T02-12",
+            "T03-09",
+            "T03-10"
+          ],
+          "count": 6
+        },
+        {
+          "status": "pending_provider_sequence",
+          "task_ids": [
+            "T04-07",
+            "T04-08",
+            "T04-09"
+          ],
+          "count": 3
+        },
+        {
+          "status": "not_applicable_installed_profile",
+          "task_ids": [
+            "T04-10",
+            "T04-11",
+            "T04-12"
+          ],
+          "count": 3
+        }
+      ],
+      "receipt_scope": "Current declared file hashes and dependency receipts in the authentic installed checkout; archived copies are evidence, not runtime receipts in a different checkout.",
+      "workspace_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda"
+    },
+    "latency_failure": {
+      "task_id": "T02-05",
+      "observed_valid_parse_ms": 25.153,
+      "exclusive_limit_ms": 15,
+      "threshold_changed": false,
+      "diagnostic_rerun_replaces_failed_receipt": false
+    },
+    "hosted_mermaid_acceptance": "not_observed_for_current_workspace_commit",
+    "hosted_mermaid_run": 52968156448,
+    "hosted_mermaid_run_url": "https://github.com/edithatogo/mermaid/actions/runs/52968156448",
+    "hosted_rcagent_receiving": "pending_for_current_workspace_commit",
+    "initial_hosted_attempt": {
+      "run_id": 52967336400,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/52967336400",
+      "status": "failure_before_any_job",
+      "job_count": 0,
+      "repair_commit": "ab36924032ea3aa0c32230cff5f7b3703dd30e41"
+    },
+    "production_diagram_acceptance": "not_established",
+    "provider_invoked": false,
+    "latest_hosted_attempt": {
+      "commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+      "run_id": 52968156448,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/52968156448",
+      "status": "in_progress_at_publication_checkpoint"
+    },
+    "hosted_attempt_history": [
+      {
+        "commit": "ab36924032ea3aa0c32230cff5f7b3703dd30e41",
+        "run_id": 52967665733,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/52967665733",
+        "status": "failure_before_tests",
+        "reason": "pnpm/action-setup rejected a redundant explicit version alongside the integrity-suffixed packageManager pin.",
+        "repair_status": "published",
+        "qualification": "No hosted test or build pass established by this attempt.",
+        "repair_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda"
+      }
+    ],
+    "receiving_workflow": ".github/workflows/mermaid-conductor-workspace.yml",
+    "hosted_rcagent_receiving_history": [
+      {
+        "run_id": 52968529432,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/52968529432",
+        "status": "pass",
+        "workspace_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+        "rcagent_revision": "3fa1da7e2f30eb827b5369125d3cc6efc8c32e85",
+        "record": "./mermaid-conductor-receiving-20261231/hosted/52968529432/installation.json"
+      }
+    ],
+    "receiving_workspace_commit": "0bc01776347881aeb676cdcae65990bca40575bd",
+    "previous_local_receiving_checkpoint": "./mermaid-conductor-receiving-20261231/previous/c5437a2f5f0f4b075f5b4d91d2c4ed223e590021/receipt.json",
+    "current_workspace_evidence": "https://github.com/edithatogo/mermaid/tree/0bc01776347881aeb676cdcae65990bca40575bd/conductor/acceptance/20261231",
+    "hosted_mermaid_run_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda"
+  },
+  "rollback": "Revert the isolated workspace Gitlink and navigation increment; preserve uncommitted submodule work, source bundle, prior receipts and contribution branches."
+}

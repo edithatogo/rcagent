@@ -58,3 +58,33 @@ timestamp, consent or clinical authority to complete a diagram. Disable/remove
 an optional adapter without altering the source record or historical receipts.
 Replace any future shim with an accepted upstream capability only after parity
 fixtures pass. No permanent fork or new system is proposed.
+
+## Mermaid monorepo workspace continuation — 31 December 2026
+
+The owner requested the earlier four-track Mermaid Conductor plan as a
+submodule and continued implementation. The remaining engineering gap is a
+reproducible home for that complete plan and its monorepo-specific harness.
+The adapted rcagent synthesizer skill already covers the external-diagram
+profile; it does not install the original harness or satisfy its atomic gates.
+
+Reuse the existing `edithatogo/mermaid` fork, recovered overlay and its real
+Git-submodule bootstrap. Pin the resulting checkout at
+`.agents/workspaces/mermaid-conductor`. The workspace's Mermaid 12.3.0 baseline
+and nested Conductor revision are recorded in the
+[integration context](./mermaid-conductor-workspace-20261231.md).
+The published branch is `conductor/mermaid-plan-20261231`, with receiving pin
+`59baaad3910778091ea6f05c932940df7a129e67`. The implementation checkout records
+25 passing task contracts; its archived acceptance directory retains the failed
+timing gate and unexecuted work. The
+[local receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json)
+passes the exact rcagent Gitlink, clean workspace, installed doctor and fresh
+T01-01–04 chain. Full hosted acceptance remains pending.
+This is optional repository engineering tooling under Track 18; the case
+record, portable skill and existing diagram runtime keep their current owners.
+
+The rcagent-owned gap is the Gitlink and navigation/evidence mapping. Reuse the
+installed doctor and task verifier instead of introducing another acceptance
+runner. If workspace validation is unavailable, retain the existing external
+profile and an explicit pending workspace result. Replace or remove the
+workspace when an accepted maintained upstream profile provides the same
+contracts; verify parity and preserve earlier source-bound receipts first.
