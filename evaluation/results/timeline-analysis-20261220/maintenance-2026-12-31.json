@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_type": "engineering_maintenance_hash_update",
+  "date": "2026-12-31",
+  "scope": "Update frozen code_evidence_core digest in analysis-plan.json after behavior-preserving FAW06/R02 optimization in tools/evidence_core.py. No new study, scoring rule, model call, statistical fit, clinical qualification, or fabricated human approval.",
+  "prior_record": "portability-2026-12-27.json",
+  "change": "Cache compiled Draft202012Validator keyed by raw schema bytes and replace O(n^2) list.count loop with collections.Counter in validate_record(). canonical_bytes(), fingerprint(), load_schema(), and validation diagnostics remain unchanged.",
+  "changed_input": {
+    "name": "code_evidence_core",
+    "path": "tools/evidence_core.py",
+    "previous_bytes": 17161,
+    "previous_sha256": "b17b6bfc49ca807014de89d41f41de89a6b0b529b28572a048a3aca2b98155ee",
+    "new_bytes": 17527,
+    "new_sha256": "05617cfb4700a0a79251627d27d968cfa820c4656987891bda2e09277f0d5995"
+  },
+  "reviewed_plan_sha256": "66614a85b10f51f43ddb302631c926551954b4280536743dcccc872b1a87a7ec",
+  "unchanged_report_bytes": 99662,
+  "unchanged_report_sha256": "a4392ee0adae13ae687a28417b1894d4f0790c84e6520e2943d858fa019d4beb",
+  "report_matches_baseline": true,
+  "gates_weakened": false
+}
