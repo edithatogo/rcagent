@@ -86,7 +86,7 @@ def test_required_matrix_and_native_coverage_gates_are_preserved() -> None:
     matrix = _mapping(_mapping(validate["strategy"])["matrix"])
     assert matrix["os"] == ["ubuntu-latest", "macos-latest", "windows-latest"]
     assert matrix["python"] == ["3.15.2"]
-    assert matrix["include"] == [{"os": "ubuntu-latest", "python": "3.11"}]
+    assert matrix["include"] == [{"os": "ubuntu-latest", "python": "3.14"}]
     commands = "\n".join(str(step.get("run", "")) for step in _steps(jobs["coverage"]))
     for command in (
         "uv run --no-sync python -m tools.coverage_inputs coverage-inputs",

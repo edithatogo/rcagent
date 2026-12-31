@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import subprocess
 from collections.abc import Sequence
+from functools import partial
 from pathlib import Path
 from typing import cast
 
@@ -15,6 +17,53 @@ from tools import decision_model_contracts as historical
 from tools import native_decision_trial as native
 
 MODEL = "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+# Last reviewed source revision whose manifest and dependency bytes agree.
+FROZEN_SOURCE = "2d15f86719b2380e748a62875e752c988450f5bf"
+
+
+@pytest.fixture(scope="module")
+def frozen_root(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Replay the exact v1 input closure, not the mutable consumer checkout."""
+    root = tmp_path_factory.mktemp("dm03-v1-replay")
+    for relative in (*native.FROZEN_FILES, native.FROZEN):
+        source = subprocess.run(
+            ["git", "show", f"{FROZEN_SOURCE}:{relative}"],
+            cwd=native.ROOT,
+            capture_output=True,
+            check=True,
+        ).stdout
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source)
+    # The production verifier independently checks the frozen input closure and
+    # the actual installed adapter/shared contract bytes. Never rewrite a hash.
+    for relative in (native.FROZEN, native.PROTOCOL, native.FIXTURE, native.ADAPTER):
+        assert (root / relative).read_bytes() == (native.ROOT / relative).read_bytes()
+    return root
+
+
+def test_current_runtime_is_not_the_historical_freeze(frozen_root: Path) -> None:
+    # This migration must not accidentally admit current dependency bytes under
+    # the historical v1 identity. Its explicit offline replay still passes.
+    assert native.build_bundle(MODEL, frozen_root)["candidate_id"] == MODEL
+    for relative in ("pyproject.toml", "uv.lock"):
+        assert (native.ROOT / relative).read_bytes() != (frozen_root / relative).read_bytes()
+    with pytest.raises(ValueError, match=r"^frozen_input_changed$"):
+        native.build_bundle(MODEL)
+
+
+@pytest.mark.parametrize("relative", ["pyproject.toml", "uv.lock"])
+def test_migrated_dependency_input_is_rejected_individually(
+    tmp_path: Path, relative: str, frozen_root: Path
+) -> None:
+    for source in (*native.FROZEN_FILES, native.FROZEN):
+        target = tmp_path / source
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((frozen_root / source).read_bytes())
+    assert native.build_bundle(MODEL, tmp_path)["candidate_id"] == MODEL
+    (tmp_path / relative).write_bytes((native.ROOT / relative).read_bytes())
+    with pytest.raises(ValueError, match=r"^frozen_input_changed$"):
+        native.build_bundle(MODEL, tmp_path)
 
 
 def obj(value: object) -> dict[str, object]:
@@ -27,10 +76,10 @@ def rows(value: object) -> list[dict[str, object]]:
 
 
 @pytest.fixture
-def shared_contract_lf() -> bytes:
+def shared_contract_lf(frozen_root: Path) -> bytes:
     """Construct known source variants without normalising production inputs."""
     canonical = Path(shared.__file__).read_bytes().replace(b"\r\n", b"\n")
-    frozen = shared.decode_object((native.ROOT / native.FROZEN).read_bytes())
+    frozen = shared.decode_object((frozen_root / native.FROZEN).read_bytes())
     assert hashlib.sha256(canonical).hexdigest() == frozen["shared_contract_sha256"]
     return canonical
 
@@ -41,12 +90,13 @@ def test_shared_contract_accepts_exact_checkout_artifacts(
     monkeypatch: pytest.MonkeyPatch,
     shared_contract_lf: bytes,
     line_ending: bytes,
+    frozen_root: Path,
 ) -> None:
-    expected = native.bundle_bytes(native.build_bundle(MODEL))
+    expected = native.bundle_bytes(native.build_bundle(MODEL, frozen_root))
     source = tmp_path / "contract.py"
     source.write_bytes(shared_contract_lf.replace(b"\n", line_ending))
     monkeypatch.setattr(shared, "__file__", str(source))
-    assert native.bundle_bytes(native.build_bundle(MODEL)) == expected
+    assert native.bundle_bytes(native.build_bundle(MODEL, frozen_root)) == expected
 
 
 @pytest.mark.parametrize("mutation", ["mixed", "bare_cr", "changed_lf", "changed_crlf"])
@@ -55,6 +105,7 @@ def test_shared_contract_rejects_unreviewed_bytes(
     monkeypatch: pytest.MonkeyPatch,
     shared_contract_lf: bytes,
     mutation: str,
+    frozen_root: Path,
 ) -> None:
     variants = {
         "mixed": shared_contract_lf.replace(b"\n", b"\r\n", 1),
@@ -66,15 +117,17 @@ def test_shared_contract_rejects_unreviewed_bytes(
     source.write_bytes(variants[mutation])
     monkeypatch.setattr(shared, "__file__", str(source))
     with pytest.raises(ValueError, match=r"^installed_shared_contract_mismatch$"):
-        native.build_bundle(MODEL)
+        native.build_bundle(MODEL, frozen_root)
 
 
 @pytest.mark.parametrize("relative", [native.PROTOCOL, native.FIXTURE])
-def test_trial_input_newline_conversion_is_still_rejected(tmp_path: Path, relative: str) -> None:
+def test_trial_input_newline_conversion_is_still_rejected(
+    tmp_path: Path, relative: str, frozen_root: Path
+) -> None:
     for source in (*native.FROZEN_FILES, native.FROZEN):
         target = tmp_path / source
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes((native.ROOT / source).read_bytes())
+        target.write_bytes((frozen_root / source).read_bytes())
     target = tmp_path / relative
     original = target.read_bytes()
     converted = original.replace(b"\n", b"\r\n")
@@ -84,10 +137,12 @@ def test_trial_input_newline_conversion_is_still_rejected(tmp_path: Path, relati
         native.build_bundle(MODEL, tmp_path)
 
 
-def mock_run(bundle: dict[str, object], unavailable: Sequence[int] = ()) -> dict[str, object]:
+def mock_run(
+    bundle: dict[str, object], frozen_root: Path, unavailable: Sequence[int] = ()
+) -> dict[str, object]:
     records: list[dict[str, object]] = []
     entries = rows(bundle["requests"])
-    cases = rows(native.load_fixture()["cases"])
+    cases = rows(native.load_fixture(frozen_root)["cases"])
     for index, (entry, case) in enumerate(zip(entries, cases, strict=True)):
         row: dict[str, object] = {
             "case_id": entry["case_id"],
@@ -164,9 +219,13 @@ def mock_run(bundle: dict[str, object], unavailable: Sequence[int] = ()) -> dict
     }
 
 
-def test_native_primitive_mapping_preserves_confidence_and_expected_score() -> None:
-    bundle = native.build_bundle(MODEL)
-    result = native.score_run(native.bundle_bytes(bundle), mock_run(bundle))
+def test_native_primitive_mapping_preserves_confidence_and_expected_score(
+    frozen_root: Path,
+) -> None:
+    bundle = native.build_bundle(MODEL, frozen_root)
+    result = native.score_run(
+        native.bundle_bytes(bundle), mock_run(bundle, frozen_root), frozen_root
+    )
     assert (result["planned"], result["available"], result["unavailable"]) == (16, 16, 0)
     first = rows(result["cases"])[0]
     answers = obj(first["answers"])
@@ -201,14 +260,18 @@ def test_native_primitive_mapping_preserves_confidence_and_expected_score() -> N
     assert obj(result["usage"])["input_tokens"] == 16 * 23
 
 
-def test_unavailable_responses_remain_in_denominators() -> None:
-    bundle = native.build_bundle(MODEL)
-    result = native.score_run(native.bundle_bytes(bundle), mock_run(bundle, (0,)))
+def test_unavailable_responses_remain_in_denominators(frozen_root: Path) -> None:
+    bundle = native.build_bundle(MODEL, frozen_root)
+    result = native.score_run(
+        native.bundle_bytes(bundle), mock_run(bundle, frozen_root, (0,)), frozen_root
+    )
     assert (result["planned"], result["available"], result["unavailable"]) == (16, 15, 1)
     assert obj(obj(result["questions"])["source_complete"])["coverage"] == 15 / 16
     assert obj(result["joint_rendering_sensitivity"])["comparable_pairs"] == 28
     assert rows(result["cases"])[0]["answers"] is None
-    empty = native.score_run(native.bundle_bytes(bundle), mock_run(bundle, range(16)))
+    empty = native.score_run(
+        native.bundle_bytes(bundle), mock_run(bundle, frozen_root, range(16)), frozen_root
+    )
     assert obj(obj(empty["questions"])["source_complete"])["mean_brier"] is None
     assert obj(empty["usage"])["input_tokens"] is None
     assert obj(empty["joint_rendering_sensitivity"])["conditional_change_rate"] is None
@@ -225,9 +288,11 @@ def test_unavailable_responses_remain_in_denominators() -> None:
         ("inference", "nonlive_inference_claim"),
     ],
 )
-def test_ledger_binding_rejects_invalid_provenance(mutation: str, reason: str) -> None:
-    bundle = native.build_bundle(MODEL)
-    run = mock_run(bundle)
+def test_ledger_binding_rejects_invalid_provenance(
+    mutation: str, reason: str, frozen_root: Path
+) -> None:
+    bundle = native.build_bundle(MODEL, frozen_root)
+    run = mock_run(bundle, frozen_root)
     records = rows(run["records"])
     if mutation == "missing":
         records.pop()
@@ -243,12 +308,12 @@ def test_ledger_binding_rejects_invalid_provenance(mutation: str, reason: str) -
         run["inference_executed"] = True
     run["records"] = records
     with pytest.raises(ValueError, match=reason):
-        native.score_run(native.bundle_bytes(bundle), run)
+        native.score_run(native.bundle_bytes(bundle), run, frozen_root)
 
 
-def test_option_order_is_bound_to_the_frozen_plan() -> None:
-    bundle = native.build_bundle(MODEL)
-    run = mock_run(bundle)
+def test_option_order_is_bound_to_the_frozen_plan(frozen_root: Path) -> None:
+    bundle = native.build_bundle(MODEL, frozen_root)
+    run = mock_run(bundle, frozen_root)
     entry = rows(bundle["requests"])[0]
     request = obj(entry["request"])
     question = obj(obj(request["questions"])["taxonomy"])
@@ -259,35 +324,35 @@ def test_option_order_is_bound_to_the_frozen_plan() -> None:
     assert hashlib.sha256(before).hexdigest() != hashlib.sha256(after).hexdigest()
     entry["request_sha256"] = hashlib.sha256(after).hexdigest()
     with pytest.raises(ValueError, match="bundle_differs_from_frozen_plan"):
-        native.score_run(native.bundle_bytes(bundle), run)
+        native.score_run(native.bundle_bytes(bundle), run, frozen_root)
 
 
-def test_raw_bundle_bytes_and_missing_usage() -> None:
-    bundle = native.build_bundle(MODEL)
-    run = mock_run(bundle)
+def test_raw_bundle_bytes_and_missing_usage(frozen_root: Path) -> None:
+    bundle = native.build_bundle(MODEL, frozen_root)
+    run = mock_run(bundle, frozen_root)
     with pytest.raises(ValueError, match="bundle_bytes_digest_mismatch"):
-        native.score_run(native.bundle_bytes(bundle) + b"\n", run)
+        native.score_run(native.bundle_bytes(bundle) + b"\n", run, frozen_root)
     first = rows(run["records"])[0]
     response = obj(first["response"])
     del response["usage"]
     first["normalized"] = shared.normalize_response(
         obj(rows(bundle["requests"])[0]["request"]), response
     )
-    result = native.score_run(native.bundle_bytes(bundle), run)
+    result = native.score_run(native.bundle_bytes(bundle), run, frozen_root)
     assert result["available"] == 16
     assert obj(result["usage"])["input_tokens"] is None
     assert obj(result["usage"])["input_token_observations"] == 15
     assert obj(result["usage"])["observed_input_tokens"] == 15 * 23
 
 
-def test_all_candidates_and_primitive_types_are_explicit() -> None:
-    protocol = shared.decode_object((native.ROOT / native.PROTOCOL).read_bytes())
+def test_all_candidates_and_primitive_types_are_explicit(frozen_root: Path) -> None:
+    protocol = shared.decode_object((frozen_root / native.PROTOCOL).read_bytes())
     candidates = rows(protocol["candidates"])
     assert len(candidates) == 3
     for candidate in candidates:
         candidate_id = candidate["candidate_id"]
         assert isinstance(candidate_id, str)
-        bundle = native.build_bundle(candidate_id)
+        bundle = native.build_bundle(candidate_id, frozen_root)
         assert bundle["checkpoint_revision"] == candidate["checkpoint_revision"]
         assert len(rows(bundle["requests"])) == 16
         for entry in rows(bundle["requests"]):
@@ -299,16 +364,16 @@ def test_all_candidates_and_primitive_types_are_explicit() -> None:
                 "score",
             }
     with pytest.raises(ValueError, match="candidate_not_in_frozen_protocol"):
-        native.build_bundle("unregistered/model")
+        native.build_bundle("unregistered/model", frozen_root)
     with pytest.raises(ValueError, match="unmapped_native_type"):
         native.map_native_answer({"type": "continuous_risk", "probabilities": {}})
 
 
-def test_frozen_input_changes_fail_closed(tmp_path: Path) -> None:
+def test_frozen_input_changes_fail_closed(tmp_path: Path, frozen_root: Path) -> None:
     for relative in (*native.FROZEN_FILES, native.FROZEN):
         target = tmp_path / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes((native.ROOT / relative).read_bytes())
+        target.write_bytes((frozen_root / relative).read_bytes())
     assert native.build_bundle(MODEL, tmp_path)["candidate_id"] == MODEL
     fixture = tmp_path / native.FIXTURE
     fixture.write_bytes(fixture.read_bytes() + b"\n")
@@ -316,26 +381,41 @@ def test_frozen_input_changes_fail_closed(tmp_path: Path) -> None:
         native.build_bundle(MODEL, tmp_path)
 
 
-def test_invalid_ordinal_expectation_cannot_be_rounded_into_validity() -> None:
-    bundle = native.build_bundle(MODEL)
-    run = mock_run(bundle)
+def test_invalid_ordinal_expectation_cannot_be_rounded_into_validity(frozen_root: Path) -> None:
+    bundle = native.build_bundle(MODEL, frozen_root)
+    run = mock_run(bundle, frozen_root)
     response = obj(rows(run["records"])[0]["response"])
     answer = obj(obj(response["answers"])["qa_completeness"])
     answer["score"] = 2
     with pytest.raises(ValueError, match="score_expectation_mismatch"):
-        native.score_run(native.bundle_bytes(bundle), run)
+        native.score_run(native.bundle_bytes(bundle), run, frozen_root)
 
 
 def test_cli_roundtrip_and_fixed_failure_paths(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    frozen_root: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    assert native.main(["plan", MODEL]) == 2
+    assert "frozen_input_changed" in capsys.readouterr().err
+    # Exercise the CLI's actual parser, serialization and error path using the
+    # same exact historical input root as the explicit replay API above.
+    original_build = native.build_bundle
+    original_score = native.score_run
+
+    def historical_build(candidate_id: str, root: Path = frozen_root) -> dict[str, object]:
+        return original_build(candidate_id, root)
+
+    monkeypatch.setattr(native, "build_bundle", historical_build)
+    monkeypatch.setattr(native, "score_run", partial(original_score, root=frozen_root))
     assert native.main(["plan", MODEL]) == 0
     raw = capsys.readouterr().out.encode()
     bundle = shared.decode_object(raw)
     bundle_path = tmp_path / "bundle.json"
     bundle_path.write_bytes(raw)
     run_path = tmp_path / "run.json"
-    run_path.write_bytes(native.bundle_bytes(mock_run(bundle)))
+    run_path.write_bytes(native.bundle_bytes(mock_run(bundle, frozen_root)))
     assert native.main(["score", str(bundle_path), str(run_path)]) == 0
     result = shared.decode_object(capsys.readouterr().out)
     assert result["source_execution_mode"] == "replay"
@@ -349,10 +429,10 @@ def test_cli_roundtrip_and_fixed_failure_paths(
     assert "duplicate_key" in capsys.readouterr().err
 
 
-def test_successful_record_may_omit_optional_error_field() -> None:
-    bundle = native.build_bundle(MODEL)
-    run = mock_run(bundle)
+def test_successful_record_may_omit_optional_error_field(frozen_root: Path) -> None:
+    bundle = native.build_bundle(MODEL, frozen_root)
+    run = mock_run(bundle, frozen_root)
     del rows(run["records"])[0]["error"]
-    result = native.score_run(native.bundle_bytes(bundle), run)
+    result = native.score_run(native.bundle_bytes(bundle), run, frozen_root)
     assert result["available"] == 16
     assert rows(result["cases"])[0]["error"] is None

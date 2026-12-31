@@ -12,7 +12,7 @@ from coverage.exceptions import CoverageException
 MATRIX_ARTIFACTS = frozenset(
     {
         "coverage-data-ubuntu-latest-py3.15.2",
-        "coverage-data-ubuntu-latest-py3.11",
+        "coverage-data-ubuntu-latest-py3.14",
         "coverage-data-macos-latest-py3.15.2",
         "coverage-data-windows-latest-py3.15.2",
     }
