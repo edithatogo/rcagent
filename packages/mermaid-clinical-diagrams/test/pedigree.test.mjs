@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { VALID_DOMAIN_CASES, INVALID_DOMAIN_CASES } from './domain-cases.mjs';
 import {
   PEDIGREE_CONTRACT_ID,
   PEDIGREE_SCHEMA_VERSION,
@@ -38,17 +39,16 @@ test('contract metadata and schema stay within the implemented structural vocabu
   const schema = JSON.parse(readFileSync(new URL('../schema/pedigree.schema.json', import.meta.url), 'utf8'));
   assert.equal(contract.contract_id, PEDIGREE_CONTRACT_ID);
   assert.equal(contract.version, PEDIGREE_SCHEMA_VERSION);
-  assert.equal(schema.properties.schemaVersion.const, PEDIGREE_SCHEMA_VERSION);
+  assert.deepEqual(schema.properties.schemaVersion.enum, ['0.1.0', PEDIGREE_SCHEMA_VERSION]);
   assert.equal(schema.properties.notationProfile.const, contract.notation_profile.id);
-  for (const capability of ['mermaid_text_grammar', 'layout', 'renderer', 'mermaid_registration', 'clinical_calculation']) {
-    assert.equal(contract.capabilities[capability], 'not_implemented');
-  }
+  assert.equal(contract.capabilities.clinical_calculation, 'not_implemented');
   const supported = new Set([
     '$schema', '$id', 'title', '$comment', '$ref', '$defs', 'type', 'properties',
     'required', 'additionalProperties', 'const', 'enum', 'minLength', 'maxLength',
-    'pattern', 'items', 'minItems', 'maxItems', 'uniqueItems',
+    'pattern', 'items', 'minItems', 'maxItems', 'uniqueItems', 'if', 'then', 'minimum', 'maximum',
   ]);
   function checkRule(rule) {
+    if (rule === false) return;
     for (const keyword of Object.keys(rule)) assert.ok(supported.has(keyword), `Unimplemented schema keyword: ${keyword}`);
     if (rule.type === 'object') assert.equal(rule.additionalProperties, false);
     if (rule.uniqueItems) assert.deepEqual(rule.items, { $ref: '#/$defs/id' });
@@ -56,6 +56,8 @@ test('contract metadata and schema stay within the implemented structural vocabu
     for (const child of Object.values(rule.properties ?? {})) checkRule(child);
     for (const child of Object.values(rule.$defs ?? {})) checkRule(child);
     if (rule.items) checkRule(rule.items);
+    if (rule.if) checkRule(rule.if);
+    if (rule.then) checkRule(rule.then);
   }
   checkRule(schema);
 });
@@ -172,8 +174,8 @@ test('version, types, required fields, identifiers and resource bounds fail expl
   rejects(null, [{ code: 'INVALID_TYPE', path: '' }]);
   rejects([], [{ code: 'INVALID_TYPE', path: '' }]);
   const version = load('basic.json');
-  version.schemaVersion = '0.2.0';
-  rejects(version, [{ code: 'INVALID_CONSTANT', path: '/schemaVersion' }]);
+  version.schemaVersion = '0.3.0';
+  rejects(version, [{ code: 'INVALID_ENUM', path: '/schemaVersion' }]);
   const missing = load('basic.json');
   delete missing.persons;
   rejects(missing, [{ code: 'REQUIRED_FIELD', path: '/persons' }]);
@@ -209,4 +211,81 @@ test('diagnostics are deterministic and validation state cannot leak between ped
   assert.deepEqual(validatePedigree(invalid), expected);
   assert.equal(validatePedigree(load('consanguinity.json')).valid, true);
   assert.ok(expected.diagnostics.every(Object.isFrozen));
+});
+
+for (const example of VALID_DOMAIN_CASES) {
+  test(`independent domain contract: ${example.id}`, () => {
+    assert.deepEqual(validatePedigree(example.document), { valid: true, diagnostics: [] });
+  });
+}
+
+for (const example of INVALID_DOMAIN_CASES) {
+  test(`independent unsupported domain: ${example.id}`, () => {
+    rejects(example.document, [{ code: 'UNKNOWN_FIELD', path: example.path }]);
+  });
+}
+
+test('version 0.1 remains compatible but cannot silently acquire version 0.2 fields', () => {
+  const original = load('basic.json');
+  assert.equal(validatePedigree(original).valid, true);
+  for (const [name, value] of [
+    ['consultandId', 'P1'], ['accessibilityTitle', 'Accessible title'],
+    ['description', 'Description'], ['shadingFinding', 'Condition'],
+  ]) {
+    const document = structuredClone(original);
+    document[name] = value;
+    rejects(document, [{ code: 'UNSUPPORTED_IN_VERSION', path: `/${name}` }]);
+    document.schemaVersion = '0.2.0';
+    assert.equal(validatePedigree(document).valid, true);
+  }
+  const ordered = structuredClone(original);
+  ordered.persons[2].birthOrder = 1;
+  rejects(ordered, [{ code: 'UNSUPPORTED_IN_VERSION', path: '/persons/2/birthOrder' }]);
+  ordered.schemaVersion = '0.2.0';
+  assert.equal(validatePedigree(ordered).valid, true);
+});
+
+test('birth-order ranks must be bounded integers and unique only within complete explicit sibships', () => {
+  const document = structuredClone(VALID_DOMAIN_CASES.find(({ id }) => id === 'birth-order-and-distinct-roles').document);
+  for (const value of [1.2, NaN, Infinity, '1', null]) {
+    const invalid = structuredClone(document);
+    invalid.persons[2].birthOrder = value;
+    rejects(invalid, [{ code: 'INVALID_TYPE', path: '/persons/2/birthOrder' }]);
+  }
+  for (const value of [0, -1, 201]) {
+    const invalid = structuredClone(document);
+    invalid.persons[2].birthOrder = value;
+    rejects(invalid, [{ code: 'NUMBER_BOUNDS', path: '/persons/2/birthOrder' }]);
+  }
+  document.persons[2].birthOrder = 1;
+  rejects(document, [{ code: 'DUPLICATE_BIRTH_ORDER', path: '/persons/3/birthOrder' }]);
+  // One identified parent and an unknown slot do not establish full siblings.
+  for (const edge of document.parentages) {
+    if (edge.parentId === 'B') {
+      edge.parentId = null; edge.certainty = 'unknown'; delete edge.unionId;
+    }
+  }
+  assert.equal(validatePedigree(document).valid, true);
+  document.parentages = document.parentages.filter((edge) => edge.parentId !== null);
+  assert.equal(validatePedigree(document).valid, true);
+});
+
+test('selected-condition shading is unambiguous without inferring unaffected status', () => {
+  const document = structuredClone(VALID_DOMAIN_CASES.find(({ id }) => id === 'coincident-roles-and-independent-display').document);
+  assert.equal(validatePedigree(document).valid, true);
+  document.persons[0].findings.push({ id: 'F3', label: '[Condition A]', status: 'present', sourceRefs: ['S1'] });
+  rejects(document, [{ code: 'AMBIGUOUS_SHADING_FINDING', path: '/persons/0/findings' }]);
+  delete document.shadingFinding;
+  assert.equal(validatePedigree(document).valid, true);
+});
+
+test('XML-invalid characters are rejected without rejecting valid international text', () => {
+  for (const label of ['control\u0000', 'control\u000b', 'surrogate\ud800', 'noncharacter\ufffe', 'noncharacter\uffff']) {
+    const document = load('basic.json');
+    document.persons[0].label = label;
+    rejects(document, [{ code: 'INVALID_TEXT_CHARACTER', path: '/persons/0/label' }]);
+  }
+  const document = load('basic.json');
+  document.persons[0].label = ' Māori Ω 中文 👪\tcolumn\nline\rreturn ';
+  assert.equal(validatePedigree(document).valid, true);
 });

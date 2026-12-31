@@ -26,15 +26,15 @@ lane may work within the existing two-implementation-lane portfolio limit.
 - [x] CM00: assess existing Mermaid types and relevant open proposals, distinguish
   native/profile reuse from new geometry, and record source/correction and anatomy
   boundaries in the programme. This is a design decision, not renderer acceptance.
-- [~] CM01.1: implement the bounded pedigree model/validator, versioned contract
-  and original synthetic fixtures. The combined 54 functional tests pass;
-  receive the candidate through the normal repository gates.
-- [ ] CM01.2: freeze the exact runtime and supported subset; production grammar
-  and fresh database state mapped to the same canonical pedigree model.
-- [ ] CM01.3: deterministic multigeneration/union/sibship layout, original NSGC
-  subset glyphs, independently expected geometry and accessible reading output.
-- [ ] CM01.4: actual Mermaid and browser qualification, source-bound three-role
-  review, hosted receiving and a bounded upstream pedigree proposal.
+- [x] CM01.1: foundation received in PR #352 at `2d15f867`.
+- [x] CM01.2: native Mermaid/core 13.0.0 stateless parser/model contract and
+  retained prepare/render isolation implemented; exact-source gates in progress.
+- [x] CM01.3: multigeneration/union/sibship layout, original bounded symbols,
+  explicit finding shading and accessible full-source reading output implemented.
+  Independent geometry regressions cover sibling alignment and routed long edges.
+- [~] CM01.4: native parse/render/CLI and manifest checks implemented; qualify
+  default/dark, narrow/wide and CSS-zoom-200 in hosted Chromium, then normal
+  protected receiving. See [the plugin receipt](./pedigree-plugin-20261231.md).
 - [ ] CM01.5: explicit later contracts for twins, adoption, reproductive cases,
   richer findings and loss-reporting interchange; never imply full conformance.
 - [ ] CM02: typed CONSORT/PRISMA/cohort profiles using native flowchart and tables.

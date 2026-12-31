@@ -1,0 +1,60 @@
+{
+  "name": "@rcagent/mermaid-clinical-diagrams",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Optional standards-referenced clinical pedigree diagrams for Mermaid",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "schema",
+    "index.d.ts",
+    "contract.json",
+    "README.md",
+    "docs",
+    "examples",
+    "scripts/render.mjs",
+    "scripts/render-examples.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/**/*.mjs' --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=95 --test test/*.test.mjs",
+    "check:types": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext test/types/consumer.mts",
+    "build:browser": "node scripts/browser-build.mjs",
+    "test:browser": "playwright test",
+    "render": "node scripts/render.mjs",
+    "render:examples": "node scripts/render-examples.mjs"
+  },
+  "peerDependencies": {
+    "mermaid": "13.0.0",
+    "@mermaid-js/core": "13.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "mermaid": "13.0.0",
+    "typescript": "7.1.2",
+    "@mermaid-js/core": "13.0.0"
+  },
+  "mermaid": {
+    "plugin": "diagram",
+    "id": "rcagent-pedigree",
+    "formats": [
+      "svg"
+    ],
+    "detector": "./src/detector.mjs",
+    "entry": "./src/integration.mjs",
+    "export": "pedigreeDiagram"
+  }
+}

@@ -15,9 +15,9 @@ concurrency:
 
 jobs:
   clinical-foundation:
-    name: Clinical diagram contracts and planned-profile inventory
+    name: Clinical pedigree native v13 contracts and rendering
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,18 +25,58 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.24.0'
-      - name: Check the bounded pedigree model and profile inventory
+      - name: Install the separate locked Mermaid 13 package
+        run: npm --prefix packages/mermaid-clinical-diagrams ci --ignore-scripts
+      - name: Execute native pedigree contracts, integration and coverage
         run: >-
-          node --test --test-reporter=tap
-          packages/mermaid-clinical-diagrams/test/pedigree.test.mjs
-          packages/mermaid-investigation-diagrams/test/domain-profile-inventory.test.mjs
-          > "$RUNNER_TEMP/clinical-contract-tests.tap" 2>&1
-      - name: Retain clinical foundation test output
+          npm --prefix packages/mermaid-clinical-diagrams run test:coverage
+          > "$RUNNER_TEMP/clinical-contract-tests.log" 2>&1
+      - name: Check the public TypeScript consumer
+        run: npm --prefix packages/mermaid-clinical-diagrams run check:types
+      - name: Render actual examples with source and output identities
+        run: npm --prefix packages/mermaid-clinical-diagrams run render:examples
+      - name: Preserve the non-executing domain-profile inventory contract
+        run: node --test packages/mermaid-investigation-diagrams/test/domain-profile-inventory.test.mjs
+      - name: Retain clinical test output and rendered examples
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: clinical-diagram-contract-tests
-          path: ${{ runner.temp }}/clinical-contract-tests.tap
+          name: clinical-pedigree-node-evidence
+          path: |
+            ${{ runner.temp }}/clinical-contract-tests.log
+            packages/mermaid-clinical-diagrams/artifacts/rendered-examples/
+          retention-days: 14
+
+  clinical-browser:
+    name: Hosted pedigree Mermaid 13 browser qualification
+    needs: clinical-foundation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/mermaid-clinical-diagrams
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pinned Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Install pinned Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Measure native pedigree SVGs and keyboard access
+        run: npm run test:browser
+      - name: Retain clinical browser results and failure traces
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: clinical-pedigree-browser-evidence
+          path: |
+            packages/mermaid-clinical-diagrams/playwright-report/
+            packages/mermaid-clinical-diagrams/test-results/
+            packages/mermaid-clinical-diagrams/artifacts/browser-results.json
           retention-days: 14
 
   test:
