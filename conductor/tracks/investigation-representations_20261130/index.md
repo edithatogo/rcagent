@@ -19,44 +19,54 @@ and their receipts are not reopened by this registration.
 - [Planning evidence ledger](./evidence.jsonl)
 - [Executable Mermaid implementation increment](./native-mermaid-implementation.md)
 - [Diagram code and qualification receipt](../../../packages/mermaid-investigation-diagrams/docs/qualification-results.md)
+- [Published upstream refinements and current receiving — 31 December](./upstream-receiving-20261231.md)
 - [Creation skill and implementation-audit context](./skill-audit-context.md)
 - [Skill integration and current audit evidence](./skill-integration-20261202.md)
 - [Skill audit review rounds and findings](./skill-audit-review-20261202.json)
 - [Additional diagram candidates and native/profile fit](./additional-diagrams-20261202.md)
 - [Original Mermaid Conductor plan and submodule workspace](./mermaid-conductor-workspace-20261231.md)
+- [Current Conductor shared tooling and receiving — 1 January](./mermaid-conductor-continuation-20270101.md)
 - [Clinical and medical programme: pedigree first](./clinical-medical-programme-20261231.md)
 - [Clinical programme state and next milestone](./clinical-medical-programme.json)
 - [Clinical foundation verification and review receipt](./clinical-medical-receipt-20261231.md)
+- [Native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
 
 ## Original Conductor workspace
 
 The original monorepo workspace is published on
 `edithatogo/mermaid:conductor/mermaid-plan-20261231` and incorporated at
-`.agents/workspaces/mermaid-conductor`. The final pinned source
-`59baaad3910778091ea6f05c932940df7a129e67` passes all **30 infrastructure task
-contracts**, all **88 harness tests with Chromium enabled and zero skips**, full
-lint, upstream unit tests and build/type checks. The
-[hosted evidence](./mermaid-conductor-hosted-20261231/52976203004/README.md)
-retains the source-bound result. The linked workspace record preserves earlier
-failures and keeps six production and three provider tasks open. The
-[local receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json)
+`.agents/workspaces/mermaid-conductor`. The qualified continuation source
+`a025d67d334c79c22b48913ea8fbdddfd414093f` passes all **30 infrastructure task
+contracts**, all **95 harness tests with Chromium enabled and zero skips**,
+the real preflight browser probe, 70 Python and nine Node provenance tests,
+full lint, upstream unit tests and build/type checks. The
+[hosted evidence](./mermaid-conductor-hosted-20270101/52989122917/README.md)
+retains the source-bound result. The original plan still has 42 contracts:
+39 apply to this installed profile, with six production and three provider
+tasks open. Earlier source59 results and failures remain historical evidence.
+The [local receiving receipt](./mermaid-conductor-receiving-20270101/local/receipt.json)
 passes the exact workspace Gitlink, clean checkout, installed doctor and fresh
-T01-01–04 chain. [PR #353](https://github.com/edithatogo/rcagent/pull/353) records
-the current rcagent head, its required checks and actual receiving state.
+T01-01–04 chain. The [current continuation](./mermaid-conductor-continuation-20270101.md)
+records the changes and the current-head hosted receiving requirement.
 
 ## Clinical expansion — 31 December 2026
 
 The owner prioritised **CM01 pedigree** and authorised the medical plan, engineering
-skill/harness refinement and expansion of existing catalogue #162. The present
-candidate implements a bounded pedigree model/validator and planned-domain
-inventory. The source baseline combines NSGC 2008, 2022 and its 2025 correction;
-this does not establish a conformant renderer. CM01.2–CM01.4 cover production
-grammar, original symbols/layout and exact-runtime qualification.
+skill/harness refinement and expansion of existing catalogue #162.
+[PR #355](https://github.com/edithatogo/rcagent/pull/355) received the documented
+pedigree subset at `f23e79cf4125299d46cc20ca82b006f78dcf1f0c`, with optional `pedigree-beta` registration
+through native Mermaid 13.0.0, production grammar, original symbols/layout,
+CLI and accessible reading output. The [plugin receipt](./pedigree-plugin-20261231.md)
+records 171 hosted Node tests, 48 browser cases, ten native SVG renders and the
+verified source/runtime/receiving identities. The source baseline combines NSGC
+2008, 2022 and its 2025 correction; full nomenclature conformance and clinical
+qualification remain unestablished. CM01.5 retains the advanced notation scope.
 
 CM02 cohort flows reuse native flowchart; CM03 clinical-course work first proves
 the Gantt/timeline gap while preserving D2/D3 semantics. Coronary arteries, AHA
 LV polar maps, body regions and cortical homunculus remain separate anatomy
-feasibility/exploration leaves. No new keyword is registered by this increment.
+feasibility/exploration leaves. Their additional diagram keywords remain
+unimplemented; the received pedigree keyword belongs to its optional plugin.
 The [programme](./clinical-medical-programme-20261231.md) defines all eleven
 medical candidates, standards, supported boundaries and acceptance gates.
 

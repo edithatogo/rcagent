@@ -1,7 +1,8 @@
 import schema from '../schema/pedigree.schema.json' with { type: 'json' };
 
 export const PEDIGREE_CONTRACT_ID = 'clinical-pedigree-contract-v0';
-export const PEDIGREE_SCHEMA_VERSION = '0.1.0';
+export const PEDIGREE_SCHEMA_VERSION = '0.2.0';
+export const PEDIGREE_LEGACY_SCHEMA_VERSION = '0.1.0';
 
 const own = (object, key) => Object.hasOwn(object, key);
 const pointer = (path, key) => `${path}/${String(key).replaceAll('~', '~0').replaceAll('/', '~1')}`;
@@ -10,6 +11,7 @@ const add = (diagnostics, code, path, message) => diagnostics.push({ code, path,
 function hasType(value, type) {
   if (type === 'null') return value === null;
   if (type === 'array') return Array.isArray(value);
+  if (type === 'integer') return Number.isSafeInteger(value);
   if (type === 'object') {
     if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
     const prototype = Object.getPrototypeOf(value);
@@ -21,6 +23,15 @@ function hasType(value, type) {
 // This checks the fixed schema's small structural vocabulary. It is not a
 // general JSON Schema implementation and never resolves remote references.
 function checkStructure(value, rule, path, diagnostics) {
+  if (rule === false) {
+    add(diagnostics, 'UNSUPPORTED_IN_VERSION', path, 'This display field requires schema version 0.2.0.');
+    return;
+  }
+  if (rule.if) {
+    const condition = [];
+    checkStructure(value, rule.if, path, condition);
+    if (!condition.length) checkStructure(value, rule.then, path, diagnostics);
+  }
   if (rule.$ref) {
     checkStructure(value, schema.$defs[rule.$ref.slice('#/$defs/'.length)], path, diagnostics);
     return;
@@ -38,8 +49,17 @@ function checkStructure(value, rule, path, diagnostics) {
   if (rule.enum && !rule.enum.includes(value)) {
     add(diagnostics, 'INVALID_ENUM', path, 'The value is outside the declared vocabulary.');
   }
+  if (typeof value === 'number' && ((rule.minimum !== undefined && value < rule.minimum)
+    || (rule.maximum !== undefined && value > rule.maximum))) {
+    add(diagnostics, 'NUMBER_BOUNDS', path, 'The number is outside its declared bounds.');
+  }
   if (typeof value === 'string') {
-    const length = Array.from(value).length;
+    const characters = Array.from(value);
+    if (characters.some((character) => {
+      const code = character.codePointAt(0);
+      return (code < 32 && ![9, 10, 13].includes(code)) || (code >= 0xd800 && code <= 0xdfff) || code === 0xfffe || code === 0xffff;
+    })) add(diagnostics, 'INVALID_TEXT_CHARACTER', path, 'Text must contain characters supported by XML 1.0 SVG.');
+    const length = characters.length;
     if ((rule.minLength !== undefined && length < rule.minLength)
       || (rule.maxLength !== undefined && length > rule.maxLength)) {
       add(diagnostics, 'INVALID_LENGTH', path, 'The string is outside its declared length bounds.');
@@ -71,7 +91,7 @@ function checkStructure(value, rule, path, diagnostics) {
     }
     for (const name of Object.keys(value).sort()) {
       if (!own(rule.properties, name)) {
-        add(diagnostics, 'UNKNOWN_FIELD', pointer(path, name), 'This field is not supported by version 0.1.0.');
+        if (rule.additionalProperties === false) add(diagnostics, 'UNKNOWN_FIELD', pointer(path, name), 'This field is not supported by the pedigree contract.');
       } else {
         checkStructure(value[name], rule.properties[name], pointer(path, name), diagnostics);
       }
@@ -144,8 +164,8 @@ function hasDirectedCycle(persons, parentages) {
  * Validate a JSON-decoded, synthetic-declared v0 pedigree without mutation.
  * Success establishes this bounded structural/domain contract only. The
  * validator does not infer symbols, parent roles, findings, kinship or risk.
- * No renderer, Mermaid grammar/registration, clinical-data admission or
- * professional-standard conformance is supplied by this module.
+ * This module performs domain validation only; parsing and rendering have their
+ * own modules. It does not admit clinical data or establish full conformance.
  */
 export function validatePedigree(document) {
   const diagnostics = [];
@@ -169,7 +189,13 @@ export function validatePedigree(document) {
   if (own(document, 'probandId') && !persons.has(document.probandId)) {
     add(diagnostics, 'UNKNOWN_PERSON', '/probandId', 'The proband must reference a declared person.');
   }
+  if (own(document, 'consultandId') && !persons.has(document.consultandId)) {
+    add(diagnostics, 'UNKNOWN_PERSON', '/consultandId', 'The consultand must reference a declared person.');
+  }
   document.persons.forEach((person, index) => {
+    if (own(document, 'shadingFinding') && (person.findings ?? []).filter((finding) => finding.label === document.shadingFinding).length > 1) {
+      add(diagnostics, 'AMBIGUOUS_SHADING_FINDING', `/persons/${index}/findings`, 'A person cannot have multiple findings matching the selected shading label.');
+    }
     for (const name of ['gender', 'sexAssignedAtBirth']) {
       if (own(person, name)) checkObservation(person[name], `/persons/${index}/${name}`, sources, diagnostics);
     }
@@ -188,7 +214,7 @@ export function validatePedigree(document) {
     const { parentId, childId, certainty } = parentage;
     const count = (counts.get(childId) ?? 0) + 1;
     counts.set(childId, count);
-    if (count > 2) add(diagnostics, 'UNSUPPORTED_PARENTAGE_ARITY', path, 'Version 0.1.0 supports at most two declared genetic-parent slots per child.');
+    if (count > 2) add(diagnostics, 'UNSUPPORTED_PARENTAGE_ARITY', path, 'This contract supports at most two declared genetic-parent slots per child.');
     if (!persons.has(childId)) add(diagnostics, 'UNKNOWN_PERSON', `${path}/childId`, 'A child must reference a declared person.');
 
     if (parentId === null) {
@@ -213,6 +239,20 @@ export function validatePedigree(document) {
     }
   });
   if (diagnostics.length) return finish(diagnostics);
+  // Birth order is a supplied relative rank within complete explicit sibships.
+  // A shared union, single parent or unknown slot does not establish a sibship.
+  const ranks = new Map();
+  document.persons.forEach((person, index) => {
+    if (!own(person, 'birthOrder')) return;
+    const parents = document.parentages.filter((edge) => edge.childId === person.id);
+    if (parents.length !== 2 || parents.some((edge) => edge.parentId === null)) return;
+    const family = parents.map((edge) => edge.parentId).sort().join('\u0000');
+    if (!ranks.has(family)) ranks.set(family, new Set());
+    if (ranks.get(family).has(person.birthOrder)) {
+      add(diagnostics, 'DUPLICATE_BIRTH_ORDER', `/persons/${index}/birthOrder`, 'Members of the same complete explicit genetic sibship cannot share a birth-order rank.');
+    }
+    ranks.get(family).add(person.birthOrder);
+  });
   if (hasDirectedCycle(persons, document.parentages)) {
     add(diagnostics, 'DIRECTED_PARENTAGE_CYCLE', '/parentages', 'Declared genetic parentage must not make a person their own ancestor.');
   }

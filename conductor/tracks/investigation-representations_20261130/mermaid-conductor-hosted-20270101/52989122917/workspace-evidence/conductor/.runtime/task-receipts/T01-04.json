@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T01-04",
+  "taskDigest": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+  "at": "2026-12-31T15:21:00.507403+00:00",
+  "status": "pass",
+  "inputs": {
+    "packages/mermaid/package.json": "0aada338c35eeaf7316c4ba8c0c7586bac7ff6cd31fa8f73456a4bf1d9d98f9e",
+    ".agents/plugins/conductor/plugin.json": "3983bcad450b98d90c11461f360f27cc6a0d94993067645fb71a690f5f700814",
+    ".gitmodules": "aa1c4651d8537fcb00ed7777816f08cdff3deb749309262d731b231f1c61e2df",
+    "scripts/apply-overlay.py": "8e8ad2d251af3c90d71521e6dd496f4cc44bfec3531fd012c72fe754708d30e1"
+  },
+  "reads": {
+    "scripts/apply-overlay.py": "8e8ad2d251af3c90d71521e6dd496f4cc44bfec3531fd012c72fe754708d30e1",
+    "scripts/bootstrap-conductor.sh": "3679374d6d26428aff5bc33906358d33147f804d3255c71306fde2205fe0237d",
+    "scripts/mermaid_source.py": "6ef312c6dc4a0d66e54c32ce320a768e9c830433fb91fcd69f2c3f2bed81db8f"
+  },
+  "outputs": {
+    ".gitmodules": "aa1c4651d8537fcb00ed7777816f08cdff3deb749309262d731b231f1c61e2df",
+    ".agents/plugins/conductor": "a97d4fecb3a501fceb62f604e464acaa6fa25b3e8daae3693b3040dff814a03d",
+    ".agents/conductor-gemini-bridge": "3ddf3060d7944b9c65bdd3fbd68ce98402e0f36147605fa928026807fbafdce0"
+  },
+  "testFirstRun": {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_conductor_setup.py",
+      "-v"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "test_atomic_plan_cannot_be_marked_complete_with_open_tasks (test_conductor_setup.ConductorSetupTests.test_atomic_plan_cannot_be_marked_complete_with_open_tasks) ... ok\ntest_blocked_atomic_task_prevents_track_completion (test_conductor_setup.ConductorSetupTests.test_blocked_atomic_task_prevents_track_completion) ... ok\ntest_bootstrap_accepts_pinned_conductor_from_local_git_mirror (test_conductor_setup.ConductorSetupTests.test_bootstrap_accepts_pinned_conductor_from_local_git_mirror)\nThe registered URL must remain the trusted upstream, despite a local transport mirror. ... ok\ntest_bootstrap_invokes_installed_doctor_before_success (test_conductor_setup.ConductorSetupTests.test_bootstrap_invokes_installed_doctor_before_success)\nStandalone bootstrap must not report ready based on a partial bridge. ... ok\ntest_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init (test_conductor_setup.ConductorSetupTests.test_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init)\nA failed bootstrap must not turn an arbitrary directory into a repository. ... ok\ntest_completed_plan_requires_every_catalogued_task_exactly_once (test_conductor_setup.ConductorSetupTests.test_completed_plan_requires_every_catalogued_task_exactly_once) ... ok\ntest_incomplete_upstream_skills_cannot_partially_write_bridge (test_conductor_setup.ConductorSetupTests.test_incomplete_upstream_skills_cannot_partially_write_bridge) ... ok\ntest_installed_doctor_requires_clean_submodule (test_conductor_setup.ConductorSetupTests.test_installed_doctor_requires_clean_submodule) ... ok\ntest_installed_mode_fails_closed_when_submodule_is_missing (test_conductor_setup.ConductorSetupTests.test_installed_mode_fails_closed_when_submodule_is_missing) ... ok\ntest_installed_submodule_requires_real_gitlink_not_ordinary_directory (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_real_gitlink_not_ordinary_directory)\nA copied plugin must not be accepted as an installed pinned submodule. ... ok\ntest_installed_submodule_requires_unique_pinned_modules_url (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_unique_pinned_modules_url) ... ok\ntest_mermaid_source_preflight_requires_pin_and_real_git_ancestry (test_conductor_setup.ConductorSetupTests.test_mermaid_source_preflight_requires_pin_and_real_git_ancestry) ... ok\ntest_overlay_can_be_checked_without_a_conductor_installation (test_conductor_setup.ConductorSetupTests.test_overlay_can_be_checked_without_a_conductor_installation) ... ok\ntest_registry_uses_native_conductor_track_syntax (test_conductor_setup.ConductorSetupTests.test_registry_uses_native_conductor_track_syntax) ... ok\ntest_source_and_submodule_pins_match_track_metadata (test_conductor_setup.ConductorSetupTests.test_source_and_submodule_pins_match_track_metadata) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.199s\n\nOK\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/conductor-doctor.py",
+        "--mode",
+        "installed"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"mode\": \"installed\",\n  \"status\": \"installed\",\n  \"diagnostics\": [],\n  \"limitations\": [\n    \"No parser, full build, browser, provider or new-diagram acceptance is implied.\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

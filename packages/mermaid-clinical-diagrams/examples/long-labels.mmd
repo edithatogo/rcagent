@@ -1,0 +1,13 @@
+pedigree-beta
+data synthetic
+id FAMILY_TEXT
+title "[Synthetic pedigree] — international text, long annotations and a disconnected person"
+accTitle "Complete text retained alongside supplied relationships"
+accDescr "Original synthetic text example. One parentage is supplied, one person has no supplied relationships, and annotation punctuation remains literal text."
+source S1 "[Synthetic source — Māori, 中文, café and Ω]"
+person A "[Person A — original synthetic annotation with Māori, 中文, café, Ω, quotes \"like this\", an ampersand &, and enough words to wrap across several lines]" symbol=square source=S1
+person B "[Person B — supplied child label; no other genetic parent has been supplied]" symbol=circle source=S1
+person C "[Person C — disconnected branch with a separate stable identity]" symbol=diamond source=S1
+parent R_AB A -> B certainty=reported source=S1
+finding F_A A "[A supplied finding whose complete description belongs in the reading alternative]" status=uncertain source=S1
+proband B

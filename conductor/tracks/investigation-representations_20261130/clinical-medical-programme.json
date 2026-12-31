@@ -8,11 +8,11 @@
   "pedigree_discussion": "https://github.com/mermaid-js/mermaid/issues/1589",
   "inspected_base": {
     "branch": "master",
-    "commit": "29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068",
-    "local_source": "bounded_connector_snapshot_not_full_checkout"
+    "commit": "2d15f86719b2380e748a62875e752c988450f5bf",
+    "local_source": "bounded_connector_snapshot_with_independent_locked_clinical_package"
   },
   "authorisation": {
-    "scope": "implement_bounded_clinical_foundation_refine_existing_skill_harness_and_expand_existing_issues",
+    "scope": "complete_bounded_pedigree_plugin_implementation_integration_qualification_and_normal_receiving",
     "pedigree_priority": "highest",
     "private_data": false,
     "model_execution": false,
@@ -22,7 +22,7 @@
   "domain_profile_registry": "skills/mermaid-diagram-synthesizer/references/domain-profiles.json",
   "implemented_type_catalogue": "skills/mermaid-diagram-synthesizer/references/implementation-catalogue.json",
   "existing_implemented_types": 12,
-  "new_renderers_implemented": 0,
+  "new_renderers_implemented": 1,
   "leaves": [
     {
       "id": "CM01",
@@ -30,9 +30,9 @@
       "title": "Clinical pedigree",
       "priority": "highest",
       "route": "new_type",
-      "status": "foundation_engineering_verified_renderer_open",
-      "renderer_status": "not_implemented",
-      "domain_acceptance": "not_established"
+      "status": "bounded_native_v13_subset_qualified_and_received_PR_355",
+      "renderer_status": "implemented",
+      "domain_acceptance": "independent_agent_review_passed_documented_subset"
     },
     {
       "id": "CM02",
@@ -151,50 +151,96 @@
       {
         "id": "CM01.1",
         "scope": "domain_contract_validator_original_synthetic_fixtures",
-        "status": "engineering_verified_receiving_pending"
+        "status": "received_PR_352"
       },
       {
         "id": "CM01.2",
-        "scope": "production_grammar_and_fresh_database",
-        "status": "planned"
+        "scope": "production_grammar_and_native_stateless_parse_prepare_render",
+        "status": "qualified_and_received_PR_355"
       },
       {
         "id": "CM01.3",
         "scope": "original_symbols_relationship_layout_and_accessible_output",
-        "status": "planned"
+        "status": "qualified_and_received_PR_355"
       },
       {
         "id": "CM01.4",
         "scope": "exact_runtime_browser_semantic_qualification_and_receiving",
-        "status": "planned"
+        "status": "qualified_and_received_PR_355"
       },
       {
         "id": "CM01.5",
         "scope": "expanded_nomenclature_and_explicit_loss_reporting_for_interchange",
         "status": "planned"
       }
-    ]
+    ],
+    "runtime": {
+      "mermaid": "13.0.0",
+      "core": "13.0.0",
+      "contract": "native_stateless_DiagramPlugin"
+    }
   },
   "verification": {
-    "status": "bounded_functional_tests_passed_receiving_pending",
-    "functional_commands": [
-      "node --test packages/mermaid-clinical-diagrams/test/pedigree.test.mjs",
-      "node --test packages/mermaid-investigation-diagrams/test/domain-profile-inventory.test.mjs"
-    ],
-    "full_existing_mermaid_suite": "not_run_in_bounded_snapshot",
-    "browser_qualification": "not_run",
+    "status": "bounded_native_plugin_qualified_and_received",
+    "receipt": "conductor/tracks/investigation-representations_20261130/pedigree-plugin-20261231.md",
+    "historical_foundation_receipt": "conductor/tracks/investigation-representations_20261130/clinical-medical-receipt-20261231.md",
     "clinical_validation": "not_performed",
     "upstream_acceptance": "not_established",
-    "receiving": "candidate_not_merged",
+    "receiving": "merged_PR_355",
     "local_tests": {
-      "node_version": "v24.24.0",
-      "passed": 54,
+      "passed": 171,
       "failed": 0,
-      "skipped": 0
+      "skipped": 0,
+      "line_coverage": 99.9,
+      "branch_coverage": 98.08,
+      "function_coverage": 100,
+      "node": "v24.24.0"
     },
-    "independent_review": "no_remaining_findings_in_bounded_scope",
-    "receipt": "conductor/tracks/investigation-representations_20261130/clinical-medical-receipt-20261231.md",
-    "evidence": "conductor/tracks/investigation-representations_20261130/clinical-medical-evidence-20261231.json"
+    "native_svg_renders": 10,
+    "browser_cases_passed": 48,
+    "hosted_pedigree": {
+      "run": "https://github.com/edithatogo/rcagent/actions/runs/52986114417",
+      "checkout": "6bafa9740e0616e25e86ee1abf59786714f97b80",
+      "software_head": "9d95a69dbf6b3896d8e0c25177c76b413969cde5",
+      "software_tree": "bae3c8d467153f1967b96a0327a77b29ee44814e",
+      "node_tests_passed": 171,
+      "browser_cases_passed": 48,
+      "native_svg_renders": 10,
+      "source_digest_sha256": "c7c3a57d4d4858684b0b5b4f8ea420deda14668a38a23f9cff6f91c8166df58b"
+    },
+    "receiving_record": {
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/355",
+      "merge_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
+      "required_check_summary": "27 completed checks: 25 successful and 2 conditional skips; none failed or pending",
+      "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114295",
+      "existing_v12_browser_result": "519 passed; zero skipped, unexpected or flaky cases",
+      "workspace_installation_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114214"
+    },
+    "issue_reconciliation": {
+      "status": "both_existing_issue_bodies_updated_and_readback_verified",
+      "receipts": [
+        {
+          "repository": "edithatogo/rcagent",
+          "issue": 162,
+          "url": "https://github.com/edithatogo/rcagent/issues/162",
+          "updated_at": "2026-12-31T15:13:22Z",
+          "body_sha256": "38e301237329da89408a510effd802870e7240aa6afd9a5d446844f618eddf5d",
+          "prior_body_preserved": true,
+          "exact_readback_verified": true,
+          "state": "open"
+        },
+        {
+          "repository": "mermaid-js/mermaid",
+          "issue": 8839,
+          "url": "https://github.com/mermaid-js/mermaid/issues/8839",
+          "updated_at": "2026-12-31T15:13:30Z",
+          "body_sha256": "ce3946f540661a76022da5319636fadc3a0a853ac6c2d4db6b090915a7dd0321",
+          "prior_body_preserved": true,
+          "exact_readback_verified": true,
+          "state": "open"
+        }
+      ]
+    }
   },
-  "next_action": "CM01.2: freeze exact Mermaid runtime and supported end-to-end pedigree subset; implement production grammar without expanding unrelated diagram scope"
+  "next_action": "Maintain the received documented pedigree subset. CM01.5 advanced nomenclature and the other medical leaves retain their own explicit contracts and acceptance gates; no clinical qualification or release is implied."
 }

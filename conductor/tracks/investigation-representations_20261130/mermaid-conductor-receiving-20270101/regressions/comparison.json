@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "negativeCaseCount": 2,
+  "scope": "Two local negative metadata checks against the actual receiving workflow implementation",
+  "workspaceRevision": "59baaad3910778091ea6f05c932940df7a129e67",
+  "workflowImplementationChanged": true,
+  "cases": [
+    {
+      "field": "tree",
+      "inputBytesIdentical": true,
+      "inputBytes": 31473,
+      "inputSha256": "fb067bcf35f658d4af2cc9a2d329e01f9dacd8adaa9550ca463b121abee07016",
+      "red": {
+        "field": "tree",
+        "exitCode": 0,
+        "status": "pass",
+        "rejectedStaleMetadata": false,
+        "error": null
+      },
+      "green": {
+        "field": "tree",
+        "exitCode": 1,
+        "status": "fail",
+        "rejectedStaleMetadata": true,
+        "error": "Checked-out workspace tree differs from its record"
+      }
+    },
+    {
+      "field": "catalogue_sha256",
+      "inputBytesIdentical": true,
+      "inputBytes": 31473,
+      "inputSha256": "8218d7df69231bb850bc0b2d4b7f5d849dc3ed1c0cb75b8c66e0260d0d08baf2",
+      "red": {
+        "field": "catalogue_sha256",
+        "exitCode": 0,
+        "status": "pass",
+        "rejectedStaleMetadata": false,
+        "error": null
+      },
+      "green": {
+        "field": "catalogue_sha256",
+        "exitCode": 1,
+        "status": "fail",
+        "rejectedStaleMetadata": true,
+        "error": "Checked-out catalogue SHA-256 differs from its record"
+      }
+    }
+  ],
+  "newSourceReceivingClaimed": false,
+  "productionDiagramAcceptanceClaimed": false
+}

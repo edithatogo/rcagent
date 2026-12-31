@@ -57,6 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
+          import hashlib
           import json
           import os
           from pathlib import Path
@@ -114,10 +115,17 @@ jobs:
                   raise ValueError('Integration record has no workspace object')
               expected_remote = 'https://github.com/edithatogo/mermaid.git'
               pin = item.get('commit')
+              expected_tree = item.get('tree')
+              expected_catalogue = item.get('catalogue_sha256')
               if (item.get('path') != relative or item.get('remote') != expected_remote
                       or item.get('gitlink_mode') != '160000'
                       or not isinstance(pin, str) or not re.fullmatch('[a-f0-9]{40}', pin)):
                   raise ValueError('Integration record must contain the exact workspace path, remote and commit')
+              if (not isinstance(expected_tree, str) or not re.fullmatch('[a-f0-9]{40}', expected_tree)
+                      or item.get('catalogue_path') != 'conductor/task-catalog.json'
+                      or not isinstance(expected_catalogue, str)
+                      or not re.fullmatch('[a-f0-9]{64}', expected_catalogue)):
+                  raise ValueError('Integration record must contain the exact tree and catalogue identity')
               nested = item.get('nested_conductor')
               if (not isinstance(nested, dict)
                       or nested.get('path') != '.agents/plugins/conductor'
@@ -145,6 +153,17 @@ jobs:
               remote = run('workspace-origin', ['git', 'config', '--local', '--get', 'remote.origin.url'], workspace)
               if head != pin or remote != expected_remote:
                   raise ValueError('Checked-out workspace HEAD or stored remote differs from its record')
+              tree = run('workspace-source-tree', ['git', 'rev-parse', 'HEAD^{tree}'], workspace)
+              if tree != expected_tree:
+                  raise ValueError('Checked-out workspace tree differs from its record')
+              catalogue = workspace / 'conductor/task-catalog.json'
+              if catalogue.is_symlink() or not catalogue.is_file():
+                  raise ValueError('Workspace catalogue must be a regular file')
+              catalogue_sha256 = hashlib.sha256(catalogue.read_bytes()).hexdigest()
+              if catalogue_sha256 != expected_catalogue:
+                  raise ValueError('Checked-out catalogue SHA-256 differs from its record')
+              result['workspaceTree'] = tree
+              result['catalogueSha256'] = catalogue_sha256
               if run('workspace-clean', ['git', 'status', '--porcelain=v1', '--untracked-files=all'], workspace):
                   raise ValueError('Receiving requires a clean workspace')
               gitlink('nested-conductor', workspace, nested['path'], nested['commit'])

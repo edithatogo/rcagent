@@ -359,15 +359,23 @@
         "NSGC 2008 and 2022 pedigree nomenclature with 2025 correction",
         "CONSORT/PRISMA, SCCT coronary and AHA myocardial-region standards"
       ],
-      "selected_system": "reuse native profiles and existing representations; optional project-owned pedigree domain foundation before a separately qualified Mermaid plugin",
-      "dependency_class": "Node standard library for the clinical foundation and profile inventory; existing external-diagram dependencies unchanged",
-      "compatibility_window": "clinical-pedigree-contract-v0 0.1.0; planned-domain registry schema 1; existing Mermaid package remains pinned to 12.4.1; no v13 integration qualification yet",
-      "safe_fallback": "report unsupported clinical constructs and missing evidence; preserve unknowns and existing evidence views; do not register or claim a renderer before its own qualification",
+      "selected_system": "reuse native profiles and existing representations; optional project-owned pedigree plugin through native Mermaid 13 parse/layout/render",
+      "dependency_class": "separate clinical package locked to Mermaid/core 13.0.0; existing Mermaid 12.4.1 external-diagram package and profile inventory remain independent",
+      "compatibility_window": "clinical-pedigree-contract-v0 0.2.0 with legacy 0.1.0 JSON support; native Mermaid/core 13.0.0; planned-domain registry schema 1; existing investigation package remains pinned to 12.4.1",
+      "safe_fallback": "report unsupported clinical constructs and missing evidence; preserve unknowns and the complete reading alternative; use exact-source plugin qualification receipts without implying clinical validation",
       "replacement_path": "replace optional local rendering adapters when upstream supplies equivalent qualified semantics, layout, accessibility and runtime behaviour; preserve canonical data and source editions",
-      "evidence": "conductor/tracks/investigation-representations_20261130/clinical-medical-programme-20261231.md",
+      "evidence": "conductor/tracks/investigation-representations_20261130/pedigree-plugin-20261231.md",
       "project_owned_gap": "clinical relationship/temporal/region profiles, source-correction manifests, semantic fixtures and strict separation between planning, model validation, rendered output and clinical use",
-      "bounded_software_state": "candidate_model_foundation_and_profile_inventory",
-      "empirical_qualification": "not_performed"
+      "bounded_software_state": "documented_native_pedigree_subset_qualified_and_received_PR_355",
+      "empirical_qualification": "not_performed",
+      "receiving": {
+        "pull_request": "https://github.com/edithatogo/rcagent/pull/355",
+        "merge_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
+        "software_head": "9d95a69dbf6b3896d8e0c25177c76b413969cde5",
+        "software_tree": "bae3c8d467153f1967b96a0327a77b29ee44814e",
+        "mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114417",
+        "source_digest_sha256": "c7c3a57d4d4858684b0b5b4f8ea420deda14668a38a23f9cff6f91c8166df58b"
+      }
     }
   ],
   "vendored_plugins": [

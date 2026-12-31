@@ -25,8 +25,10 @@ The owner's current instruction extends catalogue #162 with the
 [machine record](./clinical-medical-programme.json). **CM01 pedigree is the highest
 priority**. Its selected nomenclature baseline is NSGC 2008 plus the 2022 focused
 revision and 2025 correction; the project profile ID is
-`nsgc-pedigree-2008-2022-2025corr`. The new bounded model/validator is an optional
-foundation, with grammar, renderer and standards acceptance still open.
+`nsgc-pedigree-2008-2022-2025corr`. The bounded model/validator now feeds an optional native Mermaid/core 13.0.0
+plugin. Its grammar, original SVG symbols and relationship layout have explicit
+engineering/browser gates; full nomenclature and clinical acceptance remain
+separate. See [the plugin increment](./pedigree-plugin-20261231.md).
 
 The programme distinguishes new types, native profiles and exploratory anatomy.
 Coronary arterial schematics and the AHA 17-segment LV polar map have separate

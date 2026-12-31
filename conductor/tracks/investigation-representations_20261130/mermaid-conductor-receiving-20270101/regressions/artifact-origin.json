@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "scope": "Archived local red/green stale-metadata regression evidence; two negative cases only",
+  "originalEvidenceDirectory": "/workspace/scratch/e734fc994acf/evidence/20270101/receiving-metadata",
+  "workspaceRevision": "59baaad3910778091ea6f05c932940df7a129e67",
+  "recordedRcagentRevision": "0be97cb2920a62fafadd5177636b02d819fea073",
+  "negativeCaseCount": 2,
+  "originalEvidenceFileCount": 80,
+  "sourceSnapshots": [
+    {
+      "storedPath": "sources/check_receiving_metadata.py.json",
+      "originalBytes": 2559,
+      "originalSha256": "369e57ade9d95a2bf0bc22117ca49aa06421fcc378b7b84785c75a19382e0be3",
+      "origin": {
+        "kind": "temporary-helper",
+        "originalPath": "/workspace/scratch/e734fc994acf/publication/check_receiving_metadata.py"
+      }
+    },
+    {
+      "storedPath": "sources/workflow-before.yml.json",
+      "originalBytes": 11181,
+      "originalSha256": "8162ae7458cde13eedaee0232e0e972574f5583ac8576147ba5df9a0f7bf4710",
+      "origin": {
+        "kind": "git-blob",
+        "repositoryCommit": "0be97cb2920a62fafadd5177636b02d819fea073"
+      }
+    },
+    {
+      "storedPath": "sources/workflow-after.yml.json",
+      "originalBytes": 12540,
+      "originalSha256": "f694715e167eb87e7e7fdb59dcfc5efe48cdb06aa569c7ce17b877c89d36d7eb",
+      "origin": {
+        "kind": "working-tree-snapshot",
+        "observedRepositoryHead": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c"
+      }
+    }
+  ],
+  "extractedInstallationSources": {
+    "before": {
+      "storedPath": "sources/installation-before.py.json",
+      "bytes": 6262,
+      "sha256": "7303d33c5469149b62ce91f9b613e1d99388c8dba1ae983a1a5ac2dab5294eb3"
+    },
+    "after": {
+      "storedPath": "sources/installation-after.py.json",
+      "bytes": 7431,
+      "sha256": "8f05706b178fbc1c2d60e4c6023e74443435ee12c14e1981e4d8272183de8ee8"
+    }
+  },
+  "sourceSnapshotNote": "Before workflow bytes are from the named Git blob. After workflow bytes are the working-tree snapshot at archive time. Original execution reports are preserved without adding retroactive source hashes.",
+  "limitations": [
+    "Red and green input records are byte-identical for each case; the receiving workflow implementation changed.",
+    "Both cases deliberately corrupt one metadata field and verify rejection; this is not a valid-record receiving run.",
+    "All recorded workspace executions use source59. No new-source hosted or local receiving is claimed here.",
+    "The helper uses its original scratch paths; reproducing it requires a disposable matching checkout and a new evidence destination."
+  ],
+  "members": [
+    {
+      "originalPath": "green/catalogue_sha256/evidence/installation.json",
+      "storedPath": "green/catalogue_sha256/evidence/installation.json",
+      "originalBytes": 551,
+      "originalSha256": "03a6ca9138d1283fbcb4918e92f0e024459bdf0b956906f1d6073b5ab3cad3c8",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/rcagent-revision.log",
+      "storedPath": "green/catalogue_sha256/evidence/rcagent-revision.log.json",
+      "originalBytes": 60,
+      "originalSha256": "5e7b53833d2cf56d8321c9b3d4f661da5a1523f796e715296719116a244656fc",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-head.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-head.log.json",
+      "originalBytes": 60,
+      "originalSha256": "296d2ad61c5c9450373bbb4a5af04a718b97d8683ba0eadf058614567192ae51",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-index.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-index.log.json",
+      "originalBytes": 148,
+      "originalSha256": "fa4cefb7e372ea6f781a7337c6fde40a65d84436eb631546a4bf578b62ae5585",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-initialise.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-initialise.log.json",
+      "originalBytes": 80,
+      "originalSha256": "bfae855d2e369572148356413bb0f02542e540aacc5719ac718283c8d7881645",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-origin.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-origin.log.json",
+      "originalBytes": 85,
+      "originalSha256": "c2e9b61ff71c0d5b7a76e206866bba42c6d74a45ed9df5c7588a4facb22a3afc",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-registered-url.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-registered-url.log.json",
+      "originalBytes": 129,
+      "originalSha256": "d05e16e64ce697a893e43ceff631ab438faffc8e84d82f0335ab35c38a9c0813",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-registration.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-registration.log.json",
+      "originalBytes": 359,
+      "originalSha256": "8ed9e6c4e1e30e238f4205fc3149dc726e5d29946ec97f57cf56776161f5ab39",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-source-tree.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-source-tree.log.json",
+      "originalBytes": 69,
+      "originalSha256": "e55feecbc740c297c89b5053313f8eb287bbea22dd139fb806f867ba90b00071",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-sync.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-sync.log.json",
+      "originalBytes": 130,
+      "originalSha256": "4a67c029943fa814a03c8209910d90e09192ad8a0a04f7c3e78422a946a62ce6",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/evidence/workspace-tree.log",
+      "storedPath": "green/catalogue_sha256/evidence/workspace-tree.log.json",
+      "originalBytes": 149,
+      "originalSha256": "5fcdd774c580175f153e1f75e48819cecef82dc2030d671944afeaf4e13a959c",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/record.json",
+      "storedPath": "green/catalogue_sha256/record.json",
+      "originalBytes": 31473,
+      "originalSha256": "8218d7df69231bb850bc0b2d4b7f5d849dc3ed1c0cb75b8c66e0260d0d08baf2",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/stderr.log",
+      "storedPath": "green/catalogue_sha256/stderr.log.json",
+      "originalBytes": 142,
+      "originalSha256": "f4bf7f173c608f6e9c08b178dd33f2828db342b3461cd8b11223aa74546ca466",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/catalogue_sha256/stdout.log",
+      "storedPath": "green/catalogue_sha256/stdout.log.json",
+      "originalBytes": 266,
+      "originalSha256": "403e4b098156a0d23020af9923a6fb84eaa11f08d7fafa75a5fe655a13ebd4e2",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/summary.json",
+      "storedPath": "green/summary.json",
+      "originalBytes": 598,
+      "originalSha256": "179a5bbe753124fe62090e50ccea1861858aa3636064b4c3a0640cad0f4a9025",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "green/tree/evidence/installation.json",
+      "storedPath": "green/tree/evidence/installation.json",
+      "originalBytes": 548,
+      "originalSha256": "921a5eb89325f9d16b04f685b90649c8dd5c6736a85ab5f1b1946a9a43475cba",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "green/tree/evidence/rcagent-revision.log",
+      "storedPath": "green/tree/evidence/rcagent-revision.log.json",
+      "originalBytes": 60,
+      "originalSha256": "5e7b53833d2cf56d8321c9b3d4f661da5a1523f796e715296719116a244656fc",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-head.log",
+      "storedPath": "green/tree/evidence/workspace-head.log.json",
+      "originalBytes": 60,
+      "originalSha256": "296d2ad61c5c9450373bbb4a5af04a718b97d8683ba0eadf058614567192ae51",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-index.log",
+      "storedPath": "green/tree/evidence/workspace-index.log.json",
+      "originalBytes": 148,
+      "originalSha256": "fa4cefb7e372ea6f781a7337c6fde40a65d84436eb631546a4bf578b62ae5585",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-initialise.log",
+      "storedPath": "green/tree/evidence/workspace-initialise.log.json",
+      "originalBytes": 80,
+      "originalSha256": "bfae855d2e369572148356413bb0f02542e540aacc5719ac718283c8d7881645",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-origin.log",
+      "storedPath": "green/tree/evidence/workspace-origin.log.json",
+      "originalBytes": 85,
+      "originalSha256": "c2e9b61ff71c0d5b7a76e206866bba42c6d74a45ed9df5c7588a4facb22a3afc",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-registered-url.log",
+      "storedPath": "green/tree/evidence/workspace-registered-url.log.json",
+      "originalBytes": 129,
+      "originalSha256": "d05e16e64ce697a893e43ceff631ab438faffc8e84d82f0335ab35c38a9c0813",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-registration.log",
+      "storedPath": "green/tree/evidence/workspace-registration.log.json",
+      "originalBytes": 359,
+      "originalSha256": "8ed9e6c4e1e30e238f4205fc3149dc726e5d29946ec97f57cf56776161f5ab39",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-source-tree.log",
+      "storedPath": "green/tree/evidence/workspace-source-tree.log.json",
+      "originalBytes": 69,
+      "originalSha256": "e55feecbc740c297c89b5053313f8eb287bbea22dd139fb806f867ba90b00071",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-sync.log",
+      "storedPath": "green/tree/evidence/workspace-sync.log.json",
+      "originalBytes": 130,
+      "originalSha256": "4a67c029943fa814a03c8209910d90e09192ad8a0a04f7c3e78422a946a62ce6",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/evidence/workspace-tree.log",
+      "storedPath": "green/tree/evidence/workspace-tree.log.json",
+      "originalBytes": 149,
+      "originalSha256": "5fcdd774c580175f153e1f75e48819cecef82dc2030d671944afeaf4e13a959c",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/record.json",
+      "storedPath": "green/tree/record.json",
+      "originalBytes": 31473,
+      "originalSha256": "fb067bcf35f658d4af2cc9a2d329e01f9dacd8adaa9550ca463b121abee07016",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "green/tree/stderr.log",
+      "storedPath": "green/tree/stderr.log.json",
+      "originalBytes": 138,
+      "originalSha256": "161dff0f33127925e5b0d60f3a03f1b6ac07bb61610e4abb5271d4186c822400",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "green/tree/stdout.log",
+      "storedPath": "green/tree/stdout.log.json",
+      "originalBytes": 266,
+      "originalSha256": "403e4b098156a0d23020af9923a6fb84eaa11f08d7fafa75a5fe655a13ebd4e2",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/T01-01.log",
+      "storedPath": "red/catalogue_sha256/evidence/T01-01.log.json",
+      "originalBytes": 4576,
+      "originalSha256": "ac928185033ab28d2d0ccafe7d48ad682a3db2f3940f4a6e17b9848a1efa1d48",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/T01-02.log",
+      "storedPath": "red/catalogue_sha256/evidence/T01-02.log.json",
+      "originalBytes": 7276,
+      "originalSha256": "b1512c2733a53b492cd2bf731cb856ad6a63f374f4ccd04a35ae760e3787d5df",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/T01-03.log",
+      "storedPath": "red/catalogue_sha256/evidence/T01-03.log.json",
+      "originalBytes": 4401,
+      "originalSha256": "f99aa41202a10cf85ef77c39fff13996cefc1ea1e67c03d14d7165c80f699191",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/T01-04.log",
+      "storedPath": "red/catalogue_sha256/evidence/T01-04.log.json",
+      "originalBytes": 4965,
+      "originalSha256": "19836d16f7409993c33553c5f132a005066f607d45e80ea109bea610396c0840",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/current-tasks.log",
+      "storedPath": "red/catalogue_sha256/evidence/current-tasks.log.json",
+      "originalBytes": 5975,
+      "originalSha256": "daf794264cb79f0a2b08880c9f549cbdfde480e83e40dd409ec867b7884da4e4",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/installation.json",
+      "storedPath": "red/catalogue_sha256/evidence/installation.json",
+      "originalBytes": 548,
+      "originalSha256": "f1a51cbb15c1ea80710e64692e609f088227cbacc5b84d649f5252a471a422ef",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/installed-doctor.json",
+      "storedPath": "red/catalogue_sha256/evidence/installed-doctor.json",
+      "originalBytes": 203,
+      "originalSha256": "f774f263263c22b2d96c324d37be163bc7de98d972d619a5e890d9bdd1128a49",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/installed-doctor.log",
+      "storedPath": "red/catalogue_sha256/evidence/installed-doctor.log.json",
+      "originalBytes": 386,
+      "originalSha256": "8ace302afb18a03dce1cc657d1677e0d75c2035dc902258eea591716d915ecbb",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/nested-conductor-index.log",
+      "storedPath": "red/catalogue_sha256/evidence/nested-conductor-index.log.json",
+      "originalBytes": 126,
+      "originalSha256": "0e83c15ef99b3888329ce2f290fc7b383e346c0ade077e3d26401ce2522be435",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/nested-conductor-tree.log",
+      "storedPath": "red/catalogue_sha256/evidence/nested-conductor-tree.log.json",
+      "originalBytes": 127,
+      "originalSha256": "dc4c2f62038ea16ad211be8e4e9d83c252f837c71014172c82a51fe6d630f964",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/nested-head.log",
+      "storedPath": "red/catalogue_sha256/evidence/nested-head.log.json",
+      "originalBytes": 60,
+      "originalSha256": "4bf460bd34d9340ac21f16d4e9b2515250b15bb16c406cfad8bb40309ee9c746",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/nested-origin.log",
+      "storedPath": "red/catalogue_sha256/evidence/nested-origin.log.json",
+      "originalBytes": 98,
+      "originalSha256": "cbd2a008678cade7abf574884e0acdd60fce56153382f4240f4a153b26cdb8f3",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/rcagent-revision.log",
+      "storedPath": "red/catalogue_sha256/evidence/rcagent-revision.log.json",
+      "originalBytes": 60,
+      "originalSha256": "5e7b53833d2cf56d8321c9b3d4f661da5a1523f796e715296719116a244656fc",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-clean.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-clean.log.json",
+      "originalBytes": 48,
+      "originalSha256": "8addbaf9cd1457ed2400645c90ffb8d9cf0b2225b0e8aba37b6a0c7649e32376",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-head.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-head.log.json",
+      "originalBytes": 60,
+      "originalSha256": "296d2ad61c5c9450373bbb4a5af04a718b97d8683ba0eadf058614567192ae51",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-index.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-index.log.json",
+      "originalBytes": 148,
+      "originalSha256": "fa4cefb7e372ea6f781a7337c6fde40a65d84436eb631546a4bf578b62ae5585",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-initialise.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-initialise.log.json",
+      "originalBytes": 80,
+      "originalSha256": "bfae855d2e369572148356413bb0f02542e540aacc5719ac718283c8d7881645",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-origin.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-origin.log.json",
+      "originalBytes": 85,
+      "originalSha256": "c2e9b61ff71c0d5b7a76e206866bba42c6d74a45ed9df5c7588a4facb22a3afc",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-registered-url.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-registered-url.log.json",
+      "originalBytes": 129,
+      "originalSha256": "d05e16e64ce697a893e43ceff631ab438faffc8e84d82f0335ab35c38a9c0813",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-registration.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-registration.log.json",
+      "originalBytes": 359,
+      "originalSha256": "8ed9e6c4e1e30e238f4205fc3149dc726e5d29946ec97f57cf56776161f5ab39",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-sync.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-sync.log.json",
+      "originalBytes": 130,
+      "originalSha256": "4a67c029943fa814a03c8209910d90e09192ad8a0a04f7c3e78422a946a62ce6",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/evidence/workspace-tree.log",
+      "storedPath": "red/catalogue_sha256/evidence/workspace-tree.log.json",
+      "originalBytes": 149,
+      "originalSha256": "5fcdd774c580175f153e1f75e48819cecef82dc2030d671944afeaf4e13a959c",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/record.json",
+      "storedPath": "red/catalogue_sha256/record.json",
+      "originalBytes": 31473,
+      "originalSha256": "8218d7df69231bb850bc0b2d4b7f5d849dc3ed1c0cb75b8c66e0260d0d08baf2",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/stderr.log",
+      "storedPath": "red/catalogue_sha256/stderr.log.json",
+      "originalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/catalogue_sha256/stdout.log",
+      "storedPath": "red/catalogue_sha256/stdout.log.json",
+      "originalBytes": 470,
+      "originalSha256": "4d4cc29577d84ad92ee2147dab3393a30b5e8f6620834032c63f86d467823f84",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/summary.json",
+      "storedPath": "red/summary.json",
+      "originalBytes": 500,
+      "originalSha256": "2e4fc60d90466cc6b9e35550e992db551b8de58855829191b74480252b462c2a",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "red/tree/evidence/T01-01.log",
+      "storedPath": "red/tree/evidence/T01-01.log.json",
+      "originalBytes": 4576,
+      "originalSha256": "9eb0ac642825321c2fbfd594875f6da6b0c2b3a0f5af2103a3b1cf00e2ba7cbe",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/T01-02.log",
+      "storedPath": "red/tree/evidence/T01-02.log.json",
+      "originalBytes": 7276,
+      "originalSha256": "88c0aa8c4ac2b9265c056b477ae484e5cd7d6942d151b7e415fdb777389035d7",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/T01-03.log",
+      "storedPath": "red/tree/evidence/T01-03.log.json",
+      "originalBytes": 4401,
+      "originalSha256": "8d10dd2f25b9fb76fcbdc6504c818ce537f747cd3e8dd921dff10384d0fa5c91",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/T01-04.log",
+      "storedPath": "red/tree/evidence/T01-04.log.json",
+      "originalBytes": 4965,
+      "originalSha256": "933e16e898a88092e34b306ca2f17f5d887f35d47311e0483149781e8f8682c2",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/current-tasks.log",
+      "storedPath": "red/tree/evidence/current-tasks.log.json",
+      "originalBytes": 5975,
+      "originalSha256": "daf794264cb79f0a2b08880c9f549cbdfde480e83e40dd409ec867b7884da4e4",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/installation.json",
+      "storedPath": "red/tree/evidence/installation.json",
+      "originalBytes": 548,
+      "originalSha256": "f1a51cbb15c1ea80710e64692e609f088227cbacc5b84d649f5252a471a422ef",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "red/tree/evidence/installed-doctor.json",
+      "storedPath": "red/tree/evidence/installed-doctor.json",
+      "originalBytes": 203,
+      "originalSha256": "f774f263263c22b2d96c324d37be163bc7de98d972d619a5e890d9bdd1128a49",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "red/tree/evidence/installed-doctor.log",
+      "storedPath": "red/tree/evidence/installed-doctor.log.json",
+      "originalBytes": 374,
+      "originalSha256": "459fb4ab5ba7f9113c539edf8e5cf5209c3b92eb1e6263263311e1da2760728b",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/nested-conductor-index.log",
+      "storedPath": "red/tree/evidence/nested-conductor-index.log.json",
+      "originalBytes": 126,
+      "originalSha256": "0e83c15ef99b3888329ce2f290fc7b383e346c0ade077e3d26401ce2522be435",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/nested-conductor-tree.log",
+      "storedPath": "red/tree/evidence/nested-conductor-tree.log.json",
+      "originalBytes": 127,
+      "originalSha256": "dc4c2f62038ea16ad211be8e4e9d83c252f837c71014172c82a51fe6d630f964",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/nested-head.log",
+      "storedPath": "red/tree/evidence/nested-head.log.json",
+      "originalBytes": 60,
+      "originalSha256": "4bf460bd34d9340ac21f16d4e9b2515250b15bb16c406cfad8bb40309ee9c746",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/nested-origin.log",
+      "storedPath": "red/tree/evidence/nested-origin.log.json",
+      "originalBytes": 98,
+      "originalSha256": "cbd2a008678cade7abf574884e0acdd60fce56153382f4240f4a153b26cdb8f3",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/rcagent-revision.log",
+      "storedPath": "red/tree/evidence/rcagent-revision.log.json",
+      "originalBytes": 60,
+      "originalSha256": "5e7b53833d2cf56d8321c9b3d4f661da5a1523f796e715296719116a244656fc",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-clean.log",
+      "storedPath": "red/tree/evidence/workspace-clean.log.json",
+      "originalBytes": 48,
+      "originalSha256": "8addbaf9cd1457ed2400645c90ffb8d9cf0b2225b0e8aba37b6a0c7649e32376",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-head.log",
+      "storedPath": "red/tree/evidence/workspace-head.log.json",
+      "originalBytes": 60,
+      "originalSha256": "296d2ad61c5c9450373bbb4a5af04a718b97d8683ba0eadf058614567192ae51",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-index.log",
+      "storedPath": "red/tree/evidence/workspace-index.log.json",
+      "originalBytes": 148,
+      "originalSha256": "fa4cefb7e372ea6f781a7337c6fde40a65d84436eb631546a4bf578b62ae5585",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-initialise.log",
+      "storedPath": "red/tree/evidence/workspace-initialise.log.json",
+      "originalBytes": 80,
+      "originalSha256": "bfae855d2e369572148356413bb0f02542e540aacc5719ac718283c8d7881645",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-origin.log",
+      "storedPath": "red/tree/evidence/workspace-origin.log.json",
+      "originalBytes": 85,
+      "originalSha256": "c2e9b61ff71c0d5b7a76e206866bba42c6d74a45ed9df5c7588a4facb22a3afc",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-registered-url.log",
+      "storedPath": "red/tree/evidence/workspace-registered-url.log.json",
+      "originalBytes": 129,
+      "originalSha256": "d05e16e64ce697a893e43ceff631ab438faffc8e84d82f0335ab35c38a9c0813",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-registration.log",
+      "storedPath": "red/tree/evidence/workspace-registration.log.json",
+      "originalBytes": 359,
+      "originalSha256": "8ed9e6c4e1e30e238f4205fc3149dc726e5d29946ec97f57cf56776161f5ab39",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-sync.log",
+      "storedPath": "red/tree/evidence/workspace-sync.log.json",
+      "originalBytes": 130,
+      "originalSha256": "4a67c029943fa814a03c8209910d90e09192ad8a0a04f7c3e78422a946a62ce6",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/evidence/workspace-tree.log",
+      "storedPath": "red/tree/evidence/workspace-tree.log.json",
+      "originalBytes": 149,
+      "originalSha256": "5fcdd774c580175f153e1f75e48819cecef82dc2030d671944afeaf4e13a959c",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/record.json",
+      "storedPath": "red/tree/record.json",
+      "originalBytes": 31473,
+      "originalSha256": "fb067bcf35f658d4af2cc9a2d329e01f9dacd8adaa9550ca463b121abee07016",
+      "storage": "original-bytes"
+    },
+    {
+      "originalPath": "red/tree/stderr.log",
+      "storedPath": "red/tree/stderr.log.json",
+      "originalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storage": "utf-8-json-envelope"
+    },
+    {
+      "originalPath": "red/tree/stdout.log",
+      "storedPath": "red/tree/stdout.log.json",
+      "originalBytes": 470,
+      "originalSha256": "4d4cc29577d84ad92ee2147dab3393a30b5e8f6620834032c63f86d467823f84",
+      "storage": "utf-8-json-envelope"
+    }
+  ]
+}
