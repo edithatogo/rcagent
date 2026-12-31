@@ -25,6 +25,7 @@ and their receipts are not reopened by this registration.
 - [Skill audit review rounds and findings](./skill-audit-review-20261202.json)
 - [Additional diagram candidates and native/profile fit](./additional-diagrams-20261202.md)
 - [Original Mermaid Conductor plan and submodule workspace](./mermaid-conductor-workspace-20261231.md)
+- [Current Conductor shared tooling and receiving — 1 January](./mermaid-conductor-continuation-20270101.md)
 - [Clinical and medical programme: pedigree first](./clinical-medical-programme-20261231.md)
 - [Clinical programme state and next milestone](./clinical-medical-programme.json)
 - [Clinical foundation verification and review receipt](./clinical-medical-receipt-20261231.md)
@@ -34,17 +35,19 @@ and their receipts are not reopened by this registration.
 
 The original monorepo workspace is published on
 `edithatogo/mermaid:conductor/mermaid-plan-20261231` and incorporated at
-`.agents/workspaces/mermaid-conductor`. The final pinned source
-`59baaad3910778091ea6f05c932940df7a129e67` passes all **30 infrastructure task
-contracts**, all **88 harness tests with Chromium enabled and zero skips**, full
-lint, upstream unit tests and build/type checks. The
-[hosted evidence](./mermaid-conductor-hosted-20261231/52976203004/README.md)
-retains the source-bound result. The linked workspace record preserves earlier
-failures and keeps six production and three provider tasks open. The
-[local receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json)
+`.agents/workspaces/mermaid-conductor`. The qualified continuation source
+`a025d67d334c79c22b48913ea8fbdddfd414093f` passes all **30 infrastructure task
+contracts**, all **95 harness tests with Chromium enabled and zero skips**,
+the real preflight browser probe, 70 Python and nine Node provenance tests,
+full lint, upstream unit tests and build/type checks. The
+[hosted evidence](./mermaid-conductor-hosted-20270101/52989122917/README.md)
+retains the source-bound result. The original plan still has 42 contracts:
+39 apply to this installed profile, with six production and three provider
+tasks open. Earlier source59 results and failures remain historical evidence.
+The [local receiving receipt](./mermaid-conductor-receiving-20270101/local/receipt.json)
 passes the exact workspace Gitlink, clean checkout, installed doctor and fresh
-T01-01–04 chain. [PR #353](https://github.com/edithatogo/rcagent/pull/353) records
-the current rcagent head, its required checks and actual receiving state.
+T01-01–04 chain. The [current continuation](./mermaid-conductor-continuation-20270101.md)
+records the changes and the current-head hosted receiving requirement.
 
 ## Clinical expansion — 31 December 2026
 

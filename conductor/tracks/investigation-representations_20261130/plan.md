@@ -124,9 +124,11 @@ Its task identifiers and receipts belong to that nested monorepo profile.
   57 Python tests, 9 independent Node provenance tests, build/types, full lint
   and upstream unit/timezone/out-of-tree TypeScript checks passed. Retain the
   [actual hosted evidence](./mermaid-conductor-hosted-20261231/52976203004/README.md).
-- [ ] Receive the published rcagent head through its current required checks
-  and pinned-workspace installation/T01-04 check. [PR #353](https://github.com/edithatogo/rcagent/pull/353)
-  records the live head and actual protected merge; prior-head passes do not transfer.
+- [x] Receive source59 through [PR #353](https://github.com/edithatogo/rcagent/pull/353)
+  at merge `54eec898f4be83e4c3ebd012445411f42481b932`, with 24 successful
+  checks and two conditional skips. Final hosted workspace receiving
+  [52980008297](https://github.com/edithatogo/rcagent/actions/runs/52980008297)
+  passed for its actual tested revision; earlier-head passes were not substituted.
 
 Continue through ready original tasks using their own declared dependencies
 and gates. Preserve rcagent's external-diagram profile, canonical IR leaves,
@@ -137,7 +139,34 @@ tasks (T04-07–09) remain open. T04-10–12 belong to the portable overlay prof
 The workspace's `conductor/acceptance/20261231/` retains earlier local failures
 and hosted attempts, including the historical T02-05 timing failure. The final
 hosted acceptance above passes T02-05/06 and the three actual browser tasks.
-Local rcagent receiving has passed; the current PR checks establish hosted receiving.
+Local and final hosted rcagent receiving passed at the source59 checkpoint.
+The [1 January continuation](./mermaid-conductor-continuation-20270101.md)
+owns subsequent shared-tooling repairs and requires its own exact-source
+qualification and receiving. The checked source59 results above retain their
+original source and run identities.
+
+### Shared Conductor tooling — 1 January 2027
+
+- [x] Align preflight with the actual Playwright launch helper, including
+  managed headless shell selection, relative configuration paths and bounded
+  cleanup; retain the failing and passing regressions.
+- [x] Bind T03-10 receipt inputs and outputs to the manifest's exact baseline
+  and candidate snapshots, and generate matching task ownership instructions.
+- [x] Qualify source `a025d67d334c79c22b48913ea8fbdddfd414093f` through
+  [acceptance 52989122917](https://github.com/edithatogo/mermaid/actions/runs/52989122917):
+  30 current task receipts, 95 harness cases with Chromium enabled and zero skips,
+  70 Python and nine Node cases, real preflight smoke and build/types. Full
+  lint and upstream unit workflows also pass at that source.
+- [x] Verify the new pin locally with a clean nested checkout, the installed
+  doctor and fresh T01-01–04. Retain new evidence separately from source59.
+- [x] Strengthen hosted receiving to compare actual Git tree and catalogue
+  SHA-256. The actual workflow rejects both stale-metadata regressions that
+  were accepted before the repair.
+
+The [continuation record](./mermaid-conductor-continuation-20270101.md) binds
+the source, actual artifacts and acceptance limits. Protected receiving uses
+the current branch's required checks and **Pinned workspace installation and
+T01-04** workflow; historical-head passes do not satisfy that requirement.
 
 ### A2 explicit change-analysis companion — 29 December 2026
 

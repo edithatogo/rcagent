@@ -1,5 +1,10 @@
 # Mermaid Conductor development workspace — 31 December 2026
 
+This document retains the original integration and source-59 qualification
+checkpoint. See the [1 January continuation](./mermaid-conductor-continuation-20270101.md)
+and [current machine record](./mermaid-conductor-workspace-20261231.json) for
+the subsequent shared-tooling implementation and current receiving pin.
+
 ## Authority and scope
 
 The owner asked to incorporate the earlier Mermaid Conductor plan into rcagent
