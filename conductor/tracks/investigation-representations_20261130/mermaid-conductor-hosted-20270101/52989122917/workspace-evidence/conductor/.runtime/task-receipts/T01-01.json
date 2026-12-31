@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T01-01",
+  "taskDigest": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+  "at": "2026-12-31T15:20:55.172737+00:00",
+  "status": "pass",
+  "inputs": {
+    "conductor/tracks.md": "838b2da70398f16c708714d8730f6d3df392ef198fde0e4b495f125746a792a8",
+    "scripts/conductor-doctor.py": "035293cbd62c32b1e01a27299f9734f9f945d1abd18efae32dc91cca9d68d124"
+  },
+  "reads": {
+    "conductor/tracks.md": "838b2da70398f16c708714d8730f6d3df392ef198fde0e4b495f125746a792a8",
+    "conductor/index.md": "e881af9d9f9e379d89fa01afc3704cbc4a9dc5222d4cb1f0a6ef8b0a24a74446"
+  },
+  "outputs": {
+    "conductor/tracks.md": "838b2da70398f16c708714d8730f6d3df392ef198fde0e4b495f125746a792a8",
+    "skills/mermaid-diagram-synthesizer/scripts/orchestrate-diagram.ts": "820bf68942232d8f8e1c164eb826f9c6973dbe8b8df0baf4ff7ae449f476a00d"
+  },
+  "testFirstRun": {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_conductor_setup.py",
+      "-v"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "test_atomic_plan_cannot_be_marked_complete_with_open_tasks (test_conductor_setup.ConductorSetupTests.test_atomic_plan_cannot_be_marked_complete_with_open_tasks) ... ok\ntest_blocked_atomic_task_prevents_track_completion (test_conductor_setup.ConductorSetupTests.test_blocked_atomic_task_prevents_track_completion) ... ok\ntest_bootstrap_accepts_pinned_conductor_from_local_git_mirror (test_conductor_setup.ConductorSetupTests.test_bootstrap_accepts_pinned_conductor_from_local_git_mirror)\nThe registered URL must remain the trusted upstream, despite a local transport mirror. ... ok\ntest_bootstrap_invokes_installed_doctor_before_success (test_conductor_setup.ConductorSetupTests.test_bootstrap_invokes_installed_doctor_before_success)\nStandalone bootstrap must not report ready based on a partial bridge. ... ok\ntest_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init (test_conductor_setup.ConductorSetupTests.test_bootstrap_rejects_unversioned_mermaid_lookalike_without_git_init)\nA failed bootstrap must not turn an arbitrary directory into a repository. ... ok\ntest_completed_plan_requires_every_catalogued_task_exactly_once (test_conductor_setup.ConductorSetupTests.test_completed_plan_requires_every_catalogued_task_exactly_once) ... ok\ntest_incomplete_upstream_skills_cannot_partially_write_bridge (test_conductor_setup.ConductorSetupTests.test_incomplete_upstream_skills_cannot_partially_write_bridge) ... ok\ntest_installed_doctor_requires_clean_submodule (test_conductor_setup.ConductorSetupTests.test_installed_doctor_requires_clean_submodule) ... ok\ntest_installed_mode_fails_closed_when_submodule_is_missing (test_conductor_setup.ConductorSetupTests.test_installed_mode_fails_closed_when_submodule_is_missing) ... ok\ntest_installed_submodule_requires_real_gitlink_not_ordinary_directory (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_real_gitlink_not_ordinary_directory)\nA copied plugin must not be accepted as an installed pinned submodule. ... ok\ntest_installed_submodule_requires_unique_pinned_modules_url (test_conductor_setup.ConductorSetupTests.test_installed_submodule_requires_unique_pinned_modules_url) ... ok\ntest_mermaid_source_preflight_requires_pin_and_real_git_ancestry (test_conductor_setup.ConductorSetupTests.test_mermaid_source_preflight_requires_pin_and_real_git_ancestry) ... ok\ntest_overlay_can_be_checked_without_a_conductor_installation (test_conductor_setup.ConductorSetupTests.test_overlay_can_be_checked_without_a_conductor_installation) ... ok\ntest_registry_uses_native_conductor_track_syntax (test_conductor_setup.ConductorSetupTests.test_registry_uses_native_conductor_track_syntax) ... ok\ntest_source_and_submodule_pins_match_track_metadata (test_conductor_setup.ConductorSetupTests.test_source_and_submodule_pins_match_track_metadata) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.203s\n\nOK\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/conductor-doctor.py",
+        "--mode",
+        "overlay"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"mode\": \"overlay\",\n  \"status\": \"prepared\",\n  \"diagnostics\": [],\n  \"limitations\": [\n    \"No parser, full build, browser, provider or new-diagram acceptance is implied.\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

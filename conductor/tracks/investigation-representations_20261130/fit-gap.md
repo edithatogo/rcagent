@@ -27,9 +27,10 @@ implementation PRs keep their source paths. Track 18 can own new, isolated
 projection code and tests after its leaf context assigns files and independent
 review verifies the fit-gap.
 
-Use the repository's existing Python >=3.11 compatibility declaration and
-committed dependency lock; each source head still needs its actual required
-matrix. This plan adds no dependency, parser, renderer, remote service or
+Use the repository's existing Python >=3.14 compatibility declaration,
+Python 3.14/3.15 receiving matrix and committed dependency lock; each source
+head still needs its actual required checks. This plan adds no dependency,
+parser, renderer, remote service or
 installation. Mermaid compatibility is leaf-specific and unverified here:
 record exact source/keyword/version evidence before claiming support. A future
 upstream parser is optional where a truthful, accepted fallback already meets
@@ -72,13 +73,21 @@ Git-submodule bootstrap. Pin the resulting checkout at
 `.agents/workspaces/mermaid-conductor`. The workspace's Mermaid 12.3.0 baseline
 and nested Conductor revision are recorded in the
 [integration context](./mermaid-conductor-workspace-20261231.md).
-The published branch is `conductor/mermaid-plan-20261231`, with receiving pin
+The published branch is `conductor/mermaid-plan-20261231`. Its 31 December receiving pin was
 `59baaad3910778091ea6f05c932940df7a129e67`. The implementation checkout records
-25 passing task contracts; its archived acceptance directory retains the failed
-timing gate and unexecuted work. The
+30 passing installed-profile task contracts in its actual hosted acceptance
+run [52976203004](https://github.com/edithatogo/mermaid/actions/runs/52976203004).
+The earlier 25-task local checkpoint and its failed timing gate remain
+historical evidence. The
 [local receiving receipt](./mermaid-conductor-receiving-20261231/receipt.json)
 passes the exact rcagent Gitlink, clean workspace, installed doctor and fresh
-T01-01–04 chain. Full hosted acceptance remains pending.
+T01-01–04 chain. [PR #353](https://github.com/edithatogo/rcagent/pull/353)
+received that source with 24 successful checks and two conditional skips,
+including the final hosted workspace receiving run
+[52980008297](https://github.com/edithatogo/rcagent/actions/runs/52980008297).
+These results qualify 30 of 39 installed-profile tasks; the six production
+and three provider tasks remain open. The original plan retains 42 tasks,
+including three portable-overlay-only contracts.
 This is optional repository engineering tooling under Track 18; the case
 record, portable skill and existing diagram runtime keep their current owners.
 
@@ -88,3 +97,13 @@ runner. If workspace validation is unavailable, retain the existing external
 profile and an explicit pending workspace result. Replace or remove the
 workspace when an accepted maintained upstream profile provides the same
 contracts; verify parity and preserve earlier source-bound receipts first.
+
+The [1 January continuation](./mermaid-conductor-continuation-20270101.md)
+owns the shared browser-preflight and manifest-bound bundle-receipt repairs.
+Its source `a025d67d334c79c22b48913ea8fbdddfd414093f` passed fresh hosted
+qualification: the same 30 installed tasks, 95 harness cases with actual
+Chromium and zero skips, the real preflight smoke, 70 Python and nine Node
+provenance cases, build/types, full lint and upstream unit checks. Fresh local
+receiving passes the installed doctor and T01-01–04. The current rcagent head
+still requires its own hosted receiving and repository checks before protected
+merge. Native pedigree and standards contracts keep their existing owners.

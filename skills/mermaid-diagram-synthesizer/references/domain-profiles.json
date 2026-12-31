@@ -6,11 +6,11 @@
   "profiles": [
     {
       "id": "pedigree",
-      "revision": 1,
+      "revision": 2,
       "title": "Clinical pedigree",
       "state": "planned",
       "route": "new_type",
-      "target_runtime": "Node standard-library model foundation; Mermaid 13 plugin target requires separate integration qualification",
+      "target_runtime": "Mermaid/core13.0.0 native stateless pedigree-beta plugin; bounded0.2 implementation evidence is recorded separately from this broader planned-domain inventory",
       "source_basis": [
         {
           "id": "nsgc-2008",
@@ -54,7 +54,7 @@
         "Independent topology, symbol, legend, accessibility and layout expectations before renderer acceptance"
       ],
       "unsupported_semantics": [
-        "Foundation v0 has no DSL, SVG renderer or Mermaid registration",
+        "Bounded0.2 renders explicit genetic parentage, supplied symbols and observations; expanded nomenclature remains planned",
         "Twins, adoption/fostering, pregnancy/loss and assisted reproduction require later explicit contracts",
         "No lossless PED/Phenopackets interchange claim and no clinical risk calculation",
         "No full NSGC conformance claim or copying/adaptation of restricted figure plates"
@@ -103,7 +103,7 @@
         },
         {
           "id": "junction-and-legend",
-          "purpose": "The future renderer must have independently checked generations, union/sibship junctions, proband/consultand and generated legends",
+          "purpose": "Require independently checked generations, union/sibship junctions, proband/consultand and generated legends; consult the separate exact-source implementation receipt",
           "expected": "render",
           "source_refs": [
             "nsgc-2008",

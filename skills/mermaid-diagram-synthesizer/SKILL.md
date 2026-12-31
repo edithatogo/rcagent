@@ -25,7 +25,7 @@ make its custom keywords available in GitHub Markdown.
    [Track 18 programme](../../conductor/tracks/investigation-representations_20261130/clinical-medical-programme-20261231.md).
    Start with CM01 pedigree; a planned profile is not an implemented type.
 
-Use the **rcagent external-diagram profile** for this repository. Its package is
+Use the **rcagent v12 external-diagram profile** for existing investigation types. Its package is
 `packages/mermaid-investigation-diagrams`, with Mermaid and tooling pinned by
 its lockfile. Use the original **Mermaid-monorepo profile** only in a separately
 verified upstream checkout with the companion harness. Read [provenance and
@@ -41,10 +41,23 @@ The workspace's `conductor/acceptance/20261231/` retains the original-profile
 implementation results and unresolved gates. Read the integration record for
 the exact remote pin and receiving status before resuming either profile.
 
-The optional `packages/mermaid-clinical-diagrams` increment is presently a
-**model/validator foundation**, with no Mermaid registration or renderer. Its
-future v13 target must have an independently checked runtime contract; the
-existing v12.4.1 package's tests do not establish v13 compatibility.
+The optional `packages/mermaid-clinical-diagrams` package implements the bounded
+**pedigree-beta** plugin against pinned **Mermaid/core 13.0.0**. This is the native
+stateless `DiagramPlugin` parse/layout/checked-`SvgWriter` contract, not the v12
+loader/database interface. Preserve isolated parse/prepare/render results;
+there is no v13 mutable `db.clear()` contract to emulate. The existing v12.4.1
+package retains its own registry, lockfile and qualification.
+
+For pedigree, run `npm ci --ignore-scripts`, `npm run test:coverage` and
+`npm run check:types` inside the clinical package. Its independently pinned
+hosted Chromium suite runs with `npm run test:browser`; never spoof the hosted
+boundary locally. Review the [bounded symbol profile](../../packages/mermaid-clinical-diagrams/docs/symbol-profile.md),
+[grammar and contract](../../packages/mermaid-clinical-diagrams/docs/pedigree-v0.md)
+and [native runtime receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-plugin-20261231.md).
+The eleven-entry domain registry describes the broader profile/acceptance plan;
+its source-only inventory remains non-executing even when a bounded subset has
+separate implementation evidence. Do not add a v13 plugin to the v12 twelve-type
+catalogue or transfer execution evidence between them.
 
 ## Hydrate a bounded context
 

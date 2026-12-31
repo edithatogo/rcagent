@@ -26,15 +26,17 @@ lane may work within the existing two-implementation-lane portfolio limit.
 - [x] CM00: assess existing Mermaid types and relevant open proposals, distinguish
   native/profile reuse from new geometry, and record source/correction and anatomy
   boundaries in the programme. This is a design decision, not renderer acceptance.
-- [~] CM01.1: implement the bounded pedigree model/validator, versioned contract
-  and original synthetic fixtures. The combined 54 functional tests pass;
-  receive the candidate through the normal repository gates.
-- [ ] CM01.2: freeze the exact runtime and supported subset; production grammar
-  and fresh database state mapped to the same canonical pedigree model.
-- [ ] CM01.3: deterministic multigeneration/union/sibship layout, original NSGC
-  subset glyphs, independently expected geometry and accessible reading output.
-- [ ] CM01.4: actual Mermaid and browser qualification, source-bound three-role
-  review, hosted receiving and a bounded upstream pedigree proposal.
+- [x] CM01.1: foundation received in PR #352 at `2d15f867`.
+- [x] CM01.2: native Mermaid/core 13.0.0 stateless parser/model contract and
+  retained prepare/render isolation qualified and received through PR #355.
+- [x] CM01.3: multigeneration/union/sibship layout, original bounded symbols,
+  explicit finding shading and accessible full-source reading output implemented.
+  Independent geometry regressions cover sibling alignment and routed long edges.
+- [x] CM01.4: final native run passed 171 Node tests, 48 default/dark,
+  narrow/wide/CSS-zoom-200 browser cases and ten source-bound SVG renders;
+  PR #355 received at `f23e79cf4125299d46cc20ca82b006f78dcf1f0c`. See
+  [the plugin receipt](./pedigree-plugin-20261231.md) for exact identities and
+  required-check evidence. Clinical qualification remains separate.
 - [ ] CM01.5: explicit later contracts for twins, adoption, reproductive cases,
   richer findings and loss-reporting interchange; never imply full conformance.
 - [ ] CM02: typed CONSORT/PRISMA/cohort profiles using native flowchart and tables.
@@ -46,12 +48,14 @@ lane may work within the existing two-implementation-lane portfolio limit.
   somatotopy exploration; rights and laterality checks precede asset admission.
 - [ ] CM04/CM05/CM10/CM11: retain decision-analysis, SBGN, genomic-track and
   compartment candidates for their explicit fit/standard gates.
-- [~] Shared harness: implemented and independently reviewed planned-domain
-  inventory, correction-linked sources
-  and acceptance-case metadata; preserve the twelve-type catalogue and distinguish
-  source inventory from executed semantics/rendering and clinical acceptance.
-- [~] Receiving: update existing rcagent #162 and upstream #8839 with the actual
-  candidate, completed bounded evidence and remaining gates; preserve history.
+- [x] Shared harness: planned-domain inventory, correction-linked sources and
+  acceptance-case metadata received through PR #352 and replayed by the 34
+  inventory checks in the native plugin run. The twelve-type catalogue remains
+  separate; source inventory does not establish rendered or clinical acceptance.
+- [x] Catalogue reconciliation: existing rcagent #162 and upstream #8839
+  expanded with received PR #355, bounded evidence and remaining gates. Both
+  exact body readbacks were verified on 31 December 2026; preceding content and
+  open umbrella states are preserved. Software receiving is recorded in CM01.4.
 
 ## Historical sequential IR leaf queue
 
@@ -124,9 +128,11 @@ Its task identifiers and receipts belong to that nested monorepo profile.
   57 Python tests, 9 independent Node provenance tests, build/types, full lint
   and upstream unit/timezone/out-of-tree TypeScript checks passed. Retain the
   [actual hosted evidence](./mermaid-conductor-hosted-20261231/52976203004/README.md).
-- [ ] Receive the published rcagent head through its current required checks
-  and pinned-workspace installation/T01-04 check. [PR #353](https://github.com/edithatogo/rcagent/pull/353)
-  records the live head and actual protected merge; prior-head passes do not transfer.
+- [x] Receive source59 through [PR #353](https://github.com/edithatogo/rcagent/pull/353)
+  at merge `54eec898f4be83e4c3ebd012445411f42481b932`, with 24 successful
+  checks and two conditional skips. Final hosted workspace receiving
+  [52980008297](https://github.com/edithatogo/rcagent/actions/runs/52980008297)
+  passed for its actual tested revision; earlier-head passes were not substituted.
 
 Continue through ready original tasks using their own declared dependencies
 and gates. Preserve rcagent's external-diagram profile, canonical IR leaves,
@@ -137,7 +143,34 @@ tasks (T04-07–09) remain open. T04-10–12 belong to the portable overlay prof
 The workspace's `conductor/acceptance/20261231/` retains earlier local failures
 and hosted attempts, including the historical T02-05 timing failure. The final
 hosted acceptance above passes T02-05/06 and the three actual browser tasks.
-Local rcagent receiving has passed; the current PR checks establish hosted receiving.
+Local and final hosted rcagent receiving passed at the source59 checkpoint.
+The [1 January continuation](./mermaid-conductor-continuation-20270101.md)
+owns subsequent shared-tooling repairs and requires its own exact-source
+qualification and receiving. The checked source59 results above retain their
+original source and run identities.
+
+### Shared Conductor tooling — 1 January 2027
+
+- [x] Align preflight with the actual Playwright launch helper, including
+  managed headless shell selection, relative configuration paths and bounded
+  cleanup; retain the failing and passing regressions.
+- [x] Bind T03-10 receipt inputs and outputs to the manifest's exact baseline
+  and candidate snapshots, and generate matching task ownership instructions.
+- [x] Qualify source `a025d67d334c79c22b48913ea8fbdddfd414093f` through
+  [acceptance 52989122917](https://github.com/edithatogo/mermaid/actions/runs/52989122917):
+  30 current task receipts, 95 harness cases with Chromium enabled and zero skips,
+  70 Python and nine Node cases, real preflight smoke and build/types. Full
+  lint and upstream unit workflows also pass at that source.
+- [x] Verify the new pin locally with a clean nested checkout, the installed
+  doctor and fresh T01-01–04. Retain new evidence separately from source59.
+- [x] Strengthen hosted receiving to compare actual Git tree and catalogue
+  SHA-256. The actual workflow rejects both stale-metadata regressions that
+  were accepted before the repair.
+
+The [continuation record](./mermaid-conductor-continuation-20270101.md) binds
+the source, actual artifacts and acceptance limits. Protected receiving uses
+the current branch's required checks and **Pinned workspace installation and
+T01-04** workflow; historical-head passes do not satisfy that requirement.
 
 ### A2 explicit change-analysis companion — 29 December 2026
 

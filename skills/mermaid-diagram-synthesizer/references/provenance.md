@@ -26,13 +26,23 @@ at `.agents/workspaces/mermaid-conductor`. Its installation and execution
 evidence are recorded separately. The adapted skill remains the rcagent
 external-diagram entry point; the workspace supplies the distinct monorepo
 profile and does not replace this adaptation's acceptance history.
-The continuation uses `edithatogo/mermaid:conductor/mermaid-plan-20261231`,
-published at `59baaad3910778091ea6f05c932940df7a129e67`. The nested
-`conductor/acceptance/20261231/` records 25 passing local task contracts,
-the retained timing failure and unexecuted browser/production/provider gates.
-The receiving receipt linked by the continuation verifies a clean rcagent
-submodule, its installed doctor and fresh T01-01–04 passes. Full hosted
-acceptance remains a separate pending result.
+The continuation uses `edithatogo/mermaid:conductor/mermaid-plan-20261231`.
+Its received source-59 checkpoint is
+`59baaad3910778091ea6f05c932940df7a129e67`: all 30 installed infrastructure
+tasks, 88 harness cases with actual Chromium and zero skips, and the build,
+type, lint and upstream unit gates passed. The
+[retained hosted evidence](../../../conductor/tracks/investigation-representations_20261130/mermaid-conductor-hosted-20261231/52976203004/README.md)
+belongs to that exact source. The older 25-task local checkpoint, timing failure
+and then-unexecuted browser gates remain historical evidence.
+[PR #353](https://github.com/edithatogo/rcagent/pull/353) received source59
+with fresh installed-doctor and T01-01–04 checks. Six production tasks and
+three provider tasks remained open.
+
+The [1 January continuation](../../../conductor/tracks/investigation-representations_20261130/mermaid-conductor-continuation-20270101.md)
+records the shared browser-launch and manifest-bound receipt repairs. Its
+[machine record](../../../conductor/tracks/investigation-representations_20261130/mermaid-conductor-workspace-20261231.json)
+identifies the current Gitlink and exact-source qualification. Historical
+receipts do not transfer to a new source or another execution profile.
 
 Retain the original four-stage context/grammar/layout/quality workflow, scoped
 agent tasks, instance-owned state, real parser/renderer execution, source hashes,

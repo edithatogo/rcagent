@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from copy import deepcopy
+from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 from typing import Literal, Protocol, TypedDict, cast, overload
@@ -76,6 +78,16 @@ def load_schema() -> JsonObject:
     schema = require_object(value, context="safety-work schema")
     Draft202012Validator.check_schema(schema)
     return schema
+
+
+@lru_cache(maxsize=4)
+def _compiled_validator(schema_bytes: bytes) -> _RecordValidator:
+    value: object = json.loads(schema_bytes)
+    schema = require_object(value, context="safety-work schema")
+    Draft202012Validator.check_schema(schema)
+    # Upstream's deprecated overload has an untyped instance parameter; bind
+    # only the documented interface used here, without disabling diagnostics.
+    return cast("_RecordValidator", Draft202012Validator(schema, format_checker=FormatChecker()))
 
 
 COLLECTION_IDS = {
@@ -179,11 +191,7 @@ def _relationship_errors(
 
 
 def validate_record(record: Mapping[str, object]) -> list[str]:
-    # Upstream's deprecated overload has an untyped instance parameter; bind
-    # only the documented interface used here, without disabling diagnostics.
-    validator = cast(
-        "_RecordValidator", Draft202012Validator(load_schema(), format_checker=FormatChecker())
-    )
+    validator = _compiled_validator(SCHEMA_PATH.read_bytes())
     errors = [
         f"{'.'.join(map(str, error.absolute_path))}: {error.message}"
         for error in validator.iter_errors(record)
@@ -201,9 +209,10 @@ def validate_record(record: Mapping[str, object]) -> list[str]:
         for item in objects[name]
         if isinstance((identifier := item.get(key)), str)
     ]
-    identifiers = set(all_identifiers)
-    for identifier in identifiers:
-        if all_identifiers.count(identifier) > 1:
+    id_counts = Counter(all_identifiers)
+    identifiers = set(id_counts)
+    for identifier, count in id_counts.items():
+        if count > 1:
             errors.append(f"identifiers: duplicate {identifier!r}")
     indexes["recommendations"] = {
         identifier

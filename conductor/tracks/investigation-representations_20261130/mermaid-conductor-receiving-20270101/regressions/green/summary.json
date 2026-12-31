@@ -1,0 +1,22 @@
+{
+  "scope": "Actual receiving script with deliberately stale metadata; no remote mutation",
+  "sourceCommit": "59baaad3910778091ea6f05c932940df7a129e67",
+  "phase": "green",
+  "cases": [
+    {
+      "field": "tree",
+      "exitCode": 1,
+      "status": "fail",
+      "rejectedStaleMetadata": true,
+      "error": "Checked-out workspace tree differs from its record"
+    },
+    {
+      "field": "catalogue_sha256",
+      "exitCode": 1,
+      "status": "fail",
+      "rejectedStaleMetadata": true,
+      "error": "Checked-out catalogue SHA-256 differs from its record"
+    }
+  ],
+  "passed": true
+}
