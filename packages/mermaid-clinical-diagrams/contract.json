@@ -1,10 +1,13 @@
 {
   "contract_id": "clinical-pedigree-contract-v0",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "programme_leaf": "CM01",
   "created_on": "2026-12-31",
   "date_basis": "Australia/Brisbane",
-  "input_format": "JSON",
+  "input_format": [
+    "pedigree-beta text",
+    "canonical JSON"
+  ],
   "schema_path": "schema/pedigree.schema.json",
   "validator_path": "src/pedigree.mjs",
   "test_path": "test/pedigree.test.mjs",
@@ -33,23 +36,23 @@
         "url": "https://doi.org/10.1002/jgc4.2020"
       }
     ],
-    "scope": "Source baseline for subsequent symbol and notation mapping; the JSON contract is project-owned.",
+    "scope": "Source baseline for the documented original glyph and relationship subset. Explicit display symbols remain separate from supplied gender and assigned-sex observations; this is a project-owned schema.",
     "rights_handling": "Links only. No source figures or adapted source figures are included. All examples are original synthetic records.",
     "conformance_status": "not_qualified"
   },
   "capabilities": {
     "bounded_domain_validation": "implemented",
     "synthetic_fixtures": "implemented",
-    "mermaid_text_grammar": "not_implemented",
-    "layout": "not_implemented",
-    "renderer": "not_implemented",
-    "mermaid_registration": "not_implemented",
+    "mermaid_text_grammar": "implemented",
+    "layout": "implemented",
+    "renderer": "implemented",
+    "mermaid_registration": "implemented",
     "clinical_calculation": "not_implemented",
     "clinical_qualification": "not_qualified",
-    "release": "not_released"
+    "release": "not_released",
+    "accessible_reading_alternative": "implemented"
   },
   "deferred": [
-    "standards-qualified symbol mapping and legends",
     "twins and multiple births",
     "adoption, fostering and social parentage",
     "assisted reproduction, gamete contribution and gestational carriage",
@@ -59,5 +62,21 @@
     "carrier-specific, genotype and molecular-variant notation",
     "inheritance, kinship, risk and diagnostic calculations",
     "clinical-data admission, source retrieval and EHR interoperability"
-  ]
+  ],
+  "supported_schema_versions": [
+    "0.1.0",
+    "0.2.0"
+  ],
+  "parser_path": "src/parser.mjs",
+  "layout_path": "src/layout.mjs",
+  "renderer_path": "src/renderer.mjs",
+  "registration_path": "src/integration.mjs",
+  "runtime": {
+    "mermaid": "13.0.0",
+    "core": "13.0.0",
+    "integration": "native_stateless_DiagramPlugin",
+    "output": "checked_SvgWriter",
+    "dom_required": false,
+    "qualification": "exact-source native Node/SVG checks plus separately required hosted-browser evidence"
+  }
 }

@@ -28,6 +28,7 @@ and their receipts are not reopened by this registration.
 - [Clinical and medical programme: pedigree first](./clinical-medical-programme-20261231.md)
 - [Clinical programme state and next milestone](./clinical-medical-programme.json)
 - [Clinical foundation verification and review receipt](./clinical-medical-receipt-20261231.md)
+- [Native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
 
 ## Original Conductor workspace
 
@@ -48,11 +49,14 @@ the current rcagent head, its required checks and actual receiving state.
 ## Clinical expansion — 31 December 2026
 
 The owner prioritised **CM01 pedigree** and authorised the medical plan, engineering
-skill/harness refinement and expansion of existing catalogue #162. The present
-candidate implements a bounded pedigree model/validator and planned-domain
-inventory. The source baseline combines NSGC 2008, 2022 and its 2025 correction;
-this does not establish a conformant renderer. CM01.2–CM01.4 cover production
-grammar, original symbols/layout and exact-runtime qualification.
+skill/harness refinement and expansion of existing catalogue #162.
+[PR #355](https://github.com/edithatogo/rcagent/pull/355) implements the documented
+pedigree subset with optional `pedigree-beta` registration through native
+Mermaid 13.0.0, a production grammar, original symbols/layout, CLI and accessible
+reading output. The [plugin receipt](./pedigree-plugin-20261231.md) records
+exact-source qualification and receiving. The source baseline combines NSGC
+2008, 2022 and its 2025 correction; full nomenclature conformance and clinical
+qualification remain unestablished. CM01.5 retains the advanced notation scope.
 
 CM02 cohort flows reuse native flowchart; CM03 clinical-course work first proves
 the Gantt/timeline gap while preserving D2/D3 semantics. Coronary arteries, AHA

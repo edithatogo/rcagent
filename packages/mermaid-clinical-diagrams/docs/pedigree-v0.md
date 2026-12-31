@@ -1,148 +1,253 @@
-# Pedigree domain contract 0.1.0
+# Pedigree contract and grammar 0.2.0
 
 ## Purpose and source baseline
 
-CM01 gives a future pedigree plugin explicit person, union and parentage
-identities. It establishes a bounded, synthetic structural model before any
-symbol rendering, clinical calculation or Mermaid integration is attempted.
+CM01 implements an optional **native Mermaid 13.0.0 plugin** for a bounded
+clinical pedigree representation. Its readable grammar, canonical JSON model,
+validator, layout and SVG renderer share one explicit relationship contract.
+The plugin preserves original 0.1.0 model inputs and emits 0.2.0 from its text
+parser. The contract identifier remains `clinical-pedigree-contract-v0`.
 
 The source baseline is the National Society of Genetic Counselors' pedigree
 nomenclature resource [2008, DOI 10.1007/s10897-008-9169-9](https://doi.org/10.1007/s10897-008-9169-9),
 its [2022 revision, DOI 10.1002/jgc4.1621](https://doi.org/10.1002/jgc4.1621), and
 the [21 March 2025 correction, DOI 10.1002/jgc4.2020](https://doi.org/10.1002/jgc4.2020).
-The project-owned identifier is `nsgc-pedigree-2008-2022-2025corr`.
+The project-owned source-profile identifier is
+`nsgc-pedigree-2008-2022-2025corr`; it is not an NSGC-issued identifier.
 
-These are professional nomenclature resources, not software qualification or
-operational authority. The JSON schema, diagnostic codes and bounds below are
-project design decisions. Their validity is not claimed by the cited sources.
-The correction remains part of the baseline for subsequent reproductive-symbol
-mapping; reproductive details are explicitly outside this increment. The
-resources are linked only. All records and tests here are original synthetic
-material; no figures are reproduced or adapted.
+The [symbol profile](symbol-profile.md) records the supported mapping and its
+independent expectations. These professional resources do not certify the
+software or authorise clinical use. The schema, diagnostic codes, uncertainty
+markers and engineering bounds are project design decisions. Sources are linked
+only; no publisher figure is reproduced or adapted. The geometry, examples and
+fixtures are original synthetic work. The 2025 correction remains part of the
+baseline even though reproductive annotations are outside this release subset.
 
-## Data model
+## Grammar
 
-The [machine-readable schema](../schema/pedigree.schema.json) defines closed
-objects. Unknown fields and unknown version/profile values fail. The
-[validator](../src/pedigree.mjs) adds cross-record semantics. The schema alone
-does not validate references, ancestry or observation-state consistency.
+The first non-comment statement is `pedigree-beta`. Each declaration occupies
+one source line. `%%` begins a comment outside a quoted string. Indentation is
+optional. Labels use JSON strings, including escaped quotes, backslashes,
+newlines and Unicode. Vocabulary and identifiers are unquoted.
 
-| Entity or field | Meaning in this contract |
+Every document explicitly declares `data synthetic`. The parser supplies the
+fixed schema/profile identifiers, but it does not invent source references,
+relationship certainty, observations or clinical findings. A declaration is an
+admission statement, not a verification that the content is synthetic.
+
+| Declaration | Meaning |
 | --- | --- |
-| Root `id`, `schemaVersion`, `kind`, `notationProfile` | Stable document identity and exact contract selection |
-| `dataClassification` | Must declare `synthetic`; this does not verify the declaration |
-| `sources` | Local synthetic source identities and labels; no source is fetched or independently verified |
-| `persons[].id` | Stable person identity, independent of label, display symbol and clinical findings |
-| `displaySymbol` | Supplied geometric choice: square, circle or diamond; no sex, gender, diagnosis or reproductive role is inferred |
-| `gender`, `sexAssignedAtBirth` | Separate optional observations with `reported`, `unknown` or `not-recorded` status and source references |
-| Observation `value` | Required only when `reported`; prohibited for `unknown` and `not-recorded`. Values remain supplied text |
-| `lifeStatus` | Optional supplied `alive`, `deceased`, `unknown` or `not-recorded`; absence supplies no status |
-| `findings` | Explicit labelled observations with `present`, `absent`, `uncertain` or `unknown` state and their own source references |
-| `probandId` | Optional explicit reference to one declared person; no proband is chosen automatically |
-| `unions` | Explicit pair of distinct person IDs with supplied relationship certainty. Membership does not declare marriage, genetic parentage or reproductive roles |
-| Union `consanguinity` | Optional sourced `present`, `absent` or `unknown` declaration; never calculated from ancestry |
-| `parentages` | Explicit directed genetic parent-to-child records, each with its own ID, certainty and source references |
-| Parentage `unionId` | Optional explicit grouping into a union; the named parent must be a member. Other union members do not become parents automatically |
-| Parentage `parentId: null` | One explicitly unidentified genetic-parent slot. Its certainty must be `unknown` and it cannot name a union |
+| `data synthetic` | Required explicit input classification |
+| `id FAMILY` | Optional document ID; defaults to `Pedigree` |
+| `title "…"` | Optional title; defaults to `Synthetic pedigree` |
+| `accTitle "…"` | Optional accessible title |
+| `accDescr "…"` | Optional description shown in the header and reading output |
+| `source S "…"` | Declare a local synthetic source |
+| `person P "…" symbol=diamond source=S` | Declare person identity, label, supplied glyph and source references |
+| `gender P reported "…" source=S` | Supply a gender observation without changing the display glyph |
+| `sexAssignedAtBirth P reported "…" source=S` | Supply an independent assigned-sex observation |
+| `gender P unknown source=S` | Supply an unknown observation; `not-recorded` is also supported |
+| `finding F P "…" status=present source=S` | Supply an independently identified finding |
+| `union U P Q certainty=reported source=S` | Declare two distinct union members without inferring parentage |
+| `parent R P -> C certainty=reported source=S` | Explicit identified genetic parentage |
+| `parent R ? -> C certainty=unknown source=S` | A distinct unidentified genetic-parent slot |
+| `proband P` | Assign the proband role explicitly |
+| `consultand P` | Assign the consultand role explicitly |
+| `shade "Condition label"` | Select one exact finding label for display shading |
 
-Unions and parentage are separate because a partnership does not establish a
-genetic relationship. Neither member ordering nor a display shape creates a
-maternal, paternal, egg-contribution or gestational role. A later renderer must
-implement and qualify its own standards mapping; the current validator cannot
-declare a symbol assignment clinically conformant.
+`title`, `accTitle`, `accDescr` and `shade` also accept a colon between keyword
+and quoted string. Repeated metadata declarations fail. All source references
+can be comma-separated, for example `source=S1,S2`. Every referenced source must
+be declared. Declarations and references may be interleaved; a missing referenced
+person, source or union fails after parsing.
 
-IDs use a single namespace across the root, sources, persons, unions,
-parentages and findings. Each ID starts with a letter and contains only
-letters, digits, underscores or hyphens, with at most 64 characters. Labels may
-contain Unicode and are preserved as text. Titles and labels are at most 512
-Unicode code points. A renderer must apply its own output-encoding contract.
+| Declaration | Optional attributes | Accepted values |
+| --- | --- | --- |
+| `person` | `life`, `birthOrder` | `alive`, `deceased`, `unknown`, `not-recorded`; supplied integer rank 1–200 |
+| `union` | `consanguinity` | `present`, `absent`, `unknown` |
+| `parent` | `union` | An explicit union identifier |
 
-## Relationships, uncertainty and topology
+Person `symbol` is `square`, `circle` or `diamond`. Finding `status` is `present`,
+`absent`, `uncertain` or `unknown`. Union `certainty` is `reported`, `uncertain`
+or `unknown`; identified parentage accepts `reported` or `uncertain`, while an
+unidentified parent requires `unknown`. Every `certainty`, `status`, `symbol`
+and `source` required by the declaration is supplied explicitly.
 
-The v0 supported subset has at most two declared genetic-parent slots per
-child. A person can participate in multiple unions. Consanguineous ancestry
-may reconnect across branches. The cousin-union fixture demonstrates that
-such a graph remains admissible when its directed parentage is acyclic.
+Unknown commands, unsupported attributes, repeated attributes, missing values,
+invalid quoted strings and malformed references fail. There are no layout,
+style, script, click, URL-fetch or configuration declarations. Twins, adoptive
+relationships and reproductive events do not fall back to genetic parentage.
 
-A supplied known parent ID has certainty `reported` or `uncertain`. Neither
-state means the package independently verified the relationship. A null parent
-ID with certainty `unknown` records an unidentified parent without inventing a
-person or union membership. Distinct null-parent rows retain distinct IDs and
-are not merged. An omitted relationship remains omitted; it is not filled with
-an inferred unknown-parent record.
+The [production example](../examples/basic.mmd) demonstrates every supported
+observation and role declaration. Additional examples cover
+[multiple unions](../examples/multiple-unions.mmd),
+[consanguinity](../examples/consanguinity.mmd),
+[unknown parents](../examples/unknown-parent.mmd) and
+[long labels](../examples/long-labels.mmd).
 
-All explicit identified parentage links, including uncertain links, participate
-in the directed ancestry check. A direct self-parent or a longer directed
-ancestor cycle fails. Undirected graph cycles are not the test: they can occur
-in valid reconnecting family ancestry. Identical known parent-child links are
-rejected even when their row IDs differ. Separate source references should
-support the same relationship instead of duplicating it.
+## Canonical model and compatibility
 
-An optional `unionId` must refer to a declared union. Its parent must be a
-member, and the attributed child cannot be a member of that union. These are
-v0 grouping rules, not an inference that every union has children or that every
-union member contributed genetically.
+The [JSON schema](../schema/pedigree.schema.json) uses closed objects. The
+[validator](../src/pedigree.mjs) additionally checks typed references, global
+identity uniqueness, observation consistency and directed ancestry. Structural
+schema validity alone does not establish those cross-record properties.
 
-The graph check does not calculate kinship, detect whether a supplied
-consanguinity statement is true, infer inheritance patterns, fill phenotypes,
-infer carrier states or calculate reproductive risks. It does not resolve
-contradictory evidence into a clinical conclusion.
+| Entity or field | Meaning |
+| --- | --- |
+| Root `id`, `schemaVersion`, `kind`, `notationProfile` | Stable document identity and explicit contract selection |
+| `dataClassification` | Must be `synthetic`; arbitrary content is not verified or anonymised |
+| `sources` | Local synthetic source identities and labels; no source is fetched |
+| `persons[].id` | Stable identity independent of label, display symbol and findings |
+| `displaySymbol` | Explicit square/circle/diamond choice; no identity or reproductive role is inferred |
+| `gender`, `sexAssignedAtBirth` | Separate optional observations with their own state, value and source references |
+| Observation `value` | Required for `reported`; prohibited for `unknown` and `not-recorded` |
+| `lifeStatus` | Optional supplied state; absence does not assert living status |
+| `findings` | Labelled observations with independent IDs, state and source references |
+| `probandId`, `consultandId` | Explicit references; the roles can refer to the same person |
+| Person `birthOrder` | Supplied relative rank within a complete explicit genetic sibship; no date or age is inferred |
+| `unions` | Explicit pair of people with supplied certainty; no marriage or parentage inference |
+| Union `consanguinity` | Optional sourced observation, never calculated from the ancestry graph |
+| `parentages` | Directed genetic relationships, each with identity, certainty and source references |
+| Parentage `unionId` | Optional association with a declared union whose members include that parent |
+| Parentage `parentId: null` | One unidentified parent slot; distinct rows remain distinct slots |
+| `shadingFinding` | Exact selected finding label; duplicate matching findings within a person are ambiguous and rejected |
+| `accessibilityTitle`, `description` | Optional supplied metadata, preserved as text |
+
+Schema 0.1.0 continues to accept its original fields. The 0.2.0-only fields are
+`consultandId`, `shadingFinding`, `accessibilityTitle`, `description` and person
+`birthOrder`. The validator rejects these fields on a document still declaring
+0.1.0. It does not mutate, migrate or normalise the input. The parser produces
+0.2.0 directly; changing a valid legacy object's version to 0.2.0 is an explicit
+caller action when new fields are added.
+
+IDs share one namespace across the root, sources, persons, unions, parentages
+and findings. IDs begin with a letter, contain only letters, digits, underscores
+or hyphens, and are at most 64 characters. Titles and labels are at most 512
+Unicode code points. Text must contain XML 1.0-compatible characters; valid
+international text, tabs and escaped line breaks are retained. Invalid controls
+and lone surrogates fail rather than being silently dropped during rendering.
+
+The JSON API accepts already-decoded data. It cannot detect duplicate property
+names discarded by an external JSON decoder. The supplied `.mmd` parser checks
+its own duplicate declarations and attributes before constructing the model.
+
+## Relationships, ordering and missingness
+
+The supported subset has at most two declared genetic-parent slots per child.
+That is an implementation boundary, not a universal biological assertion.
+Multiple unions and consanguineous reconnection are permitted. An omitted
+relationship remains omitted, and no implicit second parent is created.
+
+All identified parentage, including uncertain relationships, participates in the
+directed ancestry check. Self-parentage and longer directed ancestor cycles
+fail. Valid family reconnections can have undirected cycles and remain accepted.
+The same identified parent-child edge cannot be repeated under different IDs;
+multiple source references can support its single explicit record.
+
+A parentage `unionId` must name an existing union containing its specified parent.
+The child cannot also be a member of that union. A shared union descent junction
+is appropriate only when both explicit parents are members of the same supplied
+union and both parentage records identify it. Partial parentage, different union
+associations and unknown slots retain their individual origins. The renderer
+never manufactures another partnership or another member's genetic contribution.
+
+Generation rows are a layout of supplied ancestry. They are not dates, ages or
+an assertion that partners have the same age. The layout aligns partners when
+ancestry permits it and routes intergenerational associations explicitly.
+
+Supplied birth order constrains relative horizontal order within the same
+complete set of two identified genetic parents. Duplicate ranks within that set
+fail. Half siblings, unknown-parent slots and a shared union alone do not
+establish that complete set, so their ranks are not required to be globally
+unique. An unspecified rank is disclosed; declaration order is not presented as
+known birth chronology.
+
+A selected finding controls fill independently of symbol choice and roles.
+`present` is filled; absent, uncertain, unknown and not-recorded states remain
+separate in markers, visible labels and the legend. A finding for a different
+condition cannot fill the selected condition. With no selected finding, open
+symbols make no unaffected-status claim.
+
+The full reading alternative retains all supplied findings, identity
+observations, source references, parentage certainty, unknown slots and union
+associations. The SVG also embeds the canonical source model and profile
+identity. Exported SVG is therefore subject to the same synthetic-data boundary
+as the source, including hidden metadata and accessibility text.
+
+## Runtime and output
+
+The public APIs are exported from [src/index.mjs](../src/index.mjs):
+
+- `parsePedigree(text)` returns canonical 0.2.0 data or a `PedigreeSyntaxError`.
+- `validatePedigree(document)` returns deterministic JSON-pointer diagnostics.
+- `layoutPedigree(document)` returns plain serialisable geometry after validation.
+- `renderPedigree(document, { theme, id })` returns SVG using the runtime's checked writer.
+- `registerClinicalDiagrams(mermaid)` registers the optional native v13 plugin.
+- `renderStandalonePedigree(mermaid, id, source, theme)` applies the supplied
+  host policy and calls actual `mermaid.parse` and `mermaid.render`.
+
+The native v13 plugin separates parse, layout and render and has no shared
+mutable diagram database. Its retained models and interleaved renders can be
+checked independently. The old v12 database contract is not used or claimed as
+v13 compatibility evidence.
+
+The supplied themes are `default` and `dark`. The standalone host rejects YAML
+frontmatter and configuration directives before runtime preprocessing, validates
+SVG IDs and inspects generated output through the exact runtime's inert SVG
+checker. It permits no linked images, links, animation or external artwork. Raw
+plugin registration leaves host configuration policy with the embedding host.
+The CLI refuses to overwrite existing files.
 
 ## Bounds and unsupported features
 
-The fixed maximums are 200 persons, 200 unions, 400 parentage rows, 200 sources,
-32 findings per person and 16 source references per statement. These are
-engineering limits for the initial contract, not clinical limits on a family.
-Exceeding a bound fails explicitly. There is no truncation or silent coercion.
+| Boundary | Maximum |
+| --- | ---: |
+| People | 200 |
+| Unions | 200 |
+| Parentage records | 400 |
+| Sources | 200 |
+| Findings per person | 32 |
+| Source references per statement | 16 |
+| Text source | 100,000 UTF-16 code units |
+| Source lines | 1,200 |
+| One source line | 8,192 UTF-16 code units |
+| Canonical JSON rendering input | 1,048,576 UTF-16 code units after JSON serialisation |
 
-The following require a later version and are explicitly not implemented:
+The limits fail explicitly; the implementation does not truncate records. The
+following require later source-linked contracts and acceptance cases:
 
 - Twins, zygosity and multiple-birth grouping.
-- Adoption, fostering, social parentage and psychosocial genogram relationships.
+- Adoption, fostering, social parentage and psychosocial genograms.
 - Assisted reproduction, donor gametes, egg contribution and gestational carriage.
 - Pregnancy, pregnancy loss and ectopic-pregnancy annotations.
 - More than two genetic-parent slots, alternative parentage hypotheses and
   time-varying union episodes.
-- Carrier-specific symbols, molecular variants and genotype-specific notation.
-- Date, age, birth-order and generation-layout rules.
-- Standards-qualified symbol placement, legend generation and reading alternatives.
-- Mermaid text grammar, editor support, layout, SVG/terminal rendering and registration.
-- Clinical inference, risk calculations, EHR ingestion and clinical-data admission.
+- Specialised carrier, presymptomatic, molecular and genotype notation.
+- Date and age semantics, inheritance, kinship and risk calculations.
+- Clinical data admission, EHR ingestion and lossless PED/Phenopackets interchange.
+- Full NSGC nomenclature conformance and clinical or operational qualification.
 
-Unsupported fields or relationship kinds fail rather than being reinterpreted
-as genetic parentage. Deferring a construct does not assert that the construct
-is medically invalid. In particular, this subset is not a complete pedigree
-or genogram notation implementation.
+Deferring a construct does not declare it medically invalid. Unsupported input
+fails instead of being drawn as an ordinary genetic family.
 
-## Independent fixtures and checks
+## Verification and acceptance
 
-The [fixture expectation manifest](../test/fixtures/expectations.json) contains
-manually authored valid/invalid outcomes and exact diagnostic paths. Its
-documents are supplied independently of the validator's output.
+The original [fixture manifest](../test/fixtures/expectations.json) retains its
+0.1.0 positive and negative cases. The
+[independent domain cases](../test/domain-cases.mjs) separately specify expected
+roles, relationships, ordering, shading and unsupported fields without deriving
+those expectations from implementation output. Parser tests exercise exact
+models, interleaved references, unknown slots, errors, duplicate declarations,
+Unicode, resource limits and independent repeated parsing.
 
-| Fixture | Expected behaviour |
-| --- | --- |
-| Basic family | Accept supplied identity observations and an uncertain finding without inference |
-| Multiple unions | Accept the same person in two unions with explicit children and uncertain links |
-| Consanguinity | Accept cousin ancestry reconnecting through shared grandparents; no directed ancestry cycle |
-| Explicit unknowns | Preserve uncertain identified parentage and a distinct unknown-parent slot |
-| Unknown reference | Reject the absent parent identity |
-| Duplicate ID | Reject distinct records that share a person ID |
-| Directed cycle | Reject a person becoming their own ancestor, including an uncertain link |
-| Unknown fields | Reject both an unsupported carrier field and renderer configuration |
+The package adds actual Mermaid 13 parse/render and retained-model checks, an
+export CLI, SVG semantic and geometry assertions, and a hosted browser matrix.
+Source inventory, local execution, hosted rendering, reviewed receiving and
+clinical qualification are different acceptance layers. Refer to the exact
+Conductor receipt and workflow run for executed results; these commands and
+source files alone do not prove a hosted pass.
 
-Tests also exercise wrong-type references, union-parent mismatches, missing and
-contradictory observation values, self-parentage, duplicate edges, a third
-parent slot, resource limits, unsupported reproductive/social fields,
-cross-record ID collisions, deterministic diagnostics and input immutability.
-The schema-vocabulary test fails if a new structural keyword is added without
-support in the fixed checker. That checker is not a general JSON Schema engine.
-
-## Acceptance boundary and next step
-
-Successful tests establish behaviour on these synthetic contracts. They do not
-prove clinical standard conformance, source truth, privacy, readable geometry,
-accessibility, Mermaid compatibility, hosted receiving or operational approval.
-The next step is a reviewed source-to-symbol rule table and layout contract
-against the full 2008/2022/2025 source baseline, followed by actual Mermaid 13
-integration and visual/semantic qualification. Those gates remain open.
+An end-to-end documented software subset can be complete while later notation
+extensions remain unsupported. Neither green engineering checks nor familiar
+symbols establish full professional-standard conformance, source truth,
+clinical validity or approval for real clinical records.
