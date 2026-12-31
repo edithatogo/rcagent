@@ -7,7 +7,7 @@ name = "safety-systems-workbench"
 version = "0.0.0"
 description = "Validation and orchestration harness for the Safety Systems Workbench"
 license = "Apache-2.0"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = []
 
 [project.optional-dependencies]
@@ -73,7 +73,7 @@ assurance = [
   "vulture==2.16",
 ]
 profile = [
-  "scalene==2.4.0 ; python_full_version != '3.11.0' and (sys_platform == 'darwin' or sys_platform == 'linux')",
+  "scalene==2.4.0 ; sys_platform == 'darwin' or sys_platform == 'linux'",
 ]
 
 decision-trials = [
@@ -107,6 +107,8 @@ show_missing = true
 skip_covered = true
 
 [tool.ruff]
+# Compatibility of source formatting is separate from the supported runtime.
+# Retain the established syntax/formatting profile until frozen inputs are requalified.
 target-version = "py311"
 line-length = 100
 extend-exclude = [
@@ -138,7 +140,7 @@ ignore = ["E501"] # long lines are governed by formatting intent, not CI failure
 
 [tool.basedpyright]
 include = ["tools", "tests", "adapters/blood_gas_evidence", "adapters/ctg_evidence", "adapters/cxr_evidence", "adapters/obs_chart_evidence", "adapters/spirometry_evidence"]
-pythonVersion = "3.11"
+pythonVersion = "3.14"
 pythonPlatform = "All"
 typeCheckingMode = "strict"
 reportExplicitAny = "error"

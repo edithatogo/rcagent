@@ -9,9 +9,15 @@ observations below to commits, source blobs and hosted jobs.
 
 The rcagent source baseline inspected for this review is
 `29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068`. This documentation continuation
-is based on master `2d15f86719b2380e748a62875e752c988450f5bf`, after
-[PR #352](https://github.com/edithatogo/rcagent/pull/352) merged; its clinical
-programme content and navigation are preserved.
+is based on master `7d2f68e162b38972aa862816eb709f7d34b00986`, after
+[PR #352](https://github.com/edithatogo/rcagent/pull/352) and
+[runtime-policy PR #354](https://github.com/edithatogo/rcagent/pull/354) merged.
+Their clinical programme, navigation and runtime-policy content are preserved.
+The previous documentation candidate `cefd9075292f6b4514637005bbcb6c127984c272`
+passed its own Quality and Mermaid workflows on base
+`2d15f86719b2380e748a62875e752c988450f5bf`; those successful results remain
+bound to that earlier source and do not qualify the new runtime base. This
+receiving-base reconciliation was performed on 1 January 2027 in Brisbane.
 This increment stays in Track 18's upstream documentation lane. It creates no
 new method implementation, changes no submodule ownership and does not alter the
 external Mermaid 12 package.
@@ -172,8 +178,9 @@ The selected replacement is
 the first merged revision whose README corrects both onboarding versions.
 At the inspected `29c4ad9` baseline, later changes to this package were the README
 and two change-analysis example files; moving the listing to that full master
-was unnecessary for this repair. The later PR #352 merge is the receiving base
-for this documentation, not a replacement for the qualified listing pin.
+was unnecessary for this repair. The later PR #352 and PR #354 merges are
+included in this documentation's receiving base. They do not replace the
+qualified listing pin.
 
 The published one-line listing refinement retains all twelve diagram names,
 the local build and explicit registration requirements, and the absence of an
