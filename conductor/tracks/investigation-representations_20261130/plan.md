@@ -291,3 +291,25 @@ operational acceptance tasks. Drawing a method does not close those leaves.
 IR07 consumes the D2/D3 contracts and the bounded narrative-linkage baseline
 from the [timeline study](../../research/cognitive-autopsy/timeline-study.md).
 
+
+## BPMN successor membership refinement — 1 January 2027
+
+- [x] Implement complete member lists, explicit uncertainty and invalid-state
+  diagnostics while retaining existing connection rules.
+- [x] Verify 329 focused tests, 73 workspace typecheck projects and scoped
+  static/structural checks; close the reproduced review findings.
+- [x] Publish the reviewed tree in
+  [fork PR #3](https://github.com/edithatogo/mermaid/pull/3), based on the existing
+  successor branch.
+- [ ] Obtain successful hosted qualification; CI remains pending, dependency
+  review passed, and inherited review/label workflows have startup failures.
+- [ ] Submit to the successor owner and obtain profile acceptance. GitHub
+  rejected the connected integration's upstream PR creation with HTTP 403.
+- [ ] Resolve the existing layout/first-party receiving decisions with the
+  successor owner. No competing port or full BPMN conformance is claimed.
+
+See the [bounded receipt](./bpmn-successor-refinement-20270101.md) and
+[machine evidence](./bpmn-successor-refinement-20270101.json). The rcagent
+receiving PR needs its own required checks before receiving is claimed.
+This increment does not alter T02, pedigree, clinical qualification, the
+workspace Gitlink or older acceptance records.

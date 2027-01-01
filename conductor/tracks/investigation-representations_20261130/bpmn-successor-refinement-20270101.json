@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "timezone": "Australia/Brisbane",
+  "scope": "BPMN successor explicit multiple-event message-membership refinement",
+  "state": "implemented_locally_verified_published_in_owner_fork_upstream_submission_blocked",
+  "source": {
+    "successor_repository": "akdkara/mermaid-bpmn",
+    "successor_branch": "feature/7699_bpmn-diagram",
+    "successor_base": "68735c78030b67558df8571f0ee45d884a07be7c",
+    "local_commit": "be7b95c11b03ba8019345c7fe24dfdfc27256053",
+    "published_repository": "edithatogo/mermaid",
+    "published_branch": "fix/bpmn-message-membership-20270101",
+    "published_commit": "0d033e02aeaac5fac2769a43eb5bbaab89993e4b",
+    "verified_local_and_published_tree": "13a9f224c097084279ecb904a2d2ee7090d5401b",
+    "files": {
+      ".changeset/bpmn-message-membership.md": "0f8f32e5fd56d32e03d6486a4402fc3525676a6f4cdf7d665389732c727ffe49",
+      "packages/diagram-bpmn/README.md": "e5cacbbfb3e18704fd61c27ba5376a8422ff596a515cf8c6602a3f0067c4a69e",
+      "packages/diagram-bpmn/src/model.ts": "017b1b99d240e0bf516cb819f6cf84b250a2c2fa69bc3f0fc696ed8e1042f88e",
+      "packages/diagram-bpmn/src/parser/membership.ts": "d4b7f1e819c00c2ee0f0a0d9e94316334b6f09fc43fb6f4e9e9ba9ed4c3f5112",
+      "packages/diagram-bpmn/src/parser/message-membership.spec.ts": "44809837d52f0250e5772f93c0b6010eb1de92a7920c73cc3c605178ccd78465",
+      "packages/diagram-bpmn/src/parser/parser.ts": "492c05e0b4d0f9f7183389440eee3aed42225b88be524a75d3c55e372f98bd9c",
+      "packages/diagram-bpmn/src/parser/placement.ts": "c55db84b8eddc93cae8cfe40d6ceaae75fbca806b2c2ff68142cfeba04221224",
+      "packages/diagram-bpmn/src/parser/rules.ts": "22d84b8832ea466f0b21ed802d5c2a1ad429ac426da774ecdff7482393e6c7ab"
+    },
+    "files_map_sha256": "b667f6822e0dcd454822362e9884ec8d8caa8af1bbc382df90bd64bd26fea012",
+    "digest_definition": "SHA256 of compact JSON files map sorted by path; not the hash of this manifest file",
+    "fork_review_pr": "https://github.com/edithatogo/mermaid/pull/3",
+    "fork_review_base": "review/bpmn-successor-base-20270101",
+    "fork_review_state_at_checkpoint": "open_draft"
+  },
+  "contract": {
+    "entry_point": "@mermaid-js/diagram-bpmn/language:parseBpmn",
+    "option": "multipleEventTriggers",
+    "model_field": "triggerMembers",
+    "supported_members": [
+      "message",
+      "timer",
+      "conditional",
+      "signal",
+      "error",
+      "escalation"
+    ],
+    "complete_list_required_when_supplied": true,
+    "minimum_definition_count": 2,
+    "repeated_kinds_allowed": true,
+    "caller_arrays_copied": true,
+    "six_cases": [
+      "Explicit message events retain accepted sending/receiving roles.",
+      "Complete multiple membership containing message is accepted for the correct role.",
+      "Complete multiple membership without message is rejected with BPMN_CONNECTION.",
+      "Unspecified membership retains bare syntax with a ranged BPMN_INCOMPLETE warning.",
+      "Incorrect sending/receiving roles remain errors regardless of membership.",
+      "Plain events remain invalid message endpoints."
+    ],
+    "additional_guards": [
+      "map/list shape",
+      "known event id",
+      "multiple-event element kind",
+      "member kind",
+      "event position",
+      "event placement",
+      "pool and non-event endpoint rules"
+    ],
+    "profile_status": "proposed_for_successor_owner_acceptance",
+    "not_supported": [
+      "diagram grammar for members",
+      "front-matter member option",
+      "automatic member supply by ordinary rendering",
+      "EventDefinition identities or payloads",
+      "compound link/cancel/terminate/compensation behavior",
+      "full BPMN execution or conformance"
+    ],
+    "standard": "https://www.omg.org/spec/BPMN/2.0.2/PDF",
+    "sections": "10.5.1\u201310.5.5"
+  },
+  "validation": {
+    "node": "26.15.1",
+    "pnpm": "12.26.0",
+    "focused": {
+      "command": "pnpm exec vitest run packages/diagram-bpmn packages/conformance/src/bpmn",
+      "passed": 329,
+      "failed": 0,
+      "skipped": 0,
+      "package_passed": 220,
+      "conformance_passed": 109,
+      "new_membership_cases": 78,
+      "log": "verified-source-tests.log"
+    },
+    "package_typecheck": {
+      "command": "pnpm exec tsc --noEmit -p packages/diagram-bpmn/tsconfig.json",
+      "exit_code": 0,
+      "log": "types-package-final.log"
+    },
+    "workspace_typecheck": {
+      "command": "MERMAID_TYPECHECK_LANES=1 NODE_OPTIONS=--max-old-space-size=3072 node --import tsx tools/workspace/typecheck-cli.ts",
+      "exit_code": 0,
+      "passed_projects": 73,
+      "total_projects": 73,
+      "seconds": 238.3,
+      "log": "types-workspace-corrected.log",
+      "provenance": "Corrected production source; final type-only inline return annotation also passed the final package TypeScript check."
+    },
+    "other_passed": [
+      "scoped ESLint",
+      "changed-file Prettier",
+      "normal pre-commit hooks",
+      "workspace spelling",
+      "Knip",
+      "dependency check",
+      "license check",
+      "pre-push structural audit against successor base"
+    ],
+    "generated_checks": {
+      "passed_components": 10,
+      "entry_points_unchanged": true,
+      "launch": "node --import tsx instead of the tsx CLI Unix IPC wrapper",
+      "results": "generated-direct-results.json",
+      "targeted_golden_passed": 1,
+      "targeted_golden_filtered_skips": 1077,
+      "whole_golden_suite_claimed": false,
+      "provenance": "Executed before the final diagnostic correction; generator, schema, grammar and manifest inputs are unchanged."
+    },
+    "preserved_attempts": [
+      {
+        "log": "invalid-membership-red.log",
+        "result": "15 failed and 2 passed with 61 deliberately filtered skips before the automated-review correction; final full run has no skips"
+      },
+      {
+        "log": "structural-audit-corrected-failed-detail.log",
+        "result": "private named return type in helper signature; fixed with an inline structural annotation; structural-audit-final.log passed"
+      },
+      {
+        "log": "membership-red.log",
+        "result": "30 failed and 25 passed against original production source"
+      },
+      {
+        "log": "map-shape-red.log",
+        "result": "3 failed and 58 passed before map-shape guard; ambiguous empty-array row title later clarified with explicit object fixtures"
+      },
+      {
+        "log": "scoped-lint.log",
+        "result": "four type-safety findings fixed before final successful lint"
+      },
+      {
+        "log": "static-first.log",
+        "result": "tsx CLI Unix IPC EPERM; complete pnpm check:static wrapper not claimed as passed"
+      },
+      {
+        "log": "generated.log",
+        "result": "nested tsx CLI launch failures; component checks subsequently passed using the same entry points"
+      },
+      {
+        "log": "full-typecheck.log",
+        "result": "17 of 73 projects failed after worker SIGKILLs; no specific cause or positive typecheck result is inferred from this attempt"
+      },
+      {
+        "log": "full-typecheck-two-workers.log",
+        "result": "interrupted exit 130 to apply the map-shape refinement"
+      },
+      {
+        "log": "install-retry.log",
+        "result": "unsupported pnpm flag; the original frozen install subsequently succeeded"
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "artifact": "acceptance-review.json",
+      "sha256": "efb7e3c0f9c4fae2f2eda009cf7ae3ae332c1de1614f0ecdbf8a35489b6be616",
+      "role": "acceptance_and_correctness",
+      "reviewer": "/root",
+      "verdict": "approve_bounded_source_subject_to_hosted_and_owner_receiving",
+      "input_local_commit": "be7b95c11b03ba8019345c7fe24dfdfc27256053",
+      "input_tree": "13a9f224c097084279ecb904a2d2ee7090d5401b",
+      "unresolved_source_blockers": 0,
+      "disposition": "Invalid-state diagnostic correction and final type annotation reviewed; source findings resolved. Full superseding and historical artifacts are retained in the delivery evidence archive.",
+      "limitations": "Shared model/context; model backend revision not exposed. The evidence reviewer authored 72 new tests; root authored six. Agent agreement is not human independence or maintainer approval."
+    },
+    {
+      "artifact": "evidence-review.json",
+      "sha256": "3bfa203f7a69e6fed9e85074a2e6fb8494697c14ea796758c9820a34c304d0d8",
+      "role": "BPMN evidence integrity after invalid-membership correction",
+      "reviewer": "/root/bowtie_merge_readiness",
+      "verdict": "approve_bounded_corrected_source_evidence",
+      "input_local_commit": "be7b95c11b03ba8019345c7fe24dfdfc27256053",
+      "input_tree": "13a9f224c097084279ecb904a2d2ee7090d5401b",
+      "unresolved_source_blockers": 0,
+      "disposition": "Invalid-state diagnostic correction and final type annotation reviewed; source findings resolved. Full superseding and historical artifacts are retained in the delivery evidence archive.",
+      "limitations": "Shared model/context; model backend revision not exposed. The evidence reviewer authored 72 new tests; root authored six. Agent agreement is not human independence or maintainer approval."
+    },
+    {
+      "artifact": "scope-review.json",
+      "sha256": "aa1b6a055cc4428603b3172d5f3d1ac438eb01a7dcd51c6e1e725dba486b99bd",
+      "role": "scope_safety_privacy",
+      "reviewer": "/root/bpmn_receiving_review",
+      "verdict": "approve_corrected_bounded_source_with_receiving_gates_open",
+      "input_local_commit": "be7b95c11b03ba8019345c7fe24dfdfc27256053",
+      "input_tree": "13a9f224c097084279ecb904a2d2ee7090d5401b",
+      "unresolved_source_blockers": 0,
+      "disposition": "Invalid-state diagnostic correction and final type annotation reviewed; source findings resolved. Full superseding and historical artifacts are retained in the delivery evidence archive.",
+      "limitations": "Shared model/context; model backend revision not exposed. The evidence reviewer authored 72 new tests; root authored six. Agent agreement is not human independence or maintainer approval."
+    }
+  ],
+  "review_correction": {
+    "finding": "https://github.com/edithatogo/mermaid/pull/3#discussion_r5116622821",
+    "status": "resolved_in_final_source",
+    "change": "Invalid declarations remain distinct from absent membership, never bind authoritative members and do not produce derivative membership diagnostics. Independent role, pool and non-event errors remain active.",
+    "regressions": 17,
+    "initial_agent_approvals": "superseded; preserved with the failed tests and later dispositions",
+    "final_roles": "root acceptance, bowtie_merge_readiness evidence integrity, bpmn_receiving_review scope/safety/privacy",
+    "authorship": "bpmn_contract_review authored the diagnostic correction; evidence reviewer authored 72 new tests and root authored 6. Shared context/model limitations remain."
+  },
+  "publication": {
+    "upstream_issue": "https://github.com/mermaid-js/mermaid/issues/9252",
+    "intended_target": "akdkara/mermaid-bpmn:feature/7699_bpmn-diagram",
+    "successor_pr_created": false,
+    "successor_pr_attempt": {
+      "http_status": 403,
+      "message": "Resource not accessible by integration"
+    },
+    "owner_fork_pr": "https://github.com/edithatogo/mermaid/pull/3",
+    "hosted_at_checkpoint": [
+      {
+        "name": "Dependency Review",
+        "run_id": 53142398776,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/53142398776",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "0d033e02aeaac5fac2769a43eb5bbaab89993e4b"
+      },
+      {
+        "name": "CI",
+        "run_id": 53142398708,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/53142398708",
+        "status": "pending",
+        "conclusion": null,
+        "head_sha": "0d033e02aeaac5fac2769a43eb5bbaab89993e4b"
+      },
+      {
+        "name": "Review PR",
+        "run_id": 53142395985,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/53142395985",
+        "status": "completed",
+        "conclusion": "startup_failure",
+        "head_sha": "0d033e02aeaac5fac2769a43eb5bbaab89993e4b"
+      },
+      {
+        "name": "Apply labels to PR",
+        "run_id": 53142397053,
+        "url": "https://github.com/edithatogo/mermaid/actions/runs/53142397053",
+        "status": "completed",
+        "conclusion": "startup_failure",
+        "head_sha": "0d033e02aeaac5fac2769a43eb5bbaab89993e4b"
+      }
+    ],
+    "maintainer_profile_acceptance": "pending",
+    "layout_and_first_party_receiving": "pending_existing_owner_decisions",
+    "historical_filipsajdak_pr3": "closed_unmerged_unchanged"
+  },
+  "rcagent": {
+    "inspected_base": "08c1b2e75975dd1f8f7154cbbd37fb6b942af1a9",
+    "branch": "docs/bpmn-successor-refinement-20270101",
+    "scope": "Five documentation files only; no runtime, workflow, submodule, clinical/pedigree or T02 changes.",
+    "receiving": "This is a prepublication checkpoint; actual required checks and receiving are tracked on the receiving PR and final delivery receipt."
+  }
+}
