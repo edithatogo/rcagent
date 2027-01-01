@@ -17,9 +17,9 @@ from tools.timeline_analysis import (
     analyse_timeline_attempts,
     paired_family_summary,
     summarise_resources,
-    summarise_resources_by_arm,
 )
 from tools.timeline_comparison import compare_timeline_attempts
+from tools.timeline_resource_summary import summarise_resources_by_arm
 
 ROOT = Path(__file__).parents[1]
 ERROR = "invalid timeline analysis input"
