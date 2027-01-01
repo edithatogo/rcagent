@@ -22,7 +22,7 @@ checks, failed attempts, review artifacts and publication state. Earlier
 
 ## Implemented behavior
 
-`parseBpmn` accepts a complete `multipleEventTriggers` map keyed by event id.
+`parseBpmn` accepts a `multipleEventTriggers` map of complete member lists keyed by event id.
 Valid lists are copied into the model as `triggerMembers`.
 
 | Endpoint case | Result |
@@ -107,7 +107,7 @@ available alongside successful reruns. No failed attempt is rewritten as a pass.
 
 Hosted qualification of the final source remains pending. Current runs are:
 
-- [Dependency Review](https://github.com/edithatogo/mermaid/actions/runs/53142398776): `queued`.
+- [Dependency Review](https://github.com/edithatogo/mermaid/actions/runs/53142398776): `success`.
 - [CI](https://github.com/edithatogo/mermaid/actions/runs/53142398708): `pending`.
 - [Review PR](https://github.com/edithatogo/mermaid/actions/runs/53142395985): `startup_failure`.
 - [Apply labels to PR](https://github.com/edithatogo/mermaid/actions/runs/53142397053): `startup_failure`.

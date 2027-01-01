@@ -297,8 +297,8 @@ from the [timeline study](../../research/cognitive-autopsy/timeline-study.md).
 - [x] Publish the reviewed tree in
   [fork PR #3](https://github.com/edithatogo/mermaid/pull/3), based on the existing
   successor branch.
-- [ ] Obtain successful hosted qualification; current CI/dependency review are
-  pending and inherited review/label workflows have startup failures.
+- [ ] Obtain successful hosted qualification; CI remains pending, dependency
+  review passed, and inherited review/label workflows have startup failures.
 - [ ] Submit to the successor owner and obtain profile acceptance. GitHub
   rejected the connected integration's upstream PR creation with HTTP 403.
 - [ ] Resolve the existing layout/first-party receiving decisions with the
