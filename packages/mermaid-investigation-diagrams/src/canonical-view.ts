@@ -136,6 +136,59 @@ function validateIshikawaSource(source: string): void {
   }
 }
 
+const DIRECTIVE_ESCAPE = new Set(['"', '\\', '/', 'b', 'f', 'n', 'r', 't']);
+const HEX_DIGIT = /^[0-9a-fA-F]$/u;
+
+/** Replace complete single-line quoted strings with `""` in O(n) time without regex backtracking. */
+function maskQuotedStrings(source: string, allowEscapes: boolean): string {
+  const parts: string[] = [];
+  let cursor = 0;
+  let i = 0;
+  while (i < source.length) {
+    if (source[i] !== '"') {
+      i++;
+      continue;
+    }
+    let j = i + 1;
+    let closed = false;
+    while (j < source.length) {
+      const ch = source[j]!;
+      if (ch === '\r' || ch === '\n') break;
+      if (ch === '"') {
+        closed = true;
+        j++;
+        break;
+      }
+      if (allowEscapes && ch === '\\') {
+        const next = source[j + 1];
+        if (!next) break;
+        if (DIRECTIVE_ESCAPE.has(next)) {
+          j += 2;
+          continue;
+        }
+        if (next === 'u' && j + 5 < source.length) {
+          const hex = source.slice(j + 2, j + 6);
+          if ([...hex].every(c => HEX_DIGIT.test(c))) {
+            j += 6;
+            continue;
+          }
+        }
+        break;
+      }
+      j++;
+    }
+    if (closed) {
+      parts.push(source.slice(cursor, i), '""');
+      cursor = j;
+      i = j;
+    } else {
+      i++;
+    }
+  }
+  parts.push(source.slice(cursor));
+  return parts.join('');
+}
+
 /** Admit bounded generated native presentations or an existing registered extension. */
 export function canonicalSourceKind(source: string): 'flowchart' | 'ishikawa' | 'extension' {
   if (!isXmlText(source) || new TextEncoder().encode(source).length > LIMITS.sourceBytes ||
@@ -148,9 +201,12 @@ export function canonicalSourceKind(source: string): 'flowchart' | 'ishikawa' | 
   // Literal labels are not directives. Native line grammar remains exact;
   // registered extensions retain their existing JSON-string parser/validators.
   // Only complete quoted strings are masked for this directive-word check.
-  const directiveSource = nativeFlowchart ? source.replace(/"[^"\r\n]*"/gu, '""')
-    : registeredExtension ? source.replace(/"(?:[^"\\\r\n]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/gu, '""') : source;
-  if (/(?:^|[\n;])\s*(?:click|style|classDef|class|linkStyle)\b/iu.test(directiveSource) ||
+  const directiveSource = nativeFlowchart ? maskQuotedStrings(source, false)
+    : registeredExtension ? maskQuotedStrings(source, true) : source;
+  const hasDirective = directiveSource
+    .split(/[\n;]/u)
+    .some(segment => /^(?:click|style|classDef|class|linkStyle)\b/iu.test(segment.trimStart()));
+  if (hasDirective ||
       /@\s*\{|<\/?[A-Za-z!]|\x60|!\[/u.test(source)) fail('active or styled source is unsupported');
   if (nativeFlowchart) {
     const statements = source.split(/\r?\n/u).map(line => line.trim()).filter(line => line && !line.startsWith('%%')).slice(1);
