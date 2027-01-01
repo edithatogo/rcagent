@@ -3,14 +3,14 @@ import { assertInert } from '@mermaid-js/core/svg';
 import { parsePedigree } from './parser.mjs';
 
 /** Reject host configuration before Mermaid can consume it. */
-export function assertStandalonePedigreeSource(source) {
+export function assertStandalonePedigreeSource(source, { admission } = {}) {
   if (typeof source !== 'string' || new TextEncoder().encode(source).length > 262144) {
     throw new Error('Invalid or oversized standalone pedigree source');
   }
   if (/%%\s*\{/u.test(source) || /^\s*---(?:\s|$)/mu.test(source)) {
     throw new Error('Standalone pedigree source configuration/frontmatter is unsupported');
   }
-  return parsePedigree(source);
+  return parsePedigree(source, { admission, operation: 'parse' });
 }
 
 /** Use the exact runtime's checked SVG parser, with the host's narrower resource scope. */
@@ -23,8 +23,8 @@ export function assertStandaloneSvg(svg) {
 }
 
 /** The supplied host owns this Mermaid instance and its fixed theme. */
-export async function renderStandalonePedigree(mermaid, id, source, theme = 'default') {
-  const document = assertStandalonePedigreeSource(source);
+export async function renderStandalonePedigree(mermaid, id, source, theme = 'default', { admission } = {}) {
+  const document = assertStandalonePedigreeSource(source, { admission });
   if (typeof id !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,127}$/u.test(id) || !['default', 'dark'].includes(theme)) {
     throw new Error('Invalid standalone pedigree ID or theme');
   }
