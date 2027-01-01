@@ -11,8 +11,9 @@ are implemented with checked mappings and loss reports. The clinical host-policy
 interface defaults to denial; no actual clinical-data use is authorised here.
 
 The [current completion receipt](./pedigree-expansion-20270101.md) records 345 local
-tests, 24 native SVGs, strict types and three-role source review. Exact-head hosted
-browser qualification and protected receiving remain separate gates. The dated
+and hosted Node tests, 24 native SVGs, strict types and three-role source review.
+The exact source passed 135 single-attempt hosted browser cases and all required
+repository checks. PR #371 is received at `98ae29d3aba2283d9e872581bedda91be09643d5`. The dated
 0.2 and foundation statements below are historical; they do not describe current
 0.3 feature availability. Other medical/anatomical leaves keep their existing
 programme ownership and status.

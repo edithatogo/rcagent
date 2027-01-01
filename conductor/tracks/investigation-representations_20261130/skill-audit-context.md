@@ -1,15 +1,17 @@
 # Mermaid skill integration context
 
-## Current pedigree expansion — 1 January 2027
+## Completed pedigree expansion — 1 January 2027
 
 The owner requested completion of CM01.5. Read the
 [current expansion receipt](./pedigree-expansion-20270101.md), schema 0.3 grammar,
 symbol profile and interchange/admission contract. The expanded package now has
 independent original cases for multiple births, adoption, gestation/donation,
 pregnancy outcomes, condition partitions, molecular strings, dates, relationship
-history and alternative parentage. Local qualification passes 345 Node tests,
-including 12 examples rendered in both themes; hosted browser and protected
-receiving evidence must be established separately on the exact published source.
+history and alternative parentage. Local and hosted qualification pass 345 Node
+tests and 12 examples rendered in both themes. The exact published source also
+passes 135 single-attempt hosted browser cases with zero skips or flakiness.
+PR #371 is received at `98ae29d3aba2283d9e872581bedda91be09643d5`; the current receipt
+records the separately observed source, hosted checkout and receiving identities.
 
 Preserve strict 0.1/0.2 compatibility, 90/85/95 coverage floors, source-bound
 receipts and default-denied clinical admission. Reduced-format exports require

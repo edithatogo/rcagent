@@ -89,9 +89,44 @@ verified all five repairs through eight additional functional probes; the
 [standards reviewer](./pedigree-expansion-evidence-20270101/pedigree-domain-review-refreshed-20270101.md)
 passed 12 refreshed probes. Initial findings remain preserved. These independent
 probes are separate from the 345 package-test count.
-The browser inventory has 135 cases; inventory is not execution evidence.
+The initial browser inventory has 135 cases; its separately observed hosted
+execution and receiving evidence are recorded below.
 
 The only post-review contract change replaces two pending source-review labels
 with the completed independent-review state. The standards addendum inspects
 these exact two strings and binds the final contract hash. It makes no hosted,
-clinical or release claim. Hosted exact-head checks and receiving remain next.
+clinical or release claim. Hosted exact-head checks and receiving subsequently
+passed, as recorded below.
+
+## Final hosted qualification and receiving
+
+PR #371 is merged at `98ae29d3aba2283d9e872581bedda91be09643d5` on `2027-01-01T13:32:17Z`.
+The [receiving receipt](./pedigree-expansion-evidence-20270101/receiving.json)
+records the actual merge and all 27 completed checks: 25 successful and 2
+conditional study skips, with none pending or failed. Those unrelated conditional
+skips are separate from the pedigree suites, which have zero skipped cases.
+
+- Source: `433141f674684830829df68babfa51947b5d76d3`.
+- Source and hosted checkout tree: `99d6dcb7de94582b5427f4c921e7c91cbeb4af39`.
+- Hosted checkout: `fc09814d463f10817fd0b626dab011c51346fb74`.
+- Receiving tree exactly matches that tested tree.
+- [Mermaid run 53141895529](https://github.com/edithatogo/rcagent/actions/runs/53141895529):
+  345 Node tests, 24 native SVG renders and 135 single-attempt Chromium cases,
+  with zero pedigree skips, unexpected outcomes, flakiness or render warnings.
+- The existing v12 package also passed 693 Node and 519 browser cases.
+- [Quality run 53141895553](https://github.com/edithatogo/rcagent/actions/runs/53141895553):
+  Python 3.14, Python 3.15.2, macOS, Windows and the complete combined coverage
+  gate passed, with the unchanged mutation, privacy, dependency and source checks.
+
+The [hosted receipt](./pedigree-expansion-evidence-20270101/hosted-qualification.json)
+binds both original artifact IDs and ZIP digests. All 30 rendering-source files
+and all 24 output hashes were verified from the original native artifact.
+The browser summary retains all 135 actual case identities and their single
+passed attempts; an inventory count is not substituted for execution.
+
+The same existing rcagent #162 and upstream umbrella #8839 issue sections were
+updated and their exact bodies read back. Their before/after hashes and update
+times are in the receiving receipt; earlier issue content remains preserved.
+CM01.5 is complete for the declared 0.3 software profile. Clinical validation,
+patient-data deployment, registry release, full PED/MAP or full Phenopacket
+exchange and upstream Mermaid acceptance are separate from this completion.
