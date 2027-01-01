@@ -165,3 +165,5 @@ TC04/TC06 retain empirical limits. TC05 still lacks an approved no-cost endpoint
 and configuration. Material-error and correction-burden adjudication, explicit
 source retraction and held-out clinical acceptance remain unavailable. Other
 agents own integration, merging and branch pruning.
+
+- Software/contract increment (TC06/#227): `summarise_resources_by_arm()` in `tools/timeline_analysis.py` groups supplied resource observations by `arm_id` with global `measurement_id` uniqueness, single-scope enforcement, unsummed peak RSS, complete failure-state denominators, permutation invariance, and a deterministic `summary_fingerprint`. Synthetic software tests only; empirical/device/clinical qualification remains open (`TC06` stays `[~]`).
