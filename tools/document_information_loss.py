@@ -13,9 +13,19 @@ from tools import faw08_d1_extraction as d1
 from tools import timeline_linkage
 from tools.evidence_core import canonical_bytes, fingerprint
 from tools.faw07_d0_demo import MAX_SOURCE_BYTES
-from tools.json_shapes import JsonObject, is_array, require_object
+from tools.json_shapes import JsonObject, is_array, is_object, require_object
 
 ERROR = "invalid synthetic document comparison"
+EXTRACTION_STATUSES = ("completed", "missing", "failed", "truncated", "unsupported")
+DOWNSTREAM_STATUSES = ("not_attempted", "empty_text", "parsed", "rejected")
+CHRONOLOGY_STATUSES = (
+    "not_requested",
+    "scored",
+    "reference_identity_ambiguous",
+    "derived_identity_ambiguous",
+    "derived_unavailable",
+    "no_reference_pairs",
+)
 FEATURES = (
     "date",
     "clock",
@@ -333,3 +343,172 @@ def compare_document_text(
     }
     result["result_fingerprint"] = fingerprint(result)
     return result
+
+
+def _nonneg_int(value: object) -> int:
+    if type(value) is not int or value < 0:
+        raise ValueError(ERROR)
+    return value
+
+
+def _receipt(value: object) -> JsonObject:
+    if not is_object(value) or type(value) is not dict:
+        raise ValueError(ERROR)
+    row = value
+    if (
+        row.get("schema_version") != "document-information-loss-1.0"
+        or row.get("privacy_mode") != "generated-synthetic-only"
+        or row.get("clinical_accuracy_established") is not False
+    ):
+        raise ValueError(ERROR)
+    expected_fp = row.get("result_fingerprint")
+    if type(expected_fp) is not str:
+        raise ValueError(ERROR)
+    body = {key: item for key, item in row.items() if key != "result_fingerprint"}
+    if fingerprint(body) != expected_fp:
+        raise ValueError(ERROR)
+    case_id = row.get("case_id")
+    if type(case_id) is not str or not case_id or len(case_id.encode("utf-8")) > 128:
+        raise ValueError(ERROR)
+    if (
+        row.get("extraction_status") not in EXTRACTION_STATUSES
+        or row.get("downstream_status") not in DOWNSTREAM_STATUSES
+    ):
+        raise ValueError(ERROR)
+    return row
+
+
+def summarise_document_loss(receipts: object) -> JsonObject:
+    """Aggregate fingerprinted document-information-loss receipts without dropping failures."""
+    if not is_array(receipts) or type(receipts) is not list or not receipts:
+        raise ValueError(ERROR)
+    seen_cases: set[str] = set()
+    extraction_counts: Counter[str] = Counter()
+    downstream_counts: Counter[str] = Counter()
+    chrono_counts: Counter[str] = Counter()
+    reason_counts: Counter[str] = Counter()
+    exact_matches = 0
+    exact_mismatches = 0
+    exact_unavailable = 0
+    order_preserved = 0
+    order_changed = 0
+    order_unavailable = 0
+    feature_totals: dict[str, dict[str, int]] = {
+        name: {"reference": 0, "derived": 0, "retained": 0, "lost": 0, "introduced": 0}
+        for name in FEATURES
+    }
+    chrono_ref = 0
+    chrono_retained = 0
+    chrono_lost = 0
+    chrono_unscorable = 0
+    chrono_introduced = 0
+    chrono_introduced_unavailable = 0
+    chrono_certainty_changes = 0
+
+    for item in receipts:
+        row = _receipt(item)
+        case_id = _string(row["case_id"])
+        if case_id in seen_cases:
+            raise ValueError(ERROR)
+        seen_cases.add(case_id)
+        extraction_counts[_string(row["extraction_status"])] += 1
+        downstream_counts[_string(row["downstream_status"])] += 1
+
+        fidelity = require_object(row.get("text_fidelity"), context="text_fidelity")
+        exact = fidelity.get("exact")
+        if exact is True:
+            exact_matches += 1
+        elif exact is False:
+            exact_mismatches += 1
+        elif exact is None:
+            exact_unavailable += 1
+        else:
+            raise ValueError(ERROR)
+
+        order = row.get("reading_order_preserved")
+        if order is True:
+            order_preserved += 1
+        elif order is False:
+            order_changed += 1
+        elif order is None:
+            order_unavailable += 1
+            reason = row.get("reading_order_unavailable_reason")
+            if type(reason) is not str or not reason:
+                raise ValueError(ERROR)
+            reason_counts[reason] += 1
+        else:
+            raise ValueError(ERROR)
+
+        features = require_object(row.get("features"), context="features")
+        if set(features) != set(FEATURES):
+            raise ValueError(ERROR)
+        for name in FEATURES:
+            entry = require_object(features[name], context=name)
+            totals = feature_totals[name]
+            for metric in ("reference", "derived", "retained", "lost", "introduced"):
+                totals[metric] += _nonneg_int(entry.get(metric))
+
+        chronology = require_object(row.get("chronology"), context="chronology")
+        c_status = chronology.get("status")
+        if type(c_status) is not str or c_status not in CHRONOLOGY_STATUSES:
+            raise ValueError(ERROR)
+        chrono_counts[c_status] += 1
+        if c_status != "not_requested":
+            chrono_ref += _nonneg_int(chronology.get("reference_pairs"))
+            chrono_retained += _nonneg_int(chronology.get("retained_pairs"))
+            chrono_lost += _nonneg_int(chronology.get("lost_pairs"))
+            chrono_unscorable += _nonneg_int(chronology.get("unscorable_pairs"))
+            chrono_certainty_changes += _nonneg_int(chronology.get("certainty_changes"))
+            introduced = chronology.get("introduced_pairs")
+            if introduced is None:
+                chrono_introduced_unavailable += 1
+            else:
+                chrono_introduced += _nonneg_int(introduced)
+
+    feature_summary: JsonObject = {
+        name: {
+            **totals,
+            "retention_fraction": (
+                totals["retained"] / totals["reference"] if totals["reference"] else None
+            ),
+        }
+        for name, totals in feature_totals.items()
+    }
+    summary: JsonObject = {
+        "schema_version": "document-information-loss-summary-1.0",
+        "privacy_mode": "generated-synthetic-only",
+        "cases": len(seen_cases),
+        "extraction_statuses": {
+            status: extraction_counts[status] for status in EXTRACTION_STATUSES
+        },
+        "downstream_statuses": {
+            status: downstream_counts[status] for status in DOWNSTREAM_STATUSES
+        },
+        "text_fidelity": {
+            "exact_matches": exact_matches,
+            "exact_mismatches": exact_mismatches,
+            "unavailable": exact_unavailable,
+        },
+        "reading_order": {
+            "preserved": order_preserved,
+            "changed": order_changed,
+            "unavailable": order_unavailable,
+            "unavailable_reasons": {key: reason_counts[key] for key in sorted(reason_counts)},
+        },
+        "features": feature_summary,
+        "chronology": {
+            "not_requested": chrono_counts["not_requested"],
+            "statuses": {status: chrono_counts[status] for status in CHRONOLOGY_STATUSES},
+            "reference_pairs": chrono_ref,
+            "retained_pairs": chrono_retained,
+            "lost_pairs": chrono_lost,
+            "unscorable_pairs": chrono_unscorable,
+            "introduced_pairs": chrono_introduced,
+            "introduced_pairs_unavailable_cases": chrono_introduced_unavailable,
+            "certainty_changes": chrono_certainty_changes,
+            "retention_fraction": chrono_retained / chrono_ref if chrono_ref else None,
+        },
+        "clinical_accuracy_established": False,
+    }
+    summary["summary_fingerprint"] = fingerprint(summary)
+    return summary

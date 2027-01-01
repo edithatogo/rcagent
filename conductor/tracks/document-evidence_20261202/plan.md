@@ -16,6 +16,7 @@ retain scientific, clinical, policy and operational authority.
 - [~] DE04: Admit layout/table/retrieval datasets and audit training/split overlap.
 - [ ] DE05: Measure 2B challenger, targeted Vision and visual retrieval only for residual errors.
 - [~] DE06: Measure ingestion-induced timeline loss and actual laptop/Actions resources.
+  **Bounded deterministic aggregator added:** `summarise_document_loss()` in `tools/document_information_loss.py` (`tests/test_document_information_loss.py`) replay-verifies `document-information-loss-1.0` receipt fingerprints, rejects duplicate `case_id` / tampered / invalid / clinical-claim receipts, preserves all extraction, downstream, reading-order, and chronology failure denominators with zero-denominator `None` fractions, and produces a permutation-invariant SHA-256 `summary_fingerprint`. Broader independent families, clinical-information validity, and target-device measurements remain open; DE06 stays `[~]`.
 
 ## 20 December implementation and measurement follow-through
 
