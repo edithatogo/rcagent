@@ -39,7 +39,14 @@ lane may work within the existing two-implementation-lane portfolio limit.
   required-check evidence. Clinical qualification remains separate.
 - [ ] CM01.5: explicit later contracts for twins, adoption, reproductive cases,
   richer findings and loss-reporting interchange; never imply full conformance.
-- [ ] CM02: typed CONSORT/PRISMA/cohort profiles using native flowchart and tables.
+- [~] CM02: bounded deterministic CONSORT/PRISMA/cohort-selection flow profile
+  contract validator (`tools/cohort_flow.py`) added enforcing distinct
+  population units, rejecting mixed-unit edges/exclusions, reconciling only
+  explicitly disjoint and exhaustive counts without mutating supplied values,
+  rendering native Mermaid `flowchart TD` plus an accessible companion Markdown
+  table, and emitting canonical SHA-256 digests (`tests/test_cohort_flow.py`).
+  No new renderer is added; browser SVG/layout review and clinical qualification
+  remain open.
 - [ ] CM03: clinical event/interval gap study against native timeline/Gantt and
   relative-time work; preserve accepted occurrence-window and clock semantics.
 - [ ] CM06/CM07: separate coronary arterial and LV polar-map feasibility fixtures,
