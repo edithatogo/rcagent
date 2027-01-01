@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-02",
+  "taskDigest": "d08e612b31b08a0966c842828a05671717572ee146adac41c1fe740103b67812",
+  "at": "2027-01-01T17:06:02.434177+00:00",
+  "status": "pass",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/manifest.json": "6ab4938fe68e4a83e36196622cecd60f8cae01f9149fc543cbedf050e6902f98"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "949cf4496201a8ec8ef0a210285a0a014ddd68bc01b8bd729cddc726b712523b"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-checks.ts": "949cf4496201a8ec8ef0a210285a0a014ddd68bc01b8bd729cddc726b712523b",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/grammar/shadowed-adapter.ts": "528eedfcf84eef7ed21a16953211f77bc10f37f9128a19b76a1d448df621ea3f",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/grammar-loader.ts": "04ecf819204d223e6edf89912f071478a47d20c6aaad75910f559896ba6000ec"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/grammar.test.ts",
+      "-t",
+      "rejects a shadowed token"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t rejects a shadowed token\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/grammar.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m12 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 173\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m12 skipped\u001b[39m\u001b[90m (13)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:06:02\n\u001b[2m   Duration \u001b[22m 372ms\u001b[2m (transform 64ms, setup 0ms, import 82ms, tests 173ms, environment 0ms)\u001b[22m\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "rejects a shadowed token"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t rejects a shadowed token\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/grammar.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m12 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 175\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m12 skipped\u001b[39m\u001b[90m (13)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:06:03\n\u001b[2m   Duration \u001b[22m 356ms\u001b[2m (transform 59ms, setup 0ms, import 78ms, tests 175ms, environment 0ms)\u001b[22m\n\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

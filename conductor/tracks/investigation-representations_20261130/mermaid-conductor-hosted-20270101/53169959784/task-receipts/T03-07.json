@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T03-07",
+  "taskDigest": "fe97d94efb1359b438f0f0d9b7285d586c2017b10494018aac193ebb6130ecc5",
+  "at": "2027-01-01T17:09:18.652119+00:00",
+  "status": "pass",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json": "07fdff708f293d061ee18d0c5741f9aa01a6d85bd3bf064e8672572ba293be15"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts": "65c27e44841f202559bcd6b0a16e12f78c30ca7c30be9408881950f8b9b3ce5d"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts": "65c27e44841f202559bcd6b0a16e12f78c30ca7c30be9408881950f8b9b3ce5d",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/quality-core.ts": "b861a6572d14a330365bffd3d59aad42637c83aa9bb89c722cca1fe6193c4ec0",
+    "skills/mermaid-diagram-synthesizer/tests/quality-core.test.ts": "23cac4cf7b373af0dd5c8ebc1c321643935a3d64ed95ed541379f8bffb959f07",
+    "skills/mermaid-diagram-synthesizer/tests/browser-runtime.test.ts": "157b56f67d3a290791d81ee44f7c4577bdb7e5060f58f57335095ce4f67507b7"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/quality.test.ts",
+      "tests/quality-core.test.ts",
+      "tests/browser-runtime.test.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/quality.test.ts tests/quality-core.test.ts tests/browser-runtime.test.ts\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/quality.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 8463\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m audits actual edge/title owners and transformed viewport clipping without excluding text \u001b[33m 976\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m does not admit invalid non-node owner annotations in actual SVG text \u001b[33m 873\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m runs geometry positives and negative cases in Chromium \u001b[33m 443\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m runs all eight quality cells and both security levels with real bundle evidence \u001b[33m 3020\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m rejects low contrast and executed event handlers \u001b[33m 3103\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/quality-core.test.ts \u001b[2m(\u001b[22m\u001b[2m43 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 64\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/browser-runtime.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 14\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m58 passed\u001b[39m\u001b[22m\u001b[90m (58)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:09:18\n\u001b[2m   Duration \u001b[22m 9.75s\u001b[2m (transform 150ms, setup 0ms, import 902ms, tests 8.54s, environment 0ms)\u001b[22m\n\n",
+    "stderr": "(node:15794) ExperimentalWarning: vm.USE_MAIN_CONTEXT_DEFAULT_LOADER is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts",
+        "tests/quality-core.test.ts",
+        "tests/browser-runtime.test.ts"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/quality.test.ts tests/quality-core.test.ts tests/browser-runtime.test.ts\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/quality.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 8554\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m audits actual edge/title owners and transformed viewport clipping without excluding text \u001b[33m 1011\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m does not admit invalid non-node owner annotations in actual SVG text \u001b[33m 900\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m runs geometry positives and negative cases in Chromium \u001b[33m 474\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m runs all eight quality cells and both security levels with real bundle evidence \u001b[33m 3036\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m rejects low contrast and executed event handlers \u001b[33m 3088\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/quality-core.test.ts \u001b[2m(\u001b[22m\u001b[2m43 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 65\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/browser-runtime.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 15\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m58 passed\u001b[39m\u001b[22m\u001b[90m (58)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:09:29\n\u001b[2m   Duration \u001b[22m 9.86s\u001b[2m (transform 162ms, setup 0ms, import 922ms, tests 8.63s, environment 0ms)\u001b[22m\n\n",
+      "stderr": "(node:16950) ExperimentalWarning: vm.USE_MAIN_CONTEXT_DEFAULT_LOADER is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ],
+  "diagnostics": []
+}

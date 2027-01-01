@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T02-09",
+  "taskDigest": "a7c333537747a5f781ff65994599af8172f0b054a98273575067a5ea334098bc",
+  "at": "2027-01-01T17:06:14.629384+00:00",
+  "status": "pass",
+  "inputs": {
+    "packages/mermaid/package.json": "0aada338c35eeaf7316c4ba8c0c7586bac7ff6cd31fa8f73456a4bf1d9d98f9e",
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "pnpm-lock.yaml": "491bd71f2f09902927380c6c51b1ef0dcf31b4751a96129b039f7612c424c599",
+    "packages/mermaid/tsconfig.json": "d749357162239a4ea24f803cf89a718512779d3206831274e92eb45fd29af572",
+    "packages/mermaid/tsconfig.validation.json": "68442f7a35f0eb2012ee452c9a9de4995741740000b6ea560027ea82fa24429a",
+    "tsconfig.json": "2e58ac74da83298feda192d318f7ba8375a275a1f8417f5011d591eda2d326a3"
+  },
+  "reads": {
+    "conductor/code_styleguides/chevrotain-parser.md": "a632da2b1bbd8785db7ac569742ce8ffac5429605cd626fc821db4f98c88d0e0",
+    "conductor/tracks/track_02_formal_grammar_harness/carepath-v0.md": "9c29cbc6195c03bfc1754540ddae914f23136e4a19390d29af14e3feb8c881bf",
+    "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts": "da47c57590fff6a8b64454a83ce996b623cfecc39067d267711e43a3a9c7b61a",
+    "packages/parser/tsconfig.json": "76ef833aa7676fee1d2e44ae1c7f40e17da866cd031e70ab7a34db291d15c2b9"
+  },
+  "outputs": {
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.tokens.ts": "1b9d3ce1e07543e890e11289f6922ffd7841abdcca2891704cc817a0f530d812",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.ts": "2b17c060b1c26115b82b597ae1e1aace09e4c53b794ba882ccccd97ecc2f19a3",
+    "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts": "bae1d2afa64d237d59fcaa3c9944debc066761df1d6ce00e8acf2b1a1bcd5fb3"
+  },
+  "testFirstRun": {
+    "argv": [
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "--config",
+      "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+      "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m carepath-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m20 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m20 passed\u001b[39m\u001b[22m\u001b[90m (20)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:06:15\n\u001b[2m   Duration \u001b[22m 465ms\u001b[2m (transform 46ms, setup 32ms, import 52ms, tests 9ms, environment 269ms)\u001b[22m\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/grammar.test.ts",
+        "-t",
+        "validates a complete grammar"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/grammar.test.ts -t validates a complete grammar\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/grammar.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m12 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 191\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m12 skipped\u001b[39m\u001b[90m (13)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:06:15\n\u001b[2m   Duration \u001b[22m 378ms\u001b[2m (transform 62ms, setup 0ms, import 81ms, tests 191ms, environment 0ms)\u001b[22m\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "packages/mermaid/src/diagrams/carepath/validation/vitest.config.ts",
+        "packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts"
+      ],
+      "exitCode": 0,
+      "stdout": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid\u001b[39m\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m carepath-grammar \u001b[49m\u001b[39m packages/mermaid/src/diagrams/carepath/parser/carepath.lexer.spec.ts \u001b[2m(\u001b[22m\u001b[2m20 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m20 passed\u001b[39m\u001b[22m\u001b[90m (20)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:06:16\n\u001b[2m   Duration \u001b[22m 476ms\u001b[2m (transform 52ms, setup 32ms, import 63ms, tests 11ms, environment 266ms)\u001b[22m\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "-p",
+        "packages/parser/tsconfig.json",
+        "--emitDeclarationOnly"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "-p",
+        "packages/mermaid/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "test:check:tsc"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> mermaid-monorepo@10.2.4 test:check:tsc /home/runner/work/mermaid/mermaid\n> tsx scripts/tsc-check.ts\n\n{\n  \"dependencies\": {\n    \"@mermaid-js/parser\": \"/tmp/mermaid-tsc-check-pq6cew/dist/mermaid-js-parser-2.0.1.tgz\",\n    \"@mermaid-js/layout-elk\": \"/tmp/mermaid-tsc-check-pq6cew/dist/mermaid-js-layout-elk-1.0.2.tgz\",\n    \"mermaid\": \"/tmp/mermaid-tsc-check-pq6cew/dist/mermaid-12.3.0.tgz\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -b --verbose\"\n  },\n  \"devDependencies\": {\n    \"type-fest\": \"^4.41.0\",\n    \"@types/d3\": \"^7.4.3\",\n    \"typescript\": \"*\"\n  }\n}\n{\n  \"compilerOptions\": {\n    \"allowSyntheticDefaultImports\": true,\n    \"composite\": true,\n    \"declaration\": true,\n    \"esModuleInterop\": true,\n    \"incremental\": true,\n    \"lib\": [\n      \"dom\",\n      \"es2024\"\n    ],\n    \"module\": \"nodenext\",\n    \"moduleResolution\": \"nodenext\",\n    \"noEmitOnError\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"sourceMap\": true,\n    \"target\": \"es2024\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./lib\",\n    \"strict\": true,\n    \"tsBuildInfoFile\": \"lib/.tsbuildinfo\"\n  }\n}\nimport * as pkg_0 from '@mermaid-js/parser';\nimport * as pkg_1 from '@mermaid-js/layout-elk';\nimport * as pkg_2 from 'mermaid';\nconsole.log(pkg_0);\nconsole.log(pkg_1);\nconsole.log(pkg_2);\n\nadded 120 packages, and audited 121 packages in 4s\n\n4 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n\n> build\n> tsc -b --verbose\n\n05:06:40 PM - Projects in this build: \n    * tsconfig.json\n\n05:06:40 PM - Project 'tsconfig.json' is out of date because output file 'lib/.tsbuildinfo' does not exist\n\n05:06:40 PM - Building project 'tsconfig.json'...\n\n",
+      "stderr": "Checking out-of-tree TypeScript build using mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n... creating temporary folder /tmp/mermaid-tsc-check-pq6cew\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-pq6cew/dist/pack-OTIRvC\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-pq6cew/dist/pack-YaAXRC\n>>> pnpm pack --pack-destination /tmp/mermaid-tsc-check-pq6cew/dist/pack-EuW6gE\n... creating /tmp/mermaid-tsc-check-pq6cew/package.json\n... creating /tmp/mermaid-tsc-check-pq6cew/tsconfig.json\n... creating /tmp/mermaid-tsc-check-pq6cew/src/index.ts\n... in /tmp/mermaid-tsc-check-pq6cew\n>>> npm install\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... in /tmp/mermaid-tsc-check-pq6cew\n>>> npm run build\nnpm warn Unknown env config \"auto-install-peers\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"package-import-method\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"verify-deps-before-run\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"npm-globalconfig\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n... checking built file /tmp/mermaid-tsc-check-pq6cew/lib/index.js\n... checking built file /tmp/mermaid-tsc-check-pq6cew/lib/index.js.map\n... checking built file /tmp/mermaid-tsc-check-pq6cew/lib/index.d.ts\n... checking built file /tmp/mermaid-tsc-check-pq6cew/lib/.tsbuildinfo\n... deleting /tmp/mermaid-tsc-check-pq6cew\n... tsc-check OK for\n mermaid\n@mermaid-js/layout-elk\n@mermaid-js/parser\n"
+    }
+  ],
+  "diagnostics": []
+}

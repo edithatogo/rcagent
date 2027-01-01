@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T04-03",
+  "taskDigest": "cd320385a65071995890377577e2e42cd9792542643ef9f5a97be75ccc59ac48",
+  "at": "2027-01-01T17:12:37.465539+00:00",
+  "status": "pass",
+  "inputs": {
+    "conductor/task-catalog.json": "b4ba0c34476be01b99cbd173dfc093e5faf51b4fe2cddb4998d99fd17bb70061",
+    "scripts/generate-task-pages.py": "1c22dd911b0ff28c1e5b4e3efbccd3eb3a6d2acd6d5c1c86835faa02d99b7da7"
+  },
+  "reads": {
+    "conductor/task-catalog.json": "b4ba0c34476be01b99cbd173dfc093e5faf51b4fe2cddb4998d99fd17bb70061",
+    "scripts/generate-task-pages.py": "1c22dd911b0ff28c1e5b4e3efbccd3eb3a6d2acd6d5c1c86835faa02d99b7da7"
+  },
+  "outputs": {
+    "conductor/tasks": "286525ba9cf8dba298e4e77a50aeba98b7b837fcf84b615451315b6c8b40f581",
+    "scripts/generate-task-pages.py": "1c22dd911b0ff28c1e5b4e3efbccd3eb3a6d2acd6d5c1c86835faa02d99b7da7"
+  },
+  "testFirstRun": {
+    "argv": [
+      "python3",
+      "scripts/generate-task-pages.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdout": "{\n  \"schemaVersion\": 1,\n  \"status\": \"current\",\n  \"tasks\": 42,\n  \"changed\": []\n}\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/generate-task-pages.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"status\": \"current\",\n  \"tasks\": 42,\n  \"changed\": []\n}\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

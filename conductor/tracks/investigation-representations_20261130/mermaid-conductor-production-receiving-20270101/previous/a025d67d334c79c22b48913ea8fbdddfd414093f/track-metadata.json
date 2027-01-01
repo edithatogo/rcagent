@@ -1,0 +1,764 @@
+{
+  "track_id": "investigation-representations_20261130",
+  "track_number": 18,
+  "title": "Investigation Methods and Evidence Representations",
+  "type": "feature",
+  "evidence_schema": "1.0",
+  "status": "in_progress",
+  "created_at": "2026-11-30",
+  "updated_at": "2027-01-01",
+  "date_basis": "requested_client_date_Australia_Brisbane",
+  "workstream": "product-interfaces-distribution",
+  "description": "One representation programme for catalogue #162 and proposal leaves #163-190. All bounded synthetic canonical views IR03-IR12 and 12 standalone Mermaid extensions are merged on master; clinical/operational qualification and upstream acceptance remain open. The 31 December clinical/medical expansion implements the bounded CM01 native Mermaid 13 pedigree plugin and separately inventories planned profiles; exact qualification and receiving are recorded in the plugin receipt, with clinical validation remaining separate. The 1 January CM01.5 increment completes the expanded drawing/model/interchange implementation; exact-source hosted qualification and PR #371 receiving are complete and recorded in pedigree-expansion-20270101.md.",
+  "github": {
+    "issue": "https://github.com/edithatogo/rcagent/issues/162",
+    "parent_issue": "https://github.com/edithatogo/rcagent/issues/4",
+    "portfolio_issue": "https://github.com/edithatogo/rcagent/issues/1",
+    "coordination_pull_request": "https://github.com/edithatogo/rcagent/pull/143",
+    "status": "canonical_ir03_ir12_merged_clinical_qualification_open",
+    "drawing_pull_request": "https://github.com/edithatogo/rcagent/pull/211",
+    "drawing_source_head": "5c8a47f3dd7490549318c7235982cf47eba958fb",
+    "drawing_merge_commit": "b941289b0e9f291f16676f1cae2754565a513f6c",
+    "canonical_receiving_prs": [
+      {
+        "leaves": [
+          "IR03"
+        ],
+        "pr": 299,
+        "merge_commit": "45cdab21bdf221bbb046b8296f8566f6f2f1ba2d"
+      },
+      {
+        "leaves": [
+          "IR04"
+        ],
+        "pr": 305,
+        "merge_commit": "8cc90f00b3f902dd1c4e44de65447f2dca937e69"
+      },
+      {
+        "leaves": [
+          "IR05"
+        ],
+        "pr": 312,
+        "merge_commit": "5ae48eddb44effdf3350230f817866a7d236c339"
+      },
+      {
+        "leaves": [
+          "IR06"
+        ],
+        "pr": 318,
+        "merge_commit": "c7cb4a7dadb8b38b3b864e3743aafe77848e5d1c"
+      },
+      {
+        "leaves": [
+          "IR07"
+        ],
+        "pr": 319,
+        "merge_commit": "a0d1cc1bf5873163852ab5ae44e549f12a920771"
+      },
+      {
+        "leaves": [
+          "IR08_stamp_fta"
+        ],
+        "pr": 320,
+        "merge_commit": "f89a391542bce3b16d46088d222cc49ecb11b082"
+      },
+      {
+        "leaves": [
+          "visual_browser_log_repair"
+        ],
+        "pr": 328,
+        "merge_commit": "a500f3c35d40466da8c4a19eef0977650fe8c7ca"
+      },
+      {
+        "leaves": [
+          "IR08_eta_cld_fram",
+          "IR09",
+          "IR10",
+          "IR11",
+          "IR12"
+        ],
+        "pr": 332,
+        "merge_commit": "1d5ae969b39bbcce4831017b4251bc48814a74e2"
+      }
+    ]
+  },
+  "upstream_receiving": {
+    "observed_on": "2026-12-31",
+    "source_baseline": "29c4ad9fc9bceddf047137f60a7f3b2ea0bd7068",
+    "receiving_base": "54eec898f4be83e4c3ebd012445411f42481b932",
+    "receipt": "./upstream-receiving-20261231.md",
+    "evidence": "./upstream-receiving-20261231.json",
+    "listing_refinement": "published_exact_head_CI_and_docs_passed_maintainer_receiving_pending",
+    "domain_storytelling_refinement": "published_author_receiving_pending_no_hosted_check_runs_observed",
+    "bowtie_refinement": "published_exact_head_hosted_and_interactive_checks_passed_Argos_and_maintainer_receiving_pending",
+    "bowtie_head": "978f6c2401bb301e2cda19236e816267cc137b8b",
+    "replacement_source_pin": "28a710b21b0e7782e4d9eec4018178c931ff5ef0",
+    "bpmn_historical_pr": "closed_unmerged",
+    "bpmn_successor_spec": "https://github.com/mermaid-js/mermaid/issues/9252",
+    "bpmn_successor_state": "implemented_locally_verified_published_in_owner_fork_upstream_submission_blocked",
+    "bpmn_successor_refinement": {
+      "observed_on": "2027-01-01",
+      "receipt": "./bpmn-successor-refinement-20270101.md",
+      "evidence": "./bpmn-successor-refinement-20270101.json",
+      "published_head": "0d033e02aeaac5fac2769a43eb5bbaab89993e4b",
+      "published_tree": "13a9f224c097084279ecb904a2d2ee7090d5401b",
+      "review_pr": "https://github.com/edithatogo/mermaid/pull/3",
+      "successor_submission": "blocked_http_403",
+      "hosted_qualification": "pending",
+      "owner_profile_and_layout_acceptance": "pending"
+    }
+  },
+  "autonomy": "continuous-autonomy-with-owner-decision-gates",
+  "autonomy_contract": "../../autonomy.json",
+  "baseline": {
+    "branch": "master",
+    "commit": "f118562b0945b7691cce8130daadbebc2a22acc2",
+    "scope": "inspected_repository_source_before_reconciliation"
+  },
+  "authorisation": {
+    "instruction_summary": "Reconcile Conductor recommendations, source policies and comparison datasets/models, merge the PRs, and implement the incident-timeline programme.",
+    "scope": "reversible_repository_implementation_and_normal_reviewed_PR_merges_with_existing_gates",
+    "this_increment": "bounded_drawing_code_receiving_and_timeline_reconciliation",
+    "private_data": false,
+    "model_execution": false,
+    "release": false
+  },
+  "hard_dependencies": [],
+  "phase_dependencies": [
+    "evidence-workflow-core_20260731",
+    "privacy-security-assurance_20260731",
+    "interfaces-templates-action-loop_20260731",
+    "frontier-assurance_20261113",
+    "cognitive-autopsy_20261107",
+    "death-review_20261113",
+    "qld-heaps-review_20261116",
+    "decision-models_20261116"
+  ],
+  "dependency_semantics": "Applicability dependencies gate only their consuming leaves. No whole-track completion barrier is introduced. Track 13 R01 is the portfolio priority before new method rendering; blocked visual work releases its slot for independent source-only work.",
+  "specialist_owners": [
+    {
+      "track_number": 15,
+      "issue": 139,
+      "pull_request": 141,
+      "scope": "AcciMap"
+    },
+    {
+      "track_number": 16,
+      "issue": 140,
+      "pull_request": 154,
+      "scope": "HEAPS"
+    },
+    {
+      "track_number": 17,
+      "issue": 207,
+      "pull_request": 153,
+      "scope": "decision_models"
+    },
+    {
+      "track_number": 12,
+      "issue": 116,
+      "scope": "scientific_components"
+    },
+    {
+      "track_number": 13,
+      "issue": 125,
+      "scope": "shared_renderer_and_assurance"
+    },
+    {
+      "track_number": 14,
+      "issue": 126,
+      "scope": "death_review_profiles"
+    }
+  ],
+  "incumbent_receiving_lanes": [
+    {
+      "pull_request": 192,
+      "issue": 183,
+      "head_at_reconciliation": "4f4ba7ea146a3440fc0a5accaeeed386683c4d1c",
+      "scope": "admission_linked_inventory",
+      "status": "merged_bounded_scope_preserve_original_acceptance_limits",
+      "merge_commit": "b671f7d650e30036f39b7f80c356377c8090a2b6"
+    },
+    {
+      "pull_request": 191,
+      "issue": 189,
+      "head_at_reconciliation": "38286c2433cc327ea0d37f5cead9dab10c4da20e",
+      "scope": "synthetic_visual_assets_and_validator",
+      "status": "merged_bounded_scope_preserve_original_acceptance_limits",
+      "merge_commit": "e5ae99055b65306a4e5e6056be350597cab0164c"
+    },
+    {
+      "pull_request": 201,
+      "issue": 189,
+      "head_at_reconciliation": "15b144cc5526e7893a108f2dc5cbdcfbce2d6517",
+      "scope": "independent_visual_review_evidence",
+      "status": "merged_bounded_scope_preserve_original_acceptance_limits",
+      "merge_commit": "96468c6a88a9f7fe3adadf7f2f28ac78591e0f1b"
+    }
+  ],
+  "planned_leaves": [
+    {
+      "id": "IR01",
+      "issues": [
+        183
+      ],
+      "status": "bounded_software_received",
+      "owner_pr": 192
+    },
+    {
+      "id": "IR02",
+      "issues": [
+        189
+      ],
+      "status": "bounded_software_received",
+      "owner_pr": 191,
+      "evidence_pr": 201
+    },
+    {
+      "id": "IR03",
+      "issues": [
+        163,
+        185
+      ],
+      "status": "bounded_software_received",
+      "scope": "source_only_action_traceability",
+      "owner_pr": 299
+    },
+    {
+      "id": "IR04",
+      "issues": [
+        164
+      ],
+      "status": "bounded_software_received",
+      "owner_pr": 305
+    },
+    {
+      "id": "IR05",
+      "issues": [
+        165,
+        166,
+        167,
+        172,
+        173
+      ],
+      "status": "bounded_software_received",
+      "execution": "one_method_at_a_time",
+      "owner_pr": 312
+    },
+    {
+      "id": "IR06",
+      "issues": [
+        168,
+        169
+      ],
+      "status": "bounded_software_received",
+      "execution": "one_method_at_a_time",
+      "owner_pr": 318
+    },
+    {
+      "id": "IR07",
+      "issues": [
+        171
+      ],
+      "status": "bounded_software_received",
+      "consumes": "accepted_D2_D3_contracts",
+      "owner_pr": 319
+    },
+    {
+      "id": "IR08",
+      "issues": [
+        174,
+        175,
+        176,
+        177,
+        179
+      ],
+      "status": "bounded_software_received",
+      "execution": "one_method_at_a_time",
+      "owner_pr": 332,
+      "prior_pr": 320
+    },
+    {
+      "id": "IR09",
+      "issues": [
+        170,
+        178
+      ],
+      "status": "bounded_software_received",
+      "execution": "one_method_at_a_time",
+      "owner_pr": 332
+    },
+    {
+      "id": "IR10",
+      "issues": [
+        180,
+        181,
+        182,
+        184
+      ],
+      "status": "bounded_software_received",
+      "execution": "one_view_at_a_time",
+      "owner_pr": 332
+    },
+    {
+      "id": "IR11",
+      "issues": [
+        186,
+        187,
+        188
+      ],
+      "status": "bounded_software_received",
+      "execution": "one_view_at_a_time",
+      "owner_pr": 332
+    },
+    {
+      "id": "IR12",
+      "issues": [
+        190
+      ],
+      "status": "bounded_software_received",
+      "consumes": "accepted_decision_model_and_decision_time_contracts",
+      "owner_pr": 332
+    }
+  ],
+  "verification": {
+    "status": "all_canonical_views_merged_browser_fixtures_added_clinical_open",
+    "scope": "optional_synthetic_diagram_library_and_supplied_hosts",
+    "drawing_acceptance": true,
+    "canonical_contract_integration": true,
+    "model_runs": 0,
+    "real_cases_processed": 0,
+    "native_mermaid_capability_claim": false,
+    "clinical_validation": "not_performed",
+    "hosted_source_head": "5c8a47f3dd7490549318c7235982cf47eba958fb",
+    "hosted_quality_run": 46671556694,
+    "hosted_mermaid_run": 46671556577,
+    "hosted_source_analysis_run": 46671557757,
+    "node_tests_passed": 655,
+    "browser_cases_passed": 84,
+    "receiving_record": "https://github.com/edithatogo/rcagent/pull/211",
+    "receipt": "./mermaid-receiving-20261201.md",
+    "canonical_fixtures_count": 39,
+    "latest_merged_pr": "https://github.com/edithatogo/rcagent/pull/332",
+    "latest_mermaid_ci_run": 52280987249,
+    "latest_quality_ci_run": 52280987053
+  },
+  "decision_gates": [
+    "Only genuinely new scope or reserved actions under the existing workflow",
+    "No private-data admission, external message, model execution, release or deployment in this bounded receiving increment",
+    "Exact source, rights and applicability verification before a consuming representation makes a method or syntax claim"
+  ],
+  "rollback": "Revert this planning directory or a later isolated adapter while preserving existing issue history, source records, incumbent PRs and accepted contracts.",
+  "last_reconciled_at_utc": "2026-12-01T14:59:54.848202+00:00",
+  "registration_verification": {
+    "status": "local_planning_checks_passed_receiving_pending",
+    "scope": "documentation_only",
+    "runtime_acceptance": false,
+    "qualified_capabilities": 0,
+    "model_runs": 0,
+    "real_cases_processed": 0,
+    "native_mermaid_capability_claim": false,
+    "clinical_validation": "not_performed",
+    "hosted_checks": "not_established_by_this_registration",
+    "local_planning_checks": {
+      "metadata_json": "parsed",
+      "proposal_issues_mapped_exactly_once": 28,
+      "local_markdown_links_checked": 22,
+      "continuous_contract_markers": 4,
+      "repository_governance_validation": "passed_on_integrated_working_tree",
+      "scoped_git_diff_check": "passed"
+    }
+  },
+  "registration_incumbent_observation": [
+    {
+      "pull_request": 192,
+      "issue": 183,
+      "head_at_reconciliation": "c8555063d92acfacf956016d6e72ac8bdce27cc1",
+      "scope": "admission_linked_inventory",
+      "status": "unmerged_receiving_checks_and_review_required"
+    },
+    {
+      "pull_request": 191,
+      "issue": 189,
+      "head_at_reconciliation": "6026771b9dc26e61eeb7debe11ed06d1ba89158f",
+      "scope": "synthetic_visual_assets_and_validator",
+      "status": "returned_repairs_and_rendered_acceptance_open"
+    },
+    {
+      "pull_request": 201,
+      "issue": 189,
+      "head_at_reconciliation": "15b144cc5526e7893a108f2dc5cbdcfbce2d6517",
+      "scope": "independent_visual_review_evidence",
+      "status": "unmerged_evidence_only"
+    }
+  ],
+  "registration_authorisation": {
+    "instruction": "Reconcile the conductor tracks and these github issues, then start implementing the tracks one by one.",
+    "scope": "reversible_sequential_repository_implementation_with_existing_gates",
+    "this_increment": "planning_and_ownership_reconciliation_only",
+    "private_data": false,
+    "model_execution": false,
+    "release": false
+  },
+  "skill_audit": {
+    "status": "implementation_and_agent_review_complete",
+    "requested_client_date": "2026-12-02",
+    "base_commit": "e7457040a0ad3bc63e7ee6fd16c07ceb856ad024",
+    "branch": "feat/mermaid-skill-audit-20261202",
+    "skill": "skills/mermaid-diagram-synthesizer/SKILL.md",
+    "context": "./skill-audit-context.md",
+    "receipt": "./skill-integration-20261202.md",
+    "candidate_assessment": "./additional-diagrams-20261202.md",
+    "canonical_contract_integration": false,
+    "model_runs": 0,
+    "new_diagram_engines": 0,
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/238",
+    "review_receipt": "./skill-audit-review-20261202.json",
+    "local_evidence": "./skill-audit-local-evidence-20261202.json",
+    "qualified_local_source": "3b192b8c76c56f41ead0cc75a8e4712c43dadef6",
+    "audited_scope_sha256": "0de36bdd0a2d01b0bca16b9a280d26d7ff7a8d0c2fe329590c065937267c3b72",
+    "issues_reconciled_and_read_back": 30,
+    "receiving_authority": "native_PR_238_merge_state_and_final_exact_source_checks"
+  },
+  "clinical_medical_programme": {
+    "requested_client_date": "2026-12-31",
+    "document": "./clinical-medical-programme-20261231.md",
+    "registry": "./clinical-medical-programme.json",
+    "canonical_issue": "https://github.com/edithatogo/rcagent/issues/162",
+    "upstream_umbrella": "https://github.com/mermaid-js/mermaid/issues/8839",
+    "priority_leaf": "CM01",
+    "active_scope": "CM01.5_expanded_pedigree_drawing_interchange_and_host_admission",
+    "status": "expanded_schema_0.3_qualified_and_received_PR_371",
+    "notation_profile": "nsgc-pedigree-2008-2022-2025corr",
+    "new_renderers_implemented": 1,
+    "existing_implemented_type_count": 12,
+    "renderer_acceptance": "expanded_source_review_Node_SVG_browser_qualified_and_received",
+    "clinical_validation": "not_performed",
+    "authorisation": "owner_requested_implementation_track_and_system_integration_harness_skill_review_and_existing_issue_expansion",
+    "historical_receipts": "preserved",
+    "receipt": "./pedigree-expansion-20270101.md",
+    "foundation_receiving": "https://github.com/edithatogo/rcagent/pull/352",
+    "receiving": {
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/371",
+      "merge_commit": "98ae29d3aba2283d9e872581bedda91be09643d5",
+      "merged_at": "2027-01-01T13:32:17Z",
+      "software_head": "433141f674684830829df68babfa51947b5d76d3",
+      "software_tree": "99d6dcb7de94582b5427f4c921e7c91cbeb4af39",
+      "hosted_checkout": "fc09814d463f10817fd0b626dab011c51346fb74",
+      "source_digest_sha256": "95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928",
+      "check_summary": {
+        "total": 27,
+        "success": 25,
+        "skipped": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "status": "qualified_and_received",
+      "receipt": "./pedigree-expansion-evidence-20270101/receiving.json",
+      "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895553",
+      "mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895529"
+    },
+    "current_expansion": {
+      "requested_client_date": "2027-01-01",
+      "schema_version": "0.3.0",
+      "status": "expanded_schema_0.3_qualified_and_received_PR_371",
+      "receipt": "./pedigree-expansion-20270101.md",
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/371",
+      "initial_base": "8d0af5f510376e99183b9f4a7f4f26e8b071bd13",
+      "published_base": "08c1b2e75975dd1f8f7154cbbd37fb6b942af1a9",
+      "clinical_validation": "not_performed",
+      "release": "not_released",
+      "receiving": {
+        "pull_request": "https://github.com/edithatogo/rcagent/pull/371",
+        "merge_commit": "98ae29d3aba2283d9e872581bedda91be09643d5",
+        "merged_at": "2027-01-01T13:32:17Z",
+        "software_head": "433141f674684830829df68babfa51947b5d76d3",
+        "software_tree": "99d6dcb7de94582b5427f4c921e7c91cbeb4af39",
+        "hosted_checkout": "fc09814d463f10817fd0b626dab011c51346fb74",
+        "source_digest_sha256": "95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928",
+        "check_summary": {
+          "total": 27,
+          "success": 25,
+          "skipped": 2,
+          "pending": 0,
+          "failed": 0
+        },
+        "status": "qualified_and_received",
+        "receipt": "./pedigree-expansion-evidence-20270101/receiving.json",
+        "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895553",
+        "mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895529"
+      }
+    },
+    "historical_pedigree_0_2": {
+      "status": "bounded_software_qualified_and_received_PR_355",
+      "renderer_acceptance": "documented_subset_hosted_Node_SVG_browser_qualified",
+      "receipt": "./pedigree-plugin-20261231.md",
+      "receiving": {
+        "pull_request": "https://github.com/edithatogo/rcagent/pull/355",
+        "merge_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
+        "software_head": "9d95a69dbf6b3896d8e0c25177c76b413969cde5",
+        "software_tree": "bae3c8d467153f1967b96a0327a77b29ee44814e",
+        "hosted_checkout": "6bafa9740e0616e25e86ee1abf59786714f97b80",
+        "source_digest_sha256": "c7c3a57d4d4858684b0b5b4f8ea420deda14668a38a23f9cff6f91c8166df58b",
+        "clinical_mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114417",
+        "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114295",
+        "required_check_summary": "27 completed checks: 25 successful and 2 conditional skips; none failed or pending",
+        "existing_v12_browser_result": "519 passed; zero skipped, unexpected or flaky cases",
+        "workspace_installation_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114214"
+      },
+      "hosted_pedigree_results": {
+        "node_tests_passed": 171,
+        "browser_cases_passed": 48,
+        "native_svg_renders": 10
+      },
+      "issue_reconciliation": {
+        "status": "both_existing_issue_bodies_updated_and_readback_verified",
+        "receipts": [
+          {
+            "repository": "edithatogo/rcagent",
+            "issue": 162,
+            "url": "https://github.com/edithatogo/rcagent/issues/162",
+            "updated_at": "2026-12-31T15:13:22Z",
+            "body_sha256": "38e301237329da89408a510effd802870e7240aa6afd9a5d446844f618eddf5d",
+            "prior_body_preserved": true,
+            "exact_readback_verified": true,
+            "state": "open"
+          },
+          {
+            "repository": "mermaid-js/mermaid",
+            "issue": 8839,
+            "url": "https://github.com/mermaid-js/mermaid/issues/8839",
+            "updated_at": "2026-12-31T15:13:30Z",
+            "body_sha256": "ce3946f540661a76022da5319636fadc3a0a853ac6c2d4db6b090915a7dd0321",
+            "prior_body_preserved": true,
+            "exact_readback_verified": true,
+            "state": "open"
+          }
+        ]
+      }
+    },
+    "local_pedigree_results": {
+      "node_tests_passed": 345,
+      "native_svg_renders": 24,
+      "strict_types": "passed",
+      "browser_execution": "not_run_locally_see_hosted_pedigree_results"
+    },
+    "hosted_pedigree_results": {
+      "node_tests_passed": 345,
+      "browser_cases_passed": 135,
+      "browser_skipped": 0,
+      "browser_unexpected": 0,
+      "browser_flaky": 0,
+      "native_svg_renders": 24,
+      "source_digest_sha256": "95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928",
+      "run_url": "https://github.com/edithatogo/rcagent/actions/runs/53141895529"
+    },
+    "issue_reconciliation": {
+      "status": "both_existing_issue_bodies_updated_and_readback_verified",
+      "receipts": [
+        {
+          "repository": "edithatogo/rcagent",
+          "issue": 162,
+          "url": "https://github.com/edithatogo/rcagent/issues/162",
+          "updated_at": "2027-01-01T13:33:00Z",
+          "prior_body_preserved": true,
+          "exact_readback_verified": true,
+          "state": "open",
+          "before_body_sha256": "19aaf2b6d22ae053777a2146357f30f8a069a1d91ea3e7c90af742b7f142a357",
+          "body_sha256": "d0c85918afe6c16910ef2f2d179c150ac79bc51f3f01afa5fc6d8a57e322b48e"
+        },
+        {
+          "repository": "mermaid-js/mermaid",
+          "issue": 8839,
+          "url": "https://github.com/mermaid-js/mermaid/issues/8839",
+          "updated_at": "2027-01-01T13:33:02Z",
+          "prior_body_preserved": true,
+          "exact_readback_verified": true,
+          "state": "open",
+          "before_body_sha256": "399d5a1a30e690649cb43865b87c6c1b638705c99f608cec015cbe10457d8b39",
+          "body_sha256": "cee00a29ef1561adfb2d458f20af6ba1df92d4f9fa162c9af87bc73f5945e5db"
+        }
+      ]
+    }
+  },
+  "mermaid_conductor_workspace": {
+    "requested_client_date": "2026-12-31",
+    "status": "installed_infrastructure_qualified",
+    "path": ".agents/workspaces/mermaid-conductor",
+    "remote": "https://github.com/edithatogo/mermaid.git",
+    "commit": "a025d67d334c79c22b48913ea8fbdddfd414093f",
+    "original_overlay_commit": "106c7227e9cec62bf9dd0b83e92bcfe063bc0a13",
+    "context": "./mermaid-conductor-continuation-20270101.md",
+    "record": "./mermaid-conductor-workspace-20261231.json",
+    "task_count": 42,
+    "profile": "pinned_mermaid_monorepo",
+    "existing_external_diagram_profile_unchanged": true,
+    "production_diagram_acceptance": "not_established",
+    "branch": "conductor/mermaid-plan-20261231",
+    "catalogue_sha256": "1a9a55fa0c3d90254a617e055334f761cef85c4f7b11579462cd8c43fd583a26",
+    "acceptance_directory": ".agents/workspaces/mermaid-conductor/conductor/acceptance/20270101",
+    "receiving_receipt": "./mermaid-conductor-receiving-20270101/local/receipt.json",
+    "installed_doctor": "pass",
+    "t01_04": "pass",
+    "local_passing_task_count": 4,
+    "hosted_mermaid_acceptance": "pass",
+    "hosted_rcagent_receiving": "required_current_pr_head_check",
+    "commit_role": "current_gitlink_with_hosted_infrastructure_qualification_and_local_receiving",
+    "receiving_workflow": ".github/workflows/mermaid-conductor-workspace.yml",
+    "tree": "47aa42d99b33a59e5c69bc780a72eb08d49b1699",
+    "local_implementation_checkpoint_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+    "previous_receiving_receipt": "./mermaid-conductor-receiving-20261231/receipt.json",
+    "prior_hosted_receiving": "./mermaid-conductor-receiving-20270101/prior-hosted/52980008297/installation.json",
+    "hosted_mermaid_run": 52989122917,
+    "hosted_mermaid_run_url": "https://github.com/edithatogo/mermaid/actions/runs/52989122917",
+    "hosted_qualified_task_count": 30,
+    "installed_applicable_task_count": 39,
+    "hosted_harness_passed": 95,
+    "hosted_harness_skipped": 0,
+    "hosted_evidence": "./mermaid-conductor-hosted-20270101/52989122917/README.md",
+    "upstream_unit_workflow": "pass",
+    "upstream_unit_run": 52989122979,
+    "lint_workflow": "pass",
+    "lint_run": 52989123009,
+    "remaining_production_task_ids": [
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12",
+      "T03-09",
+      "T03-10"
+    ],
+    "remaining_provider_task_ids": [
+      "T04-07",
+      "T04-08",
+      "T04-09"
+    ],
+    "overlay_only_task_ids": [
+      "T04-10",
+      "T04-11",
+      "T04-12"
+    ],
+    "receiving_base_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
+    "workspace_checkpoint_history": [
+      {
+        "source_commit": "59baaad3910778091ea6f05c932940df7a129e67",
+        "metadata": {
+          "requested_client_date": "2026-12-31",
+          "status": "installed_infrastructure_qualified",
+          "path": ".agents/workspaces/mermaid-conductor",
+          "remote": "https://github.com/edithatogo/mermaid.git",
+          "commit": "59baaad3910778091ea6f05c932940df7a129e67",
+          "original_overlay_commit": "106c7227e9cec62bf9dd0b83e92bcfe063bc0a13",
+          "context": "./mermaid-conductor-workspace-20261231.md",
+          "record": "./mermaid-conductor-workspace-20261231.json",
+          "task_count": 42,
+          "profile": "pinned_mermaid_monorepo",
+          "existing_external_diagram_profile_unchanged": true,
+          "production_diagram_acceptance": "not_established",
+          "branch": "conductor/mermaid-plan-20261231",
+          "catalogue_sha256": "0df67de80148ad60fdd06356995e462240cb12f8e7560d9b135c5b8e034dccb4",
+          "acceptance_directory": ".agents/workspaces/mermaid-conductor/conductor/acceptance/20261231",
+          "receiving_receipt": "./mermaid-conductor-receiving-20261231/receipt.json",
+          "installed_doctor": "pass",
+          "t01_04": "pass",
+          "local_passing_task_count": 25,
+          "hosted_mermaid_acceptance": "pass",
+          "hosted_rcagent_receiving": "required_current_pr_head_check",
+          "commit_role": "current_gitlink_with_hosted_infrastructure_qualification_and_local_receiving",
+          "receiving_workflow": ".github/workflows/mermaid-conductor-workspace.yml",
+          "tree": "bc06468ad85255ab4834004a2f2f3b400799f0a0",
+          "local_implementation_checkpoint_commit": "356c24b51a60ecf613c4005831618efa8d7b3bda",
+          "previous_receiving_receipt": "./mermaid-conductor-receiving-20261231/previous/0bc01776347881aeb676cdcae65990bca40575bd/receipt.json",
+          "prior_hosted_receiving": "./mermaid-conductor-receiving-20261231/hosted/52978215330/installation.json",
+          "hosted_mermaid_run": 52976203004,
+          "hosted_mermaid_run_url": "https://github.com/edithatogo/mermaid/actions/runs/52976203004",
+          "hosted_qualified_task_count": 30,
+          "installed_applicable_task_count": 39,
+          "hosted_harness_passed": 88,
+          "hosted_harness_skipped": 0,
+          "hosted_evidence": "./mermaid-conductor-hosted-20261231/52976203004/README.md",
+          "upstream_unit_workflow": "pass",
+          "upstream_unit_run": 52976203017,
+          "lint_workflow": "pass",
+          "lint_run": 52976203007,
+          "receiving_pull_request": "https://github.com/edithatogo/rcagent/pull/353",
+          "remaining_production_task_ids": [
+            "T02-09",
+            "T02-10",
+            "T02-11",
+            "T02-12",
+            "T03-09",
+            "T03-10"
+          ],
+          "remaining_provider_task_ids": [
+            "T04-07",
+            "T04-08",
+            "T04-09"
+          ],
+          "overlay_only_task_ids": [
+            "T04-10",
+            "T04-11",
+            "T04-12"
+          ],
+          "receiving_base_commit": "7d2f68e162b38972aa862816eb709f7d34b00986"
+        }
+      }
+    ],
+    "receiving_branch": "feat/conductor-readiness-20270101",
+    "local_passing_task_count_scope": "Fresh installed receiving T01-01 through T01-04 only",
+    "current_local_receiving": {
+      "workspace_commit": "a025d67d334c79c22b48913ea8fbdddfd414093f",
+      "workspace_tree": "47aa42d99b33a59e5c69bc780a72eb08d49b1699",
+      "catalogue_sha256": "1a9a55fa0c3d90254a617e055334f761cef85c4f7b11579462cd8c43fd583a26",
+      "rcagent_base_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
+      "status": "pass",
+      "task_ids": [
+        "T01-01",
+        "T01-02",
+        "T01-03",
+        "T01-04"
+      ],
+      "task_count": 4,
+      "record": "./mermaid-conductor-receiving-20270101/local/receipt.json",
+      "inventory": "./mermaid-conductor-receiving-20270101/local/sha256.json",
+      "previous_receiving_checkpoint": "./mermaid-conductor-receiving-20261231/receipt.json",
+      "scope": "Fresh installed doctor and T01-01 through T01-04 only; hosted receiving remains required.",
+      "preparation_receipt_note": "Original preparation bytes are preserved. Its pending previous/... archive was not created; source59 remains at the dated previous_receiving_checkpoint above."
+    },
+    "hosted_harness_failed": 0,
+    "hosted_harness_todo": 0,
+    "hosted_python_tests_passed": 70,
+    "hosted_node_provenance_tests_passed": 9,
+    "hosted_artifact_id": 18340430917,
+    "hosted_artifact_sha256": "803df537113cfaea88672705d3e9e542bac9bd3adeb3b6de5a74922515dfd9f0",
+    "hosted_artifact_bytes": 105468,
+    "browser_preflight": {
+      "status": "smoke_pass",
+      "source_commit": "a025d67d334c79c22b48913ea8fbdddfd414093f",
+      "report": "./mermaid-conductor-hosted-20270101/52989122917/runner-evidence/browser-preflight.json",
+      "scope": "Actual browser-only probe; full T04-07 readiness remains open"
+    },
+    "latest_continuation": {
+      "requested_client_date": "2027-01-01",
+      "date_basis": "Australia/Brisbane client date",
+      "branch": "feat/conductor-readiness-20270101",
+      "initial_rcagent_base_commit": "0be97cb2920a62fafadd5177636b02d819fea073",
+      "receiving_rcagent_base_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
+      "previous_workspace_commit": "59baaad3910778091ea6f05c932940df7a129e67",
+      "workspace_commit": "a025d67d334c79c22b48913ea8fbdddfd414093f",
+      "workspace_tree": "47aa42d99b33a59e5c69bc780a72eb08d49b1699",
+      "catalogue_sha256": "1a9a55fa0c3d90254a617e055334f761cef85c4f7b11579462cd8c43fd583a26",
+      "context": "./mermaid-conductor-continuation-20270101.md",
+      "previous_integration_record": "./mermaid-conductor-receiving-20270101/local/previous-integration-record.json",
+      "hosted_qualification": "./mermaid-conductor-hosted-20270101/52989122917/README.md",
+      "local_receiving": "./mermaid-conductor-receiving-20270101/local/receipt.json",
+      "historical_pr353_receiving": "./mermaid-conductor-receiving-20270101/prior-hosted/52980008297/installation.json",
+      "receiving_status": "required_current_pr_head_check",
+      "provider_invoked": false,
+      "production_diagram_acceptance": false,
+      "publication_base_commit": "fb1fc72c2ec00486279bd853d747bda2dffded71",
+      "preserved_concurrent_receiving": "https://github.com/edithatogo/rcagent/pull/358"
+    },
+    "publication_base_commit": "fb1fc72c2ec00486279bd853d747bda2dffded71"
+  }
+}

@@ -35,21 +35,9 @@ and their receipts are not reopened by this registration.
 
 ## Original Conductor workspace
 
-The original monorepo workspace is published on
-`edithatogo/mermaid:conductor/mermaid-plan-20261231` and incorporated at
-`.agents/workspaces/mermaid-conductor`. The qualified continuation source
-`a025d67d334c79c22b48913ea8fbdddfd414093f` passes all **30 infrastructure task
-contracts**, all **95 harness tests with Chromium enabled and zero skips**,
-the real preflight browser probe, 70 Python and nine Node provenance tests,
-full lint, upstream unit tests and build/type checks. The
-[hosted evidence](./mermaid-conductor-hosted-20270101/52989122917/README.md)
-retains the source-bound result. The original plan still has 42 contracts:
-39 apply to this installed profile, with six production and three provider
-tasks open. Earlier source59 results and failures remain historical evidence.
-The [local receiving receipt](./mermaid-conductor-receiving-20270101/local/receipt.json)
-passes the exact workspace Gitlink, clean checkout, installed doctor and fresh
-T01-01–04 chain. The [current continuation](./mermaid-conductor-continuation-20270101.md)
-records the changes and the current-head hosted receiving requirement.
+The pinned Mermaid monorepo source `fbf5bb7e94403a41544007d426d05703c801f4db` qualifies **36 of 39 installed-profile tasks** in the original 42-task plan. The four requested implementation tasks (T02-09, T02-10, T02-11 and T03-09) and their grammar/rendering qualification tasks (T02-12 and T03-10) pass. The [source-bound hosted evidence](./mermaid-conductor-hosted-20270101/53169959784/README.md) records 163 harness tests with actual Chromium, 294 Carepath tests, 82 Python tests and 9 Node provenance tests, plus successful build/types, lint and upstream units. Production grammar and rendering are qualified within the documented manual Carepath scope. Provider invocation and provider-driven production-diagram acceptance remain false: T04-07–09 remain open, and T04-10–12 apply only to the overlay.
+
+The [production checkpoint](./mermaid-conductor-production-20270101.md) records the current instruction and exact evidence. Fresh local installation and current-head hosted receiving remain pending. Earlier workspace checkpoints and the separate BPMN, pedigree and provider lanes are preserved.
 
 ## Clinical expansion — 31 December 2026
 

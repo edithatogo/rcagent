@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T03-08",
+  "taskDigest": "b307481f6946117d5627dab204d23af0df31fe951258b59f6f801dbda2a02c65",
+  "at": "2027-01-01T17:09:39.026526+00:00",
+  "status": "pass",
+  "inputs": {
+    "skills/mermaid-diagram-synthesizer/node_modules/.package-lock.json": "785c50e04e2ea93e0646c8b704783868d617354fc63eeb6b60bd028e2c9742b5",
+    "skills/mermaid-diagram-synthesizer/tests/fixtures/browser/manifest.json": "07fdff708f293d061ee18d0c5741f9aa01a6d85bd3bf064e8672572ba293be15",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-sampling.ts": "eb7b24088a4b486aacd3f0c80df98e80cea082a9b82b5d592b3d49fa11c9a42d",
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-contracts.ts": "ae310ff843741a2bd4f90824f7ca9eb377a64d01eb11d3494a057c2ab898c0b8"
+  },
+  "reads": {
+    "skills/mermaid-diagram-synthesizer/scripts/verify-quality-matrix.ts": "65c27e44841f202559bcd6b0a16e12f78c30ca7c30be9408881950f8b9b3ce5d"
+  },
+  "outputs": {
+    "skills/mermaid-diagram-synthesizer/scripts/lib/browser-core.ts": "b6688fdb57c92e54e8a4f5479444a57468d92039b5c26e91f7ac94838fe920f7"
+  },
+  "testFirstRun": {
+    "argv": [
+      "npm",
+      "--prefix",
+      "skills/mermaid-diagram-synthesizer",
+      "test",
+      "--",
+      "tests/quality.test.ts"
+    ],
+    "exitCode": 0,
+    "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/quality.test.ts\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/quality.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 8505\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m audits actual edge/title owners and transformed viewport clipping without excluding text \u001b[33m 988\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m does not admit invalid non-node owner annotations in actual SVG text \u001b[33m 871\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m runs geometry positives and negative cases in Chromium \u001b[33m 457\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m runs all eight quality cells and both security levels with real bundle evidence \u001b[33m 3088\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m rejects low contrast and executed event handlers \u001b[33m 3048\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m10 passed\u001b[39m\u001b[22m\u001b[90m (10)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:09:39\n\u001b[2m   Duration \u001b[22m 9.12s\u001b[2m (transform 128ms, setup 0ms, import 507ms, tests 8.51s, environment 0ms)\u001b[22m\n\n",
+    "stderr": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "--prefix",
+        "skills/mermaid-diagram-synthesizer",
+        "test",
+        "--",
+        "tests/quality.test.ts"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> @local/mermaid-diagram-synthesizer@1.0.0 test\n> vitest run tests/quality.test.ts\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/home/runner/work/mermaid/mermaid/skills/mermaid-diagram-synthesizer\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/quality.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 8655\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m audits actual edge/title owners and transformed viewport clipping without excluding text \u001b[33m 999\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m does not admit invalid non-node owner annotations in actual SVG text \u001b[33m 873\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m runs geometry positives and negative cases in Chromium \u001b[33m 501\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m runs all eight quality cells and both security levels with real bundle evidence \u001b[33m 3046\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m rejects low contrast and executed event handlers \u001b[33m 3181\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m10 passed\u001b[39m\u001b[22m\u001b[90m (10)\u001b[39m\n\u001b[2m   Start at \u001b[22m 17:09:48\n\u001b[2m   Duration \u001b[22m 9.27s\u001b[2m (transform 127ms, setup 0ms, import 502ms, tests 8.65s, environment 0ms)\u001b[22m\n\n",
+      "stderr": ""
+    }
+  ],
+  "diagnostics": []
+}

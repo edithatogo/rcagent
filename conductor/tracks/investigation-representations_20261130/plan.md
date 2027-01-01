@@ -313,3 +313,13 @@ See the [bounded receipt](./bpmn-successor-refinement-20270101.md) and
 receiving PR needs its own required checks before receiving is claimed.
 This increment does not alter T02, pedigree, clinical qualification, the
 workspace Gitlink or older acceptance records.
+
+
+### Concrete Carepath production — 1 January 2027
+
+- [x] Implement T02-09, T02-10, T02-11 and T03-09 in source `fbf5bb7e94403a41544007d426d05703c801f4db`.
+- [x] Qualify all 36 provider-independent tasks, including T02-12 and T03-10, in [run 53169959784](https://github.com/edithatogo/mermaid/actions/runs/53169959784); retain the exact source and original reports.
+- [ ] Execute fresh installed-doctor and T01-01–04 checks on the committed rcagent candidate.
+- [ ] Pass current-head protected checks and hosted workspace receiving before integration.
+
+See the [production checkpoint](./mermaid-conductor-production-20270101.md). T04-07–09 remain open; T04-10–12 are overlay-only. Manual grammar/rendering acceptance does not establish provider-driven synthesis, clinical validity or release.

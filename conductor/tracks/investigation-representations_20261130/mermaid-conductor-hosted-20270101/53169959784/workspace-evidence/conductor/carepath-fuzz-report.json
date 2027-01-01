@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "gate": "fuzz",
+  "status": "pass",
+  "startedAt": "2027-01-01T17:08:34.126Z",
+  "finishedAt": "2027-01-01T17:08:46.762Z",
+  "diagnostics": [],
+  "measurements": {
+    "diagramId": "carepath",
+    "seed": 20270101,
+    "requiredCasesPerFamily": 1000,
+    "validCases": 1000,
+    "mutations": {
+      "accepted": 165,
+      "rejected": 835
+    },
+    "maxParseMsExclusive": 15,
+    "scope": "Finite deterministic property-based sampling, independent generated expectations, and round-trip invariants.",
+    "latencyMs": {
+      "count": 3179,
+      "maximum": 7.249247000000196,
+      "p50": 0.13500199999907636,
+      "p95": 0.6838470000002417,
+      "p99": 0.901644000000033
+    },
+    "runtime": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "processTimeoutMs": 60000,
+    "adapterPath": "packages/mermaid/src/diagrams/carepath/validation/adapter.ts",
+    "adapterSha256": "d14f97ced1e3b7520bf18aec87d9ce18250ef2daac45e3043c2d77e8044dab65"
+  }
+}
