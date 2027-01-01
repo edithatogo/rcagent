@@ -51,8 +51,15 @@ lane may work within the existing two-implementation-lane portfolio limit.
   table, and emitting canonical SHA-256 digests (`tests/test_cohort_flow.py`).
   No new renderer is added; browser SVG/layout review and clinical qualification
   remain open.
-- [ ] CM03: clinical event/interval gap study against native timeline/Gantt and
-  relative-time work; preserve accepted occurrence-window and clock semantics.
+- [~] CM03: bounded deterministic clinical event/interval gap-study contract
+  validator (`tools/clinical_timeline_profile.py`,
+  `tests/test_clinical_timeline_profile.py`) added evaluating synthetic acute,
+  diagnostic-journey, and swimmer fixtures against native Mermaid `gantt` and
+  `timeline` limits while preserving occurrence/availability/document clock
+  axes, uncertain alternatives, missing endpoints, conflicting clocks, and
+  relative-time anchors, emitting a companion Markdown table and canonical
+  SHA-256 `result_fingerprint`. No new renderer is added; browser SVG/Gantt
+  version checks and clinical qualification remain open.
 - [ ] CM06/CM07: separate coronary arterial and LV polar-map feasibility fixtures,
   with model namespaces, original geometry, orientation and missingness checks.
 - [ ] CM08/CM09: one concrete body-map profile and a sourced educational cortical
