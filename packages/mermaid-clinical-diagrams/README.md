@@ -1,20 +1,34 @@
-# Clinical pedigree plugin for Mermaid 13
+# Mermaid clinical pedigree diagrams
 
-This optional package implements `pedigree-beta` using the **native Mermaid
-13.0.0 plugin interface**. It parses an explicit family description, validates
-its relationships, lays out generations and renders SVG with a complete reading
-alternative. It also accepts the canonical JSON model through a direct API.
+`@rcagent/mermaid-clinical-diagrams` 0.3.0 supplies `pedigree-beta` through the
+native **Mermaid/core 13.0.0 stateless plugin interface**. Text and canonical JSON
+feed the same validator, relationship layout, original SVG geometry and complete
+textual reading alternative. Existing 0.1/0.2 JSON remains supported under its
+original versioned field contracts.
 
-The implementation follows a documented subset referenced to the NSGC
-2008/2022 pedigree nomenclature and its 2025 correction. Display shapes are
-explicit supplied choices; the package does not infer gender, parentage,
-findings or inheritance. See the [symbol profile](docs/symbol-profile.md) and
-[domain and grammar contract](docs/pedigree-v0.md) for the exact boundaries.
+The source baseline is NSGC pedigree nomenclature **2008**, its **2022 revision**
+and **2025 correction**. The [symbol profile](docs/symbol-profile.md) distinguishes
+source-defined notation from explicit project extensions. This is a drawing and
+data-preservation package; it performs no inheritance, kinship or risk calculation.
 
-## Run an example
+## Features
 
-From this directory, install the committed dependency lock and render an original
-synthetic example:
+- Explicit symbols, proband/consultand, deceased and evaluated markings,
+  supplied sibling order, aggregate counts, multiple unions and consanguinity.
+- Twins and multiple births with supplied zygosity and monozygotic subgroups.
+- Independent genetic, adoptive, foster, social and gestational relationships;
+  donor contributions, assisted-reproduction events and alternative hypotheses.
+- Pregnancy, spontaneous loss, termination, ectopic pregnancy and stillbirth.
+- Up to four selected condition partitions, separate carrier and clinical
+  observations, presymptomatic markings and literal molecular-result annotations.
+- Supplied dates/ages, ended relationships, relationship episodes, no-children
+  and infertility annotations. Dates and biological roles are never calculated.
+- Canonical JSON round trips, PLINK `.fam` and Phenopackets v2 Pedigree exchange
+  with explicit mappings and field-specific loss reports.
+- Default/dark rendering, Unicode labels, accessible descriptions and complete
+  canonical-source metadata. No external artwork or network retrieval is used.
+
+## Render an example
 
 ```sh
 npm ci --ignore-scripts
@@ -22,150 +36,110 @@ npm run render -- examples/basic.mmd /tmp/pedigree.svg
 npm run render -- examples/consanguinity.mmd /tmp/pedigree-dark.svg dark
 ```
 
-The CLI refuses to overwrite an existing output file. It uses the same native
-Mermaid parser, layout and checked SVG writer as the browser integration. Node
-24.24.0 or later is required; the qualified runtime is recorded with each test
-receipt. This package is private and is consumed from the repository or a local
-package build; these instructions do not imply an npm publication.
-
-| Example | Demonstrated behaviour |
-| --- | --- |
-| [basic.mmd](examples/basic.mmd) | Supplied identity observations, explicit genetic parents, birth order, selected finding and distinct proband/consultand |
-| [multiple-unions.mmd](examples/multiple-unions.mmd) | One person in two unions and explicitly supplied half-sibling relationships |
-| [consanguinity.mmd](examples/consanguinity.mmd) | Reconnecting ancestry without duplicate people or a directed ancestry cycle |
-| [unknown-parent.mmd](examples/unknown-parent.mmd) | Uncertain identified parentage and distinct unidentified parent slots |
-| [long-labels.mmd](examples/long-labels.mmd) | Unicode, literal punctuation, wrapped labels and disconnected people |
-
-## Write a pedigree
+The CLI accepts synthetic-declared `.mmd` input and refuses to overwrite files.
+The checked-in examples are original synthetic families. A declaration does not
+detect or anonymise patient information.
 
 ```text
 pedigree-beta
  data synthetic
- id FAMILY_EXAMPLE
- title "[Synthetic family]"
- source S1 "[Synthetic family report]"
- person A "[Person A]" symbol=square source=S1
- person B "[Person B]" symbol=circle source=S1
- person C "[Person C]" symbol=diamond source=S1 birthOrder=1
- union U1 A B certainty=reported source=S1
- parent R1 A -> C certainty=reported source=S1 union=U1
- parent R2 B -> C certainty=reported source=S1 union=U1
- shade "[Condition A]"
- finding F1 C "[Condition A]" status=present source=S1
+ id FAMILY
+ title "[Synthetic multiple-birth example]"
+ source S "[Synthetic family report]"
+ person A "[Person A]" symbol=square source=S
+ person B "[Person B]" symbol=circle source=S
+ person C "[Person C]" symbol=diamond birthOrder=1 source=S
+ person D "[Person D]" symbol=diamond birthOrder=2 source=S
+ union U A B certainty=reported source=S
+ parent AC A -> C certainty=reported union=U source=S
+ parent BC B -> C certainty=reported union=U source=S
+ parent AD A -> D certainty=reported union=U source=S
+ parent BD B -> D certainty=reported union=U source=S
+ multipleBirth T C,D zygosity=monozygotic source=S
  proband C
- consultand B
 ```
 
-Indentation is optional. Text uses JSON-quoted strings; comments start with `%%`
-outside a quoted string. Sources, people and observations can be declared in
-any order. `source=S1,S2` attaches multiple source references. Every source must
-explicitly declare `data synthetic`; the declaration does not verify that
-arbitrary content is synthetic or anonymous.
+See the [grammar and model contract](docs/pedigree-v0.md) for all declarations,
+required source references, validation, compatibility and resource bounds.
 
-A union does not create parentage. Both parent records must be supplied before
-the renderer can use a shared family descent junction. An unknown parent is
-written `parent R3 ? -> C certainty=unknown source=S1` and retains its own
-relationship identity. Omitted relationships remain omitted.
-
-`shade` selects one exact finding label. Only that finding's `present` state
-fills a symbol. Absent, uncertain, unknown and not-recorded states remain
-separate in the legend and reading output. The default open symbol does not
-establish unaffected status. Proband, consultand and deceased markings remain
-independent of shading.
-
-## Integrate with Mermaid
-
-Run this from the package, or adapt the import to the package location in your
-application:
+## Native Mermaid and direct APIs
 
 ```js
 import { createMermaid } from 'mermaid';
 import {
-  registerClinicalDiagrams,
-  renderStandalonePedigree,
-} from './src/index.mjs';
+  registerClinicalDiagrams, renderStandalonePedigree,
+  parsePedigree, validatePedigree, layoutPedigree, renderPedigree,
+  serializePedigree, deserializePedigree,
+} from '@rcagent/mermaid-clinical-diagrams';
 
 const mermaid = createMermaid();
 await registerClinicalDiagrams(mermaid);
-
-const { svg, document } = await renderStandalonePedigree(
+const { svg, document, warnings } = await renderStandalonePedigree(
   mermaid, 'family-example', source, 'default',
 );
+const model = parsePedigree(source);
+const validation = validatePedigree(model);
+const geometry = layoutPedigree(model);
+const directSvg = renderPedigree(model, { theme: 'dark', id: 'family-json' });
+const restored = deserializePedigree(serializePedigree(model));
 ```
 
-`renderStandalonePedigree` applies the supplied host's fixed configuration and
-resource policy, then calls the actual Mermaid parser and renderer. Its theme
-is `default` or `dark`. Source configuration directives and YAML frontmatter are
-unsupported. The output contains no external artwork or fetched resources.
+The package is currently private in the repository; the import above shows its
+package export when installed or linked by a host. There is no mutable shared
+diagram database. Native parse/prepare/render and lazy plugin registration retain
+the independent Mermaid 13 contract; the separate Mermaid 12 investigation
+package has its own registry and qualification.
 
-Hosts that own their Mermaid configuration can register `pedigreeDiagram`
-through `registerClinicalDiagrams` and call `mermaid.parse(source)` and
-`mermaid.render(id, source)` directly. That lower-level route retains the
-host's configuration responsibilities. The plugin is stateless: independent
-parse/prepare/render calls do not share a mutable diagram database.
-
-Registration adds an optional type to that Mermaid instance. It does not add a
-native keyword to GitHub Markdown, the public Mermaid Live Editor, or hosts
-that have not installed the plugin. The existing investigation package remains
-on its separately qualified Mermaid 12.4.1 runtime.
-
-## Use canonical JSON directly
+## Interchange
 
 ```js
-import {
-  parsePedigree, validatePedigree, layoutPedigree, renderPedigree,
-} from './src/index.mjs';
+import { importPedigree, exportPedigree } from '@rcagent/mermaid-clinical-diagrams';
 
-const document = parsePedigree(source);
-const validation = validatePedigree(document);
-const geometry = layoutPedigree(document);
-const svg = renderPedigree(document, { theme: 'dark', id: 'family-json' });
+const imported = importPedigree(famText, {
+  format: 'plink-fam', dataClassification: 'synthetic',
+  conditionLabel: '[Supplied categorical phenotype]',
+});
+const exported = exportPedigree(imported.document, {
+  ...imported.mappings, format: 'phenopackets-v2', allowLoss: true,
+});
+// Preserve the canonical document, mappings and exported.losses together.
 ```
 
-`validatePedigree` accepts an unknown JSON-decoded value and returns deterministic
-`{ valid, diagnostics }` with JSON-pointer paths. `parsePedigree` returns schema
-0.2.0 and throws `PedigreeSyntaxError` for unsupported or invalid source. The
-original 0.1.0 JSON documents remain supported; new display fields require 0.2.0.
-No function infers or alters the supplied observations.
+Reduced export fails with a `PedigreeInterchangeError` containing the loss report
+unless `allowLoss: true` is explicit. These formats cannot preserve the complete
+clinical graph, symbols, source references or multiple findings. `.fam` is the
+six-field sample/pedigree format, not genotype-bearing `.ped`. The Phenopackets
+adapter handles its Pedigree component, not an entire Phenopacket. Imported sex
+codes remain explicit interchange mappings and do not choose a display symbol
+or assert gender. See [interchange and admission](docs/interchange-and-admission.md).
 
-## Supported scope
+## Host-controlled clinical input
 
-The bounded implementation includes square/circle/diamond glyphs, deceased
-marking, separate proband and consultand roles, original generated legends,
-explicit genetic relationships, multiple unions, partial parentage, unknown
-slots, reported consanguinity, supplied birth order, long labels, default/dark
-themes and a complete textual reading alternative. The SVG includes the source
-model and profile identity, so synthetic input restrictions also apply to
-metadata and exported SVG.
+All default APIs, native registration, example hosts and the CLI reject
+`data clinical`. A host can opt in to schema 0.3 clinical records through an
+explicit policy containing an authority, purpose and synchronous authorisation
+callback. The callback receives a deeply frozen source copy and the requested
+operation, and must return literal `true`. A missing, denied, throwing or
+asynchronous decision produces no admitted output.
 
-Twins, adoption/fostering, reproductive/ART events, pregnancy/loss, specialised
-carrier or molecular symbols and clinical calculations are unsupported.
-Unknown fields and unsupported declarations fail explicitly. The contract
-limits records to 200 people, 200 unions, 400 parentages and 200 sources. The
-full text, label and rendering bounds are documented in the domain contract.
+Use the same policy with `registerClinicalDiagrams(mermaid, { admission })` and
+the relevant direct/standalone call. The host remains responsible for the actual
+decision and permitted storage/disclosure. This interface does not verify
+consent, anonymise records, approve clinical use or send records anywhere.
+SVG contains the complete source, including metadata and accessibility text.
 
-This is engineering implementation of a documented nomenclature subset. It is
-not full NSGC conformance, clinical qualification, source verification,
-clinical-data admission, an inheritance calculator or an upstream acceptance
-claim. References and original geometry are recorded separately from the
-Apache-2.0 software licence.
-
-## Verify
+## Verification
 
 ```sh
 npm test
 npm run test:coverage
 npm run check:types
+npm run render:examples -- /tmp/new-pedigree-evidence
 ```
 
-The browser matrix runs in the repository's hosted GitHub Actions environment:
-
-```sh
-npm run test:browser
-```
-
-It measures actual browser geometry across default/dark, wide/narrow and zoomed
-views. Do not set CI variables locally to bypass its hosted boundary. Local,
-hosted, source and receiving evidence are recorded separately in the owning
-Conductor track and [contract metadata](contract.json). A passing inventory or
-model test cannot substitute for runtime and rendered acceptance.
+The existing hosted GitHub Actions boundary runs Chromium with zero retries
+across themes, wide/narrow viewports and 200% CSS zoom. It measures actual SVG
+bounds and checks independently specified relationships and symbols. See the
+[current Conductor increment](../../conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md)
+for exact implementation, review, execution and receiving state. Engineering
+qualification and clinical validation remain separate.

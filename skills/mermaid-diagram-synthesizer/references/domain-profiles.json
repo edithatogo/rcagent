@@ -6,11 +6,11 @@
   "profiles": [
     {
       "id": "pedigree",
-      "revision": 2,
+      "revision": 3,
       "title": "Clinical pedigree",
       "state": "planned",
       "route": "new_type",
-      "target_runtime": "Mermaid/core13.0.0 native stateless pedigree-beta plugin; bounded0.2 implementation evidence is recorded separately from this broader planned-domain inventory",
+      "target_runtime": "Mermaid/core 13.0.0 native stateless pedigree-beta plugin; schema 0.3 implementation and execution evidence are recorded in the separate Conductor pedigree-expansion-20270101 receipt; this registry remains a non-executing profile inventory",
       "source_basis": [
         {
           "id": "nsgc-2008",
@@ -43,6 +43,14 @@
           "role": "implementation",
           "review_status": "reviewed",
           "corrects": null
+        },
+        {
+          "id": "plink-fam",
+          "url": "https://www.cog-genomics.org/plink/1.9/formats#fam",
+          "edition": "PLINK 1.9 six-column FAM documentation inspected 1 January 2027",
+          "role": "implementation",
+          "review_status": "reviewed",
+          "corrects": null
         }
       ],
       "required_semantics": [
@@ -51,13 +59,20 @@
         "Separate display symbol, supplied gender and assigned-sex observations, findings and sources",
         "Unknown findings remain unknown; no diagnosis, inheritance or parent-role inference",
         "Multiple unions and consanguineous reconnection; cycle rejection applies to directed ancestry",
-        "Independent topology, symbol, legend, accessibility and layout expectations before renderer acceptance"
+        "Independent topology, symbol, legend, accessibility and layout expectations before renderer acceptance",
+        "Explicit multiple-birth membership and zygosity; monozygotic subgroup connectors exclude nonmembers",
+        "Typed genetic, adoptive, foster, social and gestational relations; explicit donor and gestational roles with the corrected G/D meanings",
+        "Pregnancy and outcome-specific glyphs; a generic deceased marker must not alter spontaneous-loss meaning",
+        "Independent condition/carrier/clinical observations and molecular strings; supplied dates, ages and relationship episodes",
+        "Alternative parentage scenarios remain visibly distinct and cannot be silently promoted to established ancestry",
+        "Canonical JSON preserves admitted source fields; reduced interchange requires checked mappings and field-specific acknowledged loss"
       ],
       "unsupported_semantics": [
-        "Bounded0.2 renders explicit genetic parentage, supplied symbols and observations; expanded nomenclature remains planned",
-        "Twins, adoption/fostering, pregnancy/loss and assisted reproduction require later explicit contracts",
-        "No lossless PED/Phenopackets interchange claim and no clinical risk calculation",
-        "No full NSGC conformance claim or copying/adaptation of restricted figure plates"
+        "No inheritance, kinship, diagnostic or clinical-risk calculation",
+        "No lossless claim for reduced PLINK FAM or Phenopackets Pedigree; full genotype-bearing PED/MAP and full Phenopackets are outside this profile",
+        "No automated EHR retrieval, clinical-data admission or disclosure authority; the optional host policy defaults to denial",
+        "No frozen-embryo-storage glyph without a source-defined symbol",
+        "No NSGC certification or clinical-validation claim and no copying/adaptation of restricted figure plates"
       ],
       "acceptance_cases": [
         {
@@ -108,6 +123,50 @@
           "source_refs": [
             "nsgc-2008",
             "nsgc-2022"
+          ]
+        },
+        {
+          "id": "mixed-multiple-birth-membership",
+          "purpose": "Shared birth origins and explicit monozygotic connectors must preserve group membership without connecting nonmembers",
+          "expected": "render",
+          "source_refs": [
+            "nsgc-2008",
+            "nsgc-2025-correction"
+          ]
+        },
+        {
+          "id": "adoptive-placement",
+          "purpose": "Supplied adoption has explicit brackets and descent semantics with placement beneath reported adoptive parents",
+          "expected": "render",
+          "source_refs": [
+            "nsgc-2025-correction"
+          ]
+        },
+        {
+          "id": "corrected-reproduction",
+          "purpose": "Gestational-carrier and donor markers require explicit roles; ectopic and spontaneous-loss slash semantics remain distinct",
+          "expected": "render",
+          "source_refs": [
+            "nsgc-2022",
+            "nsgc-2025-correction"
+          ]
+        },
+        {
+          "id": "independent-condition-results",
+          "purpose": "Condition partitions preserve carrier, manifestation and missingness separately with equivalent textual meaning",
+          "expected": "preserve",
+          "source_refs": [
+            "nsgc-2022",
+            "nsgc-2025-correction"
+          ]
+        },
+        {
+          "id": "interchange-loss-and-roles",
+          "purpose": "Reduced formats retain explicit sex encodings, reject contradictory parental roles and report unretained source fields",
+          "expected": "preserve",
+          "source_refs": [
+            "phenopackets-pedigree",
+            "plink-fam"
           ]
         }
       ]

@@ -1,12 +1,14 @@
 {
   "contract_id": "clinical-pedigree-contract-v0",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "programme_leaf": "CM01",
   "created_on": "2026-12-31",
   "date_basis": "Australia/Brisbane",
   "input_format": [
     "pedigree-beta text",
-    "canonical JSON"
+    "canonical JSON",
+    "explicit PLINK .fam profile",
+    "Phenopackets v2 Pedigree component"
   ],
   "schema_path": "schema/pedigree.schema.json",
   "validator_path": "src/pedigree.mjs",
@@ -36,9 +38,9 @@
         "url": "https://doi.org/10.1002/jgc4.2020"
       }
     ],
-    "scope": "Source baseline for the documented original glyph and relationship subset. Explicit display symbols remain separate from supplied gender and assigned-sex observations; this is a project-owned schema.",
+    "scope": "Versioned implementation of source-defined pedigree symbols and typed relationships, with documented project extensions for foster/social relationships, temporal episodes and alternative hypotheses. Display symbols, supplied identity observations and clinical findings remain separate.",
     "rights_handling": "Links only. No source figures or adapted source figures are included. All examples are original synthetic records.",
-    "conformance_status": "not_qualified"
+    "conformance_status": "independent_source_review_passed_for_declared_profile"
   },
   "capabilities": {
     "bounded_domain_validation": "implemented",
@@ -50,22 +52,30 @@
     "clinical_calculation": "not_implemented",
     "clinical_qualification": "not_qualified",
     "release": "not_released",
-    "accessible_reading_alternative": "implemented"
+    "accessible_reading_alternative": "implemented",
+    "multiple_births": "implemented",
+    "typed_social_and_reproductive_relationships": "implemented",
+    "pregnancy_outcomes": "implemented",
+    "condition_partitions_and_molecular_annotations": "implemented",
+    "dates_ages_and_relationship_episodes": "implemented",
+    "alternative_parentage_hypotheses": "implemented",
+    "canonical_json_roundtrip": "implemented",
+    "reduced_interchange_with_explicit_loss_report": "implemented",
+    "clinical_host_admission_interface": "implemented_default_denied",
+    "actual_clinical_data_use": "not_authorised_by_software",
+    "standards_profile_qualification": "independent_agent_source_review_passed"
   },
   "deferred": [
-    "twins and multiple births",
-    "adoption, fostering and social parentage",
-    "assisted reproduction, gamete contribution and gestational carriage",
-    "pregnancy, pregnancy loss and ectopic pregnancy annotations",
-    "more than two declared genetic-parent slots per child",
-    "alternative parentage hypotheses and temporal relationship episodes",
-    "carrier-specific, genotype and molecular-variant notation",
     "inheritance, kinship, risk and diagnostic calculations",
-    "clinical-data admission, source retrieval and EHR interoperability"
+    "automatic EHR retrieval or storage",
+    "full genotype-bearing PLINK PED/MAP and full Phenopacket exchange",
+    "frozen embryo storage notation (no source-defined symbol)",
+    "public registry release and clinical or operational deployment"
   ],
   "supported_schema_versions": [
     "0.1.0",
-    "0.2.0"
+    "0.2.0",
+    "0.3.0"
   ],
   "parser_path": "src/parser.mjs",
   "layout_path": "src/layout.mjs",
@@ -78,5 +88,25 @@
     "output": "checked_SvgWriter",
     "dom_required": false,
     "qualification": "exact-source native Node/SVG checks plus separately required hosted-browser evidence"
-  }
+  },
+  "updated_on": "2027-01-01",
+  "interchange": {
+    "canonical": "lossless for admitted documents within the emitted UTF-8 byte bound",
+    "reduced": [
+      "plink-fam",
+      "phenopackets-v2"
+    ],
+    "loss_policy": "field-specific report; explicit allowLoss:true required",
+    "sex_mapping": "explicit supplied mapping; never inferred from shape or gender",
+    "parent_mapping": "explicit reported genetic paternal/maternal role or checked caller mapping; no union inference"
+  },
+  "admission": {
+    "default": "synthetic only; declaration is not anonymisation",
+    "clinical": "schema 0.3 with supplied-record sources and explicit per-operation synchronous host policy",
+    "authority": "calling host retains clinical/data/disclosure decisions",
+    "network": "package performs no source retrieval or clinical network calls",
+    "svg_metadata": "complete canonical source retained; same admission applies to visible text, metadata and reading alternatives"
+  },
+  "interchange_path": "src/interchange.mjs",
+  "admission_path": "src/admission.mjs"
 }

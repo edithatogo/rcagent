@@ -29,7 +29,8 @@ and their receipts are not reopened by this registration.
 - [Clinical and medical programme: pedigree first](./clinical-medical-programme-20261231.md)
 - [Clinical programme state and next milestone](./clinical-medical-programme.json)
 - [Clinical foundation verification and review receipt](./clinical-medical-receipt-20261231.md)
-- [Native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
+- [Original native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
+- [Pedigree 0.3 completion, expanded contracts and current qualification](./pedigree-expansion-20270101.md)
 
 ## Original Conductor workspace
 
@@ -60,7 +61,13 @@ CLI and accessible reading output. The [plugin receipt](./pedigree-plugin-202612
 records 171 hosted Node tests, 48 browser cases, ten native SVG renders and the
 verified source/runtime/receiving identities. The source baseline combines NSGC
 2008, 2022 and its 2025 correction; full nomenclature conformance and clinical
-qualification remain unestablished. CM01.5 retains the advanced notation scope.
+qualification remain unestablished. This 0.2 checkpoint is historical.
+
+The [1 January completion](./pedigree-expansion-20270101.md) receives CM01.5
+through [PR #371](https://github.com/edithatogo/rcagent/pull/371) at
+`98ae29d3aba2283d9e872581bedda91be09643d5`. Schema/package 0.3 adds the declared
+advanced notation, bounded interchange and host admission interface; 345 hosted
+Node tests, 135 browser cases and 24 SVG renders pass on the exact source.
 
 CM02 cohort flows reuse native flowchart; CM03 clinical-course work first proves
 the Gantt/timeline gap while preserving D2/D3 semantics. Coronary arteries, AHA

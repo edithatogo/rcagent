@@ -162,6 +162,7 @@ for (const theme of ['default', 'dark']) test(`maximum-length identifier retains
 });
 
 test('keyboard navigation preserves readable scale and reveals the complete reading record', async ({ page }) => {
+  await page.evaluate(() => window.pedigreeQualification.renderFixture('long-labels.mmd'));
   const viewport = page.locator('#diagram-viewport');
   await viewport.focus(); await expect(viewport).toBeFocused();
   const before = await viewport.evaluate(node => node.scrollTop);
