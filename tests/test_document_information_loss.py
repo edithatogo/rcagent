@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from hashlib import sha256
 
 import pytest
 
-from tools.document_information_loss import compare_document_text
+from tools.document_information_loss import compare_document_text, summarise_document_loss
 from tools.evidence_core import fingerprint
 from tools.json_shapes import JsonObject, is_array, require_object
 
@@ -282,3 +283,186 @@ def test_content_change_does_not_become_a_reading_order_error() -> None:
     assert result["reading_order_preserved"] is None
     assert result["reading_order_unavailable_reason"] == "context_content_changed"
     assert _metric(result, "contexts")["lost"] == 1
+
+
+def _compare_case(
+    case_id: str,
+    original: str,
+    derivative: str | None,
+    *,
+    status: str = "completed",
+    chronology: bool = False,
+) -> JsonObject:
+    raw = original.encode("utf-8")
+    derived = None if derivative is None else derivative.encode("utf-8")
+    return compare_document_text(
+        raw,
+        derived,
+        reference_sha256=sha256(raw).hexdigest(),
+        derived_sha256=None if derived is None else sha256(derived).hexdigest(),
+        case_id=case_id,
+        extraction_status=status,
+        compare_chronology=chronology,
+    )
+
+
+def test_summarise_document_loss_preserves_all_denominators_and_fingerprints() -> None:
+    exact = _compare_case("c1", FIRST + "\n" + SECOND, FIRST + "\n" + SECOND, chronology=True)
+    reordered = _compare_case("c2", FIRST + "\n" + SECOND, SECOND + "\n" + FIRST, chronology=True)
+    missing = _compare_case("c3", "[Patient A] received 5 mg.", None, status="missing")
+    empty = _compare_case("c4", "[Patient A] did not receive 5 mg.", "")
+    receipts = [exact, reordered, missing, empty]
+    snapshot = deepcopy(receipts)
+
+    summary = summarise_document_loss(receipts)
+    assert receipts == snapshot
+    assert summary["schema_version"] == "document-information-loss-summary-1.0"
+    assert summary["privacy_mode"] == "generated-synthetic-only"
+    assert summary["cases"] == 4
+    assert summary["clinical_accuracy_established"] is False
+    assert summary["extraction_statuses"] == {
+        "completed": 3,
+        "missing": 1,
+        "failed": 0,
+        "truncated": 0,
+        "unsupported": 0,
+    }
+    assert summary["downstream_statuses"] == {
+        "not_attempted": 1,
+        "empty_text": 1,
+        "parsed": 2,
+        "rejected": 0,
+    }
+    assert summary["text_fidelity"] == {
+        "exact_matches": 1,
+        "exact_mismatches": 2,
+        "unavailable": 1,
+    }
+    reading_order = _row(summary, "reading_order")
+    assert reading_order["preserved"] == 1
+    assert reading_order["changed"] == 1
+    assert reading_order["unavailable"] == 2
+    assert reading_order["unavailable_reasons"] == {"derived_contexts_unavailable": 2}
+
+    features = _row(summary, "features")
+    qty = require_object(features["quantity_value"], context="quantity_value")
+    assert qty == {
+        "reference": 2,
+        "derived": 0,
+        "retained": 0,
+        "lost": 2,
+        "introduced": 0,
+        "retention_fraction": 0.0,
+    }
+    clocks = require_object(features["clock"], context="clock")
+    assert clocks["reference"] == 4
+    assert clocks["retained"] == 4
+    assert clocks["retention_fraction"] == 1.0
+
+    chronology = _row(summary, "chronology")
+    assert chronology["not_requested"] == 2
+    assert chronology["statuses"] == {
+        "not_requested": 2,
+        "scored": 2,
+        "reference_identity_ambiguous": 0,
+        "derived_identity_ambiguous": 0,
+        "derived_unavailable": 0,
+        "no_reference_pairs": 0,
+    }
+    assert chronology["reference_pairs"] == 2
+    assert chronology["retained_pairs"] == 2
+    assert chronology["lost_pairs"] == 0
+    assert chronology["unscorable_pairs"] == 0
+    assert chronology["introduced_pairs"] == 0
+    assert chronology["introduced_pairs_unavailable_cases"] == 0
+    assert chronology["certainty_changes"] == 0
+    assert chronology["retention_fraction"] == 1.0
+
+    assert summary["summary_fingerprint"] == fingerprint(
+        {key: value for key, value in summary.items() if key != "summary_fingerprint"}
+    )
+    permuted = summarise_document_loss([empty, missing, exact, reordered])
+    assert permuted["summary_fingerprint"] == summary["summary_fingerprint"]
+
+
+def test_summarise_document_loss_zero_denominators_and_unavailable_chronology() -> None:
+    admin = _compare_case(
+        "admin",
+        "Administrative checklist completed.",
+        "Administrative checklist completed.",
+        chronology=True,
+    )
+    absent_chrono = _compare_case(
+        "absent", FIRST + "\n" + SECOND, None, status="missing", chronology=True
+    )
+    summary = summarise_document_loss([admin, absent_chrono])
+    qty = require_object(_row(summary, "features")["quantity_value"], context="quantity_value")
+    assert qty["reference"] == 0
+    assert qty["retention_fraction"] is None
+    reading_order = _row(summary, "reading_order")
+    assert reading_order["unavailable_reasons"] == {
+        "no_reference_contexts": 1,
+        "derived_contexts_unavailable": 1,
+    }
+    chronology = _row(summary, "chronology")
+    assert chronology["reference_pairs"] == 1
+    assert chronology["retained_pairs"] == 0
+    assert chronology["lost_pairs"] == 1
+    assert chronology["introduced_pairs"] == 0
+    assert chronology["introduced_pairs_unavailable_cases"] == 1
+    assert chronology["retention_fraction"] == 0.0
+
+
+def test_summarise_document_loss_zero_chronology_denominator_is_none() -> None:
+    summary = summarise_document_loss(
+        [_compare_case("c1", "[Patient A] received 5 mg.", None, status="missing")]
+    )
+    assert _row(summary, "chronology")["retention_fraction"] is None
+
+
+@pytest.mark.parametrize(
+    "bad_input",
+    [
+        [],
+        "not-a-list",
+        ["not-a-dict"],
+    ],
+)
+def test_summarise_document_loss_rejects_invalid_container(bad_input: object) -> None:
+    with pytest.raises(ValueError, match="invalid synthetic document comparison"):
+        summarise_document_loss(bad_input)
+
+
+def test_summarise_document_loss_rejects_duplicate_tampered_and_invalid_receipts() -> None:
+    first = _compare_case("dup", "[Patient A] received 5 mg.", "[Patient A] received 5 mg.")
+    with pytest.raises(ValueError, match="invalid synthetic document comparison"):
+        summarise_document_loss([first, deepcopy(first)])
+
+    tampered = deepcopy(first)
+    tampered["extraction_status"] = "failed"
+    with pytest.raises(ValueError, match="invalid synthetic document comparison"):
+        summarise_document_loss([tampered])
+
+    wrong_schema = deepcopy(first)
+    wrong_schema["schema_version"] = "document-information-loss-0.9"
+    wrong_schema["result_fingerprint"] = fingerprint(
+        {key: value for key, value in wrong_schema.items() if key != "result_fingerprint"}
+    )
+    with pytest.raises(ValueError, match="invalid synthetic document comparison"):
+        summarise_document_loss([wrong_schema])
+
+    claimed_clinical = deepcopy(first)
+    claimed_clinical["clinical_accuracy_established"] = True
+    claimed_clinical["result_fingerprint"] = fingerprint(
+        {key: value for key, value in claimed_clinical.items() if key != "result_fingerprint"}
+    )
+    with pytest.raises(ValueError, match="invalid synthetic document comparison"):
+        summarise_document_loss([claimed_clinical])
+
+    wrong_privacy = deepcopy(first)
+    wrong_privacy["privacy_mode"] = "clinical"
+    wrong_privacy["result_fingerprint"] = fingerprint(
+        {key: value for key, value in wrong_privacy.items() if key != "result_fingerprint"}
+    )
+    with pytest.raises(ValueError, match="invalid synthetic document comparison"):
+        summarise_document_loss([wrong_privacy])
