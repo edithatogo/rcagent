@@ -433,3 +433,36 @@ def test_remaining_edge_and_node_guards() -> None:
     nodes = object_rows(result["nodes"])
     assert nodes[0]["reconciliation_status"] == "not_reconciled_missing_denominator"
     assert "a --> b" in str(result["mermaid"])
+
+
+def test_mermaid_normalizes_hyphenated_node_ids_without_collision() -> None:
+    spec = CohortFlowSpec(
+        flow_id="hyphen-01",
+        title="Hyphenated node IDs",
+        design_profile="cohort-selection",
+        profile_version="1.0",
+        primary_unit="participants",
+        nodes=(
+            FlowNode("arm-a", "Arm A", "allocation", 10, "participants"),
+            FlowNode("arm_a", "Arm A Alt", "allocation", 10, "participants"),
+            FlowNode("s1-excluded", "Excluded", "exclusion", 5, "participants"),
+        ),
+        edges=(
+            FlowEdge("e1", "arm-a", "s1-excluded", "participants", count=5),
+            FlowEdge("e2", "arm_a", "s1-excluded", "participants"),
+        ),
+    )
+    result = evaluate_cohort_flow(spec)
+    mermaid = str(result["mermaid"])
+    assert '    arm_a["Arm A (n=10 participants)"]' in mermaid
+    assert '    arm_a_2["Arm A Alt (n=10 participants)"]' in mermaid
+    assert '    s1_excluded["Excluded (n=5 participants)"]' in mermaid
+    assert '    arm_a -->|"5 participants"| s1_excluded' in mermaid
+    assert "    arm_a_2 --> s1_excluded" in mermaid
+    assert "arm-a" not in mermaid
+    assert "s1-excluded" not in mermaid
+
+    table = str(result["companion_table_markdown"])
+    assert "| arm-a |" in table
+    assert "| arm_a |" in table
+    assert "| s1-excluded |" in table
