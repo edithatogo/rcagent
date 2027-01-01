@@ -30,7 +30,7 @@
       "title": "Clinical pedigree",
       "priority": "highest",
       "route": "new_type",
-      "status": "bounded_native_v13_subset_qualified_and_received_PR_355",
+      "status": "expanded_schema_0.3_qualified_and_received_PR_371",
       "renderer_status": "implemented",
       "domain_acceptance": "independent_agent_review_passed_documented_subset"
     },
@@ -171,7 +171,8 @@
       {
         "id": "CM01.5",
         "scope": "expanded_nomenclature_and_explicit_loss_reporting_for_interchange",
-        "status": "planned"
+        "status": "qualified_and_received_PR_371",
+        "increment": "./pedigree-expansion-20270101.md"
       }
     ],
     "runtime": {
@@ -242,5 +243,46 @@
       ]
     }
   },
-  "next_action": "Maintain the received documented pedigree subset. CM01.5 advanced nomenclature and the other medical leaves retain their own explicit contracts and acceptance gates; no clinical qualification or release is implied."
+  "next_action": "Maintain the received pedigree 0.3 drawing and bounded interchange contracts. Any clinical validation, patient-data use, upstream acceptance or public release requires its separately scoped work; other medical leaves retain their current status.",
+  "verification_scope": "historical_received_0.2_checkpoint",
+  "current_expansion": {
+    "client_date": "2027-01-01",
+    "schema_version": "0.3.0",
+    "receipt": "conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md",
+    "pull_request": "https://github.com/edithatogo/rcagent/pull/371",
+    "status": "expanded_schema_0.3_qualified_and_received_PR_371",
+    "clinical_validation": "not_performed",
+    "upstream_acceptance": "not_established",
+    "release": "not_released",
+    "receiving": {
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/371",
+      "merge_commit": "98ae29d3aba2283d9e872581bedda91be09643d5",
+      "merged_at": "2027-01-01T13:32:17Z",
+      "software_head": "433141f674684830829df68babfa51947b5d76d3",
+      "software_tree": "99d6dcb7de94582b5427f4c921e7c91cbeb4af39",
+      "hosted_checkout": "fc09814d463f10817fd0b626dab011c51346fb74",
+      "source_digest_sha256": "95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928",
+      "check_summary": {
+        "total": 27,
+        "success": 25,
+        "skipped": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "status": "qualified_and_received",
+      "receipt": "./pedigree-expansion-evidence-20270101/receiving.json",
+      "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895553",
+      "mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895529"
+    },
+    "hosted_results": {
+      "node_tests_passed": 345,
+      "browser_cases_passed": 135,
+      "browser_skipped": 0,
+      "browser_unexpected": 0,
+      "browser_flaky": 0,
+      "native_svg_renders": 24,
+      "source_digest_sha256": "95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928",
+      "run_url": "https://github.com/edithatogo/rcagent/actions/runs/53141895529"
+    }
+  }
 }

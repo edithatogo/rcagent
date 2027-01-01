@@ -1,6 +1,24 @@
 # Clinical and medical Mermaid programme
 
-## Current pedigree implementation — 31 December 2026
+## Current pedigree completion — 1 January 2027
+
+[PR #371](https://github.com/edithatogo/rcagent/pull/371) implements the remaining
+CM01.5 drawing scope as schema/package 0.3. Multiple births, adoption/fostering,
+assisted reproduction, pregnancy outcomes, condition/carrier notation, molecular
+annotations, dates/history and parentage hypotheses have explicit contracts and
+independent fixtures. Canonical JSON and reduced FAM/Phenopackets interchange
+are implemented with checked mappings and loss reports. The clinical host-policy
+interface defaults to denial; no actual clinical-data use is authorised here.
+
+The [current completion receipt](./pedigree-expansion-20270101.md) records 345 local
+and hosted Node tests, 24 native SVGs, strict types and three-role source review.
+The exact source passed 135 single-attempt hosted browser cases and all required
+repository checks. PR #371 is received at `98ae29d3aba2283d9e872581bedda91be09643d5`. The dated
+0.2 and foundation statements below are historical; they do not describe current
+0.3 feature availability. Other medical/anatomical leaves keep their existing
+programme ownership and status.
+
+## Historical received pedigree subset — 31 December 2026
 
 The owner has subsequently requested completion of the pedigree plugin. The
 [implementation and qualification receipt](./pedigree-plugin-20261231.md)

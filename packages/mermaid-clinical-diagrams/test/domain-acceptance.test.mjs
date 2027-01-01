@@ -222,10 +222,11 @@ for (const fixture of VALID_DOMAIN_CASES) {
 }
 
 for (const fixture of INVALID_DOMAIN_CASES) {
-  test(`unsupported domain construct is explicit: ${fixture.id}`, () => {
+  test(`legacy unsupported domain construct is explicit: ${fixture.id}`, () => {
     const result = validatePedigree(fixture.document);
     assert.equal(result.valid, false);
-    assert.ok(result.diagnostics.some(({ code, path }) => code === 'UNKNOWN_FIELD' && path === fixture.path));
+    const expectedCode = fixture.path === '/reproductiveEvents' ? 'UNSUPPORTED_IN_VERSION' : 'UNKNOWN_FIELD';
+    assert.ok(result.diagnostics.some(({ code, path }) => code === expectedCode && path === fixture.path));
     assert.throws(() => layoutPedigree(fixture.document), 'Invalid constructs must not receive ordinary genetic layout.');
     assert.throws(() => renderPedigree(fixture.document), 'Invalid constructs must not become ordinary genetic SVG.');
   });

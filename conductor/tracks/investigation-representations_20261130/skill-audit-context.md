@@ -1,5 +1,26 @@
 # Mermaid skill integration context
 
+## Completed pedigree expansion — 1 January 2027
+
+The owner requested completion of CM01.5. Read the
+[current expansion receipt](./pedigree-expansion-20270101.md), schema 0.3 grammar,
+symbol profile and interchange/admission contract. The expanded package now has
+independent original cases for multiple births, adoption, gestation/donation,
+pregnancy outcomes, condition partitions, molecular strings, dates, relationship
+history and alternative parentage. Local and hosted qualification pass 345 Node
+tests and 12 examples rendered in both themes. The exact published source also
+passes 135 single-attempt hosted browser cases with zero skips or flakiness.
+PR #371 is received at `98ae29d3aba2283d9e872581bedda91be09643d5`; the current receipt
+records the separately observed source, hosted checkout and receiving identities.
+
+Preserve strict 0.1/0.2 compatibility, 90/85/95 coverage floors, source-bound
+receipts and default-denied clinical admission. Reduced-format exports require
+explicit mappings and field-specific loss acknowledgement. A host policy seam
+is software capability, not authority for actual clinical data. The initial
+master for this increment is `8d0af5f510376e99183b9f4a7f4f26e8b071bd13`.
+The unrelated CodeQL lane, Conductor submodule and broader medical candidates
+retain separate ownership. The historical plugin context below is unchanged.
+
 ## Current pedigree plugin context — 31 December 2026
 
 The owner requested completion of the pedigree plugin after receiving the

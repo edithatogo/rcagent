@@ -37,8 +37,12 @@ lane may work within the existing two-implementation-lane portfolio limit.
   PR #355 received at `f23e79cf4125299d46cc20ca82b006f78dcf1f0c`. See
   [the plugin receipt](./pedigree-plugin-20261231.md) for exact identities and
   required-check evidence. Clinical qualification remains separate.
-- [ ] CM01.5: explicit later contracts for twins, adoption, reproductive cases,
-  richer findings and loss-reporting interchange; never imply full conformance.
+- [x] CM01.5: the [completed increment](./pedigree-expansion-20270101.md) implements expanded multiple births, adoption, reproductive cases,
+  condition/result and temporal annotations, explicit parentage hypotheses,
+  loss-reporting interchange and the default-denied host admission interface.
+  PR #371 is received at `98ae29d3aba2283d9e872581bedda91be09643d5` after 345 hosted Node tests,
+  135 single-attempt browser passes, 24 SVG renders and all required repository checks.
+  Completion covers the declared software profile; clinical qualification remains separate.
 - [~] CM02: bounded deterministic CONSORT/PRISMA/cohort-selection flow profile
   contract validator (`tools/cohort_flow.py`) added enforcing distinct
   population units, rejecting mixed-unit edges/exclusions, reconciling only

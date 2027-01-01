@@ -1,114 +1,82 @@
 # Pedigree symbol and relationship profile
 
-This document specifies the bounded renderer's interpretation of supplied
-pedigree data. The examples in [the independent domain cases](../test/domain-cases.mjs)
-are original synthetic material. Their expected people, relationships, roles and
-condition states were authored independently of the parser and renderer.
+## Source hierarchy and rights
 
-## Sources, status and rights
+The profile `nsgc-pedigree-2008-2022-2025corr` is project-owned. Its source order is
+[Bennett et al. 2008](https://doi.org/10.1007/s10897-008-9169-9),
+[Bennett et al. 2022](https://doi.org/10.1002/jgc4.1621), then
+[French et al. 2025 correction](https://doi.org/10.1002/jgc4.2020).
+The latter corrects reproductive nomenclature as well as figure details.
+These resources do not certify software or authorise patient-data use.
+Original SVG geometry implements the recorded conventions. No publisher figure
+plate is copied or adapted; the correction's CC BY-NC-ND artwork licence is not
+the Apache-2.0 software licence.
 
-The project profile `nsgc-pedigree-2008-2022-2025corr` identifies a source bundle,
-not an NSGC-issued machine schema or a claim of complete conformance:
+## Source-to-implementation matrix
 
-- [NSGC 2008 nomenclature update](https://doi.org/10.1007/s10897-008-9169-9).
-- [NSGC 2022 focused practice resource](https://doi.org/10.1002/jgc4.1621).
-- [21 March 2025 correction](https://doi.org/10.1002/jgc4.2020), including corrected
-  figures 1–3 for identity symbols, clinical annotations and relationship lines.
-
-The [official NSGC resource index](https://www.nsgc.org/Research-and-Publications/Practice-Guidelines-Practice-Resources)
-lists both the focused resource and its correction. These are professional
-nomenclature resources. They do not certify software or establish clinical-data
-admission or operational approval.
-
-The implementation uses original SVG primitives and original synthetic families.
-It does not include or adapt the source figure plates. The correction's published
-figures carry CC BY-NC-ND terms; that licence does not become the software licence.
-The source-to-symbol rules below record conventional meanings and the project's
-supported subset, not a reproduction of the published tables.
-
-## Supported symbol rules
-
-The corrected source uses square, circle and diamond forms, with gender and
-assigned-sex annotations treated separately. It distinguishes a proband's arrow
-with `P` from a consultand's arrow; deceased individuals have a diagonal slash.
-Consanguinity uses two relationship lines. The source also requires interpretable
-shading and left-to-right birth order when that order is known. Those conventions
-are implemented only where corresponding data are explicitly supplied.
-
-| Supplied contract field | Renderer obligation | Inference prohibited |
+| Feature | Source baseline | Implementation rule |
 | --- | --- | --- |
-| `displaySymbol` | Draw exactly the supplied square, circle or diamond | Inferring sex, gender, chromosome complement, parental role or clinical state from geometry |
-| `gender`, `sexAssignedAtBirth` | Preserve separate supplied status/value/source observations in the reading alternative and applicable annotations | Overwriting a supplied shape or deriving one observation from the other |
-| `probandId` | Arrow with a visible `P`; role stated in the reading alternative | Inferring a diagnosis, affected state or reason for ascertainment |
-| `consultandId` | Distinct consultand role, without converting it to proband | Assuming the person is affected |
-| Both role IDs identify one person | Preserve both roles; one proband-marked arrow may serve the combined case | Rejecting coincident roles or dropping either role |
-| `lifeStatus: deceased` | Slash from lower left to upper right, with supplied status in text | Deriving cause, date or age at death |
-| `shadingFinding` | An exact selected finding label controls fill; all other findings remain readable | Treating another finding or the proband role as selected-condition presence |
-| Selected finding `present` | Apply the selected-condition fill and name its meaning in a legend | Extending the finding to relatives |
-| Selected finding `absent`, `uncertain`, `unknown`, or missing | Keep those states individually readable; do not fill as present | Treating missing data as an assessed negative |
+| Display and identity | 2022, sections 4.2–4.4 | Supplied square/circle/diamond; gender and assigned-sex observations stay independent |
+| Proband / consultand | 2008 / corrected figures | Arrow with P / distinct unlettered arrow; preserve coincident roles |
+| Deceased | 2008 | Lower-left to upper-right slash on an ordinary person glyph |
+| Evaluation / grouped counts | 2008 / corrected figures | Supplied asterisk; count or n; no affected-person aggregation |
+| Partners / consanguinity | 2008 | Supplied partner line; explicit consanguinity adds a second line |
+| Ended relationship | 2008 | Visible break plus supplied status/date text |
+| No children / infertility | 2008 | One / two terminal bars from the stated person or union |
+| Multiple births | 2008 / corrected figure 3 | Shared birth origin, explicit zygosity and a connector restricted to monozygotic members |
+| Sibling order | 2008 | Honour supplied order within declared family grouping; no inferred chronology |
+| Adoption | Corrected figure 3 | Brackets, dashed adoptive descent, separate solid genetic links; prioritise adoptive placement |
+| Gestational carriage | 2025 correction | G requires explicit non-genetic carrier status; absence of a genetic edge is insufficient |
+| Donation | 2025 correction | D requires an actual supplied donor role; intended parenthood does not establish donation |
+| Pregnancy / outcomes | 2008 / corrected figure 4 | P; SAB triangle; TOP slashed triangle; ectopic slashed triangle plus ECT; stillbirth ordinary glyph with slash/SB |
+| Carrier findings | 2022, section 4.5 | Distinct condition/result presentation; no historical central carrier dot |
+| Presymptomatic finding | Corrected figure 2 | Explicit vertical marker scoped to its selected condition |
+| Multiple findings | 2022, section 4.5 | Named partitions and a legend; keep carrier, manifestation and missingness separate |
 
-The model permits a supplied symbol that differs from what an observer might
-expect from the observation text. That preserves user-authored data; it is not an
-automatic standards-conformance decision. A project legend must identify this
-explicit-shape contract. The renderer performs no clinical interpretation.
+A generic death observation must not add a termination-style slash to a
+spontaneous-loss triangle. Pregnancy outcomes own their special glyphs; all
+supplied life/outcome observations remain readable. Unknown or hypothetical
+adoption does not acquire an unqualified adopted marker. D/G markers require
+reported roles, and per-child relationships remain independently readable.
 
-## Relationship and layout rules
+## Project mappings and extensions
 
-Unions and genetic parentage are independent records. A two-member union permits
-a relationship line, but it never supplies a child. A shared descent junction is
-justified only by explicit parentage. If only one member has supplied parentage,
-the descent must originate from that individual. Two parents associated with
-different unions must not manufacture a new partnership or connect their partners
-to the child. Each declared identified person appears once.
+The canonical schema and DSL are project designs, not an NSGC machine schema.
+Foster and social relationships use explicit labelled dotted/dash-dot paths.
+Alternative hypotheses have visible candidate identities and retain separate
+scenario validation. Temporal episodes, partial dates, molecular-result strings,
+polyzygotic groups and explicit mixed-group records add structured annotations
+without claiming new NSGC symbols. No frozen-embryo-storage symbol is invented.
 
-Each null-parent row is a separate unidentified parent slot. Repeated slots must
-not become a shared invented person. Uncertain genetic parentage is explicitly
-identified as uncertain. It must not use an unlabelled adoption convention:
-corrected NSGC figure 3 reserves dashed adoptive descent and brackets for adoption.
+The four selected condition sectors have explicit clockwise identities. Their
+presence patterns are solid, horizontal stripes, vertical stripes and crosshatch;
+carrier status adds independently identified diagonal hatching. Presence,
+carrier and clinical observations are independent; all findings remain in text
+and metadata. Open, uncertain, unknown and not-recorded states stay distinct.
+Colour alone must not carry condition meaning. The symbol profile does not infer
+identity, reproductive roles, genotype, phenotype or biological relationships.
 
-Consanguinity is displayed only when supplied as present. An unknown declaration
-does not justify a double line. Valid reconnecting ancestry must be retained;
-directed ancestry cycles remain invalid. No kinship coefficient is calculated.
+## Relationship integrity and accessibility
 
-The renderer positions each known parent above its child. Supplied `birthOrder`
-is relative ordering metadata, not a date or inferred age. Its applicable
-sibship and any conflicts must be explicit. It must not be globally unique
-across unrelated families or separate complete genetic-parent sets. Incomplete
-parentage must not silently establish full-sibling identity. When order is not
-supplied, stable presentation order does not claim known chronology.
+Every person appears once. Unions and parentage are independent. A family descent
+junction requires explicit compatible genetic parents; missing parentage never
+creates another parent. Null slots retain distinct relationship IDs. Additional
+contributions, adoption and gestation retain their typed edges. Parentage
+hypotheses do not create established ancestry or force a preferred alternative.
 
-Long labels and disconnected branches are ordinary accepted cases. The layout
-must reserve readable space and contain its output within the declared canvas.
-Testing checks geometric bounds and relationship memberships, rather than merely
-the existence of an SVG image.
+The renderer reserves space for the complete reading alternative: supplied
+identity observations, every relationship and certainty, source references,
+findings, dates, ages, outcomes, episodes, molecular strings and selected display
+meaning. SVG embeds the full canonical source. Clinical host admission therefore
+covers metadata and accessibility as well as visible output.
 
-## Reading alternative and acceptance
+## Independent acceptance
 
-The SVG includes a title and a complete document description. The reading
-alternative preserves person IDs and labels, supplied observations and findings,
-life status, both roles, unions, every parentage row, unknown slots, certainty,
-source identities and references, the selected shading meaning, and declared
-ordering. Colour alone is insufficient for a role, condition or relationship.
-
-Independent acceptance covers core families, role overlap, partial and split-union
-parentage, half siblings, consanguinity, unknown slots, all selected-finding states,
-legacy 0.1.0 documents, Unicode and long labels, and explicit unsupported cases.
-Dedicated geometric regressions cover a sibling whose partner has deeper ancestry,
-skipped-generation routes beside unrelated people, intergenerational unions and
-maximum-length identifiers. Assertions inspect glyph attachments, unrelated
-person/text-box intersections, generation and birth-order constraints, deceased
-slash direction, double consanguinity lines and visible text baselines.
-Runtime acceptance additionally requires actual registered Mermaid parsing and
-rendering, repeated/interleaved diagrams and the qualified browser themes and
-viewports. A passing data-model test alone does not meet those gates.
-
-## Unsupported nomenclature
-
-Twins and zygosity, adoption and fostering, pregnancy/loss, donor and gestational
-relationships, detailed carrier/molecular glyphs and condition-partitioned symbols
-remain outside this initial renderer contract. Their fields are rejected rather
-than converted to ordinary genetic parentage. The 2025 reproductive corrections
-remain recorded for their future implementation; this plugin does not claim to
-render them. PED/Phenopackets interchange and clinical calculations are also
-outside the bounded renderer. Completing this subset does not imply complete
-NSGC nomenclature support or clinical validation.
+The independent domain matrix, synthetic counterexamples and expanded tests cover
+glyph identity, birth-group membership, subgroup connectors, adopted and gestated
+placement, source-preserving annotations, mutually exclusive hypotheses, exact
+interchange mappings and default-denied clinical paths. Node checks do not replace
+hosted browser measurement or source review. Exact executed results, source hashes,
+review findings and protected receiving belong in the
+[current Conductor increment](../../../conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md).
+Clinical validation and public release retain separate authority.

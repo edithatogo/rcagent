@@ -39,13 +39,13 @@ test('contract metadata and schema stay within the implemented structural vocabu
   const schema = JSON.parse(readFileSync(new URL('../schema/pedigree.schema.json', import.meta.url), 'utf8'));
   assert.equal(contract.contract_id, PEDIGREE_CONTRACT_ID);
   assert.equal(contract.version, PEDIGREE_SCHEMA_VERSION);
-  assert.deepEqual(schema.properties.schemaVersion.enum, ['0.1.0', PEDIGREE_SCHEMA_VERSION]);
+  assert.deepEqual(schema.properties.schemaVersion.enum, ['0.1.0', '0.2.0', PEDIGREE_SCHEMA_VERSION]);
   assert.equal(schema.properties.notationProfile.const, contract.notation_profile.id);
   assert.equal(contract.capabilities.clinical_calculation, 'not_implemented');
   const supported = new Set([
     '$schema', '$id', 'title', '$comment', '$ref', '$defs', 'type', 'properties',
     'required', 'additionalProperties', 'const', 'enum', 'minLength', 'maxLength',
-    'pattern', 'items', 'minItems', 'maxItems', 'uniqueItems', 'if', 'then', 'minimum', 'maximum',
+    'pattern', 'items', 'minItems', 'maxItems', 'uniqueItems', 'if', 'then', 'allOf', 'minimum', 'maximum',
   ]);
   function checkRule(rule) {
     if (rule === false) return;
@@ -58,6 +58,7 @@ test('contract metadata and schema stay within the implemented structural vocabu
     if (rule.items) checkRule(rule.items);
     if (rule.if) checkRule(rule.if);
     if (rule.then) checkRule(rule.then);
+    for (const child of rule.allOf ?? []) checkRule(child);
   }
   checkRule(schema);
 });
@@ -174,7 +175,7 @@ test('version, types, required fields, identifiers and resource bounds fail expl
   rejects(null, [{ code: 'INVALID_TYPE', path: '' }]);
   rejects([], [{ code: 'INVALID_TYPE', path: '' }]);
   const version = load('basic.json');
-  version.schemaVersion = '0.3.0';
+  version.schemaVersion = '0.4.0';
   rejects(version, [{ code: 'INVALID_ENUM', path: '/schemaVersion' }]);
   const missing = load('basic.json');
   delete missing.persons;
@@ -190,7 +191,7 @@ test('version, types, required fields, identifiers and resource bounds fail expl
   rejects(many, [{ code: 'ARRAY_SIZE', path: '/persons' }]);
 });
 
-test('unimplemented reproductive or social relationships cannot be silently accepted', () => {
+test('legacy documents cannot silently acquire reproductive or social relationship fields', () => {
   const adoption = load('basic.json');
   adoption.parentages[0].kind = 'adoptive';
   rejects(adoption, [{ code: 'INVALID_CONSTANT', path: '/parentages/0/kind' }]);
@@ -221,7 +222,7 @@ for (const example of VALID_DOMAIN_CASES) {
 
 for (const example of INVALID_DOMAIN_CASES) {
   test(`independent unsupported domain: ${example.id}`, () => {
-    rejects(example.document, [{ code: 'UNKNOWN_FIELD', path: example.path }]);
+    rejects(example.document, [{ code: example.path === '/reproductiveEvents' ? 'UNSUPPORTED_IN_VERSION' : 'UNKNOWN_FIELD', path: example.path }]);
   });
 }
 

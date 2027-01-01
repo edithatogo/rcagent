@@ -6,10 +6,10 @@
   "evidence_schema": "1.0",
   "status": "in_progress",
   "created_at": "2026-11-30",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "date_basis": "requested_client_date_Australia_Brisbane",
   "workstream": "product-interfaces-distribution",
-  "description": "One representation programme for catalogue #162 and proposal leaves #163-190. All bounded synthetic canonical views IR03-IR12 and 12 standalone Mermaid extensions are merged on master; clinical/operational qualification and upstream acceptance remain open. The 31 December clinical/medical expansion implements the bounded CM01 native Mermaid 13 pedigree plugin and separately inventories planned profiles; exact qualification and receiving are recorded in the plugin receipt, with clinical validation and extended nomenclature remaining open.",
+  "description": "One representation programme for catalogue #162 and proposal leaves #163-190. All bounded synthetic canonical views IR03-IR12 and 12 standalone Mermaid extensions are merged on master; clinical/operational qualification and upstream acceptance remain open. The 31 December clinical/medical expansion implements the bounded CM01 native Mermaid 13 pedigree plugin and separately inventories planned profiles; exact qualification and receiving are recorded in the plugin receipt, with clinical validation remaining separate. The 1 January CM01.5 increment completes the expanded drawing/model/interchange implementation; exact-source hosted qualification and PR #371 receiving are complete and recorded in pedigree-expansion-20270101.md.",
   "github": {
     "issue": "https://github.com/edithatogo/rcagent/issues/162",
     "parent_issue": "https://github.com/edithatogo/rcagent/issues/4",
@@ -427,34 +427,131 @@
     "canonical_issue": "https://github.com/edithatogo/rcagent/issues/162",
     "upstream_umbrella": "https://github.com/mermaid-js/mermaid/issues/8839",
     "priority_leaf": "CM01",
-    "active_scope": "maintenance_of_received_bounded_native_Mermaid_13_pedigree_plugin",
-    "status": "bounded_software_qualified_and_received_PR_355",
+    "active_scope": "CM01.5_expanded_pedigree_drawing_interchange_and_host_admission",
+    "status": "expanded_schema_0.3_qualified_and_received_PR_371",
     "notation_profile": "nsgc-pedigree-2008-2022-2025corr",
     "new_renderers_implemented": 1,
     "existing_implemented_type_count": 12,
-    "renderer_acceptance": "documented_subset_hosted_Node_SVG_browser_qualified",
+    "renderer_acceptance": "expanded_source_review_Node_SVG_browser_qualified_and_received",
     "clinical_validation": "not_performed",
     "authorisation": "owner_requested_implementation_track_and_system_integration_harness_skill_review_and_existing_issue_expansion",
     "historical_receipts": "preserved",
-    "receipt": "./pedigree-plugin-20261231.md",
+    "receipt": "./pedigree-expansion-20270101.md",
     "foundation_receiving": "https://github.com/edithatogo/rcagent/pull/352",
     "receiving": {
-      "pull_request": "https://github.com/edithatogo/rcagent/pull/355",
-      "merge_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
-      "software_head": "9d95a69dbf6b3896d8e0c25177c76b413969cde5",
-      "software_tree": "bae3c8d467153f1967b96a0327a77b29ee44814e",
-      "hosted_checkout": "6bafa9740e0616e25e86ee1abf59786714f97b80",
-      "source_digest_sha256": "c7c3a57d4d4858684b0b5b4f8ea420deda14668a38a23f9cff6f91c8166df58b",
-      "clinical_mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114417",
-      "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114295",
-      "required_check_summary": "27 completed checks: 25 successful and 2 conditional skips; none failed or pending",
-      "existing_v12_browser_result": "519 passed; zero skipped, unexpected or flaky cases",
-      "workspace_installation_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114214"
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/371",
+      "merge_commit": "98ae29d3aba2283d9e872581bedda91be09643d5",
+      "merged_at": "2027-01-01T13:32:17Z",
+      "software_head": "433141f674684830829df68babfa51947b5d76d3",
+      "software_tree": "99d6dcb7de94582b5427f4c921e7c91cbeb4af39",
+      "hosted_checkout": "fc09814d463f10817fd0b626dab011c51346fb74",
+      "source_digest_sha256": "95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928",
+      "check_summary": {
+        "total": 27,
+        "success": 25,
+        "skipped": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "status": "qualified_and_received",
+      "receipt": "./pedigree-expansion-evidence-20270101/receiving.json",
+      "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895553",
+      "mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895529"
+    },
+    "current_expansion": {
+      "requested_client_date": "2027-01-01",
+      "schema_version": "0.3.0",
+      "status": "expanded_schema_0.3_qualified_and_received_PR_371",
+      "receipt": "./pedigree-expansion-20270101.md",
+      "pull_request": "https://github.com/edithatogo/rcagent/pull/371",
+      "initial_base": "8d0af5f510376e99183b9f4a7f4f26e8b071bd13",
+      "published_base": "08c1b2e75975dd1f8f7154cbbd37fb6b942af1a9",
+      "clinical_validation": "not_performed",
+      "release": "not_released",
+      "receiving": {
+        "pull_request": "https://github.com/edithatogo/rcagent/pull/371",
+        "merge_commit": "98ae29d3aba2283d9e872581bedda91be09643d5",
+        "merged_at": "2027-01-01T13:32:17Z",
+        "software_head": "433141f674684830829df68babfa51947b5d76d3",
+        "software_tree": "99d6dcb7de94582b5427f4c921e7c91cbeb4af39",
+        "hosted_checkout": "fc09814d463f10817fd0b626dab011c51346fb74",
+        "source_digest_sha256": "95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928",
+        "check_summary": {
+          "total": 27,
+          "success": 25,
+          "skipped": 2,
+          "pending": 0,
+          "failed": 0
+        },
+        "status": "qualified_and_received",
+        "receipt": "./pedigree-expansion-evidence-20270101/receiving.json",
+        "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895553",
+        "mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/53141895529"
+      }
+    },
+    "historical_pedigree_0_2": {
+      "status": "bounded_software_qualified_and_received_PR_355",
+      "renderer_acceptance": "documented_subset_hosted_Node_SVG_browser_qualified",
+      "receipt": "./pedigree-plugin-20261231.md",
+      "receiving": {
+        "pull_request": "https://github.com/edithatogo/rcagent/pull/355",
+        "merge_commit": "f23e79cf4125299d46cc20ca82b006f78dcf1f0c",
+        "software_head": "9d95a69dbf6b3896d8e0c25177c76b413969cde5",
+        "software_tree": "bae3c8d467153f1967b96a0327a77b29ee44814e",
+        "hosted_checkout": "6bafa9740e0616e25e86ee1abf59786714f97b80",
+        "source_digest_sha256": "c7c3a57d4d4858684b0b5b4f8ea420deda14668a38a23f9cff6f91c8166df58b",
+        "clinical_mermaid_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114417",
+        "quality_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114295",
+        "required_check_summary": "27 completed checks: 25 successful and 2 conditional skips; none failed or pending",
+        "existing_v12_browser_result": "519 passed; zero skipped, unexpected or flaky cases",
+        "workspace_installation_run": "https://github.com/edithatogo/rcagent/actions/runs/52986114214"
+      },
+      "hosted_pedigree_results": {
+        "node_tests_passed": 171,
+        "browser_cases_passed": 48,
+        "native_svg_renders": 10
+      },
+      "issue_reconciliation": {
+        "status": "both_existing_issue_bodies_updated_and_readback_verified",
+        "receipts": [
+          {
+            "repository": "edithatogo/rcagent",
+            "issue": 162,
+            "url": "https://github.com/edithatogo/rcagent/issues/162",
+            "updated_at": "2026-12-31T15:13:22Z",
+            "body_sha256": "38e301237329da89408a510effd802870e7240aa6afd9a5d446844f618eddf5d",
+            "prior_body_preserved": true,
+            "exact_readback_verified": true,
+            "state": "open"
+          },
+          {
+            "repository": "mermaid-js/mermaid",
+            "issue": 8839,
+            "url": "https://github.com/mermaid-js/mermaid/issues/8839",
+            "updated_at": "2026-12-31T15:13:30Z",
+            "body_sha256": "ce3946f540661a76022da5319636fadc3a0a853ac6c2d4db6b090915a7dd0321",
+            "prior_body_preserved": true,
+            "exact_readback_verified": true,
+            "state": "open"
+          }
+        ]
+      }
+    },
+    "local_pedigree_results": {
+      "node_tests_passed": 345,
+      "native_svg_renders": 24,
+      "strict_types": "passed",
+      "browser_execution": "not_run_locally_see_hosted_pedigree_results"
     },
     "hosted_pedigree_results": {
-      "node_tests_passed": 171,
-      "browser_cases_passed": 48,
-      "native_svg_renders": 10
+      "node_tests_passed": 345,
+      "browser_cases_passed": 135,
+      "browser_skipped": 0,
+      "browser_unexpected": 0,
+      "browser_flaky": 0,
+      "native_svg_renders": 24,
+      "source_digest_sha256": "95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928",
+      "run_url": "https://github.com/edithatogo/rcagent/actions/runs/53141895529"
     },
     "issue_reconciliation": {
       "status": "both_existing_issue_bodies_updated_and_readback_verified",
@@ -463,21 +560,23 @@
           "repository": "edithatogo/rcagent",
           "issue": 162,
           "url": "https://github.com/edithatogo/rcagent/issues/162",
-          "updated_at": "2026-12-31T15:13:22Z",
-          "body_sha256": "38e301237329da89408a510effd802870e7240aa6afd9a5d446844f618eddf5d",
+          "updated_at": "2027-01-01T13:33:00Z",
           "prior_body_preserved": true,
           "exact_readback_verified": true,
-          "state": "open"
+          "state": "open",
+          "before_body_sha256": "19aaf2b6d22ae053777a2146357f30f8a069a1d91ea3e7c90af742b7f142a357",
+          "body_sha256": "d0c85918afe6c16910ef2f2d179c150ac79bc51f3f01afa5fc6d8a57e322b48e"
         },
         {
           "repository": "mermaid-js/mermaid",
           "issue": 8839,
           "url": "https://github.com/mermaid-js/mermaid/issues/8839",
-          "updated_at": "2026-12-31T15:13:30Z",
-          "body_sha256": "ce3946f540661a76022da5319636fadc3a0a853ac6c2d4db6b090915a7dd0321",
+          "updated_at": "2027-01-01T13:33:02Z",
           "prior_body_preserved": true,
           "exact_readback_verified": true,
-          "state": "open"
+          "state": "open",
+          "before_body_sha256": "399d5a1a30e690649cb43865b87c6c1b638705c99f608cec015cbe10457d8b39",
+          "body_sha256": "cee00a29ef1561adfb2d458f20af6ba1df92d4f9fa162c9af87bc73f5945e5db"
         }
       ]
     }

@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "case": "canonical JSON round trips every checked-in example",
+      "passed": true,
+      "examples": 12
+    },
+    {
+      "case": "six-column import/export preserves explicit mappings",
+      "passed": true
+    },
+    {
+      "case": "contradictory explicit parent-role mapping",
+      "output": "Pedigree\tA\t0\t0\t0\t0\nPedigree\tB\t0\tA\t0\t0\n",
+      "recordedRole": "paternal",
+      "roleLoss": []
+    },
+    {
+      "case": "operation-scoped admission and isolated native instance",
+      "passed": true,
+      "operations": [
+        "export",
+        "serialize",
+        "deserialize",
+        "parse",
+        "parse",
+        "layout",
+        "render"
+      ]
+    }
+  ],
+  "hashes": {
+    "admission": "01db4125c989f9b5fa24def790d684ec5d87d5dd0f374b8ff35877f468af7511",
+    "interchange": "089e8248c5f69b6d4d584656986b20a0a69acb3178092c4bc81281057552e4f2",
+    "integration": "1b7dddd94a0860f728f33fcd62ccd95aea64db923d2b32cdb3e5c1d0cda63f69",
+    "standalone": "b373f8d2205733b8664ccded9db0443c6360c3bf5be9e70251810077e28484a6",
+    "layout": "0e97621eb3ba47b7083b8eb65783946a61c173d770d7c273f1dc64792a2bb265",
+    "renderer": "8be81177c870c446415ad47a681109c082455aef88f75749473f5b726e6b61b5",
+    "annotations": "6bac2ed0e3967bb6dbc4adde29c45f089bba84f0654bcd484f00f8466e79313d",
+    "glyphs": "a23c085a525c9f4c1936c37d662ddbf002b65b0516d8247d41b4cbd79d997b3e"
+  }
+}

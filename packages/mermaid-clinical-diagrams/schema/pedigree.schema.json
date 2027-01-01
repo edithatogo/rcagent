@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:rcagent:clinical-pedigree:0.2.0",
-  "title": "Bounded clinical pedigree domain contract 0.2.0 with legacy 0.1.0 support",
+  "$id": "urn:rcagent:clinical-pedigree:0.3.0",
+  "title": "Extended clinical pedigree contract 0.3.0 with strict legacy 0.1.0 and 0.2.0 support",
   "$comment": "Project-owned JSON structure. The domain validator also checks typed references, uniqueness, observation states and directed parentage topology. This is not an NSGC schema or a rendering-conformance claim.",
   "type": "object",
   "additionalProperties": false,
@@ -21,7 +21,8 @@
     "schemaVersion": {
       "enum": [
         "0.1.0",
-        "0.2.0"
+        "0.2.0",
+        "0.3.0"
       ]
     },
     "kind": {
@@ -31,7 +32,10 @@
       "const": "nsgc-pedigree-2008-2022-2025corr"
     },
     "dataClassification": {
-      "const": "synthetic"
+      "enum": [
+        "synthetic",
+        "clinical"
+      ]
     },
     "id": {
       "$ref": "#/$defs/id"
@@ -83,6 +87,47 @@
     },
     "consultandId": {
       "$ref": "#/$defs/id"
+    },
+    "conditions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "shadingConditions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "multipleBirths": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/multipleBirth"
+      }
+    },
+    "reproductiveEvents": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/reproductiveEvent"
+      }
+    },
+    "parentageHypotheses": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/parentageHypothesis"
+      }
     }
   },
   "$defs": {
@@ -122,7 +167,10 @@
           "$ref": "#/$defs/text"
         },
         "kind": {
-          "const": "synthetic-fixture"
+          "enum": [
+            "synthetic-fixture",
+            "supplied-record"
+          ]
         }
       }
     },
@@ -175,6 +223,26 @@
         },
         "sourceRefs": {
           "$ref": "#/$defs/sourceRefs"
+        },
+        "conditionId": {
+          "$ref": "#/$defs/id"
+        },
+        "carrierStatus": {
+          "enum": [
+            "carrier",
+            "non-carrier",
+            "unknown",
+            "not-tested"
+          ]
+        },
+        "clinicalStatus": {
+          "enum": [
+            "symptomatic",
+            "asymptomatic",
+            "presymptomatic",
+            "unknown",
+            "not-assessed"
+          ]
         }
       }
     },
@@ -229,6 +297,38 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 200
+        },
+        "birthDate": {
+          "$ref": "#/$defs/dateObservation"
+        },
+        "deathDate": {
+          "$ref": "#/$defs/dateObservation"
+        },
+        "age": {
+          "$ref": "#/$defs/ageObservation"
+        },
+        "reproductiveOutcome": {
+          "$ref": "#/$defs/reproductiveOutcome"
+        },
+        "adoption": {
+          "$ref": "#/$defs/adoption"
+        },
+        "evaluated": {
+          "$ref": "#/$defs/evaluated"
+        },
+        "groupCount": {
+          "$ref": "#/$defs/groupCount"
+        },
+        "reproductiveStatus": {
+          "$ref": "#/$defs/reproductiveStatus"
+        },
+        "molecularResults": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/molecularResult"
+          }
         }
       }
     },
@@ -286,6 +386,20 @@
         },
         "sourceRefs": {
           "$ref": "#/$defs/sourceRefs"
+        },
+        "termination": {
+          "$ref": "#/$defs/termination"
+        },
+        "reproductiveStatus": {
+          "$ref": "#/$defs/reproductiveStatus"
+        },
+        "episodes": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/relationshipEpisode"
+          }
         }
       }
     },
@@ -305,7 +419,13 @@
           "$ref": "#/$defs/id"
         },
         "kind": {
-          "const": "genetic"
+          "enum": [
+            "genetic",
+            "adoptive",
+            "foster",
+            "social",
+            "gestational"
+          ]
         },
         "parentId": {
           "type": [
@@ -328,6 +448,458 @@
         },
         "unionId": {
           "$ref": "#/$defs/id"
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        },
+        "contribution": {
+          "enum": [
+            "sperm",
+            "oocyte",
+            "embryo",
+            "mitochondrial",
+            "unspecified"
+          ]
+        },
+        "donor": {
+          "type": "boolean"
+        },
+        "role": {
+          "enum": [
+            "paternal",
+            "maternal",
+            "unspecified"
+          ]
+        },
+        "gestationalRole": {
+          "enum": [
+            "carrier",
+            "genetic-and-gestational",
+            "unknown"
+          ]
+        },
+        "hypothesisId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "dateObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "sourceRefs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "unknown",
+            "not-recorded"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "qualifier": {
+          "enum": [
+            "exact",
+            "approximate",
+            "before",
+            "after"
+          ]
+        }
+      }
+    },
+    "ageObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "sourceRefs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "unknown",
+            "not-recorded"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "unit": {
+          "enum": [
+            "years",
+            "months",
+            "weeks",
+            "days"
+          ]
+        },
+        "qualifier": {
+          "enum": [
+            "exact",
+            "approximate",
+            "at-least",
+            "at-most"
+          ]
+        },
+        "asOf": {
+          "$ref": "#/$defs/dateObservation"
+        }
+      }
+    },
+    "reproductiveOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "sourceRefs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ongoing",
+            "live-birth",
+            "stillbirth",
+            "spontaneous-loss",
+            "termination",
+            "ectopic",
+            "unknown"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        },
+        "gestationalAge": {
+          "$ref": "#/$defs/ageObservation"
+        },
+        "date": {
+          "$ref": "#/$defs/dateObservation"
+        }
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "sourceRefs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "adopted",
+            "adopted-in",
+            "adopted-out",
+            "unknown"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "evaluated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "sourceRefs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "evaluated",
+            "not-evaluated",
+            "unknown"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "reproductiveStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "sourceRefs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "no-children",
+            "infertility",
+            "unknown"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "groupCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "sourceRefs"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 2,
+          "maximum": 1000000
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "molecularResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "status",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "reported",
+            "unknown",
+            "not-recorded"
+          ]
+        },
+        "gene": {
+          "$ref": "#/$defs/text"
+        },
+        "variant": {
+          "$ref": "#/$defs/text"
+        },
+        "zygosity": {
+          "$ref": "#/$defs/text"
+        },
+        "interpretation": {
+          "$ref": "#/$defs/text"
+        },
+        "conditionId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "relationshipEpisode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "start": {
+          "$ref": "#/$defs/dateObservation"
+        },
+        "end": {
+          "$ref": "#/$defs/dateObservation"
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "termination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "sourceRefs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "separated",
+            "divorced",
+            "ended"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        },
+        "date": {
+          "$ref": "#/$defs/dateObservation"
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "multipleBirth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "memberIds",
+        "zygosity",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "memberIds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "zygosity": {
+          "enum": [
+            "monozygotic",
+            "dizygotic",
+            "trizygotic",
+            "polyzygotic",
+            "unknown",
+            "mixed"
+          ]
+        },
+        "monozygoticSubgroups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 200,
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "uniqueItems": true
+          }
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "reproductiveEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "method",
+        "childIds",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "method": {
+          "enum": [
+            "ivf",
+            "icsi",
+            "insemination",
+            "embryo-transfer",
+            "mitochondrial-donation",
+            "other",
+            "unknown"
+          ]
+        },
+        "childIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "parentageIds": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 400,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/sourceRefs"
+        }
+      }
+    },
+    "parentageHypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
         },
         "sourceRefs": {
           "$ref": "#/$defs/sourceRefs"
@@ -356,5 +928,87 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "enum": [
+              "0.1.0",
+              "0.2.0"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "conditions": false,
+          "shadingConditions": false,
+          "multipleBirths": false,
+          "reproductiveEvents": false,
+          "parentageHypotheses": false,
+          "persons": {
+            "items": {
+              "properties": {
+                "birthDate": false,
+                "deathDate": false,
+                "age": false,
+                "reproductiveOutcome": false,
+                "adoption": false,
+                "evaluated": false,
+                "groupCount": false,
+                "reproductiveStatus": false,
+                "molecularResults": false,
+                "findings": {
+                  "items": {
+                    "properties": {
+                      "conditionId": false,
+                      "carrierStatus": false,
+                      "clinicalStatus": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "unions": {
+            "items": {
+              "properties": {
+                "termination": false,
+                "reproductiveStatus": false,
+                "episodes": false
+              }
+            }
+          },
+          "parentages": {
+            "items": {
+              "properties": {
+                "contribution": false,
+                "donor": false,
+                "role": false,
+                "gestationalRole": false,
+                "hypothesisId": false,
+                "kind": {
+                  "const": "genetic"
+                }
+              }
+            }
+          },
+          "dataClassification": {
+            "const": "synthetic"
+          },
+          "sources": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "const": "synthetic-fixture"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

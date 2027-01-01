@@ -19,13 +19,14 @@ function sourceEnvelope(text) {
 }
 
 /** Native Mermaid 13 plugin: no shared mutable parser/database/render state. */
-export const pedigreeDiagram = {
+export function createPedigreeDiagram({ admission } = {}) {
+  return {
   kind: 'diagram', id: 'rcagent-pedigree', formats: ['svg'], layoutKind: 'custom',
   detector: detectPedigree,
   parse(text) {
     const envelope = sourceEnvelope(text);
     try {
-      const model = parsePedigree(text);
+      const model = parsePedigree(text, { admission, operation: 'parse' });
       return { model, diagnostics: [], edgeCount: model.parentages.length + model.unions.length, ...envelope };
     } catch (error) {
       const lines = text.split('\n');
@@ -36,11 +37,14 @@ export const pedigreeDiagram = {
         message: error instanceof Error ? error.message : 'Invalid pedigree input', range: { start, end: Math.min(text.length, start + 1) } }] };
     }
   },
-  layout: model => layoutPedigree(model),
-  render: (model, layout, context, writer) => writePedigree(model, layout, context, writer),
-};
+  layout: model => layoutPedigree(model, { admission }),
+  render: (model, layout, context, writer) => writePedigree(model, layout, { ...context, pedigreeAdmission: admission }, writer),
+  };
+}
+
+export const pedigreeDiagram = createPedigreeDiagram();
 
 /** Register only the optional clinical type; native Mermaid types remain available. */
-export async function registerClinicalDiagrams(mermaid) {
-  await mermaid.registerExternalDiagrams([pedigreeDiagram]);
+export async function registerClinicalDiagrams(mermaid, options = {}) {
+  await mermaid.registerExternalDiagrams([options.admission ? createPedigreeDiagram(options) : pedigreeDiagram]);
 }

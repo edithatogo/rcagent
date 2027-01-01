@@ -41,8 +41,11 @@ The workspace's `conductor/acceptance/20261231/` retains the original-profile
 implementation results and unresolved gates. Read the integration record for
 the exact remote pin and receiving status before resuming either profile.
 
-The optional `packages/mermaid-clinical-diagrams` package implements the bounded
-**pedigree-beta** plugin against pinned **Mermaid/core 13.0.0**. This is the native
+The optional `packages/mermaid-clinical-diagrams` package implements the versioned
+**pedigree-beta** plugin against pinned **Mermaid/core 13.0.0**. Schema 0.3 expands
+the original subset with explicit multiple births, adoption, reproductive roles
+and outcomes, condition partitions, molecular annotations, dates and hypotheses.
+This is the native
 stateless `DiagramPlugin` parse/layout/checked-`SvgWriter` contract, not the v12
 loader/database interface. Preserve isolated parse/prepare/render results;
 there is no v13 mutable `db.clear()` contract to emulate. The existing v12.4.1
@@ -53,7 +56,13 @@ For pedigree, run `npm ci --ignore-scripts`, `npm run test:coverage` and
 hosted Chromium suite runs with `npm run test:browser`; never spoof the hosted
 boundary locally. Review the [bounded symbol profile](../../packages/mermaid-clinical-diagrams/docs/symbol-profile.md),
 [grammar and contract](../../packages/mermaid-clinical-diagrams/docs/pedigree-v0.md)
-and [native runtime receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-plugin-20261231.md).
+and [current expansion receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md).
+Retain the [original runtime receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-plugin-20261231.md)
+as historical evidence. Exercise the expanded independent domain cases,
+canonical/reduced interchange and operation-specific host-admission contracts;
+the default plugin, CLI and example host still admit only declared synthetic
+input. A clinical policy is supplied by its embedding application and cannot
+be inferred from a classification string or a successful drawing test.
 The eleven-entry domain registry describes the broader profile/acceptance plan;
 its source-only inventory remains non-executing even when a bounded subset has
 separate implementation evidence. Do not add a v13 plugin to the v12 twelve-type
@@ -128,13 +137,15 @@ unexecuted. Preserve historical hosted evidence with its original commit and dat
    positive/negative synthetic fixtures and acceptance criteria in the owning
    Conductor leaf. Reuse existing native types, method profiles and shared
    source identities before adding an engine.
-2. **Grammar and state:** implement or reuse production parsing, method
-   validation and fresh database state. Keep syntax separate from method
-   semantics. Test malformed inputs, references, bounds, unknown attributes,
-   interleaved definitions, complete `clear()` and accessible metadata.
-3. **Layout and integration:** add the dedicated layout and registration through
-   `externalDiagram`/`registerInvestigationDiagrams`; use the safe SVG primitives
-   and supplied standalone wrapper. Check actual Mermaid parse/render, repeated
+2. **Grammar and state:** implement or reuse production parsing and method
+   validation. Preserve fresh v12 database state or isolated v13 return values,
+   according to the selected runtime. Keep syntax separate from method semantics.
+   Test malformed inputs, references, bounds, unknown attributes, interleaved
+   definitions, v12 `clear()` where applicable and accessible metadata.
+3. **Layout and integration:** use the selected runtime's public registration:
+   v12 `externalDiagram`/`registerInvestigationDiagrams`, or v13 native
+   `DiagramPlugin`/`registerClinicalDiagrams`. Use checked SVG primitives and the
+   supplied standalone wrapper. Check actual Mermaid parse/render, repeated
    renders, exact attachment points, unsupported constructs and reading alternatives.
 4. **Qualification:** exercise independent semantic/numerical oracles and the
    existing strict Node/browser gates. Record source/configuration/output hashes,
@@ -153,9 +164,18 @@ profile and declare the supported subset. Separate person identity, union,
 genetic parentage, displayed symbol, supplied gender/assigned-sex observations
 and clinical findings. Do not infer one from another. Directed ancestry cycles
 are invalid; consanguineous reconnections are not automatically cycles in that
-directed graph. Reject unsupported reproductive/adoption/twin constructs rather
-than silently approximating them. Independently specified relationships, glyphs
-and legends are required before claiming standards-aligned rendering.
+directed graph. Accept only the relationships and notation defined for the
+declared schema version. New 0.3 constructs must remain rejected under 0.1/0.2;
+unimplemented constructs still fail explicitly. Require independent glyph,
+relationship and legend expectations. In particular, check adoption placement,
+monozygotic subgroup membership without crossings through excluded branches,
+explicit gestational-carrier status, and outcome-specific slash semantics.
+
+Keep reduced-format sex and parental mappings explicit. PLINK and Phenopackets
+numeric sex enums differ. Require field-specific loss reports and explicit loss
+acknowledgement, and preserve canonical source beside reduced exports. Check
+actual encoded byte limits. Every clinical output path, including SVG metadata,
+reading alternatives and interchange, must retain the host-admission boundary.
 
 For anatomy, name the model/version, orientation, laterality and asset provenance.
 Coronary arterial segmentation, myocardial polar regions and cortical somatotopy
@@ -175,8 +195,9 @@ AcciMap drawing does not replace Track 15's profile; the STAMP and BPMN subsets
 do not implement complete analyses or process execution. Keep synthetic inputs
 and the applicable privacy boundary, including SVG metadata and text alternatives.
 
-Use `renderStandaloneInvestigationDiagram` for the supplied hosts. Raw external
-registration does not itself apply the standalone source/CSS/resource policy.
+Use `renderStandaloneInvestigationDiagram` or `renderStandalonePedigree` for the
+corresponding supplied hosts. Raw registration does not itself apply the
+standalone source/CSS/resource policy.
 Check source frontmatter/directives and generated SVG, not merely escaped labels.
 
 ## Reconcile and report
