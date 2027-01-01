@@ -43,3 +43,17 @@ final contract and actual output identities.
 
 None of these records establishes clinical validation, real-record accuracy,
 public-release authority or upstream Mermaid acceptance.
+
+## Final hosted and receiving records
+
+- `hosted-qualification.json` binds the actual 345 Node / 135 browser / 24 SVG
+  results to the tested source, original artifact IDs and verified ZIP digests.
+- `hosted/` retains the original native manifest and contract log, plus the
+  browser case summary derived from the original report with its raw hash.
+- `receiving.json` records PR #371, actual receiving identities, required checks
+  and exact issue-body readbacks.
+- `final-checks.json` preserves the observed final check-run outcomes.
+
+The complete original hosted ZIP files are retained in the delivery evidence
+bundle. Replayed or aggregate results are not substituted for their original
+run identities.
