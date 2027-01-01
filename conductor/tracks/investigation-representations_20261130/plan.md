@@ -60,8 +60,15 @@ lane may work within the existing two-implementation-lane portfolio limit.
   relative-time anchors, emitting a companion Markdown table and canonical
   SHA-256 `result_fingerprint`. No new renderer is added; browser SVG/Gantt
   version checks and clinical qualification remain open.
-- [ ] CM06/CM07: separate coronary arterial and LV polar-map feasibility fixtures,
-  with model namespaces, original geometry, orientation and missingness checks.
+- [~] CM06/CM07: bounded deterministic AHA 17-segment LV polar map validator
+  (`tools/lv_polar_map.py`, `tests/test_lv_polar_map.py`) added for CM07
+  enforcing canonical segment identity/naming (`aha-17-segment-myocardium-2002`),
+  declared view orientation (`anterior_top_septal_left`), polar ring/sector
+  geometry, legend/unit bounds, and explicit missing/unassessed encodings
+  without defaulting absent values to normal or inferring vascular territories,
+  emitting a companion Markdown table and permutation-invariant SHA-256
+  `result_fingerprint`. No new renderer is added; CM06 coronary arterial
+  schematic, browser SVG review, and clinical qualification remain open.
 - [ ] CM08/CM09: one concrete body-map profile and a sourced educational cortical
   somatotopy exploration; rights and laterality checks precede asset admission.
 - [ ] CM04/CM05/CM10/CM11: retain decision-analysis, SBGN, genomic-track and
