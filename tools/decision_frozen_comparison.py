@@ -220,12 +220,12 @@ def evaluate_frozen_comparison(
             attempted_count += 1
             status_counts[row.status] += 1
             if row.status == "succeeded":
-                if row.fallback_from_arm_id is None:
+                if row.fallback_from_arm_id is not None and row.fallback_succeeded:
+                    cascade_fallback_success += 1
+                else:
                     direct_success += 1
                     if row.material_correct is True:
                         direct_only_correct += 1
-                elif row.fallback_succeeded:
-                    cascade_fallback_success += 1
                 if row.material_correct is not None:
                     material_denom += 1
                     if row.material_correct:

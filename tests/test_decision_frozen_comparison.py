@@ -268,7 +268,7 @@ def test_rejects_invalid_manifest_fields() -> None:
             ),
             [],
         )
-    with pytest.raises(ValueError, match="arms"):
+    with pytest.raises(ValueError, match="planned_case_ids must not be empty"):
         evaluate_frozen_comparison(
             FrozenComparisonManifest(
                 comparison_id="cmp",
@@ -470,3 +470,32 @@ def test_rejects_unknown_duplicate_and_malformed_attempts() -> None:
                 )
             ],
         )
+
+
+def test_cascade_succeeded_without_fallback_success_counts_as_direct() -> None:
+    manifest = _manifest()
+    result = evaluate_frozen_comparison(
+        manifest,
+        [
+            ComparisonAttempt(
+                case_id="case-1",
+                arm_id="hybrid-v1",
+                protocol_sha256=PROTO,
+                source_manifest_sha256=SRC,
+                status="succeeded",
+                raw_result_sha256=RAW_1,
+                fallback_from_arm_id="dec-v1",
+                fallback_succeeded=False,
+                material_correct=True,
+            ),
+        ],
+    )
+    arm_map = {str(row["arm_id"]): row for row in object_rows(result["arms"])}
+    hybrid = arm_map["hybrid-v1"]
+    hybrid_counts = hybrid["status_counts"]
+    assert is_object(hybrid_counts)
+    assert hybrid_counts["succeeded"] == 1
+    assert hybrid["direct_success_count"] == 1
+    assert hybrid["cascade_fallback_success_count"] == 0
+    assert hybrid["direct_only_correct_count"] == 1
+    assert result["cascade_attributions"] == []
