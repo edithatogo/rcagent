@@ -7,7 +7,7 @@ The owner requested completion of CM01.5. Read the
 symbol profile and interchange/admission contract. The expanded package now has
 independent original cases for multiple births, adoption, gestation/donation,
 pregnancy outcomes, condition partitions, molecular strings, dates, relationship
-history and alternative parentage. Local qualification passes 332 Node tests,
+history and alternative parentage. Local qualification passes 345 Node tests,
 including 12 examples rendered in both themes; hosted browser and protected
 receiving evidence must be established separately on the exact published source.
 

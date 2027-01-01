@@ -67,9 +67,10 @@ passed nine synthetic geometry/meaning probes, separate from the package count.
 The harness independently authored the expanded expectations and checked default
 clinical denial, operation-specific policy and exact interchange encodings.
 
-Final code-review regression execution, exact-source hosted browser qualification
-and protected receiving remain pending. No historical result is substituted for
-a current gate. Updated execution and receiving identities will be recorded here.
+At that initial checkpoint, final code-review regression execution, hosted
+qualification and receiving were pending. The completed local checkpoint below
+supersedes that local execution state. Hosted and receiving evidence remain
+separate and are not replaced by historical results.
 
 ## Final local checkpoint
 
