@@ -8,7 +8,12 @@ import { spawnSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
 
 const packageRoot = new URL('../', import.meta.url);
-const expectedNames = ['basic.mmd', 'consanguinity.mmd', 'long-labels.mmd', 'multiple-unions.mmd', 'unknown-parent.mmd'];
+const expectedNames = [
+  'adoption-and-fostering.mmd', 'alternative-parentage.mmd', 'assisted-reproduction.mmd',
+  'basic.mmd', 'consanguinity.mmd', 'long-labels.mmd', 'multiple-births.mmd',
+  'multiple-conditions.mmd', 'multiple-unions.mmd', 'pregnancy-outcomes.mmd',
+  'relationship-history.mmd', 'unknown-parent.mmd',
+];
 const digest = value => createHash('sha256').update(value).digest('hex');
 
 test('example evidence renders the exact reviewed inventory twice and binds every SVG to unchanged source', async () => {
@@ -25,7 +30,7 @@ test('example evidence renders the exact reviewed inventory twice and binds ever
     assert.equal(manifest.status, 'passed');
     assert.deepEqual(manifest.exampleInventory, expectedNames);
     assert.deepEqual(manifest.themes, ['default', 'dark']);
-    assert.deepEqual(manifest.totals, { examples: 5, svgRenders: 10, warnings: 0 });
+    assert.deepEqual(manifest.totals, { examples: 12, svgRenders: 24, warnings: 0 });
     assert.equal(manifest.runtime.node, process.version);
     assert.equal(manifest.runtime.mermaid, '13.0.0'); assert.equal(manifest.runtime.core, '13.0.0');
     assert.equal(manifest.execution.kind, process.env.GITHUB_ACTIONS === 'true' ? 'github-actions' : 'local');
@@ -38,6 +43,7 @@ test('example evidence renders the exact reviewed inventory twice and binds ever
     assert.equal(manifest.source.unchanged, true);
     assert.equal(manifest.source.digest, digest(JSON.stringify(manifest.source.files)));
     for (const path of ['src/parser.mjs', 'src/pedigree.mjs', 'src/integration.mjs', 'src/layout.mjs', 'src/renderer.mjs', 'src/standalone.mjs',
+      'src/admission.mjs', 'src/annotations.mjs', 'src/glyphs.mjs', 'src/interchange.mjs',
       'schema/pedigree.schema.json', 'package-lock.json', 'package.json', 'contract.json', 'scripts/render-examples.mjs']) {
       assert.ok(manifest.source.files.some(file => file.path === path), `${path} is part of execution identity`);
     }

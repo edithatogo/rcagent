@@ -37,7 +37,7 @@ lane may work within the existing two-implementation-lane portfolio limit.
   PR #355 received at `f23e79cf4125299d46cc20ca82b006f78dcf1f0c`. See
   [the plugin receipt](./pedigree-plugin-20261231.md) for exact identities and
   required-check evidence. Clinical qualification remains separate.
-- [ ] CM01.5: explicit later contracts for twins, adoption, reproductive cases,
+- [~] CM01.5: completion underway in [the current increment](./pedigree-expansion-20270101.md): twins, adoption, reproductive cases,
   richer findings and loss-reporting interchange; never imply full conformance.
 - [~] CM02: bounded deterministic CONSORT/PRISMA/cohort-selection flow profile
   contract validator (`tools/cohort_flow.py`) added enforcing distinct

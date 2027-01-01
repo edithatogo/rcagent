@@ -29,7 +29,8 @@ and their receipts are not reopened by this registration.
 - [Clinical and medical programme: pedigree first](./clinical-medical-programme-20261231.md)
 - [Clinical programme state and next milestone](./clinical-medical-programme.json)
 - [Clinical foundation verification and review receipt](./clinical-medical-receipt-20261231.md)
-- [Native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
+- [Original native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
+- [Pedigree 0.3 completion, expanded contracts and current qualification](./pedigree-expansion-20270101.md)
 
 ## Original Conductor workspace
 

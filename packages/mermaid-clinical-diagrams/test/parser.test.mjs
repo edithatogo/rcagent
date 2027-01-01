@@ -31,7 +31,7 @@ function domain(source, code, path) {
 
 test('all production declarations map to explicit canonical records', () => {
   const document = parsePedigree(basic);
-  assert.equal(document.schemaVersion, '0.2.0');
+  assert.equal(document.schemaVersion, '0.3.0');
   assert.equal(document.id, 'FAMILY_DEMO');
   assert.equal(document.notationProfile, 'nsgc-pedigree-2008-2022-2025corr');
   assert.equal(document.dataClassification, 'synthetic');
@@ -130,7 +130,7 @@ for (const [name, source, pattern] of [
   ['wrong header', 'flowchart TD\n', /header/],
   ['header suffix', 'pedigree-beta extra\n', /arguments/],
   ['missing declaration', minimal.replace('data synthetic\n', ''), /data synthetic/],
-  ['non-synthetic declaration', minimal.replace('data synthetic', 'data clinical'), /synthetic data only/],
+  ['unsupported data declaration', minimal.replace('data synthetic', 'data public'), /synthetic or clinical/],
   ['duplicate declaration', `${minimal}data synthetic\n`, /Duplicate data/],
   ['duplicate header', `${minimal}pedigree-beta\n`, /Unsupported declaration/],
   ['unsupported twins', `${minimal}twins T P Q\n`, /Unsupported declaration twins/],
@@ -177,6 +177,7 @@ test('syntax locations report the failing source line and token column', () => {
 });
 
 for (const [name, source, code, path] of [
+  ['clinical declaration without host admission', minimal.replace('data synthetic', 'data clinical'), 'CLINICAL_ADMISSION_REQUIRED', '/dataClassification'],
   ['unknown source', minimal.replace('source=S', 'source=MISSING'), 'UNKNOWN_SOURCE', '/persons/0/sourceRefs/0'],
   ['duplicate entity', `${minimal}source S "Duplicate"\n`, 'DUPLICATE_ID', '/sources/1/id'],
   ['unknown symbol', minimal.replace('symbol=diamond', 'symbol=hexagon'), 'INVALID_ENUM', '/persons/0/displaySymbol'],
