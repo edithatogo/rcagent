@@ -18,19 +18,25 @@ export function parseBowtie(source: string): DiagramModel {
   let expandedEdges = 0;
   for (const [index, raw] of source.split('\n').entries()) {
     const line = raw.trim();
-    const declaration = /^(hazard|topEvent|threat|preventiveBarrier|mitigativeBarrier|consequence)\s+(\S+)\s+(.+)$/.exec(line);
-    const path = /^(threatPath|consequencePath)\s+(.+)$/.exec(line);
-    if (declaration) {
-      mapped.push(`node ${declaration[2]} ${DECLARATIONS[declaration[1] ?? '']} ${declaration[3]}`);
+    const firstWs = line.search(/\s/);
+    const keyword = firstWs === -1 ? line : line.slice(0, firstWs);
+    const afterKeyword = firstWs === -1 ? '' : line.slice(firstWs).trimStart();
+    const secondWs = afterKeyword.search(/\s/);
+    const nodeId = secondWs === -1 ? '' : afterKeyword.slice(0, secondWs);
+    const nodeRest = secondWs === -1 ? '' : afterKeyword.slice(secondWs).trimStart();
+    const mappedType = Object.hasOwn(DECLARATIONS, keyword) ? DECLARATIONS[keyword] : undefined;
+    const isPath = (keyword === 'threatPath' || keyword === 'consequencePath') && afterKeyword.length > 0;
+    if (mappedType && nodeId && nodeRest) {
+      mapped.push(`node ${nodeId} ${mappedType} ${nodeRest}`);
       origins.push(index + 1);
-    } else if (path) {
-      const ids = (path[2] ?? '').split(/\s*-->\s*/);
+    } else if (isPath) {
+      const ids = afterKeyword.split('-->').map(id => id.trim());
       if (ids.length < 2 || ids.some(id => !/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(id))) {
         throw new Error(`line ${index + 1}, column 1: invalid ordered Bowtie path`);
       }
       for (let position = 1; position < ids.length; position++) {
         requireCondition(++expandedEdges <= LIMITS.edges, 'Bowtie path expansion exceeds edge limit');
-        mapped.push(`edge path_${index + 1}_${position} ${ids[position-1]} -> ${ids[position]} "possible progression" kind=${path[1] === 'threatPath' ? 'threat_path' : 'consequence_path'}`);
+        mapped.push(`edge path_${index + 1}_${position} ${ids[position-1]} -> ${ids[position]} "possible progression" kind=${keyword === 'threatPath' ? 'threat_path' : 'consequence_path'}`);
         origins.push(index + 1);
       }
     } else { mapped.push(raw); origins.push(index + 1); }

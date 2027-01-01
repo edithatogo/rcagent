@@ -28,7 +28,7 @@ test('actual Mermaid parser and SVG render call the external definition and clea
   assert.equal((await mermaid.parse(source)).diagramType,'rcagent-bowtie');
   const result=await mermaid.render('test-one',source);
   assert.match(result.svg,/&lt;script&gt;/);
-  assert.doesNotMatch(result.svg,/<script>/);
+  assert.doesNotMatch(result.svg,/<script\b/iu);
   mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict'});
   const second=await mermaid.render('test-two','bowtie-beta\ntitle "Second"');
   assert.match(second.svg,/Second/);

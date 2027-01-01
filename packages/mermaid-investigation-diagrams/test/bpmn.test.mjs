@@ -280,7 +280,7 @@ test('actual Mermaid 12.4 parses and renders this external type in strict and da
   const dark = await mermaid.render('bpmn-mermaid-dark', 'bpmn-beta\ntask safe "<script>example()</script>"');
   assert.match(dark.svg, /#0b1120/u);
   assert.match(dark.svg, /&lt;script&gt;/u);
-  assert.doesNotMatch(dark.svg, /<script>/u);
+  assert.doesNotMatch(dark.svg, /<script\b/iu);
   await assert.rejects(() => mermaid.parse('bpmn-beta\nsubprocess sub'), /Unsupported BPMN feature/u);
   const recovered = await mermaid.render('bpmn-after-error', 'bpmn-beta\nend safe "Recovered"');
   assert.match(recovered.svg, /Recovered/u);
