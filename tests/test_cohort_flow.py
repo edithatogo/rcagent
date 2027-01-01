@@ -209,8 +209,9 @@ def test_discrepancies_reported_without_mutating_supplied_counts() -> None:
     assert kinds == {"exclusion_count_mismatch", "disjoint_branch_mismatch"}
 
     # Supplied values are never rewritten
-    nodes = object_rows(result["nodes"])
     assert is_array(result["nodes"])
+    nodes = object_rows(result["nodes"])
+    assert nodes
     assert is_object(nodes[0])
     first = nodes[0]
     assert first["count"] == 60
