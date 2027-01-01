@@ -14,6 +14,7 @@ retain scientific, clinical, policy and operational authority.
 - [x] TC02: Implement and review the bounded reference-free input and labelled-slot scorer.
 - [~] TC03: Admit selected HDC/clinical temporal sources, labels and family splits.
 - [~] TC04: Execute rules/classical and qualified encoder/local arms with complete ledgers.
+  **Bounded deterministic ledger aggregator added:** `summarise_timeline_receipts()` in `tools/timeline_ledger_summary.py` (`tests/test_timeline_ledger_summary.py`, kept separate from frozen `tools/timeline_comparison.py` and `tools/timeline_execution.py`) replay-verifies `timeline-comparison-receipt-1.0` receipt fingerprints, rejects duplicate receipts, tampered or unqualified-flag-flipped fields, and inconsistent arm/state denominators, aggregates all five `STATES` across receipts and arms in permutation-invariant order, preserves `model_executed: false` and `clinical_qualification: "none"`, and emits a deterministic SHA-256 `summary_fingerprint`. Synthetic software tests only; empirical/encoder/local/clinical qualification remains open (`TC04` stays `[~]`).
 - [ ] TC05: Execute matched frontier substitutions and separate whole-system ablations.
 - [~] TC06: Analyse calibration, critical errors, correction time/resources and adaptation value.
 
