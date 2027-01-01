@@ -327,17 +327,36 @@ def _evaluate_disjoint_edge_groups(
             )
 
 
+def _mermaid_node_ids(nodes: tuple[FlowNode, ...]) -> dict[str, str]:
+    """Map node IDs to collision-free, hyphen-free Mermaid flowchart identifiers."""
+    used: set[str] = set()
+    mapping: dict[str, str] = {}
+    for node in nodes:
+        candidate = node.node_id.replace("-", "_")
+        resolved = candidate
+        suffix = 2
+        while resolved in used:
+            resolved = f"{candidate}_{suffix}"
+            suffix += 1
+        used.add(resolved)
+        mapping[node.node_id] = resolved
+    return mapping
+
+
 def _render_mermaid(spec: CohortFlowSpec) -> str:
+    mermaid_ids = _mermaid_node_ids(spec.nodes)
     lines: list[str] = ["flowchart TD"]
     for node in spec.nodes:
         safe_label = _escape_mermaid_label(node.label)
         node_text = f"{safe_label} (n={node.count} {node.unit})"
-        lines.append(f'    {node.node_id}["{node_text}"]')
+        lines.append(f'    {mermaid_ids[node.node_id]}["{node_text}"]')
     for edge in spec.edges:
+        source_id = mermaid_ids[edge.source_id]
+        target_id = mermaid_ids[edge.target_id]
         if edge.count is not None:
-            lines.append(f'    {edge.source_id} -->|"{edge.count} {edge.unit}"| {edge.target_id}')
+            lines.append(f'    {source_id} -->|"{edge.count} {edge.unit}"| {target_id}')
         else:
-            lines.append(f"    {edge.source_id} --> {edge.target_id}")
+            lines.append(f"    {source_id} --> {target_id}")
     return "\n".join(lines) + "\n"
 
 
