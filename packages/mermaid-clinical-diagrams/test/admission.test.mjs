@@ -71,6 +71,26 @@ test('default native parser yields a failed parse model for a clinical declarati
   assert.match(result.diagnostics[0].message, /CLINICAL_ADMISSION_REQUIRED/u);
 });
 
+for (const [name, invoke] of [
+  ['direct SVG render', (document, layout, admission) => renderPedigree(document, { admission })],
+  ['native writer', (document, layout, admission, writer) => writePedigree(document, layout, { ...nativeContext, pedigreeAdmission: admission }, writer)],
+  ['native plugin renderer', (document, layout, admission, writer) => createPedigreeDiagram({ admission }).render(document, layout, nativeContext, writer)],
+]) test('invalid clinical model never reaches the admission policy: ' + name, () => {
+  const document = clinical();
+  document.persons[0].displaySymbol = 'triangle';
+  const before = JSON.stringify(document);
+  const layout = layoutPedigree(extendedDocument('ADMISSION_FIXTURE', [extendedPerson('P')]));
+  const visited = [];
+  const admission = policy((snapshot, context) => { visited.push({ snapshot, context }); return true; });
+  const writer = streamWriter();
+  assert.throws(() => invoke(document, layout, admission, writer), error =>
+    error?.diagnostics?.some(item => item.path === '/persons/0/displaySymbol') === true,
+  'The malformed source must be rejected by model validation.');
+  assert.deepEqual(visited, [], 'An admission decision only receives a structurally valid source.');
+  assert.equal(writer.finish(), '', 'No partial SVG may be emitted for the malformed model.');
+  assert.equal(JSON.stringify(document), before);
+});
+
 test('standalone denies clinical source before touching the host instance', async () => {
   const calls = [];
   const host = { initialize() { calls.push('initialize'); } };

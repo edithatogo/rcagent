@@ -51,7 +51,46 @@ part of drawing-plugin completion. Such operations retain their own authority.
 
 ## State
 
-Implementation in progress. Baseline package tests: 171 passed, zero failures,
-skips or todos on Node 24.24.0 after the committed locked install. Expanded source
-qualification, independent review, hosted checks and protected receiving are
-pending; historical results are not substituted for these gates.
+Implementation is published in [PR #371](https://github.com/edithatogo/rcagent/pull/371).
+The base advanced only in unrelated Mermaid 12 files to
+`08c1b2e75975dd1f8f7154cbbd37fb6b942af1a9`; all those changes were preserved.
+Initial candidate `b64c72a4d5da214ef3c58774b4703e5a68865b7e` is retained as the
+first hosted attempt. Independent review found export-role and ID-loss issues,
+misleading legacy legend/accessibility sentences, and a direct-render admission
+ordering mismatch; these are repaired in the same PR before acceptance, with
+discriminating regression cases.
+
+The baseline passed 171 tests. The expanded local checkpoint passed 332 tests,
+99.75% line / 98.47% branch / 98.73% function coverage, strict TypeScript and
+12 examples rendered to 24 source-bound SVGs. The standards reviewer independently
+passed nine synthetic geometry/meaning probes, separate from the package count.
+The harness independently authored the expanded expectations and checked default
+clinical denial, operation-specific policy and exact interchange encodings.
+
+Final code-review regression execution, exact-source hosted browser qualification
+and protected receiving remain pending. No historical result is substituted for
+a current gate. Updated execution and receiving identities will be recorded here.
+
+## Final local checkpoint
+
+After the review repairs, all **345 package tests** pass with zero failed,
+cancelled, skipped or todo results. Coverage is **99.75% lines, 98.49% branches
+and 98.74% functions**; original 90/85/95 thresholds are unchanged. The strict
+TypeScript consumer passes. All 12 original synthetic examples render in two
+themes to 24 native SVGs with no warnings.
+
+The [local qualification receipt](./pedigree-expansion-evidence-20270101/local-qualification.json)
+binds source/test/configuration hashes and the log. Its native render manifest
+binds the exact rendering-source digest
+`95082f46f4d668f116b277367b41a63c9f4fb4eb31234d6a4f1602dcc086b928`.
+The [runtime reviewer](./pedigree-expansion-evidence-20270101/runtime/final-reviewed-receipt.md)
+verified all five repairs through eight additional functional probes; the
+[standards reviewer](./pedigree-expansion-evidence-20270101/pedigree-domain-review-refreshed-20270101.md)
+passed 12 refreshed probes. Initial findings remain preserved. These independent
+probes are separate from the 345 package-test count.
+The browser inventory has 135 cases; inventory is not execution evidence.
+
+The only post-review contract change replaces two pending source-review labels
+with the completed independent-review state. The standards addendum inspects
+these exact two strings and binds the final contract hash. It makes no hosted,
+clinical or release claim. Hosted exact-head checks and receiving remain next.

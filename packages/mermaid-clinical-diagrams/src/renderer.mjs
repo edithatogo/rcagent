@@ -1,7 +1,7 @@
 import { checkColor, checkStyle, streamWriter } from '@mermaid-js/core/svg';
 import { layoutPedigree, wrapPedigreeText, glyphBoundary, PEDIGREE_FONT_SIZE, PEDIGREE_LINE_HEIGHT } from './layout.mjs';
 import { drawShape, drawConditionPartitions } from './glyphs.mjs';
-import { assertPedigreeAdmission } from './admission.mjs';
+import { validatePedigree } from './pedigree.mjs';
 
 const FONT = checkStyle(['font-family:DejaVu Sans Mono, monospace']).text;
 const palettes = {
@@ -65,7 +65,9 @@ function arrow(w, node, palette, role, upper = false) {
 }
 
 function person(w, node, supplied, document, palette) {
-  const description = `${node.id}: ${supplied.label}; supplied ${node.symbol}; finding ${node.findingStatus}; life ${supplied.lifeStatus ?? 'not recorded'}`;
+  const symbolDescription = `supplied ${supplied.displaySymbol}${node.symbol === supplied.displaySymbol ? '' : `; displayed ${node.symbol} for ${supplied.reproductiveOutcome.status}`}`;
+  const findingDescription = node.conditions.length ? `selected condition partitions ${node.conditions.map(condition => condition.id).join(', ')}` : `finding ${node.findingStatus}`;
+  const description = `${node.id}: ${supplied.label}; ${symbolDescription}; ${findingDescription}; life ${supplied.lifeStatus ?? 'not recorded'}`;
   w.open('g', { class: 'pedigree-person', 'data-id': node.id, 'aria-label': description });
   title(w, description);
   const fill = node.findingStatus === 'present' ? palette.line : palette.background;
@@ -119,7 +121,11 @@ function reproductiveEnd(w, origin, status, palette, id) {
 
 /** Native Mermaid 13 checked-writer renderer. No DOM, raw markup or external assets. */
 export function writePedigree(document, layout, ctx, w) {
-  assertPedigreeAdmission(document, ctx.pedigreeAdmission, 'render');
+  const validation = validatePedigree(document, { admission: ctx.pedigreeAdmission, operation: 'render' });
+  if (!validation.valid) {
+    const error = new Error(`Invalid pedigree: ${validation.diagnostics.map(item => `${item.path}: ${item.code}`).join('; ')}`);
+    error.diagnostics = validation.diagnostics; throw error;
+  }
   const theme = ctx.config?.theme === 'dark' ? 'dark' : 'default';
   const palette = Object.fromEntries(Object.entries(palettes[theme]).map(([key, value]) => [key, checkColor(value)]));
   const prefix = `pedigree-${Array.from(ctx.idPrefix || document.id).map(character => character.codePointAt(0).toString(16)).join('-')}`;
@@ -207,7 +213,6 @@ export function writePedigree(document, layout, ctx, w) {
 export function renderPedigree(document, { theme = 'default', id = 'pedigree', admission } = {}) {
   if (!['default', 'dark'].includes(theme)) throw new TypeError('Supported pedigree themes are default and dark.');
   if (typeof id !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,127}$/u.test(id)) throw new TypeError('SVG id must start with a letter and contain at most 128 letters, digits, underscores or hyphens.');
-  assertPedigreeAdmission(document, admission, 'render');
   const layout = layoutPedigree(document, { admission });
   const writer = streamWriter();
   writePedigree(document, layout, { config: { theme }, idPrefix: id, rootId: id, version: '13.0.0', pedigreeAdmission: admission }, writer);

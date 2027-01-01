@@ -28,6 +28,10 @@ slot must match an existing reported genetic relationship; alternative hypothese
 uncertain links and social/gestational roles are not silently exported as genetic
 parents. Explicit `role: paternal/maternal` may supply the mapping. A display
 shape, gender observation, donor role or partner relationship never supplies it.
+A caller mapping that contradicts an explicitly supplied paternal/maternal role
+fails with `CONFLICTING_PARENT_ROLE`, even when loss is otherwise acknowledged.
+An unspecified source role and canonical IDs changed by an external-ID mapping
+remain identified as unretained fields in the loss report.
 
 PLINK uses sex codes **1 male / 2 female / 0 unknown**. Phenopackets uses string
 enumerations on output. Its internal numeric sex enumeration is reversed:

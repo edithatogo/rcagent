@@ -1,0 +1,56 @@
+{
+  "results": [
+    {
+      "case": "canonical JSON round trips every checked-in example",
+      "passed": true,
+      "examples": 12
+    },
+    {
+      "case": "six-column import/export preserves explicit mappings",
+      "passed": true
+    },
+    {
+      "case": "R1 contradictory parental roles rejected in both formats",
+      "passed": true
+    },
+    {
+      "case": "R2 remapped IDs and unspecified roles remain loss-visible; unchanged values are retained",
+      "passed": true
+    },
+    {
+      "case": "R3 condition and gestational legends accurately describe expanded rendering",
+      "passed": true
+    },
+    {
+      "case": "R4 accessible description distinguishes supplied and derived glyphs",
+      "passed": true
+    },
+    {
+      "case": "R5 invalid source rejected before direct/native writer policy callbacks",
+      "passed": true
+    },
+    {
+      "case": "operation-scoped admission and isolated native instance",
+      "passed": true,
+      "operations": [
+        "export",
+        "serialize",
+        "deserialize",
+        "parse",
+        "parse",
+        "layout",
+        "render"
+      ]
+    }
+  ],
+  "hashes": {
+    "admission": "a16677e5baa0fd056b6f8c498a7d41c6f2133bb2b81fb587a76009b184da6281",
+    "interchange": "c74825e0e2b6068c327ed745633ef88c343bda101031ba375a4f0c84cf12d6fb",
+    "integration": "1b7dddd94a0860f728f33fcd62ccd95aea64db923d2b32cdb3e5c1d0cda63f69",
+    "standalone": "b373f8d2205733b8664ccded9db0443c6360c3bf5be9e70251810077e28484a6",
+    "layout": "e9c7ec3fb0b6fe7d0349506457c0e551c2acdbaa2b1034e6a04fe03ef3382b2b",
+    "renderer": "0754ace6cde620d788131e7cc20f583e61981794dc0bc6e00de46a212ab113a3",
+    "annotations": "6bac2ed0e3967bb6dbc4adde29c45f089bba84f0654bcd484f00f8466e79313d",
+    "glyphs": "a23c085a525c9f4c1936c37d662ddbf002b65b0516d8247d41b4cbd79d997b3e"
+  }
+}

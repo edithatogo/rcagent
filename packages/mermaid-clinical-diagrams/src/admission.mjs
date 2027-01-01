@@ -36,10 +36,3 @@ export function checkPedigreeAdmission(document, policy, operation = 'validate')
   return [];
 }
 
-export function assertPedigreeAdmission(document, policy, operation) {
-  const diagnostics = checkPedigreeAdmission(document, policy, operation);
-  if (diagnostics.length) {
-    const error = new Error(diagnostics[0].message);
-    error.name = 'PedigreeAdmissionError'; error.diagnostics = diagnostics; throw error;
-  }
-}

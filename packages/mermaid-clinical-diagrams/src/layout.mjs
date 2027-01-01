@@ -221,9 +221,10 @@ export function layoutPedigree(document, { admission } = {}) {
   const legend = [
     'Symbols: square, circle and diamond are supplied display choices. See recorded gender and assigned-sex observations below.',
     'P with arrow: proband. Unlettered arrow: consultand. Slash: deceased. Double union line: reported consanguinity.',
-    'Solid parentage lines show supplied genetic links; uncertainty is written explicitly. Union membership alone does not assert parentage.',
+    'Solid descent lines show supplied genetic or explicitly labelled gestational links; uncertainty is written explicitly. Union membership alone does not assert parentage.',
     'Unidentified parent slots are labelled ? with their own relationship ID; they are not inferred shared people.',
-    document.shadingFinding ? `Shading selects only "${document.shadingFinding}": filled = present; open = absent; ? = unknown; ~ = uncertain; - = not recorded.`
+    document.shadingConditions?.length ? 'Shading uses only the explicitly selected condition partitions described below. Open sectors do not establish an unrecorded unaffected status.'
+      : document.shadingFinding ? `Shading selects only "${document.shadingFinding}": filled = present; open = absent; ? = unknown; ~ = uncertain; - = not recorded.`
       : 'No finding selected for shading. Open symbols do not establish unaffected status.',
     ...additionalLegend(document),
   ];

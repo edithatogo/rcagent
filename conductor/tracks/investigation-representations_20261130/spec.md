@@ -18,6 +18,19 @@ Their existence does not establish current external method authority, native
 Mermaid support, clinical validity or visual accessibility. Verify any external
 source/version and reuse rights when its consuming leaf starts.
 
+## Pedigree completion increment — 1 January 2027
+
+The owner's completion instruction activates CM01.5 under the existing CM01
+package and native Mermaid 13 integration. The [expanded contract and current
+receipt](./pedigree-expansion-20270101.md) cover multiple births, typed adoption
+and reproductive roles, pregnancy outcomes, multi-condition/carrier notation,
+molecular observations, temporal/relationship history and alternative parentage.
+Canonical JSON is lossless within its stated byte bound; reduced-format exchange
+requires explicit mappings and a field-specific loss report. Schema 0.1/0.2
+remain versioned. A default-denied host policy seam is implemented for clinical
+classification; no actual clinical records or clinical-data admission are part
+of the engineering execution. The earlier dated scopes remain historical.
+
 ## Clinical and medical expansion — 31 December 2026
 
 The owner's current instruction extends catalogue #162 with the

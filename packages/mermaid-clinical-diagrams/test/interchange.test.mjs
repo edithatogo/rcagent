@@ -97,6 +97,105 @@ test('display shape, supplied gender and source order never choose sex or geneti
   assert.deepEqual(rows(deliberatelyOmitted.data)[2].slice(2, 4), ['0', 'P2']);
 });
 
+function exportedParentSlots(result, childId = 'CHILD') {
+  if (result.format === 'plink-fam') {
+    const child = rows(result.data).find(row => row[1] === childId);
+    assert.ok(child, 'The child must remain represented in the export.');
+    return child.slice(2, 4);
+  }
+  const child = result.data.persons.find(person => person.individualId === childId);
+  assert.ok(child, 'The child must remain represented in the export.');
+  return [child.paternalId, child.maternalId];
+}
+
+function expectRoleConflict(document, format, slots, sourcePath) {
+  const sourcePaths = Array.isArray(sourcePath) ? sourcePath : [sourcePath];
+  assert.throws(() => exportPedigree(document, {
+    ...optionsFor(format), parentSlots: { CHILD: slots },
+  }), error => {
+    assert.ok(error instanceof PedigreeInterchangeError);
+    assert.ok(error.diagnostics.some(item => item.code === 'CONFLICTING_PARENT_ROLE' && sourcePaths.includes(item.path)),
+      'The rejection must identify the supplied role that the mapping contradicts.');
+    return true;
+  }, 'allowLoss cannot authorise contradicting a supplied parental role.');
+}
+
+for (const format of ['plink-fam', 'phenopackets-v2']) {
+  for (const [role, opposite, parentId, expectedSlots] of [
+    ['paternal', 'maternal', 'P1', ['P1', '0']],
+    ['maternal', 'paternal', 'P2', ['0', 'P2']],
+  ]) test(`${format}: a mapped ${role} record cannot be reassigned to the ${opposite} slot`, () => {
+    const document = family();
+    document.parentages = document.parentages.filter(relation => relation.role === role);
+    assert.equal(validatePedigree(document).valid, true);
+    const before = JSON.stringify(document);
+    const consistent = exportPedigree(document, {
+      ...optionsFor(format), parentSlots: { CHILD: { [role]: parentId, [opposite]: null } },
+    });
+    assert.deepEqual(exportedParentSlots(consistent), expectedSlots);
+    assert.equal(consistent.losses.some(loss => loss.path === '/parentages/0/role'), false,
+      'An unchanged supplied role is represented by its matching external slot.');
+    expectRoleConflict(document, format, { [role]: null, [opposite]: parentId }, '/parentages/0/role');
+    assert.equal(JSON.stringify(document), before, 'Mappings cannot rewrite the source relation.');
+  });
+
+  test(`${format}: explicit parent-pair mappings preserve reported roles and reject pair reversal`, () => {
+    const document = family();
+    assert.equal(validatePedigree(document).valid, true);
+    const before = JSON.stringify(document);
+    const consistent = exportPedigree(document, {
+      ...optionsFor(format), parentSlots: { CHILD: { paternal: 'P1', maternal: 'P2' } },
+    });
+    assert.deepEqual(exportedParentSlots(consistent), ['P1', 'P2']);
+    assert.equal(consistent.losses.some(loss => /^\/parentages\/\d+\/role$/u.test(loss.path)), false);
+    expectRoleConflict(document, format, { paternal: 'P2', maternal: 'P1' }, ['/parentages/0/role', '/parentages/1/role']);
+    assert.equal(JSON.stringify(document), before);
+  });
+
+  test(`${format}: an explicitly unspecified source role remains a reported loss after caller mapping`, () => {
+    const document = family();
+    for (const relation of document.parentages) relation.role = 'unspecified';
+    assert.equal(validatePedigree(document).valid, true);
+    const before = JSON.stringify(document);
+    const result = exportPedigree(document, {
+      ...optionsFor(format), parentSlots: { CHILD: { paternal: 'P2', maternal: 'P1' } },
+    });
+    assert.deepEqual(exportedParentSlots(result), ['P2', 'P1']);
+    for (const index of [0, 1]) assert.ok(result.losses.some(loss =>
+      loss.code === 'FIELD_NOT_REPRESENTED' && loss.path === `/parentages/${index}/role`),
+    'Caller mapping does not preserve the source assertion that a role was unspecified.');
+    assert.equal(JSON.stringify(document), before);
+  });
+
+  test(`${format}: remapped external IDs report each displaced canonical identity and reference`, () => {
+    const document = family(); const before = JSON.stringify(document);
+    const unchanged = exportPedigree(document, {
+      ...optionsFor(format), externalIds: { P1: 'P1', P2: 'P2', CHILD: 'CHILD' },
+    });
+    assert.deepEqual(exportedParentSlots(unchanged), ['P1', 'P2']);
+    const mappedOptions = { ...optionsFor(format), externalIds: { P1: 'EXTERNAL_PARENT', CHILD: 'EXTERNAL_CHILD' } };
+    const result = exportPedigree(document, mappedOptions);
+    assert.deepEqual(exportedParentSlots(result, 'EXTERNAL_CHILD'), ['EXTERNAL_PARENT', 'P2']);
+    const displacedPaths = [
+      '/persons/0/id', '/persons/2/id', '/parentages/0/parentId',
+      '/parentages/0/childId', '/parentages/1/childId',
+    ];
+    for (const path of displacedPaths) {
+      assert.ok(result.losses.some(loss => loss.code === 'FIELD_NOT_REPRESENTED' && loss.path === path), path);
+      assert.equal(unchanged.losses.some(loss => loss.path === path), false, path);
+    }
+    for (const path of ['/persons/1/id', '/parentages/1/parentId']) {
+      assert.equal(result.losses.some(loss => loss.path === path), false, 'Unchanged identities remain represented: ' + path);
+    }
+    assert.throws(() => exportPedigree(document, { ...mappedOptions, allowLoss: false }), error => {
+      assert.ok(error instanceof PedigreeInterchangeError);
+      assert.deepEqual(error.diagnostics, result.losses);
+      return true;
+    });
+    assert.equal(JSON.stringify(document), before);
+  });
+}
+
 test('reduced exports require explicit loss acknowledgement with field-level diagnostics', () => {
   const document = family();
   for (const format of ['plink-fam', 'phenopackets-v2']) {

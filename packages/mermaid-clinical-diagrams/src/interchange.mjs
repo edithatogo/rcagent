@@ -82,14 +82,14 @@ export function exportPedigree(document, options = {}) {
     keys.add(key); externalIds.set(person.id, id); familyIds.set(person.id, familyId);
   }
   const persons = document.persons.map((person, index) => {
-    consumed.add(`/persons/${index}/id`);
+    if (externalIds.get(person.id) === person.id) consumed.add(`/persons/${index}/id`);
     const sex = supplied(mappings.sexByPerson, person.id) ?? 'unknown';
     if (!['male', 'female', 'unknown', 'other'].includes(sex)) throw new PedigreeInterchangeError('Export sex must be male, female, unknown or other');
     if (!own(mappings.sexByPerson, person.id)) losses.push(diagnostic('UNMAPPED_EXTERNAL_SEX', `/persons/${index}`, 'No external sex mapping supplied; unknown is exported without inferring from display or gender.'));
     if (sex === 'other' && format === 'plink-fam') losses.push(diagnostic('COARSENED_SEX', `/persons/${index}`, 'PLINK .fam cannot represent other sex; exported as unknown.'));
     const chosenSlots = record(supplied(mappings.parentSlots, person.id) ?? {}, `Parent slots for ${person.id}`);
     for (const slot of Object.keys(chosenSlots)) if (!['paternal', 'maternal'].includes(slot)) throw new PedigreeInterchangeError('Parent slots must be paternal or maternal');
-    const slots = {};
+    const slots = {}; const roleConflicts = [];
     for (const slot of ['paternal', 'maternal']) {
       const eligible = document.parentages.map((relation, i) => ({ relation, i })).filter(({ relation }) => relation.childId === person.id
         && relation.kind === 'genetic' && relation.certainty === 'reported' && !relation.hypothesisId && relation.parentId !== null);
@@ -100,12 +100,20 @@ export function exportPedigree(document, options = {}) {
       if (candidates.length > 1) throw new PedigreeInterchangeError('Ambiguous parental slot requires an explicit mapping');
       const selected = candidates[0];
       if (selected) {
+        if (['paternal', 'maternal'].includes(selected.relation.role) && selected.relation.role !== slot) {
+          roleConflicts.push(diagnostic('CONFLICTING_PARENT_ROLE', `/parentages/${selected.i}/role`, 'The requested external parental slot conflicts with the explicit source role.'));
+        }
         if (familyIds.get(selected.relation.parentId) !== familyIds.get(person.id)) throw new PedigreeInterchangeError('Reduced parent references cannot cross family IDs');
         slots[slot] = externalIds.get(selected.relation.parentId);
-        for (const key of ['parentId', 'childId', 'kind', 'certainty', 'role']) if (own(selected.relation, key)) consumed.add(`/parentages/${selected.i}/${key}`);
+        for (const key of ['kind', 'certainty']) consumed.add(`/parentages/${selected.i}/${key}`);
+        for (const key of ['parentId', 'childId']) {
+          if (externalIds.get(selected.relation[key]) === selected.relation[key]) consumed.add(`/parentages/${selected.i}/${key}`);
+        }
+        if (selected.relation.role === slot) consumed.add(`/parentages/${selected.i}/role`);
       } else slots[slot] = '0';
     }
     if (slots.paternal !== '0' && slots.paternal === slots.maternal) throw new PedigreeInterchangeError('Reduced paternal and maternal slots must identify different people');
+    if (roleConflicts.length) throw new PedigreeInterchangeError('A mapped parental slot cannot contradict the supplied genetic role', roleConflicts);
     const candidates = (person.findings ?? []).map((finding, i) => ({ finding, i })).filter(({ finding }) => options.conditionId !== undefined
       ? finding.conditionId === options.conditionId : options.findingLabel !== undefined && finding.label === options.findingLabel);
     if (candidates.length > 1) throw new PedigreeInterchangeError('Multiple source findings match the requested reduced phenotype');
@@ -157,7 +165,7 @@ function importedRows(input, format) {
   });
 }
 
-/** Import declared synthetic fixtures only; declaration is not anonymisation. */
+/** Import declared synthetic records or explicitly host-admitted clinical records. */
 export function importPedigree(input, options = {}) {
   record(options, 'Import options');
   for (const key of Object.keys(options)) if (!['format', 'dataClassification', 'sourceLabel', 'conditionLabel', 'admission'].includes(key)) throw new PedigreeInterchangeError(`Unsupported import option ${key}`);

@@ -28,6 +28,16 @@ workers, execute studies or close tracks.
 
 ## Current issue reconciliation
 
+### Pedigree 0.3 completion — 1 January 2027
+
+The remaining CM01.5 drawing scope is implemented in [PR #371](https://github.com/edithatogo/rcagent/pull/371):
+multiple births, adoption, assisted reproduction and outcomes, multi-condition
+notation, molecular observations, dates/history, hypotheses and explicit reduced
+interchange. The [current receipt](./tracks/investigation-representations_20261130/pedigree-expansion-20270101.md)
+tracks independent review, exact-source hosted qualification and receiving.
+Clinical validation, release and the other medical candidates retain separate
+scope. The received 0.2 results below remain historical evidence.
+
 ### Clinical and medical representations — 31 December 2026
 
 [Track 18's clinical and medical programme](./tracks/investigation-representations_20261130/clinical-medical-programme-20261231.md)
