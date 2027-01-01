@@ -98,7 +98,13 @@ time in this programme.
 - [x] IR09 / #170 and #178: FMEA/HFMEA scale-separated worksheet (`#170`,
   `tools/investigation_fmea.py`) and XmR monitoring view (`#178`,
   `tools/investigation_xmrchart.py`, wired into `validateCanonicalMethodView`)
-  implemented on `feat/ir08-12-remaining-mermaid-views`.
+  implemented on `feat/ir08-12-remaining-mermaid-views`. Bounded VA HFMEA
+  decision-tree companion (`tools/investigation_hfmea_decision.py`,
+  `tests/test_investigation_hfmea_decision.py`) added for `#170` (A3): replays
+  `hfmea_hazard_1_4` views only, rejects generic `fmea_rpn_1_10` without
+  conversion, exercises all decision-tree branches (threshold `>= 8`), keeps
+  missing inputs `incomplete`, and renders native Mermaid `flowchart TD` plus a
+  Markdown table; clinical, policy, and operational qualification remain open.
 - [x] IR10 / #180, #181, #182 and #184: Domain Storytelling (`#180`,
   `tools/investigation_domainstorytelling.py`), Event Modeling (`#181`,
   `tools/investigation_eventmodeling.py`), BPMN subset (`#182`,
