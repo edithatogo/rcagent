@@ -19,6 +19,7 @@ from tools.timeline_analysis import (
     summarise_resources,
 )
 from tools.timeline_comparison import compare_timeline_attempts
+from tools.timeline_resource_summary import summarise_resources_by_arm
 
 ROOT = Path(__file__).parents[1]
 ERROR = "invalid timeline analysis input"
@@ -277,3 +278,116 @@ def test_resource_roster_is_checked(mutation: str) -> None:
         data[1]["status"] = "success"
     with pytest.raises(ValueError, match=ERROR):
         summarise_resources(data)
+
+
+def arm_resource(
+    identity: str,
+    arm_id: str,
+    status: str,
+    wall: object,
+    rss: object,
+    tokens: object,
+    *,
+    scope: str = "process",
+) -> dict[str, object]:
+    row = resource(identity, status, wall, rss, tokens)
+    row["arm_id"] = arm_id
+    row["scope"] = scope
+    return row
+
+
+def test_resources_by_arm_group_attempts_without_mixing_or_summing_rss() -> None:
+    rows = [
+        arm_resource("r1", "rules", "completed", 1, 100, 0),
+        arm_resource("r2", "rules", "failed", 3, 200, None),
+        arm_resource("g1", "gliner", "timeout", None, None, None),
+        arm_resource("g2", "gliner", "invalid", -1, "bad", True),
+    ]
+    snapshot = deepcopy(rows)
+    result = summarise_resources_by_arm(rows)
+    assert rows == snapshot
+    assert result["schema_version"] == "timeline-resource-arm-summary-1.0"
+    assert result["scope"] == "process"
+    assert result["arm_count"] == 2
+    assert result["measurements"] == 4
+    assert result["clinical_qualification"] == "none"
+    assert obj(result["states"]) == {
+        "completed": 1,
+        "failed": 1,
+        "timeout": 1,
+        "invalid": 1,
+        "abstained": 0,
+    }
+    arms = obj(result["arms"])
+    assert list(arms) == ["gliner", "rules"]
+    rules = obj(arms["rules"])
+    assert rules["measurements"] == 2
+    assert obj(rules["wall_seconds"])["p50"] == 2
+    assert obj(rules["peak_rss_bytes"])["maximum"] == 200
+    assert "sum" not in obj(rules["peak_rss_bytes"])
+    gliner = obj(arms["gliner"])
+    assert gliner["measurements"] == 2
+    assert obj(gliner["wall_seconds"])["missing"] == 1
+    assert obj(gliner["wall_seconds"])["invalid"] == 1
+    assert obj(gliner["peak_rss_bytes"])["observed"] == 0
+    payload = deepcopy(result)
+    digest = payload.pop("summary_fingerprint")
+    assert digest == fingerprint(payload)
+
+
+def test_resources_by_arm_is_permutation_invariant() -> None:
+    rows = [
+        arm_resource("r1", "rules", "completed", 1, 100, 0),
+        arm_resource("g1", "gliner", "completed", 2, 300, 12),
+        arm_resource("r2", "rules", "abstained", 3, 150, 0),
+    ]
+    forward = summarise_resources_by_arm(rows)
+    reversed_result = summarise_resources_by_arm(list(reversed(rows)))
+    assert forward == reversed_result
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "empty",
+        "duplicate_across_arms",
+        "mixed_scope_across_arms",
+        "bad_scope",
+        "extra",
+        "missing_arm",
+        "empty_arm",
+        "status",
+    ],
+)
+def test_resources_by_arm_rejects_invalid_rosters(mutation: str) -> None:
+    data: object
+    rows = [
+        arm_resource("a", "rules", "completed", 1, 2, 3),
+        arm_resource("b", "gliner", "failed", None, None, None),
+    ]
+    if mutation == "empty":
+        data = []
+    elif mutation == "duplicate_across_arms":
+        rows[1]["measurement_id"] = "a"
+        data = rows
+    elif mutation == "mixed_scope_across_arms":
+        rows[1]["scope"] = "case"
+        data = rows
+    elif mutation == "bad_scope":
+        rows[0]["scope"] = "host"
+        rows[1]["scope"] = "host"
+        data = rows
+    elif mutation == "extra":
+        rows[1]["extra"] = "unexpected"
+        data = rows
+    elif mutation == "missing_arm":
+        del rows[1]["arm_id"]
+        data = rows
+    elif mutation == "empty_arm":
+        rows[1]["arm_id"] = ""
+        data = rows
+    else:
+        rows[1]["status"] = "success"
+        data = rows
+    with pytest.raises(ValueError, match=ERROR):
+        summarise_resources_by_arm(data)
