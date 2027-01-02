@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "studyId": "PM-T04-controlled-replication-20270102-r1",
+  "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+  "sourceManifestSha256": "29dad0e937f3c0b85ddf6059be369d404e97a93b8c885046abcecf4486eb60f1",
+  "remoteProspectiveFreezeCommit": "cdad1f6be5a7052132d4ce1616513724c961ca51",
+  "configSha256": "00f834e39dd354a729c9882e3854512d9b152b97befce8dd57b6b8428c4c75a6",
+  "frozenAt": "2027-01-02T09:39:09.431918+00:00",
+  "startedAt": "2027-01-02T09:47:07.144682+00:00",
+  "completedAt": "2027-01-02T09:48:54.149339+00:00",
+  "qualification": "failed",
+  "evidenceIntegrity": "passed",
+  "independentReview": "accepted-as-completed-negative-study",
+  "counts": {
+    "planned": 110,
+    "launchIntents": 110,
+    "confirmedStarts": 110,
+    "terminated": 110,
+    "functionalPasses": 110,
+    "qualificationPasses": 92,
+    "renderTrials": 90,
+    "renderFunctionalPasses": 90,
+    "renderMissingFullPipeline": 0,
+    "renderMissingRss": 0,
+    "observedRssBreaches": 18,
+    "observedFullPipelineBreaches": 0,
+    "boundaryTrials": 20,
+    "boundaryPasses": 20,
+    "boundaryAdmissions": 10,
+    "boundaryRejections": 10,
+    "not_run": 0,
+    "launch_status_unknown": 0,
+    "interrupted": 0,
+    "parent_completion_missing": 0,
+    "execution_error": 0,
+    "timeout": 0,
+    "failed": 0
+  },
+  "budgets": {
+    "pipelineMs": 29763,
+    "maxRssKiB": 111616,
+    "processTimeoutMs": 30000
+  },
+  "maximumPipeline": {
+    "id": "native-wide-200-1",
+    "milliseconds": 2635.214293
+  },
+  "maximumRss": {
+    "id": "native-mixed-200-1",
+    "KiB": 171928
+  },
+  "rssBreaches": [
+    {
+      "id": "native-consanguineous-200-2",
+      "path": "native",
+      "stratum": "consanguineous",
+      "persons": 200,
+      "pipelineMs": 1695.1536889999998,
+      "maxRssKiB": 149132,
+      "pipelinePeakRssKiB": 146572
+    },
+    {
+      "id": "native-multiple-unions-200-2",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "persons": 200,
+      "pipelineMs": 1210.000124,
+      "maxRssKiB": 151132,
+      "pipelinePeakRssKiB": 147552
+    },
+    {
+      "id": "native-wide-200-2",
+      "path": "native",
+      "stratum": "wide",
+      "persons": 200,
+      "pipelineMs": 1616.502063,
+      "maxRssKiB": 150468,
+      "pipelinePeakRssKiB": 146556
+    },
+    {
+      "id": "native-deep-200-3",
+      "path": "native",
+      "stratum": "deep",
+      "persons": 200,
+      "pipelineMs": 846.8072349999999,
+      "maxRssKiB": 143468,
+      "pipelinePeakRssKiB": 137596
+    },
+    {
+      "id": "native-multiple-unions-200-3",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "persons": 200,
+      "pipelineMs": 1051.8813890000001,
+      "maxRssKiB": 151140,
+      "pipelinePeakRssKiB": 147780
+    },
+    {
+      "id": "native-mixed-50-3",
+      "path": "native",
+      "stratum": "mixed",
+      "persons": 50,
+      "pipelineMs": 809.6731319999999,
+      "maxRssKiB": 118200,
+      "pipelinePeakRssKiB": 112056
+    },
+    {
+      "id": "native-deep-200-1",
+      "path": "native",
+      "stratum": "deep",
+      "persons": 200,
+      "pipelineMs": 809.482028,
+      "maxRssKiB": 141960,
+      "pipelinePeakRssKiB": 138440
+    },
+    {
+      "id": "native-consanguineous-200-1",
+      "path": "native",
+      "stratum": "consanguineous",
+      "persons": 200,
+      "pipelineMs": 1267.7190329999999,
+      "maxRssKiB": 148300,
+      "pipelinePeakRssKiB": 145104
+    },
+    {
+      "id": "native-wide-200-1",
+      "path": "native",
+      "stratum": "wide",
+      "persons": 200,
+      "pipelineMs": 2635.214293,
+      "maxRssKiB": 149488,
+      "pipelinePeakRssKiB": 147216
+    },
+    {
+      "id": "native-deep-200-2",
+      "path": "native",
+      "stratum": "deep",
+      "persons": 200,
+      "pipelineMs": 824.419743,
+      "maxRssKiB": 142184,
+      "pipelinePeakRssKiB": 139184
+    },
+    {
+      "id": "native-mixed-200-3",
+      "path": "native",
+      "stratum": "mixed",
+      "persons": 200,
+      "pipelineMs": 1545.1867860000002,
+      "maxRssKiB": 158124,
+      "pipelinePeakRssKiB": 153548
+    },
+    {
+      "id": "native-multiple-unions-200-1",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "persons": 200,
+      "pipelineMs": 1233.002492,
+      "maxRssKiB": 153672,
+      "pipelinePeakRssKiB": 150096
+    },
+    {
+      "id": "native-consanguineous-200-3",
+      "path": "native",
+      "stratum": "consanguineous",
+      "persons": 200,
+      "pipelineMs": 1699.429399,
+      "maxRssKiB": 146612,
+      "pipelinePeakRssKiB": 141944
+    },
+    {
+      "id": "native-mixed-200-2",
+      "path": "native",
+      "stratum": "mixed",
+      "persons": 200,
+      "pipelineMs": 1455.4277129999998,
+      "maxRssKiB": 154640,
+      "pipelinePeakRssKiB": 150676
+    },
+    {
+      "id": "canonical-mixed-200-2",
+      "path": "canonical",
+      "stratum": "mixed",
+      "persons": 200,
+      "pipelineMs": 1111.019353,
+      "maxRssKiB": 115352,
+      "pipelinePeakRssKiB": 94844
+    },
+    {
+      "id": "canonical-mixed-200-3",
+      "path": "canonical",
+      "stratum": "mixed",
+      "persons": 200,
+      "pipelineMs": 512.1055640000001,
+      "maxRssKiB": 115032,
+      "pipelinePeakRssKiB": 94872
+    },
+    {
+      "id": "native-wide-200-3",
+      "path": "native",
+      "stratum": "wide",
+      "persons": 200,
+      "pipelineMs": 2261.27394,
+      "maxRssKiB": 152644,
+      "pipelinePeakRssKiB": 149380
+    },
+    {
+      "id": "native-mixed-200-1",
+      "path": "native",
+      "stratum": "mixed",
+      "persons": 200,
+      "pipelineMs": 1791.0567180000003,
+      "maxRssKiB": 171928,
+      "pipelinePeakRssKiB": 153680
+    }
+  ],
+  "hostBefore": {
+    "observedAt": "2027-01-02T09:47:07.349Z",
+    "node": "v24.24.0",
+    "versions": {
+      "node": "24.24.0",
+      "acorn": "8.19.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.1",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.5.0",
+      "merve": "1.2.2",
+      "modules": "137",
+      "napi": "10",
+      "nbytes": "0.1.5",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.71.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "3.5.10",
+      "simdjson": "5.3.0",
+      "simdutf": "6.4.0",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "7.30.4",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "13.6.233.17-node.66",
+      "zlib": "1.4-02826db",
+      "zstd": "1.6.0"
+    },
+    "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "nodeExecArgv": [],
+    "runtimeEnvironment": {
+      "NODE_OPTIONS": null,
+      "NODE_ENV": null,
+      "UV_THREADPOOL_SIZE": null,
+      "TZ": null,
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "osType": "Linux",
+    "osRelease": "6.18.64",
+    "osVersion": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "osReleaseFile": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 9,
+    "availableParallelism": 9,
+    "cpuSpeedsMHz": [
+      0
+    ],
+    "totalMemoryBytes": 10451402752,
+    "freeMemoryBytes": 3465265152,
+    "loadAverage": [
+      0.32,
+      0.6,
+      1.35
+    ],
+    "uptimeSeconds": 41857.48,
+    "processCpuAffinity": [
+      "Cpus_allowed_list:\t0-8",
+      "Mems_allowed_list:\t0"
+    ],
+    "processLimits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             39792                39792                processes \nMax open files            16384                16384                files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         unlimited            unlimited            bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       39792                39792                signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+    "processCgroup": "0::/\n",
+    "cgroup": {
+      "cpu.max": null,
+      "cpu.stat": null,
+      "memory.max": null,
+      "memory.current": null,
+      "memory.events": null,
+      "cpuset.cpus.effective": null
+    },
+    "cgroupInterpretation": "Missing quota files mean unobservable, not unlimited.",
+    "memoryMethod": "Linux process.resourceUsage().maxRSS: child high-water KiB captured after assertions and flushed SVG output, before final receipt and stdout. Includes imports/setup/postchecks.",
+    "pipelinePeakRssMethod": "Cumulative process high-water at timed pipeline end, including imports/setup; not a pipeline-only peak or a delta.",
+    "fontEnvironment": "DOM-free Node; actual Mermaid/core tableMeasurer delegation. No browser or actual system-font measurement."
+  },
+  "hostAfter": {
+    "observedAt": "2027-01-02T09:48:54.049Z",
+    "node": "v24.24.0",
+    "versions": {
+      "node": "24.24.0",
+      "acorn": "8.19.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.1",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.5.0",
+      "merve": "1.2.2",
+      "modules": "137",
+      "napi": "10",
+      "nbytes": "0.1.5",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.71.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "3.5.10",
+      "simdjson": "5.3.0",
+      "simdutf": "6.4.0",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "7.30.4",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "13.6.233.17-node.66",
+      "zlib": "1.4-02826db",
+      "zstd": "1.6.0"
+    },
+    "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "nodeExecArgv": [],
+    "runtimeEnvironment": {
+      "NODE_OPTIONS": null,
+      "NODE_ENV": null,
+      "UV_THREADPOOL_SIZE": null,
+      "TZ": null,
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "osType": "Linux",
+    "osRelease": "6.18.64",
+    "osVersion": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "osReleaseFile": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 9,
+    "availableParallelism": 9,
+    "cpuSpeedsMHz": [
+      0
+    ],
+    "totalMemoryBytes": 10451402752,
+    "freeMemoryBytes": 3420946432,
+    "loadAverage": [
+      2.04,
+      1.14,
+      1.47
+    ],
+    "uptimeSeconds": 41964.18,
+    "processCpuAffinity": [
+      "Cpus_allowed_list:\t0-8",
+      "Mems_allowed_list:\t0"
+    ],
+    "processLimits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             39792                39792                processes \nMax open files            16384                16384                files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         unlimited            unlimited            bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       39792                39792                signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+    "processCgroup": "0::/\n",
+    "cgroup": {
+      "cpu.max": null,
+      "cpu.stat": null,
+      "memory.max": null,
+      "memory.current": null,
+      "memory.events": null,
+      "cpuset.cpus.effective": null
+    },
+    "cgroupInterpretation": "Missing quota files mean unobservable, not unlimited.",
+    "memoryMethod": "Linux process.resourceUsage().maxRSS: child high-water KiB captured after assertions and flushed SVG output, before final receipt and stdout. Includes imports/setup/postchecks.",
+    "pipelinePeakRssMethod": "Cumulative process high-water at timed pipeline end, including imports/setup; not a pipeline-only peak or a delta.",
+    "fontEnvironment": "DOM-free Node; actual Mermaid/core tableMeasurer delegation. No browser or actual system-font measurement."
+  },
+  "resultsSha256": "21b488894f7bd68b8f5c162dea8a26cd84760b5dd5a55da48cdb7c054e60f169",
+  "rawArchive": {
+    "path": "raw-evidence.zip",
+    "bytes": 3871382,
+    "sha256": "0329f92d5ced2005c5a8e51966d7e249e987551adfdc3e888e878dc017b1f0b1",
+    "verifiedRawFiles": 753
+  },
+  "reviewSha256": "ab5256a69d6ce550b17341476b1696648bb9fa70eab98253e80c4f66059104a8",
+  "scope": "Exact source and observed environment only; research budgets, not service guarantees or combined receiving-tree qualification.",
+  "priorPrimary": "Only retained reports survive; raw observations and original local freeze bytes were lost. No pooling or replacement.",
+  "currentCandidate": "Full-process resource results do not qualify 4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a: its public import graph changed. A new source-specific reviewed and frozen cohort is required.",
+  "reportMethod": "Descriptive transcription from saved, independently audited results and receipts; no product or browser invocation."
+}

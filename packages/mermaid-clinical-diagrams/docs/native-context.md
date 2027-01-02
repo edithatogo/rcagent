@@ -45,6 +45,11 @@ radius. Condition marks retain 10 px, status/proband marks 14 px, and inner
 reproductive/count marks their existing bounded size. These marks inherit the
 requested family; changing label size does not change the notation geometry.
 
+The proband `P` uses the `pedigree-proband-marker` text class. Ordinary text
+uses `pedigree-label`. Hosts and qualification instruments must distinguish
+these roles when checking label-size settings; the proband marker retains its
+14 px size and the requested font family and ink.
+
 ## Presentation support
 
 | Native option | Behaviour |
@@ -77,11 +82,12 @@ checked-writer types. The existing declaration consumer check is retained.
 An additional strict JavaScript implementation check must include transitive
 source; no declaration shim, ignore or scope exclusion may hide errors.
 
-The native implementation check has exposed pre-existing shared parser, model,
-admission, annotation, detector and glyph typing gaps. The parser's inferred
-return type also does not yet satisfy the declared native model type. Those
-shared repairs and the package/workflow command belong to the programme
-integrator. Passing the declaration-only command does not close PM-N05.
+The initial native implementation check exposed shared parser, model, admission,
+annotation, detector and glyph typing gaps, including the parser's inferred
+return type. The integrated candidate records its repairs and complete strict
+source checks separately from that historical failure. Passing only the
+declaration-consumer command does not close PM-N05; both checks remain required
+on the receiving source.
 
 CM01.9 qualification follows receipt of CM01.8's versioned notation contract.
 These native regressions are development conformance evidence. They are not a

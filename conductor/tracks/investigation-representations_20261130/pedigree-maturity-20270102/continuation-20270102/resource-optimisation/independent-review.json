@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:09:15.601619+00:00",
+  "reviewer": "/root/release_upstream",
+  "disposition": "accepted_bounded_source_correctness_pending_receiving_checks",
+  "baseRevision": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+  "reviewedRevision": "9bfe86e85aba85a89299e93fa9a2348aac072964",
+  "inputs": [
+    {
+      "path": "packages/mermaid-clinical-diagrams/src/layout.mjs",
+      "revision": "9bfe86e85aba85a89299e93fa9a2348aac072964",
+      "bytes": 38469,
+      "sha256": "890e7f5bd3e6686914450462414cddf70095cf51f949a65131e1b9f43661afd3"
+    },
+    {
+      "path": "packages/mermaid-clinical-diagrams/test/typography-resource-regression.test.mjs",
+      "revision": "9bfe86e85aba85a89299e93fa9a2348aac072964",
+      "bytes": 1918,
+      "sha256": "8d64345a5d86266dd0360e5e7a066fdb02e89cf06af41a3eb8b895ef183ef1b8"
+    }
+  ],
+  "patchSha256": "6bee33f35ecd946e8c6bd88288a721d8d926cf82e57447960f061d022b410b15",
+  "excludedRevision": "ca8b3825ba5337eccb1564f39e341f0a7aed8e3f",
+  "findings": [
+    {
+      "id": "RDI-01",
+      "status": "closed",
+      "originalRevision": "f273a99fc6cea2748d33c120981411fd86d1dab9",
+      "correctionRevision": "9bfe86e85aba85a89299e93fa9a2348aac072964",
+      "resolution": "Removed eager Array.from materialization; the fallback again streams unchanged Intl.Segmenter results. ASCII tokens iterate their existing string, and a local type guard extracts identical grapheme text. No measurer or threshold changes."
+    }
+  ],
+  "assessment": {
+    "ascii": "The fast path requires the entire token to contain only U+0020 through U+007E. Those characters have one-code-point grapheme boundaries, so iteration yields the same sequence.",
+    "unicodeAndControls": "Any combining mark, ZWJ, astral character, Unicode whitespace, control or DEL makes the full token use the unchanged Intl.Segmenter fallback. CR/CRLF/tab normalization and tokenization occur before the branch and are unchanged. No cross-token segmentation behavior is newly introduced.",
+    "nonmonotoneMeasurer": "The complete-token precheck and every regular/bold prefix and individual-grapheme width call remain in the original order. No width caching, monotonicity assumption, binary search or altered invalid-width/oversized-grapheme rejection is introduced.",
+    "scope": "Only native measured wrapping changes. The direct canonical wrapping branch, data schema, parser, limits, geometry constants, public API, package dependencies and source privacy behavior remain unchanged.",
+    "tests": "The four new literal regression tests cover ASCII spacing/line normalization, Unicode clusters and controls, nonmonotone widths, invalid and oversized measured widths. Saved baseline4/4 and f27314/14 logs are retained; no9bfe product/test execution is claimed by this reviewer.",
+    "remainingRisk": "Font-engine/host differences and full-source resource gates require their own receiving and prospective qualification evidence."
+  },
+  "savedDevelopmentEvidence": {
+    "independentAudit": "f273-independent-review.json",
+    "sha256": "b4e17227f4032bfeb05928186f789cf622e754d56499ca4c47230a2bf3b2b685",
+    "pairs": 4,
+    "inputAndSvgBytesIdentical": 4,
+    "unchangedOperationAndMeasurerCallCounts": 4,
+    "nativeMixed200RssKiB": 111928,
+    "rssBudgetKiB": 111616,
+    "rssBreachKiB": 312,
+    "appliesToRevision": "f273a99fc6cea2748d33c120981411fd86d1dab9",
+    "appliesTo9bfePerformance": false,
+    "primaryQualification": false
+  },
+  "reviewerProductInvocations": 0,
+  "reviewerBrowserInvocations": 0,
+  "reviewerBenchmarks": 0,
+  "remainingGates": [
+    "Run applicable Node layout/Unicode/regression and type checks on the exact combined receiving source.",
+    "Execute applicable hosted workflows on the combined source.",
+    "Any resource claim requires a new independently reviewed prospective freeze and coordinated primary; retain all earlier negative results."
+  ]
+}

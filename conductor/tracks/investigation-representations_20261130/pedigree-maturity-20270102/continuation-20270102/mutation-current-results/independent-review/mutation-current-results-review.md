@@ -1,0 +1,17 @@
+# Independent audit of the completed current-source mutation replay
+
+**The saved 14-target result reconciles: 14 passing baselines, 14 passing syntax checks and 14 qualifying named-test failures, reported as 12 original targets plus two oracle controls.** This accepts the bounded functional-fault sensitivity result on production/test revision `da2760e8381bcb409c442703941c242c178e1768`. It does not reinterpret the separate held-out study's failures or settle programme acceptance.
+
+The actual run used reviewed v2 runner SHA-256 `dd6132ae4cd9e6257caf6dfa5da760eb6384f0db20e9b8a0e095b0c61156e243` and frozen manifest SHA-256 `604c4c6115ea2e76ca0b2e1e0221f8a94863095bf2cdb23fc9b553f3cdf488d8`. Freeze and independent review precede the recorded execution start, `2027-01-02T09:30:16.609894+00:00`; completion is `09:31:18.559303+00:00`. The same current revision supplied all tests, with no historical oracle overlay.
+
+The independent read-only auditor completed with exit 0 in approximately 1.98 seconds. It rehashed **102 frozen Git package files**, **161 raw manifest entries**, and **42 baseline/syntax/mutant process receipts**, and compared every raw archive member byte-for-byte with its saved file. The 163,013-byte archive has SHA-256 `722716cbde02d063efd881a4ff3ca3316c42c67b1add79623530a2bd9086367e`. Its extra member is the artifact manifest itself. The committed summary and manifest equal their working evidence copies.
+
+For every target, the auditor checked the exact frozen command, named-test selection, completed process/PID, 60-second timeout setting, actual exit, stdout/stderr hashes, altered-source digest and per-target/summary agreement. All baselines exited 0 with their intended test passing. All altered sources passed syntax checking. Every mutant exited 1 with its exact selected test failing under an accepted **top-level** diagnostic label. Thirteen were assertion errors; M06, non-genetic analytical exclusion, produced the explicitly allowed `PedigreeInterchangeError`. No nested error-message or cause label was needed to establish a kill. No timeout, syntax failure, survivor, setup failure or dropped target occurred in these saved records.
+
+No product test, mutant, baseline or performance measurement was rerun by this review. The MCR-01/02 negative development controls, prior runner and v1 preparation remain separate from the successful v2 execution. The historical original-source cohort also remains separate.
+
+These 14 selected faults test specific source predicates and two previously reviewed oracle weaknesses. Their result is not a comprehensive mutation-coverage estimate, a claim about unseen faults, a replacement for fuzz/property/held-out evidence, clinical validation or an independent human observation. The retained six failures in the separate PM-T01 primary remain unchanged and under their assigned adjudication process.
+
+Own evidence: `mutation-current-results-audit.py`, `mutation-current-results-audit.json`, and `mutation-current-results-audit-execution.json`. Raw execution: `/workspace/scratch/3dbb751abb4c/evidence/mutation-current-attempt-1`. The receiving repository retains the archive and summary under `continuation-20270102/mutation-current-results/`.
+
+Reviewer `/root/standards_research`; task-specific agent engineering review. No remaining material discrepancy was found in this bounded saved-result audit; final programme-panel acceptance remains separate.

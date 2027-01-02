@@ -1,0 +1,49 @@
+{
+  "record_type": "session_preparation_failure_accounting",
+  "scope": "New preparation and verification, not comparator performance",
+  "retained_artifact_failures": [
+    {
+      "failure": "Header aliases misread as people: invalid 59-family/25-group inventory",
+      "evidence": "attempts/preparation-v1-header-detection/receipt.json",
+      "disposition": "Failed source/output/regression retained; corrected inventory 55/24."
+    },
+    {
+      "failure": "Strict typing collection exceeded 60 seconds",
+      "evidence": [
+        "verification/attempt-01/receipt.json",
+        "verification/attempt-02-typing/receipt.json",
+        "verification/attempt-03-source/receipt.json"
+      ],
+      "disposition": "Same strict/source replay completed under 120-second collection; prior failures retained."
+    },
+    {
+      "failure": "Full whitespace check found 12 trailing-tab lines in two external PED fixtures",
+      "evidence": "verification/whitespace-receipt.json",
+      "disposition": "Exact upstream bytes retained because tabs encode empty annotation fields; authored-file check passed."
+    },
+    {
+      "failure": "Source-only scripts, tests, README and generated caches would enter npm package",
+      "evidence": "verification/package-list-before-receipt.json",
+      "disposition": "Nested .npmignore repair verified by actual dry-run file list; all other package entries identical."
+    }
+  ],
+  "earlier_tool_history_only": [
+    {
+      "event": "Initial quality-environment tools unavailable and initial ty --python argument resolved as a nonexistent relative path",
+      "disposition": "Installed the repository-pinned checker versions in an isolated Python 3.14 environment; corrected absolute interpreter path."
+    },
+    {
+      "event": "Pre-freeze lint/style and dictionary-invariance diagnostics",
+      "disposition": "Repaired formatting and explicit dict[str, object] annotation without Any, ignores or allowance changes; final checks bind current hashes. Exact earlier console results remain in session tool history, not claimed as archived raw files."
+    },
+    {
+      "event": "Read-only reviewer script compared a hash string to the whole manifest object and reported 35 false mismatches",
+      "disposition": "Corrected to entry.sha256 plus entry.bytes; 35/35 verified. No source/evidence edits. Original tool history retained by reviewer."
+    },
+    {
+      "event": "Read-only evidence reviewer checker did not handle null optional PNG reference",
+      "disposition": "Corrected null handling, then completed checks; no repository edits."
+    }
+  ],
+  "historical_comparator_failures": "See historical-reconciliation.json and original commit 21d19dd9bed30e2a89f09c41786cf41c7e2513dd; no historical failure overwritten."
+}

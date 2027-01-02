@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "0.1.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "CASE_BASIC",
+  "title": "[Case ID] — synthetic basic pedigree",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "[Synthetic source A]",
+      "kind": "synthetic-fixture"
+    }
+  ],
+  "persons": [
+    {
+      "id": "P1",
+      "label": "[Person A]",
+      "displaySymbol": "square",
+      "lifeStatus": "alive",
+      "gender": {
+        "status": "reported",
+        "value": "man",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      "sexAssignedAtBirth": {
+        "status": "reported",
+        "value": "male",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "[Person B]",
+      "displaySymbol": "circle",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "[Person C]",
+      "displaySymbol": "diamond",
+      "gender": {
+        "status": "unknown",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      "sexAssignedAtBirth": {
+        "status": "not-recorded",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      "findings": [
+        {
+          "id": "F1",
+          "label": "[Finding A]",
+          "status": "uncertain",
+          "sourceRefs": [
+            "S1"
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "unions": [
+    {
+      "id": "U1",
+      "memberIds": [
+        "P1",
+        "P2"
+      ],
+      "certainty": "reported",
+      "consanguinity": {
+        "status": "unknown",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "parentages": [
+    {
+      "id": "R1",
+      "kind": "genetic",
+      "parentId": "P1",
+      "childId": "P3",
+      "certainty": "reported",
+      "unionId": "U1",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "genetic",
+      "parentId": "P2",
+      "childId": "P3",
+      "certainty": "reported",
+      "unionId": "U1",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "probandId": "P3"
+}

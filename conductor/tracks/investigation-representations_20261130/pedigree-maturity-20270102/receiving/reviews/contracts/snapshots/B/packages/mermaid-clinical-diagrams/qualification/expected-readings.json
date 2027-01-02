@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "instrumentId": "pedigree-interpretation-exercise-v1",
+  "authorship": "Fixed readings authored from original source assertions, independently of production parse, layout and rendering outputs.",
+  "expectedReadings": [
+    {
+      "questionId": "uncertainty-and-roles.roles",
+      "choiceId": "b",
+      "rationale": "The source explicitly assigns proband C and consultand A as distinct roles."
+    },
+    {
+      "questionId": "uncertainty-and-roles.identified-parent",
+      "choiceId": "c",
+      "rationale": "AC is explicitly uncertain genetic parentage; uncertainty does not make it adoption."
+    },
+    {
+      "questionId": "uncertainty-and-roles.partner-parent",
+      "choiceId": "b",
+      "rationale": "Union U supplies a partnership. There is no B-to-C parentage record."
+    },
+    {
+      "questionId": "uncertainty-and-roles.unknown-slots",
+      "choiceId": "b",
+      "rationale": "Two null parent identities remain separate supplied relationship slots and do not establish a shared person."
+    },
+    {
+      "questionId": "multiple-births.subgroup",
+      "choiceId": "c",
+      "rationale": "MIX contains C, D and E, but its only supplied monozygotic subgroup is C and E."
+    },
+    {
+      "questionId": "multiple-births.excluded-member",
+      "choiceId": "a",
+      "rationale": "D belongs to the mixed multiple-birth group but is excluded from its monozygotic subgroup."
+    },
+    {
+      "questionId": "multiple-births.unknown-zygosity",
+      "choiceId": "b",
+      "rationale": "The F/G group explicitly reports unknown zygosity; another zygosity must not be inferred."
+    },
+    {
+      "questionId": "adoption-and-support.parent-types",
+      "choiceId": "a",
+      "rationale": "AC is genetic, BC is adoptive, and C has an explicit adopted-in observation."
+    },
+    {
+      "questionId": "adoption-and-support.support-types",
+      "choiceId": "b",
+      "rationale": "DF is foster and EF is social: labelled project extensions with different relationship meanings."
+    },
+    {
+      "questionId": "adoption-and-support.adoption",
+      "choiceId": "c",
+      "rationale": "Only C has an adopted-in observation. Fostering and social parentage do not establish adoption for F."
+    },
+    {
+      "questionId": "assisted-reproduction.donor",
+      "choiceId": "b",
+      "rationale": "AE explicitly supplies donor=true. BE supplies donor=false; social parenthood does not establish donation."
+    },
+    {
+      "questionId": "assisted-reproduction.carrier",
+      "choiceId": "c",
+      "rationale": "CE supplies gestationalRole=carrier, which the canonical profile defines as non-genetic gestational carriage. Absence of a genetic edge alone would not establish this."
+    },
+    {
+      "questionId": "assisted-reproduction.social-parent",
+      "choiceId": "a",
+      "rationale": "DE explicitly supplies social parentage. No genetic contribution, donation or partnership is inferred."
+    },
+    {
+      "questionId": "pregnancy-outcomes.loss",
+      "choiceId": "a",
+      "rationale": "B is an unslashed spontaneous-loss triangle; C is a termination triangle with its outcome slash."
+    },
+    {
+      "questionId": "pregnancy-outcomes.ectopic",
+      "choiceId": "b",
+      "rationale": "D explicitly supplies ectopic outcome, identified by its outcome geometry and ECT annotation."
+    },
+    {
+      "questionId": "pregnancy-outcomes.stillbirth",
+      "choiceId": "c",
+      "rationale": "E supplies stillbirth, represented by an ordinary supplied circle with the stillbirth slash and SB annotation."
+    },
+    {
+      "questionId": "condition-observations.carrier",
+      "choiceId": "b",
+      "rationale": "Carrier status is supplied for K independently of its present and symptomatic observations. L explicitly reports non-carrier."
+    },
+    {
+      "questionId": "condition-observations.presymptomatic",
+      "choiceId": "a",
+      "rationale": "The presymptomatic clinical observation belongs only to L."
+    },
+    {
+      "questionId": "condition-observations.missingness",
+      "choiceId": "c",
+      "rationale": "A has an explicit unknown M finding and no N finding. Unknown, uncertain, absent and not-recorded remain distinct."
+    },
+    {
+      "questionId": "condition-observations.molecular",
+      "choiceId": "b",
+      "rationale": "The string is a supplied annotation. No variant classification, diagnosis or risk is calculated."
+    },
+    {
+      "questionId": "dates-and-history.age",
+      "choiceId": "b",
+      "rationale": "The age status is unknown, with an independently supplied assessment date. The birth date does not authorise calculating an age."
+    },
+    {
+      "questionId": "dates-and-history.sources",
+      "choiceId": "a",
+      "rationale": "The age references AGE, and its assessment date separately references DATE."
+    },
+    {
+      "questionId": "dates-and-history.relationship",
+      "choiceId": "c",
+      "rationale": "The supplied dates preserve year precision. The renderer does not invent a day or month."
+    },
+    {
+      "questionId": "alternative-parentage.candidates",
+      "choiceId": "b",
+      "rationale": "AC belongs only to H1, and BC belongs only to H2; both remain uncertain alternatives."
+    },
+    {
+      "questionId": "alternative-parentage.established",
+      "choiceId": "a",
+      "rationale": "DC is the only reported genetic parentage outside a candidate hypothesis."
+    },
+    {
+      "questionId": "alternative-parentage.simultaneous",
+      "choiceId": "c",
+      "rationale": "Mutually alternative hypotheses must not be promoted to simultaneous established ancestry."
+    }
+  ]
+}

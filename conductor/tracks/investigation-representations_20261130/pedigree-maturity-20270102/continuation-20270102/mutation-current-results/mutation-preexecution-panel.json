@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "task": "PM-T02-current-functional-mutation-replay",
+  "reviewer": "/root/standards_research",
+  "reviewClass": "agent-panel-engineering",
+  "reviewDisposition": "changes-required",
+  "reviewedAtUtc": "2027-01-02T09:26:34.368133+00:00",
+  "preparationCommit": "e48d22f7851a20fe36699cf6815962bc2827b2fe",
+  "productionCommit": "da2760e8381bcb409c442703941c242c178e1768",
+  "runnerSha256": "9b36324f8912e6f1a7772b50d5666a40f76c0656a8ebe2b2c36ef8b5bc0a6f13",
+  "freezeSha256": "9df52dee1d026cf071c45b7a5d8084558d6683bb7bcc8093f4d50d290deef7f3",
+  "frozenTargets": 14,
+  "productInvocations": 0,
+  "classifierControls": {
+    "executed": 12,
+    "passed": 10,
+    "failed": 2
+  },
+  "acceptedExecutionPhases": [],
+  "findings": [
+    {
+      "id": "MCR-01",
+      "status": "open",
+      "scope": "outcome()",
+      "summary": "Restrict accepted TAP error name/code to selected top-level diagnostic mapping; scalar text and nested causes currently yield false kills."
+    },
+    {
+      "id": "MCR-02",
+      "status": "open",
+      "scope": "save_json() and process()",
+      "summary": "Replace in-place receipt writes with atomic flushed state transitions; flush raw logs before durable completion."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "mutation-preexecution-review.md",
+      "sha256": "d31d3963aa0041b2ed8d100fdee72addd979aacd35d8d4d297a6abb305f7529f"
+    },
+    {
+      "path": "mutation-preexecution-controls.json",
+      "sha256": "f301e862e3f2350d4274834ab19f34d6c49313571d9559c448911a4cb39b7f13"
+    },
+    {
+      "path": "mutation-target-reconciliation.json",
+      "sha256": "c207703d9b916179574576c20639b110c804a38683cbb705d949290f19d3c4d8"
+    },
+    {
+      "path": "mutation-review-input-runner.py",
+      "sha256": "9b36324f8912e6f1a7772b50d5666a40f76c0656a8ebe2b2c36ef8b5bc0a6f13"
+    },
+    {
+      "path": "mutation-classifier-controls.py",
+      "sha256": "0fc78aabe855fc30fd7b4cc49fba0a7976f16223c769f74ffcf25b423c22b520"
+    }
+  ],
+  "limits": [
+    "Synthetic development classifier controls only; no mutation score observed.",
+    "Historical original cohort retained; this finding alone does not revise prior classifications."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "contract_id": "clinical-pedigree-distribution-v1",
+  "version": 1,
+  "package_name": "@rcagent/mermaid-clinical-diagrams",
+  "artifact": "npm-pack-tarball",
+  "command": "npm run test:package -- [new-output-directory]",
+  "test_path": "test/packaged-consumer.test.mjs",
+  "verifier_path": "scripts/verify-package.mjs",
+  "required_files": [
+    "LICENSE",
+    "README.md",
+    "package.json",
+    "index.d.ts",
+    "contract.json",
+    "distribution-contract.json",
+    "schema/pedigree.schema.json",
+    "src/index.mjs",
+    "src/detector.mjs",
+    "src/integration.mjs",
+    "scripts/render.mjs",
+    "scripts/prepare-interpretation-review.mjs",
+    "docs/distribution.md",
+    "docs/clinical-interpretation-exercise.md",
+    "qualification/interpretation-contract.json",
+    "qualification/interpretation-cases.json",
+    "qualification/expected-readings.json"
+  ],
+  "allowed_directories": ["src", "schema", "docs", "examples", "qualification"],
+  "required_directories": ["examples", "qualification"],
+  "source_only_files": [
+    "package-lock.json",
+    "scripts/render-examples.mjs",
+    "scripts/verify-package.mjs"
+  ],
+  "source_only_directories": ["test", "node_modules", "artifacts", "playwright-report", "test-results"],
+  "requirements": [
+    {
+      "id": "PED-DIST-001",
+      "guarantee": "The real packed artifact contains the declared public files and licence, resolves shipped documentation links and omits source-only qualification material."
+    },
+    {
+      "id": "PED-DIST-002",
+      "guarantee": "An isolated consumer installs the tarball offline with lifecycle scripts disabled and uses only dependency versions and integrity values from the source lock. An incomplete npm cache is a failed check, never a skipped result."
+    },
+    {
+      "id": "PED-DIST-003",
+      "guarantee": "Installed public imports, strict declarations, JSON round trips, native registration, manifest-declared lazy registration and both themes preserve the supplied canonical document."
+    },
+    {
+      "id": "PED-DIST-004",
+      "guarantee": "The installed standalone CLI renders a supplied synthetic example and refuses overwrite; the pinned Mermaid CLI loads the package through its public plugin entry. The installed review preparation command generates eight synthetic cases and sixteen SVGs without requiring source-checkout files."
+    },
+    {
+      "id": "PED-DIST-005",
+      "guarantee": "The receipt identifies the tarball integrity and content hashes, installed version, locked runtimes, actual commands and unchanged source files. Distribution checks do not establish publication, upstream acceptance or clinical qualification."
+    }
+  ],
+  "authority": {
+    "public_release": "not established by package tests",
+    "registry_namespace": "not assumed",
+    "clinical_qualification": "not established by package tests",
+    "clinical_data_use": "not authorised by package tests",
+    "plugin_autoload": "separate optional package; the committed gate exercises native manifest-declared lazy registration without adding it as an undeclared dependency"
+  }
+}

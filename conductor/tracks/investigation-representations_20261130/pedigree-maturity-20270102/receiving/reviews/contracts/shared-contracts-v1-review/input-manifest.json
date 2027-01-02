@@ -1,0 +1,80 @@
+{
+  "captured_at": "2027-01-02T09:08:18.456603+00:00",
+  "repository": "/home/agent/cm01-d/rcagent",
+  "target_inputs": [
+    {
+      "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.json",
+      "snapshot": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/inputs/receiving/shared-contracts-v1.json",
+      "bytes": 3950,
+      "lines": 83,
+      "sha256": "0887a00a6d6b5034dee76a1aebbd56370b796d60d7c0bd6f070d7967e6528e2e",
+      "matches_initial_read": true
+    },
+    {
+      "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.md",
+      "snapshot": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/inputs/receiving/shared-contracts-v1.md",
+      "bytes": 3055,
+      "lines": 20,
+      "sha256": "ae92ac997117d121d4793fe0c40f844c396fe006781d091eff90272e681bc0f5",
+      "matches_initial_read": true
+    },
+    {
+      "path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+      "snapshot": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/inputs/manuscript/Manuscript.md",
+      "bytes": 49370,
+      "lines": 236,
+      "sha256": "e33c3af50443d4e288412d00f586f9177eceb7371e19e824719bb7fbbb799492",
+      "matches_initial_read": true
+    }
+  ],
+  "read_only_git_commands": [
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "core.fsmonitor=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/agent/cm01-d/rcagent",
+      "exit_code": 0,
+      "output_path": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/git-observation-01.txt",
+      "sha256": "350301e9c0c0cb83a785d2511d10df688220d499bd053061b4b4178f0e34fda4"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "core.fsmonitor=false",
+        "status",
+        "--porcelain=v1",
+        "--",
+        "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.json",
+        "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/shared-contracts-v1.md",
+        "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md"
+      ],
+      "cwd": "/home/agent/cm01-d/rcagent",
+      "exit_code": 0,
+      "output_path": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/git-observation-02.txt",
+      "sha256": "4a6f4527ee1c0072c28b66b25a2a864cd833a22877edd3bff3bd3a9220d80f3a"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "core.fsmonitor=false",
+        "diff",
+        "--unified=3",
+        "--",
+        "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md"
+      ],
+      "cwd": "/home/agent/cm01-d/rcagent",
+      "exit_code": 0,
+      "output_path": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/git-observation-03.txt",
+      "sha256": "129991fd8a13009b50b11fe82c026ae6f166616567c82678f67ac4269fb1c518"
+    }
+  ]
+}

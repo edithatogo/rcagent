@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "instrumentId": "pedigree-interpretation-exercise-v1",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "purpose": "synthetic-interpretation-review-preparation",
+  "cases": [
+    {
+      "id": "uncertainty-and-roles",
+      "title": "Uncertainty and roles",
+      "source": "pedigree-beta\ndata synthetic\nid REVIEW_UNCERTAINTY_AND_ROLES\ntitle \"[Original synthetic review] Uncertainty and roles\"\naccTitle \"Original synthetic interpretation case: Uncertainty and roles\"\nsource S \"[Original synthetic review source]\"\nperson A \"[Person A]\" symbol=circle source=S\nperson B \"[Person B]\" symbol=square source=S\nperson C \"[Person C]\" symbol=diamond source=S\nperson D \"[Person D]\" symbol=diamond source=S\nunion U A B certainty=reported source=S\nparent AC A -> C certainty=uncertain union=U source=S\nparent UC ? -> C certainty=unknown source=S\nparent AD A -> D certainty=reported union=U source=S\nparent UD ? -> D certainty=unknown source=S\nproband C\nconsultand A\n",
+      "questions": [
+        {
+          "id": "uncertainty-and-roles.roles",
+          "prompt": "Which proband and consultand are supplied?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Proband A; consultand C"
+            },
+            {
+              "id": "b",
+              "label": "Proband C; consultand A"
+            },
+            {
+              "id": "c",
+              "label": "Only a proband is supplied"
+            }
+          ]
+        },
+        {
+          "id": "uncertainty-and-roles.identified-parent",
+          "prompt": "How is the identified A-to-C genetic relationship recorded?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Reported"
+            },
+            {
+              "id": "b",
+              "label": "Adoptive"
+            },
+            {
+              "id": "c",
+              "label": "Uncertain"
+            }
+          ]
+        },
+        {
+          "id": "uncertainty-and-roles.partner-parent",
+          "prompt": "Does the partnership establish B as a genetic parent of C?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Yes"
+            },
+            {
+              "id": "b",
+              "label": "No genetic parentage from B to C is supplied"
+            },
+            {
+              "id": "c",
+              "label": "B is an adoptive parent"
+            }
+          ]
+        },
+        {
+          "id": "uncertainty-and-roles.unknown-slots",
+          "prompt": "Do UC and UD establish the same unidentified person?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Yes"
+            },
+            {
+              "id": "b",
+              "label": "No; these are separate unidentified relationship slots"
+            },
+            {
+              "id": "c",
+              "label": "Both identify B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multiple-births",
+      "title": "Multiple births",
+      "source": "pedigree-beta\ndata synthetic\nid REVIEW_MULTIPLE_BIRTHS\ntitle \"[Original synthetic review] Multiple births\"\naccTitle \"Original synthetic interpretation case: Multiple births\"\nsource S \"[Original synthetic review source]\"\nperson A \"[Person A]\" symbol=square source=S\nperson B \"[Person B]\" symbol=circle source=S\nperson C \"[Person C]\" symbol=diamond birthOrder=1 source=S\nperson D \"[Person D]\" symbol=diamond birthOrder=2 source=S\nperson E \"[Person E]\" symbol=diamond birthOrder=3 source=S\nperson F \"[Person F]\" symbol=diamond birthOrder=4 source=S\nperson G \"[Person G]\" symbol=diamond birthOrder=5 source=S\nunion U A B certainty=reported source=S\nparent AC A -> C certainty=reported union=U source=S\nparent BC B -> C certainty=reported union=U source=S\nparent AD A -> D certainty=reported union=U source=S\nparent BD B -> D certainty=reported union=U source=S\nparent AE A -> E certainty=reported union=U source=S\nparent BE B -> E certainty=reported union=U source=S\nparent AF A -> F certainty=reported union=U source=S\nparent BF B -> F certainty=reported union=U source=S\nparent AG A -> G certainty=reported union=U source=S\nparent BG B -> G certainty=reported union=U source=S\nmultipleBirth MIX C,D,E zygosity=mixed source=S\nmonozygotic MIX C,E\nmultipleBirth UNKNOWN F,G zygosity=unknown source=S\n",
+      "questions": [
+        {
+          "id": "multiple-births.subgroup",
+          "prompt": "Which members form the supplied monozygotic subgroup of MIX?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "C and D"
+            },
+            {
+              "id": "b",
+              "label": "C, D and E"
+            },
+            {
+              "id": "c",
+              "label": "C and E"
+            }
+          ]
+        },
+        {
+          "id": "multiple-births.excluded-member",
+          "prompt": "Does the monozygotic connector include D?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "No"
+            },
+            {
+              "id": "b",
+              "label": "Yes"
+            },
+            {
+              "id": "c",
+              "label": "D is not in the multiple-birth group"
+            }
+          ]
+        },
+        {
+          "id": "multiple-births.unknown-zygosity",
+          "prompt": "What zygosity is supplied for F and G?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Dizygotic"
+            },
+            {
+              "id": "b",
+              "label": "Unknown"
+            },
+            {
+              "id": "c",
+              "label": "Monozygotic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adoption-and-support",
+      "title": "Adoption and support",
+      "source": "pedigree-beta\ndata synthetic\nid REVIEW_ADOPTION_AND_SUPPORT\ntitle \"[Original synthetic review] Adoption and support\"\naccTitle \"Original synthetic interpretation case: Adoption and support\"\nsource S \"[Original synthetic review source]\"\nperson A \"[Person A]\" symbol=diamond source=S\nperson B \"[Person B]\" symbol=diamond source=S\nperson C \"[Person C]\" symbol=circle source=S\nperson D \"[Person D]\" symbol=diamond source=S\nperson E \"[Person E]\" symbol=diamond source=S\nperson F \"[Person F]\" symbol=square source=S\nadoption C status=adopted-in source=S\nparent AC A -> C kind=genetic certainty=reported source=S\nparent BC B -> C kind=adoptive certainty=reported source=S\nparent DF D -> F kind=foster certainty=reported source=S\nparent EF E -> F kind=social certainty=reported source=S\n",
+      "questions": [
+        {
+          "id": "adoption-and-support.parent-types",
+          "prompt": "Which relationships to C are supplied?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "A genetic; B adoptive"
+            },
+            {
+              "id": "b",
+              "label": "A adoptive; B genetic"
+            },
+            {
+              "id": "c",
+              "label": "A and B both genetic"
+            }
+          ]
+        },
+        {
+          "id": "adoption-and-support.support-types",
+          "prompt": "Which relationships to F are supplied?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "D genetic; E adoptive"
+            },
+            {
+              "id": "b",
+              "label": "D foster; E social"
+            },
+            {
+              "id": "c",
+              "label": "D and E both adoptive"
+            }
+          ]
+        },
+        {
+          "id": "adoption-and-support.adoption",
+          "prompt": "Is an adopted-in observation supplied for F?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Yes"
+            },
+            {
+              "id": "b",
+              "label": "Only if D and E are partners"
+            },
+            {
+              "id": "c",
+              "label": "No"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assisted-reproduction",
+      "title": "Assisted reproduction",
+      "source": "pedigree-beta\ndata synthetic\nid REVIEW_ASSISTED_REPRODUCTION\ntitle \"[Original synthetic review] Assisted reproduction\"\naccTitle \"Original synthetic interpretation case: Assisted reproduction\"\nsource S \"[Original synthetic review source]\"\nperson A \"[Person A]\" symbol=diamond source=S\nperson B \"[Person B]\" symbol=diamond source=S\nperson C \"[Person C]\" symbol=diamond source=S\nperson D \"[Person D]\" symbol=diamond source=S\nperson E \"[Person E]\" symbol=diamond source=S\nparent AE A -> E kind=genetic certainty=reported contribution=sperm donor=true role=paternal source=S\nparent BE B -> E kind=genetic certainty=reported contribution=oocyte donor=false role=maternal source=S\nparent CE C -> E kind=gestational certainty=reported gestationalRole=carrier source=S\nparent DE D -> E kind=social certainty=reported source=S\nreproduction EVENT \"[Supplied IVF event]\" method=ivf children=E parentages=AE,BE,CE source=S\n",
+      "questions": [
+        {
+          "id": "assisted-reproduction.donor",
+          "prompt": "Who is explicitly identified as a donor?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "B"
+            },
+            {
+              "id": "b",
+              "label": "A"
+            },
+            {
+              "id": "c",
+              "label": "D"
+            }
+          ]
+        },
+        {
+          "id": "assisted-reproduction.carrier",
+          "prompt": "What does the G marker on C represent here?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "An inferred genetic parent"
+            },
+            {
+              "id": "b",
+              "label": "An unknown reproductive role"
+            },
+            {
+              "id": "c",
+              "label": "An explicitly supplied non-genetic gestational carrier"
+            }
+          ]
+        },
+        {
+          "id": "assisted-reproduction.social-parent",
+          "prompt": "What relationship from D to E is supplied?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Social parentage only"
+            },
+            {
+              "id": "b",
+              "label": "Genetic and gestational parentage"
+            },
+            {
+              "id": "c",
+              "label": "A donor relationship"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pregnancy-outcomes",
+      "title": "Pregnancy outcomes",
+      "source": "pedigree-beta\ndata synthetic\nid REVIEW_PREGNANCY_OUTCOMES\ntitle \"[Original synthetic review] Pregnancy outcomes\"\naccTitle \"Original synthetic interpretation case: Pregnancy outcomes\"\nsource S \"[Original synthetic review source]\"\nperson A \"[Record A]\" symbol=diamond source=S\nperson B \"[Record B]\" symbol=diamond source=S\nperson C \"[Record C]\" symbol=diamond source=S\nperson D \"[Record D]\" symbol=diamond source=S\nperson E \"[Record E]\" symbol=circle source=S\npregnancy A status=ongoing source=S\npregnancy B status=spontaneous-loss source=S\npregnancy C status=termination source=S\npregnancy D status=ectopic source=S\npregnancy E status=stillbirth source=S\n",
+      "questions": [
+        {
+          "id": "pregnancy-outcomes.loss",
+          "prompt": "Which outcomes are supplied for B and C?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "B spontaneous loss; C termination"
+            },
+            {
+              "id": "b",
+              "label": "B termination; C spontaneous loss"
+            },
+            {
+              "id": "c",
+              "label": "Both spontaneous loss"
+            }
+          ]
+        },
+        {
+          "id": "pregnancy-outcomes.ectopic",
+          "prompt": "Which record has the supplied ectopic outcome?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "C"
+            },
+            {
+              "id": "b",
+              "label": "D"
+            },
+            {
+              "id": "c",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "id": "pregnancy-outcomes.stillbirth",
+          "prompt": "Which outcome is supplied for E?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Unknown"
+            },
+            {
+              "id": "b",
+              "label": "Ongoing pregnancy"
+            },
+            {
+              "id": "c",
+              "label": "Stillbirth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "condition-observations",
+      "title": "Condition observations",
+      "source": "pedigree-beta\ndata synthetic\nid REVIEW_CONDITION_OBSERVATIONS\ntitle \"[Original synthetic review] Condition observations\"\naccTitle \"Original synthetic interpretation case: Condition observations\"\nsource S \"[Original synthetic review source]\"\ncondition K \"[Condition K]\" source=S\ncondition L \"[Condition L]\" source=S\ncondition M \"[Condition M]\" source=S\ncondition N \"[Condition N]\" source=S\nshadeConditions K,L,M,N\nperson A \"[Person A]\" symbol=circle source=S\nperson B \"[Person B]\" symbol=square source=S\nfinding AK A \"[Supplied K finding]\" status=present condition=K carrier=carrier clinical=symptomatic source=S\nfinding AL A \"[Supplied L finding]\" status=present condition=L carrier=non-carrier clinical=presymptomatic source=S\nfinding AM A \"[Supplied M finding]\" status=unknown condition=M source=S\nfinding BM B \"[Supplied M finding]\" status=uncertain condition=M source=S\nmolecular RESULT A \"[Supplied molecular result]\" status=reported gene=\"SYNTHETIC1\" variant=\"c.1A>G\" zygosity=\"heterozygous\" interpretation=\"[Supplied interpretation only]\" condition=K source=S\n",
+      "questions": [
+        {
+          "id": "condition-observations.carrier",
+          "prompt": "Which supplied condition finding identifies A as a carrier?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "L"
+            },
+            {
+              "id": "b",
+              "label": "K"
+            },
+            {
+              "id": "c",
+              "label": "Every selected condition"
+            }
+          ]
+        },
+        {
+          "id": "condition-observations.presymptomatic",
+          "prompt": "Which supplied condition finding is presymptomatic for A?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "L"
+            },
+            {
+              "id": "b",
+              "label": "K"
+            },
+            {
+              "id": "c",
+              "label": "M"
+            }
+          ]
+        },
+        {
+          "id": "condition-observations.missingness",
+          "prompt": "How do A's M and N findings differ?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Both are absent"
+            },
+            {
+              "id": "b",
+              "label": "M uncertain; N unknown"
+            },
+            {
+              "id": "c",
+              "label": "M unknown; N not recorded"
+            }
+          ]
+        },
+        {
+          "id": "condition-observations.molecular",
+          "prompt": "What is the status of the variant text c.1A>G in this diagram?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "A calculated diagnostic classification"
+            },
+            {
+              "id": "b",
+              "label": "A literal supplied molecular annotation"
+            },
+            {
+              "id": "c",
+              "label": "A computed recurrence risk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dates-and-history",
+      "title": "Dates and history",
+      "source": "pedigree-beta\ndata synthetic\nid REVIEW_DATES_AND_HISTORY\ntitle \"[Original synthetic review] Dates and history\"\naccTitle \"Original synthetic interpretation case: Dates and history\"\nsource S \"[Original synthetic review source]\"\nsource AGE \"[Synthetic age report]\"\nsource DATE \"[Synthetic assessment date]\"\nperson A \"[Person A]\" symbol=square source=S\nperson B \"[Person B]\" symbol=circle source=S\ndate A birth status=reported value=\"2000-02-29\" source=S\nage A status=unknown source=AGE\ndate A ageAsOf status=reported value=\"2026-11-12\" source=DATE\nunion U A B certainty=reported source=S\ntermination U status=divorced source=S\ndate U termination status=reported value=\"2024\" source=S\nepisode EP U \"[Supplied relationship episode]\" source=S\ndate EP start status=reported value=\"2020\" source=S\ndate EP end status=reported value=\"2024\" source=S\n",
+      "questions": [
+        {
+          "id": "dates-and-history.age",
+          "prompt": "What age information is supplied for A?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "A calculated exact age of 26 years"
+            },
+            {
+              "id": "b",
+              "label": "Unknown age, assessed on 2026-11-12"
+            },
+            {
+              "id": "c",
+              "label": "No age assessment date is supplied"
+            }
+          ]
+        },
+        {
+          "id": "dates-and-history.sources",
+          "prompt": "Which sources belong to the age and its assessment date?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "AGE for the age; DATE for its assessment date"
+            },
+            {
+              "id": "b",
+              "label": "DATE for both"
+            },
+            {
+              "id": "c",
+              "label": "AGE for both"
+            }
+          ]
+        },
+        {
+          "id": "dates-and-history.relationship",
+          "prompt": "What relationship history is supplied for U?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "An ongoing relationship with no end"
+            },
+            {
+              "id": "b",
+              "label": "A calculated divorce date of 2024-01-01"
+            },
+            {
+              "id": "c",
+              "label": "Divorced, with supplied year 2024 and an episode from 2020 to 2024"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alternative-parentage",
+      "title": "Alternative parentage",
+      "source": "pedigree-beta\ndata synthetic\nid REVIEW_ALTERNATIVE_PARENTAGE\ntitle \"[Original synthetic review] Alternative parentage\"\naccTitle \"Original synthetic interpretation case: Alternative parentage\"\nsource S \"[Original synthetic review source]\"\nperson A \"[Person A]\" symbol=diamond source=S\nperson B \"[Person B]\" symbol=diamond source=S\nperson C \"[Person C]\" symbol=diamond source=S\nperson D \"[Person D]\" symbol=diamond source=S\nhypothesis H1 \"[Candidate scenario one]\" source=S\nhypothesis H2 \"[Candidate scenario two]\" source=S\nparent AC A -> C kind=genetic certainty=uncertain hypothesis=H1 role=paternal source=S\nparent BC B -> C kind=genetic certainty=uncertain hypothesis=H2 role=paternal source=S\nparent DC D -> C kind=genetic certainty=reported role=maternal source=S\n",
+      "questions": [
+        {
+          "id": "alternative-parentage.candidates",
+          "prompt": "Which candidate parent is associated with each hypothesis?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "H1: B; H2: A"
+            },
+            {
+              "id": "b",
+              "label": "H1: A; H2: B"
+            },
+            {
+              "id": "c",
+              "label": "H1: A and B together"
+            }
+          ]
+        },
+        {
+          "id": "alternative-parentage.established",
+          "prompt": "Which reported genetic relationship to C is supplied outside a hypothesis?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "D to C"
+            },
+            {
+              "id": "b",
+              "label": "A to C"
+            },
+            {
+              "id": "c",
+              "label": "B to C"
+            }
+          ]
+        },
+        {
+          "id": "alternative-parentage.simultaneous",
+          "prompt": "Are A and B both established genetic parents of C?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Yes"
+            },
+            {
+              "id": "b",
+              "label": "Only if their shapes match"
+            },
+            {
+              "id": "c",
+              "label": "No; they remain separate uncertain candidates"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

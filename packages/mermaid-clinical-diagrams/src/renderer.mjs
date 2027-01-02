@@ -93,7 +93,7 @@ function arrow(w, node, palette, role, upper = false) {
   title(w, `${node.id}: ${role}`); path(w, [start, end], palette);
   w.leaf('polygon', { points: [end.x, end.y, end.x - dx * 9 - dy * 4, end.y - dy * 9 + dx * 4,
     end.x - dx * 9 + dy * 4, end.y - dy * 9 - dx * 4], fill: palette.line });
-  if (role === 'proband') text(w, 'P', start.x - 16, start.y + 5, 20, palette, { bold: true, marker: true });
+  if (role === 'proband') text(w, 'P', start.x - 16, start.y + 5, 20, palette, { bold: true, marker: true, className: 'pedigree-proband-marker' });
   w.close();
 }
 

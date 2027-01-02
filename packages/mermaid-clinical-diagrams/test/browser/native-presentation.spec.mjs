@@ -91,6 +91,12 @@ async function measure(page) {
         fonts.add(style.fontSize); fontFamilies.add(style.fontFamily); colours.add(style.fill);
       }
     }
+    const probandMarkers = [...svg.querySelectorAll('.pedigree-person .pedigree-proband text')].map(marker => {
+      const style = getComputedStyle(marker); colours.add(style.fill);
+      return { personId: marker.closest('.pedigree-person').getAttribute('data-id'), text: marker.textContent,
+        className: marker.getAttribute('class'), fontSize: style.fontSize, fontFamily: style.fontFamily,
+        fontWeight: style.fontWeight };
+    });
     const luminance = colour => {
       const rgb = colour.match(/[\d.]+/gu).slice(0, 3).map(Number).map(value => value / 255)
         .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
@@ -108,7 +114,7 @@ async function measure(page) {
         referenceCount += 1; if (!ownIds.has(id)) missingReferences.push(id);
       }
     const bounds = svg.getBoundingClientRect();
-    return { clipping, overflow, fonts: [...fonts], fontFamilies: [...fontFamilies], contrast, missingReferences, referenceCount,
+    return { clipping, overflow, fonts: [...fonts], fontFamilies: [...fontFamilies], probandMarkers, contrast, missingReferences, referenceCount,
       cssZoom: Number(getComputedStyle(document.body).zoom),
       screenBounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height },
       renderedScale: { x: bounds.width / view.width, y: bounds.height / view.height },
@@ -130,6 +136,10 @@ for (const profile of profiles) for (const topology of ['wide', 'consanguineous'
     expect(observed.clipping).toEqual([]); expect(observed.overflow).toEqual([]); expect(observed.missingReferences).toEqual([]);
     expect(observed.fonts).toEqual([profile.fontSize]);
     expect(observed.fontFamilies).toEqual([profile.fontFamily]);
+    expect(observed.probandMarkers).toEqual(rendered.document.probandId ? [{
+      personId: rendered.document.probandId, text: 'P', className: 'pedigree-proband-marker',
+      fontSize: '14px', fontFamily: profile.fontFamily, fontWeight: '700',
+    }] : []);
     expect(observed.referenceCount).toBeGreaterThanOrEqual(2);
     expect(observed.cssZoom).toBe(info.project.metadata.presentationScale ?? 1);
     for (const scale of Object.values(observed.renderedScale)) expect(Math.abs(scale - (info.project.metadata.presentationScale ?? 1))).toBeLessThanOrEqual(0.01);

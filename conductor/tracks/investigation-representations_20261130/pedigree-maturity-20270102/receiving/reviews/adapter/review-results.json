@@ -1,0 +1,516 @@
+{
+  "report_type": "resumed_bounded_adapter_artifact_verification",
+  "role": "third-role boundary/evidence-adapter engineering reviewer",
+  "integrator": "D",
+  "track": "Track18",
+  "programme": "CM01",
+  "status": "passed_bounded_offline_verification",
+  "observed_from": "2027-01-02T08:58:58.312704+00:00",
+  "completed_at": "2027-01-02T09:04:02.596287+00:00",
+  "candidate_commit": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+  "producer_commit": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+  "decision": "Receive the existing adapter/evidence at its stated offline documentary and local integrity scope; no rewrite or adapter source fix indicated by these checks.",
+  "manifest": {
+    "verification": "manifest-and-pinned-git-bytes",
+    "observed_at": "2027-01-02T08:58:58.312704+00:00",
+    "repository": "/workspace/scratch/2ad9753960bb/rcagent",
+    "commit": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+    "manifest_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/artifact-manifest.json",
+    "manifest_sha256": "0de7a4a47fb330fc64a33be65868a5c5590fc86b319f569b7fe54f8dacbce0f5",
+    "manifest_bytes": 37091,
+    "manifest_working_matches_committed": true,
+    "expected_entry_count": 221,
+    "checked_entry_count": 221,
+    "total_artifact_bytes": 991780,
+    "mismatches": 0,
+    "mismatch_paths": [],
+    "tracked_inventory_extra": [],
+    "tracked_inventory_missing": [],
+    "pinned_tree_command_id": "0010",
+    "pinned_blob_command_id": "0011",
+    "batch_stdin_path": "fresh/manifest-git-objects.txt",
+    "status": "passed"
+  },
+  "canonical_producer": {
+    "observed_at": "2027-01-02T08:59:17.247698+00:00",
+    "scope": "Existing unchanged canonical producer verifies retained immutable attempt-3 envelopes; no adapter or scientific rerun",
+    "producer_repository": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+    "producer_commit": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+    "producer_files": [
+      {
+        "path": "scripts/research_evidence.py",
+        "sha256": "732f59124c9aaaed029fe9b111b5fad40c06ec8dc0708a38c1e8799bec06e0e6",
+        "bytes": 15469,
+        "matches_pinned_git": true
+      },
+      {
+        "path": "scripts/_schema_validation.py",
+        "sha256": "af3795e69cbdde2686459a51d2135e8c3fc1d667fd33c0ba7d8d7d7284fd7578",
+        "bytes": 5947,
+        "matches_pinned_git": true
+      },
+      {
+        "path": "schemas/research-evidence-run.schema.json",
+        "sha256": "f731085fe2c57238276938f5ff61f25b0d0ed732d589683deb21f56dc507085e",
+        "bytes": 3592,
+        "matches_pinned_git": true
+      }
+    ],
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "fastjsonschema_version": "2.21.1",
+    "fastjsonschema_location": "/usr/lib/python3/dist-packages/fastjsonschema",
+    "qualified_upstream_full_toolchain_claim": false,
+    "dependencies_installed": false,
+    "cache_created": false
+  },
+  "canonical_envelope_results": [
+    {
+      "envelope": "attempt-envelope.json",
+      "source_sha256": "1710ae0daa8ac0cffcca4dd5780b4a50cc947f998a6413b15f8ab4d70638dfbd",
+      "command_id": "0019",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/2ad9753960bb/repository-standards-evidence/scripts/research_evidence.py",
+        "verify",
+        "/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3/attempt-envelope.json",
+        "--artifact-root",
+        "/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3"
+      ],
+      "cwd": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+      "environment_overrides": {
+        "PYTHONPATH": "/usr/lib/python3/dist-packages",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "result_path": "fresh/canonical-integration-verification.json",
+      "result_sha256": "c73004cf1fac4737bc514b1125d85bdd1d88a6bc3bddc8dbc3d69ca0633d7874",
+      "atomic_bundle_snapshot_verified": false,
+      "attempt_id": "attempt-3",
+      "definition_identity_verified": true,
+      "durable_retention_verified": false,
+      "envelope_sha256": "951ad2b9afcbe3b9a5b1f74b78b422a1a460e81876f26d4f8fbf9f77b3f1fde5",
+      "envelope_valid": true,
+      "external_references_unverified": [],
+      "local_bytes": 128579,
+      "local_path_identity_verified_at_read": true,
+      "producer_authentication_verified": false,
+      "run_id": "sha256:c7a226b2d159ba24ac71c2b615cd93f94762df65834d6a267b265c24affffac0",
+      "schema_version": 1,
+      "scientific_status_verified": false,
+      "unavailable_references": [],
+      "local_artifact_count": 24,
+      "result_matches_retained_semantically": true
+    },
+    {
+      "envelope": "release-attempt-envelope.json",
+      "source_sha256": "9d216501d9bbe6b2c4853288443ad7f03d8fc1cdcbfdb317c57c5873cae89454",
+      "command_id": "0020",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/2ad9753960bb/repository-standards-evidence/scripts/research_evidence.py",
+        "verify",
+        "/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3/release-attempt-envelope.json",
+        "--artifact-root",
+        "/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3"
+      ],
+      "cwd": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+      "environment_overrides": {
+        "PYTHONPATH": "/usr/lib/python3/dist-packages",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "result_path": "fresh/canonical-release-verification.json",
+      "result_sha256": "3ba464fb37048b81ac101dbeec02a7a72ef1d92d0dde7de6493e43daa5f7ac62",
+      "atomic_bundle_snapshot_verified": false,
+      "attempt_id": "retained-rehearsal-4",
+      "definition_identity_verified": true,
+      "durable_retention_verified": false,
+      "envelope_sha256": "444d9aadaefdbcf961ceb9fb79eec28541952b0339f4b2201a76f8e59ec596a7",
+      "envelope_valid": true,
+      "external_references_unverified": [],
+      "local_bytes": 119672,
+      "local_path_identity_verified_at_read": true,
+      "producer_authentication_verified": false,
+      "run_id": "sha256:4c17b7c90b1161dcc191be93d39674a6f686dae1559d852b4a77e76c68055051",
+      "schema_version": 1,
+      "scientific_status_verified": false,
+      "unavailable_references": [],
+      "local_artifact_count": 20,
+      "result_matches_retained_semantically": true
+    }
+  ],
+  "source_identity_difference": {
+    "current_wrapper_sha256": "bcd7c8c20f06ffacfb37a8b2458cd3754cd858cbcc6a772e0ed3f6b668ea1bcc",
+    "immutable_attempt3_wrapper_sha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+    "reason_from_retained_review": "Timeout partial-stream and command-receipt retention maintenance; immutable successful attempts retain original source.",
+    "fresh_full_adapter_rerun": false
+  },
+  "retained_boundaries": {
+    "observation_kind": "Read of manifest-verified retained JSON, not new Rust execution",
+    "frameworks": 2,
+    "editions": 2,
+    "sources": 2,
+    "project_requirements": 30,
+    "observation_records": 6,
+    "total_requirement_records": 36,
+    "proposal_assertions": 6,
+    "all_model_revisions_null": true,
+    "all_confidence_values_null": true,
+    "trusted_reviewers_registered": 0,
+    "reviewed_ids": [],
+    "candidate_for_review": 4,
+    "abstain": 2,
+    "clinical_or_scientific_authority": false
+  },
+  "historical_failures_preserved": {
+    "all_three_attempts_in_verified_manifest": true,
+    "expected_current_pin_refusal": {
+      "sha256": "1000d8a2c08e5514fa720c18030b3cca8dc84a828b99be373874f166bbeeb8b4",
+      "record": {
+        "command": [
+          "/tmp/json5-python3152/bin/python",
+          "/workspace/scratch/2ad9753960bb/align-evidence/tests/fixtures/evaluation/research_contracts.py",
+          "--standards-root",
+          "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+          "--source-revision",
+          "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52"
+        ],
+        "cwd": "/workspace/scratch/2ad9753960bb/align-evidence",
+        "started_at": "2027-01-02T07:10:58.479819+00:00",
+        "completed_at": "2027-01-02T07:10:58.607505+00:00",
+        "exit_code": 1,
+        "expected_exit": 1,
+        "expectation_met": true
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "prior_rust_extraction_failure": {
+      "sha256": "7c887c61277f9f838140c9c46e129d8dad3c29f4d3d3210eeb17e8342a53e560",
+      "record": {
+        "status": "failed",
+        "stage": "extract-official-components",
+        "error": "OSError: [Errno 28] No space left on device",
+        "source_volume": "/workspace",
+        "recovery": "Move task-owned temporary toolchain to /tmp; discard incomplete extracted files; verify archives again before re-extraction."
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "timeout_red": {
+      "sha256": "7b628fe4b155c41588db6929c4ef36e571f446b72020fb0eccca0c555c499614",
+      "record": {
+        "scope": "Development regression, not a scientific or original integration rerun.",
+        "sourceSha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+        "startedAt": "2027-01-02T07:27:34.373933+00:00",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-u",
+          "-c",
+          "import sys,time; print('retained stdout', flush=True); print('retained stderr', file=sys.stderr, flush=True); time.sleep(2)"
+        ],
+        "actualTimeoutSeconds": 0.4,
+        "timeoutPropagated": true,
+        "status": "failed",
+        "errorType": "FileNotFoundError",
+        "error": "[Errno 2] No such file or directory: 'conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/reviews/timeout-red/real-timeout.stdout'",
+        "completedAt": "2027-01-02T07:27:34.790597+00:00"
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "timeout_green": {
+      "sha256": "26e0f4f5740ce14c8be3e2de98f0f05d910133b6b7489362cf1966d039848b50",
+      "record": {
+        "scope": "Development regression, not a scientific or original integration rerun.",
+        "sourceSha256": "bcd7c8c20f06ffacfb37a8b2458cd3754cd858cbcc6a772e0ed3f6b668ea1bcc",
+        "startedAt": "2027-01-02T07:27:50.075083+00:00",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-u",
+          "-c",
+          "import sys,time; print('retained stdout', flush=True); print('retained stderr', file=sys.stderr, flush=True); time.sleep(2)"
+        ],
+        "actualTimeoutSeconds": 0.4,
+        "timeoutPropagated": true,
+        "status": "passed",
+        "checks": 9,
+        "completedAt": "2027-01-02T07:27:51.326754+00:00"
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "rerun_of_historical_controls": false,
+    "prior_interrupted_cache_preparation": "Completion unknown before reset; old temporary state lost; no retrospective success claimed."
+  },
+  "retained_release_artifacts": {
+    "observed_at": "2027-01-02T09:01:09.107498+00:00",
+    "scope": "Read-only retained local assets and archive identity, not public download or consumer execution",
+    "local_release_git_metadata_valid": false,
+    "git_metadata_failure": "gitfile does not point to a valid repository after executor reset",
+    "authoritative_descriptor_origin": {
+      "repository": "/workspace/scratch/2ad9753960bb/rcagent",
+      "commit": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3/release-descriptor.json",
+      "sha256": "b59bfa04896039596defc90fa9de89590e4d4f6d0c43e94cc4ee5473c6af2e4a",
+      "verified_by_221_entry_manifest": true
+    },
+    "local_descriptor_equals_pinned_retained_copy": true,
+    "local_qualification_equals_pinned_retained_copy": true,
+    "qualification_sha256": "eaecbd1bb823298601e605cf1d0920afa9de4dd4fc2cd7cc15591ad2425d1afb",
+    "assets": [
+      {
+        "name": "rcagent-mermaid-clinical-diagrams-0.3.2.tgz",
+        "local_path": "/workspace/scratch/3dbb751abb4c/release-automation/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/assets/rcagent-mermaid-clinical-diagrams-0.3.2.tgz",
+        "declared_bytes": 83492,
+        "observed_bytes": 83492,
+        "declared_sha256": "3266c065eca8b41cb471019677a536b3796fa5c9e72659ca2246b417241d5aee",
+        "observed_sha256": "3266c065eca8b41cb471019677a536b3796fa5c9e72659ca2246b417241d5aee",
+        "matches_descriptor": true,
+        "stable_during_read": true
+      },
+      {
+        "name": "distribution-manifest.json",
+        "local_path": "/workspace/scratch/3dbb751abb4c/release-automation/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/assets/distribution-manifest.json",
+        "declared_bytes": 24106,
+        "observed_bytes": 24106,
+        "declared_sha256": "f7c6678349bf16e67dfddf06d8207d61c8de6644b5a1ff44fbb7299810609102",
+        "observed_sha256": "f7c6678349bf16e67dfddf06d8207d61c8de6644b5a1ff44fbb7299810609102",
+        "matches_descriptor": true,
+        "stable_during_read": true
+      },
+      {
+        "name": "pedigree-interpretation-review-0.3.2-20270102.zip",
+        "local_path": "/workspace/scratch/3dbb751abb4c/release-automation/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/assets/pedigree-interpretation-review-0.3.2-20270102.zip",
+        "declared_bytes": 80806,
+        "observed_bytes": 80806,
+        "declared_sha256": "8d87d75b0b63e4986f47da5841570e43121f1ab0271f70e96a2eadd7175cd9ff",
+        "observed_sha256": "8d87d75b0b63e4986f47da5841570e43121f1ab0271f70e96a2eadd7175cd9ff",
+        "matches_descriptor": true,
+        "stable_during_read": true
+      }
+    ],
+    "archive": {
+      "path": "/workspace/scratch/3dbb751abb4c/release-automation/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/evidence/local-rehearsals.zip",
+      "bytes": 1144939,
+      "sha256": "a0cf3977a182a65d0d49cdc095234a580612b996a98ddc2d5318e3d8205d154c",
+      "matches_declared_size": true,
+      "matches_declared_hash": true,
+      "archive_contents_reexecuted": false
+    },
+    "public_download_observed": false,
+    "status": "passed"
+  },
+  "external_release_observation": {
+    "release_id": 507225659,
+    "state": "draft",
+    "assets": 0,
+    "workflow_run_id": 53272847839,
+    "workflow_status": "queued",
+    "provenance": "User live-connector observation in resume instruction; not independently queried by reviewer",
+    "does_not_establish_public_download_qualification": true
+  },
+  "cm01_14": {
+    "disclosure_and_maintenance_policy": "Present as established by prior source review; not rewritten.",
+    "local_artifact_integrity": "Freshly verified",
+    "retrospective_release_envelope": "Freshly verified",
+    "public_release_gate": "Not met in user-supplied live observation: draft, zero assets.",
+    "workflow_receiving_gate": "Open: queued workflow is not a completed execution receipt.",
+    "public_download_consumer_qualification": "Not established",
+    "publication_or_workflow_action_by_reviewer": false,
+    "closed": false
+  },
+  "postflight": {
+    "observed_at": "2027-01-02T09:01:53.604322+00:00",
+    "repositories": [
+      {
+        "repository": "/workspace/scratch/2ad9753960bb/rcagent",
+        "reviewed_commit": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+        "diff_exit_code": 0,
+        "status_exit_code": 0,
+        "tracked_status_output": "",
+        "unchanged": true,
+        "command_ids": [
+          "0024",
+          "0025"
+        ]
+      },
+      {
+        "repository": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+        "reviewed_commit": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+        "diff_exit_code": 0,
+        "status_exit_code": 0,
+        "tracked_status_output": "",
+        "unchanged": true,
+        "command_ids": [
+          "0026",
+          "0027"
+        ]
+      }
+    ],
+    "no_rust_or_cargo_execution": true,
+    "no_dependency_installation": true,
+    "no_build_cache_created": true,
+    "no_adapter_rerun": true,
+    "no_shared_writes_performed": true
+  },
+  "execution_boundaries": {
+    "python_cli_runs": 2,
+    "rust_builds": 0,
+    "cargo_commands": 0,
+    "full_adapter_reruns": 0,
+    "dependency_installations": 0,
+    "build_cache_created": false,
+    "network_calls": 0,
+    "providers_called": 0,
+    "shared_or_production_writes": false,
+    "scientific_or_clinical_study_execution": false,
+    "qualification_scope": "Python 3.12.16 plus existing fastjsonschema 2.21.1; not upstream complete-toolchain qualification."
+  },
+  "inspection_failures": [
+    {
+      "id": "0006",
+      "label": "producer-dependency-declaration",
+      "argv": [
+        "rg",
+        "-n",
+        "fastjsonschema",
+        "requirements-tools.txt",
+        "requirements-tools.in",
+        "pyproject.toml"
+      ],
+      "cwd": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+      "started_at": "2027-01-02T08:57:08.190894+00:00",
+      "seconds": 0.0085,
+      "timeout_seconds": 45,
+      "status": "completed",
+      "exit_code": 2,
+      "env_overrides": {},
+      "stdout_path": "logs/0006-stdout.txt.gz",
+      "stderr_path": "logs/0006-stderr.txt.gz",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "71d301c947c0603cbbf7bb19b66137f7f240b371720bda4892611a93f1594cc1",
+      "stdout_bytes": 0,
+      "stderr_bytes": 192,
+      "stored_output_truncated": false
+    },
+    {
+      "id": "0022",
+      "label": null,
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "/workspace/scratch/3dbb751abb4c/release-automation",
+        "show",
+        "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3:conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/release/release.json"
+      ],
+      "cwd": null,
+      "started_at": "2027-01-02T09:00:34.157520+00:00",
+      "seconds": 0.0048,
+      "timeout_seconds": 45,
+      "status": "completed",
+      "exit_code": 128,
+      "env_overrides": {},
+      "stdout_path": "logs/0022-stdout.txt.gz",
+      "stderr_path": "logs/0022-stderr.txt.gz",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c70e937fbfe4278c60aae9361dac8d091c74637fdbb4c806762c952d7b77fbdd",
+      "stdout_bytes": 0,
+      "stderr_bytes": 109,
+      "stored_output_truncated": false,
+      "stdin_sha256": null,
+      "stdin_bytes": 0
+    },
+    {
+      "label": "release-worktree-metadata-failure",
+      "status": "failed",
+      "exit_code": 1,
+      "failure": "Surviving release-automation .git file refers to missing repository metadata; git show exited 128; subsequent review helper json.loads(empty) raised JSONDecodeError before any asset work. No shared metadata repaired.",
+      "recovery": "Read retained asset files and bind their descriptor/qualification bytes to the already-verified immutable attempt-3 copies in the pinned primary repository."
+    },
+    {
+      "label": "report-rendering-orchestration-syntax-error",
+      "status": "failed_before_execution",
+      "exit_code": null,
+      "failure": "A JavaScript template-literal delimiter in the report-rendering tool call caused a SyntaxError before any shell execution or file write. Reissued with character-generated Markdown fences."
+    }
+  ],
+  "remaining_scope": [
+    "Public release assets, completed hosted workflow and anonymous downloaded-asset consumer receiving.",
+    "Substantive manuscript/claim-map review remains outside this bounded resumed verification.",
+    "No fresh Rust execution or maintained full-wrapper qualification is claimed.",
+    "No producer authentication, durable-retention verification, atomic snapshot or scientific approval follows from canonical checks."
+  ],
+  "historical_report_preservation": {
+    "json": "historical/prior-report.json",
+    "markdown": "historical/prior-report.md",
+    "method": "Prior JSON and narrative reconstructed from conversation context; lost sidecar logs not recovered; fresh results separate."
+  },
+  "evidence_files": [
+    {
+      "path": "fresh/alignment-boundary-observation.json",
+      "sha256": "c6d056ed6c552acdfd511127ebcf696a2c7ed81d5ee59b93fedc80fcad02b6ef",
+      "bytes": 6066
+    },
+    {
+      "path": "fresh/canonical-integration-verification.json",
+      "sha256": "c73004cf1fac4737bc514b1125d85bdd1d88a6bc3bddc8dbc3d69ca0633d7874",
+      "bytes": 3843
+    },
+    {
+      "path": "fresh/canonical-release-verification.json",
+      "sha256": "3ba464fb37048b81ac101dbeec02a7a72ef1d92d0dde7de6493e43daa5f7ac62",
+      "bytes": 3463
+    },
+    {
+      "path": "fresh/canonical-verification-summary.json",
+      "sha256": "34137481973fb8cf18a1f59f65430e72f7a5fd46f4cafba5eea341913aa77a15",
+      "bytes": 15929
+    },
+    {
+      "path": "fresh/history-preservation.json",
+      "sha256": "4c31318fc7b66729b275ec53c247607014505caf43eeee8ac7229e8221c38d7d",
+      "bytes": 9446
+    },
+    {
+      "path": "fresh/manifest-verification.json",
+      "sha256": "d5574269328b69cd339b8a584d46e85ce5bcecd37d66a47d2fdf63a91760995e",
+      "bytes": 167012
+    },
+    {
+      "path": "fresh/postflight.json",
+      "sha256": "df855dcf64cd408b6ea4e33c4a263c93bb9e955dd4e765a650f0db3dd7e99f19",
+      "bytes": 924
+    },
+    {
+      "path": "fresh/release-asset-verification.json",
+      "sha256": "76a14a41e32b3745fdb1a8a657460e96235d17828f796f67d67c922e896d57c8",
+      "bytes": 3248
+    },
+    {
+      "path": "historical/prior-report.json",
+      "sha256": "d0fc2af47038c05d2f97e194d1c8e4addc05d7542ed73fb12deaf8db9c3a4539",
+      "bytes": 12306
+    },
+    {
+      "path": "historical/prior-report.md",
+      "sha256": "8d331c773c3bda892d8dfc27a621a48e8c25d2358e08c5ff81b826345e2d3ad4",
+      "bytes": 16410
+    },
+    {
+      "path": "commands.jsonl",
+      "sha256": "13eca8edb50510c25e922f240968f2328ea09f6de1cf208096a5d44cb1839bc2",
+      "bytes": 21574
+    },
+    {
+      "path": "sources.jsonl",
+      "sha256": "094d5f8d00b1ff39da986ccee0430647d88dbeee1230671615cbe503103a7f88",
+      "bytes": 2693
+    },
+    {
+      "path": "scope.json",
+      "sha256": "5e5ed6d15d69bfd5bdf83cd9f41a87d723deba885b0a72a90c010c2cdec9d67d",
+      "bytes": 1002
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+# Product Guidelines
+
+## Voice and Writing
+
+- Use Australian English: organisation, recognise, analyse, categorise, programme, colour, behaviour.
+- Be clinical, calm, precise, respectful, systems-focused, and accessible.
+- Prefer active voice for actions and ownership. Use neutral factual language for event descriptions.
+- State the issuing body, exact title, version or date, jurisdiction, authority level, and source for policy or regulatory claims.
+- Distinguish observed fact, reported account, evidence-supported inference, hypothesis, finding, recommendation, decision, and unresolved uncertainty.
+- Avoid blame, hindsight, certainty inflation, euphemism, and causal language that exceeds the evidence.
+- Explain specialist terminology on first use and provide a plain-language view where consumers or non-specialists may read the output.
+
+## Safety and Human Authority
+
+- Never present model or tool output as a clinical, legal, employment, disciplinary, policy, disclosure, or regulatory decision.
+- Identify the accountable human reviewer and the evidence they must inspect.
+- Surface missing, conflicting, late, low-quality, or potentially biased evidence.
+- Use abstention and escalation when the evidence, capability, authority, privacy mode, or jurisdiction is inadequate.
+- Do not let a confident style, numeric score, or workflow completion imply correctness.
+- Treat radiology, pathology, ECG, diagnosis, treatment, and other clinical interpretations as research-disabled unless a separately approved governed pathway exists.
+
+## Privacy and De-identification
+
+Use synthetic placeholders in templates, examples, fixtures, screenshots, prompts, tests, and documentation:
+
+- Patients or consumers: `[Patient A]`, `[Consumer B]`
+- Cases: `[Case ID]`; never a medical record, unit record, NHI, or incident-system identifier
+- Locations: `[Ward X]`, `[Unit Y]`, `[Facility Z]`
+- Dates and times: `[Date]`, `[Time]`, `[DD/MM/YYYY HH:MM]`
+- Staff: `[Clinician A]`, `[RN B]`; never names, initials, employee IDs, or rosters
+- Contact details, credentials, network paths, and internal identifiers: synthetic values only
+
+De-identification is a risk-reduction process, not a guarantee of anonymity. Preserve the minimum necessary detail, record transformations, test re-identification risk, and keep private data out of remote services unless an explicit governed decision permits it.
+
+## Confidentiality and Legal Privilege
+
+Do not add a blanket `CONFIDENTIAL`, `QUALITY IMPROVEMENT`, statutory-protection, legal-privilege, or similar header by default.
+
+Such a label may be used only when:
+
+1. the applicable jurisdiction, process, document class, purpose, and authority have been verified;
+2. an authorised human has directed its use;
+3. the exact approved wording and source are recorded; and
+4. the label does not imply that the tool created or guaranteed the protection.
+
+When status is unknown, state that confidentiality and privilege must be determined through the applicable authorised process. A label alone does not establish protection.
+
+## Evidence and Citation
+
+- Link every policy, framework, clinical, legal, model, benchmark, and compatibility claim to an authoritative or primary source where one exists.
+- Record exact revisions, retrieval dates, hashes or checksums where practical, and whether a source was available online or from an approved local copy.
+- Distinguish current, under review, consultation draft, superseded, local, advisory, and binding material.
+- Quote minimally and respect copyright, licence, template, and database rights.
+- Preserve contradictory evidence and explain how it affected the analysis.
+- Never invent a citation, policy number, model revision, benchmark result, or source status.
+
+## Jurisdictional Language
+
+- Use the current terminology defined by the applicable jurisdiction pack.
+- On first use, spell out formal names such as Severity Assessment Code (SAC), National Safety and Quality Health Service (NSQHS) Standards, and Clinical Excellence Commission (CEC).
+- Do not assume an Australian national framework, NSW policy, New Zealand framework, or local procedure applies outside its recorded scope.
+- Do not convert guidance, examples, consultation material, or common practice into a mandatory requirement.
+- Preserve unresolved interpretation as a decision with sources and recommended options.
+
+## Systems, Culture, and Participation
+
+- Examine task, technology, team, environment, organisation, policy, resource, demand, control, and adaptation factors.
+- Use Just Culture principles without converting them into an automated culpability classification.
+- Include Safety-II and work-as-done perspectives where they help explain normal adaptation and resilience.
+- Design for open disclosure, consumer and family participation, staff support, procedural fairness, accessibility, language needs, and trauma-informed practice.
+- Embed Aboriginal cultural safety and appropriate consultation; do not treat a generic acknowledgement or checkbox as evidence of culturally safe practice.
+
+## Recommendations and Actions
+
+- Tie every recommendation to evidence, a system hazard or contributing condition, intended mechanism, and foreseeable unintended consequences.
+- Prefer stronger system controls where feasible, while acknowledging context, resources, and new risks.
+- Assign action owners, dependencies, due dates, implementation evidence, assurance, and escalation.
+- Define process, outcome, and balancing measures plus an effectiveness review date.
+- Do not mark an action effective merely because it was completed or a document was published.
+
+## Model, Retrieval, and Tool Disclosures
+
+Before a non-deterministic or external run, disclose:
+
+- task, modality, model or tool, exact revision, runtime, quantisation, and device;
+- execution mode, data boundary, network and telemetry status;
+- input and context limits, knowledge limitations, intended and out-of-scope uses;
+- retrieval corpus, source freshness, index or embedding revision where applicable;
+- known failure modes, calibration evidence, and required human review; and
+- whether the capability is supported, conditional, experimental, research-only, or unavailable.
+
+Never describe a candidate model as recommended until the exact tested revision has a current receipt for the target device and task.
+
+## Templates and Generated Documents
+
+- Use one H1 document title, H2 major sections, and H3 subsections.
+- Use GitHub-flavoured Markdown tables for structured data and Mermaid for source-controlled diagrams.
+- Map template fields to canonical schemas and provenance requirements.
+- Identify original, adapted, linked-only, locally supplied, restricted, and generated templates.
+- Keep branded, organisation-specific, or mandated templates behind an owner and rights review.
+- Generated outputs must expose evidence, uncertainty, model involvement, approvals, privacy mode, and limitations appropriate to their audience.
+
+## Content Quality Gate
+
+Before a deliverable can pass:
+
+- [ ] Facts, accounts, analysis, findings, recommendations, and decisions are distinguishable.
+- [ ] Sensitive data is absent from fixtures and unauthorised compartments.
+- [ ] Sources, versions, authority, jurisdiction, rights, and freshness are recorded.
+- [ ] Cross-references and citations resolve.
+- [ ] Model, retrieval, framework, and device claims have exact evidence.
+- [ ] Clinical, legal, privacy, cultural-safety, and human-review boundaries are explicit.
+- [ ] Known limitations, negative results, and unresolved decisions remain visible.
+- [ ] Completion is supported by a durable receipt, not only a checklist.
+# Development Workflow
+
+Current quality implementation is specified in [CONSTRAINTS.md](../CONSTRAINTS.md)
+and the [Track 13 engineering contract](./research/frontier-assurance/engineering.md).
+Run locked, strict checks and meaningful property/mutation tests; keep legacy
+typing debt visible and non-growing. Use the existing agent review and autonomy
+rules below. A source-verification gap is not an owner-approval request.
+
+## Purpose
+
+This workflow is designed for one developer using agent assistance across a content, data, evaluation, and local-software repository. It maximises safe autonomous progress while reserving owner attention for decisions that genuinely require authority or preference.
+
+GitHub and Conductor coordinate the work. Evidence, tests, sources, history, receipts, and actual external state prove it.
+
+## Sources of Truth
+
+| Concern | Authoritative record |
+|---|---|
+| Product and safeguards | `conductor/product.md` and `conductor/product-guidelines.md` |
+| Architecture candidates and constraints | `conductor/tech-stack.md` plus accepted ADRs |
+| Existing systems, dependencies, and fit-gap decisions | `conductor/integration-strategy.md` and `conductor/integration-map.json` |
+| Continuous execution, decision engagement, recovery, and terminal state | `conductor/autonomy.md` and `conductor/autonomy.json` |
+| Portfolio dependencies and sequencing | `conductor/roadmap.md` and track `metadata.json` |
+| Track scope and acceptance | Track `spec.md` |
+| Track task state | Track `plan.md` |
+| Operational hierarchy and blockers | GitHub nested subissues and native dependencies |
+| Decisions | `conductor/decisions/` plus linked GitHub `decision-needed` state |
+| Proof | Tests, sources, Git history, receipts, CI logs, release records, and external verification |
+
+When records disagree, stop claiming completion, preserve the conflict, and reconcile against the most direct evidence.
+
+## Status Vocabulary
+
+- `[ ]` not started
+- `[~]` actively in progress
+- `[x]` completed with linked evidence
+- `[!]` blocked by a declared dependency or owner decision
+
+A checkbox never proves that work passed. Completion requires its acceptance evidence.
+
+## Continuous Autonomous Work Envelope
+
+An instruction to implement, proceed, continue, resume, finish, or not stop is
+standing authorisation to continue across ready tasks, phases, automatic
+review and rework, documentation synchronization, and tracks. Do not ask for
+routine confirmation at any of these boundaries.
+
+An agent may proceed without per-task, per-phase, or per-track approval when all of the following are true:
+
+- the work is reversible and inside an approved track;
+- hard dependencies and the definition of ready have objective evidence;
+- it uses synthetic, public, or already authorised data;
+- it does not create a public release, submission, message, account, credential, or paid commitment;
+- it does not make a new clinical, legal, policy, employment, regulatory, privacy-risk, or licence decision;
+- it does not weaken a safety, privacy, security, human-review, or evidence gate; and
+- the relevant tests and rollback path are available.
+
+Normal in-scope implementation, local branches, isolated worktrees, fixtures, validation, documentation, and reversible refactoring are autonomous.
+
+The complete dispatch, resume, retry, circuit-breaker, and terminal-state
+rules are in [autonomy.md](./autonomy.md). A client or session boundary
+requires a durable resume cursor; it does not create a new approval gate.
+
+## Owner Decision Gates
+
+Pause only the affected scope when progress requires one of these:
+
+- clinical, legal, policy, privilege, records, employment, or regulatory interpretation;
+- access to or use of real private, clinical, employee, consumer, or credential data;
+- a new network-egress path, credential, paid service, compute spend, account, or contract;
+- licence selection, rights exception, model/data distribution, or copying restricted material;
+- a public release, registry or marketplace submission, publisher verification, external message, or support commitment;
+- acceptance of residual privacy, security, cultural-safety, or clinical-safety risk;
+- an irreversible architecture decision, destructive migration, deletion, or history rewrite; or
+- a material product-scope choice with more than one reasonable outcome.
+
+### Multi-Agent Review Panels
+
+Agent panels are the default required repository review mechanism. Independent
+human reviewer recruitment is not a repository completion gate. Historical
+human-review wording in retained runbooks is superseded for repository reviews
+by decision 20260830-001; it cannot block ready engineering work. Human study
+observations and accountable external authority are not replaced by agents.
+
+Multi-agent panels may satisfy repository engineering review, rubric quality assurance, synthetic benchmark scoring, evidence reconciliation, adversarial review, and recommendation duties when receipts identify reviewer class, exact revisions where exposed, instructions, evidence, disagreement, abstention, and correlated-error limitations. They do not constitute independent human review, clinical validation, legal advice, policy applicability, cultural authority, organisational approval, regulatory approval, employment authority, deployment approval, or residual-risk acceptance.
+
+Use one durable standing decision and reusable protocol for recurring in-scope checkpoints. Do not request repetitive approvals when the panel recommendation remains inside an already approved reversible, synthetic-only, non-operational envelope. Escalate only a genuinely new reserved action or material scope change.
+
+### Decision Request Contract
+
+Before asking, check the decision registry and the current conversation for
+existing authority. Reuse approval within its exact scope. Do not ask again for
+panel appointments, routine tests, review fixes, phase transitions, or the
+approved no-admissible-condition readiness fallback. Record and execute those
+steps autonomously. A failed test or panel disagreement requires bounded
+rework or an unsupported result, not another approval for the same work.
+Consolidate coupled new decisions into one request; retain one stable decision
+ID and never repeat an unchanged request. Escalate only the new scope delta or
+reserved action. Platform-required confirmation cannot be waived by this rule.
+
+Apply the GitHub `decision-needed` label when available and create a record
+from `conductor/decisions/template.md` containing:
+
+1. a stable decision ID, the decision, and why it is needed now;
+2. the recommended option first;
+3. the recommendation rationale and supporting evidence;
+4. at least one viable alternative where one exists;
+5. assumptions, uncertainty, and trade-offs for every option;
+6. reversibility, cost, privacy, safety, maintenance, and dependency impact;
+7. the safe default if no decision is made;
+8. the exact scope paused and the work that will continue;
+9. the deadline or consequence of deferral; and
+10. the response format required.
+
+Ask one decision at a time unless decisions are inseparable. While waiting,
+continue any other safe ready work. Release the WIP slot; do not keep a
+decision-blocked task in an active implementation lane or repeat an unchanged
+request.
+
+## Autonomous Recovery and Plan Repair
+
+Classify failures before acting. Retry transient failures with a bounded
+budget and approved fallback. Diagnose deterministic failures and attempt up
+to two evidence-led fixes. Repair incomplete plans autonomously when the
+approved specification and acceptance criteria remain unchanged.
+
+Every repair records its reason, attempt, result, and next action. Repeated
+identical attempts without new evidence are prohibited. A material scope
+change, new external effect, or reserved authority choice becomes a decision
+request.
+
+Stop writes only in the affected lane when context, lock, branch, worktree,
+receipt, or external state conflicts. Preserve work, reconcile against direct
+evidence, and resume. Trip the safety circuit breaker for credible privacy,
+credential, destructive, evidence-integrity, or material-harm risk.
+
+## Dependency Semantics
+
+`hard_dependencies` in track metadata and GitHub's native **blocked by** relation determine whether a track may start.
+
+`phase_dependencies` gate only the phase that consumes another track's contract or evidence. They allow independent foundation work to proceed without inventing false parallelism.
+
+A dependency is satisfied only when:
+
+- its acceptance criteria have direct evidence;
+- the completion receipt is current;
+- required artefacts and contracts are accessible;
+- no unresolved defect invalidates the consuming work; and
+- Conductor, GitHub, Git, tests, and receipts have been reconciled.
+
+A closed issue or green workflow alone is insufficient.
+
+## Existing-System Fit and Gap Gate
+
+Every track begins with the acquisition ladder in
+[integration-strategy.md](./integration-strategy.md):
+
+1. use the current organisational system;
+2. configure or profile it;
+3. map an open standard;
+4. adopt a maintained dependency;
+5. add a thin adapter;
+6. contribute a generic gap upstream;
+7. implement only the small project-specific gap; and
+8. build a new subsystem only by approved exception.
+
+The track must identify its system-of-record boundary and candidates in
+[integration-map.json](./integration-map.json), then test them against its
+acceptance fixtures. A project-owned implementation cannot start until the
+remaining gap, ownership rationale, dependency profile, compatibility window,
+upstream path, and exit strategy are recorded.
+
+If a dependency has a generic gap, reproduce it with a non-sensitive fixture,
+check current versions and upstream issues, and prefer an authorised upstream
+issue or contribution. Any local shim must be isolated, contract-tested,
+time-limited, and linked to its removal condition.
+
+Adding a new enterprise connector, upstream message, public dependency
+commitment, permanent fork, or project-owned subsystem is an owner decision
+gate.
+
+## Single-Developer Parallelism
+
+Use no more than:
+
+- **one integration lane** for the current convergence point; and
+- **two independent implementation lanes** for tracks with non-overlapping files and stable contracts.
+
+The integration lane owns dependency reconciliation, shared schemas, validation, and merge order. A lane blocked on an owner decision or external state releases its WIP slot.
+
+Prefer isolated branches and worktrees outside synchronised folders such as OneDrive. Each lane has:
+
+- one track and GitHub issue;
+- a bounded context pack;
+- explicit owned files;
+- a base revision and dependency receipts;
+- local validation commands;
+- a handoff note; and
+- a rollback path.
+
+Do not parallelise work that changes the same schema, authority source, workflow contract, or generated artefact unless one lane is explicitly the integrator.
+
+## Context Engineering
+
+Load the smallest authoritative context that can safely execute the task:
+
+1. repository navigation and non-negotiable safeguards;
+2. product and architecture context relevant to the task;
+3. the track specification, plan, metadata, dependencies, and issue;
+4. a bounded task context pack from `conductor/context-packs/template.md`;
+5. exact source, schema, fixture, risk, decision, and evidence records; and
+6. client-specific instructions only when that client is in scope.
+
+Every context pack records purpose, base revision, authoritative inputs, exclusions, assumptions, decisions, token or size budget, freshness, owned files, commands, acceptance checks, and handoff state.
+
+Do not dump the whole repository into model context. Prefer indices, stable identifiers, summaries with source pointers, deterministic retrieval, and on-demand loading.
+
+## Definition of Ready
+
+A task is ready when:
+
+- its scope, deliverables, owner, and issue are clear;
+- hard dependencies pass and relevant phase dependencies are available;
+- inputs, sources, rights, schemas, and fixtures are accessible;
+- the current system of record, applicable standards, maintained dependencies, and smallest remaining gap are recorded;
+- privacy mode and permitted data are declared;
+- decisions and risks are known or explicitly deferred;
+- validation and rollback paths exist;
+- owned files do not conflict with another active lane; and
+- the bounded context pack is current.
+
+If readiness cannot be established, mark the task blocked with the missing evidence.
+
+## Task Lifecycle
+
+### 1. Select
+
+Choose the highest-priority ready task from the dependency graph, not merely the next checkbox. Prefer work that unblocks the most downstream value or reduces the largest safety uncertainty.
+
+### 2. Preflight
+
+Run the applicable doctor and context checks. Record the base revision, working tree, dependencies, tool/model versions, privacy mode, network status, sources, and expected validation.
+
+### 3. Mark Active
+
+Change the task to `[~]`, link the branch or worktree and issue, and reserve its owned files.
+
+### 4. Implement
+
+Work fixture-first where possible. Configure, profile, map, adapt, or
+contribute before writing a replacement. Keep frameworks behind project
+contracts. Preserve unrelated and historical material. Record material
+assumptions and deviations immediately.
+
+### 5. Validate
+
+Run the smallest fast checks during implementation, then the full applicable phase gate:
+
+- schemas, formatting, links, references, and frontmatter;
+- unit, property, fixture, contract, integration, migration, and round-trip tests;
+- privacy, egress, security, prompt-injection, cultural-safety, and clinical-safety tests;
+- benchmark, calibration, citation, robustness, device, and resource tests;
+- source, policy, standard, model, framework, and marketplace drift checks; and
+- clean-context reproduction.
+
+Warnings, unavailable upstream evidence, unsupported combinations, and offline checks must not be reported as current passes.
+
+### 6. Record Evidence
+
+Create or update a receipt with:
+
+- task, issue, revision, timestamp, environment, privacy mode, and device class;
+- exact commands, tools, dependencies, models, datasets, sources, and versions;
+- results, raw-evidence locations, failures, warnings, uncertainty, and negative findings;
+- decision and risk links;
+- changed artefacts and compatibility impact; and
+- rollback and follow-up work.
+
+Never place credentials, private content, or direct identifiers in receipts.
+
+### 7. Reconcile and Integrate
+
+Compare the plan, issue, native dependencies, files, tests, Git history, CI, receipts, and relevant external state. Review the diff, preserve user changes, merge in dependency order, and rerun integration checks.
+
+### 8. Complete
+
+Change `[~]` to `[x]` only after acceptance evidence passes. Update the issue and dependency graph. A task with incomplete evidence remains `[~]` or `[!]` even if implementation appears finished.
+
+## Phase Completion
+
+When a phase passes:
+
+1. record the phase receipt;
+2. reconcile all acceptance checks and unresolved risks;
+3. update Conductor and GitHub;
+4. update the fit-gap record and integration map;
+5. create a bounded handoff context; and
+6. continue automatically to the next ready phase.
+
+Ask the owner only if the next step reaches a declared decision gate. Phase boundaries are evidence checkpoints, not mandatory approval pauses.
+
+## Track Completion
+
+Before closing a track:
+
+- all specification acceptance criteria have direct evidence;
+- full applicable validation passes;
+- privacy, safety, legal, policy, licence, and release limitations remain visible;
+- hard and phase dependencies are reconciled;
+- documentation, migration, compatibility, and rollback paths are current;
+- the system-of-record boundary, adopted dependencies, upstream gaps, local shims, and replacement paths are reconciled;
+- a clean reviewer can reproduce the result; and
+- the GitHub issue, Conductor plan, Git state, receipts, and external state agree.
+
+After the track passes, automatically run a fresh-context review, append and
+fix bounded in-scope rework, synchronize evidence-backed project documents,
+reconcile the issue and dependencies, release the lane, select the next ready
+track, and continue. Do not ask whether to review, archive, clean up, or start
+the next track. Leave completed track artefacts in place unless an approved
+retention rule says otherwise.
+
+Close parent workstreams and the roadmap only after their native subissues and portfolio-level acceptance evidence pass.
+
+## Framework and Experimental Technology Policy
+
+- Prefer maintained upstream frameworks and declarative standards.
+- Integrate through thin adapters, capability discovery, contract tests, and safe fallback.
+- Prefer an upstream issue or contribution for a generic gap; project code owns only safety, privacy, jurisdiction, and domain-specific extensions.
+- Pin supported compatibility windows and monitor upstream drift.
+- Keep experimental components, including Mojo or MAX, behind disabled-by-default adapters.
+- Do not fork an upstream stack unless a documented ADR proves no maintained alternative and the owner accepts the maintenance burden.
+- Give every local compatibility shim an owner, upstream reference, expiry condition, and removal test.
+- Remove an experiment cleanly when it does not pass quality, safety, privacy, device, or maintenance gates.
+
+## Commit and Review Convention
+
+Use focused commits:
+
+```text
+feat: add [capability]
+fix: correct [defect]
+refactor: revise [architecture]
+docs: document [topic]
+test: add [validation]
+chore(conductor): register [track or roadmap change]
+conductor(plan): update [task state]
+conductor(checkpoint): record [phase evidence]
+```
+
+Review staged files and the exact diff before committing. Do not stage unrelated user work. Public push, pull request, release, or submission status must be reported separately from local completion.
+
+## Legacy Evaluation Work
+
+The existing H0-H8 evaluation tracks remain historical records. Track 05 will map their cases, conditions, outputs, and scoring into the canonical benchmark contracts while preserving the original artefacts and explicitly labelling incomparable or incomplete results.
+# Engineering constraints
+
+These constraints support one developer and an agent review panel. They do not
+add routine approval steps. The user's current authority and the Conductor
+workflow govern external actions and reserved clinical, legal and privacy
+decisions.
+
+## Reproducible quality gates
+
+Use `uv sync --locked --extra validate --extra test --extra lint --extra assurance`
+and `uv run --no-sync python -m tools.full_validation`. CI installs pinned uv and
+uses the committed dependency lock, including the official conformance validator
+in its separate `conformance` dependency group. Changing dependencies requires a
+reviewable lock diff, not a new owner approval.
+
+Ruff correctness rules and formatting, ty, basedpyright strict, Bandit, Vulture,
+repository contracts, seven deterministic benchmark cases, and pytest with
+branch coverage all gate the platform matrix. Coverage must remain at least 90%.
+Linux and macOS enforce that floor on their own runs. Windows runs every applicable
+test and collects branch coverage, deferring its percentage floor to a required
+combined matrix gate because Unix-only paths are not executable there. The combined
+gate requires all four nonempty branch databases, validates their source paths,
+combines executed branches and enforces 90%; missing or corrupt inputs fail. This
+is a union of executed coverage, not an average of platform percentages.
+Expected failures must be strict: an unexpected pass fails the suite. Full
+socket/process tests stay enabled on supported CI runners.
+
+## Strict typing has no active debt allowance
+
+The initial strict typing measurement contained **9,801 diagnostics in 117 legacy
+files** after adding upstream type stubs and cleaning lint. FAW06 removes the
+remaining 3,198 diagnostics across the active `tools` and `tests` scope. All 153
+Python files pass an empty external baseline with zero errors, warnings or
+information diagnostics. The committed basedpyright baseline is empty and every
+allowance in `quality/typing-debt.json` is removed. Keep both files as a zero-debt
+ratchet: CI rejects new files/rules/counts and growth against the PR base or
+previous master commit. Preserve the original measurement and rollout provenance.
+
+Explicit `Any` annotations are errors. Raw external values enter as `object` or
+checked structural containers; validate domain fields before using them or
+issuing typed receipts. Do not conceal uncertainty with ignores, blanket schema
+casts, exclusions or disabled rules. Do not run `--writebaseline` to absorb new
+failures. New code and tests have the same zero allowance. The completion receipt
+records the empty-baseline measurement and a failing explicit-`Any` fault probe.
+
+Static checking does not prove runtime input validity or scientific correctness.
+The retained ty check, adversarial tests and code review remain necessary.
+Ruff deliberately does not enforce annotation/docstring volume or arbitrary
+complexity limits. Legacy `pytest.raises` rejection matrices retain the PT011
+exception; new boundary regressions should check the intended error precisely.
+
+## Security and dead code
+
+Bandit scans all production tools at all severities and confidence levels.
+Import-only B404 findings are excluded; reviewed subprocess argv calls, the
+private `mkdtemp` socket directory, allowlisted SQL identifiers with bound values,
+and the fixed HTTPS source fetch have individual rule-specific explanations.
+Two argv findings in the current descendants of historically frozen source use
+the native external baseline instead of source comments. A pre-scan hash gate
+binds that baseline and both current source files to their reviewed bytes; any
+change fails and requires revalidation. The historical source, protocol, review
+and negative results keep their original identities. Current runtime profiles
+have distinct engineering identities and do not requalify a consumed study.
+See [the source review](quality/frozen-source-bandit-review.md).
+New suppression comments require a concrete reason and code review; never use
+bare `nosec`. These checks are not sandboxing or proof that an executable is safe.
+Runtime type guards use explicit failures, so optimized Python does not remove
+them. Vulture gates findings at 80% confidence; dynamic public APIs are not
+automatically deleted because of a static tool's guess.
+
+## Tests must discriminate
+
+Hypothesis belongs in the normal test environment. Use generated adversarial
+inputs for provenance, referential integrity, privacy invariants and report
+integrity; do not suppress health checks or narrow inputs to manufacture passes.
+Use synthetic fixtures and bounded examples. Reproduce failures before changing
+the implementation, and retain the minimized counterexample as a regression.
+
+The first mutation gate covers `tools/release_admission.py` with pytest-gremlins.
+All generated mutants must be killed by the release tests. Empty runs, scope
+changes, survivors, instrumentation failures, timeouts, errors and pardons fail
+the report gate. Ordinary tests run first. This is a 23-mutant initial boundary
+measurement, not repository-wide mutation coverage. Expand next to typed
+references, public export, archive admission and deadline/process cleanup.
+Run the complete release test file for every mutant with
+`--gremlin-no-coverage-filter`; test-selection filtering is not acceptance evidence
+for this small boundary. The typing pass adds one mutant and requires all 24 kills.
+
+## Performance claims require measurements
+
+The Linux/Python 3.14 profiling job runs Scalene with CPU and memory measurement
+on 300 actual synthetic schema-validation/provenance round-trips. It retains a
+JSON profile and workload receipt for 14 days. Missing or invalid measurements
+fail. The gate requires the intended workload program, positive CPU measurements
+and samples in the evidence core, and allocation samples. Its versioned
+completion receipt must identify the synthetic workload, all 300 iterations,
+finite positive wall time and the current fixture fingerprint. Timings and
+sampled allocation footprints are observations, not a release
+latency or resident-memory guarantee. Establish repeated comparable-run budgets
+before enforcing performance regression thresholds. Do not infer Rust migration
+benefits from one instrumented Python sample.
+
+Profiling and mutation use separate bounded jobs. They do not require network
+access, model calls, credentials or real case data after dependency installation.
+Artifacts contain synthetic/public inputs only. Keep private data out of test
+logs, caches, profiles and uploaded receipts.
+
+## Review and maintenance
+
+See [the quality guide](quality/README.md) for commands, primary tool references,
+scope and verification evidence. Required branch checks should include the full
+Quality matrix, mutation and profile jobs. Repository settings and any hosted
+run must be verified separately; a YAML change alone does not enable branch
+protection or prove a green hosted build.

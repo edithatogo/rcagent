@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "studyId": "PM-T04-controlled-replication-20270102-r1",
+  "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+  "sourceManifestSha256": "29dad0e937f3c0b85ddf6059be369d404e97a93b8c885046abcecf4486eb60f1",
+  "reviewer": "/root/standards_research",
+  "recordedAt": "2027-01-02T09:37:43.927109+00:00",
+  "reviewClass": "agent-panel-engineering",
+  "reviewDisposition": "accepted",
+  "acceptedExecutionPhases": [
+    "primary"
+  ],
+  "instrumentDigests": {
+    "runner": "c611f72a6bae2357a9461bf28eddf148d7b74f123b0a1771d01f9292c87c953c",
+    "fixtures": "f8db69d6c08bc8857333680f873d044a26fa8a97ce651b284999710b7a814f74",
+    "analysis": "88d4b976e9d1140d712984b7cf76b52c9b509ab3a48258d7284159daa35bf29c",
+    "protocol": "963202b4e9c5c30c3d840a45c2f64e34c9ae92e79a7fae282b43b9bc88d48d22",
+    "plan": "d5458d7434e1e91e33dc4eff43b69f87b5587183fa045842b2386221f26611b3"
+  },
+  "unresolvedFindings": [],
+  "closedFindings": [
+    "RPR-01",
+    "RPR-02",
+    "RPR-03",
+    "RPR-04",
+    "RPR-05"
+  ],
+  "pilot": {
+    "configSha256": "009de150a83e6461fde219009ca3162c15242d31efa4d2a730575dac4764f654",
+    "resultsSha256": "dab8b0120e278e76066dbc2b07debcbc4bacaedc58c1b5c5dd4fe119d7b9098f",
+    "archiveSha256": "6d4dc733059027acc58a1fbe043c9bef4978cc1d9692667aa8cdc8e5a5be91e6",
+    "planned": 10,
+    "qualified": 10,
+    "independentReadOnlyAudit": "passed"
+  },
+  "primaryPlannedSlots": 110,
+  "primaryRenderSlots": 90,
+  "primaryBoundarySlots": 20,
+  "primaryConfigurationNotYetReviewed": true,
+  "startAuthorizationProvidedByThisReview": false,
+  "requiredRemainingGates": [
+    "Separately timestamped exact primary configuration and independent remote retrieval/verification.",
+    "Actual receiving-integrator execution window and configured storage reserves.",
+    "No instrument, source, plan, budget or timeout change from this reviewed binding."
+  ],
+  "productInvocationsByReviewer": 0,
+  "evidence": [
+    {
+      "path": "resource-pilot-review-and-primary-disposition.md",
+      "sha256": "cb868a72f77438cf2a97f6d7537b825db486808f1144493fb43427c2a5dada88"
+    },
+    {
+      "path": "resource-pilot-independent-audit.py",
+      "sha256": "b69b5c31f919ec773725f9201effe0db6341249ab73e9a7aef19751d584d2ab0"
+    },
+    {
+      "path": "resource-pilot-independent-audit.json",
+      "sha256": "73267b945b3c5d7a0ac1d1c1cd6941027bf7c595690e664b802dcea9db3d8221"
+    },
+    {
+      "path": "resource-pilot-audit-execution.json",
+      "sha256": "dca899d074d15ffd76209602f5b0318efeccd61f8ef63275a2663bd5122bfdfc"
+    }
+  ],
+  "limits": [
+    "Primary-phase instrument/plan review, not an observed primary result.",
+    "Exact2cb source only; combined current receiving source performance remains unqualified.",
+    "Original reported lost-raw negative cohort retained separately.",
+    "Not clinical, human or final programme-panel acceptance."
+  ]
+}

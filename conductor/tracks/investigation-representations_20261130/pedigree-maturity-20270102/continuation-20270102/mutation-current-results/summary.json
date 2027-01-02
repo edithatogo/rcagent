@@ -1,0 +1,148 @@
+{
+  "finished_at_utc": "2027-01-02T09:31:18.559303+00:00",
+  "manifest_sha256": "604c4c6115ea2e76ca0b2e1e0221f8a94863095bf2cdb23fc9b553f3cdf488d8",
+  "production_revision": "da2760e8381bcb409c442703941c242c178e1768",
+  "oracle_revision": "da2760e8381bcb409c442703941c242c178e1768",
+  "frozen_denominator": 14,
+  "observed_targets": 14,
+  "counts": {
+    "killed": 14
+  },
+  "original_protocol_counts": {
+    "killed": 12
+  },
+  "oracle_control_counts": {
+    "killed": 2
+  },
+  "passing_baselines": 14,
+  "gate_passed": true,
+  "inference_limit": "Hand-selected fault sensitivity for these source predicates and two reviewed oracle controls only. Not general mutation coverage, clinical validation, security testing or independent human evidence.",
+  "results": [
+    {
+      "id": "M01",
+      "label": "duplicate identity",
+      "group": "original_protocol",
+      "test_name": "IDs remain globally unique across people, findings and source records",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "24a85f4b102b63662fabb83a0fd30c732d81ae458e4ed09846354e1b03b1b3f8",
+      "classification": "killed"
+    },
+    {
+      "id": "M02",
+      "label": "cycle detection",
+      "group": "original_protocol",
+      "test_name": "directed cycles are rejected by the canonical validator before analysis",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "9e08fd38205dbac6df6c9639066e2119568f588fb250ed046e6aba514f937e17",
+      "classification": "killed"
+    },
+    {
+      "id": "M03",
+      "label": "reduced export loss acknowledgement",
+      "group": "original_protocol",
+      "test_name": "reduced exports require explicit loss acknowledgement with field-level diagnostics",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "c193ea23a354817012043bbb66ce34467b6fa4320e1417c93074542aa74edb6b",
+      "classification": "killed"
+    },
+    {
+      "id": "M04",
+      "label": "analytical loss acknowledgement",
+      "group": "original_protocol",
+      "test_name": "analytical modelling assumptions and loss acknowledgement are mandatory",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "3852638126016443ef3eeb2c697bfa2801848e3a2fb9c718d9fdb0b0930ab463",
+      "classification": "killed"
+    },
+    {
+      "id": "M05",
+      "label": "aggregate identity rejection",
+      "group": "original_protocol",
+      "test_name": "an aggregate sibling glyph cannot become one analytical individual",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "7fdac733be1f5098427d73af35defc0ccedbdae439e2a31270e95d69ca029a23",
+      "classification": "killed"
+    },
+    {
+      "id": "M06",
+      "label": "non-genetic analytical exclusion",
+      "group": "original_protocol",
+      "test_name": "non-genetic and mitochondrial assertions never enter an autosomal inheritance graph",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "26c7d2fe838b2cefcd61e447b9579b9ed5d2f54014c4aa1bebcf128bc1c6bc5a",
+      "classification": "killed"
+    },
+    {
+      "id": "M07",
+      "label": "hypothesis selection",
+      "group": "original_protocol",
+      "test_name": "a hypothesis must be selected or excluded explicitly and retains source uncertainty",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "bc23c4b8a27ad0f28556281c8c7bb4cc350d722e2246d5875b34e398c4866b7b",
+      "classification": "killed"
+    },
+    {
+      "id": "M08",
+      "label": "unresolved consanguinity",
+      "group": "original_protocol",
+      "test_name": "consanguineous reconnection is supported when ancestry is explicit",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "84f895ad71b76aeb554e36615b489b2c8ada5a6d37cc1bc7fdee657a9f503fd9",
+      "classification": "killed"
+    },
+    {
+      "id": "M09",
+      "label": "notation conflict status",
+      "group": "original_protocol",
+      "test_name": "N01 woman/circle versus square preserves contradictory identity",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "f5bdf5ff3cc0b8f21f5fc336f333fbbfa26bf49b6fd5d1d3d6f2b773dbfd4b8b",
+      "classification": "killed"
+    },
+    {
+      "id": "M10",
+      "label": "native font measuring",
+      "group": "original_protocol",
+      "test_name": "native supplied measurer changes wrapping and vertical bounds independently",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "9bbec7eb7eb1b8ef8599d9c9fecc17391438178afe1523c7c643f1a2eba0de0a",
+      "classification": "killed"
+    },
+    {
+      "id": "M11",
+      "label": "native identifier prefix",
+      "group": "original_protocol",
+      "test_name": "native child identifiers retain the exact context prefix and resolve accessible references",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "29ca253616a15a95288348457e24513aa52e79d6c2226cb97293b8d15a291a55",
+      "classification": "killed"
+    },
+    {
+      "id": "M12",
+      "label": "native whitespace preservation",
+      "group": "original_protocol",
+      "test_name": "native literal spacing keeps the SVG policy for repeated and wrap-edge spaces",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "630e47e32c5e762fd5ee6a0e70e7c98f18a98858d5c58894b7cd433e3300f0c3",
+      "classification": "killed"
+    },
+    {
+      "id": "M13",
+      "label": "coherent wrong-child geometry oracle control",
+      "group": "oracle_control",
+      "test_name": "E2 generated paired seed=27183: lossless source, equivariance, geometry and rejection",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "aabb3725232b28a1dfb5719a61b2f1c00dc9ab53739a2fcc7e0d5d55931b82cd",
+      "classification": "killed"
+    },
+    {
+      "id": "M14",
+      "label": "identity-dependent rank equivariance oracle control",
+      "group": "oracle_control",
+      "test_name": "E2 generated paired seed=27183: lossless source, equivariance, geometry and rejection",
+      "baseline_classification": "baseline_passed",
+      "mutated_source_sha256": "f3af83ac7477bbfed5e1b4af110e4de52bc9ee8825acbf3d306bab4184f61d6b",
+      "classification": "killed"
+    }
+  ]
+}

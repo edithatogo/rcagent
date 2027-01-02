@@ -1,0 +1,51 @@
+{
+  "record_type": "independent_agent_engineering_review",
+  "reviewed_commit": "5a6acda428b28d53a6740da8b628a7ed99ae6ee8",
+  "base": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+  "fresh_context": true,
+  "peer_ratings_seen": false,
+  "human_reviewer": false,
+  "model_identity": "inherited session model; exact provider/model revision not exposed",
+  "experimental_scoring": false,
+  "production_or_model_execution": false,
+  "reviewer": "/root/rights_privacy_review",
+  "role": "source_rights_privacy_and_distribution_scope",
+  "verdict": "changes_requested",
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P2",
+      "path": "packages/mermaid-clinical-diagrams/qualification/comparison/",
+      "description": "Existing npm files inclusion admits all three new source/test/doc files. The shipped README references absent evaluation material. Five generated/uncommitted cache files also enter the observed worktree packlist. Violates source-only distribution/link boundary PED-DIST-001.",
+      "committed_files": [
+        "qualification/comparison/README.md",
+        "qualification/comparison/prepare_topology.py",
+        "qualification/comparison/test_prepare_topology.py"
+      ],
+      "observed_package_files": 51,
+      "observed_comparison_files": 8,
+      "observed_evaluation_files": 0,
+      "recommended_repair": "Nested .npmignore within the owned comparison directory plus retained freeze amendment and separate repair verification."
+    }
+  ],
+  "checks": {
+    "fresh_upstream_pypedigree_tree_not_truncated": true,
+    "upstream_fixture_paths_blobs_and_bytes_matched": 54,
+    "fixture_bytes": 16886,
+    "distinct_fixture_contents": 52,
+    "licence_blob": "79b729dbf67fef302bd744611797bd4a18882b0f",
+    "synthetic_declaration_blob": "342355d6f3e1eabcf33325085f6281651029e7ff",
+    "nonempty_png_pair_metadata_matched": 47,
+    "external_images_copied": 0,
+    "freeze_hashes_matched": 92,
+    "changed_files": 124,
+    "all_allowed_additions": true
+  },
+  "packlist_command": "node: createRequire('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/package.json'); new Arborist({path:process.cwd()}).loadActual(); npm-packlist(tree)",
+  "limits": [
+    "Independent upstream recheck covered pypedigree; no runtime qualification for other comparators.",
+    "Generated cache observations are not committed candidate additions.",
+    "No full packing/install/render gate run; package inventory only.",
+    "No other source-rights, privacy or experimental-claim defect identified."
+  ]
+}

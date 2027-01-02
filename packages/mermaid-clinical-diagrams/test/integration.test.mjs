@@ -141,6 +141,32 @@ test('native presentation changes font geometry and checked colours and diagnose
   assert.ok(unsupported.warnings.some(warning => warning.code === 'PEDIGREE_PRESENTATION_UNSUPPORTED' && warning.path === 'themeVariables.tertiaryColor'));
 });
 
+for (const fontSize of [12, 24]) test(`native proband marker remains distinct from ${fontSize}px body labels`, async () => {
+  const mermaid = await instance();
+  const config = { theme: 'base', fontFamily: 'serif', themeVariables: {
+    fontSize: `${fontSize}px`, primaryTextColor: '#001122',
+  } };
+  const rendered = await mermaid.render(`marker-role-${fontSize}`, source, { config });
+  const document = xml(rendered.svg);
+  const labels = [...document.querySelectorAll('.pedigree-person text.pedigree-label')];
+  assert.ok(labels.length >= parsePedigree(source).persons.length);
+  assert.deepEqual([...new Set(labels.map(label => label.getAttribute('font-size')))], [String(fontSize)]);
+  const group = document.querySelector('.pedigree-person[data-id="C"] .pedigree-proband');
+  assert.ok(group, 'the declared proband keeps its semantic group');
+  const marker = group.querySelector('text.pedigree-proband-marker');
+  assert.ok(marker, 'the proband marker has a distinct typography role');
+  assert.equal(marker.textContent, 'P');
+  assert.equal(marker.getAttribute('font-size'), '14');
+  assert.equal(marker.getAttribute('font-family'), 'serif');
+  assert.equal(marker.getAttribute('fill'), '#001122');
+  assert.equal(marker.getAttribute('font-weight'), 'bold');
+  assert.equal(group.querySelectorAll('text.pedigree-label').length, 0);
+  assert.deepEqual(metadata(rendered.svg), parsePedigree(source));
+  const withoutProband = source.replace('\nproband C', '');
+  const absent = xml((await mermaid.render(`marker-absent-${fontSize}`, withoutProband, { config })).svg);
+  assert.equal(absent.querySelectorAll('.pedigree-proband, .pedigree-proband-marker').length, 0);
+});
+
 test('native presentation fallbacks are explicit and invalid measuring results fail before output', async () => {
   const mermaid = await instance();
   const oversized = await mermaid.render('unsupported-font-size', source, { config: { themeVariables: { fontSize: '96px' } } });

@@ -1,0 +1,743 @@
+diff --cc conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.csv
+index a8576947,49d04b0b..00000000
+--- a/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.csv
++++ b/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.csv
+@@@ -1,47 -1,21 +1,71 @@@
+++<<<<<<< HEAD
+ +claim_id,claim,observed_result,input_revision,artifact,sha256,bytes,limits,evidence_class,qualifies_current_receiving_head
+ +C01,Historical qualified beta,"0.3.2; 477 Node tests, 183 hosted browser cases, 116 contract checks, 24 native SVGs",4531d71676ba3725297b7332cdabbc31e09f7857,receiving-reconciliation.json,53c9ca9413bff6bfca04325fe4591cc05e0e9ac79ea5ea452f912c4cb6474f81,1366,Historical counts are not pooled with later runs.,retained source-bound historical result,False
+ +C02,Historical 12-rule profile cohort,12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states,5b1849dd56059c9b2ac2d155174824d413445c43,receiving-evidence/standards-evidence/e1-protocol.json,1b4f3d59142d9841be25e1d26d2541d69c7fe86e154279d96bf702158cdfeb43,2047,Not exhaustive NSGC coverage; legal/guardian semantics unsupported; geometry not assessed by source API. Superseded for the candidate conformance API by the distinct 14-rule source-assertion contract; old rule/test totals are not its qualification.,retained source-bound historical result,False
+ +C02,Historical 12-rule profile cohort,12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states,5b1849dd56059c9b2ac2d155174824d413445c43,receiving-evidence/standards-evidence/e1-result.json,03f4eec14643d5618fd98894dccef5c340ebfcc04c53de4c4df10c7535f2495d,1152,Not exhaustive NSGC coverage; legal/guardian semantics unsupported; geometry not assessed by source API. Superseded for the candidate conformance API by the distinct 14-rule source-assertion contract; old rule/test totals are not its qualification.,retained source-bound historical result,False
+ +C02,Historical 12-rule profile cohort,12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states,5b1849dd56059c9b2ac2d155174824d413445c43,receiving-evidence/e1-independent-review/review.json,053fc34e449f52115d3bec7979fdb7a41eaab5ade11ac31cc5ec82eb12d3e470,3834,Not exhaustive NSGC coverage; legal/guardian semantics unsupported; geometry not assessed by source API. Superseded for the candidate conformance API by the distinct 14-rule source-assertion contract; old rule/test totals are not its qualification.,retained source-bound historical result,False
+ +C03,Historical complete integrated local suite,625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged,production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1,experiments/e2/RESULTS.json,55ce9d369ab7a8e9072456f2300bb029f52829f680ddae491c5ee9ee9fd79f40,10372,Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain.,retained source-bound historical result,False
+ +C03,Historical complete integrated local suite,625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged,production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1,experiments/e2/RESULTS.md,0e189c8c8e9265ccd0f0c750266740a1774018c4107a840d9cbc09493074909b,2911,Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain.,retained source-bound historical result,False
+ +C03,Historical complete integrated local suite,625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged,production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1,receiving-evidence/types-evidence/qualified-final-gates.json,81102b15c83ebb4b846c6bce72116a28df666db749f04d2d5464619df2dab723,3851,Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain.,retained source-bound historical result,False
+ +C04,Selected production mutation sensitivity,"14/14 baselines, syntax checks and kills; no survivors/timeouts/errors",production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d,experiments/e2/mutation/README.md,6be668bf53c427e6c641f5cefac9013d40f0ceac03f433c2b38b1c2598f28e9c,4497,14 selected mutations and 13 unique tests; not general mutation coverage.,retained source-bound historical result,False
+ +C04,Selected production mutation sensitivity,"14/14 baselines, syntax checks and kills; no survivors/timeouts/errors",production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d,experiments/e2/mutation/artifact-manifest.json,7ade77061e0de09b5e264a327b48d5b09e4210f08e206cd320f973d95fe8f8ec,28040,14 selected mutations and 13 unique tests; not general mutation coverage.,retained source-bound historical result,False
+ +C05,Original cross-tool experiment,"12 synthetic families, 5–13 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12",plugin 420e989666e28370d2a694aef4072bb82345a821; pinned comparators,experiments/evidence/e3-composite-receipt.json,40232ad9e7e9936c32847c5a26068e413c56d27a47c98ad196b57fe3562a545c,206664,Common parsed-semantics/glyph/viewBox/centres checks; renderedGeneticEdges only for ped_draw. No uniform generation endpoint or clinical ranking. Alias-scoring failure retained.,retained source-bound historical result,False
+ +C05,Original cross-tool experiment,"12 synthetic families, 5–13 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12",plugin 420e989666e28370d2a694aef4072bb82345a821; pinned comparators,experiments/evidence/e3-case-table.csv,bf4141c321191a8e692fe09afef6c003b99b5d21aeb603bd12f803abddf54df7,3172,Common parsed-semantics/glyph/viewBox/centres checks; renderedGeneticEdges only for ped_draw. No uniform generation endpoint or clinical ranking. Alias-scoring failure retained.,retained source-bound historical result,False
+ +C06,Historical integrated E3 applicability,12/12 plugin cases; 36/36 invocations,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/INTEGRATED-APPLICABILITY.md,25ae51fe65e6be0e8f33519e97b99182925ec09fe3aa8bfedd013e3c04c3e4f5,2321,Not a new comparator cohort or a substituted timing comparison.,retained source-bound historical result,False
+ +C06,Historical integrated E3 applicability,12/12 plugin cases; 36/36 invocations,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/evidence/integrated-e3-case-table-v1.csv,3e53091ea0f9eb99a1bf0f401275200ca7e5d544ee7a3e1ded9b621cdffb5b14,663,Not a new comparator cohort or a substituted timing comparison.,retained source-bound historical result,False
+ +C07,Historical interchange and analytical fidelity,86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/evidence/integrated-e4-v1/execution-receipt.json,5fb06fa531ebbcf10acd1e7aaccc375c9c01afdfc4524586afd621dedf8ea466,18432,Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference. This autosomal-dag-v1 cohort assumes unrelated unobserved parents; it is not the strict complete-parent cohort.,retained source-bound historical result,False
+ +C07,Historical interchange and analytical fidelity,86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/evidence/integrated-e4-v1/projection-receipt.json,658320a5aa4297bdeb90efadb2febc01f24b75a3d62f29a6c232b186008700be,159792,Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference. This autosomal-dag-v1 cohort assumes unrelated unobserved parents; it is not the strict complete-parent cohort.,retained source-bound historical result,False
+ +C07,Historical interchange and analytical fidelity,86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/evidence/integrated-e4-v1/numerical-receipt.json,24f4a8976b56d748525653eb05ba73cae19f253f95619ac1db66bc4baf3485d9,9401,Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference. This autosomal-dag-v1 cohort assumes unrelated unobserved parents; it is not the strict complete-parent cohort.,retained source-bound historical result,False
+ +C07,Historical interchange and analytical fidelity,86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/evidence/integrated-e4-v1/genomics-identity-receipt.json,777238d12e4d48f4f2918f9e05abcef824ca52794d66fcc5a0c65d78c55566b0,46875,Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference. This autosomal-dag-v1 cohort assumes unrelated unobserved parents; it is not the strict complete-parent cohort.,retained source-bound historical result,False
+ +C07,Historical interchange and analytical fidelity,86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/evidence/integrated-e4-v1/inverse-receipt.json,c8b36decdd9b4ba9fafdf1080312f5d9e8a6a6876de922041a90be8e593b28cc,1084,Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference. This autosomal-dag-v1 cohort assumes unrelated unobserved parents; it is not the strict complete-parent cohort.,retained source-bound historical result,False
+ +C08,Standalone scalability supplement,"30 admitted samples, 2 over-limit controls; 302 structural and 60 budget checks",f8d92e36e86561f60a92813a9a1f56be09c1ee6f,experiments/evidence/scalability-v1/receipt.json,6fc39752bff8743d045c48abeb6386d07c6902aa232d139ab94c383c6fe7399d,66313,Exploratory shared-host process measurements; source differs from integrated native renderer; very large SVG extents impair practical readability.,retained source-bound historical result,False
+ +C08,Standalone scalability supplement,"30 admitted samples, 2 over-limit controls; 302 structural and 60 budget checks",f8d92e36e86561f60a92813a9a1f56be09c1ee6f,experiments/evidence/scalability-v1/summary.json,7617f77d90b0c30e64df33513b5572524f3de40eac6aac38efb4137fc49933e5,4020,Exploratory shared-host process measurements; source differs from integrated native renderer; very large SVG extents impair practical readability.,retained source-bound historical result,False
+ +C09,Recorded bounded machine-reading cohort,78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells,source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a,experiments/evidence/e5-reading-v2/primary-freeze.json,d08cb67729037e0ff0c8f9b8e72234006b3e43a03e25825f270dda999c95a689,3087,"Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator model/session identity and full cross-corpus/template-lineage admission binding were not recovered. Actual responses remain intact; complete CM01.12 acceptance is not asserted.",retained source-bound historical result,False
+ +C09,Recorded bounded machine-reading cohort,78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells,source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a,experiments/evidence/e5-reading-v2/primary/analysis.json,2db178c1285f4c6c8693498f85dca91c9eecbb8a7511d79f765d49d689bdb490,47415,"Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator model/session identity and full cross-corpus/template-lineage admission binding were not recovered. Actual responses remain intact; complete CM01.12 acceptance is not asserted.",retained source-bound historical result,False
+ +C09,Recorded bounded machine-reading cohort,78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells,source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a,experiments/evidence/e5-reading-v2/REPORT.md,8ba73de0891689c421486e313fb5a8bdf0340839f157ec3707b3eab7ab1be6f8,12564,"Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator model/session identity and full cross-corpus/template-lineage admission binding were not recovered. Actual responses remain intact; complete CM01.12 acceptance is not asserted.",retained source-bound historical result,False
+ +C09,Recorded bounded machine-reading cohort,78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells,source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a,experiments/evidence/e5-reading-v2/adjudication.json,1a1b55c6075003310d6a07356fc33eae04c7a060fdf8d3c9a831d099e3002621,3136,"Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator model/session identity and full cross-corpus/template-lineage admission binding were not recovered. Actual responses remain intact; complete CM01.12 acceptance is not asserted.",retained source-bound historical result,False
+ +C09,Recorded bounded machine-reading cohort,78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells,source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a,experiments/evidence/e5-reading-v2/independent-review/E5-independent-results-review.json,0dc083c4cf32cf5f31326faa77f6f0ac456a92c30ae7583b9a2301641e2e160e,25985,"Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator model/session identity and full cross-corpus/template-lineage admission binding were not recovered. Actual responses remain intact; complete CM01.12 acceptance is not asserted.",retained source-bound historical result,False
+ +C09,Recorded bounded machine-reading cohort,78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells,source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a,experiments/evidence/e5-reading-v2/analysis/reproduction-receipt.json,8ae2bd6ebece0d28b54394d041cf6ae71b2994596ba1b0a41cc231aaf06cacb3,3671,"Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator model/session identity and full cross-corpus/template-lineage admission binding were not recovered. Actual responses remain intact; complete CM01.12 acceptance is not asserted.",retained source-bound historical result,False
+ +C10,Exact local source preservation,Verified Git bundle retains exact frozen implementation objects and documented public prerequisites,9c212b546e4b615f462122a3b1907069e2c39d0d,experiments/evidence/frozen-implementation-inputs.json,86c6f971f2889db25f38758b0a102a0fc6217f9536fece1221b6e97922a4335b,1894,Public connector commits have different commit identity; source equivalence does not replace exact source objects.,retained source-bound historical result,False
+ +C10,Exact local source preservation,Verified Git bundle retains exact frozen implementation objects and documented public prerequisites,9c212b546e4b615f462122a3b1907069e2c39d0d,experiments/evidence/frozen-implementation-inputs.bundle,640deed4f885bbeb388a6781416253bd30562bb52fe83d74e6056dbf11815ab8,241406,Public connector commits have different commit identity; source equivalence does not replace exact source objects.,retained source-bound historical result,False
+ +C11,Hosted candidate package failure,625 Node tests and both type gates passed; installed-consumer export inventory failed,6801a37646df01a7be0ed1c3c1bf9652d2d407cc,receiving-evidence/hosted-6801-attempt-1/receipt.json,5f531ee7080c5e6b2509aea3a0a6b70d097403e487b04697a99a672e5febf4b5,738,"Actual run 53267250418,job 164959444084; browser qualification not reached. No failed gate recast as pass.",retained source-bound historical result,False
+ +C12,Historical local installed-consumer repair,All 9 outcomes matched after fixture expected 18 exports and exercised 2 new APIs,local 625464976f2c40cc0e51f2bc79a1b6b613ec85ca; public 2cb726ef8a58882d651c032b64a408ca42aab49c,receiving-evidence/installed-candidate-attempt-2/distribution-manifest.json,93b03f2d026edd5b7b8f05cca69e0eb8f2e7f57a0b1018747d9d2da1d621f0cc,26337,Hosted current-head receiving remains a separate gate.,retained source-bound historical result,False
+ +C12,Historical local installed-consumer repair,All 9 outcomes matched after fixture expected 18 exports and exercised 2 new APIs,local 625464976f2c40cc0e51f2bc79a1b6b613ec85ca; public 2cb726ef8a58882d651c032b64a408ca42aab49c,receiving-evidence/installed-candidate-attempt-2/04-public-consumer.json,62ec79c8b0f0c6739162b14d965350b826e3fd22f3852f01a6ebe409cbb1f793,3663,Hosted current-head receiving remains a separate gate.,retained source-bound historical result,False
+ +C12,Historical local installed-consumer repair,All 9 outcomes matched after fixture expected 18 exports and exercised 2 new APIs,local 625464976f2c40cc0e51f2bc79a1b6b613ec85ca; public 2cb726ef8a58882d651c032b64a408ca42aab49c,receiving-evidence/e1-independent-review/followup-verification.json,0bd45959d0b1dd8e2d645a0ec6f0d277648e538a60cbddf0c075927065525db4,4429,Hosted current-head receiving remains a separate gate.,retained source-bound historical result,False
+ +C13,Evidence API integration,"11 Rust contracts, 18 current-producer checks; zero reviewed/trusted assertions",Pinned revisions in integration protocol,evidence-integration/README.md,ea89f2040363ba0f1b0ec86f8fbff2376526847996d06251a101694683463c26,8521,Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained.,retained source-bound historical result,False
+ +C13,Evidence API integration,"11 Rust contracts, 18 current-producer checks; zero reviewed/trusted assertions",Pinned revisions in integration protocol,evidence-integration/protocol.json,8cf777cb958fb48cf96827a2b874ca41a5facdfd747c3a44a05d77401f10fef3,1417,Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained.,retained source-bound historical result,False
+ +C13,Evidence API integration,"11 Rust contracts, 18 current-producer checks; zero reviewed/trusted assertions",Pinned revisions in integration protocol,evidence-integration/artifact-manifest.json,0de7a4a47fb330fc64a33be65868a5c5590fc86b319f569b7fe54f8dacbce0f5,37091,Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained.,retained source-bound historical result,False
+ +C14,Defined source/software/data inventory,"18 standards/reference families, 13 software entries, 13 dataset resource sets",Frozen registry files,standards-registry.json,addf83a6aa15f362bec7ae9b2402b5f194b36388cb0d9943ac3ebf3b22f02056,52202,"Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct.",retained source-bound historical result,False
+ +C14,Defined source/software/data inventory,"18 standards/reference families, 13 software entries, 13 dataset resource sets",Frozen registry files,tools-registry.json,28124e218e42d1f7b36e2f4772baf10db62c50a37b37ffbf3dd020a6d8e040ec,44240,"Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct.",retained source-bound historical result,False
+ +C14,Defined source/software/data inventory,"18 standards/reference families, 13 software entries, 13 dataset resource sets",Frozen registry files,datasets-registry.json,3ddcf67500626f52f70954f6617f3d3392487ec3b0b3daadc67eb5b116c5d58e,106778,"Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct.",retained source-bound historical result,False
+ +C15,Separate strict-profile E4 development cohort,7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases,local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306,evidence/cm01-b-standards-interchange/verification.json,515bac009183133cc56ab6b66c08a42c71ec112f1c6e1252dd4ed12e5c6aabde,2085,"Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",retained source-bound B development result,False
+ +C15,Separate strict-profile E4 development cohort,7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases,local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306,evidence/cm01-b-standards-interchange/published-source-map.json,3de8789a77c95d39a9a60b8231a2cc9e67131a88b98eddd9295099190d2b37fb,1905,"Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",retained source-bound B development result,False
+ +C15,Separate strict-profile E4 development cohort,7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases,local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306,evidence/cm01-b-standards-interchange/freeze.json,70318f29c1885dcbb6d8e5d483755f60be578f9d828c2d97dda4227db9a18c4d,3116,"Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",retained source-bound B development result,False
+ +C15,Separate strict-profile E4 development cohort,7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases,local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306,evidence/cm01-b-standards-interchange/freeze-amendments.md,a1be73a2412bd8ce4629069ae01d0fd87e54a8a5684756b7e0f921ef9b3d1944,7071,"Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",retained source-bound B development result,False
+ +C15,Separate strict-profile E4 development cohort,7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases,local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306,evidence/cm01-b-standards-interchange/observed/qualified-e4/receipt.json,90b480e0d02a71b6885e61e45810ca71eeadcbaa1f5ef29a1211bf5ed2f4dbfd,25517,"Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",retained source-bound B development result,False
+ +C15,Separate strict-profile E4 development cohort,7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases,local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306,evidence/cm01-b-standards-interchange/observed/qualified-e4/engine-installation-manifest.json,c0c3d1239bcd9f0374d18fd28bf2043c6ed8a19592cc3ea696b81d16297365bd,6746,"Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",retained source-bound B development result,False
+ +C15,Separate strict-profile E4 development cohort,7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases,local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306,evidence/cm01-b-standards-interchange/observed/qualified-e4/synthetic-genomics/report.json,3748a8f09b97070ea90d8e3a19fa2b44d91af520bd7a43a5f4b018fcc1fb2caa,2674,"Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",retained source-bound B development result,False
+ +C15,Separate strict-profile E4 development cohort,7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases,local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306,evidence/cm01-b-standards-interchange/review-panel.json,59b25a4b9d5582b49f8b0550ae7499e5ad5cf3efb96dc01bdff9fbd1558e831c,3633,"Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",retained source-bound B development result,False
+++=======
++ id,title,result,inputRevision,artifactPaths,limits
++ C01,Historical qualified beta,"0.3.2; 477 Node tests, 183 hosted browser cases, 116 contract checks, 24 native SVGs",4531d71676ba3725297b7332cdabbc31e09f7857,receiving-reconciliation.json,Historical counts are not pooled with later runs.
++ C02,Bounded normative profiles,12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states,5b1849dd56059c9b2ac2d155174824d413445c43,receiving-evidence/standards-evidence/e1-protocol.json; receiving-evidence/standards-evidence/e1-result.json; receiving-evidence/e1-independent-review/review.json,Not exhaustive NSGC coverage; legal/guardian semantics unsupported; geometry not assessed by source API.
++ C03,Retained complete suite on its experimental source,625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged,production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1,experiments/e2/RESULTS.json; experiments/e2/RESULTS.md; receiving-evidence/types-evidence/qualified-final-gates.json,Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain. Does not qualify later declaration/browser changes or the complete PM-T01 feature/stress matrix.
++ C04,Selected production mutation sensitivity,"14/14 baselines, syntax checks and kills; no survivors/timeouts/errors",production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d,experiments/e2/mutation/README.md; experiments/e2/mutation/artifact-manifest.json,14 selected mutations and 13 unique tests; not general mutation coverage.
++ C05,Original cross-tool experiment,"12 synthetic case templates (13 family-ID instances), 5–13 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12",plugin 420e989666e28370d2a694aef4072bb82345a821; pinned comparators,experiments/evidence/e3-composite-receipt.json; experiments/evidence/e3-case-table.csv,Common parsed-semantics/glyph/viewBox/centres checks; renderedGeneticEdges only for ped_draw. No uniform generation endpoint or clinical ranking. Alias-scoring failure retained.
++ C06,Integrated E3 applicability,12/12 plugin cases; 36/36 invocations,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/INTEGRATED-APPLICABILITY.md; experiments/evidence/integrated-e3-case-table-v1.csv,Not a new comparator cohort or a substituted timing comparison.
++ C07,Interchange and analytical fidelity,86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported,5b1849dd56059c9b2ac2d155174824d413445c43,experiments/evidence/integrated-e4-v1/execution-receipt.json; experiments/evidence/integrated-e4-v1/projection-receipt.json; experiments/evidence/integrated-e4-v1/numerical-receipt.json; experiments/evidence/integrated-e4-v1/genomics-identity-receipt.json; experiments/evidence/integrated-e4-v1/inverse-receipt.json,Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference.
++ C08,Standalone scalability supplement,"30 admitted samples, 2 over-limit controls; 302 structural and 60 budget checks",f8d92e36e86561f60a92813a9a1f56be09c1ee6f,experiments/evidence/scalability-v1/receipt.json; experiments/evidence/scalability-v1/summary.json,Exploratory shared-host process measurements; source differs from integrated native renderer; very large SVG extents impair practical readability.
++ C09,Frozen machine reading with unresolved role/admission acceptance,78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells,source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a,experiments/evidence/e5-reading-v2/primary-freeze.json; experiments/evidence/e5-reading-v2/primary/analysis.json; experiments/evidence/e5-reading-v2/REPORT.md; experiments/evidence/e5-reading-v2/adjudication.json; experiments/evidence/e5-reading-v2/independent-review/E5-independent-results-review.json; experiments/evidence/e5-reading-v2/analysis/reproduction-receipt.json; receiving/reviews/experiments/new-verification/e5-parity.json,"Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator identity and three blinded scoring-agent outputs are not established. Accepted CM01.9/10, execution-slot and complete cross-corpus exclusion references remain missing. Scores do not close CM01.12."
++ C10,Exact local source preservation,Verified Git bundle retains exact frozen implementation objects and documented public prerequisites,9c212b546e4b615f462122a3b1907069e2c39d0d,experiments/evidence/frozen-implementation-inputs.json; experiments/evidence/frozen-implementation-inputs.bundle,Public connector commits have different commit identity; source equivalence does not replace exact source objects.
++ C11,Hosted candidate package failure,625 Node tests and both type gates passed; installed-consumer export inventory failed,6801a37646df01a7be0ed1c3c1bf9652d2d407cc,receiving-evidence/hosted-6801-attempt-1/receipt.json,"Actual run 53267250418,job 164959444084; browser qualification not reached. No failed gate recast as pass."
++ C12,Local installed-consumer repair,All 9 outcomes matched after fixture expected 18 exports and exercised 2 new APIs,local 625464976f2c40cc0e51f2bc79a1b6b613ec85ca; public 2cb726ef8a58882d651c032b64a408ca42aab49c,receiving-evidence/installed-candidate-attempt-2/distribution-manifest.json; receiving-evidence/installed-candidate-attempt-2/04-public-consumer.json; receiving-evidence/e1-independent-review/followup-verification.json,Hosted current-head receiving remains a separate gate.
++ C13,Evidence API integration,"11 Rust contracts, 18 current-producer checks; zero reviewed/trusted assertions",Pinned revisions in integration protocol,evidence-integration/README.md; evidence-integration/protocol.json; evidence-integration/artifact-manifest.json,Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained. Six verification records are not completion of 30 requirements. Historical producer pin remains unchanged; current producer is a separate adapter boundary.
++ C14,Defined source/software/data inventory,"18 standards/reference families, 13 software entries, 13 dataset resource sets",Frozen registry files,standards-registry.json; tools-registry.json; datasets-registry.json,"Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct."
++ C15,Separate B standards/interchange development qualification,"14 source rules; 521 full-suite passes; 44 combined groups; full production types retain 685 baseline diagnostics; 7/7 numerical families, 221 cells, 1189 transmissions, maximum error 0 at 1e-12",qualified local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; published equivalent e731a602942d7492257b2ba53e61a9fa41a38a8d; evidence 0222376fac1cb635f79a106e873492996002213a,evidence/cm01-b-standards-interchange/final-report.md; receiving/b-e4-receipt-verification.json,"Development evidence, not held-out evaluation or compatible combined A/B qualification. Do not add 12 and 14 overlapping profile rules or pool the two numerical routes."
++ C16,Expanded comparator preparation,54 fictional PED assets; 52 contents; 24 topology groups; 30 slots/90 attempts planned; 260 capability cells; zero admitted holdouts; expanded execution not_run,638fa439b3e2af54dd68bda87558e9ecea2af436,../../../../evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md,Preparation is separate from the original executed E3 study; no new comparison outcome is imputed.
++ C17,Fresh A receiving-source local qualification,631 tests; both strict type checks; nine installed-package expected outcomes; 18 exports; source parity 93/93,7495672192d0c0c5fea158e988b7a18858b330bf,receiving/a-current-source-qualification/summary.json; receiving/a-current-source-qualification/source-parity.json; receiving/a-hosted-native-failure-20270102.json; receiving/a-hosted-native-failure-20270102.log,"Actual hosted counterresult: 225 cases, 189 pass and 36 font-size assertion failures. Later assertions not reached in those cases. Local archive is not a public download; failed install/cache attempts retained."
++ C18,Fresh evidence-integrity and canonical-envelope verification,3490 matching evidence checks; 221 adapter entries; both canonical verifications exit 0; historical 0.3.2 local assets rehashed,Original evidence 08ba6a0648cd60f0b0b126b30b7183be92c7b266; D preservation 50e0cbdb1a0530d054480a71826d1701d2deb1af; canonical producer c977621e6246766c6d4c2d4f30b1fc3088dd8fb7,receiving/reviews/experiments/new-verification/hash-summary.json; receiving/reviews/adapter/review-results.json,"Read-time local integrity, not atomic snapshot, producer authentication, durable retention, scientific approval or actual public-download qualification."
++ C19,Incoming compatible A/B candidate qualification,664 tests; strict types; 32 exports; nine installed outcomes; unchanged seven-family/221-cell E4 replay; D 102 source/127 artifact/89 archive binding checks,da2760e8381bcb409c442703941c242c178e1768; qualification c1293567f892f92efb4ebe8780d09771c0a41a7f,continuation-20270102/current-qualification/qualification-summary.json; receiving/incoming-pr397-audit.json; continuation-20270102/current-qualification/integration-review-closure.json; receiving/incoming-pr397-followup.json,Not merged. Observed incoming tree omits 153 C paths; source preservation/current-head and broad study gates remain open. Replayed development families are not a new cohort.
++ C20,Historical beta actual public distribution,"Published 0.3.2 prerelease, three matching API asset digests, workflow 53272847839 completed successfully including public-download installed consumer; independent anonymous-download audit and nine consumer outcomes passed; D verified 155 retained bindings",source 4531d71676ba3725297b7332cdabbc31e09f7857; automation 4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3,receiving/live-release-20270102.json; continuation-20270102/public-beta-verification/POSTPUBLICATION_AUDIT.json; continuation-20270102/public-beta-verification/CM01_Public_Beta_Independent_Verification_2027-01-02.zip; receiving/public-beta-receipt-verification.json,"D audited the separately executed download/consumer evidence and retained both cache failures. Platform immutable=false; later candidate, npm, submission and clinical states remain separate."
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+diff --cc conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.json
+index 699cb553,57aa0621..00000000
+--- a/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.json
++++ b/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.json
+@@@ -1,6 -1,6 +1,11 @@@
+  {
+++<<<<<<< HEAD
+ +  "schemaVersion": "1.0.0",
+ +  "scope": "Consolidated historical E1-E5 and distinct B development evidence; no predecessor count is a combined receiving-head qualification. Live release, hosted and receiving outcomes require separate exact receipts.",
+++=======
++   "schemaVersion": "1.1.0",
++   "scope": "Consolidated manuscript claim-to-retained-evidence map; publication and receiving outcomes belong to live release receipts.",
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+    "claims": [
+      {
+        "id": "C01",
+@@@ -46,7 -42,7 +51,11 @@@
+      },
+      {
+        "id": "C03",
+++<<<<<<< HEAD
+ +      "title": "Historical complete integrated local suite",
+++=======
++       "title": "Retained complete suite on its experimental source",
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+        "result": "625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged",
+        "inputRevision": "production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1",
+        "artifacts": [
+@@@ -66,9 -62,7 +75,13 @@@
+            "sha256": "81102b15c83ebb4b846c6bce72116a28df666db749f04d2d5464619df2dab723"
+          }
+        ],
+++<<<<<<< HEAD
+ +      "limits": "Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain.",
+ +      "evidenceClass": "retained source-bound historical result",
+ +      "qualifiesCurrentReceivingHead": false
+++=======
++       "limits": "Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain. Does not qualify later declaration/browser changes or the complete PM-T01 feature/stress matrix."
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+      },
+      {
+        "id": "C04",
+@@@ -192,7 -176,7 +205,11 @@@
+      },
+      {
+        "id": "C09",
+++<<<<<<< HEAD
+ +      "title": "Recorded bounded machine-reading cohort",
+++=======
++       "title": "Frozen machine reading with unresolved role/admission acceptance",
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+        "result": "78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells",
+        "inputRevision": "source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a",
+        "artifacts": [
+@@@ -225,11 -209,14 +242,20 @@@
+            "path": "experiments/evidence/e5-reading-v2/analysis/reproduction-receipt.json",
+            "bytes": 3671,
+            "sha256": "8ae2bd6ebece0d28b54394d041cf6ae71b2994596ba1b0a41cc231aaf06cacb3"
++         },
++         {
++           "path": "receiving/reviews/experiments/new-verification/e5-parity.json",
++           "bytes": 93853,
++           "sha256": "fa9d81f8031391713c924396b201b605eefbb8177573cb9c6002655bd54507b0"
+          }
+        ],
+++<<<<<<< HEAD
+ +      "limits": "Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator model/session identity and full cross-corpus/template-lineage admission binding were not recovered. Actual responses remain intact; complete CM01.12 acceptance is not asserted.",
+ +      "evidenceClass": "retained source-bound historical result",
+ +      "qualifiesCurrentReceivingHead": false
+++=======
++       "limits": "Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator identity and three blinded scoring-agent outputs are not established. Accepted CM01.9/10, execution-slot and complete cross-corpus exclusion references remain missing. Scores do not close CM01.12."
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+      },
+      {
+        "id": "C10",
+@@@ -316,9 -297,7 +342,13 @@@
+            "sha256": "0de7a4a47fb330fc64a33be65868a5c5590fc86b319f569b7fe54f8dacbce0f5"
+          }
+        ],
+++<<<<<<< HEAD
+ +      "limits": "Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained.",
+ +      "evidenceClass": "retained source-bound historical result",
+ +      "qualifiesCurrentReceivingHead": false
+++=======
++       "limits": "Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained. Six verification records are not completion of 30 requirements. Historical producer pin remains unchanged; current producer is a separate adapter boundary."
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+      },
+      {
+        "id": "C14",
+@@@ -342,94 -321,160 +372,252 @@@
+            "sha256": "3ddcf67500626f52f70954f6617f3d3392487ec3b0b3daadc67eb5b116c5d58e"
+          }
+        ],
+++<<<<<<< HEAD
+ +      "limits": "Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct.",
+ +      "evidenceClass": "retained source-bound historical result",
+ +      "qualifiesCurrentReceivingHead": false
+ +    },
+ +    {
+ +      "id": "C15",
+ +      "title": "Separate strict-profile E4 development cohort",
+ +      "result": "7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases",
+ +      "inputRevision": "local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; public e731a602942d7492257b2ba53e61a9fa41a38a8d; tree fdc58ed34cc439d7dc172a3f7f38d5f9948d6306",
+ +      "artifacts": [
+ +        {
+ +          "path": "evidence/cm01-b-standards-interchange/verification.json",
+ +          "bytes": 2085,
+ +          "sha256": "515bac009183133cc56ab6b66c08a42c71ec112f1c6e1252dd4ed12e5c6aabde"
+ +        },
+ +        {
+ +          "path": "evidence/cm01-b-standards-interchange/published-source-map.json",
+ +          "bytes": 1905,
+ +          "sha256": "3de8789a77c95d39a9a60b8231a2cc9e67131a88b98eddd9295099190d2b37fb"
+ +        },
+ +        {
+ +          "path": "evidence/cm01-b-standards-interchange/freeze.json",
+ +          "bytes": 3116,
+ +          "sha256": "70318f29c1885dcbb6d8e5d483755f60be578f9d828c2d97dda4227db9a18c4d"
+ +        },
+ +        {
+ +          "path": "evidence/cm01-b-standards-interchange/freeze-amendments.md",
+ +          "bytes": 7071,
+ +          "sha256": "a1be73a2412bd8ce4629069ae01d0fd87e54a8a5684756b7e0f921ef9b3d1944"
+ +        },
+ +        {
+ +          "path": "evidence/cm01-b-standards-interchange/observed/qualified-e4/receipt.json",
+ +          "bytes": 25517,
+ +          "sha256": "90b480e0d02a71b6885e61e45810ca71eeadcbaa1f5ef29a1211bf5ed2f4dbfd"
+ +        },
+ +        {
+ +          "path": "evidence/cm01-b-standards-interchange/observed/qualified-e4/engine-installation-manifest.json",
+ +          "bytes": 6746,
+ +          "sha256": "c0c3d1239bcd9f0374d18fd28bf2043c6ed8a19592cc3ea696b81d16297365bd"
+ +        },
+ +        {
+ +          "path": "evidence/cm01-b-standards-interchange/observed/qualified-e4/synthetic-genomics/report.json",
+ +          "bytes": 2674,
+ +          "sha256": "3748a8f09b97070ea90d8e3a19fa2b44d91af520bd7a43a5f4b018fcc1fb2caa"
+ +        },
+ +        {
+ +          "path": "evidence/cm01-b-standards-interchange/review-panel.json",
+ +          "bytes": 3633,
+ +          "sha256": "59b25a4b9d5582b49f8b0550ae7499e5ad5cf3efb96dc01bdff9fbd1558e831c"
+ +        }
+ +      ],
+ +      "limits": "Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay.",
+ +      "evidenceClass": "retained source-bound B development result",
+ +      "qualifiesCurrentReceivingHead": false
+ +    }
+ +  ],
+ +  "manuscript": {
+ +    "path": "manuscript/Manuscript.md",
+ +    "sha256": "0d475ccf73857abdf9219b454d9cee7aad70271784c9c6c6fac5f46c7f476e01",
+ +    "status": "author-review receiving reconciliation; not submitted"
+ +  },
+ +  "reconciliation": {
+ +    "previousManuscriptSha256": "ee4eff45c8046661974d983bacd5b33e62de8ff315abd350a2700de13326437c",
+ +    "selectedConformanceProfile": "nsgc-2025corr-source-assertions",
+ +    "selectedConformanceRevision": 1,
+ +    "selectedConformanceContractSha256": "12f079dd304a46920826ba1325c7a8b8d1b2df2176f29cbd8cb5c85f4e8a293c",
+ +    "currentReceivingSource": null,
+ +    "currentReceivingQualification": "not established by this historical evidence map",
+ +    "analyticalProfiles": [
+ +      {
+ +        "api": "projectPedigreeAnalysis",
+ +        "profile": "autosomal-dag-v1",
+ +        "version": "1.0.0",
+ +        "missingParents": "unrelated-unobserved"
+ +      },
+ +      {
+ +        "api": "projectPedigreeForKinship2",
+ +        "profile": "explicit-diploid-autosomal-v1",
+ +        "revision": 1,
+ +        "missingParentPolicy": "abstain"
+ +      }
+ +    ],
+ +    "pendingScientificWork": [
+ +      "CM01.9 combined-source qualification and template exclusions",
+ +      "CM01.10 current-source numerical replay",
+ +      "PR392 comparator execution after admission",
+ +      "CM01.12 explicit disposition of adjudicator identity and admission limitations"
+ +    ],
+ +    "originalEvidenceRetained": true
+++=======
++       "limits": "Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct."
++     },
++     {
++       "id": "C15",
++       "title": "Separate B standards/interchange development qualification",
++       "result": "14 source rules; 521 full-suite passes; 44 combined groups; full production types retain 685 baseline diagnostics; 7/7 numerical families, 221 cells, 1189 transmissions, maximum error 0 at 1e-12",
++       "inputRevision": "qualified local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; published equivalent e731a602942d7492257b2ba53e61a9fa41a38a8d; evidence 0222376fac1cb635f79a106e873492996002213a",
++       "artifacts": [
++         {
++           "path": "evidence/cm01-b-standards-interchange/final-report.md",
++           "bytes": 10939,
++           "sha256": "ad5b7599dc8914d2c9de3684698cade69ea3695de80aeb9f9b725f65e72a130c"
++         },
++         {
++           "path": "receiving/b-e4-receipt-verification.json",
++           "bytes": 26239,
++           "sha256": "7e683f9fc8a79a6724e1d71a90da0dafd31b75b64359cd51a55fa0d4b0d07e4b"
++         }
++       ],
++       "limits": "Development evidence, not held-out evaluation or compatible combined A/B qualification. Do not add 12 and 14 overlapping profile rules or pool the two numerical routes."
++     },
++     {
++       "id": "C16",
++       "title": "Expanded comparator preparation",
++       "result": "54 fictional PED assets; 52 contents; 24 topology groups; 30 slots/90 attempts planned; 260 capability cells; zero admitted holdouts; expanded execution not_run",
++       "inputRevision": "638fa439b3e2af54dd68bda87558e9ecea2af436",
++       "artifacts": [
++         {
++           "path": "../../../../evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md",
++           "bytes": 12054,
++           "sha256": "e97b54b5120eca74584aa9b4d28eee3f097ed3b3d858c9d2affd3ececee06b7f"
++         }
++       ],
++       "repositoryEvidencePath": "evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md",
++       "limits": "Preparation is separate from the original executed E3 study; no new comparison outcome is imputed.",
++       "repositoryEvidence": {
++         "path": "evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md",
++         "bytes": 12054,
++         "sha256": "e97b54b5120eca74584aa9b4d28eee3f097ed3b3d858c9d2affd3ececee06b7f"
++       }
++     },
++     {
++       "id": "C17",
++       "title": "Fresh A receiving-source local qualification",
++       "result": "631 tests; both strict type checks; nine installed-package expected outcomes; 18 exports; source parity 93/93",
++       "inputRevision": "7495672192d0c0c5fea158e988b7a18858b330bf",
++       "artifacts": [
++         {
++           "path": "receiving/a-current-source-qualification/summary.json",
++           "bytes": 6330,
++           "sha256": "05b04d19f38612d91feaa6e11d01620c1ce91a470df23f5fefe885eaa43d95cd"
++         },
++         {
++           "path": "receiving/a-current-source-qualification/source-parity.json",
++           "bytes": 21282,
++           "sha256": "2d36164d5d66d9c063460d0e1f98bf839dba8c3ae0b63d830336efd802a247f3"
++         },
++         {
++           "path": "receiving/a-hosted-native-failure-20270102.json",
++           "bytes": 1671,
++           "sha256": "2cea36ae9a02970be2c24f1b25e42a13695422a1435c271c80517066f34a4c48"
++         },
++         {
++           "path": "receiving/a-hosted-native-failure-20270102.log",
++           "bytes": 222637,
++           "sha256": "0d8aad7c814289774f92fdfe6ec0bccee18a9978e5fc1e5ccec00a7add88906b"
++         }
++       ],
++       "limits": "Actual hosted counterresult: 225 cases, 189 pass and 36 font-size assertion failures. Later assertions not reached in those cases. Local archive is not a public download; failed install/cache attempts retained."
++     },
++     {
++       "id": "C18",
++       "title": "Fresh evidence-integrity and canonical-envelope verification",
++       "result": "3490 matching evidence checks; 221 adapter entries; both canonical verifications exit 0; historical 0.3.2 local assets rehashed",
++       "inputRevision": "Original evidence 08ba6a0648cd60f0b0b126b30b7183be92c7b266; D preservation 50e0cbdb1a0530d054480a71826d1701d2deb1af; canonical producer c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
++       "artifacts": [
++         {
++           "path": "receiving/reviews/experiments/new-verification/hash-summary.json",
++           "bytes": 12546,
++           "sha256": "50da13318c144b0792a27197992fa149ed4c312967d472dabb4725f902d90936"
++         },
++         {
++           "path": "receiving/reviews/adapter/review-results.json",
++           "bytes": 23251,
++           "sha256": "60687c55780709a1336d9914caa9b984ae298cf8e6903eb364cab97663889ddf"
++         }
++       ],
++       "limits": "Read-time local integrity, not atomic snapshot, producer authentication, durable retention, scientific approval or actual public-download qualification."
++     },
++     {
++       "id": "C19",
++       "title": "Incoming compatible A/B candidate qualification",
++       "result": "664 tests; strict types; 32 exports; nine installed outcomes; unchanged seven-family/221-cell E4 replay; D 102 source/127 artifact/89 archive binding checks",
++       "inputRevision": "da2760e8381bcb409c442703941c242c178e1768; qualification c1293567f892f92efb4ebe8780d09771c0a41a7f",
++       "artifacts": [
++         {
++           "path": "continuation-20270102/current-qualification/qualification-summary.json",
++           "bytes": 3383,
++           "sha256": "8be4eef9354dd1b57d6a1b21ec9933b6df12e6660e0835642e8933bb0774c54e"
++         },
++         {
++           "path": "receiving/incoming-pr397-audit.json",
++           "bytes": 155204,
++           "sha256": "a8db750baa436d36e235c17459991131f7c582d71a4dca0655d4ad870e50f969"
++         },
++         {
++           "path": "continuation-20270102/current-qualification/integration-review-closure.json",
++           "bytes": 1631,
++           "sha256": "5c0246b2a5d9f172e359470d11ebd66667b9a0663bdb3f6b71d2f036a1203f3c"
++         },
++         {
++           "path": "receiving/incoming-pr397-followup.json",
++           "bytes": 16240,
++           "sha256": "1c5901f0f9e0d93bf0d58b0b2355539115ba41be26ee09b0530934989d793e1c"
++         }
++       ],
++       "limits": "Not merged. Observed incoming tree omits 153 C paths; source preservation/current-head and broad study gates remain open. Replayed development families are not a new cohort."
++     },
++     {
++       "id": "C20",
++       "title": "Historical beta actual public distribution",
++       "result": "Published 0.3.2 prerelease, three matching API asset digests, workflow 53272847839 completed successfully including public-download installed consumer; independent anonymous-download audit and nine consumer outcomes passed; D verified 155 retained bindings",
++       "inputRevision": "source 4531d71676ba3725297b7332cdabbc31e09f7857; automation 4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
++       "artifacts": [
++         {
++           "path": "receiving/live-release-20270102.json",
++           "bytes": 7395,
++           "sha256": "798f742ef3a33a77fe2e5837248bbd96913a354c66beb1beff91bdf38396e675"
++         },
++         {
++           "path": "continuation-20270102/public-beta-verification/POSTPUBLICATION_AUDIT.json",
++           "bytes": 9118,
++           "sha256": "750a1bc12a53121eebd3162406af9a9e2599b9a464cd3763d4148b03a5e68d59"
++         },
++         {
++           "path": "continuation-20270102/public-beta-verification/CM01_Public_Beta_Independent_Verification_2027-01-02.zip",
++           "bytes": 570778,
++           "sha256": "7678aa8e6cf1aae2407b0899483feff84f707e8b423b56af57d6e7c4c8f1f357"
++         },
++         {
++           "path": "receiving/public-beta-receipt-verification.json",
++           "bytes": 38972,
++           "sha256": "eb0f89c39645c8da6f513c6641d92b9b057dd17e8855fc0270f9dd4380c79107"
++         }
++       ],
++       "limits": "D audited the separately executed download/consumer evidence and retained both cache failures. Platform immutable=false; later candidate, npm, submission and clinical states remain separate."
++     }
++   ],
++   "receivingAmendment": {
++     "date": "2027-01-02",
++     "timezone": "Australia/Brisbane",
++     "original_preserved_commit": "50e0cbdb1a0530d054480a71826d1701d2deb1af",
++     "one_publication": true,
++     "full_programme_acceptance": false,
++     "late_candidate_and_release_reconciled": true
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+    }
+  }
+diff --cc conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.md
+index 50105681,204b7e1b..00000000
+--- a/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.md
++++ b/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.md
+@@@ -1,33 -1,26 +1,60 @@@
+- # Manuscript claim and evidence map
++ # Claim-to-evidence map
+  
+++<<<<<<< HEAD
+ +Every result is bound to retained bytes. Source revisions, assumption profiles
+ +and development cohorts are not pooled. The JSON companion binds the exact
+ +review manuscript digest and records that no historical claim qualifies a new
+ +receiving head. Live release/workflow results require their own receipts.
+ +
+ +The current candidate selects the 14-rule source-assertion contract while
+ +retaining both explicitly different analytical models. C02 describes the
+ +historical 12-rule E1 cohort; C07 and C15 use different missing-parent models.
+ +The planned PR #392 comparator slots remain not run in this snapshot. The
+ +recovered E5 answers are actual observations, with the unresolved admission and
+ +adjudicator-identity limitations stated in C09.
+ +
+ +| ID | Claim and observation | Evidence | Limits |
+ +| --- | --- | --- | --- |
+ +| C01 | Historical qualified beta: 0.3.2; 477 Node tests, 183 hosted browser cases, 116 contract checks, 24 native SVGs | [receiving-reconciliation.json](../receiving-reconciliation.json) | Historical counts are not pooled with later runs. |
+ +| C02 | Historical 12-rule profile cohort: 12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states | [e1-protocol.json](../receiving-evidence/standards-evidence/e1-protocol.json); [e1-result.json](../receiving-evidence/standards-evidence/e1-result.json); [review.json](../receiving-evidence/e1-independent-review/review.json) | Not exhaustive NSGC coverage; legal/guardian semantics unsupported; geometry not assessed by source API. Superseded for the candidate conformance API by the distinct 14-rule source-assertion contract; old rule/test totals are not its qualification. |
+ +| C03 | Historical complete integrated local suite: 625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged | [RESULTS.json](../experiments/e2/RESULTS.json); [RESULTS.md](../experiments/e2/RESULTS.md); [qualified-final-gates.json](../receiving-evidence/types-evidence/qualified-final-gates.json) | Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain. |
+ +| C04 | Selected production mutation sensitivity: 14/14 baselines, syntax checks and kills; no survivors/timeouts/errors | [README.md](../experiments/e2/mutation/README.md); [artifact-manifest.json](../experiments/e2/mutation/artifact-manifest.json) | 14 selected mutations and 13 unique tests; not general mutation coverage. |
+ +| C05 | Original cross-tool experiment: 12 synthetic families, 5–13 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12 | [e3-composite-receipt.json](../experiments/evidence/e3-composite-receipt.json); [e3-case-table.csv](../experiments/evidence/e3-case-table.csv) | Common parsed-semantics/glyph/viewBox/centres checks; renderedGeneticEdges only for ped_draw. No uniform generation endpoint or clinical ranking. Alias-scoring failure retained. |
+ +| C06 | Historical integrated E3 applicability: 12/12 plugin cases; 36/36 invocations | [INTEGRATED-APPLICABILITY.md](../experiments/INTEGRATED-APPLICABILITY.md); [integrated-e3-case-table-v1.csv](../experiments/evidence/integrated-e3-case-table-v1.csv) | Not a new comparator cohort or a substituted timing comparison. |
+ +| C07 | Historical interchange and analytical fidelity: 86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported | [execution-receipt.json](../experiments/evidence/integrated-e4-v1/execution-receipt.json); [projection-receipt.json](../experiments/evidence/integrated-e4-v1/projection-receipt.json); [numerical-receipt.json](../experiments/evidence/integrated-e4-v1/numerical-receipt.json); [genomics-identity-receipt.json](../experiments/evidence/integrated-e4-v1/genomics-identity-receipt.json); [inverse-receipt.json](../experiments/evidence/integrated-e4-v1/inverse-receipt.json) | Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference. This autosomal-dag-v1 cohort assumes unrelated unobserved parents; it is not the strict complete-parent cohort. |
+ +| C08 | Standalone scalability supplement: 30 admitted samples, 2 over-limit controls; 302 structural and 60 budget checks | [receipt.json](../experiments/evidence/scalability-v1/receipt.json); [summary.json](../experiments/evidence/scalability-v1/summary.json) | Exploratory shared-host process measurements; source differs from integrated native renderer; very large SVG extents impair practical readability. |
+ +| C09 | Recorded bounded machine-reading cohort: 78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells | [primary-freeze.json](../experiments/evidence/e5-reading-v2/primary-freeze.json); [analysis.json](../experiments/evidence/e5-reading-v2/primary/analysis.json); [REPORT.md](../experiments/evidence/e5-reading-v2/REPORT.md); [adjudication.json](../experiments/evidence/e5-reading-v2/adjudication.json); [E5-independent-results-review.json](../experiments/evidence/e5-reading-v2/independent-review/E5-independent-results-review.json); [reproduction-receipt.json](../experiments/evidence/e5-reading-v2/analysis/reproduction-receipt.json) | Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator model/session identity and full cross-corpus/template-lineage admission binding were not recovered. Actual responses remain intact; complete CM01.12 acceptance is not asserted. |
+ +| C10 | Exact local source preservation: Verified Git bundle retains exact frozen implementation objects and documented public prerequisites | [frozen-implementation-inputs.json](../experiments/evidence/frozen-implementation-inputs.json); [frozen-implementation-inputs.bundle](../experiments/evidence/frozen-implementation-inputs.bundle) | Public connector commits have different commit identity; source equivalence does not replace exact source objects. |
+ +| C11 | Hosted candidate package failure: 625 Node tests and both type gates passed; installed-consumer export inventory failed | [receipt.json](../receiving-evidence/hosted-6801-attempt-1/receipt.json) | Actual run 53267250418,job 164959444084; browser qualification not reached. No failed gate recast as pass. |
+ +| C12 | Historical local installed-consumer repair: All 9 outcomes matched after fixture expected 18 exports and exercised 2 new APIs | [distribution-manifest.json](../receiving-evidence/installed-candidate-attempt-2/distribution-manifest.json); [04-public-consumer.json](../receiving-evidence/installed-candidate-attempt-2/04-public-consumer.json); [followup-verification.json](../receiving-evidence/e1-independent-review/followup-verification.json) | Hosted current-head receiving remains a separate gate. |
+ +| C13 | Evidence API integration: 11 Rust contracts, 18 current-producer checks; zero reviewed/trusted assertions | [README.md](../evidence-integration/README.md); [protocol.json](../evidence-integration/protocol.json); [artifact-manifest.json](../evidence-integration/artifact-manifest.json) | Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained. |
+ +| C14 | Defined source/software/data inventory: 18 standards/reference families, 13 software entries, 13 dataset resource sets | [standards-registry.json](../standards-registry.json); [tools-registry.json](../tools-registry.json); [datasets-registry.json](../datasets-registry.json) | Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct. |
+ +| C15 | Separate strict-profile E4 development cohort: 7 families; 221 kinship cells; maximum absolute error 0 at 1e-12; 1189 transmissions; 4 rejected linkage counterexamples and 2 matched synthetic segregation cases | [verification.json](../evidence/cm01-b-standards-interchange/verification.json); [published-source-map.json](../evidence/cm01-b-standards-interchange/published-source-map.json); [freeze.json](../evidence/cm01-b-standards-interchange/freeze.json); [freeze-amendments.md](../evidence/cm01-b-standards-interchange/freeze-amendments.md); [receipt.json](../evidence/cm01-b-standards-interchange/observed/qualified-e4/receipt.json); [engine-installation-manifest.json](../evidence/cm01-b-standards-interchange/observed/qualified-e4/engine-installation-manifest.json); [report.json](../evidence/cm01-b-standards-interchange/observed/qualified-e4/synthetic-genomics/report.json); [review-panel.json](../evidence/cm01-b-standards-interchange/review-panel.json) | Original synthetic development families, not held-out observations. Complete-parent abstention differs from C07 assumptions. Fresh unchanged CRAN kinship2 1.9.6.2; failed development-pin install, first harness failure, install timeout and coverage/type failures retained. Historical B used the name projectPedigreeAnalysis; the receiving name is projectPedigreeForKinship2. Requires a separate current-source replay. |
+ +
+ +Hosted failure: [run 53267250418](https://github.com/edithatogo/rcagent/actions/runs/53267250418). Later success cannot change that failed receipt.
+++=======
++ Twenty source-bound claims for one manuscript, including the failed hosted counterresult. Paths are relative to the programme unless explicitly traversing to C preparation.
++ 
++ | Claim | Result | Input | Artifacts | Limits |
++ | --- | --- | --- | --- | --- |
++ | C01 — Historical qualified beta | 0.3.2; 477 Node tests, 183 hosted browser cases, 116 contract checks, 24 native SVGs | 4531d71676ba3725297b7332cdabbc31e09f7857 | `receiving-reconciliation.json` | Historical counts are not pooled with later runs. |
++ | C02 — Bounded normative profiles | 12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states | 5b1849dd56059c9b2ac2d155174824d413445c43 | `receiving-evidence/standards-evidence/e1-protocol.json`; `receiving-evidence/standards-evidence/e1-result.json`; `receiving-evidence/e1-independent-review/review.json` | Not exhaustive NSGC coverage; legal/guardian semantics unsupported; geometry not assessed by source API. |
++ | C03 — Retained complete suite on its experimental source | 625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged | production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1 | `experiments/e2/RESULTS.json`; `experiments/e2/RESULTS.md`; `receiving-evidence/types-evidence/qualified-final-gates.json` | Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain. Does not qualify later declaration/browser changes or the complete PM-T01 feature/stress matrix. |
++ | C04 — Selected production mutation sensitivity | 14/14 baselines, syntax checks and kills; no survivors/timeouts/errors | production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d | `experiments/e2/mutation/README.md`; `experiments/e2/mutation/artifact-manifest.json` | 14 selected mutations and 13 unique tests; not general mutation coverage. |
++ | C05 — Original cross-tool experiment | 12 synthetic case templates (13 family-ID instances), 5–13 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12 | plugin 420e989666e28370d2a694aef4072bb82345a821; pinned comparators | `experiments/evidence/e3-composite-receipt.json`; `experiments/evidence/e3-case-table.csv` | Common parsed-semantics/glyph/viewBox/centres checks; renderedGeneticEdges only for ped_draw. No uniform generation endpoint or clinical ranking. Alias-scoring failure retained. |
++ | C06 — Integrated E3 applicability | 12/12 plugin cases; 36/36 invocations | 5b1849dd56059c9b2ac2d155174824d413445c43 | `experiments/INTEGRATED-APPLICABILITY.md`; `experiments/evidence/integrated-e3-case-table-v1.csv` | Not a new comparator cohort or a substituted timing comparison. |
++ | C07 — Interchange and analytical fidelity | 86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported | 5b1849dd56059c9b2ac2d155174824d413445c43 | `experiments/evidence/integrated-e4-v1/execution-receipt.json`; `experiments/evidence/integrated-e4-v1/projection-receipt.json`; `experiments/evidence/integrated-e4-v1/numerical-receipt.json`; `experiments/evidence/integrated-e4-v1/genomics-identity-receipt.json`; `experiments/evidence/integrated-e4-v1/inverse-receipt.json` | Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference. |
++ | C08 — Standalone scalability supplement | 30 admitted samples, 2 over-limit controls; 302 structural and 60 budget checks | f8d92e36e86561f60a92813a9a1f56be09c1ee6f | `experiments/evidence/scalability-v1/receipt.json`; `experiments/evidence/scalability-v1/summary.json` | Exploratory shared-host process measurements; source differs from integrated native renderer; very large SVG extents impair practical readability. |
++ | C09 — Frozen machine reading with unresolved role/admission acceptance | 78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells | source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a | `experiments/evidence/e5-reading-v2/primary-freeze.json`; `experiments/evidence/e5-reading-v2/primary/analysis.json`; `experiments/evidence/e5-reading-v2/REPORT.md`; `experiments/evidence/e5-reading-v2/adjudication.json`; `experiments/evidence/e5-reading-v2/independent-review/E5-independent-results-review.json`; `experiments/evidence/e5-reading-v2/analysis/reproduction-receipt.json`; `receiving/reviews/experiments/new-verification/e5-parity.json` | Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator identity and three blinded scoring-agent outputs are not established. Accepted CM01.9/10, execution-slot and complete cross-corpus exclusion references remain missing. Scores do not close CM01.12. |
++ | C10 — Exact local source preservation | Verified Git bundle retains exact frozen implementation objects and documented public prerequisites | 9c212b546e4b615f462122a3b1907069e2c39d0d | `experiments/evidence/frozen-implementation-inputs.json`; `experiments/evidence/frozen-implementation-inputs.bundle` | Public connector commits have different commit identity; source equivalence does not replace exact source objects. |
++ | C11 — Hosted candidate package failure | 625 Node tests and both type gates passed; installed-consumer export inventory failed | 6801a37646df01a7be0ed1c3c1bf9652d2d407cc | `receiving-evidence/hosted-6801-attempt-1/receipt.json` | Actual run 53267250418,job 164959444084; browser qualification not reached. No failed gate recast as pass. |
++ | C12 — Local installed-consumer repair | All 9 outcomes matched after fixture expected 18 exports and exercised 2 new APIs | local 625464976f2c40cc0e51f2bc79a1b6b613ec85ca; public 2cb726ef8a58882d651c032b64a408ca42aab49c | `receiving-evidence/installed-candidate-attempt-2/distribution-manifest.json`; `receiving-evidence/installed-candidate-attempt-2/04-public-consumer.json`; `receiving-evidence/e1-independent-review/followup-verification.json` | Hosted current-head receiving remains a separate gate. |
++ | C13 — Evidence API integration | 11 Rust contracts, 18 current-producer checks; zero reviewed/trusted assertions | Pinned revisions in integration protocol | `evidence-integration/README.md`; `evidence-integration/protocol.json`; `evidence-integration/artifact-manifest.json` | Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained. Six verification records are not completion of 30 requirements. Historical producer pin remains unchanged; current producer is a separate adapter boundary. |
++ | C14 — Defined source/software/data inventory | 18 standards/reference families, 13 software entries, 13 dataset resource sets | Frozen registry files | `standards-registry.json`; `tools-registry.json`; `datasets-registry.json` | Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct. |
++ | C15 — Separate B standards/interchange development qualification | 14 source rules; 521 full-suite passes; 44 combined groups; full production types retain 685 baseline diagnostics; 7/7 numerical families, 221 cells, 1189 transmissions, maximum error 0 at 1e-12 | qualified local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; published equivalent e731a602942d7492257b2ba53e61a9fa41a38a8d; evidence 0222376fac1cb635f79a106e873492996002213a | `evidence/cm01-b-standards-interchange/final-report.md`; `receiving/b-e4-receipt-verification.json` | Development evidence, not held-out evaluation or compatible combined A/B qualification. Do not add 12 and 14 overlapping profile rules or pool the two numerical routes. |
++ | C16 — Expanded comparator preparation | 54 fictional PED assets; 52 contents; 24 topology groups; 30 slots/90 attempts planned; 260 capability cells; zero admitted holdouts; expanded execution not_run | 638fa439b3e2af54dd68bda87558e9ecea2af436 | `../../../../evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md` | Preparation is separate from the original executed E3 study; no new comparison outcome is imputed. |
++ | C17 — Fresh A receiving-source local qualification | 631 tests; both strict type checks; nine installed-package expected outcomes; 18 exports; source parity 93/93 | 7495672192d0c0c5fea158e988b7a18858b330bf | `receiving/a-current-source-qualification/summary.json`; `receiving/a-current-source-qualification/source-parity.json`; `receiving/a-hosted-native-failure-20270102.json`; `receiving/a-hosted-native-failure-20270102.log` | Actual hosted counterresult: 225 cases, 189 pass and 36 font-size assertion failures. Later assertions not reached in those cases. Local archive is not a public download; failed install/cache attempts retained. |
++ | C18 — Fresh evidence-integrity and canonical-envelope verification | 3490 matching evidence checks; 221 adapter entries; both canonical verifications exit 0; historical 0.3.2 local assets rehashed | Original evidence 08ba6a0648cd60f0b0b126b30b7183be92c7b266; D preservation 50e0cbdb1a0530d054480a71826d1701d2deb1af; canonical producer c977621e6246766c6d4c2d4f30b1fc3088dd8fb7 | `receiving/reviews/experiments/new-verification/hash-summary.json`; `receiving/reviews/adapter/review-results.json` | Read-time local integrity, not atomic snapshot, producer authentication, durable retention, scientific approval or actual public-download qualification. |
++ | C19 — Incoming compatible A/B candidate qualification | 664 tests; strict types; 32 exports; nine installed outcomes; unchanged seven-family/221-cell E4 replay; D 102 source/127 artifact/89 archive binding checks | da2760e8381bcb409c442703941c242c178e1768; qualification c1293567f892f92efb4ebe8780d09771c0a41a7f | `continuation-20270102/current-qualification/qualification-summary.json`; `receiving/incoming-pr397-audit.json`; `continuation-20270102/current-qualification/integration-review-closure.json`; `receiving/incoming-pr397-followup.json` | Not merged. Observed incoming tree omits 153 C paths; source preservation/current-head and broad study gates remain open. Replayed development families are not a new cohort. |
++ | C20 — Historical beta actual public distribution | Published 0.3.2 prerelease, three matching API asset digests, workflow 53272847839 completed successfully including public-download installed consumer; independent anonymous-download audit and nine consumer outcomes passed; D verified 155 retained bindings | source 4531d71676ba3725297b7332cdabbc31e09f7857; automation 4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3 | `receiving/live-release-20270102.json`; `continuation-20270102/public-beta-verification/POSTPUBLICATION_AUDIT.json`; `continuation-20270102/public-beta-verification/CM01_Public_Beta_Independent_Verification_2027-01-02.zip`; `receiving/public-beta-receipt-verification.json` | D audited the separately executed download/consumer evidence and retained both cache failures. Platform immutable=false; later candidate, npm, submission and clinical states remain separate. |
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+diff --cc conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Journal_assessment.md
+index 024c5344,6172b787..00000000
+--- a/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Journal_assessment.md
++++ b/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Journal_assessment.md
+@@@ -1,66 -1,29 +1,70 @@@
+  # Journal assessment and submission disposition
+  
+- Assessed 2 January 2027. This is a journal selection and preparation decision, not a submission, acceptance, fee approval or a claim that an editor has reviewed the programme.
++ Assessed 2 January 2027, Australia/Brisbane. This is the single programme's journal preparation record. No journal submission, preprint publication, fee approval or editorial acceptance is claimed.
+  
+- ## Recommended initial destination
++ ## Provisional destination
+  
+- **BMC Bioinformatics is the strongest initial fit for the consolidated methods/software paper.** Its published scope includes software, computational methods and biological-data visualization. The manuscript's most defensible contribution is the combination of a versioned pedigree contract, explicit semantic loss accounting and reproducible computational evaluation. The five experiments belong in one paper. The synthetic-only design, small comparator inventory and absence of human/clinical validation should be explicit in a cover letter or presubmission enquiry. Fit is an editorial judgment; the scope statement does not establish likely acceptance.
++ **BMC Bioinformatics remains the provisional destination.** Its official aims and scope include computational methods, software and biological-data visualisation. That scope is consistent with a methods/software contribution built around explicit pedigree assertions, reproducible synthetic experiments and source-preserving interchange. Fit is an editorial judgement, not an acceptance prediction. The synthetic-only design and lack of clinical or human-reader validation must remain visible.
+  
+- The current draft has a structured abstract, Background, Implementation, Methods, Results, Discussion, Conclusions and declarations, with the complete reproducibility material in supplements. It uses numbered references and makes source/evidence identities explicit. Current article-type details must be reconfirmed at submission; the earlier software-article URL redirects, so no obsolete word limit is asserted. Final author details, affiliations, funding, competing interests, contribution statements and responsibility for the AI-assisted text require Dylan's verification. No charge is authorised or assumed to be covered by an institutional agreement.
++ The manuscript has a structured abstract, Background, Implementation, Methods, Results, Discussion, Conclusions, declarations and numbered references. It integrates bounded observations across E1–E5, including failures and unsupported outcomes. The original manuscript is preserved at `50e0cbdb1a0530d054480a71826d1701d2deb1af`; the current revision corrects receiving and role-provenance overclaims in that same paper.
+  
+- ## Alternatives and policy constraints
++ ## Current source verification
+  
+++<<<<<<< HEAD
+ +| Journal | Fit for this work | Disposition |
+ +| --- | --- | --- |
+ +| BMC Bioinformatics | Integrated computational-method/software contribution and visualization; evidence and limitations fit a methods-focused paper | Preferred initial destination, subject to editorial assessment and final author verification |
+ +| SoftwareX | Publicly available, reusable software is central; a concise software article would be a plausible alternative | Requires its mandatory template and a substantive condensation to the published 4,000-word limit; current full manuscript is not falsely labelled SoftwareX-formatted |
+ +| Journal of Biomedical Informatics | Knowledge representation and generalizable biomedical methods fit its scope; it expects state-of-the-art comparison and clinical problem motivation | More ambitious than the current narrow synthetic evaluation; strengthen the comparative/generalizable contribution before choosing it |
+ +| Journal of Community Genetics | Community, primary-care/public-health and social/ethical/economic applications are central to its scope | Weaker fit for the present synthetic engineering programme, which does not measure community implementation, clinician use or access/equity outcomes |
+ +| Bioinformatics Advances | Relevant computational domain, but its guidance expects real biological data except justified synthetic cases | Not recommended for the present draft: the checked guidance also prohibits papers drafted from LLM prompts, while permitting appropriately disclosed code/research uses |
+ +| Bioinformatics | Potential computational readership | The checked LLM manuscript-generation restriction likewise conflicts with the preparation method of this draft |
+++=======
++ The official aims-and-scope page was read on 2 January 2027. The official submission-guidelines endpoint returned a navigation shell without article-type details. The older software-article endpoint redirects. Exact current article category, length, figure limits, template and required submission forms have therefore **not** been verified. No obsolete limit is asserted. Recheck the journal's live author instructions when preparing the final submission files.
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+  
+- The AI disclosure is substantive: agents assisted with implementation, testing, source review, writing and editing, and separate fresh sessions were the E5 computational readers. They are not authors and do not provide human review or clinical approval. Springer Nature guidance places responsibility with the human authors and requires transparent reporting of substantive AI use. The draft makes those roles explicit. A light human edit should not be represented as resolving a different journal's prohibition on the original drafting method.
++ Springer Nature's AI guidance treats AI tools as tools rather than authors and assigns responsibility to the human authors. Substantive AI use must be disclosed. This manuscript explicitly separates implementation/document assistance from the three computational E5 reader sessions, records unavailable model settings as unavailable, and attributes no human clinical review to agents.
+  
+- ## Concrete submission package
++ ## Concrete remaining submission gates
+  
+- The package contains one consolidated manuscript, standards/software/dataset comparison tables, a claim-to-evidence map, the normative machine-readable profile, source-object bundle, raw outputs and failures, frozen protocols, the three unedited reader responses, primary analysis, separate adjudication and the release/readiness report. Figure sources are reproducible. No protected publisher figure plate, patient pedigree or fabricated author approval is included.
++ The full CM01.9–12 acceptance record remains incomplete. Resolve or explicitly delimit the missing computational experiments, role/admission evidence, combined source qualification and public artifact receipt before representing the programme as complete. Complete author review of claims, references and final evidence; confirm the author list, affiliations, corresponding details, contributions, funding and competing interests; verify current journal format and data/code access; and obtain a separate decision on actual submission and any charge. No new ethics application, recruited participant or paid provider is introduced to satisfy a journal preference. No ethics exemption or approval number is invented.
+  
+- Before submission, Dylan should verify the scientific claims and references; confirm the final author list and declarations; decide whether the outstanding 1.0 scope gaps affect the intended article framing; and approve the selected journal and any charge. These are concrete author/submission decisions, not missing computational experiments.
++ The package already contains one manuscript, one supplement, standards/software/dataset tables, a machine-readable claim map, frozen original evidence, exact source objects, failure records and receiving decisions. Author-review readiness is distinct from scientific acceptance, release readiness and submission readiness.
+  
+- ## Primary sources checked
++ ## Official sources
+  
+  - BMC Bioinformatics aims and scope: https://link.springer.com/journal/12859/aims-and-scope
+  - BMC Bioinformatics submission guidelines: https://link.springer.com/journal/12859/submission-guidelines
+- - SoftwareX guide for authors, including mandatory format and 4,000-word limit: https://www.sciencedirect.com/journal/softwarex/publish/guide-for-authors
+- - Journal of Community Genetics aims and scope: https://link.springer.com/journal/12687/aims-and-scope
+- - Bioinformatics Advances author guidance: https://academic.oup.com/bioinformaticsadvances/pages/author-guidelines
+- - Bioinformatics author guidance: https://academic.oup.com/bioinformatics/pages/instructions_for_authors
+- - Springer Nature guidance on AI in publishing: https://group.springernature.com/gp/group/guidance-for-researchers-on-use-of-ai-in-publishing/27826144
++ - Springer Nature researcher guidance on AI: https://group.springernature.com/gp/group/guidance-for-researchers-on-use-of-ai-in-publishing/27826144
+  
+++<<<<<<< HEAD
+ +The assessment concerns the checked policy snapshot; journal policies and fees must be checked again at the actual submission date.
+ +
+ +
+ +## Receiving source-policy refresh, 2 January 2027
+ +
+ +The BMC Bioinformatics scope, SoftwareX author guide, Journal of Community
+ +Genetics scope and Bioinformatics Advances guidance were checked again at their
+ +primary publisher pages. They support the dispositions above. SoftwareX still
+ +requires its journal template and a 4,000-word manuscript. Its guidance permits
+ +disclosed AI support under human responsibility and oversight. Bioinformatics
+ +Advances requires real biological comparisons except rare justified synthetic
+ +cases and separately prohibits drafting a paper from LLM prompts; its allowance
+ +for research/code uses does not remove that manuscript-preparation restriction.
+ +
+ +The Journal of Biomedical Informatics scope additionally emphasizes a novel,
+ +generalizable method, comparison with current approaches and healthcare-domain
+ +involvement: https://www.sciencedirect.com/journal/journal-of-biomedical-informatics/about/aims-and-scope.
+ +These are scope judgments, not predictions of editorial acceptance. No charge
+ +or submission has been approved or incurred.
+ +
+ +The BMC submission-guidelines retrieval in this refresh returned navigation
+ +without article-type details, so no new word limit is asserted. An attempted
+ +JAMIA instructions retrieval failed; no journal decision relies on it.
+ +Bioinformatics' separate policy was not freshly rechecked here; its row above
+ +retains the earlier documented snapshot and must be verified before selection.
+ +The actual manuscript remains author-review material until declarations,
+ +references, final receiving evidence and submission decisions are confirmed.
+++=======
++ Historical alternative-journal assessments remain in Git history; they are not reasserted as current policy in this revision.
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+diff --cc conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md
+index 1ba6693d,705055ed..00000000
+--- a/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md
++++ b/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md
+@@@ -1,25 -1,16 +1,29 @@@
+  # Standards-traceable pedigree diagrams in Mermaid: specification, interoperability and computational interpretation
+  
+- **Author-review manuscript, 2 January 2027.** One consolidated report of E1–E5. Target journal: BMC Bioinformatics, subject to author approval and editorial assessment. Proposed author: Dylan A. Mordaunt, ORCID 0000-0002-9775-0603. Final affiliations, corresponding address, funding, competing-interest statement and authorship contributions require author confirmation. No journal submission has been made.
++ **Author-review manuscript, receiving revision D, 2 January 2027.** One consolidated report of bounded E1–E5 observations. Full programme acceptance remains open; this draft is not a completed held-out benchmark or submission-ready release claim. Target journal: BMC Bioinformatics, subject to author approval and editorial assessment. Proposed author: Dylan A. Mordaunt, ORCID 0000-0002-9775-0603. Final affiliations, corresponding address, funding, competing-interest statement and authorship contributions require author confirmation. No journal submission has been made.
+  
+ +**Receiving reconciliation:** Historical experiments below remain bound to their
+ +recorded inputs. The candidate receiving design selects the 14-rule
+ +`nsgc-2025corr-source-assertions` revision 1 contract and keeps two explicitly
+ +different analytical profiles. A separate standards/interchange development
+ +cohort is reported alongside the original E1–E5 programme. These revisions do
+ +not turn predecessor tests, a local draft or planned experiments into
+ +combined-source qualification. The final receiving commit, hosted outcomes and
+ +public release must be inserted from verified receipts before submission.
+ +
+  ## Abstract
+  
+  **Background:** Clinical pedigrees combine family relationships, clinical observations and a visual notation that changes over time. A diagram can preserve its supplied data while conflicting with a notation convention, and a visually plausible pedigree can lose meaning during exchange. We developed and evaluated an optional Mermaid clinical pedigree plugin that separates these concerns.
+  
+- **Methods:** A versioned application profile distinguishes semantics, notation, syntax, layout and presentation, retaining canonical schema 0.3.0. Five linked synthetic experiments examined bounded standards assertions, generated and mutation testing, software comparison, analytical/interchange fidelity and blinded machine interpretation. Protocols, case assignments, literal answers and analysis methods were frozen before their corresponding evaluations; amendments and unsuccessful attempts were retained. A 12-family comparison used pinned pypedigree and ped_draw implementations. Analytical projections were checked against hand-derived expectations using actual pinned kinship2 functions in R. Three fresh sessions from the same exposed model family read eight newly authored families in counterbalanced image-only, image-plus-reading and canonical-text conditions.
++ **Methods:** A versioned application profile distinguishes semantics, notation, syntax, layout and presentation, retaining canonical schema 0.3.0. Five linked experiment streams examined bounded standards assertions, generated and mutation testing, software comparison, analytical/interchange fidelity and machine interpretation. Their source-specific observations are distinguished from outstanding prospective programme requirements. Protocols, case assignments, literal answers and analysis methods were frozen before their corresponding evaluations; amendments and unsuccessful attempts were retained. A comparison of 12 designed cases used pinned pypedigree and ped_draw implementations. Analytical projections were checked against hand-derived expectations using actual pinned kinship2 functions in R. Three fresh sessions from the same exposed model family read eight newly authored families in counterbalanced image-only, image-plus-reading and canonical-text conditions.
+  
+++<<<<<<< HEAD
+ +**Results:** The historical integrated scientific input passed 625 Node tests, with 99.82% line, 97.61% branch and 99.17% function coverage. All 14 selected production mutations were detected after passing unmodified baselines. The plugin and pypedigree passed their declared checks for all 12 comparison families; ped_draw passed eight, with three check failures and one timeout case. A rendered-edge endpoint was available only for ped_draw, limiting graphical comparison. The historical integrated scientific input passed 86 projection/identity checks and 48 numerical checks across five supported analytical cases; an unknown-sex monozygotic case remained unsupported. A separate complete-parent development profile matched 221 kinship cells across seven synthetic families using an unchanged installed CRAN reference and 1,189 enumerated transmission configurations. Each interpretation condition returned 26/26 correct choices and zero critical misreads among 17 critical exposures. These dependent, ceiling-limited machine observations do not establish equivalence or human usability.
+++=======
++ **Results:** The integrated candidate passed 625 Node tests, with 99.82% line, 97.61% branch and 99.17% function coverage. All 14 selected production mutations were detected after passing unmodified baselines. The plugin and pypedigree passed their declared checks for all 12 comparison families; ped_draw passed eight, with three check failures and one timeout case. A rendered-edge endpoint was available only for ped_draw, limiting graphical comparison. The integrated candidate passed 86 projection/identity checks and 48 numerical checks across five supported analytical cases; an unknown-sex monozygotic case remained unsupported. A separate development candidate matched 221 ordered kinship cells across seven families against an independently enumerated oracle and an installed kinship2 release. Each interpretation condition returned 26/26 correct choices and zero critical misreads among 17 critical exposures; adjudicator identity and full admission requirements remained unestablished. These dependent, ceiling-limited machine observations do not establish equivalence or human usability.
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+  
+- **Conclusions:** Versioned, nondestructive conformance diagnostics and explicit loss accounting can make a pedigree renderer's guarantees reviewable. The resulting software and evidence support a bounded research beta, not complete NSGC certification or clinical validation. Remaining limitations include legal/guardian semantics, large-diagram readability, broader host and assistive-technology assessment, and owner clinical assessment.
++ **Conclusions:** Versioned, nondestructive conformance diagnostics and explicit loss accounting can make a pedigree renderer's guarantees reviewable. The results support bounded technical observations and preparation of a research beta. Current-head receiving and complete prospective evaluation of the 0.4 candidate remain open. A separately frozen historical 0.3.2 beta was distributed and passed its public-download workflow; that evidence does not certify this later candidate, NSGC conformity or clinical validity. Remaining limitations include legal/guardian semantics, large-diagram readability, broader host and assistive-technology assessment, and owner clinical assessment.
+  
+  **Keywords:** pedigree; clinical genetics; Mermaid; interoperability; software verification; synthetic evaluation; family history; reproducibility
+  
+@@@ -41,13 -32,15 +45,15 @@@ The implementation retains a versioned 
+  
+  The specification separates five layers. Clinical semantics records what was supplied, without asserting its truth. Notation describes source-derived symbol expectations. Syntax controls admitted JSON and `pedigree-beta` statements. Layout governs deterministic generation, ordering and routed relationships. Presentation covers native host measurement, identifiers, fonts, themes, exports and accessibility. A result at one layer cannot certify the others.
+  
+ -Two public profiles make this separation executable. `source-preserving-canonical-v1` checks the structural/domain contract and operation-specific admission without changing source records. `nsgc-2025corr-assertions-v1` adds bounded notation assertions. It always reports rendered geometry as unassessed by that source-only operation, so a structurally valid record does not become a claim of complete NSGC conformity.
+ +The original scientific input exposed `source-preserving-canonical-v1` and `nsgc-2025corr-assertions-v1`. The receiving candidate deliberately supersedes those unreleased conformance identifiers with one source-assertion profile, `nsgc-2025corr-source-assertions` revision 1; structural validity remains available through the canonical validator. Current diagnostics require export admission because they disclose source values. Invalid canonical input is rejected before notation assessment. Rendered geometry and clinical truth remain unassessed by this operation. Historical report identities are preserved rather than relabelled as the new profile.
+  
+ -The machine-readable profile defines 12 atomic rules, a small terminology dictionary and seven result states: conformant, partial, unsupported, ambiguous, inapplicable, violation and not-assessed. Each diagnostic carries the profile revision, requirement identifier, source locator, record path, expected and observed values, severity, reason and loss action. This dictionary documents implemented meanings; it is not presented as a new formal ontology. External ontological axioms are not silently imported as closed-record validation rules.
+ +The original machine-readable profile defines 12 rules and a small terminology dictionary; the selected receiving contract defines 14 rules: ten NSGC-linked, one draft GA4GH-linked and three project rules. Both distinguish conformant, partial, unsupported, ambiguous, inapplicable, violation and not-assessed. The current report separates rule and programme requirement identifiers and binds each diagnostic to profile revision, exact source locator, record path, expected and observed values, severity, reason and preservation action. Diagnostic counts can repeat a rule across records and are not nomenclature-coverage denominators. The terminology documents bounded implemented meanings and is not a new formal ontology. External ontological axioms are not silently imported as closed-record validation rules.
+  
++ A separately delivered standards/interchange candidate, B at `0222376fac1cb635f79a106e873492996002213a`, defines 14 rules under the distinct `nsgc-2025corr-source-assertions` revision-1 profile. Ten bind NSGC material, one a GA4GH source and three project constraints. Its report shape, admission operation and analytical assumptions differ from A. The two rule counts overlap and cannot be added as 26 independent requirements. The current D evidence branch retains A's 18-export runtime. A later compatibility candidate in PR #397 explicitly selects B's source profile for the unreleased 0.4 conformance API, while retaining both analytical APIs. This deliberately changes the new conformance report shape and uses export admission because reports disclose source values; old profiles are not silently aliased. The qualified 0.3.2 beta and canonical schema remain unchanged. D records this transition in the revision-2 receiving contract; its protected receipt and exact source-locator reconciliation remain open.
++ 
+  ### Preserving distinctions and declaring deviations
+  
+ -Supplied identity information, assigned sex, display symbols and genetic contribution remain separate. A symbol conflicting with the selected notation profile is retained and diagnosed, rather than overwritten. The project intentionally does not infer sex/gender alignment from the contextual assumptions discussed for some children, pregnancies or relatives in the 2022 resource. Free-text values outside the assessor's bounded identity vocabulary remain preserved and unassessed.
+ +Supplied identity information, assigned sex, display symbols and genetic contribution remain separate. A symbol conflicting with the selected notation profile is retained and diagnosed, rather than overwritten. The project intentionally does not infer sex/gender alignment from the contextual assumptions discussed for some children, pregnancies or relatives in the 2022 resource. Free-text values outside the assessor's bounded identity vocabulary remain preserved; the current assertion profile marks them ambiguous. Special pregnancy-outcome glyphs are assessed separately from the ordinary-symbol gender comparison.
+  
+  Proband and consultand are independent roles. A proband-premise check requires an explicitly selected clinical condition; missing or uncertain information cannot be treated as global unaffectedness. Carrier status remains distinct from manifestation. Gestational-carrier and donor markings require explicit assertions, reflecting the 2025 correction [3]. Typed social, foster and adoptive relations do not silently become genetic edges. Alternative parentage remains represented as uncertain, source-linked hypotheses until a caller explicitly selects or excludes a hypothesis for analysis.
+  
+@@@ -67,8 -60,10 +73,10 @@@ Exports can contain more information th
+  
+  The programme was registered in Conductor Track 18 as CM01.7–CM01.14, with 30 project requirements and one eventual publication. The previously qualified beta is implementation 0.3.2 at commit `4531d71676ba3725297b7332cdabbc31e09f7857`. Its historical 477 Node tests, 183 hosted browser cases, 116 contract checks and 24 native SVGs remain historical evidence; the counts are not pooled with later runs.
+  
+ -The main integrated scientific input is local commit `5b1849dd56059c9b2ac2d155174824d413445c43`, with amended generated-test oracles at `9c212b546e4b615f462122a3b1907069e2c39d0d`. The production source is identical between those revisions. Public connector commit `6801a37646df01a7be0ed1c3c1bf9652d2d407cc` supplies the corresponding candidate tree. A verified Git bundle preserves the exact local implementation objects because connector commits have different author/time identities. The supplementary manifests distinguish experimental input, method, public candidate and eventual receiving identities.
+ +The main integrated scientific input is local commit `5b1849dd56059c9b2ac2d155174824d413445c43`, with amended generated-test oracles at `9c212b546e4b615f462122a3b1907069e2c39d0d`. The production source is identical between those revisions. Public connector commit `6801a37646df01a7be0ed1c3c1bf9652d2d407cc` supplies the corresponding candidate tree. A verified Git bundle preserves the exact local implementation objects because connector commits have different author/time identities. The supplementary manifests distinguish experimental input, method, public candidate and eventual receiving identities. Separately qualified lane B input `4f3fce928d781fa1d149ade8c2517d48353d1e0e` maps to public commit `e731a602942d7492257b2ba53e61a9fa41a38a8d` with identical tree `fdc58ed34cc439d7dc172a3f7f38d5f9948d6306`. Its results are reported as a distinct development cohort, not pooled with the original integrated tests. Rehashing retained files during receiving verifies integrity but is not an experimental rerun.
+  
++ The D preservation commit `50e0cbdb1a0530d054480a71826d1701d2deb1af` receives 723 additional paths with their original Git blob identities from local consolidated snapshot `08ba6a0648cd60f0b0b126b30b7183be92c7b266`. A's current receiving candidate is `7495672192d0c0c5fea158e988b7a18858b330bf`; B is `0222376fac1cb635f79a106e873492996002213a`; C's preparation and late-result reconciliation is `638fa439b3e2af54dd68bda87558e9ecea2af436`. Publication of these evidence objects does not make their production branches merged or transfer older test results to a changed source.
++ 
+  Frozen protocols specify cases, endpoints, expected answers, timing limits, sampling and classification before each relevant execution. Corrections after failed preparation or independent review are separate, versioned amendments; original evidence is retained. Automated verification, engineering review, machine-reader observations and any owner clinical assessment are distinct evidence classes. No recruited human cohort or patient dataset was used.
+  
+  ### E1: standards and software inventory
+@@@ -103,39 -102,7 +115,43 @@@ Six canonical analytical fixtures were 
+  
+  A separate five-subject synthetic fixture links five samples, two artificial variants, ten unphased genotypes, phenotype identifiers, an artificial assembly and provenance. The canonical record and explicit sidecar are tested for exact round trips. Six-column categorical FAM and the Phenopackets v2 Pedigree component are assessed only for their representable subset, with explicit loss reports. Full genotype-bearing PED/MAP, whole Phenopackets, FHIR and GEDCOM support are not inferred from those adapters. A numerical counterexample tests whether a pairwise relationship matrix uniquely determines a source relationship.
+  
+++<<<<<<< HEAD
+ +### E4 extension: distinct complete-parent development cohort
+ +
+ +The separate `explicit-diploid-autosomal-v1` revision 1 profile requires diploid
+ +autosomal inheritance and unrelated non-inbred founders, and abstains when a
+ +nonfounder lacks two represented nuclear parents. It rejects MZ founders that
+ +contradict the unrelated-founder assumption. The receiving candidate exposes
+ +this model as `projectPedigreeForKinship2`, while `projectPedigreeAnalysis`
+ +retains the different `autosomal-dag-v1` model above. Historical B code used
+ +the former function name in its own tree; exact source identities resolve that
+ +name overlap. No score or graph from the two assumption profiles is treated as
+ +interchangeable.
+ +
+ +Seven original synthetic development families were passed through the strict
+ +production projection, a request-bound external R adapter and the returned
+ +result validator. An independent exhaustive oracle enumerated inheritance
+ +transmissions. The numerical engine was a fresh unchanged installation of CRAN
+ +kinship2 1.9.6.2, archive SHA-256
+ +`85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e`.
+ +The loaded installation path and 40 installed-file hashes were recorded. The
+ +unchanged development package at `4fd94a14fd334a375788974d8cee6e5b86c923fb`
+ +failed installation; this does not contradict the original cohort's use of
+ +selected sourced functions from that revision. Both outcomes remain retained.
+ +The tolerance was fixed at `1e-12`.
+ +
+ +Named categorical/quantitative FAM and strict-string/compatible-enum
+ +Phenopackets component profiles were assessed with canonical sidecars and
+ +explicit losses. The qualified Phenopackets schema pin was 2.0.0 at
+ +`dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae`; an unresolved registry entry for
+ +2.0.2 was not treated as qualified. A separate artificial trio carried three
+ +samples, one variant and three calls with an explicit artificial assembly.
+ +The GEDCOM helper assessed an already-parsed synthetic assertion record; it
+ +was not a general GEDCOM importer. All seven numerical families remain exposed
+ +development material and are excluded from a subsequent held-out cohort.
+++=======
++ Candidate B supplies an additional, separately qualified numerical route. It requires complete two-parent-or-founder records, explicit diploid-autosomal and unrelated-noninbred-founder assumptions, explicit monozygotic sharing, and an identified parentage scenario. Its independent oracle enumerates founder-allele transmissions rather than reproducing production recurrence. Seven development families contain 1, 3, 4, 5, 9, 5 and 8 persons, giving 221 ordered matrix cells and 1,189 enumerated transmission configurations. A fresh, unchanged CRAN kinship2 1.9.6.2 installation is bound by archive SHA-256 `85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e` and 40 installed-file hashes. This is distinct from the earlier development-source function evaluation: the registered development source failed complete installation at `R/alignped4.R:139` and was not patched. B's separate three-person, three-sample, one-variant artificial example tests four linkage counterexamples and two segregation cases. Both examples are development material, excluded from future held-out scoring.
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+  
+  ### E5: blinded machine interpretation
+  
+@@@ -145,10 -112,12 +161,12 @@@ Three fresh agent sessions with no inhe
+  
+  Native SVGs were preserved. The graphical stimulus removes specified reading/nonvisual metadata, crops using the actual native reading-group boundary, rasterises at 1,800-pixel width and strips PNG textual/EXIF metadata without changing image data. An initial crop-method defect was corrected before preparation. Two successful preparations produced byte-identical final PNGs, text and canonical records. The final freeze binds 111 prepared files, the exact source, prompts, allocation and method. A separate reviewer checked preparation and representative images before reader admission.
+  
+- All three original responses were frozen before scoring. The unchanged scorer classifies every planned slot as correct, incorrect, abstained, missing, invalid or unsupported input. Critical misreads are submitted incorrect, non-abstaining choices on critical items. Primary outcomes are descriptive counts, family-level scores and paired differences; dependent questions and same-family model sessions are not treated as independent human observations. Separate adjudication follows the primary freeze and cannot overwrite the original denominator.
++ All three original responses were frozen before scoring. The unchanged scorer classifies every planned slot as correct, incorrect, abstained, missing, invalid or unsupported input. Critical misreads are submitted incorrect, non-abstaining choices on critical items. Primary outcomes are descriptive counts, family-level scores and paired differences; dependent questions and same-family model sessions are not treated as independent human observations. An adjudication record follows the primary freeze and cannot overwrite the original denominator. The retained record does not identify a distinct adjudicator session or model. Three reader responses and a deterministic scorer do not, by themselves, establish the programme's separate three-blinded-scoring-submission requirement.
+  
+ -Readers reported the exposed model label GPT-6 Astra Pro. Provider, model revision, temperature and reasoning configuration were not exposed and remain unavailable/null; all confidence fields are null. Image use is supported by matching individual and session-final attestations for 16 image-case exposures. The coordinator could not export an independent raw image-tool call transcript. That provenance limitation is retained rather than filled with invented call identifiers.
+ +Readers reported the exposed model label GPT-6 Astra Pro. Provider, model revision, temperature and reasoning configuration were not exposed and remain unavailable/null; all confidence fields are null. Image use is supported by matching individual and session-final attestations for 16 image-case exposures. The coordinator could not export an independent raw image-tool call transcript. That provenance limitation is retained rather than filled with invented call identifiers. The retained adjudication artifact does not identify a distinct adjudicator model/session. Admission was not bound to a recovered full cross-corpus/template-lineage exclusion audit or to accepted combined CM01.9/CM01.10 receiving gates. These limitations prevent retrospective treatment as a new fully receiving-qualified held-out cohort, while leaving the actual recorded responses intact.
+  
++ The study admission does not bind accepted CM01.9/CM01.10 receipts or C's execution-slot allocation. Full cross-corpus lineage exclusion against E3 and the CM01.9 generators has not been established; this is missing separation evidence, not a demonstrated duplicate. The observed scores remain reportable, but these gaps prevent full PM-R01/PM-R02 and CM01.12 acceptance. We do not retrospectively assign an adjudicator identity, turn a later audit into pre-execution blinding, or replace the original reader responses.
++ 
+  ## Results
+  
+  ### Conformance and implementation qualification
+@@@ -173,16 -142,19 +191,24 @@@ The ped_draw result includes its additi
+  
+  For the original comparison's six common families, medians of family-median cold pipeline times were 0.268 seconds for the 0.3.2 plugin at `420e989666e28370d2a694aef4072bb82345a821`, 0.281 for pypedigree and 0.163 for ped_draw. The corresponding largest observed single-process RSS values were 55,236, 18,164 and 9,984 KiB. These include adapter/startup work; ped_draw invokes separate Python and Graphviz processes, and the recorded RSS is their largest individual value. The later 0.4.0 applicability rerun has its own retained timings and is not substituted into this original comparison. Cross-tool speed or total-memory superiority is not inferred.
+  
+ -### Interoperability and numerical fidelity
+ +### Original interoperability and numerical fidelity
+  
+ -The integrated candidate passed **86 projection and identity checks**: 54 original projection checks, two aggregate-identity rejections and 30 sidecar/interchange checks. Five supported analytical cases passed **48/48 actual R checks**; the sixth remained unsupported. An earlier candidate admitted an aggregate sibling glyph as one analytical individual. Independent review found the defect, the implementation was repaired, and a corrected valid-canonical sibling fixture reached the intended analytical rejection. The first added fixture had been rejected earlier by a different canonical invariant; that failed experiment remains recorded.
+ +The historical integrated scientific input passed **86 projection and identity checks**: 54 original projection checks, two aggregate-identity rejections and 30 sidecar/interchange checks. Five supported analytical cases passed **48/48 actual R checks**; the sixth remained unsupported. An earlier candidate admitted an aggregate sibling glyph as one analytical individual. Independent review found the defect, the implementation was repaired, and a corrected valid-canonical sibling fixture reached the intended analytical rejection. The first added fixture had been rejected earlier by a different canonical invariant; that failed experiment remains recorded.
+  
++ The separate B route matched all **7/7 families and 221/221 ordered kinship cells**, with maximum absolute error **0** at tolerance **1e-12**; its additive relationship and inbreeding checks also matched. Its complete local suite passed **521 tests**, but the broad production type check retained **685 diagnostics**, equal to its older baseline. Zero diagnostics in its three new modules did not close that broader failure. B's 44 notation/analysis/interchange groups are not an E1-only denominator. Its unmodified public package had 16 exports; the separately tested handoff patch had 31. The retained applicability check against A at `2cb726ef8a58882d651c032b64a408ca42aab49c` failed. A's source-specific inventory has 18 exports. A later combined candidate, qualified at `c1293567f892f92efb4ebe8780d09771c0a41a7f` and transported as PR #397 head `da2760e8381bcb409c442703941c242c178e1768`, has 32 exports and passes strict production and public types, 664 Node tests and nine installed-package outcomes. Coverage is 99.84% lines, 96.95% branches and 98.86% functions against the unchanged floors. The same seven development families were replayed against unchanged kinship2 1.9.6.2 with all 221 cells matching at 1e-12 and maximum error zero; this is source applicability, not an independent new cohort. D matched all 102 package-source files to the declared qualified source, checked 127 receipt/installed-member bindings and 89 E4 archive bindings, and independently recounted the 221 recorded cells. The candidate retains its failed 192 MiB heap-limit run; the complete suite passed with 512 MiB and one worker. Its current-head hosted gates and evidence-preserving receipt remain open. The observed tree omitted 153 C preparation paths, which D retained and required to be restored before receiving.
++ 
+  | Representation | Implemented or evaluated scope | Preservation and limitation |
+  | --- | --- | --- |
+  | Canonical JSON and text syntax | Existing versioned clinical model | Exact representable source round trips; no unsupported legal-kind alias |
+  | Categorical FAM | Six-column reduced family table | Represented identities/fields round-trip; losses require acknowledgement |
+++<<<<<<< HEAD
+ +| Genotype-bearing PED/MAP or quantitative FAM | Outside the original E4 adapter scope | PED/MAP remains unsupported; quantitative FAM is assessed separately in the later development cohort below |
+ +| Phenopackets v2 Pedigree | Reduced Pedigree component only | Explicit enum/identity mappings and loss ledger; no whole-Phenopacket claim |
+++=======
++ | Genotype-bearing PED/MAP | Outside the received adapter scope | Explicit rejection; no complete PED claim |
++ | Quantitative FAM | Separate B named-profile candidate; not A legacy support | Explicit measurement, unit, missingness and provenance sidecars; receiving unresolved |
++ | Phenopackets Pedigree component | A reduced component; B explicitly pins 2.0.0 at `dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae` | Explicit enum/identity mappings and loss ledger; the registry's proposed 2.0.2 entry is not executed 2.0.2 conformance |
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+  | FHIR FamilyMemberHistory / draft pedigree IG | Versioned mapping assessment | No runtime adapter without an agreed receiving use case/profile |
+  | GEDCOM / GEDCOM X | Semantic assessment | No genetic inference from BIRTH, HUSB/WIFE or a family association |
+  
+@@@ -251,9 -194,9 +279,13 @@@ The machine-reading result has a stron
+  
+  Clinical applicability remains conditional. The software can support explicit, source-linked clinical pedigree representations, but it does not establish the truth of the supplied relationships, diagnoses or identities. Large pedigrees expose a practical gap between finite output and readable presentation. Human assistive-technology use, clinician interpretation, physical print workflows, clinical deployment governance and owner assessment were not evaluated. No benefit to patients, equity, clinical decisions or service outcomes is inferred.
+  
+ -The software landscape also limits broad novelty or superiority claims. The inventory includes browser editors, R plotting/analysis systems, text converters and genealogy applications with overlapping features and different code lineages. Only two visual comparators and a bounded numerical reference were executed. Licences and fixture rights were treated separately; no copied GPL implementation was incorporated into the Apache-licensed production package. A future comparison should preserve those distinctions rather than treating every public screenshot as a licensed clinical gold standard.
+ +The software landscape also limits broad novelty or superiority claims. The inventory includes browser editors, R plotting/analysis systems, text converters and genealogy applications with overlapping features and different code lineages. Only two visual comparators and the separately identified bounded numerical reference executions were completed. Later PR #392 prepares four priority comparators, 30 common case/tool slots with 90 planned attempts and 260 capability cells; those new slots remain not run in this manuscript snapshot. Six new candidate families have zero admitted held-out status until their full template/lineage audit is complete. The preparation inventory's 54 fictional pypedigree PED files is a different subset from the original 47 paired resources and must not be pooled with them. Licences and fixture rights were treated separately; no copied GPL implementation was incorporated into the Apache-licensed production package. A future comparison should preserve those distinctions rather than treating every public screenshot as a licensed clinical gold standard.
+  
+++<<<<<<< HEAD
+ +The present release-readiness decision is to retain a bounded beta position. Internal work remains on the selected contract, receiving-source qualification, explicit legal/guardian scope disposition, current native resource/host/export evidence, comparative execution, E5 admission limitations and maintenance ownership. Owner clinical assessment remains separately uncompleted and cannot be supplied by agent reviews. These records do not require or authorize a new recruited human study. Upstream Mermaid acceptance is a separate product and maintainer decision. Standalone release evidence can progress while upstream capacity or human vetting remains unresolved.
+++=======
++ The present decision is to retain a bounded research-candidate position. Full programme closure remains open for the generated/stress matrix and source-specific host/resource gates, evidence-preserving protected receipt of the locally qualified A/B candidate, the expanded comparison and holdout admission, and E5 scoring/adjudication provenance. These are computational or evidence gates, not a requirement to recruit human participants or initiate a new ethics application. The present release-readiness decision is therefore to retain a bounded beta position. A stable 1.0 contract requires explicit disposition of unsupported legal/guardian semantics, the exact supported host and export scope, maintenance ownership and owner clinical assessment. Upstream Mermaid acceptance is a separate product and maintainer decision. Standalone release evidence can progress while upstream capacity or human vetting remains unresolved.
+++>>>>>>> a5a25bfcbaf8baeefa067979de33f6b45d623039
+  
+  ## Conclusions
+  

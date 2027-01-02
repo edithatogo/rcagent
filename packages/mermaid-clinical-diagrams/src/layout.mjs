@@ -79,7 +79,10 @@ function measuredLines(value, width, typography) {
       if (!token.startsWith(' ') && measured(token) <= width && measured(line + token) > width && line) {
         result.push(line); line = '';
       }
-      for (const { segment } of segmenter.segment(token)) {
+      // Printable ASCII code points are graphemes; avoid native ICU iterators for them.
+      const segments = /^[\x20-\x7e]*$/u.test(token) ? token : segmenter.segment(token);
+      for (const item of segments) {
+        const segment = typeof item === 'string' ? item : item.segment;
         if (measured(line + segment) > width && line) { result.push(line); line = ''; }
         if (measured(segment) > width) throw new RangeError('A native pedigree grapheme exceeds its text box.');
         line += segment;

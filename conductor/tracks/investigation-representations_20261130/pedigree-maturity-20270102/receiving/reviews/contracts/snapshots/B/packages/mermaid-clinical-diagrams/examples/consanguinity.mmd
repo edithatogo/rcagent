@@ -1,0 +1,31 @@
+pedigree-beta
+data synthetic
+id FAMILY_RECONNECTION
+title "[Synthetic family] — consanguineous reconnection"
+accTitle "Shared ancestors and a reported consanguineous union"
+accDescr "Original synthetic cousin relationship. The directed ancestry is acyclic and every person has one identity."
+source S1 "[Synthetic family history]"
+person G1 "[Grandparent A]" symbol=square source=S1 life=deceased
+person G2 "[Grandparent B]" symbol=circle source=S1
+person A "[Person A]" symbol=square source=S1 birthOrder=1
+person B "[Person B]" symbol=circle source=S1 birthOrder=2
+person AS "[Partner A]" symbol=circle source=S1
+person BS "[Partner B]" symbol=square source=S1
+person C "[Person C]" symbol=square source=S1 birthOrder=1
+person D "[Person D]" symbol=circle source=S1 birthOrder=1
+person E "[Child A]" symbol=diamond source=S1 birthOrder=1
+union U_G G1 G2 certainty=reported source=S1
+union U_A A AS certainty=reported source=S1
+union U_B B BS certainty=reported source=S1
+union U_CD C D certainty=reported source=S1 consanguinity=present
+parent R_G1A G1 -> A certainty=reported source=S1 union=U_G
+parent R_G2A G2 -> A certainty=reported source=S1 union=U_G
+parent R_G1B G1 -> B certainty=reported source=S1 union=U_G
+parent R_G2B G2 -> B certainty=reported source=S1 union=U_G
+parent R_AC A -> C certainty=reported source=S1 union=U_A
+parent R_ASC AS -> C certainty=reported source=S1 union=U_A
+parent R_BD B -> D certainty=reported source=S1 union=U_B
+parent R_BSD BS -> D certainty=reported source=S1 union=U_B
+parent R_CE C -> E certainty=reported source=S1 union=U_CD
+parent R_DE D -> E certainty=reported source=S1 union=U_CD
+proband E

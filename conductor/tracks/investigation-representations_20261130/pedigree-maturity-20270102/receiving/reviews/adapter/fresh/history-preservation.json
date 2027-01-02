@@ -1,0 +1,180 @@
+{
+  "observed_at": "2027-01-02T08:59:58.937218+00:00",
+  "fresh_result_comparison": [
+    {
+      "fresh": "canonical-integration-verification.json",
+      "retained": "canonical-verification.json",
+      "result_objects_equal": true,
+      "retained_sha256": "2b9f640b4700156046d2996c1111df5c9b2c2cfae6132a13d9194fd705cd50fe"
+    },
+    {
+      "fresh": "canonical-release-verification.json",
+      "retained": "release-canonical-verification.json",
+      "result_objects_equal": true,
+      "retained_sha256": "4ee2eff136ef7f06cfce102a71f4aa8bf8fbec69587cb9c6e85b9e2989e2c116"
+    }
+  ],
+  "history": {
+    "attempt-1/summary.json": {
+      "sha256": "945fd42e6febd5b89f86d12131f388cdd36e887f41706269e4bb3a0f68018ae1",
+      "record": {
+        "status": "passed",
+        "started_at": "2027-01-02T07:07:26.403373+00:00",
+        "completed_at": "2027-01-02T07:08:04.743705+00:00",
+        "run_id": "sha256:e5701f6c046f2150bf66f8544324f80e73d43b5e71869d79fb95d6b3d5b0fa40",
+        "align_revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+        "canonical_producer_revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+        "project_requirements": 30,
+        "observed_records": 6,
+        "reviewed_assertions": 0,
+        "scientific_status": "not_assessed",
+        "publication_status": "not_published",
+        "retention": "local receiving candidate; remote receipt remains external"
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "attempt-2/summary.json": {
+      "sha256": "0569ba43101c312d94834e086000a8e5863a651840ac786124aba1738f6980e4",
+      "record": {
+        "status": "passed",
+        "started_at": "2027-01-02T07:09:36.196453+00:00",
+        "completed_at": "2027-01-02T07:09:48.516717+00:00",
+        "run_id": "sha256:6dc54481ae6d647188ba2d9ad5601fa2dc0fdd277e965f809ffd3d6d43a8b8d2",
+        "release_run_id": "sha256:4c17b7c90b1161dcc191be93d39674a6f686dae1559d852b4a77e76c68055051",
+        "align_revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+        "canonical_producer_revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+        "project_requirements": 30,
+        "observed_records": 6,
+        "reviewed_assertions": 0,
+        "scientific_status": "not_assessed",
+        "publication_status": "not_published",
+        "retention": "local receiving candidate; remote receipt remains external"
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "attempt-3/summary.json": {
+      "sha256": "8c563937c2f3626760c33bd995735b577cf4008f56fba1291a50df6eb1ab8ba3",
+      "record": {
+        "status": "passed",
+        "started_at": "2027-01-02T07:10:56.871477+00:00",
+        "completed_at": "2027-01-02T07:11:03.480657+00:00",
+        "run_id": "sha256:c7a226b2d159ba24ac71c2b615cd93f94762df65834d6a267b265c24affffac0",
+        "release_run_id": "sha256:4c17b7c90b1161dcc191be93d39674a6f686dae1559d852b4a77e76c68055051",
+        "align_revision": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52",
+        "canonical_producer_revision": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+        "project_requirements": 30,
+        "observed_records": 6,
+        "reviewed_assertions": 0,
+        "scientific_status": "not_assessed",
+        "publication_status": "not_published",
+        "retention": "local receiving candidate; remote receipt remains external"
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "attempt-3/current-pin-refusal.json": {
+      "sha256": "1000d8a2c08e5514fa720c18030b3cca8dc84a828b99be373874f166bbeeb8b4",
+      "record": {
+        "command": [
+          "/tmp/json5-python3152/bin/python",
+          "/workspace/scratch/2ad9753960bb/align-evidence/tests/fixtures/evaluation/research_contracts.py",
+          "--standards-root",
+          "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+          "--source-revision",
+          "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52"
+        ],
+        "cwd": "/workspace/scratch/2ad9753960bb/align-evidence",
+        "started_at": "2027-01-02T07:10:58.479819+00:00",
+        "completed_at": "2027-01-02T07:10:58.607505+00:00",
+        "exit_code": 1,
+        "expected_exit": 1,
+        "expectation_met": true
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "attempt-3/current-pin-refusal.stdout": {
+      "sha256": "dfcc4a41975767a6537e4d81017b603f53c5ae54720019bfe13e1dc28e6ed44f",
+      "record": "Canonical research consumer fixture failed.\n",
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "attempt-3/prior-rust-extraction-failure.json": {
+      "sha256": "7c887c61277f9f838140c9c46e129d8dad3c29f4d3d3210eeb17e8342a53e560",
+      "record": {
+        "status": "failed",
+        "stage": "extract-official-components",
+        "error": "OSError: [Errno 28] No space left on device",
+        "source_volume": "/workspace",
+        "recovery": "Move task-owned temporary toolchain to /tmp; discard incomplete extracted files; verify archives again before re-extraction."
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "reviews/timeout-red/regression-receipt.json": {
+      "sha256": "7b628fe4b155c41588db6929c4ef36e571f446b72020fb0eccca0c555c499614",
+      "record": {
+        "scope": "Development regression, not a scientific or original integration rerun.",
+        "sourceSha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+        "startedAt": "2027-01-02T07:27:34.373933+00:00",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-u",
+          "-c",
+          "import sys,time; print('retained stdout', flush=True); print('retained stderr', file=sys.stderr, flush=True); time.sleep(2)"
+        ],
+        "actualTimeoutSeconds": 0.4,
+        "timeoutPropagated": true,
+        "status": "failed",
+        "errorType": "FileNotFoundError",
+        "error": "[Errno 2] No such file or directory: 'conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/reviews/timeout-red/real-timeout.stdout'",
+        "completedAt": "2027-01-02T07:27:34.790597+00:00"
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "reviews/timeout-green/regression-receipt.json": {
+      "sha256": "26e0f4f5740ce14c8be3e2de98f0f05d910133b6b7489362cf1966d039848b50",
+      "record": {
+        "scope": "Development regression, not a scientific or original integration rerun.",
+        "sourceSha256": "bcd7c8c20f06ffacfb37a8b2458cd3754cd858cbcc6a772e0ed3f6b668ea1bcc",
+        "startedAt": "2027-01-02T07:27:50.075083+00:00",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-u",
+          "-c",
+          "import sys,time; print('retained stdout', flush=True); print('retained stderr', file=sys.stderr, flush=True); time.sleep(2)"
+        ],
+        "actualTimeoutSeconds": 0.4,
+        "timeoutPropagated": true,
+        "status": "passed",
+        "checks": 9,
+        "completedAt": "2027-01-02T07:27:51.326754+00:00"
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    },
+    "reviews/review.json": {
+      "sha256": "51a9aeeeedda1d5607cc33f657f9e801897bc3c830cbf102a230a909702a648c",
+      "record": {
+        "schemaVersion": 1,
+        "scope": "Independent read-only completed-attempt review followed by authorised bounded timeout maintenance. No scientific evaluation or original attempt rerun.",
+        "reviewedHead": "d2314ef5e4fe5a422146af4e77ccf58b472c74af",
+        "previousWrapperSha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+        "maintainedWrapperSha256": "bcd7c8c20f06ffacfb37a8b2458cd3754cd858cbcc6a772e0ed3f6b668ea1bcc",
+        "immutableAttempt3WrapperSha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+        "manifestAtRead": {
+          "entries": 213,
+          "mismatches": 0,
+          "sha256": "2cce09972bf8de300c5ac52a37c85a53085825c536f954035a55485e432eb5b5"
+        },
+        "completedAttemptFindings": "No material finding against attempt-3. Actual pinned APIs execute with zero trusted reviewers or reviewed assertions; source integrity and retrospective release evidence do not grant scientific, clinical, durable-retention or publication authority.",
+        "maintenanceFinding": "TimeoutExpired previously escaped before partial stdout/stderr and a command receipt were written. The outer attempt failure alone did not preserve these details.",
+        "maintenanceChange": "Catch the actual timeout, retain available partial bytes and a timed_out receipt with unknown final exit code, then re-raise the same exception. Successful execution path unchanged.",
+        "regression": {
+          "method": "Actual subprocess prints to both streams and sleeps. Only its time budget is shortened to 0.4 seconds by the test wrapper; no timeout or stream result is mocked.",
+          "red": "timeout-red/regression-receipt.json",
+          "redObservation": "Actual timeout propagated, then expected retained stdout file was absent.",
+          "green": "timeout-green/regression-receipt.json",
+          "greenChecks": 9,
+          "originalAttemptsRerun": false
+        }
+      },
+      "interpretation": "Historical record rehashed; not rerun."
+    }
+  }
+}

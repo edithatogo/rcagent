@@ -1,0 +1,193 @@
+diff --git a/packages/mermaid-clinical-diagrams/docs/native-context.md b/packages/mermaid-clinical-diagrams/docs/native-context.md
+index ff60ba1c..8b476a3e 100644
+--- a/packages/mermaid-clinical-diagrams/docs/native-context.md
++++ b/packages/mermaid-clinical-diagrams/docs/native-context.md
+@@ -44,8 +44,13 @@ plugin reports a diagnostic and uses 14 px. Notation glyphs retain their 18 px
+ radius. Condition marks retain 10 px, status/proband marks 14 px, and inner
+ reproductive/count marks their existing bounded size. These marks inherit the
+ requested family; changing label size does not change the notation geometry.
+ 
++The proband `P` uses the `pedigree-proband-marker` text class. Ordinary text
++uses `pedigree-label`. Hosts and qualification instruments must distinguish
++these roles when checking label-size settings; the proband marker retains its
++14 px size and the requested font family and ink.
++
+ ## Presentation support
+ 
+ | Native option | Behaviour |
+ | --- | --- |
+@@ -76,13 +81,14 @@ The owned integration, layout and renderer implementations carry native API and
+ checked-writer types. The existing declaration consumer check is retained.
+ An additional strict JavaScript implementation check must include transitive
+ source; no declaration shim, ignore or scope exclusion may hide errors.
+ 
+-The native implementation check has exposed pre-existing shared parser, model,
+-admission, annotation, detector and glyph typing gaps. The parser's inferred
+-return type also does not yet satisfy the declared native model type. Those
+-shared repairs and the package/workflow command belong to the programme
+-integrator. Passing the declaration-only command does not close PM-N05.
++The initial native implementation check exposed shared parser, model, admission,
++annotation, detector and glyph typing gaps, including the parser's inferred
++return type. The integrated candidate records its repairs and complete strict
++source checks separately from that historical failure. Passing only the
++declaration-consumer command does not close PM-N05; both checks remain required
++on the receiving source.
+ 
+ CM01.9 qualification follows receipt of CM01.8's versioned notation contract.
+ These native regressions are development conformance evidence. They are not a
+ completed held-out E1/E2 programme, clinical validation or publication.
+diff --git a/packages/mermaid-clinical-diagrams/src/layout.mjs b/packages/mermaid-clinical-diagrams/src/layout.mjs
+index 939fed38..d629319e 100644
+--- a/packages/mermaid-clinical-diagrams/src/layout.mjs
++++ b/packages/mermaid-clinical-diagrams/src/layout.mjs
+@@ -78,9 +78,12 @@ function measuredLines(value, width, typography) {
+     for (const token of paragraph.match(/ \p{Mark}*|[^ ]+/gu) ?? []) {
+       if (!token.startsWith(' ') && measured(token) <= width && measured(line + token) > width && line) {
+         result.push(line); line = '';
+       }
+-      for (const { segment } of segmenter.segment(token)) {
++      // Printable ASCII code points are graphemes; avoid native ICU iterators for them.
++      const segments = /^[\x20-\x7e]*$/u.test(token) ? token : segmenter.segment(token);
++      for (const item of segments) {
++        const segment = typeof item === 'string' ? item : item.segment;
+         if (measured(line + segment) > width && line) { result.push(line); line = ''; }
+         if (measured(segment) > width) throw new RangeError('A native pedigree grapheme exceeds its text box.');
+         line += segment;
+       }
+diff --git a/packages/mermaid-clinical-diagrams/src/renderer.mjs b/packages/mermaid-clinical-diagrams/src/renderer.mjs
+index f616121f..089522ca 100644
+--- a/packages/mermaid-clinical-diagrams/src/renderer.mjs
++++ b/packages/mermaid-clinical-diagrams/src/renderer.mjs
+@@ -92,9 +92,9 @@ function arrow(w, node, palette, role, upper = false) {
+   w.open('g', { class: `pedigree-${role}`, 'data-id': node.id, 'aria-label': `${node.id}: ${role}` });
+   title(w, `${node.id}: ${role}`); path(w, [start, end], palette);
+   w.leaf('polygon', { points: [end.x, end.y, end.x - dx * 9 - dy * 4, end.y - dy * 9 + dx * 4,
+     end.x - dx * 9 + dy * 4, end.y - dy * 9 - dx * 4], fill: palette.line });
+-  if (role === 'proband') text(w, 'P', start.x - 16, start.y + 5, 20, palette, { bold: true, marker: true });
++  if (role === 'proband') text(w, 'P', start.x - 16, start.y + 5, 20, palette, { bold: true, marker: true, className: 'pedigree-proband-marker' });
+   w.close();
+ }
+ 
+ /** @param {SvgWriter} w @param {PedigreeNode} node @param {PedigreePerson} supplied @param {PedigreeDocument} document @param {Palette} palette @param {number} labelOffset */
+diff --git a/packages/mermaid-clinical-diagrams/test/browser/native-presentation.spec.mjs b/packages/mermaid-clinical-diagrams/test/browser/native-presentation.spec.mjs
+index 3f9ae3af..93189ab3 100644
+--- a/packages/mermaid-clinical-diagrams/test/browser/native-presentation.spec.mjs
++++ b/packages/mermaid-clinical-diagrams/test/browser/native-presentation.spec.mjs
+@@ -90,8 +90,14 @@ async function measure(page) {
+         const style = getComputedStyle(label);
+         fonts.add(style.fontSize); fontFamilies.add(style.fontFamily); colours.add(style.fill);
+       }
+     }
++    const probandMarkers = [...svg.querySelectorAll('.pedigree-person .pedigree-proband text')].map(marker => {
++      const style = getComputedStyle(marker); colours.add(style.fill);
++      return { personId: marker.closest('.pedigree-person').getAttribute('data-id'), text: marker.textContent,
++        className: marker.getAttribute('class'), fontSize: style.fontSize, fontFamily: style.fontFamily,
++        fontWeight: style.fontWeight };
++    });
+     const luminance = colour => {
+       const rgb = colour.match(/[\d.]+/gu).slice(0, 3).map(Number).map(value => value / 255)
+         .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+       return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+@@ -107,9 +113,9 @@ async function measure(page) {
+       for (const id of (element.getAttribute(attribute) ?? '').split(/\s+/u).filter(Boolean)) {
+         referenceCount += 1; if (!ownIds.has(id)) missingReferences.push(id);
+       }
+     const bounds = svg.getBoundingClientRect();
+-    return { clipping, overflow, fonts: [...fonts], fontFamilies: [...fontFamilies], contrast, missingReferences, referenceCount,
++    return { clipping, overflow, fonts: [...fonts], fontFamilies: [...fontFamilies], probandMarkers, contrast, missingReferences, referenceCount,
+       cssZoom: Number(getComputedStyle(document.body).zoom),
+       screenBounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height },
+       renderedScale: { x: bounds.width / view.width, y: bounds.height / view.height },
+       metadata: JSON.parse(svg.querySelector('.pedigree-source-metadata').textContent).source,
+@@ -129,8 +135,12 @@ for (const profile of profiles) for (const topology of ['wide', 'consanguineous'
+     expect(observed.ids.sort()).toEqual(rendered.document.persons.map(person => person.id).sort());
+     expect(observed.clipping).toEqual([]); expect(observed.overflow).toEqual([]); expect(observed.missingReferences).toEqual([]);
+     expect(observed.fonts).toEqual([profile.fontSize]);
+     expect(observed.fontFamilies).toEqual([profile.fontFamily]);
++    expect(observed.probandMarkers).toEqual(rendered.document.probandId ? [{
++      personId: rendered.document.probandId, text: 'P', className: 'pedigree-proband-marker',
++      fontSize: '14px', fontFamily: profile.fontFamily, fontWeight: '700',
++    }] : []);
+     expect(observed.referenceCount).toBeGreaterThanOrEqual(2);
+     expect(observed.cssZoom).toBe(info.project.metadata.presentationScale ?? 1);
+     for (const scale of Object.values(observed.renderedScale)) expect(Math.abs(scale - (info.project.metadata.presentationScale ?? 1))).toBeLessThanOrEqual(0.01);
+     expectPlatformFonts(observed.platformFonts);
+diff --git a/packages/mermaid-clinical-diagrams/test/integration.test.mjs b/packages/mermaid-clinical-diagrams/test/integration.test.mjs
+index 6ac67512..8ae91450 100644
+--- a/packages/mermaid-clinical-diagrams/test/integration.test.mjs
++++ b/packages/mermaid-clinical-diagrams/test/integration.test.mjs
+@@ -140,8 +140,34 @@ test('native presentation changes font geometry and checked colours and diagnose
+   const unsupported = await mermaid.render('presentation-unsupported', source, { config: { themeVariables: { tertiaryColor: '#abcdef' } } });
+   assert.ok(unsupported.warnings.some(warning => warning.code === 'PEDIGREE_PRESENTATION_UNSUPPORTED' && warning.path === 'themeVariables.tertiaryColor'));
+ });
+ 
++for (const fontSize of [12, 24]) test(`native proband marker remains distinct from ${fontSize}px body labels`, async () => {
++  const mermaid = await instance();
++  const config = { theme: 'base', fontFamily: 'serif', themeVariables: {
++    fontSize: `${fontSize}px`, primaryTextColor: '#001122',
++  } };
++  const rendered = await mermaid.render(`marker-role-${fontSize}`, source, { config });
++  const document = xml(rendered.svg);
++  const labels = [...document.querySelectorAll('.pedigree-person text.pedigree-label')];
++  assert.ok(labels.length >= parsePedigree(source).persons.length);
++  assert.deepEqual([...new Set(labels.map(label => label.getAttribute('font-size')))], [String(fontSize)]);
++  const group = document.querySelector('.pedigree-person[data-id="C"] .pedigree-proband');
++  assert.ok(group, 'the declared proband keeps its semantic group');
++  const marker = group.querySelector('text.pedigree-proband-marker');
++  assert.ok(marker, 'the proband marker has a distinct typography role');
++  assert.equal(marker.textContent, 'P');
++  assert.equal(marker.getAttribute('font-size'), '14');
++  assert.equal(marker.getAttribute('font-family'), 'serif');
++  assert.equal(marker.getAttribute('fill'), '#001122');
++  assert.equal(marker.getAttribute('font-weight'), 'bold');
++  assert.equal(group.querySelectorAll('text.pedigree-label').length, 0);
++  assert.deepEqual(metadata(rendered.svg), parsePedigree(source));
++  const withoutProband = source.replace('\nproband C', '');
++  const absent = xml((await mermaid.render(`marker-absent-${fontSize}`, withoutProband, { config })).svg);
++  assert.equal(absent.querySelectorAll('.pedigree-proband, .pedigree-proband-marker').length, 0);
++});
++
+ test('native presentation fallbacks are explicit and invalid measuring results fail before output', async () => {
+   const mermaid = await instance();
+   const oversized = await mermaid.render('unsupported-font-size', source, { config: { themeVariables: { fontSize: '96px' } } });
+   assert.ok(oversized.warnings.some(warning => warning.code === 'PEDIGREE_PRESENTATION_UNSUPPORTED' && warning.path === 'themeVariables.fontSize'));
+diff --git a/packages/mermaid-clinical-diagrams/test/typography-resource-regression.test.mjs b/packages/mermaid-clinical-diagrams/test/typography-resource-regression.test.mjs
+new file mode 100644
+index 00000000..fdce87b9
+--- /dev/null
++++ b/packages/mermaid-clinical-diagrams/test/typography-resource-regression.test.mjs
+@@ -0,0 +1,34 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { wrapPedigreeText } from '../src/layout.mjs';
++
++const typography = width => ({ font: { family: 'synthetic', size: 14, weight: 400 },
++  ascent: 14, descent: 6, lineHeight: 20,
++  measurer: { id: 'literal-boundary-oracle', width,
++    metrics: () => ({ ascent: 14, descent: 6, lineHeight: 20 }) } });
++
++test('native wrapping keeps literal ASCII spaces and line normalization', () => {
++  const supplied = typography(text => text.length * 10);
++  assert.deepEqual(wrapPedigreeText('AB CD EFGH', 40, supplied), ['AB ', 'CD ', 'EFGH']);
++  assert.deepEqual(wrapPedigreeText('A\tB\r\n\rC', 100, supplied), ['A    B', '', 'C']);
++});
++
++test('native wrapping retains Unicode clusters and controls between ASCII words', () => {
++  const family = '👨‍👩‍👧‍👦'; const accent = 'e\u0301';
++  const supplied = typography(text => text.replaceAll(family, 'F').replaceAll(accent, 'E').length * 10);
++  assert.deepEqual(wrapPedigreeText(`AB ${family}${accent} CD`, 40, supplied), ['AB ', `${family}${accent} `, 'CD']);
++  assert.deepEqual(wrapPedigreeText(`${accent}${family}`, 10, supplied), [accent, family]);
++  assert.deepEqual(wrapPedigreeText('A\u0001B\u007fC', 20, supplied), ['A\u0001', 'B\u007f', 'C']);
++});
++
++test('native ASCII wrapping still checks every prefix for a nonmonotone supplied measurer', () => {
++  const supplied = typography(text => text === 'AB' ? 50 : text === 'ABC' ? 15 : text.length * 10);
++  assert.deepEqual(wrapPedigreeText('ABC', 20, supplied), ['A', 'BC']);
++});
++
++test('native wrapping preserves malformed and oversized width rejection', () => {
++  for (const result of [-1, NaN, Infinity]) {
++    assert.throws(() => wrapPedigreeText('AB', 40, typography(() => result)), /Invalid native pedigree text width/u);
++  }
++  assert.throws(() => wrapPedigreeText('A', 40, typography(() => 41)), /grapheme exceeds its text box/u);
++});

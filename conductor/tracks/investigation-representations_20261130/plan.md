@@ -24,14 +24,16 @@ Follow the [programme](./pedigree-maturity-20270102/README.md),
 [parallel prompts](./pedigree-maturity-20270102/parallel-prompts.md).
 The registration does not close runtime findings or execute E1–E5.
 
-- [ ] CM01.7: native measurement, prefix, preprocessing, presentation and implementation-type hardening.
-- [ ] CM01.8: source-atomic notation requirements and nondestructive conformance diagnostics.
-- [ ] CM01.9: generated/metamorphic, production-mutation, host and resource qualification.
-- [ ] CM01.10: versioned explicit-loss interchange and independent analytical/genomics validation.
-- [ ] CM01.11: rights-qualified synthetic corpus and actual comparative FOSS experiments.
-- [ ] CM01.12: frozen blinded agent interpretation with independent assertions and complete outcomes.
-- [ ] CM01.13: all five experiments in one publication and reproducibility supplement; compatible Align/evidence reuse.
-- [ ] CM01.14: exact downloaded-artifact qualification, disclosure profiles and maintenance receiving.
+- [~] CM01.7: native measurement, prefix, preprocessing, presentation and implementation-type hardening.
+- [~] CM01.8: source-atomic notation requirements and nondestructive conformance diagnostics.
+- [~] CM01.9: generated/metamorphic, production-mutation, host and resource qualification.
+- [~] CM01.10: versioned explicit-loss interchange and independent analytical/genomics validation.
+- [~] CM01.11: rights-qualified synthetic corpus and actual comparative FOSS experiments.
+- [~] CM01.12: frozen blinded agent interpretation with independent assertions and complete outcomes.
+- [~] CM01.13: all five experiments in one publication and reproducibility supplement; compatible Align/evidence reuse.
+- [~] CM01.14: exact downloaded-artifact qualification, disclosure profiles and maintenance receiving.
+
+Current D receiving is recorded in [the receiving ledger](./pedigree-maturity-20270102/receiving/D-receiving-20270102.md) and [machine state](./pedigree-maturity-20270102/receiving/d-reconciliation.json). Bounded E1–E5 results and one author-review manuscript are available; no CM01.7–14 completion is inferred from those observations.
 
 Use two implementation lanes at most and a single shared-record integrator.
 The owner excludes additional human participants and a new ethics application;
@@ -454,3 +456,5 @@ See the [bounded receipt](./bpmn-successor-refinement-20270101.md) and
 receiving PR needs its own required checks before receiving is claimed.
 This increment does not alter T02, pedigree, clinical qualification, the
 workspace Gitlink or older acceptance records.
+
+Late D reconciliation: historical 0.3.2 release workflow passed and three assets are public. Incoming compatibility #397 supplies 664-test/32-export/current E4 evidence; its observed C subtree omission and current-head gates block receiving. Revision-2 shared-contract decision and exact observations are retained under the programme receiving directory. This does not change incomplete CM01 task checkboxes or the original registration.

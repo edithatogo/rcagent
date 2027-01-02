@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:23:00.888066+00:00",
+  "reviewer": "/root/heldout_adjudication",
+  "reviewType": "Independent bounded receiving source/test review and saved-evidence consistency audit",
+  "baselineCommit": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+  "reviewedCommit": "c94a6f3e95cc1ab3d282f4762e10314b04f8f077",
+  "reviewedTree": "97ae1ff10938f05e29033f6a0226dfe9f4a1effc",
+  "reviewedPackageTree": "223169952cbf0c1fff5f62d469528825bf2d95a6",
+  "currentCheckoutObserved": "e5b8527bb08dd96fa351c1fb0fe2a085cbb68ec8",
+  "disposition": "accepted_bounded_source_correctness_with_qualification_gates_open",
+  "newMaterialImplementationDefectsFound": 0,
+  "blockingSourceChangeRequests": [],
+  "preservationChecks": {
+    "exactTwoParentMerge": true,
+    "exactSixPackageChanges": true,
+    "reviewedRepairBytesRetained": true,
+    "eighteenCriticalFilesUnchanged": true,
+    "c153Exact": true,
+    "dWholeSubtreesExact": true,
+    "dFiveConflictResolutionsExact": true,
+    "dOtherSharedRecordsExact": true,
+    "fontReceiptDigestsExact": true,
+    "asciiPatchAndSourceExact": true,
+    "oldBrowserRawAndSummaryAgree": true,
+    "nodeClosureConsistentWithCandidateTree": true,
+    "finalInputsUnchanged": true,
+    "laterCheckoutPackageExact": true
+  },
+  "allPreservationChecksPassed": true,
+  "observations": [
+    {
+      "id": "CR94-01",
+      "severity": "compatibility-note",
+      "status": "documented",
+      "finding": "The shared renderer changes proband text CSS class for native and direct/canonical SVG output. Canonical JSON schema 0.3.0 remains byte-identical, but serialized SVG bytes and host CSS selection can change. Do not transfer old SVG digests or assert byte-identical rendering."
+    },
+    {
+      "id": "CR94-02",
+      "severity": "evidence-boundary",
+      "status": "retained",
+      "finding": "The saved 36 trace-role observations belong to prior A revision 7495672192d0c0c5fea158e988b7a18858b330bf. The separately recounted 4e2 browser JSON also has 189 pass and 36 fail at the body-font assertion; neither run is rescored."
+    },
+    {
+      "id": "CR94-03",
+      "severity": "receiving-gate",
+      "status": "open",
+      "finding": "C exact-byte restoration does not resolve its five privacy findings. D manuscript/receiving records remain exact and source-specific; newest results still require D-owned synthesis."
+    }
+  ],
+  "recordedLocalQualification": {
+    "sourceCommit": "c94a6f3e95cc1ab3d282f4762e10314b04f8f077",
+    "tests": 670,
+    "passed": 670,
+    "failed": 0,
+    "coveragePercent": {
+      "line": 99.84,
+      "branch": 96.96,
+      "function": 98.86
+    },
+    "strictImplementation": "pass",
+    "strictPublicTypes": "pass",
+    "packedConsumerExpectedOutcomes": 9,
+    "publicExportCount": 32,
+    "provenance": "Integrator-supplied summary bound to reviewed package tree; source identity and bounded wording inspected. No rerun or full archive re-audit by this reviewer."
+  },
+  "retainedNegativeResults": {
+    "old4e2HostedBrowser": {
+      "pass": 189,
+      "fail": 36
+    },
+    "old4e2GeneratedHoldout": {
+      "pass": 252,
+      "fail": 6,
+      "qualificationEligible": false
+    },
+    "controlledResourceR1": {
+      "source": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+      "plannedAndCompleted": 110,
+      "qualifiedSlots": 92,
+      "rssBreaches": 18,
+      "qualificationEligible": false
+    },
+    "provisionalF273ResourceProbe": {
+      "rssKiB": 111928,
+      "budgetKiB": 111616,
+      "breachKiB": 312,
+      "appliesToC94aPerformance": false
+    }
+  },
+  "remainingGates": [
+    "Actual repaired-source hosted/browser qualification",
+    "Prospective current-source resource confirmation using unchanged budgets",
+    "Prospective layout-invariant decision without rescoring consumed holdout families",
+    "C trusted-producer privacy finding resolution",
+    "D-owned manuscript/supplement/claim-map reconciliation",
+    "Remaining declared programme gates and protected integration"
+  ],
+  "oldNodeAncestryClosure": {
+    "consistent": true,
+    "providedNativeApiClosureReviewed": true,
+    "liveApiRequestRepeated": false,
+    "originalAuditModified": false,
+    "protectedMergeProved": false
+  },
+  "reviewerExecutions": {
+    "product": 0,
+    "consumer": 0,
+    "browser": 0,
+    "performance": 0,
+    "remoteMutation": 0
+  },
+  "clinicalAcceptance": false,
+  "overall10Acceptance": false,
+  "report": "combined-source-review.md",
+  "inputs": "input-identities.json",
+  "sourceReferences": "source-references.json",
+  "outputManifest": "artifacts.json"
+}

@@ -1,0 +1,387 @@
+{
+  "observed_at": "2027-01-02T08:59:17.247698+00:00",
+  "scope": "Existing unchanged canonical producer verifies retained immutable attempt-3 envelopes; no adapter or scientific rerun",
+  "producer_repository": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+  "producer_commit": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+  "producer_files": [
+    {
+      "path": "scripts/research_evidence.py",
+      "sha256": "732f59124c9aaaed029fe9b111b5fad40c06ec8dc0708a38c1e8799bec06e0e6",
+      "bytes": 15469,
+      "matches_pinned_git": true
+    },
+    {
+      "path": "scripts/_schema_validation.py",
+      "sha256": "af3795e69cbdde2686459a51d2135e8c3fc1d667fd33c0ba7d8d7d7284fd7578",
+      "bytes": 5947,
+      "matches_pinned_git": true
+    },
+    {
+      "path": "schemas/research-evidence-run.schema.json",
+      "sha256": "f731085fe2c57238276938f5ff61f25b0d0ed732d589683deb21f56dc507085e",
+      "bytes": 3592,
+      "matches_pinned_git": true
+    }
+  ],
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "fastjsonschema_version": "2.21.1",
+  "fastjsonschema_location": "/usr/lib/python3/dist-packages/fastjsonschema",
+  "fastjsonschema_files": [
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/__init__.py",
+      "sha256": "1b30b2c1695a9dd8d042c24b5da6641d8767c9d35c21317aaf6e00bf98106205",
+      "bytes": 10347
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/__main__.py",
+      "sha256": "e217dddb7a6bcf199073c5632f47d4b1bb2bbef03bde02761c334f80b2c57402",
+      "bytes": 312
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/draft04.py",
+      "sha256": "685866629d518f1ea60d9a219c19c27ddde03aa514ca5a505c2902940bd628f7",
+      "bytes": 30808
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/draft06.py",
+      "sha256": "7123e77e5ab276be84578a74d93fe08785455fb99555da0a0b19cdc270bf3cf0",
+      "bytes": 7892
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/draft07.py",
+      "sha256": "0f8a8d36159c8e0d13ac4887434049370be5cafd51a7c832101620441995d9bf",
+      "bytes": 4449
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/exceptions.py",
+      "sha256": "c3be3d260a8a8bc72504570e6dd71b655aac985e2827f401ca16754866d414dc",
+      "bytes": 1612
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/generator.py",
+      "sha256": "6d866dfd07eb087fefeeb24304cb5e789c78503ca0115ed76633ad14bde2925b",
+      "bytes": 13059
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/indent.py",
+      "sha256": "8ee6455bd2d2be60c96cf148526dc63ea74fa89a149eabccf27787379ae4bf35",
+      "bytes": 920
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/ref_resolver.py",
+      "sha256": "3d69eefb6319cd61f9732983bdd72f5dfc7788e5bf32be9cfb15cc626f450fb4",
+      "bytes": 5577
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/fastjsonschema/version.py",
+      "sha256": "74d030c8a613a39f1d840f79ef5d352574d49d7cb59d1aaa7b0cad030c529843",
+      "bytes": 19
+    }
+  ],
+  "qualified_upstream_full_toolchain_claim": false,
+  "dependencies_installed": false,
+  "cache_created": false,
+  "results": [
+    {
+      "envelope": "attempt-envelope.json",
+      "source_sha256": "1710ae0daa8ac0cffcca4dd5780b4a50cc947f998a6413b15f8ab4d70638dfbd",
+      "command_id": "0019",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/2ad9753960bb/repository-standards-evidence/scripts/research_evidence.py",
+        "verify",
+        "/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3/attempt-envelope.json",
+        "--artifact-root",
+        "/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3"
+      ],
+      "cwd": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+      "environment_overrides": {
+        "PYTHONPATH": "/usr/lib/python3/dist-packages",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "result_path": "fresh/canonical-integration-verification.json",
+      "result_sha256": "c73004cf1fac4737bc514b1125d85bdd1d88a6bc3bddc8dbc3d69ca0633d7874",
+      "result": {
+        "atomic_bundle_snapshot_verified": false,
+        "attempt_id": "attempt-3",
+        "definition_identity_verified": true,
+        "durable_retention_verified": false,
+        "envelope_sha256": "951ad2b9afcbe3b9a5b1f74b78b422a1a460e81876f26d4f8fbf9f77b3f1fde5",
+        "envelope_valid": true,
+        "external_references_unverified": [],
+        "local_artifacts": [
+          {
+            "locator": "align-contracts.json",
+            "sha256": "74803f3dff460c2fa266c39cfc76ac941a2d5c061d09959c441b7ec51ddc1382",
+            "size_bytes": 408
+          },
+          {
+            "locator": "align-contracts.stdout",
+            "sha256": "a4598726b6a8e378e800676be5e6a184e981224bdfbab1ad5494a0ef55cd7936",
+            "size_bytes": 873
+          },
+          {
+            "locator": "alignment-assessment.json",
+            "sha256": "6d3a627f780e4dea8dd88c29fffc887bb8c95b3a5a55fda1d0c0a43bd41ff238",
+            "size_bytes": 8602
+          },
+          {
+            "locator": "alignment-document.json",
+            "sha256": "d044d8b579644ad121cc0a6491e924578e7b147bbecfaae289b943179c2e78db",
+            "size_bytes": 17252
+          },
+          {
+            "locator": "configuration.json",
+            "sha256": "90ca998b3a8d24865fa30e40703b63183b1c58bcdc13ffbe4a74ad3324ed32e7",
+            "size_bytes": 681
+          },
+          {
+            "locator": "consume-align.rs",
+            "sha256": "2857e913e01918be3c80d1845fcd7add7b6dae687298bb6929a59d0374f63be3",
+            "size_bytes": 5112
+          },
+          {
+            "locator": "current-pin-refusal.json",
+            "sha256": "1000d8a2c08e5514fa720c18030b3cca8dc84a828b99be373874f166bbeeb8b4",
+            "size_bytes": 562
+          },
+          {
+            "locator": "current-producer-tests.stderr",
+            "sha256": "5892c94701738517b498c8fd0d5d36521667ffd15c19af9d1c46a908d1660878",
+            "size_bytes": 2859
+          },
+          {
+            "locator": "current-producer.py",
+            "sha256": "732f59124c9aaaed029fe9b111b5fad40c06ec8dc0708a38c1e8799bec06e0e6",
+            "size_bytes": 15469
+          },
+          {
+            "locator": "environment.json",
+            "sha256": "ccdf2261487bcc640227ccda4991f9aa2fbea81fbe0355a589c8bb551648bf67",
+            "size_bytes": 308
+          },
+          {
+            "locator": "historical-consumer.json",
+            "sha256": "3c9aac0d8767630a461887ae6eac70645f2602613ce4ce9cd91dc4c94d2a4f15",
+            "size_bytes": 566
+          },
+          {
+            "locator": "lineage.mmd",
+            "sha256": "908d5ef1dae2a8bc9b0bdcf5b5fa2fc1dddba2b5ef73cf22253fbb36888ab836",
+            "size_bytes": 295
+          },
+          {
+            "locator": "observations.json",
+            "sha256": "d3c67d5dbf494c0c38d95c6f1cf61055cbd29277fcb1171fa72eb4593f0a1c13",
+            "size_bytes": 1810
+          },
+          {
+            "locator": "pipeline.bpmn",
+            "sha256": "370078c26704aebcde0668ebc45d3393d7ed49fe88cd709c81675501e0873ccb",
+            "size_bytes": 3121
+          },
+          {
+            "locator": "pipeline.json",
+            "sha256": "94ececdd1d92770b64f195aa29bdaa330f35e1fc1a089590a944ba7eb8bd0d09",
+            "size_bytes": 470
+          },
+          {
+            "locator": "pipeline.mmd",
+            "sha256": "aed4b7ec03c8de5c014227af4375a413aaaaa097c970bac52f2c56fc169320c9",
+            "size_bytes": 395
+          },
+          {
+            "locator": "prior-rust-extraction-failure.json",
+            "sha256": "7c887c61277f9f838140c9c46e129d8dad3c29f4d3d3210eeb17e8342a53e560",
+            "size_bytes": 300
+          },
+          {
+            "locator": "protocol.json",
+            "sha256": "8cf777cb958fb48cf96827a2b874ca41a5facdfd747c3a44a05d77401f10fef3",
+            "size_bytes": 1417
+          },
+          {
+            "locator": "release-asset-verification.json",
+            "sha256": "894ccaedb046a53f13d6fefe2f694545edff72b728054b870f11cb6df45f56b0",
+            "size_bytes": 1108
+          },
+          {
+            "locator": "release-consumer-manifest.json",
+            "sha256": "333041ca8ea5997ca5609b526b80e65f7e293af4895835b427cb91e302534bb6",
+            "size_bytes": 24723
+          },
+          {
+            "locator": "release-rehearsal-4.json",
+            "sha256": "3791db6d14a8d52e509493418c68f36a32b8b501bca41802ce9a20259df08973",
+            "size_bytes": 1271
+          },
+          {
+            "locator": "requirements.json",
+            "sha256": "2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+            "size_bytes": 14522
+          },
+          {
+            "locator": "run-integration.py",
+            "sha256": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+            "size_bytes": 26063
+          },
+          {
+            "locator": "source-material.json",
+            "sha256": "8bf4491159db921a646ffeac28d28ed1ad410fd4090ad8537a4e63e39845eaa7",
+            "size_bytes": 392
+          }
+        ],
+        "local_bytes": 128579,
+        "local_path_identity_verified_at_read": true,
+        "producer_authentication_verified": false,
+        "run_id": "sha256:c7a226b2d159ba24ac71c2b615cd93f94762df65834d6a267b265c24affffac0",
+        "schema_version": 1,
+        "scientific_status_verified": false,
+        "unavailable_references": []
+      }
+    },
+    {
+      "envelope": "release-attempt-envelope.json",
+      "source_sha256": "9d216501d9bbe6b2c4853288443ad7f03d8fc1cdcbfdb317c57c5873cae89454",
+      "command_id": "0020",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/2ad9753960bb/repository-standards-evidence/scripts/research_evidence.py",
+        "verify",
+        "/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3/release-attempt-envelope.json",
+        "--artifact-root",
+        "/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/attempt-3"
+      ],
+      "cwd": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+      "environment_overrides": {
+        "PYTHONPATH": "/usr/lib/python3/dist-packages",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "result_path": "fresh/canonical-release-verification.json",
+      "result_sha256": "3ba464fb37048b81ac101dbeec02a7a72ef1d92d0dde7de6493e43daa5f7ac62",
+      "result": {
+        "atomic_bundle_snapshot_verified": false,
+        "attempt_id": "retained-rehearsal-4",
+        "definition_identity_verified": true,
+        "durable_retention_verified": false,
+        "envelope_sha256": "444d9aadaefdbcf961ceb9fb79eec28541952b0339f4b2201a76f8e59ec596a7",
+        "envelope_valid": true,
+        "external_references_unverified": [],
+        "local_artifacts": [
+          {
+            "locator": "release-01-npm-pack.json",
+            "sha256": "9cb81cbb9f13308f211092e92b603e0dbde9438b9d0ec6e2b861137ae95c2139",
+            "size_bytes": 6337
+          },
+          {
+            "locator": "release-02-consumer-lock.json",
+            "sha256": "782109a63e9a2da12f963874c73c8c57f46412856ba3e1a9c70159fd64986e21",
+            "size_bytes": 574
+          },
+          {
+            "locator": "release-03-consumer-install.json",
+            "sha256": "a0b146a160baf9b68c17a1bbb7a54ea166e0f670398e5204859c9908f6c8bfe0",
+            "size_bytes": 552
+          },
+          {
+            "locator": "release-04-public-consumer.json",
+            "sha256": "9c59ab8a2577bb04c5217aab7ff3cee8cd381204ae7bd30317f62c897a417797",
+            "size_bytes": 3605
+          },
+          {
+            "locator": "release-05-public-types.json",
+            "sha256": "7fc427e1351e55e538a784409776ca73400cffd9e4e9c0ddf594eb483e00b6af",
+            "size_bytes": 667
+          },
+          {
+            "locator": "release-06-standalone-cli.json",
+            "sha256": "eaf2057de64caa2e79d52be3979e0280396254d3a9a44d42a7bb407a0e463960",
+            "size_bytes": 678
+          },
+          {
+            "locator": "release-07-standalone-cli-overwrite-refused.json",
+            "sha256": "15556a110b5e58c399a1a51da6454ed3b20fc0119cb7a200875d19dc29d82f7a",
+            "size_bytes": 1283
+          },
+          {
+            "locator": "release-08-native-mermaid-cli.json",
+            "sha256": "9f784cbb44db1c20687438e9d45e7e9dee437dbd1d09131db1ae5f69ce4e21d3",
+            "size_bytes": 29199
+          },
+          {
+            "locator": "release-09-installed-review-preparation.json",
+            "sha256": "b2f1b717f58ec8bed456658147f9c55a35226ad323aefd2296cbf589e10fb05c",
+            "size_bytes": 749
+          },
+          {
+            "locator": "release-asset-verification.json",
+            "sha256": "894ccaedb046a53f13d6fefe2f694545edff72b728054b870f11cb6df45f56b0",
+            "size_bytes": 1108
+          },
+          {
+            "locator": "release-consumer-manifest.json",
+            "sha256": "333041ca8ea5997ca5609b526b80e65f7e293af4895835b427cb91e302534bb6",
+            "size_bytes": 24723
+          },
+          {
+            "locator": "release-consumer-verifier.mjs",
+            "sha256": "2e384061537fab64c5f371c72e9793a5b67f946e99505ae6e3cf55560bf94a5d",
+            "size_bytes": 16385
+          },
+          {
+            "locator": "release-descriptor.json",
+            "sha256": "b59bfa04896039596defc90fa9de89590e4d4f6d0c43e94cc4ee5473c6af2e4a",
+            "size_bytes": 1088
+          },
+          {
+            "locator": "release-helper.mjs",
+            "sha256": "5883bbb53e293b0657d0e3555750d31bc1eeddaa3e9e78dffe5aa757d35d0087",
+            "size_bytes": 15515
+          },
+          {
+            "locator": "release-lineage.mmd",
+            "sha256": "908d5ef1dae2a8bc9b0bdcf5b5fa2fc1dddba2b5ef73cf22253fbb36888ab836",
+            "size_bytes": 295
+          },
+          {
+            "locator": "release-pipeline.bpmn",
+            "sha256": "7581ceb5b2fa875d80de0d94e27d2c242ba07220720147c2eae41693819af06a",
+            "size_bytes": 5325
+          },
+          {
+            "locator": "release-pipeline.json",
+            "sha256": "a7d546def9db56fbb146bd843a5a12db4a246588facdf6a5d0d6a89294527aa0",
+            "size_bytes": 1159
+          },
+          {
+            "locator": "release-pipeline.mmd",
+            "sha256": "a13f0b5e1754dedda1dbde68bba8466d184dd63ca14bacf305b1600bd02d4b4f",
+            "size_bytes": 590
+          },
+          {
+            "locator": "release-protocol.md",
+            "sha256": "ebd23a315ad4a85c5486e53aee580c223b4b7f71a465f894ef9daf9e35aa69f1",
+            "size_bytes": 8569
+          },
+          {
+            "locator": "release-rehearsal-4.json",
+            "sha256": "3791db6d14a8d52e509493418c68f36a32b8b501bca41802ce9a20259df08973",
+            "size_bytes": 1271
+          }
+        ],
+        "local_bytes": 119672,
+        "local_path_identity_verified_at_read": true,
+        "producer_authentication_verified": false,
+        "run_id": "sha256:4c17b7c90b1161dcc191be93d39674a6f686dae1559d852b4a77e76c68055051",
+        "schema_version": 1,
+        "scientific_status_verified": false,
+        "unavailable_references": []
+      }
+    }
+  ]
+}
