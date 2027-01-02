@@ -1,0 +1,84 @@
+[
+  {
+    "name": "syntax-native-test",
+    "argv": [
+      "node",
+      "--check",
+      "test/browser/native-presentation.spec.mjs"
+    ],
+    "cwd": "/tmp/cm01-browser-reconcile-7495672/packages/mermaid-clinical-diagrams",
+    "startedAt": "2027-01-02T09:13:37.973285+00:00",
+    "completedAt": "2027-01-02T09:13:38.417363+00:00",
+    "exitCode": 0,
+    "stdoutFile": "syntax-native-test.stdout.log",
+    "stderrFile": "syntax-native-test.stderr.log",
+    "browserLaunched": false,
+    "newHoldoutInvocations": 0
+  },
+  {
+    "name": "syntax-host-helper",
+    "argv": [
+      "node",
+      "--check",
+      "scripts/browser-entry.mjs"
+    ],
+    "cwd": "/tmp/cm01-browser-reconcile-7495672/packages/mermaid-clinical-diagrams",
+    "startedAt": "2027-01-02T09:13:38.417424+00:00",
+    "completedAt": "2027-01-02T09:13:38.571426+00:00",
+    "exitCode": 0,
+    "stdoutFile": "syntax-host-helper.stdout.log",
+    "stderrFile": "syntax-host-helper.stderr.log",
+    "browserLaunched": false,
+    "newHoldoutInvocations": 0
+  },
+  {
+    "name": "platform-font-checker",
+    "argv": [
+      "node",
+      "/workspace/scratch/3dbb751abb4c/evidence/runtime-review/rebased-7495672/platform-font-receipt-probe.mjs",
+      "/tmp/cm01-browser-reconcile-7495672/packages/mermaid-clinical-diagrams"
+    ],
+    "cwd": "/tmp/cm01-browser-reconcile-7495672/packages/mermaid-clinical-diagrams",
+    "startedAt": "2027-01-02T09:13:38.571479+00:00",
+    "completedAt": "2027-01-02T09:13:41.081569+00:00",
+    "exitCode": 0,
+    "stdoutFile": "platform-font-checker.stdout.log",
+    "stderrFile": "platform-font-checker.stderr.log",
+    "browserLaunched": false,
+    "newHoldoutInvocations": 0
+  },
+  {
+    "name": "browser-inventory",
+    "argv": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "--list"
+    ],
+    "cwd": "/tmp/cm01-browser-reconcile-7495672/packages/mermaid-clinical-diagrams",
+    "startedAt": "2027-01-02T09:13:41.081778+00:00",
+    "completedAt": "2027-01-02T09:13:43.407390+00:00",
+    "exitCode": 0,
+    "stdoutFile": "browser-inventory.stdout.log",
+    "stderrFile": "browser-inventory.stderr.log",
+    "browserLaunched": false,
+    "newHoldoutInvocations": 0
+  },
+  {
+    "name": "diff-check",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "cwd": "/tmp/cm01-browser-reconcile-7495672/packages/mermaid-clinical-diagrams",
+    "startedAt": "2027-01-02T09:13:43.407455+00:00",
+    "completedAt": "2027-01-02T09:13:43.419401+00:00",
+    "exitCode": 0,
+    "stdoutFile": "diff-check.stdout.log",
+    "stderrFile": "diff-check.stderr.log",
+    "browserLaunched": false,
+    "newHoldoutInvocations": 0
+  }
+]
