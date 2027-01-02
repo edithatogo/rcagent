@@ -92,8 +92,19 @@ lane may work within the existing two-implementation-lane portfolio limit.
   scores, emitting a companion Markdown table and permutation-invariant SHA-256
   `result_fingerprint`. No new renderer is added; exact SCCT 2026 table
   reconciliation, browser SVG review, and clinical qualification remain open.
-- [ ] CM08/CM09: one concrete body-map profile and a sourced educational cortical
-  somatotopy exploration; rights and laterality checks precede asset admission.
+- [~] CM08/CM09: bounded deterministic surface body-region map validator added
+  for CM08 (`tools/body_region_map.py`, `tests/test_body_region_map.py`)
+  enforcing verified-licence/provenance asset admission (`reuse_verified: true`,
+  `sha256` digest, permitted licences), namespaced `body:<slug>` region IDs,
+  canonical anatomical naming, explicit view-specific laterality and mirroring
+  verification (`expected_viewer_side()`), and distinct
+  `assessed_normal`/`finding_present`/`absent`/`unassessed` statuses without
+  defaulting omitted regions to normal, accepting out-of-scope specialty
+  fields (dermatome, dental chart, visual field, ASIA ISNCSCI, homunculus,
+  lesion localisation), or inferring lesion localisation, emitting a companion
+  Markdown table and permutation-invariant SHA-256 `result_fingerprint`. No new
+  renderer is added; actual licensed SVG asset admission, browser SVG review,
+  CM09 cortical somatotopy exploration, and clinical qualification remain open.
 - [ ] CM04/CM05/CM10/CM11: retain decision-analysis, SBGN, genomic-track and
   compartment candidates for their explicit fit/standard gates.
 - [x] Shared harness: planned-domain inventory, correction-linked sources and
