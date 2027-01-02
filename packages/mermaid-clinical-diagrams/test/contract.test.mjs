@@ -33,6 +33,7 @@ const publicTypes = {
   PedigreeInterchangeError: 'function', serializePedigree: 'function', deserializePedigree: 'function',
   exportPedigree: 'function', importPedigree: 'function',
   assessPedigreeConformance: 'function', projectPedigreeAnalysis: 'function',
+  projectPedigreeAnalysisDag: 'function',
   PEDIGREE_NOTATION_PROFILE: 'object',
   PedigreeConformanceError: 'function',
   PEDIGREE_ANALYSIS_PROFILE: 'object',

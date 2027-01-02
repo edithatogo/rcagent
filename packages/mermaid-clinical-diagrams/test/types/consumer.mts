@@ -4,7 +4,7 @@ import {
   pedigreeDiagram, createPedigreeDiagram, registerClinicalDiagrams,
   assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree,
   serializePedigree, deserializePedigree, importPedigree, exportPedigree,
-  assessPedigreeConformance, projectPedigreeAnalysis,
+  assessPedigreeConformance, projectPedigreeAnalysis, projectPedigreeAnalysisDag,
   projectPedigreeForKinship2, createKinship2Request, acceptKinship2Result,
   importProfiledPedigree, exportProfiledPedigree, reconstructPedigreeFromReceipt, pedigreeInverseLimit,
   PedigreeSyntaxError, PedigreeInterchangeError,
@@ -16,6 +16,7 @@ import {
   type PhenopacketsPedigree, type PedigreeDiagnostic,
   type PedigreeConformanceResult, type PedigreeConformanceState,
   type PedigreeAnalysisResult, type PedigreeAnalysisAssumptions,
+  type PedigreeStrictAnalysisOptions, type PedigreeStrictAnalysisResult,
   type PedigreeKinship2AnalysisOptions, type PedigreeEngineOptions,
 } from '@rcagent/mermaid-clinical-diagrams';
 
@@ -39,18 +40,57 @@ const state: PedigreeConformanceState | undefined = conformance.diagnostics[0]?.
 const assumptions: PedigreeAnalysisAssumptions = {
   inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved',
 };
-const analysis: PedigreeAnalysisResult = projectPedigreeAnalysis(document, { assumptions, allowLoss: true, hypothesisId: null });
+const analysis: PedigreeAnalysisResult = projectPedigreeAnalysisDag(document, { assumptions, allowLoss: true, hypothesisId: null });
 const canonicalSource: PedigreeDocument = analysis.retainedSource;
 const mappedParent: string | null | undefined = analysis.rows[0]?.paternalId;
 // @ts-expect-error No full-standard or unversioned conformance profile is promised.
 assessPedigreeConformance(document, { profile: 4 });
 // @ts-expect-error Numerical assumptions must be explicit at the public boundary.
-projectPedigreeAnalysis(document, { allowLoss: true });
+projectPedigreeAnalysisDag(document, { allowLoss: true });
 // @ts-expect-error This projection does not admit X-linked inheritance.
-projectPedigreeAnalysis(document, { assumptions: { ...assumptions, inheritance: 'x-linked' } });
+projectPedigreeAnalysisDag(document, { assumptions: { ...assumptions, inheritance: 'x-linked' } });
 // @ts-expect-error A reduced analytical graph is not a lossless family-history interchange.
 const analyticalLossless: true = analysis.lossless;
 void [state, canonicalSource, mappedParent, analyticalLossless];
+
+const strictProjectionOptions: PedigreeStrictAnalysisOptions = {
+  inheritance: 'diploid-autosomal', founderAssumption: 'unrelated-noninbred',
+};
+const strictProjection: PedigreeStrictAnalysisResult = projectPedigreeAnalysis(document, strictProjectionOptions);
+const strictCanonicalSource: PedigreeDocument = strictProjection.canonicalSource;
+const strictProfile: 'explicit-diploid-autosomal-v1' = strictProjection.profile;
+const strictRevision: 1 = strictProjection.revision;
+const strictParentPolicy: 'abstain' = strictProjection.assumptions.missingParentPolicy;
+const strictGenotypeEstimated: false = strictProjection.assumptions.genotypeEstimated;
+const strictPersonId: string | undefined = strictProjection.ids[0];
+const strictParent: string | null | undefined = strictProjection.edges[0]?.parentId;
+const strictHypothesis: string | null = strictProjection.selectedHypothesis;
+const strictExclusion: 'unselected-hypothesis' | 'non-genetic-assertion' | 'non-autosomal-contribution' | undefined = strictProjection.excludedAssertions[0]?.reason;
+const explicitStrictScenario: PedigreeStrictAnalysisResult = projectPedigreeAnalysis(document, {
+  ...strictProjectionOptions, hypothesisId: 'H',
+});
+// @ts-expect-error Strict projection requires explicit analytical options.
+projectPedigreeAnalysis(document);
+// @ts-expect-error Strict projection requires the inheritance assumption.
+projectPedigreeAnalysis(document, { founderAssumption: 'unrelated-noninbred' });
+// @ts-expect-error Strict projection requires the founder assumption.
+projectPedigreeAnalysis(document, { inheritance: 'diploid-autosomal' });
+// @ts-expect-error Strict projection does not support X-linked inheritance.
+projectPedigreeAnalysis(document, { inheritance: 'x-linked', founderAssumption: 'unrelated-noninbred' });
+// @ts-expect-error The strict projection does not accept the DAG assumptions envelope.
+projectPedigreeAnalysis(document, { assumptions, allowLoss: true });
+// @ts-expect-error The strict projection abstains instead of inventing unobserved parents.
+projectPedigreeAnalysis(document, { ...strictProjectionOptions, missingParents: 'unrelated-unobserved' });
+// @ts-expect-error A supplied strict scenario is a string, not an explicit null.
+projectPedigreeAnalysis(document, { ...strictProjectionOptions, hypothesisId: null });
+// @ts-expect-error The DAG projection retains its distinct assumptions envelope.
+projectPedigreeAnalysisDag(document, strictProjectionOptions);
+// @ts-expect-error A strict projection result has selected edges, not DAG rows.
+strictProjection.rows;
+// @ts-expect-error A DAG result exposes retainedSource, not the strict canonicalSource field.
+analysis.canonicalSource;
+void [strictCanonicalSource, strictProfile, strictRevision, strictParentPolicy, strictGenotypeEstimated,
+  strictPersonId, strictParent, strictHypothesis, strictExclusion, explicitStrictScenario];
 
 const strictAssumptions: PedigreeKinship2AnalysisOptions = { inheritance: 'diploid-autosomal', founderAssumption: 'unrelated-noninbred' };
 const strictSource: PedigreeDocument = projectPedigreeForKinship2(document, strictAssumptions).canonicalSource;

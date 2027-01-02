@@ -7,7 +7,7 @@ import * as api from '@rcagent/mermaid-clinical-diagrams';
 const packageUrl = new URL(import.meta.resolve('@rcagent/mermaid-clinical-diagrams/package.json'));
 const metadata = JSON.parse(await readFile(packageUrl, 'utf8'));
 assert.equal(metadata.version, process.argv[2]);
-const names = ['PedigreeInterchangeError', 'PedigreeSyntaxError', 'assertStandalonePedigreeSource', 'assertStandaloneSvg', 'assessPedigreeConformance', 'createPedigreeDiagram', 'deserializePedigree', 'exportPedigree', 'importPedigree', 'layoutPedigree', 'parsePedigree', 'pedigreeDiagram', 'projectPedigreeAnalysis', 'PEDIGREE_NOTATION_PROFILE', 'PedigreeConformanceError', 'PEDIGREE_ANALYSIS_PROFILE', 'PedigreeAnalysisError', 'projectPedigreeForKinship2', 'createKinship2Request', 'acceptKinship2Result', 'pedigreeInverseLimit', 'PEDIGREE_INTERCHANGE_PROFILES', 'getPedigreeInterchangeProfile', 'exportProfiledPedigree', 'importProfiledPedigree', 'reconstructPedigreeFromReceipt', 'assessGedcomParentageAssertion', 'registerClinicalDiagrams', 'renderPedigree', 'renderStandalonePedigree', 'serializePedigree', 'validatePedigree'];
+const names = ['PedigreeInterchangeError', 'PedigreeSyntaxError', 'assertStandalonePedigreeSource', 'assertStandaloneSvg', 'assessPedigreeConformance', 'createPedigreeDiagram', 'deserializePedigree', 'exportPedigree', 'importPedigree', 'layoutPedigree', 'parsePedigree', 'pedigreeDiagram', 'projectPedigreeAnalysis', 'projectPedigreeAnalysisDag', 'PEDIGREE_NOTATION_PROFILE', 'PedigreeConformanceError', 'PEDIGREE_ANALYSIS_PROFILE', 'PedigreeAnalysisError', 'projectPedigreeForKinship2', 'createKinship2Request', 'acceptKinship2Result', 'pedigreeInverseLimit', 'PEDIGREE_INTERCHANGE_PROFILES', 'getPedigreeInterchangeProfile', 'exportProfiledPedigree', 'importProfiledPedigree', 'reconstructPedigreeFromReceipt', 'assessGedcomParentageAssertion', 'registerClinicalDiagrams', 'renderPedigree', 'renderStandalonePedigree', 'serializePedigree', 'validatePedigree'];
 assert.deepEqual(Object.keys(api).sort(), names.sort());
 const source = await readFile(new URL('examples/basic.mmd', packageUrl), 'utf8');
 const document = api.parsePedigree(source);
@@ -24,8 +24,8 @@ const analyticalOptions = {
   assumptions: { inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved' },
   parentSlots: { C: { paternal: 'A', maternal: 'B' }, D: { paternal: 'A', maternal: 'B' } },
 };
-assert.throws(() => api.projectPedigreeAnalysis(document, analyticalOptions), api.PedigreeInterchangeError);
-const analysis = api.projectPedigreeAnalysis(document, { ...analyticalOptions, allowLoss: true });
+assert.throws(() => api.projectPedigreeAnalysisDag(document, analyticalOptions), api.PedigreeInterchangeError);
+const analysis = api.projectPedigreeAnalysisDag(document, { ...analyticalOptions, allowLoss: true });
 assert.equal(analysis.profileId, 'autosomal-dag-v1');
 assert.equal(analysis.lossless, false);
 assert.deepEqual(analysis.rows.find(row => row.individualId === 'C'), {
