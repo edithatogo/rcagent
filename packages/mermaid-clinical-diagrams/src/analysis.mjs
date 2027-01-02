@@ -21,7 +21,8 @@ function fail(code, path, message) { throw new PedigreeAnalysisError(code, path,
  * @param {Document} document @param {AnalysisOptions} options
  */
 export function projectPedigreeAnalysis(document, options) {
-  const validation = validatePedigree(document, { admission: options?.admission, operation: 'export' });
+  const admission = options?.admission;
+  const validation = validatePedigree(document, { ...(admission === undefined ? {} : { admission }), operation: 'export' });
   if (!validation.valid) fail('INVALID_CANONICAL_SOURCE', '', JSON.stringify(validation.diagnostics));
   if (!options || options.inheritance !== 'diploid-autosomal' || options.founderAssumption !== 'unrelated-noninbred') {
     fail('UNDECLARED_ANALYTICAL_ASSUMPTIONS', '', 'Explicit diploid-autosomal and unrelated-noninbred founder assumptions are required; they are not observed facts.');
