@@ -161,8 +161,19 @@ lane may work within the existing two-implementation-lane portfolio limit.
   sensitivity analysis, or clinical qualification is performed; numerical
   modelling stays with Track 17 and browser rendering review and
   empirical/clinical qualification remain open.
-- [ ] CM05/CM10: retain SBGN and genomic-track candidates for their explicit
-  fit/standard gates.
+- [~] CM10: bounded deterministic gene/variant coordinate track validator added
+  (`tools/gene_variant_tracks.py`, `tests/test_gene_variant_tracks.py`)
+  enforcing uniform reference assembly (`GRCh37`, `GRCh38`, `T2T-CHM13v2.0`),
+  contig, and coordinate convention (`0-based-half-open` or `1-based-closed`),
+  namespaced `track:<slug>` / `feat:<slug>` identifiers, explicit strand
+  (`+`, `-`, or unstranded `.`), convention-specific integer interval bounds,
+  parent-feature references, non-empty feature-level `source_refs`, and
+  rejection of out-of-scope clinical/liftover keys, emitting native Mermaid
+  `flowchart LR` source, a companion Markdown table, and a permutation-invariant
+  SHA-256 `result_fingerprint`. No new renderer, coordinate liftover, variant
+  classification, or clinical qualification is performed; browser rendering
+  review and empirical/clinical qualification remain open.
+- [ ] CM05: retain SBGN candidate for its explicit fit/standard gate.
 - [x] Shared harness: planned-domain inventory, correction-linked sources and
   acceptance-case metadata received through PR #352 and replayed by the 34
   inventory checks in the native plugin run. The twelve-type catalogue remains
