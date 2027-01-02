@@ -442,10 +442,16 @@ from the [timeline study](../../research/cognitive-autopsy/timeline-study.md).
 - [x] Publish the reviewed tree in
   [fork PR #3](https://github.com/edithatogo/mermaid/pull/3), based on the existing
   successor branch.
-- [ ] Obtain successful hosted qualification; CI remains pending, dependency
-  review passed, and inherited review/label workflows have startup failures.
-- [ ] Submit to the successor owner and obtain profile acceptance. GitHub
-  rejected the connected integration's upstream PR creation with HTTP 403.
+- [x] Obtain successful full native qualification at
+  `037949281124daac7db357232691ee2798ba6772` in
+  [run 53238926223](https://github.com/edithatogo/mermaid/actions/runs/53238926223):
+  all 27 jobs passed. The original receipts retain inherited skips and reported
+  CodeQL findings.
+- [x] Submit the six-case parser-only constituent-membership profile to the
+  successor owners in [#9252](https://github.com/mermaid-js/mermaid/issues/9252#issuecomment-8295784539).
+  The earlier upstream PR-creation HTTP 403 remains historical evidence.
+- [ ] Obtain successor-owner acceptance of this bounded profile; identity,
+  payload and compound-trigger limitations remain disclosed.
 - [ ] Resolve the existing layout/first-party receiving decisions with the
   successor owner. No competing port or full BPMN conformance is claimed.
 

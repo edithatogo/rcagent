@@ -1,0 +1,34 @@
+✔ release descriptor pins the source, repository, public beta and exact assets (13.139804ms)
+✔ the consumer verifier never ignores a requested downloaded archive (37.411889ms)
+✔ qualification admits only the successful source-bound receiving runs (2.954033ms)
+✔ draft and existing upload checks reject target drift and never replace an asset (5.467128ms)
+✔ asset checks bind actual bytes and detect missing, truncated or changed originals (4.991694ms)
+✖ an existing wrong draft tag is rejected before upload or publication (0.63728ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 359.130464
+
+✖ failing tests:
+
+test at packages/mermaid-clinical-diagrams/test/release-automation.test.mjs:86:1
+✖ an existing wrong draft tag is rejected before upload or publication (0.63728ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/2ad9753960bb/rcagent-release/packages/mermaid-clinical-diagrams/test/release-automation.test.mjs:92:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /RELEASE_TAG_SOURCE/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
