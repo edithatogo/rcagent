@@ -43,6 +43,11 @@ lane may work within the existing two-implementation-lane portfolio limit.
   PR #371 is received at `98ae29d3aba2283d9e872581bedda91be09643d5` after 345 hosted Node tests,
   135 single-attempt browser passes, 24 SVG renders and all required repository checks.
   Completion covers the declared software profile; clinical qualification remains separate.
+- CM01 contract follow-through: [package 0.3.1](./pedigree-contract-completion-20270102.md)
+  repairs empty-collection export receipts and supplied age-assessment readings,
+  and binds all 21 capabilities to 15 independently checked requirements.
+  Canonical schema 0.3.0 is unchanged. The local receipt records executed gates;
+  the receiving PR and catalogue #162 record this patch's hosted/merge authority.
 - [~] CM02: bounded deterministic CONSORT/PRISMA/cohort-selection flow profile
   contract validator (`tools/cohort_flow.py`) added enforcing distinct
   population units, rejecting mixed-unit edges/exclusions, reconciling only

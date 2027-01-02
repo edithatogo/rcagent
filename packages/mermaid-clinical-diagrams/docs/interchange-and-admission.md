@@ -41,7 +41,10 @@ an explicit convenience; normative output always uses the strings. See the
 PLINK cannot represent `other`, so reduction to unknown is reported.
 
 Every canonical field absent from the reduced format has a JSON-pointer loss
-entry. Additional entries identify unmapped sex and coarsened observations.
+entry. An explicitly supplied empty collection has an entry at its own path,
+including nested collections such as `/unions/0/episodes`. An omitted optional
+field has no invented loss entry. Additional entries identify unmapped sex and
+coarsened observations.
 `allowLoss` defaults to false: the call throws `PedigreeInterchangeError` with
 its `diagnostics` loss report. A caller can review that report and repeat with
 `allowLoss: true`. This is an explicit format-loss acknowledgement, not clinical

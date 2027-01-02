@@ -1,10 +1,12 @@
 # Mermaid clinical pedigree diagrams
 
-`@rcagent/mermaid-clinical-diagrams` 0.3.0 supplies `pedigree-beta` through the
+`@rcagent/mermaid-clinical-diagrams` 0.3.1 supplies `pedigree-beta` through the
 native **Mermaid/core 13.0.0 stateless plugin interface**. Text and canonical JSON
 feed the same validator, relationship layout, original SVG geometry and complete
 textual reading alternative. Existing 0.1/0.2 JSON remains supported under its
-original versioned field contracts.
+original versioned field contracts. The current canonical data schema is 0.3.0;
+the 0.3.1 package patch repairs loss receipts and age annotations without changing
+that schema.
 
 The source baseline is NSGC pedigree nomenclature **2008**, its **2022 revision**
 and **2025 correction**. The [symbol profile](docs/symbol-profile.md) distinguishes
@@ -131,15 +133,24 @@ SVG contains the complete source, including metadata and accessibility text.
 ## Verification
 
 ```sh
+npm run test:contracts
 npm test
 npm run test:coverage
 npm run check:types
 npm run render:examples -- /tmp/new-pedigree-evidence
 ```
 
+The machine-readable [contract](contract.json) assigns stable requirement IDs to
+all 21 declared capabilities. The dedicated [contract suite](test/contract.test.mjs)
+binds those declarations to independent public-API checks and rejects missing,
+duplicate or misassigned requirements, capability drift and unsupported authority
+claims. It is included in the existing full test and coverage commands. See
+[contract testing](docs/contract-testing.md) for the requirement map and the
+distinction between Node checks, hosted browser evidence and clinical validation.
+
 The existing hosted GitHub Actions boundary runs Chromium with zero retries
 across themes, wide/narrow viewports and 200% CSS zoom. It measures actual SVG
 bounds and checks independently specified relationships and symbols. See the
-[current Conductor increment](../../conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md)
+[current contract increment](../../conductor/tracks/investigation-representations_20261130/pedigree-contract-completion-20270102.md)
 for exact implementation, review, execution and receiving state. Engineering
 qualification and clinical validation remain separate.

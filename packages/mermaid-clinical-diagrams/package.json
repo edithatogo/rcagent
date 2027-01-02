@@ -1,6 +1,6 @@
 {
   "name": "@rcagent/mermaid-clinical-diagrams",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Optional standards-referenced clinical pedigree diagrams for Mermaid",
   "type": "module",
@@ -33,7 +33,8 @@
     "build:browser": "node scripts/browser-build.mjs",
     "test:browser": "playwright test",
     "render": "node scripts/render.mjs",
-    "render:examples": "node scripts/render-examples.mjs"
+    "render:examples": "node scripts/render-examples.mjs",
+    "test:contracts": "node --test test/contract.test.mjs"
   },
   "peerDependencies": {
     "mermaid": "13.0.0",

@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 1,
+  "programmeLeaf": "CM01",
+  "status": "passed",
+  "startedAt": "2027-01-02T01:39:18.457Z",
+  "completedAt": "2027-01-02T01:39:21.691Z",
+  "execution": {
+    "kind": "local",
+    "githubSha": null,
+    "runId": null,
+    "runAttempt": null,
+    "repository": null
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "mermaid": "13.0.0",
+    "core": "13.0.0"
+  },
+  "source": {
+    "algorithm": "sha256",
+    "files": [
+      {
+        "path": "contract.json",
+        "bytes": 13358,
+        "sha256": "57a3fa71ec3cad3e1c42450c1084c2a33cdf8280687559e30ccf5b7c0d8fe18a"
+      },
+      {
+        "path": "examples/adoption-and-fostering.mmd",
+        "bytes": 1230,
+        "sha256": "fd164198af61f00222793c20342a8251a9116cdefe83e4256ebe02e7a8165648"
+      },
+      {
+        "path": "examples/alternative-parentage.mmd",
+        "bytes": 616,
+        "sha256": "58e5794305658a67d04366f47ad2c207d7a008c2028c71bdac1d4e2e8a22d957"
+      },
+      {
+        "path": "examples/assisted-reproduction.mmd",
+        "bytes": 1165,
+        "sha256": "eccd77e42c1d38b8097448dff83da80ae0f52e430d7e3e439bb77a9294ad0cc0"
+      },
+      {
+        "path": "examples/basic.mmd",
+        "bytes": 1139,
+        "sha256": "07cf5aa64c2740f4a7290a20ba28dde71628d01eaf44a7cc095053394a153607"
+      },
+      {
+        "path": "examples/consanguinity.mmd",
+        "bytes": 1645,
+        "sha256": "f41d64e0bce5c2754e37830796b89b512ee9a371b4471caea78a6c979b0c5f8b"
+      },
+      {
+        "path": "examples/long-labels.mmd",
+        "bytes": 1030,
+        "sha256": "033d137b7524cd44723af7fae32122f21e06ba95a6debe791543f8aace5de790"
+      },
+      {
+        "path": "examples/multiple-births.mmd",
+        "bytes": 2462,
+        "sha256": "0a2ae12c713e1b2854d66166f111e06930980e9c751d1466aadbc3d6af772989"
+      },
+      {
+        "path": "examples/multiple-conditions.mmd",
+        "bytes": 2812,
+        "sha256": "ff24fc175051e7b788252f1ddc516e6a3f5363f461f2e267bc66635bc926b382"
+      },
+      {
+        "path": "examples/multiple-unions.mmd",
+        "bytes": 1041,
+        "sha256": "b4afdf4c69f868ef9beeac8f03571e984897a8d570b43639a5187d54ccfe83bf"
+      },
+      {
+        "path": "examples/pregnancy-outcomes.mmd",
+        "bytes": 2173,
+        "sha256": "c3848fbb74c2727c0ff7bd0cd0b6af363075d1689b14d6a34474eb8425e71684"
+      },
+      {
+        "path": "examples/relationship-history.mmd",
+        "bytes": 1324,
+        "sha256": "356c1af7ac75a9348928663c381e884833f1ea5a0ea3bb29d115951f05a9573e"
+      },
+      {
+        "path": "examples/unknown-parent.mmd",
+        "bytes": 800,
+        "sha256": "ab2d1078c1dab32194aba9c09072ccc551a66665d8ba1afe79983c9229673076"
+      },
+      {
+        "path": "index.d.ts",
+        "bytes": 9524,
+        "sha256": "964833a3cfefbac460f78dba84268ea896dfb3b4ffc06edc46af59ebe06c3174"
+      },
+      {
+        "path": "package-lock.json",
+        "bytes": 63240,
+        "sha256": "690341dadd61777b875edf74354f76f40f0d7ca39d783a2eb0f67e70bcc1d202"
+      },
+      {
+        "path": "package.json",
+        "bytes": 1821,
+        "sha256": "786f34f98eb7ab17f4dd7dd75c795bfb999c417efaf7db354d78764a5dc6b317"
+      },
+      {
+        "path": "schema/pedigree.schema.json",
+        "bytes": 21582,
+        "sha256": "f74590a903b0f1c392d4a65b617304d1237523f33e8a5573bfb3d6fa70a73eef"
+      },
+      {
+        "path": "scripts/render-examples.mjs",
+        "bytes": 6028,
+        "sha256": "a4994f6c1505cf4ca2621a567b67001c15731b215e2a480322e29bdd623c9833"
+      },
+      {
+        "path": "src/admission.mjs",
+        "bytes": 2254,
+        "sha256": "a16677e5baa0fd056b6f8c498a7d41c6f2133bb2b81fb587a76009b184da6281"
+      },
+      {
+        "path": "src/annotations.mjs",
+        "bytes": 11748,
+        "sha256": "0fe890a6df86fb9396fb6f90c0919f778a1c27c398afd5a39fce1e2f5403e9d9"
+      },
+      {
+        "path": "src/detector.mjs",
+        "bytes": 173,
+        "sha256": "37c3048e977008cb4eda50d01793ec69f13575f5ca984b7f0e8a3c171f2ab0f7"
+      },
+      {
+        "path": "src/glyphs.mjs",
+        "bytes": 6041,
+        "sha256": "a23c085a525c9f4c1936c37d662ddbf002b65b0516d8247d41b4cbd79d997b3e"
+      },
+      {
+        "path": "src/index.mjs",
+        "bytes": 564,
+        "sha256": "b2aa51f10ab6de0cca7d5aa214cfd01519381e9dd2e803d962a3130526711db3"
+      },
+      {
+        "path": "src/integration.mjs",
+        "bytes": 2476,
+        "sha256": "1b7dddd94a0860f728f33fcd62ccd95aea64db923d2b32cdb3e5c1d0cda63f69"
+      },
+      {
+        "path": "src/interchange.mjs",
+        "bytes": 18069,
+        "sha256": "81122f212f5ade766f363b3e299d6162875a8ff12292a558ac112ca2952e9580"
+      },
+      {
+        "path": "src/layout.mjs",
+        "bytes": 28355,
+        "sha256": "e9c7ec3fb0b6fe7d0349506457c0e551c2acdbaa2b1034e6a04fe03ef3382b2b"
+      },
+      {
+        "path": "src/parser.mjs",
+        "bytes": 19743,
+        "sha256": "8ae4c0e27ac9ee6e5a03bcf675e8573117cc524569a2bda8b1df57b60d82c4c2"
+      },
+      {
+        "path": "src/pedigree.mjs",
+        "bytes": 27506,
+        "sha256": "14fb8b4b295a6a9485932c5c036c18b105719c98626a3851519149ec06f16ffc"
+      },
+      {
+        "path": "src/renderer.mjs",
+        "bytes": 16415,
+        "sha256": "663f87f82eb7a7589064350027d1ee5065df56d141aca8258ff73b3f817a9084"
+      },
+      {
+        "path": "src/standalone.mjs",
+        "bytes": 2078,
+        "sha256": "b373f8d2205733b8664ccded9db0443c6360c3bf5be9e70251810077e28484a6"
+      }
+    ],
+    "digest": "c18a687100c0833387b32b4c7b0ff9e5f2f716ef6e37a556d7b95387bccda5e3",
+    "unchanged": true,
+    "authority": "content hashes; Git ancestry is verified separately"
+  },
+  "exampleInventory": [
+    "adoption-and-fostering.mmd",
+    "alternative-parentage.mmd",
+    "assisted-reproduction.mmd",
+    "basic.mmd",
+    "consanguinity.mmd",
+    "long-labels.mmd",
+    "multiple-births.mmd",
+    "multiple-conditions.mmd",
+    "multiple-unions.mmd",
+    "pregnancy-outcomes.mmd",
+    "relationship-history.mmd",
+    "unknown-parent.mmd"
+  ],
+  "themes": [
+    "default",
+    "dark"
+  ],
+  "renders": [
+    {
+      "input": {
+        "path": "examples/adoption-and-fostering.mmd",
+        "bytes": 1230,
+        "sha256": "fd164198af61f00222793c20342a8251a9116cdefe83e4256ebe02e7a8165648"
+      },
+      "theme": "default",
+      "output": {
+        "path": "adoption-and-fostering-default.svg",
+        "bytes": 35226,
+        "sha256": "225d5c29aed2620cdcdfb4deaeb14f9738a7b005853a7db68a7926a8ef2bf8e6"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 8,
+      "unions": 2,
+      "parentages": 6,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/adoption-and-fostering.mmd",
+        "bytes": 1230,
+        "sha256": "fd164198af61f00222793c20342a8251a9116cdefe83e4256ebe02e7a8165648"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "adoption-and-fostering-dark.svg",
+        "bytes": 35187,
+        "sha256": "c87fcc6bce6b944db07edb26688bd89e0f68f8ed0202104c1c797f4d6ce8be8b"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 8,
+      "unions": 2,
+      "parentages": 6,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/alternative-parentage.mmd",
+        "bytes": 616,
+        "sha256": "58e5794305658a67d04366f47ad2c207d7a008c2028c71bdac1d4e2e8a22d957"
+      },
+      "theme": "default",
+      "output": {
+        "path": "alternative-parentage-default.svg",
+        "bytes": 21389,
+        "sha256": "130c3a680032075008cf103365277138cef2b1b055469bc0ad3ecb65d5d69b17"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 3,
+      "unions": 0,
+      "parentages": 2,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/alternative-parentage.mmd",
+        "bytes": 616,
+        "sha256": "58e5794305658a67d04366f47ad2c207d7a008c2028c71bdac1d4e2e8a22d957"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "alternative-parentage-dark.svg",
+        "bytes": 21350,
+        "sha256": "1f242d3c62c639d1b1d0d752d0fa4c734a20b0c839173bd36af0c4f7f2810590"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 3,
+      "unions": 0,
+      "parentages": 2,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/assisted-reproduction.mmd",
+        "bytes": 1165,
+        "sha256": "eccd77e42c1d38b8097448dff83da80ae0f52e430d7e3e439bb77a9294ad0cc0"
+      },
+      "theme": "default",
+      "output": {
+        "path": "assisted-reproduction-default.svg",
+        "bytes": 28767,
+        "sha256": "86d87c1bbfda64c48ca2b782f7d3346cb72e2cc7e94fd42bd8aaa2fc34c74e68"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 5,
+      "unions": 0,
+      "parentages": 4,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/assisted-reproduction.mmd",
+        "bytes": 1165,
+        "sha256": "eccd77e42c1d38b8097448dff83da80ae0f52e430d7e3e439bb77a9294ad0cc0"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "assisted-reproduction-dark.svg",
+        "bytes": 28728,
+        "sha256": "cfbad210c694e7d39c5b191f880f1a4a6f9f0ea11c0bbfd689249de49a7b92b1"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 5,
+      "unions": 0,
+      "parentages": 4,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/basic.mmd",
+        "bytes": 1139,
+        "sha256": "07cf5aa64c2740f4a7290a20ba28dde71628d01eaf44a7cc095053394a153607"
+      },
+      "theme": "default",
+      "output": {
+        "path": "basic-default.svg",
+        "bytes": 27038,
+        "sha256": "bc57941dfa371ff3902cc100e5af2576e288d4b7ac9a71239b941288eeb8bdb5"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 4,
+      "unions": 1,
+      "parentages": 4,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/basic.mmd",
+        "bytes": 1139,
+        "sha256": "07cf5aa64c2740f4a7290a20ba28dde71628d01eaf44a7cc095053394a153607"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "basic-dark.svg",
+        "bytes": 26999,
+        "sha256": "862231062e1f6b9b4734b484f0cafc7be5e0ebc0bb6c88bc96e951bbc7749bc4"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 4,
+      "unions": 1,
+      "parentages": 4,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/consanguinity.mmd",
+        "bytes": 1645,
+        "sha256": "f41d64e0bce5c2754e37830796b89b512ee9a371b4471caea78a6c979b0c5f8b"
+      },
+      "theme": "default",
+      "output": {
+        "path": "consanguinity-default.svg",
+        "bytes": 43714,
+        "sha256": "462045a39af290883d9408e26c528176b50a3e3f4afa267a6e2cba0593a7a18a"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 9,
+      "unions": 4,
+      "parentages": 10,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/consanguinity.mmd",
+        "bytes": 1645,
+        "sha256": "f41d64e0bce5c2754e37830796b89b512ee9a371b4471caea78a6c979b0c5f8b"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "consanguinity-dark.svg",
+        "bytes": 43675,
+        "sha256": "a27907e46901e5ad942ba6d9a96489f8fd02a15b35f4cfb01862595e0fe9d143"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 9,
+      "unions": 4,
+      "parentages": 10,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/long-labels.mmd",
+        "bytes": 1030,
+        "sha256": "033d137b7524cd44723af7fae32122f21e06ba95a6debe791543f8aace5de790"
+      },
+      "theme": "default",
+      "output": {
+        "path": "long-labels-default.svg",
+        "bytes": 21771,
+        "sha256": "68ac0136b417ab87da44e35470e12d0e61d00946564a7425f2d43ad1a90fc78b"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 3,
+      "unions": 0,
+      "parentages": 1,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/long-labels.mmd",
+        "bytes": 1030,
+        "sha256": "033d137b7524cd44723af7fae32122f21e06ba95a6debe791543f8aace5de790"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "long-labels-dark.svg",
+        "bytes": 21732,
+        "sha256": "35cfc5bdc09afecd3d6de34c216c02c636beabc4ef0fbdac102026d1f2e45dca"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 3,
+      "unions": 0,
+      "parentages": 1,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/multiple-births.mmd",
+        "bytes": 2462,
+        "sha256": "0a2ae12c713e1b2854d66166f111e06930980e9c751d1466aadbc3d6af772989"
+      },
+      "theme": "default",
+      "output": {
+        "path": "multiple-births-default.svg",
+        "bytes": 55730,
+        "sha256": "b2cd2b695e0aaa1070eea1bc214d3c3cdf9d8cbcdf04bb702d4159e0248ce903"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 11,
+      "unions": 1,
+      "parentages": 18,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/multiple-births.mmd",
+        "bytes": 2462,
+        "sha256": "0a2ae12c713e1b2854d66166f111e06930980e9c751d1466aadbc3d6af772989"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "multiple-births-dark.svg",
+        "bytes": 55691,
+        "sha256": "eb5e524e7e713ede18afe7cbfac01a02bf2623c1c8554dae7a20f3bead758f00"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 11,
+      "unions": 1,
+      "parentages": 18,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/multiple-conditions.mmd",
+        "bytes": 2812,
+        "sha256": "ff24fc175051e7b788252f1ddc516e6a3f5363f461f2e267bc66635bc926b382"
+      },
+      "theme": "default",
+      "output": {
+        "path": "multiple-conditions-default.svg",
+        "bytes": 71552,
+        "sha256": "9e4e6c4726b172ceebc8041221e3160bfa67335540c6e3e199d9ef154c7975e8"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 4,
+      "unions": 0,
+      "parentages": 0,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/multiple-conditions.mmd",
+        "bytes": 2812,
+        "sha256": "ff24fc175051e7b788252f1ddc516e6a3f5363f461f2e267bc66635bc926b382"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "multiple-conditions-dark.svg",
+        "bytes": 71513,
+        "sha256": "c120c9d93cfc5dcd770dce9cef8a18e69f86c571ff6a91046df7abf5af28e103"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 4,
+      "unions": 0,
+      "parentages": 0,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/multiple-unions.mmd",
+        "bytes": 1041,
+        "sha256": "b4afdf4c69f868ef9beeac8f03571e984897a8d570b43639a5187d54ccfe83bf"
+      },
+      "theme": "default",
+      "output": {
+        "path": "multiple-unions-default.svg",
+        "bytes": 28412,
+        "sha256": "4108225c1946d2b27427cb7660b7f4876acda9a9bd20c1f7086fde069ed1a4bf"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 5,
+      "unions": 2,
+      "parentages": 4,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/multiple-unions.mmd",
+        "bytes": 1041,
+        "sha256": "b4afdf4c69f868ef9beeac8f03571e984897a8d570b43639a5187d54ccfe83bf"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "multiple-unions-dark.svg",
+        "bytes": 28373,
+        "sha256": "71135d1ab4a77ce0ac99b4a153a8be8427b73e8b9c8e88fb49979713ad3f7098"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 5,
+      "unions": 2,
+      "parentages": 4,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/pregnancy-outcomes.mmd",
+        "bytes": 2173,
+        "sha256": "c3848fbb74c2727c0ff7bd0cd0b6af363075d1689b14d6a34474eb8425e71684"
+      },
+      "theme": "default",
+      "output": {
+        "path": "pregnancy-outcomes-default.svg",
+        "bytes": 63929,
+        "sha256": "21e36abdcff7e5bb9aac8273694f41f56de63f6598161a7ae55047c9a34607a8"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 7,
+      "unions": 0,
+      "parentages": 0,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/pregnancy-outcomes.mmd",
+        "bytes": 2173,
+        "sha256": "c3848fbb74c2727c0ff7bd0cd0b6af363075d1689b14d6a34474eb8425e71684"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "pregnancy-outcomes-dark.svg",
+        "bytes": 63890,
+        "sha256": "d50faef162733b0328628b1fae99a6ea72c5cc7355ebc8110320794e905963c1"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 7,
+      "unions": 0,
+      "parentages": 0,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/relationship-history.mmd",
+        "bytes": 1324,
+        "sha256": "356c1af7ac75a9348928663c381e884833f1ea5a0ea3bb29d115951f05a9573e"
+      },
+      "theme": "default",
+      "output": {
+        "path": "relationship-history-default.svg",
+        "bytes": 33009,
+        "sha256": "357993ad2e41644e6c36812140c55bedfd65bc11562556c0aeb54feda30ab3c3"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 5,
+      "unions": 1,
+      "parentages": 1,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/relationship-history.mmd",
+        "bytes": 1324,
+        "sha256": "356c1af7ac75a9348928663c381e884833f1ea5a0ea3bb29d115951f05a9573e"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "relationship-history-dark.svg",
+        "bytes": 32970,
+        "sha256": "12e323b6cc0cab3e56b4b16c37d2b18575cfb059894e6938036381570ccdb8c6"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 5,
+      "unions": 1,
+      "parentages": 1,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/unknown-parent.mmd",
+        "bytes": 800,
+        "sha256": "ab2d1078c1dab32194aba9c09072ccc551a66665d8ba1afe79983c9229673076"
+      },
+      "theme": "default",
+      "output": {
+        "path": "unknown-parent-default.svg",
+        "bytes": 23535,
+        "sha256": "6ffb6e0b14aeb6e48b7b120972dc8a24a710e7c102c7c99137d05ad0c889c66a"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 3,
+      "unions": 0,
+      "parentages": 4,
+      "warnings": []
+    },
+    {
+      "input": {
+        "path": "examples/unknown-parent.mmd",
+        "bytes": 800,
+        "sha256": "ab2d1078c1dab32194aba9c09072ccc551a66665d8ba1afe79983c9229673076"
+      },
+      "theme": "dark",
+      "output": {
+        "path": "unknown-parent-dark.svg",
+        "bytes": 23496,
+        "sha256": "a81addf18390e4492ee9d8367cf959ef7974434fa156dcbdc37549f07ae68bc5"
+      },
+      "diagramType": "rcagent-pedigree",
+      "persons": 3,
+      "unions": 0,
+      "parentages": 4,
+      "warnings": []
+    }
+  ],
+  "totals": {
+    "examples": 12,
+    "svgRenders": 24,
+    "warnings": 0
+  },
+  "acceptance": "actual native Mermaid SVG rendering; browser geometry and clinical qualification remain separate"
+}

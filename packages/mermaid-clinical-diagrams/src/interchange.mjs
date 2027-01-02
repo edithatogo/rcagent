@@ -36,7 +36,7 @@ export function deserializePedigree(source, { admission } = {}) {
 function leaves(value, path = '') {
   if (value !== null && typeof value === 'object') {
     const entries = Object.entries(value);
-    if (!entries.length) return [];
+    if (!entries.length) return [path];
     return entries.flatMap(([key, item]) => leaves(item, `${path}/${escaped(key)}`));
   }
   return [path];
