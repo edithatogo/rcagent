@@ -1,0 +1,1514 @@
+{
+  "schemaVersion": 1,
+  "studyId": "PM-T04-controlled-replication-20270102-r1",
+  "phase": "pilot",
+  "analysedAt": "2027-01-02T09:33:32.262625+00:00",
+  "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+  "studyStatus": "passed",
+  "claimedStudyStatus": "passed",
+  "integrityStatus": "passed",
+  "scope": "Exact source and observed environment only; research budgets, not service guarantees or combined receiving-tree qualification.",
+  "counts": {
+    "planned": 10,
+    "launchIntents": 10,
+    "confirmedStarts": 10,
+    "terminated": 10,
+    "functionalPasses": 10,
+    "qualificationPasses": 10,
+    "renderTrials": 10,
+    "renderFunctionalPasses": 10,
+    "renderMissingFullPipeline": 0,
+    "renderMissingRss": 0,
+    "observedRssBreaches": 0,
+    "observedFullPipelineBreaches": 0,
+    "boundaryTrials": 0,
+    "boundaryPasses": 0,
+    "boundaryAdmissions": 0,
+    "boundaryRejections": 0,
+    "not_run": 0,
+    "launch_status_unknown": 0,
+    "interrupted": 0,
+    "parent_completion_missing": 0,
+    "execution_error": 0,
+    "timeout": 0,
+    "failed": 0
+  },
+  "budgets": {
+    "canonical": {
+      "pipelineMs": 29763,
+      "maxRssKiB": 111616
+    },
+    "native": {
+      "pipelineMs": 29763,
+      "maxRssKiB": 111616
+    }
+  },
+  "groups": [
+    {
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 110.745566,
+        "median": 110.745566,
+        "max": 110.745566
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 56824,
+        "median": 56824,
+        "max": 56824
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 55928,
+        "median": 55928,
+        "max": 55928
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 469.24875299999997,
+        "median": 469.24875299999997,
+        "max": 469.24875299999997
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 111621,
+        "median": 111621,
+        "max": 111621
+      },
+      "ids": [
+        "pilot-canonical-wide-18-1"
+      ]
+    },
+    {
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 92.39453499999999,
+        "median": 92.39453499999999,
+        "max": 92.39453499999999
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 56516,
+        "median": 56516,
+        "max": 56516
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 55876,
+        "median": 55876,
+        "max": 55876
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 414.4975119999999,
+        "median": 414.4975119999999,
+        "max": 414.4975119999999
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 86553,
+        "median": 86553,
+        "max": 86553
+      },
+      "ids": [
+        "pilot-canonical-deep-18-1"
+      ]
+    },
+    {
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 61.910038000000014,
+        "median": 61.910038000000014,
+        "max": 61.910038000000014
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 56904,
+        "median": 56904,
+        "max": 56904
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 56136,
+        "median": 56136,
+        "max": 56136
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 375.1549150000001,
+        "median": 375.1549150000001,
+        "max": 375.1549150000001
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 91729,
+        "median": 91729,
+        "max": 91729
+      },
+      "ids": [
+        "pilot-canonical-multiple-unions-18-1"
+      ]
+    },
+    {
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 68.12873199999996,
+        "median": 68.12873199999996,
+        "max": 68.12873199999996
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 57224,
+        "median": 57224,
+        "max": 57224
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 56200,
+        "median": 56200,
+        "max": 56200
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 472.94049000000086,
+        "median": 472.94049000000086,
+        "max": 472.94049000000086
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 100302,
+        "median": 100302,
+        "max": 100302
+      },
+      "ids": [
+        "pilot-canonical-consanguineous-18-1"
+      ]
+    },
+    {
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 152.23202499999996,
+        "median": 152.23202499999996,
+        "max": 152.23202499999996
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 57868,
+        "median": 57868,
+        "max": 57868
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 56588,
+        "median": 56588,
+        "max": 56588
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 585.7738650000001,
+        "median": 585.7738650000001,
+        "max": 585.7738650000001
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 152978,
+        "median": 152978,
+        "max": 152978
+      },
+      "ids": [
+        "pilot-canonical-mixed-18-1"
+      ]
+    },
+    {
+      "path": "native",
+      "stratum": "wide",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 328.516655,
+        "median": 328.516655,
+        "max": 328.516655
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 88100,
+        "median": 88100,
+        "max": 88100
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 87332,
+        "median": 87332,
+        "max": 87332
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 977.7236500000001,
+        "median": 977.7236500000001,
+        "max": 977.7236500000001
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 108253,
+        "median": 108253,
+        "max": 108253
+      },
+      "ids": [
+        "pilot-native-wide-18-1"
+      ]
+    },
+    {
+      "path": "native",
+      "stratum": "deep",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 399.759538,
+        "median": 399.759538,
+        "max": 399.759538
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 85868,
+        "median": 85868,
+        "max": 85868
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 84716,
+        "median": 84716,
+        "max": 84716
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 1153.2399449999998,
+        "median": 1153.2399449999998,
+        "max": 1153.2399449999998
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 83623,
+        "median": 83623,
+        "max": 83623
+      },
+      "ids": [
+        "pilot-native-deep-18-1"
+      ]
+    },
+    {
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 263.81520299999994,
+        "median": 263.81520299999994,
+        "max": 263.81520299999994
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 84768,
+        "median": 84768,
+        "max": 84768
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 84384,
+        "median": 84384,
+        "max": 84384
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 843.8579120000004,
+        "median": 843.8579120000004,
+        "max": 843.8579120000004
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 89279,
+        "median": 89279,
+        "max": 89279
+      },
+      "ids": [
+        "pilot-native-multiple-unions-18-1"
+      ]
+    },
+    {
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 339.80197699999985,
+        "median": 339.80197699999985,
+        "max": 339.80197699999985
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 86320,
+        "median": 86320,
+        "max": 86320
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 85680,
+        "median": 85680,
+        "max": 85680
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 1213.3915669999997,
+        "median": 1213.3915669999997,
+        "max": 1213.3915669999997
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 97673,
+        "median": 97673,
+        "max": 97673
+      },
+      "ids": [
+        "pilot-native-consanguineous-18-1"
+      ]
+    },
+    {
+      "path": "native",
+      "stratum": "mixed",
+      "count": 18,
+      "planned": 1,
+      "functionalPasses": 1,
+      "resourceBudgetPasses": 1,
+      "qualificationPasses": 1,
+      "fullPipelineMs": {
+        "n": 1,
+        "min": 799.4985140000001,
+        "median": 799.4985140000001,
+        "max": 799.4985140000001
+      },
+      "elapsedUntilFailureMs": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "max": null
+      },
+      "maxRssKiB": {
+        "n": 1,
+        "min": 88096,
+        "median": 88096,
+        "max": 88096
+      },
+      "pipelinePeakRssKiB": {
+        "n": 1,
+        "min": 87328,
+        "median": 87328,
+        "max": 87328
+      },
+      "coldProcessMs": {
+        "n": 1,
+        "min": 1547.6026740000007,
+        "median": 1547.6026740000007,
+        "max": 1547.6026740000007
+      },
+      "svgBytes": {
+        "n": 1,
+        "min": 150249,
+        "median": 150249,
+        "max": 150249
+      },
+      "ids": [
+        "pilot-native-mixed-18-1"
+      ]
+    }
+  ],
+  "boundaries": [],
+  "launchAccounting": [
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-canonical-wide-18-1",
+        "pid": 14,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:16.482Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-native-wide-18-1",
+        "pid": 22,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:17.000Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-canonical-deep-18-1",
+        "pid": 30,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:17.932Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-native-deep-18-1",
+        "pid": 38,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:18.511Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-canonical-multiple-unions-18-1",
+        "pid": 46,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:19.538Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-native-multiple-unions-18-1",
+        "pid": 54,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:19.933Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-canonical-consanguineous-18-1",
+        "pid": 62,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:20.916Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-native-consanguineous-18-1",
+        "pid": 70,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:21.275Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-canonical-mixed-18-1",
+        "pid": 78,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:22.622Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "state": "passed",
+      "confirmedStart": {
+        "studyId": "PM-T04-controlled-replication-20270102-r1",
+        "id": "pilot-native-mixed-18-1",
+        "pid": 86,
+        "ppid": 6,
+        "confirmedStartedAt": "2027-01-02T09:33:23.203Z",
+        "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      }
+    }
+  ],
+  "independentlyDerivedSlots": [
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "processStatus": "passed",
+      "functionalPass": true,
+      "completePipelineMetric": true,
+      "mandatoryArtifactsComplete": true,
+      "budgetChecks": {
+        "pipeline": true,
+        "processRss": true
+      },
+      "resourceBudgetPass": true,
+      "qualificationPass": true
+    }
+  ],
+  "integrityChecks": [
+    {
+      "name": "frozen_config_digest",
+      "passed": true
+    },
+    {
+      "name": "registered_slot_order",
+      "passed": true
+    },
+    {
+      "name": "source_identity",
+      "passed": true
+    },
+    {
+      "name": "dependency_identity",
+      "passed": true
+    },
+    {
+      "name": "runner_digest",
+      "passed": true
+    },
+    {
+      "name": "fixture_digest",
+      "passed": true
+    },
+    {
+      "name": "analysis_digest",
+      "passed": true
+    },
+    {
+      "name": "protocol_digest",
+      "passed": true
+    },
+    {
+      "name": "registered_plan_digest",
+      "passed": true
+    },
+    {
+      "name": "registered_plan_slots",
+      "passed": true
+    },
+    {
+      "name": "unchanged_research_envelope",
+      "passed": true
+    },
+    {
+      "name": "raw_file_and_receipt_accounting",
+      "passed": true
+    },
+    {
+      "name": "launch_accounting_consistent",
+      "passed": true
+    },
+    {
+      "name": "observed_boundary_units",
+      "passed": true
+    },
+    {
+      "name": "rejected_boundary_input_not_rendered",
+      "passed": true
+    },
+    {
+      "name": "claimed_study_status_matches_independent_result",
+      "passed": true
+    }
+  ],
+  "rawChecks": [
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "child_receipt_equals_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "confirmed_start_matches_parent_copy",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "child_pid_and_parent",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "passed_slot_has_confirmed_start",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "stdout.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "stderr.log",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "claimed_pass_has_mandatory_artifacts",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "input.mmd",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "input.json",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "result.svg",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "claimed_process_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "claimed_child_status_matches_evidence",
+      "passed": true
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "check": "claimed_budget_checks_match_metrics",
+      "passed": true
+    }
+  ],
+  "archive": {
+    "path": "raw-evidence.zip",
+    "bytes": 148231,
+    "sha256": "6d4dc733059027acc58a1fbe043c9bef4978cc1d9692667aa8cdc8e5a5be91e6",
+    "verifiedRawFiles": 71
+  },
+  "oldPrimary": "Only retained negative reports survive; never pool, replace, or present generated replication artifacts as recovered primary raw.",
+  "limits": [
+    "Synthetic finite strata and repeated machine measurements, not clinical or human observations.",
+    "DOM-free native Node table measurer; no actual browser fonts or hosted run.",
+    "Cgroup quota information may be unavailable; do not infer it is unlimited.",
+    "Coordinated heavy workload window does not prove complete host isolation."
+  ]
+}

@@ -1,0 +1,15 @@
+--- completed-2cb/measure.mjs
++++ draft-ef04/measure.mjs
+@@ -87,9 +87,9 @@
+ 
+ export function verifyExecutionBindings(config) {
+   assert.ok(['pilot', 'primary'].includes(config.phase));
+-  assert.equal(config.studyId, 'PM-T04-controlled-replication-20270102-r1');
+-  assert.equal(config.sourceRevision, '2cb726ef8a58882d651c032b64a408ca42aab49c');
+-  assert.equal(config.sourceManifestSha256, '29dad0e937f3c0b85ddf6059be369d404e97a93b8c885046abcecf4486eb60f1');
++  assert.equal(config.studyId, 'PM-T04-current-source-applicability-20270102-r1');
++  assert.equal(config.sourceRevision, 'ef04a29820a27c9ef3d6d9c2db517e1679867b7c');
++  assert.equal(config.sourceManifestSha256, '747d4527da9e998189f80d139ede1d786139f9a486bbd14180fbb189c8b27a81');
+   assert.equal(resolve(config.runnerPath), fileURLToPath(import.meta.url));
+   assert.equal(resolve(config.fixturePath), fileURLToPath(new URL('./fixtures.mjs', import.meta.url)));
+   assert.equal(resolve(config.analysisPath), fileURLToPath(new URL('./analyse.py', import.meta.url)));

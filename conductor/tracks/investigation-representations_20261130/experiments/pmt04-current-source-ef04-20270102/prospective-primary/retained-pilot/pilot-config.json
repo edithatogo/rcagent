@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "studyId": "PM-T04-controlled-replication-20270102-r1",
+  "phase": "pilot",
+  "frozenAt": "2027-01-02T09:33:15.671973+00:00",
+  "status": "Prospective ten-slot development pilot configuration; accepted v3 pilot review and explicit integrator window. Primary requires separate review and remotely retrieved freeze.",
+  "sourceRevision": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+  "sourceManifestSha256": "29dad0e937f3c0b85ddf6059be369d404e97a93b8c885046abcecf4486eb60f1",
+  "sourceRoot": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/recovered-source",
+  "durableRoot": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/runs",
+  "minimumFreeBytes": 134217728,
+  "processTimeoutMs": 30000,
+  "budgets": {
+    "canonical": {
+      "pipelineMs": 29763,
+      "maxRssKiB": 111616
+    },
+    "native": {
+      "pipelineMs": 29763,
+      "maxRssKiB": 111616
+    }
+  },
+  "slots": [
+    {
+      "id": "pilot-canonical-wide-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "wide",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-wide-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "wide",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-canonical-deep-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "deep",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-deep-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "deep",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-canonical-multiple-unions-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "multiple-unions",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-multiple-unions-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "multiple-unions",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-canonical-consanguineous-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "consanguineous",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-consanguineous-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "consanguineous",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-canonical-mixed-18-1",
+      "kind": "render",
+      "path": "canonical",
+      "stratum": "mixed",
+      "count": 18,
+      "repetition": 1
+    },
+    {
+      "id": "pilot-native-mixed-18-1",
+      "kind": "render",
+      "path": "native",
+      "stratum": "mixed",
+      "count": 18,
+      "repetition": 1
+    }
+  ],
+  "reviewReceiptPath": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/reviews/resource-instrument-v3-panel-review.json",
+  "reviewReceiptSha256": "3884ab1264aa283e9f7d8af49fbb4638b393095230ba2d476ad236c6b3803f3e",
+  "dependencyManifestPath": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/dependency-manifest.json",
+  "dependencyManifestSha256": "bea005e60538911d8776fe43c320a54e9129b0331d29915b408bd78a6f829ce0",
+  "executionAuthorization": {
+    "authority": "Receiving integrator /root collaboration message",
+    "integratorMessage": "MCR current14-target replay completed14/14 passing baselines and14/14 kills; no root heavy job remains. Resource PILOT window now available under accepted v3 review (pilot only), preserving unchanged budget and original source2cb. If runner requires remote freeze for pilot, send exact minimal freeze payload and required destination now; root will publish/retrieve before you run. Otherwise you may execute the admitted10-slot development pilot, then obtain separate review before110-slot primary. I will defer PM-T01 heavy execution until you report pilot finished. No primary run without your independently reviewed/frozen remote binding and explicit root window.",
+    "scope": "Only the reviewed ten-slot development pilot. Supersedes the earlier request to wait for a remote checkpoint before pilot; runner requires remote freeze for primary."
+  },
+  "oldPrimary": "Preserve the original reported negative primary and lost-raw status; this new controlled replication cannot replace or pool it.",
+  "runnerPath": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/measure.mjs",
+  "runnerSha256": "c611f72a6bae2357a9461bf28eddf148d7b74f123b0a1771d01f9292c87c953c",
+  "fixturePath": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/fixtures.mjs",
+  "fixtureSha256": "f8db69d6c08bc8857333680f873d044a26fa8a97ce651b284999710b7a814f74",
+  "analysisPath": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/analyse.py",
+  "analysisSha256": "88d4b976e9d1140d712984b7cf76b52c9b509ab3a48258d7284159daa35bf29c",
+  "protocolPath": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/REPLICATION_PROTOCOL_DRAFT.md",
+  "protocolSha256": "963202b4e9c5c30c3d840a45c2f64e34c9ae92e79a7fae282b43b9bc88d48d22",
+  "planPath": "/workspace/scratch/3dbb751abb4c/evidence/pmt04-recovery/replication-r1/planned-slots.json",
+  "planSha256": "d5458d7434e1e91e33dc4eff43b69f87b5587183fa045842b2386221f26611b3"
+}

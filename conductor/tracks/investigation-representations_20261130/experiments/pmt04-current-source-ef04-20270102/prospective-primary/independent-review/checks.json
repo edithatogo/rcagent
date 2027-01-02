@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/resource_freeze_review",
+  "recordedAt": "2027-01-02T10:33:14.133685+00:00",
+  "scope": "Read-only source/instrument/evidence checks; no product invocation, no execution or rescoring",
+  "checks": [
+    {
+      "name": "exact_git_trees",
+      "passed": true,
+      "details": {
+        "sourceRevision": "ef04a29820a27c9ef3d6d9c2db517e1679867b7c",
+        "fullTree": "e196b7b0c34413168355eac1e2c0a4db60cec6e0",
+        "packageTree": "223169952cbf0c1fff5f62d469528825bf2d95a6",
+        "receivingHead": "8e6deea025773ba3fa4a6f9af3436498d885e0d9",
+        "receivingFullTree": "e196b7b0c34413168355eac1e2c0a4db60cec6e0",
+        "localQualifiedPackageTree": "223169952cbf0c1fff5f62d469528825bf2d95a6"
+      }
+    },
+    {
+      "name": "source_manifest_exact",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_complete_git_path_set",
+      "passed": true
+    },
+    {
+      "name": "all_source_files_match_manifest_and_git",
+      "passed": true,
+      "details": {
+        "files": 103,
+        "bytes": 999116,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "draft_config_exact",
+      "passed": true
+    },
+    {
+      "name": "original_primary_config_exact",
+      "passed": true
+    },
+    {
+      "name": "all_110_ordered_slots_identical",
+      "passed": true,
+      "details": {
+        "slots": 110,
+        "kinds": {
+          "render": 90,
+          "boundary": 20
+        },
+        "uniqueIds": 110
+      }
+    },
+    {
+      "name": "render_factorial_complete_once",
+      "passed": true
+    },
+    {
+      "name": "fixed_envelope_unchanged",
+      "passed": true
+    },
+    {
+      "name": "instrument_binding_runner",
+      "passed": true,
+      "details": "54feef5409926cb48ce7c6a50a98dc78e8dc0702b1d375f21043a172e078320f"
+    },
+    {
+      "name": "instrument_binding_fixtures",
+      "passed": true,
+      "details": "f8db69d6c08bc8857333680f873d044a26fa8a97ce651b284999710b7a814f74"
+    },
+    {
+      "name": "instrument_binding_analysis",
+      "passed": true,
+      "details": "88d4b976e9d1140d712984b7cf76b52c9b509ab3a48258d7284159daa35bf29c"
+    },
+    {
+      "name": "instrument_binding_protocol",
+      "passed": true,
+      "details": "ce22522a4518fe3796d203f8716377494deff7123a6c6f05de72844cbb417b31"
+    },
+    {
+      "name": "instrument_binding_plan",
+      "passed": true,
+      "details": "26fc021d085fbb88e6727a0fd71ae21479474840af5bda252b9af4d1a4260471"
+    },
+    {
+      "name": "byte_identical_fixtures.mjs",
+      "passed": true
+    },
+    {
+      "name": "byte_identical_analyse.py",
+      "passed": true
+    },
+    {
+      "name": "byte_identical_dependency-manifest.json",
+      "passed": true
+    },
+    {
+      "name": "runner_only_three_identity_assertions",
+      "passed": true,
+      "details": {
+        "originalSha256": "c611f72a6bae2357a9461bf28eddf148d7b74f123b0a1771d01f9292c87c953c",
+        "candidateSha256": "54feef5409926cb48ce7c6a50a98dc78e8dc0702b1d375f21043a172e078320f"
+      }
+    },
+    {
+      "name": "inherited_protocol_exact",
+      "passed": true
+    },
+    {
+      "name": "source_study_plan_identity",
+      "passed": true
+    },
+    {
+      "name": "all_968_peer_files_match",
+      "passed": true,
+      "details": {
+        "files": 968,
+        "mismatches": [],
+        "manifestSha256": "bea005e60538911d8776fe43c320a54e9129b0331d29915b408bd78a6f829ce0"
+      }
+    },
+    {
+      "name": "actual_peer_versions",
+      "passed": true
+    },
+    {
+      "name": "packet_uses_verified_peer_directory",
+      "passed": true,
+      "details": {
+        "symlink": true,
+        "resolved": "/tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/node_modules"
+      }
+    },
+    {
+      "name": "draft_approval_freeze_auth_null",
+      "passed": true
+    },
+    {
+      "name": "no_current_source_execution_files",
+      "passed": true
+    },
+    {
+      "name": "all_116_packet_manifest_entries_match",
+      "passed": true,
+      "details": {
+        "files": 116,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "prospective_zip_exact",
+      "passed": true,
+      "details": {
+        "entries": 117,
+        "mismatches": [],
+        "sha256": "c5d70582acb99162fbb33eecb76656b9e7f261265d4fa6ec004be307373c360d"
+      }
+    },
+    {
+      "name": "retained_pilot_archive_integrity",
+      "passed": true,
+      "details": {
+        "rawFiles": 71,
+        "sha256": "6d4dc733059027acc58a1fbe043c9bef4978cc1d9692667aa8cdc8e5a5be91e6",
+        "resultsSha256": "dab8b0120e278e76066dbc2b07debcbc4bacaedc58c1b5c5dd4fe119d7b9098f",
+        "studyStatus": "passed",
+        "integrityStatus": "passed",
+        "counts": {
+          "planned": 10,
+          "launchIntents": 10,
+          "confirmedStarts": 10,
+          "terminated": 10,
+          "functionalPasses": 10,
+          "qualificationPasses": 10,
+          "renderTrials": 10,
+          "renderFunctionalPasses": 10,
+          "renderMissingFullPipeline": 0,
+          "renderMissingRss": 0,
+          "observedRssBreaches": 0,
+          "observedFullPipelineBreaches": 0,
+          "boundaryTrials": 0,
+          "boundaryPasses": 0,
+          "boundaryAdmissions": 0,
+          "boundaryRejections": 0,
+          "not_run": 0,
+          "launch_status_unknown": 0,
+          "interrupted": 0,
+          "parent_completion_missing": 0,
+          "execution_error": 0,
+          "timeout": 0,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "name": "retained_primary_archive_integrity",
+      "passed": true,
+      "details": {
+        "rawFiles": 753,
+        "sha256": "0329f92d5ced2005c5a8e51966d7e249e987551adfdc3e888e878dc017b1f0b1",
+        "resultsSha256": "21b488894f7bd68b8f5c162dea8a26cd84760b5dd5a55da48cdb7c054e60f169",
+        "studyStatus": "failed",
+        "integrityStatus": "passed",
+        "counts": {
+          "planned": 110,
+          "launchIntents": 110,
+          "confirmedStarts": 110,
+          "terminated": 110,
+          "functionalPasses": 110,
+          "qualificationPasses": 92,
+          "renderTrials": 90,
+          "renderFunctionalPasses": 90,
+          "renderMissingFullPipeline": 0,
+          "renderMissingRss": 0,
+          "observedRssBreaches": 18,
+          "observedFullPipelineBreaches": 0,
+          "boundaryTrials": 20,
+          "boundaryPasses": 20,
+          "boundaryAdmissions": 10,
+          "boundaryRejections": 10,
+          "not_run": 0,
+          "launch_status_unknown": 0,
+          "interrupted": 0,
+          "parent_completion_missing": 0,
+          "execution_error": 0,
+          "timeout": 0,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "name": "pilot_binding_configuration",
+      "passed": true,
+      "details": "009de150a83e6461fde219009ca3162c15242d31efa4d2a730575dac4764f654"
+    },
+    {
+      "name": "pilot_binding_analysis",
+      "passed": true,
+      "details": "dab8b0120e278e76066dbc2b07debcbc4bacaedc58c1b5c5dd4fe119d7b9098f"
+    },
+    {
+      "name": "pilot_binding_rawArchive",
+      "passed": true,
+      "details": "6d4dc733059027acc58a1fbe043c9bef4978cc1d9692667aa8cdc8e5a5be91e6"
+    },
+    {
+      "name": "prior_accepted_instrument_pilot",
+      "passed": true
+    },
+    {
+      "name": "source_applicability_hashes_correct",
+      "passed": true,
+      "details": {
+        "entries": 22,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "plan_differences_limited_to_bindings_status_and_retired_pilot",
+      "passed": true,
+      "details": {
+        "changedKeys": [
+          "pilotSlots",
+          "sourceManifestSha256",
+          "sourceRevision",
+          "status",
+          "studyId"
+        ],
+        "primaryOnly": true,
+        "pilotSlotsRemoved": 10
+      }
+    },
+    {
+      "name": "called_public_entry_names_and_admission_integration_seams_preserved",
+      "passed": true,
+      "details": {
+        "unchangedFiles": [
+          "schema/pedigree.schema.json",
+          "src/admission.mjs",
+          "src/integration.mjs",
+          "src/parser.mjs",
+          "src/pedigree.mjs",
+          "src/standalone.mjs"
+        ],
+        "calledExportsPresent": [
+          "validatePedigree",
+          "parsePedigree",
+          "layoutPedigree",
+          "renderPedigree",
+          "pedigreeDiagram",
+          "assertStandalonePedigreeSource",
+          "assertStandaloneSvg",
+          "deserializePedigree"
+        ],
+        "method": "Static source comparison, no calls; public import graph changes remain part of new-source RSS exposure."
+      }
+    },
+    {
+      "name": "run_preflight_gates_precede_any_child_spawn",
+      "passed": true,
+      "details": {
+        "method": "Read-only control-flow inspection; null authorization/review fields reject, and null frozenAt fails the strict date comparison."
+      }
+    },
+    {
+      "name": "storage_gates_preserved",
+      "passed": true
+    },
+    {
+      "name": "separate_start_authorization_is_external_required_gate",
+      "passed": true,
+      "details": {
+        "qualification": "The run branch checks integratorMessage but does not parse the separate window receipt. Receiving lead must retain and verify a later explicit start authorization before invoking run; sample is internal-only."
+      }
+    },
+    {
+      "name": "prior_16_control_qualification_retained",
+      "passed": true,
+      "details": {
+        "method": "Prior reviewer disposition read; no new controls or product calls performed.",
+        "priorReviewSha256": "3884ab1264aa283e9f7d8af49fbb4638b393095230ba2d476ad236c6b3803f3e"
+      }
+    }
+  ],
+  "instrumentDigests": {
+    "runner": "54feef5409926cb48ce7c6a50a98dc78e8dc0702b1d375f21043a172e078320f",
+    "fixtures": "f8db69d6c08bc8857333680f873d044a26fa8a97ce651b284999710b7a814f74",
+    "analysis": "88d4b976e9d1140d712984b7cf76b52c9b509ab3a48258d7284159daa35bf29c",
+    "protocol": "ce22522a4518fe3796d203f8716377494deff7123a6c6f05de72844cbb417b31",
+    "plan": "26fc021d085fbb88e6727a0fd71ae21479474840af5bda252b9af4d1a4260471"
+  },
+  "allPassed": true,
+  "productInvocations": 0,
+  "remoteMutations": 0,
+  "newCurrentSourceObservations": 0,
+  "completedAt": "2027-01-02T10:34:36.744968+00:00"
+}
