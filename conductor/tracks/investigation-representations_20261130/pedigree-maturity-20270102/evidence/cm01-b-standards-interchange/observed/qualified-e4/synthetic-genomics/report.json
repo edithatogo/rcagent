@@ -1,0 +1,89 @@
+{
+  "status": "pass",
+  "dataClassification": "original-synthetic",
+  "familyCount": 1,
+  "persons": 3,
+  "samples": 3,
+  "variants": 1,
+  "genotypeCalls": 3,
+  "declaredAssembly": "SYNTHETIC-ASSEMBLY-1",
+  "modelAssumptions": [
+    "diploid-autosomal",
+    "complete-observed-genotypes",
+    "no-de-novo-mutation",
+    "no-genotyping-error",
+    "explicit-parentage-accepted-for-this-scenario"
+  ],
+  "segregation": [
+    {
+      "case": "supplied-child-GG",
+      "alleles": [
+        "G",
+        "G"
+      ],
+      "expected": "compatible",
+      "observed": "compatible"
+    },
+    {
+      "case": "synthetic-counterfactual-child-TT",
+      "alleles": [
+        "T",
+        "T"
+      ],
+      "expected": "incompatible-under-declared-model",
+      "observed": "incompatible-under-declared-model"
+    }
+  ],
+  "negativeLinkageCases": [
+    {
+      "case": "missing-assembly",
+      "outcome": "rejected"
+    },
+    {
+      "case": "wrong-sample-owner",
+      "outcome": "rejected"
+    },
+    {
+      "case": "duplicate-sample-id",
+      "outcome": "rejected"
+    },
+    {
+      "case": "wrong-finding-owner",
+      "outcome": "rejected"
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "plink-fam-categorical-v1",
+      "canonicalLosses": 61,
+      "supplementalFieldLosses": 69,
+      "restoredCanonical": true,
+      "restoredGenomicSupplement": true,
+      "targetAloneReconstructsCanonical": false,
+      "fullPhenopacketOrPedMapClaim": false
+    },
+    {
+      "profile": "phenopackets-v2-pedigree-json-v1",
+      "canonicalLosses": 61,
+      "supplementalFieldLosses": 69,
+      "restoredCanonical": true,
+      "restoredGenomicSupplement": true,
+      "targetAloneReconstructsCanonical": false,
+      "fullPhenopacketOrPedMapClaim": false
+    }
+  ],
+  "inputSha256": "f305ec7c94be43c5c6eeb5bb6f6125e9e63887f4d4d8fc505fd8d0c39feae6a0",
+  "inputUnchanged": true,
+  "inverse": {
+    "state": "unsupported",
+    "code": "NON_IDENTIFIABLE_INVERSE",
+    "input": "genotype-matrix",
+    "reason": "A matrix or image does not uniquely identify original assertions, ancestry direction, omitted people, gestation, adoption, identity or provenance.",
+    "alternative": "Use retained canonical source plus checked mappings; reconstruction from a reduced artifact alone is not implemented."
+  },
+  "limits": [
+    "Illustrates declared linkage and segregation only; no penetrance, disease causality, diagnosis, parentage discovery or variant classification.",
+    "No genotype-based relationship estimator or full genomic-file adapter is implemented.",
+    "Sidecars contain original source data and must follow the same admission and storage policy as that source."
+  ]
+}

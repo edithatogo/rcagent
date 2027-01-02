@@ -1,0 +1,771 @@
+{
+  "schema_version": 1,
+  "record_type": "preparation_only_exact_topology_inventory",
+  "method": "directed_colour_refinement_then_exact_bijection_v1",
+  "scope": "whole family-ID graphs; no production, comparator or scoring code invoked",
+  "ignored_for_leakage_grouping": [
+    "identity spelling",
+    "family ID",
+    "sex/gender/symbol",
+    "parent slot",
+    "phenotype",
+    "annotation",
+    "row order"
+  ],
+  "preserved_for_leakage_grouping": [
+    "directed supplied-parent adjacency",
+    "represented versus referenced-only nodes"
+  ],
+  "limits": [
+    "Exact whole-topology equality does not prove distinct conceptual/generator lineages.",
+    "All imported public fixtures are development-only, so no external family crosses into a held-out split.",
+    "Future held-out originals require union with all consumed-corpus lineage exclusions before admission."
+  ],
+  "input_files": 54,
+  "unique_file_bytes": 52,
+  "family_instances": 59,
+  "exact_topology_clusters": 25,
+  "rejected_files": [
+    {
+      "path": "fixtures/pypedigree/tests/data/format/malformed_missing_cols.ped",
+      "sha256": "698d3470ef67088c28c5142fdd32a329a4edf2a742e7208920aa66a8ce15af3e",
+      "family_instances": 0,
+      "topology_read": "rejected",
+      "diagnostic": "fixtures/pypedigree/tests/data/format/malformed_missing_cols.ped:1: expected at least six PED columns, got 4",
+      "split": "development_negative"
+    }
+  ],
+  "files": [
+    {
+      "path": "fixtures/pypedigree/tests/data/basic/affected_mixed.ped",
+      "sha256": "96a7a7f48caea0e265f685148a02189db41ab719cbfe3c16e15c8115564f3749",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/basic/couple_only.ped",
+      "sha256": "793a47178e5b963f5a9339e572942ffc9cd1bd30b6e412f232b134517b1fa890",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/basic/multi_family.ped",
+      "sha256": "197be3d0943ed764a2946b46537bb54871d3e4d16850e800e77420dd1d6e82a5",
+      "family_instances": 2,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/basic/simple_trio.ped",
+      "sha256": "226c951b57f45e77ebce47cce865f97097f263a7024ae3b013577bfd9baf3b7a",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/basic/single_parent.ped",
+      "sha256": "951347d83b9e1896827195e2c40f6c3893a5af2ee922c69ffefdda1479ab9dd0",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/basic/three_gen.ped",
+      "sha256": "fabf4245a27eef3fb43b4e34acc1b219ec1f49c4e5ec65096616486c64b035b7",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/basic/two_gen_siblings.ped",
+      "sha256": "e196b9bd26c750073fe024cd1f1c8768751dc3a8fcb58ab0c6de605ab3e18fbb",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/complex/large_family.ped",
+      "sha256": "167476b0888cd4c14f29a00f6ab1d1581acdda93d297aaaefac21975bbc6acbd",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/complex/large_multi_union.ped",
+      "sha256": "b3e01865677ee637d4095ef71c4377225c7096eb002bdbdb6feeaa95971fb958",
+      "family_instances": 2,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/complex/married_in_founders.ped",
+      "sha256": "57c556c9308c41170e04b5128090b1ec5f86a3dcdf2f34aedc77a58dac855ccd",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/complex/multi_phenotype_pgs.ped",
+      "sha256": "a2b606e3c044d8eb37db6786d8a8a20df3da9dbe217e12dda818822acfde9610",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+      "sha256": "2b36b2509f87f446748f02b8fdf65fbc4125c8043831e4ca2d1ac1a2cc56d5f6",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/consanguinity/consanguinity.ped",
+      "sha256": "11baed139ca4865d5e36cd1ea030b77d6754cbe0e881f59dae7fa61f962ea951",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/consanguinity/consanguinity_first_cousins.ped",
+      "sha256": "11baed139ca4865d5e36cd1ea030b77d6754cbe0e881f59dae7fa61f962ea951",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/consanguinity/consanguinity_sibling_marriage.ped",
+      "sha256": "4d1ba8528887e23c39f69f089b58e9b294ec9afc6187065fd4d139819d1e03ee",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/consanguinity/consanguinity_uncle_niece.ped",
+      "sha256": "53b9f9a8cb8f812fe6fb05e2cf546a0a0d4490cea923badf9724855a088ffe32",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/extended/dob_ordering.ped",
+      "sha256": "acb3b9913c63eef159ac2b2c0a2f5e5353ec8a53fe33931648a6ebeedf8bdf9c",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/extended/extended_deceased.ped",
+      "sha256": "ab4547ad02fc496911033898b287979d32948c0e89463c9cb99504ba6d68f50f",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/extended/extended_full.ped",
+      "sha256": "5178e705b8bf12328683c952d45b81abf848e24b925cb87741e564cdb5e78fb7",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/extended/extended_markers.ped",
+      "sha256": "5178e705b8bf12328683c952d45b81abf848e24b925cb87741e564cdb5e78fb7",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/extended/extended_partial_9col.ped",
+      "sha256": "de1037d4c890acfd501088ee2dd49d029ee9a83d1044ea0f601e2574ca6068ec",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/extended/extended_proband.ped",
+      "sha256": "6c8cea8c19065d8f8a8e71c9712eab600c1cec2258d611ca520fcd575ba4a3e4",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/format/malformed_missing_cols.ped",
+      "sha256": "698d3470ef67088c28c5142fdd32a329a4edf2a742e7208920aa66a8ce15af3e",
+      "family_instances": 0,
+      "topology_read": "rejected",
+      "diagnostic": "fixtures/pypedigree/tests/data/format/malformed_missing_cols.ped:1: expected at least six PED columns, got 4",
+      "split": "development_negative"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/format/space_separated.ped",
+      "sha256": "aa79cb325ef3c0ae6ccfbb68903c35ede02844bb739016c286d6a635e71f5647",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/format/unicode_ids.ped",
+      "sha256": "9a4972abbad2d0c1fd4672ea796001bce3e0e5e57fb182b765ea0ca8bad9c080",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/format/with_header.ped",
+      "sha256": "a626c21084016e3d275c77a055dee1ed4becdb7abadbf55647138f330c50c53d",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/multi_partner/multiple_partners.ped",
+      "sha256": "c3433a4e3d8f110247f9532aa06a529ef13adeb0c91d7f9b59cfa88893ce31f4",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/multi_partner/multiple_partners_complex.ped",
+      "sha256": "17c295171490b1e325b9de60a2c3bc9e20c6af331787804e01bdd1c7c6f8af44",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/multi_partner/multiple_partners_male.ped",
+      "sha256": "0c301c199421f33097c49cd90d75e912ad07027e3d237dd19b77e65ade2074ac",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/multi_partner/multiple_relationships.ped",
+      "sha256": "5f37d25b102795cc4cdbfbb06161a8193a58e1553a8c5dc28a03fdd0c8a46418",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/nomenclature/group_carrier_couple.ped",
+      "sha256": "72609663cbb75dcce89e6902ea0933bd4adba1197ac2bf0de1876769fb596bc5",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/nomenclature/nomenclature.ped",
+      "sha256": "71e5829a7161343ca6b100b7140064c6164289636d6eb12a0e960dd19910ba49",
+      "family_instances": 2,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/annotations.ped",
+      "sha256": "d59db808d77a280b98c58939aa8bafc1ed6388dabb2132cadea53db3498d8d64",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/carrier.ped",
+      "sha256": "633037cf5c0ac090ed6c42d2209557a12acc23cc81825902faa18bbb6410a6ad",
+      "family_instances": 2,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/carrier_genes.ped",
+      "sha256": "16f59781e499a9cf3f2ca3586c2ffe0d7916576ece86bf42aeebfa57272cacde",
+      "family_instances": 2,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/curve_traits.ped",
+      "sha256": "63a1a5ac77ab21c8c5498db975bd658a2719962955f109caf13df547568840d9",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/gradient_bins.ped",
+      "sha256": "78d43c841fa9a0a0fcf2bb845d8ad618f31c8e6ef39df28457f953636b334545",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/legend_minimal.ped",
+      "sha256": "1fed06c0375bf1c2627183cfa69767f426af8aac74366e27402aa38dd88fae83",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/multi_phenotype_inline.ped",
+      "sha256": "b09f186cc81b911742e3f39e82df6083b21bb770e35b70fdf64597246f81511b",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/multi_phenotype_pgs.ped",
+      "sha256": "e340ad3a3cf970d269f5905d9c199073d44ada2a3caefac6c4c3c18934a73c2a",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/not_applicable.ped",
+      "sha256": "9bb55b30277258cab7e7cddb9b8d17d48cb6e4870ae0b4c359c00480ca51e59b",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/outline_rings.ped",
+      "sha256": "ae4ae5c892f6e91247c7ee5fcc15ca5b0a24f7e75e6c9a2ac07d43457f4ec30b",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/prefix_modes.ped",
+      "sha256": "71ab3d30391032243e453fc3fc8a3519888c4a11e32b107809772bfba20203c6",
+      "family_instances": 2,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/ptdt.ped",
+      "sha256": "c3e78a91d0f2bfb5bbaee63a345122661b91b965ce1f204f12040203f4115751",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/quadrants.ped",
+      "sha256": "78a7c00ad9c50e5210e92ce78f493ebfc1cc6fda2383984c82200fed98019e0e",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/phenotype/test_all.ped",
+      "sha256": "ebfac0f40cab8ccafe511bbf749f1d330632c8141626db72617425f964e66d83",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/plink/plink_with_genotypes.ped",
+      "sha256": "c49bce45d7eb71e95d9bd90f0b96e343248a7eac0f1a9ab789f4cf8aa83b5c7f",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/twins/twins.ped",
+      "sha256": "5d1930441ed772e234041b86fc501a685f5098b4b2e25fe1a1cd876716c78919",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/twins/twins_dz.ped",
+      "sha256": "03d8b8ea514c118968069d08777888a271d6e39a28b931f999e8e5b0076dac5f",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/twins/twins_mz.ped",
+      "sha256": "4d1e7e322e89018dd6d7700ebdd0ac1bb465d2447a18f2da6d51f22fc0906000",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/twins/twins_one_sided.ped",
+      "sha256": "57edeed026aaf91fe5848c32487f35522f15c182ea207b5187b03681ac92c563",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/twins/twins_triplets.ped",
+      "sha256": "4beb684871994ea971dd0e7a8213df80d38f8ff3e857e277c7a76791ce50b159",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/twins/twins_unknown.ped",
+      "sha256": "3bb094ca17826350aa4311c4c5ef595aaa64480d1a9b5c21a440e6f67c52c1c1",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    },
+    {
+      "path": "fixtures/pypedigree/tests/data/twins/twins_with_siblings.ped",
+      "sha256": "3175632b128ab4add0c0939afcbeb762d237a94f638404d563576727b6fb9d86",
+      "family_instances": 1,
+      "topology_read": "accepted",
+      "split": "development_external"
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": "PYP-T001",
+      "representative": "fixtures/pypedigree/tests/data/basic/affected_mixed.ped::FAM1",
+      "represented_person_count": 5,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 6,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/basic/affected_mixed.ped::FAM1",
+        "fixtures/pypedigree/tests/data/basic/two_gen_siblings.ped::FAM1",
+        "fixtures/pypedigree/tests/data/extended/dob_ordering.ped::FAM1",
+        "fixtures/pypedigree/tests/data/phenotype/gradient_bins.ped::FAM1",
+        "fixtures/pypedigree/tests/data/phenotype/not_applicable.ped::FAM1",
+        "fixtures/pypedigree/tests/data/twins/twins_triplets.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T002",
+      "representative": "fixtures/pypedigree/tests/data/basic/couple_only.ped::FAM1",
+      "represented_person_count": 2,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 0,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/basic/couple_only.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T003",
+      "representative": "fixtures/pypedigree/tests/data/basic/multi_family.ped::FAM1",
+      "represented_person_count": 3,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 2,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/basic/multi_family.ped::FAM1",
+        "fixtures/pypedigree/tests/data/basic/multi_family.ped::FAM2",
+        "fixtures/pypedigree/tests/data/basic/simple_trio.ped::FAM1",
+        "fixtures/pypedigree/tests/data/extended/extended_deceased.ped::FAM1",
+        "fixtures/pypedigree/tests/data/extended/extended_partial_9col.ped::FAM1",
+        "fixtures/pypedigree/tests/data/extended/extended_proband.ped::FAM1",
+        "fixtures/pypedigree/tests/data/format/space_separated.ped::FAM1",
+        "fixtures/pypedigree/tests/data/format/unicode_ids.ped::FAM1",
+        "fixtures/pypedigree/tests/data/format/with_header.ped::FAM1",
+        "fixtures/pypedigree/tests/data/nomenclature/nomenclature.ped::FAM2",
+        "fixtures/pypedigree/tests/data/plink/plink_with_genotypes.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": true
+    },
+    {
+      "cluster_id": "PYP-T004",
+      "representative": "fixtures/pypedigree/tests/data/basic/single_parent.ped::FAM1",
+      "represented_person_count": 2,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 1,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/basic/single_parent.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T005",
+      "representative": "fixtures/pypedigree/tests/data/basic/three_gen.ped::FAM1",
+      "represented_person_count": 5,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 4,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/basic/three_gen.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T006",
+      "representative": "fixtures/pypedigree/tests/data/complex/large_family.ped::FAM1",
+      "represented_person_count": 7,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 10,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/complex/large_family.ped::FAM1",
+        "fixtures/pypedigree/tests/data/complex/multi_phenotype_pgs.ped::FAM1",
+        "fixtures/pypedigree/tests/data/phenotype/annotations.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T007",
+      "representative": "fixtures/pypedigree/tests/data/complex/large_multi_union.ped::FAM3",
+      "represented_person_count": 55,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 82,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/complex/large_multi_union.ped::FAM3"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T008",
+      "representative": "fixtures/pypedigree/tests/data/complex/large_multi_union.ped::FID",
+      "represented_person_count": 1,
+      "referenced_missing_person_count": 2,
+      "supplied_parent_edge_count": 2,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/complex/large_multi_union.ped::FID",
+        "fixtures/pypedigree/tests/data/phenotype/carrier.ped::family_id",
+        "fixtures/pypedigree/tests/data/phenotype/carrier_genes.ped::family_id",
+        "fixtures/pypedigree/tests/data/phenotype/prefix_modes.ped::FID"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T009",
+      "representative": "fixtures/pypedigree/tests/data/complex/married_in_founders.ped::FAM1",
+      "represented_person_count": 26,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 34,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/complex/married_in_founders.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T010",
+      "representative": "fixtures/pypedigree/tests/data/complex/multigenerational.ped::FAM1",
+      "represented_person_count": 81,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 124,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/complex/multigenerational.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T011",
+      "representative": "fixtures/pypedigree/tests/data/consanguinity/consanguinity.ped::FAM1",
+      "represented_person_count": 9,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 10,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/consanguinity/consanguinity.ped::FAM1",
+        "fixtures/pypedigree/tests/data/consanguinity/consanguinity_first_cousins.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T012",
+      "representative": "fixtures/pypedigree/tests/data/consanguinity/consanguinity_sibling_marriage.ped::FAM1",
+      "represented_person_count": 5,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 6,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/consanguinity/consanguinity_sibling_marriage.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T013",
+      "representative": "fixtures/pypedigree/tests/data/consanguinity/consanguinity_uncle_niece.ped::FAM1",
+      "represented_person_count": 7,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 8,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/consanguinity/consanguinity_uncle_niece.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T014",
+      "representative": "fixtures/pypedigree/tests/data/extended/extended_full.ped::FAM1",
+      "represented_person_count": 6,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 6,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/extended/extended_full.ped::FAM1",
+        "fixtures/pypedigree/tests/data/extended/extended_markers.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T015",
+      "representative": "fixtures/pypedigree/tests/data/multi_partner/multiple_partners.ped::FAM1",
+      "represented_person_count": 5,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 4,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/multi_partner/multiple_partners.ped::FAM1",
+        "fixtures/pypedigree/tests/data/multi_partner/multiple_partners_male.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T016",
+      "representative": "fixtures/pypedigree/tests/data/multi_partner/multiple_partners_complex.ped::FAM1",
+      "represented_person_count": 8,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 8,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/multi_partner/multiple_partners_complex.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T017",
+      "representative": "fixtures/pypedigree/tests/data/multi_partner/multiple_relationships.ped::FAM1",
+      "represented_person_count": 6,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 6,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/multi_partner/multiple_relationships.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T018",
+      "representative": "fixtures/pypedigree/tests/data/nomenclature/group_carrier_couple.ped::FAM1",
+      "represented_person_count": 9,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 10,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/nomenclature/group_carrier_couple.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T019",
+      "representative": "fixtures/pypedigree/tests/data/nomenclature/nomenclature.ped::FAM1",
+      "represented_person_count": 15,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 24,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/nomenclature/nomenclature.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T020",
+      "representative": "fixtures/pypedigree/tests/data/phenotype/carrier.ped::FAM1",
+      "represented_person_count": 9,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 10,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/phenotype/carrier.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T021",
+      "representative": "fixtures/pypedigree/tests/data/phenotype/carrier_genes.ped::FAM1",
+      "represented_person_count": 7,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 8,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/phenotype/carrier_genes.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T022",
+      "representative": "fixtures/pypedigree/tests/data/phenotype/curve_traits.ped::FAM1",
+      "represented_person_count": 8,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 10,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/phenotype/curve_traits.ped::FAM1",
+        "fixtures/pypedigree/tests/data/phenotype/outline_rings.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T023",
+      "representative": "fixtures/pypedigree/tests/data/phenotype/legend_minimal.ped::FAM1",
+      "represented_person_count": 4,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 4,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/phenotype/legend_minimal.ped::FAM1",
+        "fixtures/pypedigree/tests/data/phenotype/multi_phenotype_inline.ped::FAM1",
+        "fixtures/pypedigree/tests/data/phenotype/multi_phenotype_pgs.ped::FAM1",
+        "fixtures/pypedigree/tests/data/phenotype/prefix_modes.ped::FAM1",
+        "fixtures/pypedigree/tests/data/twins/twins_dz.ped::FAM1",
+        "fixtures/pypedigree/tests/data/twins/twins_mz.ped::FAM1",
+        "fixtures/pypedigree/tests/data/twins/twins_one_sided.ped::FAM1",
+        "fixtures/pypedigree/tests/data/twins/twins_unknown.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T024",
+      "representative": "fixtures/pypedigree/tests/data/phenotype/ptdt.ped::FAM1",
+      "represented_person_count": 6,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 8,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/phenotype/ptdt.ped::FAM1",
+        "fixtures/pypedigree/tests/data/phenotype/test_all.ped::FAM1",
+        "fixtures/pypedigree/tests/data/twins/twins.ped::FAM1",
+        "fixtures/pypedigree/tests/data/twins/twins_with_siblings.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    },
+    {
+      "cluster_id": "PYP-T025",
+      "representative": "fixtures/pypedigree/tests/data/phenotype/quadrants.ped::FAM1",
+      "represented_person_count": 19,
+      "referenced_missing_person_count": 0,
+      "supplied_parent_edge_count": 28,
+      "member_family_instances": [
+        "fixtures/pypedigree/tests/data/phenotype/quadrants.ped::FAM1"
+      ],
+      "split": "development_external",
+      "pilot_topology": false
+    }
+  ],
+  "pilot_exclusion_closure": [
+    "fixtures/pypedigree/tests/data/basic/multi_family.ped::FAM1",
+    "fixtures/pypedigree/tests/data/basic/multi_family.ped::FAM2",
+    "fixtures/pypedigree/tests/data/basic/simple_trio.ped::FAM1",
+    "fixtures/pypedigree/tests/data/extended/extended_deceased.ped::FAM1",
+    "fixtures/pypedigree/tests/data/extended/extended_partial_9col.ped::FAM1",
+    "fixtures/pypedigree/tests/data/extended/extended_proband.ped::FAM1",
+    "fixtures/pypedigree/tests/data/format/space_separated.ped::FAM1",
+    "fixtures/pypedigree/tests/data/format/unicode_ids.ped::FAM1",
+    "fixtures/pypedigree/tests/data/format/with_header.ped::FAM1",
+    "fixtures/pypedigree/tests/data/nomenclature/nomenclature.ped::FAM2",
+    "fixtures/pypedigree/tests/data/plink/plink_with_genotypes.ped::FAM1"
+  ],
+  "held_out_cases_admitted": 0,
+  "comparator_executions": 0,
+  "model_executions": 0
+}

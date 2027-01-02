@@ -1,0 +1,232 @@
+{
+  "profile": "explicit-diploid-autosomal-v1",
+  "revision": 1,
+  "sourceDocumentId": "SYNTHETIC_GENOMIC_FAMILY",
+  "ids": [
+    "PARENT_A",
+    "PARENT_B",
+    "CHILD"
+  ],
+  "edges": [
+    {
+      "id": "ASSERTION_A",
+      "parentId": "PARENT_A",
+      "childId": "CHILD",
+      "kind": "genetic",
+      "role": "paternal",
+      "contribution": "sperm",
+      "certainty": "reported",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    },
+    {
+      "id": "ASSERTION_B",
+      "parentId": "PARENT_B",
+      "childId": "CHILD",
+      "kind": "genetic",
+      "role": "maternal",
+      "contribution": "oocyte",
+      "certainty": "reported",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    }
+  ],
+  "founders": [
+    "PARENT_A",
+    "PARENT_B"
+  ],
+  "monozygoticGroups": [],
+  "selectedHypothesis": null,
+  "excludedAssertions": [],
+  "assumptions": {
+    "inheritance": "diploid-autosomal",
+    "founderAssumption": "unrelated-noninbred",
+    "missingParentPolicy": "abstain",
+    "genotypeEstimated": false
+  },
+  "canonicalSource": {
+    "schemaVersion": "0.3.0",
+    "kind": "pedigree",
+    "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+    "dataClassification": "synthetic",
+    "id": "SYNTHETIC_GENOMIC_FAMILY",
+    "title": "[Artificial genomic interchange family]",
+    "sources": [
+      {
+        "id": "SYNTHETIC_SOURCE",
+        "kind": "synthetic-fixture",
+        "label": "[Invented family, assembly, calls and condition; no patient or reference-genome data]"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "SYNTHETIC_CONDITION",
+        "label": "[Artificial condition, not an ontology term]",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      }
+    ],
+    "persons": [
+      {
+        "id": "PARENT_A",
+        "label": "[PARENT_A]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ],
+        "findings": [
+          {
+            "id": "FINDING_PARENT_A",
+            "conditionId": "SYNTHETIC_CONDITION",
+            "label": "[Explicit artificial condition observation]",
+            "status": "absent",
+            "sourceRefs": [
+              "SYNTHETIC_SOURCE"
+            ]
+          }
+        ],
+        "molecularResults": [
+          {
+            "id": "MOLECULAR_PARENT_A",
+            "status": "reported",
+            "label": "[Artificial call, not clinical interpretation]",
+            "gene": "SYNTHETIC_GENE",
+            "variant": "SYNTHETIC-CONTIG:101:A>G,T",
+            "zygosity": "heterozygous",
+            "sourceRefs": [
+              "SYNTHETIC_SOURCE"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PARENT_B",
+        "label": "[PARENT_B]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ],
+        "findings": [
+          {
+            "id": "FINDING_PARENT_B",
+            "conditionId": "SYNTHETIC_CONDITION",
+            "label": "[Explicit artificial condition observation]",
+            "status": "absent",
+            "sourceRefs": [
+              "SYNTHETIC_SOURCE"
+            ]
+          }
+        ],
+        "molecularResults": [
+          {
+            "id": "MOLECULAR_PARENT_B",
+            "status": "reported",
+            "label": "[Artificial call, not clinical interpretation]",
+            "gene": "SYNTHETIC_GENE",
+            "variant": "SYNTHETIC-CONTIG:101:A>G,T",
+            "zygosity": "heterozygous",
+            "sourceRefs": [
+              "SYNTHETIC_SOURCE"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CHILD",
+        "label": "[CHILD]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ],
+        "findings": [
+          {
+            "id": "FINDING_CHILD",
+            "conditionId": "SYNTHETIC_CONDITION",
+            "label": "[Explicit artificial condition observation]",
+            "status": "present",
+            "sourceRefs": [
+              "SYNTHETIC_SOURCE"
+            ]
+          }
+        ],
+        "molecularResults": [
+          {
+            "id": "MOLECULAR_CHILD",
+            "status": "reported",
+            "label": "[Artificial call, not clinical interpretation]",
+            "gene": "SYNTHETIC_GENE",
+            "variant": "SYNTHETIC-CONTIG:101:A>G,T",
+            "zygosity": "homozygous",
+            "sourceRefs": [
+              "SYNTHETIC_SOURCE"
+            ]
+          }
+        ]
+      }
+    ],
+    "unions": [],
+    "parentages": [
+      {
+        "id": "ASSERTION_A",
+        "parentId": "PARENT_A",
+        "childId": "CHILD",
+        "kind": "genetic",
+        "role": "paternal",
+        "contribution": "sperm",
+        "certainty": "reported",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      },
+      {
+        "id": "ASSERTION_B",
+        "parentId": "PARENT_B",
+        "childId": "CHILD",
+        "kind": "genetic",
+        "role": "maternal",
+        "contribution": "oocyte",
+        "certainty": "reported",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      }
+    ]
+  },
+  "limits": "Expected inheritance under supplied assumptions. No inferred social, legal, gestational, sex, phenotype or genotype assertion.",
+  "engine": "kinship2",
+  "engineInterface": "pedigree-object",
+  "requestIdentity": "{\"schemaVersion\":\"pedigree-analysis-request/1\",\"profile\":\"explicit-diploid-autosomal-v1\",\"revision\":1,\"sourceDocumentId\":\"SYNTHETIC_GENOMIC_FAMILY\",\"ids\":[\"PARENT_A\",\"PARENT_B\",\"CHILD\"],\"edges\":[{\"id\":\"ASSERTION_A\",\"parentId\":\"PARENT_A\",\"childId\":\"CHILD\",\"kind\":\"genetic\",\"role\":\"paternal\",\"contribution\":\"sperm\",\"certainty\":\"reported\",\"sourceRefs\":[\"SYNTHETIC_SOURCE\"]},{\"id\":\"ASSERTION_B\",\"parentId\":\"PARENT_B\",\"childId\":\"CHILD\",\"kind\":\"genetic\",\"role\":\"maternal\",\"contribution\":\"oocyte\",\"certainty\":\"reported\",\"sourceRefs\":[\"SYNTHETIC_SOURCE\"]}],\"founders\":[\"PARENT_A\",\"PARENT_B\"],\"selectedHypothesis\":null,\"assumptions\":{\"inheritance\":\"diploid-autosomal\",\"founderAssumption\":\"unrelated-noninbred\",\"missingParentPolicy\":\"abstain\",\"genotypeEstimated\":false},\"rows\":[{\"id\":\"PARENT_A\",\"father\":null,\"mother\":null,\"sex\":1},{\"id\":\"PARENT_B\",\"father\":null,\"mother\":null,\"sex\":2},{\"id\":\"CHILD\",\"father\":\"PARENT_A\",\"mother\":\"PARENT_B\",\"sex\":3}],\"relation\":[],\"mappings\":{\"sexByPerson\":{\"PARENT_A\":\"male\",\"PARENT_B\":\"female\",\"CHILD\":\"unknown\"},\"parentSlots\":{}}}",
+  "rows": [
+    {
+      "id": "PARENT_A",
+      "father": null,
+      "mother": null,
+      "sex": 1
+    },
+    {
+      "id": "PARENT_B",
+      "father": null,
+      "mother": null,
+      "sex": 2
+    },
+    {
+      "id": "CHILD",
+      "father": "PARENT_A",
+      "mother": "PARENT_B",
+      "sex": 3
+    }
+  ],
+  "relation": [],
+  "mappings": {
+    "sexByPerson": {
+      "PARENT_A": "male",
+      "PARENT_B": "female",
+      "CHILD": "unknown"
+    },
+    "parentSlots": {}
+  },
+  "engineBoundary": "External process selected by the host. Request creates no inferred source sex or parental roles."
+}

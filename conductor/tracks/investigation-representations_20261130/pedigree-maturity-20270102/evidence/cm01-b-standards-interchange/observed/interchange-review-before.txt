@@ -1,0 +1,53 @@
+✔ plink-fam-categorical-v1: named profiles preserve legacy bytes and canonical sidecar (52.405411ms)
+✔ phenopackets-v2-pedigree-json-v1: named profiles preserve legacy bytes and canonical sidecar (20.599962ms)
+✔ phenopackets-v2-pedigree-compatible-v1: named profiles preserve legacy bytes and canonical sidecar (17.763546ms)
+✔ explicit profile IDs/revisions and format contradictions are enforced (3.812301ms)
+✔ strict Phenopackets enums differ from PLINK and preserve compatibility profile (11.083796ms)
+✔ quantitative FAM preserves zero, decimals, missing policy and source through sidecar (24.970365ms)
+✔ quantitative missingness, invalid numbers and metadata omissions fail explicitly (1.9095ms)
+✔ GEDCOM BIRTH/HUSB/WIFE preserve ambiguity and create no genetic/sex claims (2.602875ms)
+✔ profile APIs retain per-operation clinical admission and no hidden policy sidecar (2.943945ms)
+✖ independent review: PLINK missing sentinel is a negative safe integer (4.772805ms)
+✖ independent review: JSON object order is immaterial but arrays and values matter (7.863639ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 735.830868
+
+✖ failing tests:
+
+test at test/interchange-profiles.test.mjs:94:1
+✖ independent review: PLINK missing sentinel is a negative safe integer (4.772805ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:96:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /integer/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/interchange-profiles.test.mjs:100:1
+✖ independent review: JSON object order is immaterial but arrays and values matter (7.863639ms)
+  Error [PedigreeInterchangeError]: Receipt does not match target data and canonical source
+      at reconstructPedigreeFromReceipt (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/src/interchange.mjs:331:129)
+      at TestContext.<anonymous> (file:///workspace/scratch/4bd8fc3bd56e/rcagent/packages/mermaid-clinical-diagrams/test/interchange-profiles.test.mjs:104:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    diagnostics: []
+  }

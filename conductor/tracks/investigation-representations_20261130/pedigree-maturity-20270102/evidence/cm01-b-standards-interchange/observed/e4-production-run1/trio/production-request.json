@@ -1,0 +1,146 @@
+{
+  "profile": "explicit-diploid-autosomal-v1",
+  "revision": 1,
+  "sourceDocumentId": "FAMILY_trio",
+  "ids": [
+    "A",
+    "B",
+    "C"
+  ],
+  "edges": [
+    {
+      "id": "EDGE_C_0",
+      "kind": "genetic",
+      "parentId": "A",
+      "childId": "C",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C_1",
+      "kind": "genetic",
+      "parentId": "B",
+      "childId": "C",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    }
+  ],
+  "founders": [
+    "A",
+    "B"
+  ],
+  "monozygoticGroups": [],
+  "selectedHypothesis": null,
+  "excludedAssertions": [],
+  "assumptions": {
+    "inheritance": "diploid-autosomal",
+    "founderAssumption": "unrelated-noninbred",
+    "missingParentPolicy": "abstain",
+    "genotypeEstimated": false
+  },
+  "canonicalSource": {
+    "schemaVersion": "0.3.0",
+    "kind": "pedigree",
+    "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+    "dataClassification": "synthetic",
+    "id": "FAMILY_trio",
+    "title": "[Original synthetic numerical family]",
+    "sources": [
+      {
+        "id": "ORACLE_SOURCE",
+        "kind": "synthetic-fixture",
+        "label": "[Explicit synthetic analytical inputs]"
+      }
+    ],
+    "persons": [
+      {
+        "id": "A",
+        "label": "[A]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "ORACLE_SOURCE"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "[B]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "ORACLE_SOURCE"
+        ]
+      },
+      {
+        "id": "C",
+        "label": "[C]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "ORACLE_SOURCE"
+        ]
+      }
+    ],
+    "unions": [],
+    "parentages": [
+      {
+        "id": "EDGE_C_0",
+        "kind": "genetic",
+        "parentId": "A",
+        "childId": "C",
+        "role": "paternal",
+        "certainty": "reported",
+        "sourceRefs": [
+          "ORACLE_SOURCE"
+        ]
+      },
+      {
+        "id": "EDGE_C_1",
+        "kind": "genetic",
+        "parentId": "B",
+        "childId": "C",
+        "role": "maternal",
+        "certainty": "reported",
+        "sourceRefs": [
+          "ORACLE_SOURCE"
+        ]
+      }
+    ]
+  },
+  "limits": "Expected inheritance under supplied assumptions. No inferred social, legal, gestational, sex, phenotype or genotype assertion.",
+  "engine": "kinship2",
+  "engineInterface": "pedigree-object",
+  "rows": [
+    {
+      "id": "A",
+      "father": null,
+      "mother": null,
+      "sex": 1
+    },
+    {
+      "id": "B",
+      "father": null,
+      "mother": null,
+      "sex": 2
+    },
+    {
+      "id": "C",
+      "father": "A",
+      "mother": "B",
+      "sex": 2
+    }
+  ],
+  "relation": [],
+  "mappings": {
+    "sexByPerson": {
+      "A": "male",
+      "B": "female",
+      "C": "female"
+    },
+    "parentSlots": {}
+  },
+  "engineBoundary": "External process selected by the host. Request creates no inferred source sex or parental roles."
+}
