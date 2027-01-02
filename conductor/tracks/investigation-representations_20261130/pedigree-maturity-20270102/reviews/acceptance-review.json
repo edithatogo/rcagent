@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "review_role": "acceptance_and_integration_correctness",
+  "reviewer_class": "agent",
+  "reviewer_identity": {
+    "session_label": "GPT-6 Astra Pro",
+    "exact_model_revision": null,
+    "revision_availability": "not_exposed"
+  },
+  "reviewed_at_utc": "2027-01-02T05:24:58.690497+00:00",
+  "repository_path": "/workspace/scratch/a26d259ab773/rcagent-programme",
+  "inspected_baseline_commit": "5acd825ce8f3bd702ac6377c339f01e5023e13fd",
+  "verdict": "no_blockers_within_prospective_programme_registration_scope",
+  "scope": "Review the prospective CM01.7-CM01.14 Conductor/skill integration and E1-E5 protocol; do not execute, qualify, merge, release or publish runtime/study work.",
+  "blockers": [],
+  "required_patches": [],
+  "examined_paths": [
+    "AGENTS.md",
+    "CONSTRAINTS.md",
+    "conductor/index.md",
+    "conductor/workflow.md",
+    "conductor/product-guidelines.md",
+    ".changed-existing.json",
+    ".snapshot-source-files.json",
+    ".snapshot-tree.json",
+    "conductor/tracks/investigation-representations_20261130/spec.md",
+    "conductor/tracks/investigation-representations_20261130/plan.md",
+    "conductor/tracks/investigation-representations_20261130/metadata.json",
+    "conductor/tracks/investigation-representations_20261130/clinical-medical-programme.json",
+    "conductor/tracks/investigation-representations_20261130/skill-audit-context.md",
+    "skills/mermaid-diagram-synthesizer/SKILL.md",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/README.md",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/programme.json",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/protocol.md",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/parallel-prompts.md",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/audit-findings.json"
+  ],
+  "examined_content_sha256": {
+    "AGENTS.md": "cfcb62ee87d7444ce84035acd27be0e2211d4c56584f7a34d9ac09e65125c01b",
+    "CONSTRAINTS.md": "2437106c6afa0b2b2a239be64eb32705ef38e4baa24f17a528fa971245811dd2",
+    "conductor/index.md": "aed43dbc43242958d96df53f65ed6303c5ff86ee576d1db5d26b3e930a65b061",
+    "conductor/workflow.md": "1af826d7878da119f7b9c0182c3f717d12560e006b528d59d416eececf2cafb7",
+    "conductor/product-guidelines.md": "ab96f4c214de2e75511d7f7ee45fe4ac3b38059118033e91161e7f93cc766a1e",
+    ".changed-existing.json": "334ae34df8b24b7892258cba810af85a0156dfa35eee5ae6aa2b9f0974dc5dea",
+    "conductor/tracks/investigation-representations_20261130/spec.md": "f81257fd9b3afa2ab93b01fa3a7babb36a751bc69a92016655463eb8ddfb303b",
+    "conductor/tracks/investigation-representations_20261130/plan.md": "c11f9f7981809aee289b101b7574ac154577a99e202ff87383e3c3484e521d28",
+    "conductor/tracks/investigation-representations_20261130/metadata.json": "191700f507eb39145ca8ad31e61bf20b2b21d39e3b4443090746a6a520c46050",
+    "conductor/tracks/investigation-representations_20261130/clinical-medical-programme.json": "1ae1d056751d78d91884f3a212dd92a4201019a24e94d34e51c0e25a57512c8b",
+    "conductor/tracks/investigation-representations_20261130/skill-audit-context.md": "56f5581d6ed182f86e09c9c715a3f013eae253509aa33775d1861bb23e0cc4ff",
+    "skills/mermaid-diagram-synthesizer/SKILL.md": "cf5a78f3074a11dadb013a3820ddb269dd28170b6324e834320b7e9945c5fa17",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/README.md": "81b1c1b1dbde545d04d1d98f1d931342930549d598a50489dc0624efbfedb9d8",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/programme.json": "db687be3a6145c8e8276e774bd1088b272ffebbc68f6c3b8a56ce2f2d6df021d",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json": "2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/protocol.md": "0ba308f4736e2b233bd0d06d5976ce80a96e1e108d506b0624be8be052d85561",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/parallel-prompts.md": "c6af9ec3ab75e8435564ad7ef9ee7c17d4ceac4618dbb68dd91e298c7db83cb6",
+    "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/audit-findings.json": "a7cc7a366cec04369c43fa15db40b5ee1bd8c26d4300f087a2db7722085a392e"
+  },
+  "checks": [
+    {
+      "id": "acceptance-state",
+      "result": "pass",
+      "evidence": "All eight new task records and all five study records declare execution not_run_by_registration. Plan checkboxes remain open; requirements are candidate/prospective. README and protocol explicitly deny runtime repair, empirical execution and qualification by registration."
+    },
+    {
+      "id": "owner-constraints",
+      "result": "pass",
+      "evidence": "One E1-E5 manuscript/supplement; no additional participants or real-family data; no new ethics application is a work item. Owner walkthroughs are developer verification. Agent interpretation is not described as human or clinical validation."
+    },
+    {
+      "id": "requirement-ownership",
+      "result": "pass",
+      "measurements": {
+        "tasks": 8,
+        "studies": 5,
+        "requirements": 30,
+        "missing_references": 0,
+        "duplicate_or_mismatched_requirement_owners": 0,
+        "unmapped_audit_requirement_references": 0
+      }
+    },
+    {
+      "id": "dependency-graph",
+      "result": "pass",
+      "evidence": "Every internal dependency resolves; graph is acyclic. CM01.9 consumes native and notation work; CM01.10 consumes notation; empirical comparison and agent execution consume CM01.9/10. CM01.13 requires all four empirical/qualification leaves. Roots inherit the repository Definition of Ready and do not claim preflight has passed."
+    },
+    {
+      "id": "parallel-ownership",
+      "result": "pass",
+      "evidence": "README, machine programme and prompts cap implementation at two slots and one integrator. A/B own disjoint production/test areas; shared schema, exports, contracts, workflows and receiving belong to the integrator. C preparation is read-only/documentary; executable harnesses require released implementation slots. No merge authority is delegated to workers."
+    },
+    {
+      "id": "testability",
+      "result": "pass_for_candidate_contract",
+      "evidence": "Native regressions specify observable baseline failures and positive controls; conformance requirements require independent source/case expectations; qualification preserves denominator/survivors and actual environment scope; analytics require independent numerical/graph oracles and explicit loss; publication acceptance requires actual records and all outcomes."
+    },
+    {
+      "id": "existing-file-diff",
+      "result": "pass",
+      "measurements": {
+        "declared_changed_existing": 7,
+        "observed_changed_existing": 7,
+        "unexpected_changes_in_17_file_source_snapshot": 0
+      },
+      "evidence": "All seven changed files were compared with original content in .snapshot-source-files.json. Changes are current registration/navigation/status additions and do not rewrite retained completion evidence."
+    },
+    {
+      "id": "local-reference-integrity",
+      "result": "pass",
+      "evidence": "All programme contract links exist. Local links in README/protocol/parallel-prompts resolve. Existing owned file paths exist in the non-truncated source tree snapshot. Nine JSON files in the new programme directory parse."
+    },
+    {
+      "id": "prior-audit-and-external-authority",
+      "result": "pass_with_scope_limit",
+      "evidence": "Programme preserves prior package receipt identities and keeps external release, submission, upstream acceptance and clinical deployment separate. This metadata review made no package edits or external calls; it does not independently requalify the prior runtime."
+    }
+  ],
+  "execution_readiness_notes": [
+    "Registration is ready for integration within the reviewed documentation scope. It is not evidence that runtime or study dispatch gates have passed.",
+    "Before dispatch, refresh the live base, open-PR ownership and phase-dependency receipts, identify the lane worktree and rollback, and freeze shared schema/contracts as required by conductor/workflow.md.",
+    "Before held-out scoring, bind exact cases, thresholds, numerical tolerances, host/model tuples, rights/provenance and corpus splits. The prospective freeze markers are intentional pending work, not qualified evidence.",
+    "An unavailable comparator or model must remain excluded/unexecuted with all planned slots accounted for. An unexecuted E1-E5 component cannot become full-programme completion.",
+    "Read-only source reviewers may run in parallel; documentation writes still need the integrator's ownership coordination, as the common programme folder is integrator-owned."
+  ],
+  "limitations": [
+    "No runtime, browser, mutation, resource, comparator or agent experiment was executed by this review.",
+    "No current hosted PR/check/receiving state was queried. The exact base and package-equality statement were reviewed as recorded evidence; the prior 81-file package equality was not independently recomputed from package bytes in this metadata-only materialisation.",
+    "Standards, tools, datasets and journal claims were not independently source-verified by this acceptance role. Contract targets were checked for presence and JSON parsing only.",
+    "This agent review is repository engineering review, not human clinical, legal, ethics, cultural or deployment approval. Correlated-agent error remains possible."
+  ],
+  "actions_taken": [
+    "Read bounded project/workflow and programme files",
+    "Compare all declared existing changes against saved source snapshot",
+    "Check identifiers, graph, requirement ownership, local references and JSON parsing",
+    "Write this review JSON only"
+  ],
+  "external_actions": []
+}

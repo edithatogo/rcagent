@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "reviewer": "/root/acceptance_panel_final",
+  "finishedAt": "2027-01-02T03:02:54.192375+00:00",
+  "scope": "Completed-checkpoint native replay and independent captured-bundle/source review, before receiving.",
+  "source": "7357825e557dcfb0445a6efb1bbdde52b21d5253",
+  "tree": "6ac1a547a00f4aaf12c661c28f4b67f6f8c109eb",
+  "runId": 53237700558,
+  "completedAt": "2027-01-02T02:58:52Z",
+  "nativeVerification": {
+    "path": "verification/verification.json",
+    "sha256": "dd4683dff70cff52d670ef39a8ab1a6f00ecb4e37a72348b5e72015adcd64896",
+    "status": "pass"
+  },
+  "bundleVerification": {
+    "path": "bundle-component-review.json",
+    "sha256": "808770da018cac812542d891fa6542cef5767f87facea39b6eeac84b11c7d6ef",
+    "bytes": 9056104,
+    "reviewer": "/root/evidence_recovery",
+    "status": "bounded-captured-bundle-and-tracked-source-component-verified"
+  },
+  "originalArtifact": {
+    "id": 18441188091,
+    "sha256": "b37f10d10991174d3161c38cca67243c831d1c99cc4e87543e20e7d909d3ba87",
+    "bytes": 5263612,
+    "members": 389,
+    "libraryFileId": "libfile_fde3_f-baa7ad01e6bc8191b07ddcdc761877cc_605af75a60648191a02355f2b028b722"
+  },
+  "all39FreshAccepted": true,
+  "controllerAndProviderReinvoked": false,
+  "priorProviderFilesBytePreserved": 56,
+  "originalProgrammeEagerDelta": 498,
+  "controllerEagerDelta": 251,
+  "exclusiveEagerLimit": 500,
+  "findings": [],
+  "sourceReceivingPending": true,
+  "rcagentReceivingPending": true,
+  "newBuildsByReviewers": 0,
+  "newProviderCallsByReviewers": 0,
+  "limitations": [
+    "Captured dependency/generated-input hashes are distinguished from independently available raw Git/native bytes.",
+    "The pinned upstream plugin blobs and generated bridge use independently reproduced local bytes. The native standalone submodule .git pointer is deterministically reconstructed and distinguished from ZIP-native bytes.",
+    "Grammar, geometry and security checks are finite rather than universal guarantees.",
+    "Axe color-contrast remains incomplete; computed contrast gate supplies the reported measurement.",
+    "Isolation schedules execute in one V8 isolate; synchronous calls are serial rather than parallel CPU execution.",
+    "Immutable model revision remains unavailable and is recorded as null.",
+    "Native source bundle is omitted by the unchanged workflow when sourceCommit equals headCommit. The additional record-commit Git proof is independently exported and labelled as such.",
+    "This report accepts the named source and native replay. It does not accept a future merge or rcagent receiving."
+  ]
+}

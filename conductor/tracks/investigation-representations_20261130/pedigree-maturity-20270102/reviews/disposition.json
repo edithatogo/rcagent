@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "scope": "Prospective programme registration and one development pilot; not production hardening or full E1–E5 qualification",
+  "reviewer_class": "AI agents, not human clinical reviewers",
+  "review_records": [
+    "acceptance-review.json",
+    "evidence-review.json",
+    "boundary-review.json"
+  ],
+  "original_records_preserved": true,
+  "blocking_findings": [],
+  "dispositions": [
+    {
+      "ids": [
+        "EV-01",
+        "PB-01"
+      ],
+      "action": "Corrected unverified licence exactness without inventing grants.",
+      "status": "verified_by_reviewers"
+    },
+    {
+      "ids": [
+        "EV-02",
+        "PB-02"
+      ],
+      "action": "Controlling synthetic-only scope retained and older real-data-conditioned venue recommendation directly replaced in prose and JSON.",
+      "status": "integrator_corrected"
+    },
+    {
+      "ids": [
+        "PB-03"
+      ],
+      "action": "Replaced older single-clinician/owner assessment phrases with prospective agent review and separately logged developer QA only.",
+      "status": "integrator_corrected"
+    },
+    {
+      "ids": [
+        "PB-04"
+      ],
+      "action": "Dataset registry acknowledges the copied and executed development pilot, with no comparator runtime or full study claim.",
+      "status": "boundary_reviewer_verified_closed"
+    },
+    {
+      "ids": [
+        "PB-05"
+      ],
+      "action": "Manifest and protocol exclude inspected family and variants from held-out E1–E5 including agent interpretation.",
+      "status": "boundary_reviewer_verified_closed"
+    }
+  ],
+  "remaining_execution_requirements": "All planned CM01.7–CM01.14 acceptance evidence remains outstanding; publication readiness is not asserted.",
+  "boundary_closeout": "Boundary reviewer read-only closeout confirmed PB-04 and PB-05 closed, no files edited or tests rerun."
+}

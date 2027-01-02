@@ -1,0 +1,97 @@
+{
+  "sourceCommit": "4531d71676ba3725297b7332cdabbc31e09f7857",
+  "package": "@rcagent/mermaid-clinical-diagrams@0.3.2",
+  "runtime": "v24.24.0",
+  "mermaid": "13.0.0",
+  "scope": "Benign local native interface observations. No implementation changes, browser execution, security testing or clinical data.",
+  "fixture": {
+    "path": "test/fixtures/production-basic.mmd",
+    "sha256": "07cf5aa64c2740f4a7290a20ba28dde71628d01eaf44a7cc095053394a153607"
+  },
+  "observations": {
+    "manifest_and_native_render": {
+      "executed": true,
+      "completed": true,
+      "manifest": {
+        "plugin": "diagram",
+        "id": "rcagent-pedigree",
+        "entry": "./src/integration.mjs",
+        "export": "pedigreeDiagram",
+        "formats": [
+          "svg"
+        ],
+        "detector": "./src/detector.mjs"
+      },
+      "diagramType": "rcagent-pedigree",
+      "warnings": [],
+      "width": 820,
+      "height": 2229
+    },
+    "native_identifier_prefix": {
+      "executed": true,
+      "completed": true,
+      "idPrefix": "prefix-audit",
+      "rootId": "prefix-audit",
+      "rootSvgId": "prefix-audit",
+      "childIds": [
+        "pedigree-70-72-65-66-69-78-2d-61-75-64-69-74-title",
+        "pedigree-70-72-65-66-69-78-2d-61-75-64-69-74-description"
+      ],
+      "allChildIdsStartWithContextPrefix": false,
+      "warnings": []
+    },
+    "native_custom_measurer": {
+      "executed": true,
+      "completed": true,
+      "pedigreeCalls": {
+        "width": 0,
+        "metrics": 0
+      },
+      "flowchartPositiveControlCalls": {
+        "width": 12,
+        "metrics": 4
+      },
+      "pedigreeUsesCustomMeasurer": false,
+      "positiveControlUsesCustomMeasurer": true,
+      "warnings": []
+    },
+    "native_yaml_frontmatter": {
+      "executed": true,
+      "completed": false,
+      "error": {
+        "name": "MermaidError",
+        "code": "SYNTAX",
+        "message": "Error at line 1, column 1: Pedigree line 1, column 1: Unexpected character; quote text and separate declarations by lines.\n1 | ---\n  | ^"
+      }
+    },
+    "native_custom_font_and_palette": {
+      "executed": true,
+      "completed": true,
+      "requested": {
+        "startOnLoad": false,
+        "securityLevel": "strict",
+        "theme": "base",
+        "fontFamily": "serif",
+        "themeVariables": {
+          "fontFamily": "serif",
+          "fontSize": "30px",
+          "primaryColor": "#ffeecc",
+          "primaryTextColor": "#001122",
+          "lineColor": "#112233"
+        }
+      },
+      "warnings": [],
+      "fontFamilies": [
+        "DejaVu Sans Mono, monospace"
+      ],
+      "fontSizes": [
+        "14"
+      ],
+      "textFills": [
+        "#172033",
+        "#334155"
+      ],
+      "diagramBackground": "#ffffff"
+    }
+  }
+}

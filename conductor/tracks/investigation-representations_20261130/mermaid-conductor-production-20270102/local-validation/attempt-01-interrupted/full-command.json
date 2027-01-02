@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "stage": "full",
+  "status": "interrupted_with_observed_test_failures",
+  "accepted": false,
+  "completeSuite": false,
+  "argv": [
+    "uvx",
+    "--from",
+    "uv==0.13.8",
+    "uv",
+    "run",
+    "--no-sync",
+    "python",
+    "-m",
+    "tools.full_validation"
+  ],
+  "rcagentRevision": "d31bdf61024b7165e21c4092069a8d9d92d0c8a4",
+  "rcagentTree": "460e71af73113c41bbb78b04dc129b7311fc79b4",
+  "workspaceRevision": "33247f05f47633f23fcce7fa0c489fc497085911",
+  "startedAt": "2027-01-02T03:16:12.706846+00:00",
+  "interruptionObservedAt": "2027-01-02T03:28:29.919229+00:00",
+  "exitCode": 130,
+  "interruption": "Control-C sent only to owned exec session92533 after root directed earlier diagnosis. The executor closed the process before pytest emitted detailed failures or coverage output.",
+  "collectedTests": 9097,
+  "lastPrintedProgressPercent": 41,
+  "observedFailureMarkers": {
+    "tests/test_accimap.py": 2,
+    "tests/test_blood_gas_clock_review.py": 1
+  },
+  "detailedTestFailuresAvailable": false,
+  "coverageReportAvailable": false,
+  "logBytes": 20288,
+  "logSha256": "d998f68dfa7e287ba619fa91b19588f43bc572f9ea311c7c8a0bdcb0a39eb20a",
+  "thresholdsRelaxed": false,
+  "priorCompletedGates": [
+    "ruff",
+    "ruff-format",
+    "ty",
+    "basedpyright",
+    "strict-typing-baseline",
+    "security",
+    "vulture",
+    "gremlins",
+    "repository-governance",
+    "benchmark-registry",
+    "benchmark-regression"
+  ]
+}

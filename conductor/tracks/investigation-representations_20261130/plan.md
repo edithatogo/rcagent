@@ -16,6 +16,29 @@ claims until their own gates pass.
   before new method rendering. This priority is recorded here and implemented
   by its existing owner, not duplicated in Track 18.
 
+## Current pedigree maturity queue — 2 January 2027
+
+Follow the [programme](./pedigree-maturity-20270102/README.md),
+[machine dependencies](./pedigree-maturity-20270102/programme.json),
+[candidate requirements](./pedigree-maturity-20270102/requirements.json) and
+[parallel prompts](./pedigree-maturity-20270102/parallel-prompts.md).
+The registration does not close runtime findings or execute E1–E5.
+
+- [ ] CM01.7: native measurement, prefix, preprocessing, presentation and implementation-type hardening.
+- [ ] CM01.8: source-atomic notation requirements and nondestructive conformance diagnostics.
+- [ ] CM01.9: generated/metamorphic, production-mutation, host and resource qualification.
+- [ ] CM01.10: versioned explicit-loss interchange and independent analytical/genomics validation.
+- [ ] CM01.11: rights-qualified synthetic corpus and actual comparative FOSS experiments.
+- [ ] CM01.12: frozen blinded agent interpretation with independent assertions and complete outcomes.
+- [ ] CM01.13: all five experiments in one publication and reproducibility supplement; compatible Align/evidence reuse.
+- [ ] CM01.14: exact downloaded-artifact qualification, disclosure profiles and maintenance receiving.
+
+Use two implementation lanes at most and a single shared-record integrator.
+The owner excludes additional human participants and a new ethics application;
+synthetic technical/agent experiments replace the earlier prospective human
+reader/community design. Do not infer clinical or human usability evidence.
+Preserve CM01.1–CM01.6 and unrelated Mermaid receiving histories below.
+
 ## Clinical and medical queue — 31 December 2026
 
 Follow the [expanded programme](./clinical-medical-programme-20261231.md) and
@@ -221,8 +244,8 @@ Continue through ready original tasks using their own declared dependencies
 and gates. Preserve rcagent's external-diagram profile, canonical IR leaves,
 prior acceptance records and existing upstream contribution branches. This
 increment does not change the meaning of the method checkpoints below.
-Six production-diagram tasks (T02-09–12, T03-09–10) and three provider-sequence
-tasks (T04-07–09) remain open. T04-10–12 belong to the portable overlay profile.
+At that checkpoint, six production-diagram tasks (T02-09–12, T03-09–10) and
+three provider-sequence tasks (T04-07–09) remained open. T04-10–12 belong to the portable overlay profile.
 The workspace's `conductor/acceptance/20261231/` retains earlier local failures
 and hosted attempts, including the historical T02-05 timing failure. The final
 hosted acceptance above passes T02-05/06 and the three actual browser tasks.
@@ -249,11 +272,76 @@ original source and run identities.
 - [x] Strengthen hosted receiving to compare actual Git tree and catalogue
   SHA-256. The actual workflow rejects both stale-metadata regressions that
   were accepted before the repair.
+- [x] Receive source `a025d67d334c79c22b48913ea8fbdddfd414093f` through
+  [PR #359](https://github.com/edithatogo/rcagent/pull/359) at
+  `65a440962d2f8f37b5994d7b7f6c755e8d646910`. Hosted installation run
+  [52992602343](https://github.com/edithatogo/rcagent/actions/runs/52992602343)
+  passed the installed doctor and fresh T01-01–04 chain. Retain its
+  [original artifact and exact identities](./mermaid-conductor-receiving-20270101/prior-hosted/52992602343/README.md),
+  including the pre-merge integration record, as historical evidence.
 
 The [continuation record](./mermaid-conductor-continuation-20270101.md) binds
-the source, actual artifacts and acceptance limits. Protected receiving uses
-the current branch's required checks and **Pinned workspace installation and
-T01-04** workflow; historical-head passes do not satisfy that requirement.
+the source, actual artifacts and acceptance limits. Every new receiving head
+requires its own protected checks and **Pinned workspace installation and
+T01-04** workflow; the completed PR #359 checks do not transfer to a newer head.
+
+### Current standards-based Conductor qualification — 2 January 2027
+
+- [~] Complete the existing `usecase-beta` UML subset in [Mermaid PR #7](https://github.com/edithatogo/mermaid/pull/7),
+  preserving supported notation, native examples and the original thresholds.
+- [x] Repair and requalify T01-06 on isolated source
+  `cd257fdd7440ca86484ccd8a1bacdfb578d943fd`, preserving the immutable-output
+  guard and the original 30 infrastructure contracts.
+- [x] Obtain fresh T02-09–12 receipts on that exact isolated source in
+  [native run 53254146028](https://github.com/edithatogo/mermaid/actions/runs/53254146028).
+  The full workflow remains failed: 34/36 tasks pass and T03-09–10 are blocked.
+- [x] Verify T04-07's actual prerequisite chain and Chromium 159 readiness
+  on the isolated source with the existing deferred worker. No provider
+  synthesis or T04-08 execution is claimed by this readiness receipt.
+- [ ] Integrate the isolated context repair through the active Usecase owner
+  and refresh every changed input binding before production qualification.
+- [ ] Complete T03-09–10 and T04-08–09 with current-source Chromium, grammar,
+  geometry, accessibility, defensive security, bundle, actual provider and archive receipts.
+- [ ] Receive the qualified Usecase source and its rcagent pin through the
+  existing protections, then prune only completed branches.
+
+The [scoped receipt](./mermaid-conductor-receiving-20270102.json) and
+`mermaid_conductor_workspace.current_requested_production` keep source,
+readiness and final acceptance distinct. Historical Carepath passes do not
+close the current standards-based programme.
+
+### Historical Carepath production checkpoint — 2 January 2027
+
+- [x] Complete T02-09–12 and T03-09–10 in the pinned monorepo profile with
+  Carepath production grammar, real-parser corpus, geometry, accessibility,
+  rendered security and strict bundle receipts. Preserve the existing
+  pedigree and clinical implementations and all original 30 infrastructure tasks.
+- [x] Complete T04-07–09 through the authorised existing provider, the original
+  five-attempt budget, ten ordered controller gates, independent review and
+  archived source-phase commits. Preserve failed attempts and exact provider bytes.
+- [x] Replay all 39 installed tasks at `7357825e557dcfb0445a6efb1bbdde52b21d5253`
+  in native [run 53237700558](https://github.com/edithatogo/mermaid/actions/runs/53237700558):
+  114 commands, 3,222 file bindings and fresh receipts; no provider/controller reinvocation.
+- [x] Receive Mermaid [PR #6](https://github.com/edithatogo/mermaid/pull/6)
+  as `33247f05f47633f23fcce7fa0c489fc497085911`, verifying the exact qualified
+  tree and all 23 source-history anchors. The source branch is unprotected;
+  rcagent's independent strict protections remain required.
+- [x] Verify the received pin locally with installed doctor and sequential
+  T01-01–04; retain exact receipts from rcagent `97aad11eb3afa12f4b0fab4246acfbdda7577f52`.
+- [x] Pass the unchanged full native Quality matrix on final receiving head
+  `af9f5a596a7eb2241ae95be00aba543762f11d0e` in
+  [run 53253662516](https://github.com/edithatogo/rcagent/actions/runs/53253662516),
+  including all four platform suites and 95.38741848868432% combined coverage.
+- [x] Complete fresh hosted receiving and normal protected squash through
+  [PR #383](https://github.com/edithatogo/rcagent/pull/383) at
+  `fba5fb4e60b7c90e3e8930f888af702acb4606a8`; verify automatic deletion of
+  `feat/conductor-production-receiving-20270101`. Preserve the separate
+  Usecase work and the unchanged pedigree 0.3.2 and clinical implementations.
+
+The [production receiving record](./mermaid-conductor-production-20270102.md)
+and [observed receiving evidence](./mermaid-conductor-receiving-20270102.json)
+separate source qualification, actual provider execution and receiving.
+Track18 stays in progress; T04-10–12 remain outside the installed profile.
 
 ### A2 explicit change-analysis companion — 29 December 2026
 

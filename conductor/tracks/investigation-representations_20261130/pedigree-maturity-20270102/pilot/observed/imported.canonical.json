@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "0.3.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "ImportedFamily",
+  "title": "[Imported synthetic pedigree]",
+  "sources": [
+    {
+      "id": "ImportedSource",
+      "label": "[Supplied interchange record]",
+      "kind": "synthetic-fixture"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "ImportedCondition",
+      "label": "[Supplied categorical phenotype]",
+      "sourceRefs": [
+        "ImportedSource"
+      ]
+    }
+  ],
+  "shadingConditions": [
+    "ImportedCondition"
+  ],
+  "persons": [
+    {
+      "id": "P1",
+      "label": "[Imported person 1]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ImportedSource"
+      ],
+      "findings": [
+        {
+          "id": "ImportedFinding1",
+          "label": "[Supplied categorical phenotype]",
+          "conditionId": "ImportedCondition",
+          "status": "absent",
+          "sourceRefs": [
+            "ImportedSource"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "[Imported person 2]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ImportedSource"
+      ],
+      "findings": [
+        {
+          "id": "ImportedFinding2",
+          "label": "[Supplied categorical phenotype]",
+          "conditionId": "ImportedCondition",
+          "status": "absent",
+          "sourceRefs": [
+            "ImportedSource"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "[Imported person 3]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ImportedSource"
+      ],
+      "findings": [
+        {
+          "id": "ImportedFinding3",
+          "label": "[Supplied categorical phenotype]",
+          "conditionId": "ImportedCondition",
+          "status": "present",
+          "sourceRefs": [
+            "ImportedSource"
+          ]
+        }
+      ]
+    }
+  ],
+  "unions": [],
+  "parentages": [
+    {
+      "id": "ImportedParentage1",
+      "kind": "genetic",
+      "parentId": "P1",
+      "childId": "P3",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ImportedSource"
+      ]
+    },
+    {
+      "id": "ImportedParentage2",
+      "kind": "genetic",
+      "parentId": "P2",
+      "childId": "P3",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ImportedSource"
+      ]
+    }
+  ]
+}

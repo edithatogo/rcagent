@@ -1,0 +1,45 @@
+{
+  "purpose": "Bounded development pilot: this inspected family and all its variants are excluded from held-out E1–E5; not independent clinical gold.",
+  "repository": "bourgeron-lab/pypedigree",
+  "commit": "3254662e3a0e8b05751e736911ad50a76d54848c",
+  "license": {
+    "id": "MIT",
+    "file": "LICENSE.pypedigree.txt",
+    "blob": "79b729dbf67fef302bd744611797bd4a18882b0f",
+    "copyright": "2026 Freddy Cliquet"
+  },
+  "input": {
+    "file": "simple_trio.ped",
+    "blob": "e4af712e7c4342f6784d50360e548f72ce75ee36",
+    "interpretation": "Six categorical columns admitted explicitly as supported FAM subset, despite upstream .ped suffix; no genotype columns."
+  },
+  "reference": {
+    "file": "simple_trio.reference.png",
+    "blob": "9e3439a356c3b22e880ba0c0c0e806dc36925e67",
+    "role": "Comparator-generated documentation image; not independent clinical gold.",
+    "inspection": "Root agent viewed open square father, open circle mother, filled circle child and parental lines; not clinical adjudication."
+  },
+  "provenance": {
+    "url": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/tests/data/README.md",
+    "blob": "342355d6f3e1eabcf33325085f6281651029e7ff",
+    "synthetic_statement_inspected": true
+  },
+  "expected": {
+    "persons": 3,
+    "genetic_parent_edges": 2,
+    "unions": 0,
+    "canonical_display_symbols": [
+      "diamond",
+      "diamond",
+      "diamond"
+    ],
+    "condition_states": [
+      "absent",
+      "absent",
+      "present"
+    ],
+    "round_trip": "Identical six-column input using explicit returned mappings and loss acknowledgement."
+  },
+  "prohibited_inference": "External sex does not supply gender or assigned-sex observations; neutral imported symbols are deliberate.",
+  "held_out_exclusion": "This inspected family and all its variants remain development material and are excluded from held-out E1–E5, including agent interpretation."
+}

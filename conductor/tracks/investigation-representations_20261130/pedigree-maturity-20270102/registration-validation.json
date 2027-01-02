@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "source_baseline": {
+    "repository": "edithatogo/rcagent",
+    "branch": "master",
+    "commit": "5acd825ce8f3bd702ac6377c339f01e5023e13fd",
+    "audited_package_commit": "4531d71676ba3725297b7332cdabbc31e09f7857",
+    "package_files_blob_equal": 81,
+    "independent_concurrent_pr": 383
+  },
+  "scope": "Metadata/link/asset integrity for prospective programme; not production runtime qualification or completed studies",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "json_parse",
+      "status": "passed",
+      "count": 16
+    },
+    {
+      "name": "task_requirement_ownership_and_acyclic_dependencies",
+      "status": "passed",
+      "tasks": 8,
+      "requirements": 30,
+      "studies_still_planned": 5
+    },
+    {
+      "name": "standards_and_audit_bindings",
+      "status": "passed"
+    },
+    {
+      "name": "bounded_existing_source_diff",
+      "status": "passed",
+      "files": [
+        "conductor/index.md",
+        "conductor/tracks/investigation-representations_20261130/clinical-medical-programme.json",
+        "conductor/tracks/investigation-representations_20261130/metadata.json",
+        "conductor/tracks/investigation-representations_20261130/plan.md",
+        "conductor/tracks/investigation-representations_20261130/skill-audit-context.md",
+        "conductor/tracks/investigation-representations_20261130/spec.md",
+        "skills/mermaid-diagram-synthesizer/SKILL.md"
+      ],
+      "production_package_changed": false
+    },
+    {
+      "name": "relative_markdown_link_targets",
+      "status": "passed",
+      "checked": 153,
+      "anchor_and_remote_link_validation": false
+    },
+    {
+      "name": "licensed_pilot_assets_and_recorded_results",
+      "status": "passed",
+      "verified_asset_blobs": 3,
+      "executed_cases": 1,
+      "passed_assertion_groups": 8,
+      "pilot_rerun_during_registration_check": false
+    }
+  ],
+  "hosted_pr_checks": "not_yet_observed",
+  "limitations": [
+    "External sources retain their recorded retrieval status; remote link reachability and Markdown anchor correctness not tested.",
+    "Existing 0.3.2 execution evidence is referenced, not rerun or relabelled.",
+    "No production fixes, full E1–E5 runs, human validation or journal submission occurred."
+  ]
+}

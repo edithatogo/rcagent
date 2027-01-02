@@ -1,5 +1,17 @@
 # Mermaid skill integration context
 
+## Current pedigree maturity programme — 2 January 2027
+
+Read the [new bounded programme](./pedigree-maturity-20270102/README.md),
+[requirements](./pedigree-maturity-20270102/requirements.json) and
+[single-paper protocol](./pedigree-maturity-20270102/protocol.md) before the
+historical follow-through below. Native-context audit gaps are registered for
+repair; broader notation, mutation, host, interoperability and comparative
+qualification remain planned. The owner requires synthetic technical/agent
+studies, no additional human participants, no new ethics application and one
+combined publication. Owner QA is not a human performance cohort. Preserve
+prior evidence and the separate PR #383 Conductor-workspace receiving lane.
+
 ## Current pedigree follow-through — 2 January 2027
 
 PR #380 received package 0.3.1 at `a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a`.

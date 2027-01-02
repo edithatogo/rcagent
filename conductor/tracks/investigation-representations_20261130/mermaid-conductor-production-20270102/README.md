@@ -1,0 +1,1 @@
+Source and receiving evidence for the 2 January 2027 Conductor production checkpoint. Original copied files retain exact bytes; evidence-index.json binds them and the complete durable Library artifacts. Local and hosted receiving are separate from source acceptance. No source qualification, provider or protected-merge claim extends beyond its named receipt.
