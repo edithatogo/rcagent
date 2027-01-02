@@ -60,15 +60,24 @@ lane may work within the existing two-implementation-lane portfolio limit.
   relative-time anchors, emitting a companion Markdown table and canonical
   SHA-256 `result_fingerprint`. No new renderer is added; browser SVG/Gantt
   version checks and clinical qualification remain open.
-- [~] CM06/CM07: bounded deterministic AHA 17-segment LV polar map validator
-  (`tools/lv_polar_map.py`, `tests/test_lv_polar_map.py`) added for CM07
-  enforcing canonical segment identity/naming (`aha-17-segment-myocardium-2002`),
+- [~] CM06/CM07: bounded deterministic validators added for both leaves.
+  For CM07, `tools/lv_polar_map.py` (`tests/test_lv_polar_map.py`) enforces
+  canonical AHA 17-segment identity/naming (`aha-17-segment-myocardium-2002`),
   declared view orientation (`anterior_top_septal_left`), polar ring/sector
   geometry, legend/unit bounds, and explicit missing/unassessed encodings
   without defaulting absent values to normal or inferring vascular territories,
   emitting a companion Markdown table and permutation-invariant SHA-256
-  `result_fingerprint`. No new renderer is added; CM06 coronary arterial
-  schematic, browser SVG review, and clinical qualification remain open.
+  `result_fingerprint`. For CM06, `tools/coronary_schematic.py`
+  (`tests/test_coronary_schematic.py`) enforces namespaced SCCT 18-segment
+  identity (`scct:<n>`, rejecting bare/cross-vocabulary IDs), canonical
+  anatomical naming, parent-vessel topology, explicit dominance
+  (`right`/`left`/`co_dominant`/`unknown`), schematic-only geometry mode, and
+  distinct `assessed_normal`/`finding_present`/`absent`/`unassessed` statuses
+  without defaulting absent segments to normal, accepting unsupported
+  graft/stent/collateral/anomalous-origin fields, or computing CAD-RADS/SYNTAX
+  scores, emitting a companion Markdown table and permutation-invariant SHA-256
+  `result_fingerprint`. No new renderer is added; exact SCCT 2026 table
+  reconciliation, browser SVG review, and clinical qualification remain open.
 - [ ] CM08/CM09: one concrete body-map profile and a sourced educational cortical
   somatotopy exploration; rights and laterality checks precede asset admission.
 - [ ] CM04/CM05/CM10/CM11: retain decision-analysis, SBGN, genomic-track and
