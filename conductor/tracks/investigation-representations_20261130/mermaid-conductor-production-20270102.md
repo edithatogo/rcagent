@@ -1,26 +1,64 @@
 # Mermaid Conductor production qualification and receiving — 2 January 2027
 
+## Observed Carepath receiving closeout — 2 January 2027
+
+[rcagent PR #383](https://github.com/edithatogo/rcagent/pull/383) was normally
+squash-merged at **05:47:05 UTC** as
+`fba5fb4e60b7c90e3e8930f888af702acb4606a8`. Its tree
+`5a770708326744bfa4066c8f48e97899a0c74ba6` exactly matches qualified head
+`af9f5a596a7eb2241ae95be00aba543762f11d0e` and actual hosted checkout
+`82a8b7665c67b22c4d9d0d11a666d677efd75514`. The sole squash parent is
+`5acd825ce8f3bd702ac6377c339f01e5023e13fd`. The completed receiving branch
+was absent after merge; automatic deletion was enabled. The workspace pin is
+`33247f05f47633f23fcce7fa0c489fc497085911`. Pedigree, clinical and investigation
+implementation bytes, workflows and acceptance thresholds remain unchanged.
+
+All **24 applicable checks succeeded**, with two existing guarded skips.
+The [Quality run](https://github.com/edithatogo/rcagent/actions/runs/53253662516)
+passed all four platform suites, the unchanged 90% combined coverage floor
+(**95.38741848868432%**), 24/24 real mutation kills and actual CPU/memory
+measurement. [Pinned receiving](https://github.com/edithatogo/rcagent/actions/runs/53253662502)
+passed T01-01–04 through nine sequential commands. The
+[extension run](https://github.com/edithatogo/rcagent/actions/runs/53253662458)
+passed 477 pedigree and 693 investigation Node cases, plus 183 pedigree and
+519 investigation Chromium cases with no skipped, flaky or unexpected outcomes.
+Security, privacy and dependency workflows passed; Qodana retains its advisory
+scope. Existing platform warnings and failed local attempts remain recorded.
+
+The [compact receiving record](./mermaid-conductor-receiving-20270102.json)
+binds exact run/artifact identities, independent verification, branch pruning
+and the [previous workspace metadata](./mermaid-conductor-receiving-20270102/history/workspace-before-closeout.json).
+The pending receiving statements later in this document describe historical
+preparation checkpoints; this observed closeout supersedes their receiving
+state without changing their original execution results.
+
 ## Current standards-based production request — 2 January 2027
 
-The current target is the existing `usecase-beta` UML subset in
-[Mermaid PR #7](https://github.com/edithatogo/mermaid/pull/7). Its production
-acceptance remains **in progress**. The historical Carepath checkpoint below
-qualifies its own source and task contracts; it does not satisfy the current
-standards-based request or qualify the separate pedigree implementation.
+The existing `usecase-beta` UML subset in
+[Mermaid PR #7](https://github.com/edithatogo/mermaid/pull/7) remains **in progress**.
+Isolated source `cd257fdd7440ca86484ccd8a1bacdfb578d943fd` corrects the T01-06
+workflow preparation to execute its unchanged canonical context request.
+[Native run 53254146028](https://github.com/edithatogo/mermaid/actions/runs/53254146028)
+contains fresh passing T01-06 and T02-09–12 receipts. Its full result remains
+**failed: 34/36 tasks passed**. T03-09 lacks its declared diagram test and
+changeset outputs; T03-10 is blocked by T03-09 and its missing/invalid bundle
+manifest. The receipt records those exact diagnostics and the failed artifact.
 
-At published Usecase source `f906d58be327d66259359401a0f037afde9895b6`,
-[run 53239745664](https://github.com/edithatogo/mermaid/actions/runs/53239745664)
-retains passing T02-09–12 receipts from its tested source. Changes to their
-bound inputs require fresh verification. T03-09–10 and T04-07–09 still require
-complete current-source acceptance, including actual layout/quality provider
-responses and ordered gates. T01-06 also needs its context-preparation mismatch
-repaired and requalified; its immutability guard remains required. Failed and
-successful earlier receipts retain their original source identities.
+A separate actual prerequisite chain on the same isolated source passes
+T01-01–04, T04-01–02 and T04-07: 15 canonical commands, 50 current bindings
+and real Chrome for Testing 159.0.8154.6 smoke execution. The existing
+`python3 scripts/conductor-agent-worker.py` worker is configured in deferred
+mode; preflight invokes no synthesis worker. This is **readiness only**, with
+no T04-08 invocation or provider response inferred.
 
-The active Usecase work, historical Carepath receiving and preserved pedigree
-0.3.2 are separate evidence scopes. The machine-readable
-`mermaid_conductor_workspace.current_requested_production` record identifies
-the current requirement without rewriting historical passes.
+The [scoped checkpoint](./mermaid-conductor-receiving-20270102.json) identifies
+source identities, task receipts and their limits. Integrate the context repair
+through the active Usecase owner, refresh changed input bindings and complete
+T03-09–10 and T04-08–09 with actual production/provider/archive evidence.
+Neither the isolated repair nor its task passes are received into rcagent's
+workspace pin by this closeout. Historical Carepath and pedigree acceptance
+does not transfer to the current standards-based request. Earlier failed and
+successful receipts retain their original source identities.
 
 ## Historical Carepath checkpoint and exact identities
 

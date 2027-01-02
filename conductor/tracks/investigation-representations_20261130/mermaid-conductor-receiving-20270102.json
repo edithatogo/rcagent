@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2027-01-02T05:53:49.983406+00:00",
+  "requested_client_date": "2027-01-02",
+  "date_basis": "Australia/Brisbane client date",
+  "status": "historical_carepath_qualified_received_current_usecase_in_progress",
+  "scope": "Closeout of actual rcagent PR383 receiving plus separately identified isolated Usecase task receipts; no final standards-based production acceptance.",
+  "receiving": {
+    "schema_version": 1,
+    "verified_at_utc": "2027-01-02T05:50:00.462547+00:00",
+    "reviewer": "independent receiving_audit agent",
+    "repository": "edithatogo/rcagent",
+    "pull_request": 383,
+    "status": "qualified_received_and_branch_pruned",
+    "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e",
+    "previous_master": "5acd825ce8f3bd702ac6377c339f01e5023e13fd",
+    "merge_commit": "fba5fb4e60b7c90e3e8930f888af702acb4606a8",
+    "merged_at": "2027-01-02T05:47:05Z",
+    "master_ref": "fba5fb4e60b7c90e3e8930f888af702acb4606a8",
+    "tree": "5a770708326744bfa4066c8f48e97899a0c74ba6",
+    "same_qualified_head_tree": true,
+    "normal_squash_single_parent": "5acd825ce8f3bd702ac6377c339f01e5023e13fd",
+    "workspace_pin": "33247f05f47633f23fcce7fa0c489fc497085911",
+    "preserved_paths": {
+      "packages/mermaid-clinical-diagrams": true,
+      "packages/mermaid-investigation-diagrams": true,
+      ".github/workflows": true,
+      "quality": true,
+      "CONSTRAINTS.md": true,
+      "conductor/index.md": true
+    },
+    "completed_branch": "feat/conductor-production-receiving-20270101",
+    "branch_absent": true,
+    "branch_lookup_http_status": 404,
+    "deletion_mechanism": "Repository delete_branch_on_merge was enabled before receiving; completed branch was absent after the normal squash, without reviewer mutation.",
+    "independent_review_sha256": "30de48ac45602708beb79ebddafd0ecc54f6672ee6f8aced389e137d3b9d81d2",
+    "scope": "Historical Carepath engineering receiving only. Current Usecase production acceptance remains open."
+  },
+  "protected_checks": {
+    "reviewed_head": "af9f5a596a7eb2241ae95be00aba543762f11d0e",
+    "tested_merge": "82a8b7665c67b22c4d9d0d11a666d677efd75514",
+    "tree": "5a770708326744bfa4066c8f48e97899a0c74ba6",
+    "success": 24,
+    "guarded_skips": [
+      {
+        "id": 164916468616,
+        "name": "execute",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253662477/job/164916468616"
+      },
+      {
+        "id": 164916467889,
+        "name": "study",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253662443/job/164916467889"
+      }
+    ],
+    "failed": 0,
+    "required_contexts": [
+      "dependency-review",
+      "validate (ubuntu-latest)",
+      "validate (macos-latest)",
+      "validate (windows-latest)"
+    ],
+    "strict_up_to_date": true,
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "repository_merge_method": "squash",
+    "workflows": {
+      "quality": {
+        "run_id": 53253662516,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253662516"
+      },
+      "mermaid_extensions": {
+        "run_id": 53253662458,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253662458"
+      },
+      "pinned_workspace_receiving": {
+        "run_id": 53253662502,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253662502"
+      },
+      "dependency_review": {
+        "run_id": 53253662644,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253662644"
+      },
+      "privacy_and_secrets": {
+        "run_id": 53253662440,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253662440"
+      },
+      "opengrep_qodana": {
+        "run_id": 53253662789,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253662789"
+      },
+      "codeql": {
+        "run_id": 53253659753,
+        "url": "https://github.com/edithatogo/rcagent/actions/runs/53253659753"
+      }
+    },
+    "independent_review_sha256": "30de48ac45602708beb79ebddafd0ecc54f6672ee6f8aced389e137d3b9d81d2"
+  },
+  "receiving_qualification": {
+    "installed_task_ids": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04"
+    ],
+    "sequential_commands": 9,
+    "pedigree_node_cases": 477,
+    "pedigree_browser_cases": 183,
+    "investigation_node_cases": 693,
+    "investigation_browser_cases": 519,
+    "browser_skipped_unexpected_flaky_counts": {
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "combined_coverage_percent": 95.38741848868432,
+    "unchanged_combined_coverage_floor_percent": 90,
+    "coverage_source_files_rehashed": 228,
+    "coverage_platform_inputs": 4,
+    "mutation": {
+      "total": 24,
+      "real_kills": 24,
+      "survivors": 0,
+      "timeouts": 0,
+      "errors": 0,
+      "pardons": 0
+    },
+    "pedigree_package_sha256": "3266c065eca8b41cb471019677a536b3796fa5c9e72659ca2246b417241d5aee",
+    "retained_warnings": [
+      "Python3.15 pydicom ByteString deprecation on Linux, macOS and Windows",
+      "Windows NumPy MinGW experimental-build warning"
+    ],
+    "artifacts": [
+      {
+        "id": 18447323204,
+        "name": "mermaid-conductor-workspace-53253662502-1",
+        "bytes": 18512,
+        "sha256": "08c09799092d72f9c4cabb9242d9b9330196fd34e98aa7f7b9cf92ad533fb406",
+        "run_id": 53253662502,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18448306693,
+        "name": "mermaid-browser-qualification",
+        "bytes": 70386425,
+        "sha256": "7966d2fe7069fb02aa6696503e9a5b126214c150b9cd2189d3eb8d581ca62501",
+        "run_id": 53253662458,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18447686729,
+        "name": "clinical-pedigree-browser-evidence",
+        "bytes": 1435438,
+        "sha256": "a515aa1574100b5cf796ae8e9d862c503a5e4494eeb3e82ae09d6ee19d014576",
+        "run_id": 53253662458,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18447344675,
+        "name": "clinical-pedigree-node-evidence",
+        "bytes": 418635,
+        "sha256": "1682de992ade469e183ce816d39cf52135061f0b9f7638e185a049f96543e497",
+        "run_id": 53253662458,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18448687134,
+        "name": "combined-branch-coverage",
+        "bytes": 92379,
+        "sha256": "4894752732015e550fc65971ce9524f066bb074866923c5c9c091936d2ae7fca",
+        "run_id": 53253662516,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18448396274,
+        "name": "coverage-data-windows-latest-py3.15.2",
+        "bytes": 1065460,
+        "sha256": "a2047afc668bb6a670bd72048e6e51d4cb757114c0ba2003db217e206211526f",
+        "run_id": 53253662516,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18448197570,
+        "name": "verified-python-coverage-53253662516-1",
+        "bytes": 111888,
+        "sha256": "9d53de4463f2252e48e6e5a8116ad4993148340e64a6b84659d19d6fea734bea",
+        "run_id": 53253662516,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18448146210,
+        "name": "coverage-data-ubuntu-latest-py3.15.2",
+        "bytes": 1094150,
+        "sha256": "a46d3fbc48de9e1b91116dc10c19a9808f0ef943ebcd36b230daf49db885587f",
+        "run_id": 53253662516,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18448076292,
+        "name": "coverage-data-macos-latest-py3.15.2",
+        "bytes": 1097427,
+        "sha256": "96e1aae0e7d29f69deab4bf5ac5880e14da3a8d4a21eed228ebcd87f2aac4547",
+        "run_id": 53253662516,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18447723917,
+        "name": "coverage-data-ubuntu-latest-py3.14",
+        "bytes": 1094150,
+        "sha256": "68aecbdac94d74459920363892890fbe38c35c38eb5822178e6cdb4b4f558bd2",
+        "run_id": 53253662516,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18446829387,
+        "name": "release-boundary-mutation",
+        "bytes": 1651,
+        "sha256": "ecea5497a2e8cc0fb831deab168e59d14b5e2a1b07ce5b0bb4f96f3d86f5aa1d",
+        "run_id": 53253662516,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      },
+      {
+        "id": 18446499370,
+        "name": "synthetic-scalene-profile",
+        "bytes": 45203,
+        "sha256": "a09d5fd0c995e1b45ef4e78dcd1b4c08593c4d9da85d21d4ee94589fa0daf3c0",
+        "run_id": 53253662516,
+        "head": "af9f5a596a7eb2241ae95be00aba543762f11d0e"
+      }
+    ]
+  },
+  "isolated_usecase_checkpoint": {
+    "source_commit": "cd257fdd7440ca86484ccd8a1bacdfb578d943fd",
+    "source_tree": "9a411a4ed6b5e7eb64f972b8135ffd973b517d86",
+    "branch": "conductor/context-preparation-20270102",
+    "source_pull_request": "https://github.com/edithatogo/mermaid/pull/7",
+    "source_relationship": "Isolated context-preparation repair based on the previously observed PR7 source; no integration into the active Usecase branch or rcagent workspace pin is claimed.",
+    "catalogue_sha256": "cb8e31cb67804069b64cbf57b685f2020b5ab0679f273bbc58d58ce61ab4e3e8",
+    "workflow": {
+      "run_id": 53254146028,
+      "url": "https://github.com/edithatogo/mermaid/actions/runs/53254146028",
+      "job_id": 164918009496,
+      "conclusion": "failure",
+      "artifact_id": 18448461564,
+      "artifact_bytes": 4175407,
+      "artifact_sha256": "e6945c69781b6e180d98dcfabf582b288a64d5488fb2af5fe4255d7c702b7cdf"
+    },
+    "full_run": {
+      "status": "fail",
+      "verifiedCount": 34,
+      "taskCount": 36,
+      "unverifiedTasks": [
+        "T03-09",
+        "T03-10"
+      ],
+      "productionGrammarAcceptance": true,
+      "productionRenderingAcceptance": false,
+      "productionDiagramAcceptance": false,
+      "providerInvoked": false
+    },
+    "qualified_task_ids": [
+      "T01-06",
+      "T02-09",
+      "T02-10",
+      "T02-11",
+      "T02-12"
+    ],
+    "verified_commands": 31,
+    "binding_verification_counts": {
+      "tracked_git_blob": 115,
+      "retained_generated_artifact": 1,
+      "hosted_hash_binding_only": 6
+    },
+    "task_receipts": [
+      {
+        "taskId": "T01-06",
+        "receiptSha256": "81fffa01ae8a682b694a674274f850af07b2232ffe75fc804999c08fd825b1fe",
+        "taskDigest": "ee23458256f2a4f35095bc7a939d2bcea21db9b935e8bdafa5cfb57cdcedc629",
+        "at": "2027-01-02T05:32:32.287888+00:00",
+        "testFirst": [
+          "npm",
+          "--prefix",
+          "skills/mermaid-diagram-synthesizer",
+          "test",
+          "--",
+          "tests/context.test.ts",
+          "-t",
+          "routes the four topologies"
+        ],
+        "verify": [
+          [
+            "npm",
+            "--prefix",
+            "skills/mermaid-diagram-synthesizer",
+            "test",
+            "--",
+            "tests/context.test.ts",
+            "-t",
+            "routes the four topologies"
+          ],
+          [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/route-exemplar.ts",
+            "--root",
+            ".",
+            "--name",
+            "carepath",
+            "--spec",
+            "A directed graph of labelled steps",
+            "--topology",
+            "DirectedGraph",
+            "--track",
+            "conductor/tracks/context_smoke",
+            "--report",
+            "conductor/context-route-report.json"
+          ]
+        ],
+        "allExitCodesZero": true
+      },
+      {
+        "taskId": "T02-09",
+        "receiptSha256": "e813c383b767f582cefe848c36462c0cb82ee9c5f8867458755676ef3c525128",
+        "taskDigest": "f796f73b6b0e68831848f8e237a4739ee73bacf717f13257d7061e968099bda6",
+        "at": "2027-01-02T05:32:53.469445+00:00",
+        "testFirst": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts"
+        ],
+        "verify": [
+          [
+            "npm",
+            "--prefix",
+            "skills/mermaid-diagram-synthesizer",
+            "test",
+            "--",
+            "tests/grammar.test.ts",
+            "-t",
+            "validates a complete grammar"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "--config",
+            "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+            "packages/mermaid/src/diagrams/usecase/parser/usecase.lexer.spec.ts"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/parser/tsconfig.json",
+            "--emitDeclarationOnly"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/mermaid/tsconfig.json",
+            "--noEmit"
+          ],
+          [
+            "pnpm",
+            "test:check:tsc"
+          ]
+        ],
+        "allExitCodesZero": true
+      },
+      {
+        "taskId": "T02-10",
+        "receiptSha256": "b99f33419edd32ed7443df92560d47f036d92c294d686a06cf5ecb3e4c861c32",
+        "taskDigest": "7c25668cb25a67d31a0da8bc179223b31ec2a0ff52125f627a3dbd02177b7e49",
+        "at": "2027-01-02T05:33:21.015483+00:00",
+        "testFirst": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+          "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts"
+        ],
+        "verify": [
+          [
+            "npm",
+            "--prefix",
+            "skills/mermaid-diagram-synthesizer",
+            "test",
+            "--",
+            "tests/grammar.test.ts",
+            "-t",
+            "rejects ambiguous alternatives"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "--config",
+            "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+            "packages/mermaid/src/diagrams/usecase/parser/usecase.parser.spec.ts",
+            "packages/mermaid/src/diagrams/usecase/usecase.parser.spec.ts"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/parser/tsconfig.json",
+            "--emitDeclarationOnly"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/mermaid/tsconfig.json",
+            "--noEmit"
+          ],
+          [
+            "pnpm",
+            "test:check:tsc"
+          ]
+        ],
+        "allExitCodesZero": true
+      },
+      {
+        "taskId": "T02-11",
+        "receiptSha256": "84b7e4ec9b88da0229b5a5fa22b48ee83a615ce37341728f9cf5437c51b8e668",
+        "taskDigest": "c803eba951f53eb817958e8f82af72074935cd9151701e84362392a472dd71e6",
+        "at": "2027-01-02T05:33:50.736515+00:00",
+        "testFirst": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+          "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts"
+        ],
+        "verify": [
+          [
+            "npm",
+            "--prefix",
+            "skills/mermaid-diagram-synthesizer",
+            "test",
+            "--",
+            "tests/grammar.test.ts",
+            "-t",
+            "Instance state isolation"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "--config",
+            "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+            "packages/mermaid/src/diagrams/usecase/usecaseDb.spec.ts",
+            "packages/mermaid/src/diagrams/usecase/usecaseIsolation.spec.ts"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/parser/tsconfig.json",
+            "--emitDeclarationOnly"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/mermaid/tsconfig.json",
+            "--noEmit"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/mermaid/tsconfig.validation.json",
+            "--noEmit"
+          ],
+          [
+            "pnpm",
+            "test:check:tsc"
+          ]
+        ],
+        "allExitCodesZero": true
+      },
+      {
+        "taskId": "T02-12",
+        "receiptSha256": "55031cbe89c96d4cecf054bb74b4e2c7df4b4e94b407e2c32ecad8c6e49a533b",
+        "taskDigest": "950799ce6b1182210fb414e07510f92ab9269bb6d248e84eceaa6a0dc3b341c9",
+        "at": "2027-01-02T05:34:29.838729+00:00",
+        "testFirst": [
+          "pnpm",
+          "exec",
+          "vitest",
+          "run",
+          "--config",
+          "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+          "packages/mermaid/src/diagrams/usecase/validation/usecase.validation.spec.ts"
+        ],
+        "verify": [
+          [
+            "pnpm",
+            "exec",
+            "vitest",
+            "run",
+            "--config",
+            "packages/mermaid/src/diagrams/usecase/validation/vitest.config.ts",
+            "packages/mermaid/src/diagrams/usecase/"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/parser/tsconfig.json",
+            "--emitDeclarationOnly"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/mermaid/tsconfig.json",
+            "--noEmit"
+          ],
+          [
+            "pnpm",
+            "exec",
+            "tsc",
+            "-p",
+            "packages/mermaid/tsconfig.validation.json",
+            "--noEmit"
+          ],
+          [
+            "pnpm",
+            "test:check:tsc"
+          ],
+          [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/verify-grammar.ts",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--report",
+            "conductor/usecase-grammar-report.json"
+          ],
+          [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/fuzz-grammar.ts",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--report",
+            "conductor/usecase-fuzz-report.json",
+            "--seed",
+            "20270101"
+          ],
+          [
+            "node",
+            "--import",
+            "tsx",
+            "skills/mermaid-diagram-synthesizer/scripts/verify-db-isolation.ts",
+            "--root",
+            ".",
+            "--manifest",
+            "packages/mermaid/src/diagrams/usecase/validation/manifest.json",
+            "--report",
+            "conductor/usecase-isolation-report.json"
+          ]
+        ],
+        "allExitCodesZero": true
+      }
+    ],
+    "unaccepted_task_diagnostics": {
+      "T03-09": [
+        "Missing/unsafe owned output: packages/mermaid/src/diagrams/usecase/usecaseDiagram.spec.ts",
+        "Missing/unsafe owned output: .changeset/conductor-usecase.md"
+      ],
+      "T03-10": [
+        "Unverified dependencies: T03-09",
+        "Invalid bundle bindings: Missing/invalid bundle manifest: packages/mermaid/src/diagrams/usecase/validation/manifest.json"
+      ]
+    },
+    "independent_verification_sha256": "bac9226fd7ebe67cd8eba5e64493a6452a220d76de655012bcee6fdd4450716f",
+    "context_repair_scope": "Preparation now runs the unchanged canonical T01-05/T01-06 catalogue commands; the immutable-output guard, all task thresholds and original 30 infrastructure contracts remain unchanged.",
+    "freshness": "These passes bind cd257fdd only; changed bound inputs require fresh receipts."
+  },
+  "readiness_only_checkpoint": {
+    "source_commit": "cd257fdd7440ca86484ccd8a1bacdfb578d943fd",
+    "source_tree": "9a411a4ed6b5e7eb64f972b8135ffd973b517d86",
+    "task_ids": [
+      "T01-01",
+      "T01-02",
+      "T01-03",
+      "T01-04",
+      "T04-01",
+      "T04-02",
+      "T04-07"
+    ],
+    "command_count": 15,
+    "binding_count": 50,
+    "task_receipts": [
+      {
+        "taskId": "T01-01",
+        "receiptSha256": "a2b3811d3489ab87828d181b109f60d153910121d0a7ff4c5f7382266c4d5f7d",
+        "taskDigest": "e183f9ca9b59929a780a7b7a5169666a145b564b2aafd29f144b101c48bb42c6",
+        "at": "2027-01-02T05:32:00.802403+00:00",
+        "commands": 2
+      },
+      {
+        "taskId": "T01-02",
+        "receiptSha256": "02584f586968b2dcf7fe3cb473da9d2ed4e730b59a8cf5be3fef943a6947f557",
+        "taskDigest": "042ce81cd63770088e9829f4338ff2286d4b4f9dca1095d74ec48a670041bcff",
+        "at": "2027-01-02T05:32:04.032380+00:00",
+        "commands": 2
+      },
+      {
+        "taskId": "T01-03",
+        "receiptSha256": "c6aa2985188ee99d5c649436f1a377b3296cd21282caede2a0b3bd5b55166f08",
+        "taskDigest": "259648193bf4afbc0dcc7277f32753cab231731ce7d2a4e5a579b045fd477043",
+        "at": "2027-01-02T05:32:10.231911+00:00",
+        "commands": 3
+      },
+      {
+        "taskId": "T01-04",
+        "receiptSha256": "94933659647c34b7be118a464a002d3ca816e71bfe17334d685258b27cb5cc29",
+        "taskDigest": "cc72fb4ebac5ecc7b1dcf5b64024de85a888e5e67e87cd224b60d3d13c2a56c3",
+        "at": "2027-01-02T05:32:13.680184+00:00",
+        "commands": 2
+      },
+      {
+        "taskId": "T04-01",
+        "receiptSha256": "8384e0984807c0aa4cd50dd9cf3652d3b5142d4b3e49df373c12266cc21db819",
+        "taskDigest": "31ffff7ef7fc2d603768693d8beaf4f868cf35c9621a2af86f6103878fd64a2f",
+        "at": "2027-01-02T05:32:17.235315+00:00",
+        "commands": 2
+      },
+      {
+        "taskId": "T04-02",
+        "receiptSha256": "399c02e98e8b537dc04ceba3bf4de4466a4164f0dfd33892abe787b80b748729",
+        "taskDigest": "8ce4ca5675f81248e9e18b2524cefd498de48052307fe194f721fcbeb298d4aa",
+        "at": "2027-01-02T05:32:17.821571+00:00",
+        "commands": 2
+      },
+      {
+        "taskId": "T04-07",
+        "receiptSha256": "585778db9816f4b48da662a191c37663187d62e0e326033f0c7e617e19ce3bab",
+        "taskDigest": "1bc86244642bd532ae46278c993205472b0d269d739697fe9fd20087131e0d8c",
+        "at": "2027-01-02T05:33:07.696437+00:00",
+        "commands": 2
+      }
+    ],
+    "worker_command": [
+      "python3",
+      "scripts/conductor-agent-worker.py"
+    ],
+    "worker_mode": "deferred",
+    "browser_version": "Google Chrome for Testing 159.0.8154.6",
+    "browser_sha256": "24eb0a14de64ab0c9c2e283a5512ca817db64af8fd853cdb4d818f19a8e23b9b",
+    "browser_smoke_passes": 2,
+    "provider_invoked_by_preflight": false,
+    "provider_synthesis_acceptance": "not_established",
+    "T04_08_invoked_by_chain": false,
+    "independent_verification_sha256": "af50dcf8570422ce32d222529b09af9cf24082c0f19e26a31c12a79cb490e8c8",
+    "scope": "Seven canonical prerequisite/readiness tasks only. Actual Chromium smoke passed twice. No T04-08 is invoked by the chain or preflight. This does not qualify provider synthesis, grammar, SVG, geometry, accessibility, bundle, current production acceptance or T04-09."
+  },
+  "current_requested_production": {
+    "diagram": "usecase-beta",
+    "standard_profile": "Existing bounded UML use-case notation; complete UML conformance is not claimed",
+    "status": "in_progress",
+    "production_diagram_acceptance": "not_established",
+    "remaining_production_task_ids": [
+      "T03-09",
+      "T03-10"
+    ],
+    "remaining_provider_task_ids": [
+      "T04-08",
+      "T04-09"
+    ],
+    "isolated_task_receipts_require_integration_and_freshness": "Preserve the active Usecase owner, integrate the scoped context repair through its owning lane and refresh every changed input before production qualification.",
+    "carepath_acceptance_transfers": false,
+    "pedigree_acceptance_transfers": false,
+    "workspace_pin_changed_by_closeout": false
+  },
+  "history": {
+    "previous_workspace_metadata": "./mermaid-conductor-receiving-20270102/history/workspace-before-closeout.json",
+    "previous_workspace_metadata_sha256": "1837afe0d4162b78f4a10640bc536ed9add677dab3637f28b56bfb25c18adaf8",
+    "previous_integration_record": "./mermaid-conductor-workspace-20261231.json",
+    "source_evidence_index": "./mermaid-conductor-production-20270102/evidence-index.json",
+    "previous_local_failures": "./mermaid-conductor-production-20270102/local-validation/durable-package.json",
+    "prior_native_run": "https://github.com/edithatogo/mermaid/actions/runs/53239745664",
+    "preserved": true
+  },
+  "limits": [
+    "The installed historical Carepath checkpoint remains 33247f05; isolated cd257fdd is not installed by this closeout.",
+    "The failed36-task native Usecase workflow is retained as failed; only the named scoped passes are accepted here.",
+    "T04-07 establishes configured-worker/browser readiness only. Actual provider synthesis, ordered production gates and T04-09 archive acceptance remain open.",
+    "Existing agent reviews are engineering review, not clinical or deployment approval.",
+    "Generated/dependency hash-only bindings remain distinguished from independently available raw bytes."
+  ]
+}
