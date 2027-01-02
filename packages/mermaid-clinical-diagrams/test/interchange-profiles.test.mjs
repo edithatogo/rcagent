@@ -35,6 +35,13 @@ test('explicit profile IDs/revisions and format contradictions are enforced', ()
     assert.throws(() => exportPedigree(family(), { profile, allowLoss: true }), /Unsupported profile/u);
   }
   for (const options of [{ profile: 'unknown' }, { profile: fam, revision: 2 }, { profile: fam, format: 'phenopackets-v2' }, { profile: fam, quantitative: q }, { profile: fam, allowLoss: 'true' }]) assert.throws(() => exportPedigree(family(), options));
+  for (const profile of [undefined, null, 1, false, {}, []]) {
+    assert.throws(() => exportPedigree(family(), { profile, allowLoss: true }), /Profile must be a string/u);
+    assert.throws(() => importPedigree('', { profile, dataClassification: 'synthetic' }), /Profile must be a string/u);
+  }
+  const nonplain = Object.assign(Object.create({ inherited: true }), { profile: fam });
+  assert.throws(() => exportPedigree(family(), nonplain), /plain object/u);
+  assert.throws(() => importPedigree('', nonplain), /plain object/u);
   assert.throws(() => reconstructPedigreeFromReceipt('', { schemaVersion: 'unknown' }), /receipt version/u);
   const copied = getPedigreeInterchangeProfile(fam); copied.state = 'changed'; assert.equal(getPedigreeInterchangeProfile(fam).state, 'supported');
 });
