@@ -37,17 +37,24 @@ and their receipts are not reopened by this registration.
 ## Current standards-based Conductor target — 2 January 2027
 
 The existing `usecase-beta` UML subset in [Mermaid PR #7](https://github.com/edithatogo/mermaid/pull/7)
-remains in progress. T03-09–10 and T04-07–09 lack complete current-source
-acceptance; T02-09–12 have previous-source passes and need refreshed bindings.
-T01-06 also requires its context-preparation repair and requalification.
-The [current scope record](./mermaid-conductor-production-20270102.md)
-separates this requirement from the historical Carepath checkpoint and the
-already received pedigree implementation. Carepath passes do not transfer to
-this standards-based target.
+remains in progress. Isolated source `cd257fdd7440ca86484ccd8a1bacdfb578d943fd`
+now has native T01-06 and T02-09–12 passes, plus a separate T04-07 readiness-only
+receipt. Its full native workflow remains **failed: 34/36 tasks passed**, with
+T03-09–10 blocked. T04-08–09 and final production acceptance remain open.
+The [current receipt](./mermaid-conductor-receiving-20270102.json) binds these
+scoped results and their integration/freshness limits. No isolated source is
+installed by this closeout, and Carepath or pedigree passes do not transfer.
 
 ## Historical Carepath workspace checkpoint — 2 January 2027
 
-The pinned workspace now receives Mermaid PR #6 merge
+[rcagent PR #383](https://github.com/edithatogo/rcagent/pull/383) received the
+qualified pin at `fba5fb4e60b7c90e3e8930f888af702acb4606a8` after 24 successful
+checks and two guarded skips. The completed receiving branch was automatically
+pruned. Its tree exactly matches the qualified head; the
+[receiving record](./mermaid-conductor-receiving-20270102.json) records the
+actual hosted results, merge and branch lookup.
+
+The pinned workspace contains Mermaid PR #6 merge
 `33247f05f47633f23fcce7fa0c489fc497085911`, preserving the exact qualified
 tree and all native phase ancestry. Actual final replay
 [53237700558](https://github.com/edithatogo/mermaid/actions/runs/53237700558)
