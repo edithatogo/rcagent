@@ -34,7 +34,18 @@ and their receipts are not reopened by this registration.
 - [Original native pedigree plugin qualification and receiving](./pedigree-plugin-20261231.md)
 - [Pedigree 0.3 completion, expanded contracts and current qualification](./pedigree-expansion-20270101.md)
 
-## Current Conductor production workspace — 2 January 2027
+## Current standards-based Conductor target — 2 January 2027
+
+The existing `usecase-beta` UML subset in [Mermaid PR #7](https://github.com/edithatogo/mermaid/pull/7)
+remains in progress. T03-09–10 and T04-07–09 lack complete current-source
+acceptance; T02-09–12 have previous-source passes and need refreshed bindings.
+T01-06 also requires its context-preparation repair and requalification.
+The [current scope record](./mermaid-conductor-production-20270102.md)
+separates this requirement from the historical Carepath checkpoint and the
+already received pedigree implementation. Carepath passes do not transfer to
+this standards-based target.
+
+## Historical Carepath workspace checkpoint — 2 January 2027
 
 The pinned workspace now receives Mermaid PR #6 merge
 `33247f05f47633f23fcce7fa0c489fc497085911`, preserving the exact qualified

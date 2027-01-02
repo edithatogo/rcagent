@@ -1,12 +1,34 @@
 # Mermaid Conductor production qualification and receiving — 2 January 2027
 
-## Current state and exact identities
+## Current standards-based production request — 2 January 2027
+
+The current target is the existing `usecase-beta` UML subset in
+[Mermaid PR #7](https://github.com/edithatogo/mermaid/pull/7). Its production
+acceptance remains **in progress**. The historical Carepath checkpoint below
+qualifies its own source and task contracts; it does not satisfy the current
+standards-based request or qualify the separate pedigree implementation.
+
+At published Usecase source `f906d58be327d66259359401a0f037afde9895b6`,
+[run 53239745664](https://github.com/edithatogo/mermaid/actions/runs/53239745664)
+retains passing T02-09–12 receipts from its tested source. Changes to their
+bound inputs require fresh verification. T03-09–10 and T04-07–09 still require
+complete current-source acceptance, including actual layout/quality provider
+responses and ordered gates. T01-06 also needs its context-preparation mismatch
+repaired and requalified; its immutability guard remains required. Failed and
+successful earlier receipts retain their original source identities.
+
+The active Usecase work, historical Carepath receiving and preserved pedigree
+0.3.2 are separate evidence scopes. The machine-readable
+`mermaid_conductor_workspace.current_requested_production` record identifies
+the current requirement without rewriting historical passes.
+
+## Historical Carepath checkpoint and exact identities
 
 All **39 installed Conductor tasks** passed actual native GitHub Actions
 [53237700558](https://github.com/edithatogo/mermaid/actions/runs/53237700558)
 at `7357825e557dcfb0445a6efb1bbdde52b21d5253`. The run executed 114 commands and recorded 3,222 file
 bindings. It preserves the original 30 infrastructure tasks and completes all
-nine requested production/provider tasks. T04-10–12 remain overlay-only rows
+nine production/provider tasks for that Carepath checkpoint. T04-10–12 remain overlay-only rows
 in the unchanged 42-task programme.
 
 Mermaid [PR #6](https://github.com/edithatogo/mermaid/pull/6) merged on

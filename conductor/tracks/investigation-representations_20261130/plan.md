@@ -249,7 +249,24 @@ the source, actual artifacts and acceptance limits. Every new receiving head
 requires its own protected checks and **Pinned workspace installation and
 T01-04** workflow; the completed PR #359 checks do not transfer to a newer head.
 
-### Conductor production completion — 2 January 2027
+### Current standards-based Conductor qualification — 2 January 2027
+
+- [~] Complete the existing `usecase-beta` UML subset in [Mermaid PR #7](https://github.com/edithatogo/mermaid/pull/7),
+  preserving all supported notation, native examples and the original thresholds.
+- [ ] Refresh T02-09–12 after shared-source changes; retain their actual earlier
+  passing receipts without transferring acceptance to changed inputs.
+- [ ] Complete T03-09–10 and T04-07–09 with current-source Chromium, grammar,
+  geometry, accessibility, defensive security, bundle, provider and archive receipts.
+- [ ] Repair and requalify the T01-06 workflow context-preparation mismatch;
+  preserve the immutable-output guard and the original 30 infrastructure contracts.
+- [ ] Receive the qualified Usecase source and its rcagent pin through the
+  existing protections, then prune only completed branches.
+
+The [current scope record](./mermaid-conductor-production-20270102.md) and
+`mermaid_conductor_workspace.current_requested_production` identify these open
+requirements. The historical Carepath passes below do not close them.
+
+### Historical Carepath production checkpoint — 2 January 2027
 
 - [x] Complete T02-09–12 and T03-09–10 in the pinned monorepo profile with
   Carepath production grammar, real-parser corpus, geometry, accessibility,
