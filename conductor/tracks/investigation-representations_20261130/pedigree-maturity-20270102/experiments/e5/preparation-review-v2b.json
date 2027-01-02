@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "reviewedRevision": "195423dddd6be111f25a9d3b70711147630759e6",
+  "reviewer": "/root/standards_interop",
+  "blinding": "Unblinded instrument engineer, ineligible as E5 reader.",
+  "findings": [
+    {
+      "severity": "material_pre_execution",
+      "finding": "Direct-API recomputed geometry could differ from native measurer/theme geometry and crop or rescale the actual native SVG.",
+      "resolution": "Read actual native root viewBox and reading-heading y; preserve native width, reject unexpected transforms, record native and graphical bounds."
+    },
+    {
+      "severity": "analysis_completeness",
+      "finding": "Reader-level counts promised by protocol were derivable but omitted from output.",
+      "resolution": "Emit explicit readerSummaries retaining 26 planned questions and 17 critical-question denominator per reader."
+    },
+    {
+      "severity": "analysis_robustness",
+      "finding": "Non-object answer entries caused a .get exception; source-bearing instrument loaded before raw freeze.",
+      "resolution": "Preserve and classify invalid unassigned entries; explicit invalid-container diagnostics; freeze all raw submissions before instrument/allocation/key access."
+    },
+    {
+      "severity": "author_pre_execution",
+      "finding": "Concatenating textContent across rendered tspan lines could erase a word boundary.",
+      "resolution": "Retain explicit line breaks between actual rendered tspans in the reading alternative."
+    }
+  ],
+  "reviewerConfirmed": [
+    "All 26 literal key meanings agree with supplied sources.",
+    "No inferred sex or genetic parentage.",
+    "Eight connected 8\u20139-person graphs.",
+    "Each family appears once per reader and once per modality across readers."
+  ],
+  "unmodified": [
+    "All case sources",
+    "Question choices",
+    "Expected answers",
+    "Question IDs",
+    "Critical endpoints",
+    "Counterbalanced allocation",
+    "Primary 26-question modality denominator"
+  ],
+  "heldOutNativePreparations": 0,
+  "readerSubmissions": 0,
+  "developmentChecks": {
+    "scorerRed": "Actual non-object failure retained",
+    "scorerGreen": 12,
+    "svgTransform": 7
+  }
+}

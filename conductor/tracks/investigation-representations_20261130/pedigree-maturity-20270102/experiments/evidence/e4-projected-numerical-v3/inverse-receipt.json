@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "requirement": "PM-A04",
+  "inputSha256": "e26df1a0c8e57c2377353536a84986bbcc75b23aea7fb0f1c966dc6c345f7ebd",
+  "sourceCase": "E4-01",
+  "parentChildIds": [
+    "A",
+    "C"
+  ],
+  "fullSiblingIds": [
+    "C",
+    "D"
+  ],
+  "observedPhiParentChild": [
+    [
+      0.5,
+      0.25
+    ],
+    [
+      0.25,
+      0.5
+    ]
+  ],
+  "observedPhiFullSiblings": [
+    [
+      0.5,
+      0.25
+    ],
+    [
+      0.25,
+      0.5
+    ]
+  ],
+  "expectedPhi": [
+    [
+      0.5,
+      0.25
+    ],
+    [
+      0.25,
+      0.5
+    ]
+  ],
+  "distinctSourceRelations": "A is an explicit parent of C; C and D have the same two explicit parents and no parent-child edge.",
+  "outcome": "passed",
+  "inference": "This pairwise relatedness submatrix cannot uniquely identify whether the relationship is parent-child or full-sibling. The complete source graph retains the distinction.",
+  "scope": "A concrete non-identifiability counterexample, not a claim that every complete pedigree matrix has the same ambiguity. No inverse graph reconstruction algorithm is introduced."
+}

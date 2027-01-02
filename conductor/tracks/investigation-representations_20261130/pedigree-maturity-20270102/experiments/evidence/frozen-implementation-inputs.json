@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "file": "frozen-implementation-inputs.bundle",
+  "bytes": 241406,
+  "sha256": "640deed4f885bbeb388a6781416253bd30562bb52fe83d74e6056dbf11815ab8",
+  "prerequisitePublicCommit": "207062da57d4df0cab83016afb815945d62142d7",
+  "advertisedHead": "9c212b546e4b615f462122a3b1907069e2c39d0d",
+  "advertisedRef": "refs/heads/evidence/pedigree-frozen-inputs-20270102",
+  "productionRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+  "historicalAnalyticalRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "publicEquivalentCandidate": "6801a37646df01a7be0ed1c3c1bf9652d2d407cc",
+  "purpose": "Preserve exact local Git objects used in scientific execution. Connector commits have different author/time identities; production source equality to the public receiving candidate is verified separately.",
+  "failedRawObjectInvocation": {
+    "command": [
+      "git",
+      "bundle",
+      "create",
+      "frozen-implementation-inputs.bundle",
+      "9c212b546e4b615f462122a3b1907069e2c39d0d",
+      "^207062da57d4df0cab83016afb815945d62142d7"
+    ],
+    "exitCode": 128,
+    "stdout": "",
+    "stderr": "fatal: Refusing to create empty bundle.\n"
+  },
+  "verifyOutput": "The bundle contains this ref:\n9c212b546e4b615f462122a3b1907069e2c39d0d refs/heads/evidence/pedigree-frozen-inputs-20270102\nThe bundle requires these 3 refs:\n207062da57d4df0cab83016afb815945d62142d7 \nfba5fb4e60b7c90e3e8930f888af702acb4606a8 \n5acd825ce8f3bd702ac6377c339f01e5023e13fd \nThe bundle uses this hash algorithm: sha1\n/workspace/scratch/2ad9753960bb/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/frozen-implementation-inputs.bundle is okay\n",
+  "bundlePrerequisites": [
+    "207062da57d4df0cab83016afb815945d62142d7",
+    "fba5fb4e60b7c90e3e8930f888af702acb4606a8",
+    "5acd825ce8f3bd702ac6377c339f01e5023e13fd"
+  ]
+}

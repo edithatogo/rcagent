@@ -1,0 +1,56 @@
+{
+  "kind": "Runner-only deterministic controls using explicitly synthetic TAP input; not production mutation results",
+  "cases": [
+    {
+      "name": "pass_baseline",
+      "observed": "baseline_passed",
+      "expected": "baseline_passed"
+    },
+    {
+      "name": "survived",
+      "observed": "survived",
+      "expected": "survived"
+    },
+    {
+      "name": "assertion_kill",
+      "observed": "killed",
+      "expected": "killed"
+    },
+    {
+      "name": "domain_kill",
+      "observed": "killed",
+      "expected": "killed"
+    },
+    {
+      "name": "generic_type_error",
+      "observed": "other_named_failure",
+      "expected": "other_named_failure"
+    },
+    {
+      "name": "import_failure",
+      "observed": "selection_or_setup_failure",
+      "expected": "selection_or_setup_failure"
+    },
+    {
+      "name": "skip",
+      "observed": "selection_skipped",
+      "expected": "selection_skipped"
+    },
+    {
+      "name": "timeout",
+      "observed": "timeout",
+      "expected": "timeout"
+    },
+    {
+      "name": "abnormal_exit",
+      "observed": "abnormal_process_exit",
+      "expected": "abnormal_process_exit"
+    },
+    {
+      "name": "unselected_assertion",
+      "observed": "selection_or_setup_failure",
+      "expected": "selection_or_setup_failure"
+    }
+  ],
+  "passed": 10
+}

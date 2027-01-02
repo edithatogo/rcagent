@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: analytical modelling assumptions and loss acknowledgement are mandatory
+not ok 1 - analytical modelling assumptions and loss acknowledgement are mandatory
+  ---
+  duration_ms: 25.102194
+  type: 'test'
+  location: '/tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M04/isolated-package/test/analysis.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    fails (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M04/isolated-package/test/analysis.test.mjs:13:52)
+    TestContext.<anonymous> (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M04/isolated-package/test/analysis.test.mjs:58:3)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 233.341478

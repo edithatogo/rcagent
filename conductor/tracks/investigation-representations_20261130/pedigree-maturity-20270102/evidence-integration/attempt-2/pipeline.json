@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {"id": "Bind", "label": "Bind source revisions and rights"},
+    {"id": "Verify", "label": "Verify retained receipts and compatibility"},
+    {"id": "Propose", "label": "Assess documentary proposals without reviewers"},
+    {"id": "Envelope", "label": "Verify canonical attempts and preserve limitations"}
+  ],
+  "edges": [
+    {"from": "Bind", "to": "Verify"},
+    {"from": "Verify", "to": "Propose"},
+    {"from": "Propose", "to": "Envelope"}
+  ]
+}

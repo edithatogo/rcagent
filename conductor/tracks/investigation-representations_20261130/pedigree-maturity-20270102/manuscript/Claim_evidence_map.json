@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "Consolidated manuscript claim-to-retained-evidence map; publication and receiving outcomes belong to live release receipts.",
+  "claims": [
+    {
+      "id": "C01",
+      "title": "Historical qualified beta",
+      "result": "0.3.2; 477 Node tests, 183 hosted browser cases, 116 contract checks, 24 native SVGs",
+      "inputRevision": "4531d71676ba3725297b7332cdabbc31e09f7857",
+      "artifacts": [
+        {
+          "path": "receiving-reconciliation.json",
+          "bytes": 1366,
+          "sha256": "53c9ca9413bff6bfca04325fe4591cc05e0e9ac79ea5ea452f912c4cb6474f81"
+        }
+      ],
+      "limits": "Historical counts are not pooled with later runs."
+    },
+    {
+      "id": "C02",
+      "title": "Bounded normative profiles",
+      "result": "12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states",
+      "inputRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "artifacts": [
+        {
+          "path": "receiving-evidence/standards-evidence/e1-protocol.json",
+          "bytes": 2047,
+          "sha256": "1b4f3d59142d9841be25e1d26d2541d69c7fe86e154279d96bf702158cdfeb43"
+        },
+        {
+          "path": "receiving-evidence/standards-evidence/e1-result.json",
+          "bytes": 1152,
+          "sha256": "03f4eec14643d5618fd98894dccef5c340ebfcc04c53de4c4df10c7535f2495d"
+        },
+        {
+          "path": "receiving-evidence/e1-independent-review/review.json",
+          "bytes": 3834,
+          "sha256": "053fc34e449f52115d3bec7979fdb7a41eaab5ade11ac31cc5ec82eb12d3e470"
+        }
+      ],
+      "limits": "Not exhaustive NSGC coverage; legal/guardian semantics unsupported; geometry not assessed by source API."
+    },
+    {
+      "id": "C03",
+      "title": "Complete integrated local suite",
+      "result": "625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged",
+      "inputRevision": "production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1",
+      "artifacts": [
+        {
+          "path": "experiments/e2/RESULTS.json",
+          "bytes": 10372,
+          "sha256": "55ce9d369ab7a8e9072456f2300bb029f52829f680ddae491c5ee9ee9fd79f40"
+        },
+        {
+          "path": "experiments/e2/RESULTS.md",
+          "bytes": 2911,
+          "sha256": "0e189c8c8e9265ccd0f0c750266740a1774018c4107a840d9cbc09493074909b"
+        },
+        {
+          "path": "receiving-evidence/types-evidence/qualified-final-gates.json",
+          "bytes": 3851,
+          "sha256": "81102b15c83ebb4b846c6bce72116a28df666db749f04d2d5464619df2dab723"
+        }
+      ],
+      "limits": "Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain."
+    },
+    {
+      "id": "C04",
+      "title": "Selected production mutation sensitivity",
+      "result": "14/14 baselines, syntax checks and kills; no survivors/timeouts/errors",
+      "inputRevision": "production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d",
+      "artifacts": [
+        {
+          "path": "experiments/e2/mutation/README.md",
+          "bytes": 4497,
+          "sha256": "6be668bf53c427e6c641f5cefac9013d40f0ceac03f433c2b38b1c2598f28e9c"
+        },
+        {
+          "path": "experiments/e2/mutation/artifact-manifest.json",
+          "bytes": 28040,
+          "sha256": "7ade77061e0de09b5e264a327b48d5b09e4210f08e206cd320f973d95fe8f8ec"
+        }
+      ],
+      "limits": "14 selected mutations and 13 unique tests; not general mutation coverage."
+    },
+    {
+      "id": "C05",
+      "title": "Original cross-tool experiment",
+      "result": "12 synthetic families, 5\u201313 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12",
+      "inputRevision": "plugin 420e989666e28370d2a694aef4072bb82345a821; pinned comparators",
+      "artifacts": [
+        {
+          "path": "experiments/evidence/e3-composite-receipt.json",
+          "bytes": 206664,
+          "sha256": "40232ad9e7e9936c32847c5a26068e413c56d27a47c98ad196b57fe3562a545c"
+        },
+        {
+          "path": "experiments/evidence/e3-case-table.csv",
+          "bytes": 3172,
+          "sha256": "bf4141c321191a8e692fe09afef6c003b99b5d21aeb603bd12f803abddf54df7"
+        }
+      ],
+      "limits": "Common parsed-semantics/glyph/viewBox/centres checks; renderedGeneticEdges only for ped_draw. No uniform generation endpoint or clinical ranking. Alias-scoring failure retained."
+    },
+    {
+      "id": "C06",
+      "title": "Integrated E3 applicability",
+      "result": "12/12 plugin cases; 36/36 invocations",
+      "inputRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "artifacts": [
+        {
+          "path": "experiments/INTEGRATED-APPLICABILITY.md",
+          "bytes": 2321,
+          "sha256": "25ae51fe65e6be0e8f33519e97b99182925ec09fe3aa8bfedd013e3c04c3e4f5"
+        },
+        {
+          "path": "experiments/evidence/integrated-e3-case-table-v1.csv",
+          "bytes": 663,
+          "sha256": "3e53091ea0f9eb99a1bf0f401275200ca7e5d544ee7a3e1ded9b621cdffb5b14"
+        }
+      ],
+      "limits": "Not a new comparator cohort or a substituted timing comparison."
+    },
+    {
+      "id": "C07",
+      "title": "Interchange and analytical fidelity",
+      "result": "86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported",
+      "inputRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "artifacts": [
+        {
+          "path": "experiments/evidence/integrated-e4-v1/execution-receipt.json",
+          "bytes": 18432,
+          "sha256": "5fb06fa531ebbcf10acd1e7aaccc375c9c01afdfc4524586afd621dedf8ea466"
+        },
+        {
+          "path": "experiments/evidence/integrated-e4-v1/projection-receipt.json",
+          "bytes": 159792,
+          "sha256": "658320a5aa4297bdeb90efadb2febc01f24b75a3d62f29a6c232b186008700be"
+        },
+        {
+          "path": "experiments/evidence/integrated-e4-v1/numerical-receipt.json",
+          "bytes": 9401,
+          "sha256": "24f4a8976b56d748525653eb05ba73cae19f253f95619ac1db66bc4baf3485d9"
+        },
+        {
+          "path": "experiments/evidence/integrated-e4-v1/genomics-identity-receipt.json",
+          "bytes": 46875,
+          "sha256": "777238d12e4d48f4f2918f9e05abcef824ca52794d66fcc5a0c65d78c55566b0"
+        },
+        {
+          "path": "experiments/evidence/integrated-e4-v1/inverse-receipt.json",
+          "bytes": 1084,
+          "sha256": "c8b36decdd9b4ba9fafdf1080312f5d9e8a6a6876de922041a90be8e593b28cc"
+        }
+      ],
+      "limits": "Declared diploid-autosomal assumptions; reduced categorical FAM and Phenopackets Pedigree only; no full FHIR/GEDCOM/PED support or clinical risk inference."
+    },
+    {
+      "id": "C08",
+      "title": "Standalone scalability supplement",
+      "result": "30 admitted samples, 2 over-limit controls; 302 structural and 60 budget checks",
+      "inputRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+      "artifacts": [
+        {
+          "path": "experiments/evidence/scalability-v1/receipt.json",
+          "bytes": 66313,
+          "sha256": "6fc39752bff8743d045c48abeb6386d07c6902aa232d139ab94c383c6fe7399d"
+        },
+        {
+          "path": "experiments/evidence/scalability-v1/summary.json",
+          "bytes": 4020,
+          "sha256": "7617f77d90b0c30e64df33513b5572524f3de40eac6aac38efb4137fc49933e5"
+        }
+      ],
+      "limits": "Exploratory shared-host process measurements; source differs from integrated native renderer; very large SVG extents impair practical readability."
+    },
+    {
+      "id": "C09",
+      "title": "Frozen blinded machine reading",
+      "result": "78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells",
+      "inputRevision": "source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a",
+      "artifacts": [
+        {
+          "path": "experiments/evidence/e5-reading-v2/primary-freeze.json",
+          "bytes": 3087,
+          "sha256": "d08cb67729037e0ff0c8f9b8e72234006b3e43a03e25825f270dda999c95a689"
+        },
+        {
+          "path": "experiments/evidence/e5-reading-v2/primary/analysis.json",
+          "bytes": 47415,
+          "sha256": "2db178c1285f4c6c8693498f85dca91c9eecbb8a7511d79f765d49d689bdb490"
+        },
+        {
+          "path": "experiments/evidence/e5-reading-v2/REPORT.md",
+          "bytes": 12564,
+          "sha256": "8ba73de0891689c421486e313fb5a8bdf0340839f157ec3707b3eab7ab1be6f8"
+        },
+        {
+          "path": "experiments/evidence/e5-reading-v2/adjudication.json",
+          "bytes": 3136,
+          "sha256": "1a1b55c6075003310d6a07356fc33eae04c7a060fdf8d3c9a831d099e3002621"
+        },
+        {
+          "path": "experiments/evidence/e5-reading-v2/independent-review/E5-independent-results-review.json",
+          "bytes": 25985,
+          "sha256": "0dc083c4cf32cf5f31326faa77f6f0ac456a92c30ae7583b9a2301641e2e160e"
+        },
+        {
+          "path": "experiments/evidence/e5-reading-v2/analysis/reproduction-receipt.json",
+          "bytes": 3671,
+          "sha256": "8ae2bd6ebece0d28b54394d041cf6ae71b2994596ba1b0a41cc231aaf06cacb3"
+        }
+      ],
+      "limits": "Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim."
+    },
+    {
+      "id": "C10",
+      "title": "Exact local source preservation",
+      "result": "Verified Git bundle retains exact frozen implementation objects and documented public prerequisites",
+      "inputRevision": "9c212b546e4b615f462122a3b1907069e2c39d0d",
+      "artifacts": [
+        {
+          "path": "experiments/evidence/frozen-implementation-inputs.json",
+          "bytes": 1894,
+          "sha256": "86c6f971f2889db25f38758b0a102a0fc6217f9536fece1221b6e97922a4335b"
+        },
+        {
+          "path": "experiments/evidence/frozen-implementation-inputs.bundle",
+          "bytes": 241406,
+          "sha256": "640deed4f885bbeb388a6781416253bd30562bb52fe83d74e6056dbf11815ab8"
+        }
+      ],
+      "limits": "Public connector commits have different commit identity; source equivalence does not replace exact source objects."
+    },
+    {
+      "id": "C11",
+      "title": "Hosted candidate package failure",
+      "result": "625 Node tests and both type gates passed; installed-consumer export inventory failed",
+      "inputRevision": "6801a37646df01a7be0ed1c3c1bf9652d2d407cc",
+      "artifacts": [
+        {
+          "path": "receiving-evidence/hosted-6801-attempt-1/receipt.json",
+          "bytes": 738,
+          "sha256": "5f531ee7080c5e6b2509aea3a0a6b70d097403e487b04697a99a672e5febf4b5"
+        }
+      ],
+      "limits": "Actual run 53267250418,job 164959444084; browser qualification not reached. No failed gate recast as pass."
+    },
+    {
+      "id": "C12",
+      "title": "Local installed-consumer repair",
+      "result": "All 9 outcomes matched after fixture expected 18 exports and exercised 2 new APIs",
+      "inputRevision": "local 625464976f2c40cc0e51f2bc79a1b6b613ec85ca; public 2cb726ef8a58882d651c032b64a408ca42aab49c",
+      "artifacts": [
+        {
+          "path": "receiving-evidence/installed-candidate-attempt-2/distribution-manifest.json",
+          "bytes": 26337,
+          "sha256": "93b03f2d026edd5b7b8f05cca69e0eb8f2e7f57a0b1018747d9d2da1d621f0cc"
+        },
+        {
+          "path": "receiving-evidence/installed-candidate-attempt-2/04-public-consumer.json",
+          "bytes": 3663,
+          "sha256": "62ec79c8b0f0c6739162b14d965350b826e3fd22f3852f01a6ebe409cbb1f793"
+        },
+        {
+          "path": "receiving-evidence/e1-independent-review/followup-verification.json",
+          "bytes": 4429,
+          "sha256": "0bd45959d0b1dd8e2d645a0ec6f0d277648e538a60cbddf0c075927065525db4"
+        }
+      ],
+      "limits": "Hosted current-head receiving remains a separate gate."
+    },
+    {
+      "id": "C13",
+      "title": "Evidence API integration",
+      "result": "11 Rust contracts, 18 current-producer checks; zero reviewed/trusted assertions",
+      "inputRevision": "Pinned revisions in integration protocol",
+      "artifacts": [
+        {
+          "path": "evidence-integration/README.md",
+          "bytes": 8521,
+          "sha256": "ea89f2040363ba0f1b0ec86f8fbff2376526847996d06251a101694683463c26"
+        },
+        {
+          "path": "evidence-integration/protocol.json",
+          "bytes": 1417,
+          "sha256": "8cf777cb958fb48cf96827a2b874ca41a5facdfd747c3a44a05d77401f10fef3"
+        },
+        {
+          "path": "evidence-integration/artifact-manifest.json",
+          "bytes": 37091,
+          "sha256": "0de7a4a47fb330fc64a33be65868a5c5590fc86b319f569b7fe54f8dacbce0f5"
+        }
+      ],
+      "limits": "Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained."
+    },
+    {
+      "id": "C14",
+      "title": "Defined source/software/data inventory",
+      "result": "18 standards/reference families, 13 software entries, 13 dataset resource sets",
+      "inputRevision": "Frozen registry files",
+      "artifacts": [
+        {
+          "path": "standards-registry.json",
+          "bytes": 52202,
+          "sha256": "addf83a6aa15f362bec7ae9b2402b5f194b36388cb0d9943ac3ebf3b22f02056"
+        },
+        {
+          "path": "tools-registry.json",
+          "bytes": 44240,
+          "sha256": "28124e218e42d1f7b36e2f4772baf10db62c50a37b37ffbf3dd020a6d8e040ec"
+        },
+        {
+          "path": "datasets-registry.json",
+          "bytes": 106778,
+          "sha256": "3ddcf67500626f52f70954f6617f3d3392487ec3b0b3daadc67eb5b116c5d58e"
+        }
+      ],
+      "limits": "Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct."
+    }
+  ]
+}

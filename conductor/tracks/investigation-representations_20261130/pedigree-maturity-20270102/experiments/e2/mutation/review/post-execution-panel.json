@@ -1,0 +1,24 @@
+{
+  "recorded_at_utc": "2027-01-02T07:49:27.673096+00:00",
+  "reviewer_agent": "/root",
+  "implementation_agent": "/root/release_engineering",
+  "review_type": "Independent receiving-integrator inspection of retained execution receipts; no additional test execution or human assessment",
+  "frozen_manifest_sha256": "e06754f8c6c1b483205a7343fc058d55660c19cdd8964aad32afb5445a39f7f2",
+  "summary_sha256": "20e9c25800021fc5f9f46138f317b046c97058789f29ff66484ca809e66f6680",
+  "checked_phase_receipts": 42,
+  "checked_streams": "stdout and stderr bytes and SHA-256 for every phase receipt",
+  "stream_mismatches": 0,
+  "observed_summary": {
+    "passing_baselines": 14,
+    "kills": 14,
+    "selected_faults": 14,
+    "unique_named_tests": 13
+  },
+  "actual_diagnostics_read": [
+    "M06: allowed PedigreeInterchangeError when non-genetic inclusion reaches autosomal arity rejection",
+    "M13: canonical child identity assertion, output P01 versus supplied P02",
+    "M14: inverse-normalized geometry rank assertion"
+  ],
+  "disposition": "No material finding within the frozen hand-selected scope. No further implementation change requested.",
+  "inference_limit": "Fourteen selected functional faults using thirteen unique named tests. Not general mutation coverage, clinical validation or independent human evidence."
+}

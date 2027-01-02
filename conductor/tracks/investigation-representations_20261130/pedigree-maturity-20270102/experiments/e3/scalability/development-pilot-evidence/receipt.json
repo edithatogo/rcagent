@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "phase": "development-pilot-not-primary-evaluation",
+  "sourceRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "configSha256": "c199bd59511bb842e1c79b8f6a36f73699d51249a5f894665dc18ec3da0f88f1",
+  "startedAt": "2027-01-02T07:10:52.581Z",
+  "runtime": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "sourceFiles": {
+    "src/index.mjs": "b2aa51f10ab6de0cca7d5aa214cfd01519381e9dd2e803d962a3130526711db3",
+    "src/layout.mjs": "e9c7ec3fb0b6fe7d0349506457c0e551c2acdbaa2b1034e6a04fe03ef3382b2b",
+    "src/renderer.mjs": "2b1ad753989a458ba04a922e42c9a492ac93a648a24e3131100f917f81701a94",
+    "src/pedigree.mjs": "14fb8b4b295a6a9485932c5c036c18b105719c98626a3851519149ec06f16ffc",
+    "schema/pedigree.schema.json": "f74590a903b0f1c392d4a65b617304d1237523f33e8a5573bfb3d6fa70a73eef"
+  },
+  "records": [
+    {
+      "topology": "wide",
+      "count": 18,
+      "sourceRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+      "expectedRejection": false,
+      "sourceSha256": "7a6313f4e9405b688c58eb455f51076202e71fe9cc81fbf6f5c1005724aafa99",
+      "sourceBytes": 10369,
+      "checks": [
+        {
+          "name": "canonical_admitted",
+          "passed": true
+        },
+        {
+          "name": "person_count",
+          "passed": true
+        },
+        {
+          "name": "explicit_parentage_count",
+          "passed": true
+        },
+        {
+          "name": "finite_positive_extent",
+          "passed": true
+        },
+        {
+          "name": "finite_node_coordinates",
+          "passed": true
+        },
+        {
+          "name": "parent_generation_precedes_child",
+          "passed": true
+        },
+        {
+          "name": "noncoincident_source_centres",
+          "passed": true
+        },
+        {
+          "name": "source_glyph_count",
+          "passed": true
+        },
+        {
+          "name": "source_unchanged",
+          "passed": true
+        },
+        {
+          "name": "existing_inert_svg_gate",
+          "passed": true
+        }
+      ],
+      "pipelineMs": 59.29549400000002,
+      "svgBytes": 113757,
+      "svgSha256": "bc717b4e2d7637cb61a2e0a604cdc38ae1471db70d82dc0dba660e9dcc8c8df8",
+      "extent": {
+        "width": 6668,
+        "height": 5468
+      },
+      "maxRssKiB": 55704,
+      "outcome": "passed",
+      "coldProcessMs": 414.735956,
+      "attempt": 1,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/scalability/measure.mjs",
+        "sample",
+        "/workspace/scratch/2ad9753960bb/rcagent-standards",
+        "wide",
+        "18",
+        "/workspace/scratch/2ad9753960bb/pedigree-scalability-pilot/wide-18-1"
+      ]
+    },
+    {
+      "topology": "deep",
+      "count": 18,
+      "sourceRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+      "expectedRejection": false,
+      "sourceSha256": "18c41c2c704275bca92404806b7ecee0e2a927758d3d415aa9845018f44e4630",
+      "sourceBytes": 6426,
+      "checks": [
+        {
+          "name": "canonical_admitted",
+          "passed": true
+        },
+        {
+          "name": "person_count",
+          "passed": true
+        },
+        {
+          "name": "explicit_parentage_count",
+          "passed": true
+        },
+        {
+          "name": "finite_positive_extent",
+          "passed": true
+        },
+        {
+          "name": "finite_node_coordinates",
+          "passed": true
+        },
+        {
+          "name": "parent_generation_precedes_child",
+          "passed": true
+        },
+        {
+          "name": "noncoincident_source_centres",
+          "passed": true
+        },
+        {
+          "name": "source_glyph_count",
+          "passed": true
+        },
+        {
+          "name": "source_unchanged",
+          "passed": true
+        },
+        {
+          "name": "existing_inert_svg_gate",
+          "passed": true
+        }
+      ],
+      "pipelineMs": 120.53958999999998,
+      "svgBytes": 86436,
+      "svgSha256": "48d24f823e9c7d5db195465a3b791b9719a0c6d05fc2ebde43ec45f0c47c2166",
+      "extent": {
+        "width": 680,
+        "height": 10675
+      },
+      "maxRssKiB": 55228,
+      "outcome": "passed",
+      "coldProcessMs": 653.5302389999999,
+      "attempt": 1,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/2ad9753960bb/rcagent-research/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/scalability/measure.mjs",
+        "sample",
+        "/workspace/scratch/2ad9753960bb/rcagent-standards",
+        "deep",
+        "18",
+        "/workspace/scratch/2ad9753960bb/pedigree-scalability-pilot/deep-18-1"
+      ]
+    }
+  ],
+  "finishedAt": "2027-01-02T07:10:53.665Z",
+  "status": "passed"
+}

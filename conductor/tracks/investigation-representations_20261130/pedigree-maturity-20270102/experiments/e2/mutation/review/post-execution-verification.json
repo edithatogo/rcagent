@@ -1,0 +1,121 @@
+{
+  "recorded_at_utc": "2027-01-02T07:47:41.839704+00:00",
+  "reviewer": "/root/release_engineering (runner author, not an independent post-execution reviewer)",
+  "scope": "Post-execution direct inspection and deterministic verification of retained receipts; no additional test execution",
+  "checked_phase_receipts": 42,
+  "passing_baselines": 14,
+  "successful_syntax_checks": 14,
+  "mutants_with_exact_named_failure": 14,
+  "assertion_failures": 13,
+  "unexpected_domain_failures": 1,
+  "unique_selected_test_names": 13,
+  "timeouts": 0,
+  "skipped_selected_tests": 0,
+  "source_or_output_digest_mismatches": 0,
+  "longest_observed_phase_seconds": 6.126436892001948,
+  "node_version": "v24.24.0",
+  "oracle_control_findings": {
+    "M13": "Fails at canonical child-identity comparison: supplied P02 versus altered output P01.",
+    "M14": "Fails at inverse-normalized geometry comparison; rank differs for Q-prefixed nodes."
+  },
+  "observations": [
+    {
+      "id": "M01",
+      "label": "duplicate identity",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "97173eb34b14ee8dd78751ff076760ea61f10174d3758e48d396b8fb15473989"
+    },
+    {
+      "id": "M02",
+      "label": "cycle detection",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "0f88bec9e42243af8def01d0cd943f505aae1f16e533af8103c0dc9e330ac636"
+    },
+    {
+      "id": "M03",
+      "label": "reduced export loss acknowledgement",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "4d3476f382c2b690882b34cc671acd250a0770321f717382f2d55d4d8fc08766"
+    },
+    {
+      "id": "M04",
+      "label": "analytical loss acknowledgement",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "06875f8e824f8b1c0746b3193af5107057f0aadc4d9ddb77f5746b6e82767200"
+    },
+    {
+      "id": "M05",
+      "label": "aggregate identity rejection",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "a642bf899dfedd7f6c9aeb06e06fcfc053f6fecb50eede40242096d10facc1c8"
+    },
+    {
+      "id": "M06",
+      "label": "non-genetic analytical exclusion",
+      "group": "original_protocol",
+      "named_failure_class": "PedigreeInterchangeError",
+      "mutant_stdout_sha256": "a069456d2f7e18007451dc5454ad5fa0065c0ad427b4887410b0da029788e0b8"
+    },
+    {
+      "id": "M07",
+      "label": "hypothesis selection",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "ad184e1d62868e01579706d7df0e3b39408d0498e4a076620fda47819f0c19bc"
+    },
+    {
+      "id": "M08",
+      "label": "unresolved consanguinity",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "2d193648c45619f6bb84e95a9ea9a038eb5a7c18c4fed465ea9fa4ee7d4740a8"
+    },
+    {
+      "id": "M09",
+      "label": "notation conflict status",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "837c82495faf16d289015f1b7ff3c71914b8c8d940faac019b6849c46c4fa1c0"
+    },
+    {
+      "id": "M10",
+      "label": "native font measuring",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "acdacfceccff31b8a2cce5468da11d14b324c0912ee50d933bf1a3f8a86d08f5"
+    },
+    {
+      "id": "M11",
+      "label": "native identifier prefix",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "7aaf9575c3f0f82b37370dbb66bf8fceed77456105232567a993e7c0ec4adb8d"
+    },
+    {
+      "id": "M12",
+      "label": "native whitespace preservation",
+      "group": "original_protocol",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "124b83506a5ff9e96e27e7414223140d1c550c9858d0e0eb7ec1e1fc0a06bbde"
+    },
+    {
+      "id": "M13",
+      "label": "coherent wrong-child geometry oracle control",
+      "group": "oracle_control",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "f92079f355dd1c00197718bff90dbf78fc4de132d370f2d4e15eec029d66f1a1"
+    },
+    {
+      "id": "M14",
+      "label": "identity-dependent rank equivariance oracle control",
+      "group": "oracle_control",
+      "named_failure_class": "AssertionError",
+      "mutant_stdout_sha256": "7098369ddc58c0b425db103e2cc865b591527753b5d197abdd168a9c23261486"
+    }
+  ]
+}

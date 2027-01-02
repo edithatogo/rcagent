@@ -1,0 +1,74 @@
+{
+  "steps": [
+    {
+      "id": "Stage01",
+      "label": "npm-pack"
+    },
+    {
+      "id": "Stage02",
+      "label": "consumer-lock"
+    },
+    {
+      "id": "Stage03",
+      "label": "consumer-install"
+    },
+    {
+      "id": "Stage04",
+      "label": "public-consumer"
+    },
+    {
+      "id": "Stage05",
+      "label": "public-types"
+    },
+    {
+      "id": "Stage06",
+      "label": "standalone-cli"
+    },
+    {
+      "id": "Stage07",
+      "label": "standalone-cli-overwrite-refused"
+    },
+    {
+      "id": "Stage08",
+      "label": "native-mermaid-cli"
+    },
+    {
+      "id": "Stage09",
+      "label": "installed-review-preparation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Stage01",
+      "to": "Stage02"
+    },
+    {
+      "from": "Stage02",
+      "to": "Stage03"
+    },
+    {
+      "from": "Stage03",
+      "to": "Stage04"
+    },
+    {
+      "from": "Stage04",
+      "to": "Stage05"
+    },
+    {
+      "from": "Stage05",
+      "to": "Stage06"
+    },
+    {
+      "from": "Stage06",
+      "to": "Stage07"
+    },
+    {
+      "from": "Stage07",
+      "to": "Stage08"
+    },
+    {
+      "from": "Stage08",
+      "to": "Stage09"
+    }
+  ]
+}

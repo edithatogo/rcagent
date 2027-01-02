@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "studyId": "pedigree-E4-numerical-v1",
+  "profileId": "autosomal-dag-v1",
+  "profileVersion": "1.0.0",
+  "assumptions": {
+    "inheritance": "diploid-autosomal",
+    "founders": "unrelated-noninbred",
+    "missingParents": "unrelated-unobserved"
+  },
+  "absoluteTolerance": 1e-12,
+  "cases": [
+    {
+      "id": "E4-01",
+      "templateId": "two-siblings",
+      "rows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "male",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "male",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "female",
+          "sourceParentageIds": []
+        }
+      ],
+      "monozygoticGroups": [],
+      "expectedPhi": [
+        [
+          "A",
+          "A",
+          0.5
+        ],
+        [
+          "A",
+          "B",
+          0
+        ],
+        [
+          "A",
+          "C",
+          0.25
+        ],
+        [
+          "B",
+          "D",
+          0.25
+        ],
+        [
+          "C",
+          "D",
+          0.25
+        ],
+        [
+          "D",
+          "D",
+          0.5
+        ]
+      ],
+      "expectedInbreeding": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      }
+    },
+    {
+      "id": "E4-02",
+      "templateId": "half-siblings",
+      "rows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "male",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "C",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "E",
+          "paternalId": "A",
+          "maternalId": "C",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        }
+      ],
+      "monozygoticGroups": [],
+      "expectedPhi": [
+        [
+          "D",
+          "E",
+          0.125
+        ],
+        [
+          "B",
+          "E",
+          0
+        ],
+        [
+          "A",
+          "E",
+          0.25
+        ]
+      ],
+      "expectedInbreeding": {
+        "D": 0,
+        "E": 0
+      }
+    },
+    {
+      "id": "E4-03",
+      "templateId": "first-cousin-offspring",
+      "rows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "E",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "F",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "G",
+          "paternalId": "C",
+          "maternalId": "E",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "H",
+          "paternalId": "F",
+          "maternalId": "D",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "I",
+          "paternalId": "G",
+          "maternalId": "H",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "J",
+          "paternalId": "G",
+          "maternalId": "H",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        }
+      ],
+      "monozygoticGroups": [],
+      "expectedPhi": [
+        [
+          "C",
+          "D",
+          0.25
+        ],
+        [
+          "G",
+          "H",
+          0.0625
+        ],
+        [
+          "I",
+          "I",
+          0.53125
+        ],
+        [
+          "I",
+          "J",
+          0.28125
+        ]
+      ],
+      "expectedInbreeding": {
+        "G": 0,
+        "H": 0,
+        "I": 0.0625,
+        "J": 0.0625
+      }
+    },
+    {
+      "id": "E4-04",
+      "templateId": "monozygotic-siblings",
+      "rows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "male",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "female",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "female",
+          "sourceParentageIds": []
+        }
+      ],
+      "monozygoticGroups": [
+        {
+          "id": "MZ",
+          "memberIds": [
+            "C",
+            "D"
+          ],
+          "sourceRefs": []
+        }
+      ],
+      "expectedPhi": [
+        [
+          "C",
+          "D",
+          0.5
+        ],
+        [
+          "C",
+          "C",
+          0.5
+        ],
+        [
+          "A",
+          "C",
+          0.25
+        ]
+      ],
+      "expectedInbreeding": {
+        "C": 0,
+        "D": 0
+      }
+    },
+    {
+      "id": "E4-05",
+      "templateId": "two-children-one-represented-parent",
+      "rows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "B",
+          "paternalId": "A",
+          "maternalId": null,
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": null,
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "D",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "unknown",
+          "sourceParentageIds": []
+        }
+      ],
+      "monozygoticGroups": [],
+      "expectedPhi": [
+        [
+          "A",
+          "B",
+          0.25
+        ],
+        [
+          "B",
+          "C",
+          0.125
+        ],
+        [
+          "D",
+          "A",
+          0
+        ]
+      ],
+      "expectedInbreeding": {
+        "B": 0,
+        "C": 0
+      },
+      "scope": "Unrepresented parents assumed unrelated; distinct missing parents not asserted same identity."
+    },
+    {
+      "id": "E4-06",
+      "templateId": "unknown-sex-monozgyotic-siblings",
+      "rows": [
+        {
+          "individualId": "A",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "male",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "B",
+          "paternalId": null,
+          "maternalId": null,
+          "sex": "female",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        },
+        {
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": "unknown",
+          "sourceParentageIds": []
+        }
+      ],
+      "monozygoticGroups": [
+        {
+          "id": "MZ",
+          "memberIds": [
+            "C",
+            "D"
+          ],
+          "sourceRefs": []
+        }
+      ],
+      "expectedOutcome": "unsupported",
+      "expectedReason": "MZ constructor requires explicit admitted sex mappings; no biological or identity attribute will be invented."
+    }
+  ],
+  "oracleBasis": "Hand-derived expected autosomal kinship under stated founder/missing-parent assumptions; numerical rows authored before comparator execution. No inference from glyphs or patient data.",
+  "notMeasured": [
+    "genotype-estimated relatedness",
+    "X/mitochondrial/Y inheritance",
+    "nonzero founder relationship",
+    "clinical genomic diagnostic accuracy"
+  ]
+}

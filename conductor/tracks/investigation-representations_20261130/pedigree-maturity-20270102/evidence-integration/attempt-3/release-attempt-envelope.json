@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pedigree-release-rehearsal-0.3.2",
+  "record_mode": "retrospective",
+  "definition": {
+    "repository": "edithatogo/rcagent",
+    "source_revision": "4531d71676ba3725297b7332cdabbc31e09f7857",
+    "protocol": {
+      "role": "protocol",
+      "locator": "release-protocol.md",
+      "revision": "b1c9e10a9e715bcfba53e4652d2c4236ef88f775",
+      "sha256": "ebd23a315ad4a85c5486e53aee580c223b4b7f71a465f894ef9daf9e35aa69f1",
+      "retention": "retained"
+    },
+    "inputs": [
+      {
+        "role": "release-helper",
+        "locator": "release-helper.mjs",
+        "revision": "b1c9e10a9e715bcfba53e4652d2c4236ef88f775",
+        "sha256": "5883bbb53e293b0657d0e3555750d31bc1eeddaa3e9e78dffe5aa757d35d0087",
+        "retention": "retained"
+      },
+      {
+        "role": "consumer-verifier",
+        "locator": "release-consumer-verifier.mjs",
+        "revision": "b1c9e10a9e715bcfba53e4652d2c4236ef88f775",
+        "sha256": "2e384061537fab64c5f371c72e9793a5b67f946e99505ae6e3cf55560bf94a5d",
+        "retention": "retained"
+      },
+      {
+        "role": "asset-integrity",
+        "locator": "release-asset-verification.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "894ccaedb046a53f13d6fefe2f694545edff72b728054b870f11cb6df45f56b0",
+        "retention": "retained"
+      }
+    ],
+    "pipeline": {
+      "role": "pipeline",
+      "locator": "release-pipeline.json",
+      "revision": "PM-R04-content-v1",
+      "sha256": "a7d546def9db56fbb146bd843a5a12db4a246588facdf6a5d0d6a89294527aa0",
+      "retention": "retained"
+    },
+    "environment": {
+      "role": "observed-consumer-environment",
+      "locator": "release-consumer-manifest.json",
+      "revision": "PM-R04-content-v1",
+      "sha256": "333041ca8ea5997ca5609b526b80e65f7e293af4895835b427cb91e302534bb6",
+      "retention": "retained"
+    },
+    "parameters": {
+      "role": "release-descriptor",
+      "locator": "release-descriptor.json",
+      "revision": "b1c9e10a9e715bcfba53e4652d2c4236ef88f775",
+      "sha256": "b59bfa04896039596defc90fa9de89590e4d4f6d0c43e94cc4ee5473c6af2e4a",
+      "retention": "retained"
+    }
+  },
+  "run_id": "sha256:4c17b7c90b1161dcc191be93d39674a6f686dae1559d852b4a77e76c68055051",
+  "attempt": {
+    "id": "retained-rehearsal-4",
+    "observed_at": "2027-01-02T06:52:34.847Z",
+    "execution_status": "passed",
+    "scientific_status": "not_assessed",
+    "publication_status": "not_published",
+    "evidence": [
+      {
+        "role": "release-receipt",
+        "locator": "release-rehearsal-4.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "3791db6d14a8d52e509493418c68f36a32b8b501bca41802ce9a20259df08973",
+        "retention": "retained"
+      },
+      {
+        "role": "command-01",
+        "locator": "release-01-npm-pack.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "9cb81cbb9f13308f211092e92b603e0dbde9438b9d0ec6e2b861137ae95c2139",
+        "retention": "retained"
+      },
+      {
+        "role": "command-02",
+        "locator": "release-02-consumer-lock.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "782109a63e9a2da12f963874c73c8c57f46412856ba3e1a9c70159fd64986e21",
+        "retention": "retained"
+      },
+      {
+        "role": "command-03",
+        "locator": "release-03-consumer-install.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "a0b146a160baf9b68c17a1bbb7a54ea166e0f670398e5204859c9908f6c8bfe0",
+        "retention": "retained"
+      },
+      {
+        "role": "command-04",
+        "locator": "release-04-public-consumer.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "9c59ab8a2577bb04c5217aab7ff3cee8cd381204ae7bd30317f62c897a417797",
+        "retention": "retained"
+      },
+      {
+        "role": "command-05",
+        "locator": "release-05-public-types.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "7fc427e1351e55e538a784409776ca73400cffd9e4e9c0ddf594eb483e00b6af",
+        "retention": "retained"
+      },
+      {
+        "role": "command-06",
+        "locator": "release-06-standalone-cli.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "eaf2057de64caa2e79d52be3979e0280396254d3a9a44d42a7bb407a0e463960",
+        "retention": "retained"
+      },
+      {
+        "role": "command-07",
+        "locator": "release-07-standalone-cli-overwrite-refused.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "15556a110b5e58c399a1a51da6454ed3b20fc0119cb7a200875d19dc29d82f7a",
+        "retention": "retained"
+      },
+      {
+        "role": "command-08",
+        "locator": "release-08-native-mermaid-cli.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "9f784cbb44db1c20687438e9d45e7e9dee437dbd1d09131db1ae5f69ce4e21d3",
+        "retention": "retained"
+      },
+      {
+        "role": "command-09",
+        "locator": "release-09-installed-review-preparation.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "b2f1b717f58ec8bed456658147f9c55a35226ad323aefd2296cbf589e10fb05c",
+        "retention": "retained"
+      }
+    ],
+    "outputs": [
+      {
+        "role": "distribution-manifest",
+        "locator": "release-consumer-manifest.json",
+        "revision": "PM-R04-content-v1",
+        "sha256": "333041ca8ea5997ca5609b526b80e65f7e293af4895835b427cb91e302534bb6",
+        "retention": "retained"
+      }
+    ],
+    "limitations": [
+      "Retrospective envelope of an actual retained successful local rehearsal; no new consumer execution is claimed.",
+      "The earlier run had uncommitted automation changes; exact executed helper and consumer bytes are recorded separately from qualified package source.",
+      "The published-download and hosted-release path had not run in this historical attempt.",
+      "The graph is regenerated from the original nine sequential command receipts; it is not an executable release workflow or clinical evidence.",
+      "No scientific, clinical, reviewer or publishing authority follows from integrity verification."
+    ]
+  },
+  "diagrams": {
+    "bpmn": {
+      "role": "bpmn",
+      "locator": "release-pipeline.bpmn",
+      "revision": "PM-R04-content-v1",
+      "sha256": "7581ceb5b2fa875d80de0d94e27d2c242ba07220720147c2eae41693819af06a",
+      "retention": "retained"
+    },
+    "mermaid": {
+      "role": "mermaid",
+      "locator": "release-pipeline.mmd",
+      "revision": "PM-R04-content-v1",
+      "sha256": "a13f0b5e1754dedda1dbde68bba8466d184dd63ca14bacf305b1600bd02d4b4f",
+      "retention": "retained"
+    },
+    "erd": {
+      "role": "erd",
+      "locator": "release-lineage.mmd",
+      "revision": "PM-R04-content-v1",
+      "sha256": "908d5ef1dae2a8bc9b0bdcf5b5fa2fc1dddba2b5ef73cf22253fbb36888ab836",
+      "retention": "retained"
+    }
+  }
+}

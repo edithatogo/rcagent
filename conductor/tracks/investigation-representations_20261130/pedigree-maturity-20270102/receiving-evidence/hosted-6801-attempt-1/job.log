@@ -1,0 +1,253 @@
+﻿2027-01-02T07:53:41.3853953Z Current runner version: '2.338.2'
+2027-01-02T07:53:41.3880181Z ##[group]Runner Image Provisioner
+2027-01-02T07:53:41.3881149Z Hosted Compute Agent
+2027-01-02T07:53:41.3881782Z Version: 20261216.650
+2027-01-02T07:53:41.3882537Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-02T07:53:41.3883331Z Build Date: 2026-12-16T19:58:31Z
+2027-01-02T07:53:41.3884430Z Worker ID: {87dfd8fb-e959-4cef-a21c-7fd4092cea4d}
+2027-01-02T07:53:41.3885434Z Region: westus2
+2027-01-02T07:53:41.3886026Z Cloud: Azure
+2027-01-02T07:53:41.3886637Z ##[endgroup]
+2027-01-02T07:53:41.3888418Z ##[group]Operating System
+2027-01-02T07:53:41.3889084Z Ubuntu
+2027-01-02T07:53:41.3889779Z 26.04.1
+2027-01-02T07:53:41.3890325Z LTS
+2027-01-02T07:53:41.3890910Z ##[endgroup]
+2027-01-02T07:53:41.3891520Z ##[group]Runner Image
+2027-01-02T07:53:41.3892166Z Image: ubuntu-26.04
+2027-01-02T07:53:41.3892852Z Version: 20261220.41.1
+2027-01-02T07:53:41.3894600Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-02T07:53:41.3896404Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-02T07:53:41.3897394Z ##[endgroup]
+2027-01-02T07:53:41.3898659Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T07:53:41.3900854Z Contents: read
+2027-01-02T07:53:41.3901535Z Metadata: read
+2027-01-02T07:53:41.3902093Z ##[endgroup]
+2027-01-02T07:53:41.3904707Z Secret source: Actions
+2027-01-02T07:53:41.3905702Z Cache mode: write
+2027-01-02T07:53:41.3906760Z Prepare workflow directory
+2027-01-02T07:53:41.4310166Z Prepare all required actions
+2027-01-02T07:53:41.4397654Z Getting action download info
+2027-01-02T07:53:41.8576365Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2027-01-02T07:53:41.9602610Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2027-01-02T07:53:42.3980208Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2027-01-02T07:53:43.0593002Z Complete job name: Clinical pedigree native v13 contracts and rendering
+2027-01-02T07:53:43.1733261Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2027-01-02T07:53:43.1735590Z with:
+2027-01-02T07:53:43.1736585Z   repository: edithatogo/rcagent
+2027-01-02T07:53:43.1747568Z   token: ***
+2027-01-02T07:53:43.1748675Z   ssh-strict: true
+2027-01-02T07:53:43.1749817Z   ssh-user: git
+2027-01-02T07:53:43.1750847Z   persist-credentials: true
+2027-01-02T07:53:43.1751946Z   clean: true
+2027-01-02T07:53:43.1753047Z   sparse-checkout-cone-mode: true
+2027-01-02T07:53:43.1754367Z   fetch-depth: 1
+2027-01-02T07:53:43.1755466Z   fetch-tags: false
+2027-01-02T07:53:43.1756518Z   show-progress: true
+2027-01-02T07:53:43.1757564Z   lfs: false
+2027-01-02T07:53:43.1758574Z   submodules: false
+2027-01-02T07:53:43.1759617Z   set-safe-directory: true
+2027-01-02T07:53:43.1760913Z   allow-unsafe-pr-checkout: false
+2027-01-02T07:53:43.1762427Z ##[endgroup]
+2027-01-02T07:53:43.2873221Z Syncing repository: edithatogo/rcagent
+2027-01-02T07:53:43.2878132Z ##[group]Getting Git version info
+2027-01-02T07:53:43.2880992Z Working directory is '/home/runner/work/rcagent/rcagent'
+2027-01-02T07:53:43.2885359Z [command]/usr/bin/git version
+2027-01-02T07:53:43.2887494Z git version 2.56.1
+2027-01-02T07:53:43.2894462Z ##[endgroup]
+2027-01-02T07:53:43.2904534Z Temporarily overriding HOME='/home/runner/work/_temp/b46beec9-c8e8-446e-a509-fa087e8e6ec2' before making global git config changes
+2027-01-02T07:53:43.2909837Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:53:43.2914991Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rcagent/rcagent
+2027-01-02T07:53:43.2983134Z Deleting the contents of '/home/runner/work/rcagent/rcagent'
+2027-01-02T07:53:43.2988215Z ##[group]Determining repository object format
+2027-01-02T07:53:43.2992405Z ##[endgroup]
+2027-01-02T07:53:43.2995684Z ##[group]Initializing the repository
+2027-01-02T07:53:43.2998178Z [command]/usr/bin/git init /home/runner/work/rcagent/rcagent
+2027-01-02T07:53:43.3127569Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T07:53:43.3130482Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T07:53:43.3133382Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T07:53:43.3137479Z hint: call:
+2027-01-02T07:53:43.3139540Z hint:
+2027-01-02T07:53:43.3141575Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T07:53:43.3143907Z hint:
+2027-01-02T07:53:43.3146352Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T07:53:43.3149367Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T07:53:43.3151382Z hint:
+2027-01-02T07:53:43.3153086Z hint: 	git branch -m <name>
+2027-01-02T07:53:43.3154961Z hint:
+2027-01-02T07:53:43.3157314Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T07:53:43.3161735Z Initialized empty Git repository in /home/runner/work/rcagent/rcagent/.git/
+2027-01-02T07:53:43.3177483Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/rcagent
+2027-01-02T07:53:43.3246245Z ##[endgroup]
+2027-01-02T07:53:43.3248787Z ##[group]Disabling automatic garbage collection
+2027-01-02T07:53:43.3251087Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T07:53:43.3350738Z ##[endgroup]
+2027-01-02T07:53:43.3352772Z ##[group]Setting up auth
+2027-01-02T07:53:43.3354650Z Removing SSH command configuration
+2027-01-02T07:53:43.3357385Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:53:43.3407681Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:53:43.3952019Z Removing HTTP extra header
+2027-01-02T07:53:43.3961262Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:53:43.4005544Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:53:43.4310746Z Removing includeIf entries pointing to credentials config files
+2027-01-02T07:53:43.4315521Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:53:43.4355458Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:53:43.4685277Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T07:53:43.4735393Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rcagent/rcagent/.git.path /home/runner/work/_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config
+2027-01-02T07:53:43.4771629Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rcagent/rcagent/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config
+2027-01-02T07:53:43.4812902Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config
+2027-01-02T07:53:43.4937928Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config
+2027-01-02T07:53:43.4946925Z ##[endgroup]
+2027-01-02T07:53:43.4949670Z ##[group]Fetching the repository
+2027-01-02T07:53:43.4954936Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cf6b73585ac2d664b62c3625910252ac73bf933e:refs/remotes/pull/388/merge
+2027-01-02T07:53:44.7581681Z From https://github.com/edithatogo/rcagent
+2027-01-02T07:53:44.7584489Z  * [new ref]         cf6b73585ac2d664b62c3625910252ac73bf933e -> pull/388/merge
+2027-01-02T07:53:44.7589511Z ##[endgroup]
+2027-01-02T07:53:44.7590564Z ##[group]Determining the checkout info
+2027-01-02T07:53:44.7591594Z ##[endgroup]
+2027-01-02T07:53:44.7597719Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T07:53:44.7652292Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T07:53:44.7685351Z ##[group]Checking out the ref
+2027-01-02T07:53:44.7689125Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/388/merge
+2027-01-02T07:53:45.1232826Z Note: switching to 'refs/remotes/pull/388/merge'.
+2027-01-02T07:53:45.1233962Z 
+2027-01-02T07:53:45.1234961Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T07:53:45.1236169Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T07:53:45.1237250Z state without impacting any branches by switching back to a branch.
+2027-01-02T07:53:45.1237881Z 
+2027-01-02T07:53:45.1238327Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T07:53:45.1239350Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T07:53:45.1239970Z 
+2027-01-02T07:53:45.1240250Z   git switch -c <new-branch-name>
+2027-01-02T07:53:45.1240668Z 
+2027-01-02T07:53:45.1240933Z Or undo this operation with:
+2027-01-02T07:53:45.1241320Z 
+2027-01-02T07:53:45.1241562Z   git switch -
+2027-01-02T07:53:45.1241890Z 
+2027-01-02T07:53:45.1242447Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T07:53:45.1243130Z 
+2027-01-02T07:53:45.1243971Z HEAD is now at cf6b735 Merge 6801a37646df01a7be0ed1c3c1bf9652d2d407cc into 5f4bc0cffb901cb0b666224dc27ca46ec7719128
+2027-01-02T07:53:45.1258814Z ##[endgroup]
+2027-01-02T07:53:45.1316728Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T07:53:45.1347645Z cf6b73585ac2d664b62c3625910252ac73bf933e
+2027-01-02T07:53:45.1652782Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2027-01-02T07:53:45.1653267Z with:
+2027-01-02T07:53:45.1653522Z   node-version: 24.24.0
+2027-01-02T07:53:45.1653809Z   check-latest: false
+2027-01-02T07:53:45.1654319Z   allow-alpha: false
+2027-01-02T07:53:45.1657363Z   token: ***
+2027-01-02T07:53:45.1657654Z   package-manager-cache: true
+2027-01-02T07:53:45.1657978Z ##[endgroup]
+2027-01-02T07:53:45.2941857Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2027-01-02T07:53:45.9227903Z ##[group]Environment details
+2027-01-02T07:53:47.5584795Z node: v24.24.0
+2027-01-02T07:53:47.5585390Z npm: 11.21.3
+2027-01-02T07:53:47.5585881Z yarn: 1.22.22
+2027-01-02T07:53:47.5587153Z ##[endgroup]
+2027-01-02T07:53:47.5740363Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams ci --ignore-scripts
+2027-01-02T07:53:47.5741161Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams ci --ignore-scripts[0m
+2027-01-02T07:53:47.5851338Z shell: /usr/bin/bash -e {0}
+2027-01-02T07:53:47.5851764Z ##[endgroup]
+2027-01-02T07:53:51.5205642Z 
+2027-01-02T07:53:51.5213379Z added 74 packages, and audited 75 packages in 4s
+2027-01-02T07:53:51.5213866Z 
+2027-01-02T07:53:51.5214377Z 9 packages are looking for funding
+2027-01-02T07:53:51.5214753Z   run `npm fund` for details
+2027-01-02T07:53:51.5219393Z 
+2027-01-02T07:53:51.5219668Z found 0 vulnerabilities
+2027-01-02T07:53:51.5783404Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams run test:coverage > "$RUNNER_TEMP/clinical-contract-tests.log" 2>&1
+2027-01-02T07:53:51.5784952Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams run test:coverage > "$RUNNER_TEMP/clinical-contract-tests.log" 2>&1[0m
+2027-01-02T07:53:51.5829977Z shell: /usr/bin/bash -e {0}
+2027-01-02T07:53:51.5830311Z ##[endgroup]
+2027-01-02T07:54:11.2507471Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams run check:types
+2027-01-02T07:54:11.2508810Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams run check:types[0m
+2027-01-02T07:54:11.2552561Z shell: /usr/bin/bash -e {0}
+2027-01-02T07:54:11.2552846Z ##[endgroup]
+2027-01-02T07:54:11.3580724Z 
+2027-01-02T07:54:11.3581800Z > @rcagent/mermaid-clinical-diagrams@0.4.0 check:types
+2027-01-02T07:54:11.3583799Z > tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext test/types/consumer.mts
+2027-01-02T07:54:11.3585416Z 
+2027-01-02T07:54:11.6405080Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams run check:implementation
+2027-01-02T07:54:11.6405966Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams run check:implementation[0m
+2027-01-02T07:54:11.6449046Z shell: /usr/bin/bash -e {0}
+2027-01-02T07:54:11.6449390Z ##[endgroup]
+2027-01-02T07:54:11.7521105Z 
+2027-01-02T07:54:11.7522173Z > @rcagent/mermaid-clinical-diagrams@0.4.0 check:implementation
+2027-01-02T07:54:11.7524807Z > tsc --ignoreConfig --noEmit --strict --allowJs --checkJs --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext src/*.mjs
+2027-01-02T07:54:11.7526250Z 
+2027-01-02T07:54:12.1081456Z ##[group]Run npm --prefix packages/mermaid-clinical-diagrams run test:package
+2027-01-02T07:54:12.1082229Z [36;1mnpm --prefix packages/mermaid-clinical-diagrams run test:package[0m
+2027-01-02T07:54:12.1125151Z shell: /usr/bin/bash -e {0}
+2027-01-02T07:54:12.1125516Z ##[endgroup]
+2027-01-02T07:54:12.2190843Z 
+2027-01-02T07:54:12.2191560Z > @rcagent/mermaid-clinical-diagrams@0.4.0 test:package
+2027-01-02T07:54:12.2192248Z > node scripts/verify-package.mjs
+2027-01-02T07:54:12.2192564Z 
+2027-01-02T07:54:14.7422696Z public-consumer; see 04-public-consumer.json. Offline installation requires the cache populated by npm ci --ignore-scripts: PROCESS_EXIT
+2027-01-02T07:54:14.7569264Z 
+2027-01-02T07:54:14.7569625Z 1 !== 0
+2027-01-02T07:54:14.7569891Z 
+2027-01-02T07:54:14.7584834Z ##[error]Process completed with exit code 1.
+2027-01-02T07:54:14.7707502Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2027-01-02T07:54:14.7707946Z with:
+2027-01-02T07:54:14.7708193Z   name: clinical-pedigree-node-evidence
+2027-01-02T07:54:14.7709352Z   path: /home/runner/work/_temp/clinical-contract-tests.log
+packages/mermaid-clinical-diagrams/artifacts/rendered-examples/
+packages/mermaid-clinical-diagrams/artifacts/distribution/
+packages/mermaid-clinical-diagrams/artifacts/interpretation-review/
+
+2027-01-02T07:54:14.7710503Z   retention-days: 14
+2027-01-02T07:54:14.7710742Z   if-no-files-found: warn
+2027-01-02T07:54:14.7710993Z   compression-level: 6
+2027-01-02T07:54:14.7711230Z   overwrite: false
+2027-01-02T07:54:14.7711464Z   include-hidden-files: false
+2027-01-02T07:54:14.7711730Z   archive: true
+2027-01-02T07:54:14.7711949Z ##[endgroup]
+2027-01-02T07:54:14.9235864Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T07:54:14.9238645Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2027-01-02T07:54:14.9239811Z With the provided path, there will be 7 files uploaded
+2027-01-02T07:54:14.9240842Z Artifact name is valid!
+2027-01-02T07:54:14.9241370Z Root directory input is valid!
+2027-01-02T07:54:15.2759825Z Uploading artifact: clinical-pedigree-node-evidence.zip
+2027-01-02T07:54:15.2801165Z Beginning upload of artifact content to blob storage
+2027-01-02T07:54:15.8197417Z Uploaded bytes 127180
+2027-01-02T07:54:15.8991517Z Finished uploading artifact content to blob storage!
+2027-01-02T07:54:15.8993646Z SHA256 digest of uploaded artifact is 1bc24d47a2e9fdb0b9313f3ba7d631e90021f29c66594c16ba8b68067fc62ecc
+2027-01-02T07:54:15.8995594Z Finalizing artifact upload
+2027-01-02T07:54:16.4526827Z Artifact clinical-pedigree-node-evidence successfully finalized. Artifact ID 18452994407
+2027-01-02T07:54:16.4529761Z Artifact clinical-pedigree-node-evidence has been successfully uploaded! Final size is 127180 bytes. Artifact ID is 18452994407
+2027-01-02T07:54:16.4533061Z Artifact download URL: https://github.com/edithatogo/rcagent/actions/runs/53267250418/artifacts/18452994407
+2027-01-02T07:54:16.4752211Z Post job cleanup.
+2027-01-02T07:54:16.5655065Z [command]/usr/bin/git version
+2027-01-02T07:54:16.5696768Z git version 2.56.1
+2027-01-02T07:54:16.5736241Z Temporarily overriding HOME='/home/runner/work/_temp/46fdb34e-698d-499e-9f5f-bcff8497e0ef' before making global git config changes
+2027-01-02T07:54:16.5737770Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T07:54:16.5745262Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rcagent/rcagent
+2027-01-02T07:54:16.5782110Z Removing SSH command configuration
+2027-01-02T07:54:16.5788876Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T07:54:16.5830629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T07:54:16.6189263Z Removing HTTP extra header
+2027-01-02T07:54:16.6195065Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T07:54:16.6291709Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T07:54:16.6605823Z Removing includeIf entries pointing to credentials config files
+2027-01-02T07:54:16.6611311Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T07:54:16.6643538Z includeif.gitdir:/home/runner/work/rcagent/rcagent/.git.path
+2027-01-02T07:54:16.6645225Z includeif.gitdir:/home/runner/work/rcagent/rcagent/.git/worktrees/*.path
+2027-01-02T07:54:16.6646449Z includeif.gitdir:/github/workspace/.git.path
+2027-01-02T07:54:16.6647673Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T07:54:16.6656782Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rcagent/rcagent/.git.path
+2027-01-02T07:54:16.6691251Z /home/runner/work/_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config
+2027-01-02T07:54:16.6703009Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rcagent/rcagent/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d12949f6\-1e46\-4798\-ae47\-fb6d4adbd0d3\.config
+2027-01-02T07:54:16.6749146Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rcagent/rcagent/.git/worktrees/*.path
+2027-01-02T07:54:16.6779401Z /home/runner/work/_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config
+2027-01-02T07:54:16.6790836Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rcagent/rcagent/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d12949f6\-1e46\-4798\-ae47\-fb6d4adbd0d3\.config
+2027-01-02T07:54:16.6826308Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2027-01-02T07:54:16.6851660Z /github/runner_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config
+2027-01-02T07:54:16.6862295Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d12949f6\-1e46\-4798\-ae47\-fb6d4adbd0d3\.config
+2027-01-02T07:54:16.6901383Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T07:54:16.6927154Z /github/runner_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config
+2027-01-02T07:54:16.6936697Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d12949f6\-1e46\-4798\-ae47\-fb6d4adbd0d3\.config
+2027-01-02T07:54:16.6990944Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T07:54:16.7298632Z Removing credentials config '/home/runner/work/_temp/git-credentials-d12949f6-1e46-4798-ae47-fb6d4adbd0d3.config'
+2027-01-02T07:54:16.7485898Z Cleaning up orphan processes
+

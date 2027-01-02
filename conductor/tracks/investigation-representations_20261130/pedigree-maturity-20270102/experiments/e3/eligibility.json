@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "scope": "Executed categorical six-column FAM and declared presentation projection; native extended APIs are not silently counted as passed or unsupported",
+  "features": [
+    {
+      "feature": "genetic-parentage",
+      "rcagent": "supported",
+      "pypedigree": "supported",
+      "ped_draw": "supported"
+    },
+    {
+      "feature": "categorical-finding",
+      "rcagent": "supported",
+      "pypedigree": "supported",
+      "ped_draw": "supported"
+    },
+    {
+      "feature": "unknown-finding-preservation",
+      "rcagent": "supported",
+      "pypedigree": "supported",
+      "ped_draw": "unqualified"
+    },
+    {
+      "feature": "single-known-parent",
+      "rcagent": "supported",
+      "pypedigree": "supported",
+      "ped_draw": "documented-unsupported"
+    },
+    {
+      "feature": "multiple-parent-pairs",
+      "rcagent": "supported",
+      "pypedigree": "supported",
+      "ped_draw": "unqualified"
+    },
+    {
+      "feature": "consanguinity",
+      "rcagent": "supported",
+      "pypedigree": "supported",
+      "ped_draw": "unqualified"
+    },
+    {
+      "feature": "adoptive-social-gestational-distinction",
+      "rcagent": "canonical-only-not-in-FAM",
+      "pypedigree": "not-evaluated-native-capability",
+      "ped_draw": "not-in-FAM"
+    },
+    {
+      "feature": "multiple-birth-zygosity",
+      "rcagent": "canonical-only-not-in-FAM",
+      "pypedigree": "not-evaluated-native-capability",
+      "ped_draw": "not-in-FAM"
+    },
+    {
+      "feature": "multiple-conditions",
+      "rcagent": "canonical-only-not-in-FAM",
+      "pypedigree": "not-evaluated-native-capability",
+      "ped_draw": "not-in-FAM"
+    },
+    {
+      "feature": "uncertain-parentage-hypotheses",
+      "rcagent": "canonical-only-not-in-FAM",
+      "pypedigree": "not-evaluated",
+      "ped_draw": "not-in-FAM"
+    },
+    {
+      "feature": "molecular-variants-genotypes",
+      "rcagent": "not-in-six-column-profile",
+      "pypedigree": "not-evaluated-native-capability",
+      "ped_draw": "not-in-FAM"
+    },
+    {
+      "feature": "FHIR-GEDCOM-full-documents",
+      "rcagent": "unsupported-in-current-execution",
+      "pypedigree": "not-evaluated",
+      "ped_draw": "unsupported"
+    }
+  ],
+  "commonCaseIds": [
+    "E3-01",
+    "E3-02",
+    "E3-03",
+    "E3-04",
+    "E3-05",
+    "E3-06"
+  ],
+  "boundaryCaseIds": [
+    "E3-07",
+    "E3-08",
+    "E3-09",
+    "E3-10",
+    "E3-11",
+    "E3-12"
+  ],
+  "plannedSlots": 36,
+  "repetitions": 1,
+  "timingRepetitions": 3,
+  "graphicsScope": [
+    "SVG validity and positive finite viewbox",
+    "source-person glyph presence",
+    "noncoincident node centres",
+    "genetic-graph correspondence where rendered graph is machine-recoverable"
+  ],
+  "notMeasured": [
+    "general aesthetics",
+    "all edge crossings",
+    "human comprehension",
+    "clinical truth",
+    "screen-reader usability",
+    "complete external-tool native capabilities"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "contract": "clinical-pedigree-distribution-v1",
+  "status": "failed",
+  "startedAt": "2027-01-02T08:00:14.149Z",
+  "commands": [
+    {
+      "name": "npm-pack",
+      "executable": "npm",
+      "args": [
+        "pack",
+        "--offline",
+        "--ignore-scripts",
+        "--json",
+        "--pack-destination",
+        "/workspace/scratch/2ad9753960bb/rcagent/packages/mermaid-clinical-diagrams/artifacts/distribution"
+      ],
+      "cwd": "/workspace/scratch/2ad9753960bb/rcagent/packages/mermaid-clinical-diagrams/",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "01-npm-pack.json"
+    },
+    {
+      "name": "consumer-lock",
+      "executable": "npm",
+      "args": [
+        "install",
+        "--package-lock-only",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-DFzSET",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "02-consumer-lock.json"
+    },
+    {
+      "name": "consumer-install",
+      "executable": "npm",
+      "args": [
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-DFzSET",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "03-consumer-install.json"
+    },
+    {
+      "name": "public-consumer",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "args": [
+        "consumer.mjs",
+        "0.4.0"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-DFzSET",
+      "exitCode": 1,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "04-public-consumer.json"
+    }
+  ],
+  "completedAt": "2027-01-02T08:01:03.012Z",
+  "error": "public-consumer; see 04-public-consumer.json. Offline installation requires the cache populated by npm ci --ignore-scripts: PROCESS_EXIT\n\n1 !== 0\n"
+}

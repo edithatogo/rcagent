@@ -1,0 +1,18 @@
+{
+  "findingId": "PM-N05-ENUMERABILITY",
+  "reviewer": "/root/standards_interop",
+  "status": "resolved",
+  "baselineRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "candidateBaseRevision": "4ea1fa592b3ab1c89d1dfa5599f780ccf9158063",
+  "preFixSourceIdentity": {
+    "path": "packages/mermaid-clinical-diagrams/src/interchange.mjs",
+    "gitDiffBlobPrefix": "49735ee",
+    "limitation": "The full pre-fix dirty source digest was not captured before the independent probe; do not represent it as a committed candidate."
+  },
+  "finding": "Explicit property copying admitted non-enumerable Phenopackets identity fields that the baseline spread operation rejected.",
+  "repair": "Restore enumerable spread semantics; keep raw identity fields optional unknown until externalId checks.",
+  "fixedRevision": "16e423c892082f43964e65509f39220265e360d6",
+  "runtimeEvidence": "Red and green log files copy actual command output retained in tool receipts; the final full Node gate additionally executes the permanent regression.",
+  "regression": "packages/mermaid-clinical-diagrams/test/interchange.test.mjs: Phenopackets import does not admit hidden non-enumerable identity fields",
+  "recordedAt": "2027-01-02T07:30:21.872397+00:00"
+}

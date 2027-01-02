@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "corrects": "test-coverage-retry-1.json",
+  "correctedField": "execution",
+  "reason": "The original execution description incorrectly says the full retry ran alone.",
+  "actualOverlap": {
+    "rasterStartedAt": "2027-01-02T07:35:03.085Z",
+    "rasterCompletedAt": "2027-01-02T07:35:51.457Z",
+    "coverageCompletedAt": "2027-01-02T07:35:48.915313+00:00",
+    "source": "pedigree-e5-preparation-v2c/preparation-receipt.json"
+  },
+  "interpretation": "The retry overlapped an already-started native SVG raster preparation. Whole-worker failures were observed, but the available reporter did not retain a signal or error reason. Resource contention is a possible explanation, not an established root cause.",
+  "originalReceiptPreserved": true,
+  "subsequentSuccessfulRun": "test-coverage-serial-1.json",
+  "subsequentRunScope": "All 16 test files were scheduled serially after the recorded raster completed; all per-test deadlines and coverage thresholds were preserved."
+}

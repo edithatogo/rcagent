@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2027-01-02T06:57:14.919018+00:00",
+  "previousFreezeCommit": "134b522",
+  "reason": "Inspection of the completed v1c run found the pypedigree research adapter violated protocol-v1: explicit is_duplicate/duplicate_of layout instances were counted as extra source people, affecting E3-07/E3-09. This is a scoring defect, not evidence that the comparator invents biological people. The corrected adapter excludes marked aliases from source persons/findings and resolves parent references through declared duplicate_of metadata. It does not infer aliases from spelling or modify comparator source.",
+  "changedFiles": {
+    "e3/pypedigree-run.py": "50aa1824909cfc2889621821a08d8ad159f9c6ca0af0c1194182117220ce6b54",
+    "e3/run-comparison.py": "385c1d90a3fdead41722e3247feaf7e8c8d9480f5a3144243b6ad3a6a7b56a52"
+  },
+  "frozenRuleUnchanged": "Duplicate layout instances do not count as new people.",
+  "rawV1cResultsRetained": true,
+  "fixedRerunSelection": {
+    "tool": "pypedigree",
+    "cases": [
+      "E3-01",
+      "E3-02",
+      "E3-03",
+      "E3-04",
+      "E3-05",
+      "E3-06",
+      "E3-07",
+      "E3-08",
+      "E3-09",
+      "E3-10",
+      "E3-11",
+      "E3-12"
+    ],
+    "repetitions": 3
+  },
+  "otherTools": "rcagent and ped_draw retain v1c executions. Composite corrected evidence must cite both source runner revisions and retain every earlier failed receipt.",
+  "expectedAnswerChanges": [],
+  "clinicalInference": "None",
+  "independentReview": {
+    "reviewerRole": "standards_interop agent (same-model engineering reviewer; not a clinical reader)",
+    "reviewedInputRevision": "134b522b3eeba65956ca0537024132d98b6590e1",
+    "aliasCorrection": "confirmed appropriate; use declared metadata, never ID spelling",
+    "otherFindings": [
+      "Hard-coded renderedFindingDistinctness is source-derived, not an executed glyph-fill measurement; exclude from quantitative outcome claims.",
+      "Timing measures instrumented pipeline cost with repeated layout/extraction, not renderer-only speed.",
+      "Protocol first completed invocation wording differs from attempt1 implementation. All36 observed slots had identical completion class across their attempts, so no observed score effect. Retain deterministic first scheduled attempt for scoring; never choose a favorable retry."
+    ]
+  }
+}

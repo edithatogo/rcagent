@@ -1,0 +1,79 @@
+reader_id,case_id,question_id,question,condition,expected_choice,submitted_choice,outcome,critical_question,critical_misread,confidence,observation
+R01,F01,F01.Q01,Which people are explicitly supplied as genetic parents of H?,image-only,c,c,correct,True,False,,H is labelled with genetic relationships E_C_H and E_F_H.
+R01,F01,F01.Q02,Which pair are the supplied genetic grandparents of G through C?,image-only,c,c,correct,False,False,,C has genetic relationships from A and B; G has a genetic relationship from C.
+R01,F01,F01.Q03,Which person shares both supplied genetic parents with G?,image-only,a,a,correct,False,False,,Both G and H list genetic relationships from C and F.
+R01,F01,F01.Q04,What relationship from A to H follows the supplied two-generation path?,image-only,a,a,correct,False,False,,The supplied genetic links include A to C and C to H.
+R01,F02,F02.Q01,Which pair has explicitly supplied consanguinity?,image-plus-reading,a,a,correct,False,False,,Union U3 contains C and F and explicitly records consanguinity present.
+R01,F02,F02.Q02,Who are the supplied genetic parents of F?,image-plus-reading,c,c,correct,True,False,,E_D_F and E_E_F supply genetic relationships from D and E into F.
+R01,F02,F02.Q03,Who are the supplied genetic parents of G?,image-plus-reading,a,a,correct,True,False,,E_C_G and E_F_G supply genetic relationships from C and F into G.
+R01,F03,F03.Q01,Which pair has explicitly supplied monozygosity?,canonical-text,b,b,correct,True,False,,Multiple-birth group M1 lists C and D with zygosity monozygotic.
+R01,F03,F03.Q02,What zygosity is supplied for H and I?,canonical-text,a,a,correct,True,False,,Multiple-birth group M3 lists H and I with zygosity unknown.
+R01,F03,F03.Q03,Does the supplied monozygotic group include E?,canonical-text,c,c,correct,False,False,,E belongs to group M2 with F; that group is labelled dizygotic.
+R01,F04,F04.Q01,Which pair is supplied as genetic parents of C?,image-only,c,c,correct,True,False,,C lists E_A_C and E_B_C as genetic relationships.
+R01,F04,F04.Q02,Who has the explicitly supplied social-parentage relationship to H?,image-only,b,b,correct,True,False,,H lists E_I_H as social.
+R01,F04,F04.Q03,For which person is an adopted-in observation supplied?,image-only,a,a,correct,False,False,,C is bracketed and labelled Adoption: adopted-in; H has no adopted-in label.
+R01,F05,F05.Q01,Who is explicitly supplied as a donor in the event producing G?,image-plus-reading,a,a,correct,True,False,,E_F_G supplies F's genetic sperm contribution with donor true.
+R01,F05,F05.Q02,Who is explicitly supplied as the non-genetic gestational carrier for E?,image-plus-reading,a,a,correct,True,False,,E_C_E is gestational with gestational role carrier.
+R01,F05,F05.Q03,Does the supplied H→G relationship itself establish genetic parentage?,image-plus-reading,a,a,correct,True,False,,"E_H_G is labelled gestational, with gestational role carrier."
+R01,F05,F05.Q04,What ancestry path from I to E is explicitly supplied?,image-plus-reading,b,b,correct,False,False,,E_I_A supplies genetic I to A; E_A_E supplies genetic A to E.
+R01,F06,F06.Q01,Which supplied outcomes distinguish D and E?,canonical-text,a,a,correct,True,False,,D has reproductive outcome spontaneous-loss; E has reproductive outcome termination.
+R01,F06,F06.Q02,Which reproductive outcome is supplied for F?,canonical-text,b,b,correct,True,False,,F has reproductive outcome status stillbirth.
+R01,F06,F06.Q03,Which supplied union is explicitly terminated?,canonical-text,c,c,correct,False,False,,Union U1 contains A and B and has termination status divorced.
+R01,F07,F07.Q01,What finding status is supplied for F and condition K?,image-only,c,c,correct,True,False,,The text beneath F states K: present.
+R01,F07,F07.Q02,What carrier status is explicitly supplied for C and condition K?,image-only,a,a,correct,False,False,,The text beneath C states K: absent; carrier carrier.
+R01,F07,F07.Q03,What does the text SYNTH_VARIANT2 represent here?,image-only,a,a,correct,True,False,,F's artificial molecular annotation explicitly lists variant: SYNTH_VARIANT2.
+R01,F08,F08.Q01,Which genetic relationship into H is supplied as reported outside a hypothesis?,image-plus-reading,c,c,correct,True,False,,"E_C_H is genetic, certainty reported, with hypothesis none."
+R01,F08,F08.Q02,Are F and G simultaneously established genetic parents of H?,image-plus-reading,c,c,correct,True,False,,E_F_H and E_G_H are uncertain and assigned to separate hypotheses SC1 and SC2.
+R01,F08,F08.Q03,Does the supplied C/G union itself settle G as the genetic parent of H?,image-plus-reading,a,a,correct,True,False,,U3 contains C and G; E_G_H remains uncertain under SC2.
+R02,F01,F01.Q01,Which people are explicitly supplied as genetic parents of H?,image-plus-reading,c,c,correct,True,False,,E_C_H and E_F_H explicitly record genetic parentage into H.
+R02,F01,F01.Q02,Which pair are the supplied genetic grandparents of G through C?,image-plus-reading,c,c,correct,False,False,,"A and B are recorded genetic parents of C, and C is a recorded genetic parent of G."
+R02,F01,F01.Q03,Which person shares both supplied genetic parents with G?,image-plus-reading,a,a,correct,False,False,,Both G and H have supplied genetic parentages from C and F.
+R02,F01,F01.Q04,What relationship from A to H follows the supplied two-generation path?,image-plus-reading,a,a,correct,False,False,,The supplied genetic links are A to C and C to H.
+R02,F02,F02.Q01,Which pair has explicitly supplied consanguinity?,canonical-text,a,a,correct,False,False,,Union U3 joins C and F and explicitly records consanguinity status present.
+R02,F02,F02.Q02,Who are the supplied genetic parents of F?,canonical-text,c,c,correct,True,False,,E_D_F and E_E_F explicitly record D and E as genetic parents of F.
+R02,F02,F02.Q03,Who are the supplied genetic parents of G?,canonical-text,a,a,correct,True,False,,E_C_G and E_F_G explicitly record C and F as genetic parents of G.
+R02,F03,F03.Q01,Which pair has explicitly supplied monozygosity?,image-only,b,b,correct,True,False,,C and D share a multiple-birth branch with the monozygosity joining bar.
+R02,F03,F03.Q02,What zygosity is supplied for H and I?,image-only,a,a,correct,True,False,,The H and I multiple-birth branch is marked with a question mark for unknown zygosity.
+R02,F03,F03.Q03,Does the supplied monozygotic group include E?,image-only,c,c,correct,False,False,,E and F share a separate branch without the monozygosity joining bar.
+R02,F04,F04.Q01,Which pair is supplied as genetic parents of C?,image-plus-reading,c,c,correct,True,False,,E_A_C and E_B_C are explicitly genetic; E_E_C and E_F_C are adoptive.
+R02,F04,F04.Q02,Who has the explicitly supplied social-parentage relationship to H?,image-plus-reading,b,b,correct,True,False,,E_I_H explicitly records I to H as social parentage.
+R02,F04,F04.Q03,For which person is an adopted-in observation supplied?,image-plus-reading,a,a,correct,False,False,,C has the supplied adopted-in observation.
+R02,F05,F05.Q01,Who is explicitly supplied as a donor in the event producing G?,canonical-text,a,a,correct,True,False,,"Event R2 includes E_F_G, whose donor field is true."
+R02,F05,F05.Q02,Who is explicitly supplied as the non-genetic gestational carrier for E?,canonical-text,a,a,correct,True,False,,E_C_E has kind gestational and gestationalRole carrier.
+R02,F05,F05.Q03,Does the supplied H→G relationship itself establish genetic parentage?,canonical-text,a,a,correct,True,False,,E_H_G is supplied as gestational with carrier role.
+R02,F05,F05.Q04,What ancestry path from I to E is explicitly supplied?,canonical-text,b,b,correct,False,False,,E_I_A and E_A_E record the genetic path I to A to E.
+R02,F06,F06.Q01,Which supplied outcomes distinguish D and E?,image-only,a,a,correct,True,False,,D is labelled spontaneous-loss; E is labelled termination.
+R02,F06,F06.Q02,Which reproductive outcome is supplied for F?,image-only,b,b,correct,True,False,,F is labelled Pregnancy: stillbirth and has an SB mark.
+R02,F06,F06.Q03,Which supplied union is explicitly terminated?,image-only,c,c,correct,False,False,,A and B both carry the annotation U1: divorced (2022).
+R02,F07,F07.Q01,What finding status is supplied for F and condition K?,image-plus-reading,c,c,correct,True,False,,F finding FK for condition K is supplied as present.
+R02,F07,F07.Q02,What carrier status is explicitly supplied for C and condition K?,image-plus-reading,a,a,correct,False,False,,C finding CK separately records carrier status as carrier.
+R02,F07,F07.Q03,What does the text SYNTH_VARIANT2 represent here?,image-plus-reading,a,a,correct,True,False,,The reported molecular result lists variant SYNTH_VARIANT2; interpretation is not supplied.
+R02,F08,F08.Q01,Which genetic relationship into H is supplied as reported outside a hypothesis?,canonical-text,c,c,correct,True,False,,E_C_H is genetic with reported certainty and no hypothesisId.
+R02,F08,F08.Q02,Are F and G simultaneously established genetic parents of H?,canonical-text,c,c,correct,True,False,,E_F_H and E_G_H have uncertain certainty and separate hypothesisIds SC1 and SC2.
+R02,F08,F08.Q03,Does the supplied C/G union itself settle G as the genetic parent of H?,canonical-text,a,a,correct,True,False,,"U3 records C and G, while E_G_H remains uncertain within SC2."
+R03,F01,F01.Q01,Which people are explicitly supplied as genetic parents of H?,canonical-text,c,c,correct,True,False,,E_C_H and E_F_H are supplied genetic parentages.
+R03,F01,F01.Q02,Which pair are the supplied genetic grandparents of G through C?,canonical-text,c,c,correct,False,False,,A and B have supplied genetic parentages to C; C has genetic parentage to G.
+R03,F01,F01.Q03,Which person shares both supplied genetic parents with G?,canonical-text,a,a,correct,False,False,,Both G and H have supplied genetic parents C and F.
+R03,F01,F01.Q04,What relationship from A to H follows the supplied two-generation path?,canonical-text,a,a,correct,False,False,,The supplied genetic path is A to C to H.
+R03,F02,F02.Q01,Which pair has explicitly supplied consanguinity?,image-only,a,a,correct,False,False,,A double union line connects C and F; the legend identifies this as reported consanguinity.
+R03,F02,F02.Q02,Who are the supplied genetic parents of F?,image-only,c,c,correct,True,False,,F is labelled E_D_F: genetic; paternal and E_E_F: genetic; maternal.
+R03,F02,F02.Q03,Who are the supplied genetic parents of G?,image-only,a,a,correct,True,False,,G is labelled E_C_G: genetic; paternal and E_F_G: genetic; maternal.
+R03,F03,F03.Q01,Which pair has explicitly supplied monozygosity?,image-plus-reading,b,b,correct,True,False,,Multiple birth M1 lists C and D with monozygotic zygosity.
+R03,F03,F03.Q02,What zygosity is supplied for H and I?,image-plus-reading,a,a,correct,True,False,,Multiple birth M3 lists H and I with unknown zygosity.
+R03,F03,F03.Q03,Does the supplied monozygotic group include E?,image-plus-reading,c,c,correct,False,False,,"Multiple birth M2 lists E and F as dizygotic, separately from M1."
+R03,F04,F04.Q01,Which pair is supplied as genetic parents of C?,canonical-text,c,c,correct,True,False,,A to C and B to C are genetic parentages; E to C and F to C are adoptive.
+R03,F04,F04.Q02,Who has the explicitly supplied social-parentage relationship to H?,canonical-text,b,b,correct,True,False,,E_I_H explicitly has kind social.
+R03,F04,F04.Q03,For which person is an adopted-in observation supplied?,canonical-text,a,a,correct,False,False,,C has adoption status adopted-in; H has no adoption observation.
+R03,F05,F05.Q01,Who is explicitly supplied as a donor in the event producing G?,image-only,a,a,correct,True,False,,G's E_F_G label states genetic; sperm; donor; paternal.
+R03,F05,F05.Q02,Who is explicitly supplied as the non-genetic gestational carrier for E?,image-only,a,a,correct,True,False,,"E_C_E is labelled gestational; carrier, and C carries the G marker defined by the legend."
+R03,F05,F05.Q03,Does the supplied H→G relationship itself establish genetic parentage?,image-only,a,a,correct,True,False,,E_H_G is labelled gestational; carrier.
+R03,F05,F05.Q04,What ancestry path from I to E is explicitly supplied?,image-only,b,b,correct,False,False,,A has the genetic parentage E_I_A; E has the genetic parentage E_A_E.
+R03,F06,F06.Q01,Which supplied outcomes distinguish D and E?,image-plus-reading,a,a,correct,True,False,,D is supplied as spontaneous-loss; E is supplied as termination.
+R03,F06,F06.Q02,Which reproductive outcome is supplied for F?,image-plus-reading,b,b,correct,True,False,,"F's pregnancy outcome is stillbirth, also shown by the SB label and slash."
+R03,F06,F06.Q03,Which supplied union is explicitly terminated?,image-plus-reading,c,c,correct,False,False,,"Union U1 between A and B is explicitly labelled divorced, 2022."
+R03,F07,F07.Q01,What finding status is supplied for F and condition K?,canonical-text,c,c,correct,True,False,,F's finding FK has conditionId K and status present.
+R03,F07,F07.Q02,What carrier status is explicitly supplied for C and condition K?,canonical-text,a,a,correct,False,False,,C's finding CK explicitly supplies carrierStatus carrier for condition K.
+R03,F07,F07.Q03,What does the text SYNTH_VARIANT2 represent here?,canonical-text,a,a,correct,True,False,,"SYNTH_VARIANT2 is the supplied variant field of molecular result MF, labelled an artificial molecular annotation."
+R03,F08,F08.Q01,Which genetic relationship into H is supplied as reported outside a hypothesis?,image-only,c,c,correct,True,False,,E_C_H is labelled genetic; maternal without a candidate scenario marker.
+R03,F08,F08.Q02,Are F and G simultaneously established genetic parents of H?,image-only,c,c,correct,True,False,,E_F_H and E_G_H are labelled uncertain and assigned separate candidates SC1 and SC2.
+R03,F08,F08.Q03,Does the supplied C/G union itself settle G as the genetic parent of H?,image-only,a,a,correct,True,False,,E_G_H remains labelled uncertain and candidate SC2; the legend states union membership does not assert parentage.
