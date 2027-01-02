@@ -163,8 +163,21 @@ lane may work within the existing two-implementation-lane portfolio limit.
   sensitivity analysis, or clinical qualification is performed; numerical
   modelling stays with Track 17 and browser rendering review and
   empirical/clinical qualification remain open.
-- [ ] CM05/CM10: retain SBGN and genomic-track candidates for their explicit
-  fit/standard gates.
+- [~] CM05: bounded deterministic SBGN Process Description validator added
+  (`tools/sbgn_process_map.py`, `tests/test_sbgn_process_map.py`) enforcing
+  explicit `SBGN-PD` (`Level 1 Version 2.0`) language/edition selection (rejecting
+  `SBGN-AF`/`SBGN-ER`), namespaced `comp:<slug>` / `ent:<slug>` / `proc:<slug>` /
+  `arc:<slug>` identifiers, compartment membership, bipartite arc directions
+  (`consumption`/`modulation` entity -> process; `production` process -> entity),
+  positive finite stoichiometries rejected on modulation arcs without defaulting
+  unknown stoichiometries (`defaulted_to_one_count: 0`), explicit
+  `unsupported_glyphs` accounting, and rejection of out-of-scope simulation and
+  clinical keys, emitting native Mermaid `flowchart LR` source, a companion
+  Markdown table set, and a permutation-invariant SHA-256 `result_fingerprint`.
+  No new renderer, kinetic simulation, parameter fitting, or clinical
+  qualification is performed; browser rendering review and empirical/clinical
+  qualification remain open.
+- [ ] CM10: retain genomic-track candidate for its explicit fit/standard gate.
 - [x] Shared harness: planned-domain inventory, correction-linked sources and
   acceptance-case metadata received through PR #352 and replayed by the 34
   inventory checks in the native plugin run. The twelve-type catalogue remains
