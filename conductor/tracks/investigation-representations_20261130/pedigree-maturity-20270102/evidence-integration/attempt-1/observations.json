@@ -1,0 +1,42 @@
+{
+  "scope": "Actual engineering observations with retrospective release receipt reuse; no approval",
+  "observed_at": "2027-01-02T07:07:40.461056+00:00",
+  "observations": [
+    {
+      "id": "OBS-RELEASE",
+      "requirement_id": "PM-D02",
+      "availability": "present",
+      "statement": "The hash-verified retained 0.3.2 rehearsal records nine successful installed-consumer commands and identical release assets; public download was not performed by that rehearsal."
+    },
+    {
+      "id": "OBS-ALIGN-CONTRACTS",
+      "requirement_id": "PM-R04",
+      "availability": "present",
+      "statement": "The unchanged pinned Align contracts executed successfully in this attempt; this is bounded engineering evidence."
+    },
+    {
+      "id": "OBS-HISTORICAL-CONSUMER",
+      "requirement_id": "PM-R04",
+      "availability": "present",
+      "statement": "The unchanged Align canonical consumer passed against its exact historical d88303b producer revision."
+    },
+    {
+      "id": "OBS-CURRENT-PIN-REFUSAL",
+      "requirement_id": "PM-R04",
+      "availability": "negative",
+      "statement": "The unchanged Align consumer refused the different c977621 producer pin with exit one; compatibility is not inferred from matching schema bytes."
+    },
+    {
+      "id": "OBS-CURRENT-PRODUCER",
+      "requirement_id": "PM-R04",
+      "availability": "present",
+      "statement": "The current canonical producer focused tests executed successfully; this adapter separately uses that exact producer for its envelopes."
+    },
+    {
+      "id": "OBS-RUST-ENOSPC",
+      "requirement_id": "PM-R04",
+      "availability": "negative",
+      "statement": "An earlier Rust extraction attempt failed with ENOSPC; its original failure receipt remains retained and is not replaced by the later pass."
+    }
+  ]
+}

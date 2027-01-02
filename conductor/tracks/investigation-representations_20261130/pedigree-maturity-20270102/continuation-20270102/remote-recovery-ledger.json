@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2027-01-02T08:50:16Z",
+  "recorder": "receiving integrator; agent engineering evaluation",
+  "state": "interrupted-unqualified",
+  "authority": {
+    "syntheticOnly": true,
+    "recruitedHumans": 0,
+    "ownerClinicalAssessment": "not supplied in this continuation",
+    "paidProvidersUsed": false,
+    "registryPublishingAuthorised": false,
+    "releaseAndClinicalStatesDistinct": true
+  },
+  "remote": {
+    "master": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
+    "masterTree": "72924af8a8030e8a6b09488b466be8e563729a7a",
+    "prs": [
+      {
+        "number": 384,
+        "state": "merged",
+        "commit": "5acd825ce8f3bd702ac6377c339f01e5023e13fd"
+      },
+      {
+        "number": 386,
+        "state": "merged",
+        "commit": "5f4bc0cffb901cb0b666224dc27ca46ec7719128"
+      },
+      {
+        "number": 390,
+        "state": "merged",
+        "commit": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3"
+      },
+      {
+        "number": 388,
+        "state": "open-unmerged",
+        "head": "2cb726ef8a58882d651c032b64a408ca42aab49c"
+      },
+      {
+        "number": 391,
+        "state": "open-unmerged",
+        "head": "0222376fac1cb635f79a106e873492996002213a"
+      },
+      {
+        "number": 392,
+        "state": "open-unmerged",
+        "head": "638fa439b3e2af54dd68bda87558e9ecea2af436"
+      },
+      {
+        "number": 394,
+        "state": "open-unmerged",
+        "head": "979c8c929a6d93beb7ecb20679e9153e94db5805"
+      }
+    ],
+    "beta": {
+      "releaseId": 507225659,
+      "tag": "mermaid-clinical-diagrams-v0.3.2",
+      "target": "4531d71676ba3725297b7332cdabbc31e09f7857",
+      "draft": true,
+      "prerelease": true,
+      "assets": [],
+      "publicationVerified": false,
+      "workflowRun": 53272847839,
+      "workflowState": "queued",
+      "workflowHead": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3"
+    }
+  },
+  "local": {
+    "activeWorktree": "/tmp/pedigree-receiving-3dbb",
+    "branch": "receiving/pedigree-completion-20270102",
+    "head": "266fbf2a2074152fdb3c847a6680abad426140f8",
+    "mergeHead": "0222376fac1cb635f79a106e873492996002213a",
+    "mergeCommitted": false,
+    "sourcePublished": false,
+    "clone": "/workspace/scratch/3dbb751abb4c/rcagent",
+    "cloneRelocatedTo": "/tmp/rcagent-control-3dbb",
+    "cloneOriginalPathIsSymlink": true,
+    "historicalResearch": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+    "historicalResearchRemoteCommitAvailable": false,
+    "historicalCheckout": "/workspace/scratch/2ad9753960bb/rcagent",
+    "scratchLogs": "/tmp/pedigree-continuation-3dbb",
+    "successfulCommits": [
+      {
+        "id": "3e4cf300ca3e40d2c42db11fdc678092797d60ba",
+        "purpose": "receive existing release automation locally"
+      },
+      {
+        "id": "9ede929",
+        "abbreviated": true,
+        "purpose": "readonly validation declaration repair and red/green receipts"
+      },
+      {
+        "id": "266fbf2a2074152fdb3c847a6680abad426140f8",
+        "purpose": "receive independently prepared browser evidence patch"
+      }
+    ]
+  },
+  "package": {
+    "version": "0.4.0",
+    "released": false,
+    "canonicalSchema": "0.3.0",
+    "notationContract": "qualification/standards-interchange/notation-contract.json",
+    "notationContractSha256": "12f079dd304a46920826ba1325c7a8b8d1b2df2176f29cbd8cb5c85f4e8a293c",
+    "analysisProfiles": [
+      "autosomal-dag-v1",
+      "explicit-diploid-autosomal-v1"
+    ],
+    "publicExports": 32,
+    "fullQualification": "not established"
+  },
+  "executedChecks": {
+    "profileTests": {
+      "pass": 66,
+      "fail": 0
+    },
+    "contractGroups": {
+      "pass": 64,
+      "fail": 0
+    },
+    "packageHarnessTests": {
+      "pass": 29,
+      "fail": 0
+    },
+    "publicTypes": "passed after fixture alias correction",
+    "implementationTypes": "passed",
+    "fullCoverageAttempts": [
+      {
+        "path": "full-coverage-merged-first.log",
+        "workers": 2,
+        "pass": 493,
+        "fail": 4,
+        "outcome": "failed test-file terminations"
+      },
+      {
+        "path": "full-coverage-merged-serial.log",
+        "workers": 1,
+        "pass": 356,
+        "fail": 8,
+        "outcome": "8 test-file SIGKILL terminations"
+      },
+      {
+        "path": "full-coverage-merged-memory-bounded.log",
+        "workers": 1,
+        "nodeOldSpaceMiB": 192,
+        "outcome": "completion output inaccessible after executor outage; unknown"
+      }
+    ],
+    "installedConsumer": {
+      "attempt": 1,
+      "status": "failed before installed API checks",
+      "stage": "offline npm ci",
+      "signal": "SIGKILL",
+      "cause": "unconfirmed",
+      "receipt": "/tmp/pedigree-continuation-3dbb/installed-candidate-attempt-1/03-consumer-install.json"
+    }
+  },
+  "materialFindings": [
+    "IR-01 unresolved consanguinity conflicts with strict unrelated-founder model",
+    "IR-02 parentless monozygotic group conflicts with A unrelated-founder model",
+    "IR-03 quantitative import admits an intermediate placeholder and final representation separately"
+  ],
+  "independentReviews": {
+    "sourceReview": {
+      "agent": "standards_research",
+      "implementationAuthorship": false,
+      "documentationAuthorshipOverlap": true,
+      "decision": "changes required",
+      "probeDurationSecondsApproximately": 1.8,
+      "rawReceipt": "/workspace/scratch/3dbb751abb4c/evidence/standards-research/integration-review-probes.json"
+    },
+    "documentation": {
+      "files": 8,
+      "claimReferencesVerified": 46,
+      "patchSha256": "e72af88e1fed7b6e32deaf675733a40f154b260157328c59700249613cad5de4",
+      "manifestEntries": 28,
+      "probeFilesAddedAfterManifest": 2
+    }
+  },
+  "performance": {
+    "status": "measurement complete; frozen qualification failed; independent review pending",
+    "source": "2cb726ef8a58882d651c032b64a408ca42aab49c",
+    "freezeCommit": "98bb6d78a591f59589f0cd09236fe9dfa379b534",
+    "invalidDisposableFreezeCommitDoNotUse": "e57f1bca7c61e28939ebaa090867eca6a3f40951",
+    "frozenConfigSha256": "fce046300c1833ae13e10346c6edb84877d923f2f98650055d29cc142038b474",
+    "sourceManifestSha256": "29dad0e937f3c0b85ddf6059be369d404e97a93b8c885046abcecf4486eb60f1",
+    "sourceFilesVerified": 92,
+    "freezeAtUtc": "2027-01-02T08:42:23.541678Z",
+    "primaryStartUtc": "2027-01-02T08:43:11.390Z",
+    "primaryCompletedUtc": "2027-01-02T08:46:08.874Z",
+    "plannedSlots": 110,
+    "attemptedSlots": 110,
+    "renderTrials": 90,
+    "completedStructurallyPassingRenders": 89,
+    "unmeasuredTerminations": 1,
+    "terminationSignal": "SIGKILL",
+    "boundaryControls": 20,
+    "boundaryPass": 20,
+    "boundaryAdmissions": 10,
+    "boundaryRejections": 10,
+    "timeouts": 0,
+    "observedRssBreaches": 18,
+    "missingMeasurementGateFailures": 1,
+    "observedTimeBreaches": 0,
+    "frozenPipelineLimitMs": 29763,
+    "frozenRssLimitKiB": 111616,
+    "childTimeoutMs": 30000,
+    "maxObservedPipelineMs": 5744.146672,
+    "maxObservedRssKiB": 173084,
+    "peakRssMethod": "process.resourceUsage().maxRSS; process-level KiB including imports/postmeasurement checks; separate pipelinePeakRssKiB retained",
+    "cgroupQuotas": "unobservable",
+    "rawDirectory": "/tmp/pedigree-pmt04-3dbb/work/primary-v1",
+    "results": "/tmp/pedigree-pmt04-3dbb/work/RESULTS.json",
+    "resultsCommit": null,
+    "finalArchive": null,
+    "independentPanelReview": "pending",
+    "observationSource": "lane execution report; root could not re-open final artifacts after outage"
+  },
+  "heldoutPreparation": {
+    "status": "prepared; unfrozen; uncommitted; unevaluated",
+    "worktree": "/tmp/cm01-generated-v2",
+    "path": "evaluation/pedigree/generated-v2",
+    "consumedInstances": 207,
+    "wholeGraphClusters": 73,
+    "candidateFamilies": 6,
+    "comparisons": 1257,
+    "wholeGraphMatches": 0,
+    "sourceOracleTopologyAgreement": 6,
+    "productModelComparatorInvocations": 0,
+    "plannedPrimarySlots": 24,
+    "plannedBoundarySlots": 12,
+    "completeRunnerExists": false,
+    "freezeCommit": null,
+    "qualification": "not established",
+    "scopeLimit": "whole-graph nonisomorphism does not establish independent lineage; inline procedural templates source-hashed and lineage-excluded, not exhaustively enumerated"
+  },
+  "research": {
+    "historicalE5": {
+      "answers": 78,
+      "conditions": 3,
+      "questionsPerCondition": 26,
+      "authoredFamilies": 8,
+      "correctAnswers": 78,
+      "criticalErrors": 0,
+      "criticalOpportunities": 51,
+      "humanObservations": 0,
+      "limitations": [
+        "same model family repeated sessions",
+        "developer-authored cases",
+        "distinct adjudicator identity absent",
+        "full image-tool and template/admission binding not recovered"
+      ]
+    },
+    "historicalBE4": {
+      "families": 7,
+      "matrixCells": 221,
+      "enumeratedFounderTransmissions": 1189,
+      "currentCombinedSourceReplay": "not executed"
+    },
+    "manuscript": {
+      "papers": 1,
+      "claims": 15,
+      "hashedReferences": 46,
+      "journal": "BMC Bioinformatics provisional",
+      "submission": "not submitted",
+      "journalReady": false,
+      "clinicalValidation": "not established"
+    }
+  },
+  "releaseIntegrity": {
+    "auditArchiveSha256": "880ab916c8f4c188d9159e919a8fc78cb88be6724586b16ff04971f74140e551",
+    "tarballSha256": "3266c065eca8b41cb471019677a536b3796fa5c9e72659ca2246b417241d5aee",
+    "distributionManifestSha256": "f7c6678349bf16e67dfddf06d8207d61c8de6644b5a1ff44fbb7299810609102",
+    "interpretationZipSha256": "8d87d75b0b63e4986f47da5841570e43121f1ab0271f70e96a2eadd7175cd9ff",
+    "releaseGuardsPassed": 6,
+    "installedBetaOutcomesPassed": 9,
+    "tarFilesVerified": 43,
+    "reviewInnerArtifactsVerified": 29,
+    "publication": "not verified"
+  },
+  "upstream": {
+    "preparedCommit": "680d5514ce73bba29f6350348bb4cb5e1df375ab",
+    "openOwnerPulls": [
+      9576,
+      9577
+    ],
+    "twoOpenPrLimit": "occupied",
+    "issue8839HumanVetting": "still present",
+    "issue1589Proposal": "prepared; no acceptance claim",
+    "unrelatedPrClosed": false
+  },
+  "blockers": [
+    {
+      "kind": "external",
+      "name": "executor offline",
+      "effect": "cannot inspect, repair, run, archive or commit local integration"
+    },
+    {
+      "kind": "external",
+      "name": "GitHub release workflow queued",
+      "effect": "beta remains draft with zero assets"
+    },
+    {
+      "kind": "external",
+      "name": "npm namespace/trusted-publisher authority unverified",
+      "effect": "registry publishing remains disabled"
+    },
+    {
+      "kind": "external",
+      "name": "upstream capacity/human vetting",
+      "effect": "no new upstream submission"
+    },
+    {
+      "kind": "owner assessment",
+      "name": "clinical assessment absent",
+      "effect": "no clinical validation/deployment claim"
+    },
+    {
+      "kind": "implementation",
+      "name": "IR-01/02/03",
+      "effect": "receiving held"
+    },
+    {
+      "kind": "qualification",
+      "name": "resource envelope failed; hosted/browser/holdout/evaluation gates incomplete",
+      "effect": "1.0 readiness held"
+    }
+  ],
+  "libraryCheckpoint": {
+    "attempted": true,
+    "succeeded": false,
+    "error": "exec-server upload connection HTTP502 on first file; no saved-file success claimed"
+  },
+  "recoveryRule": "Preserve the staged merge, original raw failures and existing commits. Do not reset/clean/rebuild over retained evidence. Reconcile live PR heads before any new write."
+}

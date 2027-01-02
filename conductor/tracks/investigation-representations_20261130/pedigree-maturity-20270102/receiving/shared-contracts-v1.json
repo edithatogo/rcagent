@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "decision_id": "CM01-D-shared-contracts-20270102",
+  "owner": "D sole shared-contract and receiving integrator",
+  "status": "initial_D_proposal_preserved_superseded_for_next_candidate_by_v2",
+  "canonical_schema": "0.3.0",
+  "preserve_A": {
+    "commit": "7495672192d0c0c5fea158e988b7a18858b330bf",
+    "package_version": "0.4.0",
+    "runtime_exports": 18,
+    "notation_profiles": [
+      "source-preserving-canonical-v1",
+      "nsgc-2025corr-assertions-v1"
+    ],
+    "notation_profile_version": "1.0.0",
+    "analysis_profile": "autosomal-dag-v1",
+    "silent_API_replacement_allowed": false
+  },
+  "retain_B": {
+    "commit": "0222376fac1cb635f79a106e873492996002213a",
+    "notation_profile": "nsgc-2025corr-source-assertions",
+    "notation_profile_revision": 1,
+    "analysis_profile": "explicit-diploid-autosomal-v1",
+    "same_name_APIs_compatible": false,
+    "evidence_import_is_runtime_acceptance": false
+  },
+  "differences": [
+    "A source validation uses admission operation validate; B assessment uses export.",
+    "A returns results/status/structuralValid; B returns diagnostics/state/structuralValidity and differs on invalid-source handling.",
+    "A accepts declared unrelated-unobserved missing-parent reduction; B requires complete two-parent-or-founder records.",
+    "A and B interpret explicit null hypothesis and option structure differently.",
+    "A 12 rules and B 14 rules overlap; their sum is not a standards coverage denominator."
+  ],
+  "next_minimum_receipt": {
+    "implemented": false,
+    "preserve_A_entrypoints": true,
+    "B_conformance": "retain distinct internal module/profile; do not replace A evaluator",
+    "B_analysis": "distinct kinship2 adapter with strict projection internal",
+    "B_interchange": "distinct profiled functions; no legacy dispatch overload in initial receipt",
+    "additional_exports_proposed": [
+      "PEDIGREE_ANALYSIS_PROFILE",
+      "PedigreeAnalysisError",
+      "createKinship2Request",
+      "acceptKinship2Result",
+      "pedigreeInverseLimit",
+      "PEDIGREE_INTERCHANGE_PROFILES",
+      "getPedigreeInterchangeProfile",
+      "exportProfiledPedigree",
+      "importProfiledPedigree",
+      "reconstructPedigreeFromReceipt",
+      "assessGedcomParentageAssertion"
+    ],
+    "proposed_total_exports": 29,
+    "qualified_total_exports": null
+  },
+  "source_locator_gate": {
+    "source": "https://doi.org/10.1002/jgc4.2020",
+    "primary_record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11926493/",
+    "observed_disagreement": "A and B paragraph ordinal locators differ for reproductive donor/outcome statements.",
+    "receiving_requirement": "Bind exact DOI/edition and figure/example or stable statement anchor; verify ordinal convention before altering either frozen source map.",
+    "direct_page_read": "blocked by browser-check shell; indexed primary-source text confirms substance, not ordinal mapping",
+    "original_maps_preserved": true
+  },
+  "regressions_to_execute_before_B_acceptance": [
+    "B unresolved-consanguinity guard from A",
+    "A MZ-founder assumption conflict guard from B",
+    "unchanged legacy A conformance/projection behaviour",
+    "strict public and all-production types",
+    "complete package contracts and exact installed export inventory",
+    "numerical request/result identity, exact source restoration and loss acknowledgements"
+  ],
+  "phenopackets": {
+    "B_executed_component_version": "2.0.0",
+    "B_schema_pin": "dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae",
+    "registry_2_0_2": "proposed_unqualified_not_silently_relabelled"
+  },
+  "invariants": [
+    "No inferred genetic parentage from GEDCOM BIRTH/HUSB/WIFE.",
+    "Preserve identity, uncertainty and genetic/social/reproductive distinctions.",
+    "No schema-version bump, hidden loss, coverage relaxation or new renderer runtime dependency.",
+    "An inverse relationship matrix cannot reconstruct the full source pedigree."
+  ],
+  "superseded_by": "shared-contracts-v2.json"
+}

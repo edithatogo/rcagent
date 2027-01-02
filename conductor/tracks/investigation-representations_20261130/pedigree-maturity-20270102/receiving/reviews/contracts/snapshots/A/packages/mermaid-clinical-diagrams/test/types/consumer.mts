@@ -1,0 +1,257 @@
+import { createMermaid, type DiagramPlugin } from 'mermaid';
+import {
+  parsePedigree, validatePedigree, layoutPedigree, renderPedigree,
+  pedigreeDiagram, createPedigreeDiagram, registerClinicalDiagrams,
+  assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree,
+  serializePedigree, deserializePedigree, importPedigree, exportPedigree,
+  assessPedigreeConformance, projectPedigreeAnalysis,
+  PedigreeSyntaxError, PedigreeInterchangeError,
+  type PedigreeDocument, type PedigreeLayout, type PedigreePerson,
+  type PedigreeAgeObservation, type PedigreeDateObservation, type PedigreeParentage,
+  type PedigreeMultipleBirth, type PedigreeReproductiveEvent,
+  type PedigreeAdmissionPolicy, type PedigreeAdmissionContext, type PedigreeOperation,
+  type PedigreeInterchangeMappings, type PedigreeExportResult, type PedigreeImportResult,
+  type PhenopacketsPedigree, type PedigreeDiagnostic,
+  type PedigreeConformanceResult, type PedigreeConformanceState,
+  type PedigreeAnalysisResult, type PedigreeAnalysisAssumptions,
+} from '@rcagent/mermaid-clinical-diagrams';
+
+const source = 'pedigree-beta\ndata synthetic\nsource S "Fixture"\nperson P "[Patient A]" symbol=diamond source=S';
+const document: PedigreeDocument = parsePedigree(source);
+const valid: boolean = validatePedigree(document).valid;
+// @ts-expect-error Validation returns an immutable diagnostics array.
+validatePedigree(document).diagnostics.push({ code: 'invented', path: '', message: 'Type-only negative' });
+const layout: PedigreeLayout = layoutPedigree(document);
+const width: number = layout.width;
+const svg: string = renderPedigree(document, { theme: 'dark' });
+const plugin: DiagramPlugin<PedigreeDocument | null, PedigreeLayout> = pedigreeDiagram;
+const mermaid = createMermaid();
+await registerClinicalDiagrams(mermaid);
+await mermaid.registerPlugins([plugin]);
+const result = await renderStandalonePedigree(mermaid, 'typed-example', source);
+const title: string = result.document.title;
+const person: PedigreePerson = { id: 'P', label: '[Patient A]', displaySymbol: 'diamond', sourceRefs: ['S'] };
+const conformance: PedigreeConformanceResult = assessPedigreeConformance(document, { profile: 'nsgc-2025corr-assertions-v1' });
+const state: PedigreeConformanceState | undefined = conformance.results[0]?.state;
+const assumptions: PedigreeAnalysisAssumptions = {
+  inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved',
+};
+const analysis: PedigreeAnalysisResult = projectPedigreeAnalysis(document, { assumptions, allowLoss: true, hypothesisId: null });
+const canonicalSource: PedigreeDocument = analysis.retainedSource;
+const mappedParent: string | null | undefined = analysis.rows[0]?.paternalId;
+// @ts-expect-error No full-standard or unversioned conformance profile is promised.
+assessPedigreeConformance(document, { profile: 'nsgc-complete' });
+// @ts-expect-error Numerical assumptions must be explicit at the public boundary.
+projectPedigreeAnalysis(document, { allowLoss: true });
+// @ts-expect-error This projection does not admit X-linked inheritance.
+projectPedigreeAnalysis(document, { assumptions: { ...assumptions, inheritance: 'x-linked' } });
+// @ts-expect-error A reduced analytical graph is not a lossless family-history interchange.
+const analyticalLossless: true = analysis.lossless;
+void [state, canonicalSource, mappedParent, analyticalLossless];
+
+// This file is compiled with strict, noUncheckedIndexedAccess, and
+// exactOptionalPropertyTypes. It is an external consumer of the package exports;
+// every clinical-looking value below is a synthetic type-qualification fixture.
+const recordedDate: PedigreeDateObservation = {
+  status: 'reported', value: '2000-04', qualifier: 'approximate', sourceRefs: ['S'],
+};
+const recordedAge: PedigreeAgeObservation = {
+  status: 'reported', value: 8, unit: 'weeks', qualifier: 'exact',
+  asOf: recordedDate, sourceRefs: ['S'],
+};
+const extendedPerson: PedigreePerson = {
+  id: 'CHILD', label: '[Synthetic child]', displaySymbol: 'diamond', sourceRefs: ['S'],
+  lifeStatus: 'alive', birthOrder: 1, birthDate: recordedDate,
+  deathDate: { status: 'not-recorded', sourceRefs: ['S'] }, age: recordedAge,
+  gender: { status: 'unknown', sourceRefs: ['S'] },
+  sexAssignedAtBirth: { status: 'not-recorded', sourceRefs: ['S'] },
+  reproductiveOutcome: {
+    status: 'live-birth', gestationalAge: { ...recordedAge, value: 40 },
+    date: recordedDate, sourceRefs: ['S'],
+  },
+  adoption: { status: 'adopted-in', sourceRefs: ['S'] },
+  evaluated: { status: 'evaluated', sourceRefs: ['S'] },
+  findings: [{
+    id: 'F1', label: '[Synthetic condition]', conditionId: 'C1', status: 'present',
+    carrierStatus: 'carrier', clinicalStatus: 'asymptomatic', sourceRefs: ['S'],
+  }],
+  molecularResults: [{
+    id: 'M1', label: '[Synthetic molecular result]', status: 'reported',
+    gene: 'SYNTHETIC1', variant: 'c.1A>G', zygosity: 'heterozygous',
+    interpretation: 'Synthetic observation', conditionId: 'C1', sourceRefs: ['S'],
+  }],
+};
+const gestationalParentage: PedigreeParentage = {
+  id: 'G1', parentId: 'GESTATOR', childId: 'CHILD', kind: 'gestational',
+  gestationalRole: 'carrier', certainty: 'reported', sourceRefs: ['S'],
+};
+const geneticParentage: PedigreeParentage = {
+  id: 'R1', parentId: 'DONOR', childId: 'CHILD', kind: 'genetic',
+  contribution: 'sperm', donor: true, role: 'paternal', certainty: 'reported', sourceRefs: ['S'],
+};
+const multipleBirth: PedigreeMultipleBirth = {
+  id: 'BIRTH', memberIds: ['CHILD', 'TWIN', 'TRIPLET'], zygosity: 'mixed',
+  monozygoticSubgroups: [['CHILD', 'TRIPLET']], sourceRefs: ['S'],
+};
+const reproductiveEvent: PedigreeReproductiveEvent = {
+  id: 'ART', label: '[Synthetic IVF event]', method: 'ivf',
+  childIds: ['CHILD'], parentageIds: ['R1', 'G1'], sourceRefs: ['S'],
+};
+const expandedDocument: PedigreeDocument = {
+  schemaVersion: '0.3.0', kind: 'pedigree',
+  notationProfile: 'nsgc-pedigree-2008-2022-2025corr', dataClassification: 'synthetic',
+  id: 'TYPES', title: 'Synthetic type qualification',
+  accessibilityTitle: 'Synthetic expanded pedigree', description: 'Invented source records only.',
+  sources: [{ id: 'S', label: 'Synthetic fixture', kind: 'synthetic-fixture' }],
+  persons: [
+    extendedPerson,
+    ...['DONOR', 'GESTATOR', 'ADOPTER', 'PARTNER', 'TWIN', 'TRIPLET'].map((id): PedigreePerson => ({
+      id, label: `[Synthetic ${id}]`, displaySymbol: 'diamond', sourceRefs: ['S'],
+    })),
+    {
+      id: 'GROUP', label: '[Synthetic aggregate]', displaySymbol: 'diamond', sourceRefs: ['S'],
+      groupCount: { value: null, sourceRefs: ['S'] },
+    },
+  ],
+  unions: [{
+    id: 'U1', memberIds: ['ADOPTER', 'PARTNER'], certainty: 'reported', sourceRefs: ['S'],
+    consanguinity: { status: 'absent', sourceRefs: ['S'] },
+    termination: { status: 'separated', date: recordedDate, sourceRefs: ['S'] },
+    reproductiveStatus: { status: 'infertility', sourceRefs: ['S'] },
+    episodes: [{
+      id: 'E1', label: '[Synthetic episode]',
+      start: { status: 'reported', value: '1990', sourceRefs: ['S'] },
+      end: recordedDate, sourceRefs: ['S'],
+    }],
+  }],
+  parentages: [
+    geneticParentage, gestationalParentage,
+    {
+      id: 'A1', parentId: 'ADOPTER', childId: 'CHILD', kind: 'adoptive',
+      certainty: 'reported', sourceRefs: ['S'],
+    },
+    {
+      id: 'H1R', parentId: 'PARTNER', childId: 'TWIN', kind: 'genetic',
+      hypothesisId: 'H1', certainty: 'uncertain', sourceRefs: ['S'],
+    },
+  ],
+  conditions: [{ id: 'C1', label: '[Synthetic condition]', sourceRefs: ['S'] }],
+  shadingConditions: ['C1'], multipleBirths: [multipleBirth], reproductiveEvents: [reproductiveEvent],
+  parentageHypotheses: [{ id: 'H1', label: '[Synthetic candidate]', sourceRefs: ['S'] }],
+  probandId: 'CHILD', consultandId: 'ADOPTER',
+};
+
+const admission: PedigreeAdmissionPolicy = {
+  authority: 'Type qualification fixture host', purpose: 'Synthetic fixture qualification',
+  authorize(snapshot, context) {
+    const capturedContext: PedigreeAdmissionContext = context;
+    const operation: PedigreeOperation = capturedContext.operation;
+    const classification: PedigreeDocument['dataClassification'] = snapshot.dataClassification;
+    // @ts-expect-error A policy cannot rewrite the source document identity.
+    snapshot.id = 'REWRITTEN';
+    // @ts-expect-error The operation presented to the policy is readonly.
+    context.operation = 'export';
+    void operation;
+    return classification === 'synthetic';
+  },
+};
+const operations: PedigreeOperation[] = [
+  'validate', 'parse', 'layout', 'render', 'serialize', 'deserialize', 'import', 'export',
+];
+const admittedPlugin: DiagramPlugin<PedigreeDocument | null, PedigreeLayout> = createPedigreeDiagram({ admission });
+await registerClinicalDiagrams(mermaid, { admission });
+await mermaid.registerPlugins([admittedPlugin]);
+const parsedWithPolicy: PedigreeDocument = parsePedigree(source, { admission, operation: 'parse' });
+const validationWithPolicy = validatePedigree(expandedDocument, { admission, operation: 'validate' });
+const policyDiagnostic: PedigreeDiagnostic | undefined = validationWithPolicy.diagnostics[0];
+const admittedLayout: PedigreeLayout = layoutPedigree(expandedDocument, { admission });
+const admittedSvg: string = renderPedigree(expandedDocument, { admission, id: 'typed-expanded', theme: 'default' });
+const standaloneDocument: PedigreeDocument = assertStandalonePedigreeSource(source, { admission });
+assertStandaloneSvg(admittedSvg);
+const admittedStandalone = await renderStandalonePedigree(mermaid, 'typed-admitted', source, 'dark', { admission });
+const canonical: string = serializePedigree(expandedDocument, { admission });
+const decoded: PedigreeDocument = deserializePedigree(canonical, { admission });
+
+const mappings: PedigreeInterchangeMappings = {
+  sexByPerson: { DONOR: 'male', GESTATOR: 'female', CHILD: 'unknown', ADOPTER: 'other' },
+  parentSlots: { CHILD: { paternal: 'DONOR', maternal: null } },
+  externalIds: { CHILD: 'external-child', DONOR: 'external-donor' },
+  familyIds: { CHILD: 'family-one', DONOR: 'family-one' },
+  conditionId: 'C1',
+};
+const reduced: PedigreeExportResult = exportPedigree(expandedDocument, {
+  format: 'plink-fam', ...mappings, familyId: 'family-one', allowLoss: true, admission,
+});
+const alwaysReduced: false = reduced.lossless;
+const reductionDiagnostic: PedigreeDiagnostic | undefined = reduced.losses[0];
+const payload: string | PhenopacketsPedigree = reduced.data;
+if (typeof payload !== 'string') {
+  const exportedSex: 'MALE' | 'FEMALE' | 'UNKNOWN_SEX' | 'OTHER_SEX' | undefined = payload.persons[0]?.sex;
+  void exportedSex;
+}
+const component: PhenopacketsPedigree = {
+  persons: [{
+    familyId: 'family-one', individualId: 'person-one', paternalId: '0', maternalId: '0',
+    sex: 'UNKNOWN_SEX', affectedStatus: 'MISSING',
+  }],
+};
+const componentExport: PedigreeExportResult = exportPedigree(expandedDocument, {
+  format: 'phenopackets-v2', findingLabel: '[Synthetic condition]', allowLoss: true, admission,
+});
+const imported: PedigreeImportResult = importPedigree(component, {
+  format: 'phenopackets-v2', dataClassification: 'synthetic',
+  sourceLabel: 'Synthetic component', conditionLabel: '[Synthetic condition]', admission,
+});
+const importedDocument: PedigreeDocument = imported.document;
+const importedSex: 'male' | 'female' | 'unknown' | 'other' | undefined = imported.mappings.sexByPerson?.['P1'];
+const importedLossless: false = imported.lossless;
+const importedFam: PedigreeImportResult = importPedigree('F P 0 0 0 -9', {
+  format: 'plink-fam', dataClassification: 'synthetic', admission,
+});
+try {
+  parsePedigree('pedigree-beta\ninvalid');
+  deserializePedigree('{');
+} catch (error: unknown) {
+  if (error instanceof PedigreeSyntaxError) {
+    const location: [number, number, string] = [error.line, error.column, error.code];
+    void location;
+  } else if (error instanceof PedigreeInterchangeError) {
+    const diagnostic: PedigreeDiagnostic | undefined = error.diagnostics[0];
+    void diagnostic;
+  }
+}
+
+// @ts-expect-error Unsupported display symbols must be rejected at authoring time too.
+person.displaySymbol = 'triangle';
+// @ts-expect-error Only the explicitly supported themes are part of this API.
+renderPedigree(document, { theme: 'unrecognised' });
+// @ts-expect-error A gestational role must be one of the explicit source roles.
+gestationalParentage.gestationalRole = 'surrogate';
+// @ts-expect-error Zygosity uses the declared nomenclature, not an ambiguous synonym.
+multipleBirth.zygosity = 'identical';
+// @ts-expect-error Admission is a host policy, not a source-controlled flag.
+createPedigreeDiagram({ admission: true });
+// @ts-expect-error An asynchronous decision cannot authorise a synchronous operation.
+const asyncAdmission: PedigreeAdmissionPolicy = { authority: 'Fixture', purpose: 'Fixture', authorize: async () => true };
+// @ts-expect-error Policies can only be invoked for documented public operations.
+validatePedigree(document, { admission, operation: 'diagnose' });
+// @ts-expect-error This adapter is for the six-field FAM format, not genotype-bearing PED.
+exportPedigree(document, { format: 'plink-ped' });
+// @ts-expect-error Explicit external sex mappings do not accept raw numeric encodings.
+exportPedigree(document, { format: 'plink-fam', sexByPerson: { P: 1 } });
+// @ts-expect-error Parent inference is not a supported interchange option.
+exportPedigree(document, { format: 'plink-fam', assumeParentsFromUnion: true });
+// @ts-expect-error A lossy export requires a boolean option, not a truthy string.
+exportPedigree(document, { format: 'plink-fam', allowLoss: 'yes' });
+// @ts-expect-error Imported data must explicitly declare its classification.
+importPedigree('F P 0 0 0 -9', { format: 'plink-fam' });
+// @ts-expect-error Canonical interchange does not accept unsupported host options.
+serializePedigree(document, { inferMissingParents: true });
+// @ts-expect-error Exact optional types distinguish omitted policy from explicit undefined.
+renderPedigree(document, { admission: undefined });
+void [
+  valid, width, svg, title, person, operations, parsedWithPolicy, policyDiagnostic,
+  admittedLayout, standaloneDocument, admittedStandalone, decoded, alwaysReduced,
+  reductionDiagnostic, componentExport, importedDocument, importedSex, importedLossless,
+  importedFam, asyncAdmission,
+];

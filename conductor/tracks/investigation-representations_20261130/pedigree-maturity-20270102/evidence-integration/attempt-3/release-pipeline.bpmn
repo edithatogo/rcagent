@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="urn:research-evidence:pipeline:v1">
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Start" />
+    <bpmn:task id="Stage01" name="npm-pack" />
+    <bpmn:task id="Stage02" name="consumer-lock" />
+    <bpmn:task id="Stage03" name="consumer-install" />
+    <bpmn:task id="Stage04" name="public-consumer" />
+    <bpmn:task id="Stage05" name="public-types" />
+    <bpmn:task id="Stage06" name="standalone-cli" />
+    <bpmn:task id="Stage07" name="standalone-cli-overwrite-refused" />
+    <bpmn:task id="Stage08" name="native-mermaid-cli" />
+    <bpmn:task id="Stage09" name="installed-review-preparation" />
+    <bpmn:endEvent id="Finish" name="Finish" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Stage01" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Stage01" targetRef="Stage02" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Stage02" targetRef="Stage03" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Stage03" targetRef="Stage04" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Stage04" targetRef="Stage05" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Stage05" targetRef="Stage06" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Stage06" targetRef="Stage07" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Stage07" targetRef="Stage08" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Stage08" targetRef="Stage09" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Stage09" targetRef="Finish" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="40" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage01" bpmnElement="Stage01">
+        <dc:Bounds x="260" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage02" bpmnElement="Stage02">
+        <dc:Bounds x="480" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage03" bpmnElement="Stage03">
+        <dc:Bounds x="700" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage04" bpmnElement="Stage04">
+        <dc:Bounds x="920" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage05" bpmnElement="Stage05">
+        <dc:Bounds x="1140" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage06" bpmnElement="Stage06">
+        <dc:Bounds x="1360" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage07" bpmnElement="Stage07">
+        <dc:Bounds x="1580" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage08" bpmnElement="Stage08">
+        <dc:Bounds x="1800" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stage09" bpmnElement="Stage09">
+        <dc:Bounds x="2020" y="80" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Finish" bpmnElement="Finish">
+        <dc:Bounds x="2240" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="76" y="120" />
+        <di:waypoint x="260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="440" y="120" />
+        <di:waypoint x="480" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="660" y="120" />
+        <di:waypoint x="700" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="880" y="120" />
+        <di:waypoint x="920" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="1100" y="120" />
+        <di:waypoint x="1140" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="1320" y="120" />
+        <di:waypoint x="1360" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="1540" y="120" />
+        <di:waypoint x="1580" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8">
+        <di:waypoint x="1760" y="120" />
+        <di:waypoint x="1800" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9">
+        <di:waypoint x="1980" y="120" />
+        <di:waypoint x="2020" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10">
+        <di:waypoint x="2200" y="120" />
+        <di:waypoint x="2240" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

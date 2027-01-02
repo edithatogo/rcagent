@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "0.1.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "CASE_UNIONS",
+  "title": "[Case ID] — synthetic multiple unions",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "[Synthetic source A]",
+      "kind": "synthetic-fixture"
+    }
+  ],
+  "persons": [
+    {
+      "id": "P1",
+      "label": "[Person A]",
+      "displaySymbol": "square",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "[Person B]",
+      "displaySymbol": "circle",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "[Person C]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P4",
+      "label": "[Person D]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P5",
+      "label": "[Person E]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "unions": [
+    {
+      "id": "U1",
+      "memberIds": [
+        "P1",
+        "P2"
+      ],
+      "certainty": "reported",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "U2",
+      "memberIds": [
+        "P1",
+        "P3"
+      ],
+      "certainty": "uncertain",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "parentages": [
+    {
+      "id": "R1",
+      "kind": "genetic",
+      "parentId": "P1",
+      "childId": "P4",
+      "certainty": "reported",
+      "unionId": "U1",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "genetic",
+      "parentId": "P2",
+      "childId": "P4",
+      "certainty": "reported",
+      "unionId": "U1",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "genetic",
+      "parentId": "P1",
+      "childId": "P5",
+      "certainty": "uncertain",
+      "unionId": "U2",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "genetic",
+      "parentId": "P3",
+      "childId": "P5",
+      "certainty": "uncertain",
+      "unionId": "U2",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ]
+}

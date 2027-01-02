@@ -1,0 +1,75 @@
+{
+  "name": "@rcagent/mermaid-clinical-diagrams",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Optional standards-referenced clinical pedigree diagrams for Mermaid",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "schema",
+    "index.d.ts",
+    "contract.json",
+    "README.md",
+    "docs",
+    "examples",
+    "scripts/render.mjs",
+    "distribution-contract.json",
+    "qualification",
+    "scripts/prepare-interpretation-review.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/**/*.mjs' --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=95 --test test/*.test.mjs",
+    "check:types": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext test/types/consumer.mts",
+    "check:implementation": "tsc --ignoreConfig --noEmit --strict --allowJs --checkJs --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext src/*.mjs",
+    "build:browser": "node scripts/browser-build.mjs",
+    "test:browser": "playwright test",
+    "render": "node scripts/render.mjs",
+    "render:examples": "node scripts/render-examples.mjs",
+    "test:contracts": "node --test test/contract.test.mjs",
+    "test:profiles": "node --test test/conformance.test.mjs test/analysis.test.mjs test/public-profiles.test.mjs",
+    "test:package": "node scripts/verify-package.mjs",
+    "review:prepare": "node scripts/prepare-interpretation-review.mjs"
+  },
+  "peerDependencies": {
+    "mermaid": "13.0.0",
+    "@mermaid-js/core": "13.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "mermaid": "13.0.0",
+    "typescript": "7.1.2",
+    "@mermaid-js/core": "13.0.0"
+  },
+  "mermaid": {
+    "plugin": "diagram",
+    "id": "rcagent-pedigree",
+    "formats": [
+      "svg"
+    ],
+    "detector": "./src/detector.mjs",
+    "entry": "./src/integration.mjs",
+    "export": "pedigreeDiagram"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edithatogo/rcagent.git",
+    "directory": "packages/mermaid-clinical-diagrams"
+  },
+  "bugs": {
+    "url": "https://github.com/edithatogo/rcagent/issues/162"
+  }
+}

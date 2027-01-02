@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "review_kind": "Final independent bounded scientific fidelity sign-off",
+  "recorded_at_utc": "2027-01-02T11:42:05.315002+00:00",
+  "client_date": "2027-01-02",
+  "timezone_for_user_dates": "Australia/Brisbane",
+  "source_head": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+  "source_tree": "b769b322cc254442b64e50896ff24e637b7e8b1a",
+  "write_scope": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity",
+  "frozen_inputs": [
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/Manuscript-revised-closure-input-f52b06378770.md",
+      "bytes": 43087,
+      "sha256": "f52b063787704a0f6340c22c2e4a89a1a72eb457aea009798023e9e2c9326a3f"
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/Supplementary_materials-revised-closure-input-27c6eb6a42d2.md",
+      "bytes": 47698,
+      "sha256": "27c6eb6a42d2c3766eacc15d37dde49668e6f39abcb685108bb0c5e10fe70690"
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/Claim_evidence_map-closure-input-8228b6e3e78e.json",
+      "bytes": 25574,
+      "sha256": "8228b6e3e78e56bb2705d4bbcc3025260d327031d4ba3fe7b14f120f9c080d10"
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/Claim_evidence_map-closure-input-9bbb521431ab.csv",
+      "bytes": 11630,
+      "sha256": "9bbb521431ab93da325a761e76056eda8934f0135a5392af54d0f9ad6b6c5def"
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/Claim_evidence_map-closure-input-2961b6f82f4f.md",
+      "bytes": 12745,
+      "sha256": "2961b6f82f4fc7b0fbce6f9c8986ad88062e8a8b92fb604bb49c879681143422"
+    }
+  ],
+  "disposition": "PASS for factual/numerical editorial fidelity on the exact frozen main manuscript, supplement and claim map listed below.",
+  "approval_scope": "Editorial fidelity only. Not programme acceptance, reporting-guideline certification, repository-policy certification, merge/release permission, author approval, journal submission or clinical deployment.",
+  "findings": [
+    {
+      "id": "FINAL-01",
+      "priority": "medium",
+      "status": "resolved",
+      "title": "The 186-to-221 correction is a kinship-matrix recount, not an evidence-adapter recount",
+      "locations": [
+        "Supplement S6.1, paragraph beginning The existing adapter uses (frozen line 200)",
+        "Supplement S7.2, Adapter recount row (frozen line 262)"
+      ],
+      "current_text": [
+        "The original 186-entry recount mistake was corrected to 221 without deleting the failed attempt.",
+        "| Adapter recount | Original 186-entry recount corrected to 221 with both records retained |"
+      ],
+      "why_it_matters": "The adapter manifest has 221 entries, while the E4 audit has 221 ordered kinship cells. These equal numbers denote unrelated objects. The first D matrix parser incorrectly treated the first numeric column as a row-label column, counting 186 rather than 221 cells. The correction changed the reviewer parser, not the producer data, numerical oracle or threshold.",
+      "exact_correction": "Remove the recount sentence from the adapter paragraph. Add to S5 or S1.3: \"The first D audit of the retained kinship matrices counted 186 cells after treating each first numeric column as a row-label column. The corrected audit compared all 221 cells; both records remain, and producer data, the numerical oracle and the tolerance were unchanged.\" Relabel S7.2 as \"Kinship-matrix recount\" and describe the same 186-to-221-cell correction.",
+      "evidence": [
+        "receiving/incoming-pr397-audit.json#audit_amendment",
+        "receiving/incoming-pr397-audit.json#E4_recount",
+        "receiving/incoming-pr397-audit-attempt1.json"
+      ],
+      "affected_ledger_entries": [
+        "INV-27",
+        "INV-30",
+        "NEG-13"
+      ],
+      "closure_evidence": "Supplement S5 identifies the 186-to-221-cell matrix parser correction and separates it from the 221-entry adapter manifest. S6.1 no longer attributes the matrix audit to the adapter; S7.2 has the correct matrix-audit label."
+    },
+    {
+      "id": "FINAL-02",
+      "priority": "low",
+      "status": "resolved",
+      "title": "Use the actual unit for the 127 receiving checks",
+      "locations": [
+        "Supplement S1.3, paragraph beginning Incoming PR #397 (frozen line 48)"
+      ],
+      "current_text": "D verified 102 source identities, 127 archive members, 89 E4 artifacts and 221 kinship-cell comparisons in the relevant receiving checks.",
+      "why_it_matters": "The 127 checks are 65 recovered-integration manifest rows, 7 qualification-summary rows, 1 installed-tarball check and 54 installed-member checks. They are not 127 archive members. A further 89 checks are E4 archive bindings.",
+      "exact_correction": "D verified 102 package-source identities, 127 receipt and installed-member checks, 89 E4 archive bindings and 221 kinship-cell comparisons in the relevant receiving checks.",
+      "evidence": [
+        "receiving/incoming-pr397-audit.json#package_source_parity",
+        "receiving/incoming-pr397-audit.json#artifact_checks",
+        "receiving/incoming-pr397-audit.json#E4_archive_bindings"
+      ],
+      "affected_ledger_entries": [
+        "INV-30"
+      ],
+      "closure_evidence": "Supplement S1.3 now states 102 package-source identities, 127 receipt and installed-member checks, 89 E4 archive bindings and 221 kinship-cell comparisons."
+    },
+    {
+      "id": "FINAL-03",
+      "priority": "medium",
+      "status": "resolved",
+      "title": "Restore the explicit installation/interruption and incomplete-log limitation in the supplement",
+      "locations": [
+        "Supplement S7.2 retained-deviations table; related S1.2 and S6.1"
+      ],
+      "current_text": "The new supplement retains cache and heap failures but has no explicit entry for the earlier ENOSPC extraction failure, exit 137 of unknown cause, interrupted workers, and unrecovered transient logs.",
+      "why_it_matters": "The underlying sources are preserved and indexed. Nevertheless, a generic assertion that failed attempts remain does not distinguish a surviving summary from a complete raw process record. This was NEG-10 in the agreed ledger and remains relevant to reproducibility.",
+      "exact_correction": "Add a compact S7.2 row such as: \"Installation and interrupted runs | Earlier Rust extraction ENOSPC, cache failures, the isolated CLI deadline and interrupted workers remain recorded. The cause of the pre-restart npm-ci exit 137 was not established; its transient raw log and the pre-restart declaration-control log were not recovered. Retained summaries are not complete raw logs.\" Cite the receiving summary, E2 attempt records and evidence-integration README. Do not infer that resource contention caused exit 137.",
+      "evidence": [
+        "receiving/a-current-source-qualification/summary.json#prior_attempts",
+        "experiments/e2/RESULTS.json",
+        "experiments/e2/RESULTS.md",
+        "evidence-integration/README.md",
+        "evidence-integration/prior-rust-extraction-failure.json"
+      ],
+      "affected_ledger_entries": [
+        "INV-03",
+        "INV-04",
+        "INV-27",
+        "NEG-10"
+      ],
+      "closure_evidence": "Supplement S7.2 explicitly retains ENOSPC/cache/deadline/interrupted attempts, unknown exit-137 cause, unrecovered transient logs and the limitation that summaries are not complete raw logs."
+    }
+  ],
+  "earlier_main_corrections": [
+    {
+      "id": "REV-01",
+      "priority": "medium",
+      "status": "applied",
+      "repair": "Browser tests used the recorded hosted Chromium environment and were designed to assess the declared font, theme, viewport, CSS-zoom, identifier, contrast and print-media scope. The Results distinguish completed checks from assertions not reached after the font-size failures."
+    },
+    {
+      "id": "REV-02",
+      "priority": "high",
+      "status": "applied",
+      "repair": "Source-only assessment did not inspect rendered geometry or establish complete notation conformance."
+    },
+    {
+      "id": "REV-03",
+      "priority": "medium",
+      "status": "applied",
+      "repair": "| Tool | Common family templates | Boundary family templates | Case templates passing declared checks |"
+    },
+    {
+      "id": "REV-04",
+      "priority": "low",
+      "status": "applied",
+      "repair": "The plugin and pypedigree passed the declared checks for all 12 family templates after correction of the pypedigree alias-scoring error."
+    },
+    {
+      "id": "REV-05",
+      "priority": "medium",
+      "status": "applied",
+      "repair": "At 200 people, output extents reached 83,108 × 49,694 SVG coordinate units for the wide family and 680 × 110,593 for the deep family, including the reading alternative."
+    },
+    {
+      "id": "REV-06",
+      "priority": "low",
+      "status": "applied",
+      "repair": "with three fresh-process repetitions per topology–size combination and two 201-person rejection controls."
+    },
+    {
+      "id": "REV-07",
+      "priority": "medium",
+      "status": "applied",
+      "repair": "| Standards/interchange candidate B | 521/521 | 99.80 / 97.33 / 98.50 | Pass / 685 diagnostics in the full production check | Three new modules had zero diagnostics; the older full-production baseline remained failed |"
+    },
+    {
+      "id": "REV-08",
+      "priority": "low",
+      "status": "applied",
+      "repair": "No patient records, specimens, real-family datasets or recruited human readers were included."
+    },
+    {
+      "id": "REV-09",
+      "priority": "low",
+      "status": "applied",
+      "repair": "No confidence calibration was attempted because no confidence values were supplied."
+    }
+  ],
+  "initial_findings_disposition": [
+    {
+      "id": "FID-01",
+      "title": "Replace stale hosted pending status and balance the abstract with the actual counterresult",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-02",
+      "title": "Keep a compact source-specific result table when removing commit chronology",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-03",
+      "title": "Narrow the blanket prospective-freeze wording",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-04",
+      "title": "Make E5 blinding and role identity operational rather than absolute",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-05",
+      "title": "C02 needs an original E1 source and a separate applicability binding",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-06",
+      "title": "C01 artifact does not contain its historical test counts",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-07",
+      "title": "Describe B cases as development fixtures and independence as an oracle property",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-08",
+      "title": "Keep E4 check counts, expected refusals and biological scope distinct",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-09",
+      "title": "Carry the comparator asymmetry into the result table or its caption",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-10",
+      "title": "Add SVG coordinate units and preserve what the timing actually measured",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-11",
+      "title": "The main text and supplement need a clear execution-versus-audit distinction",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-12",
+      "title": "Repair the bibliographic metadata of references 2 and 3",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-13",
+      "title": "Resolve uncited entries 9–18 without implying unimplemented standards",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-14",
+      "title": "Move operational chronology without removing negative evidence",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    },
+    {
+      "id": "FID-15",
+      "title": "Remove visible patch markers and time-anchor superseded states",
+      "status": "resolved_in_new_main_supplement_or_claim_map",
+      "remaining_items": []
+    }
+  ],
+  "executed_checks": {
+    "study_experiments_run": 0,
+    "model_sessions_run": 0,
+    "claim_map": {
+      "claims": 20,
+      "bindings": 62,
+      "all_sizes_and_sha256_match": true,
+      "all_three_representations_match": true,
+      "original_bindings_retained": 56,
+      "additional_bindings": 6
+    },
+    "C01": {
+      "counts_verified_in_primary_retained_receipt": [
+        477,
+        183,
+        116,
+        24
+      ],
+      "coverage_log_node_tests": 477,
+      "software_head": "b2a87ed0bdef04946e628f3ee861655715377aa8",
+      "hosted_test_merge": "c4c6306bba32487fc89fe34364c04b588c01d51d",
+      "receiving_merge": "4531d71676ba3725297b7332cdabbc31e09f7857",
+      "reconciliation": "Preservation-only support; not numerical support."
+    },
+    "C02": {
+      "original_E1_tests": 17,
+      "later_matching_named_passes": 17,
+      "original_source": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+      "later_production": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "later_oracle": "9c212b546e4b615f462122a3b1907069e2c39d0d"
+    },
+    "S2": {
+      "rows_checked": 10,
+      "rows_matched": 10,
+      "measurements": 30,
+      "wide_200_median_ms": 1091.574,
+      "match_basis": "Actual table.csv, three-decimal display precision; medians, observed minima/maxima and RSS independently compared."
+    },
+    "S3": {
+      "tool_rows_checked": 3,
+      "tool_rows_matched": 3,
+      "family_medians_recomputed": 18,
+      "retained_attempts_used": 54,
+      "match_basis": "Six common-family medians per tool, each from three retained attempts; no execution rerun."
+    },
+    "references": {
+      "references_1_to_3_corrected": true,
+      "main_list_entries": 18,
+      "entries_with_body_citation": 18,
+      "uncited_main_entries": [],
+      "dangling_numbered_citations": []
+    },
+    "original_evidence_files_rehashed": 88,
+    "original_evidence_files_unchanged": 88,
+    "repository_clean": true,
+    "new_commits": [],
+    "gold_choice_recount": {
+      "key_questions": 26,
+      "critical_questions": 17,
+      "all_author_receipt_fields_match": true
+    },
+    "invariant_comparison": {
+      "invariants": 32,
+      "negative_results": 16,
+      "unresolved_fidelity_findings": 0
+    }
+  },
+  "bibliographic_verification": [
+    {
+      "number": 1,
+      "corrected_citation": "Bennett RL, French KS, Resta RG, Doyle DL. Standardized human pedigree nomenclature: update and assessment of the recommendations of the National Society of Genetic Counselors. J Genet Couns. 2008;17(5):424–433. doi:10.1007/s10897-008-9169-9.",
+      "doi": "10.1007/s10897-008-9169-9",
+      "pmid": "18792771",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18792771/",
+          "ref": "turn505863457view0"
+        },
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1007/s10897-008-9169-9",
+          "ref": "turn411505422search5"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "corrected_citation": "Bennett RL, French KS, Resta RG, Austin J. Practice resource-focused revision: Standardized pedigree nomenclature update centered on sex and gender inclusivity: A practice resource of the National Society of Genetic Counselors. J Genet Couns. 2022;31(6):1238–1248. doi:10.1002/jgc4.1621.",
+      "doi": "10.1002/jgc4.1621",
+      "pmid": "36106433",
+      "sources": [
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jgc4.1621",
+          "ref": "turn213992179view0"
+        },
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jgc4.2020",
+          "ref": "turn505863457view3"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "corrected_citation": "Steinhaus French K, Bennett R, Resta R. Correction to: Practice resource-focused revision: Standardized pedigree nomenclature update centered on sex and gender inclusivity: A practice resource of the National Society of Genetic Counselors. J Genet Couns. 2025;34(2):e2020. doi:10.1002/jgc4.2020.",
+      "doi": "10.1002/jgc4.2020",
+      "pmid": "40114506",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40114506/",
+          "ref": "turn505863457view2"
+        },
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jgc4.2020",
+          "ref": "turn505863457view3"
+        }
+      ]
+    }
+  ],
+  "bibliography_limits": [
+    "PubMed 36106433 full-page retrieval encountered a browser challenge; the Wiley primary article supplied authors, complete title, DOI, volume, issue and pages.",
+    "PubMed format=pubmed endpoints and the PMC correction page were inaccessible; ordinary PubMed 40114506 and Wiley full text were accessible.",
+    "Bibliographic accuracy of references 4–18 was not independently re-researched in this lane."
+  ],
+  "invariant_ledger": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/final-invariant-ledger-27c6eb6a.json",
+  "verification_receipt": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/final-fidelity-verification-receipt-closure.json",
+  "remaining_gates": [
+    "No residual editorial-fidelity defect was identified in this bounded review. This sign-off applies only to the listed file hashes; later substantive edits require their own delta check.",
+    "Reporting-checklist, repository-publication, document export and textstat evidence are handled by their designated reviewers. This review does not duplicate their research or certify their gates.",
+    "A native-host repair and exact-source hosted rerun remain required; 36 failed cases are retained. Later discovered tests and local passes are not equivalent evidence.",
+    "Full required generated feature/stress coverage, source-specific host/resource qualification, broader source-locator and unsupported-construct work remain open.",
+    "Expanded comparator execution and admitted, lineage-separated holdouts remain unexecuted. C privacy findings and the incoming 153-path preservation failure remain source-specific open receiving gates.",
+    "E5 distinct adjudicator identity, three blinded-scoring submissions, accepted prerequisite receipts, execution-slot binding, complete access trace and cross-corpus lineage evidence remain unestablished. Missing historical identity cannot be repaired by editorial inference.",
+    "The 0.3.2 prerelease is published; later-candidate integration/merge, later release/npm publication, journal submission and clinical deployment remain separate states and are not granted by this review.",
+    "Human authors must confirm authorship/contributions, affiliations, funding and funder role, complete interests, acknowledgements, informal PPI and final submission decisions. No ethics approval/waiver or clinical qualification is invented."
+  ],
+  "actions_not_performed": [
+    "No production or manuscript edit",
+    "No commit, push, merge, release or submission",
+    "No message to another person/application",
+    "No provider call or new model experiment",
+    "No human recruitment or ethics application",
+    "No duplicate guideline or repository-policy research",
+    "No rerun of Node/browser/R/comparator study experiments"
+  ],
+  "bounded_fidelity_approved": true,
+  "open_fidelity_findings": [],
+  "input_freeze": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/closure-input-freeze.json",
+  "prior_review": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/final-fidelity-review-a588ea61.json",
+  "closure_checks": {
+    "FINAL-01_matrix_recount_in_S5": true,
+    "FINAL-01_not_in_adapter_section": true,
+    "FINAL-01_register_label_correct": true,
+    "FINAL-02_check_units_correct": true,
+    "FINAL-03_unknown_cause_explicit": true,
+    "FINAL-03_lost_logs_explicit": true,
+    "FINAL-03_summary_limit_explicit": true,
+    "abstract_fixed_choice_explicit": true,
+    "text_creation_dates_unavailable": true,
+    "model_selection_rationale_unrecorded": true,
+    "gold_counts_match_written_summary": true
+  },
+  "independently_verified_deltas": [
+    {
+      "file": "Manuscript-revised.md",
+      "author_delta_matches_independent_comparison": true,
+      "hunks": 1,
+      "independent_delta_path": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/Manuscript-revised.md.independent-closure.diff",
+      "independent_delta_sha256": "35fa444fb18927f223444cbe95347879e78fbbbc5a6c53d80fa6e39b79be58c1"
+    },
+    {
+      "file": "Supplementary_materials-revised.md",
+      "author_delta_matches_independent_comparison": true,
+      "hunks": 6,
+      "independent_delta_path": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/Supplementary_materials-revised.md.independent-closure.diff",
+      "independent_delta_sha256": "28fa9848dda77e51cc0b84c2fe296607e1bd4cfe51b28686efa4537dfa98e26b"
+    }
+  ],
+  "inputs_still_match_freeze": [
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/Manuscript-revised.md",
+      "matches_frozen_sha256": true,
+      "matches_frozen_bytes": true
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/Supplementary_materials-revised.md",
+      "matches_frozen_sha256": true,
+      "matches_frozen_bytes": true
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/Claim_evidence_map.json",
+      "matches_frozen_sha256": true,
+      "matches_frozen_bytes": true
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/Claim_evidence_map.csv",
+      "matches_frozen_sha256": true,
+      "matches_frozen_bytes": true
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/Claim_evidence_map.md",
+      "matches_frozen_sha256": true,
+      "matches_frozen_bytes": true
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/gold-choice-frequency-receipt.json",
+      "matches_frozen_sha256": true,
+      "matches_frozen_bytes": true
+    }
+  ],
+  "gold_choice_frequency_verification": {
+    "author_receipt_identity": {
+      "input_path": "/home/agent/cm01-d/publication-review-20270102/gold-choice-frequency-receipt.json",
+      "snapshot_path": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/gold-choice-frequency-receipt-closure-input-31bf55dc62f6.json",
+      "bytes": 554,
+      "sha256": "31bf55dc62f6ff9393745da681893f53dbca6d0b87a3f87195a9dfd6b66d47d9"
+    },
+    "independent_recount": "/home/agent/cm01-d/publication-review-20270102/reviews/fidelity/gold-choice-frequency-recount.json",
+    "comparison_checks": {
+      "same_frozen_key_hash": true,
+      "distinct_questions": true,
+      "distinct_critical_questions": true,
+      "choice_frequencies": true,
+      "critical_choice_frequencies": true,
+      "each_condition": true,
+      "three_conditions": true
+    },
+    "questions": 26,
+    "critical_questions": 17,
+    "choice_counts": {
+      "a": 13,
+      "b": 4,
+      "c": 9
+    },
+    "critical_choice_counts": {
+      "a": 8,
+      "b": 3,
+      "c": 6
+    },
+    "all_condition_exposures": {
+      "a": 39,
+      "b": 12,
+      "c": 27
+    },
+    "scope": "Descriptive summary of the retained key; no new response, revised score or model-selection result."
+  },
+  "reporting_additions_assessment": [
+    "The Abstract states fixed-choice questions and retains three sessions/eight families. Referring to three drawing tools does not alter the existing 12-template E3 cohort; exact tool identities remain in the body and Results.",
+    "Evaluation-text authorship-date bounds remain unavailable; freeze/execution dates are not represented as actual text-creation dates.",
+    "The separate model-selection comparison/rationale is explicitly unrecorded. No retrospective performance-based selection rationale is invented.",
+    "Gold-choice frequencies match an independent key-only recount. The 26 unique questions and 78 repeated exposures remain separate; option positions are not relabelled as clinical classes."
+  ]
+}

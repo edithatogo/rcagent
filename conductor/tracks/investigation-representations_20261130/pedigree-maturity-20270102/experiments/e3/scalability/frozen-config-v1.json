@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "phase": "frozen-research-scalability-supplement",
+  "sourceRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "processTimeoutMs": 30000,
+  "budgets": {
+    "pipelineMs": 29763,
+    "maxRssKiB": 111616
+  },
+  "budgetDerivation": {
+    "pilotMaxPipelineMs": 120.53958999999998,
+    "pilotMaxRssKiB": 55704,
+    "pipeline": "min(30000,max(1000,ceil(pilotMaxPipelineMs*(200/18)^2*2)))",
+    "rss": "ceil((pilotMaxRssKiB*2)/1024)*1024",
+    "authority": "Exploratory research envelope from separately labelled development observations, not an existing release acceptance threshold"
+  },
+  "cases": [
+    {
+      "topology": "wide",
+      "count": 10,
+      "repetitions": 3
+    },
+    {
+      "topology": "wide",
+      "count": 25,
+      "repetitions": 3
+    },
+    {
+      "topology": "wide",
+      "count": 50,
+      "repetitions": 3
+    },
+    {
+      "topology": "wide",
+      "count": 100,
+      "repetitions": 3
+    },
+    {
+      "topology": "wide",
+      "count": 200,
+      "repetitions": 3
+    },
+    {
+      "topology": "deep",
+      "count": 10,
+      "repetitions": 3
+    },
+    {
+      "topology": "deep",
+      "count": 25,
+      "repetitions": 3
+    },
+    {
+      "topology": "deep",
+      "count": 50,
+      "repetitions": 3
+    },
+    {
+      "topology": "deep",
+      "count": 100,
+      "repetitions": 3
+    },
+    {
+      "topology": "deep",
+      "count": 200,
+      "repetitions": 3
+    },
+    {
+      "topology": "wide",
+      "count": 201,
+      "repetitions": 1
+    },
+    {
+      "topology": "deep",
+      "count": 201,
+      "repetitions": 1
+    }
+  ]
+}

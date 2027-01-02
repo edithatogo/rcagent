@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "review_id": "CM01-final-policy-safety-003-link-only",
+  "checked_at_utc": "2027-01-02T11:56:11.933922+00:00",
+  "finding": "PUB-LINK-01",
+  "initial_finding": "Three real relative DOCX relationship targets, not a verifier normalization error. Original PDF targets were correct.",
+  "disposition": "closed",
+  "documents": [
+    {
+      "file": "CM01_Manuscript_2027-01-02.docx",
+      "before_sha256": "2550173c9b86969e121f359b5be7eac636e037d7cf72350bba98e35ebcb6f4a7",
+      "after_sha256": "2550173c9b86969e121f359b5be7eac636e037d7cf72350bba98e35ebcb6f4a7",
+      "bytes": 44327,
+      "changed_zip_members": [],
+      "all_other_member_bytes_identical": true,
+      "writer_repeat_hash_matches_current_bytes": true
+    },
+    {
+      "file": "CM01_Supplement_2027-01-02.docx",
+      "before_sha256": "b39e7bce4bb1cbebf76482792f3110b74fa991f22f21d0bd1dbab41ceeba46f9",
+      "after_sha256": "c74a16d890ca3716c532c6f7e3a8f0460affdf1682136f3e1f42a6aea74851fa",
+      "bytes": 48747,
+      "changed_zip_members": [
+        "word/_rels/document.xml.rels"
+      ],
+      "all_other_member_bytes_identical": true,
+      "writer_repeat_hash_matches_current_bytes": true
+    }
+  ],
+  "verified_rewrites": [
+    {
+      "relationship_id": "rId36",
+      "from": "../experiments/evidence/e5-reading-v2/REPORT.md",
+      "to": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/REPORT.md",
+      "exact_pdf_target_match": true
+    },
+    {
+      "relationship_id": "rId21",
+      "from": "../experiments/evidence/frozen-implementation-inputs.bundle",
+      "to": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/frozen-implementation-inputs.bundle",
+      "exact_pdf_target_match": true
+    },
+    {
+      "relationship_id": "rId28",
+      "from": "../experiments/evidence/scalability-v1/table.csv",
+      "to": "https://github.com/edithatogo/rcagent/blob/a5a25bfcbaf8baeefa067979de33f6b45d623039/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/scalability-v1/table.csv",
+      "exact_pdf_target_match": true
+    }
+  ],
+  "producer_commands_recorded_exit_zero": 3,
+  "verification_scope": "Read actual old/new DOCX bytes, compare every ZIP member and every changed relationship attribute, and match the three URLs to unchanged frozen PDF annotations. No manuscript, experiment, readability or full-panel rerun.",
+  "carry_forward": "Unchanged XML/content/metadata and other ZIP members preserve prior table, fidelity and privacy evidence. Main DOCX is byte-identical. Only the supplementary DOCX identity changes.",
+  "prior_failure_preserved": "../final-addendum-verification.json",
+  "exit_code": 0
+}

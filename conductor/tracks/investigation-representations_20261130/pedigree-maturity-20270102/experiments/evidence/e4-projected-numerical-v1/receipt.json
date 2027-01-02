@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent kinship2 reference execution against hand-derived synthetic oracles; plugin projection is a separately required receipt",
+  "sourceRevision": "4fd94a14fd334a375788974d8cee6e5b86c923fb",
+  "sourceSha256": {
+    "R/kinship.R": "c8964b672d4b8eb1749ac05e44f746dd47b92945330f556cf4eadd9867669d1c",
+    "R/kindepth.R": "91faa08ec577382aa61e42d2f02d391f81a31ae738f20379c0eab126a3ad3ac9",
+    "R/pedigree.R": "20933fcd0a1c4f3afbba6e80a08ba69778427ad8b5fe2d3341f90717939c1de0",
+    "inst/doc/LICENSE": "db296f2f7f35bca3a174efb0eb392b3b17bd94b341851429a3dff411b1c2fc73",
+    "inst/doc/COPYRIGHT": "384d7155d5fd459be738dbb4d68bd9c8b78898df7b3552df874aa0d0df8acee2"
+  },
+  "corpusSha256": "d1e09a5ec223fa41cb76124e006d791de445aa32043673f41e894b1915e5eb53",
+  "absoluteTolerance": 1e-12,
+  "cases": [
+    {
+      "id": "E4-01",
+      "templateId": "two-siblings",
+      "outcome": "passed",
+      "exitCode": 0,
+      "wallSeconds": 1.1248553530022036,
+      "checks": [
+        {
+          "name": "ordered_ids",
+          "passed": true
+        },
+        {
+          "name": "finite",
+          "passed": true
+        },
+        {
+          "name": "symmetry",
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "A",
+          "b": "A",
+          "expected": 0.5,
+          "observed": 0.5,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "A",
+          "b": "B",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "A",
+          "b": "C",
+          "expected": 0.25,
+          "observed": 0.25,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "B",
+          "b": "D",
+          "expected": 0.25,
+          "observed": 0.25,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "C",
+          "b": "D",
+          "expected": 0.25,
+          "observed": 0.25,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "D",
+          "b": "D",
+          "expected": 0.5,
+          "observed": 0.5,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "A",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "B",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "C",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "D",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        }
+      ],
+      "inbreeding": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "runtime": "R version 4.5.0 (2025-04-11)"
+    },
+    {
+      "id": "E4-02",
+      "templateId": "half-siblings",
+      "outcome": "passed",
+      "exitCode": 0,
+      "wallSeconds": 0.6769268050011306,
+      "checks": [
+        {
+          "name": "ordered_ids",
+          "passed": true
+        },
+        {
+          "name": "finite",
+          "passed": true
+        },
+        {
+          "name": "symmetry",
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "D",
+          "b": "E",
+          "expected": 0.125,
+          "observed": 0.125,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "B",
+          "b": "E",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "A",
+          "b": "E",
+          "expected": 0.25,
+          "observed": 0.25,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "D",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "E",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        }
+      ],
+      "inbreeding": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      },
+      "runtime": "R version 4.5.0 (2025-04-11)"
+    },
+    {
+      "id": "E4-03",
+      "templateId": "first-cousin-offspring",
+      "outcome": "passed",
+      "exitCode": 0,
+      "wallSeconds": 1.146085062999191,
+      "checks": [
+        {
+          "name": "ordered_ids",
+          "passed": true
+        },
+        {
+          "name": "finite",
+          "passed": true
+        },
+        {
+          "name": "symmetry",
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "C",
+          "b": "D",
+          "expected": 0.25,
+          "observed": 0.25,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "G",
+          "b": "H",
+          "expected": 0.0625,
+          "observed": 0.0625,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "I",
+          "b": "I",
+          "expected": 0.53125,
+          "observed": 0.53125,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "I",
+          "b": "J",
+          "expected": 0.28125,
+          "observed": 0.28125,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "G",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "H",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "I",
+          "expected": 0.0625,
+          "observed": 0.0625,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "J",
+          "expected": 0.0625,
+          "observed": 0.0625,
+          "passed": true
+        }
+      ],
+      "inbreeding": {
+        "A": 0.0,
+        "B": 0.0,
+        "E": 0.0,
+        "F": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "G": 0.0,
+        "H": 0.0,
+        "I": 0.0625,
+        "J": 0.0625
+      },
+      "runtime": "R version 4.5.0 (2025-04-11)"
+    },
+    {
+      "id": "E4-04",
+      "templateId": "monozygotic-siblings",
+      "outcome": "passed",
+      "exitCode": 0,
+      "wallSeconds": 2.6004055480007082,
+      "checks": [
+        {
+          "name": "ordered_ids",
+          "passed": true
+        },
+        {
+          "name": "finite",
+          "passed": true
+        },
+        {
+          "name": "symmetry",
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "C",
+          "b": "D",
+          "expected": 0.5,
+          "observed": 0.5,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "C",
+          "b": "C",
+          "expected": 0.5,
+          "observed": 0.5,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "A",
+          "b": "C",
+          "expected": 0.25,
+          "observed": 0.25,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "C",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "D",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        }
+      ],
+      "inbreeding": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "runtime": "R version 4.5.0 (2025-04-11)"
+    },
+    {
+      "id": "E4-05",
+      "templateId": "two-children-one-represented-parent",
+      "outcome": "passed",
+      "exitCode": 0,
+      "wallSeconds": 0.9074464050027018,
+      "checks": [
+        {
+          "name": "ordered_ids",
+          "passed": true
+        },
+        {
+          "name": "finite",
+          "passed": true
+        },
+        {
+          "name": "symmetry",
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "A",
+          "b": "B",
+          "expected": 0.25,
+          "observed": 0.25,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "B",
+          "b": "C",
+          "expected": 0.125,
+          "observed": 0.125,
+          "passed": true
+        },
+        {
+          "name": "phi",
+          "a": "D",
+          "b": "A",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "B",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        },
+        {
+          "name": "inbreeding",
+          "id": "C",
+          "expected": 0,
+          "observed": 0.0,
+          "passed": true
+        }
+      ],
+      "inbreeding": {
+        "A": 0.0,
+        "D": 0.0,
+        "B": 0.0,
+        "C": 0.0
+      },
+      "runtime": "R version 4.5.0 (2025-04-11)"
+    },
+    {
+      "id": "E4-06",
+      "templateId": "unknown-sex-monozgyotic-siblings",
+      "outcome": "unsupported",
+      "reason": "Explicit known-sex mapping required for kinship2 MZ constructor; mapping was not invented.",
+      "expectationMatched": true
+    }
+  ]
+}

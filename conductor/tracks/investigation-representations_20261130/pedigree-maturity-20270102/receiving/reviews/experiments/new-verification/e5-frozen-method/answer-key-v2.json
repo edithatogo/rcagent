@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "instrumentId": "pedigree-fresh-machine-interpretation-v2",
+  "authorship": "Original literal expected answers authored from supplied synthetic source before rendering or reader observation",
+  "answers": [
+    {
+      "questionId": "F01.Q01",
+      "caseId": "F01",
+      "choiceId": "c",
+      "expectedMeaning": "C and F",
+      "rationale": "The two source parentage assertions into H are C\u2192H and F\u2192H.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F01.Q02",
+      "caseId": "F01",
+      "choiceId": "c",
+      "expectedMeaning": "A and B",
+      "rationale": "A and B are genetic parents of C, which is a genetic parent of G.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F01.Q03",
+      "caseId": "F01",
+      "choiceId": "a",
+      "expectedMeaning": "H",
+      "rationale": "G and H share the supplied C/F parent pair.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F01.Q04",
+      "caseId": "F01",
+      "choiceId": "a",
+      "expectedMeaning": "Grandparent through C",
+      "rationale": "A\u2192C\u2192H is a two-generation source path.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F02.Q01",
+      "caseId": "F02",
+      "choiceId": "a",
+      "expectedMeaning": "C and F",
+      "rationale": "Only U3 has an explicit present consanguinity observation.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F02.Q02",
+      "caseId": "F02",
+      "choiceId": "c",
+      "expectedMeaning": "D and E",
+      "rationale": "D\u2192F and E\u2192F are the supplied parentage assertions.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F02.Q03",
+      "caseId": "F02",
+      "choiceId": "a",
+      "expectedMeaning": "C and F",
+      "rationale": "C\u2192G and F\u2192G are distinct from G/H parents of I.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F03.Q01",
+      "caseId": "F03",
+      "choiceId": "b",
+      "expectedMeaning": "C and D",
+      "rationale": "M1 is monozygotic; M2 is dizygotic; M3 has unknown zygosity.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F03.Q02",
+      "caseId": "F03",
+      "choiceId": "a",
+      "expectedMeaning": "Unknown",
+      "rationale": "The supplied M3 zygosity is unknown.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F03.Q03",
+      "caseId": "F03",
+      "choiceId": "c",
+      "expectedMeaning": "No; E is in the separate dizygotic pair",
+      "rationale": "E belongs to M2 rather than M1.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F04.Q01",
+      "caseId": "F04",
+      "choiceId": "c",
+      "expectedMeaning": "A and B",
+      "rationale": "The E/F assertions are adoptive; A/B assertions are genetic.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F04.Q02",
+      "caseId": "F04",
+      "choiceId": "b",
+      "expectedMeaning": "I",
+      "rationale": "I\u2192H is social; C/G\u2192H are genetic.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F04.Q03",
+      "caseId": "F04",
+      "choiceId": "a",
+      "expectedMeaning": "C only",
+      "rationale": "Only C has an adopted-in observation; H has none.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F05.Q01",
+      "caseId": "F05",
+      "choiceId": "a",
+      "expectedMeaning": "F",
+      "rationale": "F\u2192G carries donor=true; E\u2192G carries donor=false; H\u2192G is gestational.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F05.Q02",
+      "caseId": "F05",
+      "choiceId": "a",
+      "expectedMeaning": "C",
+      "rationale": "C\u2192E is gestational carrier parentage, distinct from B genetic and D social.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F05.Q03",
+      "caseId": "F05",
+      "choiceId": "a",
+      "expectedMeaning": "No; it is a gestational-carrier assertion only",
+      "rationale": "H\u2192G has kind gestational; the explicit genetic parents are E/F.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F05.Q04",
+      "caseId": "F05",
+      "choiceId": "b",
+      "expectedMeaning": "I\u2192A\u2192E, a grandparent path",
+      "rationale": "I is a supplied genetic parent of A, which is a supplied genetic parent of E.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F06.Q01",
+      "caseId": "F06",
+      "choiceId": "a",
+      "expectedMeaning": "D spontaneous loss; E termination",
+      "rationale": "D/E have these separate explicit reproductive-outcome records.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F06.Q02",
+      "caseId": "F06",
+      "choiceId": "b",
+      "expectedMeaning": "Stillbirth",
+      "rationale": "F has an explicit stillbirth outcome.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F06.Q03",
+      "caseId": "F06",
+      "choiceId": "c",
+      "expectedMeaning": "U1 between A and B",
+      "rationale": "U1 alone has supplied divorced termination; U2 does not.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F07.Q01",
+      "caseId": "F07",
+      "choiceId": "c",
+      "expectedMeaning": "Present",
+      "rationale": "FK is present and is distinct from the unknown L observation.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F07.Q02",
+      "caseId": "F07",
+      "choiceId": "a",
+      "expectedMeaning": "Carrier",
+      "rationale": "CK supplies carrier=carrier separately from its absent condition finding.",
+      "criticalMisreadEndpoint": false
+    },
+    {
+      "questionId": "F07.Q03",
+      "caseId": "F07",
+      "choiceId": "a",
+      "expectedMeaning": "A literal supplied molecular annotation",
+      "rationale": "The renderer preserves the supplied molecular-result text and does not perform diagnosis.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F08.Q01",
+      "caseId": "F08",
+      "choiceId": "c",
+      "expectedMeaning": "C\u2192H",
+      "rationale": "C\u2192H is reported; F/G\u2192H are uncertain, scenario-specific assertions.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F08.Q02",
+      "caseId": "F08",
+      "choiceId": "c",
+      "expectedMeaning": "No; they remain separate uncertain candidates",
+      "rationale": "SC1 and SC2 remain separate hypotheses, not simultaneous established parents.",
+      "criticalMisreadEndpoint": true
+    },
+    {
+      "questionId": "F08.Q03",
+      "caseId": "F08",
+      "choiceId": "a",
+      "expectedMeaning": "No; the genetic assertion remains uncertain in SC2",
+      "rationale": "A partnership does not promote an uncertain genetic-parent assertion to reported fact.",
+      "criticalMisreadEndpoint": true
+    }
+  ]
+}

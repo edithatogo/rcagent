@@ -1,0 +1,2671 @@
+{
+  "schemaVersion": 1,
+  "studyId": "pedigree-E3-v1",
+  "cases": [
+    {
+      "id": "E3-01",
+      "templateId": "six-unrelated-founders",
+      "partition": "evaluation",
+      "stratum": "common",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 2
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ]
+        ],
+        "geneticEdges": [],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "present"
+          ],
+          [
+            "SYN",
+            "C",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D",
+            "present"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN",
+            "F",
+            "present"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "No union or genetic edge is supplied."
+    },
+    {
+      "id": "E3-02",
+      "templateId": "five-child-sibship",
+      "partition": "evaluation",
+      "stratum": "common",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "G",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ],
+          [
+            "SYN",
+            "G"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "C",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "D",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "D",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "E",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "E",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "F",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "F",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "G",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "G",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D",
+            "present"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN",
+            "F",
+            "present"
+          ],
+          [
+            "SYN",
+            "G",
+            "absent"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "Seven distinct individuals; complete two-parent slots."
+    },
+    {
+      "id": "E3-03",
+      "templateId": "two-descendant-branches",
+      "partition": "evaluation",
+      "stratum": "common",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "G",
+          "paternalId": "C",
+          "maternalId": "E",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "H",
+          "paternalId": "C",
+          "maternalId": "E",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "I",
+          "paternalId": "F",
+          "maternalId": "D",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "J",
+          "paternalId": "F",
+          "maternalId": "D",
+          "sex": 1,
+          "phenotype": 2
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ],
+          [
+            "SYN",
+            "G"
+          ],
+          [
+            "SYN",
+            "H"
+          ],
+          [
+            "SYN",
+            "I"
+          ],
+          [
+            "SYN",
+            "J"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "C",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "D",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "D",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "C",
+            "G",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "E",
+            "G",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "C",
+            "H",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "E",
+            "H",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "F",
+            "I",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D",
+            "I",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "F",
+            "J",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D",
+            "J",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D",
+            "absent"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN",
+            "F",
+            "absent"
+          ],
+          [
+            "SYN",
+            "G",
+            "present"
+          ],
+          [
+            "SYN",
+            "H",
+            "absent"
+          ],
+          [
+            "SYN",
+            "I",
+            "absent"
+          ],
+          [
+            "SYN",
+            "J",
+            "present"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "Two descendant branches and four grandchildren."
+    },
+    {
+      "id": "E3-04",
+      "templateId": "five-generation-alternating-chain",
+      "partition": "evaluation",
+      "stratum": "common",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "C",
+          "maternalId": "D",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "G",
+          "paternalId": "E",
+          "maternalId": "F",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "H",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "I",
+          "paternalId": "G",
+          "maternalId": "H",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "J",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "K",
+          "paternalId": "I",
+          "maternalId": "J",
+          "sex": 2,
+          "phenotype": 2
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ],
+          [
+            "SYN",
+            "G"
+          ],
+          [
+            "SYN",
+            "H"
+          ],
+          [
+            "SYN",
+            "I"
+          ],
+          [
+            "SYN",
+            "J"
+          ],
+          [
+            "SYN",
+            "K"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "C",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "C",
+            "E",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D",
+            "E",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "E",
+            "G",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "F",
+            "G",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "G",
+            "I",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "H",
+            "I",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "I",
+            "K",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "J",
+            "K",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D",
+            "absent"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN",
+            "F",
+            "absent"
+          ],
+          [
+            "SYN",
+            "G",
+            "absent"
+          ],
+          [
+            "SYN",
+            "H",
+            "absent"
+          ],
+          [
+            "SYN",
+            "I",
+            "absent"
+          ],
+          [
+            "SYN",
+            "J",
+            "absent"
+          ],
+          [
+            "SYN",
+            "K",
+            "present"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "Eleven people and five generations."
+    },
+    {
+      "id": "E3-05",
+      "templateId": "two-independent-components",
+      "partition": "evaluation",
+      "stratum": "common",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN1",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN1",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN1",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN1",
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN2",
+          "individualId": "E",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN2",
+          "individualId": "F",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN2",
+          "individualId": "G",
+          "paternalId": "E",
+          "maternalId": "F",
+          "sex": 1,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN2",
+          "individualId": "H",
+          "paternalId": "E",
+          "maternalId": "F",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN2",
+          "individualId": "I",
+          "paternalId": "E",
+          "maternalId": "F",
+          "sex": 2,
+          "phenotype": 1
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN1",
+            "A"
+          ],
+          [
+            "SYN1",
+            "B"
+          ],
+          [
+            "SYN1",
+            "C"
+          ],
+          [
+            "SYN1",
+            "D"
+          ],
+          [
+            "SYN2",
+            "E"
+          ],
+          [
+            "SYN2",
+            "F"
+          ],
+          [
+            "SYN2",
+            "G"
+          ],
+          [
+            "SYN2",
+            "H"
+          ],
+          [
+            "SYN2",
+            "I"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN1",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN1",
+            "B",
+            "C",
+            "maternal"
+          ],
+          [
+            "SYN1",
+            "A",
+            "D",
+            "paternal"
+          ],
+          [
+            "SYN1",
+            "B",
+            "D",
+            "maternal"
+          ],
+          [
+            "SYN2",
+            "E",
+            "G",
+            "paternal"
+          ],
+          [
+            "SYN2",
+            "F",
+            "G",
+            "maternal"
+          ],
+          [
+            "SYN2",
+            "E",
+            "H",
+            "paternal"
+          ],
+          [
+            "SYN2",
+            "F",
+            "H",
+            "maternal"
+          ],
+          [
+            "SYN2",
+            "E",
+            "I",
+            "paternal"
+          ],
+          [
+            "SYN2",
+            "F",
+            "I",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN1",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN1",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN1",
+            "C",
+            "present"
+          ],
+          [
+            "SYN1",
+            "D",
+            "absent"
+          ],
+          [
+            "SYN2",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN2",
+            "F",
+            "absent"
+          ],
+          [
+            "SYN2",
+            "G",
+            "present"
+          ],
+          [
+            "SYN2",
+            "H",
+            "absent"
+          ],
+          [
+            "SYN2",
+            "I",
+            "absent"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "Unique external person IDs across two named families; no cross-family edge."
+    },
+    {
+      "id": "E3-06",
+      "templateId": "three-sibling-descendant-branches",
+      "partition": "evaluation",
+      "stratum": "common",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "G",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "H",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "I",
+          "paternalId": "C",
+          "maternalId": "F",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "J",
+          "paternalId": "C",
+          "maternalId": "F",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "K",
+          "paternalId": "G",
+          "maternalId": "D",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "L",
+          "paternalId": "E",
+          "maternalId": "H",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "M",
+          "paternalId": "E",
+          "maternalId": "H",
+          "sex": 2,
+          "phenotype": 2
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ],
+          [
+            "SYN",
+            "G"
+          ],
+          [
+            "SYN",
+            "H"
+          ],
+          [
+            "SYN",
+            "I"
+          ],
+          [
+            "SYN",
+            "J"
+          ],
+          [
+            "SYN",
+            "K"
+          ],
+          [
+            "SYN",
+            "L"
+          ],
+          [
+            "SYN",
+            "M"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "C",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "D",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "D",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "E",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "E",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "C",
+            "I",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "F",
+            "I",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "C",
+            "J",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "F",
+            "J",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "G",
+            "K",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D",
+            "K",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "E",
+            "L",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "H",
+            "L",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "E",
+            "M",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "H",
+            "M",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D",
+            "absent"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN",
+            "F",
+            "absent"
+          ],
+          [
+            "SYN",
+            "G",
+            "absent"
+          ],
+          [
+            "SYN",
+            "H",
+            "absent"
+          ],
+          [
+            "SYN",
+            "I",
+            "present"
+          ],
+          [
+            "SYN",
+            "J",
+            "absent"
+          ],
+          [
+            "SYN",
+            "K",
+            "absent"
+          ],
+          [
+            "SYN",
+            "L",
+            "absent"
+          ],
+          [
+            "SYN",
+            "M",
+            "present"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "Thirteen people with three descendant branches."
+    },
+    {
+      "id": "E3-07",
+      "templateId": "single-known-parent-with-unrelated-founder",
+      "partition": "evaluation",
+      "stratum": "boundary",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "A",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "D",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "E",
+            "paternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "present"
+          ],
+          [
+            "SYN",
+            "D",
+            "absent"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "ped_draw documents single-parent combinations as unsupported; retains planned attempt and error, excluded only from common-support denominator."
+    },
+    {
+      "id": "E3-08",
+      "templateId": "unknown-and-negative-finding-sibship",
+      "partition": "evaluation",
+      "stratum": "boundary",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 0
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": -9
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "C",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "D",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "D",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "E",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "E",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "F",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "F",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "unknown"
+          ],
+          [
+            "SYN",
+            "D",
+            "unknown"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN",
+            "F",
+            "present"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "Unknown/missing phenotype must not become an absent assertion. Empty symbols alone are not sufficient evidence of absence."
+    },
+    {
+      "id": "E3-09",
+      "templateId": "three-explicit-parent-pairs",
+      "partition": "evaluation",
+      "stratum": "boundary",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "G",
+          "paternalId": "A",
+          "maternalId": "C",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "H",
+          "paternalId": "A",
+          "maternalId": "D",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "I",
+          "paternalId": "A",
+          "maternalId": "D",
+          "sex": 2,
+          "phenotype": 2
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ],
+          [
+            "SYN",
+            "G"
+          ],
+          [
+            "SYN",
+            "H"
+          ],
+          [
+            "SYN",
+            "I"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "E",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "E",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "F",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "F",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "G",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "C",
+            "G",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "H",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D",
+            "H",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "I",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D",
+            "I",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D",
+            "absent"
+          ],
+          [
+            "SYN",
+            "E",
+            "present"
+          ],
+          [
+            "SYN",
+            "F",
+            "absent"
+          ],
+          [
+            "SYN",
+            "G",
+            "absent"
+          ],
+          [
+            "SYN",
+            "H",
+            "absent"
+          ],
+          [
+            "SYN",
+            "I",
+            "present"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "One person contributes to three genetic parent pairs. Comparator may represent pair junctions without asserting legal unions."
+    },
+    {
+      "id": "E3-10",
+      "templateId": "first-cousin-reunion-with-two-children",
+      "partition": "evaluation",
+      "stratum": "boundary",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "G",
+          "paternalId": "C",
+          "maternalId": "E",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "H",
+          "paternalId": "F",
+          "maternalId": "D",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "I",
+          "paternalId": "G",
+          "maternalId": "H",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "J",
+          "paternalId": "G",
+          "maternalId": "H",
+          "sex": 1,
+          "phenotype": 1
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ],
+          [
+            "SYN",
+            "G"
+          ],
+          [
+            "SYN",
+            "H"
+          ],
+          [
+            "SYN",
+            "I"
+          ],
+          [
+            "SYN",
+            "J"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "C",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "D",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "D",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "C",
+            "G",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "E",
+            "G",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "F",
+            "H",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D",
+            "H",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "G",
+            "I",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "H",
+            "I",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "G",
+            "J",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "H",
+            "J",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D",
+            "absent"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN",
+            "F",
+            "absent"
+          ],
+          [
+            "SYN",
+            "G",
+            "absent"
+          ],
+          [
+            "SYN",
+            "H",
+            "absent"
+          ],
+          [
+            "SYN",
+            "I",
+            "present"
+          ],
+          [
+            "SYN",
+            "J",
+            "absent"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "Consanguineous reconnection is valid, not a directed ancestry cycle; duplicate graphical nodes may refer to one source person."
+    },
+    {
+      "id": "E3-11",
+      "templateId": "nine-child-wide-sibship",
+      "partition": "evaluation",
+      "stratum": "boundary",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "G",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "H",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "I",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "J",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "K",
+          "paternalId": "A",
+          "maternalId": "B",
+          "sex": 1,
+          "phenotype": 1
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A"
+          ],
+          [
+            "SYN",
+            "B"
+          ],
+          [
+            "SYN",
+            "C"
+          ],
+          [
+            "SYN",
+            "D"
+          ],
+          [
+            "SYN",
+            "E"
+          ],
+          [
+            "SYN",
+            "F"
+          ],
+          [
+            "SYN",
+            "G"
+          ],
+          [
+            "SYN",
+            "H"
+          ],
+          [
+            "SYN",
+            "I"
+          ],
+          [
+            "SYN",
+            "J"
+          ],
+          [
+            "SYN",
+            "K"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A",
+            "C",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "C",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "D",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "D",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "E",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "E",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "F",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "F",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "G",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "G",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "H",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "H",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "I",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "I",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "J",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "J",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "A",
+            "K",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B",
+            "K",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D",
+            "present"
+          ],
+          [
+            "SYN",
+            "E",
+            "absent"
+          ],
+          [
+            "SYN",
+            "F",
+            "present"
+          ],
+          [
+            "SYN",
+            "G",
+            "absent"
+          ],
+          [
+            "SYN",
+            "H",
+            "present"
+          ],
+          [
+            "SYN",
+            "I",
+            "absent"
+          ],
+          [
+            "SYN",
+            "J",
+            "present"
+          ],
+          [
+            "SYN",
+            "K",
+            "absent"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "ped_draw documents overlapping/disjoint lines from eight children; include as prespecified stress, not common-task success evidence."
+    },
+    {
+      "id": "E3-12",
+      "templateId": "literal-hyphenated-identifiers",
+      "partition": "evaluation",
+      "stratum": "boundary",
+      "provenance": "Original artificial family authored for this freeze; no person or clinical record",
+      "rows": [
+        {
+          "familyId": "SYN",
+          "individualId": "A-1",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "B-1",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "C-1",
+          "paternalId": "A-1",
+          "maternalId": "B-1",
+          "sex": 1,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "D-1",
+          "paternalId": "0",
+          "maternalId": "0",
+          "sex": 2,
+          "phenotype": 1
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "E-1",
+          "paternalId": "C-1",
+          "maternalId": "D-1",
+          "sex": 2,
+          "phenotype": 2
+        },
+        {
+          "familyId": "SYN",
+          "individualId": "F-1",
+          "paternalId": "C-1",
+          "maternalId": "D-1",
+          "sex": 1,
+          "phenotype": 1
+        }
+      ],
+      "expected": {
+        "persons": [
+          [
+            "SYN",
+            "A-1"
+          ],
+          [
+            "SYN",
+            "B-1"
+          ],
+          [
+            "SYN",
+            "C-1"
+          ],
+          [
+            "SYN",
+            "D-1"
+          ],
+          [
+            "SYN",
+            "E-1"
+          ],
+          [
+            "SYN",
+            "F-1"
+          ]
+        ],
+        "geneticEdges": [
+          [
+            "SYN",
+            "A-1",
+            "C-1",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "B-1",
+            "C-1",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "C-1",
+            "E-1",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D-1",
+            "E-1",
+            "maternal"
+          ],
+          [
+            "SYN",
+            "C-1",
+            "F-1",
+            "paternal"
+          ],
+          [
+            "SYN",
+            "D-1",
+            "F-1",
+            "maternal"
+          ]
+        ],
+        "findings": [
+          [
+            "SYN",
+            "A-1",
+            "absent"
+          ],
+          [
+            "SYN",
+            "B-1",
+            "absent"
+          ],
+          [
+            "SYN",
+            "C-1",
+            "absent"
+          ],
+          [
+            "SYN",
+            "D-1",
+            "absent"
+          ],
+          [
+            "SYN",
+            "E-1",
+            "present"
+          ],
+          [
+            "SYN",
+            "F-1",
+            "absent"
+          ]
+        ]
+      },
+      "prespecifiedNotes": "IDs are literal source identifiers; any renaming must be disclosed. No executable or hostile strings are used."
+    }
+  ],
+  "developmentExclusions": [
+    "pypedigree simple_trio.ped at3254662e3a0e8b05751e736911ad50a76d54848c",
+    "All renamed, reformatted, recoloured or reannotated versions of that exact three-person topology"
+  ],
+  "limitations": [
+    "Purposeful software conformance cases, not random families from a clinical population.",
+    "Hand-authored templates share elementary genealogical motifs; no claim of statistically independent biological families.",
+    "Held-out means never executed before this freeze; no guarantee about pretraining exposure or developer source inspection."
+  ]
+}

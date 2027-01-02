@@ -1,0 +1,140 @@
+{
+  "e4": {
+    "basis": "read retained JSON and recompute denominators; no oracle or package execution",
+    "cases": [
+      {
+        "case": "single_noninbred_founder",
+        "persons": 1,
+        "ordered_cells": 1,
+        "transmission_configurations": 1
+      },
+      {
+        "case": "trio",
+        "persons": 3,
+        "ordered_cells": 9,
+        "transmission_configurations": 4
+      },
+      {
+        "case": "full_siblings",
+        "persons": 4,
+        "ordered_cells": 16,
+        "transmission_configurations": 16
+      },
+      {
+        "case": "half_siblings",
+        "persons": 5,
+        "ordered_cells": 25,
+        "transmission_configurations": 16
+      },
+      {
+        "case": "first_cousin_child",
+        "persons": 9,
+        "ordered_cells": 81,
+        "transmission_configurations": 1024
+      },
+      {
+        "case": "full_sibling_child",
+        "persons": 5,
+        "ordered_cells": 25,
+        "transmission_configurations": 64
+      },
+      {
+        "case": "mz_with_descendants",
+        "persons": 8,
+        "ordered_cells": 64,
+        "transmission_configurations": 64
+      }
+    ],
+    "families": 7,
+    "ordered_cells": 221,
+    "transmission_configurations": 1189,
+    "receipt_cells": 221,
+    "receipt_configurations": 1189,
+    "recorded_maximum_absolute_error": 0,
+    "recorded_absolute_tolerance": 1e-12,
+    "recorded_execution_source": "4f3fce928d781fa1d149ade8c2517d48353d1e0e",
+    "recorded_engine_archive_sha256": "85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e",
+    "installed_file_records": 40,
+    "installed_files_rehashed_this_review": false,
+    "oracle_reports_maintained_comparator_execution": "not_performed_by_this_oracle",
+    "engine_metadata": "\"field\"\t\"value\"\n\"Package\"\t\"kinship2\"\n\"Version\"\t\"1.9.6.2\"\n\"Built\"\t\"R 4.5.0; ; 2027-01-02 07:40:15 UTC; unix\"\n\"LoadedPath\"\t\"/tmp/cm01-b-e4-qualified/engine-library/kinship2\"\n"
+  },
+  "exports": {
+    "basis": "static source/patch inventory; no import, installation or package test",
+    "A_commit": "7495672192d0c0c5fea158e988b7a18858b330bf",
+    "A_export_names": [
+      "validatePedigree",
+      "parsePedigree",
+      "PedigreeSyntaxError",
+      "layoutPedigree",
+      "renderPedigree",
+      "pedigreeDiagram",
+      "createPedigreeDiagram",
+      "registerClinicalDiagrams",
+      "assertStandalonePedigreeSource",
+      "assertStandaloneSvg",
+      "renderStandalonePedigree",
+      "PedigreeInterchangeError",
+      "serializePedigree",
+      "deserializePedigree",
+      "exportPedigree",
+      "importPedigree",
+      "assessPedigreeConformance",
+      "projectPedigreeAnalysis"
+    ],
+    "A_export_count": 18,
+    "proposed_names": [
+      "PEDIGREE_ANALYSIS_PROFILE",
+      "PedigreeAnalysisError",
+      "createKinship2Request",
+      "acceptKinship2Result",
+      "pedigreeInverseLimit",
+      "PEDIGREE_INTERCHANGE_PROFILES",
+      "getPedigreeInterchangeProfile",
+      "exportProfiledPedigree",
+      "importProfiledPedigree",
+      "reconstructPedigreeFromReceipt",
+      "assessGedcomParentageAssertion"
+    ],
+    "proposed_count": 11,
+    "duplicates_with_A": [],
+    "duplicate_proposed_names": [],
+    "proposed_union_count": 29,
+    "B_patch_additions": [
+      "PEDIGREE_NOTATION_PROFILE",
+      "PedigreeConformanceError",
+      "assessPedigreeConformance",
+      "PEDIGREE_ANALYSIS_PROFILE",
+      "PedigreeAnalysisError",
+      "projectPedigreeAnalysis",
+      "createKinship2Request",
+      "acceptKinship2Result",
+      "pedigreeInverseLimit",
+      "PEDIGREE_INTERCHANGE_PROFILES",
+      "getPedigreeInterchangeProfile",
+      "exportProfiledPedigree",
+      "importProfiledPedigree",
+      "reconstructPedigreeFromReceipt",
+      "assessGedcomParentageAssertion"
+    ],
+    "B_additions_omitted_from_minimum_receipt": [
+      "PEDIGREE_NOTATION_PROFILE",
+      "PedigreeConformanceError",
+      "assessPedigreeConformance",
+      "projectPedigreeAnalysis"
+    ],
+    "new_runtime_execution": false,
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "-c",
+      "core.fsmonitor=false",
+      "show",
+      "7495672192d0c0c5fea158e988b7a18858b330bf:packages/mermaid-clinical-diagrams/src/index.mjs"
+    ],
+    "command_exit_code": 0,
+    "A_index_snapshot": "/workspace/scratch/81e2bf711cca/review-contracts/shared-contracts-v1-review/supporting-evidence/A-749-index.mjs.txt",
+    "A_index_sha256": "fb36dfc76c618812c659c4031afd244cbd5e839d3a44bb7afbe2ca8d2ab942a3",
+    "audit_parser_correction": "Read the first root-entrypoint unified hunk line-by-line; replaced an empty extraction caused by a literal escaped separator in the audit-only script."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "scope": "E5 prospective instrument-repair and final native preparation review",
+  "reviewerRole": "Unblinded agent peer reviewer; excluded from all blinded reader observations",
+  "renderSourceRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+  "researchHeadAtReview": "f4e9da8038148e9af2de50a20302ac778c4392cb",
+  "researchInputs": [
+    {
+      "file": "stimulus-transform.mjs",
+      "sha256": "25b038114ae899204d1d10f37d11ee3cf2d82ec6f87a05092cb2edd6e32063df"
+    },
+    {
+      "file": "prepare-assets.mjs",
+      "sha256": "6178c09ba35a284aa055dce5073e5810731fa8c74c002fae145bc8b4b5a13c8e"
+    },
+    {
+      "file": "analyse.py",
+      "sha256": "798f014cf47c1f69399acddd1c366d1ec832f14d7508318ab7296f07cfdcb457"
+    },
+    {
+      "file": "protocol-v2.md",
+      "sha256": "024e42f1962c1683ec7a1542a7df334afe849453ec6a48f7acf135a3b31ba370"
+    },
+    {
+      "file": "instrument-v2.json",
+      "sha256": "07868d7575d571ea79a8830d44f38ae6c26c9b8b1a9414a6f14d33dd68a99980"
+    },
+    {
+      "file": "answer-key-v2.json",
+      "sha256": "b63159bfb7d7de56d247b97034dbad75803f279216b6c8c73286b820e8990b85"
+    },
+    {
+      "file": "allocation-v2.json",
+      "sha256": "492a2eb31af1e8d325242fe44ca1f5d74466cc1afc232e409b1004b178b6f016"
+    },
+    {
+      "file": "reader-prompt.md",
+      "sha256": "e35090d9c166150c82bbc17d6b77fb1334ae480bfe48abbb870a5d94cc48effa"
+    }
+  ],
+  "reviewedPreparation": "/workspace/scratch/2ad9753960bb/pedigree-e5-preparation-v2c",
+  "preparationReceiptSha256": "e813f60f4c97c85bb34bb3ad6133dd3d1ec92780e3e39b9910335e7df4ba23d6",
+  "automatedReview": {
+    "file": "e5-v2c-independent-automated-review.json",
+    "sha256": "3e5ef1703cd4ce1dc795c598a26aa1199cf1e8837e1f5951eaa7794d8cec5ebb",
+    "script": "review-e5-assets.py",
+    "scriptSha256": "e002b33ce3bb7976b853923b94e56c6a72d8ad85e72f4823e2457f31233aebce",
+    "artifactEntriesVerified": 72,
+    "caseCount": 8,
+    "readerCount": 3,
+    "questionsPerReader": 26,
+    "exposuresPerModality": 26,
+    "totalQuestionExposures": 78,
+    "passed": true
+  },
+  "actualVisualInspections": [
+    {
+      "caseId": "F02",
+      "file": "graphical/F02.png",
+      "sha256": "1c27d3eb289db35a099606178f755f952ab864763eaec47ff30e5b4ad4c3cf07",
+      "method": "tools.view_image on final PNG",
+      "observations": "Diagram, person labels, supplied relationship labels and legend are present; no accidental bottom crop, blank output or visible reading-alternative section observed."
+    },
+    {
+      "caseId": "F05",
+      "file": "graphical/F05.png",
+      "sha256": "3a7307e54f1e996e646e6023d667fb3169b4428c595b881b5ba651ce3bf489ec",
+      "method": "tools.view_image on final PNG",
+      "observations": "Diagram, person labels, supplied relationship labels and legend are present; no accidental bottom crop, blank output or visible reading-alternative section observed."
+    },
+    {
+      "caseId": "F08",
+      "file": "graphical/F08.png",
+      "sha256": "9df893946223c723e1666c08cfbbf853042607f3e5ff812feefc4a9e118564c4",
+      "method": "tools.view_image on final PNG",
+      "observations": "Diagram, person labels, supplied relationship labels and legend are present; no accidental bottom crop, blank output or visible reading-alternative section observed."
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "finding": "Native crop was computed using a fresh direct layout rather than actual native measured SVG coordinates.",
+      "disposition": "Closed: code and every actual prepared SVG use original native width and actual first reading-heading y; independent XML comparison confirms all other drawing elements, text and attributes are preserved apart from declared nonvisual metadata removal and background/canvas height."
+    },
+    {
+      "finding": "Reader-level summaries, malformed answer handling and raw-response freeze order were incomplete.",
+      "disposition": "Closed in bounded code review of prospective amendment: raw inputs freeze before source-bearing instrument/key loading; malformed entries are recorded; reader-level counts included. Separate author execution receipts remain authoritative for the scorer tests."
+    }
+  ],
+  "newMaterialFindings": [],
+  "conclusion": "No material preparation-integrity or assignment-isolation finding within the reviewed scope. Ready for coordinator asset-freeze/admission decision. No interpretation score or clinical validity claim is made.",
+  "limitations": [
+    "Reviewer saw instrument sources and reference answers and cannot contribute a blinded response.",
+    "All eight native-to-graphical transforms and hashes were checked automatically; direct visual inspection sampled final F02, F05 and F08 PNGs.",
+    "Delivered reader inventories and prompts restrict each family to its assigned representation. This review does not establish a filesystem access-control sandbox.",
+    "Dense native edge routing and annotation load are retained study characteristics, not altered by preparation; usability remains an evaluation endpoint."
+  ]
+}

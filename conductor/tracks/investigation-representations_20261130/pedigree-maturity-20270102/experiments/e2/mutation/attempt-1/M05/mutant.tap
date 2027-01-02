@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: an aggregate sibling glyph cannot become one analytical individual
+not ok 1 - an aggregate sibling glyph cannot become one analytical individual
+  ---
+  duration_ms: 32.139122
+  type: 'test'
+  location: '/tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M05/isolated-package/test/analysis.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M05/isolated-package/test/analysis.test.mjs:48:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 386.349924

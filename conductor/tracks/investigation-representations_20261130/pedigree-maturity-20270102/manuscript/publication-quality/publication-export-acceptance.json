@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2027-01-02T11:57:49.995359+00:00",
+  "scope": "Final author-review publication exports. Editorial evidence does not close scientific, hosted-CI, author or submission gates.",
+  "baseline_commit": "a5a25bfcbaf8baeefa067979de33f6b45d623039",
+  "scientific_evidence_cutoff_utc": "2027-01-02T09:49:00Z",
+  "source_documents": [
+    {
+      "file": "Manuscript.md",
+      "bytes": 43087,
+      "sha256": "f52b063787704a0f6340c22c2e4a89a1a72eb457aea009798023e9e2c9326a3f"
+    },
+    {
+      "file": "Supplementary_materials.md",
+      "bytes": 47698,
+      "sha256": "27c6eb6a42d2c3766eacc15d37dde49668e6f39abcb685108bb0c5e10fe70690"
+    }
+  ],
+  "final_exports": [
+    {
+      "file": "CM01_Manuscript_2027-01-02.docx",
+      "bytes": 44327,
+      "sha256": "2550173c9b86969e121f359b5be7eac636e037d7cf72350bba98e35ebcb6f4a7"
+    },
+    {
+      "file": "CM01_Supplement_2027-01-02.docx",
+      "bytes": 48747,
+      "sha256": "c74a16d890ca3716c532c6f7e3a8f0460affdf1682136f3e1f42a6aea74851fa"
+    },
+    {
+      "file": "CM01_Manuscript_2027-01-02.pdf",
+      "bytes": 156929,
+      "sha256": "faea6897418fcc1705a3ecc445021a2f51c23014e39cc64a2ea2fd6250ccec10"
+    },
+    {
+      "file": "CM01_Supplement_2027-01-02.pdf",
+      "bytes": 157021,
+      "sha256": "c4dbfa04017aedc523d8b97735b6e4ffeea58351490ac3b0f241e3278325f3e7"
+    }
+  ],
+  "precedence": [
+    "final-export-replay.json preserves the first nine successful export/readability commands; its supplementary DOCX hash is historical after link repair.",
+    "docx-link-repair.json records the three-command hyperlink correction and two deterministic final Word rebuilds.",
+    "publication-validation.json binds the final DOCX files and unchanged final PDFs.",
+    "library-pdf-readback.json keeps Library provenance-enriched PDF hashes separate from the original tested PDF hashes."
+  ],
+  "final_checks": {
+    "source_tables": 14,
+    "source_table_cells": 355,
+    "docx_cells_equal": 355,
+    "pdf_cells_present": 355,
+    "main_pdf_pages": 14,
+    "supplement_pdf_pages": 15,
+    "main_pdf_bookmarks": 36,
+    "supplement_pdf_bookmarks": 28,
+    "all_pdf_fonts_embedded": true,
+    "all_pdf_fonts_have_unicode_maps": true,
+    "off_page_words": 0,
+    "claim_count": 20,
+    "verified_claim_artifact_bindings": 62,
+    "retained_original_bindings": 56,
+    "checklist_rows": 176,
+    "checklist_section_start_locations": 440,
+    "editable_partial_checklist_rows": 0,
+    "main_references_cited": 18,
+    "original_commands_exit_zero": 9,
+    "docx_repair_commands_exit_zero": 3,
+    "final_docx_rebuilds_byte_equal": 2,
+    "unchanged_pdf_rebuilds_byte_equal": 2,
+    "canonical_pdf_textstat_repeats_byte_equal": 2,
+    "native_Word_pagination_tested": false,
+    "PDF_UA_or_PDF_A_certified": false
+  },
+  "negative_results_preserved": true,
+  "no_new_E1_E5_experiments": true,
+  "no_new_production_dependency": true
+}

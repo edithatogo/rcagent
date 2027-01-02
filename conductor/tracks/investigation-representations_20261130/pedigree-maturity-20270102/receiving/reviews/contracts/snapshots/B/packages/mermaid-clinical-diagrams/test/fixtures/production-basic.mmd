@@ -1,0 +1,27 @@
+pedigree-beta
+%% Every example is original synthetic material.
+data synthetic
+id FAMILY_DEMO
+title "Synthetic pedigree"
+accTitle: "Two-generation synthetic family"
+accDescr: "Original synthetic example with explicitly reported genetic relationships."
+source S1 "Synthetic family report"
+source S2 "Synthetic assessment"
+shade "Condition A"
+person A "[Person A]" symbol=square source=S1 life=alive
+person B "[Person B]" symbol=circle source=S1 life=deceased
+person C "[Person C]" symbol=diamond source=S1,S2 birthOrder=1
+person D "[Person D]" symbol=circle source=S1,S2 birthOrder=2
+gender A reported "man" source=S1
+sexAssignedAtBirth A reported "male" source=S1
+gender C unknown source=S1
+sexAssignedAtBirth C not-recorded source=S1
+finding FC C "Condition A" status=present source=S2
+finding FD D "Condition A" status=unknown source=S2
+union U A B certainty=reported source=S1 consanguinity=absent
+parent AC A -> C certainty=reported source=S1 union=U
+parent BC B -> C certainty=reported source=S1 union=U
+parent AD A -> D certainty=reported source=S1 union=U
+parent BD B -> D certainty=reported source=S1 union=U
+proband C
+consultand D

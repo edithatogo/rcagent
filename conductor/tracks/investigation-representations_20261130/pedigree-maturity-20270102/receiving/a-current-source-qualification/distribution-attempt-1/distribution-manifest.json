@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contract": "clinical-pedigree-distribution-v1",
+  "status": "failed",
+  "startedAt": "2027-01-02T09:06:21.346Z",
+  "commands": [
+    {
+      "name": "npm-pack",
+      "executable": "npm",
+      "args": [
+        "pack",
+        "--offline",
+        "--ignore-scripts",
+        "--json",
+        "--pack-destination",
+        "/home/agent/cm01-d/qualification-a-recovery/distribution-attempt-1"
+      ],
+      "cwd": "/home/agent/cm01-d/rcagent/packages/mermaid-clinical-diagrams",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "01-npm-pack.json"
+    },
+    {
+      "name": "consumer-lock",
+      "executable": "npm",
+      "args": [
+        "install",
+        "--package-lock-only",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-fAbKRl",
+      "exitCode": 0,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "02-consumer-lock.json"
+    },
+    {
+      "name": "consumer-install",
+      "executable": "npm",
+      "args": [
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/tmp/pedigree-packed-consumer-fAbKRl",
+      "exitCode": 1,
+      "errorCode": null,
+      "signal": null,
+      "killed": false,
+      "expectedExit": 0,
+      "log": "03-consumer-install.json"
+    }
+  ],
+  "completedAt": "2027-01-02T09:06:31.189Z",
+  "error": "consumer-install; see 03-consumer-install.json. Offline installation requires the cache populated by npm ci --ignore-scripts: PROCESS_EXIT\n\n1 !== 0\n"
+}

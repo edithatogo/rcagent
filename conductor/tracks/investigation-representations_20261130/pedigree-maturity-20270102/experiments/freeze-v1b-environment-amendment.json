@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "previousFreezeCommit": "c9460aacb0306d46e2db9e6acfe191a07e2bfb65",
+  "frozenAt": "2027-01-02T06:49:49.525466+00:00",
+  "reason": "E3 stopped before any comparator executed because /usr/bin/time was absent. The runner now accepts an explicit GNU time executable. Frozen case sets, expected answers, endpoints and repetitions are unchanged. E4 already executed its frozen numerical-only protocol and is not affected.",
+  "changedFiles": {
+    "e3/run-comparison.py": "25b02302d2124d217139b7700e894e5843594b73b4acd31c3559d85e548e3e75",
+    "evidence/e3-v1-environment-failure/receipt.json": "0a910064d3b74710c5225b33b48b8b836f17a14dcbfbeeeaa744205668079d51",
+    "evidence/e3-v1-environment-failure/stderr.txt": "78e15e1576443b081d0b26e04f7d3bb07f586015b910b160bbce6f4d79ae8fdc"
+  },
+  "environmentRepair": {
+    "package": "Debian time 1.9-0.2 amd64",
+    "packageSha256": "10257c6fe888e6578550b1f20705d282dd630b76f8df0c006aec3031fefe5e23",
+    "executableSha256": "efc0d1112e36ec76c14bf7508e287935cf1631d9d0d91fb532802d07aef51cea",
+    "installation": "privately extracted from existing signed Debian snapshot; no root changes or new expenditure",
+    "versionOutput": "time (GNU Time) UNKNOWN\nCopyright (C) 2018 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by David Keppel, David MacKenzie, and Assaf Gordon.\n"
+  },
+  "previousFreezeRetained": [
+    "freeze-v1.json",
+    "freeze-v1a-preflight-amendment.json"
+  ],
+  "failedReceipt": "evidence/e3-v1-environment-failure/receipt.json"
+}

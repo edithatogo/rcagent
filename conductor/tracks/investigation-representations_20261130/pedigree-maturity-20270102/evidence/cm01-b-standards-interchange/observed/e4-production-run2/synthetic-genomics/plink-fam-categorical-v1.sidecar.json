@@ -1,0 +1,952 @@
+{
+  "conversion": {
+    "schemaVersion": "pedigree-conversion-receipt/1",
+    "profile": "plink-fam-categorical-v1",
+    "profileRevision": 1,
+    "sourceSchemaVersion": "0.3.0",
+    "nativeTargetLossless": false,
+    "equality": "canonical-json-value-equality-with-sidecar",
+    "canonicalSource": {
+      "schemaVersion": "0.3.0",
+      "kind": "pedigree",
+      "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+      "dataClassification": "synthetic",
+      "id": "SYNTHETIC_GENOMIC_FAMILY",
+      "title": "[Artificial genomic interchange family]",
+      "sources": [
+        {
+          "id": "SYNTHETIC_SOURCE",
+          "kind": "synthetic-fixture",
+          "label": "[Invented family, assembly, calls and condition; no patient or reference-genome data]"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "SYNTHETIC_CONDITION",
+          "label": "[Artificial condition, not an ontology term]",
+          "sourceRefs": [
+            "SYNTHETIC_SOURCE"
+          ]
+        }
+      ],
+      "persons": [
+        {
+          "id": "PARENT_A",
+          "label": "[PARENT_A]",
+          "displaySymbol": "diamond",
+          "sourceRefs": [
+            "SYNTHETIC_SOURCE"
+          ],
+          "findings": [
+            {
+              "id": "FINDING_PARENT_A",
+              "conditionId": "SYNTHETIC_CONDITION",
+              "label": "[Explicit artificial condition observation]",
+              "status": "absent",
+              "sourceRefs": [
+                "SYNTHETIC_SOURCE"
+              ]
+            }
+          ],
+          "molecularResults": [
+            {
+              "id": "MOLECULAR_PARENT_A",
+              "status": "reported",
+              "label": "[Artificial call, not clinical interpretation]",
+              "gene": "SYNTHETIC_GENE",
+              "variant": "SYNTHETIC-CONTIG:101:A>G,T",
+              "zygosity": "heterozygous",
+              "sourceRefs": [
+                "SYNTHETIC_SOURCE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PARENT_B",
+          "label": "[PARENT_B]",
+          "displaySymbol": "diamond",
+          "sourceRefs": [
+            "SYNTHETIC_SOURCE"
+          ],
+          "findings": [
+            {
+              "id": "FINDING_PARENT_B",
+              "conditionId": "SYNTHETIC_CONDITION",
+              "label": "[Explicit artificial condition observation]",
+              "status": "absent",
+              "sourceRefs": [
+                "SYNTHETIC_SOURCE"
+              ]
+            }
+          ],
+          "molecularResults": [
+            {
+              "id": "MOLECULAR_PARENT_B",
+              "status": "reported",
+              "label": "[Artificial call, not clinical interpretation]",
+              "gene": "SYNTHETIC_GENE",
+              "variant": "SYNTHETIC-CONTIG:101:A>G,T",
+              "zygosity": "heterozygous",
+              "sourceRefs": [
+                "SYNTHETIC_SOURCE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CHILD",
+          "label": "[CHILD]",
+          "displaySymbol": "diamond",
+          "sourceRefs": [
+            "SYNTHETIC_SOURCE"
+          ],
+          "findings": [
+            {
+              "id": "FINDING_CHILD",
+              "conditionId": "SYNTHETIC_CONDITION",
+              "label": "[Explicit artificial condition observation]",
+              "status": "present",
+              "sourceRefs": [
+                "SYNTHETIC_SOURCE"
+              ]
+            }
+          ],
+          "molecularResults": [
+            {
+              "id": "MOLECULAR_CHILD",
+              "status": "reported",
+              "label": "[Artificial call, not clinical interpretation]",
+              "gene": "SYNTHETIC_GENE",
+              "variant": "SYNTHETIC-CONTIG:101:A>G,T",
+              "zygosity": "homozygous",
+              "sourceRefs": [
+                "SYNTHETIC_SOURCE"
+              ]
+            }
+          ]
+        }
+      ],
+      "unions": [],
+      "parentages": [
+        {
+          "id": "ASSERTION_A",
+          "parentId": "PARENT_A",
+          "childId": "CHILD",
+          "kind": "genetic",
+          "role": "paternal",
+          "contribution": "sperm",
+          "certainty": "reported",
+          "sourceRefs": [
+            "SYNTHETIC_SOURCE"
+          ]
+        },
+        {
+          "id": "ASSERTION_B",
+          "parentId": "PARENT_B",
+          "childId": "CHILD",
+          "kind": "genetic",
+          "role": "maternal",
+          "contribution": "oocyte",
+          "certainty": "reported",
+          "sourceRefs": [
+            "SYNTHETIC_SOURCE"
+          ]
+        }
+      ]
+    },
+    "mappings": {
+      "sexByPerson": {
+        "PARENT_A": "male",
+        "PARENT_B": "female",
+        "CHILD": "unknown"
+      },
+      "conditionId": "SYNTHETIC_CONDITION"
+    },
+    "losses": [
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/conditions/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/conditions/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/conditions/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/dataClassification",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/kind",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/notationProfile",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/parentages/0/contribution",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/parentages/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/parentages/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/parentages/1/contribution",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/parentages/1/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/parentages/1/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/displaySymbol",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/findings/0/conditionId",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/findings/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/findings/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/findings/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/molecularResults/0/gene",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/molecularResults/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/molecularResults/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/molecularResults/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/molecularResults/0/status",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/molecularResults/0/variant",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/molecularResults/0/zygosity",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/displaySymbol",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/findings/0/conditionId",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/findings/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/findings/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/findings/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/molecularResults/0/gene",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/molecularResults/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/molecularResults/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/molecularResults/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/molecularResults/0/status",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/molecularResults/0/variant",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/molecularResults/0/zygosity",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/1/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/displaySymbol",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/findings/0/conditionId",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/findings/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/findings/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/findings/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/molecularResults/0/gene",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/molecularResults/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/molecularResults/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/molecularResults/0/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/molecularResults/0/status",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/molecularResults/0/variant",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/molecularResults/0/zygosity",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/persons/2/sourceRefs/0",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/schemaVersion",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/sources/0/id",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/sources/0/kind",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/sources/0/label",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/title",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      },
+      {
+        "code": "FIELD_NOT_REPRESENTED",
+        "path": "/unions",
+        "message": "plink-fam does not retain this canonical source field; preserve the canonical JSON and this loss report."
+      }
+    ]
+  },
+  "genomics": {
+    "profile": "original-synthetic-genomics-example-v1",
+    "dataClassification": "synthetic",
+    "familyId": "SYNTHETIC_GENOMIC_FAMILY",
+    "assembly": {
+      "id": "SYNTHETIC-ASSEMBLY-1",
+      "contig": "SYNTHETIC-CONTIG",
+      "coordinateSystem": "one-based",
+      "sourceRefs": [
+        "SYNTHETIC_SOURCE"
+      ]
+    },
+    "samples": [
+      {
+        "id": "SAMPLE_PARENT_A",
+        "subjectId": "PARENT_A",
+        "familyId": "SYNTHETIC_GENOMIC_FAMILY",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      },
+      {
+        "id": "SAMPLE_PARENT_B",
+        "subjectId": "PARENT_B",
+        "familyId": "SYNTHETIC_GENOMIC_FAMILY",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      },
+      {
+        "id": "SAMPLE_CHILD",
+        "subjectId": "CHILD",
+        "familyId": "SYNTHETIC_GENOMIC_FAMILY",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "VARIANT_1",
+        "assemblyId": "SYNTHETIC-ASSEMBLY-1",
+        "contig": "SYNTHETIC-CONTIG",
+        "position": 101,
+        "reference": "A",
+        "alternatives": [
+          "G",
+          "T"
+        ],
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      }
+    ],
+    "genotypes": [
+      {
+        "id": "CALL_PARENT_A",
+        "subjectId": "PARENT_A",
+        "sampleId": "SAMPLE_PARENT_A",
+        "variantId": "VARIANT_1",
+        "alleles": [
+          "A",
+          "G"
+        ],
+        "phased": false,
+        "ploidy": 2,
+        "molecularResultId": "MOLECULAR_PARENT_A",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      },
+      {
+        "id": "CALL_PARENT_B",
+        "subjectId": "PARENT_B",
+        "sampleId": "SAMPLE_PARENT_B",
+        "variantId": "VARIANT_1",
+        "alleles": [
+          "A",
+          "G"
+        ],
+        "phased": false,
+        "ploidy": 2,
+        "molecularResultId": "MOLECULAR_PARENT_B",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      },
+      {
+        "id": "CALL_CHILD",
+        "subjectId": "CHILD",
+        "sampleId": "SAMPLE_CHILD",
+        "variantId": "VARIANT_1",
+        "alleles": [
+          "G",
+          "G"
+        ],
+        "phased": false,
+        "ploidy": 2,
+        "molecularResultId": "MOLECULAR_CHILD",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      }
+    ],
+    "phenotypes": [
+      {
+        "subjectId": "PARENT_A",
+        "findingId": "FINDING_PARENT_A",
+        "conditionId": "SYNTHETIC_CONDITION",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      },
+      {
+        "subjectId": "PARENT_B",
+        "findingId": "FINDING_PARENT_B",
+        "conditionId": "SYNTHETIC_CONDITION",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      },
+      {
+        "subjectId": "CHILD",
+        "findingId": "FINDING_CHILD",
+        "conditionId": "SYNTHETIC_CONDITION",
+        "sourceRefs": [
+          "SYNTHETIC_SOURCE"
+        ]
+      }
+    ]
+  },
+  "supplementalLosses": [
+    {
+      "path": "/genomics/profile",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/dataClassification",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/familyId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/assembly/id",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/assembly/contig",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/assembly/coordinateSystem",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/assembly/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/0/id",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/0/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/0/familyId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/0/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/1/id",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/1/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/1/familyId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/1/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/2/id",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/2/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/2/familyId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/samples/2/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/variants/0/id",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/variants/0/assemblyId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/variants/0/contig",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/variants/0/position",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/variants/0/reference",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/variants/0/alternatives/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/variants/0/alternatives/1",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/variants/0/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/id",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/sampleId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/variantId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/alleles/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/alleles/1",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/phased",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/ploidy",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/molecularResultId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/0/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/id",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/sampleId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/variantId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/alleles/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/alleles/1",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/phased",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/ploidy",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/molecularResultId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/1/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/id",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/sampleId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/variantId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/alleles/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/alleles/1",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/phased",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/ploidy",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/molecularResultId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/genotypes/2/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/0/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/0/findingId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/0/conditionId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/0/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/1/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/1/findingId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/1/conditionId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/1/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/2/subjectId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/2/findingId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/2/conditionId",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    },
+    {
+      "path": "/genomics/phenotypes/2/sourceRefs/0",
+      "code": "EXTERNAL_SIDECAR_ONLY",
+      "message": "This reduced pedigree format does not carry sample, genotype, assembly or phenotype linkage metadata."
+    }
+  ]
+}

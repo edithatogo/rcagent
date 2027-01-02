@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "Exact frozen publication sources and actual final exports; not human, clinical or full programme acceptance. Original full reports remain at the specified paths inside the publication QA archive.",
+  "source_hashes": {
+    "Manuscript-revised.md": "f52b063787704a0f6340c22c2e4a89a1a72eb457aea009798023e9e2c9326a3f",
+    "Supplementary_materials-revised.md": "27c6eb6a42d2c3766eacc15d37dde49668e6f39abcb685108bb0c5e10fe70690",
+    "Claim_evidence_map.json": "8228b6e3e78e56bb2705d4bbcc3025260d327031d4ba3fe7b14f120f9c080d10"
+  },
+  "roles": [
+    {
+      "name": "Euclid",
+      "class": "agent",
+      "role": "reporting_and_acceptance",
+      "decision": "no_unresolved_editable_partial_rows",
+      "report": "reviews/reporting/reporting-review.md",
+      "sha256": "8a6c90771e2cc0590606427f5bebdcd3028e415588064a29f29c3f8a4808f9d1"
+    },
+    {
+      "name": "Faraday",
+      "class": "agent",
+      "role": "scientific_fidelity_and_evidence_integrity",
+      "decision": "pass_bounded_editorial_fidelity",
+      "report": "reviews/fidelity/final-fidelity-signoff.md",
+      "sha256": "ac20abb61ce514a7f51a51ea2739d721c2f6867523787182ffac6780cca6e8b3"
+    },
+    {
+      "name": "Ramanujan",
+      "class": "agent",
+      "role": "repository_publication_policy_and_safety_privacy",
+      "decision": "pass_bounded_source_and_export_review_including_word_link_repair",
+      "report": "reviews/repository/final-policy-safety-003/final-policy-safety-signoff.md",
+      "sha256": "aff2156bde2924ea0e8fad1d37224e382a0ec9a1da9d7743c06ee54726a5c9fe"
+    }
+  ],
+  "independence_limit": "Separate agent roles do not establish independent model-family errors, human agreement, or blinded study scoring.",
+  "final_derivative_note": "Repository-only CSV line-ending normalization follows these reviews; parsed records match reviewed originals exactly, see csv-normalization-receipt.json.",
+  "author_confirmation_gate": "open",
+  "scientific_acceptance_gate": "open",
+  "hosted_current_head_privacy_gate": "separate",
+  "journal_submission": "not_performed",
+  "clinical_deployment": "not_qualified"
+}

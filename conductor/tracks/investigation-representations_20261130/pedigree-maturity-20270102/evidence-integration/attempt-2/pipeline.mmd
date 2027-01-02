@@ -1,0 +1,12 @@
+flowchart LR
+    Start([Start])
+    Bind["Bind source revisions and rights"]
+    Verify["Verify retained receipts and compatibility"]
+    Propose["Assess documentary proposals without reviewers"]
+    Envelope["Verify canonical attempts and preserve limitations"]
+    Finish([Finish])
+    Start --> Bind
+    Bind --> Verify
+    Verify --> Propose
+    Propose --> Envelope
+    Envelope --> Finish

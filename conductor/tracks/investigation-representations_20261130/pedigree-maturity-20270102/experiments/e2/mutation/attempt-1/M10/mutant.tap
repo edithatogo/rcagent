@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: native supplied measurer changes wrapping and vertical bounds independently
+not ok 1 - native supplied measurer changes wrapping and vertical bounds independently
+  ---
+  duration_ms: 548.046943
+  type: 'test'
+  location: '/tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M10/isolated-package/test/integration.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: 'both native measuring operations must be used'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pedigree-e2-mutation-2ad9753960bb/attempt-1/M10/isolated-package/test/integration.test.mjs:43:12)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4002.296984

@@ -1,0 +1,193 @@
+
+CANDIDATE A
+
+FILE src/index.mjs 
+export { validatePedigree } from './pedigree.mjs';
+export { parsePedigree, PedigreeSyntaxError } from './parser.mjs';
+export { layoutPedigree } from './layout.mjs';
+export { renderPedigree } from './renderer.mjs';
+export { pedigreeDiagram, createPedigreeDiagram, registerClinicalDiagrams } from './integration.mjs';
+export { assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree } from './standalone.mjs';
+export { PedigreeInterchangeError, serializePedigree, deserializePedigree, exportPedigree, importPedigree } from './interchange.mjs';
+export { assessPedigreeConformance } from './conformance.mjs';
+export { projectPedigreeAnalysis } from './analysis.mjs';
+
+
+FILE package.json 
+{
+  "name": "@rcagent/mermaid-clinical-diagrams",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Optional standards-referenced clinical pedigree diagrams for Mermaid",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "schema",
+    "index.d.ts",
+    "contract.json",
+    "README.md",
+    "docs",
+    "examples",
+    "scripts/render.mjs",
+    "distribution-contract.json",
+    "qualification",
+    "scripts/prepare-interpretation-review.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/**/*.mjs' --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=95 --test test/*.test.mjs",
+    "check:types": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext test/types/consumer.mts",
+    "check:implementation": "tsc --ignoreConfig --noEmit --strict --allowJs --checkJs --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext src/*.mjs",
+    "build:browser": "node scripts/browser-build.mjs",
+    "test:browser": "playwright test",
+    "render": "node scripts/render.mjs",
+    "render:examples": "node scripts/render-examples.mjs",
+    "test:contracts": "node --test test/contract.test.mjs",
+    "test:profiles": "node --test test/conformance.test.mjs test/analysis.test.mjs test/public-profiles.test.mjs",
+    "test:package": "node scripts/verify-package.mjs",
+    "review:prepare": "node scripts/prepare-interpretation-review.mjs"
+  },
+  "peerDependencies": {
+    "mermaid": "13.0.0",
+    "@mermaid-js/core": "13.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "mermaid": "13.0.0",
+    "typescript": "7.1.2",
+    "@mermaid-js/core": "13.0.0"
+  },
+  "mermaid": {
+    "plugin": "diagram",
+    "id": "rcagent-pedigree",
+    "formats": [
+      "svg"
+    ],
+    "detector": "./src/detector.mjs",
+    "entry": "./src/integration.mjs",
+    "export": "pedigreeDiagram"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edithatogo/rcagent.git",
+    "directory": "packages/mermaid-clinical-diagrams"
+  },
+  "bugs": {
+    "url": "https://github.com/edithatogo/rcagent/issues/162"
+  }
+}
+
+LINES src/conformance.mjs 150
+LINES src/analysis.mjs 147
+LINES src/interchange.mjs 273
+LINES index.d.ts 216
+LINES test/conformance.test.mjs 198
+LINES test/analysis.test.mjs 191
+
+CANDIDATE B
+
+FILE src/index.mjs 
+export { validatePedigree } from './pedigree.mjs';
+export { parsePedigree, PedigreeSyntaxError } from './parser.mjs';
+export { layoutPedigree } from './layout.mjs';
+export { renderPedigree } from './renderer.mjs';
+export { pedigreeDiagram, createPedigreeDiagram, registerClinicalDiagrams } from './integration.mjs';
+export { assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree } from './standalone.mjs';
+export { PedigreeInterchangeError, serializePedigree, deserializePedigree, exportPedigree, importPedigree } from './interchange.mjs';
+
+
+FILE package.json 
+{
+  "name": "@rcagent/mermaid-clinical-diagrams",
+  "version": "0.3.2",
+  "private": true,
+  "description": "Optional standards-referenced clinical pedigree diagrams for Mermaid",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "schema",
+    "index.d.ts",
+    "contract.json",
+    "README.md",
+    "docs",
+    "examples",
+    "scripts/render.mjs",
+    "distribution-contract.json",
+    "qualification",
+    "scripts/prepare-interpretation-review.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/**/*.mjs' --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=95 --test test/*.test.mjs",
+    "check:types": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --moduleResolution NodeNext test/types/consumer.mts",
+    "build:browser": "node scripts/browser-build.mjs",
+    "test:browser": "playwright test",
+    "render": "node scripts/render.mjs",
+    "render:examples": "node scripts/render-examples.mjs",
+    "test:contracts": "node --test test/contract.test.mjs",
+    "test:package": "node scripts/verify-package.mjs",
+    "review:prepare": "node scripts/prepare-interpretation-review.mjs"
+  },
+  "peerDependencies": {
+    "mermaid": "13.0.0",
+    "@mermaid-js/core": "13.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "mermaid": "13.0.0",
+    "typescript": "7.1.2",
+    "@mermaid-js/core": "13.0.0"
+  },
+  "mermaid": {
+    "plugin": "diagram",
+    "id": "rcagent-pedigree",
+    "formats": [
+      "svg"
+    ],
+    "detector": "./src/detector.mjs",
+    "entry": "./src/integration.mjs",
+    "export": "pedigreeDiagram"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edithatogo/rcagent.git",
+    "directory": "packages/mermaid-clinical-diagrams"
+  },
+  "bugs": {
+    "url": "https://github.com/edithatogo/rcagent/issues/162"
+  }
+}
+
+LINES src/conformance.mjs 135
+LINES src/analysis.mjs 142
+LINES src/interchange.mjs 228
+LINES src/interchange-profiles.mjs 198
+LINES index.d.ts 146
+LINES test/conformance.test.mjs 151
+LINES test/analysis.test.mjs 101

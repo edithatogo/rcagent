@@ -1,0 +1,81 @@
+{
+  "record_type": "read_only_historical_evidence_reconciliation",
+  "local_source_revision": "21d19dd9bed30e2a89f09c41786cf41c7e2513dd",
+  "source_branch": "research/pedigree-comparators-20270102",
+  "remote_publication_verified": false,
+  "files": [
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence-manifest.json",
+      "git_revision": "21d19dd9bed30e2a89f09c41786cf41c7e2513dd",
+      "bytes": 6011,
+      "sha256": "8342285b059b551d4f4bf59c6e80cbce4e6a4eff635e95d961038306474584f7"
+    },
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-composite-receipt.json",
+      "git_revision": "21d19dd9bed30e2a89f09c41786cf41c7e2513dd",
+      "bytes": 206664,
+      "sha256": "40232ad9e7e9936c32847c5a26068e413c56d27a47c98ad196b57fe3562a545c"
+    },
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-case-table.csv",
+      "git_revision": "21d19dd9bed30e2a89f09c41786cf41c7e2513dd",
+      "bytes": 3172,
+      "sha256": "bf4141c321191a8e692fe09afef6c003b99b5d21aeb603bd12f803abddf54df7"
+    },
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/RESULTS.md",
+      "git_revision": "21d19dd9bed30e2a89f09c41786cf41c7e2513dd",
+      "bytes": 11154,
+      "sha256": "49555137b79b9fa95df7fb5474f8cb1436fafcbb80519aebc8b45f9da575b932"
+    },
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e3/corpus.json",
+      "git_revision": "21d19dd9bed30e2a89f09c41786cf41c7e2513dd",
+      "bytes": 52244,
+      "sha256": "8c451e6e8d63106bc6cf32b31c4ab2428a82286fdaa22e85cd3a42682091d394"
+    },
+    {
+      "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/freeze-e5-content-v2c-raster-command-receipts.json",
+      "git_revision": "21d19dd9bed30e2a89f09c41786cf41c7e2513dd",
+      "bytes": 1193,
+      "sha256": "9fe814e5e64d1e7afe47c51220092136d4feb9155747d43d8970734c6a10d3bd"
+    }
+  ],
+  "new_comparator_invocations": 0,
+  "new_model_invocations": 0,
+  "historical_e3": {
+    "tools": [
+      "rcagent",
+      "pypedigree",
+      "ped_draw"
+    ],
+    "family_templates": 12,
+    "common_templates": 6,
+    "boundary_templates": 6,
+    "case_tool_slots": 36,
+    "primary_attempts": 108,
+    "scope": "source assertions and limited asymmetric graphical checks; full rendered-edge/status equivalence not established",
+    "rcagent": {
+      "common_pass": 6,
+      "boundary_pass": 6
+    },
+    "pypedigree": {
+      "common_pass": 6,
+      "boundary_pass": 6,
+      "initial_scoring_failure_preserved": true
+    },
+    "ped_draw": {
+      "common_pass": 6,
+      "boundary_pass": 2,
+      "boundary_fail": 3,
+      "boundary_execution_error": 1
+    }
+  },
+  "historical_e5": {
+    "state": "prepared_not_admitted",
+    "reader_submissions_in_reviewed_freeze": 0,
+    "new_reader_run_started": false,
+    "cross_corpus_topology_audit": "not_found_in_reviewed_freeze; coordinator verification required"
+  },
+  "disposition": "Preserve original receipts and source identities; no transfer to new integrated candidate or expanded priority-tool comparison."
+}

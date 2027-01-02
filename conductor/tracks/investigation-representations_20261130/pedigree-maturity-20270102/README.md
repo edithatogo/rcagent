@@ -122,3 +122,15 @@ Three role-specific agent reviews are preserved in [reviews](reviews/disposition
 with explicit correction dispositions. The [registration validation](registration-validation.json)
 covers metadata, requirement ownership, links and admitted-asset integrity. These
 checks do not close production or study milestones.
+
+
+## Current D receiving — 2 January 2027
+
+The [D receiving record](receiving/D-receiving-20270102.md) and [machine state](receiving/d-reconciliation.json) reconcile live #386/#383, A–C candidates, preserved historical evidence and one [manuscript](manuscript/Manuscript.md) with its [supplement](manuscript/Supplementary_materials.md). The programme/protocol above remain the original registration; their historical `not_run_by_registration` fields do not erase later bounded observations. Conversely, the later receipts do not close unexecuted prospective requirements. Shared contracts, adapter reuse and distinct merge/release/submission/deployment states are explicit receiving records.
+
+The later compatibility candidate and release transition are recorded in [shared-contracts-v2.md](receiving/shared-contracts-v2.md), [incoming-pr397-audit.json](receiving/incoming-pr397-audit.json) and [live-release-20270102.json](receiving/live-release-20270102.json). The current D branch stages evidence only; incoming production remains in draft #397 and all C preparation is preserved.
+
+
+## Publication reporting and prose review — 2 January 2027
+
+The [publication-quality review](manuscript/publication-quality/README.md) records the same manuscript and supplement after reporting-checklist mapping, prose revision, executed textstat and verified Word/PDF exports. The [176-row crosswalk](manuscript/Reporting_checklists.md) distinguishes reported items, limits, unavailable information and author confirmations; zero editable partial rows is not a scientific-acceptance claim. [The separate receiving update](receiving/publication-review-20270102.json) preserves the scientific cutoff, later live observations and separate merge, release, submission and clinical states. Original registration and negative evidence remain unchanged.

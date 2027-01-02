@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "acceptance",
+  "reviewer": "Bounded agent-panel reviewer; ChatGPT; exact model revision unavailable",
+  "decision": "ready_for_hosted_verification",
+  "baseline_connector_publication_commit": "a4fead0ce3b6c7227cde170bc63556c2e74507f5",
+  "baseline_commit_basis": "User instruction and proposal.json; commit provenance was not independently inspected.",
+  "workflow_path": ".github/workflows/quality.yml",
+  "inspected_evidence": [
+    {
+      "path": "/home/agent/cm01-d/publication-ci-20270102/quality-before.yml",
+      "sha256": "55b4201187019b553115dffa97106e267439e30918e284726c830d7f7368558e"
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-ci-20270102/quality-after.yml",
+      "sha256": "43d9a81bfeef026da8bad09e1073228044c87e8d84b35de8135f5bbe68c81eab"
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-ci-20270102/proposal.json",
+      "sha256": "2f39fc22007d9b0542afb4046f7ed390867f70ac7fc90f7cbdc7481db3b00c03"
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-ci-20270102/windows-a4fead0.log",
+      "sha256": "9296a81d62a877acb8d2786d61b791957f3034082744084f9f1e0e3413a0162a"
+    },
+    {
+      "path": "/home/agent/cm01-d/rcagent/AGENTS.md",
+      "sha256": "cfcb62ee87d7444ce84035acd27be0e2211d4c56584f7a34d9ac09e65125c01b"
+    },
+    {
+      "path": "/home/agent/cm01-d/rcagent/conductor/decisions/20260830-001-legacy-agent-review.md",
+      "sha256": "75252765ff7e27244e33015fd0568db3ad147e824b8ca90b99a19fba4acf94d2"
+    }
+  ],
+  "findings": [
+    {
+      "check": "exact_change_and_identity",
+      "status": "pass",
+      "evidence": "Computed SHA256 values match the user and proposal. The sole diff inserts quality-after.yml lines 37-40; removing those four lines reproduces quality-before.yml byte-for-byte. Installed YAML parser confirms equivalent structure after removing the added step."
+    },
+    {
+      "check": "windows_only_and_pre_checkout_order",
+      "status": "pass",
+      "evidence": "quality-after.yml:37-44: first validate step is guarded by runner.os == 'Windows' and runs git config --global core.longpaths true immediately before the original pinned checkout. No error suppression is added."
+    },
+    {
+      "check": "unchanged_validation_matrix_and_gates",
+      "status": "pass",
+      "evidence": "Full-file byte and YAML comparisons preserve every original command, condition, permission, dependency and action pin. Matrix remains ubuntu-latest/macos-latest/windows-latest on Python 3.15.2 plus Ubuntu on 3.14. Strict validation, coverage input completeness and 90% floor, publication artifact verification, mutation/profile gates and required-quality dependencies are unchanged."
+    },
+    {
+      "check": "baseline_failure_and_preservation",
+      "status": "pass",
+      "evidence": "windows-a4fead0.log:35-36,115,121-125 records the Windows validation job checking out pull/395/merge (4660029ee203f4a33cc10ca81fc74fa64d62bfe4), failing with Filename too long and Git exit 128, then cleaning up before validation. The proposed workflow-only insertion requires no archived evidence path changes."
+    }
+  ],
+  "blocking_findings": [],
+  "disagreement": "Other panel decisions were not inspected; no panel agreement is asserted.",
+  "abstention": false,
+  "scope": {
+    "review": "Static acceptance of the four-line checkout repair using only the four named evidence files and stated AGENTS/decision.",
+    "performed": "Read-only inspection, SHA256, byte diff and YAML structure comparison; wrote only the specified decision file.",
+    "not_performed": "Production/manuscript/experimental edits, Git operations, external messages, downloads, dependency installation, scientific runs or CI execution.",
+    "publication_authority": "Readiness recommendation only; publication/release authority is unchanged."
+  },
+  "supported_configuration_basis": {
+    "source": "https://gitforwindows.org/faq",
+    "status": "User-supplied prior verification of core.longpaths support; not fetched in this bounded review."
+  },
+  "unexecuted_windows_limit": {
+    "fixed_workflow_executed": false,
+    "ci_success_claimed": false,
+    "limitation": "No execution receipt exists in the supplied evidence for the fix. Static acceptance does not establish repaired hosted checkout, downstream Windows tool path compatibility or CI success.",
+    "required_next_evidence": "Hosted verification of the exact reviewed workflow hash: Windows configuration step and checkout succeed, unchanged validation executes, and all existing required matrix/gates pass."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "review_id": "CM01-final-policy-safety-003",
+  "verified_at_utc": "2027-01-02T11:49:40.513236+00:00",
+  "command": "python3 -B /home/agent/cm01-d/publication-review-20270102/reviews/repository/final-policy-safety-003/verify_canonical_readability.py",
+  "script_sha256": "a8bde81e4f0049eff1611b75a46f31cd7566f68e93e526192a74aa922afc06c9",
+  "retained_failed_attempt": "final-bundle-verification.json",
+  "failure_resolution": "The unchanged runner checks corpora/cmudict without a trailing slash. The isolated ZIP-only review directory failed that lookup. Existing extracted corpus files were verified against the frozen ZIP and supplied through NLTK_DATA; no installation, download or runner change.",
+  "dictionary_source_commit": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+  "dictionary_zip_sha256": "d07cca47fd72ad32ea9d8ad1219f85301eeaf4568f8b6b73747506a71fb5afd6",
+  "extracted_corpus_members": [
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/nltk-data/corpora/cmudict/cmudict",
+      "zip_member": "cmudict/cmudict",
+      "bytes": 3820830,
+      "sha256": "cad209c39eb87677d64e93d97f8eed10b7e6f9bdd42de8e7ca8efc8e17d62e8a",
+      "matches_frozen_zip_member": true
+    },
+    {
+      "path": "/home/agent/cm01-d/publication-review-20270102/nltk-data/corpora/cmudict/README",
+      "zip_member": "cmudict/README",
+      "bytes": 3808,
+      "sha256": "b0556be7a2b12bea6a667277b75864f802dd4854480657ce298c62e6897e766b",
+      "matches_frozen_zip_member": true
+    }
+  ],
+  "canonical_runner_sha256": "bda5b2098ba5889a1fdb65661df00e5ef48b14a99b2308b66c68aea637ee1a2c",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/sources/repository-standards-adapter-pin/publishing/arxiv/scripts/audit_readability.py",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/final-policy-safety-003/frozen/assets/CM01_Manuscript_2027-01-02.pdf",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/final-policy-safety-003/observations/canonical-readability-retry/CM01_Manuscript_2027-01-02-pdf-textstat.json"
+      ],
+      "exit_code": 0,
+      "stdout": "readability evidence: pass (5645 words, 417 sentences)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/sources/repository-standards-adapter-pin/publishing/arxiv/scripts/audit_readability.py",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/final-policy-safety-003/frozen/assets/CM01_Supplement_2027-01-02.pdf",
+        "/home/agent/cm01-d/publication-review-20270102/reviews/repository/final-policy-safety-003/observations/canonical-readability-retry/CM01_Supplement_2027-01-02-pdf-textstat.json"
+      ],
+      "exit_code": 0,
+      "stdout": "readability evidence: pass (5811 words, 395 sentences)\n",
+      "stderr": ""
+    }
+  ],
+  "results": [
+    {
+      "pdf": "CM01_Manuscript_2027-01-02.pdf",
+      "pdf_sha256": "faea6897418fcc1705a3ecc445021a2f51c23014e39cc64a2ea2fd6250ccec10",
+      "supplied_json_sha256": "cd9bdc903876de4f0e14242515776b6074c712d51b4f39441bcc84b543f9ef9c",
+      "independent_json_sha256": "cd9bdc903876de4f0e14242515776b6074c712d51b4f39441bcc84b543f9ef9c",
+      "independent_matches_supplied_byte_for_byte": true,
+      "report": {
+        "counts": {
+          "characters": 37712,
+          "difficult_words": 1258,
+          "polysyllable_words": 1703,
+          "sentences": 417,
+          "syllables": 11604,
+          "words": 5645
+        },
+        "interpretation": "Editorial evidence; no automatic acceptance threshold.",
+        "language": "en_US",
+        "metrics": {
+          "automated_readability_index": 16.517,
+          "coleman_liau_index": 19.2125,
+          "dale_chall_readability_score": 14.2631,
+          "flesch_kincaid_grade": 13.9459,
+          "flesch_reading_ease": 19.1889,
+          "gunning_fog": 16.9082,
+          "linsear_write_formula": 8.1111,
+          "reading_time_seconds": 553.9893,
+          "smog_index": 14.6738,
+          "text_standard": "13th and 14th grade"
+        },
+        "schema_version": "arxiv-paper-template.readability.v1",
+        "source": "CM01_Manuscript_2027-01-02.pdf",
+        "status": "review_only",
+        "textstat_version": "0.7.13",
+        "warnings": []
+      }
+    },
+    {
+      "pdf": "CM01_Supplement_2027-01-02.pdf",
+      "pdf_sha256": "c4dbfa04017aedc523d8b97735b6e4ffeea58351490ac3b0f241e3278325f3e7",
+      "supplied_json_sha256": "27c03965ba2aa185a47012181a37096a0b0c566c3a5bac2f6fe680e65535012a",
+      "independent_json_sha256": "27c03965ba2aa185a47012181a37096a0b0c566c3a5bac2f6fe680e65535012a",
+      "independent_matches_supplied_byte_for_byte": true,
+      "report": {
+        "counts": {
+          "characters": 40945,
+          "difficult_words": 1415,
+          "polysyllable_words": 1739,
+          "sentences": 395,
+          "syllables": 12076,
+          "words": 5811
+        },
+        "interpretation": "Editorial evidence; no automatic acceptance threshold.",
+        "language": "en_US",
+        "metrics": {
+          "automated_readability_index": 18.8804,
+          "coleman_liau_index": 21.3856,
+          "dale_chall_readability_score": 14.5559,
+          "flesch_kincaid_grade": 14.6693,
+          "flesch_reading_ease": 16.0933,
+          "gunning_fog": 17.3662,
+          "linsear_write_formula": 8.5556,
+          "reading_time_seconds": 601.482,
+          "smog_index": 15.1157,
+          "text_standard": "14th and 15th grade"
+        },
+        "schema_version": "arxiv-paper-template.readability.v1",
+        "source": "CM01_Supplement_2027-01-02.pdf",
+        "status": "review_only",
+        "textstat_version": "0.7.13",
+        "warnings": []
+      }
+    }
+  ],
+  "exit_code": 0,
+  "scope": "Descriptive canonical-PDF en_US evidence. No publication-quality threshold, scientific rerun or author/clinical approval."
+}

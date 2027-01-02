@@ -1,0 +1,62 @@
+✔ analytical projection preserves exact IDs, source relations and independent topological order (30.83202ms)
+✔ unions, shapes and sex cannot invent parent roles or parentage (6.927086ms)
+✔ analytical modelling assumptions and loss acknowledgement are mandatory (14.01414ms)
+✔ non-genetic and mitochondrial assertions never enter an autosomal inheritance graph (3.053873ms)
+✔ uncertain base parents and embryo contributors require a different analytical profile (0.708927ms)
+✖ a hypothesis must be selected or excluded explicitly and retains source uncertainty (1.770749ms)
+✖ the analytical loss ledger retains unspecified roles and unmapped external sex (0.99288ms)
+✔ unknown-parent slots remain unrepresented and distinguish recorded from missing source (1.164166ms)
+✔ conflicting, omitted or invented mapped slots are rejected (10.073236ms)
+✔ consanguineous reconnection is supported when ancestry is explicit (6.155896ms)
+✔ directed cycles are rejected by the canonical validator before analysis (0.564932ms)
+✔ monozygotic groups and caller sex mappings are preserved, never computed (7.433932ms)
+✔ mono-zygotic siblings cannot silently use discordant parents (7.585007ms)
+✔ permutations leave rows and parent identities invariant (3.460899ms)
+✔ clinical analytical output requires export admission, never validate-only permission (2.29457ms)
+✔ unsupported analytical options and matrix/image inverses fail explicitly (1.608137ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 381.936228
+
+✖ failing tests:
+
+test at test/analysis.test.mjs:68:1
+✖ a hypothesis must be selected or excluded explicitly and retains source uncertainty (1.770749ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at fails (file:///workspace/scratch/2ad9753960bb/rcagent-standards/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:12:52)
+      at TestContext.<anonymous> (file:///workspace/scratch/2ad9753960bb/rcagent-standards/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:73:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/analysis.test.mjs:85:1
+✖ the analytical loss ledger retains unspecified roles and unmapped external sex (0.99288ms)
+  AssertionError [ERR_ASSERTION]: A caller-selected role must not erase source ambiguity
+      at TestContext.<anonymous> (file:///workspace/scratch/2ad9753960bb/rcagent-standards/packages/mermaid-clinical-diagrams/test/analysis.test.mjs:89:38)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

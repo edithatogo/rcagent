@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2027-01-02T07:01:59.212041+00:00",
+  "candidateRevision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+  "previousFreezeCommit": "fb32fbb",
+  "reason": "Independent integration review found aggregate groupCount identities could be admitted as one analytical person. Candidate now hard-rejects known and unspecified aggregates. Original5daeb2e successful observations remain retained, but do not close the final candidate.",
+  "method": "Repeat unchanged six projection fixtures,30genomic identity checks,48supported numerical checks and inverse witness; add two prespecified aggregate rejection fixtures before running them.",
+  "files": {
+    "e4/projection-inputs-v2.json": "596b8e611cf47e3b8c3c2f3f7781ae907a278a734a11f25b3d46449894da8eac",
+    "e4/prepare-projection.mjs": "03e606bf5cfe645f3e58b0f2e7eef63f280392c2b27b5b355af6e8f4ca60173d",
+    "e4/corpus.json": "3f0b662d00129edd4ea1468a9bafa7b3d8c4c19056da95e7d37f2040627cecad",
+    "e4/genomic-identity-fixture.json": "46dbfed51c8a00016294825e2cb9561da7d53906521c40ec356eb29adc4baea5",
+    "e4/run-numerical.py": "3f15f974ab2ce762175e956b15e0c49ba636c32b642f117099ffd306f2ed339c",
+    "e4/run-kinship.R": "2418a18eea6d7912ecf5818e857cad50ecf7d5c5fbf8fc17f08a7a9ea31ccbb7",
+    "e4/analyse-inverse.py": "aa672e0882dcade607e033a8b06f0f55eaf4fb1c138b35612cd1269df1650def"
+  },
+  "expectedOriginalOutcomeChanges": [],
+  "expectedNewRejections": [
+    "E4-R01:UNSUPPORTED_AGGREGATE_IDENTITY",
+    "E4-R02:UNSUPPORTED_AGGREGATE_IDENTITY"
+  ],
+  "originalInputRetained": "e4/projection-inputs.json",
+  "earlierEvidence": "pedigree-projection-v1 and pedigree-projected-numerical-v1 (packaged in evidence)"
+}

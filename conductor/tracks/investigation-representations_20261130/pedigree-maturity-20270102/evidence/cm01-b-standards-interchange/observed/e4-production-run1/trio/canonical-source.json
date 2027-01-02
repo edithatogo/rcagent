@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "0.3.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "FAMILY_trio",
+  "title": "[Original synthetic numerical family]",
+  "sources": [
+    {
+      "id": "ORACLE_SOURCE",
+      "kind": "synthetic-fixture",
+      "label": "[Explicit synthetic analytical inputs]"
+    }
+  ],
+  "persons": [
+    {
+      "id": "A",
+      "label": "[A]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "B",
+      "label": "[B]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "C",
+      "label": "[C]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    }
+  ],
+  "unions": [],
+  "parentages": [
+    {
+      "id": "EDGE_C_0",
+      "kind": "genetic",
+      "parentId": "A",
+      "childId": "C",
+      "role": "paternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    },
+    {
+      "id": "EDGE_C_1",
+      "kind": "genetic",
+      "parentId": "B",
+      "childId": "C",
+      "role": "maternal",
+      "certainty": "reported",
+      "sourceRefs": [
+        "ORACLE_SOURCE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+pedigree-beta
+data synthetic
+id REVIEW_UNCERTAINTY_AND_ROLES
+title "[Original synthetic review] Uncertainty and roles"
+accTitle "Original synthetic interpretation case: Uncertainty and roles"
+source S "[Original synthetic review source]"
+person A "[Person A]" symbol=circle source=S
+person B "[Person B]" symbol=square source=S
+person C "[Person C]" symbol=diamond source=S
+person D "[Person D]" symbol=diamond source=S
+union U A B certainty=reported source=S
+parent AC A -> C certainty=uncertain union=U source=S
+parent UC ? -> C certainty=unknown source=S
+parent AD A -> D certainty=reported union=U source=S
+parent UD ? -> D certainty=unknown source=S
+proband C
+consultand A

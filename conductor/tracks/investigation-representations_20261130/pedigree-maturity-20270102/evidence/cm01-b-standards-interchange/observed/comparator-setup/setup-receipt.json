@@ -1,0 +1,206 @@
+{
+  "scope": "Isolated scratch-only numerical comparator; no repository/system installation or production modification",
+  "task_date": "2027-01-02 Australia/Brisbane",
+  "system_privileges_used": false,
+  "r_runtime": {
+    "version": "4.5.0",
+    "debian_package": "4.5.0-3",
+    "path": "/workspace/scratch/4bd8fc3bd56e/runtime/r/usr/bin/R",
+    "scoped_environment": {
+      "R_LIBS_SITE": "/workspace/scratch/4bd8fc3bd56e/runtime/r/usr/lib/R/site-library",
+      "R_LIBS_USER": "/workspace/scratch/4bd8fc3bd56e/runtime/r-library"
+    },
+    "configuration_relocation_log": "relocation.json"
+  },
+  "apt_packages": [
+    {
+      "filename": "r-base-core_4.5.0-3_amd64.deb",
+      "package": "r-base-core",
+      "version": "4.5.0-3",
+      "architecture": "amd64",
+      "sha256": "6c529a906d2a26cf78e6c24eaa96e0bbd061b032e6c824f9a61e5f313353b155",
+      "matches_signed_apt_metadata": true
+    },
+    {
+      "filename": "r-cran-evaluate_1.0.3-1_all.deb",
+      "package": "r-cran-evaluate",
+      "version": "1.0.3-1",
+      "architecture": "all",
+      "sha256": "505282101359bab4a3e7442889142d25239a3dfb68a36c150827ecd2956a92dc",
+      "matches_signed_apt_metadata": true
+    },
+    {
+      "filename": "r-cran-highr_0.11+dfsg-1_all.deb",
+      "package": "r-cran-highr",
+      "version": "0.11+dfsg-1",
+      "architecture": "all",
+      "sha256": "5dc7bb704be3992eaf28d1b1c6a4731f61fa77d09b1cbe8f91f714e86b6b45ca",
+      "matches_signed_apt_metadata": true
+    },
+    {
+      "filename": "r-cran-knitr_1.50+dfsg-1_all.deb",
+      "package": "r-cran-knitr",
+      "version": "1.50+dfsg-1",
+      "architecture": "all",
+      "sha256": "7817b20efbfda16e16268621733d2872859f35e379107d43cacfab69272ef63f",
+      "matches_signed_apt_metadata": true
+    },
+    {
+      "filename": "r-cran-lattice_0.22-7-1_amd64.deb",
+      "package": "r-cran-lattice",
+      "version": "0.22-7-1",
+      "architecture": "amd64",
+      "sha256": "b57195af7ac9f98958c4283b04be47828290bc4bef7c81384abd0e675ec51938",
+      "matches_signed_apt_metadata": true
+    },
+    {
+      "filename": "r-cran-matrix_1.7-3-1_amd64.deb",
+      "package": "r-cran-matrix",
+      "version": "1.7-3-1",
+      "architecture": "amd64",
+      "sha256": "f7718c610b8c97b3b678f1186bfe08be40abd08e7541b4293d0ed5054bf004f6",
+      "matches_signed_apt_metadata": true
+    },
+    {
+      "filename": "r-cran-quadprog_1.5-8-1+b1_amd64.deb",
+      "package": "r-cran-quadprog",
+      "version": "1.5-8-1+b1",
+      "architecture": "amd64",
+      "sha256": "318186fabfee86e3b83bcd43f2a5654f7a3a0f59a5df25947665f558dff0b866",
+      "matches_signed_apt_metadata": true
+    },
+    {
+      "filename": "r-cran-xfun_0.51+dfsg-1_amd64.deb",
+      "package": "r-cran-xfun",
+      "version": "0.51+dfsg-1",
+      "architecture": "amd64",
+      "sha256": "43ce948a45cb398bbf60c1213841a5c59b4fe29b5cb689b9ab64ad7e06b25ce0",
+      "matches_signed_apt_metadata": true
+    },
+    {
+      "filename": "r-cran-yaml_2.3.10-1_amd64.deb",
+      "package": "r-cran-yaml",
+      "version": "2.3.10-1",
+      "architecture": "amd64",
+      "sha256": "fb36d37382dd890c5b1ed88d144d61d47f973684208cb8af9b33a1b02e43bca4",
+      "matches_signed_apt_metadata": true
+    }
+  ],
+  "signed_metadata_directory": "/workspace/scratch/4bd8fc3bd56e/runtime/apt/lists",
+  "programme_git_source": {
+    "repository": "https://github.com/mayoverse/kinship2.git",
+    "commit": "4fd94a14fd334a375788974d8cee6e5b86c923fb",
+    "tree": "39aa28c489c1d102fe385cce6e8d5ed152853a8c",
+    "version": "1.9.7 development",
+    "unmodified": true,
+    "installation_result": "failed",
+    "failure_file": "R/alignped4.R",
+    "failure_line": 139,
+    "failure": "Unquoted message(Solve QP ended with a warning) is an R parse error; retained unchanged.",
+    "log": "kinship2-install.log",
+    "underlying_install_exit_code": null,
+    "shell_exit_code": 0,
+    "exit_code_note": "Original shell ended with cat; installation failure established by retained ERROR/remove output, not that shell exit code."
+  },
+  "released_comparator": {
+    "version": "1.9.6.2",
+    "source": "https://cran.r-project.org/src/contrib/kinship2_1.9.6.2.tar.gz",
+    "sha256": "85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e",
+    "bytes": 496124,
+    "license": "GPL-2.0-or-later",
+    "installation_result": "passed",
+    "install_exit_code": 0,
+    "source_modified": false,
+    "log": "kinship2-cran-install.log"
+  },
+  "executed_commands": [
+    {
+      "command": "dpkg-deb -x PACKAGE runtime/r (nine packages in apt_packages)",
+      "status": "passed"
+    },
+    {
+      "command": "Relocate extracted /etc/R configuration symlinks and R/share paths only inside runtime/r",
+      "status": "passed",
+      "details": "relocation.json"
+    },
+    {
+      "command": "GIT_SSL_CAINFO=$SSL_CERT_FILE git clone --filter=blob:none --no-checkout https://github.com/mayoverse/kinship2.git runtime/kinship2-source",
+      "exit_code": 0,
+      "log": "kinship2-clone.log"
+    },
+    {
+      "command": "GIT_SSL_CAINFO=$SSL_CERT_FILE git -C runtime/kinship2-source checkout --detach 4fd94a14fd334a375788974d8cee6e5b86c923fb",
+      "exit_code": 0,
+      "log": "kinship2-checkout.log"
+    },
+    {
+      "command": "Scoped R --vanilla --slave smoke test; Matrix, quadprog and lattice load; knitr initially absent",
+      "exit_code": 0,
+      "log": "r-smoke.log"
+    },
+    {
+      "command": "apt-get with scratch apt lists/cache download r-cran-knitr/evaluate/highr/xfun/yaml without explicit CA",
+      "exit_code": 130,
+      "status": "interrupted_after_repeated_ignored_fetches_no_downloaded_bytes",
+      "log": "knitr-dependency-download.log"
+    },
+    {
+      "command": "apt-get with scratch apt lists/cache -o Acquire::https::CaInfo=$SSL_CERT_FILE -o Acquire::Retries=0 -o Acquire::https::Timeout=15 download r-cran-knitr=1.50+dfsg-1 r-cran-evaluate=1.0.3-1 r-cran-highr=0.11+dfsg-1 r-cran-xfun=0.51+dfsg-1 r-cran-yaml=2.3.10-1",
+      "exit_code": 0,
+      "log": "knitr-dependency-download-cabundle.log"
+    },
+    {
+      "command": "Scoped R CMD INSTALL --no-docs --library=runtime/r-library runtime/kinship2-source",
+      "status": "failed",
+      "log": "kinship2-install.log"
+    },
+    {
+      "command": "apt-cache with scratch lists show r-cran-kinship2",
+      "exit_code": 100,
+      "status": "no_package_found"
+    },
+    {
+      "command": "Python urllib.request.urlopen(https://cran.r-project.org/src/contrib/kinship2_1.9.6.2.tar.gz) with SSL_CERT_FILE trust bundle",
+      "exit_code": 0,
+      "status": "496124_bytes_downloaded"
+    },
+    {
+      "command": "Scoped R CMD INSTALL --no-docs --library=runtime/r-library runtime/kinship2_1.9.6.2.tar.gz",
+      "exit_code": 0,
+      "log": "kinship2-cran-install.log"
+    },
+    {
+      "command": "python3 run_kinship2_oracles.py --output runtime/kinship2-oracles-run1",
+      "exit_code": 0,
+      "receipt": "../kinship2-oracles-run1/receipt.json"
+    }
+  ],
+  "warnings": [
+    "apt warns it cannot read system /etc/apt/apt.conf.d/80-applied-apt-retries; downloads and signed metadata hash matches succeeded without permission changes.",
+    "Initial direct ldd on extracted exec/R reported libR.so not found until the relocated R wrapper supplied its scoped library path.",
+    "The numerical scope uses R runtime dependencies; Debian documentation/browser assets for knitr/highr were not provisioned or qualified.",
+    "Comparator CRAN release differs from failed programme Git development pin; it is not presented as execution of that pin."
+  ],
+  "qualification": {
+    "cases": 7,
+    "matrix_cells": 221,
+    "max_absolute_error": 0,
+    "failures": 0,
+    "missing": 0,
+    "warnings_in_numerical_execution": 0,
+    "holdout": false,
+    "production_adapter_execution": false
+  },
+  "evidence_files": {
+    "cran-DESCRIPTION.txt": "885ee115b787a9e8e1fb4cce4e76a04ae31e9da2c5515362fdf7040a3913dfd6",
+    "installed-versions.log": "5960f0c3f07dd5a76b6db02dee099a8c94ce6f75bd66e1c911b8ef9aff2bf02c",
+    "kinship2-checkout.log": "f7d7a6a07294869c5ac7b6ea7ea3e8cb03ce17ff859544ae77ab406868bdd706",
+    "kinship2-clone.log": "b57baaa1a03fb59bff2730676a30158aa3e116ba301864ec5cc6134183c1ba5c",
+    "kinship2-cran-install.log": "d01df42b4c27720832df818a3ba790719e34540fc74341d907700573839694fd",
+    "kinship2-install.log": "4f662d2be7434c6613c4d22ad6a3e74a215a5461303f3cf48797371319a1caa1",
+    "knitr-dependency-download-cabundle.log": "a9994e85169429434acfec39d45eb992a140fef1b820376a25c35e4f728d372d",
+    "knitr-dependency-download.log": "de46f10880856b2900b873d5804641aa660c5fa9bbdbd94f5f6c18a66ad49eaf",
+    "r-smoke.log": "cf214d05dbed1c09d6a706b4da110203b881bb91f6a545d405097bba3f334ccc",
+    "relocation.json": "c7885f5d602564e38ea90881f26cefcd3d81e4dd9a23ae41440738b67c1b1afd"
+  }
+}

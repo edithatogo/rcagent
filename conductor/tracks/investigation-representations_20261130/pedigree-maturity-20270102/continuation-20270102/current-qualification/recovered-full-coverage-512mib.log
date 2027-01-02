@@ -1,0 +1,4024 @@
+TAP version 13
+# Subtest: clinical validation is denied by default and does not relabel the record
+ok 1 - clinical validation is denied by default and does not relabel the record
+  ---
+  duration_ms: 8.353676
+  type: 'test'
+  ...
+# Subtest: default denial covers text parse
+ok 2 - default denial covers text parse
+  ---
+  duration_ms: 15.917346
+  type: 'test'
+  ...
+# Subtest: default denial covers layout
+ok 3 - default denial covers layout
+  ---
+  duration_ms: 6.356387
+  type: 'test'
+  ...
+# Subtest: default denial covers direct SVG render
+ok 4 - default denial covers direct SVG render
+  ---
+  duration_ms: 0.615081
+  type: 'test'
+  ...
+# Subtest: default denial covers standalone source
+ok 5 - default denial covers standalone source
+  ---
+  duration_ms: 37.889615
+  type: 'test'
+  ...
+# Subtest: default denial covers canonical JSON serialisation
+ok 6 - default denial covers canonical JSON serialisation
+  ---
+  duration_ms: 0.997415
+  type: 'test'
+  ...
+# Subtest: default denial covers canonical JSON deserialisation
+ok 7 - default denial covers canonical JSON deserialisation
+  ---
+  duration_ms: 0.394151
+  type: 'test'
+  ...
+# Subtest: default denial covers reduced export
+ok 8 - default denial covers reduced export
+  ---
+  duration_ms: 6.718666
+  type: 'test'
+  ...
+# Subtest: default denial covers reduced import
+ok 9 - default denial covers reduced import
+  ---
+  duration_ms: 10.411412
+  type: 'test'
+  ...
+# Subtest: default denial covers native plugin layout
+ok 10 - default denial covers native plugin layout
+  ---
+  duration_ms: 1.121495
+  type: 'test'
+  ...
+# Subtest: default denial covers native writer
+ok 11 - default denial covers native writer
+  ---
+  duration_ms: 3.462686
+  type: 'test'
+  ...
+# Subtest: default denial covers native plugin renderer
+ok 12 - default denial covers native plugin renderer
+  ---
+  duration_ms: 1.661266
+  type: 'test'
+  ...
+# Subtest: default native parser yields a failed parse model for a clinical declaration
+ok 13 - default native parser yields a failed parse model for a clinical declaration
+  ---
+  duration_ms: 2.966207
+  type: 'test'
+  ...
+# Subtest: invalid clinical model never reaches the admission policy: direct SVG render
+ok 14 - invalid clinical model never reaches the admission policy: direct SVG render
+  ---
+  duration_ms: 34.598407
+  type: 'test'
+  ...
+# Subtest: invalid clinical model never reaches the admission policy: native writer
+ok 15 - invalid clinical model never reaches the admission policy: native writer
+  ---
+  duration_ms: 3.798011
+  type: 'test'
+  ...
+# Subtest: invalid clinical model never reaches the admission policy: native plugin renderer
+ok 16 - invalid clinical model never reaches the admission policy: native plugin renderer
+  ---
+  duration_ms: 8.340642
+  type: 'test'
+  ...
+# Subtest: standalone denies clinical source before touching the host instance
+ok 17 - standalone denies clinical source before touching the host instance
+  ---
+  duration_ms: 2.40257
+  type: 'test'
+  ...
+# Subtest: host admission requires literal synchronous true: false
+ok 18 - host admission requires literal synchronous true: false
+  ---
+  duration_ms: 1.424589
+  type: 'test'
+  ...
+# Subtest: host admission requires literal synchronous true: undefined
+ok 19 - host admission requires literal synchronous true: undefined
+  ---
+  duration_ms: 1.17339
+  type: 'test'
+  ...
+# Subtest: host admission requires literal synchronous true: number
+ok 20 - host admission requires literal synchronous true: number
+  ---
+  duration_ms: 1.2565
+  type: 'test'
+  ...
+# Subtest: host admission requires literal synchronous true: string
+ok 21 - host admission requires literal synchronous true: string
+  ---
+  duration_ms: 0.213069
+  type: 'test'
+  ...
+# Subtest: host admission requires literal synchronous true: object
+ok 22 - host admission requires literal synchronous true: object
+  ---
+  duration_ms: 1.759904
+  type: 'test'
+  ...
+# Subtest: host admission requires literal synchronous true: resolved Promise
+ok 23 - host admission requires literal synchronous true: resolved Promise
+  ---
+  duration_ms: 0.71819
+  type: 'test'
+  ...
+# Subtest: host admission requires literal synchronous true: rejected Promise
+ok 24 - host admission requires literal synchronous true: rejected Promise
+  ---
+  duration_ms: 1.31138
+  type: 'test'
+  ...
+# Subtest: host admission requires literal synchronous true: thrown error
+ok 25 - host admission requires literal synchronous true: thrown error
+  ---
+  duration_ms: 0.40707
+  type: 'test'
+  ...
+# Subtest: host policy rejects incomplete identity: authority missing
+ok 26 - host policy rejects incomplete identity: authority missing
+  ---
+  duration_ms: 0.557017
+  type: 'test'
+  ...
+# Subtest: host policy rejects incomplete identity: authority empty
+ok 27 - host policy rejects incomplete identity: authority empty
+  ---
+  duration_ms: 0.599889
+  type: 'test'
+  ...
+# Subtest: host policy rejects incomplete identity: purpose missing
+ok 28 - host policy rejects incomplete identity: purpose missing
+  ---
+  duration_ms: 0.236623
+  type: 'test'
+  ...
+# Subtest: host policy rejects incomplete identity: purpose empty
+ok 29 - host policy rejects incomplete identity: purpose empty
+  ---
+  duration_ms: 0.597966
+  type: 'test'
+  ...
+# Subtest: host policy rejects incomplete identity: authority too long
+ok 30 - host policy rejects incomplete identity: authority too long
+  ---
+  duration_ms: 0.583635
+  type: 'test'
+  ...
+# Subtest: host policy rejects incomplete identity: purpose control character
+ok 31 - host policy rejects incomplete identity: purpose control character
+  ---
+  duration_ms: 0.327635
+  type: 'test'
+  ...
+# Subtest: host policy rejects incomplete identity: callback missing
+ok 32 - host policy rejects incomplete identity: callback missing
+  ---
+  duration_ms: 0.350568
+  type: 'test'
+  ...
+# Subtest: host policy rejects incomplete identity: callback not a function
+ok 33 - host policy rejects incomplete identity: callback not a function
+  ---
+  duration_ms: 0.220329
+  type: 'test'
+  ...
+# Subtest: the authorisation callback receives a deeply frozen source copy and frozen operation context
+ok 34 - the authorisation callback receives a deeply frozen source copy and frozen operation context
+  ---
+  duration_ms: 1.704514
+  type: 'test'
+  ...
+# Subtest: a policy limited to parsing cannot authorise rendering or export
+ok 35 - a policy limited to parsing cannot authorise rendering or export
+  ---
+  duration_ms: 3.117866
+  type: 'test'
+  ...
+# Subtest: admitted direct APIs preserve clinical classification and report actual operations
+ok 36 - admitted direct APIs preserve clinical classification and report actual operations
+  ---
+  duration_ms: 478.947932
+  type: 'test'
+  ...
+# Subtest: actual native Mermaid and standalone rendering require the registered and caller admission policy
+ok 37 - actual native Mermaid and standalone rendering require the registered and caller admission policy
+  ---
+  duration_ms: 287.709824
+  type: 'test'
+  ...
+# Subtest: synthetic fixtures do not acquire clinical classification or require a policy
+ok 38 - synthetic fixtures do not acquire clinical classification or require a policy
+  ---
+  duration_ms: 1.500454
+  type: 'test'
+  ...
+# Subtest: unsupported operations and oversized admission snapshots fail before callback execution
+ok 39 - unsupported operations and oversized admission snapshots fail before callback execution
+  ---
+  duration_ms: 9.787841
+  type: 'test'
+  ...
+# Subtest: the supplied CLI never admits a clinical declaration and leaves no output
+ok 40 - the supplied CLI never admits a clinical declaration and leaves no output
+  ---
+  duration_ms: 561.573478
+  type: 'test'
+  ...
+# Subtest: analytical projection needs explicit assumptions and source admission
+ok 41 - analytical projection needs explicit assumptions and source admission
+  ---
+  duration_ms: 44.938739
+  type: 'test'
+  ...
+# Subtest: only explicit nuclear genetic assertions enter the DAG and canonical source stays intact
+ok 42 - only explicit nuclear genetic assertions enter the DAG and canonical source stays intact
+  ---
+  duration_ms: 20.744638
+  type: 'test'
+  ...
+# Subtest: uncertainty, missing parent, unsupported contribution and aggregate identities abstain
+ok 43 - uncertainty, missing parent, unsupported contribution and aggregate identities abstain
+  ---
+  duration_ms: 12.136586
+  type: 'test'
+  ...
+# Subtest: hypothesis selection is explicit, conditional and source preserving
+ok 44 - hypothesis selection is explicit, conditional and source preserving
+  ---
+  duration_ms: 10.620307
+  type: 'test'
+  ...
+# Subtest: directed cycles fail, while consanguineous reconnection remains valid
+ok 45 - directed cycles fail, while consanguineous reconnection remains valid
+  ---
+  duration_ms: 5.258346
+  type: 'test'
+  ...
+# Subtest: explicit MZ sharing is preserved and unknown zygosity is never DZ
+ok 46 - explicit MZ sharing is preserved and unknown zygosity is never DZ
+  ---
+  duration_ms: 6.138524
+  type: 'test'
+  ...
+# Subtest: kinship2 restrictions never invent parental slots or sex
+ok 47 - kinship2 restrictions never invent parental slots or sex
+  ---
+  duration_ms: 11.736162
+  type: 'test'
+  ...
+# Subtest: engine results align by identity and retain estimand/convention limitations
+ok 48 - engine results align by identity and retain estimand/convention limitations
+  ---
+  duration_ms: 59.401195
+  type: 'test'
+  ...
+# Subtest: matrix/image/genotype inverse is explicitly non-identifiable
+ok 49 - matrix/image/genotype inverse is explicitly non-identifiable
+  ---
+  duration_ms: 0.577582
+  type: 'test'
+  ...
+# Subtest: independent review: matrix is bound to the requested graph and scenario
+ok 50 - independent review: matrix is bound to the requested graph and scenario
+  ---
+  duration_ms: 10.656323
+  type: 'test'
+  ...
+# Subtest: independent review: MZ founders cannot also be unrelated model founders
+ok 51 - independent review: MZ founders cannot also be unrelated model founders
+  ---
+  duration_ms: 12.712815
+  type: 'test'
+  ...
+# Subtest: independent review: explicit malformed engine mappings are not absent mappings
+ok 52 - independent review: explicit malformed engine mappings are not absent mappings
+  ---
+  duration_ms: 22.392944
+  type: 'test'
+  ...
+# Subtest: independent review: supplied falsy hypotheses are invalid selections
+ok 53 - independent review: supplied falsy hypotheses are invalid selections
+  ---
+  duration_ms: 147.034126
+  type: 'test'
+  ...
+# Subtest: analytical projection preserves exact IDs, source relations and independent topological order
+ok 54 - analytical projection preserves exact IDs, source relations and independent topological order
+  ---
+  duration_ms: 21.692407
+  type: 'test'
+  ...
+# Subtest: unions, shapes and sex cannot invent parent roles or parentage
+ok 55 - unions, shapes and sex cannot invent parent roles or parentage
+  ---
+  duration_ms: 3.274772
+  type: 'test'
+  ...
+# Subtest: an aggregate sibling glyph cannot become one analytical individual
+ok 56 - an aggregate sibling glyph cannot become one analytical individual
+  ---
+  duration_ms: 3.884512
+  type: 'test'
+  ...
+# Subtest: analytical modelling assumptions and loss acknowledgement are mandatory
+ok 57 - analytical modelling assumptions and loss acknowledgement are mandatory
+  ---
+  duration_ms: 3.549486
+  type: 'test'
+  ...
+# Subtest: non-genetic and mitochondrial assertions never enter an autosomal inheritance graph
+ok 58 - non-genetic and mitochondrial assertions never enter an autosomal inheritance graph
+  ---
+  duration_ms: 1.426633
+  type: 'test'
+  ...
+# Subtest: uncertain base parents and embryo contributors require a different analytical profile
+ok 59 - uncertain base parents and embryo contributors require a different analytical profile
+  ---
+  duration_ms: 1.203266
+  type: 'test'
+  ...
+# Subtest: a hypothesis must be selected or excluded explicitly and retains source uncertainty
+ok 60 - a hypothesis must be selected or excluded explicitly and retains source uncertainty
+  ---
+  duration_ms: 3.303245
+  type: 'test'
+  ...
+# Subtest: the analytical loss ledger retains unspecified roles and unmapped external sex
+ok 61 - the analytical loss ledger retains unspecified roles and unmapped external sex
+  ---
+  duration_ms: 4.453491
+  type: 'test'
+  ...
+# Subtest: unknown-parent slots remain unrepresented and distinguish recorded from missing source
+ok 62 - unknown-parent slots remain unrepresented and distinguish recorded from missing source
+  ---
+  duration_ms: 5.482453
+  type: 'test'
+  ...
+# Subtest: conflicting, omitted or invented mapped slots are rejected
+ok 63 - conflicting, omitted or invented mapped slots are rejected
+  ---
+  duration_ms: 8.386246
+  type: 'test'
+  ...
+# Subtest: consanguineous reconnection is supported when ancestry is explicit
+ok 64 - consanguineous reconnection is supported when ancestry is explicit
+  ---
+  duration_ms: 3.874217
+  type: 'test'
+  ...
+# Subtest: directed cycles are rejected by the canonical validator before analysis
+ok 65 - directed cycles are rejected by the canonical validator before analysis
+  ---
+  duration_ms: 1.140742
+  type: 'test'
+  ...
+# Subtest: monozygotic groups and caller sex mappings are preserved, never computed
+ok 66 - monozygotic groups and caller sex mappings are preserved, never computed
+  ---
+  duration_ms: 7.672048
+  type: 'test'
+  ...
+# Subtest: mono-zygotic siblings cannot silently use discordant parents
+ok 67 - mono-zygotic siblings cannot silently use discordant parents
+  ---
+  duration_ms: 1.325971
+  type: 'test'
+  ...
+# Subtest: mixed births preserve each disjoint monozygotic subgroup and its identity
+ok 68 - mixed births preserve each disjoint monozygotic subgroup and its identity
+  ---
+  duration_ms: 3.30663
+  type: 'test'
+  ...
+# Subtest: permutations leave rows and parent identities invariant
+ok 69 - permutations leave rows and parent identities invariant
+  ---
+  duration_ms: 2.305389
+  type: 'test'
+  ...
+# Subtest: clinical analytical output requires export admission, never validate-only permission
+ok 70 - clinical analytical output requires export admission, never validate-only permission
+  ---
+  duration_ms: 2.963332
+  type: 'test'
+  ...
+# Subtest: unsupported analytical options and matrix/image inverses fail explicitly
+ok 71 - unsupported analytical options and matrix/image inverses fail explicitly
+  ---
+  duration_ms: 1.450198
+  type: 'test'
+  ...
+# Subtest: N01 woman/circle versus square preserves contradictory identity
+ok 72 - N01 woman/circle versus square preserves contradictory identity
+  ---
+  duration_ms: 40.429084
+  type: 'test'
+  ...
+# Subtest: N01 unknown and unmapped literal gender never infer identity
+ok 73 - N01 unknown and unmapped literal gender never infer identity
+  ---
+  duration_ms: 10.852768
+  type: 'test'
+  ...
+# Subtest: N03 selected proband affectedness and N04 consultand are independent
+ok 74 - N03 selected proband affectedness and N04 consultand are independent
+  ---
+  duration_ms: 27.155942
+  type: 'test'
+  ...
+# Subtest: N05 absence, unknown, uncertainty and unrecorded remain distinguishable
+ok 75 - N05 absence, unknown, uncertainty and unrecorded remain distinguishable
+  ---
+  duration_ms: 6.976629
+  type: 'test'
+  ...
+# Subtest: N06 carrier state cannot certify its rendered pattern
+ok 76 - N06 carrier state cannot certify its rendered pattern
+  ---
+  duration_ms: 0.96713
+  type: 'test'
+  ...
+# Subtest: N07 G requires explicit carrier status; N08 donation is explicit
+ok 77 - N07 G requires explicit carrier status; N08 donation is explicit
+  ---
+  duration_ms: 3.858112
+  type: 'test'
+  ...
+# Subtest: N09-N12 retain typed relations, hypotheses, MZ membership and outcomes
+ok 78 - N09-N12 retain typed relations, hypotheses, MZ membership and outcomes
+  ---
+  duration_ms: 22.889724
+  type: 'test'
+  ...
+# Subtest: N13-N14 seven-state exact-profile diagnostic contract
+ok 79 - N13-N14 seven-state exact-profile diagnostic contract
+  ---
+  duration_ms: 14.788268
+  type: 'test'
+  ...
+# Subtest: invalid inputs/options fail before diagnostics disclose source
+ok 80 - invalid inputs/options fail before diagnostics disclose source
+  ---
+  duration_ms: 8.305124
+  type: 'test'
+  ...
+# Subtest: independent source inventory binds each notation rule to its owner and locator
+ok 81 - independent source inventory binds each notation rule to its owner and locator
+  ---
+  duration_ms: 25.034321
+  type: 'test'
+  ...
+# Subtest: reproductive diagnostics retain uncertainty and marker eligibility independently
+ok 82 - reproductive diagnostics retain uncertainty and marker eligibility independently
+  ---
+  duration_ms: 4.041128
+  type: 'test'
+  ...
+# Subtest: PED-CONTRACT-001: declarationAcceptance
+    # Subtest: rejects missing acceptance
+    ok 1 - rejects missing acceptance
+      ---
+      duration_ms: 3.656059
+      type: 'test'
+      ...
+    # Subtest: rejects empty requirements
+    ok 2 - rejects empty requirements
+      ---
+      duration_ms: 0.959297
+      type: 'test'
+      ...
+    # Subtest: rejects missing requirement
+    ok 3 - rejects missing requirement
+      ---
+      duration_ms: 0.815404
+      type: 'test'
+      ...
+    # Subtest: rejects duplicate requirement
+    ok 4 - rejects duplicate requirement
+      ---
+      duration_ms: 0.682748
+      type: 'test'
+      ...
+    # Subtest: rejects unbound requirement
+    ok 5 - rejects unbound requirement
+      ---
+      duration_ms: 1.359928
+      type: 'test'
+      ...
+    # Subtest: rejects empty acceptance oracle
+    ok 6 - rejects empty acceptance oracle
+      ---
+      duration_ms: 0.380382
+      type: 'test'
+      ...
+    # Subtest: rejects missing capability owner
+    ok 7 - rejects missing capability owner
+      ---
+      duration_ms: 0.525476
+      type: 'test'
+      ...
+    # Subtest: rejects duplicate capability owner
+    ok 8 - rejects duplicate capability owner
+      ---
+      duration_ms: 0.926618
+      type: 'test'
+      ...
+    # Subtest: rejects unknown capability binding
+    ok 9 - rejects unknown capability binding
+      ---
+      duration_ms: 0.516002
+      type: 'test'
+      ...
+    # Subtest: rejects wrong capability owner
+    ok 10 - rejects wrong capability owner
+      ---
+      duration_ms: 0.46005
+      type: 'test'
+      ...
+    # Subtest: rejects declaration promoted to behavioral proof
+    ok 11 - rejects declaration promoted to behavioral proof
+      ---
+      duration_ms: 0.551895
+      type: 'test'
+      ...
+    # Subtest: rejects missing capability
+    ok 12 - rejects missing capability
+      ---
+      duration_ms: 0.599085
+      type: 'test'
+      ...
+    # Subtest: rejects unknown capability
+    ok 13 - rejects unknown capability
+      ---
+      duration_ms: 1.108197
+      type: 'test'
+      ...
+    # Subtest: rejects unsupported state: clinical_calculation
+    ok 14 - rejects unsupported state: clinical_calculation
+      ---
+      duration_ms: 1.199682
+      type: 'test'
+      ...
+    # Subtest: rejects unsupported state: clinical_qualification
+    ok 15 - rejects unsupported state: clinical_qualification
+      ---
+      duration_ms: 0.773813
+      type: 'test'
+      ...
+    # Subtest: rejects unsupported state: release
+    ok 16 - rejects unsupported state: release
+      ---
+      duration_ms: 0.327524
+      type: 'test'
+      ...
+    # Subtest: rejects unsupported state: actual_clinical_data_use
+    ok 17 - rejects unsupported state: actual_clinical_data_use
+      ---
+      duration_ms: 0.631302
+      type: 'test'
+      ...
+    # Subtest: rejects unsupported state: standards_profile_qualification
+    ok 18 - rejects unsupported state: standards_profile_qualification
+      ---
+      duration_ms: 0.532125
+      type: 'test'
+      ...
+    # Subtest: rejects canonical version drift
+    ok 19 - rejects canonical version drift
+      ---
+      duration_ms: 0.524534
+      type: 'test'
+      ...
+    # Subtest: rejects implementation version drift
+    ok 20 - rejects implementation version drift
+      ---
+      duration_ms: 0.669018
+      type: 'test'
+      ...
+    # Subtest: rejects missing companion contract
+    ok 21 - rejects missing companion contract
+      ---
+      duration_ms: 0.380722
+      type: 'test'
+      ...
+    # Subtest: rejects review preparation promoted to clinical proof
+    ok 22 - rejects review preparation promoted to clinical proof
+      ---
+      duration_ms: 0.466129
+      type: 'test'
+      ...
+    # Subtest: rejects dropped legacy support
+    ok 23 - rejects dropped legacy support
+      ---
+      duration_ms: 0.777288
+      type: 'test'
+      ...
+    # Subtest: rejects unsupported input profile
+    ok 24 - rejects unsupported input profile
+      ---
+      duration_ms: 0.436965
+      type: 'test'
+      ...
+    # Subtest: rejects mutable v12 declaration
+    ok 25 - rejects mutable v12 declaration
+      ---
+      duration_ms: 0.607978
+      type: 'test'
+      ...
+    # Subtest: rejects Node claims browser qualification
+    ok 26 - rejects Node claims browser qualification
+      ---
+      duration_ms: 0.194117
+      type: 'test'
+      ...
+    # Subtest: rejects Node claims standards qualification
+    ok 27 - rejects Node claims standards qualification
+      ---
+      duration_ms: 0.164343
+      type: 'test'
+      ...
+    # Subtest: rejects Node claims clinical qualification
+    ok 28 - rejects Node claims clinical qualification
+      ---
+      duration_ms: 0.145535
+      type: 'test'
+      ...
+    # Subtest: rejects dropped browser gate
+    ok 29 - rejects dropped browser gate
+      ---
+      duration_ms: 0.235278
+      type: 'test'
+      ...
+    # Subtest: rejects wrong acceptance path
+    ok 30 - rejects wrong acceptance path
+      ---
+      duration_ms: 1.19183
+      type: 'test'
+      ...
+    # Subtest: rejects out-of-package module path
+    ok 31 - rejects out-of-package module path
+      ---
+      duration_ms: 0.499718
+      type: 'test'
+      ...
+    # Subtest: rejects wrong fixture path
+    ok 32 - rejects wrong fixture path
+      ---
+      duration_ms: 0.432488
+      type: 'test'
+      ...
+    # Subtest: rejects missing export
+    ok 33 - rejects missing export
+      ---
+      duration_ms: 3.524255
+      type: 'test'
+      ...
+    # Subtest: rejects unaccepted export
+    ok 34 - rejects unaccepted export
+      ---
+      duration_ms: 2.844691
+      type: 'test'
+      ...
+    # Subtest: rejects wrong public entry
+    ok 35 - rejects wrong public entry
+      ---
+      duration_ms: 2.62782
+      type: 'test'
+      ...
+    # Subtest: rejects lockfile root drift
+    ok 36 - rejects lockfile root drift
+      ---
+      duration_ms: 4.037983
+      type: 'test'
+      ...
+    # Subtest: rejects lockfile package drift
+    ok 37 - rejects lockfile package drift
+      ---
+      duration_ms: 1.962979
+      type: 'test'
+      ...
+    # Subtest: rejects unimplemented schema version
+    ok 38 - rejects unimplemented schema version
+      ---
+      duration_ms: 2.209513
+      type: 'test'
+      ...
+    # Subtest: rejects runtime mismatch
+    ok 39 - rejects runtime mismatch
+      ---
+      duration_ms: 1.235514
+      type: 'test'
+      ...
+    # Subtest: rejects npm publication guard removed
+    ok 40 - rejects npm publication guard removed
+      ---
+      duration_ms: 1.818336
+      type: 'test'
+      ...
+    # Subtest: rejects missing module file
+    ok 41 - rejects missing module file
+      ---
+      duration_ms: 3.489994
+      type: 'test'
+      ...
+    # Subtest: rejects missing dedicated test file
+    ok 42 - rejects missing dedicated test file
+      ---
+      duration_ms: 4.8423
+      type: 'test'
+      ...
+    # Subtest: rejects nonexecuting command
+    ok 43 - rejects nonexecuting command
+      ---
+      duration_ms: 4.654874
+      type: 'test'
+      ...
+    # Subtest: rejects nonexecuting distribution command
+    ok 44 - rejects nonexecuting distribution command
+      ---
+      duration_ms: 2.449667
+      type: 'test'
+      ...
+    # Subtest: rejects missing companion contract file
+    ok 45 - rejects missing companion contract file
+      ---
+      duration_ms: 6.281637
+      type: 'test'
+      ...
+    # Subtest: rejects duplicate handler
+    ok 46 - rejects duplicate handler
+      ---
+      duration_ms: 1.989288
+      type: 'test'
+      ...
+    # Subtest: rejects absent handler
+    ok 47 - rejects absent handler
+      ---
+      duration_ms: 0.385339
+      type: 'test'
+      ...
+    # Subtest: rejects orphan handler
+    ok 48 - rejects orphan handler
+      ---
+      duration_ms: 3.261757
+      type: 'test'
+      ...
+    # Subtest: rejects noncallable handler
+    ok 49 - rejects noncallable handler
+      ---
+      duration_ms: 1.060886
+      type: 'test'
+      ...
+    1..49
+ok 83 - PED-CONTRACT-001: declarationAcceptance
+  ---
+  duration_ms: 97.181044
+  type: 'test'
+  ...
+# Subtest: PED-MODEL-001: modelAcceptance
+ok 84 - PED-MODEL-001: modelAcceptance
+  ---
+  duration_ms: 266.18018
+  type: 'test'
+  ...
+# Subtest: PED-GRAMMAR-001: grammarAcceptance
+ok 85 - PED-GRAMMAR-001: grammarAcceptance
+  ---
+  duration_ms: 122.244091
+  type: 'test'
+  ...
+# Subtest: PED-LAYOUT-001: layoutAcceptance
+ok 86 - PED-LAYOUT-001: layoutAcceptance
+  ---
+  duration_ms: 56.555725
+  type: 'test'
+  ...
+# Subtest: PED-SVG-001: svgAcceptance
+ok 87 - PED-SVG-001: svgAcceptance
+  ---
+  duration_ms: 671.635835
+  type: 'test'
+  ...
+# Subtest: PED-NATIVE-001: nativeAcceptance
+ok 88 - PED-NATIVE-001: nativeAcceptance
+  ---
+  duration_ms: 847.847354
+  type: 'test'
+  ...
+# Subtest: PED-BIRTH-001: birthAcceptance
+ok 89 - PED-BIRTH-001: birthAcceptance
+  ---
+  duration_ms: 530.771683
+  type: 'test'
+  ...
+# Subtest: PED-PARENTAGE-001: parentageAcceptance
+ok 90 - PED-PARENTAGE-001: parentageAcceptance
+  ---
+  duration_ms: 626.143953
+  type: 'test'
+  ...
+# Subtest: PED-PREGNANCY-001: pregnancyAcceptance
+ok 91 - PED-PREGNANCY-001: pregnancyAcceptance
+  ---
+  duration_ms: 273.029767
+  type: 'test'
+  ...
+# Subtest: PED-FINDINGS-001: findingsAcceptance
+ok 92 - PED-FINDINGS-001: findingsAcceptance
+  ---
+  duration_ms: 159.701402
+  type: 'test'
+  ...
+# Subtest: PED-HISTORY-001: historyAcceptance
+ok 93 - PED-HISTORY-001: historyAcceptance
+  ---
+  duration_ms: 100.052159
+  type: 'test'
+  ...
+# Subtest: PED-HYPOTHESES-001: hypothesesAcceptance
+ok 94 - PED-HYPOTHESES-001: hypothesesAcceptance
+  ---
+  duration_ms: 40.538402
+  type: 'test'
+  ...
+# Subtest: PED-JSON-001: jsonAcceptance
+ok 95 - PED-JSON-001: jsonAcceptance
+  ---
+  duration_ms: 522.366579
+  type: 'test'
+  ...
+# Subtest: PED-REDUCED-001: reducedAcceptance
+ok 96 - PED-REDUCED-001: reducedAcceptance
+  ---
+  duration_ms: 20.641146
+  type: 'test'
+  ...
+# Subtest: PED-ADMISSION-001: admissionAcceptance
+ok 97 - PED-ADMISSION-001: admissionAcceptance
+  ---
+  duration_ms: 27.158345
+  type: 'test'
+  ...
+# Subtest: independent domain model: birth-order-and-distinct-roles
+ok 98 - independent domain model: birth-order-and-distinct-roles
+  ---
+  duration_ms: 29.811889
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): birth-order-and-distinct-roles
+ok 99 - independent rendered semantics (default): birth-order-and-distinct-roles
+  ---
+  duration_ms: 1712.36058
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): birth-order-and-distinct-roles
+ok 100 - independent rendered semantics (dark): birth-order-and-distinct-roles
+  ---
+  duration_ms: 304.667137
+  type: 'test'
+  ...
+# Subtest: independent domain model: coincident-roles-and-independent-display
+ok 101 - independent domain model: coincident-roles-and-independent-display
+  ---
+  duration_ms: 0.392916
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): coincident-roles-and-independent-display
+ok 102 - independent rendered semantics (default): coincident-roles-and-independent-display
+  ---
+  duration_ms: 131.024744
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): coincident-roles-and-independent-display
+ok 103 - independent rendered semantics (dark): coincident-roles-and-independent-display
+  ---
+  duration_ms: 85.278714
+  type: 'test'
+  ...
+# Subtest: independent domain model: partial-union-parentage
+ok 104 - independent domain model: partial-union-parentage
+  ---
+  duration_ms: 3.511671
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): partial-union-parentage
+ok 105 - independent rendered semantics (default): partial-union-parentage
+  ---
+  duration_ms: 115.429
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): partial-union-parentage
+ok 106 - independent rendered semantics (dark): partial-union-parentage
+  ---
+  duration_ms: 77.053601
+  type: 'test'
+  ...
+# Subtest: independent domain model: parents-with-different-union-associations
+ok 107 - independent domain model: parents-with-different-union-associations
+  ---
+  duration_ms: 0.710319
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): parents-with-different-union-associations
+ok 108 - independent rendered semantics (default): parents-with-different-union-associations
+  ---
+  duration_ms: 113.826944
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): parents-with-different-union-associations
+ok 109 - independent rendered semantics (dark): parents-with-different-union-associations
+  ---
+  duration_ms: 168.945076
+  type: 'test'
+  ...
+# Subtest: independent domain model: distinct-unidentified-parent-slots
+ok 110 - independent domain model: distinct-unidentified-parent-slots
+  ---
+  duration_ms: 1.210994
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): distinct-unidentified-parent-slots
+ok 111 - independent rendered semantics (default): distinct-unidentified-parent-slots
+  ---
+  duration_ms: 156.5141
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): distinct-unidentified-parent-slots
+ok 112 - independent rendered semantics (dark): distinct-unidentified-parent-slots
+  ---
+  duration_ms: 166.03812
+  type: 'test'
+  ...
+# Subtest: independent domain model: multiple-unions-and-half-siblings
+ok 113 - independent domain model: multiple-unions-and-half-siblings
+  ---
+  duration_ms: 2.210793
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): multiple-unions-and-half-siblings
+ok 114 - independent rendered semantics (default): multiple-unions-and-half-siblings
+  ---
+  duration_ms: 89.634932
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): multiple-unions-and-half-siblings
+ok 115 - independent rendered semantics (dark): multiple-unions-and-half-siblings
+  ---
+  duration_ms: 105.948787
+  type: 'test'
+  ...
+# Subtest: independent domain model: consanguineous-reconnection
+ok 116 - independent domain model: consanguineous-reconnection
+  ---
+  duration_ms: 9.875381
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): consanguineous-reconnection
+ok 117 - independent rendered semantics (default): consanguineous-reconnection
+  ---
+  duration_ms: 89.144223
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): consanguineous-reconnection
+ok 118 - independent rendered semantics (dark): consanguineous-reconnection
+  ---
+  duration_ms: 62.034468
+  type: 'test'
+  ...
+# Subtest: independent domain model: intergenerational-consanguineous-union
+ok 119 - independent domain model: intergenerational-consanguineous-union
+  ---
+  duration_ms: 0.874075
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): intergenerational-consanguineous-union
+ok 120 - independent rendered semantics (default): intergenerational-consanguineous-union
+  ---
+  duration_ms: 235.703338
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): intergenerational-consanguineous-union
+ok 121 - independent rendered semantics (dark): intergenerational-consanguineous-union
+  ---
+  duration_ms: 129.799529
+  type: 'test'
+  ...
+# Subtest: independent domain model: selected-finding-and-missingness
+ok 122 - independent domain model: selected-finding-and-missingness
+  ---
+  duration_ms: 0.712712
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): selected-finding-and-missingness
+ok 123 - independent rendered semantics (default): selected-finding-and-missingness
+  ---
+  duration_ms: 92.049415
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): selected-finding-and-missingness
+ok 124 - independent rendered semantics (dark): selected-finding-and-missingness
+  ---
+  duration_ms: 82.925259
+  type: 'test'
+  ...
+# Subtest: independent domain model: union-alone-implies-no-child
+ok 125 - independent domain model: union-alone-implies-no-child
+  ---
+  duration_ms: 0.301303
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): union-alone-implies-no-child
+ok 126 - independent rendered semantics (default): union-alone-implies-no-child
+  ---
+  duration_ms: 63.781588
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): union-alone-implies-no-child
+ok 127 - independent rendered semantics (dark): union-alone-implies-no-child
+  ---
+  duration_ms: 81.974659
+  type: 'test'
+  ...
+# Subtest: independent domain model: sibship-alignment-with-deeper-partner-ancestry
+ok 128 - independent domain model: sibship-alignment-with-deeper-partner-ancestry
+  ---
+  duration_ms: 0.946735
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): sibship-alignment-with-deeper-partner-ancestry
+ok 129 - independent rendered semantics (default): sibship-alignment-with-deeper-partner-ancestry
+  ---
+  duration_ms: 46.793469
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): sibship-alignment-with-deeper-partner-ancestry
+ok 130 - independent rendered semantics (dark): sibship-alignment-with-deeper-partner-ancestry
+  ---
+  duration_ms: 44.936144
+  type: 'test'
+  ...
+# Subtest: independent domain model: skipped-generation-with-unrelated-root
+ok 131 - independent domain model: skipped-generation-with-unrelated-root
+  ---
+  duration_ms: 0.362896
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): skipped-generation-with-unrelated-root
+ok 132 - independent rendered semantics (default): skipped-generation-with-unrelated-root
+  ---
+  duration_ms: 23.062405
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): skipped-generation-with-unrelated-root
+ok 133 - independent rendered semantics (dark): skipped-generation-with-unrelated-root
+  ---
+  duration_ms: 28.915891
+  type: 'test'
+  ...
+# Subtest: independent domain model: legacy-0-1-document
+ok 134 - independent domain model: legacy-0-1-document
+  ---
+  duration_ms: 0.544589
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): legacy-0-1-document
+ok 135 - independent rendered semantics (default): legacy-0-1-document
+  ---
+  duration_ms: 23.050167
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): legacy-0-1-document
+ok 136 - independent rendered semantics (dark): legacy-0-1-document
+  ---
+  duration_ms: 41.728897
+  type: 'test'
+  ...
+# Subtest: independent domain model: maximum-length-identity-and-unsupplied-order
+ok 137 - independent domain model: maximum-length-identity-and-unsupplied-order
+  ---
+  duration_ms: 0.728777
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): maximum-length-identity-and-unsupplied-order
+ok 138 - independent rendered semantics (default): maximum-length-identity-and-unsupplied-order
+  ---
+  duration_ms: 66.814526
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): maximum-length-identity-and-unsupplied-order
+ok 139 - independent rendered semantics (dark): maximum-length-identity-and-unsupplied-order
+  ---
+  duration_ms: 124.852696
+  type: 'test'
+  ...
+# Subtest: independent domain model: unicode-long-labels-and-disconnected-person
+ok 140 - independent domain model: unicode-long-labels-and-disconnected-person
+  ---
+  duration_ms: 33.364924
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (default): unicode-long-labels-and-disconnected-person
+ok 141 - independent rendered semantics (default): unicode-long-labels-and-disconnected-person
+  ---
+  duration_ms: 214.224157
+  type: 'test'
+  ...
+# Subtest: independent rendered semantics (dark): unicode-long-labels-and-disconnected-person
+ok 142 - independent rendered semantics (dark): unicode-long-labels-and-disconnected-person
+  ---
+  duration_ms: 81.122983
+  type: 'test'
+  ...
+# Subtest: legacy unsupported domain construct is explicit: unsupported-twin-group
+ok 143 - legacy unsupported domain construct is explicit: unsupported-twin-group
+  ---
+  duration_ms: 2.839361
+  type: 'test'
+  ...
+# Subtest: legacy unsupported domain construct is explicit: unsupported-adoption
+ok 144 - legacy unsupported domain construct is explicit: unsupported-adoption
+  ---
+  duration_ms: 1.67531
+  type: 'test'
+  ...
+# Subtest: legacy unsupported domain construct is explicit: unsupported-assisted-reproduction
+ok 145 - legacy unsupported domain construct is explicit: unsupported-assisted-reproduction
+  ---
+  duration_ms: 1.079293
+  type: 'test'
+  ...
+# Subtest: selected-condition fill has an independent positive and negative contrast in both themes
+ok 146 - selected-condition fill has an independent positive and negative contrast in both themes
+  ---
+  duration_ms: 95.610308
+  type: 'test'
+  ...
+# Subtest: independent expanded contract retains supplied records: multiple-births
+ok 147 - independent expanded contract retains supplied records: multiple-births
+  ---
+  duration_ms: 113.523154
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / default / multiple-births
+ok 148 - independent expanded SVG preserves identity and source / default / multiple-births
+  ---
+  duration_ms: 935.106108
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / dark / multiple-births
+ok 149 - independent expanded SVG preserves identity and source / dark / multiple-births
+  ---
+  duration_ms: 151.988079
+  type: 'test'
+  ...
+# Subtest: independent expanded contract retains supplied records: adoption-and-fostering
+ok 150 - independent expanded contract retains supplied records: adoption-and-fostering
+  ---
+  duration_ms: 14.623652
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / default / adoption-and-fostering
+ok 151 - independent expanded SVG preserves identity and source / default / adoption-and-fostering
+  ---
+  duration_ms: 168.436204
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / dark / adoption-and-fostering
+ok 152 - independent expanded SVG preserves identity and source / dark / adoption-and-fostering
+  ---
+  duration_ms: 180.761167
+  type: 'test'
+  ...
+# Subtest: independent expanded contract retains supplied records: assisted-reproduction
+ok 153 - independent expanded contract retains supplied records: assisted-reproduction
+  ---
+  duration_ms: 13.109039
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / default / assisted-reproduction
+ok 154 - independent expanded SVG preserves identity and source / default / assisted-reproduction
+  ---
+  duration_ms: 134.171616
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / dark / assisted-reproduction
+ok 155 - independent expanded SVG preserves identity and source / dark / assisted-reproduction
+  ---
+  duration_ms: 557.489355
+  type: 'test'
+  ...
+# Subtest: independent expanded contract retains supplied records: pregnancy-outcomes
+ok 156 - independent expanded contract retains supplied records: pregnancy-outcomes
+  ---
+  duration_ms: 65.732592
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / default / pregnancy-outcomes
+ok 157 - independent expanded SVG preserves identity and source / default / pregnancy-outcomes
+  ---
+  duration_ms: 218.259736
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / dark / pregnancy-outcomes
+ok 158 - independent expanded SVG preserves identity and source / dark / pregnancy-outcomes
+  ---
+  duration_ms: 197.876711
+  type: 'test'
+  ...
+# Subtest: independent expanded contract retains supplied records: multiple-conditions
+ok 159 - independent expanded contract retains supplied records: multiple-conditions
+  ---
+  duration_ms: 43.08204
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / default / multiple-conditions
+ok 160 - independent expanded SVG preserves identity and source / default / multiple-conditions
+  ---
+  duration_ms: 506.536011
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / dark / multiple-conditions
+ok 161 - independent expanded SVG preserves identity and source / dark / multiple-conditions
+  ---
+  duration_ms: 229.894494
+  type: 'test'
+  ...
+# Subtest: independent expanded contract retains supplied records: relationship-history
+ok 162 - independent expanded contract retains supplied records: relationship-history
+  ---
+  duration_ms: 8.456784
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / default / relationship-history
+ok 163 - independent expanded SVG preserves identity and source / default / relationship-history
+  ---
+  duration_ms: 99.801003
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / dark / relationship-history
+ok 164 - independent expanded SVG preserves identity and source / dark / relationship-history
+  ---
+  duration_ms: 112.023143
+  type: 'test'
+  ...
+# Subtest: independent expanded contract retains supplied records: alternative-parentage
+ok 165 - independent expanded contract retains supplied records: alternative-parentage
+  ---
+  duration_ms: 3.467072
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / default / alternative-parentage
+ok 166 - independent expanded SVG preserves identity and source / default / alternative-parentage
+  ---
+  duration_ms: 19.858796
+  type: 'test'
+  ...
+# Subtest: independent expanded SVG preserves identity and source / dark / alternative-parentage
+ok 167 - independent expanded SVG preserves identity and source / dark / alternative-parentage
+  ---
+  duration_ms: 103.747041
+  type: 'test'
+  ...
+# Subtest: each multiple birth retains its common origin and exact supplied zygosity
+ok 168 - each multiple birth retains its common origin and exact supplied zygosity
+  ---
+  duration_ms: 299.013183
+  type: 'test'
+  ...
+# Subtest: a monozygotic subgroup does not visibly join an excluded intervening sibling
+ok 169 - a monozygotic subgroup does not visibly join an excluded intervening sibling
+  ---
+  duration_ms: 60.025423
+  type: 'test'
+  ...
+# Subtest: six monozygotic subgroups stay strictly inside their multiple-birth branches
+ok 170 - six monozygotic subgroups stay strictly inside their multiple-birth branches
+  ---
+  duration_ms: 206.86524
+  type: 'test'
+  ...
+# Subtest: adoptive family placement centres the child under supplied adoptive parents
+ok 171 - adoptive family placement centres the child under supplied adoptive parents
+  ---
+  duration_ms: 10.335687
+  type: 'test'
+  ...
+# Subtest: adoption, fostering and social parentage remain visibly distinct / default
+ok 172 - adoption, fostering and social parentage remain visibly distinct / default
+  ---
+  duration_ms: 156.076831
+  type: 'test'
+  ...
+# Subtest: donor and gestational roles come from explicit contribution records / default
+ok 173 - donor and gestational roles come from explicit contribution records / default
+  ---
+  duration_ms: 92.356095
+  type: 'test'
+  ...
+# Subtest: pregnancy and loss notation retains supplied outcome and date / default
+ok 174 - pregnancy and loss notation retains supplied outcome and date / default
+  ---
+  duration_ms: 126.530909
+  type: 'test'
+  ...
+# Subtest: condition-specific carrier and presymptomatic marks stay in their own sectors / default
+ok 175 - condition-specific carrier and presymptomatic marks stay in their own sectors / default
+  ---
+  duration_ms: 113.018507
+  type: 'test'
+  ...
+# Subtest: supplied history, evaluation and aggregate annotations remain independent / default
+ok 176 - supplied history, evaluation and aggregate annotations remain independent / default
+  ---
+  duration_ms: 239.194093
+  type: 'test'
+  ...
+# Subtest: ordinary age retains its supplied assessment date and separate date provenance / reported / default
+ok 177 - ordinary age retains its supplied assessment date and separate date provenance / reported / default
+  ---
+  duration_ms: 60.322161
+  type: 'test'
+  ...
+# Subtest: ordinary age retains its supplied assessment date and separate date provenance / unknown / default
+ok 178 - ordinary age retains its supplied assessment date and separate date provenance / unknown / default
+  ---
+  duration_ms: 182.944194
+  type: 'test'
+  ...
+# Subtest: ordinary age retains its supplied assessment date and separate date provenance / not-recorded / default
+ok 179 - ordinary age retains its supplied assessment date and separate date provenance / not-recorded / default
+  ---
+  duration_ms: 104.395194
+  type: 'test'
+  ...
+# Subtest: gestational age retains its supplied assessment date and separate date provenance / reported / default
+ok 180 - gestational age retains its supplied assessment date and separate date provenance / reported / default
+  ---
+  duration_ms: 45.528652
+  type: 'test'
+  ...
+# Subtest: gestational age retains its supplied assessment date and separate date provenance / unknown / default
+ok 181 - gestational age retains its supplied assessment date and separate date provenance / unknown / default
+  ---
+  duration_ms: 56.684332
+  type: 'test'
+  ...
+# Subtest: gestational age retains its supplied assessment date and separate date provenance / not-recorded / default
+ok 182 - gestational age retains its supplied assessment date and separate date provenance / not-recorded / default
+  ---
+  duration_ms: 52.167321
+  type: 'test'
+  ...
+# Subtest: adoption, fostering and social parentage remain visibly distinct / dark
+ok 183 - adoption, fostering and social parentage remain visibly distinct / dark
+  ---
+  duration_ms: 112.573819
+  type: 'test'
+  ...
+# Subtest: donor and gestational roles come from explicit contribution records / dark
+ok 184 - donor and gestational roles come from explicit contribution records / dark
+  ---
+  duration_ms: 117.616539
+  type: 'test'
+  ...
+# Subtest: pregnancy and loss notation retains supplied outcome and date / dark
+ok 185 - pregnancy and loss notation retains supplied outcome and date / dark
+  ---
+  duration_ms: 143.03169
+  type: 'test'
+  ...
+# Subtest: condition-specific carrier and presymptomatic marks stay in their own sectors / dark
+ok 186 - condition-specific carrier and presymptomatic marks stay in their own sectors / dark
+  ---
+  duration_ms: 209.524943
+  type: 'test'
+  ...
+# Subtest: supplied history, evaluation and aggregate annotations remain independent / dark
+ok 187 - supplied history, evaluation and aggregate annotations remain independent / dark
+  ---
+  duration_ms: 695.012484
+  type: 'test'
+  ...
+# Subtest: ordinary age retains its supplied assessment date and separate date provenance / reported / dark
+ok 188 - ordinary age retains its supplied assessment date and separate date provenance / reported / dark
+  ---
+  duration_ms: 131.271175
+  type: 'test'
+  ...
+# Subtest: ordinary age retains its supplied assessment date and separate date provenance / unknown / dark
+ok 189 - ordinary age retains its supplied assessment date and separate date provenance / unknown / dark
+  ---
+  duration_ms: 151.535859
+  type: 'test'
+  ...
+# Subtest: ordinary age retains its supplied assessment date and separate date provenance / not-recorded / dark
+ok 190 - ordinary age retains its supplied assessment date and separate date provenance / not-recorded / dark
+  ---
+  duration_ms: 130.793638
+  type: 'test'
+  ...
+# Subtest: gestational age retains its supplied assessment date and separate date provenance / reported / dark
+ok 191 - gestational age retains its supplied assessment date and separate date provenance / reported / dark
+  ---
+  duration_ms: 115.124763
+  type: 'test'
+  ...
+# Subtest: gestational age retains its supplied assessment date and separate date provenance / unknown / dark
+ok 192 - gestational age retains its supplied assessment date and separate date provenance / unknown / dark
+  ---
+  duration_ms: 49.781194
+  type: 'test'
+  ...
+# Subtest: gestational age retains its supplied assessment date and separate date provenance / not-recorded / dark
+ok 193 - gestational age retains its supplied assessment date and separate date provenance / not-recorded / dark
+  ---
+  duration_ms: 92.166757
+  type: 'test'
+  ...
+# Subtest: candidate or uncertain adoptive relationships cannot promote confirmed adoption brackets
+ok 194 - candidate or uncertain adoptive relationships cannot promote confirmed adoption brackets
+  ---
+  duration_ms: 408.358176
+  type: 'test'
+  ...
+# Subtest: a deceased spontaneous-loss record retains an unslashed triangle
+ok 195 - a deceased spontaneous-loss record retains an unslashed triangle
+  ---
+  duration_ms: 153.35609
+  type: 'test'
+  ...
+# Subtest: supplied birth order applies to a complete adoptive sibship
+ok 196 - supplied birth order applies to a complete adoptive sibship
+  ---
+  duration_ms: 24.876216
+  type: 'test'
+  ...
+# Subtest: alternative parentages remain visible alternatives and never form simultaneous established ancestry
+ok 197 - alternative parentages remain visible alternatives and never form simultaneous established ancestry
+  ---
+  duration_ms: 505.023831
+  type: 'test'
+  ...
+# Subtest: 0.3 keeps genetic, donor, gestational and social roles distinct without a two-edge total cap
+ok 198 - 0.3 keeps genetic, donor, gestational and social roles distinct without a two-edge total cap
+  ---
+  duration_ms: 16.295937
+  type: 'test'
+  ...
+# Subtest: new fields remain unavailable to legacy documents without changing legacy meanings
+ok 199 - new fields remain unavailable to legacy documents without changing legacy meanings
+  ---
+  duration_ms: 7.579254
+  type: 'test'
+  ...
+# Subtest: mixed multiple births retain explicit monozygotic subgroups without equating parentage
+ok 200 - mixed multiple births retain explicit monozygotic subgroups without equating parentage
+  ---
+  duration_ms: 7.214676
+  type: 'test'
+  ...
+# Subtest: mutually exclusive parentage hypotheses are validated separately with their common base
+ok 201 - mutually exclusive parentage hypotheses are validated separately with their common base
+  ---
+  duration_ms: 10.495858
+  type: 'test'
+  ...
+# Subtest: typed duplicate edges and non-genetic role assertions fail without prohibiting dual roles
+ok 202 - typed duplicate edges and non-genetic role assertions fail without prohibiting dual roles
+  ---
+  duration_ms: 2.278715
+  type: 'test'
+  ...
+# Subtest: gestational carrier and dual-role declarations are explicit and scenario-specific
+ok 203 - gestational carrier and dual-role declarations are explicit and scenario-specific
+  ---
+  duration_ms: 4.113534
+  type: 'test'
+  ...
+# Subtest: known independent triplets retain supplied zygosity instead of becoming unknown
+ok 204 - known independent triplets retain supplied zygosity instead of becoming unknown
+  ---
+  duration_ms: 2.225475
+  type: 'test'
+  ...
+# Subtest: supplied ranks apply to an explicit adoptive family without implying a genetic sibship
+ok 205 - supplied ranks apply to an explicit adoptive family without implying a genetic sibship
+  ---
+  duration_ms: 9.830578
+  type: 'test'
+  ...
+# Subtest: new gestational and triplet syntax preserves source declarations and legacy boundaries
+ok 206 - new gestational and triplet syntax preserves source declarations and legacy boundaries
+  ---
+  duration_ms: 5.307749
+  type: 'test'
+  ...
+# Subtest: condition, carrier, manifestation and molecular observations remain separate source claims
+ok 207 - condition, carrier, manifestation and molecular observations remain separate source claims
+  ---
+  duration_ms: 4.307946
+  type: 'test'
+  ...
+# Subtest: pregnancy outcome, adoption, evaluation and aggregate annotation do not manufacture people
+ok 208 - pregnancy outcome, adoption, evaluation and aggregate annotation do not manufacture people
+  ---
+  duration_ms: 9.087061
+  type: 'test'
+  ...
+# Subtest: structured supplied dates and ages preserve precision and reject provably impossible order
+ok 209 - structured supplied dates and ages preserve precision and reject provably impossible order
+  ---
+  duration_ms: 14.03598
+  type: 'test'
+  ...
+# Subtest: ART events reference supplied children and parentage records rather than creating relationships
+ok 210 - ART events reference supplied children and parentage records rather than creating relationships
+  ---
+  duration_ms: 5.56827
+  type: 'test'
+  ...
+# Subtest: extended text grammar retains interleaved, explicit supplied source records
+ok 211 - extended text grammar retains interleaved, explicit supplied source records
+  ---
+  duration_ms: 7.295647
+  type: 'test'
+  ...
+# Subtest: declared clinical input requires a separate host decision over the complete model
+ok 212 - declared clinical input requires a separate host decision over the complete model
+  ---
+  duration_ms: 7.037089
+  type: 'test'
+  ...
+# Subtest: invalid structural or referenced data never reaches the host admission decision
+ok 213 - invalid structural or referenced data never reaches the host admission decision
+  ---
+  duration_ms: 2.497143
+  type: 'test'
+  ...
+# Subtest: new annotations enforce references, unique identities and the four-condition display bound
+ok 214 - new annotations enforce references, unique identities and the four-condition display bound
+  ---
+  duration_ms: 8.123973
+  type: 'test'
+  ...
+# Subtest: multiple-birth assertions reject invented identities, invalid grouping and aggregate members
+ok 215 - multiple-birth assertions reject invented identities, invalid grouping and aggregate members
+  ---
+  duration_ms: 1.971694
+  type: 'test'
+  ...
+# Subtest: aggregate counts do not acquire an individual parent or partner identity
+ok 216 - aggregate counts do not acquire an individual parent or partner identity
+  ---
+  duration_ms: 1.2644
+  type: 'test'
+  ...
+# Subtest: multiple-birth generation constraints account for interactions between separate groups
+ok 217 - multiple-birth generation constraints account for interactions between separate groups
+  ---
+  duration_ms: 1.977353
+  type: 'test'
+  ...
+# Subtest: dates and supplied age missingness reject unsupported assertions without calculating ages
+ok 218 - dates and supplied age missingness reject unsupported assertions without calculating ages
+  ---
+  duration_ms: 6.440362
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects duplicate annotation
+ok 219 - extended syntax rejects duplicate annotation
+  ---
+  duration_ms: 0.637088
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects unknown annotation target
+ok 220 - extended syntax rejects unknown annotation target
+  ---
+  duration_ms: 0.469295
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects unknown union
+ok 221 - extended syntax rejects unknown union
+  ---
+  duration_ms: 0.218278
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects unknown birth group
+ok 222 - extended syntax rejects unknown birth group
+  ---
+  duration_ms: 0.190897
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects unsupported date field
+ok 223 - extended syntax rejects unsupported date field
+  ---
+  duration_ms: 0.165749
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects unquoted date
+ok 224 - extended syntax rejects unquoted date
+  ---
+  duration_ms: 0.174953
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects date without episode
+ok 225 - extended syntax rejects date without episode
+  ---
+  duration_ms: 0.171367
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects gestation without outcome
+ok 226 - extended syntax rejects gestation without outcome
+  ---
+  duration_ms: 0.427983
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects unidentified gestational target
+ok 227 - extended syntax rejects unidentified gestational target
+  ---
+  duration_ms: 0.224287
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects invalid donor boolean
+ok 228 - extended syntax rejects invalid donor boolean
+  ---
+  duration_ms: 0.151548
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects invalid age literal
+ok 229 - extended syntax rejects invalid age literal
+  ---
+  duration_ms: 0.193481
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects invalid aggregate count
+ok 230 - extended syntax rejects invalid aggregate count
+  ---
+  duration_ms: 0.277187
+  type: 'test'
+  ...
+# Subtest: extended syntax rejects duplicate condition selection
+ok 231 - extended syntax rejects duplicate condition selection
+  ---
+  duration_ms: 0.172259
+  type: 'test'
+  ...
+# Subtest: new grammar preserves explicit unknowns, literal tests and all sourced date attachment positions
+ok 232 - new grammar preserves explicit unknowns, literal tests and all sourced date attachment positions
+  ---
+  duration_ms: 1.34337
+  type: 'test'
+  ...
+# Subtest: E2 generated deep seed=27183: lossless source, equivariance, geometry and rejection
+ok 233 - E2 generated deep seed=27183: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 3124.637579
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations deep seed=27183: bounded explicit rejection
+ok 234 - E2 grammar perturbations deep seed=27183: bounded explicit rejection
+  ---
+  duration_ms: 19.220535
+  type: 'test'
+  ...
+# Subtest: E2 generated deep seed=39107: lossless source, equivariance, geometry and rejection
+ok 235 - E2 generated deep seed=39107: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 845.101375
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations deep seed=39107: bounded explicit rejection
+ok 236 - E2 grammar perturbations deep seed=39107: bounded explicit rejection
+  ---
+  duration_ms: 8.450525
+  type: 'test'
+  ...
+# Subtest: E2 generated deep seed=51749: lossless source, equivariance, geometry and rejection
+ok 237 - E2 generated deep seed=51749: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 1413.087178
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations deep seed=51749: bounded explicit rejection
+ok 238 - E2 grammar perturbations deep seed=51749: bounded explicit rejection
+  ---
+  duration_ms: 14.919293
+  type: 'test'
+  ...
+# Subtest: E2 generated deep seed=63823: lossless source, equivariance, geometry and rejection
+ok 239 - E2 generated deep seed=63823: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 997.503685
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations deep seed=63823: bounded explicit rejection
+ok 240 - E2 grammar perturbations deep seed=63823: bounded explicit rejection
+  ---
+  duration_ms: 10.434573
+  type: 'test'
+  ...
+# Subtest: E2 generated deep seed=74209: lossless source, equivariance, geometry and rejection
+ok 241 - E2 generated deep seed=74209: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 815.446703
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations deep seed=74209: bounded explicit rejection
+ok 242 - E2 grammar perturbations deep seed=74209: bounded explicit rejection
+  ---
+  duration_ms: 4.051702
+  type: 'test'
+  ...
+# Subtest: E2 generated deep seed=85361: lossless source, equivariance, geometry and rejection
+ok 243 - E2 generated deep seed=85361: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 735.020377
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations deep seed=85361: bounded explicit rejection
+ok 244 - E2 grammar perturbations deep seed=85361: bounded explicit rejection
+  ---
+  duration_ms: 7.251261
+  type: 'test'
+  ...
+# Subtest: E2 generated deep seed=96479: lossless source, equivariance, geometry and rejection
+ok 245 - E2 generated deep seed=96479: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 825.574962
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations deep seed=96479: bounded explicit rejection
+ok 246 - E2 grammar perturbations deep seed=96479: bounded explicit rejection
+  ---
+  duration_ms: 13.194944
+  type: 'test'
+  ...
+# Subtest: E2 generated deep seed=108631: lossless source, equivariance, geometry and rejection
+ok 247 - E2 generated deep seed=108631: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 543.495943
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations deep seed=108631: bounded explicit rejection
+ok 248 - E2 grammar perturbations deep seed=108631: bounded explicit rejection
+  ---
+  duration_ms: 6.95133
+  type: 'test'
+  ...
+# Subtest: E2 generated wide seed=27183: lossless source, equivariance, geometry and rejection
+ok 249 - E2 generated wide seed=27183: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 600.893642
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations wide seed=27183: bounded explicit rejection
+ok 250 - E2 grammar perturbations wide seed=27183: bounded explicit rejection
+  ---
+  duration_ms: 5.19287
+  type: 'test'
+  ...
+# Subtest: E2 generated wide seed=39107: lossless source, equivariance, geometry and rejection
+ok 251 - E2 generated wide seed=39107: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 790.484768
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations wide seed=39107: bounded explicit rejection
+ok 252 - E2 grammar perturbations wide seed=39107: bounded explicit rejection
+  ---
+  duration_ms: 14.875324
+  type: 'test'
+  ...
+# Subtest: E2 generated wide seed=51749: lossless source, equivariance, geometry and rejection
+ok 253 - E2 generated wide seed=51749: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 1909.142056
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations wide seed=51749: bounded explicit rejection
+ok 254 - E2 grammar perturbations wide seed=51749: bounded explicit rejection
+  ---
+  duration_ms: 103.886492
+  type: 'test'
+  ...
+# Subtest: E2 generated wide seed=63823: lossless source, equivariance, geometry and rejection
+ok 255 - E2 generated wide seed=63823: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 529.505363
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations wide seed=63823: bounded explicit rejection
+ok 256 - E2 grammar perturbations wide seed=63823: bounded explicit rejection
+  ---
+  duration_ms: 12.862238
+  type: 'test'
+  ...
+# Subtest: E2 generated wide seed=74209: lossless source, equivariance, geometry and rejection
+ok 257 - E2 generated wide seed=74209: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 804.956855
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations wide seed=74209: bounded explicit rejection
+ok 258 - E2 grammar perturbations wide seed=74209: bounded explicit rejection
+  ---
+  duration_ms: 16.929668
+  type: 'test'
+  ...
+# Subtest: E2 generated wide seed=85361: lossless source, equivariance, geometry and rejection
+ok 259 - E2 generated wide seed=85361: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 505.975234
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations wide seed=85361: bounded explicit rejection
+ok 260 - E2 grammar perturbations wide seed=85361: bounded explicit rejection
+  ---
+  duration_ms: 4.906914
+  type: 'test'
+  ...
+# Subtest: E2 generated wide seed=96479: lossless source, equivariance, geometry and rejection
+ok 261 - E2 generated wide seed=96479: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 622.004923
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations wide seed=96479: bounded explicit rejection
+ok 262 - E2 grammar perturbations wide seed=96479: bounded explicit rejection
+  ---
+  duration_ms: 7.050331
+  type: 'test'
+  ...
+# Subtest: E2 generated wide seed=108631: lossless source, equivariance, geometry and rejection
+ok 263 - E2 generated wide seed=108631: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 440.324068
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations wide seed=108631: bounded explicit rejection
+ok 264 - E2 grammar perturbations wide seed=108631: bounded explicit rejection
+  ---
+  duration_ms: 8.702372
+  type: 'test'
+  ...
+# Subtest: E2 generated paired seed=27183: lossless source, equivariance, geometry and rejection
+ok 265 - E2 generated paired seed=27183: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 752.076756
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations paired seed=27183: bounded explicit rejection
+ok 266 - E2 grammar perturbations paired seed=27183: bounded explicit rejection
+  ---
+  duration_ms: 7.836535
+  type: 'test'
+  ...
+# Subtest: E2 generated paired seed=39107: lossless source, equivariance, geometry and rejection
+ok 267 - E2 generated paired seed=39107: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 575.181283
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations paired seed=39107: bounded explicit rejection
+ok 268 - E2 grammar perturbations paired seed=39107: bounded explicit rejection
+  ---
+  duration_ms: 10.167102
+  type: 'test'
+  ...
+# Subtest: E2 generated paired seed=51749: lossless source, equivariance, geometry and rejection
+ok 269 - E2 generated paired seed=51749: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 593.967606
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations paired seed=51749: bounded explicit rejection
+ok 270 - E2 grammar perturbations paired seed=51749: bounded explicit rejection
+  ---
+  duration_ms: 8.452355
+  type: 'test'
+  ...
+# Subtest: E2 generated paired seed=63823: lossless source, equivariance, geometry and rejection
+ok 271 - E2 generated paired seed=63823: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 789.524121
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations paired seed=63823: bounded explicit rejection
+ok 272 - E2 grammar perturbations paired seed=63823: bounded explicit rejection
+  ---
+  duration_ms: 24.919529
+  type: 'test'
+  ...
+# Subtest: E2 generated paired seed=74209: lossless source, equivariance, geometry and rejection
+ok 273 - E2 generated paired seed=74209: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 661.929453
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations paired seed=74209: bounded explicit rejection
+ok 274 - E2 grammar perturbations paired seed=74209: bounded explicit rejection
+  ---
+  duration_ms: 8.082957
+  type: 'test'
+  ...
+# Subtest: E2 generated paired seed=85361: lossless source, equivariance, geometry and rejection
+ok 275 - E2 generated paired seed=85361: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 725.987727
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations paired seed=85361: bounded explicit rejection
+ok 276 - E2 grammar perturbations paired seed=85361: bounded explicit rejection
+  ---
+  duration_ms: 21.546435
+  type: 'test'
+  ...
+# Subtest: E2 generated paired seed=96479: lossless source, equivariance, geometry and rejection
+ok 277 - E2 generated paired seed=96479: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 738.979538
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations paired seed=96479: bounded explicit rejection
+ok 278 - E2 grammar perturbations paired seed=96479: bounded explicit rejection
+  ---
+  duration_ms: 6.796331
+  type: 'test'
+  ...
+# Subtest: E2 generated paired seed=108631: lossless source, equivariance, geometry and rejection
+ok 279 - E2 generated paired seed=108631: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 347.89905
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations paired seed=108631: bounded explicit rejection
+ok 280 - E2 grammar perturbations paired seed=108631: bounded explicit rejection
+  ---
+  duration_ms: 7.356422
+  type: 'test'
+  ...
+# Subtest: E2 generated consanguineous seed=27183: lossless source, equivariance, geometry and rejection
+ok 281 - E2 generated consanguineous seed=27183: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 447.648006
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations consanguineous seed=27183: bounded explicit rejection
+ok 282 - E2 grammar perturbations consanguineous seed=27183: bounded explicit rejection
+  ---
+  duration_ms: 8.918497
+  type: 'test'
+  ...
+# Subtest: E2 generated consanguineous seed=39107: lossless source, equivariance, geometry and rejection
+ok 283 - E2 generated consanguineous seed=39107: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 345.340862
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations consanguineous seed=39107: bounded explicit rejection
+ok 284 - E2 grammar perturbations consanguineous seed=39107: bounded explicit rejection
+  ---
+  duration_ms: 6.395834
+  type: 'test'
+  ...
+# Subtest: E2 generated consanguineous seed=51749: lossless source, equivariance, geometry and rejection
+ok 285 - E2 generated consanguineous seed=51749: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 323.5704
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations consanguineous seed=51749: bounded explicit rejection
+ok 286 - E2 grammar perturbations consanguineous seed=51749: bounded explicit rejection
+  ---
+  duration_ms: 6.296051
+  type: 'test'
+  ...
+# Subtest: E2 generated consanguineous seed=63823: lossless source, equivariance, geometry and rejection
+ok 287 - E2 generated consanguineous seed=63823: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 313.461977
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations consanguineous seed=63823: bounded explicit rejection
+ok 288 - E2 grammar perturbations consanguineous seed=63823: bounded explicit rejection
+  ---
+  duration_ms: 4.185321
+  type: 'test'
+  ...
+# Subtest: E2 generated consanguineous seed=74209: lossless source, equivariance, geometry and rejection
+ok 289 - E2 generated consanguineous seed=74209: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 304.711502
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations consanguineous seed=74209: bounded explicit rejection
+ok 290 - E2 grammar perturbations consanguineous seed=74209: bounded explicit rejection
+  ---
+  duration_ms: 5.147264
+  type: 'test'
+  ...
+# Subtest: E2 generated consanguineous seed=85361: lossless source, equivariance, geometry and rejection
+ok 291 - E2 generated consanguineous seed=85361: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 316.843859
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations consanguineous seed=85361: bounded explicit rejection
+ok 292 - E2 grammar perturbations consanguineous seed=85361: bounded explicit rejection
+  ---
+  duration_ms: 4.799768
+  type: 'test'
+  ...
+# Subtest: E2 generated consanguineous seed=96479: lossless source, equivariance, geometry and rejection
+ok 293 - E2 generated consanguineous seed=96479: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 352.483012
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations consanguineous seed=96479: bounded explicit rejection
+ok 294 - E2 grammar perturbations consanguineous seed=96479: bounded explicit rejection
+  ---
+  duration_ms: 6.511457
+  type: 'test'
+  ...
+# Subtest: E2 generated consanguineous seed=108631: lossless source, equivariance, geometry and rejection
+ok 295 - E2 generated consanguineous seed=108631: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 429.979628
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations consanguineous seed=108631: bounded explicit rejection
+ok 296 - E2 grammar perturbations consanguineous seed=108631: bounded explicit rejection
+  ---
+  duration_ms: 6.341781
+  type: 'test'
+  ...
+# Subtest: E2 generated multiple-unions seed=27183: lossless source, equivariance, geometry and rejection
+ok 297 - E2 generated multiple-unions seed=27183: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 347.225692
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations multiple-unions seed=27183: bounded explicit rejection
+ok 298 - E2 grammar perturbations multiple-unions seed=27183: bounded explicit rejection
+  ---
+  duration_ms: 5.765064
+  type: 'test'
+  ...
+# Subtest: E2 generated multiple-unions seed=39107: lossless source, equivariance, geometry and rejection
+ok 299 - E2 generated multiple-unions seed=39107: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 548.680403
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations multiple-unions seed=39107: bounded explicit rejection
+ok 300 - E2 grammar perturbations multiple-unions seed=39107: bounded explicit rejection
+  ---
+  duration_ms: 10.810669
+  type: 'test'
+  ...
+# Subtest: E2 generated multiple-unions seed=51749: lossless source, equivariance, geometry and rejection
+ok 301 - E2 generated multiple-unions seed=51749: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 384.09511
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations multiple-unions seed=51749: bounded explicit rejection
+ok 302 - E2 grammar perturbations multiple-unions seed=51749: bounded explicit rejection
+  ---
+  duration_ms: 5.681111
+  type: 'test'
+  ...
+# Subtest: E2 generated multiple-unions seed=63823: lossless source, equivariance, geometry and rejection
+ok 303 - E2 generated multiple-unions seed=63823: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 567.576574
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations multiple-unions seed=63823: bounded explicit rejection
+ok 304 - E2 grammar perturbations multiple-unions seed=63823: bounded explicit rejection
+  ---
+  duration_ms: 7.837237
+  type: 'test'
+  ...
+# Subtest: E2 generated multiple-unions seed=74209: lossless source, equivariance, geometry and rejection
+ok 305 - E2 generated multiple-unions seed=74209: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 907.02153
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations multiple-unions seed=74209: bounded explicit rejection
+ok 306 - E2 grammar perturbations multiple-unions seed=74209: bounded explicit rejection
+  ---
+  duration_ms: 14.432206
+  type: 'test'
+  ...
+# Subtest: E2 generated multiple-unions seed=85361: lossless source, equivariance, geometry and rejection
+ok 307 - E2 generated multiple-unions seed=85361: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 540.064943
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations multiple-unions seed=85361: bounded explicit rejection
+ok 308 - E2 grammar perturbations multiple-unions seed=85361: bounded explicit rejection
+  ---
+  duration_ms: 11.793275
+  type: 'test'
+  ...
+# Subtest: E2 generated multiple-unions seed=96479: lossless source, equivariance, geometry and rejection
+ok 309 - E2 generated multiple-unions seed=96479: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 508.156259
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations multiple-unions seed=96479: bounded explicit rejection
+ok 310 - E2 grammar perturbations multiple-unions seed=96479: bounded explicit rejection
+  ---
+  duration_ms: 9.486086
+  type: 'test'
+  ...
+# Subtest: E2 generated multiple-unions seed=108631: lossless source, equivariance, geometry and rejection
+ok 311 - E2 generated multiple-unions seed=108631: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 916.099748
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations multiple-unions seed=108631: bounded explicit rejection
+ok 312 - E2 grammar perturbations multiple-unions seed=108631: bounded explicit rejection
+  ---
+  duration_ms: 31.473394
+  type: 'test'
+  ...
+# Subtest: E2 generated alternative-parentage seed=27183: lossless source, equivariance, geometry and rejection
+ok 313 - E2 generated alternative-parentage seed=27183: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 1074.331381
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations alternative-parentage seed=27183: bounded explicit rejection
+ok 314 - E2 grammar perturbations alternative-parentage seed=27183: bounded explicit rejection
+  ---
+  duration_ms: 46.743578
+  type: 'test'
+  ...
+# Subtest: E2 generated alternative-parentage seed=39107: lossless source, equivariance, geometry and rejection
+ok 315 - E2 generated alternative-parentage seed=39107: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 1277.805753
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations alternative-parentage seed=39107: bounded explicit rejection
+ok 316 - E2 grammar perturbations alternative-parentage seed=39107: bounded explicit rejection
+  ---
+  duration_ms: 27.614269
+  type: 'test'
+  ...
+# Subtest: E2 generated alternative-parentage seed=51749: lossless source, equivariance, geometry and rejection
+ok 317 - E2 generated alternative-parentage seed=51749: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 809.112206
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations alternative-parentage seed=51749: bounded explicit rejection
+ok 318 - E2 grammar perturbations alternative-parentage seed=51749: bounded explicit rejection
+  ---
+  duration_ms: 18.386361
+  type: 'test'
+  ...
+# Subtest: E2 generated alternative-parentage seed=63823: lossless source, equivariance, geometry and rejection
+ok 319 - E2 generated alternative-parentage seed=63823: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 623.614045
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations alternative-parentage seed=63823: bounded explicit rejection
+ok 320 - E2 grammar perturbations alternative-parentage seed=63823: bounded explicit rejection
+  ---
+  duration_ms: 4.284633
+  type: 'test'
+  ...
+# Subtest: E2 generated alternative-parentage seed=74209: lossless source, equivariance, geometry and rejection
+ok 321 - E2 generated alternative-parentage seed=74209: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 1211.668356
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations alternative-parentage seed=74209: bounded explicit rejection
+ok 322 - E2 grammar perturbations alternative-parentage seed=74209: bounded explicit rejection
+  ---
+  duration_ms: 13.335307
+  type: 'test'
+  ...
+# Subtest: E2 generated alternative-parentage seed=85361: lossless source, equivariance, geometry and rejection
+ok 323 - E2 generated alternative-parentage seed=85361: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 2281.21126
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations alternative-parentage seed=85361: bounded explicit rejection
+ok 324 - E2 grammar perturbations alternative-parentage seed=85361: bounded explicit rejection
+  ---
+  duration_ms: 19.352969
+  type: 'test'
+  ...
+# Subtest: E2 generated alternative-parentage seed=96479: lossless source, equivariance, geometry and rejection
+ok 325 - E2 generated alternative-parentage seed=96479: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 574.373825
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations alternative-parentage seed=96479: bounded explicit rejection
+ok 326 - E2 grammar perturbations alternative-parentage seed=96479: bounded explicit rejection
+  ---
+  duration_ms: 24.981571
+  type: 'test'
+  ...
+# Subtest: E2 generated alternative-parentage seed=108631: lossless source, equivariance, geometry and rejection
+ok 327 - E2 generated alternative-parentage seed=108631: lossless source, equivariance, geometry and rejection
+  ---
+  duration_ms: 1687.431744
+  type: 'test'
+  ...
+# Subtest: E2 grammar perturbations alternative-parentage seed=108631: bounded explicit rejection
+ok 328 - E2 grammar perturbations alternative-parentage seed=108631: bounded explicit rejection
+  ---
+  duration_ms: 23.040741
+  type: 'test'
+  ...
+# Subtest: E2 native public host deep: all explicit identities survive
+ok 329 - E2 native public host deep: all explicit identities survive
+  ---
+  duration_ms: 438.787388
+  type: 'test'
+  ...
+# Subtest: E2 native public host wide: all explicit identities survive
+ok 330 - E2 native public host wide: all explicit identities survive
+  ---
+  duration_ms: 1045.450151
+  type: 'test'
+  ...
+# Subtest: E2 native public host paired: all explicit identities survive
+ok 331 - E2 native public host paired: all explicit identities survive
+  ---
+  duration_ms: 1555.13492
+  type: 'test'
+  ...
+# Subtest: E2 native public host consanguineous: all explicit identities survive
+ok 332 - E2 native public host consanguineous: all explicit identities survive
+  ---
+  duration_ms: 1375.016418
+  type: 'test'
+  ...
+# Subtest: E2 native public host multiple-unions: all explicit identities survive
+ok 333 - E2 native public host multiple-unions: all explicit identities survive
+  ---
+  duration_ms: 1122.825805
+  type: 'test'
+  ...
+# Subtest: E2 native public host alternative-parentage: all explicit identities survive
+ok 334 - E2 native public host alternative-parentage: all explicit identities survive
+  ---
+  duration_ms: 864.906159
+  type: 'test'
+  ...
+# Subtest: native supplied measurer changes wrapping and vertical bounds independently
+ok 335 - native supplied measurer changes wrapping and vertical bounds independently
+  ---
+  duration_ms: 1079.406085
+  type: 'test'
+  ...
+# Subtest: native child identifiers retain the exact context prefix and resolve accessible references
+ok 336 - native child identifiers retain the exact context prefix and resolve accessible references
+  ---
+  duration_ms: 1298.031949
+  type: 'test'
+  ...
+# Subtest: native literal spacing keeps the SVG policy for repeated and wrap-edge spaces
+ok 337 - native literal spacing keeps the SVG policy for repeated and wrap-edge spaces
+  ---
+  duration_ms: 202.616969
+  type: 'test'
+  ...
+# Subtest: native frontmatter and directives preserve original source positions and supplied fields
+ok 338 - native frontmatter and directives preserve original source positions and supplied fields
+  ---
+  duration_ms: 733.332569
+  type: 'test'
+  ...
+# Subtest: native presentation changes font geometry and checked colours and diagnoses unsupported variables
+ok 339 - native presentation changes font geometry and checked colours and diagnoses unsupported variables
+  ---
+  duration_ms: 1622.732417
+  type: 'test'
+  ...
+# Subtest: native presentation fallbacks are explicit and invalid measuring results fail before output
+ok 340 - native presentation fallbacks are explicit and invalid measuring results fail before output
+  ---
+  duration_ms: 290.978705
+  type: 'test'
+  ...
+# Subtest: package manifest and public registration use the actual pinned native v13 contract
+ok 341 - package manifest and public registration use the actual pinned native v13 contract
+  ---
+  duration_ms: 107.071795
+  type: 'test'
+  ...
+# Subtest: actual Mermaid parse/render preserves every supplied pedigree field in accessible metadata
+ok 342 - actual Mermaid parse/render preserves every supplied pedigree field in accessible metadata
+  ---
+  duration_ms: 366.356035
+  type: 'test'
+  ...
+# Subtest: retained prepare results and interleaved native renders have independent models and themes
+ok 343 - retained prepare results and interleaved native renders have independent models and themes
+  ---
+  duration_ms: 578.954414
+  type: 'test'
+  ...
+# Subtest: parse failures have bounded native diagnostics and cannot contaminate subsequent renders
+ok 344 - parse failures have bounded native diagnostics and cannot contaminate subsequent renders
+  ---
+  duration_ms: 444.111336
+  type: 'test'
+  ...
+# Subtest: standalone rejects host configuration before initialization and retains literal text
+ok 345 - standalone rejects host configuration before initialization and retains literal text
+  ---
+  duration_ms: 447.438606
+  type: 'test'
+  ...
+# Subtest: standalone checks generated SVG identity, resource scope, IDs and themes
+ok 346 - standalone checks generated SVG identity, resource scope, IDs and themes
+  ---
+  duration_ms: 23.463721
+  type: 'test'
+  ...
+# Subtest: CLI exports a real SVG and refuses to overwrite an existing output
+ok 347 - CLI exports a real SVG and refuses to overwrite an existing output
+  ---
+  duration_ms: 4936.524431
+  type: 'test'
+  ...
+# Subtest: plink-fam-categorical-v1: named profiles preserve legacy bytes and canonical sidecar
+ok 348 - plink-fam-categorical-v1: named profiles preserve legacy bytes and canonical sidecar
+  ---
+  duration_ms: 83.199101
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2-pedigree-json-v1: named profiles preserve legacy bytes and canonical sidecar
+ok 349 - phenopackets-v2-pedigree-json-v1: named profiles preserve legacy bytes and canonical sidecar
+  ---
+  duration_ms: 90.642746
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2-pedigree-compatible-v1: named profiles preserve legacy bytes and canonical sidecar
+ok 350 - phenopackets-v2-pedigree-compatible-v1: named profiles preserve legacy bytes and canonical sidecar
+  ---
+  duration_ms: 24.855886
+  type: 'test'
+  ...
+# Subtest: explicit profile IDs/revisions and format contradictions are enforced
+ok 351 - explicit profile IDs/revisions and format contradictions are enforced
+  ---
+  duration_ms: 4.442481
+  type: 'test'
+  ...
+# Subtest: strict Phenopackets enums differ from PLINK and preserve compatibility profile
+ok 352 - strict Phenopackets enums differ from PLINK and preserve compatibility profile
+  ---
+  duration_ms: 8.068309
+  type: 'test'
+  ...
+# Subtest: quantitative FAM preserves zero, decimals, missing policy and source through sidecar
+ok 353 - quantitative FAM preserves zero, decimals, missing policy and source through sidecar
+  ---
+  duration_ms: 13.692937
+  type: 'test'
+  ...
+# Subtest: quantitative missingness, invalid numbers and metadata omissions fail explicitly
+ok 354 - quantitative missingness, invalid numbers and metadata omissions fail explicitly
+  ---
+  duration_ms: 5.699037
+  type: 'test'
+  ...
+# Subtest: GEDCOM BIRTH/HUSB/WIFE preserve ambiguity and create no genetic/sex claims
+ok 355 - GEDCOM BIRTH/HUSB/WIFE preserve ambiguity and create no genetic/sex claims
+  ---
+  duration_ms: 1.35921
+  type: 'test'
+  ...
+# Subtest: profile APIs retain per-operation clinical admission and no hidden policy sidecar
+ok 356 - profile APIs retain per-operation clinical admission and no hidden policy sidecar
+  ---
+  duration_ms: 4.133167
+  type: 'test'
+  ...
+# Subtest: independent review: PLINK missing sentinel is a negative safe integer
+ok 357 - independent review: PLINK missing sentinel is a negative safe integer
+  ---
+  duration_ms: 1.915057
+  type: 'test'
+  ...
+# Subtest: independent safety review: quantitative references and reconstruction receipts are bounded
+ok 358 - independent safety review: quantitative references and reconstruction receipts are bounded
+  ---
+  duration_ms: 59.855898
+  type: 'test'
+  ...
+# Subtest: independent review: JSON object order is immaterial but arrays and values matter
+ok 359 - independent review: JSON object order is immaterial but arrays and values matter
+  ---
+  duration_ms: 8.599056
+  type: 'test'
+  ...
+# Subtest: independent review: plink-fam-categorical-v1 abstains for mitochondrial contribution with source slots
+ok 360 - independent review: plink-fam-categorical-v1 abstains for mitochondrial contribution with source slots
+  ---
+  duration_ms: 1.047121
+  type: 'test'
+  ...
+# Subtest: independent review: plink-fam-categorical-v1 abstains for mitochondrial contribution with explicit slots
+ok 361 - independent review: plink-fam-categorical-v1 abstains for mitochondrial contribution with explicit slots
+  ---
+  duration_ms: 1.14001
+  type: 'test'
+  ...
+# Subtest: independent review: phenopackets-v2-pedigree-json-v1 abstains for mitochondrial contribution with source slots
+ok 362 - independent review: phenopackets-v2-pedigree-json-v1 abstains for mitochondrial contribution with source slots
+  ---
+  duration_ms: 0.575809
+  type: 'test'
+  ...
+# Subtest: independent review: phenopackets-v2-pedigree-json-v1 abstains for mitochondrial contribution with explicit slots
+ok 363 - independent review: phenopackets-v2-pedigree-json-v1 abstains for mitochondrial contribution with explicit slots
+  ---
+  duration_ms: 1.016894
+  type: 'test'
+  ...
+# Subtest: independent review: plink-fam-categorical-v1 abstains for embryo contribution with source slots
+ok 364 - independent review: plink-fam-categorical-v1 abstains for embryo contribution with source slots
+  ---
+  duration_ms: 0.688349
+  type: 'test'
+  ...
+# Subtest: independent review: plink-fam-categorical-v1 abstains for embryo contribution with explicit slots
+ok 365 - independent review: plink-fam-categorical-v1 abstains for embryo contribution with explicit slots
+  ---
+  duration_ms: 4.787963
+  type: 'test'
+  ...
+# Subtest: independent review: phenopackets-v2-pedigree-json-v1 abstains for embryo contribution with source slots
+ok 366 - independent review: phenopackets-v2-pedigree-json-v1 abstains for embryo contribution with source slots
+  ---
+  duration_ms: 0.747563
+  type: 'test'
+  ...
+# Subtest: independent review: phenopackets-v2-pedigree-json-v1 abstains for embryo contribution with explicit slots
+ok 367 - independent review: phenopackets-v2-pedigree-json-v1 abstains for embryo contribution with explicit slots
+  ---
+  duration_ms: 3.843796
+  type: 'test'
+  ...
+# Subtest: canonical JSON round trip retains every expanded source field: multiple-births
+ok 368 - canonical JSON round trip retains every expanded source field: multiple-births
+  ---
+  duration_ms: 45.667125
+  type: 'test'
+  ...
+# Subtest: canonical JSON round trip retains every expanded source field: adoption-and-fostering
+ok 369 - canonical JSON round trip retains every expanded source field: adoption-and-fostering
+  ---
+  duration_ms: 14.128567
+  type: 'test'
+  ...
+# Subtest: canonical JSON round trip retains every expanded source field: assisted-reproduction
+ok 370 - canonical JSON round trip retains every expanded source field: assisted-reproduction
+  ---
+  duration_ms: 9.785065
+  type: 'test'
+  ...
+# Subtest: canonical JSON round trip retains every expanded source field: pregnancy-outcomes
+ok 371 - canonical JSON round trip retains every expanded source field: pregnancy-outcomes
+  ---
+  duration_ms: 12.566279
+  type: 'test'
+  ...
+# Subtest: canonical JSON round trip retains every expanded source field: multiple-conditions
+ok 372 - canonical JSON round trip retains every expanded source field: multiple-conditions
+  ---
+  duration_ms: 16.007878
+  type: 'test'
+  ...
+# Subtest: canonical JSON round trip retains every expanded source field: relationship-history
+ok 373 - canonical JSON round trip retains every expanded source field: relationship-history
+  ---
+  duration_ms: 4.387529
+  type: 'test'
+  ...
+# Subtest: canonical JSON round trip retains every expanded source field: alternative-parentage
+ok 374 - canonical JSON round trip retains every expanded source field: alternative-parentage
+  ---
+  duration_ms: 10.099404
+  type: 'test'
+  ...
+# Subtest: canonical serialization enforces the same UTF-8 byte limit as its decoder
+ok 375 - canonical serialization enforces the same UTF-8 byte limit as its decoder
+  ---
+  duration_ms: 1210.905002
+  type: 'test'
+  ...
+# Subtest: canonical interchange rejects malformed, oversized and structurally invalid input
+ok 376 - canonical interchange rejects malformed, oversized and structurally invalid input
+  ---
+  duration_ms: 11.830859
+  type: 'test'
+  ...
+# Subtest: PLINK export uses explicit role and sex mappings and exactly one phenotype
+ok 377 - PLINK export uses explicit role and sex mappings and exactly one phenotype
+  ---
+  duration_ms: 48.340586
+  type: 'test'
+  ...
+# Subtest: display shape, supplied gender and source order never choose sex or genetic parent slots
+ok 378 - display shape, supplied gender and source order never choose sex or genetic parent slots
+  ---
+  duration_ms: 8.220203
+  type: 'test'
+  ...
+# Subtest: plink-fam: a mapped paternal record cannot be reassigned to the maternal slot
+ok 379 - plink-fam: a mapped paternal record cannot be reassigned to the maternal slot
+  ---
+  duration_ms: 9.06513
+  type: 'test'
+  ...
+# Subtest: plink-fam: a mapped maternal record cannot be reassigned to the paternal slot
+ok 380 - plink-fam: a mapped maternal record cannot be reassigned to the paternal slot
+  ---
+  duration_ms: 6.14896
+  type: 'test'
+  ...
+# Subtest: plink-fam: explicit parent-pair mappings preserve reported roles and reject pair reversal
+ok 381 - plink-fam: explicit parent-pair mappings preserve reported roles and reject pair reversal
+  ---
+  duration_ms: 6.248371
+  type: 'test'
+  ...
+# Subtest: plink-fam: an explicitly unspecified source role remains a reported loss after caller mapping
+ok 382 - plink-fam: an explicitly unspecified source role remains a reported loss after caller mapping
+  ---
+  duration_ms: 4.681998
+  type: 'test'
+  ...
+# Subtest: plink-fam: remapped external IDs report each displaced canonical identity and reference
+ok 383 - plink-fam: remapped external IDs report each displaced canonical identity and reference
+  ---
+  duration_ms: 10.205786
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2: a mapped paternal record cannot be reassigned to the maternal slot
+ok 384 - phenopackets-v2: a mapped paternal record cannot be reassigned to the maternal slot
+  ---
+  duration_ms: 4.244762
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2: a mapped maternal record cannot be reassigned to the paternal slot
+ok 385 - phenopackets-v2: a mapped maternal record cannot be reassigned to the paternal slot
+  ---
+  duration_ms: 3.393821
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2: explicit parent-pair mappings preserve reported roles and reject pair reversal
+ok 386 - phenopackets-v2: explicit parent-pair mappings preserve reported roles and reject pair reversal
+  ---
+  duration_ms: 0.97251
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2: an explicitly unspecified source role remains a reported loss after caller mapping
+ok 387 - phenopackets-v2: an explicitly unspecified source role remains a reported loss after caller mapping
+  ---
+  duration_ms: 1.219857
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2: remapped external IDs report each displaced canonical identity and reference
+ok 388 - phenopackets-v2: remapped external IDs report each displaced canonical identity and reference
+  ---
+  duration_ms: 7.903431
+  type: 'test'
+  ...
+# Subtest: reduced exports require explicit loss acknowledgement with field-level diagnostics
+ok 389 - reduced exports require explicit loss acknowledgement with field-level diagnostics
+  ---
+  duration_ms: 13.800337
+  type: 'test'
+  ...
+# Subtest: plink-fam: explicitly empty canonical collections retain their exact loss paths
+ok 390 - plink-fam: explicitly empty canonical collections retain their exact loss paths
+  ---
+  duration_ms: 4.433128
+  type: 'test'
+  ...
+# Subtest: plink-fam: an empty nested episode collection is a loss distinct from an omitted collection
+ok 391 - plink-fam: an empty nested episode collection is a loss distinct from an omitted collection
+  ---
+  duration_ms: 13.859237
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2: explicitly empty canonical collections retain their exact loss paths
+ok 392 - phenopackets-v2: explicitly empty canonical collections retain their exact loss paths
+  ---
+  duration_ms: 4.545159
+  type: 'test'
+  ...
+# Subtest: phenopackets-v2: an empty nested episode collection is a loss distinct from an omitted collection
+ok 393 - phenopackets-v2: an empty nested episode collection is a loss distinct from an omitted collection
+  ---
+  duration_ms: 2.773281
+  type: 'test'
+  ...
+# Subtest: Phenopackets emits enum strings and retains its distinct enum semantics
+ok 394 - Phenopackets emits enum strings and retains its distinct enum semantics
+  ---
+  duration_ms: 16.899726
+  type: 'test'
+  ...
+# Subtest: the importer preserves external identity in mappings without inferring display sex
+ok 395 - the importer preserves external identity in mappings without inferring display sex
+  ---
+  duration_ms: 5.6364
+  type: 'test'
+  ...
+# Subtest: parent sentinel 0 remains unrepresented rather than creating unknown-parent individuals
+ok 396 - parent sentinel 0 remains unrepresented rather than creating unknown-parent individuals
+  ---
+  duration_ms: 0.535705
+  type: 'test'
+  ...
+# Subtest: family-plus-person identity isolates repeated external identifiers in separate families
+ok 397 - family-plus-person identity isolates repeated external identifiers in separate families
+  ---
+  duration_ms: 1.310595
+  type: 'test'
+  ...
+# Subtest: uncertain, hypothesis, adoptive and unspecified genetic records are never reduced into established parental slots
+ok 398 - uncertain, hypothesis, adoptive and unspecified genetic records are never reduced into established parental slots
+  ---
+  duration_ms: 8.066119
+  type: 'test'
+  ...
+# Subtest: legacy label-based phenotype selection remains explicit and mutually exclusive with condition IDs
+ok 399 - legacy label-based phenotype selection remains explicit and mutually exclusive with condition IDs
+  ---
+  duration_ms: 15.336496
+  type: 'test'
+  ...
+# Subtest: reduced export rejects unknown format
+ok 400 - reduced export rejects unknown format
+  ---
+  duration_ms: 8.717119
+  type: 'test'
+  ...
+# Subtest: reduced export rejects unknown option
+ok 401 - reduced export rejects unknown option
+  ---
+  duration_ms: 8.384233
+  type: 'test'
+  ...
+# Subtest: reduced export rejects nonboolean loss acknowledgement
+ok 402 - reduced export rejects nonboolean loss acknowledgement
+  ---
+  duration_ms: 1.566505
+  type: 'test'
+  ...
+# Subtest: reduced export rejects unknown condition
+ok 403 - reduced export rejects unknown condition
+  ---
+  duration_ms: 1.265507
+  type: 'test'
+  ...
+# Subtest: reduced export rejects empty finding label
+ok 404 - reduced export rejects empty finding label
+  ---
+  duration_ms: 1.334942
+  type: 'test'
+  ...
+# Subtest: reduced export rejects sex mapping unknown person
+ok 405 - reduced export rejects sex mapping unknown person
+  ---
+  duration_ms: 2.702845
+  type: 'test'
+  ...
+# Subtest: reduced export rejects invalid sex mapping
+ok 406 - reduced export rejects invalid sex mapping
+  ---
+  duration_ms: 4.524207
+  type: 'test'
+  ...
+# Subtest: reduced export rejects invalid slot name
+ok 407 - reduced export rejects invalid slot name
+  ---
+  duration_ms: 0.930216
+  type: 'test'
+  ...
+# Subtest: reduced export rejects invalid slot value
+ok 408 - reduced export rejects invalid slot value
+  ---
+  duration_ms: 1.91135
+  type: 'test'
+  ...
+# Subtest: reduced export rejects unrelated slot identity
+ok 409 - reduced export rejects unrelated slot identity
+  ---
+  duration_ms: 2.458603
+  type: 'test'
+  ...
+# Subtest: reduced export rejects same parent twice
+ok 410 - reduced export rejects same parent twice
+  ---
+  duration_ms: 0.851736
+  type: 'test'
+  ...
+# Subtest: reduced export rejects cross-family parent
+ok 411 - reduced export rejects cross-family parent
+  ---
+  duration_ms: 0.699916
+  type: 'test'
+  ...
+# Subtest: reduced export rejects reserved person zero
+ok 412 - reduced export rejects reserved person zero
+  ---
+  duration_ms: 0.511608
+  type: 'test'
+  ...
+# Subtest: reduced export rejects duplicate external identity
+ok 413 - reduced export rejects duplicate external identity
+  ---
+  duration_ms: 0.520693
+  type: 'test'
+  ...
+# Subtest: reduced export rejects whitespace FAM identity
+ok 414 - reduced export rejects whitespace FAM identity
+  ---
+  duration_ms: 0.451236
+  type: 'test'
+  ...
+# Subtest: reduced export rejects oversized external identity
+ok 415 - reduced export rejects oversized external identity
+  ---
+  duration_ms: 4.007991
+  type: 'test'
+  ...
+# Subtest: reduced export rejects control-character family identity
+ok 416 - reduced export rejects control-character family identity
+  ---
+  duration_ms: 1.065822
+  type: 'test'
+  ...
+# Subtest: reduced export rejects array mapping
+ok 417 - reduced export rejects array mapping
+  ---
+  duration_ms: 1.111292
+  type: 'test'
+  ...
+# Subtest: ambiguous reported genetic roles require an explicit eligible source mapping
+ok 418 - ambiguous reported genetic roles require an explicit eligible source mapping
+  ---
+  duration_ms: 9.806538
+  type: 'test'
+  ...
+# Subtest: FAM import rejects empty input
+ok 419 - FAM import rejects empty input
+  ---
+  duration_ms: 0.535526
+  type: 'test'
+  ...
+# Subtest: FAM import rejects genotype-bearing PED
+ok 420 - FAM import rejects genotype-bearing PED
+  ---
+  duration_ms: 0.152191
+  type: 'test'
+  ...
+# Subtest: FAM import rejects truncated row
+ok 421 - FAM import rejects truncated row
+  ---
+  duration_ms: 0.082486
+  type: 'test'
+  ...
+# Subtest: FAM import rejects unsupported sex
+ok 422 - FAM import rejects unsupported sex
+  ---
+  duration_ms: 0.136548
+  type: 'test'
+  ...
+# Subtest: FAM import rejects quantitative phenotype
+ok 423 - FAM import rejects quantitative phenotype
+  ---
+  duration_ms: 2.123673
+  type: 'test'
+  ...
+# Subtest: FAM import rejects unknown phenotype code
+ok 424 - FAM import rejects unknown phenotype code
+  ---
+  duration_ms: 0.092982
+  type: 'test'
+  ...
+# Subtest: FAM import rejects reserved individual zero
+ok 425 - FAM import rejects reserved individual zero
+  ---
+  duration_ms: 0.082215
+  type: 'test'
+  ...
+# Subtest: FAM import rejects duplicate identity
+ok 426 - FAM import rejects duplicate identity
+  ---
+  duration_ms: 0.084158
+  type: 'test'
+  ...
+# Subtest: FAM import rejects missing parent
+ok 427 - FAM import rejects missing parent
+  ---
+  duration_ms: 0.129467
+  type: 'test'
+  ...
+# Subtest: FAM import rejects parent in other family
+ok 428 - FAM import rejects parent in other family
+  ---
+  duration_ms: 1.57694
+  type: 'test'
+  ...
+# Subtest: reduced import rejects malformed options, invalid pedigree objects and unknown enum values
+ok 429 - reduced import rejects malformed options, invalid pedigree objects and unknown enum values
+  ---
+  duration_ms: 24.369276
+  type: 'test'
+  ...
+# Subtest: Phenopackets import does not admit hidden non-enumerable identity fields
+ok 430 - Phenopackets import does not admit hidden non-enumerable identity fields
+  ---
+  duration_ms: 2.723416
+  type: 'test'
+  ...
+# Subtest: Phenopackets JSON input with spaced family identifiers retains valid component mappings
+ok 431 - Phenopackets JSON input with spaced family identifiers retains valid component mappings
+  ---
+  duration_ms: 15.855255
+  type: 'test'
+  ...
+# Subtest: unimplemented family-history formats cannot acquire clinical semantics through the reduced adapters
+ok 432 - unimplemented family-history formats cannot acquire clinical semantics through the reduced adapters
+  ---
+  duration_ms: 23.55724
+  type: 'test'
+  ...
+# Subtest: interpretation companion contract binds independent handlers and authority states
+    # Subtest: missing contract version
+    ok 1 - missing contract version
+      ---
+      duration_ms: 15.524211
+      type: 'test'
+      ...
+    # Subtest: unsupported contract version
+    ok 2 - unsupported contract version
+      ---
+      duration_ms: 2.207158
+      type: 'test'
+      ...
+    # Subtest: missing requirement
+    ok 3 - missing requirement
+      ---
+      duration_ms: 3.395452
+      type: 'test'
+      ...
+    # Subtest: duplicate requirement
+    ok 4 - duplicate requirement
+      ---
+      duration_ms: 0.492576
+      type: 'test'
+      ...
+    # Subtest: unbound requirement
+    ok 5 - unbound requirement
+      ---
+      duration_ms: 0.627603
+      type: 'test'
+      ...
+    # Subtest: promoted clinical state
+    ok 6 - promoted clinical state
+      ---
+      duration_ms: 3.495787
+      type: 'test'
+      ...
+    # Subtest: fabricated reader state
+    ok 7 - fabricated reader state
+      ---
+      duration_ms: 0.65108
+      type: 'test'
+      ...
+    # Subtest: promoted deployment state
+    ok 8 - promoted deployment state
+      ---
+      duration_ms: 0.406574
+      type: 'test'
+      ...
+    1..8
+ok 433 - interpretation companion contract binds independent handlers and authority states
+  ---
+  duration_ms: 3503.528161
+  type: 'test'
+  ...
+# Subtest: PED-REVIEW-001
+    # Subtest: missing case
+    ok 1 - missing case
+      ---
+      duration_ms: 0.637258
+      type: 'test'
+      ...
+    # Subtest: duplicate case
+    ok 2 - duplicate case
+      ---
+      duration_ms: 1.925656
+      type: 'test'
+      ...
+    # Subtest: duplicate question
+    ok 3 - duplicate question
+      ---
+      duration_ms: 0.830766
+      type: 'test'
+      ...
+    # Subtest: duplicate choice
+    ok 4 - duplicate choice
+      ---
+      duration_ms: 0.890257
+      type: 'test'
+      ...
+    # Subtest: inline answer
+    ok 5 - inline answer
+      ---
+      duration_ms: 0.510934
+      type: 'test'
+      ...
+    # Subtest: clinical declaration
+    ok 6 - clinical declaration
+      ---
+      duration_ms: 0.964691
+      type: 'test'
+      ...
+    # Subtest: missing reading
+    ok 7 - missing reading
+      ---
+      duration_ms: 7.503588
+      type: 'test'
+      ...
+    # Subtest: duplicate reading
+    ok 8 - duplicate reading
+      ---
+      duration_ms: 6.813188
+      type: 'test'
+      ...
+    # Subtest: unbound reading
+    ok 9 - unbound reading
+      ---
+      duration_ms: 15.038354
+      type: 'test'
+      ...
+    # Subtest: unknown choice
+    ok 10 - unknown choice
+      ---
+      duration_ms: 15.359372
+      type: 'test'
+      ...
+    1..10
+ok 434 - PED-REVIEW-001
+  ---
+  duration_ms: 99.995274
+  type: 'test'
+  ...
+# Subtest: PED-REVIEW-002
+ok 435 - PED-REVIEW-002
+  ---
+  duration_ms: 1831.589785
+  type: 'test'
+  ...
+# Subtest: PED-REVIEW-003
+ok 436 - PED-REVIEW-003
+  ---
+  duration_ms: 158.754956
+  type: 'test'
+  ...
+# Subtest: PED-REVIEW-004
+ok 437 - PED-REVIEW-004
+  ---
+  duration_ms: 5833.315116
+  type: 'test'
+  ...
+# Subtest: direct JSON rendering applies the same bounded SVG ID and theme contract as the host
+ok 438 - direct JSON rendering applies the same bounded SVG ID and theme contract as the host
+  ---
+  duration_ms: 502.553964
+  type: 'test'
+  ...
+# Subtest: invalid canonical documents fail before geometry, with original diagnostic paths
+ok 439 - invalid canonical documents fail before geometry, with original diagnostic paths
+  ---
+  duration_ms: 15.01421
+  type: 'test'
+  ...
+# Subtest: wrapping preserves paragraphs, combining marks, wide Unicode and tab spacing
+ok 440 - wrapping preserves paragraphs, combining marks, wide Unicode and tab spacing
+  ---
+  duration_ms: 7.631716
+  type: 'test'
+  ...
+# Subtest: ordinary legend words move together at supplied spaces
+ok 441 - ordinary legend words move together at supplied spaces
+  ---
+  duration_ms: 1.546251
+  type: 'test'
+  ...
+# Subtest: word wrapping preserves repeated spaces, expanded tabs and explicit empty paragraphs
+ok 442 - word wrapping preserves repeated spaces, expanded tabs and explicit empty paragraphs
+  ---
+  duration_ms: 1.628087
+  type: 'test'
+  ...
+# Subtest: word wrapping keeps combining marks attached and retains wide Unicode cell bounds
+ok 443 - word wrapping keeps combining marks attached and retains wide Unicode cell bounds
+  ---
+  duration_ms: 0.513658
+  type: 'test'
+  ...
+# Subtest: unbroken maximum-length identifiers still hard-wrap without lost or inserted characters
+ok 444 - unbroken maximum-length identifiers still hard-wrap without lost or inserted characters
+  ---
+  duration_ms: 1.022919
+  type: 'test'
+  ...
+# Subtest: native measured wrapping retains literal whitespace and complete Unicode graphemes
+ok 445 - native measured wrapping retains literal whitespace and complete Unicode graphemes
+  ---
+  duration_ms: 90.437807
+  type: 'test'
+  ...
+# Subtest: glyph boundary geometry independently satisfies each supplied shape equation
+ok 446 - glyph boundary geometry independently satisfies each supplied shape equation
+  ---
+  duration_ms: 3.183583
+  type: 'test'
+  ...
+# Subtest: decoded JSON has a separate explicit rendering resource limit
+ok 447 - decoded JSON has a separate explicit rendering resource limit
+  ---
+  duration_ms: 595.566004
+  type: 'test'
+  ...
+# Subtest: PED-DIST-001..005 have independent declared obligations and source-only commands
+ok 448 - PED-DIST-001..005 have independent declared obligations and source-only commands
+  ---
+  duration_ms: 8.678161
+  type: 'test'
+  ...
+# Subtest: pack acceptance rejects each omitted public target and licence
+    # Subtest: LICENSE
+    ok 1 - LICENSE
+      ---
+      duration_ms: 4.731407
+      type: 'test'
+      ...
+    # Subtest: README.md
+    ok 2 - README.md
+      ---
+      duration_ms: 0.604807
+      type: 'test'
+      ...
+    # Subtest: package.json
+    ok 3 - package.json
+      ---
+      duration_ms: 0.728378
+      type: 'test'
+      ...
+    # Subtest: index.d.ts
+    ok 4 - index.d.ts
+      ---
+      duration_ms: 4.070153
+      type: 'test'
+      ...
+    # Subtest: contract.json
+    ok 5 - contract.json
+      ---
+      duration_ms: 5.748948
+      type: 'test'
+      ...
+    # Subtest: distribution-contract.json
+    ok 6 - distribution-contract.json
+      ---
+      duration_ms: 23.225514
+      type: 'test'
+      ...
+    # Subtest: schema/pedigree.schema.json
+    ok 7 - schema/pedigree.schema.json
+      ---
+      duration_ms: 0.865247
+      type: 'test'
+      ...
+    # Subtest: src/index.mjs
+    ok 8 - src/index.mjs
+      ---
+      duration_ms: 4.517619
+      type: 'test'
+      ...
+    # Subtest: src/detector.mjs
+    ok 9 - src/detector.mjs
+      ---
+      duration_ms: 2.811162
+      type: 'test'
+      ...
+    # Subtest: src/integration.mjs
+    ok 10 - src/integration.mjs
+      ---
+      duration_ms: 1.130254
+      type: 'test'
+      ...
+    # Subtest: scripts/render.mjs
+    ok 11 - scripts/render.mjs
+      ---
+      duration_ms: 2.047631
+      type: 'test'
+      ...
+    # Subtest: scripts/prepare-interpretation-review.mjs
+    ok 12 - scripts/prepare-interpretation-review.mjs
+      ---
+      duration_ms: 4.347554
+      type: 'test'
+      ...
+    # Subtest: docs/distribution.md
+    ok 13 - docs/distribution.md
+      ---
+      duration_ms: 0.250614
+      type: 'test'
+      ...
+    # Subtest: docs/clinical-interpretation-exercise.md
+    ok 14 - docs/clinical-interpretation-exercise.md
+      ---
+      duration_ms: 0.271757
+      type: 'test'
+      ...
+    # Subtest: qualification/interpretation-contract.json
+    ok 15 - qualification/interpretation-contract.json
+      ---
+      duration_ms: 0.580741
+      type: 'test'
+      ...
+    # Subtest: qualification/interpretation-cases.json
+    ok 16 - qualification/interpretation-cases.json
+      ---
+      duration_ms: 0.235731
+      type: 'test'
+      ...
+    # Subtest: qualification/expected-readings.json
+    ok 17 - qualification/expected-readings.json
+      ---
+      duration_ms: 0.229522
+      type: 'test'
+      ...
+    1..17
+ok 449 - pack acceptance rejects each omitted public target and licence
+  ---
+  duration_ms: 75.343404
+  type: 'test'
+  ...
+# Subtest: pack acceptance rejects accidental source material, duplicates and undeclared paths
+    # Subtest: package-lock.json
+    ok 1 - package-lock.json
+      ---
+      duration_ms: 1.542946
+      type: 'test'
+      ...
+    # Subtest: scripts/render-examples.mjs
+    ok 2 - scripts/render-examples.mjs
+      ---
+      duration_ms: 0.381625
+      type: 'test'
+      ...
+    # Subtest: scripts/verify-package.mjs
+    ok 3 - scripts/verify-package.mjs
+      ---
+      duration_ms: 0.292308
+      type: 'test'
+      ...
+    # Subtest: test/contract.test.mjs
+    ok 4 - test/contract.test.mjs
+      ---
+      duration_ms: 1.691634
+      type: 'test'
+      ...
+    # Subtest: node_modules/mermaid/package.json
+    ok 5 - node_modules/mermaid/package.json
+      ---
+      duration_ms: 0.184883
+      type: 'test'
+      ...
+    # Subtest: artifacts/receipt.json
+    ok 6 - artifacts/receipt.json
+      ---
+      duration_ms: 3.414928
+      type: 'test'
+      ...
+    1..6
+ok 450 - pack acceptance rejects accidental source material, duplicates and undeclared paths
+  ---
+  duration_ms: 16.011849
+  type: 'test'
+  ...
+# Subtest: installed documentation links resolve against the tarball, excluding source-only test and Conductor targets
+ok 451 - installed documentation links resolve against the tarball, excluding source-only test and Conductor targets
+  ---
+  duration_ms: 2.67322
+  type: 'test'
+  ...
+# Subtest: consumer lock may prune development tools but cannot introduce or change a locked dependency
+ok 452 - consumer lock may prune development tools but cannot introduce or change a locked dependency
+  ---
+  duration_ms: 3.745615
+  type: 'test'
+  ...
+# Subtest: a timeout, signal or spawn failure cannot masquerade as the expected overwrite refusal
+ok 453 - a timeout, signal or spawn failure cannot masquerade as the expected overwrite refusal
+  ---
+  duration_ms: 2.849471
+  type: 'test'
+  ...
+# Subtest: all production declarations map to explicit canonical records
+ok 454 - all production declarations map to explicit canonical records
+  ---
+  duration_ms: 31.376722
+  type: 'test'
+  ...
+# Subtest: references and observations may precede their declarations without inference
+ok 455 - references and observations may precede their declarations without inference
+  ---
+  duration_ms: 4.540834
+  type: 'test'
+  ...
+# Subtest: explicit unknown parent slots remain separate and no union is manufactured
+ok 456 - explicit unknown parent slots remain separate and no union is manufactured
+  ---
+  duration_ms: 6.595296
+  type: 'test'
+  ...
+# Subtest: comments, Unicode, quoted punctuation and JSON escapes preserve supplied text
+ok 457 - comments, Unicode, quoted punctuation and JSON escapes preserve supplied text
+  ---
+  duration_ms: 4.565082
+  type: 'test'
+  ...
+# Subtest: metadata aliases and distinct roles are explicit; a person may hold both roles
+ok 458 - metadata aliases and distinct roles are explicit; a person may hold both roles
+  ---
+  duration_ms: 2.252174
+  type: 'test'
+  ...
+# Subtest: each parse returns fresh independent state, including after a failed parse
+ok 459 - each parse returns fresh independent state, including after a failed parse
+  ---
+  duration_ms: 39.558126
+  type: 'test'
+  ...
+# Subtest: syntax rejection: empty
+ok 460 - syntax rejection: empty
+  ---
+  duration_ms: 9.193202
+  type: 'test'
+  ...
+# Subtest: syntax rejection: comment only
+ok 461 - syntax rejection: comment only
+  ---
+  duration_ms: 0.489211
+  type: 'test'
+  ...
+# Subtest: syntax rejection: wrong header
+ok 462 - syntax rejection: wrong header
+  ---
+  duration_ms: 2.052017
+  type: 'test'
+  ...
+# Subtest: syntax rejection: header suffix
+ok 463 - syntax rejection: header suffix
+  ---
+  duration_ms: 0.19554
+  type: 'test'
+  ...
+# Subtest: syntax rejection: missing declaration
+ok 464 - syntax rejection: missing declaration
+  ---
+  duration_ms: 0.141347
+  type: 'test'
+  ...
+# Subtest: syntax rejection: unsupported data declaration
+ok 465 - syntax rejection: unsupported data declaration
+  ---
+  duration_ms: 0.109258
+  type: 'test'
+  ...
+# Subtest: syntax rejection: duplicate declaration
+ok 466 - syntax rejection: duplicate declaration
+  ---
+  duration_ms: 4.976863
+  type: 'test'
+  ...
+# Subtest: syntax rejection: duplicate header
+ok 467 - syntax rejection: duplicate header
+  ---
+  duration_ms: 0.852598
+  type: 'test'
+  ...
+# Subtest: syntax rejection: unsupported twins
+ok 468 - syntax rejection: unsupported twins
+  ---
+  duration_ms: 0.186676
+  type: 'test'
+  ...
+# Subtest: syntax rejection: unsupported adoption
+ok 469 - syntax rejection: unsupported adoption
+  ---
+  duration_ms: 0.137671
+  type: 'test'
+  ...
+# Subtest: syntax rejection: unsupported reproductive attribute
+ok 470 - syntax rejection: unsupported reproductive attribute
+  ---
+  duration_ms: 0.126444
+  type: 'test'
+  ...
+# Subtest: syntax rejection: duplicate attribute
+ok 471 - syntax rejection: duplicate attribute
+  ---
+  duration_ms: 0.098381
+  type: 'test'
+  ...
+# Subtest: syntax rejection: missing symbol
+ok 472 - syntax rejection: missing symbol
+  ---
+  duration_ms: 0.101606
+  type: 'test'
+  ...
+# Subtest: syntax rejection: missing source
+ok 473 - syntax rejection: missing source
+  ---
+  duration_ms: 0.083798
+  type: 'test'
+  ...
+# Subtest: syntax rejection: missing assignment
+ok 474 - syntax rejection: missing assignment
+  ---
+  duration_ms: 0.659451
+  type: 'test'
+  ...
+# Subtest: syntax rejection: missing attribute value
+ok 475 - syntax rejection: missing attribute value
+  ---
+  duration_ms: 0.40395
+  type: 'test'
+  ...
+# Subtest: syntax rejection: quoted vocabulary
+ok 476 - syntax rejection: quoted vocabulary
+  ---
+  duration_ms: 0.109107
+  type: 'test'
+  ...
+# Subtest: syntax rejection: multiple single values
+ok 477 - syntax rejection: multiple single values
+  ---
+  duration_ms: 0.088415
+  type: 'test'
+  ...
+# Subtest: syntax rejection: trailing comma
+ok 478 - syntax rejection: trailing comma
+  ---
+  duration_ms: 0.081154
+  type: 'test'
+  ...
+# Subtest: syntax rejection: unquoted label
+ok 479 - syntax rejection: unquoted label
+  ---
+  duration_ms: 0.073773
+  type: 'test'
+  ...
+# Subtest: syntax rejection: unclosed string
+ok 480 - syntax rejection: unclosed string
+  ---
+  duration_ms: 0.184783
+  type: 'test'
+  ...
+# Subtest: syntax rejection: bad JSON escape
+ok 481 - syntax rejection: bad JSON escape
+  ---
+  duration_ms: 0.468168
+  type: 'test'
+  ...
+# Subtest: syntax rejection: invalid token
+ok 482 - syntax rejection: invalid token
+  ---
+  duration_ms: 0.124281
+  type: 'test'
+  ...
+# Subtest: syntax rejection: missing person identifier
+ok 483 - syntax rejection: missing person identifier
+  ---
+  duration_ms: 0.108786
+  type: 'test'
+  ...
+# Subtest: syntax rejection: missing source identifier
+ok 484 - syntax rejection: missing source identifier
+  ---
+  duration_ms: 0.153455
+  type: 'test'
+  ...
+# Subtest: syntax rejection: unknown observation person
+ok 485 - syntax rejection: unknown observation person
+  ---
+  duration_ms: 0.13064
+  type: 'test'
+  ...
+# Subtest: syntax rejection: duplicate observation
+ok 486 - syntax rejection: duplicate observation
+  ---
+  duration_ms: 0.159334
+  type: 'test'
+  ...
+# Subtest: syntax rejection: duplicate metadata
+ok 487 - syntax rejection: duplicate metadata
+  ---
+  duration_ms: 0.106394
+  type: 'test'
+  ...
+# Subtest: syntax rejection: unquoted metadata
+ok 488 - syntax rejection: unquoted metadata
+  ---
+  duration_ms: 0.278156
+  type: 'test'
+  ...
+# Subtest: syntax rejection: invalid birth-order literal
+ok 489 - syntax rejection: invalid birth-order literal
+  ---
+  duration_ms: 0.147296
+  type: 'test'
+  ...
+# Subtest: syntax rejection: invalid arrow
+ok 490 - syntax rejection: invalid arrow
+  ---
+  duration_ms: 0.114074
+  type: 'test'
+  ...
+# Subtest: syntax rejection: directive
+ok 491 - syntax rejection: directive
+  ---
+  duration_ms: 0.093975
+  type: 'test'
+  ...
+# Subtest: syntax rejection: source too long
+ok 492 - syntax rejection: source too long
+  ---
+  duration_ms: 0.034904
+  type: 'test'
+  ...
+# Subtest: syntax rejection: too many lines
+ok 493 - syntax rejection: too many lines
+  ---
+  duration_ms: 0.295113
+  type: 'test'
+  ...
+# Subtest: syntax rejection: line too long
+ok 494 - syntax rejection: line too long
+  ---
+  duration_ms: 0.604477
+  type: 'test'
+  ...
+# Subtest: input types are checked before textual processing
+ok 495 - input types are checked before textual processing
+  ---
+  duration_ms: 6.76097
+  type: 'test'
+  ...
+# Subtest: syntax locations report the failing source line and token column
+ok 496 - syntax locations report the failing source line and token column
+  ---
+  duration_ms: 2.489558
+  type: 'test'
+  ...
+# Subtest: semantic rejection: clinical declaration without host admission
+ok 497 - semantic rejection: clinical declaration without host admission
+  ---
+  duration_ms: 2.316473
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unknown source
+ok 498 - semantic rejection: unknown source
+  ---
+  duration_ms: 0.421977
+  type: 'test'
+  ...
+# Subtest: semantic rejection: duplicate entity
+ok 499 - semantic rejection: duplicate entity
+  ---
+  duration_ms: 0.22855
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unknown symbol
+ok 500 - semantic rejection: unknown symbol
+  ---
+  duration_ms: 0.272177
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unknown consultand
+ok 501 - semantic rejection: unknown consultand
+  ---
+  duration_ms: 0.263704
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unknown proband
+ok 502 - semantic rejection: unknown proband
+  ---
+  duration_ms: 0.270214
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unsupported life state
+ok 503 - semantic rejection: unsupported life state
+  ---
+  duration_ms: 0.183792
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unknown union member
+ok 504 - semantic rejection: unknown union member
+  ---
+  duration_ms: 0.510593
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unknown union
+ok 505 - semantic rejection: unknown union
+  ---
+  duration_ms: 1.667418
+  type: 'test'
+  ...
+# Subtest: semantic rejection: self parentage
+ok 506 - semantic rejection: self parentage
+  ---
+  duration_ms: 6.4411
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unknown parent certainty
+ok 507 - semantic rejection: unknown parent certainty
+  ---
+  duration_ms: 0.621964
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unreported value
+ok 508 - semantic rejection: unreported value
+  ---
+  duration_ms: 3.37052
+  type: 'test'
+  ...
+# Subtest: semantic rejection: missing reported value
+ok 509 - semantic rejection: missing reported value
+  ---
+  duration_ms: 6.114468
+  type: 'test'
+  ...
+# Subtest: semantic rejection: empty title
+ok 510 - semantic rejection: empty title
+  ---
+  duration_ms: 4.7334
+  type: 'test'
+  ...
+# Subtest: semantic rejection: zero birth order
+ok 511 - semantic rejection: zero birth order
+  ---
+  duration_ms: 0.623907
+  type: 'test'
+  ...
+# Subtest: semantic rejection: large birth order
+ok 512 - semantic rejection: large birth order
+  ---
+  duration_ms: 2.319458
+  type: 'test'
+  ...
+# Subtest: semantic rejection: unsafe integer birth order
+ok 513 - semantic rejection: unsafe integer birth order
+  ---
+  duration_ms: 2.639839
+  type: 'test'
+  ...
+# Subtest: semantic rejection: invalid XML character
+ok 514 - semantic rejection: invalid XML character
+  ---
+  duration_ms: 1.019283
+  type: 'test'
+  ...
+# Subtest: semantic rejection: ambiguous selected finding
+ok 515 - semantic rejection: ambiguous selected finding
+  ---
+  duration_ms: 1.055419
+  type: 'test'
+  ...
+# Subtest: directed ancestry cycles fail while consanguinity remains an explicit observation
+ok 516 - directed ancestry cycles fail while consanguinity remains an explicit observation
+  ---
+  duration_ms: 10.480435
+  type: 'test'
+  ...
+# Subtest: multiple unions and half siblings preserve explicit memberships
+ok 517 - multiple unions and half siblings preserve explicit memberships
+  ---
+  duration_ms: 5.984239
+  type: 'test'
+  ...
+# Subtest: independent fixture: basic.json
+ok 518 - independent fixture: basic.json
+  ---
+  duration_ms: 19.892341
+  type: 'test'
+  ...
+# Subtest: independent fixture: multiple-unions.json
+ok 519 - independent fixture: multiple-unions.json
+  ---
+  duration_ms: 2.969004
+  type: 'test'
+  ...
+# Subtest: independent fixture: consanguinity.json
+ok 520 - independent fixture: consanguinity.json
+  ---
+  duration_ms: 9.404045
+  type: 'test'
+  ...
+# Subtest: independent fixture: explicit-unknowns.json
+ok 521 - independent fixture: explicit-unknowns.json
+  ---
+  duration_ms: 7.669534
+  type: 'test'
+  ...
+# Subtest: independent fixture: unknown-reference.json
+ok 522 - independent fixture: unknown-reference.json
+  ---
+  duration_ms: 4.652236
+  type: 'test'
+  ...
+# Subtest: independent fixture: duplicate-id.json
+ok 523 - independent fixture: duplicate-id.json
+  ---
+  duration_ms: 9.499761
+  type: 'test'
+  ...
+# Subtest: independent fixture: directed-cycle.json
+ok 524 - independent fixture: directed-cycle.json
+  ---
+  duration_ms: 5.041172
+  type: 'test'
+  ...
+# Subtest: independent fixture: unknown-field.json
+ok 525 - independent fixture: unknown-field.json
+  ---
+  duration_ms: 5.066631
+  type: 'test'
+  ...
+# Subtest: contract metadata and schema stay within the implemented structural vocabulary
+ok 526 - contract metadata and schema stay within the implemented structural vocabulary
+  ---
+  duration_ms: 8.196462
+  type: 'test'
+  ...
+# Subtest: display choice does not infer or overwrite identity, findings or carrier status
+ok 527 - display choice does not infer or overwrite identity, findings or carrier status
+  ---
+  duration_ms: 1.101379
+  type: 'test'
+  ...
+# Subtest: union membership alone creates no parentage or inferred consanguinity
+ok 528 - union membership alone creates no parentage or inferred consanguinity
+  ---
+  duration_ms: 6.280102
+  type: 'test'
+  ...
+# Subtest: two unknown parent slots stay distinct and omitted parentage stays omitted
+ok 529 - two unknown parent slots stay distinct and omitted parentage stays omitted
+  ---
+  duration_ms: 3.612892
+  type: 'test'
+  ...
+# Subtest: typed references reject a source, person or union used in the wrong position
+ok 530 - typed references reject a source, person or union used in the wrong position
+  ---
+  duration_ms: 11.960851
+  type: 'test'
+  ...
+# Subtest: reported, unknown and not-recorded identity observations cannot silently exchange meaning
+ok 531 - reported, unknown and not-recorded identity observations cannot silently exchange meaning
+  ---
+  duration_ms: 5.41809
+  type: 'test'
+  ...
+# Subtest: unknown parent identity does not acquire certainty or a union through defaults
+ok 532 - unknown parent identity does not acquire certainty or a union through defaults
+  ---
+  duration_ms: 5.051488
+  type: 'test'
+  ...
+# Subtest: parentage checks distinguish self-parentage, repeated edges and an unsupported third parent
+ok 533 - parentage checks distinguish self-parentage, repeated edges and an unsupported third parent
+  ---
+  duration_ms: 4.933097
+  type: 'test'
+  ...
+# Subtest: IDs remain globally unique across people, findings and source records
+ok 534 - IDs remain globally unique across people, findings and source records
+  ---
+  duration_ms: 3.113776
+  type: 'test'
+  ...
+# Subtest: version, types, required fields, identifiers and resource bounds fail explicitly
+ok 535 - version, types, required fields, identifiers and resource bounds fail explicitly
+  ---
+  duration_ms: 9.414681
+  type: 'test'
+  ...
+# Subtest: legacy documents cannot silently acquire reproductive or social relationship fields
+ok 536 - legacy documents cannot silently acquire reproductive or social relationship fields
+  ---
+  duration_ms: 2.246937
+  type: 'test'
+  ...
+# Subtest: diagnostics are deterministic and validation state cannot leak between pedigrees
+ok 537 - diagnostics are deterministic and validation state cannot leak between pedigrees
+  ---
+  duration_ms: 2.838674
+  type: 'test'
+  ...
+# Subtest: independent domain contract: birth-order-and-distinct-roles
+ok 538 - independent domain contract: birth-order-and-distinct-roles
+  ---
+  duration_ms: 4.059016
+  type: 'test'
+  ...
+# Subtest: independent domain contract: coincident-roles-and-independent-display
+ok 539 - independent domain contract: coincident-roles-and-independent-display
+  ---
+  duration_ms: 1.488894
+  type: 'test'
+  ...
+# Subtest: independent domain contract: partial-union-parentage
+ok 540 - independent domain contract: partial-union-parentage
+  ---
+  duration_ms: 0.860851
+  type: 'test'
+  ...
+# Subtest: independent domain contract: parents-with-different-union-associations
+ok 541 - independent domain contract: parents-with-different-union-associations
+  ---
+  duration_ms: 0.894983
+  type: 'test'
+  ...
+# Subtest: independent domain contract: distinct-unidentified-parent-slots
+ok 542 - independent domain contract: distinct-unidentified-parent-slots
+  ---
+  duration_ms: 1.533793
+  type: 'test'
+  ...
+# Subtest: independent domain contract: multiple-unions-and-half-siblings
+ok 543 - independent domain contract: multiple-unions-and-half-siblings
+  ---
+  duration_ms: 1.34289
+  type: 'test'
+  ...
+# Subtest: independent domain contract: consanguineous-reconnection
+ok 544 - independent domain contract: consanguineous-reconnection
+  ---
+  duration_ms: 1.473921
+  type: 'test'
+  ...
+# Subtest: independent domain contract: intergenerational-consanguineous-union
+ok 545 - independent domain contract: intergenerational-consanguineous-union
+  ---
+  duration_ms: 3.625391
+  type: 'test'
+  ...
+# Subtest: independent domain contract: selected-finding-and-missingness
+ok 546 - independent domain contract: selected-finding-and-missingness
+  ---
+  duration_ms: 1.174452
+  type: 'test'
+  ...
+# Subtest: independent domain contract: union-alone-implies-no-child
+ok 547 - independent domain contract: union-alone-implies-no-child
+  ---
+  duration_ms: 1.045964
+  type: 'test'
+  ...
+# Subtest: independent domain contract: sibship-alignment-with-deeper-partner-ancestry
+ok 548 - independent domain contract: sibship-alignment-with-deeper-partner-ancestry
+  ---
+  duration_ms: 1.419036
+  type: 'test'
+  ...
+# Subtest: independent domain contract: skipped-generation-with-unrelated-root
+ok 549 - independent domain contract: skipped-generation-with-unrelated-root
+  ---
+  duration_ms: 0.871146
+  type: 'test'
+  ...
+# Subtest: independent domain contract: legacy-0-1-document
+ok 550 - independent domain contract: legacy-0-1-document
+  ---
+  duration_ms: 0.703189
+  type: 'test'
+  ...
+# Subtest: independent domain contract: maximum-length-identity-and-unsupplied-order
+ok 551 - independent domain contract: maximum-length-identity-and-unsupplied-order
+  ---
+  duration_ms: 0.371039
+  type: 'test'
+  ...
+# Subtest: independent domain contract: unicode-long-labels-and-disconnected-person
+ok 552 - independent domain contract: unicode-long-labels-and-disconnected-person
+  ---
+  duration_ms: 0.568151
+  type: 'test'
+  ...
+# Subtest: independent unsupported domain: unsupported-twin-group
+ok 553 - independent unsupported domain: unsupported-twin-group
+  ---
+  duration_ms: 0.398521
+  type: 'test'
+  ...
+# Subtest: independent unsupported domain: unsupported-adoption
+ok 554 - independent unsupported domain: unsupported-adoption
+  ---
+  duration_ms: 0.936706
+  type: 'test'
+  ...
+# Subtest: independent unsupported domain: unsupported-assisted-reproduction
+ok 555 - independent unsupported domain: unsupported-assisted-reproduction
+  ---
+  duration_ms: 0.234249
+  type: 'test'
+  ...
+# Subtest: version 0.1 remains compatible but cannot silently acquire version 0.2 fields
+ok 556 - version 0.1 remains compatible but cannot silently acquire version 0.2 fields
+  ---
+  duration_ms: 8.550725
+  type: 'test'
+  ...
+# Subtest: birth-order ranks must be bounded integers and unique only within complete explicit sibships
+ok 557 - birth-order ranks must be bounded integers and unique only within complete explicit sibships
+  ---
+  duration_ms: 10.874379
+  type: 'test'
+  ...
+# Subtest: selected-condition shading is unambiguous without inferring unaffected status
+ok 558 - selected-condition shading is unambiguous without inferring unaffected status
+  ---
+  duration_ms: 1.763895
+  type: 'test'
+  ...
+# Subtest: XML-invalid characters are rejected without rejecting valid international text
+ok 559 - XML-invalid characters are rejected without rejecting valid international text
+  ---
+  duration_ms: 5.918498
+  type: 'test'
+  ...
+# Subtest: IR-01: strict founder assumptions cannot erase asserted but unrepresented consanguinity
+ok 560 - IR-01: strict founder assumptions cannot erase asserted but unrepresented consanguinity
+  ---
+  duration_ms: 27.9236
+  type: 'test'
+  ...
+# Subtest: IR-01: connecting ancestry is assessed in the selected hypothesis and preserves positive cases
+ok 561 - IR-01: connecting ancestry is assessed in the selected hypothesis and preserves positive cases
+  ---
+  duration_ms: 15.160004
+  type: 'test'
+  ...
+# Subtest: IR-02: unrelated founders cannot simultaneously be a monozygotic group
+ok 562 - IR-02: unrelated founders cannot simultaneously be a monozygotic group
+  ---
+  duration_ms: 39.492464
+  type: 'test'
+  ...
+# Subtest: IR-02: null parental slots do not establish shared MZ parent identity; ordinary missing parentage remains allowed
+ok 563 - IR-02: null parental slots do not establish shared MZ parent identity; ordinary missing parentage remains allowed
+  ---
+  duration_ms: 16.848342
+  type: 'test'
+  ...
+# Subtest: IR-03: quantitative import asks admission once for the final representation, retaining zero and missing values
+ok 564 - IR-03: quantitative import asks admission once for the final representation, retaining zero and missing values
+  ---
+  duration_ms: 12.320638
+  type: 'test'
+  ...
+# Subtest: selected source profile preserves literal identity vocabulary and outcome-specific glyph exemption
+ok 565 - selected source profile preserves literal identity vocabulary and outcome-specific glyph exemption
+  ---
+  duration_ms: 11.673175
+  type: 'test'
+  ...
+# Subtest: public conformance API exposes the bounded source profile without claiming rendered inspection
+ok 566 - public conformance API exposes the bounded source profile without claiming rendered inspection
+  ---
+  duration_ms: 16.514861
+  type: 'test'
+  ...
+# Subtest: public analysis API retains explicit roles, unknown sex and complete canonical source
+ok 567 - public analysis API retains explicit roles, unknown sex and complete canonical source
+  ---
+  duration_ms: 24.621414
+  type: 'test'
+  ...
+# Subtest: release descriptor pins the source, repository, public beta and exact assets
+ok 568 - release descriptor pins the source, repository, public beta and exact assets
+  ---
+  duration_ms: 9.68806
+  type: 'test'
+  ...
+# Subtest: the consumer verifier never ignores a requested downloaded archive
+ok 569 - the consumer verifier never ignores a requested downloaded archive
+  ---
+  duration_ms: 23.823281
+  type: 'test'
+  ...
+# Subtest: qualification admits only the successful source-bound receiving runs
+ok 570 - qualification admits only the successful source-bound receiving runs
+  ---
+  duration_ms: 3.469752
+  type: 'test'
+  ...
+# Subtest: draft and existing upload checks reject target drift and never replace an asset
+ok 571 - draft and existing upload checks reject target drift and never replace an asset
+  ---
+  duration_ms: 2.73166
+  type: 'test'
+  ...
+# Subtest: asset checks bind actual bytes and detect missing, truncated or changed originals
+ok 572 - asset checks bind actual bytes and detect missing, truncated or changed originals
+  ---
+  duration_ms: 4.601018
+  type: 'test'
+  ...
+# Subtest: an existing wrong draft tag is rejected before upload or publication
+ok 573 - an existing wrong draft tag is rejected before upload or publication
+  ---
+  duration_ms: 1.330701
+  type: 'test'
+  ...
+# Subtest: example evidence renders the exact reviewed inventory twice and binds every SVG to unchanged source
+ok 574 - example evidence renders the exact reviewed inventory twice and binds every SVG to unchanged source
+  ---
+  duration_ms: 18731.291343
+  type: 'test'
+  ...
+1..574
+# tests 664
+# suites 0
+# pass 664
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 160457.387876
+# start of coverage report
+# --------------------------------------------------------------------------
+# file                      | line % | branch % | funcs % | uncovered lines
+# --------------------------------------------------------------------------
+# src                       |        |          |         | 
+#  admission.mjs            | 100.00 |   100.00 |  100.00 | 
+#  analysis-kinship2.mjs    | 100.00 |    93.14 |   94.29 | 
+#  analysis.mjs             | 100.00 |    96.55 |  100.00 | 
+#  annotations.mjs          |  98.66 |    97.42 |  100.00 | 146-147
+#  conformance.mjs          | 100.00 |    98.33 |  100.00 | 
+#  detector.mjs             | 100.00 |   100.00 |  100.00 | 
+#  glyphs.mjs               | 100.00 |   100.00 |   90.00 | 
+#  index.mjs                | 100.00 |   100.00 |  100.00 | 
+#  integration.mjs          | 100.00 |   100.00 |  100.00 | 
+#  interchange-profiles.mjs | 100.00 |    91.72 |  100.00 | 
+#  interchange.mjs          | 100.00 |    99.26 |  100.00 | 
+#  layout.mjs               | 100.00 |    98.33 |   98.55 | 
+#  parser.mjs               | 100.00 |    98.15 |  100.00 | 
+#  pedigree.mjs             |  99.43 |    96.14 |  100.00 | 139 447-448
+#  renderer.mjs             | 100.00 |    95.50 |  100.00 | 
+#  standalone.mjs           | 100.00 |   100.00 |  100.00 | 
+# --------------------------------------------------------------------------
+# all files                 |  99.84 |    96.95 |   98.86 | 
+# --------------------------------------------------------------------------
+# end of coverage report

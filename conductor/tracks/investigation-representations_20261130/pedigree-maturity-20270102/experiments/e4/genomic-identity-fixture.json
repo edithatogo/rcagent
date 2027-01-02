@@ -1,0 +1,470 @@
+{
+  "canonical": {
+    "schemaVersion": "0.3.0",
+    "kind": "pedigree",
+    "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+    "dataClassification": "synthetic",
+    "id": "SYNTHETIC_GENOMICS",
+    "title": "[Original artificial analytical family] SYNTHETIC_GENOMICS",
+    "sources": [
+      {
+        "id": "S",
+        "label": "[Original artificial source]",
+        "kind": "synthetic-fixture"
+      }
+    ],
+    "persons": [
+      {
+        "id": "PARENT1",
+        "label": "[Synthetic subject PARENT1]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "S"
+        ],
+        "findings": [
+          {
+            "id": "F_PARENT1",
+            "label": "[Artificial phenotype one]",
+            "conditionId": "PH1",
+            "status": "absent",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PARENT2",
+        "label": "[Synthetic subject PARENT2]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "S"
+        ],
+        "findings": [
+          {
+            "id": "F_PARENT2",
+            "label": "[Artificial phenotype one]",
+            "conditionId": "PH1",
+            "status": "absent",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CHILD1",
+        "label": "[Synthetic subject CHILD1]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "S"
+        ],
+        "findings": [
+          {
+            "id": "F_CHILD1",
+            "label": "[Artificial phenotype one]",
+            "conditionId": "PH1",
+            "status": "present",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ],
+        "molecularResults": [
+          {
+            "id": "MR_CHILD1",
+            "label": "[Artificial supplied variant result]",
+            "status": "reported",
+            "gene": "SYNTH_GENE1",
+            "variant": "SYNTH_VAR1",
+            "zygosity": "homozygous alternate in artificial fixture",
+            "conditionId": "PH1",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CHILD2",
+        "label": "[Synthetic subject CHILD2]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "S"
+        ],
+        "findings": [
+          {
+            "id": "F_CHILD2",
+            "label": "[Artificial phenotype one]",
+            "conditionId": "PH1",
+            "status": "absent",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UNRELATED",
+        "label": "[Synthetic subject UNRELATED]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "S"
+        ],
+        "findings": [
+          {
+            "id": "F_UNRELATED",
+            "label": "[Artificial phenotype one]",
+            "conditionId": "PH1",
+            "status": "unknown",
+            "sourceRefs": [
+              "S"
+            ]
+          }
+        ]
+      }
+    ],
+    "unions": [],
+    "parentages": [
+      {
+        "id": "PARENT1_CHILD1",
+        "kind": "genetic",
+        "parentId": "PARENT1",
+        "childId": "CHILD1",
+        "role": "paternal",
+        "certainty": "reported",
+        "sourceRefs": [
+          "S"
+        ]
+      },
+      {
+        "id": "PARENT2_CHILD1",
+        "kind": "genetic",
+        "parentId": "PARENT2",
+        "childId": "CHILD1",
+        "role": "maternal",
+        "certainty": "reported",
+        "sourceRefs": [
+          "S"
+        ]
+      },
+      {
+        "id": "PARENT1_CHILD2",
+        "kind": "genetic",
+        "parentId": "PARENT1",
+        "childId": "CHILD2",
+        "role": "paternal",
+        "certainty": "reported",
+        "sourceRefs": [
+          "S"
+        ]
+      },
+      {
+        "id": "PARENT2_CHILD2",
+        "kind": "genetic",
+        "parentId": "PARENT2",
+        "childId": "CHILD2",
+        "role": "maternal",
+        "certainty": "reported",
+        "sourceRefs": [
+          "S"
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "PH1",
+        "label": "[Artificial phenotype one]",
+        "sourceRefs": [
+          "S"
+        ]
+      }
+    ]
+  },
+  "sidecar": {
+    "schemaVersion": 1,
+    "profile": "research-only-synthetic-identity-sidecar-v1",
+    "dataClassification": "synthetic",
+    "assembly": {
+      "id": "SYNTH_ASSEMBLY_V1",
+      "contig": "SYNTH_CONTIG1",
+      "status": "artificial reference; not a recognised human assembly"
+    },
+    "variants": [
+      {
+        "id": "SYNTH_VAR1",
+        "assemblyId": "SYNTH_ASSEMBLY_V1",
+        "contig": "SYNTH_CONTIG1",
+        "position": 100,
+        "reference": "A",
+        "alternate": "C"
+      },
+      {
+        "id": "SYNTH_VAR2",
+        "assemblyId": "SYNTH_ASSEMBLY_V1",
+        "contig": "SYNTH_CONTIG1",
+        "position": 200,
+        "reference": "G",
+        "alternate": "T"
+      }
+    ],
+    "samples": [
+      {
+        "id": "SAMPLE_PARENT1",
+        "subjectId": "PARENT1",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "SAMPLE_PARENT2",
+        "subjectId": "PARENT2",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "SAMPLE_CHILD1",
+        "subjectId": "CHILD1",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "SAMPLE_CHILD2",
+        "subjectId": "CHILD2",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "SAMPLE_UNRELATED",
+        "subjectId": "UNRELATED",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      }
+    ],
+    "genotypes": [
+      {
+        "id": "GT_PARENT1_1",
+        "sampleId": "SAMPLE_PARENT1",
+        "variantId": "SYNTH_VAR1",
+        "alleles": [
+          "A",
+          "C"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_PARENT1_2",
+        "sampleId": "SAMPLE_PARENT1",
+        "variantId": "SYNTH_VAR2",
+        "alleles": [
+          "G",
+          "G"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_PARENT2_1",
+        "sampleId": "SAMPLE_PARENT2",
+        "variantId": "SYNTH_VAR1",
+        "alleles": [
+          "A",
+          "C"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_PARENT2_2",
+        "sampleId": "SAMPLE_PARENT2",
+        "variantId": "SYNTH_VAR2",
+        "alleles": [
+          "G",
+          "T"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_CHILD1_1",
+        "sampleId": "SAMPLE_CHILD1",
+        "variantId": "SYNTH_VAR1",
+        "alleles": [
+          "C",
+          "C"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_CHILD1_2",
+        "sampleId": "SAMPLE_CHILD1",
+        "variantId": "SYNTH_VAR2",
+        "alleles": [
+          "G",
+          "T"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_CHILD2_1",
+        "sampleId": "SAMPLE_CHILD2",
+        "variantId": "SYNTH_VAR1",
+        "alleles": [
+          "A",
+          "A"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_CHILD2_2",
+        "sampleId": "SAMPLE_CHILD2",
+        "variantId": "SYNTH_VAR2",
+        "alleles": [
+          "G",
+          "G"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_UNRELATED_1",
+        "sampleId": "SAMPLE_UNRELATED",
+        "variantId": "SYNTH_VAR1",
+        "alleles": [
+          "A",
+          "A"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "id": "GT_UNRELATED_2",
+        "sampleId": "SAMPLE_UNRELATED",
+        "variantId": "SYNTH_VAR2",
+        "alleles": [
+          "T",
+          "T"
+        ],
+        "phase": "unphased",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      }
+    ],
+    "phenotypes": [
+      {
+        "subjectId": "PARENT1",
+        "phenotypeId": "SYNTH_PHENOTYPE1",
+        "canonicalConditionId": "PH1",
+        "status": "absent",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "subjectId": "PARENT2",
+        "phenotypeId": "SYNTH_PHENOTYPE1",
+        "canonicalConditionId": "PH1",
+        "status": "absent",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "subjectId": "CHILD1",
+        "phenotypeId": "SYNTH_PHENOTYPE1",
+        "canonicalConditionId": "PH1",
+        "status": "present",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "subjectId": "CHILD2",
+        "phenotypeId": "SYNTH_PHENOTYPE1",
+        "canonicalConditionId": "PH1",
+        "status": "absent",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      },
+      {
+        "subjectId": "UNRELATED",
+        "phenotypeId": "SYNTH_PHENOTYPE1",
+        "canonicalConditionId": "PH1",
+        "status": "unknown",
+        "provenanceId": "SYNTH_PROVENANCE1"
+      }
+    ],
+    "provenance": [
+      {
+        "id": "SYNTH_PROVENANCE1",
+        "canonicalSourceId": "S",
+        "method": "Deterministic hand-authored artificial fixture; no patient observations",
+        "authorRole": "evaluation corpus agent",
+        "createdOn": "2027-01-02"
+      }
+    ]
+  },
+  "truth": {
+    "subjectIds": [
+      "PARENT1",
+      "PARENT2",
+      "CHILD1",
+      "CHILD2",
+      "UNRELATED"
+    ],
+    "sampleIds": [
+      "SAMPLE_PARENT1",
+      "SAMPLE_PARENT2",
+      "SAMPLE_CHILD1",
+      "SAMPLE_CHILD2",
+      "SAMPLE_UNRELATED"
+    ],
+    "genotypeCount": 10,
+    "assemblyId": "SYNTH_ASSEMBLY_V1",
+    "variantIds": [
+      "SYNTH_VAR1",
+      "SYNTH_VAR2"
+    ],
+    "phenotypeId": "SYNTH_PHENOTYPE1",
+    "transmissions": [
+      {
+        "childId": "CHILD1",
+        "paternalId": "PARENT1",
+        "maternalId": "PARENT2",
+        "variantId": "SYNTH_VAR1",
+        "paternalAllele": "C",
+        "maternalAllele": "C"
+      },
+      {
+        "childId": "CHILD1",
+        "paternalId": "PARENT1",
+        "maternalId": "PARENT2",
+        "variantId": "SYNTH_VAR2",
+        "paternalAllele": "G",
+        "maternalAllele": "T"
+      },
+      {
+        "childId": "CHILD2",
+        "paternalId": "PARENT1",
+        "maternalId": "PARENT2",
+        "variantId": "SYNTH_VAR1",
+        "paternalAllele": "A",
+        "maternalAllele": "A"
+      },
+      {
+        "childId": "CHILD2",
+        "paternalId": "PARENT1",
+        "maternalId": "PARENT2",
+        "variantId": "SYNTH_VAR2",
+        "paternalAllele": "G",
+        "maternalAllele": "G"
+      }
+    ],
+    "limitations": [
+      "Allelic compatibility verifies the artificial known-truth example only; unphased genotype calls do not infer parental phase.",
+      "No real genome, disease association, variant pathogenicity, genomic relatedness estimate or clinical utility is claimed.",
+      "The sidecar is outside canonical schema0.3.0; only preserving the complete bundle retains its full identity/assembly/provenance."
+    ]
+  },
+  "exportOptions": {
+    "allowLoss": true,
+    "conditionId": "PH1",
+    "sexByPerson": {
+      "PARENT1": "male",
+      "PARENT2": "female",
+      "CHILD1": "unknown",
+      "CHILD2": "unknown",
+      "UNRELATED": "unknown"
+    }
+  }
+}

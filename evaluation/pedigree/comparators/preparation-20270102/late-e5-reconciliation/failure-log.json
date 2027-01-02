@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "E5 actual failures, preparation defects and retained interpretation limits; no invented adverse reader outcome.",
+  "primaryRun": {
+    "originalReaderSubmissions": 3,
+    "readerRetries": 0,
+    "failedSubmissionsObserved": 0,
+    "primaryScorerExecutions": 1,
+    "failedPrimaryScorerExecutions": 0,
+    "incorrectChoices": 0,
+    "abstentions": 0,
+    "missingChoices": 0,
+    "invalidChoices": 0,
+    "unsupportedImageClassifications": 0,
+    "imageClassificationBasis": "Reader attestations, not independently exported raw tool calls."
+  },
+  "entries": [
+    {
+      "id": "E5-PREP-01",
+      "category": "pre_execution_review_finding",
+      "finding": "The original preparer proposed cropping native SVG using a separately recomputed direct layout, which could differ from native measured geometry.",
+      "disposition": "Corrected and prospectively refrozen before any native held-out preparation or reader exposure.",
+      "evidence": "../../freeze-e5-content-v2b-native-geometry-and-analysis.json"
+    },
+    {
+      "id": "E5-SCORE-01",
+      "category": "development_execution_failure",
+      "finding": "An artificial malformed answer entry caused the development scorer regression to fail.",
+      "disposition": "Red retained; prospective corrected scorer passed 12 checks before reader exposure. No actual reader response was repaired or retried.",
+      "evidence": "../e5-development-v2b.zip:scorer-red and scorer-green"
+    },
+    {
+      "id": "E5-PREP-02",
+      "category": "preparation_provenance_gap",
+      "finding": "The first successful preparation did not retain per-command raster stderr files; nonfatal Inkscape warnings were visible in the tool transcript.",
+      "disposition": "Original pack and limitation retained. A prospectively amended wrapper captured stdout/stderr/exit receipts in the second complete preparation. All 8 final PNG, reading and canonical bytes matched. The missing original stderr file is not reconstructed.",
+      "evidence": [
+        "../../freeze-e5-content-v2c-raster-command-receipts.json",
+        "../e5-preparation-v2b-raw.zip",
+        "../e5-preparation-v2c-raw.zip"
+      ]
+    },
+    {
+      "id": "E5-ACTIVITY-01",
+      "category": "unresolved_evidence_limit",
+      "finding": "A downloadable raw subagent tool-call trace is unavailable. All 16 image-case exposures have matching reader/session-final attestations, but image-tool execution cannot be independently verified from exported raw calls.",
+      "disposition": "Retained explicitly; independentImageToolCallVerification remains false.",
+      "evidence": "original/submissions-freeze.json"
+    },
+    {
+      "id": "E5-CEILING-01",
+      "category": "observed_instrument_limit",
+      "finding": "All78closed-choice exposures matched the key, leaving every condition at the instrument ceiling and all paired family differences at zero.",
+      "disposition": "No equivalence, superiority or population error-rate claim; no further reader was recruited and no item or denominator was changed.",
+      "evidence": "primary/analysis.json"
+    }
+  ]
+}

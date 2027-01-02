@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "freezeTimeUtc": "2027-01-02T07:47:37.732877+00:00",
+  "status": "three_original_submissions_frozen_before_scoring_or_adjudication",
+  "files": [
+    {
+      "readerId": "R01",
+      "path": "R01.json",
+      "bytes": 5595,
+      "sha256": "04ebda4d6d1a36544db480fa0865fb75447bdaa443978217d289b29afada529e",
+      "sessionTask": "/root/pedigree_reader_r01",
+      "dispatchPromptSha256": "ba1a9609688b6c982bd48ff64883a0465ab6bdd3f9edf945ed7e9d9ca321552a",
+      "imageActivityReportedInSessionFinal": [
+        "F01.png",
+        "F04.png",
+        "F08.png",
+        "F07.png",
+        "F05.png",
+        "F02.png"
+      ]
+    },
+    {
+      "readerId": "R02",
+      "path": "R02.json",
+      "bytes": 5545,
+      "sha256": "e9f06bb8a8240c2efac5ec6f9da4e6b74a5453f6f7fc2c1df30be3ca547d5089",
+      "sessionTask": "/root/pedigree_reader_r02",
+      "dispatchPromptSha256": "5b69013d3da62b210d3dd5ad80a1f63cfb542b256f9f1df52b01eda5502342fa",
+      "imageActivityReportedInSessionFinal": [
+        "F06.png",
+        "F07.png",
+        "F01.png",
+        "F03.png",
+        "F04.png"
+      ]
+    },
+    {
+      "readerId": "R03",
+      "path": "R03.json",
+      "bytes": 5669,
+      "sha256": "b50aad245de40670099102f29ef30e15eebc83d7491ba39bb96ce4699476f37d",
+      "sessionTask": "/root/pedigree_reader_r03",
+      "dispatchPromptSha256": "de19900aba9f7ada74238f7ef4406e32feb6d06fac1dd415482feee40c523ad1",
+      "imageActivityReportedInSessionFinal": [
+        "F03.png",
+        "F02.png",
+        "F05.png",
+        "F06.png",
+        "F08.png"
+      ]
+    }
+  ],
+  "configuration": {
+    "fork_turns": "none",
+    "modelOverride": null,
+    "reasoningOverride": null,
+    "providerSwitch": false,
+    "paidExternalCall": false,
+    "independenceLimit": "Fresh sessions from the same model family; correlated machine observations, not independent human observations."
+  },
+  "activityEvidenceLimit": "Reader session final messages report the PNGs actually opened. These match allocated files. The coordinator tool interface does not expose a downloadable subagent tool-call transcript; do not label this record an independent export of actual tool-call IDs."
+}

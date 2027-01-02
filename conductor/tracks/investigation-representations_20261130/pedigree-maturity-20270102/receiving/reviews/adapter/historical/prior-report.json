@@ -1,0 +1,268 @@
+{
+  "report_type": "third_role_boundary_evidence_adapter_engineering_review",
+  "integrator": "D",
+  "track": "Track18",
+  "programme": "CM01",
+  "review_status": "incomplete_due_to_execution_environment_loss",
+  "recommendation": {
+    "adapter": "retain_existing_implementation",
+    "rewrite_justified": false,
+    "source_level_api_compatibility": "supported_by_inspected_pinned_source",
+    "pm_r04": "reuse_supported_at_documented_engineering_scope_independent_receiving_verification_incomplete",
+    "cm01_14": "policy_and_automation_present_retained_local_qualification_present_public_download_receiving_unverified",
+    "manuscript": "substantive_claim_review_not_completed"
+  },
+  "authority": {
+    "reviewer_class": "agent_engineering_reviewer",
+    "human_or_clinical_authority": false,
+    "production_edits": false,
+    "conductor_edits": false,
+    "workflow_edits": false,
+    "publication_attempted": false,
+    "provider_or_model_calls": false,
+    "real_data_execution": false
+  },
+  "source_pins": {
+    "candidate": {
+      "repository": "edithatogo/rcagent",
+      "local_root": "/workspace/scratch/2ad9753960bb/rcagent",
+      "commit": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+      "initial_head_matched": true,
+      "initial_tracked_status": "clean"
+    },
+    "main": {
+      "repository": "edithatogo/rcagent",
+      "initial_local_root": "/workspace/scratch/81e2bf711cca/rcagent-d-live",
+      "relocated_root": "/home/agent/cm01-d/rcagent",
+      "reviewed_commit": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3"
+    },
+    "release_automation": {
+      "repository": "edithatogo/rcagent",
+      "local_root": "/workspace/scratch/3dbb751abb4c/release-automation",
+      "reviewed_commit": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3"
+    },
+    "align": {
+      "repository": "edithatogo/align",
+      "local_root": "/workspace/scratch/2ad9753960bb/align-evidence",
+      "commit": "03ff83e050fa1e6fd6b386520e9bca4b6b4eec52"
+    },
+    "current_standards": {
+      "repository": "edithatogo/repository-standards",
+      "local_root": "/workspace/scratch/2ad9753960bb/repository-standards-evidence",
+      "commit": "c977621e6246766c6d4c2d4f30b1fc3088dd8fb7"
+    },
+    "historical_standards": {
+      "repository": "edithatogo/repository-standards",
+      "local_root": "/workspace/scratch/2ad9753960bb/repository-standards-align-sparse",
+      "commit": "d88303bf133e887c68a05602c462b5f8fd3f894e"
+    },
+    "adapter_declared_inputs": {
+      "requirements_revision": "5daeb2e96f6fbc2cf8f0e41662226d51ddaffae9",
+      "release_evidence_revision": "b1c9e10a9e715bcfba53e4652d2c4236ef88f775",
+      "qualified_package_source": "4531d71676ba3725297b7332cdabbc31e09f7857"
+    }
+  },
+  "observed_source_sha256": {
+    "programme_README.md": "cb0a45424b0da4ff7bade3f0f6e3d3fc6b09aa4357e92be522d701bd821da379",
+    "programme_protocol.md": "0ba308f4736e2b233bd0d06d5976ce80a96e1e108d506b0624be8be052d85561",
+    "programme_requirements.json": "2cbaadb2e668eb75c30971dea0d809464ecf587a11e928beb04ae4aa186fbf27",
+    "evidence_integration_README.md": "ea89f2040363ba0f1b0ec86f8fbff2376526847996d06251a101694683463c26",
+    "evidence_integration_protocol.json": "8cf777cb958fb48cf96827a2b874ca41a5facdfd747c3a44a05d77401f10fef3",
+    "evidence_integration_pipeline.json": "94ececdd1d92770b64f195aa29bdaa330f35e1fc1a089590a944ba7eb8bd0d09",
+    "current_run_integration.py": "bcd7c8c20f06ffacfb37a8b2458cd3754cd858cbcc6a772e0ed3f6b668ea1bcc",
+    "consume_align.rs": "2857e913e01918be3c80d1845fcd7add7b6dae687298bb6929a59d0374f63be3",
+    "attempt3_summary.json": "8c563937c2f3626760c33bd995735b577cf4008f56fba1291a50df6eb1ab8ba3",
+    "adapter_review.json": "51a9aeeeedda1d5607cc33f657f9e801897bc3c830cbf102a230a909702a648c",
+    "align_Cargo.toml": "2d38a0de8f3f876cc62af012397e672b52bb9ff536abef28a61ad1052eb81265",
+    "align_src_contracts.rs": "0c7130369be8e8c14f9b111e0c7c65f5d7b8bee15ae5d5df5ddc53547f6c9e98",
+    "align_src_evidence.rs": "b73d0b2d138d2752933f67a4a3b8d1d6dbb50d25b232b1a3095e0a66a09984c2",
+    "align_research_contracts.py": "6bd7e18fceef290f0132ce384a8746d7d46688d75fbd171f4b49297bf3ec080e",
+    "current_research_evidence.py": "732f59124c9aaaed029fe9b111b5fad40c06ec8dc0708a38c1e8799bec06e0e6",
+    "current_test_research_evidence.py": "da96efe05c326197e64c3a7b1300012ec76d585a81ed4534c13b62cbd4715775",
+    "release_README.md": "ebd23a315ad4a85c5486e53aee580c223b4b7f71a465f894ef9daf9e35aa69f1",
+    "release_descriptor.json": "b59bfa04896039596defc90fa9de89590e4d4f6d0c43e94cc4ee5473c6af2e4a",
+    "release_local_qualification.json": "eaecbd1bb823298601e605cf1d0920afa9de4dd4fc2cd7cc15591ad2425d1afb",
+    "release_helper.mjs": "5883bbb53e293b0657d0e3555750d31bc1eeddaa3e9e78dffe5aa757d35d0087",
+    "release_workflow.yml": "38e8b6bdbdbffd655104a366f125ced504d166bdf96f18c2929a67fa5a829036",
+    "release_consumer_verifier.mjs": "2e384061537fab64c5f371c72e9793a5b67f946e99505ae6e3cf55560bf94a5d",
+    "release_automation_test.mjs": "f55ee1a7aca311db25bf48eed96c2d6223135adfa82d0416e8d64567de946efb",
+    "distribution.md": "99337cc4e1bea1993b19d7bc65b5841e83a3a40e57d683ff97d9ce35fd186393"
+  },
+  "retained_historical_identity": {
+    "attempt3_wrapper_sha256_reported_by_retained_review": "b2cd52d99ed2f833e31709ac53617d564c047b548f0b967ea5122215009cefc7",
+    "attempt3_run_id": "sha256:c7a226b2d159ba24ac71c2b615cd93f94762df65834d6a267b265c24affffac0",
+    "attempt3_release_run_id": "sha256:4c17b7c90b1161dcc191be93d39674a6f686dae1559d852b4a77e76c68055051"
+  },
+  "adapter_boundary_results": {
+    "real_align_interfaces_used": true,
+    "real_canonical_producer_interfaces_used": true,
+    "historical_consumer_pin_preserved": true,
+    "current_producer_separate_boundary": true,
+    "model_revision": null,
+    "confidence": null,
+    "trusted_reviewers_registered": 0,
+    "reviewed_assertions": 0,
+    "project_requirement_count": 30,
+    "observation_count": 6,
+    "present_observations_in_source": 4,
+    "negative_observations_in_source": 2,
+    "documentary_inputs": [
+      "actual project requirements",
+      "actual generated verification observations"
+    ],
+    "artificial_standard_editions_observed": false,
+    "invented_model_hashes_observed_in_adapter": false,
+    "scope_limit": "Does not establish clinical accuracy, kinship accuracy, scientific approval, complete requirement coverage or publication."
+  },
+  "integrity_review": {
+    "current_manifest_entries": 221,
+    "current_manifest_recomputed": false,
+    "earlier_review_manifest_entries": 213,
+    "earlier_review_zero_mismatches_transferred_to_current_manifest": false,
+    "both_canonical_envelopes_freshly_verified": false,
+    "actual_release_asset_bytes_freshly_hashed": false,
+    "canonical_verifier_authority_flags_observed_in_source": {
+      "producer_authentication_verified": false,
+      "durable_retention_verified": false,
+      "scientific_status_verified": false,
+      "atomic_bundle_snapshot_verified": false
+    },
+    "artifact_root_constraint": "Use ordinary real directories; canonical verifier rejects symlink ancestors."
+  },
+  "cm01_14": {
+    "PM-D01": {
+      "policy_present": true,
+      "covered_documented_outputs": [
+        "native and standalone SVG including reading alternative and embedded canonical source",
+        "canonical JSON",
+        "reduced FAM and Phenopackets component",
+        "interpretation ZIP with separate expected key"
+      ],
+      "all_current_export_profiles_executably_verified_by_this_review": false,
+      "closure": "not_established"
+    },
+    "PM-D02": {
+      "descriptor_present": true,
+      "release_id": 507225659,
+      "tag": "mermaid-clinical-diagrams-v0.3.2",
+      "package_version": "0.3.2",
+      "registry_publishing_enabled": false,
+      "retained_local_rehearsal": "verified_not_published",
+      "retained_successful_rehearsals": [
+        "rehearsal-1",
+        "rehearsal-2",
+        "rehearsal-4"
+      ],
+      "retained_failed_rehearsals": [
+        "rehearsal-3"
+      ],
+      "reported_consumer_commands_per_successful_rehearsal": 9,
+      "reported_node_tests_passed": 483,
+      "reported_release_test_groups_passed": 6,
+      "compatibility_policy_present": true,
+      "maintenance_and_deprecation_policy_present": true,
+      "standards_drift_policy_present": true,
+      "separate_agent_panel_file_exists": true,
+      "separate_agent_panel_file_reviewed": false,
+      "current_publication_state": "unverified",
+      "current_tag_target": "unverified",
+      "hosted_release_execution": "unverified",
+      "anonymous_download_consumer_receipt": "unverified",
+      "permanent_receiving_receipt": "unverified",
+      "closure": "not_established"
+    }
+  },
+  "declared_release_assets_not_freshly_rehashed": [
+    {
+      "name": "rcagent-mermaid-clinical-diagrams-0.3.2.tgz",
+      "bytes": 83492,
+      "sha256": "3266c065eca8b41cb471019677a536b3796fa5c9e72659ca2246b417241d5aee"
+    },
+    {
+      "name": "distribution-manifest.json",
+      "bytes": 24106,
+      "sha256": "f7c6678349bf16e67dfddf06d8207d61c8de6644b5a1ff44fbb7299810609102"
+    },
+    {
+      "name": "pedigree-interpretation-review-0.3.2-20270102.zip",
+      "bytes": 80806,
+      "sha256": "8d87d75b0b63e4986f47da5841570e43121f1ab0271f70e96a2eadd7175cd9ff"
+    }
+  ],
+  "fresh_execution": {
+    "adapter_run": "not_started",
+    "cargo_tests": "not_run",
+    "cargo_build": "not_run",
+    "canonical_envelope_verification": "not_run",
+    "installed_release_consumer": "not_run",
+    "hosted_browser": "not_run",
+    "public_download": "not_run",
+    "publication": "not_attempted",
+    "cache_preparation": "launched_completion_unknown"
+  },
+  "environment_results": [
+    {
+      "operation": "initial evidence log write",
+      "result": "failed",
+      "error": "ENOSPC",
+      "recovery_observed": "Own report directory moved to authorised home location; original path preserved as symlink."
+    },
+    {
+      "argv": [
+        "python",
+        "-c",
+        "import fastjsonschema; print(fastjsonschema.__file__)"
+      ],
+      "exit_code": 1,
+      "error": "ModuleNotFoundError: No module named 'fastjsonschema'"
+    },
+    {
+      "argv": [
+        "/tmp/json5-python3152/bin/python",
+        "-c",
+        "import sys, fastjsonschema; print(sys.executable); print(sys.version); print(fastjsonschema.__file__)"
+      ],
+      "exit_code": 0,
+      "observed_python": "3.15.2",
+      "dependency_available": true
+    },
+    {
+      "operation": "cache-preparation session",
+      "result": "completion_unknown",
+      "error": "exec-server transport disconnected"
+    },
+    {
+      "argv": [
+        "pwd"
+      ],
+      "result": "process_creation_failed",
+      "error": "exec-server HTTP 502"
+    }
+  ],
+  "smallest_next_actions": [
+    "Verify the existing 221-entry manifest against candidate bytes.",
+    "Run the unchanged canonical verifier on both retained attempt-3 envelopes using real artifact directories.",
+    "Verify retained timeout-regression evidence and preserve current-versus-historical wrapper identities.",
+    "Use a fresh attempt only if executing the maintained adapter; never overwrite historical attempts.",
+    "Read the exact release object, tag reference and hosted release/download receipts through the connector.",
+    "Review manuscript boundary claims against their specific source revisions and results.",
+    "Make only demonstrated disclosure or claim corrections; retain the existing adapter and maintenance policy."
+  ],
+  "remote_continuation": {
+    "remote_candidate_availability_checked": false,
+    "repositories": [
+      "https://github.com/edithatogo/rcagent",
+      "https://github.com/edithatogo/align",
+      "https://github.com/edithatogo/repository-standards"
+    ],
+    "programme_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102",
+    "release_object_url": "https://api.github.com/repos/edithatogo/rcagent/releases/507225659",
+    "tag_reference_url": "https://api.github.com/repos/edithatogo/rcagent/git/ref/tags/mermaid-clinical-diagrams-v0.3.2",
+    "descriptor_qualification_run_ids": [
+      53241308096,
+      53241308002
+    ],
+    "integration_pr_pointer": "https://github.com/edithatogo/rcagent/pull/390",
+    "integration_pr_state_independently_verified": false
+  }
+}

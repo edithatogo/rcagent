@@ -1,0 +1,18 @@
+pedigree-beta
+data synthetic
+id REVIEW_CONDITION_OBSERVATIONS
+title "[Original synthetic review] Condition observations"
+accTitle "Original synthetic interpretation case: Condition observations"
+source S "[Original synthetic review source]"
+condition K "[Condition K]" source=S
+condition L "[Condition L]" source=S
+condition M "[Condition M]" source=S
+condition N "[Condition N]" source=S
+shadeConditions K,L,M,N
+person A "[Person A]" symbol=circle source=S
+person B "[Person B]" symbol=square source=S
+finding AK A "[Supplied K finding]" status=present condition=K carrier=carrier clinical=symptomatic source=S
+finding AL A "[Supplied L finding]" status=present condition=L carrier=non-carrier clinical=presymptomatic source=S
+finding AM A "[Supplied M finding]" status=unknown condition=M source=S
+finding BM B "[Supplied M finding]" status=uncertain condition=M source=S
+molecular RESULT A "[Supplied molecular result]" status=reported gene="SYNTHETIC1" variant="c.1A>G" zygosity="heterozygous" interpretation="[Supplied interpretation only]" condition=K source=S

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2027-01-02T12:09:55.505203+00:00",
+  "parent_commit": "a4fead0ce3b6c7227cde170bc63556c2e74507f5",
+  "workflow_path": ".github/workflows/quality.yml",
+  "workflow_sha256": "43d9a81bfeef026da8bad09e1073228044c87e8d84b35de8135f5bbe68c81eab",
+  "roles": [
+    {
+      "role": "acceptance",
+      "decision": "ready_for_hosted_verification",
+      "artifact": "reviews/acceptance.json",
+      "sha256": "d0b2934c47f8e08050530f82e89de4580377a5aa031544d069805a12aeac06d5"
+    },
+    {
+      "role": "evidence",
+      "decision": "accept_static_repair_for_windows_verification",
+      "artifact": "reviews/evidence.json",
+      "sha256": "1c6be6d975192c2ae5fc80f5b8903eb6d1429a833621aee051a4e1da8349af29"
+    },
+    {
+      "role": "safety",
+      "decision": "approve_bounded_change",
+      "artifact": "reviews/safety.json",
+      "sha256": "3e3b489a69ae3097f915be2da8d406e7ca4b41f2acb2b8171e552c5a6fb7d6cd"
+    }
+  ],
+  "disposition": "approved_for_exact_head_hosted_verification",
+  "failure": {
+    "job": 165046633720,
+    "run": 53294662992,
+    "head": "a4fead0ce3b6c7227cde170bc63556c2e74507f5",
+    "github_test_merge": "4660029ee203f4a33cc10ca81fc74fa64d62bfe4",
+    "stage": "Check out repository",
+    "exit_code": 128,
+    "validation_tests_executed": false
+  },
+  "preservation": "Four workflow lines added; existing archived evidence paths, manuscript bytes, action pins, matrix, permissions, assertions and thresholds unchanged.",
+  "hosted_fixed_result": "pending",
+  "publication_exports": "unchanged_from_a4fead0",
+  "citation": "https://gitforwindows.org/faq"
+}

@@ -1,0 +1,426 @@
+--- A/packages/mermaid-clinical-diagrams/src/pedigree.mjs
++++ B/packages/mermaid-clinical-diagrams/src/pedigree.mjs
+@@ -1,67 +1,42 @@
+-import schemaSource from '../schema/pedigree.schema.json' with { type: 'json' };
++import schema from '../schema/pedigree.schema.json' with { type: 'json' };
+ import { checkPedigreeAdmission } from './admission.mjs';
+ 
+ export const PEDIGREE_CONTRACT_ID = 'clinical-pedigree-contract-v0';
+ export const PEDIGREE_SCHEMA_VERSION = '0.3.0';
+ export const PEDIGREE_LEGACY_SCHEMA_VERSION = '0.1.0';
+ 
+-/** @typedef {import('../index.d.ts').PedigreeDocument} PedigreeDocument */
+-/** @typedef {import('../index.d.ts').PedigreeDiagnostic} Diagnostic */
+-/** @typedef {import('../index.d.ts').PedigreePerson} Person */
+-/** @typedef {import('../index.d.ts').PedigreeParentage} Parentage */
+-/** @typedef {import('../index.d.ts').PedigreeSource} Source */
+-/** @typedef {boolean | {allOf?: SchemaRule[], if?: SchemaRule, then?: SchemaRule, $ref?: string,
+- * type?: string | string[], const?: unknown, enum?: unknown[], minimum?: number, maximum?: number,
+- * minLength?: number, maxLength?: number, pattern?: string, items?: SchemaRule,
+- * minItems?: number, maxItems?: number, uniqueItems?: boolean, properties?: Record<string, SchemaRule>,
+- * required?: string[], additionalProperties?: boolean}} SchemaRule */
+-/** @type {Exclude<SchemaRule, boolean> & {$defs: Record<string, SchemaRule>}} */
+-const schema = schemaSource;
+-
+-/** @param {object} object @param {PropertyKey} key */
+ const own = (object, key) => Object.hasOwn(object, key);
+-/** @param {string} path @param {string | number} key */
+ const pointer = (path, key) => `${path}/${String(key).replaceAll('~', '~0').replaceAll('/', '~1')}`;
+-/** @param {Diagnostic[]} diagnostics @param {string} code @param {string} path @param {string} message */
+ const add = (diagnostics, code, path, message) => diagnostics.push({ code, path, message });
+ 
+-/** @param {unknown} value @returns {value is Record<string, unknown>} */
+-function isRecord(value) {
+-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+-  const prototype = Object.getPrototypeOf(value);
+-  return prototype === Object.prototype || prototype === null;
+-}
+-
+-/** @param {unknown} value @param {string} type */
+ function hasType(value, type) {
+   if (type === 'null') return value === null;
+   if (type === 'array') return Array.isArray(value);
+   if (type === 'integer') return Number.isSafeInteger(value);
+   if (type === 'number') return typeof value === 'number' && Number.isFinite(value);
+-  if (type === 'object') return isRecord(value);
++  if (type === 'object') {
++    if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
++    const prototype = Object.getPrototypeOf(value);
++    return prototype === Object.prototype || prototype === null;
++  }
+   return typeof value === type;
+ }
+ 
+ // This checks the fixed schema's small structural vocabulary. It is not a
+ // general JSON Schema implementation and never resolves remote references.
+-/** @param {unknown} value @param {SchemaRule} rule @param {string} path @param {Diagnostic[]} diagnostics */
+ function checkStructure(value, rule, path, diagnostics) {
+-  if (rule === true) return;
+   if (rule === false) {
+     add(diagnostics, 'UNSUPPORTED_IN_VERSION', path, 'This field is unsupported by the selected schema version.');
+     return;
+   }
+   for (const child of rule.allOf ?? []) checkStructure(value, child, path, diagnostics);
+   if (rule.if) {
+-    /** @type {Diagnostic[]} */
+     const condition = [];
+     checkStructure(value, rule.if, path, condition);
+-    if (!condition.length && rule.then !== undefined) checkStructure(value, rule.then, path, diagnostics);
++    if (!condition.length) checkStructure(value, rule.then, path, diagnostics);
+   }
+   if (rule.$ref) {
+-    const definition = schema.$defs[rule.$ref.slice('#/$defs/'.length)];
+-    if (definition === undefined) throw new Error('Unknown local pedigree schema definition.');
+-    checkStructure(value, definition, path, diagnostics);
++    checkStructure(value, schema.$defs[rule.$ref.slice('#/$defs/'.length)], path, diagnostics);
+     return;
+   }
+   if (rule.type) {
+@@ -84,7 +59,7 @@
+   if (typeof value === 'string') {
+     const characters = Array.from(value);
+     if (characters.some((character) => {
+-      const code = character.codePointAt(0) ?? 0;
++      const code = character.codePointAt(0);
+       return (code < 32 && ![9, 10, 13].includes(code)) || (code >= 0xd800 && code <= 0xdfff) || code === 0xfffe || code === 0xffff;
+     })) add(diagnostics, 'INVALID_TEXT_CHARACTER', path, 'Text must contain characters supported by XML 1.0 SVG.');
+     const length = characters.length;
+@@ -102,7 +77,7 @@
+       add(diagnostics, 'ARRAY_SIZE', path, 'The array is outside its declared size bounds.');
+       return;
+     }
+-    const seen = new Set(/** @type {unknown[]} */ ([]));
++    const seen = new Set();
+     for (let index = 0; index < value.length; index += 1) {
+       const itemPath = pointer(path, index);
+       checkStructure(value[index], rule.items, itemPath, diagnostics);
+@@ -113,7 +88,7 @@
+       seen.add(value[index]);
+     }
+   }
+-  if (isRecord(value) && rule.properties) {
++  if (hasType(value, 'object') && rule.properties) {
+     for (const name of rule.required ?? []) {
+       if (!own(value, name)) add(diagnostics, 'REQUIRED_FIELD', pointer(path, name), 'This field is required.');
+     }
+@@ -123,15 +98,13 @@
+       } else {
+         const childPath = pointer(path, name);
+         if (!diagnostics.some(diagnostic => diagnostic.code === 'UNSUPPORTED_IN_VERSION' && diagnostic.path === childPath)) {
+-          const property = rule.properties[name];
+-          if (property !== undefined) checkStructure(value[name], property, childPath, diagnostics);
++          checkStructure(value[name], rule.properties[name], childPath, diagnostics);
+         }
+       }
+     }
+   }
+ }
+ 
+-/** @param {Diagnostic[]} diagnostics */
+ function finish(diagnostics) {
+   diagnostics.sort((left, right) => {
+     if (left.path !== right.path) return left.path < right.path ? -1 : 1;
+@@ -144,31 +117,15 @@
+   });
+ }
+ 
+-/** @typedef {PedigreeDocument | Source | Person | Parentage | import('../index.d.ts').PedigreeUnion
+- * | import('../index.d.ts').PedigreeCondition | import('../index.d.ts').PedigreeMultipleBirth
+- * | import('../index.d.ts').PedigreeReproductiveEvent | import('../index.d.ts').PedigreeParentageHypothesis
+- * | import('../index.d.ts').PedigreeFinding | import('../index.d.ts').PedigreeMolecularResult
+- * | import('../index.d.ts').PedigreeRelationshipEpisode} Entity */
+-/** @param {PedigreeDocument} document */
+ function recordsOf(document) {
+-  /** @type {{record: Entity, path: string, kind: string}[]} */
+   const records = [{ record: document, path: '', kind: 'pedigree' }];
+-  for (const name of /** @type {const} */ (['sources', 'persons', 'unions', 'parentages', 'conditions', 'multipleBirths', 'reproductiveEvents', 'parentageHypotheses'])) {
++  for (const name of ['sources', 'persons', 'unions', 'parentages', 'conditions', 'multipleBirths', 'reproductiveEvents', 'parentageHypotheses']) {
+     (document[name] ?? []).forEach((record, index) => {
+       const path = `/${name}/${index}`;
+       records.push({ record, path, kind: name });
+-      if ('displaySymbol' in record) {
+-        // In this closed, structurally checked schema only persons have this field.
+-        const person = /** @type {Person} */ (record);
+-        for (const kind of /** @type {const} */ (['findings', 'molecularResults'])) {
+-          (person[kind] ?? []).forEach((item, itemIndex) => {
+-            records.push({ record: item, path: `${path}/${kind}/${itemIndex}`, kind });
+-          });
+-        }
+-      }
+-      if ('memberIds' in record && 'certainty' in record) {
+-        (record.episodes ?? []).forEach((item, itemIndex) => {
+-          records.push({ record: item, path: `${path}/episodes/${itemIndex}`, kind: 'episodes' });
++      for (const nested of name === 'persons' ? ['findings', 'molecularResults'] : name === 'unions' ? ['episodes'] : []) {
++        (record[nested] ?? []).forEach((item, itemIndex) => {
++          records.push({ record: item, path: `${path}/${nested}/${itemIndex}`, kind: nested });
+         });
+       }
+     });
+@@ -176,14 +133,12 @@
+   return records;
+ }
+ 
+-/** @param {{sourceRefs: string[]}} record @param {string} path @param {ReadonlyMap<string, Source>} sources @param {Diagnostic[]} diagnostics */
+ function checkSources(record, path, sources, diagnostics) {
+   record.sourceRefs.forEach((id, index) => {
+     if (!sources.has(id)) add(diagnostics, 'UNKNOWN_SOURCE', `${path}/sourceRefs/${index}`, 'Reference a declared source.');
+   });
+ }
+ 
+-/** @param {{sourceRefs: string[], status: string, value?: unknown}} record @param {string} path @param {ReadonlyMap<string, Source>} sources @param {Diagnostic[]} diagnostics */
+ function checkObservation(record, path, sources, diagnostics) {
+   checkSources(record, path, sources, diagnostics);
+   if (record.status === 'reported' && !own(record, 'value')) {
+@@ -193,44 +148,36 @@
+   }
+ }
+ 
+-/** @param {ReadonlyMap<string, unknown>} persons @param {readonly {parentId: string | null, childId: string}[]} parentages */
+ function hasDirectedCycle(persons, parentages) {
+-  const children = new Map([...persons.keys()].map((id) => [id, new Set(/** @type {string[]} */ ([]))]));
++  const children = new Map([...persons.keys()].map((id) => [id, new Set()]));
+   const incoming = new Map([...persons.keys()].map((id) => [id, 0]));
+   for (const { parentId, childId } of parentages) {
+-    if (parentId === null) continue;
+-    const descendants = children.get(parentId);
+-    if (!descendants) throw new Error('Parent reference was not structurally checked.');
+-    if (descendants.has(childId)) continue;
+-    descendants.add(childId);
+-    incoming.set(childId, (incoming.get(childId) ?? 0) + 1);
++    if (parentId === null || children.get(parentId).has(childId)) continue;
++    children.get(parentId).add(childId);
++    incoming.set(childId, incoming.get(childId) + 1);
+   }
+   const queue = [...persons.keys()].filter((id) => incoming.get(id) === 0);
+   for (let index = 0; index < queue.length; index += 1) {
+-    const id = queue[index];
+-    if (id === undefined) throw new Error('Missing pedigree cycle queue entry.');
+-    for (const childId of children.get(id) ?? []) {
+-      incoming.set(childId, (incoming.get(childId) ?? 0) - 1);
++    for (const childId of children.get(queue[index])) {
++      incoming.set(childId, incoming.get(childId) - 1);
+       if (incoming.get(childId) === 0) queue.push(childId);
+     }
+   }
+   return queue.length !== persons.size;
+ }
+ 
+-/** @param {import('../index.d.ts').PedigreeDateObservation} record @param {string} path @param {ReadonlyMap<string, Source>} sources @param {Diagnostic[]} diagnostics */
+ function checkDate(record, path, sources, diagnostics) {
+   checkObservation(record, path, sources, diagnostics);
+   if (record.status !== 'reported') {
+     if (own(record, 'qualifier')) add(diagnostics, 'UNEXPECTED_OBSERVATION_VALUE', `${path}/qualifier`, 'An unknown or not-recorded date has no asserted qualifier.');
+     return null;
+   }
+-  if (record.value === undefined) return null;
++  if (!own(record, 'value')) return null;
+   const match = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/u.exec(record.value);
+   const year = Number(match?.[1]); const month = match?.[2] === undefined ? null : Number(match[2]);
+   const day = match?.[3] === undefined ? null : Number(match[3]);
+-  /** @param {number} candidate */
+-  const lastDay = candidate => [31, year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][candidate - 1] ?? 0;
+-  if (!match || year < 1 || (month !== null && (month < 1 || month > 12)) || (day !== null && (day < 1 || month === null || day > lastDay(month)))) {
++  const lastDay = candidate => [31, year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][candidate - 1];
++  if (!match || year < 1 || (month !== null && (month < 1 || month > 12)) || (day !== null && (day < 1 || day > lastDay(month)))) {
+     add(diagnostics, 'INVALID_DATE', `${path}/value`, 'Supply a real Gregorian date as YYYY, YYYY-MM or YYYY-MM-DD, preserving its known precision.');
+     return null;
+   }
+@@ -238,7 +185,6 @@
+   return { first: year * 10000 + (month ?? 1) * 100 + (day ?? 1), last: year * 10000 + (month ?? 12) * 100 + (day ?? lastDay(month ?? 12)) };
+ }
+ 
+-/** @param {import('../index.d.ts').PedigreeAgeObservation} record @param {string} path @param {ReadonlyMap<string, Source>} sources @param {Diagnostic[]} diagnostics */
+ function checkAge(record, path, sources, diagnostics) {
+   checkObservation(record, path, sources, diagnostics);
+   if (record.status === 'reported' && !own(record, 'unit')) {
+@@ -252,21 +198,19 @@
+   if (record.asOf) checkDate(record.asOf, `${path}/asOf`, sources, diagnostics);
+ }
+ 
+-/** @param {{first: number, last: number} | null} start @param {{first: number, last: number} | null} end @param {string} path @param {Diagnostic[]} diagnostics */
+ function checkOrder(start, end, path, diagnostics) {
+   if (start && end && start.first > end.last) {
+     add(diagnostics, 'DATE_ORDER_CONFLICT', path, 'The supplied exact date intervals make the ending precede the beginning.');
+   }
+ }
+ 
+-/** @param {PedigreeDocument} document @param {ReadonlyMap<string, Person>} persons @param {Diagnostic[]} diagnostics */
+ function checkMultipleBirths(document, persons, diagnostics) {
+-  const memberships = new Set(/** @type {string[]} */ ([]));
++  const memberships = new Set();
+   (document.multipleBirths ?? []).forEach((group, index) => {
+     const path = `/multipleBirths/${index}`;
+     group.memberIds.forEach((id, memberIndex) => {
+       if (!persons.has(id)) add(diagnostics, 'UNKNOWN_PERSON', `${path}/memberIds/${memberIndex}`, 'A multiple-birth member must reference a declared individual.');
+-      else if (persons.get(id)?.groupCount) add(diagnostics, 'AGGREGATE_IDENTITY_ROLE', `${path}/memberIds/${memberIndex}`, 'An aggregate sibling glyph cannot stand for an identified multiple-birth member.');
++      else if (persons.get(id).groupCount) add(diagnostics, 'AGGREGATE_IDENTITY_ROLE', `${path}/memberIds/${memberIndex}`, 'An aggregate sibling glyph cannot stand for an identified multiple-birth member.');
+       if (memberships.has(id)) add(diagnostics, 'DUPLICATE_MULTIPLE_BIRTH_MEMBERSHIP', `${path}/memberIds/${memberIndex}`, 'An individual cannot belong to two declared multiple-birth events.');
+       memberships.add(id);
+     });
+@@ -278,7 +222,7 @@
+       || (group.zygosity !== 'mixed' && subgroups.length)) {
+       add(diagnostics, 'INVALID_MULTIPLE_BIRTH_GROUP', path, 'Dizygotic identifies two, trizygotic three and polyzygotic at least three members; only mixed groups declare proper monozygotic subgroups.');
+     }
+-    const used = new Set(/** @type {string[]} */ ([]));
++    const used = new Set();
+     subgroups.forEach((ids, subgroupIndex) => {
+       if (ids.length === group.memberIds.length || ids.some(id => !group.memberIds.includes(id) || used.has(id))) {
+         add(diagnostics, 'INVALID_MONOZYGOTIC_SUBGROUP', `${path}/monozygoticSubgroups/${subgroupIndex}`, 'Each monozygotic subgroup must be a proper, disjoint subset of the declared multiple-birth members.');
+@@ -288,11 +232,8 @@
+   });
+ }
+ 
+-/** @param {PedigreeDocument} document @param {ReadonlyMap<string, Person>} persons @param {Parentage[]} relations @param {string} path @param {Diagnostic[]} diagnostics @param {boolean} legacy */
+ function checkScenario(document, persons, relations, path, diagnostics, legacy) {
+-  const edges = new Set(/** @type {string[]} */ ([]));
+-  /** @type {Map<string, number>} */
+-  const counts = new Map();
++  const edges = new Set(); const counts = new Map();
+   for (const relation of relations) {
+     const index = document.parentages.indexOf(relation);
+     const count = (counts.get(relation.childId) ?? 0) + 1; counts.set(relation.childId, count);
+@@ -313,21 +254,19 @@
+       }
+     }
+   }
+-  /** @type {Map<string, Set<number>>} */
+   const ranks = new Map();
+   document.persons.forEach((person, index) => {
+-    if (person.birthOrder === undefined) return;
++    if (!own(person, 'birthOrder')) return;
+     for (const kind of ['genetic', 'adoptive']) {
+       const parents = relations.filter(edge => edge.kind === kind && edge.childId === person.id);
+       if (parents.length < (kind === 'genetic' ? 2 : 1) || parents.some(edge => edge.parentId === null)) continue;
+       if (kind === 'adoptive' && parents.some(edge => edge.certainty !== 'reported' || edge.hypothesisId)) continue;
+       const family = `${kind}\u0000${parents.map(edge => edge.parentId).sort().join('\u0000')}`;
+-      const familyRanks = ranks.get(family) ?? new Set(/** @type {number[]} */ ([]));
+-      ranks.set(family, familyRanks);
+-      if (familyRanks.has(person.birthOrder)) {
++      if (!ranks.has(family)) ranks.set(family, new Set());
++      if (ranks.get(family).has(person.birthOrder)) {
+         add(diagnostics, 'DUPLICATE_BIRTH_ORDER', `/persons/${index}/birthOrder`, 'Members of the same complete explicit parent group cannot share a supplied birth-order rank.');
+       }
+-      familyRanks.add(person.birthOrder);
++      ranks.get(family).add(person.birthOrder);
+     }
+   });
+   if (hasDirectedCycle(persons, relations)) {
+@@ -336,10 +275,7 @@
+     const components = new Map([...persons.keys()].map(id => [id, id]));
+     for (const group of document.multipleBirths) for (const id of group.memberIds) components.set(id, group.id);
+     const nodes = new Map([...components.values()].map(id => [id, null]));
+-    const edges = relations.filter(relation => relation.parentId !== null).map(relation => ({
+-      parentId: relation.parentId === null ? null : components.get(relation.parentId) ?? relation.parentId,
+-      childId: components.get(relation.childId) ?? relation.childId,
+-    }));
++    const edges = relations.filter(relation => relation.parentId !== null).map(relation => ({ parentId: components.get(relation.parentId), childId: components.get(relation.childId) }));
+     if (hasDirectedCycle(nodes, edges)) {
+       add(diagnostics, 'INCOMPATIBLE_MULTIPLE_BIRTH_GENERATION', path === '/parentages' ? '/multipleBirths' : path,
+         'This parentage scenario cannot place every declared multiple-birth group in one generation.');
+@@ -354,19 +290,14 @@
+  * This module performs domain validation only; parsing and rendering have their
+  * own modules. Clinical admission additionally requires the supplied host
+  * policy; validation does not establish clinical or full notation conformance.
+- * @param {unknown} input
+- * @param {import('../index.d.ts').PedigreeInputOptions} [options]
+  */
+-export function validatePedigree(input, options = {}) {
+-  /** @type {Diagnostic[]} */
++export function validatePedigree(document, options = {}) {
+   const diagnostics = [];
+-  checkStructure(input, schema, '', diagnostics);
++  checkStructure(document, schema, '', diagnostics);
+   if (diagnostics.length) return finish(diagnostics);
+-  // The fixed closed schema has checked all shapes and declared vocabularies.
+-  const document = /** @type {PedigreeDocument} */ (input);
+ 
+   const records = recordsOf(document);
+-  const ids = new Set(/** @type {string[]} */ ([]));
++  const ids = new Set();
+   for (const { record, path } of records) {
+     if (ids.has(record.id)) add(diagnostics, 'DUPLICATE_ID', `${path}/id`, 'Every entity needs a globally unique ID.');
+     ids.add(record.id);
+@@ -385,20 +316,19 @@
+     }
+   });
+   for (const { record, path, kind } of records) {
+-    if (kind !== 'pedigree' && kind !== 'sources' && 'sourceRefs' in record) checkSources(record, path, sources, diagnostics);
+-    if ('conditionId' in record && record.conditionId && !conditions.has(record.conditionId)) {
++    if (kind !== 'pedigree' && kind !== 'sources') checkSources(record, path, sources, diagnostics);
++    if (record.conditionId && !conditions.has(record.conditionId)) {
+       add(diagnostics, 'UNKNOWN_CONDITION', `${path}/conditionId`, 'Reference a declared condition identity.');
+     }
+   }
+-  if (document.probandId !== undefined && !persons.has(document.probandId)) {
++  if (own(document, 'probandId') && !persons.has(document.probandId)) {
+     add(diagnostics, 'UNKNOWN_PERSON', '/probandId', 'The proband must reference a declared person.');
+   }
+-  if (document.consultandId !== undefined && !persons.has(document.consultandId)) {
++  if (own(document, 'consultandId') && !persons.has(document.consultandId)) {
+     add(diagnostics, 'UNKNOWN_PERSON', '/consultandId', 'The consultand must reference a declared person.');
+   }
+-  for (const role of /** @type {const} */ (['probandId', 'consultandId'])) {
+-    const id = document[role];
+-    if (id !== undefined && persons.get(id)?.groupCount) add(diagnostics, 'AGGREGATE_IDENTITY_ROLE', `/${role}`, 'An aggregate sibling glyph is not an individual proband or consultand.');
++  for (const role of ['probandId', 'consultandId']) {
++    if (persons.get(document[role])?.groupCount) add(diagnostics, 'AGGREGATE_IDENTITY_ROLE', `/${role}`, 'An aggregate sibling glyph is not an individual proband or consultand.');
+   }
+   if (own(document, 'shadingFinding') && own(document, 'shadingConditions')) {
+     add(diagnostics, 'SHADING_SELECTION_CONFLICT', '/shadingConditions', 'Select either one legacy finding label or explicit condition identities, not both.');
+@@ -411,22 +341,20 @@
+     if (own(document, 'shadingFinding') && (person.findings ?? []).filter((finding) => finding.label === document.shadingFinding).length > 1) {
+       add(diagnostics, 'AMBIGUOUS_SHADING_FINDING', `/persons/${index}/findings`, 'A person cannot have multiple findings matching the selected shading label.');
+     }
+-    const seenConditions = new Set(/** @type {string[]} */ ([]));
++    const seenConditions = new Set();
+     for (const finding of person.findings ?? []) {
+-      if (person.groupCount && (finding.status === 'present' || ['symptomatic', 'presymptomatic'].includes(finding.clinicalStatus ?? ''))) {
++      if (person.groupCount && (finding.status === 'present' || ['symptomatic', 'presymptomatic'].includes(finding.clinicalStatus))) {
+         add(diagnostics, 'AGGREGATE_FINDING_STATE', `${path}/findings`, 'Use separate individual records for supplied affected or symptomatic condition states rather than an aggregate sibling count.');
+       }
+       if (!finding.conditionId) continue;
+       if (seenConditions.has(finding.conditionId)) add(diagnostics, 'AMBIGUOUS_CONDITION_FINDING', `${path}/findings`, 'Do not silently resolve multiple supplied states for the same condition.');
+       seenConditions.add(finding.conditionId);
+     }
+-    for (const name of /** @type {const} */ (['gender', 'sexAssignedAtBirth'])) {
+-      const observation = person[name];
+-      if (observation !== undefined) checkObservation(observation, `${path}/${name}`, sources, diagnostics);
+-    }
+-    for (const name of /** @type {const} */ (['adoption', 'evaluated', 'groupCount', 'reproductiveStatus'])) {
+-      const observation = person[name];
+-      if (observation) checkSources(observation, `${path}/${name}`, sources, diagnostics);
++    for (const name of ['gender', 'sexAssignedAtBirth']) {
++      if (own(person, name)) checkObservation(person[name], `${path}/${name}`, sources, diagnostics);
++    }
++    for (const name of ['adoption', 'evaluated', 'groupCount', 'reproductiveStatus']) {
++      if (person[name]) checkSources(person[name], `${path}/${name}`, sources, diagnostics);
+     }
+     const birth = person.birthDate ? checkDate(person.birthDate, `${path}/birthDate`, sources, diagnostics) : null;
+     const death = person.deathDate ? checkDate(person.deathDate, `${path}/deathDate`, sources, diagnostics) : null;
+@@ -452,9 +380,9 @@
+     const path = `/unions/${index}`;
+     union.memberIds.forEach((id, memberIndex) => {
+       if (!persons.has(id)) add(diagnostics, 'UNKNOWN_PERSON', `/unions/${index}/memberIds/${memberIndex}`, 'A union member must reference a declared person.');
+-      else if (persons.get(id)?.groupCount) add(diagnostics, 'AGGREGATE_IDENTITY_ROLE', `${path}/memberIds/${memberIndex}`, 'An aggregate sibling glyph cannot stand for an individual partner.');
+-    });
+-    if (union.consanguinity !== undefined) checkSources(union.consanguinity, `/unions/${index}/consanguinity`, sources, diagnostics);
++      else if (persons.get(id).groupCount) add(diagnostics, 'AGGREGATE_IDENTITY_ROLE', `${path}/memberIds/${memberIndex}`, 'An aggregate sibling glyph cannot stand for an individual partner.');
++    });
++    if (own(union, 'consanguinity')) checkSources(union.consanguinity, `/unions/${index}/consanguinity`, sources, diagnostics);
+     if (union.reproductiveStatus) checkSources(union.reproductiveStatus, `${path}/reproductiveStatus`, sources, diagnostics);
+     if (union.termination) {
+       checkSources(union.termination, `${path}/termination`, sources, diagnostics);
+@@ -489,11 +417,11 @@
+       if (own(parentage, 'unionId')) add(diagnostics, 'UNKNOWN_PARENT_UNION', `${path}/unionId`, 'An unidentified parent cannot imply membership of a declared union.');
+     } else {
+       if (!persons.has(parentId)) add(diagnostics, 'UNKNOWN_PERSON', `${path}/parentId`, 'A parent must reference a declared person.');
+-      else if (persons.get(parentId)?.groupCount) add(diagnostics, 'AGGREGATE_IDENTITY_ROLE', `${path}/parentId`, 'An aggregate sibling glyph cannot stand for an individual parent.');
++      else if (persons.get(parentId).groupCount) add(diagnostics, 'AGGREGATE_IDENTITY_ROLE', `${path}/parentId`, 'An aggregate sibling glyph cannot stand for an individual parent.');
+       if (certainty === 'unknown') add(diagnostics, 'IDENTIFIED_PARENT_CERTAINTY', `${path}/certainty`, 'Use reported or uncertain for an identified candidate parent.');
+       if (parentId === childId) add(diagnostics, 'SELF_PARENTAGE', path, 'An individual cannot be their own parent.');
+     }
+-    if (parentage.unionId !== undefined) {
++    if (own(parentage, 'unionId')) {
+       const union = unions.get(parentage.unionId);
+       if (!union) {
+         add(diagnostics, 'UNKNOWN_UNION', `${path}/unionId`, 'Reference a declared union.');

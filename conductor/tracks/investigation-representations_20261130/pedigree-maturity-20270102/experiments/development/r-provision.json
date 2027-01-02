@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "scope": "Private development environment provisioning, not numerical qualification",
+  "package": "r-base-core",
+  "version": "4.5.0-3",
+  "distribution": "Debian trixie amd64",
+  "repository": "https://snapshot.debian.org/archive/debian/20261221T000000Z/",
+  "verification": "APT downloaded from machine-configured signed Debian snapshot using installed debian-archive-keyring; TLS used supplied CA bundle; no privilege escalation",
+  "packageSha256": "6c529a906d2a26cf78e6c24eaa96e0bbd061b032e6c824f9a61e5f313353b155",
+  "relocation": "Extracted into private directory; absolute etc/R symlinks redirected within extraction; packaged Renviron.ucf copied to etc/R/Renviron; numerical R executable/library unchanged",
+  "runtime": "R4.5.0 (2025-04-11), BLAS/LAPACK3.12.1; base packages loaded",
+  "firstSmoke": "R started before packaged Renviron was present, warned missing utils/stats; failed setup observation retained, then corrected before comparator execution",
+  "updateLog": "Get:1 https://snapshot.debian.org/archive/debian/20261221T000000Z trixie InRelease [140 kB]\nGet:2 https://snapshot.debian.org/archive/debian/20261221T000000Z trixie-updates InRelease [47.3 kB]\nGet:3 https://snapshot.debian.org/archive/debian-security/20261221T000000Z trixie-security InRelease [43.4 kB]\nGet:4 https://snapshot.debian.org/archive/debian/20261221T000000Z trixie/main amd64 Packages [9679 kB]\nGet:5 https://snapshot.debian.org/archive/debian/20261221T000000Z trixie/main Translation-en [6486 kB]\nGet:6 https://snapshot.debian.org/archive/debian/20261221T000000Z trixie-updates/main amd64 Packages [1108 B]\nGet:7 https://snapshot.debian.org/archive/debian/20261221T000000Z trixie-updates/main Translation-en [1032 B]\nGet:8 https://snapshot.debian.org/archive/debian-security/20261221T000000Z trixie-security/main amd64 Packages [332 kB]\nGet:9 https://snapshot.debian.org/archive/debian-security/20261221T000000Z trixie-security/main Translation-en [198 kB]\nFetched 16.9 MB in 6s (2605 kB/s)\nReading package lists...\nW: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)\n",
+  "downloadLog": "Get:1 https://snapshot.debian.org/archive/debian/20261221T000000Z trixie/main amd64 r-base-core amd64 4.5.0-3 [28.6 MB]\nFetched 28.6 MB in 7s (4248 kB/s)\nW: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)\n"
+}
