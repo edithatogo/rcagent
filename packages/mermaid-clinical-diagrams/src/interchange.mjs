@@ -33,11 +33,12 @@ export function deserializePedigree(source, { admission } = {}) {
   return checked(value, admission, 'deserialize');
 }
 
-function leaves(value, path = '') {
+// Shared by reduced interchange and the analytical projection; not a public package export.
+export function canonicalFieldPaths(value, path = '') {
   if (value !== null && typeof value === 'object') {
     const entries = Object.entries(value);
     if (!entries.length) return [path];
-    return entries.flatMap(([key, item]) => leaves(item, `${path}/${escaped(key)}`));
+    return entries.flatMap(([key, item]) => canonicalFieldPaths(item, `${path}/${escaped(key)}`));
   }
   return [path];
 }
@@ -125,7 +126,7 @@ export function exportPedigree(document, options = {}) {
       sex: { male: 'MALE', female: 'FEMALE', unknown: 'UNKNOWN_SEX', other: 'OTHER_SEX' }[sex],
       affectedStatus: status === 'present' ? 'AFFECTED' : status === 'absent' ? 'UNAFFECTED' : 'MISSING' };
   });
-  for (const path of leaves(document)) if (!consumed.has(path)) losses.push(diagnostic('FIELD_NOT_REPRESENTED', path, `${format} does not retain this canonical source field; preserve the canonical JSON and this loss report.`));
+  for (const path of canonicalFieldPaths(document)) if (!consumed.has(path)) losses.push(diagnostic('FIELD_NOT_REPRESENTED', path, `${format} does not retain this canonical source field; preserve the canonical JSON and this loss report.`));
   losses.sort((a, b) => a.path.localeCompare(b.path, 'en') || a.code.localeCompare(b.code, 'en'));
   if (losses.length && options.allowLoss !== true) throw new PedigreeInterchangeError('Reduced pedigree export requires allowLoss: true after reviewing its loss report', losses);
   const data = format === 'plink-fam' ? persons.map(person => [person.familyId, person.individualId, person.paternalId, person.maternalId,
