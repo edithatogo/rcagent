@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-02",
+  "candidateCommit": "b1c9e10a9e715bcfba53e4652d2c4236ef88f775",
+  "authoringAgent": "/root/release_engineering",
+  "reviewedIdentities": {
+    "releaseDriverSha256": "5883bbb53e293b0657d0e3555750d31bc1eeddaa3e9e78dffe5aa757d35d0087",
+    "workflowSha256": "38e8b6bdbdbffd655104a366f125ced504d166bdf96f18c2929a67fa5a829036",
+    "consumerVerifierSha256": "2e384061537fab64c5f371c72e9793a5b67f946e99505ae6e3cf55560bf94a5d",
+    "descriptorSha256": "b59bfa04896039596defc90fa9de89590e4d4f6d0c43e94cc4ee5473c6af2e4a"
+  },
+  "reviews": [
+    {
+      "role": "engineering and acceptance",
+      "reviewer": "/root",
+      "scope": "Protected-master event, historical source checkout, exact assets, reproducible packaging, supplied-archive consumer and publication notes.",
+      "disposition": "No remaining material finding in reviewed scope; require actual hosted publication and download receipts.",
+      "notesCorrection": "The notes-only follow-up explicitly discloses the known native customization gaps in frozen0.3.2."
+    },
+    {
+      "role": "evidence and provenance",
+      "reviewer": "/root/evaluation_design",
+      "scope": "Source/workflow/asset bindings, no-clobber recovery, retained failures, supplied archive versus re-pack, anonymous public download and claim boundaries.",
+      "disposition": "No material design finding. Final rehearsal must bind the final driver, and local rehearsal is not public availability.",
+      "receivingAction": "Final rehearsal4 binds5883bbb53e293b0657d0e3555750d31bc1eeddaa3e9e78dffe5aa757d35d0087 and reports verified_not_published."
+    },
+    {
+      "role": "safety, privacy and authority",
+      "reviewer": "/root/standards_interop",
+      "scope": "Repository and namespace authority, event restrictions, source metadata disclosure, tag and immutable asset identity.",
+      "disposition": "Material tag-preflight finding repaired and independently closed; six focused release groups passed on re-review."
+    }
+  ],
+  "findings": [
+    {
+      "id": "RELEASE-R1",
+      "severity": "material",
+      "finding": "A pre-existing mismatched tag could be detected only after draft publication.",
+      "repair": "Resolve and validate existing tags before remote mutation, again before upload/publication, and after publication. Only observed404 for a draft may represent an absent tag.",
+      "status": "closed_by_independent_regression",
+      "evidence": ["tag-preflight-red.log", "tag-preflight-green.log", "release-gate-final.log"]
+    }
+  ],
+  "remainingGates": ["protected receiving", "actual hosted publication", "independent public download and installed consumer"],
+  "limitations": [
+    "Agent reviews are not human clinical observations or institutional approval.",
+    "All reviewers use the same exposed model family; role separation does not establish independent model errors.",
+    "An idempotent already_published result cites an earlier download receipt and is not a fresh download experiment.",
+    "npm namespace authority remains unverified; registry publication remains disabled."
+  ]
+}
