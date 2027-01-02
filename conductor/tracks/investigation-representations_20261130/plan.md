@@ -47,7 +47,16 @@ lane may work within the existing two-implementation-lane portfolio limit.
   repairs empty-collection export receipts and supplied age-assessment readings,
   and binds all 21 capabilities to 15 independently checked requirements.
   Canonical schema 0.3.0 is unchanged. The local receipt records executed gates;
-  the receiving PR and catalogue #162 record this patch's hosted/merge authority.
+  PR #380 received the exact tested tree at `a3a3da25ccfc9b2c3b10b8c3e7d925d1856e795a`;
+  421 Node tests, 135 single-attempt browser passes and 24 native SVGs passed.
+  The received identity is reconciled in track metadata.
+- [~] CM01.6: close the reproduced packed-command/documentation defects; add
+  independently tested distribution and synthetic interpretation-review contracts,
+  produce an installable tarball and eight-case source-bound review instrument,
+  and present a bounded upstream adoption proposal against existing #1589.
+  See [follow-through context](./pedigree-followthrough-context-20270102.md).
+  Human clinical observations, patient-data authority, registry publication and
+  maintainer acceptance remain separately evidenced external states.
 - [~] CM02: bounded deterministic CONSORT/PRISMA/cohort-selection flow profile
   contract validator (`tools/cohort_flow.py`) added enforcing distinct
   population units, rejecting mixed-unit edges/exclusions, reconciling only
