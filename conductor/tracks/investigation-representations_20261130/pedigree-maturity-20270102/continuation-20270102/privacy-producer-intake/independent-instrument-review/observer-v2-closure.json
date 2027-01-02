@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:42:44.953289+00:00",
+  "disposition": "accepted",
+  "qualification": "bounded-exact-manifest-capture-only",
+  "reviewer": {
+    "agentTask": "/root/standards_research/privacy_instrument_review",
+    "declaredModel": "GPT-6 Astra Pro",
+    "modelBackendRevision": null
+  },
+  "soleReceivingIntegrator": "/root",
+  "subjects": {
+    "v2Instrument": {
+      "path": "capture_exact_spans_v2.py",
+      "sha256": "efe2857f40d20fa1a7c36e7c05b5ed2596dd33521a6037dfc87dc5234e975bdd"
+    },
+    "captureManifest": {
+      "path": "capture-input-manifest.json",
+      "sha256": "1638e321b0e85621d2a68951c8568f3914342dc1f97abaa4b77cda4a8b80c541"
+    },
+    "amendmentReceipt": {
+      "path": "observer-v2-amendment-receipt.json",
+      "sha256": "29bf402262153adc51c57289827e47b2319a029a8d6b94e80bb09177c1e7c21c"
+    },
+    "controls": {
+      "path": "test_capture_observer_controls.py",
+      "sha256": "b944715db523d3f4926cecc627eeef9736c243d86a9d3ea9caff25d0fa246f73"
+    },
+    "successfulInstallerReceipt": {
+      "path": "scanner-install-attempt-1/execution.json",
+      "sha256": "2334de9e09c8d613e41690209e3b653a7c8bbc18451bd41cfcc1ca838d3855e0"
+    },
+    "runtimeBuildIdentity": {
+      "path": "scanner-install-attempt-1/runtime-build-identity.json",
+      "sha256": "c57cd48a6aa45cb31bab7f65665218fe1b36b8c2f4682eed5c3087dcb1f9cacf"
+    },
+    "venvManifest": {
+      "path": "scanner-install-attempt-1/scanner-runtime-manifest.json",
+      "sha256": "2a6ea76e01feaa466775c4ec3858a7a4c1437d36d7a9df23f86bfb3d05c629f1"
+    },
+    "postinstallBaseManifest": {
+      "path": "scanner-install-attempt-1/base-interpreter-postinstall-manifest.json",
+      "sha256": "192a0840e35f3565ec1f7c400608b0b13c5cfea689328cb89f0a67278f62758f"
+    },
+    "baseReconciliation": {
+      "path": "scanner-install-attempt-1/base-interpreter-postinstall-reconciliation.json",
+      "sha256": "a6538e8394ad66be495d1dcaa8b8092e668f125deed3708efed296fe8085c396"
+    },
+    "originalFailedGate": {
+      "path": "original-c-privacy-gate.json",
+      "sha256": "26e8592a213a8148ab431751aabc175ef262be3da3fe2390a3d7121fc855efb8"
+    }
+  },
+  "producerRevision": "731a9726d88d4a6fc8d6bd15ae97909bb0520cae",
+  "consumerRevision": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+  "profile": "repository",
+  "scope": {
+    "inputCount": 2,
+    "expectedBlockingSummaryCount": 5,
+    "inputIdentities": [
+      {
+        "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/complex/multigenerational.ped",
+        "gitBlob": "af4f0f56794df37881aaa7a14741f757a1bcdc5a",
+        "sha256": "2b36b2509f87f446748f02b8fdf65fbc4125c8043831e4ca2d1ac1a2cc56d5f6"
+      },
+      {
+        "path": "evaluation/pedigree/comparators/preparation-20270102/fixtures/pypedigree/tests/data/phenotype/annotations.ped",
+        "gitBlob": "616cf1ccc19fe754960b127d8320873699be110a",
+        "sha256": "d59db808d77a280b98c58939aa8bafc1ed6388dabb2132cadea53db3498d8d64"
+      }
+    ],
+    "registryEntryCount": 220,
+    "approvalScope": "Instrumentation and the reviewed local runtime for observing these exact existing source blobs. No semantic nonidentifier decision, registry approval or privacy-gate override."
+  },
+  "materialFindingClosures": [
+    {
+      "findingId": "IR-01",
+      "disposition": "closed-for-v2",
+      "v1DispositionUnchanged": "rejected",
+      "sourceLocations": [
+        {
+          "path": "capture_exact_spans_v2.py",
+          "startLine": 30,
+          "endLine": 87
+        },
+        {
+          "path": "capture_exact_spans_v2.py",
+          "startLine": 110,
+          "endLine": 179
+        },
+        {
+          "path": "capture_exact_spans_v2.py",
+          "startLine": 275,
+          "endLine": 341
+        }
+      ],
+      "basis": "The output is exclusively reserved before setup. Stage checkpoints and atomic fsynced report replacement retain partial state. The entire inner operation is covered by the outer failure boundary. Closure reads have individual safe failure records. Report-write errors return fixed process diagnostics and nonzero codes without retrying the failed write or claiming a final receipt.",
+      "controlEvidence": [
+        "test_manifest_failure_has_a_structured_zero_call_receipt",
+        "test_setup_metadata_import_registry_and_construction_failures_are_recorded",
+        "test_existing_output_is_preserved_without_scanner_calls",
+        "test_source_closure_read_failure_does_not_escape_or_clear_the_failure",
+        "test_atomic_report_failure_keeps_the_previous_checkpoint"
+      ]
+    },
+    {
+      "findingId": "IR-02",
+      "disposition": "closed-for-v2",
+      "v1DispositionUnchanged": "rejected",
+      "sourceLocations": [
+        {
+          "path": "capture_exact_spans_v2.py",
+          "startLine": 189,
+          "endLine": 235
+        },
+        {
+          "path": "capture_exact_spans_v2.py",
+          "startLine": 252,
+          "endLine": 271
+        },
+        {
+          "path": "capture_exact_spans_v2.py",
+          "startLine": 275,
+          "endLine": 340
+        }
+      ],
+      "basis": "Attempted calls increment immediately before delegation and completed calls after return. The report retains all observation events, first unique observations, positive-result count, completed input summaries and runtime-source observations. Caught failures preserve the accumulated state. Incomplete checkpoints explicitly state that counters are retained observations and cannot prove no later invocation occurred.",
+      "controlEvidence": [
+        "test_failed_first_delegate_is_counted_as_attempted",
+        "test_later_delegate_failure_keeps_partial_observations",
+        "test_later_invalid_result_keeps_first_valid_observation",
+        "test_success_returns_same_objects_and_records_real_nonempty_column_intersections"
+      ]
+    }
+  ],
+  "additionalNoteDispositions": [
+    {
+      "findingId": "IR-N1",
+      "disposition": "satisfied-for-bounded-local-capture",
+      "basis": "The actual unchanged producer installer completed successfully. Its logs, intent, interpreter/uv hashes, exact version receipt, retained built wheels and current installed manifests are now bound to this independent review. The observer correctly leaves runtimeProvenanceQualifiedByObserver false because qualification is external."
+    },
+    {
+      "findingId": "IR-N2",
+      "disposition": "corrected-for-scoped-inputs",
+      "basis": "Positive-width overlap is now required. Exact TAB/CR/LF intervals and hashes are recorded alongside field intersections. No actual recognizer span or detected value has been inferred. Header-field attribution remains outside the five listed data-row summaries."
+    },
+    {
+      "findingId": "IR-N3",
+      "disposition": "corrected-and-source-contract-verified",
+      "basis": "The wrapper refuses single-pass/non-list/non-tuple collections, passes the original collection and match objects back unchanged, retains every observation event and selects the first event for each unique key. Installed PatternRecognizer/IbanRecognizer return built-in lists; PhoneRecognizer returns the list from EntityRecognizer.remove_duplicates. These sources match the retained analyzer wheel."
+    },
+    {
+      "findingId": "IR-N4",
+      "disposition": "corrected",
+      "basis": "Instrument write counts are separate from observed input closure states, including unavailable/unknown. The observer and capture-manifest hashes are recorded and included in the checked source closure."
+    }
+  ],
+  "openMaterialFindings": [],
+  "retainedControls": {
+    "controlSourceSha256": "b944715db523d3f4926cecc627eeef9736c243d86a9d3ea9caff25d0fa246f73",
+    "redV1": {
+      "tests": 10,
+      "failures": 2,
+      "errors": 11,
+      "exitCode": 1
+    },
+    "greenV2Primary": {
+      "tests": 10,
+      "exitCode": 0
+    },
+    "greenV2InstalledCPython3152": {
+      "tests": 10,
+      "exitCode": 0
+    },
+    "setupSubcases": 4,
+    "realScannerLoaderUsed": false,
+    "realRecognizerCalls": 0,
+    "logsAndReceiptHashesIndependentlyVerified": true,
+    "reviewerReranControls": false,
+    "interpretation": "Synthetic lifecycle controls, not recognizer calibration or actual span capture. Some v1 errors are unmet v2-schema assertions; closure also relies on direct source review and the relevant failure-path controls."
+  },
+  "runtimeQualification": {
+    "disposition": "accepted-for-this-bounded-local-capture",
+    "runtimePath": "/tmp/privacy-exact-runtime-3dbb-20270102-attempt1/scanner-install-attempt-1/venv/bin/python",
+    "implementation": "cpython",
+    "version": "3.15.2",
+    "requiredAndObservedDistributionCount": 55,
+    "distributionMismatches": 0,
+    "unexpectedDistributions": 0,
+    "installerExitCode": 0,
+    "installerSourceUnchanged": true,
+    "venvEntriesIndependentlyVerified": 5388,
+    "baseInterpreterEntriesIndependentlyVerified": 4771,
+    "missingChangedOrUnexpectedRuntimeEntries": 0,
+    "baseReconciliation": {
+      "addedPycFiles": 71,
+      "changedFiles": 0,
+      "removedFiles": 0
+    },
+    "retainedBuiltWheelCount": 3,
+    "installedBuiltWheelPythonSourcesCompared": 230,
+    "installedBuiltWheelPythonSourceMismatches": 0,
+    "pyyamlOptionalCBuild": "Failed because yaml.h was unavailable; unchanged upstream pure-Python fallback succeeded; installed __with_libyaml__ is false.",
+    "gitleaks": "Version 8.30.1 checksum-verified by unchanged installer; retained installed binary hash independently matches.",
+    "publishedBaseArchiveChecksumIndependentlyRetrieved": false,
+    "publishedBaseArchiveChecksumAttempt": "Retained HTTP403 failure; not reclassified as success.",
+    "hostedRuntimeByteEquivalenceClaimed": false,
+    "completeHostOperatingSystemByteClosureAssessed": false,
+    "baseManifestBinding": "Use postinstallBaseManifest plus baseReconciliation. The venv manifest original reference to the acquisition baseline is historical."
+  },
+  "captureExecutionRequirements": {
+    "useExactReviewedV2AndManifest": true,
+    "useReviewedLocalRuntimeWithIsolatedAndNoBytecodeFlags": [
+      "-I",
+      "-B"
+    ],
+    "useNewAbsoluteReportDestination": true,
+    "externalProcessReceiptMustBind": [
+      "reviewed observer SHA256",
+      "capture manifest SHA256",
+      "this independent closure report",
+      "successful installer receipt",
+      "runtime build identity",
+      "venv manifest",
+      "post-install base manifest and reconciliation",
+      "actual argv and exit code",
+      "stdout/stderr digests and final report digest"
+    ],
+    "incompleteCheckpointsAreFinalEvidence": false,
+    "expectedBlockingSummaryEqualityRequired": true,
+    "inputClosureUnchangedRequired": true,
+    "observationDoesNotApprovePrivacyReview": true
+  },
+  "gates": {
+    "IR01ClosedForV2": true,
+    "IR02ClosedForV2": true,
+    "instrumentAcceptedForScopedCapture": true,
+    "localRuntimeAcceptedForScopedCapture": true,
+    "readyForRootsAlreadyAuthorizedCapture": true,
+    "actualRecognizerCaptureCompletedByReviewer": false,
+    "independentSemanticReviewComplete": false,
+    "registryEntriesApproved": 0,
+    "originalConsumerPrivacyGateCleared": false
+  },
+  "reviewerActions": {
+    "sourceOrPolicyEdits": 0,
+    "registryMutations": 0,
+    "fixtureEdits": 0,
+    "scannerImports": 0,
+    "scannerExecutions": 0,
+    "realRecognizerCalls": 0,
+    "testExecutions": 0,
+    "runtimeOrDependencyInstalls": 0,
+    "externalWrites": 0,
+    "rawDetectedValuesPrinted": false,
+    "guessedDetectedSpans": 0
+  },
+  "originalGate": {
+    "job": "164981259930",
+    "status": "failure-retained",
+    "blockingFindings": 5,
+    "advisoryFindings": 3,
+    "skippedBinaryArchives": 3,
+    "unchanged": true
+  },
+  "previousReview": {
+    "v1InstrumentSha256": "79b3e7e9ff8566e61e68dddddc34ee3f5d4f86e0b3d5543c7b6a1019c861ff85",
+    "v1RemainsRejected": true,
+    "priorReviewArtifactsUnchanged": true
+  },
+  "evidenceArtifacts": [
+    {
+      "path": "observer-v2-closure-verification.json",
+      "sha256": "ad7d048a87c4c53dfd6c71935f83be37f68dea26862ee085bd0a937d5d622166"
+    },
+    {
+      "path": "observer-v2-runtime-source-binding.json",
+      "sha256": "c1e96df063477e28a1d456381e2ca9fc83403fd79eb918f1708855fd535450bd"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2027-01-02T10:49:32.629982+00:00",
+  "scope": "Read-only semantic-context helper, not scanner execution",
+  "status": "failed-and-corrected-in-next-helper",
+  "errorClass": "decimal.InvalidOperation",
+  "safeDiagnostic": "The first helper attempted Decimal conversion of every annotation-column value before distinguishing missing/non-numeric fields. No fixture values were printed.",
+  "correction": "Classify empty/missing/non-numeric fields before Decimal conversion and describe numeric context only for actual numeric fields.",
+  "underlyingCaptureFailure": false,
+  "scannerExecutions": 0,
+  "recognizerCalls": 0,
+  "sourceChanges": 0
+}
