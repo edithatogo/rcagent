@@ -212,6 +212,64 @@ test('reduced exports require explicit loss acknowledgement with field-level dia
   }
 });
 
+for (const format of ['plink-fam', 'phenopackets-v2']) {
+  test(`${format}: explicitly empty canonical collections retain their exact loss paths`, () => {
+    const document = extendedDocument('EMPTY_COLLECTIONS', [extendedPerson('P', 'diamond', {
+      findings: [], molecularResults: [],
+    })], {
+      conditions: [], multipleBirths: [], reproductiveEvents: [], parentageHypotheses: [],
+    });
+    const absent = extendedDocument('EMPTY_COLLECTIONS', [extendedPerson('P')]);
+    const before = JSON.stringify(document);
+    const options = { format, sexByPerson: { P: 'unknown' } };
+    assert.deepEqual(validatePedigree(document), { valid: true, diagnostics: [] });
+    const result = exportPedigree(document, { ...options, allowLoss: true });
+    const absentResult = exportPedigree(absent, { ...options, allowLoss: true });
+    const optionalPaths = [
+      '/persons/0/findings', '/persons/0/molecularResults', '/conditions',
+      '/multipleBirths', '/reproductiveEvents', '/parentageHypotheses',
+    ];
+    for (const path of optionalPaths) assert.equal(absentResult.losses.some(loss =>
+      loss.path === path || loss.path.startsWith(path + '/')), false,
+    'An omitted optional collection must not acquire an invented loss: ' + path);
+    assert.throws(() => exportPedigree(document, options), error => {
+      assert.ok(error instanceof PedigreeInterchangeError);
+      assert.deepEqual(error.diagnostics, result.losses,
+        'Default refusal and explicit acknowledgement must describe the same source losses.');
+      return true;
+    });
+    const expectedPaths = ['/unions', '/parentages', ...optionalPaths].sort();
+    assert.deepEqual(result.losses.filter(loss => expectedPaths.includes(loss.path))
+      .map(loss => ({ code: loss.code, path: loss.path })).sort((a, b) => a.path.localeCompare(b.path, 'en')),
+    expectedPaths.map(path => ({ code: 'FIELD_NOT_REPRESENTED', path })),
+    'An explicitly supplied empty collection remains a source field absent from either reduced format.');
+    assert.equal(JSON.stringify(document), before);
+  });
+
+  test(`${format}: an empty nested episode collection is a loss distinct from an omitted collection`, () => {
+    const document = extendedDocument('EMPTY_EPISODES', ['P1', 'P2'].map(id => extendedPerson(id)), {
+      unions: [{ id: 'U', memberIds: ['P1', 'P2'], certainty: 'reported', sourceRefs: ['S'], episodes: [] }],
+    });
+    const absent = structuredClone(document);
+    delete absent.unions[0].episodes;
+    const options = { format, sexByPerson: { P1: 'unknown', P2: 'unknown' } };
+    assert.deepEqual(validatePedigree(document), { valid: true, diagnostics: [] });
+    const result = exportPedigree(document, { ...options, allowLoss: true });
+    const absentResult = exportPedigree(absent, { ...options, allowLoss: true });
+    const path = '/unions/0/episodes';
+    assert.equal(absentResult.losses.some(loss => loss.path === path || loss.path.startsWith(path + '/')), false);
+    assert.throws(() => exportPedigree(document, options), error => {
+      assert.ok(error instanceof PedigreeInterchangeError);
+      assert.deepEqual(error.diagnostics, result.losses);
+      return true;
+    });
+    assert.deepEqual(result.losses.filter(loss => loss.path === path)
+      .map(loss => ({ code: loss.code, path: loss.path })), [{ code: 'FIELD_NOT_REPRESENTED', path }]);
+    assert.deepEqual(result.losses.filter(loss => loss.path !== path), absentResult.losses,
+      'Supplying an empty episode collection changes precisely its own loss entry.');
+  });
+}
+
 test('Phenopackets emits enum strings and retains its distinct enum semantics', () => {
   const result = exportPedigree(family(), {
     ...optionsFor('phenopackets-v2'), sexByPerson: { P1: 'male', P2: 'female', CHILD: 'other' },

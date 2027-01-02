@@ -51,12 +51,22 @@ loader/database interface. Preserve isolated parse/prepare/render results;
 there is no v13 mutable `db.clear()` contract to emulate. The existing v12.4.1
 package retains its own registry, lockfile and qualification.
 
-For pedigree, run `npm ci --ignore-scripts`, `npm run test:coverage` and
+For pedigree, run `npm ci --ignore-scripts`, `npm run test:contracts`, `npm run test:coverage` and
 `npm run check:types` inside the clinical package. Its independently pinned
 hosted Chromium suite runs with `npm run test:browser`; never spoof the hosted
 boundary locally. Review the [bounded symbol profile](../../packages/mermaid-clinical-diagrams/docs/symbol-profile.md),
 [grammar and contract](../../packages/mermaid-clinical-diagrams/docs/pedigree-v0.md)
-and [current expansion receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md).
+and [current contract increment](../../conductor/tracks/investigation-representations_20261130/pedigree-contract-completion-20270102.md).
+Keep the [machine contract](../../packages/mermaid-clinical-diagrams/contract.json)
+and its fixed requirement-to-handler map in
+[`test/contract.test.mjs`](../../packages/mermaid-clinical-diagrams/test/contract.test.mjs)
+aligned. Each capability must have exactly one requirement owner, backed by
+independent positive/rejection checks or an explicit declaration guard. Test
+missing and misassigned bindings; do not generate the entire expected test set
+from the manifest being checked. The contract suite is included in the existing
+Node gate and does not substitute for hosted browser or clinical qualification.
+Retain the [schema 0.3 expansion receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-expansion-20270101.md)
+as historical evidence.
 Retain the [original runtime receipt](../../conductor/tracks/investigation-representations_20261130/pedigree-plugin-20261231.md)
 as historical evidence. Exercise the expanded independent domain cases,
 canonical/reduced interchange and operation-specific host-admission contracts;

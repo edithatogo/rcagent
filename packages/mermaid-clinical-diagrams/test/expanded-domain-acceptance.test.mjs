@@ -222,6 +222,47 @@ for (const theme of ['default', 'dark']) {
       assert.match(svg.querySelector('.pedigree-reading-alternative').textContent, /approximate 19.5 years at 2019/u);
     });
   });
+  for (const kind of ['ordinary', 'gestational']) for (const status of ['reported', 'unknown', 'not-recorded']) {
+    test(`${kind} age retains its supplied assessment date and separate date provenance / ${status} / ${theme}`, () => {
+      const date = '2001-02-03';
+      const unit = kind === 'ordinary' ? 'years' : 'weeks';
+      const age = {
+        status, sourceRefs: ['AGE_SOURCE'],
+        asOf: { status: 'reported', value: date, sourceRefs: ['DATE_SOURCE'] },
+        ...(status === 'reported' ? { value: 12, unit } : {}),
+      };
+      const document = extendedDocument('TEMPORAL_' + kind + '_' + status.replaceAll('-', '_'), [
+        extendedPerson('P', 'diamond', kind === 'ordinary' ? { age } : {
+          reproductiveOutcome: { status: 'ongoing', sourceRefs: ['S'], gestationalAge: age },
+        }),
+      ]);
+      document.sources.push(
+        { id: 'AGE_SOURCE', label: '[Synthetic age observation source]', kind: 'synthetic-fixture' },
+        { id: 'DATE_SOURCE', label: '[Synthetic assessment date source]', kind: 'synthetic-fixture' },
+      );
+      assert.deepEqual(validatePedigree(document), { valid: true, diagnostics: [] });
+      const before = JSON.stringify(document);
+      withSvg(document, theme, svg => {
+        const rowPrefix = kind === 'ordinary' ? 'P age:' : 'P gestational age:';
+        const readingRow = [...svg.querySelector('.pedigree-reading-alternative').querySelectorAll('text')]
+          .map(node => node.textContent).find(value => value.startsWith(rowPrefix));
+        assert.ok(readingRow, 'The rendered reading alternative must identify the supplied age observation.');
+        const expectedAge = status === 'reported' ? `12 ${unit}` : status;
+        assert.ok(readingRow.includes(expectedAge), 'The supplied age value or missingness state remains readable.');
+        assert.ok(readingRow.includes(date), 'The supplied assessment date remains readable even when the age is unknown or not recorded.');
+        assert.ok(readingRow.includes('sources AGE_SOURCE'), 'The age retains its own source association.');
+        assert.ok(readingRow.includes('as-of sources DATE_SOURCE'), 'The assessment date retains its distinct source association.');
+        const captionPrefix = kind === 'ordinary' ? 'Age:' : 'Gestation:';
+        const caption = [...find(svg, '.pedigree-person', 'P').querySelectorAll('text')]
+          .map(node => node.textContent).join(' ');
+        assert.ok(caption.includes(captionPrefix), 'The person caption must display the supplied age observation.');
+        assert.ok(caption.includes(expectedAge), 'The caption retains the supplied age value or missingness state.');
+        assert.ok(caption.includes(date), 'The caption retains the supplied assessment date.');
+        assert.deepEqual(JSON.parse(svg.querySelector('desc.pedigree-source-metadata').textContent).source, document);
+      });
+      assert.equal(JSON.stringify(document), before);
+    });
+  }
 }
 
 test('candidate or uncertain adoptive relationships cannot promote confirmed adoption brackets', () => {

@@ -204,7 +204,7 @@ export function writePedigree(document, layout, ctx, w) {
   for (const row of layout.readingRows) y += text(w, row, 32, y, layout.textWidth, palette) + 9;
   w.close();
   w.open('desc', { class: 'pedigree-source-metadata' });
-  w.text(JSON.stringify({ source: document, renderer: 'rcagent-pedigree', version: '0.3.0', mermaid: ctx.version ?? '13.0.0',
+  w.text(JSON.stringify({ source: document, renderer: 'rcagent-pedigree', version: '0.3.1', mermaid: ctx.version ?? '13.0.0',
     profile: document.notationProfile, conformance: 'documented-source-profile', clinicalQualification: 'not-established' }));
   w.close(); w.close();
 }

@@ -1,0 +1,492 @@
+✔ independent expanded contract retains supplied records: multiple-births (28.920784ms)
+✔ independent expanded SVG preserves identity and source / default / multiple-births (302.836396ms)
+✔ independent expanded SVG preserves identity and source / dark / multiple-births (61.208236ms)
+✔ independent expanded contract retains supplied records: adoption-and-fostering (3.971312ms)
+✔ independent expanded SVG preserves identity and source / default / adoption-and-fostering (53.140049ms)
+✔ independent expanded SVG preserves identity and source / dark / adoption-and-fostering (71.506285ms)
+✔ independent expanded contract retains supplied records: assisted-reproduction (8.960755ms)
+✔ independent expanded SVG preserves identity and source / default / assisted-reproduction (49.542745ms)
+✔ independent expanded SVG preserves identity and source / dark / assisted-reproduction (45.927243ms)
+✔ independent expanded contract retains supplied records: pregnancy-outcomes (13.725355ms)
+✔ independent expanded SVG preserves identity and source / default / pregnancy-outcomes (27.899583ms)
+✔ independent expanded SVG preserves identity and source / dark / pregnancy-outcomes (67.032783ms)
+✔ independent expanded contract retains supplied records: multiple-conditions (7.240728ms)
+✔ independent expanded SVG preserves identity and source / default / multiple-conditions (69.507754ms)
+✔ independent expanded SVG preserves identity and source / dark / multiple-conditions (57.654488ms)
+✔ independent expanded contract retains supplied records: relationship-history (5.248366ms)
+✔ independent expanded SVG preserves identity and source / default / relationship-history (49.153774ms)
+✔ independent expanded SVG preserves identity and source / dark / relationship-history (27.942112ms)
+✔ independent expanded contract retains supplied records: alternative-parentage (2.162241ms)
+✔ independent expanded SVG preserves identity and source / default / alternative-parentage (27.558463ms)
+✔ independent expanded SVG preserves identity and source / dark / alternative-parentage (20.515557ms)
+✔ each multiple birth retains its common origin and exact supplied zygosity (110.304286ms)
+✔ a monozygotic subgroup does not visibly join an excluded intervening sibling (15.42154ms)
+✔ six monozygotic subgroups stay strictly inside their multiple-birth branches (1.827271ms)
+✔ adoptive family placement centres the child under supplied adoptive parents (1.24824ms)
+✔ adoption, fostering and social parentage remain visibly distinct / default (18.33897ms)
+✔ donor and gestational roles come from explicit contribution records / default (20.28135ms)
+✔ pregnancy and loss notation retains supplied outcome and date / default (47.206059ms)
+✔ condition-specific carrier and presymptomatic marks stay in their own sectors / default (65.229319ms)
+✔ supplied history, evaluation and aggregate annotations remain independent / default (36.135159ms)
+✔ ordinary age retains its supplied assessment date and separate date provenance / reported / default (690.281494ms)
+✖ ordinary age retains its supplied assessment date and separate date provenance / unknown / default (95.688401ms)
+✖ ordinary age retains its supplied assessment date and separate date provenance / not-recorded / default (35.47538ms)
+✖ gestational age retains its supplied assessment date and separate date provenance / reported / default (27.042859ms)
+✖ gestational age retains its supplied assessment date and separate date provenance / unknown / default (23.982412ms)
+✖ gestational age retains its supplied assessment date and separate date provenance / not-recorded / default (32.832057ms)
+✔ adoption, fostering and social parentage remain visibly distinct / dark (51.299982ms)
+✔ donor and gestational roles come from explicit contribution records / dark (37.082204ms)
+✔ pregnancy and loss notation retains supplied outcome and date / dark (56.773035ms)
+✔ condition-specific carrier and presymptomatic marks stay in their own sectors / dark (60.968274ms)
+✔ supplied history, evaluation and aggregate annotations remain independent / dark (76.555496ms)
+✔ ordinary age retains its supplied assessment date and separate date provenance / reported / dark (21.310886ms)
+✖ ordinary age retains its supplied assessment date and separate date provenance / unknown / dark (22.655362ms)
+✖ ordinary age retains its supplied assessment date and separate date provenance / not-recorded / dark (18.977536ms)
+✖ gestational age retains its supplied assessment date and separate date provenance / reported / dark (18.989714ms)
+✖ gestational age retains its supplied assessment date and separate date provenance / unknown / dark (26.036847ms)
+✖ gestational age retains its supplied assessment date and separate date provenance / not-recorded / dark (20.402474ms)
+✔ candidate or uncertain adoptive relationships cannot promote confirmed adoption brackets (53.351544ms)
+✔ a deceased spontaneous-loss record retains an unslashed triangle (20.066788ms)
+✔ supplied birth order applies to a complete adoptive sibship (5.503965ms)
+✔ alternative parentages remain visible alternatives and never form simultaneous established ancestry (25.935879ms)
+✔ canonical JSON round trip retains every expanded source field: multiple-births (16.785584ms)
+✔ canonical JSON round trip retains every expanded source field: adoption-and-fostering (2.400228ms)
+✔ canonical JSON round trip retains every expanded source field: assisted-reproduction (1.911213ms)
+✔ canonical JSON round trip retains every expanded source field: pregnancy-outcomes (3.747993ms)
+✔ canonical JSON round trip retains every expanded source field: multiple-conditions (4.712943ms)
+✔ canonical JSON round trip retains every expanded source field: relationship-history (5.561436ms)
+✔ canonical JSON round trip retains every expanded source field: alternative-parentage (6.375377ms)
+✔ canonical serialization enforces the same UTF-8 byte limit as its decoder (168.18818ms)
+✔ canonical interchange rejects malformed, oversized and structurally invalid input (3.085015ms)
+✔ PLINK export uses explicit role and sex mappings and exactly one phenotype (31.887327ms)
+✔ display shape, supplied gender and source order never choose sex or genetic parent slots (8.099839ms)
+✔ plink-fam: a mapped paternal record cannot be reassigned to the maternal slot (5.946134ms)
+✔ plink-fam: a mapped maternal record cannot be reassigned to the paternal slot (7.534021ms)
+✔ plink-fam: explicit parent-pair mappings preserve reported roles and reject pair reversal (1.339596ms)
+✔ plink-fam: an explicitly unspecified source role remains a reported loss after caller mapping (3.351869ms)
+✔ plink-fam: remapped external IDs report each displaced canonical identity and reference (10.760452ms)
+✔ phenopackets-v2: a mapped paternal record cannot be reassigned to the maternal slot (3.322765ms)
+✔ phenopackets-v2: a mapped maternal record cannot be reassigned to the paternal slot (2.213134ms)
+✔ phenopackets-v2: explicit parent-pair mappings preserve reported roles and reject pair reversal (2.393239ms)
+✔ phenopackets-v2: an explicitly unspecified source role remains a reported loss after caller mapping (0.443905ms)
+✔ phenopackets-v2: remapped external IDs report each displaced canonical identity and reference (2.848826ms)
+✔ reduced exports require explicit loss acknowledgement with field-level diagnostics (3.595508ms)
+✖ plink-fam: explicitly empty canonical collections retain their exact loss paths (9.322209ms)
+✖ plink-fam: an empty nested episode collection is a loss distinct from an omitted collection (1.774137ms)
+✖ phenopackets-v2: explicitly empty canonical collections retain their exact loss paths (5.88357ms)
+✖ phenopackets-v2: an empty nested episode collection is a loss distinct from an omitted collection (5.218805ms)
+✔ Phenopackets emits enum strings and retains its distinct enum semantics (9.808226ms)
+✔ the importer preserves external identity in mappings without inferring display sex (1.397092ms)
+✔ parent sentinel 0 remains unrepresented rather than creating unknown-parent individuals (0.366349ms)
+✔ family-plus-person identity isolates repeated external identifiers in separate families (14.620382ms)
+✔ uncertain, hypothesis, adoptive and unspecified genetic records are never reduced into established parental slots (1.060728ms)
+✔ legacy label-based phenotype selection remains explicit and mutually exclusive with condition IDs (2.800498ms)
+✔ reduced export rejects unknown format (0.362954ms)
+✔ reduced export rejects unknown option (0.290305ms)
+✔ reduced export rejects nonboolean loss acknowledgement (0.22673ms)
+✔ reduced export rejects unknown condition (0.270094ms)
+✔ reduced export rejects empty finding label (0.218978ms)
+✔ reduced export rejects sex mapping unknown person (2.428256ms)
+✔ reduced export rejects invalid sex mapping (0.331927ms)
+✔ reduced export rejects invalid slot name (0.274771ms)
+✔ reduced export rejects invalid slot value (0.251046ms)
+✔ reduced export rejects unrelated slot identity (1.223282ms)
+✔ reduced export rejects same parent twice (0.279889ms)
+✔ reduced export rejects cross-family parent (0.340229ms)
+✔ reduced export rejects reserved person zero (0.283294ms)
+✔ reduced export rejects duplicate external identity (3.468954ms)
+✔ reduced export rejects whitespace FAM identity (2.366624ms)
+✔ reduced export rejects oversized external identity (0.391687ms)
+✔ reduced export rejects control-character family identity (0.276544ms)
+✔ reduced export rejects array mapping (0.26762ms)
+✔ ambiguous reported genetic roles require an explicit eligible source mapping (6.019674ms)
+✔ FAM import rejects empty input (0.188582ms)
+✔ FAM import rejects genotype-bearing PED (0.06677ms)
+✔ FAM import rejects truncated row (0.04017ms)
+✔ FAM import rejects unsupported sex (0.076744ms)
+✔ FAM import rejects quantitative phenotype (0.059599ms)
+✔ FAM import rejects unknown phenotype code (0.057606ms)
+✔ FAM import rejects reserved individual zero (0.059038ms)
+✔ FAM import rejects duplicate identity (0.049163ms)
+✔ FAM import rejects missing parent (3.975383ms)
+✔ FAM import rejects parent in other family (1.125085ms)
+✔ reduced import rejects malformed options, invalid pedigree objects and unknown enum values (8.318025ms)
+✔ Phenopackets JSON input with spaced family identifiers retains valid component mappings (0.706778ms)
+ℹ tests 114
+ℹ suites 0
+ℹ pass 100
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5688.459939
+
+✖ failing tests:
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ ordinary age retains its supplied assessment date and separate date provenance / unknown / default (95.688401ms)
+  AssertionError [ERR_ASSERTION]: The supplied assessment date remains readable even when the age is unknown or not recorded.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:252:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ ordinary age retains its supplied assessment date and separate date provenance / not-recorded / default (35.47538ms)
+  AssertionError [ERR_ASSERTION]: The supplied assessment date remains readable even when the age is unknown or not recorded.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:252:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ gestational age retains its supplied assessment date and separate date provenance / reported / default (27.042859ms)
+  AssertionError [ERR_ASSERTION]: The assessment date retains its distinct source association.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:254:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ gestational age retains its supplied assessment date and separate date provenance / unknown / default (23.982412ms)
+  AssertionError [ERR_ASSERTION]: The supplied assessment date remains readable even when the age is unknown or not recorded.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:252:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ gestational age retains its supplied assessment date and separate date provenance / not-recorded / default (32.832057ms)
+  AssertionError [ERR_ASSERTION]: The supplied assessment date remains readable even when the age is unknown or not recorded.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:252:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ ordinary age retains its supplied assessment date and separate date provenance / unknown / dark (22.655362ms)
+  AssertionError [ERR_ASSERTION]: The supplied assessment date remains readable even when the age is unknown or not recorded.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:252:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ ordinary age retains its supplied assessment date and separate date provenance / not-recorded / dark (18.977536ms)
+  AssertionError [ERR_ASSERTION]: The supplied assessment date remains readable even when the age is unknown or not recorded.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:252:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ gestational age retains its supplied assessment date and separate date provenance / reported / dark (18.989714ms)
+  AssertionError [ERR_ASSERTION]: The assessment date retains its distinct source association.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:254:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ gestational age retains its supplied assessment date and separate date provenance / unknown / dark (26.036847ms)
+  AssertionError [ERR_ASSERTION]: The supplied assessment date remains readable even when the age is unknown or not recorded.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:252:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/expanded-domain-acceptance.test.mjs:226:5
+✖ gestational age retains its supplied assessment date and separate date provenance / not-recorded / dark (20.402474ms)
+  AssertionError [ERR_ASSERTION]: The supplied assessment date remains readable even when the age is unknown or not recorded.
+      at file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:252:16
+      at withSvg (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:22:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/expanded-domain-acceptance.test.mjs:245:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/interchange.test.mjs:216:3
+✖ plink-fam: explicitly empty canonical collections retain their exact loss paths (9.322209ms)
+  AssertionError [ERR_ASSERTION]: An explicitly supplied empty collection remains a source field absent from either reduced format.
+  + actual - expected
+
+  + []
+  - [
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/conditions'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/multipleBirths'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/parentageHypotheses'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/parentages'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/persons/0/findings'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/persons/0/molecularResults'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/reproductiveEvents'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/unions'
+  -   }
+  - ]
+
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/interchange.test.mjs:242:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { code: 'FIELD_NOT_REPRESENTED', path: '/conditions' }, { code: 'FIELD_NOT_REPRESENTED', path: '/multipleBirths' }, { code: 'FIELD_NOT_REPRESENTED', path: '/parentageHypotheses' }, { code: 'FIELD_NOT_REPRESENTED', path: '/parentages' }, { code: 'FIELD_NOT_REPRESENTED', path: '/persons/0/findings' }, { code: 'FIELD_NOT_REPRESENTED', path: '/persons/0/molecularResults' }, { code: 'FIELD_NOT_REPRESENTED', path: '/reproductiveEvents' }, { code: 'FIELD_NOT_REPRESENTED', path: '/unions' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/interchange.test.mjs:249:3
+✖ plink-fam: an empty nested episode collection is a loss distinct from an omitted collection (1.774137ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/unions/0/episodes'
+  -   }
+  - ]
+
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/interchange.test.mjs:266:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { code: 'FIELD_NOT_REPRESENTED', path: '/unions/0/episodes' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/interchange.test.mjs:216:3
+✖ phenopackets-v2: explicitly empty canonical collections retain their exact loss paths (5.88357ms)
+  AssertionError [ERR_ASSERTION]: An explicitly supplied empty collection remains a source field absent from either reduced format.
+  + actual - expected
+
+  + []
+  - [
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/conditions'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/multipleBirths'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/parentageHypotheses'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/parentages'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/persons/0/findings'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/persons/0/molecularResults'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/reproductiveEvents'
+  -   },
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/unions'
+  -   }
+  - ]
+
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/interchange.test.mjs:242:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { code: 'FIELD_NOT_REPRESENTED', path: '/conditions' }, { code: 'FIELD_NOT_REPRESENTED', path: '/multipleBirths' }, { code: 'FIELD_NOT_REPRESENTED', path: '/parentageHypotheses' }, { code: 'FIELD_NOT_REPRESENTED', path: '/parentages' }, { code: 'FIELD_NOT_REPRESENTED', path: '/persons/0/findings' }, { code: 'FIELD_NOT_REPRESENTED', path: '/persons/0/molecularResults' }, { code: 'FIELD_NOT_REPRESENTED', path: '/reproductiveEvents' }, { code: 'FIELD_NOT_REPRESENTED', path: '/unions' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/interchange.test.mjs:249:3
+✖ phenopackets-v2: an empty nested episode collection is a loss distinct from an omitted collection (5.218805ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   {
+  -     code: 'FIELD_NOT_REPRESENTED',
+  -     path: '/unions/0/episodes'
+  -   }
+  - ]
+
+      at TestContext.<anonymous> (file:///workspace/scratch/32465a5b8472/rcagent-pedigree-contract-20270102/packages/mermaid-clinical-diagrams/test/interchange.test.mjs:266:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { code: 'FIELD_NOT_REPRESENTED', path: '/unions/0/episodes' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

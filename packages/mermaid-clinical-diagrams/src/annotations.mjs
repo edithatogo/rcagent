@@ -6,8 +6,10 @@ export function formatDate(value) {
 
 export function formatAge(value) {
   if (!value) return 'not recorded';
-  if (value.status !== 'reported') return value.status;
-  return `${value.qualifier && value.qualifier !== 'exact' ? `${value.qualifier} ` : ''}${value.value} ${value.unit}${value.asOf ? ` at ${formatDate(value.asOf)}` : ''}`;
+  const observation = value.status === 'reported'
+    ? `${value.qualifier && value.qualifier !== 'exact' ? `${value.qualifier} ` : ''}${value.value} ${value.unit}`
+    : value.status;
+  return `${observation}${value.asOf ? ` at ${formatDate(value.asOf)}` : ''}`;
 }
 
 export function personSymbol(person) {
@@ -83,7 +85,8 @@ export function additionalReadingRows(document) {
     if (person.reproductiveOutcome) {
       rows.push(`${person.id} pregnancy outcome: ${person.reproductiveOutcome.status}; ${sources(person.reproductiveOutcome)}.`);
       if (person.reproductiveOutcome.date) rows.push(`${person.id} pregnancy outcome date: ${formatDate(person.reproductiveOutcome.date)}; ${sources(person.reproductiveOutcome.date)}.`);
-      if (person.reproductiveOutcome.gestationalAge) rows.push(`${person.id} gestational age: ${formatAge(person.reproductiveOutcome.gestationalAge)}; ${sources(person.reproductiveOutcome.gestationalAge)}.`);
+      const gestationalAge = person.reproductiveOutcome.gestationalAge;
+      if (gestationalAge) rows.push(`${person.id} gestational age: ${formatAge(gestationalAge)}; ${sources(gestationalAge)}${gestationalAge.asOf ? `; as-of ${sources(gestationalAge.asOf)}` : ''}.`);
     }
     for (const finding of person.findings ?? []) {
       if (finding.conditionId || finding.carrierStatus || finding.clinicalStatus) rows.push(`${person.id} finding ${finding.id}: condition ${finding.conditionId ?? 'not supplied'}; carrier ${finding.carrierStatus ?? 'not recorded'}; clinical ${finding.clinicalStatus ?? 'not recorded'}. These are separately supplied observations.`);
