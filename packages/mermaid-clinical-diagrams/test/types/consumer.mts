@@ -255,3 +255,15 @@ void [
   reductionDiagnostic, componentExport, importedDocument, importedSex, importedLossless,
   importedFam, asyncAdmission,
 ];
+
+// Validation freezes its outer result, diagnostics list and each entry.
+const frozenValidationResult = validatePedigree({});
+// @ts-expect-error Runtime-frozen result properties cannot be assigned.
+frozenValidationResult.valid = true;
+// @ts-expect-error Runtime-frozen result properties cannot be replaced.
+frozenValidationResult.diagnostics = [];
+const frozenDiagnosticEntry = frozenValidationResult.diagnostics[0];
+if (frozenDiagnosticEntry) {
+  // @ts-expect-error Runtime-frozen diagnostic entries are readonly.
+  frozenDiagnosticEntry.message = 'Synthetic declaration probe';
+}

@@ -1,7 +1,7 @@
 import type { DiagramPlugin, Mermaid, Warning } from 'mermaid';
 
 export interface PedigreeDiagnostic { code: string; path: string; message: string }
-export interface PedigreeValidation { valid: boolean; diagnostics: readonly PedigreeDiagnostic[] }
+export interface PedigreeValidation { readonly valid: boolean; readonly diagnostics: readonly Readonly<PedigreeDiagnostic>[] }
 export interface PedigreeSource { id: string; label: string; kind: 'synthetic-fixture' | 'supplied-record' }
 export interface PedigreeObservation {
   status: 'reported' | 'unknown' | 'not-recorded'; value?: string; sourceRefs: string[];

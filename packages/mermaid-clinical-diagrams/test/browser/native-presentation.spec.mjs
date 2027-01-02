@@ -36,13 +36,14 @@ async function measure(page) {
       if (box.x < view.x - 1 || box.y < view.y - 1 || box.x + box.width > view.x + view.width + 1 || box.y + box.height > view.y + view.height + 1)
         clipping.push({ tag: element.localName, id: element.getAttribute('data-id'), text: element.textContent.slice(0, 100) });
     }
-    const overflow = []; const fonts = new Set(); const colours = new Set();
+    const overflow = []; const fonts = new Set(); const fontFamilies = new Set(); const colours = new Set();
     for (const person of svg.querySelectorAll('.pedigree-person')) {
       const glyph = person.querySelector('.pedigree-glyph').getBBox(); const centre = glyph.x + glyph.width / 2;
       for (const label of person.querySelectorAll('text.pedigree-label')) {
         const box = label.getBBox();
         if (box.x < centre - 101 || box.x + box.width > centre + 101) overflow.push(person.getAttribute('data-id'));
-        fonts.add(getComputedStyle(label).fontSize); colours.add(getComputedStyle(label).fill);
+        const style = getComputedStyle(label);
+        fonts.add(style.fontSize); fontFamilies.add(style.fontFamily); colours.add(style.fill);
       }
     }
     const luminance = colour => {
@@ -52,10 +53,17 @@ async function measure(page) {
     };
     const background = luminance(getComputedStyle(svg.querySelector('.pedigree-background')).fill);
     const contrast = [...colours].map(colour => { const ink = luminance(colour); return (Math.max(ink, background) + 0.05) / (Math.min(ink, background) + 0.05); });
-    const missingReferences = [];
-    for (const element of svg.querySelectorAll('[aria-labelledby], [aria-describedby]')) for (const attribute of ['aria-labelledby', 'aria-describedby'])
-      for (const id of (element.getAttribute(attribute) ?? '').split(/\s+/u).filter(Boolean)) if (!document.getElementById(id)) missingReferences.push(id);
-    return { clipping, overflow, fonts: [...fonts], contrast, missingReferences,
+    const missingReferences = []; let referenceCount = 0;
+    const ownIds = new Set([svg.id, ...[...svg.querySelectorAll('[id]')].map(element => element.id)]);
+    for (const attribute of ['aria-labelledby', 'aria-describedby']) {
+      if (!svg.getAttribute(attribute)?.trim()) missingReferences.push(`missing root ${attribute}`);
+    }
+    for (const element of [svg, ...svg.querySelectorAll('[aria-labelledby], [aria-describedby]')]) for (const attribute of ['aria-labelledby', 'aria-describedby'])
+      for (const id of (element.getAttribute(attribute) ?? '').split(/\s+/u).filter(Boolean)) {
+        referenceCount += 1; if (!ownIds.has(id)) missingReferences.push(id);
+      }
+    return { clipping, overflow, fonts: [...fonts], fontFamilies: [...fontFamilies], contrast, missingReferences, referenceCount,
+      cssZoom: Number(getComputedStyle(document.body).zoom),
       metadata: JSON.parse(svg.querySelector('.pedigree-source-metadata').textContent).source,
       ids: [...svg.querySelectorAll('.pedigree-person')].map(element => element.getAttribute('data-id')),
       text: svg.textContent, width: view.width, height: view.height };
@@ -70,6 +78,9 @@ for (const profile of profiles) for (const topology of ['wide', 'consanguineous'
     expect(observed.ids.sort()).toEqual(rendered.document.persons.map(person => person.id).sort());
     expect(observed.clipping).toEqual([]); expect(observed.overflow).toEqual([]); expect(observed.missingReferences).toEqual([]);
     expect(observed.fonts).toEqual([profile.fontSize]);
+    expect(observed.fontFamilies).toEqual([profile.fontFamily]);
+    expect(observed.referenceCount).toBeGreaterThanOrEqual(2);
+    expect(observed.cssZoom).toBe(info.project.metadata.presentationScale ?? 1);
     expect(observed.contrast.length).toBeGreaterThan(0);
     for (const contrast of observed.contrast) expect(contrast).toBeGreaterThanOrEqual(4.5);
     await info.attach('native-presentation-measurements.json', { body: JSON.stringify(observed, null, 2), contentType: 'application/json' });
@@ -81,25 +92,34 @@ test('two co-mounted native diagrams resolve their own accessible IDs without co
   const source = generatedPedigreeSource('multiple-unions', E2_SEEDS[0]);
   const result = await page.evaluate(async source => {
     const viewport = document.getElementById('diagram-viewport'); viewport.replaceChildren();
-    const localMissing = [];
+    const localMissing = []; const referenceCounts = [];
     for (const id of ['co-mounted-A', 'co-mounted-B']) {
       const result = await window.pedigreeQualification.renderNative(source, { theme: 'default' }, id);
       const parsed = new DOMParser().parseFromString(result.svg, 'image/svg+xml'); const svg = document.importNode(parsed.documentElement, true);
       const ownIds = new Set([svg.id, ...[...svg.querySelectorAll('[id]')].map(element => element.id)]);
-      for (const element of svg.querySelectorAll('[aria-labelledby], [aria-describedby]')) for (const attribute of ['aria-labelledby', 'aria-describedby'])
-        for (const reference of (element.getAttribute(attribute) ?? '').split(/\s+/u).filter(Boolean)) if (!ownIds.has(reference)) localMissing.push(reference);
+      let referenceCount = 0;
+      for (const attribute of ['aria-labelledby', 'aria-describedby']) {
+        if (!svg.getAttribute(attribute)?.trim()) localMissing.push(`${id}: missing root ${attribute}`);
+      }
+      for (const element of [svg, ...svg.querySelectorAll('[aria-labelledby], [aria-describedby]')]) for (const attribute of ['aria-labelledby', 'aria-describedby'])
+        for (const reference of (element.getAttribute(attribute) ?? '').split(/\s+/u).filter(Boolean)) {
+          referenceCount += 1; if (!ownIds.has(reference)) localMissing.push(reference);
+        }
+      referenceCounts.push(referenceCount);
       viewport.appendChild(svg);
     }
-    return { ids: [...viewport.querySelectorAll('[id]')].map(element => element.id), count: viewport.querySelectorAll(':scope > svg').length, localMissing };
+    return { ids: [...viewport.querySelectorAll('[id]')].map(element => element.id), count: viewport.querySelectorAll(':scope > svg').length, localMissing, referenceCounts };
   }, source);
   expect(result.count).toBe(2); expect(new Set(result.ids).size).toBe(result.ids.length); expect(result.localMissing).toEqual([]);
+  expect(result.referenceCounts).toHaveLength(2);
+  for (const count of result.referenceCounts) expect(count).toBeGreaterThanOrEqual(2);
 });
 
-test('print emulation retains supplied text, complete source and unclipped SVG', async ({ page }, info) => {
+test('print media retains DOM text, source metadata and intrinsic SVG bounds', async ({ page }, info) => {
   const source = generatedPedigreeSource('multiple-unions', E2_SEEDS[0]);
   await mount(page, source, profiles[4]); const screen = await measure(page);
   await page.emulateMedia({ media: 'print' }); const printed = await measure(page);
   expect(printed.metadata).toEqual(screen.metadata); expect(printed.text).toBe(screen.text);
   expect(printed.clipping).toEqual([]); expect(printed.overflow).toEqual([]);
-  await info.attach('print-emulation.json', { body: JSON.stringify({ screen, printed, scope: 'Chromium print media; not physical printer, PDF pagination or human usability validation' }, null, 2), contentType: 'application/json' });
+  await info.attach('print-emulation.json', { body: JSON.stringify({ screen, printed, scope: 'Intrinsic SVG geometry and DOM invariance under Chromium print media; the scrolling host is not qualified for visible print output, physical printing, PDF pagination or human usability' }, null, 2), contentType: 'application/json' });
 });
