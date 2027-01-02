@@ -2,6 +2,10 @@
 
 Date: 2 January 2027, Australia/Brisbane.
 
+Session closure and the later live-state observation are recorded in
+[session-closeout.md](session-closeout.md) and [session-closeout.json](session-closeout.json).
+The evidence snapshots and results below retain their original scope.
+
 **The comparator preparation is complete and reviewed. The expanded four-priority-
 comparator E3 run and full CM01.12 acceptance remain open.** This lane did not
 execute a comparator or model experiment without its reserved implementation slot.
