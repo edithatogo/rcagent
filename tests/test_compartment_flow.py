@@ -12,7 +12,19 @@ from tools.compartment_flow import (
     SCHEMA_VERSION,
     evaluate_compartment_flow,
 )
-from tools.json_shapes import is_array
+from tools.json_shapes import is_array, is_object
+
+
+def _rows(payload: dict[str, object], key: str) -> list[object]:
+    raw = payload[key]
+    assert isinstance(raw, list)
+    return raw
+
+
+def _entry(payload: dict[str, object], key: str, index: int) -> dict[str, object]:
+    item = _rows(payload, key)[index]
+    assert is_object(item)
+    return item
 
 
 def _closed_sir_fixture() -> dict[str, object]:
@@ -115,8 +127,8 @@ def test_valid_closed_conserved_summary_and_mermaid() -> None:
 def test_permutation_invariance_and_deduped_limitations() -> None:
     a = _closed_sir_fixture()
     b = _closed_sir_fixture()
-    b["compartments"] = list(reversed(a["compartments"]))  # type: ignore[arg-type]
-    b["flows"] = list(reversed(a["flows"]))  # type: ignore[arg-type]
+    b["compartments"] = list(reversed(_rows(a, "compartments")))
+    b["flows"] = list(reversed(_rows(a, "flows")))
     b["limitations"] = [
         "Second note.",
         "Synthetic stock-flow fixture; no ODE simulation executed.",
@@ -228,49 +240,51 @@ def test_closed_conserved_rejects_source_and_sink() -> None:
 
 def test_rejects_unit_mismatches_and_bad_numbers() -> None:
     bad_comp_unit = _closed_sir_fixture()
-    bad_comp_unit["compartments"][0]["unit"] = "kg"  # type: ignore[index]
+    _entry(bad_comp_unit, "compartments", 0)["unit"] = "kg"
     with pytest.raises(ValueError, match="quantity_unit"):
         evaluate_compartment_flow(bad_comp_unit)
 
     bad_flow_unit = _closed_sir_fixture()
-    bad_flow_unit["flows"][0]["rate_unit"] = "persons/hour"  # type: ignore[index]
+    _entry(bad_flow_unit, "flows", 0)["rate_unit"] = "persons/hour"
     with pytest.raises(ValueError, match="rate_unit"):
         evaluate_compartment_flow(bad_flow_unit)
 
     neg_qty = _closed_sir_fixture()
-    neg_qty["compartments"][0]["quantity"] = -1  # type: ignore[index]
+    _entry(neg_qty, "compartments", 0)["quantity"] = -1
     with pytest.raises(ValueError, match="non-negative"):
         evaluate_compartment_flow(neg_qty)
 
     bool_qty = _closed_sir_fixture()
-    bool_qty["compartments"][0]["quantity"] = True  # type: ignore[index]
+    _entry(bool_qty, "compartments", 0)["quantity"] = True
     with pytest.raises(ValueError, match="finite"):
         evaluate_compartment_flow(bool_qty)
 
     nan_rate = _closed_sir_fixture()
-    nan_rate["flows"][0]["rate"] = math.nan  # type: ignore[index]
+    _entry(nan_rate, "flows", 0)["rate"] = math.nan
     with pytest.raises(ValueError, match="finite"):
         evaluate_compartment_flow(nan_rate)
 
 
 def test_rejects_invalid_topology_and_duplicates() -> None:
     self_loop = _closed_sir_fixture()
-    self_loop["flows"][0]["to_compartment"] = "comp:susceptible"  # type: ignore[index]
+    _entry(self_loop, "flows", 0)["to_compartment"] = "comp:susceptible"
     with pytest.raises(ValueError, match="self-loop"):
         evaluate_compartment_flow(self_loop)
 
     missing_endpoint = _closed_sir_fixture()
-    missing_endpoint["flows"][0]["to_compartment"] = "comp:unknown"  # type: ignore[index]
+    _entry(missing_endpoint, "flows", 0)["to_compartment"] = "comp:unknown"
     with pytest.raises(ValueError, match="unknown"):
         evaluate_compartment_flow(missing_endpoint)
 
     dup_comp = _closed_sir_fixture()
-    dup_comp["compartments"].append(copy.deepcopy(dup_comp["compartments"][0]))  # type: ignore[union-attr]
+    dup_comps = _rows(dup_comp, "compartments")
+    dup_comps.append(copy.deepcopy(dup_comps[0]))
     with pytest.raises(ValueError, match="duplicate compartment_id"):
         evaluate_compartment_flow(dup_comp)
 
     dup_flow = _closed_sir_fixture()
-    dup_flow["flows"].append(copy.deepcopy(dup_flow["flows"][0]))  # type: ignore[union-attr]
+    dup_flows = _rows(dup_flow, "flows")
+    dup_flows.append(copy.deepcopy(dup_flows[0]))
     with pytest.raises(ValueError, match="duplicate flow_id"):
         evaluate_compartment_flow(dup_flow)
 
@@ -316,9 +330,9 @@ def test_rejects_invalid_topology_and_duplicates() -> None:
         evaluate_compartment_flow(bad_source_to)
 
     bad_sink_from = copy.deepcopy(bad_source_to)
-    bad_sink_from["compartments"][1]["kind"] = "sink"  # type: ignore[index]
-    bad_sink_from["flows"][0]["from_compartment"] = "comp:src"  # type: ignore[index]
-    bad_sink_from["flows"][0]["to_compartment"] = "comp:a"  # type: ignore[index]
+    _entry(bad_sink_from, "compartments", 1)["kind"] = "sink"
+    _entry(bad_sink_from, "flows", 0)["from_compartment"] = "comp:src"
+    _entry(bad_sink_from, "flows", 0)["to_compartment"] = "comp:a"
     with pytest.raises(ValueError, match="sink"):
         evaluate_compartment_flow(bad_sink_from)
 
@@ -357,12 +371,12 @@ def test_rejects_header_and_identifier_errors() -> None:
         evaluate_compartment_flow(bad_fixture)
 
     bad_comp_id = _closed_sir_fixture()
-    bad_comp_id["compartments"][0]["compartment_id"] = "susceptible"  # type: ignore[index]
+    _entry(bad_comp_id, "compartments", 0)["compartment_id"] = "susceptible"
     with pytest.raises(ValueError, match="comp:"):
         evaluate_compartment_flow(bad_comp_id)
 
     bad_flow_id = _closed_sir_fixture()
-    bad_flow_id["flows"][0]["flow_id"] = "infection"  # type: ignore[index]
+    _entry(bad_flow_id, "flows", 0)["flow_id"] = "infection"
     with pytest.raises(ValueError, match="flow:"):
         evaluate_compartment_flow(bad_flow_id)
 
@@ -382,6 +396,6 @@ def test_rejects_header_and_identifier_errors() -> None:
         evaluate_compartment_flow(bad_flows_type)
 
     empty_refs = _closed_sir_fixture()
-    empty_refs["compartments"][0]["source_refs"] = []  # type: ignore[index]
+    _entry(empty_refs, "compartments", 0)["source_refs"] = []
     with pytest.raises(ValueError, match="source_refs"):
         evaluate_compartment_flow(empty_refs)
