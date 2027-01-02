@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "inputLocalCommit": "8e6deea025773ba3fa4a6f9af3436498d885e0d9",
+  "inputPublicCommit": "ef04a29820a27c9ef3d6d9c2db517e1679867b7c",
+  "failedWorkflowRun": 53284292867,
+  "repairs": [
+    {
+      "kind": "windows_checkout",
+      "operation": "Set core.longpaths true on ephemeral Windows runner before checkout",
+      "runtimeStatus": "pending hosted execution",
+      "otherWorkflowSemanticValuesUnchanged": true
+    },
+    {
+      "kind": "review_json_serialization",
+      "originalReviewArchiveSha256": "4166b7fa82be8d69066836edc643ff0c383b65fa89e467400973b708210a2a79",
+      "parsedJsonValuesUnchanged": true,
+      "unicodeGuardBefore": {
+        "exitCode": 1,
+        "findings": 3
+      },
+      "wholeRepositoryGuardAfter": {
+        "exitCode": 0,
+        "findings": 0
+      }
+    }
+  ],
+  "productPackageTree": "223169952cbf0c1fff5f62d469528825bf2d95a6",
+  "productSourceChanged": false,
+  "acceptanceThresholdsChanged": false,
+  "files": [
+    {
+      "path": "log-transport-correction.json",
+      "bytes": 600,
+      "sha256": "e401e6141c584ecd1f999c09aff7e25ecf9edd8ca082f5e8840add007a368c65"
+    },
+    {
+      "path": "original-job-165013952748.log",
+      "bytes": 16622,
+      "sha256": "b4338fded46e7a661360f570d52a626bd1157658bf53c21f2779427fcd37ea47"
+    },
+    {
+      "path": "original-job-165013952748.normalized-initial.log",
+      "bytes": 16466,
+      "sha256": "7fc18ff9a281fca14b6ce468a764e4b0ae98f64bd12f04ed7f770c108e5cc6c9"
+    },
+    {
+      "path": "original-job-165013952810.log",
+      "bytes": 49423,
+      "sha256": "c3d1d71ee3f63d25dfc41a9dbaac5d34b9d3874408979dade14e301be83bdacd"
+    },
+    {
+      "path": "original-job-165013952878.log",
+      "bytes": 37765,
+      "sha256": "9b776b7c2ee4b2d525932769eec4ba91cea2b7281c7c9d5ac834aa32a7112890"
+    },
+    {
+      "path": "original-job-165013952926.log",
+      "bytes": 46052,
+      "sha256": "563ffbc9f32755c22eb7ff73469927be883582f5a4225017814f74ee108f470f"
+    },
+    {
+      "path": "original-job-165017477450.log",
+      "bytes": 2614,
+      "sha256": "5075d2e1a7a56939e0ef1f16bdc0189eca0e724920cbfaba3cb6c04e9a4f3d00"
+    },
+    {
+      "path": "original-windows-connector-response.json",
+      "bytes": 17346,
+      "sha256": "1d12e61a8113dac67059b12c88b40481ee9695fd6e07865aa49e6b4ecf63ec8a"
+    },
+    {
+      "path": "setup-failure-notes.json",
+      "bytes": 532,
+      "sha256": "429bd87a38e737f6ce98508fdeed0bfb4897194f20dafab71ad25c557af349f0"
+    },
+    {
+      "path": "unicode-guard-after.json",
+      "bytes": 198,
+      "sha256": "ff4acb60cbea04b80a979ac9c447785d14862ca5f7ba95f542bc6dcaf219a29f"
+    },
+    {
+      "path": "unicode-guard-before.json",
+      "bytes": 819,
+      "sha256": "dff192469ef9a3048cc2a95bf295fcff3621529b9d5694b61c1f72fc2af34064"
+    },
+    {
+      "path": "workflow-static-check.json",
+      "bytes": 343,
+      "sha256": "2aa344c42068005a66c6c7ffdbcd3443dadedbd701c6f3c6b74775a24a6fe4dc"
+    }
+  ],
+  "limitations": [
+    "Local YAML inspection does not establish Windows runtime behavior.",
+    "Repository-wide Quality must pass on the subsequent published head."
+  ],
+  "logTransportCorrection": {
+    "schemaVersion": 1,
+    "jobId": 165013952748,
+    "operation": "Restore exact decoded connector log bytes including156 carriage returns; retain initially normalized text separately",
+    "connectorOriginalBytes": 16622,
+    "connectorOriginalSha256": "b4338fded46e7a661360f570d52a626bd1157658bf53c21f2779427fcd37ea47",
+    "initialNormalizedBytes": 16466,
+    "initialNormalizedSha256": "7fc18ff9a281fca14b6ce468a764e4b0ae98f64bd12f04ed7f770c108e5cc6c9",
+    "carriageReturnsRetained": 156,
+    "originalSource": "Saved connector tool response, not reconstructed log content",
+    "noTestOrWorkflowRerun": true
+  }
+}

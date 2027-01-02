@@ -32,3 +32,34 @@ test('native wrapping preserves malformed and oversized width rejection', () => 
   }
   assert.throws(() => wrapPedigreeText('A', 40, typography(() => 41)), /grapheme exceeds its text box/u);
 });
+
+test('native wrapping preserves callback order across the ASCII and Unicode boundary', () => {
+  const accent = 'e\u0301';
+  const calls = [];
+  const supplied = typography((text, font, style) => {
+    calls.push([text, font.family, font.size, font.weight, style]);
+    return text.replaceAll(accent, 'E').length * 10;
+  });
+  assert.deepEqual(wrapPedigreeText(`A ${accent}`, 20, supplied), ['A ', accent]);
+  const measuredTexts = ['A', 'A', 'A', 'A', 'A ', ' ', accent, `A ${accent}`, accent, accent];
+  assert.deepEqual(calls, measuredTexts.flatMap(text => [
+    [text, 'synthetic', 14, 400, 0], [text, 'synthetic', 14, 700, 1],
+  ]));
+});
+
+test('native wrapping retains the paired callback and rejects a late invalid Unicode width', () => {
+  const accent = 'e\u0301';
+  const calls = [];
+  let accentRegularCalls = 0;
+  const supplied = typography((text, font, style) => {
+    calls.push([text, font.weight, style]);
+    if (text === accent && style === 0 && ++accentRegularCalls === 3) return NaN;
+    return text.replaceAll(accent, 'E').length * 10;
+  });
+  assert.throws(() => wrapPedigreeText(`A ${accent}`, 20, supplied), {
+    name: 'RangeError', message: 'Invalid native pedigree text width.',
+  });
+  assert.equal(accentRegularCalls, 3);
+  const measuredTexts = ['A', 'A', 'A', 'A', 'A ', ' ', accent, `A ${accent}`, accent, accent];
+  assert.deepEqual(calls, measuredTexts.flatMap(text => [[text, 400, 0], [text, 700, 1]]));
+});

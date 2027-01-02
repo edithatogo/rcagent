@@ -71,7 +71,8 @@ function measuredLines(value, width, typography) {
     if (widths.some(value => !Number.isFinite(value) || value < 0)) throw new RangeError('Invalid native pedigree text width.');
     return Math.max(...widths);
   };
-  const segmenter = new Intl.Segmenter('und', { granularity: 'grapheme' });
+  /** @type {Intl.Segmenter | undefined} */
+  let segmenter;
   const result = [];
   for (const paragraph of value.replace(/\r\n?/gu, '\n').replaceAll('\t', '    ').split('\n')) {
     let line = '';
@@ -80,7 +81,8 @@ function measuredLines(value, width, typography) {
         result.push(line); line = '';
       }
       // Printable ASCII code points are graphemes; avoid native ICU iterators for them.
-      const segments = /^[\x20-\x7e]*$/u.test(token) ? token : segmenter.segment(token);
+      const segments = /^[\x20-\x7e]*$/u.test(token) ? token
+        : (segmenter ??= new Intl.Segmenter('und', { granularity: 'grapheme' })).segment(token);
       for (const item of segments) {
         const segment = typeof item === 'string' ? item : item.segment;
         if (measured(line + segment) > width && line) { result.push(line); line = ''; }

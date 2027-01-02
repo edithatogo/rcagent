@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "reviewClass": "agent-panel-engineering",
+  "reviewDisposition": "accepted",
+  "resultReviewDisposition": "accepted-as-completed-negative-study",
+  "reviewer": "/root/resource_freeze_review",
+  "recordedAt": "2027-01-02T11:20:32.485316+00:00",
+  "studyId": "PM-T04-current-source-applicability-20270102-r1",
+  "sourceRevision": "ef04a29820a27c9ef3d6d9c2db517e1679867b7c",
+  "fullTree": "e196b7b0c34413168355eac1e2c0a4db60cec6e0",
+  "packageTree": "223169952cbf0c1fff5f62d469528825bf2d95a6",
+  "sourceManifestSha256": "747d4527da9e998189f80d139ede1d786139f9a486bbd14180fbb189c8b27a81",
+  "remoteFreezeCommit": "d4dc4731c7f5a8b6ad792dc9607b5fe3cc7f5559",
+  "configSha256": "99a5f594394f54949ab6d2c9898ca9a748a06fb3011f770bfc11d6b08adb34b9",
+  "instrumentDigests": {
+    "runner": "54feef5409926cb48ce7c6a50a98dc78e8dc0702b1d375f21043a172e078320f",
+    "fixtures": "f8db69d6c08bc8857333680f873d044a26fa8a97ce651b284999710b7a814f74",
+    "analysis": "88d4b976e9d1140d712984b7cf76b52c9b509ab3a48258d7284159daa35bf29c",
+    "protocol": "ce22522a4518fe3796d203f8716377494deff7123a6c6f05de72844cbb417b31",
+    "plan": "26fc021d085fbb88e6727a0fd71ae21479474840af5bda252b9af4d1a4260471"
+  },
+  "primaryResultsSha256": "67956943320d175065c7153c2346cd217939b06f5f2f731dde825c565e481dda",
+  "rawArchiveSha256": "f55b6ada56886a34b8437627fc123dcadc275dbbd76892b4abe0de30275ea957",
+  "completeStudyArchiveSha256": "e708c7ec943fdfe49fc390f641b218bea5b4919c9db3f7275a9af552c4c44d90",
+  "sourceFreezeInputClosureSha256": "08d39fb47a34701934f2413aaee9a6262a4519facd806da8d432f64b0dc2ce4a",
+  "rawAggregateSha256": "ea8d707934edf371572990ca584a0c3825d33868e3b8ddf4af3b028c4ddad19a",
+  "correctedCommandSha256": "00270f6211862eec64ca40e2c8b203b5830e5d5688cdd1afd1791152790565ea",
+  "originalPrimaryReviewSha256": "7e2458f0bf449b06b480a0b96ea043891df0e18429903be0764e2cd83fe61de2",
+  "supplementalReviewSha256": "9d3fb1912a41fbd990f58d582567e8e79ec8c3785de4d6a5504cbd0f84f6a17f",
+  "correctedAuthorizationSha256": "1001e6170253bb6c04b35bb0bbca0e574436390f842b181aff7953e07c626feb",
+  "scientificStudyStatus": "failed",
+  "evidenceIntegrityStatus": "passed",
+  "qualificationEligible": false,
+  "resourceGate": "failed",
+  "acceptedExecutionPhases": [],
+  "startAuthorizationProvidedByThisReview": false,
+  "unresolvedEvidenceFindings": [],
+  "counts": {
+    "planned": 110,
+    "launchIntents": 110,
+    "confirmedStarts": 110,
+    "terminated": 110,
+    "functionalPasses": 110,
+    "qualificationPasses": 107,
+    "renderTrials": 90,
+    "renderFunctionalPasses": 90,
+    "renderMissingFullPipeline": 0,
+    "renderMissingRss": 0,
+    "observedRssBreaches": 3,
+    "observedFullPipelineBreaches": 0,
+    "boundaryTrials": 20,
+    "boundaryPasses": 20,
+    "boundaryAdmissions": 10,
+    "boundaryRejections": 10,
+    "not_run": 0,
+    "launch_status_unknown": 0,
+    "interrupted": 0,
+    "parent_completion_missing": 0,
+    "execution_error": 0,
+    "timeout": 0,
+    "failed": 0
+  },
+  "renderResourceQualified": 87,
+  "rssBreaches": [
+    {
+      "id": "native-mixed-200-1",
+      "maxRssKiB": 132092,
+      "aboveBudgetKiB": 20476
+    },
+    {
+      "id": "native-mixed-200-2",
+      "maxRssKiB": 116220,
+      "aboveBudgetKiB": 4604
+    },
+    {
+      "id": "native-mixed-200-3",
+      "maxRssKiB": 116792,
+      "aboveBudgetKiB": 5176
+    }
+  ],
+  "maximumPipelineMs": 1449.271229,
+  "maximumRssKiB": 132092,
+  "firstFailedInvocation": {
+    "retainedUnchanged": true,
+    "classification": "premeasurement_orchestrator_setup_failure",
+    "measurementChildren": 0,
+    "observations": 0,
+    "registeredNotRun": 110,
+    "commandSha256": "3404d5ac4ba0644e6ed6259cfe61279f0062adaa220fd8f99eff674b7eb41f78",
+    "archiveSha256": "99e57a97583f3fb8dab72ba9314616bf53ca070212706b6cb9c1890d7115d0b3"
+  },
+  "independentChecks": {
+    "mainChecksPassed": 7286,
+    "mainChecksTotal": 7286,
+    "chronologyChecksPassed": 26,
+    "chronologyChecksTotal": 26,
+    "reproductionChecksPassed": 8,
+    "reproductionChecksTotal": 8,
+    "sourceFilesAgainstGit": 103,
+    "peerFiles": 968,
+    "freezeFilesAgainstGit": 21,
+    "outerManifestFiles": 173,
+    "rawFilesAndZipPayloads": 753,
+    "savedInputComparisonsToR1": 222,
+    "svgOutputs": 90,
+    "boundaryOutcomes": 20,
+    "descriptiveGroups": 30,
+    "evidenceFilesRehashedAtClosure": 1901
+  },
+  "savedDataReproduction": {
+    "analyserExitCode": 1,
+    "allNonmetadataResultsEqual": true,
+    "csvAndRawManifestByteIdentical": true,
+    "all755ArchiveMemberPayloadsIdentical": true,
+    "metadataOnlyDifferences": [
+      "analysedAt",
+      "archive ZIP metadata/digest"
+    ],
+    "newMeasurements": 0
+  },
+  "productInvocationsByReview": 0,
+  "remoteMutationsByReview": 0,
+  "reviewEvidence": [
+    {
+      "path": "postexecution-review.md",
+      "sha256": "6fc5834abb6ee933c5bc07f3de79beadb0e528fc342ea9d9b0b77c223f79adfe"
+    },
+    {
+      "path": "postexecution-audit-v1.py",
+      "sha256": "63b553b5068d5c6950d9f6a541408fcd4b30602e16483c5e7ad3361a72fcf6ee"
+    },
+    {
+      "path": "postexecution-audit-v1.json",
+      "sha256": "f720370a69333639fe1dd15ba5e73aef2f4fb2706f89e349b3aa42c18e569bf0"
+    },
+    {
+      "path": "postexecution-audit-v1-execution.json",
+      "sha256": "b79ff2addc6a01864be12dcdf3d47c3859fc7706ce02549e8a8bd843f89508c5"
+    },
+    {
+      "path": "postexecution-chronology.json",
+      "sha256": "ec555fce5d9c18ba85e1180123143ecc06c81ab3ea048f0a03cc86a60ee41e76"
+    },
+    {
+      "path": "postexecution-reanalysis-execution.json",
+      "sha256": "786ebabb7f16161fbe4012a0f39c26deb48bf690c1449dff8fe24432140691f1"
+    },
+    {
+      "path": "postexecution-reanalysis-comparison.json",
+      "sha256": "b9873ae31904aaa0cc030b6669b51c256387f13b4451b45741338fe7a5bb7e46"
+    }
+  ],
+  "limits": [
+    "Exact ef04 source and observed environment only; qualification remains failed.",
+    "No causal optimization effect, browser-font, clinical, human-reader, service guarantee or 1.0 qualification.",
+    "Earlier lost-raw and audited 2cb negatives and later exploratory observations remain separate.",
+    "Runtime geometry invariants beyond saved SVG source/inventory/extent checks remain the frozen-checker receipts.",
+    "Peer fingerprint covers two declared packages; cgroup quotas may remain unknown and complete host isolation is not established."
+  ]
+}
