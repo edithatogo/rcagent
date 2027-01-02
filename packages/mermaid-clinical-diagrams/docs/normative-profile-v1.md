@@ -18,7 +18,7 @@ their declared scopes.
 | Layer | Contract |
 | --- | --- |
 | Clinical semantics | Supplied people, observations, typed relationships, provenance and uncertainty remain distinct. Software does not certify their truth. |
-| Notation | Source-defined symbol expectations use NSGC 2008, 2022 and the 2025 correction in that precedence order. A conflict produces a diagnostic. |
+| Notation | The 2025 corrections override applicable 2022 content; the 2008 resource remains the basis for unchanged conventions. A conflict produces a diagnostic. |
 | Syntax | The versioned canonical JSON and `pedigree-beta` grammar define admitted records. Unsupported fields and version combinations fail. |
 | Layout | Deterministic generation, sibling ordering and typed-edge constraints require separate geometry evidence. A successful source check cannot establish these. |
 | Presentation | Font, theme, viewport, export and accessibility have separately declared runtime gates. A source-only report does not certify a rendered diagram. |
