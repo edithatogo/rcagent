@@ -1,0 +1,50 @@
+{
+  "record_type": "independent_agent_engineering_review",
+  "reviewed_commit": "5a6acda428b28d53a6740da8b628a7ed99ae6ee8",
+  "base": "5f4bc0cffb901cb0b666224dc27ca46ec7719128",
+  "fresh_context": true,
+  "peer_ratings_seen": false,
+  "human_reviewer": false,
+  "model_identity": "inherited session model; exact provider/model revision not exposed",
+  "experimental_scoring": false,
+  "production_or_model_execution": false,
+  "reviewer": "/root/acceptance_review",
+  "role": "acceptance",
+  "verdict": "accept_preparation_only_with_typing_receipt_qualification",
+  "scope": "No admission to comparator execution, held-out scoring, E5 readers, production qualification or CM01.11/12 completion.",
+  "checks": {
+    "changed_files": 124,
+    "allowed_additions": 124,
+    "pytest_exit_code": 0,
+    "tests_passed": 10,
+    "pytest_seconds": 0.26,
+    "independent_DAG_pairs": 2080,
+    "in_memory_inventory_exact_match": true,
+    "in_memory_overlap_exact_match": true,
+    "freeze_hashes_matched": 92,
+    "fixture_hashes_matched": 54,
+    "capability_cells_matched": 260,
+    "common_slots_matched": 30,
+    "planned_attempts": 90,
+    "original_cases_matched": 6
+  },
+  "pytest_command": "PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /workspace/scratch/3ba1b93427a8/preparation-venv/bin/pytest -q -o addopts='' -c /dev/null -p no:cacheprovider packages/mermaid-clinical-diagrams/qualification/comparison/test_prepare_topology.py",
+  "findings": [
+    {
+      "id": "A1",
+      "priority": "receiving_evidence",
+      "description": "The reviewed commit retains collector timeouts, not a clean strict-check exit. Supplemental attempt-04 reports exit 0 at unchanged source hashes but is outside this candidate; receive it before claiming a complete success receipt."
+    },
+    {
+      "id": "A2",
+      "priority": "low",
+      "path": "attempts/preparation-v1-header-detection/receipt.json",
+      "description": "Historical narrative names family_id/individual_id; actual affected header and repair use family_id/sample_id. Append a clarification without rewriting the retained attempt."
+    }
+  ],
+  "limits": [
+    "No upstream fresh retrieval in this review; consistency against pinned intake records verified.",
+    "52 capabilities still need final executable challenge-case binding.",
+    "No comparator, production, browser, model, E5 reader, score or adjudication run."
+  ]
+}

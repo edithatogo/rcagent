@@ -1,0 +1,43 @@
+{
+  "record_type": "engineering_review_dispositions",
+  "reviewed_source_commit": "5a6acda428b28d53a6740da8b628a7ed99ae6ee8",
+  "reviewer_submissions_frozen": [
+    "acceptance-original.json",
+    "integrity-original.json",
+    "rights-privacy-original.json"
+  ],
+  "disposition_author": "lane C implementation/preparation author",
+  "independent_experimental_adjudication": false,
+  "disclosures": [
+    "All three reviewers are fresh-context agents in the same session model class; correlated errors remain possible.",
+    "These are engineering reviews, not E5 reader observations, blinded numerical scores or human clinical/community validation."
+  ],
+  "items": [
+    {
+      "findings": [
+        "A1",
+        "I2"
+      ],
+      "state": "resolved_by_receiving_supplement",
+      "evidence": "../verification/attempt-04-typing/receipt.json",
+      "details": "Actual clean exit at the same source hashes, with prior collection timeouts retained."
+    },
+    {
+      "findings": [
+        "A2",
+        "I1"
+      ],
+      "state": "resolved_by_appended_clarification",
+      "evidence": "../preparation-amendment-01.json",
+      "details": "sample_id is the actual header alias; retained failed receipt unchanged."
+    },
+    {
+      "findings": [
+        "R1"
+      ],
+      "state": "repair_implemented_independent_delta_review_pending",
+      "evidence": "../verification/package-list-after-receipt.json",
+      "details": "Nested .npmignore removes all eight observed comparison entries (three committed files and five generated caches); all other 43 entries unchanged. No lifecycle or harness executed."
+    }
+  ]
+}
