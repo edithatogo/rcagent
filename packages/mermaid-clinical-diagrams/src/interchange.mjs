@@ -1,4 +1,6 @@
 import { validatePedigree } from './pedigree.mjs';
+import { exportProfiledPedigree, importProfiledPedigree } from './interchange-profiles.mjs';
+export { exportProfiledPedigree, importProfiledPedigree, PEDIGREE_INTERCHANGE_PROFILES, getPedigreeInterchangeProfile, reconstructPedigreeFromReceipt, assessGedcomParentageAssertion } from './interchange-profiles.mjs';
 
 /** @typedef {import('../index.d.ts').PedigreeDocument} PedigreeDocument */
 /** @typedef {import('../index.d.ts').PedigreeDiagnostic} Diagnostic */
@@ -80,11 +82,16 @@ function externalId(value, format, name) {
 }
 
 /** Reduced formats require explicit acknowledgement of field-specific losses.
- * @param {unknown} input @param {Partial<import('../index.d.ts').PedigreeExportOptions>} [options]
+ * @param {unknown} input @param {Partial<import('../index.d.ts').PedigreeExportOptions> | import('./interchange-profiles.mjs').ProfileOptions} [options]
  * @returns {import('../index.d.ts').PedigreeExportResult}
  */
 export function exportPedigree(input, options = {}) {
-  record(options, 'Export options'); const document = checked(input, options.admission, 'export');
+  record(options, 'Export options');
+  if (Object.hasOwn(options, 'profile')) {
+    if (!('profile' in options) || typeof options.profile !== 'string') throw new PedigreeInterchangeError('Profile must be a string');
+    return exportProfiledPedigree(input, options);
+  }
+  const document = checked(input, options.admission, 'export');
   const allowed = ['format', 'allowLoss', 'sexByPerson', 'parentSlots', 'externalIds', 'familyId', 'familyIds', 'conditionId', 'findingLabel', 'admission'];
   for (const key of Object.keys(options)) if (!allowed.includes(key)) throw new PedigreeInterchangeError(`Unsupported export option ${key}`);
   const format = options.format;
@@ -210,10 +217,27 @@ function importedRows(input, format) {
 }
 
 /** Import declared synthetic records or explicitly host-admitted clinical records.
- * @param {unknown} input @param {Partial<import('../index.d.ts').PedigreeImportOptions>} [options]
+ * @param {unknown} input @param {Partial<import('../index.d.ts').PedigreeImportOptions> | import('./interchange-profiles.mjs').ProfileOptions} [options]
  * @returns {import('../index.d.ts').PedigreeImportResult}
  */
 export function importPedigree(input, options = {}) {
+  record(options, 'Import options');
+  if (Object.hasOwn(options, 'profile')) {
+    if (!('profile' in options) || typeof options.profile !== 'string') throw new PedigreeInterchangeError('Profile must be a string');
+    if (options.dataClassification !== 'synthetic' && options.dataClassification !== 'clinical') throw new PedigreeInterchangeError('Import requires an explicit data classification; a declaration does not verify privacy');
+    return importProfiledPedigree(input, { ...options, dataClassification: options.dataClassification });
+  }
+  const result = decodeReducedImport(input, options);
+  checked(result.document, options.admission, 'import');
+  return result;
+}
+
+/** Internal construction only. Public callers must validate and admit the final
+ * canonical representation before returning it. Not a package-root export.
+ * @param {unknown} input @param {Partial<import('../index.d.ts').PedigreeImportOptions>} options
+ * @returns {import('../index.d.ts').PedigreeImportResult}
+ */
+export function decodeReducedImport(input, options) {
   record(options, 'Import options');
   for (const key of Object.keys(options)) if (!['format', 'dataClassification', 'sourceLabel', 'conditionLabel', 'admission'].includes(key)) throw new PedigreeInterchangeError(`Unsupported import option ${key}`);
   const { format } = options;
@@ -268,6 +292,5 @@ export function importPedigree(input, options = {}) {
       document.parentages.push({ id: `ImportedParentage${document.parentages.length + 1}`, kind: 'genetic', parentId, childId: id, role: slot, certainty: 'reported', sourceRefs: sources });
     }
   }
-  checked(document, options.admission, 'import');
   return { format, document, mappings, losses, lossless: false };
 }

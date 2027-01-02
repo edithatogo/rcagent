@@ -5,5 +5,7 @@ export { renderPedigree } from './renderer.mjs';
 export { pedigreeDiagram, createPedigreeDiagram, registerClinicalDiagrams } from './integration.mjs';
 export { assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree } from './standalone.mjs';
 export { PedigreeInterchangeError, serializePedigree, deserializePedigree, exportPedigree, importPedigree } from './interchange.mjs';
-export { assessPedigreeConformance } from './conformance.mjs';
+export { assessPedigreeConformance, PEDIGREE_NOTATION_PROFILE, PedigreeConformanceError } from './conformance.mjs';
 export { projectPedigreeAnalysis } from './analysis.mjs';
+export { projectPedigreeForKinship2, PEDIGREE_ANALYSIS_PROFILE, PedigreeAnalysisError, createKinship2Request, acceptKinship2Result, pedigreeInverseLimit } from './analysis-kinship2.mjs';
+export { PEDIGREE_INTERCHANGE_PROFILES, getPedigreeInterchangeProfile, exportProfiledPedigree, importProfiledPedigree, reconstructPedigreeFromReceipt, assessGedcomParentageAssertion } from './interchange-profiles.mjs';

@@ -2,13 +2,22 @@
 
 **Author-review manuscript, 2 January 2027.** One consolidated report of E1–E5. Target journal: BMC Bioinformatics, subject to author approval and editorial assessment. Proposed author: Dylan A. Mordaunt, ORCID 0000-0002-9775-0603. Final affiliations, corresponding address, funding, competing-interest statement and authorship contributions require author confirmation. No journal submission has been made.
 
+**Receiving reconciliation:** Historical experiments below remain bound to their
+recorded inputs. The candidate receiving design selects the 14-rule
+`nsgc-2025corr-source-assertions` revision 1 contract and keeps two explicitly
+different analytical profiles. A separate standards/interchange development
+cohort is reported alongside the original E1–E5 programme. These revisions do
+not turn predecessor tests, a local draft or planned experiments into
+combined-source qualification. The final receiving commit, hosted outcomes and
+public release must be inserted from verified receipts before submission.
+
 ## Abstract
 
 **Background:** Clinical pedigrees combine family relationships, clinical observations and a visual notation that changes over time. A diagram can preserve its supplied data while conflicting with a notation convention, and a visually plausible pedigree can lose meaning during exchange. We developed and evaluated an optional Mermaid clinical pedigree plugin that separates these concerns.
 
 **Methods:** A versioned application profile distinguishes semantics, notation, syntax, layout and presentation, retaining canonical schema 0.3.0. Five linked synthetic experiments examined bounded standards assertions, generated and mutation testing, software comparison, analytical/interchange fidelity and blinded machine interpretation. Protocols, case assignments, literal answers and analysis methods were frozen before their corresponding evaluations; amendments and unsuccessful attempts were retained. A 12-family comparison used pinned pypedigree and ped_draw implementations. Analytical projections were checked against hand-derived expectations using actual pinned kinship2 functions in R. Three fresh sessions from the same exposed model family read eight newly authored families in counterbalanced image-only, image-plus-reading and canonical-text conditions.
 
-**Results:** The integrated candidate passed 625 Node tests, with 99.82% line, 97.61% branch and 99.17% function coverage. All 14 selected production mutations were detected after passing unmodified baselines. The plugin and pypedigree passed their declared checks for all 12 comparison families; ped_draw passed eight, with three check failures and one timeout case. A rendered-edge endpoint was available only for ped_draw, limiting graphical comparison. The integrated candidate passed 86 projection/identity checks and 48 numerical checks across five supported analytical cases; an unknown-sex monozygotic case remained unsupported. Each interpretation condition returned 26/26 correct choices and zero critical misreads among 17 critical exposures. These dependent, ceiling-limited machine observations do not establish equivalence or human usability.
+**Results:** The historical integrated scientific input passed 625 Node tests, with 99.82% line, 97.61% branch and 99.17% function coverage. All 14 selected production mutations were detected after passing unmodified baselines. The plugin and pypedigree passed their declared checks for all 12 comparison families; ped_draw passed eight, with three check failures and one timeout case. A rendered-edge endpoint was available only for ped_draw, limiting graphical comparison. The historical integrated scientific input passed 86 projection/identity checks and 48 numerical checks across five supported analytical cases; an unknown-sex monozygotic case remained unsupported. A separate complete-parent development profile matched 221 kinship cells across seven synthetic families using an unchanged installed CRAN reference and 1,189 enumerated transmission configurations. Each interpretation condition returned 26/26 correct choices and zero critical misreads among 17 critical exposures. These dependent, ceiling-limited machine observations do not establish equivalence or human usability.
 
 **Conclusions:** Versioned, nondestructive conformance diagnostics and explicit loss accounting can make a pedigree renderer's guarantees reviewable. The resulting software and evidence support a bounded research beta, not complete NSGC certification or clinical validation. Remaining limitations include legal/guardian semantics, large-diagram readability, broader host and assistive-technology assessment, and owner clinical assessment.
 
@@ -28,17 +37,17 @@ Mermaid provides a useful text-to-diagram environment, but a clinical pedigree e
 
 ### Separate contracts for meaning and appearance
 
-The implementation retains a versioned canonical record for people, unions, typed parentage, observations, reproductive events, sources and uncertainty. It supports the existing schema versions 0.1.0–0.3.0; the evaluated candidate uses implementation version 0.4.0. Application-profile version 1.0.0 is a separate identifier and does not designate a 1.0 software release.
+The implementation retains a versioned canonical record for people, unions, typed parentage, observations, reproductive events, sources and uncertainty. It supports the existing schema versions 0.1.0–0.3.0; the evaluated candidate uses implementation version 0.4.0. The original application-profile version 1.0.0 and the selected receiving source-assertion profile revision 1 are separate identifiers; neither designates a 1.0 software release.
 
 The specification separates five layers. Clinical semantics records what was supplied, without asserting its truth. Notation describes source-derived symbol expectations. Syntax controls admitted JSON and `pedigree-beta` statements. Layout governs deterministic generation, ordering and routed relationships. Presentation covers native host measurement, identifiers, fonts, themes, exports and accessibility. A result at one layer cannot certify the others.
 
-Two public profiles make this separation executable. `source-preserving-canonical-v1` checks the structural/domain contract and operation-specific admission without changing source records. `nsgc-2025corr-assertions-v1` adds bounded notation assertions. It always reports rendered geometry as unassessed by that source-only operation, so a structurally valid record does not become a claim of complete NSGC conformity.
+The original scientific input exposed `source-preserving-canonical-v1` and `nsgc-2025corr-assertions-v1`. The receiving candidate deliberately supersedes those unreleased conformance identifiers with one source-assertion profile, `nsgc-2025corr-source-assertions` revision 1; structural validity remains available through the canonical validator. Current diagnostics require export admission because they disclose source values. Invalid canonical input is rejected before notation assessment. Rendered geometry and clinical truth remain unassessed by this operation. Historical report identities are preserved rather than relabelled as the new profile.
 
-The machine-readable profile defines 12 atomic rules, a small terminology dictionary and seven result states: conformant, partial, unsupported, ambiguous, inapplicable, violation and not-assessed. Each diagnostic carries the profile revision, requirement identifier, source locator, record path, expected and observed values, severity, reason and loss action. This dictionary documents implemented meanings; it is not presented as a new formal ontology. External ontological axioms are not silently imported as closed-record validation rules.
+The original machine-readable profile defines 12 rules and a small terminology dictionary; the selected receiving contract defines 14 rules: ten NSGC-linked, one draft GA4GH-linked and three project rules. Both distinguish conformant, partial, unsupported, ambiguous, inapplicable, violation and not-assessed. The current report separates rule and programme requirement identifiers and binds each diagnostic to profile revision, exact source locator, record path, expected and observed values, severity, reason and preservation action. Diagnostic counts can repeat a rule across records and are not nomenclature-coverage denominators. The terminology documents bounded implemented meanings and is not a new formal ontology. External ontological axioms are not silently imported as closed-record validation rules.
 
 ### Preserving distinctions and declaring deviations
 
-Supplied identity information, assigned sex, display symbols and genetic contribution remain separate. A symbol conflicting with the selected notation profile is retained and diagnosed, rather than overwritten. The project intentionally does not infer sex/gender alignment from the contextual assumptions discussed for some children, pregnancies or relatives in the 2022 resource. Free-text values outside the assessor's bounded identity vocabulary remain preserved and unassessed.
+Supplied identity information, assigned sex, display symbols and genetic contribution remain separate. A symbol conflicting with the selected notation profile is retained and diagnosed, rather than overwritten. The project intentionally does not infer sex/gender alignment from the contextual assumptions discussed for some children, pregnancies or relatives in the 2022 resource. Free-text values outside the assessor's bounded identity vocabulary remain preserved; the current assertion profile marks them ambiguous. Special pregnancy-outcome glyphs are assessed separately from the ordinary-symbol gender comparison.
 
 Proband and consultand are independent roles. A proband-premise check requires an explicitly selected clinical condition; missing or uncertain information cannot be treated as global unaffectedness. Carrier status remains distinct from manifestation. Gestational-carrier and donor markings require explicit assertions, reflecting the 2025 correction [3]. Typed social, foster and adoptive relations do not silently become genetic edges. Alternative parentage remains represented as uncertain, source-linked hypotheses until a caller explicitly selects or excludes a hypothesis for analysis.
 
@@ -58,7 +67,7 @@ Exports can contain more information than the visible glyphs. Native SVGs retain
 
 The programme was registered in Conductor Track 18 as CM01.7–CM01.14, with 30 project requirements and one eventual publication. The previously qualified beta is implementation 0.3.2 at commit `4531d71676ba3725297b7332cdabbc31e09f7857`. Its historical 477 Node tests, 183 hosted browser cases, 116 contract checks and 24 native SVGs remain historical evidence; the counts are not pooled with later runs.
 
-The main integrated scientific input is local commit `5b1849dd56059c9b2ac2d155174824d413445c43`, with amended generated-test oracles at `9c212b546e4b615f462122a3b1907069e2c39d0d`. The production source is identical between those revisions. Public connector commit `6801a37646df01a7be0ed1c3c1bf9652d2d407cc` supplies the corresponding candidate tree. A verified Git bundle preserves the exact local implementation objects because connector commits have different author/time identities. The supplementary manifests distinguish experimental input, method, public candidate and eventual receiving identities.
+The main integrated scientific input is local commit `5b1849dd56059c9b2ac2d155174824d413445c43`, with amended generated-test oracles at `9c212b546e4b615f462122a3b1907069e2c39d0d`. The production source is identical between those revisions. Public connector commit `6801a37646df01a7be0ed1c3c1bf9652d2d407cc` supplies the corresponding candidate tree. A verified Git bundle preserves the exact local implementation objects because connector commits have different author/time identities. The supplementary manifests distinguish experimental input, method, public candidate and eventual receiving identities. Separately qualified lane B input `4f3fce928d781fa1d149ade8c2517d48353d1e0e` maps to public commit `e731a602942d7492257b2ba53e61a9fa41a38a8d` with identical tree `fdc58ed34cc439d7dc172a3f7f38d5f9948d6306`. Its results are reported as a distinct development cohort, not pooled with the original integrated tests. Rehashing retained files during receiving verifies integrity but is not an experimental rerun.
 
 Frozen protocols specify cases, endpoints, expected answers, timing limits, sampling and classification before each relevant execution. Corrections after failed preparation or independent review are separate, versioned amendments; original evidence is retained. Automated verification, engineering review, machine-reader observations and any owner clinical assessment are distinct evidence classes. No recruited human cohort or patient dataset was used.
 
@@ -66,7 +75,7 @@ Frozen protocols specify cases, endpoints, expected answers, timing limits, samp
 
 A structured inventory compared 18 standards, terminology and reference families, including a numerical reference explicitly identified as software rather than a standard. Thirteen software entries were examined for purpose, input/output, source pin, licence, lineage, fixture provenance, claimed capabilities and execution status. This is a reproducible, source-linked comparison of a defined inventory, not an exhaustive systematic literature review or a claim that every listed tool was executed.
 
-The implementation's 12 bounded rules comprise eight NSGC-source rules (three bound to the 2022 resource and five to the 2025 correction) and four project-source rules for structure, finding states, extensions and unassessed geometry. Exact source locators remain in the profile; 12 is not a denominator for complete NSGC coverage. Seventeen authored test cases assess positive, negative, missing and conflicting assertions without deriving their expected outcomes from the machine-readable rule file. Review checks that all seven diagnostic states are expressible and that source structure, rendered notation and clinical truth remain separate. These are developer-authored technical cases, not independent clinical observations.
+The original E1 input's 12 bounded rules comprise eight NSGC-source rules (three bound to the 2022 resource and five to the 2025 correction) and four project-source rules for structure, finding states, extensions and unassessed geometry. Exact source locators remain in the profile; 12 is not a denominator for complete NSGC coverage. Seventeen authored test cases assess positive, negative, missing and conflicting assertions without deriving their expected outcomes from the machine-readable rule file. Review checks that all seven diagnostic states are expressible and that source structure, rendered notation and clinical truth remain separate. These are developer-authored technical cases, not independent clinical observations. The later 14-rule contract has a separate source identity and requires independent positive/rejection coverage on its receiving implementation. Its additional twin, adoption and clinical-truth assertions do not retrospectively increase the original E1 denominator.
 
 Public reference resources were admitted only when their provenance and applicable rights could be established. The pypedigree repository explicitly identifies synthetic fixtures; 47 filename-matched PED/PNG pairs represent 45 unique input blobs, and its visual goldens remain comparator outputs rather than clinical truth. Fictional Pedixplorer examples, constructed pedMermaid examples and pedtricks' fictional gryphons are documented as separately qualified resources. Real-family candidates, uncertain-provenance fixtures and restricted genealogy performance datasets were excluded. Code licences were not assumed to grant rights over every bundled dataset or image.
 
@@ -94,6 +103,40 @@ Six canonical analytical fixtures were evaluated against independent small expec
 
 A separate five-subject synthetic fixture links five samples, two artificial variants, ten unphased genotypes, phenotype identifiers, an artificial assembly and provenance. The canonical record and explicit sidecar are tested for exact round trips. Six-column categorical FAM and the Phenopackets v2 Pedigree component are assessed only for their representable subset, with explicit loss reports. Full genotype-bearing PED/MAP, whole Phenopackets, FHIR and GEDCOM support are not inferred from those adapters. A numerical counterexample tests whether a pairwise relationship matrix uniquely determines a source relationship.
 
+### E4 extension: distinct complete-parent development cohort
+
+The separate `explicit-diploid-autosomal-v1` revision 1 profile requires diploid
+autosomal inheritance and unrelated non-inbred founders, and abstains when a
+nonfounder lacks two represented nuclear parents. It rejects MZ founders that
+contradict the unrelated-founder assumption. The receiving candidate exposes
+this model as `projectPedigreeForKinship2`, while `projectPedigreeAnalysis`
+retains the different `autosomal-dag-v1` model above. Historical B code used
+the former function name in its own tree; exact source identities resolve that
+name overlap. No score or graph from the two assumption profiles is treated as
+interchangeable.
+
+Seven original synthetic development families were passed through the strict
+production projection, a request-bound external R adapter and the returned
+result validator. An independent exhaustive oracle enumerated inheritance
+transmissions. The numerical engine was a fresh unchanged installation of CRAN
+kinship2 1.9.6.2, archive SHA-256
+`85b628c95b8b077e8ff329e5b84d7bc7ab48063f5f0f3da3300b886ab90aea4e`.
+The loaded installation path and 40 installed-file hashes were recorded. The
+unchanged development package at `4fd94a14fd334a375788974d8cee6e5b86c923fb`
+failed installation; this does not contradict the original cohort's use of
+selected sourced functions from that revision. Both outcomes remain retained.
+The tolerance was fixed at `1e-12`.
+
+Named categorical/quantitative FAM and strict-string/compatible-enum
+Phenopackets component profiles were assessed with canonical sidecars and
+explicit losses. The qualified Phenopackets schema pin was 2.0.0 at
+`dd70d53b2c1dfd5ab6ac25b1b4b422b7be90a6ae`; an unresolved registry entry for
+2.0.2 was not treated as qualified. A separate artificial trio carried three
+samples, one variant and three calls with an explicit artificial assembly.
+The GEDCOM helper assessed an already-parsed synthetic assertion record; it
+was not a general GEDCOM importer. All seven numerical families remain exposed
+development material and are excluded from a subsequent held-out cohort.
+
 ### E5: blinded machine interpretation
 
 Eight new, connected artificial families contain 8–9 people and 26 fixed multiple-choice questions, including 17 prespecified critical items. The smaller original interpretation pack and exposed trio pilot remain development material. The new cases cannot be isomorphic relabellings of those smaller graphs; this does not mean their general pedigree concepts are absent from model training.
@@ -104,7 +147,7 @@ Native SVGs were preserved. The graphical stimulus removes specified reading/non
 
 All three original responses were frozen before scoring. The unchanged scorer classifies every planned slot as correct, incorrect, abstained, missing, invalid or unsupported input. Critical misreads are submitted incorrect, non-abstaining choices on critical items. Primary outcomes are descriptive counts, family-level scores and paired differences; dependent questions and same-family model sessions are not treated as independent human observations. Separate adjudication follows the primary freeze and cannot overwrite the original denominator.
 
-Readers reported the exposed model label GPT-6 Astra Pro. Provider, model revision, temperature and reasoning configuration were not exposed and remain unavailable/null; all confidence fields are null. Image use is supported by matching individual and session-final attestations for 16 image-case exposures. The coordinator could not export an independent raw image-tool call transcript. That provenance limitation is retained rather than filled with invented call identifiers.
+Readers reported the exposed model label GPT-6 Astra Pro. Provider, model revision, temperature and reasoning configuration were not exposed and remain unavailable/null; all confidence fields are null. Image use is supported by matching individual and session-final attestations for 16 image-case exposures. The coordinator could not export an independent raw image-tool call transcript. That provenance limitation is retained rather than filled with invented call identifiers. The retained adjudication artifact does not identify a distinct adjudicator model/session. Admission was not bound to a recovered full cross-corpus/template-lineage exclusion audit or to accepted combined CM01.9/CM01.10 receiving gates. These limitations prevent retrospective treatment as a new fully receiving-qualified held-out cohort, while leaving the actual recorded responses intact.
 
 ## Results
 
@@ -130,15 +173,15 @@ The ped_draw result includes its additional rendered-genetic-edge check: E3-09 p
 
 For the original comparison's six common families, medians of family-median cold pipeline times were 0.268 seconds for the 0.3.2 plugin at `420e989666e28370d2a694aef4072bb82345a821`, 0.281 for pypedigree and 0.163 for ped_draw. The corresponding largest observed single-process RSS values were 55,236, 18,164 and 9,984 KiB. These include adapter/startup work; ped_draw invokes separate Python and Graphviz processes, and the recorded RSS is their largest individual value. The later 0.4.0 applicability rerun has its own retained timings and is not substituted into this original comparison. Cross-tool speed or total-memory superiority is not inferred.
 
-### Interoperability and numerical fidelity
+### Original interoperability and numerical fidelity
 
-The integrated candidate passed **86 projection and identity checks**: 54 original projection checks, two aggregate-identity rejections and 30 sidecar/interchange checks. Five supported analytical cases passed **48/48 actual R checks**; the sixth remained unsupported. An earlier candidate admitted an aggregate sibling glyph as one analytical individual. Independent review found the defect, the implementation was repaired, and a corrected valid-canonical sibling fixture reached the intended analytical rejection. The first added fixture had been rejected earlier by a different canonical invariant; that failed experiment remains recorded.
+The historical integrated scientific input passed **86 projection and identity checks**: 54 original projection checks, two aggregate-identity rejections and 30 sidecar/interchange checks. Five supported analytical cases passed **48/48 actual R checks**; the sixth remained unsupported. An earlier candidate admitted an aggregate sibling glyph as one analytical individual. Independent review found the defect, the implementation was repaired, and a corrected valid-canonical sibling fixture reached the intended analytical rejection. The first added fixture had been rejected earlier by a different canonical invariant; that failed experiment remains recorded.
 
 | Representation | Implemented or evaluated scope | Preservation and limitation |
 | --- | --- | --- |
 | Canonical JSON and text syntax | Existing versioned clinical model | Exact representable source round trips; no unsupported legal-kind alias |
 | Categorical FAM | Six-column reduced family table | Represented identities/fields round-trip; losses require acknowledgement |
-| Genotype-bearing PED/MAP or quantitative FAM | Outside current adapter scope | Explicit rejection; not advertised as complete PED support |
+| Genotype-bearing PED/MAP or quantitative FAM | Outside the original E4 adapter scope | PED/MAP remains unsupported; quantitative FAM is assessed separately in the later development cohort below |
 | Phenopackets v2 Pedigree | Reduced Pedigree component only | Explicit enum/identity mappings and loss ledger; no whole-Phenopacket claim |
 | FHIR FamilyMemberHistory / draft pedigree IG | Versioned mapping assessment | No runtime adapter without an agreed receiving use case/profile |
 | GEDCOM / GEDCOM X | Semantic assessment | No genetic inference from BIRTH, HUSB/WIFE or a family association |
@@ -146,6 +189,37 @@ The integrated candidate passed **86 projection and identity checks**: 54 origin
 The synthetic genomic sidecar preserved subject/sample/genotype, phenotype, assembly and provenance links. Four prescribed allele-compatibility facts matched the artificial source without inferring phase or pathogenicity. Reduced exports did not absorb the sidecar silently.
 
 Actual R output provided a non-identifiable inverse: the explicit parent-child and full-sibling pairs each yielded the two-person phi matrix `[[0.5, 0.25], [0.25, 0.5]]`. Their source relationships differ. This specific reduced matrix cannot uniquely reconstruct the relationship type, whereas the retained canonical graph preserves it.
+
+### Complete-parent development and named-profile results
+
+The separate strict-profile development cohort passed **7/7 families and all
+221 kinship cells**, with maximum absolute error **0** at tolerance `1e-12`.
+Additive relationship and inbreeding outputs also matched the independent
+oracle; **1,189** inheritance transmission configurations were enumerated.
+The artificial trio retained three subject/sample/call links, rejected four
+prespecified identity-linkage counterexamples and matched two artificial
+segregation cases. Both reduced component profiles restored the canonical
+source through checked sidecars. Restoration from a sidecar does not make the
+reduced target alone lossless.
+
+That lane passed **521 Node tests** at unchanged coverage floors, with
+99.80/97.33/98.50 percent line/branch/function coverage. Its three new modules
+had zero strict diagnostics, but its complete production type gate still had
+the same **685 baseline diagnostics**, explicitly failed and not waived.
+The other lane's clean complete typing result belongs to a different tree.
+Combined receiving must execute its own full type, contract, installed-consumer
+and hosted checks. Its candidate package's nine expected command outcomes and
+31-export inventory are historical package evidence, not the receiving export
+count.
+
+The first strict-profile R harness passed sex codes as strings instead of
+numbers and failed all seven cases; this was a harness failure. A later fresh
+installation attempt timed out at the unchanged 60-second limit before any
+case completed. Subsequent clean-source runs passed. A source-integrity check
+failed when an output log was written inside the hashed source directory, and
+an incomplete coverage run recorded 471 passes with three failed test-file
+processes. These unsuccessful attempts remain in the same evidence collection.
+No failed attempt is reclassified as a pass by the successful replay.
 
 ### Machine interpretation and review
 
@@ -177,9 +251,9 @@ The machine-reading result has a strong ceiling effect. The annotated diagrams a
 
 Clinical applicability remains conditional. The software can support explicit, source-linked clinical pedigree representations, but it does not establish the truth of the supplied relationships, diagnoses or identities. Large pedigrees expose a practical gap between finite output and readable presentation. Human assistive-technology use, clinician interpretation, physical print workflows, clinical deployment governance and owner assessment were not evaluated. No benefit to patients, equity, clinical decisions or service outcomes is inferred.
 
-The software landscape also limits broad novelty or superiority claims. The inventory includes browser editors, R plotting/analysis systems, text converters and genealogy applications with overlapping features and different code lineages. Only two visual comparators and a bounded numerical reference were executed. Licences and fixture rights were treated separately; no copied GPL implementation was incorporated into the Apache-licensed production package. A future comparison should preserve those distinctions rather than treating every public screenshot as a licensed clinical gold standard.
+The software landscape also limits broad novelty or superiority claims. The inventory includes browser editors, R plotting/analysis systems, text converters and genealogy applications with overlapping features and different code lineages. Only two visual comparators and the separately identified bounded numerical reference executions were completed. Later PR #392 prepares four priority comparators, 30 common case/tool slots with 90 planned attempts and 260 capability cells; those new slots remain not run in this manuscript snapshot. Six new candidate families have zero admitted held-out status until their full template/lineage audit is complete. The preparation inventory's 54 fictional pypedigree PED files is a different subset from the original 47 paired resources and must not be pooled with them. Licences and fixture rights were treated separately; no copied GPL implementation was incorporated into the Apache-licensed production package. A future comparison should preserve those distinctions rather than treating every public screenshot as a licensed clinical gold standard.
 
-The present release-readiness decision is therefore to retain a bounded beta position. A stable 1.0 contract requires explicit disposition of unsupported legal/guardian semantics, the exact supported host and export scope, maintenance ownership and owner clinical assessment. Upstream Mermaid acceptance is a separate product and maintainer decision. Standalone release evidence can progress while upstream capacity or human vetting remains unresolved.
+The present release-readiness decision is to retain a bounded beta position. Internal work remains on the selected contract, receiving-source qualification, explicit legal/guardian scope disposition, current native resource/host/export evidence, comparative execution, E5 admission limitations and maintenance ownership. Owner clinical assessment remains separately uncompleted and cannot be supplied by agent reviews. These records do not require or authorize a new recruited human study. Upstream Mermaid acceptance is a separate product and maintainer decision. Standalone release evidence can progress while upstream capacity or human vetting remains unresolved.
 
 ## Conclusions
 
@@ -198,8 +272,8 @@ The plugin combines a versioned source-preserving model, bounded notation diagno
 ## References
 
 1. Bennett RL, French KS, Resta RG, Doyle DL. Standardized human pedigree nomenclature: update and assessment of the recommendations of the National Society of Genetic Counselors. *Journal of Genetic Counseling*. 2008;17:424–433. https://doi.org/10.1007/s10897-008-9169-9
-2. Bennett RL, French KS, Resta RG, Austin J. Practice resource-focused revision: standardized pedigree nomenclature update centered on sex and gender inclusivity. *Journal of Genetic Counseling*. 2022;31:1238–1248. https://doi.org/10.1002/jgc4.1621
-3. Correction to: Practice resource-focused revision: standardized pedigree nomenclature update centered on sex and gender inclusivity. *Journal of Genetic Counseling*. 2025;34:e2020. https://doi.org/10.1002/jgc4.2020
+2. Bennett RL, French KS, Resta RG, Austin J. Practice resource-focused revision: Standardized pedigree nomenclature update centered on sex and gender inclusivity: A practice resource of the National Society of Genetic Counselors. *Journal of Genetic Counseling*. 2022;31(6):1238–1248. https://doi.org/10.1002/jgc4.1621
+3. Steinhaus French K, Bennett R, Resta R. Correction to: Practice resource-focused revision: Standardized pedigree nomenclature update centered on sex and gender inclusivity: A practice resource of the National Society of Genetic Counselors. *Journal of Genetic Counseling*. 2025;34(2):e2020. https://doi.org/10.1002/jgc4.2020
 4. Global Alliance for Genomics and Health. Pedigree conceptual model and documentation. Pinned source and version-label distinctions are retained in the standards registry. https://www.ga4gh.org/product/pedigree/ ; https://pedigree.readthedocs.io/en/latest/pedigree-model.html
 5. Global Alliance for Genomics and Health. Phenopackets v2: Pedigree component. https://phenopacket-schema.readthedocs.io/en/latest/pedigree.html
 6. HL7 International. FHIR R5 FamilyMemberHistory, version 5.0.0. https://www.hl7.org/fhir/R5/familymemberhistory.html

@@ -33,6 +33,20 @@ const publicTypes = {
   PedigreeInterchangeError: 'function', serializePedigree: 'function', deserializePedigree: 'function',
   exportPedigree: 'function', importPedigree: 'function',
   assessPedigreeConformance: 'function', projectPedigreeAnalysis: 'function',
+  PEDIGREE_NOTATION_PROFILE: 'object',
+  PedigreeConformanceError: 'function',
+  PEDIGREE_ANALYSIS_PROFILE: 'object',
+  PedigreeAnalysisError: 'function',
+  projectPedigreeForKinship2: 'function',
+  createKinship2Request: 'function',
+  acceptKinship2Result: 'function',
+  pedigreeInverseLimit: 'function',
+  PEDIGREE_INTERCHANGE_PROFILES: 'object',
+  getPedigreeInterchangeProfile: 'function',
+  exportProfiledPedigree: 'function',
+  importProfiledPedigree: 'function',
+  reconstructPedigreeFromReceipt: 'function',
+  assessGedcomParentageAssertion: 'function',
 };
 const versions = ['0.1.0', '0.2.0', '0.3.0'];
 const boundaries = {
@@ -47,14 +61,14 @@ const assuranceProfiles = [
   { id: 'pedigree-interpretation-review-v1', contract_path: 'qualification/interpretation-contract.json',
     test_path: 'test/interpretation-review.test.mjs', command: 'npm run review:prepare',
     claim: 'synthetic review preparation; no human clinical observations or deployment authority' },
-  { id: 'pedigree-source-and-analysis-v1', contract_path: 'qualification/notation-profile-v1.json',
+  { id: 'pedigree-source-and-analysis-v2', contract_path: 'qualification/standards-interchange/notation-contract.json',
     test_path: 'test/public-profiles.test.mjs', command: 'npm run test:profiles',
-    claim: 'bounded source diagnostics and assumed analytical rows; no full rendered nomenclature or numerical calculation' },
+    claim: 'versioned source diagnostics, explicit reduced formats and distinct analytical assumptions; geometry, numerical engine and clinical qualification remain separately evidenced' },
 ];
 const assuranceScripts = {
   'test:package': 'node scripts/verify-package.mjs',
   'review:prepare': 'node scripts/prepare-interpretation-review.mjs',
-  'test:profiles': 'node --test test/conformance.test.mjs test/analysis.test.mjs test/public-profiles.test.mjs',
+  'test:profiles': 'node --test test/conformance.test.mjs test/analysis.test.mjs test/analysis-kinship2.test.mjs test/interchange-profiles.test.mjs test/profile-integration-regression.test.mjs test/public-profiles.test.mjs',
 };
 const trackedFiles = [...Object.values(paths), 'src/index.mjs', 'src/detector.mjs', 'index.d.ts',
   ...assuranceProfiles.flatMap(profile => [profile.contract_path, profile.test_path]),

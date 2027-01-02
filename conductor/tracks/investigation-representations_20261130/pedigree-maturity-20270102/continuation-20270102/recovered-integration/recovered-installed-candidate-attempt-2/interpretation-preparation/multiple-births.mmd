@@ -1,0 +1,27 @@
+pedigree-beta
+data synthetic
+id REVIEW_MULTIPLE_BIRTHS
+title "[Original synthetic review] Multiple births"
+accTitle "Original synthetic interpretation case: Multiple births"
+source S "[Original synthetic review source]"
+person A "[Person A]" symbol=square source=S
+person B "[Person B]" symbol=circle source=S
+person C "[Person C]" symbol=diamond birthOrder=1 source=S
+person D "[Person D]" symbol=diamond birthOrder=2 source=S
+person E "[Person E]" symbol=diamond birthOrder=3 source=S
+person F "[Person F]" symbol=diamond birthOrder=4 source=S
+person G "[Person G]" symbol=diamond birthOrder=5 source=S
+union U A B certainty=reported source=S
+parent AC A -> C certainty=reported union=U source=S
+parent BC B -> C certainty=reported union=U source=S
+parent AD A -> D certainty=reported union=U source=S
+parent BD B -> D certainty=reported union=U source=S
+parent AE A -> E certainty=reported union=U source=S
+parent BE B -> E certainty=reported union=U source=S
+parent AF A -> F certainty=reported union=U source=S
+parent BF B -> F certainty=reported union=U source=S
+parent AG A -> G certainty=reported union=U source=S
+parent BG B -> G certainty=reported union=U source=S
+multipleBirth MIX C,D,E zygosity=mixed source=S
+monozygotic MIX C,E
+multipleBirth UNKNOWN F,G zygosity=unknown source=S

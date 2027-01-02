@@ -16,11 +16,12 @@ test('public conformance API exposes the bounded source profile without claiming
   assert.equal(typeof api.assessPedigreeConformance, 'function');
   const input = document();
   const result = api.assessPedigreeConformance(input);
-  assert.equal(result.structuralValid, true);
-  assert.equal(result.profileId, 'nsgc-2025corr-assertions-v1');
-  assert.equal(result.results.find(row => row.requirementId === 'NP-GEOMETRY').state, 'not-assessed');
-  assert.equal(result.status, 'partial');
-  assert.equal(api.assessPedigreeConformance(input, { profile: 'source-preserving-canonical-v1' }).status, 'conformant');
+  assert.equal(result.structuralValidity, 'valid');
+  assert.equal(result.profileId, 'nsgc-2025corr-source-assertions');
+  assert.equal(result.diagnostics.find(row => row.ruleId === 'N13').state, 'not-assessed');
+  assert.equal(result.renderedGeometry, 'not-assessed');
+  assert.equal(result.clinicalTruth, 'not-assessed');
+  assert.equal(api.assessPedigreeConformance(input, { profile: 'source-preserving-canonical-v1' }).state, 'unsupported');
 });
 
 test('public analysis API retains explicit roles, unknown sex and complete canonical source', () => {

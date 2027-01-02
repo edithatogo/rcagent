@@ -146,39 +146,14 @@ export class PedigreeInterchangeError extends Error {
 }
 export function serializePedigree(document: PedigreeDocument, options?: PedigreeHostOptions): string;
 export function deserializePedigree(source: string, options?: PedigreeHostOptions): PedigreeDocument;
+export function exportPedigree(document: PedigreeDocument, options: import('./src/interchange-profiles.mjs').ProfileOptions): import('./src/interchange-profiles.mjs').ProfiledExportResult;
 export function exportPedigree(document: PedigreeDocument, options: PedigreeExportOptions): PedigreeExportResult;
+export function importPedigree(input: unknown, options: import('./src/interchange-profiles.mjs').ProfileOptions & Pick<PedigreeImportOptions, 'dataClassification'>): import('./src/interchange-profiles.mjs').ProfiledImportResult;
 export function importPedigree(input: unknown, options: PedigreeImportOptions): PedigreeImportResult;
 
-export type PedigreeConformanceProfile = 'source-preserving-canonical-v1' | 'nsgc-2025corr-assertions-v1';
-export type PedigreeConformanceState = 'conformant' | 'partial' | 'unsupported' | 'ambiguous' | 'inapplicable' | 'violation' | 'not-assessed';
-export interface PedigreeConformanceOptions extends PedigreeHostOptions {
-  profile?: PedigreeConformanceProfile;
-  probandConditionId?: string;
-}
-export interface PedigreeConformanceFinding {
-  profileId: PedigreeConformanceProfile;
-  profileVersion: '1.0.0';
-  requirementId: string;
-  source: { url: string; edition: string; authority: string; doi?: string; locator: string };
-  path: string;
-  expected: string;
-  observed: unknown;
-  state: PedigreeConformanceState;
-  severity: 'error' | 'warning' | 'information';
-  reason: string;
-  lossAction: 'preserve-source-and-report' | 'preserve-source';
-}
-export interface PedigreeConformanceResult {
-  profileId: PedigreeConformanceProfile;
-  profileVersion: '1.0.0';
-  structuralValid: boolean;
-  status: 'conformant' | 'partial' | 'violation';
-  results: PedigreeConformanceFinding[];
-  counts: Record<PedigreeConformanceState, number>;
-  validationDiagnostics: readonly PedigreeDiagnostic[];
-  notAssessed: string[];
-}
-export function assessPedigreeConformance(document: unknown, options?: PedigreeConformanceOptions): PedigreeConformanceResult;
+export { assessPedigreeConformance, PEDIGREE_NOTATION_PROFILE, PedigreeConformanceError } from './src/conformance.mjs';
+export type { State as PedigreeConformanceState, ProfileDiagnostic as PedigreeProfileDiagnostic, Options as PedigreeConformanceOptions } from './src/conformance.mjs';
+export type PedigreeConformanceResult = ReturnType<typeof import('./src/conformance.mjs').assessPedigreeConformance>;
 
 export interface PedigreeAnalysisAssumptions {
   inheritance: 'diploid-autosomal';
@@ -214,3 +189,8 @@ export interface PedigreeAnalysisResult {
   inverse: string;
 }
 export function projectPedigreeAnalysis(document: PedigreeDocument, options: PedigreeAnalysisOptions): PedigreeAnalysisResult;
+
+export { projectPedigreeForKinship2, PEDIGREE_ANALYSIS_PROFILE, PedigreeAnalysisError, createKinship2Request, acceptKinship2Result, pedigreeInverseLimit } from './src/analysis-kinship2.mjs';
+export type { AnalysisOptions as PedigreeKinship2AnalysisOptions, EngineOptions as PedigreeEngineOptions, EngineResult as PedigreeEngineResult } from './src/analysis-kinship2.mjs';
+export { PEDIGREE_INTERCHANGE_PROFILES, getPedigreeInterchangeProfile, exportProfiledPedigree, importProfiledPedigree, reconstructPedigreeFromReceipt, assessGedcomParentageAssertion } from './src/interchange-profiles.mjs';
+export type { ProfileOptions as PedigreeProfileOptions, ConversionReceipt as PedigreeConversionReceipt, ProfiledExportResult as PedigreeProfiledExportResult, ProfiledImportResult as PedigreeProfiledImportResult } from './src/interchange-profiles.mjs';

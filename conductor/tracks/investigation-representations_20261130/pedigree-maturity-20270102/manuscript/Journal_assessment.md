@@ -14,6 +14,7 @@ The current draft has a structured abstract, Background, Implementation, Methods
 | --- | --- | --- |
 | BMC Bioinformatics | Integrated computational-method/software contribution and visualization; evidence and limitations fit a methods-focused paper | Preferred initial destination, subject to editorial assessment and final author verification |
 | SoftwareX | Publicly available, reusable software is central; a concise software article would be a plausible alternative | Requires its mandatory template and a substantive condensation to the published 4,000-word limit; current full manuscript is not falsely labelled SoftwareX-formatted |
+| Journal of Biomedical Informatics | Knowledge representation and generalizable biomedical methods fit its scope; it expects state-of-the-art comparison and clinical problem motivation | More ambitious than the current narrow synthetic evaluation; strengthen the comparative/generalizable contribution before choosing it |
 | Journal of Community Genetics | Community, primary-care/public-health and social/ethical/economic applications are central to its scope | Weaker fit for the present synthetic engineering programme, which does not measure community implementation, clinician use or access/equity outcomes |
 | Bioinformatics Advances | Relevant computational domain, but its guidance expects real biological data except justified synthetic cases | Not recommended for the present draft: the checked guidance also prohibits papers drafted from LLM prompts, while permitting appropriately disclosed code/research uses |
 | Bioinformatics | Potential computational readership | The checked LLM manuscript-generation restriction likewise conflicts with the preparation method of this draft |
@@ -37,3 +38,29 @@ Before submission, Dylan should verify the scientific claims and references; con
 - Springer Nature guidance on AI in publishing: https://group.springernature.com/gp/group/guidance-for-researchers-on-use-of-ai-in-publishing/27826144
 
 The assessment concerns the checked policy snapshot; journal policies and fees must be checked again at the actual submission date.
+
+
+## Receiving source-policy refresh, 2 January 2027
+
+The BMC Bioinformatics scope, SoftwareX author guide, Journal of Community
+Genetics scope and Bioinformatics Advances guidance were checked again at their
+primary publisher pages. They support the dispositions above. SoftwareX still
+requires its journal template and a 4,000-word manuscript. Its guidance permits
+disclosed AI support under human responsibility and oversight. Bioinformatics
+Advances requires real biological comparisons except rare justified synthetic
+cases and separately prohibits drafting a paper from LLM prompts; its allowance
+for research/code uses does not remove that manuscript-preparation restriction.
+
+The Journal of Biomedical Informatics scope additionally emphasizes a novel,
+generalizable method, comparison with current approaches and healthcare-domain
+involvement: https://www.sciencedirect.com/journal/journal-of-biomedical-informatics/about/aims-and-scope.
+These are scope judgments, not predictions of editorial acceptance. No charge
+or submission has been approved or incurred.
+
+The BMC submission-guidelines retrieval in this refresh returned navigation
+without article-type details, so no new word limit is asserted. An attempted
+JAMIA instructions retrieval failed; no journal decision relies on it.
+Bioinformatics' separate policy was not freshly rechecked here; its row above
+retains the earlier documented snapshot and must be verified before selection.
+The actual manuscript remains author-review material until declarations,
+references, final receiving evidence and submission decisions are confirmed.

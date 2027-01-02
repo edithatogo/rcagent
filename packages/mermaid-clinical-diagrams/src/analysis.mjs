@@ -121,9 +121,11 @@ export function projectPedigreeAnalysis(input, options = {}) {
       const parents = memberIds.map(id => {
         const row = rows.find(item => item.individualId === id);
         if (!row) fail('ANALYTICAL_ORDER_FAILURE', '/multipleBirths', 'A declared birth-group member has no analytical row.');
-        return JSON.stringify([row.paternalId, row.maternalId]);
+        return [row.paternalId, row.maternalId];
       });
-      if (new Set(parents).size !== 1) fail('INCOMPATIBLE_MZ_PARENTAGE', `/multipleBirths/${index}`, 'The bounded numerical profile requires identical mapped parents for monozygotic members.');
+      if (new Set(parents.map(pair => JSON.stringify(pair))).size !== 1) fail('INCOMPATIBLE_MZ_PARENTAGE', `/multipleBirths/${index}`, 'The bounded numerical profile requires identical mapped parents for monozygotic members.');
+      if (parents.some(pair => pair.every(id => id === null))) fail('MZ_FOUNDER_ASSUMPTION_CONFLICT', `/multipleBirths/${index}`, 'MZ sharing cannot coexist with unrelated founders; explicit common genetic parents are required for this subgroup.');
+      if (parents.some(pair => pair.includes(null))) fail('INCOMPLETE_MZ_PARENTAGE', `/multipleBirths/${index}`, 'Equal unrepresented parental slots do not establish shared MZ parent identity; both mapped parents must be explicit.');
       monozygoticGroups.push({ id: group.id, memberIds: [...memberIds], sourceRefs: [...group.sourceRefs], ...(group.zygosity === 'mixed' ? { subgroupIndex } : {}) });
     }
   }

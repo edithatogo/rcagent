@@ -5,6 +5,8 @@ import {
   assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree,
   serializePedigree, deserializePedigree, importPedigree, exportPedigree,
   assessPedigreeConformance, projectPedigreeAnalysis,
+  projectPedigreeForKinship2, createKinship2Request, acceptKinship2Result,
+  importProfiledPedigree, exportProfiledPedigree, reconstructPedigreeFromReceipt, pedigreeInverseLimit,
   PedigreeSyntaxError, PedigreeInterchangeError,
   type PedigreeDocument, type PedigreeLayout, type PedigreePerson,
   type PedigreeAgeObservation, type PedigreeDateObservation, type PedigreeParentage,
@@ -14,6 +16,7 @@ import {
   type PhenopacketsPedigree, type PedigreeDiagnostic,
   type PedigreeConformanceResult, type PedigreeConformanceState,
   type PedigreeAnalysisResult, type PedigreeAnalysisAssumptions,
+  type PedigreeKinship2AnalysisOptions, type PedigreeEngineOptions,
 } from '@rcagent/mermaid-clinical-diagrams';
 
 const source = 'pedigree-beta\ndata synthetic\nsource S "Fixture"\nperson P "[Patient A]" symbol=diamond source=S';
@@ -31,8 +34,8 @@ await mermaid.registerPlugins([plugin]);
 const result = await renderStandalonePedigree(mermaid, 'typed-example', source);
 const title: string = result.document.title;
 const person: PedigreePerson = { id: 'P', label: '[Patient A]', displaySymbol: 'diamond', sourceRefs: ['S'] };
-const conformance: PedigreeConformanceResult = assessPedigreeConformance(document, { profile: 'nsgc-2025corr-assertions-v1' });
-const state: PedigreeConformanceState | undefined = conformance.results[0]?.state;
+const conformance: PedigreeConformanceResult = assessPedigreeConformance(document, { profile: 'nsgc-2025corr-source-assertions', revision: 1 });
+const state: PedigreeConformanceState | undefined = conformance.diagnostics[0]?.state;
 const assumptions: PedigreeAnalysisAssumptions = {
   inheritance: 'diploid-autosomal', founders: 'unrelated-noninbred', missingParents: 'unrelated-unobserved',
 };
@@ -40,7 +43,7 @@ const analysis: PedigreeAnalysisResult = projectPedigreeAnalysis(document, { ass
 const canonicalSource: PedigreeDocument = analysis.retainedSource;
 const mappedParent: string | null | undefined = analysis.rows[0]?.paternalId;
 // @ts-expect-error No full-standard or unversioned conformance profile is promised.
-assessPedigreeConformance(document, { profile: 'nsgc-complete' });
+assessPedigreeConformance(document, { profile: 4 });
 // @ts-expect-error Numerical assumptions must be explicit at the public boundary.
 projectPedigreeAnalysis(document, { allowLoss: true });
 // @ts-expect-error This projection does not admit X-linked inheritance.
@@ -48,6 +51,33 @@ projectPedigreeAnalysis(document, { assumptions: { ...assumptions, inheritance: 
 // @ts-expect-error A reduced analytical graph is not a lossless family-history interchange.
 const analyticalLossless: true = analysis.lossless;
 void [state, canonicalSource, mappedParent, analyticalLossless];
+
+const strictAssumptions: PedigreeKinship2AnalysisOptions = { inheritance: 'diploid-autosomal', founderAssumption: 'unrelated-noninbred' };
+const strictSource: PedigreeDocument = projectPedigreeForKinship2(document, strictAssumptions).canonicalSource;
+const strictMappings: PedigreeEngineOptions = { ...strictAssumptions, sexByPerson: { P: 'male' } };
+const engineRequest = createKinship2Request(document, strictMappings);
+const engineResult = acceptKinship2Result(document, strictMappings, {
+  requestIdentity: engineRequest.requestIdentity, ids: ['P'], kinship: [[0.5]],
+  engine: { name: 'kinship2', version: '1.9.6.2', source: '[Synthetic type fixture]' },
+});
+const numericalValue: number | undefined = engineResult.inbreeding[0];
+const namedExport = exportPedigree(document, { profile: 'plink-fam-categorical-v1', allowLoss: true });
+const directExport = exportProfiledPedigree(document, { profile: 'phenopackets-v2-pedigree-json-v1', allowLoss: true });
+const reconstructed: PedigreeDocument = reconstructPedigreeFromReceipt(namedExport.data, namedExport.receipt);
+const directImport = importProfiledPedigree(directExport.data, { profile: 'phenopackets-v2-pedigree-json-v1', dataClassification: 'synthetic' });
+// @ts-expect-error The direct profile import also requires explicit classification.
+importProfiledPedigree('F A 0 0 0 -9', { profile: 'plink-fam-categorical-v1' });
+// @ts-expect-error Strict projection does not support an implicit missing-parent assumption.
+projectPedigreeForKinship2(document, { ...strictAssumptions, missingParents: 'unrelated-unobserved' });
+// @ts-expect-error Engine sex mappings are explicit categorical values.
+createKinship2Request(document, { ...strictAssumptions, sexByPerson: { P: 1 } });
+// @ts-expect-error Numerical results must bind to the requested source and scenario.
+acceptKinship2Result(document, strictMappings, { ids: ['P'], kinship: [[0.5]], engine: { name: 'kinship2', version: '1.9.6.2', source: '[Synthetic]' } });
+// @ts-expect-error A conversion receipt is not a bare source document.
+reconstructPedigreeFromReceipt(namedExport.data, document);
+// @ts-expect-error Inverse assessment accepts only three declared input classes.
+pedigreeInverseLimit('family-tree');
+void [strictSource, numericalValue, reconstructed, directImport];
 
 // This file is compiled with strict, noUncheckedIndexedAccess, and
 // exactOptionalPropertyTypes. It is an external consumer of the package exports;

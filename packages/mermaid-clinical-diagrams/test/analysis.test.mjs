@@ -159,7 +159,8 @@ test('mono-zygotic siblings cannot silently use discordant parents', () => {
 });
 
 test('mixed births preserve each disjoint monozygotic subgroup and its identity', () => {
-  const document = family('MIXED', ['A', 'B', 'C', 'D'].map(id => person(id)), {
+  const document = family('MIXED', ['A', 'B', 'C', 'D', 'G', 'H'].map(id => person(id)), {
+    parentages: ['A', 'B', 'C', 'D'].flatMap(id => [relation(`G${id}`, 'G', id, { role: 'paternal' }), relation(`H${id}`, 'H', id, { role: 'maternal' })]),
     multipleBirths: [{ id: 'M', memberIds: ['A', 'B', 'C', 'D'], zygosity: 'mixed', monozygoticSubgroups: [['A', 'B'], ['C', 'D']], sourceRefs: ['S'] }],
   });
   assert.deepEqual(projectPedigreeAnalysis(document, options).monozygoticGroups, [
