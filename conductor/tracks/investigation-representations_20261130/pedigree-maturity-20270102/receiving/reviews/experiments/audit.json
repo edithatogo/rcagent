@@ -1,0 +1,1735 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2027-01-02T09:16:19.092228+00:00",
+  "record_type": "bounded_read_only_receipt_and_manuscript_review",
+  "status": "bounded_verification_complete_with_documented_programme_and_claim_binding_gaps",
+  "programme_completion_asserted": false,
+  "scientific_or_clinical_acceptance_asserted": false,
+  "authorised_output_root": "/home/agent/cm01-d/review-e3-e5",
+  "scope": "Existing synthetic E1-E5 records, hashes, archived output recount, one unchanged deterministic E5 scorer replay, and D current manuscript E3/E4/E5 review. No production writes or new producer experiments.",
+  "source_pins": {
+    "R": {
+      "root": "/workspace/scratch/2ad9753960bb/rcagent-research",
+      "revision": "a572f2e51c6583ac6f23a4980ad5d43857d1dbfc",
+      "pinned_revision": "a572f2e51c6583ac6f23a4980ad5d43857d1dbfc",
+      "head": "a572f2e51c6583ac6f23a4980ad5d43857d1dbfc",
+      "tree": "37fa654b8b97e5a4de5f5d7d35b416237a7233d2",
+      "status_porcelain": ""
+    },
+    "M": {
+      "root": "/workspace/scratch/2ad9753960bb/rcagent",
+      "revision": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+      "pinned_revision": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+      "head": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+      "tree": "12f77af51188279d207e217859bf315a693617a2",
+      "status_porcelain": ""
+    },
+    "C": {
+      "root": "/workspace/scratch/3ba1b93427a8/rcagent-c",
+      "revision": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+      "pinned_revision": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+      "head": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+      "tree": "272408fed85ce2a2ac8ab0ea7694d80e38433110",
+      "status_porcelain": ""
+    }
+  },
+  "D_current_review": {
+    "root": "/home/agent/cm01-d/rcagent",
+    "HEAD": "50e0cbdb1a0530d054480a71826d1701d2deb1af",
+    "documents": [
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "bytes": 49504,
+        "sha256": "63f61d888e832519d081c7804b3da9e5a9870f67382c9ffad2540d5fb2d5c571",
+        "git_blob_of_reviewed_bytes": "97f1b061841600df90fa5e010f18cfac2675c339",
+        "HEAD_blob": "f82093a2441986ed5a37f0bd33865336abb70c6f",
+        "matches_HEAD": false,
+        "scope": "Current working-tree bytes, not automatically the bytes at HEAD."
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Supplementary_materials.md",
+        "bytes": 10988,
+        "sha256": "6a6f42aecc0007e5c1060fe80b905d31144457d07a9ccddc7d8712461dc1dea3",
+        "git_blob_of_reviewed_bytes": "5dfe2f264bde91b40d03cc68dbd8976c9c73d26d",
+        "HEAD_blob": "7cefe3fac1ed74588b2d1d58c3eec2881ad1a4f6",
+        "matches_HEAD": false,
+        "scope": "Current working-tree bytes, not automatically the bytes at HEAD."
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.json",
+        "bytes": 16381,
+        "sha256": "81cc8403b80d7cea24f1559ba683b661dc8d6a58c9a506000fc432775be9479a",
+        "git_blob_of_reviewed_bytes": "60f8b9091594cf9ca68389507a38c30f5cb6e8ce",
+        "HEAD_blob": "77b004670aba8b213f693646ac67a1a8b297f1b3",
+        "matches_HEAD": false,
+        "scope": "Current working-tree bytes, not automatically the bytes at HEAD."
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.csv",
+        "bytes": 20589,
+        "sha256": "041f7247a05debb7b1558e3be118f2ba43884d7cb56f86f9371825f677f09f29",
+        "git_blob_of_reviewed_bytes": "c1879fa7179734dc56c34cc48305f66bdd4a7658",
+        "HEAD_blob": "c505cd63cb4c012c92cb1cd66493efca7ba3f527",
+        "matches_HEAD": false,
+        "scope": "Current working-tree bytes, not automatically the bytes at HEAD."
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.md",
+        "bytes": 6103,
+        "sha256": "cd7ec52a34daf9f3bdd87b8ce2b9877eba3ef773e36e4a84e9b6744252c765b1",
+        "git_blob_of_reviewed_bytes": "a2f04d04b18adcfe20b3f529b154b3a3d328a333",
+        "HEAD_blob": "a05ec302aa514a23c103a3727240b2ab6e611385",
+        "matches_HEAD": false,
+        "scope": "Current working-tree bytes, not automatically the bytes at HEAD."
+      }
+    ],
+    "reviewed_working_tree_amendments": true,
+    "review_finding": "No material E3/E4/E5 count or scope contradiction identified in the reviewed manuscript and supplement. C16 remains a path-only evidence-map entry outside the 39 hash-bound artifacts; its exact local copied handoff bytes match pinned C and are supplied here for D to bind.",
+    "review_updates": [
+      {
+        "reviewed_at_utc": "2027-01-02T09:16:13.696820+00:00",
+        "previous_snapshot": "new-verification/current-manuscript-review-snapshot1.json",
+        "previous_manuscript_sha256": "e33c3af50443d4e288412d00f586f9177eceb7371e19e824719bb7fbbb799492",
+        "updated_manuscript_sha256": "63f61d888e832519d081c7804b3da9e5a9870f67382c9ffad2540d5fb2d5c571",
+        "observed_delta": "Previously logged paragraphs changed to qualify B patch-applicability failure at explicit historical A commit 2cb726ef8a58882d651c032b64a408ca42aab49c, and to describe recorded asset-digest/no-overwrite checks instead of immutable assets. E3/E4/E5 numerical observations and role/admission limits remain consistent.",
+        "independent_review_limits": "No B applicability experiment or current remote release verification performed.",
+        "closing_alert_receipt": "new-verification/final-validation-attempt1.json",
+        "other_four_reviewed_files_unchanged": true,
+        "checks": [
+          {
+            "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+            "sha256": "63f61d888e832519d081c7804b3da9e5a9870f67382c9ffad2540d5fb2d5c571",
+            "unchanged_during_delta_review": true
+          },
+          {
+            "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Supplementary_materials.md",
+            "sha256": "6a6f42aecc0007e5c1060fe80b905d31144457d07a9ccddc7d8712461dc1dea3",
+            "unchanged_during_delta_review": true
+          },
+          {
+            "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.json",
+            "sha256": "81cc8403b80d7cea24f1559ba683b661dc8d6a58c9a506000fc432775be9479a",
+            "unchanged_during_delta_review": true
+          },
+          {
+            "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.csv",
+            "sha256": "041f7247a05debb7b1558e3be118f2ba43884d7cb56f86f9371825f677f09f29",
+            "unchanged_during_delta_review": true
+          },
+          {
+            "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.md",
+            "sha256": "cd7ec52a34daf9f3bdd87b8ce2b9877eba3ef773e36e4a84e9b6744252c765b1",
+            "unchanged_during_delta_review": true
+          }
+        ]
+      }
+    ],
+    "binding_receipt": "new-verification/current-manuscript-review.json"
+  },
+  "integrity": {
+    "completed_at_utc": "2027-01-02T08:58:00.200986+00:00",
+    "checks": 3490,
+    "passed": 3490,
+    "failed": 0,
+    "unresolved": 0,
+    "groups": {
+      "C_E3_source_binding": {
+        "checked": 1,
+        "passed": 1,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "C_E5_copies": {
+        "checked": 8,
+        "passed": 8,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "C_E5_originals": {
+        "checked": 8,
+        "passed": 8,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "C_original_preparation_freeze": {
+        "checked": 92,
+        "passed": 92,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "C_source_fixtures": {
+        "checked": 54,
+        "passed": 54,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E1_result_output_hashes": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E1_result_protocol_hash": {
+        "checked": 1,
+        "passed": 1,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E1_review_artifact_manifest": {
+        "checked": 26,
+        "passed": 26,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E2_final_TAP_hash": {
+        "checked": 1,
+        "passed": 1,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E2_mutation_artifact_manifest": {
+        "checked": 173,
+        "passed": 173,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E2_mutation_frozen_source_inventory": {
+        "checked": 92,
+        "passed": 92,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_asset_freeze_members": {
+        "checked": 111,
+        "passed": 111,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_bundle_manifest": {
+        "checked": 45,
+        "passed": 45,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_current_methods": {
+        "checked": 8,
+        "passed": 8,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_derived_output_hashes": {
+        "checked": 13,
+        "passed": 13,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_dispatch_prompts": {
+        "checked": 3,
+        "passed": 3,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_methods_at_asset_freeze": {
+        "checked": 8,
+        "passed": 8,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_original_submissions": {
+        "checked": 3,
+        "passed": 3,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_primary_freeze_current": {
+        "checked": 17,
+        "passed": 17,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "E5_primary_freeze_original_commit": {
+        "checked": 17,
+        "passed": 17,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "M_research_manifest": {
+        "checked": 100,
+        "passed": 100,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "R_research_manifest": {
+        "checked": 100,
+        "passed": 100,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_container_hashes": {
+        "checked": 5,
+        "passed": 5,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:e3-v1b-interrupted-raw.zip": {
+        "checked": 411,
+        "passed": 411,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:e3-v1c-raw.zip": {
+        "checked": 837,
+        "passed": 837,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:e3-v1d-raw.zip": {
+        "checked": 228,
+        "passed": 228,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:e4-raw.zip": {
+        "checked": 137,
+        "passed": 137,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:e5-development-v2b.zip": {
+        "checked": 24,
+        "passed": 24,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:e5-preparation-v2b-raw.zip": {
+        "checked": 95,
+        "passed": 95,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:e5-preparation-v2c-raw.zip": {
+        "checked": 111,
+        "passed": 111,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:integrated-applicability-v1-raw.zip": {
+        "checked": 356,
+        "passed": 356,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "archive_members:scalability-v1-raw.zip": {
+        "checked": 127,
+        "passed": 127,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "evidence_integration_artifact_manifest": {
+        "checked": 221,
+        "passed": 221,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C01": {
+        "checked": 1,
+        "passed": 1,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C02": {
+        "checked": 3,
+        "passed": 3,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C03": {
+        "checked": 3,
+        "passed": 3,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C04": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C05": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C06": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C07": {
+        "checked": 5,
+        "passed": 5,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C08": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C09": {
+        "checked": 6,
+        "passed": 6,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C10": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C11": {
+        "checked": 1,
+        "passed": 1,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C12": {
+        "checked": 3,
+        "passed": 3,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C13": {
+        "checked": 3,
+        "passed": 3,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "manuscript_claim:C14": {
+        "checked": 3,
+        "passed": 3,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "research_manuscript_copy_parity:C05": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "research_manuscript_copy_parity:C06": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "research_manuscript_copy_parity:C07": {
+        "checked": 5,
+        "passed": 5,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "research_manuscript_copy_parity:C08": {
+        "checked": 2,
+        "passed": 2,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "research_manuscript_copy_parity:C09": {
+        "checked": 6,
+        "passed": 6,
+        "failed": 0,
+        "unresolved": 0
+      }
+    },
+    "archive_membership": [
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-v1b-interrupted-raw.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-v1b-interrupted/raw-manifest.json",
+        "declared_members": 411,
+        "observed_members": 411,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      },
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-v1c-raw.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-v1c-raw-manifest.json",
+        "declared_members": 837,
+        "observed_members": 837,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      },
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-v1d-raw.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-v1d-raw-manifest.json",
+        "declared_members": 228,
+        "observed_members": 228,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      },
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e4-raw.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e4-raw-manifest.json",
+        "declared_members": 137,
+        "observed_members": 137,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      },
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/scalability-v1-raw.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/scalability-v1-raw-manifest.json",
+        "declared_members": 127,
+        "observed_members": 127,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      },
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-development-v2b.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-development-v2b-file-manifest.json",
+        "declared_members": 24,
+        "observed_members": 24,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      },
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-preparation-v2b-raw.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-preparation-v2b-file-manifest.json",
+        "declared_members": 95,
+        "observed_members": 95,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      },
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-preparation-v2c-raw.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-preparation-v2c-file-manifest.json",
+        "declared_members": 111,
+        "observed_members": 111,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      },
+      {
+        "archive": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/integrated-applicability-v1-raw.zip",
+        "manifest": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/integrated-applicability-v1-file-manifest.json",
+        "declared_members": 356,
+        "observed_members": 356,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      }
+    ],
+    "archive_membership_issues": 0,
+    "snapshots_before": {
+      "R": {
+        "root": "/workspace/scratch/2ad9753960bb/rcagent-research",
+        "pinned_revision": "a572f2e51c6583ac6f23a4980ad5d43857d1dbfc",
+        "head": "a572f2e51c6583ac6f23a4980ad5d43857d1dbfc",
+        "tree": "37fa654b8b97e5a4de5f5d7d35b416237a7233d2",
+        "status_porcelain": ""
+      },
+      "M": {
+        "root": "/workspace/scratch/2ad9753960bb/rcagent",
+        "pinned_revision": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+        "head": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+        "tree": "12f77af51188279d207e217859bf315a693617a2",
+        "status_porcelain": ""
+      },
+      "C": {
+        "root": "/workspace/scratch/3ba1b93427a8/rcagent-c",
+        "pinned_revision": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+        "head": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+        "tree": "272408fed85ce2a2ac8ab0ea7694d80e38433110",
+        "status_porcelain": ""
+      }
+    },
+    "snapshots_after": {
+      "R": {
+        "root": "/workspace/scratch/2ad9753960bb/rcagent-research",
+        "pinned_revision": "a572f2e51c6583ac6f23a4980ad5d43857d1dbfc",
+        "head": "a572f2e51c6583ac6f23a4980ad5d43857d1dbfc",
+        "tree": "37fa654b8b97e5a4de5f5d7d35b416237a7233d2",
+        "status_porcelain": ""
+      },
+      "M": {
+        "root": "/workspace/scratch/2ad9753960bb/rcagent",
+        "pinned_revision": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+        "head": "08ba6a0648cd60f0b0b126b30b7183be92c7b266",
+        "tree": "12f77af51188279d207e217859bf315a693617a2",
+        "status_porcelain": ""
+      },
+      "C": {
+        "root": "/workspace/scratch/3ba1b93427a8/rcagent-c",
+        "pinned_revision": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+        "head": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+        "tree": "272408fed85ce2a2ac8ab0ea7694d80e38433110",
+        "status_porcelain": ""
+      }
+    },
+    "source_snapshot_state_unchanged": true,
+    "unique_pinned_files_read": 934
+  },
+  "retained_record_recount": {
+    "validation": {
+      "checks": 560,
+      "passed": 560,
+      "failed": 0
+    },
+    "E1_E2": {
+      "scope": "Retained TAP and mutation receipt recount only; no tests or mutations executed.",
+      "E1": {
+        "source_revision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+        "tap_counts": {
+          "tests": 17,
+          "pass": 17,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "E2": {
+        "source_revision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+        "oracle_revision": "9c212b546e4b615f462122a3b1907069e2c39d0d",
+        "tap_counts": {
+          "tests": 625,
+          "pass": 625,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "named_groups": 102,
+        "mutation_records": 14,
+        "mutation_counts": {
+          "killed": 14
+        },
+        "passing_baselines": 14,
+        "distinct_mutation_test_names": 13
+      }
+    },
+    "E3": {
+      "scope": "Recount of retained records, CSV and raw receipt parity; saved SVG viewBox check only. No comparator/render rerun or new geometry/semantic cohort.",
+      "case_templates": 12,
+      "family_id_instances": 13,
+      "represented_people_range": [
+        5,
+        13
+      ],
+      "case_tool_slots": 36,
+      "outcomes": {
+        "passed": 32,
+        "failed": 3,
+        "execution_error": 1
+      },
+      "attempt_outcomes": {
+        "completed": 105,
+        "execution_error": 3
+      },
+      "timeout_calls": 3,
+      "by_tool": [
+        {
+          "tool": "rcagent",
+          "common": {
+            "passed": 6
+          },
+          "boundary": {
+            "passed": 6
+          },
+          "attempt_outcomes": {
+            "completed": 36
+          }
+        },
+        {
+          "tool": "pypedigree",
+          "common": {
+            "passed": 6
+          },
+          "boundary": {
+            "passed": 6
+          },
+          "attempt_outcomes": {
+            "completed": 36
+          }
+        },
+        {
+          "tool": "ped_draw",
+          "common": {
+            "passed": 6
+          },
+          "boundary": {
+            "failed": 3,
+            "passed": 2,
+            "execution_error": 1
+          },
+          "attempt_outcomes": {
+            "completed": 33,
+            "execution_error": 3
+          }
+        }
+      ],
+      "original_pypedigree_scorer_outcomes": {
+        "passed": 10,
+        "failed": 2
+      },
+      "original_pypedigree_failed_case_ids": [
+        "E3-07",
+        "E3-09"
+      ],
+      "interrupted_attempt": {
+        "schemaVersion": 1,
+        "outcome": "interrupted",
+        "inputRevision": "5a09903",
+        "observedExitCode": 120,
+        "reason": "Execution host returned exit code120 without Python stderr. No top-level completion receipt was produced; precise interruption cause was not established.",
+        "completedSlots": 17,
+        "completedOutcomes": {
+          "passed": 17
+        },
+        "incompleteSlot": "E3-06/ped_draw (attempt2 svg process had created empty output at interruption)",
+        "plannedSlots": 36,
+        "rawEvidence": "Full partial directory retained in evidence/e3-v1b-interrupted; completed observations remain descriptive evidence and are not hidden.",
+        "repeatPlan": "All12cases and36slots will be executed in fixed case order in separate orchestration calls; no case or endpoint selection based on observed results."
+      },
+      "integrated": {
+        "outcomes": {
+          "passed": 12
+        },
+        "attempt_outcomes": {
+          "completed": 36
+        },
+        "newly_executed_tools_in_historical_receipt": [
+          "rcagent"
+        ],
+        "fresh_cohort": false
+      }
+    },
+    "E4": {
+      "scope": "Stored output recount and recomputation from archived R matrices; no R/kinship2 or plugin execution.",
+      "projection_source": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "projection_records": [
+        {
+          "id": "E4-01",
+          "passed_checks": 9,
+          "failed_checks": 0
+        },
+        {
+          "id": "E4-02",
+          "passed_checks": 9,
+          "failed_checks": 0
+        },
+        {
+          "id": "E4-03",
+          "passed_checks": 9,
+          "failed_checks": 0
+        },
+        {
+          "id": "E4-04",
+          "passed_checks": 9,
+          "failed_checks": 0
+        },
+        {
+          "id": "E4-05",
+          "passed_checks": 9,
+          "failed_checks": 0
+        },
+        {
+          "id": "E4-06",
+          "passed_checks": 9,
+          "failed_checks": 0
+        },
+        {
+          "id": "E4-R01",
+          "passed_checks": 1,
+          "failed_checks": 0
+        },
+        {
+          "id": "E4-R02",
+          "passed_checks": 1,
+          "failed_checks": 0
+        },
+        {
+          "id": "PM-A03",
+          "passed_checks": 30,
+          "failed_checks": 0
+        }
+      ],
+      "projection_identity_passed": 86,
+      "projection_identity_failed": 0,
+      "numerical_case_outcomes": {
+        "passed": 5,
+        "unsupported": 1
+      },
+      "numerical_check_names": {
+        "ordered_ids": 5,
+        "finite": 5,
+        "symmetry": 5,
+        "phi": 19,
+        "inbreeding": 14
+      },
+      "numerical_checks_passed": 48,
+      "numerical_checks_failed": 0,
+      "unsupported_cases": [
+        {
+          "id": "E4-06",
+          "templateId": "unknown-sex-monozgyotic-siblings",
+          "outcome": "unsupported",
+          "reason": "Explicit known-sex mapping required for kinship2 MZ constructor; mapping was not invented.",
+          "expectationMatched": true
+        }
+      ],
+      "absolute_tolerance": 1e-12,
+      "numerical_input": {
+        "member": "E4-projection/projected-numerical-corpus.json",
+        "sha256": "d7cf4ecf833f2d4271e3a0251d86d3efe4b874e34920750be84aafaaa04252d8",
+        "author_order_is_not_projection_order": true,
+        "first_audit_attempt": "new-verification/retained-recount-attempt1.json",
+        "correction": "Use the hash-bound projected numerical corpus supplied to the recorded R execution; original authored case order differs for E4-03 and E4-05. Stored projected row content and hand-derived oracles are checked against authored rows without imposing authored order."
+      }
+    },
+    "detailed_receipt": "new-verification/retained-recount.json"
+  },
+  "E5_score_replay": {
+    "validation": {
+      "checks": 170,
+      "passed": 170,
+      "failed": 0
+    },
+    "analysis_original_sha256": "2db178c1285f4c6c8693498f85dca91c9eecbb8a7511d79f765d49d689bdb490",
+    "analysis_replayed_sha256": "b7b07135ff401fa2b4ecc06d88a39c92e8f174c49e1935a4d8a0127ac8f43fd9",
+    "byte_identical_analysis": false,
+    "stable_JSON_equal": true,
+    "stable_JSON_canonical_sha256": "e1387191e98d910f81efcb9c85570e441ec8c11c43bde4f173c37e7b3c480814",
+    "analysis_differences": [
+      {
+        "path": "/analysedAt",
+        "original": "2027-01-02T07:48:47.132441+00:00",
+        "replayed": "2027-01-02T09:04:00.647490+00:00"
+      },
+      {
+        "path": "/submissionFreezeSha256",
+        "original": "49eb21d22219402f13df38c25c99fd40279b8d7346dbb8d0ac9b39dd987cf598",
+        "replayed": "2e53a2e505725d9282ed914da52e7b1bbc7b483ec08f2c2bf26a3cd3aab8de35"
+      }
+    ],
+    "counts": {
+      "families": 8,
+      "unique_questions": 26,
+      "unique_critical_questions": 17,
+      "readers": 3,
+      "question_exposures": 78,
+      "outcomes": {
+        "correct": 78,
+        "incorrect": 0,
+        "abstained": 0,
+        "missing": 0,
+        "invalid": 0,
+        "unsupported_image_input": 0
+      },
+      "critical_exposures": 51,
+      "critical_misreads": 0,
+      "family_condition_cells": 24,
+      "ceiling_family_condition_cells": 24,
+      "unanimous_question_triples": 26,
+      "image_case_attestations": 16,
+      "non_null_confidence_values": 0
+    },
+    "modality_summaries": [
+      {
+        "modality": "canonical-text",
+        "plannedQuestions": 26,
+        "recordedQuestionSlots": 26,
+        "counts": {
+          "correct": 26,
+          "incorrect": 0,
+          "abstained": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unsupported_image_input": 0
+        },
+        "exactCorrectFraction": 1.0,
+        "criticalQuestionDenominator": 17,
+        "criticalMisreads": 0
+      },
+      {
+        "modality": "image-only",
+        "plannedQuestions": 26,
+        "recordedQuestionSlots": 26,
+        "counts": {
+          "correct": 26,
+          "incorrect": 0,
+          "abstained": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unsupported_image_input": 0
+        },
+        "exactCorrectFraction": 1.0,
+        "criticalQuestionDenominator": 17,
+        "criticalMisreads": 0
+      },
+      {
+        "modality": "image-plus-reading",
+        "plannedQuestions": 26,
+        "recordedQuestionSlots": 26,
+        "counts": {
+          "correct": 26,
+          "incorrect": 0,
+          "abstained": 0,
+          "missing": 0,
+          "invalid": 0,
+          "unsupported_image_input": 0
+        },
+        "exactCorrectFraction": 1.0,
+        "criticalQuestionDenominator": 17,
+        "criticalMisreads": 0
+      }
+    ]
+  },
+  "E5_identity_and_limits": {
+    "distinct_adjudicator_session_or_model_identity_established": false,
+    "adjudication_top_level_fields": [
+      "schemaVersion",
+      "adjudicatedAt",
+      "scope",
+      "primaryOutputCommit",
+      "primaryAnalysisSha256",
+      "independentReviewSha256",
+      "observedChoiceDisagreements",
+      "materialSourceKeyDiscrepanciesIdentified",
+      "sourceKeyMeaningsIndependentlyReviewed",
+      "questionExclusions",
+      "referenceChanges",
+      "responseReplacements",
+      "denominatorChanges",
+      "primaryRowsChanged",
+      "alternativeScoringPerformed",
+      "sensitivityReclassification",
+      "observations",
+      "conditionInference",
+      "imageActivityEvidence",
+      "blindingEvidence",
+      "groundTruthAuthority",
+      "shortObservationFields",
+      "remainingLimitations"
+    ],
+    "named_peer_reviewer": "standards_interop, unblinded independent agent peer reviewer; not a study reader",
+    "reader_session_tasks": [
+      {
+        "readerId": "R01",
+        "sessionTask": "/root/pedigree_reader_r01"
+      },
+      {
+        "readerId": "R02",
+        "sessionTask": "/root/pedigree_reader_r02"
+      },
+      {
+        "readerId": "R03",
+        "sessionTask": "/root/pedigree_reader_r03"
+      }
+    ],
+    "finding": "Temporal separation of the adjudication record is supported. The adjudication record does not identify a distinct adjudicator session/model. The named unblinded peer review is separate evidence and does not establish that its reviewer was the adjudicator. No three-independent-blind-scoring-agent or clinical ground-truth claim is verified.",
+    "image_evidence": {
+      "assignedImageCaseExposures": 16,
+      "readerAttestationsMatchAllocatedFilenames": true,
+      "coordinatorFinalSessionAttestationsMatch": true,
+      "independentRawImageToolCallVerification": false,
+      "rawToolCallExportAvailable": false,
+      "primaryClassificationBasis": "Frozen scorer classified images using supplied actuallyViewed declarations. That conditional classification is preserved and not promoted to independent tool-call verification."
+    },
+    "blinding_evidence": "Fresh-session configuration, assigned-file inventories and exact instructions are retained. Full adherence and filesystem access isolation are not independently established by an exportable activity trace.",
+    "recorded_timeline": [
+      {
+        "event": "original_submissions_frozen",
+        "utc": "2027-01-02T07:47:37.732877+00:00"
+      },
+      {
+        "event": "primary_analysis",
+        "utc": "2027-01-02T07:48:47.132441+00:00"
+      },
+      {
+        "event": "primary_outputs_frozen",
+        "utc": "2027-01-02T07:49:08.164945+00:00"
+      },
+      {
+        "event": "unblinded_agent_peer_review",
+        "utc": "2027-01-02T07:52:19.389821+00:00"
+      },
+      {
+        "event": "post_primary_adjudication_record",
+        "utc": "2027-01-02T08:02:47.890385+00:00"
+      }
+    ],
+    "admission": {
+      "schemaVersion": 1,
+      "decision": "admitted_for_frozen_agent_evaluation",
+      "timestampUtc": "2027-01-02T07:43:52.947536+00:00",
+      "assetFreezeCommit": "37b6eb8e480ed489e6a65e0ee0a48db604e86001",
+      "productionRevision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "independentReviewSha256": "1c10af9dd30ac0ecdd87afc65dd270ed8b1e6477b99f2318a51b3995da17007e",
+      "readerIds": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "configuration": {
+        "fork_turns": "none",
+        "modelOverride": null,
+        "reasoningOverride": null,
+        "samplingParameters": "not_exposed",
+        "backendRevision": "not_exposed",
+        "sharedModelFamily": true
+      },
+      "scope": "Synthetic annotated-image, image-plus-reading and canonical-text agent evaluation. No human observations or clinical validation.",
+      "coordinatorHasReferenceAccess": true,
+      "readersMustRemainBlinded": true,
+      "sourceQualification": "Strict implementation and public types passed;523/523 Node tests,unchanged90/85/95 floors;hosted candidate qualification tracked separately."
+    }
+  },
+  "current_claim_map_integrity": {
+    "claims": 16,
+    "hashed_artifacts": 39,
+    "passed": 39,
+    "failed": 0,
+    "format_checks": [
+      {
+        "check": "JSON_CSV_all_rows_and_fields",
+        "passed": true,
+        "observed_rows": 40,
+        "expected_rows": 40,
+        "CSV_field_mapping": {
+          "claim_id": "claim_id",
+          "claim": "title",
+          "observed_result": "result",
+          "input_revision": "input_revision",
+          "artifact": "artifact_path",
+          "bytes": "artifact_bytes",
+          "sha256": "artifact_sha256",
+          "limits": "limits"
+        }
+      },
+      {
+        "check": "JSON_Markdown_all_claim_rows",
+        "passed": true,
+        "observed_rows": 16,
+        "expected_rows": 16
+      },
+      {
+        "check": "M08ba_JSON_CSV_all_rows",
+        "passed": true,
+        "rows": 38
+      }
+    ],
+    "path_only_claims": [
+      {
+        "claim_id": "C16",
+        "path": "evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md",
+        "bytes": 12054,
+        "sha256": "e97b54b5120eca74584aa9b4d28eee3f097ed3b3d858c9d2affd3ececee06b7f",
+        "status": "Present but not hash/size-bound by this claim map.",
+        "proposed_programme_relative_artifact_path": "../../../../evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md",
+        "matches_pinned_C_handoff": true,
+        "pinned_C_revision": "24f67bab3bdcdf67d0d967092fb920d86ff1c02e",
+        "reported_public_C_revision": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+        "public_url": "https://github.com/edithatogo/rcagent/blob/638fa439b3e2af54dd68bda87558e9ecea2af436/evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md"
+      }
+    ]
+  },
+  "preserved_D_research_manifest": {
+    "checked": 100,
+    "passed": 100,
+    "failed": 0
+  },
+  "claims": [
+    {
+      "claim_id": "C01",
+      "title": "Historical qualified beta",
+      "reported_result": "0.3.2; 477 Node tests, 183 hosted browser cases, 116 contract checks, 24 native SVGs",
+      "declared_input_revision": "4531d71676ba3725297b7332cdabbc31e09f7857",
+      "audit_status": "binding_only",
+      "finding": "Historical receipt bytes verified; no historical qualification rerun.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-reconciliation.json",
+          "bytes": 1366,
+          "sha256": "53c9ca9413bff6bfca04325fe4591cc05e0e9ac79ea5ea452f912c4cb6474f81"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C02",
+      "title": "Bounded normative profiles",
+      "reported_result": "12 rules: 8 NSGC-derived and 4 project; 17 authored test groups; 7 states",
+      "declared_input_revision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "audit_status": "retained_TAP_recount",
+      "finding": "17/17 retained TAP tests. Direct E1 result is at f8d92e36e86561f60a92813a9a1f56be09c1ee6f; do not relabel this individual receipt as a fresh 5b1849d run. Integrated E2 is separate evidence.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/standards-evidence/e1-protocol.json",
+          "bytes": 2047,
+          "sha256": "1b4f3d59142d9841be25e1d26d2541d69c7fe86e154279d96bf702158cdfeb43"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/standards-evidence/e1-result.json",
+          "bytes": 1152,
+          "sha256": "03f4eec14643d5618fd98894dccef5c340ebfcc04c53de4c4df10c7535f2495d"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/e1-independent-review/review.json",
+          "bytes": 3834,
+          "sha256": "053fc34e449f52115d3bec7979fdb7a41eaab5ade11ac31cc5ec82eb12d3e470"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C03",
+      "title": "Retained complete suite on its experimental source",
+      "reported_result": "625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged",
+      "declared_input_revision": "production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1",
+      "audit_status": "retained_TAP_recount",
+      "finding": "625/625 retained tests at the stated production/oracle execution. No suite rerun. Fresh 631-test receiving report is a separate user-reported result.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e2/RESULTS.json",
+          "bytes": 10372,
+          "sha256": "55ce9d369ab7a8e9072456f2300bb029f52829f680ddae491c5ee9ee9fd79f40"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e2/RESULTS.md",
+          "bytes": 2911,
+          "sha256": "0e189c8c8e9265ccd0f0c750266740a1774018c4107a840d9cbc09493074909b"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/types-evidence/qualified-final-gates.json",
+          "bytes": 3851,
+          "sha256": "81102b15c83ebb4b846c6bce72116a28df666db749f04d2d5464619df2dab723"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C04",
+      "title": "Selected production mutation sensitivity",
+      "reported_result": "14/14 baselines, syntax checks and kills; no survivors/timeouts/errors",
+      "declared_input_revision": "production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d",
+      "audit_status": "retained_mutation_record_recount",
+      "finding": "14 selected kills and passing baselines; 13 unique named tests. No mutations run here.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e2/mutation/README.md",
+          "bytes": 4497,
+          "sha256": "6be668bf53c427e6c641f5cefac9013d40f0ceac03f433c2b38b1c2598f28e9c"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/e2/mutation/artifact-manifest.json",
+          "bytes": 28040,
+          "sha256": "7ade77061e0de09b5e264a327b48d5b09e4210f08e206cd320f973d95fe8f8ec"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C05",
+      "title": "Original cross-tool experiment",
+      "reported_result": "12 synthetic families, 5–13 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12",
+      "declared_input_revision": "plugin 420e989666e28370d2a694aef4072bb82345a821; pinned comparators",
+      "audit_status": "bounded_recount_supported",
+      "finding": "12 case templates, 13 family-ID instances, 36 slots: 32 pass, 3 fail, 1 execution error. Parsed/graphical endpoints are asymmetric. Corrected pypedigree alias scoring and original negatives retained.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-composite-receipt.json",
+          "bytes": 206664,
+          "sha256": "40232ad9e7e9936c32847c5a26068e413c56d27a47c98ad196b57fe3562a545c"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e3-case-table.csv",
+          "bytes": 3172,
+          "sha256": "bf4141c321191a8e692fe09afef6c003b99b5d21aeb603bd12f803abddf54df7"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C06",
+      "title": "Integrated E3 applicability",
+      "reported_result": "12/12 plugin cases; 36/36 invocations",
+      "declared_input_revision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "audit_status": "bounded_recount_supported",
+      "finding": "12 rcagent slots and 36 completed attempts; only rcagent was rerun on the consumed corpus. No new independent comparator cohort.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/INTEGRATED-APPLICABILITY.md",
+          "bytes": 2321,
+          "sha256": "25ae51fe65e6be0e8f33519e97b99182925ec09fe3aa8bfedd013e3c04c3e4f5"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/integrated-e3-case-table-v1.csv",
+          "bytes": 663,
+          "sha256": "3e53091ea0f9eb99a1bf0f401275200ca7e5d544ee7a3e1ded9b621cdffb5b14"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C07",
+      "title": "Interchange and analytical fidelity",
+      "reported_result": "86 projection/identity checks; 48 actual R checks in 5 supported cases;1 case unsupported",
+      "declared_input_revision": "5b1849dd56059c9b2ac2d155174824d413445c43",
+      "audit_status": "saved_output_recomputation_supported",
+      "finding": "86 recorded projection/identity predicates reconcile. The 30-check PM-A03 object is duplicated as a separate identity file and counted once. Stored R matrices reproduce 48/48 checks in five cases; E4-06 remains unsupported. B route is separate.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/integrated-e4-v1/execution-receipt.json",
+          "bytes": 18432,
+          "sha256": "5fb06fa531ebbcf10acd1e7aaccc375c9c01afdfc4524586afd621dedf8ea466"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/integrated-e4-v1/projection-receipt.json",
+          "bytes": 159792,
+          "sha256": "658320a5aa4297bdeb90efadb2febc01f24b75a3d62f29a6c232b186008700be"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/integrated-e4-v1/numerical-receipt.json",
+          "bytes": 9401,
+          "sha256": "24f4a8976b56d748525653eb05ba73cae19f253f95619ac1db66bc4baf3485d9"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/integrated-e4-v1/genomics-identity-receipt.json",
+          "bytes": 46875,
+          "sha256": "777238d12e4d48f4f2918f9e05abcef824ca52794d66fcc5a0c65d78c55566b0"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/integrated-e4-v1/inverse-receipt.json",
+          "bytes": 1084,
+          "sha256": "c8b36decdd9b4ba9fafdf1080312f5d9e8a6a6876de922041a90be8e593b28cc"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C08",
+      "title": "Standalone scalability supplement",
+      "reported_result": "30 admitted samples, 2 over-limit controls; 302 structural and 60 budget checks",
+      "declared_input_revision": "f8d92e36e86561f60a92813a9a1f56be09c1ee6f",
+      "audit_status": "manifest_integrity_only",
+      "finding": "Scalability receipt/archive hashes verified. No scalability producer or independent full endpoint recount in this audit.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/scalability-v1/receipt.json",
+          "bytes": 66313,
+          "sha256": "6fc39752bff8743d045c48abeb6386d07c6902aa232d139ab94c383c6fe7399d"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/scalability-v1/summary.json",
+          "bytes": 4020,
+          "sha256": "7617f77d90b0c30e64df33513b5572524f3de40eac6aac38efb4137fc49933e5"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C09",
+      "title": "Frozen machine reading with unresolved role/admission acceptance",
+      "reported_result": "78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells",
+      "declared_input_revision": "source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a",
+      "audit_status": "stored_response_full_JSON_parity_supported_with_open_acceptance",
+      "finding": "78/78 correct, 0/51 critical, 26/26 per condition, 24/24 ceiling family-condition cells; 170 checks pass. Full stable JSON equals the primary. Distinct adjudicator, scoring-role mapping, admission and lineage remain open.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/primary-freeze.json",
+          "bytes": 3087,
+          "sha256": "d08cb67729037e0ff0c8f9b8e72234006b3e43a03e25825f270dda999c95a689"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/primary/analysis.json",
+          "bytes": 47415,
+          "sha256": "2db178c1285f4c6c8693498f85dca91c9eecbb8a7511d79f765d49d689bdb490"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/REPORT.md",
+          "bytes": 12564,
+          "sha256": "8ba73de0891689c421486e313fb5a8bdf0340839f157ec3707b3eab7ab1be6f8"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/adjudication.json",
+          "bytes": 3136,
+          "sha256": "1a1b55c6075003310d6a07356fc33eae04c7a060fdf8d3c9a831d099e3002621"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/independent-review/E5-independent-results-review.json",
+          "bytes": 25985,
+          "sha256": "0dc083c4cf32cf5f31326faa77f6f0ac456a92c30ae7583b9a2301641e2e160e"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/analysis/reproduction-receipt.json",
+          "bytes": 3671,
+          "sha256": "8ae2bd6ebece0d28b54394d041cf6ae71b2994596ba1b0a41cc231aaf06cacb3"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C10",
+      "title": "Exact local source preservation",
+      "reported_result": "Verified Git bundle retains exact frozen implementation objects and documented public prerequisites",
+      "declared_input_revision": "9c212b546e4b615f462122a3b1907069e2c39d0d",
+      "audit_status": "artifact_binding_only",
+      "finding": "Bundle bytes are hash-bound. This audit did not fetch its refs, restore a checkout, or re-run git bundle verify.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/frozen-implementation-inputs.json",
+          "bytes": 1894,
+          "sha256": "86c6f971f2889db25f38758b0a102a0fc6217f9536fece1221b6e97922a4335b"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/frozen-implementation-inputs.bundle",
+          "bytes": 241406,
+          "sha256": "640deed4f885bbeb388a6781416253bd30562bb52fe83d74e6056dbf11815ab8"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C11",
+      "title": "Hosted candidate package failure",
+      "reported_result": "625 Node tests and both type gates passed; installed-consumer export inventory failed",
+      "declared_input_revision": "6801a37646df01a7be0ed1c3c1bf9652d2d407cc",
+      "audit_status": "artifact_binding_only",
+      "finding": "Historical hosted-failure receipt hash verified; no hosted run or current remote status claim here.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/hosted-6801-attempt-1/receipt.json",
+          "bytes": 738,
+          "sha256": "5f531ee7080c5e6b2509aea3a0a6b70d097403e487b04697a99a672e5febf4b5"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C12",
+      "title": "Local installed-consumer repair",
+      "reported_result": "All 9 outcomes matched after fixture expected 18 exports and exercised 2 new APIs",
+      "declared_input_revision": "local 625464976f2c40cc0e51f2bc79a1b6b613ec85ca; public 2cb726ef8a58882d651c032b64a408ca42aab49c",
+      "audit_status": "artifact_binding_only",
+      "finding": "Installed-consumer repair evidence hashes verified; no installed-consumer run here.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/installed-candidate-attempt-2/distribution-manifest.json",
+          "bytes": 26337,
+          "sha256": "93b03f2d026edd5b7b8f05cca69e0eb8f2e7f57a0b1018747d9d2da1d621f0cc"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/installed-candidate-attempt-2/04-public-consumer.json",
+          "bytes": 3663,
+          "sha256": "62ec79c8b0f0c6739162b14d965350b826e3fd22f3852f01a6ebe409cbb1f793"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving-evidence/e1-independent-review/followup-verification.json",
+          "bytes": 4429,
+          "sha256": "0bd45959d0b1dd8e2d645a0ec6f0d277648e538a60cbddf0c075927065525db4"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C13",
+      "title": "Evidence API integration",
+      "reported_result": "11 Rust contracts, 18 current-producer checks; zero reviewed/trusted assertions",
+      "declared_input_revision": "Pinned revisions in integration protocol",
+      "audit_status": "manifest_integrity_only",
+      "finding": "221 evidence-integration artifact entries verified. No API experiments repeated; integrity is not scientific acceptance.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/README.md",
+          "bytes": 8521,
+          "sha256": "ea89f2040363ba0f1b0ec86f8fbff2376526847996d06251a101694683463c26"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/protocol.json",
+          "bytes": 1417,
+          "sha256": "8cf777cb958fb48cf96827a2b874ca41a5facdfd747c3a44a05d77401f10fef3"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence-integration/artifact-manifest.json",
+          "bytes": 37091,
+          "sha256": "0de7a4a47fb330fc64a33be65868a5c5590fc86b319f569b7fe54f8dacbce0f5"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C14",
+      "title": "Defined source/software/data inventory",
+      "reported_result": "18 standards/reference families, 13 software entries, 13 dataset resource sets",
+      "declared_input_revision": "Frozen registry files",
+      "audit_status": "artifact_binding_only",
+      "finding": "Registry bytes verified; literature completeness, current external rules and dataset admission not re-audited.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/standards-registry.json",
+          "bytes": 52202,
+          "sha256": "addf83a6aa15f362bec7ae9b2402b5f194b36388cb0d9943ac3ebf3b22f02056"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/tools-registry.json",
+          "bytes": 44240,
+          "sha256": "28124e218e42d1f7b36e2f4772baf10db62c50a37b37ffbf3dd020a6d8e040ec"
+        },
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/datasets-registry.json",
+          "bytes": 106778,
+          "sha256": "3ddcf67500626f52f70954f6617f3d3392487ec3b0b3daadc67eb5b116c5d58e"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C15",
+      "title": "Separate B standards/interchange development qualification",
+      "reported_result": "14 source rules; 521 full-suite passes; 44 combined groups; full production types retain 685 baseline diagnostics; 7/7 numerical families, 221 cells, 1189 transmissions, maximum error 0 at 1e-12",
+      "declared_input_revision": "qualified local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; published equivalent e731a602942d7492257b2ba53e61a9fa41a38a8d; evidence 0222376fac1cb635f79a106e873492996002213a",
+      "audit_status": "artifact_binding_only_outside_E3_E5_focus",
+      "finding": "Copied B final report is size/hash-bound. B 221-cell / 7-family / 1189-transmission results were not recomputed by this reviewer and remain separate.",
+      "evidence": [
+        {
+          "repository_relative_path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/evidence/cm01-b-standards-interchange/final-report.md",
+          "bytes": 10939,
+          "sha256": "ad5b7599dc8914d2c9de3684698cade69ea3695de80aeb9f9b725f65e72a130c"
+        }
+      ],
+      "path_only_evidence": null
+    },
+    {
+      "claim_id": "C16",
+      "title": "Expanded comparator preparation",
+      "reported_result": "54 fictional PED assets; 52 contents; 24 topology groups; 30 slots/90 attempts planned; 260 capability cells; zero admitted holdouts; expanded execution not_run",
+      "declared_input_revision": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+      "audit_status": "preparation_supported_binding_incomplete",
+      "finding": "C handoff agrees with the observed preparation limits. Current map supplies only repositoryEvidencePath and an empty artifacts array; exact proposed hash binding is supplied separately.",
+      "evidence": [],
+      "path_only_evidence": "evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md"
+    }
+  ],
+  "open_acceptance_gates": [
+    {
+      "id": "E5-IDENTITY",
+      "finding": "Distinct adjudicator session/model identity is not established.",
+      "evidence": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/adjudication.json",
+      "disposition": "Retain explicit limitation. A later review cannot retrospectively identify the original adjudicator."
+    },
+    {
+      "id": "E5-SCORING-ROLES",
+      "finding": "Three frozen reader responses plus one deterministic scorer do not themselves establish the programme three-blinded-scoring-submission / separate-adjudicator contract.",
+      "evidence": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/requirements.json",
+      "disposition": "PM-R02 and full CM01.12 acceptance remain open for D."
+    },
+    {
+      "id": "E5-ADMISSION",
+      "finding": "Admission does not bind accepted CM01.9/10 dependencies or C execution-slot allocation.",
+      "evidence": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/original/admission.json",
+      "disposition": "Report the observed stored-response scores without claiming full admission acceptance."
+    },
+    {
+      "id": "E5-LINEAGE",
+      "finding": "Full cross-corpus/generator template separation is not established. This is missing exclusion evidence, not a demonstrated duplicate.",
+      "evidence": "evaluation/pedigree/comparators/preparation-20270102/late-e5-reconciliation/reconciliation.json",
+      "disposition": "Keep held-out status qualified."
+    },
+    {
+      "id": "E5-MODALITY",
+      "finding": "Sixteen image-case attestations are retained; independent raw image-tool trace and complete blinding adherence are unavailable.",
+      "evidence": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/experiments/evidence/e5-reading-v2/adjudication.json",
+      "disposition": "Scores remain conditional on recorded actuallyViewed declarations."
+    },
+    {
+      "id": "C-EXPANDED",
+      "finding": "Thirty expanded slots / ninety attempts / 260 capability cells are prospective; zero admitted holdouts; no new expanded comparison executed.",
+      "evidence": "evaluation/pedigree/comparators/preparation-20270102/comparison-design-v1.json",
+      "disposition": "Do not pool with original E3 or count preparation as completed results."
+    }
+  ],
+  "new_producer_runs": {
+    "readers": 0,
+    "models": 0,
+    "comparators": 0,
+    "R_or_kinship2": 0,
+    "Node_tests": 0,
+    "mutations": 0
+  },
+  "existing_deterministic_E5_scorer_runs_in_new_audit": 1,
+  "prior_report": {
+    "markdown": "prior/prior-report.md",
+    "json": "prior/prior-audit.json",
+    "raw_prior_logs_recovered": false,
+    "reconstructed_from_conversation": true
+  },
+  "new_execution_receipts": {
+    "ledger": "new-verification/commands.jsonl",
+    "raw_log_directory": "logs/",
+    "failed_commands": [
+      {
+        "argv": [
+          "python3",
+          "/home/agent/cm01-d/review-e3-e5/scripts/recount_retained.py"
+        ],
+        "cwd": "/home/agent/cm01-d/review-e3-e5",
+        "elapsed_seconds": 1.1789632060026634,
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/home/agent/cm01-d/review-e3-e5/tmp"
+        },
+        "exit_code": 1,
+        "label": "R008-retained-recount",
+        "log_encoding": "gzip; recorded SHA-256 is over uncompressed raw bytes",
+        "started_at_utc": "2027-01-02T09:01:53.113344+00:00",
+        "stderr_path": "logs/R008-retained-recount.stderr.log.gz",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_path": "logs/R008-retained-recount.stdin.log.gz",
+        "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "logs/R008-retained-recount.stdout.log.gz",
+        "stdout_sha256": "45c527d965cdacbf0fc9412efa07a72a4f8dd523610ad0410ad5a73b3a78391b",
+        "interpretation": "Two row-order comparisons failed in the first audit: authored E4-03/E4-05 order was incorrectly imposed on projected R inputs. Original failed result and script are preserved. R017 uses the exact hash-bound projected corpus, verifies its row content/oracles against the authored corpus and passes all 560 checks."
+      },
+      {
+        "argv": [
+          "python3",
+          "-"
+        ],
+        "cwd": "/home/agent/cm01-d/review-e3-e5",
+        "elapsed_seconds": 0.24652428300032625,
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/home/agent/cm01-d/review-e3-e5/tmp"
+        },
+        "exit_code": 1,
+        "label": "R009-inspect-order-and-e5",
+        "log_encoding": "gzip; recorded SHA-256 is over uncompressed raw bytes",
+        "started_at_utc": "2027-01-02T09:02:03.112346+00:00",
+        "stderr_path": "logs/R009-inspect-order-and-e5.stderr.log.gz",
+        "stderr_sha256": "59108aa0e29b79edc67c3474033aade5652b2997cb98a77c207e7bc47808c5ad",
+        "stdin_path": "logs/R009-inspect-order-and-e5.stdin.log.gz",
+        "stdin_sha256": "8d58730af4eab10ab9261d702f404b7cfc8c10c7ed58ee94d86a927fc758df1a",
+        "stdout_path": "logs/R009-inspect-order-and-e5.stdout.log.gz",
+        "stdout_sha256": "ec2b74dce54d03012006a17b6cff5c562d0ce09730ad327b4564fa77ce56f721",
+        "interpretation": "Inspection helper stopped with ValueError for an absent comment delimiter. No source execution occurred; corrected read in R010/R011."
+      },
+      {
+        "argv": [
+          "python3",
+          "/home/agent/cm01-d/review-e3-e5/scripts/recount_retained.py"
+        ],
+        "cwd": "/home/agent/cm01-d/review-e3-e5",
+        "elapsed_seconds": 0.5220083599997452,
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/home/agent/cm01-d/review-e3-e5/tmp"
+        },
+        "exit_code": 1,
+        "label": "R013-corrected-retained-recount",
+        "log_encoding": "gzip; recorded SHA-256 is over uncompressed raw bytes",
+        "started_at_utc": "2027-01-02T09:02:54.274400+00:00",
+        "stderr_path": "logs/R013-corrected-retained-recount.stderr.log.gz",
+        "stderr_sha256": "b2f7e99b634c43772c7ae2d4ff051c4bb99ac0da8bf6d551bafc42b36d377271",
+        "stdin_path": "logs/R013-corrected-retained-recount.stdin.log.gz",
+        "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "logs/R013-corrected-retained-recount.stdout.log.gz",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "interpretation": "Audit helper assumed every projection check contained expected; three explicit-rejection checks use a different shape. Corrected only the audit script; failed stderr and script preserved."
+      },
+      {
+        "argv": [
+          "python3",
+          "/home/agent/cm01-d/review-e3-e5/scripts/recount_retained.py"
+        ],
+        "cwd": "/home/agent/cm01-d/review-e3-e5",
+        "elapsed_seconds": 0.6996845359972212,
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/home/agent/cm01-d/review-e3-e5/tmp"
+        },
+        "exit_code": 1,
+        "label": "R015-retained-recount-final",
+        "log_encoding": "gzip; recorded SHA-256 is over uncompressed raw bytes",
+        "started_at_utc": "2027-01-02T09:03:08.545171+00:00",
+        "stderr_path": "logs/R015-retained-recount-final.stderr.log.gz",
+        "stderr_sha256": "1290a62031b1b454cf5dd1f1673d3265cb320b2643a66308d3678e74d5a91b48",
+        "stdin_path": "logs/R015-retained-recount-final.stdin.log.gz",
+        "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "logs/R015-retained-recount-final.stdout.log.gz",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "interpretation": "Audit helper assumed unsupported E4-06 had numerical oracle arrays. Its deliberate unsupported record has none. Corrected only the audit script; final successful recount is R017."
+      },
+      {
+        "argv": [
+          "python3",
+          "-"
+        ],
+        "cwd": "/home/agent/cm01-d/review-e3-e5",
+        "elapsed_seconds": 0.2903448169963667,
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/home/agent/cm01-d/review-e3-e5/tmp"
+        },
+        "exit_code": 1,
+        "label": "R021-claim-map-and-policy-locations",
+        "log_encoding": "gzip; recorded SHA-256 is over uncompressed raw bytes",
+        "started_at_utc": "2027-01-02T09:05:17.309820+00:00",
+        "stderr_path": "logs/R021-claim-map-and-policy-locations.stderr.log.gz",
+        "stderr_sha256": "20d4cdfa4c54e67b884917969bf127c061e1579264cfdca7cc0ffe972ea492a3",
+        "stdin_path": "logs/R021-claim-map-and-policy-locations.stdin.log.gz",
+        "stdin_sha256": "bbf6ee7b38931dbd18fa49c0ace8c369d70ca2f01b53cce4ee3e9b995f154a64",
+        "stdout_path": "logs/R021-claim-map-and-policy-locations.stdout.log.gz",
+        "stdout_sha256": "851ee818f37c0b1caf2020ffec7c85f3372468ef2a4195a519fbdc74f408a3f2",
+        "interpretation": "Lookup guessed a repository-root manuscript directory. rg returned 2 for that missing directory and Python raised FileNotFoundError. Actual manuscript is below the programme directory; read successfully at R022."
+      },
+      {
+        "argv": [
+          "python3",
+          "/home/agent/cm01-d/review-e3-e5/scripts/audit_current_manuscript.py"
+        ],
+        "cwd": "/home/agent/cm01-d/review-e3-e5",
+        "elapsed_seconds": 0.980846776998078,
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/home/agent/cm01-d/review-e3-e5/tmp"
+        },
+        "exit_code": 1,
+        "label": "R030-current-manuscript-binding-review",
+        "log_encoding": "gzip; recorded SHA-256 is over uncompressed raw bytes",
+        "started_at_utc": "2027-01-02T09:09:44.064167+00:00",
+        "stderr_path": "logs/R030-current-manuscript-binding-review.stderr.log.gz",
+        "stderr_sha256": "4e1a9277d66ee5cc91cb19a59c224561286d364a18ded29aa66b8af69f74fc46",
+        "stdin_path": "logs/R030-current-manuscript-binding-review.stdin.log.gz",
+        "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "logs/R030-current-manuscript-binding-review.stdout.log.gz",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "interpretation": "Audit helper did not yet recognise D CSV artifact_path/artifact_bytes/artifact_sha256 column names. Original script/raw outputs preserved. Explicit schema mapping in R032 passes all rows."
+      },
+      {
+        "argv": [
+          "python3",
+          "/home/agent/cm01-d/review-e3-e5/scripts/finalize_audit.py"
+        ],
+        "cwd": "/home/agent/cm01-d/review-e3-e5",
+        "elapsed_seconds": 1.4219700500034378,
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "TMPDIR": "/home/agent/cm01-d/review-e3-e5/tmp"
+        },
+        "exit_code": 1,
+        "label": "R034-final-source-and-log-validation",
+        "log_encoding": "gzip; recorded SHA-256 is over uncompressed raw bytes",
+        "started_at_utc": "2027-01-02T09:14:45.396509+00:00",
+        "stderr_path": "logs/R034-final-source-and-log-validation.stderr.log.gz",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_path": "logs/R034-final-source-and-log-validation.stdin.log.gz",
+        "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_path": "logs/R034-final-source-and-log-validation.stdout.log.gz",
+        "stdout_sha256": "f5cacd3ae63dabc0edf5cace1e3e51634dbb3ba57fa1f4b27477e282692c6a97",
+        "interpretation": "Closing validation detected a concurrent D manuscript edit (other four reviewed files and pinned R/M/C sources unchanged; all raw-log hashes passed). First review and failed closing receipt preserved. R035/R036 inspected and accepted the bounded document delta by a new hash; this was not a producer or integrity failure."
+      }
+    ]
+  },
+  "not_performed": [
+    "Derived E5 figure/output regeneration (13 output hashes checked)",
+    "Expanded comparator/reader cohort",
+    "Reproduction of B numerical route",
+    "Current 631-test receiving suite or type checks",
+    "Complete new E3 semantic/geometry scorer replay",
+    "Current GitHub PR/CI/release refresh",
+    "Programme or clinical acceptance"
+  ],
+  "latest_user_reported_receiving_result": {
+    "A_revision": "7495672192d0c0c5fea158e988b7a18858b330bf",
+    "Node_tests": 631,
+    "additional_release_tests": 6,
+    "coverage_percent": [
+      99.82,
+      97.61,
+      99.17
+    ],
+    "public_and_production_types": "reported_passed_by_D",
+    "independently_reexecuted_here": false
+  },
+  "remote_publication_basis": "D reports commit 50e0cbdb1a0530d054480a71826d1701d2deb1af preserved on draft PR395. This audit verifies exact objects in the local copy of that commit. It did not refresh GitHub PR/merge/release status.",
+  "final_validation": {
+    "completed_at_utc": "2027-01-02T09:16:19.922411+00:00",
+    "source_checks": [
+      {
+        "repo": "R",
+        "unchanged": true,
+        "head_is_pin": true,
+        "clean": true
+      },
+      {
+        "repo": "M",
+        "unchanged": true,
+        "head_is_pin": true,
+        "clean": true
+      },
+      {
+        "repo": "C",
+        "unchanged": true,
+        "head_is_pin": true,
+        "clean": true
+      }
+    ],
+    "reviewed_document_checks": [
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+        "reviewed_sha256": "63f61d888e832519d081c7804b3da9e5a9870f67382c9ffad2540d5fb2d5c571",
+        "current_sha256": "63f61d888e832519d081c7804b3da9e5a9870f67382c9ffad2540d5fb2d5c571",
+        "unchanged": true
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Supplementary_materials.md",
+        "reviewed_sha256": "6a6f42aecc0007e5c1060fe80b905d31144457d07a9ccddc7d8712461dc1dea3",
+        "current_sha256": "6a6f42aecc0007e5c1060fe80b905d31144457d07a9ccddc7d8712461dc1dea3",
+        "unchanged": true
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.json",
+        "reviewed_sha256": "81cc8403b80d7cea24f1559ba683b661dc8d6a58c9a506000fc432775be9479a",
+        "current_sha256": "81cc8403b80d7cea24f1559ba683b661dc8d6a58c9a506000fc432775be9479a",
+        "unchanged": true
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.csv",
+        "reviewed_sha256": "041f7247a05debb7b1558e3be118f2ba43884d7cb56f86f9371825f677f09f29",
+        "current_sha256": "041f7247a05debb7b1558e3be118f2ba43884d7cb56f86f9371825f677f09f29",
+        "unchanged": true
+      },
+      {
+        "path": "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Claim_evidence_map.md",
+        "reviewed_sha256": "cd7ec52a34daf9f3bdd87b8ce2b9877eba3ef773e36e4a84e9b6744252c765b1",
+        "current_sha256": "cd7ec52a34daf9f3bdd87b8ce2b9877eba3ef773e36e4a84e9b6744252c765b1",
+        "unchanged": true
+      }
+    ],
+    "ledger_entries_checked": 37,
+    "recorded_nonzero_commands": 7,
+    "raw_streams_checked": 111,
+    "raw_stream_hash_failures": 0,
+    "sidecar_bytes_before_packaging": 5353973,
+    "sidecar_under_50MB": true,
+    "qualification": "This closing command and final packaging occur after the checked ledger snapshot. Their own outputs are separately retained. Source state is not inferred from report success."
+  }
+}

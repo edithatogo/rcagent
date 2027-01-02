@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "0.1.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "CASE_UNKNOWNS",
+  "title": "[Case ID] — synthetic explicit unknowns",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "[Synthetic source A]",
+      "kind": "synthetic-fixture"
+    }
+  ],
+  "persons": [
+    {
+      "id": "P1",
+      "label": "[Person α]",
+      "displaySymbol": "diamond",
+      "gender": {
+        "status": "unknown",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "[Person β]",
+      "displaySymbol": "circle",
+      "lifeStatus": "unknown",
+      "findings": [
+        {
+          "id": "F1",
+          "label": "[Finding A]",
+          "status": "unknown",
+          "sourceRefs": [
+            "S1"
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "unions": [],
+  "parentages": [
+    {
+      "id": "R1",
+      "kind": "genetic",
+      "parentId": "P1",
+      "childId": "P2",
+      "certainty": "uncertain",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "genetic",
+      "parentId": null,
+      "childId": "P2",
+      "certainty": "unknown",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ]
+}

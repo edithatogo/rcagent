@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "localSource": "4f3fce928d781fa1d149ade8c2517d48353d1e0e",
+  "publishedSource": "e731a602942d7492257b2ba53e61a9fa41a38a8d",
+  "sourceTree": "fdc58ed34cc439d7dc172a3f7f38d5f9948d6306",
+  "node": "v24.24.0",
+  "oraclePythonObserved": "3.12.16",
+  "sourceOnlyOracleRuntimeNotProductionPythonQualification": true,
+  "coverage": {
+    "command": "node --experimental-test-coverage --test-coverage-include='src/**/*.mjs' --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=95 --test-concurrency=2 --test test/*.test.mjs",
+    "tests": 521,
+    "passed": 521,
+    "failed": 0,
+    "skipped": 0,
+    "lines": 99.8,
+    "branches": 97.33,
+    "functions": 98.5,
+    "floors": [
+      90,
+      85,
+      95
+    ]
+  },
+  "implementationTypes": {
+    "newModulesDiagnostics": 0,
+    "baselineAllProductionDiagnostics": 685,
+    "candidateAllProductionDiagnostics": 685,
+    "fullGate": "failed-not-waived"
+  },
+  "packages": [
+    {
+      "name": "qualified-package",
+      "status": "passed",
+      "commandOutcomes": 9,
+      "publicExports": 16,
+      "tarballSha256": "f3e2ab5a7764700383d7e742712b71246e800b9ec0e8554fac28f54d59cfa72f",
+      "packedFilesVerified": 47,
+      "sourceUnchanged": true
+    },
+    {
+      "name": "candidate-public-api-package",
+      "status": "passed",
+      "commandOutcomes": 9,
+      "publicExports": 31,
+      "tarballSha256": "48aa05ccaffb9f30034841569fc1622d7902a649977dd5a8e75cb377656fd8e9",
+      "packedFilesVerified": 50,
+      "sourceUnchanged": true
+    }
+  ],
+  "e4": {
+    "status": "pass",
+    "sourceFilesVerified": 27,
+    "artifactFilesVerified": 89,
+    "families": 7,
+    "cells": 221,
+    "maximumAbsoluteError": 0,
+    "absoluteTolerance": 1e-12,
+    "transmissionConfigurations": 1189,
+    "genomics": "pass"
+  },
+  "integrationPatchSha256": "6cb0c2d324cbfee17a4b958b007ad85b32169d625708f38751c24b260ed32ae7",
+  "authority": "Local bounded engineering qualification. Programme receiving, combined hosted checks, scientific E1-E5, upstream/publication/release gates remain separate."
+}

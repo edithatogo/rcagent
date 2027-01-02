@@ -1,0 +1,42 @@
+pedigree-beta
+data synthetic
+id BIRTHS
+title "[Original synthetic family] BIRTHS"
+accTitle "Original synthetic pedigree: multiple-births"
+%% Original synthetic example; no patient information.
+source S "[Original synthetic source]"
+person A "[Person A]" symbol=square source=S
+person B "[Person B]" symbol=circle source=S
+person M1 "[Person M1]" symbol=diamond birthOrder=1 source=S
+person M2 "[Person M2]" symbol=circle birthOrder=2 source=S
+person D1 "[Person D1]" symbol=diamond birthOrder=3 source=S
+person D2 "[Person D2]" symbol=circle birthOrder=4 source=S
+person U1 "[Person U1]" symbol=diamond birthOrder=5 source=S
+person U2 "[Person U2]" symbol=circle birthOrder=6 source=S
+person T1 "[Person T1]" symbol=diamond birthOrder=7 source=S
+person T2 "[Person T2]" symbol=circle birthOrder=8 source=S
+person T3 "[Person T3]" symbol=diamond birthOrder=9 source=S
+union UNION A B certainty=reported source=S
+parent A_M1 A -> M1 kind=genetic certainty=reported union=UNION source=S
+parent B_M1 B -> M1 kind=genetic certainty=reported union=UNION source=S
+parent A_M2 A -> M2 kind=genetic certainty=reported union=UNION source=S
+parent B_M2 B -> M2 kind=genetic certainty=reported union=UNION source=S
+parent A_D1 A -> D1 kind=genetic certainty=reported union=UNION source=S
+parent B_D1 B -> D1 kind=genetic certainty=reported union=UNION source=S
+parent A_D2 A -> D2 kind=genetic certainty=reported union=UNION source=S
+parent B_D2 B -> D2 kind=genetic certainty=reported union=UNION source=S
+parent A_U1 A -> U1 kind=genetic certainty=reported union=UNION source=S
+parent B_U1 B -> U1 kind=genetic certainty=reported union=UNION source=S
+parent A_U2 A -> U2 kind=genetic certainty=reported union=UNION source=S
+parent B_U2 B -> U2 kind=genetic certainty=reported union=UNION source=S
+parent A_T1 A -> T1 kind=genetic certainty=reported union=UNION source=S
+parent B_T1 B -> T1 kind=genetic certainty=reported union=UNION source=S
+parent A_T2 A -> T2 kind=genetic certainty=reported union=UNION source=S
+parent B_T2 B -> T2 kind=genetic certainty=reported union=UNION source=S
+parent A_T3 A -> T3 kind=genetic certainty=reported union=UNION source=S
+parent B_T3 B -> T3 kind=genetic certainty=reported union=UNION source=S
+multipleBirth MONO M1,M2 zygosity=monozygotic source=S
+multipleBirth DI D1,D2 zygosity=dizygotic source=S
+multipleBirth UNKNOWN U1,U2 zygosity=unknown source=S
+multipleBirth MIXED T1,T2,T3 zygosity=mixed source=S
+monozygotic MIXED T1,T3

@@ -1,0 +1,7 @@
+# Preserve captured process output and source snapshots as exact evidence bytes.
+a-current-source-qualification/** -text whitespace=-blank-at-eol,-blank-at-eof
+reviews/** -text whitespace=-blank-at-eol,-blank-at-eof
+*.stdout.log -text
+# Historical command output may contain native coverage-table trailing whitespace.
+*.log whitespace=-blank-at-eol,-blank-at-eof
+*.tap whitespace=-blank-at-eol,-blank-at-eof

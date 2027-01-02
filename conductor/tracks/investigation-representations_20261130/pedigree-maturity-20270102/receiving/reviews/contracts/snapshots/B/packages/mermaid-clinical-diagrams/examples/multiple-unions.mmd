@@ -1,0 +1,23 @@
+pedigree-beta
+data synthetic
+id FAMILY_MULTIPLE
+title "[Synthetic family] — multiple unions and half siblings"
+accTitle "Explicit parentage across two unions"
+accDescr "One person participates in two unions. Each child has two explicitly supplied genetic parents."
+source S1 "[Synthetic family report]"
+shade "[Condition A]"
+person A "[Person A]" symbol=square source=S1
+person B "[Person B]" symbol=circle source=S1
+person C "[Person C]" symbol=diamond source=S1
+person D "[Child A]" symbol=square source=S1 birthOrder=1
+person E "[Child B]" symbol=circle source=S1 birthOrder=1
+union U_AB A B certainty=reported source=S1
+union U_AC A C certainty=reported source=S1
+parent R_AD A -> D certainty=reported source=S1 union=U_AB
+parent R_BD B -> D certainty=reported source=S1 union=U_AB
+parent R_AE A -> E certainty=reported source=S1 union=U_AC
+parent R_CE C -> E certainty=reported source=S1 union=U_AC
+finding F_D D "[Condition A]" status=present source=S1
+finding F_E E "[Condition A]" status=uncertain source=S1
+proband D
+consultand A

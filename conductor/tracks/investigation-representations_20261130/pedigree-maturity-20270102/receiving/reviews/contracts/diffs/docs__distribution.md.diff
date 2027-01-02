@@ -1,0 +1,21 @@
+--- A/packages/mermaid-clinical-diagrams/docs/distribution.md
++++ B/packages/mermaid-clinical-diagrams/docs/distribution.md
+@@ -15,17 +15,13 @@
+ In a separate host project, substitute the actual path of the verified artifact:
+ 
+ ```sh
+-npm install --ignore-scripts /absolute/path/rcagent-mermaid-clinical-diagrams-0.4.0.tgz mermaid@13.0.0 @mermaid-js/core@13.0.0
++npm install --ignore-scripts /absolute/path/rcagent-mermaid-clinical-diagrams-0.3.2.tgz mermaid@13.0.0 @mermaid-js/core@13.0.0
+ ```
+ 
+ Keep the host project's generated lockfile and use `npm ci --ignore-scripts`
+ for its subsequent reproducible installations. A qualified HTTPS tarball URL
+ can replace the local tarball path. The repository's automatic source archive
+ is not this package artifact: this npm package is nested inside the repository.
+-
+-The example names the current source candidate. Install it only with its own
+-completed qualification receipt. Historical 0.3.2 assets have different fixed
+-identities and must not be replaced or relabelled as 0.4.0.
+ 
+ Register the installed package through its public export:
+ 

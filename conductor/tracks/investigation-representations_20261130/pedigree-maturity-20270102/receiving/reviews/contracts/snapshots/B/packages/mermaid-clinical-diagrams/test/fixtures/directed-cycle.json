@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "0.1.0",
+  "kind": "pedigree",
+  "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+  "dataClassification": "synthetic",
+  "id": "CASE_CYCLE",
+  "title": "[Case ID] — directed ancestry cycle fixture",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "[Synthetic source A]",
+      "kind": "synthetic-fixture"
+    }
+  ],
+  "persons": [
+    {
+      "id": "P1",
+      "label": "[Person A]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "[Person B]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "[Person C]",
+      "displaySymbol": "diamond",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ],
+  "unions": [],
+  "parentages": [
+    {
+      "id": "R1",
+      "kind": "genetic",
+      "parentId": "P1",
+      "childId": "P2",
+      "certainty": "reported",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "genetic",
+      "parentId": "P2",
+      "childId": "P3",
+      "certainty": "uncertain",
+      "sourceRefs": [
+        "S1"
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "genetic",
+      "parentId": "P3",
+      "childId": "P1",
+      "certainty": "reported",
+      "sourceRefs": [
+        "S1"
+      ]
+    }
+  ]
+}

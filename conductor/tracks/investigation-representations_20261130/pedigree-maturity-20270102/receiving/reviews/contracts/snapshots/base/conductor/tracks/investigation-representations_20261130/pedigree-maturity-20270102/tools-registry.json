@@ -1,0 +1,1192 @@
+{
+  "schema_version": "1.0.0",
+  "as_of_date": "2027-01-02",
+  "purpose": "Primary-source comparator and reuse registry for an Apache-2.0 Mermaid clinical-pedigree plugin; combined technical and agent-assisted publication.",
+  "execution_status": "No comparator was installed or executed in this research task.",
+  "evidence_status_definitions": {
+    "inspected": "Pinned repository text/tree/file actually retrieved and reviewed",
+    "claimed": "Feature stated by an official project page, README, package metadata or paper; not independently executed",
+    "executed": "Not used in this registry",
+    "unknown": "Evidence insufficient; does not mean feature absent"
+  },
+  "scope_notes": [
+    "Feature lists are evidence-backed capabilities and limitations, not universal conformance scores.",
+    "All source incorporation remains pending; no comparator code was copied into the plugin.",
+    "Agent review is automated evaluation, not clinical-human validation; only owner formative review is planned.",
+    "A source licence does not automatically establish provenance/rights of every bundled dataset, image or dependency."
+  ],
+  "tools": [
+    {
+      "id": "pedmermaid",
+      "name": "pedMermaid",
+      "repo": "nilforooshan/pedMermaid",
+      "version": "1.0.2",
+      "lic": "GPL-3.0-or-later",
+      "licfiles": [
+        "LICENSE.md",
+        "DESCRIPTION"
+      ],
+      "sourcefiles": [
+        "vignettes/demo.Rmd"
+      ],
+      "type": "R-to-Mermaid flowchart converter",
+      "input": [
+        "ID/SIRE/DAM dataframe"
+      ],
+      "output": [
+        "Mermaid flowchart text"
+      ],
+      "strengths": [
+        "Text-to-Mermaid prior art",
+        "Link, border and colour customization"
+      ],
+      "limits": [
+        "Clinical-notation completeness not established by this audit",
+        "A Mermaid flowchart converter is distinct from a native clinical diagram plugin"
+      ],
+      "reuse": "external_comparator_only_for_apache_only_core",
+      "reuse_note": "GPL code cannot be relabelled Apache-2.0; compare using a separately licensed R environment. Retain licence for any redistributed fixtures.",
+      "lineage": "mermaid-flowchart",
+      "fixture": [
+        "pedmermaid_tutorial"
+      ],
+      "refs": [
+        {
+          "url": "https://cran.r-project.org/web/packages/pedMermaid/index.html",
+          "ref": "turn154401358view0"
+        }
+      ],
+      "repository": {
+        "name": "nilforooshan/pedMermaid",
+        "url": "https://github.com/nilforooshan/pedMermaid/commit/aa8d30843713b2f27dab4a9635c42b495e154c5a",
+        "sha": "aa8d30843713b2f27dab4a9635c42b495e154c5a",
+        "tree_sha": "1694528f413dc5529fb01d37f488d50c0d15e070",
+        "date": "2024-09-16T21:40:34Z"
+      },
+      "license": {
+        "expression": "GPL-3.0-or-later",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE.md",
+            "blob_sha": "175443ce8855883fcbf0122a6bfba12ac4cfb49d",
+            "size_bytes": 34904,
+            "url": "https://github.com/nilforooshan/pedMermaid/blob/aa8d30843713b2f27dab4a9635c42b495e154c5a/LICENSE.md",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "DESCRIPTION",
+            "blob_sha": "6b00732f7fba883fb4323892daa734515c587c0b",
+            "size_bytes": 1169,
+            "url": "https://github.com/nilforooshan/pedMermaid/blob/aa8d30843713b2f27dab4a9635c42b495e154c5a/DESCRIPTION",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "vignettes/demo.Rmd",
+          "blob_sha": "c38cf59c0f6f6ea57f6d1db5ff9ca95ec8a0379b",
+          "size_bytes": 5068,
+          "url": "https://github.com/nilforooshan/pedMermaid/blob/aa8d30843713b2f27dab4a9635c42b495e154c5a/vignettes/demo.Rmd",
+          "inspection_level": "file_text_retrieved"
+        }
+      ],
+      "source_files": [
+        "vignettes/demo.Rmd"
+      ],
+      "license_files": [
+        "LICENSE.md",
+        "DESCRIPTION"
+      ]
+    },
+    {
+      "id": "pedigreejs",
+      "name": "pedigreejs",
+      "repo": "CCGE-BOADICEA/pedigreejs",
+      "version": "5.0.2",
+      "lic": "GPL-3.0-or-later",
+      "licfiles": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "sourcefiles": [
+        "README.md",
+        "spec/javascripts/pedigree_spec.js"
+      ],
+      "type": "JavaScript browser pedigree editor",
+      "input": [
+        "JSON pedigree model",
+        "PED/BOADICEA/CanRisk (official documentation claim)"
+      ],
+      "output": [
+        "Browser SVG"
+      ],
+      "strengths": [
+        "Interactive family editing",
+        "Multiple traits and clinical symbol documentation",
+        "Cancer-risk workflow"
+      ],
+      "limits": [
+        "No independent execution or complete current-notation audit performed"
+      ],
+      "reuse": "external_comparator_only_for_apache_only_core",
+      "reuse_note": "README expressly grants GPLv3 or later; package.json uses the older GPL-3.0 label. Do not copy GPL source into an Apache-only distribution.",
+      "lineage": "pedigreejs",
+      "fixture": [
+        "pedigreejs_examples"
+      ],
+      "refs": [
+        {
+          "url": "https://ccge-boadicea.github.io/pedigreejs/",
+          "ref": "turn899116516search2"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29095980/",
+          "ref": "turn586764128search6"
+        }
+      ],
+      "repository": {
+        "name": "CCGE-BOADICEA/pedigreejs",
+        "url": "https://github.com/CCGE-BOADICEA/pedigreejs/commit/daa9faa61634b4f57279c7478cc918ee3fe0274c",
+        "sha": "daa9faa61634b4f57279c7478cc918ee3fe0274c",
+        "tree_sha": "6cb1a52b05021b9cd49f26fc19a4569f9cd98ae7",
+        "date": "2026-10-22T09:38:39Z"
+      },
+      "license": {
+        "expression": "GPL-3.0-or-later",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE",
+            "blob_sha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+            "size_bytes": 35147,
+            "url": "https://github.com/CCGE-BOADICEA/pedigreejs/blob/daa9faa61634b4f57279c7478cc918ee3fe0274c/LICENSE",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "README.md",
+            "blob_sha": "dedde31474cbd48f4b93a855b405b074820e30ad",
+            "size_bytes": 848,
+            "url": "https://github.com/CCGE-BOADICEA/pedigreejs/blob/daa9faa61634b4f57279c7478cc918ee3fe0274c/README.md",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "package.json",
+            "blob_sha": "4be92721367185ac2a3c539a90cfc05ae0ecd252",
+            "size_bytes": 1718,
+            "url": "https://github.com/CCGE-BOADICEA/pedigreejs/blob/daa9faa61634b4f57279c7478cc918ee3fe0274c/package.json",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "README.md",
+          "blob_sha": "dedde31474cbd48f4b93a855b405b074820e30ad",
+          "size_bytes": 848,
+          "url": "https://github.com/CCGE-BOADICEA/pedigreejs/blob/daa9faa61634b4f57279c7478cc918ee3fe0274c/README.md",
+          "inspection_level": "file_text_retrieved"
+        },
+        {
+          "path": "spec/javascripts/pedigree_spec.js",
+          "blob_sha": "67ffea526f64957b45074e12f7242d2ba4a9db9b",
+          "size_bytes": 31141,
+          "url": "https://github.com/CCGE-BOADICEA/pedigreejs/blob/daa9faa61634b4f57279c7478cc918ee3fe0274c/spec/javascripts/pedigree_spec.js",
+          "inspection_level": "pinned_tree_entry_verified"
+        }
+      ],
+      "source_files": [
+        "README.md",
+        "spec/javascripts/pedigree_spec.js"
+      ],
+      "license_files": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ]
+    },
+    {
+      "id": "drawped",
+      "name": "DrawPed",
+      "repo": null,
+      "version": "unverified current revision",
+      "lic": null,
+      "licfiles": [],
+      "sourcefiles": [],
+      "type": "Web and Perl pedigree drawing tool",
+      "input": [
+        "Extended PED text"
+      ],
+      "output": [
+        "SVG"
+      ],
+      "strengths": [
+        "Directly editable text",
+        "Public paired PED/SVG examples",
+        "Symbol flags and automatic layout"
+      ],
+      "limits": [
+        "Official FAQ reports multiple traits, nested loops and backcrossing limitations",
+        "Current repository revision and LICENSE were inaccessible"
+      ],
+      "reuse": "comparison_possible_source_incorporation_blocked_pending_license",
+      "reuse_note": "The primary article reports CC BY-SA 4.0 for code, but that is not a verified repository licence. Do not treat this as an Apache-compatible code source. Code, website examples and paper illustrations may have different rights.",
+      "lineage": "drawped",
+      "fixture": [
+        "drawped_website_examples"
+      ],
+      "refs": [
+        {
+          "url": "https://www.genecascade.org/DrawPed/examples.html",
+          "ref": "turn641897640view0"
+        },
+        {
+          "url": "https://www.genecascade.org/DrawPed/faqs.html",
+          "ref": "turn770539643view3"
+        },
+        {
+          "url": "https://academic.oup.com/nar/article/52/W1/W61/7668056",
+          "ref": "turn770539643view0"
+        },
+        {
+          "url": "https://git-ext.charite.de/genecascade/drawped/-/blob/main/LICENSE",
+          "ref": "turn641897640view1",
+          "status": "inaccessible"
+        }
+      ],
+      "repository": null,
+      "license": {
+        "expression": null,
+        "exactness": "Unavailable: exact repository licence grant not verified.",
+        "status": "unverified_repository",
+        "evidence": []
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [],
+      "source_files": [],
+      "license_files": []
+    },
+    {
+      "id": "pedixplorer",
+      "name": "Pedixplorer",
+      "repo": "LouisLeNezet/Pedixplorer",
+      "version": "1.9.3 at inspected commit",
+      "lic": "GPL-3.0-only",
+      "licfiles": [
+        "LICENSE",
+        "DESCRIPTION"
+      ],
+      "sourcefiles": [
+        "R/data.R",
+        "tests/testthat/test-align.R"
+      ],
+      "type": "R/Bioconductor S4 pedigree model and plotting",
+      "input": [
+        "Dataframes plus relation tables"
+      ],
+      "output": [
+        "R graphics",
+        "Stored SVG visual regression snapshots"
+      ],
+      "strengths": [
+        "Complex structures and relationship annotations",
+        "Multiple or quantitative traits (paper claim)",
+        "Explicit synthetic sampleped/relped documentation"
+      ],
+      "limits": [
+        "Two of 28 SVG snapshots in inspected tree are zero-byte files",
+        "Real minnbreast dataset also bundled and excluded from this study"
+      ],
+      "reuse": "external_comparator_only_for_apache_only_core",
+      "reuse_note": "DESCRIPTION states GPL-3. Reuse as a separately licensed comparator; no direct GPL source inclusion in the Apache-only plugin.",
+      "lineage": "kinship2-derived",
+      "fixture": [
+        "pedixplorer_sampleped",
+        "minnbreast_excluded"
+      ],
+      "refs": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40459862/",
+          "ref": "turn436565292search0"
+        },
+        {
+          "url": "https://louislenezet.github.io/Pedixplorer/",
+          "ref": "turn436565292search2"
+        }
+      ],
+      "repository": {
+        "name": "LouisLeNezet/Pedixplorer",
+        "url": "https://github.com/LouisLeNezet/Pedixplorer/commit/c879acd718077eddd6a49095df0a69f2fed62006",
+        "sha": "c879acd718077eddd6a49095df0a69f2fed62006",
+        "tree_sha": "be219855437c8f0e37b869bfe9a56f1d1cd8f3ae",
+        "date": "2026-11-17T15:57:05Z"
+      },
+      "license": {
+        "expression": "GPL-3.0-only",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE",
+            "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+            "size_bytes": 35149,
+            "url": "https://github.com/LouisLeNezet/Pedixplorer/blob/c879acd718077eddd6a49095df0a69f2fed62006/LICENSE",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "DESCRIPTION",
+            "blob_sha": "18550335d3278d0c16e5a67419edacb16711ee1d",
+            "size_bytes": 3164,
+            "url": "https://github.com/LouisLeNezet/Pedixplorer/blob/c879acd718077eddd6a49095df0a69f2fed62006/DESCRIPTION",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "R/data.R",
+          "blob_sha": "6e8dd265d1a11d83b630f0ad80c0796bdc7a45bd",
+          "size_bytes": 6288,
+          "url": "https://github.com/LouisLeNezet/Pedixplorer/blob/c879acd718077eddd6a49095df0a69f2fed62006/R/data.R",
+          "inspection_level": "file_text_retrieved"
+        },
+        {
+          "path": "tests/testthat/test-align.R",
+          "blob_sha": "6600d7488989f4ff63c4e22d48aab410c5545d90",
+          "size_bytes": 4002,
+          "url": "https://github.com/LouisLeNezet/Pedixplorer/blob/c879acd718077eddd6a49095df0a69f2fed62006/tests/testthat/test-align.R",
+          "inspection_level": "file_text_retrieved"
+        }
+      ],
+      "source_files": [
+        "R/data.R",
+        "tests/testthat/test-align.R"
+      ],
+      "license_files": [
+        "LICENSE",
+        "DESCRIPTION"
+      ]
+    },
+    {
+      "id": "kinship2",
+      "name": "kinship2",
+      "repo": "mayoverse/kinship2",
+      "version": "1.9.7 development source at pin; CRAN release 1.9.6.2 is a separate artifact",
+      "lic": "GPL-2.0-or-later",
+      "licfiles": [
+        "DESCRIPTION",
+        "inst/doc/LICENSE",
+        "inst/doc/COPYRIGHT"
+      ],
+      "sourcefiles": [
+        "man/sample.ped.Rd"
+      ],
+      "type": "R pedigree plotting and kinship analysis",
+      "input": [
+        "pedigree objects and relationship tables"
+      ],
+      "output": [
+        "R graphics",
+        "Stored SVG snapshots"
+      ],
+      "strengths": [
+        "Mature plotting and pedigree operations",
+        "Twins and inbreeding support",
+        "Algorithm lineage for several newer tools"
+      ],
+      "limits": [
+        "Source version and CRAN release must not be conflated",
+        "Source sample.ped documentation says examples, not explicitly synthetic",
+        "One empty SVG snapshot found"
+      ],
+      "reuse": "external_comparator_only_for_apache_only_core",
+      "reuse_note": "COPYRIGHT expressly permits GPLv2 or later. A GPLv3 redistribution option does not permit incorporating its source in an Apache-only product.",
+      "lineage": "kinship2",
+      "fixture": [
+        "kinship2_sample",
+        "minnbreast_excluded"
+      ],
+      "refs": [
+        {
+          "url": "https://cran.r-project.org/web/packages/kinship2/index.html",
+          "ref": "turn776619325view1"
+        }
+      ],
+      "repository": {
+        "name": "mayoverse/kinship2",
+        "url": "https://github.com/mayoverse/kinship2/commit/4fd94a14fd334a375788974d8cee6e5b86c923fb",
+        "sha": "4fd94a14fd334a375788974d8cee6e5b86c923fb",
+        "tree_sha": "39aa28c489c1d102fe385cce6e8d5ed152853a8c",
+        "date": "2023-06-08T18:36:37Z"
+      },
+      "license": {
+        "expression": "GPL-2.0-or-later",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "DESCRIPTION",
+            "blob_sha": "266a5c584717d45f7b890f09efd1100cb7885a39",
+            "size_bytes": 1187,
+            "url": "https://github.com/mayoverse/kinship2/blob/4fd94a14fd334a375788974d8cee6e5b86c923fb/DESCRIPTION",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "inst/doc/LICENSE",
+            "blob_sha": "23cb790338e191e29205d6f4123882c0583ef8eb",
+            "size_bytes": 18046,
+            "url": "https://github.com/mayoverse/kinship2/blob/4fd94a14fd334a375788974d8cee6e5b86c923fb/inst/doc/LICENSE",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "inst/doc/COPYRIGHT",
+            "blob_sha": "0d62d307cf1e926e4942e1a81325cd03e10cea7b",
+            "size_bytes": 1032,
+            "url": "https://github.com/mayoverse/kinship2/blob/4fd94a14fd334a375788974d8cee6e5b86c923fb/inst/doc/COPYRIGHT",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "man/sample.ped.Rd",
+          "blob_sha": "49bc568652cf48403e7882ca4d5657e8e3973457",
+          "size_bytes": 1029,
+          "url": "https://github.com/mayoverse/kinship2/blob/4fd94a14fd334a375788974d8cee6e5b86c923fb/man/sample.ped.Rd",
+          "inspection_level": "file_text_retrieved"
+        }
+      ],
+      "source_files": [
+        "man/sample.ped.Rd"
+      ],
+      "license_files": [
+        "DESCRIPTION",
+        "inst/doc/LICENSE",
+        "inst/doc/COPYRIGHT"
+      ]
+    },
+    {
+      "id": "madeline2",
+      "name": "Madeline 2.0 Pedigree Drawing Engine",
+      "repo": "piratical/Madeline_2.0_PDE",
+      "version": "source pin; release version not established",
+      "lic": "GPL-2.0",
+      "lic_exactness": "GPLv2 text verified; whether only or later is unresolved in the inspected grant",
+      "licfiles": [
+        "LICENSE"
+      ],
+      "sourcefiles": [
+        "README.md",
+        "src/Affected.cpp"
+      ],
+      "type": "C++ automated pedigree drawing",
+      "input": [
+        "Tabular .data files"
+      ],
+      "output": [
+        "SVG/XML"
+      ],
+      "strengths": [
+        "Complex consanguinity, multiple mating and founding groups",
+        "Stored input/expected SVG XML regression pairs"
+      ],
+      "limits": [
+        "Synthetic provenance of each regression family not yet established",
+        "Third-party bundled components have their own licences"
+      ],
+      "reuse": "external_comparator_only_for_apache_only_core",
+      "reuse_note": "GPLv2 LICENSE is verified; header says GPL without an explicit later-version grant. Preserve uncertainty instead of inventing SPDX precision.",
+      "lineage": "madeline2",
+      "fixture": [
+        "madeline_ci"
+      ],
+      "refs": [
+        {
+          "url": "https://hpc.nih.gov/apps/Madeline.html",
+          "ref": "turn365758678search13"
+        },
+        {
+          "url": "https://academic.oup.com/bioinformatics/article/23/14/1854/189884",
+          "ref": "turn899116516search14"
+        }
+      ],
+      "repository": {
+        "name": "piratical/Madeline_2.0_PDE",
+        "url": "https://github.com/piratical/Madeline_2.0_PDE/commit/fda8fd8bc0a61f2180429f85d73d7e7690f321c4",
+        "sha": "fda8fd8bc0a61f2180429f85d73d7e7690f321c4",
+        "tree_sha": "dc4595b31ff5de61cb33441a4a2210deb15d677c",
+        "date": "2026-02-20T02:10:07Z"
+      },
+      "license": {
+        "expression": "GPL-2.0",
+        "exactness": "GPLv2 text verified; whether only or later is unresolved in the inspected grant",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE",
+            "blob_sha": "8cdb8451d9b90c1d4000c6f22eb86471a4568be6",
+            "size_bytes": 18047,
+            "url": "https://github.com/piratical/Madeline_2.0_PDE/blob/fda8fd8bc0a61f2180429f85d73d7e7690f321c4/LICENSE",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "README.md",
+          "blob_sha": "557102b50e8519b3b6d774a6b2191372b9a65aff",
+          "size_bytes": 4022,
+          "url": "https://github.com/piratical/Madeline_2.0_PDE/blob/fda8fd8bc0a61f2180429f85d73d7e7690f321c4/README.md",
+          "inspection_level": "file_text_retrieved"
+        },
+        {
+          "path": "src/Affected.cpp",
+          "blob_sha": "3d944cb0afab3f9e0b1678dac634c545741441e6",
+          "size_bytes": 2191,
+          "url": "https://github.com/piratical/Madeline_2.0_PDE/blob/fda8fd8bc0a61f2180429f85d73d7e7690f321c4/src/Affected.cpp",
+          "inspection_level": "file_text_retrieved"
+        }
+      ],
+      "source_files": [
+        "README.md",
+        "src/Affected.cpp"
+      ],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "id": "ped_draw",
+      "name": "ped_draw",
+      "repo": "mvelinder/ped_draw",
+      "version": "source pin",
+      "lic": "MIT",
+      "licfiles": [
+        "LICENSE.md"
+      ],
+      "sourcefiles": [
+        "README.md"
+      ],
+      "type": "Python PED-to-Graphviz command-line converter",
+      "input": [
+        "Six-column PED"
+      ],
+      "output": [
+        "Graphviz DOT",
+        "PNG/SVG/PDF via Graphviz"
+      ],
+      "strengths": [
+        "Small permissively licensed baseline",
+        "37 stored PED/PNG pairs"
+      ],
+      "limits": [
+        "README documents failure or missing support for single-parent cases, twins and annotation/genotype metadata",
+        "README warns about overlapping/disjoint lines at eight or more children",
+        "CEPH and Platinum examples are not admissible as synthetic families"
+      ],
+      "reuse": "permissive_source_candidate",
+      "reuse_note": "MIT permits adaptation with copyright/licence notice preservation. Inspect individual-file ancestry and Graphviz/dependency terms before redistribution; no source copied during this audit.",
+      "lineage": "graphviz",
+      "fixture": [
+        "ped_draw_examples"
+      ],
+      "refs": [
+        {
+          "url": "https://link.springer.com/article/10.1186/s12859-020-03917-4",
+          "ref": "turn770539643view2"
+        }
+      ],
+      "repository": {
+        "name": "mvelinder/ped_draw",
+        "url": "https://github.com/mvelinder/ped_draw/commit/ebd8bee87f5228452c541d50162741f7d71abde3",
+        "sha": "ebd8bee87f5228452c541d50162741f7d71abde3",
+        "tree_sha": "a5fc3762acfcb1e75e7100fecc959508a9e51e2d",
+        "date": "2022-02-10T19:21:04Z"
+      },
+      "license": {
+        "expression": "MIT",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE.md",
+            "blob_sha": "ec8fd6ef6a05fd4a88808e06fe515b9ed0ab255a",
+            "size_bytes": 1053,
+            "url": "https://github.com/mvelinder/ped_draw/blob/ebd8bee87f5228452c541d50162741f7d71abde3/LICENSE.md",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "README.md",
+          "blob_sha": "0613cafc9362b17180da6dd048dfc983efac609f",
+          "size_bytes": 3100,
+          "url": "https://github.com/mvelinder/ped_draw/blob/ebd8bee87f5228452c541d50162741f7d71abde3/README.md",
+          "inspection_level": "file_text_retrieved"
+        }
+      ],
+      "source_files": [
+        "README.md"
+      ],
+      "license_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "id": "pedtools",
+      "name": "pedtools",
+      "repo": "magnusdv/pedtools",
+      "version": "2.12.1 at inspected commit",
+      "lic": "GPL-3.0-only",
+      "licfiles": [
+        "LICENSE.md",
+        "DESCRIPTION"
+      ],
+      "sourcefiles": [
+        "DESCRIPTION",
+        "vignettes/pedtools.Rmd"
+      ],
+      "type": "R pedigree construction, manipulation, plotting and marker toolkit",
+      "input": [
+        "Generated pedigrees and R objects",
+        "Tabular pedigrees"
+      ],
+      "output": [
+        "R graphics"
+      ],
+      "strengths": [
+        "Many programmatic constructors",
+        "Inbreeding and marker workflows",
+        "Useful independent input generation"
+      ],
+      "limits": [
+        "Imports kinship2; rendering comparisons are not independent of that lineage",
+        "Not a complete current clinical-notation conformance proof"
+      ],
+      "reuse": "external_comparator_only_for_apache_only_core",
+      "reuse_note": "DESCRIPTION states GPL-3. Use reproducibly as a separate comparator or generator and retain licence; do not transplant source into Apache-only core.",
+      "lineage": "kinship2-dependent",
+      "fixture": [
+        "pedtools_generators"
+      ],
+      "refs": [
+        {
+          "url": "https://cran.r-project.org/web/packages/pedtools/vignettes/pedtools.html",
+          "ref": "turn365758678search19"
+        }
+      ],
+      "repository": {
+        "name": "magnusdv/pedtools",
+        "url": "https://github.com/magnusdv/pedtools/commit/f0c346cc3176eda82cda1f2ab2317362273e57d1",
+        "sha": "f0c346cc3176eda82cda1f2ab2317362273e57d1",
+        "tree_sha": "0af2136c5a3952d57ca75d44604f36b51c7a38b7",
+        "date": "2026-12-19T18:01:25Z"
+      },
+      "license": {
+        "expression": "GPL-3.0-only",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE.md",
+            "blob_sha": "175443ce8855883fcbf0122a6bfba12ac4cfb49d",
+            "size_bytes": 34904,
+            "url": "https://github.com/magnusdv/pedtools/blob/f0c346cc3176eda82cda1f2ab2317362273e57d1/LICENSE.md",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "DESCRIPTION",
+            "blob_sha": "f4bb1b258fa0684534110c869074275c5e584bab",
+            "size_bytes": 1315,
+            "url": "https://github.com/magnusdv/pedtools/blob/f0c346cc3176eda82cda1f2ab2317362273e57d1/DESCRIPTION",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "DESCRIPTION",
+          "blob_sha": "f4bb1b258fa0684534110c869074275c5e584bab",
+          "size_bytes": 1315,
+          "url": "https://github.com/magnusdv/pedtools/blob/f0c346cc3176eda82cda1f2ab2317362273e57d1/DESCRIPTION",
+          "inspection_level": "file_text_retrieved"
+        },
+        {
+          "path": "vignettes/pedtools.Rmd",
+          "blob_sha": "095402beda343887220bae31c7708c9bf0186083",
+          "size_bytes": 21256,
+          "url": "https://github.com/magnusdv/pedtools/blob/f0c346cc3176eda82cda1f2ab2317362273e57d1/vignettes/pedtools.Rmd",
+          "inspection_level": "pinned_tree_entry_verified"
+        }
+      ],
+      "source_files": [
+        "DESCRIPTION",
+        "vignettes/pedtools.Rmd"
+      ],
+      "license_files": [
+        "LICENSE.md",
+        "DESCRIPTION"
+      ]
+    },
+    {
+      "id": "pedtricks",
+      "name": "pedtricks",
+      "repo": "JulienGAMartin/pedtricks",
+      "version": "0.5.0",
+      "lic": "MIT",
+      "licfiles": [
+        "LICENSE.md",
+        "LICENSE",
+        "DESCRIPTION"
+      ],
+      "sourcefiles": [
+        "README.md",
+        "man/gryphons.Rd"
+      ],
+      "type": "R quantitative-genetics pedigree statistics and simulation",
+      "input": [
+        "Pedigree/life-history tables",
+        "Simulated populations"
+      ],
+      "output": [
+        "R plotting including ggpedigree/drawPedigree",
+        "Simulated data"
+      ],
+      "strengths": [
+        "Fictional gryphons population with 4,918 rows",
+        "Sensitivity and scale simulation"
+      ],
+      "limits": [
+        "Primarily natural-population/animal pedigree scope",
+        "README says reboot of pedantics; file ancestry requires review",
+        "Imports GPL kinship2, so the whole dependency stack is not permissively licensed"
+      ],
+      "reuse": "permissive_original_file_candidates_with_dependency_and_ancestry_review",
+      "reuse_note": "Inspected project declares MIT. Audit inherited files and imports before selecting code; an MIT root licence does not automatically relicense GPL dependencies.",
+      "lineage": "pedantics-kinship2",
+      "fixture": [
+        "pedtricks_gryphons"
+      ],
+      "refs": [
+        {
+          "url": "https://cran.r-project.org/web/packages/pedtricks/index.html",
+          "ref": "turn776619325view2"
+        }
+      ],
+      "repository": {
+        "name": "JulienGAMartin/pedtricks",
+        "url": "https://github.com/JulienGAMartin/pedtricks/commit/7cd0cf4747f2da9aedf352ad2f8ccffd7e9bf9d3",
+        "sha": "7cd0cf4747f2da9aedf352ad2f8ccffd7e9bf9d3",
+        "tree_sha": "4949a62c14536a23215dccb4c542916342551988",
+        "date": "2026-03-01T16:51:57Z"
+      },
+      "license": {
+        "expression": "MIT",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE.md",
+            "blob_sha": "163b096eee5d6a912994d36b9a8c987a5c1c16b3",
+            "size_bytes": 1076,
+            "url": "https://github.com/JulienGAMartin/pedtricks/blob/7cd0cf4747f2da9aedf352ad2f8ccffd7e9bf9d3/LICENSE.md",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "LICENSE",
+            "blob_sha": "41f04b102d04049ede746ecc7e989c32d3170b4e",
+            "size_bytes": 47,
+            "url": "https://github.com/JulienGAMartin/pedtricks/blob/7cd0cf4747f2da9aedf352ad2f8ccffd7e9bf9d3/LICENSE",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "DESCRIPTION",
+            "blob_sha": "d2c7188acd8b76dd4cd4eed9214717858c60b657",
+            "size_bytes": 1454,
+            "url": "https://github.com/JulienGAMartin/pedtricks/blob/7cd0cf4747f2da9aedf352ad2f8ccffd7e9bf9d3/DESCRIPTION",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "README.md",
+          "blob_sha": "3224ec8fcaa30b569b772fa8462001d5f02cb0f6",
+          "size_bytes": 3713,
+          "url": "https://github.com/JulienGAMartin/pedtricks/blob/7cd0cf4747f2da9aedf352ad2f8ccffd7e9bf9d3/README.md",
+          "inspection_level": "file_text_retrieved"
+        },
+        {
+          "path": "man/gryphons.Rd",
+          "blob_sha": "af8d0bc69db6c1d70799c14e7d811bb27b15ebac",
+          "size_bytes": 742,
+          "url": "https://github.com/JulienGAMartin/pedtricks/blob/7cd0cf4747f2da9aedf352ad2f8ccffd7e9bf9d3/man/gryphons.Rd",
+          "inspection_level": "file_text_retrieved"
+        }
+      ],
+      "source_files": [
+        "README.md",
+        "man/gryphons.Rd"
+      ],
+      "license_files": [
+        "LICENSE.md",
+        "LICENSE",
+        "DESCRIPTION"
+      ]
+    },
+    {
+      "id": "gramps",
+      "name": "Gramps",
+      "repo": "gramps-project/gramps",
+      "version": "development source pin",
+      "lic": "GPL-2.0-or-later",
+      "licfiles": [
+        "COPYING",
+        "gramps/gen/lib/person.py"
+      ],
+      "sourcefiles": [
+        "README.md",
+        "example/gramps/image_credits.md"
+      ],
+      "type": "Python/GTK genealogy application",
+      "input": [
+        "Gramps XML",
+        "GEDCOM",
+        "Rich genealogical records"
+      ],
+      "output": [
+        "Genealogical views and reports"
+      ],
+      "strengths": [
+        "Interchange and complex genealogical relationships",
+        "Dates, events, sources and media"
+      ],
+      "limits": [
+        "Genealogy scope differs from clinical notation",
+        "No verified synthetic paired clinical-gold dataset identified",
+        "Performance dataset permission explicitly excludes publication/sharing"
+      ],
+      "reuse": "external_comparator_only_for_apache_only_core",
+      "reuse_note": "Inspected person.py grant states GPLv2 or later. Keep code separate; sample media and external genealogy datasets may carry separate rights.",
+      "lineage": "gramps-genealogy",
+      "fixture": [
+        "gramps_exclusions"
+      ],
+      "refs": [
+        {
+          "url": "https://gramps-project.org/wiki/index.php/Gramps_Performance",
+          "ref": "turn365758678search0"
+        },
+        {
+          "url": "https://gramps-project.org/wiki/index.php/Gramps_and_GEDCOM",
+          "ref": "turn365758678search3"
+        }
+      ],
+      "repository": {
+        "name": "gramps-project/gramps",
+        "url": "https://github.com/gramps-project/gramps/commit/0803a9c5258de8e184c3b3362af1e57d8dd6905b",
+        "sha": "0803a9c5258de8e184c3b3362af1e57d8dd6905b",
+        "tree_sha": "6fe93fe3623705f8b1d777c3f93a9b434dbbd21c",
+        "date": "2026-12-30T03:22:46Z"
+      },
+      "license": {
+        "expression": "GPL-2.0-or-later",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "COPYING",
+            "blob_sha": "9efa6fbc962836e243e20f7f23db062e2c077d28",
+            "size_bytes": 17984,
+            "url": "https://github.com/gramps-project/gramps/blob/0803a9c5258de8e184c3b3362af1e57d8dd6905b/COPYING",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "gramps/gen/lib/person.py",
+            "blob_sha": "33dde0ca2aa4de9bdfa83bfbb893488d9a84c6b6",
+            "size_bytes": 41607,
+            "url": "https://github.com/gramps-project/gramps/blob/0803a9c5258de8e184c3b3362af1e57d8dd6905b/gramps/gen/lib/person.py",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "README.md",
+          "blob_sha": "9e5b3ec0e6a4472180820da4a8ae00bed664b5ff",
+          "size_bytes": 7519,
+          "url": "https://github.com/gramps-project/gramps/blob/0803a9c5258de8e184c3b3362af1e57d8dd6905b/README.md",
+          "inspection_level": "file_text_retrieved"
+        },
+        {
+          "path": "example/gramps/image_credits.md",
+          "blob_sha": "27fd5929b9b23c692838964b6bcd49c8153e58a5",
+          "size_bytes": 1118,
+          "url": "https://github.com/gramps-project/gramps/blob/0803a9c5258de8e184c3b3362af1e57d8dd6905b/example/gramps/image_credits.md",
+          "inspection_level": "pinned_tree_entry_verified"
+        }
+      ],
+      "source_files": [
+        "README.md",
+        "example/gramps/image_credits.md"
+      ],
+      "license_files": [
+        "COPYING",
+        "gramps/gen/lib/person.py"
+      ]
+    },
+    {
+      "id": "pypedigree",
+      "name": "pypedigree",
+      "repo": "bourgeron-lab/pypedigree",
+      "version": "1.0.1",
+      "lic": "MIT",
+      "licfiles": [
+        "LICENSE",
+        "pyproject.toml"
+      ],
+      "sourcefiles": [
+        "tests/data/README.md",
+        "tests/data/basic/simple_trio.ped"
+      ],
+      "type": "Python API/CLI plus browser application",
+      "input": [
+        "Extended PED",
+        "PLINK",
+        "CanRisk and Phenopackets fixtures"
+      ],
+      "output": [
+        "PNG/SVG",
+        "Interactive SVG (project claim)"
+      ],
+      "strengths": [
+        "Explicitly synthetic fixtures",
+        "47 exact-basename PED/PNG pairs and 35 visual golden PNGs in inspected tree",
+        "Modern clinical-symbol, twin, consanguinity and multi-trait fixture categories",
+        "Recent direct competitor released December 2026"
+      ],
+      "limits": [
+        "Full current-standard conformance and reported test count have not been independently executed",
+        "Documentation PNGs are expressly not pixel assertions",
+        "Multiple fixture files can represent the same topology"
+      ],
+      "reuse": "permissive_source_and_synthetic_fixture_candidate",
+      "reuse_note": "Verified MIT source licence; preserve notices and review particular dependencies/files before integration. Default to comparator and fixture reuse first; no source copied during this audit.",
+      "lineage": "pypedigree",
+      "fixture": [
+        "pypedigree_synthetic"
+      ],
+      "refs": [
+        {
+          "url": "https://pypi.org/project/pypedigree/1.0.1/",
+          "ref": "turn637897846search0"
+        },
+        {
+          "url": "https://www.medrxiv.org/content/10.64898/2026.12.17.26370792v1",
+          "ref": "turn637897846search2",
+          "status": "preprint; some retrieval attempts unavailable"
+        }
+      ],
+      "repository": {
+        "name": "bourgeron-lab/pypedigree",
+        "url": "https://github.com/bourgeron-lab/pypedigree/commit/3254662e3a0e8b05751e736911ad50a76d54848c",
+        "sha": "3254662e3a0e8b05751e736911ad50a76d54848c",
+        "tree_sha": "371d071717a5e248ab1ec99976523e6ad6144bb8",
+        "date": "2026-12-16T14:56:57Z"
+      },
+      "license": {
+        "expression": "MIT",
+        "exactness": "Project grant/declaration and licence file inspected",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE",
+            "blob_sha": "79b729dbf67fef302bd744611797bd4a18882b0f",
+            "size_bytes": 1071,
+            "url": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/LICENSE",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "pyproject.toml",
+            "blob_sha": "50fed12a12eaa26a31953982995315d0fd01ceaf",
+            "size_bytes": 3613,
+            "url": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/pyproject.toml",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "tests/data/README.md",
+          "blob_sha": "342355d6f3e1eabcf33325085f6281651029e7ff",
+          "size_bytes": 3855,
+          "url": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/tests/data/README.md",
+          "inspection_level": "file_text_retrieved"
+        },
+        {
+          "path": "tests/data/basic/simple_trio.ped",
+          "blob_sha": "e4af712e7c4342f6784d50360e548f72ce75ee36",
+          "size_bytes": 69,
+          "url": "https://github.com/bourgeron-lab/pypedigree/blob/3254662e3a0e8b05751e736911ad50a76d54848c/tests/data/basic/simple_trio.ped",
+          "inspection_level": "file_text_retrieved"
+        }
+      ],
+      "source_files": [
+        "tests/data/README.md",
+        "tests/data/basic/simple_trio.ped"
+      ],
+      "license_files": [
+        "LICENSE",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "id": "open_pedigree",
+      "name": "Open Pedigree (PhenoTips)",
+      "repo": "phenotips/open-pedigree",
+      "version": "source pin",
+      "lic": "LGPL-2.1",
+      "lic_exactness": "LGPL2.1 text and project declaration verified; no later-version grant established",
+      "licfiles": [
+        "LICENSE",
+        "README.md"
+      ],
+      "sourcefiles": [
+        "README.md",
+        "src/script/GA4GHFHIRConverter.js"
+      ],
+      "type": "JavaScript interactive pedigree editor",
+      "input": [
+        "PED/LINKAGE",
+        "GEDCOM (Cyrillic)",
+        "BOADICEA",
+        "GA4GH Pedigree FHIR"
+      ],
+      "output": [
+        "Browser diagrams"
+      ],
+      "strengths": [
+        "Complex/intergenerational families and consanguinity",
+        "Candidate-gene/disorder display",
+        "FHIR conversion code exists at pin"
+      ],
+      "limits": [
+        "No independent interoperability or conformance execution",
+        "Per-file external-source attribution exists and must be checked before reuse"
+      ],
+      "reuse": "separate_lgpl_component_possible_subject_to_obligations_not_apache_relicensing",
+      "reuse_note": "May be evaluated or retained as an LGPL component with required notices/source/modification/relinking compliance. Do not relabel copied LGPL code Apache. Use as comparator for this study.",
+      "lineage": "phenotips",
+      "fixture": [
+        "open_pedigree_templates"
+      ],
+      "refs": [
+        {
+          "url": "https://github.com/phenotips/open-pedigree",
+          "ref": "turn637897846search5"
+        }
+      ],
+      "repository": {
+        "name": "phenotips/open-pedigree",
+        "url": "https://github.com/phenotips/open-pedigree/commit/2951aa0d038fee44ec99ea866a0cec3cbc4b23d1",
+        "sha": "2951aa0d038fee44ec99ea866a0cec3cbc4b23d1",
+        "tree_sha": "e12cdb9a4c1887cfc69e99cc6c64021ff9bf97d4",
+        "date": "2022-06-30T21:23:10Z"
+      },
+      "license": {
+        "expression": "LGPL-2.1",
+        "exactness": "LGPL2.1 text and project declaration verified; no later-version grant established",
+        "status": "inspected",
+        "evidence": [
+          {
+            "path": "LICENSE",
+            "blob_sha": "8000a6faacf471c537530805ab29523c7732e11a",
+            "size_bytes": 26526,
+            "url": "https://github.com/phenotips/open-pedigree/blob/2951aa0d038fee44ec99ea866a0cec3cbc4b23d1/LICENSE",
+            "inspection_level": "file_text_retrieved"
+          },
+          {
+            "path": "README.md",
+            "blob_sha": "790eebba6d7ca6f9d0e79e5a26a058dd04734847",
+            "size_bytes": 2822,
+            "url": "https://github.com/phenotips/open-pedigree/blob/2951aa0d038fee44ec99ea866a0cec3cbc4b23d1/README.md",
+            "inspection_level": "file_text_retrieved"
+          }
+        ]
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [
+        {
+          "path": "README.md",
+          "blob_sha": "790eebba6d7ca6f9d0e79e5a26a058dd04734847",
+          "size_bytes": 2822,
+          "url": "https://github.com/phenotips/open-pedigree/blob/2951aa0d038fee44ec99ea866a0cec3cbc4b23d1/README.md",
+          "inspection_level": "file_text_retrieved"
+        },
+        {
+          "path": "src/script/GA4GHFHIRConverter.js",
+          "blob_sha": "e6648ac43b71aa989a624059f7afc04c93e60bd6",
+          "size_bytes": 55997,
+          "url": "https://github.com/phenotips/open-pedigree/blob/2951aa0d038fee44ec99ea866a0cec3cbc4b23d1/src/script/GA4GHFHIRConverter.js",
+          "inspection_level": "file_text_retrieved"
+        }
+      ],
+      "source_files": [
+        "README.md",
+        "src/script/GA4GHFHIRConverter.js"
+      ],
+      "license_files": [
+        "LICENSE",
+        "README.md"
+      ]
+    },
+    {
+      "id": "ped_ambiguous",
+      "name": "PED / PEdigree Drawing",
+      "repo": null,
+      "version": null,
+      "lic": null,
+      "licfiles": [],
+      "sourcefiles": [],
+      "type": "Ambiguous requested name",
+      "input": [],
+      "output": [],
+      "strengths": [],
+      "limits": [
+        "PED is also a file format, not a unique package",
+        "No verifiable current FOSS source/repository for the historical PEdigree Drawing 4.2a product identified"
+      ],
+      "reuse": "not_admitted",
+      "reuse_note": "Do not assume FOSS or Apache compatibility from the product name or public download availability.",
+      "lineage": null,
+      "fixture": [],
+      "refs": [],
+      "repository": null,
+      "license": {
+        "expression": null,
+        "exactness": "Unavailable: exact repository licence grant not verified.",
+        "status": "unknown",
+        "evidence": []
+      },
+      "feature_evidence_status": "claimed_or_inspected_source; not executed",
+      "source_evidence": [],
+      "source_files": [],
+      "license_files": []
+    }
+  ]
+}

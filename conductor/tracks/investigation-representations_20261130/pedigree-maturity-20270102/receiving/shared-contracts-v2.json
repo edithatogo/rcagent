@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "decision_id": "CM01-D-shared-contracts-20270102-v2",
+  "owner": "D sole shared-contract and receiving integrator",
+  "status": "design_selected_for_incoming_candidate_receiving_gates_open",
+  "supersedes_initial_proposal": "shared-contracts-v1.json",
+  "incoming": {
+    "pr": 397,
+    "head": "da2760e8381bcb409c442703941c242c178e1768",
+    "qualified_source": "c1293567f892f92efb4ebe8780d09771c0a41a7f",
+    "package_source_files_matched": 102,
+    "root_exports": 32,
+    "latest_observed_head": "4e2d82c7a52a1a910f44edd3fd07f1b03f94dc1a",
+    "latest_delta": "one native browser test file; separate future hosted qualification; C paths still absent"
+  },
+  "current_D_runtime": {
+    "source": "7495672192d0c0c5fea158e988b7a18858b330bf",
+    "root_exports": 18,
+    "production_changed_by_D_evidence_import": false
+  },
+  "canonical_schema": "0.3.0",
+  "conformance": {
+    "selected_profile": "nsgc-2025corr-source-assertions",
+    "revision": 1,
+    "rules": 14,
+    "scope": "Source assertions only; geometry and clinical truth unassessed.",
+    "unreleased_A_API_change": true,
+    "changes": [
+      "Integer revision and diagnostics/state report replace A candidate version/results/status report.",
+      "Export admission applies because reports disclose supplied source values.",
+      "Invalid canonical/admission input throws PedigreeConformanceError; it is not reported as a notation conflict.",
+      "Well-formed unsupported historical profile requests return unsupported and are not silently aliased."
+    ],
+    "justification": "Select the separately delivered CM01.8 source-linked contract for the unreleased 0.4 candidate; preserve qualified 0.3.2 behavior, canonical records and all prior reports.",
+    "historical_profile": "rcagent-pedigree-notation-profile 1.0.0, 12 overlapping rules; original identity and source map retained",
+    "source_locator_gate": "Retain stable DOI/edition/figure anchors and reconcile disputed paragraph ordinals before full E1 acceptance."
+  },
+  "analysis": [
+    {
+      "api": "projectPedigreeAnalysis",
+      "profile": "autosomal-dag-v1",
+      "status": "retained",
+      "missing_parent_boundary": "explicit unrelated-unobserved assumption"
+    },
+    {
+      "api": "projectPedigreeForKinship2",
+      "profile": "explicit-diploid-autosomal-v1",
+      "revision": 1,
+      "status": "distinct_API",
+      "missing_parent_boundary": "abstain unless complete represented parents or founder"
+    }
+  ],
+  "interchange": {
+    "legacy_format_selectors": "retained",
+    "new_profile_selectors": "explicit dispatch or separate profiled API",
+    "canonical_sidecars": "preserve supplied source with exact loss receipts",
+    "GEDCOM_BIRTH": "no inferred genetic edge",
+    "Phenopackets_component": "B-qualified 2.0.0; no full Phenopackets claim"
+  },
+  "public_inventory": {
+    "A": 18,
+    "new_unique_exports": 14,
+    "incoming_qualified": 32,
+    "initial_unimplemented_proposal": 29
+  },
+  "closed_bounded_regressions": [
+    "IR-01 unresolved consanguinity in strict projection",
+    "IR-02 contradictory monozygotic founder assumptions",
+    "IR-03 duplicate quantitative-import admission before final transformation"
+  ],
+  "remaining_gates": [
+    "Restore all 153 C preparation paths omitted at observed head.",
+    "Reconcile D manuscript/claim map without discarding new evidence.",
+    "Pass exact-head hosted and native/browser gates.",
+    "Complete source-specific generated, mutation, resource and scientific admission gates."
+  ],
+  "merge_approval": false,
+  "scientific_acceptance": false,
+  "clinical_authority": false
+}

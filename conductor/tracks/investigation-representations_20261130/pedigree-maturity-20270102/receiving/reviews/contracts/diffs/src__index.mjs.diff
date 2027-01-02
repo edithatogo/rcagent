@@ -1,0 +1,8 @@
+--- A/packages/mermaid-clinical-diagrams/src/index.mjs
++++ B/packages/mermaid-clinical-diagrams/src/index.mjs
+@@ -5,5 +5,3 @@
+ export { pedigreeDiagram, createPedigreeDiagram, registerClinicalDiagrams } from './integration.mjs';
+ export { assertStandalonePedigreeSource, assertStandaloneSvg, renderStandalonePedigree } from './standalone.mjs';
+ export { PedigreeInterchangeError, serializePedigree, deserializePedigree, exportPedigree, importPedigree } from './interchange.mjs';
+-export { assessPedigreeConformance } from './conformance.mjs';
+-export { projectPedigreeAnalysis } from './analysis.mjs';

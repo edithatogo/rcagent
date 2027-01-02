@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c1293567f892f92efb4ebe8780d09771c0a41a7f",
+  "e4HarnessCommit": "09289b6bd477a5e9066a30b66e357e6968feb2cf",
+  "recordedAt": "2027-01-02T09:16:35.197641+00:00",
+  "dataClassification": "original-synthetic",
+  "node": {
+    "tests": 664,
+    "pass": 664,
+    "fail": 0,
+    "skipped": 0,
+    "lineCoverage": 99.84,
+    "branchCoverage": 96.95,
+    "functionCoverage": 98.86,
+    "requiredFloors": {
+      "line": 90,
+      "branch": 85,
+      "function": 95
+    },
+    "heapLimitMiB": 512,
+    "workers": 1,
+    "durationMs": 160457.387876
+  },
+  "priorFailure": {
+    "heapLimitMiB": 192,
+    "status": "failed",
+    "cause": "explicit V8 heap exhaustion in generated-robustness.test.mjs",
+    "retained": true
+  },
+  "profiles": {
+    "pass": 70,
+    "fail": 0
+  },
+  "contracts": {
+    "pass": 64,
+    "fail": 0
+  },
+  "publicTypes": "pass",
+  "implementationTypes": "pass",
+  "freshPackedConsumer": {
+    "outcomes": 9,
+    "pass": 9,
+    "exports": 32,
+    "tarballSha256": "fecc2110634ade8a4db0c3bf5403a156aae040c07159edac2d091d514499bd09"
+  },
+  "e4": {
+    "outcome": "pass",
+    "families": 7,
+    "matrixCells": 221,
+    "transmissionConfigurations": 1189,
+    "absoluteTolerance": 1e-12,
+    "maximumAbsoluteError": 0,
+    "syntheticGenomics": "pass",
+    "engine": "kinship2",
+    "engineVersion": "1.9.6.2",
+    "rawArchive": "e4-current-replay-attempt-1.zip",
+    "sourceUnchanged": true
+  },
+  "independentReview": {
+    "closedFindings": [
+      "IR-01",
+      "IR-02",
+      "IR-03"
+    ],
+    "scope": "bounded implementation findings only; no clinical validation"
+  },
+  "aggregationAttempt1": {
+    "status": "failed-before-receipt",
+    "cause": "incorrect closure-manifest filename; corrected to observed integration-review-closure-manifest.json",
+    "productExecution": false
+  },
+  "openGates": [
+    "current hosted workflows",
+    "native browser/font/scale observations",
+    "held-out harness review and execution",
+    "current mutation applicability and replay",
+    "resource controlled replication",
+    "expanded comparator/interpretation evaluation",
+    "manuscript receiving and owner clinical assessment"
+  ],
+  "artifacts": [
+    {
+      "path": "e4-current-replay-attempt-1.log",
+      "bytes": 186,
+      "sha256": "aff7d885401d57ea7b761bff532980eb97cfd9db5c42f12f61a0347a982b7fc5"
+    },
+    {
+      "path": "e4-current-replay-attempt-1.zip",
+      "bytes": 66871,
+      "sha256": "ae8bbd6d68da1fcc47af33bd9d913cad0bdef6b4dce7430337a3b9fe09fc6a53"
+    },
+    {
+      "path": "integration-review-closure-manifest.json",
+      "bytes": 1825,
+      "sha256": "628869a199df210001b7887d80c04a8a43a05f1b7f6051b41991f84ae939d549"
+    },
+    {
+      "path": "integration-review-closure.json",
+      "bytes": 1631,
+      "sha256": "5c0246b2a5d9f172e359470d11ebd66667b9a0663bdb3f6b71d2f036a1203f3c"
+    },
+    {
+      "path": "integration-review-closure.md",
+      "bytes": 6625,
+      "sha256": "87607d8223c1a932c00b7ae69224d5d486a33d3f6da590a397f9305f0aa3c078"
+    },
+    {
+      "path": "recovered-full-coverage-512mib.log",
+      "bytes": 136908,
+      "sha256": "b8aed7289c6cded38b0210430a873246f845547961afa67d76118b5912ceafa7"
+    },
+    {
+      "path": "recovered-full-coverage.log",
+      "bytes": 114411,
+      "sha256": "9230bcaf634cb25870f6d2718a6bfe3216b8fa06048ab60fdb12e93e8da87c5c"
+    }
+  ]
+}

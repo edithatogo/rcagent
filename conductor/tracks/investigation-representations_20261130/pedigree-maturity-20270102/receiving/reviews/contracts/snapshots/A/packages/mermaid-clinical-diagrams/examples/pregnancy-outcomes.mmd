@@ -1,0 +1,38 @@
+pedigree-beta
+data synthetic
+id OUTCOMES
+title "[Original synthetic family] OUTCOMES"
+accTitle "Original synthetic pedigree: pregnancy-outcomes"
+%% Original synthetic example; no patient information.
+source S "[Original synthetic source]"
+condition K "[Condition K]" source=S
+shadeConditions K
+person OUTCOME0 "[Person OUTCOME0]" symbol=circle source=S
+pregnancy OUTCOME0 status=ongoing source=S
+gestation OUTCOME0 status=reported value=8 unit=weeks source=S
+date OUTCOME0 outcome status=reported value="2000-04" qualifier=approximate source=S
+finding PREGNANCY_FINDING OUTCOME0 "[Supplied finding]" status=present condition=K source=S
+person OUTCOME1 "[Person OUTCOME1]" symbol=square source=S
+pregnancy OUTCOME1 status=live-birth source=S
+gestation OUTCOME1 status=reported value=9 unit=weeks source=S
+date OUTCOME1 outcome status=reported value="2000-04" qualifier=approximate source=S
+person OUTCOME2 "[Person OUTCOME2]" symbol=diamond source=S
+pregnancy OUTCOME2 status=stillbirth source=S
+gestation OUTCOME2 status=reported value=10 unit=weeks source=S
+date OUTCOME2 outcome status=reported value="2000-04" qualifier=approximate source=S
+person OUTCOME3 "[Person OUTCOME3]" symbol=circle source=S
+pregnancy OUTCOME3 status=spontaneous-loss source=S
+gestation OUTCOME3 status=reported value=11 unit=weeks source=S
+date OUTCOME3 outcome status=reported value="2000-04" qualifier=approximate source=S
+person OUTCOME4 "[Person OUTCOME4]" symbol=square source=S
+pregnancy OUTCOME4 status=termination source=S
+gestation OUTCOME4 status=reported value=12 unit=weeks source=S
+date OUTCOME4 outcome status=reported value="2000-04" qualifier=approximate source=S
+person OUTCOME5 "[Person OUTCOME5]" symbol=diamond life=alive source=S
+pregnancy OUTCOME5 status=ectopic source=S
+gestation OUTCOME5 status=reported value=13 unit=weeks source=S
+date OUTCOME5 outcome status=reported value="2000-04" qualifier=approximate source=S
+person OUTCOME6 "[Person OUTCOME6]" symbol=circle source=S
+pregnancy OUTCOME6 status=unknown source=S
+gestation OUTCOME6 status=reported value=14 unit=weeks source=S
+date OUTCOME6 outcome status=reported value="2000-04" qualifier=approximate source=S

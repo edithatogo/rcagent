@@ -1,0 +1,29 @@
+pedigree-beta
+data synthetic
+id HISTORY
+title "[Original synthetic family] HISTORY"
+accTitle "Original synthetic pedigree: relationship-history"
+%% Original synthetic example; no patient information.
+source S "[Original synthetic source]"
+person A "[Person A]" symbol=square source=S
+evaluated A status=evaluated source=S
+reproductiveStatus A status=no-children source=S
+date A birth status=reported value="2000-02-29" source=S
+date A death status=unknown source=S
+age A status=reported value=19.5 unit=years qualifier=approximate source=S
+date A ageAsOf status=reported value="2019" source=S
+person B "[Person B]" symbol=circle source=S
+evaluated B status=not-evaluated source=S
+person C "[Person C]" symbol=diamond source=S
+person COUNT "[Person COUNT]" symbol=diamond source=S
+aggregate COUNT count=4 source=S
+person UNSPECIFIED "[Person UNSPECIFIED]" symbol=diamond source=S
+aggregate UNSPECIFIED count=n source=S
+union U A B certainty=reported source=S
+termination U status=divorced source=S
+date U termination status=reported value="2018" source=S
+reproductiveStatus U status=infertility source=S
+episode EP U "[Earlier relationship episode]" source=S
+date EP start status=reported value="2010" source=S
+date EP end status=reported value="2018" source=S
+parent ADOPTED A -> C kind=adoptive certainty=reported source=S

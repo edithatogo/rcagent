@@ -1,0 +1,229 @@
+{
+  "review_type": "narrow_final_claim_review",
+  "reviewer_role": "third-role boundary/evidence-adapter reviewer for sole integrator D",
+  "completed_at": "2027-01-02T09:09:27.694131+00:00",
+  "reviewed_base_head": "50e0cbdb1a0530d054480a71826d1701d2deb1af",
+  "source_identity": "Actual working-tree bytes; manuscript modified and three receiving files untracked at initial inspection. HEAD is context, not the identity of these draft bytes.",
+  "scope": [
+    "Manuscript adapter/release/disclosure/declarations paragraphs",
+    "receiving/adapter-reuse-decision.json",
+    "receiving/artifact-disclosure-maintenance.md",
+    "receiving/artifact-disclosure-maintenance.json"
+  ],
+  "correction_candidate_count": 2,
+  "correction_candidates": [
+    {
+      "id": "CLM-01",
+      "kind": "disclosure_inventory_completion",
+      "priority": "medium",
+      "summary": "Add the duplicated accessibility text to the SVG disclosure inventory while retaining the visible reading alternative.",
+      "targets": [
+        {
+          "file": "receiving/artifact-disclosure-maintenance.json",
+          "json_pointer": "/disclosure_inventory/0/hidden",
+          "before": [
+            "full supplied canonical source metadata"
+          ],
+          "proposed_after": [
+            "full supplied canonical source metadata",
+            "non-visual SVG title/description text, including the root description that duplicates the reading rows",
+            "per-element aria-label text"
+          ]
+        },
+        {
+          "file": "receiving/artifact-disclosure-maintenance.md",
+          "anchor": "SVG disclosure covers visible symbols/labels, the reading alternative and full canonical source in hidden metadata.",
+          "proposed_replacement": "SVG disclosure covers visible symbols/labels and the visible reading alternative, plus full canonical source metadata, the root SVG description (which duplicates the reading rows), and the retained title and per-element accessible-label text."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "packages/mermaid-clinical-diagrams/src/renderer.mjs",
+          "line_start": 194,
+          "line_end": 201,
+          "observation": "The root SVG links title/description through ARIA, and its description contains layout.readingRows."
+        },
+        {
+          "file": "packages/mermaid-clinical-diagrams/src/renderer.mjs",
+          "line_start": 265,
+          "line_end": 271,
+          "observation": "The reading alternative is also drawn as text, while canonical source is emitted in a separate pedigree-source-metadata desc element."
+        },
+        {
+          "file": "packages/mermaid-clinical-diagrams/src/renderer.mjs",
+          "line_start": 104,
+          "line_end": 106,
+          "observation": "Per-person aria-label text contains supplied label and other supplied attributes."
+        }
+      ],
+      "reason": "The machine inventory currently lists only canonical source metadata as hidden content, although the renderer preserves additional accessibility text outside that metadata element. The visible reading entry is correct and should remain.",
+      "scope": "Documentation correction only; no renderer, redaction feature, policy ownership or adapter change requested."
+    },
+    {
+      "id": "CLM-02",
+      "kind": "release_claim_precision",
+      "priority": "low",
+      "summary": "Name the implemented digest/no-overwrite checks without implying that platform-enforced release immutability has been verified.",
+      "targets": [
+        {
+          "file": "manuscript/Manuscript.md",
+          "anchor": "tag identity, immutable asset checks and installed-consumer tests.",
+          "proposed_replacement": "tag identity, recorded asset-digest and no-overwrite checks, and installed-consumer tests."
+        },
+        {
+          "file": "receiving/artifact-disclosure-maintenance.json",
+          "json_pointer": "/remaining_PM_D02/1",
+          "before": "Verify exact tag/source and immutable assets.",
+          "proposed_after": "Verify the exact tag/source and recorded asset digests; record platform-enforced immutability only if the repository/release locking state is separately observed."
+        }
+      ],
+      "evidence": [
+        {
+          "file": ".github/scripts/clinical-pedigree-release.mjs",
+          "line_start": 55,
+          "line_end": 81,
+          "observation": "Checks local size/hash, remote size/digest and tag/source identity."
+        },
+        {
+          "file": ".github/scripts/clinical-pedigree-release.mjs",
+          "line_start": 163,
+          "line_end": 168,
+          "observation": "Uploads only missing assets; no overwrite option is used."
+        },
+        {
+          "file": "packages/mermaid-clinical-diagrams/docs/distribution.md",
+          "line_start": 136,
+          "line_end": 141,
+          "observation": "Existing distribution policy reserves an immutability claim for observed repository/release locking state."
+        }
+      ],
+      "reason": "The current wording can conflate verified content identity and no-overwrite behavior with a platform locking property. The inspected helper does not establish that property, and the latest D observation is a draft with no assets. This is a wording correction, not a claim that the platform is necessarily mutable.",
+      "scope": "No new publication gate or workflow change. Keep the existing publication/download gates open and state the observed checks precisely."
+    }
+  ],
+  "attribution_correction": "See attribution-correction.json and attribution-correction.md; prior reviewer provenance label only.",
+  "no_additional_candidate_identified_in": [
+    "receiving/adapter-reuse-decision.json",
+    "Manuscript adapter paragraph",
+    "Manuscript Declarations"
+  ],
+  "limits": "No broader manuscript, scientific, hosted, release-state or adapter requalification. No independent live connector query by this reviewer.",
+  "adapter_tests_run": 0,
+  "shared_edits": false,
+  "source_postcheck": [
+    {
+      "file": "manuscript/Manuscript.md",
+      "reviewed_sha256": "e33c3af50443d4e288412d00f586f9177eceb7371e19e824719bb7fbbb799492",
+      "current_sha256": "e33c3af50443d4e288412d00f586f9177eceb7371e19e824719bb7fbbb799492",
+      "unchanged_since_snapshot": true
+    },
+    {
+      "file": "receiving/adapter-reuse-decision.json",
+      "reviewed_sha256": "98c1b627c620b9614f98d3536c48967dfd1828292c7c715700a2b187f3dae581",
+      "current_sha256": "98c1b627c620b9614f98d3536c48967dfd1828292c7c715700a2b187f3dae581",
+      "unchanged_since_snapshot": true
+    },
+    {
+      "file": "receiving/artifact-disclosure-maintenance.md",
+      "reviewed_sha256": "eb4ba63250bc2a42a0b8642e02eb63043b3733efef9dd7719897a5a29d50ab73",
+      "current_sha256": "eb4ba63250bc2a42a0b8642e02eb63043b3733efef9dd7719897a5a29d50ab73",
+      "unchanged_since_snapshot": true
+    },
+    {
+      "file": "receiving/artifact-disclosure-maintenance.json",
+      "reviewed_sha256": "487009e122484bfa909343f99082757eb31a38c95848b08409b0298b927444eb",
+      "current_sha256": "487009e122484bfa909343f99082757eb31a38c95848b08409b0298b927444eb",
+      "unchanged_since_snapshot": true
+    }
+  ],
+  "reviewed_sources": [
+    {
+      "relative_path": "manuscript/Manuscript.md",
+      "source_path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/manuscript/Manuscript.md",
+      "snapshot_path": "/home/agent/cm01-d/review-adapter-artifact/claim-review/inputs/manuscript/Manuscript.md",
+      "sha256": "e33c3af50443d4e288412d00f586f9177eceb7371e19e824719bb7fbbb799492",
+      "bytes": 49370,
+      "lines": 236
+    },
+    {
+      "relative_path": "receiving/adapter-reuse-decision.json",
+      "source_path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/adapter-reuse-decision.json",
+      "snapshot_path": "/home/agent/cm01-d/review-adapter-artifact/claim-review/inputs/receiving/adapter-reuse-decision.json",
+      "sha256": "98c1b627c620b9614f98d3536c48967dfd1828292c7c715700a2b187f3dae581",
+      "bytes": 1143,
+      "lines": 28
+    },
+    {
+      "relative_path": "receiving/artifact-disclosure-maintenance.md",
+      "source_path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/artifact-disclosure-maintenance.md",
+      "snapshot_path": "/home/agent/cm01-d/review-adapter-artifact/claim-review/inputs/receiving/artifact-disclosure-maintenance.md",
+      "sha256": "eb4ba63250bc2a42a0b8642e02eb63043b3733efef9dd7719897a5a29d50ab73",
+      "bytes": 3021,
+      "lines": 20
+    },
+    {
+      "relative_path": "receiving/artifact-disclosure-maintenance.json",
+      "source_path": "/home/agent/cm01-d/rcagent/conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/receiving/artifact-disclosure-maintenance.json",
+      "snapshot_path": "/home/agent/cm01-d/review-adapter-artifact/claim-review/inputs/receiving/artifact-disclosure-maintenance.json",
+      "sha256": "487009e122484bfa909343f99082757eb31a38c95848b08409b0298b927444eb",
+      "bytes": 5160,
+      "lines": 133
+    }
+  ],
+  "supporting_sources": [
+    {
+      "relative_path": "packages/mermaid-clinical-diagrams/src/renderer.mjs",
+      "source_path": "/home/agent/cm01-d/rcagent/packages/mermaid-clinical-diagrams/src/renderer.mjs",
+      "snapshot_path": "/home/agent/cm01-d/review-adapter-artifact/claim-review/inputs/support/packages/mermaid-clinical-diagrams/src/renderer.mjs",
+      "sha256": "66bfe65a03b01ffc8cb77bef21fb3e0460153cff0d6cf78b5e2c19439bcd9a9c",
+      "bytes": 22305,
+      "read_ranges": [
+        [
+          194,
+          202
+        ],
+        [
+          263,
+          272
+        ]
+      ],
+      "method": "read-only supporting source inspection; not execution"
+    },
+    {
+      "relative_path": ".github/scripts/clinical-pedigree-release.mjs",
+      "source_path": "/home/agent/cm01-d/rcagent/.github/scripts/clinical-pedigree-release.mjs",
+      "snapshot_path": "/home/agent/cm01-d/review-adapter-artifact/claim-review/inputs/support/.github/scripts/clinical-pedigree-release.mjs",
+      "sha256": "5883bbb53e293b0657d0e3555750d31bc1eeddaa3e9e78dffe5aa757d35d0087",
+      "bytes": 15515,
+      "read_ranges": [
+        [
+          53,
+          83
+        ],
+        [
+          139,
+          168
+        ],
+        [
+          179,
+          199
+        ]
+      ],
+      "method": "read-only supporting source inspection; not execution"
+    },
+    {
+      "relative_path": "packages/mermaid-clinical-diagrams/docs/distribution.md",
+      "source_path": "/home/agent/cm01-d/rcagent/packages/mermaid-clinical-diagrams/docs/distribution.md",
+      "snapshot_path": "/home/agent/cm01-d/review-adapter-artifact/claim-review/inputs/support/packages/mermaid-clinical-diagrams/docs/distribution.md",
+      "sha256": "570663f8d8b1d7bd4dbf29dfefc96a42d90cbf7e15c58e78c0a1870d0646bebb",
+      "bytes": 6832,
+      "read_ranges": [
+        [
+          130,
+          143
+        ]
+      ],
+      "method": "read-only supporting source inspection; not execution"
+    }
+  ]
+}

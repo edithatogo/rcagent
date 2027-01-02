@@ -1,0 +1,18 @@
+pedigree-beta
+data synthetic
+id ART
+title "[Original synthetic family] ART"
+accTitle "Original synthetic pedigree: assisted-reproduction"
+%% Original synthetic example; no patient information.
+source S "[Original synthetic source]"
+person SPERM "[Person SPERM]" symbol=diamond source=S
+person OOCYTE "[Person OOCYTE]" symbol=diamond source=S
+person CARRIER "[Person CARRIER]" symbol=diamond source=S
+person INTENDED "[Person INTENDED]" symbol=diamond source=S
+person CHILD "[Person CHILD]" symbol=diamond source=S
+parent SPERM_CHILD SPERM -> CHILD kind=genetic certainty=reported contribution=sperm donor=true role=paternal source=S
+parent OOCYTE_CHILD OOCYTE -> CHILD kind=genetic certainty=reported contribution=oocyte donor=false role=maternal source=S
+parent GESTATION CARRIER -> CHILD kind=gestational certainty=reported gestationalRole=carrier source=S
+parent INTENTION INTENDED -> CHILD kind=social certainty=reported source=S
+reproduction IVF "[Supplied IVF event]" method=ivf children=CHILD parentages=SPERM_CHILD,OOCYTE_CHILD,GESTATION source=S
+reproduction EVENT_ONLY "[Supplied event without parentage assertion]" method=unknown children=CHILD source=S

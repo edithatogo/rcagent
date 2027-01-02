@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "scope": "Consolidated manuscript claim-to-retained-evidence map; publication and receiving outcomes belong to live release receipts.",
   "claims": [
     {
@@ -42,7 +42,7 @@
     },
     {
       "id": "C03",
-      "title": "Complete integrated local suite",
+      "title": "Retained complete suite on its experimental source",
       "result": "625/625; coverage 99.82/97.61/99.17; floors 90/85/95 unchanged",
       "inputRevision": "production 5b1849dd56059c9b2ac2d155174824d413445c43; oracle 9c212b546e4b615f462122a3b1907069e2c39d0d; execution e2a02d840ecc3907ac6f3e562a0ceb34902e48d1",
       "artifacts": [
@@ -62,7 +62,7 @@
           "sha256": "81102b15c83ebb4b846c6bce72116a28df666db749f04d2d5464619df2dab723"
         }
       ],
-      "limits": "Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain."
+      "limits": "Serial execution retains all 17 files and child deadlines; failed/interrupted attempts remain. Does not qualify later declaration/browser changes or the complete PM-T01 feature/stress matrix."
     },
     {
       "id": "C04",
@@ -86,7 +86,7 @@
     {
       "id": "C05",
       "title": "Original cross-tool experiment",
-      "result": "12 synthetic families, 5\u201313 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12",
+      "result": "12 synthetic case templates (13 family-ID instances), 5–13 persons; plugin 12/12,pypedigree 12/12,ped_draw 8/12",
       "inputRevision": "plugin 420e989666e28370d2a694aef4072bb82345a821; pinned comparators",
       "artifacts": [
         {
@@ -176,7 +176,7 @@
     },
     {
       "id": "C09",
-      "title": "Frozen blinded machine reading",
+      "title": "Frozen machine reading with unresolved role/admission acceptance",
       "result": "78/78 correct; 0/51 critical misreads; 26/26 per condition; 24 all-correct family-condition cells",
       "inputRevision": "source 5b1849dd56059c9b2ac2d155174824d413445c43; asset freeze 37b6eb8e480ed489e6a65e0ee0a48db604e86001; primary 2a28bb91794793f5cc0214f08f0e924023047d7a",
       "artifacts": [
@@ -209,9 +209,14 @@
           "path": "experiments/evidence/e5-reading-v2/analysis/reproduction-receipt.json",
           "bytes": 3671,
           "sha256": "8ae2bd6ebece0d28b54394d041cf6ae71b2994596ba1b0a41cc231aaf06cacb3"
+        },
+        {
+          "path": "receiving/reviews/experiments/new-verification/e5-parity.json",
+          "bytes": 93853,
+          "sha256": "fa9d81f8031391713c924396b201b605eefbb8177573cb9c6002655bd54507b0"
         }
       ],
-      "limits": "Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim."
+      "limits": "Three correlated fresh GPT-6 Astra Pro-labelled sessions; model revision/temperature/reasoning unknown; confidence all null. 16 image attestations, no independently exported tool trace. No human usability or equivalence claim. Distinct adjudicator identity and three blinded scoring-agent outputs are not established. Accepted CM01.9/10, execution-slot and complete cross-corpus exclusion references remain missing. Scores do not close CM01.12."
     },
     {
       "id": "C10",
@@ -292,7 +297,7 @@
           "sha256": "0de7a4a47fb330fc64a33be65868a5c5590fc86b319f569b7fe54f8dacbce0f5"
         }
       ],
-      "limits": "Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained."
+      "limits": "Artifact validity is not scientific or clinical acceptance; old producer-pin refusal and partial timeout streams retained. Six verification records are not completion of 30 requirements. Historical producer pin remains unchanged; current producer is a separate adapter boundary."
     },
     {
       "id": "C14",
@@ -317,6 +322,149 @@
         }
       ],
       "limits": "Source-linked bounded inventory, not exhaustive literature review. Only 2 visual comparators and 1 numerical reference executed. Code and dataset rights are distinct."
+    },
+    {
+      "id": "C15",
+      "title": "Separate B standards/interchange development qualification",
+      "result": "14 source rules; 521 full-suite passes; 44 combined groups; full production types retain 685 baseline diagnostics; 7/7 numerical families, 221 cells, 1189 transmissions, maximum error 0 at 1e-12",
+      "inputRevision": "qualified local 4f3fce928d781fa1d149ade8c2517d48353d1e0e; published equivalent e731a602942d7492257b2ba53e61a9fa41a38a8d; evidence 0222376fac1cb635f79a106e873492996002213a",
+      "artifacts": [
+        {
+          "path": "evidence/cm01-b-standards-interchange/final-report.md",
+          "bytes": 10939,
+          "sha256": "ad5b7599dc8914d2c9de3684698cade69ea3695de80aeb9f9b725f65e72a130c"
+        },
+        {
+          "path": "receiving/b-e4-receipt-verification.json",
+          "bytes": 26239,
+          "sha256": "7e683f9fc8a79a6724e1d71a90da0dafd31b75b64359cd51a55fa0d4b0d07e4b"
+        }
+      ],
+      "limits": "Development evidence, not held-out evaluation or compatible combined A/B qualification. Do not add 12 and 14 overlapping profile rules or pool the two numerical routes."
+    },
+    {
+      "id": "C16",
+      "title": "Expanded comparator preparation",
+      "result": "54 fictional PED assets; 52 contents; 24 topology groups; 30 slots/90 attempts planned; 260 capability cells; zero admitted holdouts; expanded execution not_run",
+      "inputRevision": "638fa439b3e2af54dd68bda87558e9ecea2af436",
+      "artifacts": [
+        {
+          "path": "../../../../evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md",
+          "bytes": 12054,
+          "sha256": "e97b54b5120eca74584aa9b4d28eee3f097ed3b3d858c9d2affd3ececee06b7f"
+        }
+      ],
+      "repositoryEvidencePath": "evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md",
+      "limits": "Preparation is separate from the original executed E3 study; no new comparison outcome is imputed.",
+      "repositoryEvidence": {
+        "path": "evaluation/pedigree/comparators/preparation-20270102/CM01-C-handoff-report.md",
+        "bytes": 12054,
+        "sha256": "e97b54b5120eca74584aa9b4d28eee3f097ed3b3d858c9d2affd3ececee06b7f"
+      }
+    },
+    {
+      "id": "C17",
+      "title": "Fresh A receiving-source local qualification",
+      "result": "631 tests; both strict type checks; nine installed-package expected outcomes; 18 exports; source parity 93/93",
+      "inputRevision": "7495672192d0c0c5fea158e988b7a18858b330bf",
+      "artifacts": [
+        {
+          "path": "receiving/a-current-source-qualification/summary.json",
+          "bytes": 6330,
+          "sha256": "05b04d19f38612d91feaa6e11d01620c1ce91a470df23f5fefe885eaa43d95cd"
+        },
+        {
+          "path": "receiving/a-current-source-qualification/source-parity.json",
+          "bytes": 21282,
+          "sha256": "2d36164d5d66d9c063460d0e1f98bf839dba8c3ae0b63d830336efd802a247f3"
+        }
+      ],
+      "limits": "Hosted gates queued; local archive is not a public download. Failed install/cache attempts retained."
+    },
+    {
+      "id": "C18",
+      "title": "Fresh evidence-integrity and canonical-envelope verification",
+      "result": "3490 matching evidence checks; 221 adapter entries; both canonical verifications exit 0; historical 0.3.2 local assets rehashed",
+      "inputRevision": "Original evidence 08ba6a0648cd60f0b0b126b30b7183be92c7b266; D preservation 50e0cbdb1a0530d054480a71826d1701d2deb1af; canonical producer c977621e6246766c6d4c2d4f30b1fc3088dd8fb7",
+      "artifacts": [
+        {
+          "path": "receiving/reviews/experiments/new-verification/hash-summary.json",
+          "bytes": 12546,
+          "sha256": "50da13318c144b0792a27197992fa149ed4c312967d472dabb4725f902d90936"
+        },
+        {
+          "path": "receiving/reviews/adapter/review-results.json",
+          "bytes": 23251,
+          "sha256": "60687c55780709a1336d9914caa9b984ae298cf8e6903eb364cab97663889ddf"
+        }
+      ],
+      "limits": "Read-time local integrity, not atomic snapshot, producer authentication, durable retention, scientific approval or actual public-download qualification."
+    },
+    {
+      "id": "C19",
+      "title": "Incoming compatible A/B candidate qualification",
+      "result": "664 tests; strict types; 32 exports; nine installed outcomes; unchanged seven-family/221-cell E4 replay; D 102 source/127 artifact/89 archive binding checks",
+      "inputRevision": "da2760e8381bcb409c442703941c242c178e1768; qualification c1293567f892f92efb4ebe8780d09771c0a41a7f",
+      "artifacts": [
+        {
+          "path": "continuation-20270102/current-qualification/qualification-summary.json",
+          "bytes": 3383,
+          "sha256": "8be4eef9354dd1b57d6a1b21ec9933b6df12e6660e0835642e8933bb0774c54e"
+        },
+        {
+          "path": "receiving/incoming-pr397-audit.json",
+          "bytes": 155204,
+          "sha256": "a8db750baa436d36e235c17459991131f7c582d71a4dca0655d4ad870e50f969"
+        },
+        {
+          "path": "continuation-20270102/current-qualification/integration-review-closure.json",
+          "bytes": 1631,
+          "sha256": "5c0246b2a5d9f172e359470d11ebd66667b9a0663bdb3f6b71d2f036a1203f3c"
+        },
+        {
+          "path": "receiving/incoming-pr397-followup.json",
+          "bytes": 16240,
+          "sha256": "1c5901f0f9e0d93bf0d58b0b2355539115ba41be26ee09b0530934989d793e1c"
+        }
+      ],
+      "limits": "Not merged. Observed incoming tree omits 153 C paths; source preservation/current-head and broad study gates remain open. Replayed development families are not a new cohort."
+    },
+    {
+      "id": "C20",
+      "title": "Historical beta actual public distribution",
+      "result": "Published 0.3.2 prerelease, three matching API asset digests, workflow 53272847839 completed successfully including public-download installed consumer; independent anonymous-download audit and nine consumer outcomes passed; D verified 155 retained bindings",
+      "inputRevision": "source 4531d71676ba3725297b7332cdabbc31e09f7857; automation 4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
+      "artifacts": [
+        {
+          "path": "receiving/live-release-20270102.json",
+          "bytes": 7395,
+          "sha256": "798f742ef3a33a77fe2e5837248bbd96913a354c66beb1beff91bdf38396e675"
+        },
+        {
+          "path": "continuation-20270102/public-beta-verification/POSTPUBLICATION_AUDIT.json",
+          "bytes": 9118,
+          "sha256": "750a1bc12a53121eebd3162406af9a9e2599b9a464cd3763d4148b03a5e68d59"
+        },
+        {
+          "path": "continuation-20270102/public-beta-verification/CM01_Public_Beta_Independent_Verification_2027-01-02.zip",
+          "bytes": 570778,
+          "sha256": "7678aa8e6cf1aae2407b0899483feff84f707e8b423b56af57d6e7c4c8f1f357"
+        },
+        {
+          "path": "receiving/public-beta-receipt-verification.json",
+          "bytes": 38972,
+          "sha256": "eb0f89c39645c8da6f513c6641d92b9b057dd17e8855fc0270f9dd4380c79107"
+        }
+      ],
+      "limits": "D audited the separately executed download/consumer evidence and retained both cache failures. Platform immutable=false; later candidate, npm, submission and clinical states remain separate."
     }
-  ]
+  ],
+  "receivingAmendment": {
+    "date": "2027-01-02",
+    "timezone": "Australia/Brisbane",
+    "original_preserved_commit": "50e0cbdb1a0530d054480a71826d1701d2deb1af",
+    "one_publication": true,
+    "full_programme_acceptance": false,
+    "late_candidate_and_release_reconciled": true
+  }
 }

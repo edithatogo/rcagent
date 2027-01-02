@@ -1,0 +1,312 @@
+{
+  "contract_id": "clinical-pedigree-contract-v0",
+  "version": "0.3.0",
+  "programme_leaf": "CM01",
+  "created_on": "2026-12-31",
+  "date_basis": "Australia/Brisbane",
+  "input_format": [
+    "pedigree-beta text",
+    "canonical JSON",
+    "explicit PLINK .fam profile",
+    "Phenopackets v2 Pedigree component"
+  ],
+  "schema_path": "schema/pedigree.schema.json",
+  "validator_path": "src/pedigree.mjs",
+  "test_path": "test/contract.test.mjs",
+  "fixture_manifest_path": "test/fixtures/expectations.json",
+  "notation_profile": {
+    "id": "nsgc-pedigree-2008-2022-2025corr",
+    "id_authority": "project-owned identifier; not an NSGC identifier",
+    "issuing_body": "National Society of Genetic Counselors",
+    "references": [
+      {
+        "id": "nsgc-pedigree-2008",
+        "year": 2008,
+        "doi": "10.1007/s10897-008-9169-9",
+        "url": "https://doi.org/10.1007/s10897-008-9169-9"
+      },
+      {
+        "id": "nsgc-pedigree-2022",
+        "year": 2022,
+        "doi": "10.1002/jgc4.1621",
+        "url": "https://doi.org/10.1002/jgc4.1621"
+      },
+      {
+        "id": "nsgc-pedigree-correction-2025",
+        "published_on": "2025-03-21",
+        "doi": "10.1002/jgc4.2020",
+        "url": "https://doi.org/10.1002/jgc4.2020"
+      }
+    ],
+    "scope": "Versioned implementation of source-defined pedigree symbols and typed relationships, with documented project extensions for foster/social relationships, temporal episodes and alternative hypotheses. Display symbols, supplied identity observations and clinical findings remain separate.",
+    "rights_handling": "Links only. No source figures or adapted source figures are included. All examples are original synthetic records.",
+    "conformance_status": "independent_source_review_passed_for_declared_profile"
+  },
+  "capabilities": {
+    "bounded_domain_validation": "implemented",
+    "synthetic_fixtures": "implemented",
+    "mermaid_text_grammar": "implemented",
+    "layout": "implemented",
+    "renderer": "implemented",
+    "mermaid_registration": "implemented",
+    "clinical_calculation": "not_implemented",
+    "clinical_qualification": "not_qualified",
+    "release": "not_published_to_npm",
+    "accessible_reading_alternative": "implemented",
+    "multiple_births": "implemented",
+    "typed_social_and_reproductive_relationships": "implemented",
+    "pregnancy_outcomes": "implemented",
+    "condition_partitions_and_molecular_annotations": "implemented",
+    "dates_ages_and_relationship_episodes": "implemented",
+    "alternative_parentage_hypotheses": "implemented",
+    "canonical_json_roundtrip": "implemented",
+    "reduced_interchange_with_explicit_loss_report": "implemented",
+    "clinical_host_admission_interface": "implemented_default_denied",
+    "actual_clinical_data_use": "not_authorised_by_software",
+    "standards_profile_qualification": "independent_agent_source_review_passed"
+  },
+  "deferred": [
+    "inheritance, kinship, risk and diagnostic calculations",
+    "automatic EHR retrieval or storage",
+    "full genotype-bearing PLINK PED/MAP and full Phenopacket exchange",
+    "frozen embryo storage notation (no source-defined symbol)",
+    "public registry release and clinical or operational deployment"
+  ],
+  "supported_schema_versions": [
+    "0.1.0",
+    "0.2.0",
+    "0.3.0"
+  ],
+  "parser_path": "src/parser.mjs",
+  "layout_path": "src/layout.mjs",
+  "renderer_path": "src/renderer.mjs",
+  "registration_path": "src/integration.mjs",
+  "runtime": {
+    "mermaid": "13.0.0",
+    "core": "13.0.0",
+    "integration": "native_stateless_DiagramPlugin",
+    "output": "checked_SvgWriter",
+    "dom_required": false,
+    "qualification": "exact-source native Node/SVG checks plus separately required hosted-browser evidence"
+  },
+  "updated_on": "2027-01-02",
+  "interchange": {
+    "canonical": "lossless for admitted documents within the emitted UTF-8 byte bound",
+    "reduced": [
+      "plink-fam",
+      "phenopackets-v2"
+    ],
+    "loss_policy": "field-specific report; explicit allowLoss:true required",
+    "sex_mapping": "explicit supplied mapping; never inferred from shape or gender",
+    "parent_mapping": "explicit reported genetic paternal/maternal role or checked caller mapping; no union inference"
+  },
+  "admission": {
+    "default": "synthetic only; declaration is not anonymisation",
+    "clinical": "schema 0.3 with supplied-record sources and explicit per-operation synchronous host policy",
+    "authority": "calling host retains clinical/data/disclosure decisions",
+    "network": "package performs no source retrieval or clinical network calls",
+    "svg_metadata": "complete canonical source retained; same admission applies to visible text, metadata and reading alternatives"
+  },
+  "interchange_path": "src/interchange.mjs",
+  "admission_path": "src/admission.mjs",
+  "implementation_version": "0.4.0",
+  "acceptance": {
+    "revision": 2,
+    "test_path": "test/contract.test.mjs",
+    "command": "npm run test:contracts",
+    "requirements": [
+      {
+        "id": "PED-CONTRACT-001",
+        "verification_kind": "declaration_guard",
+        "capabilities": [
+          "clinical_calculation",
+          "clinical_qualification",
+          "release",
+          "actual_clinical_data_use",
+          "standards_profile_qualification"
+        ],
+        "guarantee": "The declared package, schema, public interface and qualification boundaries remain explicit and internally consistent.",
+        "positive": "Bind the package and lockfile implementation version, supported schema versions, runtime, public exports, source paths and independent capability states.",
+        "negative": "Reject missing, duplicate, unbound or misassigned requirements and capabilities, changed authority claims, incompatible versions and invalid paths."
+      },
+      {
+        "id": "PED-MODEL-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "bounded_domain_validation",
+          "synthetic_fixtures"
+        ],
+        "guarantee": "Supported synthetic documents are validated without source mutation; invalid references and ancestry are rejected.",
+        "positive": "Admit independently specified canonical fixtures under their declared 0.1, 0.2 and 0.3 field contracts.",
+        "negative": "Reject a directed ancestry cycle, an unknown reference and 0.3-only fields supplied under a legacy schema version."
+      },
+      {
+        "id": "PED-GRAMMAR-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "mermaid_text_grammar"
+        ],
+        "guarantee": "Production pedigree-beta text creates the stated canonical records and rejects unsupported syntax.",
+        "positive": "Parse actual text through the public package API and compare independently specified source records.",
+        "negative": "Reject unsupported declarations with a syntax diagnostic."
+      },
+      {
+        "id": "PED-LAYOUT-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "layout"
+        ],
+        "guarantee": "Layout preserves record identities and finite geometry with explicit family relationships.",
+        "positive": "Check independently specified parent-child placement and identity preservation.",
+        "negative": "Reject an invalid model before producing geometry."
+      },
+      {
+        "id": "PED-SVG-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "renderer",
+          "accessible_reading_alternative"
+        ],
+        "guarantee": "SVG retains complete canonical metadata and readable supplied observations.",
+        "positive": "Render through the public package API and verify exact source metadata and human-readable observations.",
+        "negative": "Reject invalid models and unsupported themes."
+      },
+      {
+        "id": "PED-NATIVE-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "mermaid_registration"
+        ],
+        "guarantee": "Native Mermaid 13 registration uses isolated stateless prepare results and recovers after invalid input.",
+        "positive": "Register, detect and render with the actual pinned Mermaid runtime and compare independent documents.",
+        "negative": "Reject invalid source without contaminating the next preparation or render."
+      },
+      {
+        "id": "PED-BIRTH-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "multiple_births"
+        ],
+        "guarantee": "Multiple-birth geometry displays only supplied zygosity and monozygotic subgroups.",
+        "positive": "Check explicit monozygotic and mixed-subgroup joining connectors without inferring dizygotic or unknown zygosity.",
+        "negative": "Reject an invalid subgroup membership."
+      },
+      {
+        "id": "PED-PARENTAGE-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "typed_social_and_reproductive_relationships"
+        ],
+        "guarantee": "Genetic, adoptive, foster, social and gestational relationships retain their explicit types and reproductive roles.",
+        "positive": "Check typed adoption, foster and assisted-reproduction relationships and supplied donor/carrier markings.",
+        "negative": "Reject a relationship that references an unknown source person."
+      },
+      {
+        "id": "PED-PREGNANCY-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "pregnancy_outcomes"
+        ],
+        "guarantee": "Pregnancy outcomes use their declared geometry without inferring death or another outcome.",
+        "positive": "Check unslashed spontaneous loss, slashed termination and explicit ectopic notation with no inferred deceased status.",
+        "negative": "Reject an unsupported reproductive outcome."
+      },
+      {
+        "id": "PED-FINDINGS-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "condition_partitions_and_molecular_annotations"
+        ],
+        "guarantee": "Selected condition partitions and molecular annotations preserve supplied values separately.",
+        "positive": "Check selected conditions and literal molecular-result strings in rendered output.",
+        "negative": "Reject a fifth selected condition and an unknown condition reference."
+      },
+      {
+        "id": "PED-HISTORY-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "dates_ages_and_relationship_episodes"
+        ],
+        "guarantee": "Dates, ages and relationship episodes preserve supplied precision and provenance without calculating ages.",
+        "positive": "Check reported and unknown age observations, assessment dates, source references and temporal episodes.",
+        "negative": "Reject impossible calendar dates and reversed episode intervals."
+      },
+      {
+        "id": "PED-HYPOTHESES-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "alternative_parentage_hypotheses"
+        ],
+        "guarantee": "Alternative parentage hypotheses retain separate visible candidate identities.",
+        "positive": "Check independently labelled candidate relationships without merging them into established ancestry.",
+        "negative": "Reject a missing hypothesis reference and invalid ancestry within a candidate scenario."
+      },
+      {
+        "id": "PED-JSON-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "canonical_json_roundtrip"
+        ],
+        "guarantee": "Canonical JSON round trips preserve every admitted field within the declared UTF-8 byte bound.",
+        "positive": "Serialize and deserialize an expanded canonical fixture with exact value equality.",
+        "negative": "Reject malformed JSON and oversized UTF-8 input."
+      },
+      {
+        "id": "PED-REDUCED-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "reduced_interchange_with_explicit_loss_report"
+        ],
+        "guarantee": "Reduced formats use explicit sex and parent-role mappings with field-specific loss receipts, including supplied empty collections.",
+        "positive": "Verify PLINK FAM and Phenopackets Pedigree encodings, import mappings and exact empty-container loss paths.",
+        "negative": "Refuse unacknowledged losses and conflicting parent roles; do not invent losses for absent fields."
+      },
+      {
+        "id": "PED-ADMISSION-001",
+        "verification_kind": "behavior",
+        "capabilities": [
+          "clinical_host_admission_interface"
+        ],
+        "guarantee": "Clinical input is denied by default and requires an operation-specific synchronous host decision returning literal true.",
+        "positive": "Check explicit host approval with preserved source classification and no input mutation.",
+        "negative": "Reject missing, denied and asynchronous approval and prevent parse-only permission from authorising render or export."
+      }
+    ],
+    "execution_boundaries": {
+      "node": "dedicated contract suite",
+      "browser": "separate existing hosted qualification",
+      "standards": "separate source review",
+      "clinical": "not established by software tests"
+    },
+    "required_gates": [
+      "npm run test:coverage",
+      "npm run check:types",
+      "npm run check:implementation",
+      "npm run render:examples",
+      "npm run test:browser"
+    ]
+  },
+  "assurance_profiles": [
+    {
+      "id": "clinical-pedigree-distribution-v1",
+      "contract_path": "distribution-contract.json",
+      "test_path": "test/packaged-consumer.test.mjs",
+      "command": "npm run test:package",
+      "claim": "installed tarball qualification; external publication is separately evidenced"
+    },
+    {
+      "id": "pedigree-interpretation-review-v1",
+      "contract_path": "qualification/interpretation-contract.json",
+      "test_path": "test/interpretation-review.test.mjs",
+      "command": "npm run review:prepare",
+      "claim": "synthetic review preparation; no human clinical observations or deployment authority"
+    },
+    {
+      "id": "pedigree-source-and-analysis-v1",
+      "contract_path": "qualification/notation-profile-v1.json",
+      "test_path": "test/public-profiles.test.mjs",
+      "command": "npm run test:profiles",
+      "claim": "bounded source diagnostics and assumed analytical rows; no full rendered nomenclature or numerical calculation"
+    }
+  ]
+}

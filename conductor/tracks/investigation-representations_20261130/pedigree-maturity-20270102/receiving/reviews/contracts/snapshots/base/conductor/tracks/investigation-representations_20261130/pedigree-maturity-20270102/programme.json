@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "programme_id": "pedigree-maturity-20270102",
+  "track_id": "investigation-representations_20261130",
+  "parent_leaf": "CM01",
+  "date": "2027-01-02",
+  "timezone": "Australia/Brisbane",
+  "canonical_issue": "https://github.com/edithatogo/rcagent/issues/162",
+  "status": "registered_plan_runtime_and_studies_pending",
+  "inspected_baseline": {
+    "repository": "edithatogo/rcagent",
+    "branch": "master",
+    "commit": "5acd825ce8f3bd702ac6377c339f01e5023e13fd",
+    "audited_package_commit": "4531d71676ba3725297b7332cdabbc31e09f7857",
+    "package_files_blob_equal": 81,
+    "independent_concurrent_pr": 383
+  },
+  "owner_constraints": {
+    "single_publication": true,
+    "complete_all_experiments": true,
+    "additional_human_participants": 0,
+    "owner_role": "developer_review_not_a_recruited_performance_cohort",
+    "agent_review": true,
+    "new_ethics_application": "not_a_work_item_design_excludes_human_participant_research",
+    "real_patient_or_real_public_family_data": false,
+    "new_provider_or_spending": false,
+    "publication_submission": "separate_external_action_after_evidence_and_manuscript"
+  },
+  "work_in_progress": {
+    "integration_lanes": 1,
+    "implementation_lanes_maximum": 2,
+    "additional_research_review_agents": "non-overlapping_read_only_or_documentation",
+    "shared_schema_contract_workflow_owner": "integrator"
+  },
+  "contracts": {
+    "requirements": "requirements.json",
+    "standards": "standards-registry.json",
+    "tools": "tools-registry.json",
+    "datasets": "datasets-registry.json",
+    "protocol": "protocol.md",
+    "reuse": "reuse-and-journal.md",
+    "prompts": "parallel-prompts.md",
+    "audit": "audit-findings.json"
+  },
+  "studies": [
+    {
+      "id": "E1",
+      "status": "planned",
+      "primary_result": null,
+      "execution": "not_run_by_registration",
+      "protocol": "protocol.md"
+    },
+    {
+      "id": "E2",
+      "status": "planned",
+      "primary_result": null,
+      "execution": "not_run_by_registration",
+      "protocol": "protocol.md"
+    },
+    {
+      "id": "E3",
+      "status": "planned",
+      "primary_result": null,
+      "execution": "not_run_by_registration",
+      "protocol": "protocol.md"
+    },
+    {
+      "id": "E4",
+      "status": "planned",
+      "primary_result": null,
+      "execution": "not_run_by_registration",
+      "protocol": "protocol.md"
+    },
+    {
+      "id": "E5",
+      "status": "planned",
+      "primary_result": null,
+      "execution": "not_run_by_registration",
+      "protocol": "protocol.md"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "CM01.7",
+      "title": "Native Mermaid behavioural hardening",
+      "lane": "implementation-A",
+      "wave": 1,
+      "depends_on": [],
+      "owns": [
+        "packages/mermaid-clinical-diagrams/src/integration.mjs",
+        "packages/mermaid-clinical-diagrams/src/layout.mjs",
+        "packages/mermaid-clinical-diagrams/src/renderer.mjs",
+        "packages/mermaid-clinical-diagrams/test/integration.test.mjs",
+        "packages/mermaid-clinical-diagrams/test/layout.test.mjs"
+      ],
+      "shared_changes": "Integrator receives package/lock/type configuration and workflow changes.",
+      "acceptance": "Audited measurement/prefix/frontmatter/presentation regressions fail on baseline and pass after repair; implementation types, existing contracts/coverage/package and hosted gates pass.",
+      "evidence": [
+        "native-public-api-regressions",
+        "implementation-type-report",
+        "hosted-source-receipt"
+      ],
+      "status": "planned",
+      "execution": "not_run_by_registration",
+      "requirements": [
+        "PM-N01",
+        "PM-N02",
+        "PM-N03",
+        "PM-N04",
+        "PM-N05"
+      ]
+    },
+    {
+      "id": "CM01.8",
+      "title": "Atomic notation and conformance profiles",
+      "lane": "implementation-B",
+      "wave": 1,
+      "depends_on": [],
+      "owns": [
+        "packages/mermaid-clinical-diagrams/src/conformance.mjs (new)",
+        "packages/mermaid-clinical-diagrams/test/conformance.test.mjs (new)",
+        "packages/mermaid-clinical-diagrams/docs/symbol-profile.md"
+      ],
+      "shared_changes": "Integrator owns canonical schema, src/pedigree.mjs, public exports, existing contract.json and source registry updates.",
+      "acceptance": "Versioned source-to-rule map and independent positive/negative cases; nondestructive diagnostics; explicit unsupported/ambiguous states; no inferred identity/condition.",
+      "evidence": [
+        "source-clause-map",
+        "profile-case-manifest",
+        "notation-results",
+        "agent-source-review"
+      ],
+      "status": "planned",
+      "execution": "not_run_by_registration",
+      "requirements": [
+        "PM-C01",
+        "PM-C02",
+        "PM-C03",
+        "PM-C04",
+        "PM-C05"
+      ]
+    },
+    {
+      "id": "CM01.9",
+      "title": "Generated, mutation, presentation and performance qualification",
+      "lane": "implementation-A",
+      "wave": 2,
+      "depends_on": [
+        "CM01.7",
+        "CM01.8"
+      ],
+      "owns": [
+        "packages/mermaid-clinical-diagrams/test/generated/ (new)",
+        "packages/mermaid-clinical-diagrams/test/mutation/ (new)",
+        "packages/mermaid-clinical-diagrams/test/browser/"
+      ],
+      "shared_changes": "Integrator receives dependency, script and hosted workflow changes.",
+      "acceptance": "Seeded held-out/stress cases, full mutation denominator, retained survivors/minimized failures, actual declared host matrix and measured resource budgets; no universal-completeness claim.",
+      "evidence": [
+        "E2-run-manifest",
+        "mutation-report",
+        "generated-case-results",
+        "host-resource-receipts"
+      ],
+      "status": "planned",
+      "execution": "not_run_by_registration",
+      "requirements": [
+        "PM-T01",
+        "PM-T02",
+        "PM-T03",
+        "PM-T04"
+      ]
+    },
+    {
+      "id": "CM01.10",
+      "title": "Explicit-loss interchange and quantitative analytical projections",
+      "lane": "implementation-B",
+      "wave": 2,
+      "depends_on": [
+        "CM01.8"
+      ],
+      "owns": [
+        "packages/mermaid-clinical-diagrams/src/interchange.mjs",
+        "packages/mermaid-clinical-diagrams/src/analysis.mjs (proposed thin adapter)",
+        "packages/mermaid-clinical-diagrams/test/interchange.test.mjs",
+        "packages/mermaid-clinical-diagrams/test/analysis.test.mjs (new)",
+        "packages/mermaid-clinical-diagrams/docs/interchange-and-admission.md"
+      ],
+      "shared_changes": "Integrator owns schema/exports and selects existing numerical engine before new algorithm work.",
+      "acceptance": "Preserve existing FAM/Phenopackets support; exact proposed-profile states, GEDCOM ambiguity rejection, independent numerical oracles and known-truth synthetic genomic pipeline example; inverse limits explicit.",
+      "evidence": [
+        "E4-run-manifest",
+        "conversion-loss-matrix",
+        "numerical-oracle-results",
+        "analytical-assumptions"
+      ],
+      "status": "planned",
+      "execution": "not_run_by_registration",
+      "requirements": [
+        "PM-I01",
+        "PM-I02",
+        "PM-I03",
+        "PM-I04",
+        "PM-A01",
+        "PM-A02",
+        "PM-A03",
+        "PM-A04"
+      ]
+    },
+    {
+      "id": "CM01.11",
+      "title": "Rights-qualified corpus and comparative FOSS experiments",
+      "lane": "research-then-implementation-B",
+      "wave": 3,
+      "depends_on": [
+        "CM01.9",
+        "CM01.10"
+      ],
+      "preparation_dependencies": [],
+      "owns": [
+        "packages/mermaid-clinical-diagrams/qualification/comparison/ (new)",
+        "evaluation/pedigree/comparators/ (new)"
+      ],
+      "shared_changes": "Read-only sources/licences and documentation can proceed in wave 1; executable harness takes a released implementation slot.",
+      "acceptance": "Pinned comparators and admissible synthetic cases, family-level split, common-task/full-capability denominators, all outcomes/losses; generated references not mislabelled clinical gold.",
+      "evidence": [
+        "E3-run-manifest",
+        "licence-notices",
+        "corpus-freeze",
+        "paired-comparator-results"
+      ],
+      "status": "planned",
+      "execution": "not_run_by_registration",
+      "requirements": [
+        "PM-B01",
+        "PM-B02"
+      ]
+    },
+    {
+      "id": "CM01.12",
+      "title": "Blinded agent interpretation with explicit modality and provenance",
+      "lane": "implementation-A",
+      "wave": 3,
+      "depends_on": [
+        "CM01.9",
+        "CM01.10"
+      ],
+      "owns": [
+        "packages/mermaid-clinical-diagrams/qualification/agent-interpretation/ (new)",
+        "evaluation/pedigree/agent-interpretation/ (new)"
+      ],
+      "shared_changes": "Integrator approves compatible existing evidence-envelope/Align adapter; no new paid provider or fabricated model identity.",
+      "acceptance": "Frozen eligible model/representation tuples, withheld answers, all planned slots and abstentions, independent semantic truth and separate agent scoring/adjudication; owner QA outside human performance endpoints.",
+      "evidence": [
+        "E5-admission-and-freeze",
+        "raw-agent-outcomes",
+        "blind-scores",
+        "adjudication",
+        "cluster-aware-analysis"
+      ],
+      "status": "planned",
+      "execution": "not_run_by_registration",
+      "requirements": [
+        "PM-R01",
+        "PM-R02"
+      ]
+    },
+    {
+      "id": "CM01.13",
+      "title": "Single integrated scientific report and publication-ready package",
+      "lane": "integration",
+      "wave": 4,
+      "depends_on": [
+        "CM01.9",
+        "CM01.10",
+        "CM01.11",
+        "CM01.12"
+      ],
+      "owns": [
+        "conductor/tracks/investigation-representations_20261130/pedigree-maturity-20270102/",
+        "evaluation/pedigree/publication/ (new)"
+      ],
+      "shared_changes": "Integrator reconciles E1–E5, source/rights status and manuscript policy without overwriting historical evidence.",
+      "acceptance": "All five experiments actually attempted and fully accounted; one manuscript/supplement from frozen evidence, negative results preserved, no human/community benefit claims; journal requirements checked before submission.",
+      "evidence": [
+        "E1-E5-integrated-report",
+        "reproducibility-pack",
+        "manuscript",
+        "claim-evidence-map"
+      ],
+      "status": "planned",
+      "execution": "not_run_by_registration",
+      "requirements": [
+        "PM-R03",
+        "PM-R04"
+      ]
+    },
+    {
+      "id": "CM01.14",
+      "title": "Public artifact, disclosure policy and maintenance receiving",
+      "lane": "integration",
+      "wave": 4,
+      "depends_on": [
+        "CM01.9",
+        "CM01.10"
+      ],
+      "owns": [
+        "packages/mermaid-clinical-diagrams/docs/distribution.md",
+        "packages/mermaid-clinical-diagrams/docs/maintenance.md (new)",
+        "conductor/tracks/investigation-representations_20261130/"
+      ],
+      "shared_changes": "Preserve existing release authority and protected receiving; upstream acceptance and registry publication remain separately verified.",
+      "acceptance": "Exact published downloaded artifact installs and passes its intended consumer tests; disclosure profiles, notices, version window, change/deprecation and standards-drift records; no draft-as-release claim.",
+      "evidence": [
+        "release-download-receipt",
+        "installed-consumer-results",
+        "compatibility-policy",
+        "receiving-receipt"
+      ],
+      "status": "planned",
+      "execution": "not_run_by_registration",
+      "requirements": [
+        "PM-D01",
+        "PM-D02"
+      ]
+    }
+  ],
+  "ontology_position": "application_profile_and_executable_conformance_suite_first_no_external_standard_endorsement",
+  "allowed_present_claim": "Standards-referenced native Mermaid 13 pedigree beta with bounded prior qualification and a prospective maturity/comparison programme.",
+  "excluded_claims": [
+    "all_edge_cases_tested",
+    "100_percent_all_standards_compliant",
+    "human_usability_or_community_benefit",
+    "clinical_validation",
+    "agent_agreement_is_independent_human_validation",
+    "all_proposed_formats_implemented",
+    "new_international_standard_established"
+  ],
+  "continuation": "Continue through ready tasks without routine approval; preserve all failed and unavailable outcomes. Registering this programme does not establish study execution.",
+  "rollback": "Revert the bounded programme/skill routing or isolated future adapters; preserve earlier receipts and concurrent Mermaid workspace work.",
+  "development_pilot": {
+    "record": "pilot/observed/receipt.json",
+    "cases": 1,
+    "assertion_groups_passed": 8,
+    "counts_as_held_out_study": false,
+    "comparator_runtime_executed": false
+  }
+}

@@ -1,0 +1,78 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @rcagent/mermaid-clinical-diagrams@0.4.0 test:contracts
+> node --test test/contract.test.mjs
+
+▶ PED-CONTRACT-001: declarationAcceptance
+  ✔ rejects missing acceptance (2.93749ms)
+  ✔ rejects empty requirements (0.747487ms)
+  ✔ rejects missing requirement (1.032453ms)
+  ✔ rejects duplicate requirement (2.32849ms)
+  ✔ rejects unbound requirement (0.833967ms)
+  ✔ rejects empty acceptance oracle (1.024832ms)
+  ✔ rejects missing capability owner (0.544424ms)
+  ✔ rejects duplicate capability owner (4.723289ms)
+  ✔ rejects unknown capability binding (2.136754ms)
+  ✔ rejects wrong capability owner (3.317307ms)
+  ✔ rejects declaration promoted to behavioral proof (0.750982ms)
+  ✔ rejects missing capability (1.97438ms)
+  ✔ rejects unknown capability (1.286553ms)
+  ✔ rejects unsupported state: clinical_calculation (1.135287ms)
+  ✔ rejects unsupported state: clinical_qualification (0.378035ms)
+  ✔ rejects unsupported state: release (1.326703ms)
+  ✔ rejects unsupported state: actual_clinical_data_use (0.362942ms)
+  ✔ rejects unsupported state: standards_profile_qualification (0.352236ms)
+  ✔ rejects canonical version drift (1.022167ms)
+  ✔ rejects implementation version drift (0.938042ms)
+  ✔ rejects missing companion contract (0.491685ms)
+  ✔ rejects review preparation promoted to clinical proof (6.185885ms)
+  ✔ rejects dropped legacy support (3.53303ms)
+  ✔ rejects unsupported input profile (23.404977ms)
+  ✔ rejects mutable v12 declaration (1.063369ms)
+  ✔ rejects Node claims browser qualification (0.27428ms)
+  ✔ rejects Node claims standards qualification (0.20081ms)
+  ✔ rejects Node claims clinical qualification (0.14066ms)
+  ✔ rejects dropped browser gate (0.164486ms)
+  ✔ rejects wrong acceptance path (0.157586ms)
+  ✔ rejects out-of-package module path (0.439257ms)
+  ✔ rejects wrong fixture path (1.112373ms)
+  ✔ rejects missing export (2.453447ms)
+  ✔ rejects unaccepted export (2.341359ms)
+  ✔ rejects wrong public entry (2.479295ms)
+  ✔ rejects lockfile root drift (1.209888ms)
+  ✔ rejects lockfile package drift (1.028888ms)
+  ✔ rejects unimplemented schema version (1.103009ms)
+  ✔ rejects runtime mismatch (1.227684ms)
+  ✔ rejects npm publication guard removed (1.094256ms)
+  ✔ rejects missing module file (1.693171ms)
+  ✔ rejects missing dedicated test file (1.014346ms)
+  ✔ rejects nonexecuting command (1.200233ms)
+  ✔ rejects nonexecuting distribution command (1.171931ms)
+  ✔ rejects missing companion contract file (1.026073ms)
+  ✔ rejects duplicate handler (0.181161ms)
+  ✔ rejects absent handler (0.147491ms)
+  ✔ rejects orphan handler (0.174981ms)
+  ✔ rejects noncallable handler (0.063805ms)
+✔ PED-CONTRACT-001: declarationAcceptance (103.018473ms)
+✔ PED-MODEL-001: modelAcceptance (13.83156ms)
+✔ PED-GRAMMAR-001: grammarAcceptance (9.490944ms)
+✔ PED-LAYOUT-001: layoutAcceptance (96.769239ms)
+✔ PED-SVG-001: svgAcceptance (377.740832ms)
+✔ PED-NATIVE-001: nativeAcceptance (401.511345ms)
+✔ PED-BIRTH-001: birthAcceptance (103.219855ms)
+✔ PED-PARENTAGE-001: parentageAcceptance (141.17739ms)
+✔ PED-PREGNANCY-001: pregnancyAcceptance (144.259396ms)
+✔ PED-FINDINGS-001: findingsAcceptance (54.221986ms)
+✔ PED-HISTORY-001: historyAcceptance (64.818687ms)
+✔ PED-HYPOTHESES-001: hypothesesAcceptance (100.846122ms)
+✔ PED-JSON-001: jsonAcceptance (192.466643ms)
+✔ PED-REDUCED-001: reducedAcceptance (16.046951ms)
+✔ PED-ADMISSION-001: admissionAcceptance (38.426986ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4602.549616

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "observed_client_date": "2027-01-02",
+  "timezone": "Australia/Brisbane",
+  "source": "D live GitHub connector GET",
+  "release": {
+    "id": 507225659,
+    "tag": "mermaid-clinical-diagrams-v0.3.2",
+    "draft": false,
+    "prerelease": true,
+    "immutable": false,
+    "published_at": "2027-01-02T09:12:53Z",
+    "target_commitish": "4531d71676ba3725297b7332cdabbc31e09f7857",
+    "html_url": "https://github.com/edithatogo/rcagent/releases/tag/mermaid-clinical-diagrams-v0.3.2",
+    "assets": [
+      {
+        "id": 988706582,
+        "name": "distribution-manifest.json",
+        "bytes": 24106,
+        "digest": "sha256:f7c6678349bf16e67dfddf06d8207d61c8de6644b5a1ff44fbb7299810609102",
+        "url": "https://github.com/edithatogo/rcagent/releases/download/mermaid-clinical-diagrams-v0.3.2/distribution-manifest.json"
+      },
+      {
+        "id": 988706581,
+        "name": "pedigree-interpretation-review-0.3.2-20270102.zip",
+        "bytes": 80806,
+        "digest": "sha256:8d87d75b0b63e4986f47da5841570e43121f1ab0271f70e96a2eadd7175cd9ff",
+        "url": "https://github.com/edithatogo/rcagent/releases/download/mermaid-clinical-diagrams-v0.3.2/pedigree-interpretation-review-0.3.2-20270102.zip"
+      },
+      {
+        "id": 988706583,
+        "name": "rcagent-mermaid-clinical-diagrams-0.3.2.tgz",
+        "bytes": 83492,
+        "digest": "sha256:3266c065eca8b41cb471019677a536b3796fa5c9e72659ca2246b417241d5aee",
+        "url": "https://github.com/edithatogo/rcagent/releases/download/mermaid-clinical-diagrams-v0.3.2/rcagent-mermaid-clinical-diagrams-0.3.2.tgz"
+      }
+    ],
+    "body": "# Clinical pedigree diagrams 0.3.2 beta\n\nOptional `pedigree-beta` SVG plugin for the qualified Mermaid/core **13.0.0**\nruntime and Node **24.24.0**. Canonical schema **0.3.0** is unchanged. Install\nfrom the attached npm tarball; this package is not published to npm.\n\nSource: [`4531d71676ba3725297b7332cdabbc31e09f7857`](https://github.com/edithatogo/rcagent/commit/4531d71676ba3725297b7332cdabbc31e09f7857),\nreceived through [PR #381](https://github.com/edithatogo/rcagent/pull/381).\nThe qualified source and receiving tree are identical. Receiving\n[Mermaid](https://github.com/edithatogo/rcagent/actions/runs/53241308096) and\n[Quality](https://github.com/edithatogo/rcagent/actions/runs/53241308002) workflows passed.\n\n## Qualification and scope\n\n- 477 Node tests; 116 focused checks covering 24 contract requirements.\n- 183 hosted Chromium cases passed in 183 attempts, with no retries or skips.\n- 24 native example SVGs, with no renderer warnings.\n- Installed artifact: 43 files and nine consumer command outcomes, including\n  strict public types, both registration paths and both CLIs.\n- Synthetic interpretation preparation: eight cases, 26 questions and 16 SVGs.\n  The review ZIP contains a separate answer key and blank response records;\n  its preparation is not a completed interpretation study.\n\nThese results qualify the declared software beta. Clinical interpretation,\nclinical data use, deployment and first-party Mermaid acceptance remain separate.\nThe package has the Apache-2.0 licence. No immutable-release claim is made.\n\n## Known limitations\n\nThe frozen 0.3.2 beta predates the CM01.7 repairs for native text measurement,\ncontext ID prefixes, admitted frontmatter and custom theme/font options. The\nrecorded default-path qualification does not qualify those customisation paths.\nThe repaired native candidate requires its own version and qualification; the\nexact 0.3.2 release assets remain frozen.\n\n## Exact release assets\n\n| File | Bytes | SHA-256 |\n| --- | ---: | --- |\n| rcagent-mermaid-clinical-diagrams-0.3.2.tgz | 83,492 | `3266c065eca8b41cb471019677a536b3796fa5c9e72659ca2246b417241d5aee` |\n| distribution-manifest.json | 24,106 | `f7c6678349bf16e67dfddf06d8207d61c8de6644b5a1ff44fbb7299810609102` |\n| pedigree-interpretation-review-0.3.2-20270102.zip | 80,806 | `8d87d75b0b63e4986f47da5841570e43121f1ab0271f70e96a2eadd7175cd9ff` |\n\nAfter comparing the downloaded tarball with the recorded digest, install it\ninto a separate host project:\n\n```sh\nnpm install --ignore-scripts ./rcagent-mermaid-clinical-diagrams-0.3.2.tgz mermaid@13.0.0 @mermaid-js/core@13.0.0\n```\n\nExplicit plugin registration is required. See the installed package's\n`docs/distribution.md` for the public API and CLI examples. The repository's\nautomatic source archive is not the npm package artifact.\n\nThe supplied standalone host admits synthetic data by default. SVGs retain\nthe supplied canonical source and reading alternative, including content that\nis not visible as a glyph. Review metadata as well as visible content before\nsharing an export. The included examples are original synthetic families.\n\n## Public download verification\n\nAll three public downloads matched the recorded sizes and SHA-256 digests. The downloaded tarball passed the existing isolated installed-consumer gate, including strict types, native registration, both CLIs and synthetic review preparation. [Execution receipt](https://github.com/edithatogo/rcagent/actions/runs/53272847839).\n\n<!-- clinical-pedigree-download-verified:4531d71676ba3725297b7332cdabbc31e09f7857:3266c065eca8b41cb471019677a536b3796fa5c9e72659ca2246b417241d5aee -->\n"
+  },
+  "workflow": {
+    "id": 53272847839,
+    "head_sha": "4b12b0b4db4240ddc09e11f78b5c1053dd6b24a3",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "updated_at": "2027-01-02T09:13:02Z",
+    "html_url": "https://github.com/edithatogo/rcagent/actions/runs/53272847839"
+  },
+  "jobs": [
+    {
+      "id": 164977348932,
+      "name": "publish",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out protected receiving automation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up qualified Node",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check source, asset and release rejection guards",
+          "conclusion": "success"
+        },
+        {
+          "name": "Read reviewed release descriptor",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out exact qualified package source",
+          "conclusion": "success"
+        },
+        {
+          "name": "Populate the qualified dependency cache without lifecycle scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproduce, publish and install actual public downloads",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain successful and failed release receipts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out exact qualified package source",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up qualified Node",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out protected receiving automation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "independent_download_by_D": false,
+  "raw_workflow_artifact_archival": "separate receiving gate; no hidden CLI download inferred"
+}

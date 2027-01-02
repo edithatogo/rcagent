@@ -1,0 +1,1318 @@
+{
+  "registryVersion": "0.1.0",
+  "assessmentDate": "2027-01-02",
+  "status": "research-draft",
+  "scope": {
+    "purpose": "Proposed standards and interoperability research programme; root agent owns repository integration.",
+    "notACertification": true,
+    "allProfilesAreProposals": true,
+    "noExhaustiveComplianceClaim": true,
+    "newHumanParticipants": false,
+    "humanReviewers": [
+      "Dylan"
+    ],
+    "otherReviewers": "AI agents, explicitly disclosed",
+    "publicationPlan": "One eventual publication integrating all studies.",
+    "dataPlan": "Synthetic/generated and standards-derived non-patient fixtures; no new clinical participant dataset or new ethics application is authorized by this plan."
+  },
+  "implementationBoundary": {
+    "inspectedPackage": "packages/mermaid-clinical-diagrams",
+    "priorPinnedBaseline": "4531d71676ba3725297b7332cdabbc31e09f7857",
+    "localInspectionPath": "/workspace/scratch/a26d259ab773/rcagent-review/packages/mermaid-clinical-diagrams",
+    "observedReducedAdapters": [
+      "plink-fam",
+      "phenopackets-v2 Pedigree component"
+    ],
+    "scopeSourceFiles": [
+      "src/interchange.mjs",
+      "docs/interchange-and-admission.md"
+    ],
+    "note": "Existing partial support must not be erased or relabelled as absent. Root must associate live commit at integration. This registry does not execute or certify these adapters."
+  },
+  "standards": [
+    {
+      "id": "nsgc-pedigree",
+      "name": "NSGC standardized human pedigree nomenclature",
+      "category": "clinical-notation",
+      "version": "2008 + 2022 + 2025 correction; 1995 historical foundation",
+      "maturity": "published-practice-resources",
+      "authority": "National Society of Genetic Counselors / authors",
+      "sources": [
+        "nsgc1995",
+        "nsgc2008",
+        "nsgc2022",
+        "nsgc2025corr"
+      ],
+      "scope": "Symbols, relationship lines, annotations and representation conventions; not a software certification or exchange schema.",
+      "semanticWarnings": [
+        "Use the corrected 2025 reproductive notation; do not reinstate older carrier dots or infer genetic contributions from parental intentions.",
+        "Separate gender identity, assigned sex, karyotype, gamete source and display choices.",
+        "Preservation of an externally supplied symbol is a different contract from strict current-notation conformance."
+      ],
+      "recommendedProfiles": [
+        "nsgc-2025corr-strict-v1",
+        "source-preserving-canonical-v1"
+      ]
+    },
+    {
+      "id": "ga4gh-pedigree",
+      "name": "GA4GH Pedigree conceptual model",
+      "category": "conceptual-model",
+      "version": "product label v1.0.0; documentation label 0.1",
+      "maturity": "in-development",
+      "pin": {
+        "commit": "0555e1350dea293ed7c0bb81e573a5f6b6d57529"
+      },
+      "sources": [
+        "ga4gh-product",
+        "ga4gh-model",
+        "ga4gh-using"
+      ],
+      "scope": "Individuals, typed relations, index-patient roles and narrative; intentionally not a standalone serialization.",
+      "semanticWarnings": [
+        "Version labels differ; freeze artifact and commit rather than advertise unqualified v1 compliance.",
+        "Core Phenopackets.Pedigree and the separate org.ga4gh.pedigree implementation are different models.",
+        "Do not infer social partnership solely from shared genetic contributors."
+      ],
+      "recommendedProfiles": [
+        "ga4gh-pedigree-experimental-v1"
+      ]
+    },
+    {
+      "id": "ga4gh-kin",
+      "name": "GA4GH KIN family relationship ontology",
+      "category": "relationship-ontology",
+      "version": "OWL version IRI 2021-08-05; repo snapshot 2024-09-17",
+      "maturity": "pre-alpha",
+      "canonicalUri": "http://purl.org/ga4gh/kin.owl",
+      "pin": {
+        "commit": "71616eacc61b02e342f34818fb61408d8a134eca",
+        "versionIri": "http://purl.org/ga4gh/rel/releases/2021-08-05/kin.owl"
+      },
+      "sources": [
+        "kin-readme",
+        "kin-docs",
+        "kin-pinned"
+      ],
+      "scope": "Formal relations spanning genetic and socio-legal kinship, including donors and gestation.",
+      "semanticWarnings": [
+        "Audit actual axioms before equivalence mappings; biologicalMother and biologicalFather have Woman/Man domain axioms in this snapshot.",
+        "Gestational-carrier relation is not a subclass of biological-parent relation; sibling and donor terms have distinct semantics.",
+        "Open-world ontology inference is not a complete-data validation contract.",
+        "Pinned isGestationalCarrierOf has Woman as range despite carrier-to-child definition; axiom-level mismatch observed, requiring confirmation before inference use."
+      ],
+      "recommendedProfiles": [
+        "semantic-assertions-v1"
+      ]
+    },
+    {
+      "id": "phenopackets-v2",
+      "name": "GA4GH Phenopackets v2",
+      "category": "clinical-exchange",
+      "version": "approved major model 2.0; repository project version 2.0.2",
+      "maturity": "released-major-model",
+      "pin": {
+        "latestReleaseObject": "2.0.0",
+        "schemaProjectVersion": "2.0.2",
+        "immutableSchemaCommit": null
+      },
+      "sources": [
+        "phenopackets-release",
+        "phenopackets-pom",
+        "phenopackets-pedigree",
+        "phenopackets-v2"
+      ],
+      "scope": "Clinical phenotype and genomic observations, with a reduced PED-compatible Pedigree component.",
+      "semanticWarnings": [
+        "Latest GitHub release object and repository package version differ; lock actual schema before conformance gates.",
+        "Use JSON sex enumeration strings; numeric male/female ordering is reversed relative to PLINK.",
+        "Whole-Phenopacket validation requires more than validating the Pedigree component."
+      ],
+      "recommendedProfiles": [
+        "phenopackets-pedigree-v2-reduced-v1",
+        "phenopackets-family-v2-v1"
+      ]
+    },
+    {
+      "id": "fhir-r5-familyhistory",
+      "name": "HL7 FHIR R5 FamilyMemberHistory",
+      "category": "clinical-exchange",
+      "version": "5.0.0 (R5)",
+      "maturity": "published-resource-with-element-specific-status",
+      "canonicalUri": "http://hl7.org/fhir/StructureDefinition/FamilyMemberHistory",
+      "sources": [
+        "fhir-r5",
+        "fhir-r5-genetics"
+      ],
+      "scope": "Patient-relative family member health histories; full graph exchange needs additional linked resources or a defined profile.",
+      "semanticWarnings": [
+        "Preserve missingness, status, age/date precision, coded relations and patient reference.",
+        "The R5 genetics profile is draft, maturity 0 / trial use; do not treat it as a mature complete pedigree standard."
+      ],
+      "recommendedProfiles": [
+        "fhir-r5-familyhistory-v1"
+      ]
+    },
+    {
+      "id": "ga4gh-fhir-pedigree",
+      "name": "GA4GH FHIR Pedigree implementation guide",
+      "category": "implementation-guide",
+      "version": "0.1.0 on FHIR 4.0.1",
+      "maturity": "draft-ci-build",
+      "canonicalUri": "http://purl.org/ga4gh/pedigree-fhir-ig/ImplementationGuide/ga4gh.fhir.pedigree",
+      "sources": [
+        "ga4gh-fhir"
+      ],
+      "scope": "Experimental FHIR representation of the GA4GH pedigree model.",
+      "semanticWarnings": [
+        "Draft/local-development build is not published normative endorsement.",
+        "Pin IG package and FHIR dependency; do not silently migrate to R5 or R6."
+      ],
+      "recommendedProfiles": [
+        "ga4gh-fhir-r4-experimental-v1"
+      ]
+    },
+    {
+      "id": "hl7-v3-pedigree",
+      "name": "HL7 V3 Family History/Pedigree Interoperability",
+      "category": "legacy-implementation-guide",
+      "version": "Release 1",
+      "maturity": "informative-guide",
+      "sources": [
+        "hl7-v3"
+      ],
+      "scope": "Legacy full-pedigree interoperability model and clinical context.",
+      "semanticWarnings": [
+        "Underlying model history does not make every informative guide requirement an ANSI normative certification.",
+        "Implement only if a concrete receiving system requires this format."
+      ],
+      "recommendedProfiles": []
+    },
+    {
+      "id": "hl7-fhh-project",
+      "name": "HL7 Universal Family Health History IG project",
+      "category": "standards-watch",
+      "version": "Project 1886 / PSS-2389",
+      "maturity": "active-development-project",
+      "sources": [
+        "hl7-fhh-project"
+      ],
+      "scope": "Monitor future published family-history implementation guidance.",
+      "semanticWarnings": [
+        "No completed normative artifact was verified in this review; project dates are not a publication or conformance target."
+      ],
+      "recommendedProfiles": []
+    },
+    {
+      "id": "hl7-family-terminology",
+      "name": "HL7 v3 FamilyMember value set / RoleCode",
+      "category": "relationship-terminology",
+      "version": "ValueSet 3.0.0, verified THO 7.4.0 snapshot",
+      "maturity": "published-terminology-snapshot",
+      "canonicalUri": "http://terminology.hl7.org/ValueSet/v3-FamilyMember",
+      "sources": [
+        "hl7-family-vocab"
+      ],
+      "scope": "Coded family relationships, including social/legal categories, used by health interchange.",
+      "semanticWarnings": [
+        "A relationship code is not a complete reproductive or inheritance model.",
+        "This pinned page is verified; newest THO packaging was not confirmed."
+      ],
+      "recommendedProfiles": [
+        "semantic-assertions-v1",
+        "fhir-r5-familyhistory-v1"
+      ]
+    },
+    {
+      "id": "gedcom7",
+      "name": "FamilySearch GEDCOM 7",
+      "category": "genealogy-exchange",
+      "version": "7.0.18; file header uses 7.0",
+      "maturity": "released",
+      "pin": {
+        "releaseTag": "v7.0.18",
+        "releaseDate": "2026-02-17"
+      },
+      "sources": [
+        "gedcom7",
+        "gedcom7-birth",
+        "gedcom7-release"
+      ],
+      "scope": "Genealogical persons, family structures, evidence and historical events.",
+      "semanticWarnings": [
+        "HUSB/WIFE slots do not determine sex or gender.",
+        "PEDI=BIRTH explicitly leaves genetic versus social parentage unresolved.",
+        "Preserve dates, calendars, extensions and source evidence; a family link is not automatically a genetic edge."
+      ],
+      "recommendedProfiles": [
+        "gedcom7-7.0.18-v1"
+      ]
+    },
+    {
+      "id": "gedcomx",
+      "name": "GEDCOM X specification set",
+      "category": "genealogy-exchange",
+      "version": "Conceptual Model 1.0; Relationship Types 1.0",
+      "maturity": "published-specification-set",
+      "pin": {
+        "commit": "ab9004050704c5eed5a79dabf298f5edc09f98d8"
+      },
+      "canonicalUri": "http://gedcomx.org/conceptual-model/v1",
+      "sources": [
+        "gedcomx-model",
+        "gedcomx-relationships",
+        "gedcomx-facts"
+      ],
+      "scope": "Persons, directed relationship conclusions, typed facts, source attribution and dates.",
+      "semanticWarnings": [
+        "ParentChild alone is insufficient to establish genetic contribution.",
+        "Typed biological/adoptive/foster facts improve mapping; SurrogateParent still needs reproductive-role disambiguation.",
+        "FamilySearch API subset/extensions are not the entire GEDCOM X standard."
+      ],
+      "recommendedProfiles": [
+        "gedcomx1-relations-v1"
+      ]
+    },
+    {
+      "id": "plink-ped-fam",
+      "name": "PLINK FAM/PED formats",
+      "category": "genetic-analysis-exchange",
+      "version": "PLINK 1.9 format reference, site build 1.9.2 (2026-12-08)",
+      "maturity": "established-tool-format",
+      "sources": [
+        "plink"
+      ],
+      "scope": "FAM six-column sample/parent/sex/phenotype table; PED adds genotype allele pairs and normally MAP.",
+      "semanticWarnings": [
+        "FAM phenotype may be categorical or quantitative; declare the contract explicitly.",
+        "Reduced parental slots do not carry adoption, gestation, evidence, multiple traits or alternatives.",
+        "No genotype columns means no claim of full PED/MAP support."
+      ],
+      "recommendedProfiles": [
+        "plink-fam-categorical-v1",
+        "plink-fam-quantitative-v1",
+        "plink-ped-map-genotypes-v1"
+      ]
+    },
+    {
+      "id": "hpo",
+      "name": "Human Phenotype Ontology",
+      "category": "phenotype-ontology",
+      "version": "2026-12-09",
+      "maturity": "released",
+      "pin": {
+        "releaseTag": "v2026-12-09",
+        "versionIri": "http://purl.obolibrary.org/obo/hp/releases/2026-12-09/hp-international.owl"
+      },
+      "canonicalUri": "http://purl.obolibrary.org/obo/hp.owl",
+      "sources": [
+        "hpo-release",
+        "hpo"
+      ],
+      "scope": "Terms for phenotypic abnormalities and their organization.",
+      "semanticWarnings": [
+        "Presence, absence, uncertainty, onset and evidence belong to an observation wrapper.",
+        "A phenotype term does not encode pathogenicity, inheritance or a familial relationship."
+      ],
+      "recommendedProfiles": [
+        "phenopackets-family-v2-v1",
+        "semantic-assertions-v1"
+      ]
+    },
+    {
+      "id": "vrs",
+      "name": "GA4GH Variation Representation Specification",
+      "category": "molecular-variation",
+      "version": "2.1.1",
+      "maturity": "released-package-with-class-specific-maturity",
+      "pin": {
+        "releaseTag": "2.1.1",
+        "releaseDate": "2026-10-01"
+      },
+      "sources": [
+        "vrs-release",
+        "vrs"
+      ],
+      "scope": "Represent molecular variation; optional references within family observations.",
+      "semanticWarnings": [
+        "Freeze JSON Schema identifier and class maturity; package release does not make every class normative.",
+        "VRS does not specify pedigree relationships or variant clinical significance.",
+        "Phenopackets embedded VRS dependency must be mapped by version; no implicit upgrade."
+      ],
+      "recommendedProfiles": [
+        "variant-reference-v1"
+      ]
+    },
+    {
+      "id": "shacl",
+      "name": "W3C Shapes Constraint Language",
+      "category": "graph-validation",
+      "version": "2017 Recommendation",
+      "maturity": "w3c-recommendation",
+      "sources": [
+        "shacl"
+      ],
+      "scope": "Optional RDF shape constraints for semantic export validation.",
+      "semanticWarnings": [
+        "Passing shapes validates the declared graph constraints, not the truth of supplied family assertions."
+      ],
+      "recommendedProfiles": [
+        "semantic-assertions-v1"
+      ]
+    },
+    {
+      "id": "prov-o",
+      "name": "W3C PROV-O",
+      "category": "provenance-ontology",
+      "version": "2013-04-30 Recommendation",
+      "maturity": "w3c-recommendation",
+      "canonicalUri": "http://www.w3.org/ns/prov#",
+      "sources": [
+        "prov-o"
+      ],
+      "scope": "Agents, entities and activities for traceable assertions and conversions.",
+      "semanticWarnings": [
+        "Provenance presence does not independently validate source truth."
+      ],
+      "recommendedProfiles": [
+        "semantic-assertions-v1"
+      ]
+    },
+    {
+      "id": "jsonld",
+      "name": "W3C JSON-LD",
+      "category": "linked-data-serialization",
+      "version": "1.1; 2020-07-16 Recommendation",
+      "maturity": "w3c-recommendation",
+      "sources": [
+        "jsonld"
+      ],
+      "scope": "Optional interoperable serialization of the semantic assertion view.",
+      "semanticWarnings": [
+        "A context supplies term interpretation; it does not itself establish a pedigree conformance profile."
+      ],
+      "recommendedProfiles": [
+        "semantic-assertions-v1"
+      ]
+    },
+    {
+      "id": "kinship2",
+      "name": "kinship2 numerical reference implementation",
+      "category": "numerical-reference-not-standard",
+      "version": "1.9.6.2",
+      "maturity": "released-software",
+      "pin": {
+        "releaseDate": "2025-09-04"
+      },
+      "sources": [
+        "kinship2",
+        "kinship2-model"
+      ],
+      "scope": "Independent comparison implementation for expected pedigree kinship and selected special relationships.",
+      "semanticWarnings": [
+        "Founder independence is an explicit model assumption.",
+        "Flat id/mother/father invocation omits twin information; preserve special relations through the pedigree object.",
+        "Agreement with one library is evidence of numerical consistency, not complete clinical validation."
+      ],
+      "recommendedProfiles": [
+        "autosomal-kinship-v1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nsgc1995",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1801187/",
+      "refId": "turn966493597search0",
+      "note": "Bennett et al. 1995 original recommendations; PMID 7887430."
+    },
+    {
+      "id": "nsgc2008",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1007/s10897-008-9169-9",
+      "refId": "turn183388009view1",
+      "note": "Practice resource revision."
+    },
+    {
+      "id": "nsgc2022",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jgc4.1621",
+      "refId": "turn183388009view0",
+      "note": "Focused practice-resource revision, including sex and gender representation."
+    },
+    {
+      "id": "nsgc2025corr",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/jgc4.2020",
+      "refId": "turn966493597view0",
+      "note": "Published 2025-03-21; reproductive symbols and ectopic-pregnancy correction."
+    },
+    {
+      "id": "ga4gh-product",
+      "url": "https://www.ga4gh.org/product/pedigree/",
+      "refId": "turn189005068view1",
+      "note": "Product labels v1.0.0 In Development."
+    },
+    {
+      "id": "ga4gh-model",
+      "url": "https://pedigree.readthedocs.io/en/latest/pedigree-model.html",
+      "refId": "turn418352708view0",
+      "note": "Docs label pedigree 0.1; model separates individuals, relationships and index-patient roles."
+    },
+    {
+      "id": "ga4gh-using",
+      "url": "https://pedigree.readthedocs.io/en/latest/using-the-pedigree-model.html",
+      "refId": "turn676906322view0",
+      "note": "Not a standalone data format; separate implementations for Phenopackets and FHIR."
+    },
+    {
+      "id": "kin-readme",
+      "url": "https://github.com/ga4gh/pedigree_family_history_terminology",
+      "refId": "turn409562010search7",
+      "note": "README marks artifacts pre-alpha."
+    },
+    {
+      "id": "kin-docs",
+      "url": "https://pedigree.readthedocs.io/en/latest/kin.html",
+      "refId": "turn409562010search2",
+      "note": "KIN relation ontology."
+    },
+    {
+      "id": "kin-pinned",
+      "url": "https://github.com/ga4gh/pedigree_family_history_terminology/blob/71616eacc61b02e342f34818fb61408d8a134eca/src/main/resources/kin.owl",
+      "note": "Full OWL source retrieved through GitHub connector; blob e0037f31038f7b222879ee91c9b679c927ca3c64."
+    },
+    {
+      "id": "phenopackets-release",
+      "url": "https://github.com/ga4gh/phenopacket-schema/releases/tag/2.0.0",
+      "note": "Latest release API returned 2.0.0, published 2021-10-21; release records approval 2021-06-04."
+    },
+    {
+      "id": "phenopackets-pom",
+      "url": "https://github.com/ga4gh/phenopacket-schema/blob/master/pom.xml",
+      "note": "GitHub connector retrieved project version 2.0.2; mutable branch, freeze exact revision before implementation."
+    },
+    {
+      "id": "phenopackets-pedigree",
+      "url": "https://phenopacket-schema.readthedocs.io/en/latest/pedigree.html",
+      "refId": "turn633195761view0",
+      "note": "PED-compatible component, not complete clinical Phenopacket; enum mapping warning."
+    },
+    {
+      "id": "phenopackets-v2",
+      "url": "https://www.ga4gh.org/news_item/phenopackets-v2-0-expands-utility-to-provide-a-more-complete-medical-picture/",
+      "refId": "turn537374694search2",
+      "note": "GA4GH v2 announcement."
+    },
+    {
+      "id": "fhir-r5",
+      "url": "https://www.hl7.org/fhir/R5/familymemberhistory.html",
+      "refId": "turn189005068view2",
+      "note": "FHIR R5 5.0.0 FamilyMemberHistory."
+    },
+    {
+      "id": "fhir-r5-genetics",
+      "url": "https://www.hl7.org/fhir/R5/familymemberhistory-genetic.html",
+      "refId": "turn189005068view3",
+      "note": "Draft genetics profile, maturity 0 / trial use."
+    },
+    {
+      "id": "ga4gh-fhir",
+      "url": "https://ga4gh.github.io/pedigree-fhir-ig/",
+      "refId": "turn110903842view0",
+      "note": "0.1.0 CI/local-development build on FHIR 4.0.1, draft 2022-04-22."
+    },
+    {
+      "id": "hl7-v3",
+      "url": "https://dev3.hl7.org/implement/standards/product_brief.cfm?product_id=301",
+      "refId": "turn261925751search10",
+      "note": "HL7 V3 Family History/Pedigree Interoperability Release 1; informative guide."
+    },
+    {
+      "id": "hl7-fhh-project",
+      "url": "https://dev3.hl7.org/special/Committees/projman/projectForm.cfm?ProjectNumber=1886&action=view",
+      "refId": "turn537374694search5",
+      "note": "Universal Family Health History IG project 1886 / PSS-2389; active project record is not proof of published normative specification."
+    },
+    {
+      "id": "hl7-family-vocab",
+      "url": "https://terminology.hl7.org/7.4.0/ValueSet-v3-FamilyMember.html",
+      "refId": "turn209428402search3",
+      "note": "Pinned THO 7.4.0 page; FamilyMember value-set version 3.0.0. This is a verified snapshot, not asserted latest."
+    },
+    {
+      "id": "gedcom7",
+      "url": "https://gedcom.io/specifications/FamilySearchGEDCOMv7.html",
+      "refId": "turn418352708view2",
+      "note": "Spec 7.0.18, dated 2026-02-17; PEDI BIRTH ambiguity section separately inspected."
+    },
+    {
+      "id": "gedcom7-birth",
+      "url": "https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#enumset-PEDI",
+      "refId": "turn942514964view0",
+      "note": "BIRTH means family structure at birth and must not be asserted to mean genetic or social parentage on import."
+    },
+    {
+      "id": "gedcom7-release",
+      "url": "https://github.com/FamilySearch/GEDCOM/releases/tag/v7.0.18",
+      "note": "Latest release API verified tag v7.0.18, publication 2026-02-17T17:29:40Z."
+    },
+    {
+      "id": "gedcomx-model",
+      "url": "https://github.com/FamilySearch/gedcomx/blob/ab9004050704c5eed5a79dabf298f5edc09f98d8/specifications/conceptual-model-specification.md",
+      "refId": "turn942514964view2",
+      "note": "Conceptual Model 1.0; latest commit API pinned 2026-04-29. Ref is reading of same spec from master."
+    },
+    {
+      "id": "gedcomx-relationships",
+      "url": "https://github.com/FamilySearch/gedcomx/blob/ab9004050704c5eed5a79dabf298f5edc09f98d8/specifications/relationship-types-specification.md",
+      "refId": "turn261925751search7",
+      "note": "Relationship Types 1.0."
+    },
+    {
+      "id": "gedcomx-facts",
+      "url": "https://github.com/FamilySearch/gedcomx/blob/ab9004050704c5eed5a79dabf298f5edc09f98d8/specifications/fact-types-specification.md",
+      "refId": "turn209428402search0",
+      "note": "Typed parent-child facts; SurrogateParent does not fully separate gamete and gestational contribution."
+    },
+    {
+      "id": "plink",
+      "url": "https://www.cog-genomics.org/plink/1.9/formats#fam",
+      "refId": "turn633195761view3",
+      "note": "Six FAM columns; categorical or quantitative phenotype; PED includes 2V genotype fields."
+    },
+    {
+      "id": "hpo-release",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/tag/v2026-12-09",
+      "note": "Latest release API verified v2026-12-09; published 2026-12-10T14:46:16Z."
+    },
+    {
+      "id": "hpo",
+      "url": "https://www.ebi.ac.uk/ols4/ontologies/hp",
+      "refId": "turn227351293search6",
+      "note": "Version IRI ending hp/releases/2026-12-09/hp-international.owl."
+    },
+    {
+      "id": "vrs-release",
+      "url": "https://github.com/ga4gh/vrs/releases/tag/2.1.1",
+      "note": "Latest release API verified 2.1.1, publication 2026-10-01T02:03:41Z."
+    },
+    {
+      "id": "vrs",
+      "url": "https://vrs.ga4gh.org/en/stable/releases/2.1.html",
+      "refId": "turn227351293view0",
+      "note": "Version 2.1.1 notes; schema artifact and class maturity must be pinned separately."
+    },
+    {
+      "id": "shacl",
+      "url": "https://www.w3.org/TR/shacl/",
+      "refId": "turn886694758view0",
+      "note": "W3C Recommendation; graph validation with explicit shapes."
+    },
+    {
+      "id": "prov-o",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "refId": "turn886694758view1",
+      "note": "W3C Recommendation 2013-04-30."
+    },
+    {
+      "id": "jsonld",
+      "url": "https://www.w3.org/TR/json-ld11/",
+      "refId": "turn886694758view2",
+      "note": "W3C Recommendation 2020-07-16."
+    },
+    {
+      "id": "kinship2",
+      "url": "https://cran.r-project.org/web/packages/kinship2/kinship2.pdf",
+      "refId": "turn633195761view2",
+      "note": "Package 1.9.6.2, publication 2025-09-04."
+    },
+    {
+      "id": "kinship2-model",
+      "url": "https://cran.r-project.org/web/packages/kinship2/kinship2.pdf",
+      "refId": "turn942514964view1",
+      "note": "Kinship definition and independent-founder assumption; pedigree object preserves special twin relations."
+    }
+  ],
+  "proposedProfiles": [
+    {
+      "id": "source-preserving-canonical-v1",
+      "name": "Source-preserving canonical model",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "nsgc-pedigree"
+      ],
+      "requirements": [
+        "Retain original symbols, supplied values, omitted versus explicit-empty collections, identifiers, assertion sources and uncertainty without automatic correction.",
+        "Separate parser/schema validity, graph consistency, strict notation conformance and application admission decisions.",
+        "Keep original and normalized values with reversible mappings."
+      ],
+      "limits": [
+        "A valid retained source can contain a notation discordance; strict conformance remains separate."
+      ]
+    },
+    {
+      "id": "nsgc-2025corr-strict-v1",
+      "name": "Strict current notation view",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "nsgc-pedigree"
+      ],
+      "requirements": [
+        "Create a requirements matrix to exact source figure/section and correction; include proband/consultand, aggregate, reproductive, twin and gender notation rules.",
+        "Report contradictory supplied symbol/gender or selected-condition/proband combinations with traceable diagnostics and declared applicability.",
+        "Maintain a source-preserving mode; do not silently rewrite clinical assertions to make a diagram pass."
+      ],
+      "limits": [
+        "Dylan adjudication plus agent checks supports a bounded expert/technical assessment, not independent multispecialist clinical validation."
+      ]
+    },
+    {
+      "id": "ga4gh-pedigree-experimental-v1",
+      "name": "Pinned GA4GH conceptual-model projection",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "ga4gh-pedigree",
+        "ga4gh-kin"
+      ],
+      "requirements": [
+        "Pin exact model and ontology snapshots.",
+        "Map typed roles and index-patient status with no inferred partner relationships.",
+        "Validate structural invariants and an explicit allowed term subset."
+      ],
+      "limits": [
+        "Experimental conformance to a named snapshot; not stable GA4GH endorsement."
+      ]
+    },
+    {
+      "id": "phenopackets-pedigree-v2-reduced-v1",
+      "name": "Reduced Phenopackets v2 Pedigree",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "phenopackets-v2"
+      ],
+      "requirements": [
+        "Validate the declared six-field Person contract and string enums.",
+        "Require explicit parent-slot and external-sex mapping; preserve ID/family mappings.",
+        "Return every omitted canonical field as a loss or sidecar preservation entry."
+      ],
+      "limits": [
+        "No full Phenopacket, phenotype ontology or genomic interpretation conformance claim."
+      ],
+      "existingImplementation": {
+        "status": "observed-partial",
+        "formatId": "phenopackets-v2",
+        "evidence": "src/interchange.mjs and docs/interchange-and-admission.md in inspected source; exact six-field Pedigree component only",
+        "existingSafeguards": [
+          "string enum output",
+          "explicit sex and parent-role mappings",
+          "allowLoss defaults false",
+          "field-specific losses",
+          "reject entire Phenopacket"
+        ]
+      }
+    },
+    {
+      "id": "phenopackets-family-v2-v1",
+      "name": "Whole Phenopackets family exchange",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "phenopackets-v2",
+        "hpo",
+        "vrs"
+      ],
+      "requirements": [
+        "Freeze generated schema, JSON convention, ontology versions and embedded VRS dependency.",
+        "Preserve observations, negation, onset, uncertainty, evidence and family members across resources.",
+        "Validate full required envelopes and references with an independent schema validator."
+      ],
+      "limits": [
+        "Proposed extension beyond reduced component; do not label existing adapter full support."
+      ]
+    },
+    {
+      "id": "fhir-r5-familyhistory-v1",
+      "name": "FHIR R5 family history",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "fhir-r5-familyhistory",
+        "hl7-family-terminology"
+      ],
+      "requirements": [
+        "Publish exact StructureDefinition profiles and terminology bindings.",
+        "Preserve patient scope, family-member identity, observation state and reference resolution.",
+        "Validate with pinned official FHIR tooling."
+      ],
+      "limits": [
+        "Flat FamilyMemberHistory projection may be lossy for a rich pedigree; report unsupported relationships."
+      ]
+    },
+    {
+      "id": "ga4gh-fhir-r4-experimental-v1",
+      "name": "Experimental GA4GH FHIR R4 pedigree",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "ga4gh-fhir-pedigree",
+        "ga4gh-pedigree"
+      ],
+      "requirements": [
+        "Freeze IG package and dependency FHIR4.0.1.",
+        "Keep this profile distinct from the R5 adapter.",
+        "Run IG validator and semantic mapping tests."
+      ],
+      "limits": [
+        "Draft interoperability research target only."
+      ]
+    },
+    {
+      "id": "gedcom7-7.0.18-v1",
+      "name": "GEDCOM 7 genealogy exchange",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "gedcom7"
+      ],
+      "requirements": [
+        "Preserve source family links and ambiguity until explicit role evidence resolves them.",
+        "Preserve external identifiers, extension structures, event precision and provenance.",
+        "Report each unsupported semantic field and retain original fragments in a sidecar if requested."
+      ],
+      "limits": [
+        "Genealogy assertions alone cannot establish an inheritance graph."
+      ]
+    },
+    {
+      "id": "gedcomx1-relations-v1",
+      "name": "GEDCOM X typed relationships",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "gedcomx"
+      ],
+      "requirements": [
+        "Map directed relationships plus their typed facts, confidence and sources together.",
+        "Require disambiguation before creating genetic or gestational edges.",
+        "Preserve namespace extensions and original date forms."
+      ],
+      "limits": [
+        "Generic parent-child and surrogate assertions do not identify exact gamete roles."
+      ]
+    },
+    {
+      "id": "plink-fam-categorical-v1",
+      "name": "Six-column categorical FAM",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "plink-ped-fam"
+      ],
+      "requirements": [
+        "Require exactly six columns, explicit genetic parent slots, sex mapping and one selected binary condition.",
+        "Retain external family IDs; validate references, cycles and categorical code contract.",
+        "Emit loss reports for unretained fields."
+      ],
+      "limits": [
+        "Categorical subset excludes quantitative phenotype and genotype-bearing PED/MAP."
+      ],
+      "existingImplementation": {
+        "status": "observed-partial",
+        "formatId": "plink-fam",
+        "evidence": "src/interchange.mjs and docs/interchange-and-admission.md in inspected source",
+        "existingSafeguards": [
+          "six-column bounded import",
+          "reject quantitative phenotype",
+          "explicit parent and sex mappings",
+          "loss reports and acknowledgement",
+          "no inferred union"
+        ]
+      }
+    },
+    {
+      "id": "plink-fam-quantitative-v1",
+      "name": "Quantitative FAM extension",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "plink-ped-fam"
+      ],
+      "requirements": [
+        "Declare quantitative trait, units, coding, selected time and missing sentinel explicitly.",
+        "Never rely on numeric heuristic to guess binary versus quantitative data.",
+        "Preserve trait definition and metadata in a sidecar and classify projection loss."
+      ],
+      "limits": [
+        "Not implemented by current categorical adapter; a value such as -9 may require declared alternate missing handling."
+      ]
+    },
+    {
+      "id": "plink-ped-map-genotypes-v1",
+      "name": "Genotype-bearing PED/MAP",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "plink-ped-fam"
+      ],
+      "requirements": [
+        "Require actual supplied genotype allele pairs, marker identity/order, chromosome/reference conventions and missing-call policy.",
+        "Validate 2V+6 columns against MAP V.",
+        "Keep phenotype and sample projections independent from variant representation."
+      ],
+      "limits": [
+        "A pedigree cannot generate missing genotypes; reject with GENOTYPE_REQUIRED."
+      ]
+    },
+    {
+      "id": "semantic-assertions-v1",
+      "name": "Typed semantic assertions and ontology mappings",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "ga4gh-kin",
+        "hl7-family-terminology",
+        "hpo",
+        "prov-o",
+        "shacl",
+        "jsonld"
+      ],
+      "requirements": [
+        "Use separate predicates for sperm/ovum/nuclear/mitochondrial contributions, gestation, intended parent, adoptive/legal parent, guardian, partner and household membership.",
+        "Model assertion source, certainty, validity period, alternative scenario and contradiction without promoting possibility to fact.",
+        "Declare broader/narrower/exact mapping status and test ontology entailments and non-entailments.",
+        "Use SHACL or equivalent explicit validation in addition to ontology inference."
+      ],
+      "limits": [
+        "Proposed application profile; any new predicates require documented gap analysis and governance."
+      ]
+    },
+    {
+      "id": "variant-reference-v1",
+      "name": "Versioned variation references",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "vrs",
+        "phenopackets-v2"
+      ],
+      "requirements": [
+        "Treat variant representation, observed genotype and clinical interpretation as separate records.",
+        "Pin supported VRS class/version and cross-version converter.",
+        "Reuse established libraries for ordinary validation/serialization."
+      ],
+      "limits": [
+        "No cryptographic research or new identification algorithm; no inheritance or pathogenicity claim from identifier alone."
+      ]
+    },
+    {
+      "id": "autosomal-kinship-v1",
+      "name": "Expected diploid autosomal kinship",
+      "status": "proposed-profile",
+      "implementationClaim": "not-established-by-this-registry",
+      "basis": [
+        "kinship2",
+        "ga4gh-pedigree"
+      ],
+      "requirements": [
+        "Project only explicit nuclear genetic contributions into a directed acyclic graph.",
+        "Declare unrelated/noninbred founder or supplied founder-kinship assumptions; retain missing-parent policy.",
+        "Compute phi and A=2*phi with fixed row IDs and numerical tolerances; preserve twin-specific assumptions.",
+        "Check against hand-derived fixtures and a pinned independent numerical library."
+      ],
+      "limits": [
+        "No unique matrix-to-pedigree inverse.",
+        "Unknown zygosity or unusual contributions require a scenario or unsupported result.",
+        "X/Y/mitochondrial, mosaic and genomic-relationship models require separate profiles."
+      ]
+    }
+  ],
+  "semanticModelProposal": {
+    "status": "proposal-not-current-schema",
+    "layers": [
+      "original supplied records and assertions",
+      "typed genealogy/social/legal/reproductive relationship graph",
+      "selected nuclear-genetic inheritance graph",
+      "clinical observation view",
+      "display and notation view",
+      "derived quantitative view"
+    ],
+    "assertionFields": [
+      "assertionId",
+      "subjectId",
+      "predicateUri",
+      "objectIdOrValue",
+      "sourceMeaning",
+      "normalizedMeaning",
+      "certainty",
+      "validTime",
+      "recordedTime",
+      "sourceRefs",
+      "assertingAgent",
+      "scenarioId",
+      "supersedesAssertionId"
+    ],
+    "constraints": [
+      "Do not infer partnership from shared contributors.",
+      "Do not infer gender, karyotype, fertility, or gamete role from symbol.",
+      "Do not equate unknown with false.",
+      "Keep conflicting claims separate until scenario selection.",
+      "Cycle validation is relation-specific; genetic ancestry is acyclic, social kinship may be cyclic."
+    ]
+  },
+  "incompatibilityContract": {
+    "status": "proposed-contract",
+    "conversionStatuses": [
+      "exact-semantic",
+      "lossless-with-sidecar",
+      "lossy-projection",
+      "unsupported"
+    ],
+    "default": "Reject lossy projection until caller explicitly selects that projection policy; always return machine-readable incompatibilities.",
+    "requiredDiagnosticFields": [
+      "code",
+      "severity",
+      "operation",
+      "source",
+      "target",
+      "reason",
+      "disposition",
+      "semanticImpact",
+      "retainedSourceRef"
+    ],
+    "severityValues": [
+      "info",
+      "warning",
+      "error"
+    ],
+    "lossReasons": [
+      {
+        "code": "UNREPRESENTABLE_RELATIONSHIP_KIND",
+        "meaning": "Target has no relation matching the supplied assertion."
+      },
+      {
+        "code": "AMBIGUOUS_BIOLOGICAL_ROLE",
+        "meaning": "Source relationship cannot be resolved as genetic, gestational or social."
+      },
+      {
+        "code": "MISSING_GAMETE_ROLE",
+        "meaning": "Target paternal/maternal slots lack an explicit supported mapping."
+      },
+      {
+        "code": "UNSUPPORTED_PARENT_ARITY",
+        "meaning": "Target inheritance or exchange model cannot represent supplied contributors."
+      },
+      {
+        "code": "UNCERTAINTY_COLLAPSE",
+        "meaning": "Target would merge unknown, possible, disputed or confirmed assertions."
+      },
+      {
+        "code": "ALTERNATIVE_SCENARIO_COLLAPSE",
+        "meaning": "Target cannot retain mutually exclusive hypotheses independently."
+      },
+      {
+        "code": "MISSINGNESS_COLLAPSE",
+        "meaning": "Target conflates absent, unknown, withheld, not assessed or not represented."
+      },
+      {
+        "code": "SEX_SEMANTICS_MISMATCH",
+        "meaning": "Source gender/sex/karyotype semantics are not equivalent to target field."
+      },
+      {
+        "code": "UNSUPPORTED_DATE_CALENDAR",
+        "meaning": "Target cannot faithfully represent the source calendar."
+      },
+      {
+        "code": "DATE_PRECISION_LOSS",
+        "meaning": "Target would invent or discard date/age precision or ranges."
+      },
+      {
+        "code": "MULTIPLE_CONDITION_PROJECTION",
+        "meaning": "A one-trait target omits other observations."
+      },
+      {
+        "code": "SOURCE_PROVENANCE_LOSS",
+        "meaning": "Evidence, attribution or transformation history cannot be carried natively."
+      },
+      {
+        "code": "IDENTITY_SCOPE_COLLISION",
+        "meaning": "Identifiers cease to be unique after family/namespace mapping."
+      },
+      {
+        "code": "UNSUPPORTED_EXTENSION",
+        "meaning": "A source extension has no defined target transformation."
+      },
+      {
+        "code": "LAYOUT_NOT_ROUNDTRIPPABLE",
+        "meaning": "Visual placement or original display choices are absent from target."
+      },
+      {
+        "code": "NON_IDENTIFIABLE_INVERSE",
+        "meaning": "Derived numerical output does not uniquely specify a source pedigree."
+      },
+      {
+        "code": "ONTOLOGY_AXIOM_MISMATCH",
+        "meaning": "A vocabulary mapping adds an unintended entailment or contradiction."
+      },
+      {
+        "code": "DRAFT_SPECIFICATION_PIN",
+        "meaning": "The contract depends on an experimental snapshot requiring an exact pin."
+      },
+      {
+        "code": "GENOTYPE_REQUIRED",
+        "meaning": "Requested genotype-bearing format lacks supplied genotype data."
+      },
+      {
+        "code": "MZ_TWIN_UNSUPPORTED",
+        "meaning": "Chosen numerical route cannot encode known monozygotic relationships."
+      },
+      {
+        "code": "FOUNDER_ASSUMPTION_REQUIRED",
+        "meaning": "Missing ancestry has no declared founder relationship assumptions."
+      },
+      {
+        "code": "INHERITANCE_MODEL_UNSUPPORTED",
+        "meaning": "The requested chromosome/contribution model is outside the profile."
+      },
+      {
+        "code": "CONFLICTING_ASSERTIONS",
+        "meaning": "Simultaneously selected assertions conflict under the chosen scenario."
+      },
+      {
+        "code": "QUANTITATIVE_TRAIT_UNSUPPORTED",
+        "meaning": "Current categorical converter cannot preserve a quantitative trait."
+      }
+    ],
+    "example": {
+      "code": "AMBIGUOUS_BIOLOGICAL_ROLE",
+      "severity": "error",
+      "operation": "project-to-kinship",
+      "source": {
+        "format": "gedcom7",
+        "version": "7.0.18",
+        "path": "/individuals/I3/FAMC/0/PEDI",
+        "assertionId": "a17",
+        "value": "BIRTH"
+      },
+      "target": {
+        "profileId": "autosomal-kinship-v1",
+        "path": null
+      },
+      "reason": "The source family-at-birth code does not resolve genetic contribution.",
+      "disposition": "unsupported",
+      "semanticImpact": [
+        "no genetic parent edge emitted",
+        "source assertion retained"
+      ],
+      "retainedSourceRef": "source-ledger:a17",
+      "resolvableBy": "Explicit supplied evidence identifying genetic contributors; never a guessed mapping."
+    },
+    "receiptFields": [
+      "sourceSchemaAndVersion",
+      "targetSchemaAndVersion",
+      "profileId",
+      "converterVersion",
+      "sourceIdentityMap",
+      "retainedAssertionMap",
+      "selectedScenario",
+      "assumptions",
+      "diagnostics",
+      "preservedSidecar",
+      "semanticRoundTripClass"
+    ],
+    "roundTripRule": "Exact or lossless-with-sidecar claims must name the equality relation and preserved domain; a sidecar is not native target-format conformance."
+  },
+  "transformations": [
+    {
+      "id": "canonical-ledger-to-tables",
+      "outputs": [
+        "persons",
+        "relationships",
+        "events",
+        "observations",
+        "sources",
+        "scenario-membership"
+      ],
+      "inverse": "Exact only when all required columns, identifiers, precision, source fragments and extensions remain retained.",
+      "validation": [
+        "schema and reference integrity",
+        "canonical semantic round trip",
+        "row order invariance"
+      ]
+    },
+    {
+      "id": "family-graph-to-autosomal-kinship",
+      "inputs": "Selected explicit nuclear-genetic DAG plus founder/twin model.",
+      "outputs": [
+        "ordered-person-ids",
+        "phi",
+        "A",
+        "inbreeding-F",
+        "assumptions",
+        "excluded-assertions"
+      ],
+      "equations": [
+        "phi(i,j) = [phi(parent1(i),j) + phi(parent2(i),j)] / 2 for preceding j",
+        "phi(i,i) = [1 + F(i)] / 2",
+        "F(i) = phi(parent1(i),parent2(i))",
+        "A = 2*phi"
+      ],
+      "inverse": "Not unique; report NON_IDENTIFIABLE_INVERSE rather than fabricate edges.",
+      "validation": [
+        "parent-child phi=0.25 with unrelated noninbred founders",
+        "full siblings phi=0.25 under same assumptions",
+        "individual diagonal phi=0.5 when noninbred",
+        "consanguinity, multiple ancestor paths and disconnected components",
+        "MZ-specific fixtures and scenario handling"
+      ]
+    },
+    {
+      "id": "matrix-to-pedigree-nonidentifiability",
+      "example": {
+        "ids": [
+          "A",
+          "B"
+        ],
+        "phi": [
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ]
+        ],
+        "consistentPedigrees": [
+          "A is parent of B with unrepresented unrelated other parent",
+          "A and B are full siblings of unrepresented unrelated parents"
+        ]
+      },
+      "conclusion": "The pairwise matrix cannot determine direction or missing relatives; neither source sex/gender nor legal relationships can be recovered."
+    },
+    {
+      "id": "canonical-to-reduced-exchange",
+      "outputs": [
+        "FAM",
+        "Phenopackets.Pedigree",
+        "genealogy formats"
+      ],
+      "inverse": "Only the representable subset plus retained sidecar; never reconstruct absent clinical detail.",
+      "validation": [
+        "explicit enum mapping",
+        "identifier namespace preservation",
+        "declared missingness",
+        "diagnostic completeness",
+        "idempotent canonicalization"
+      ]
+    },
+    {
+      "id": "observations-to-quantitative-features",
+      "outputs": [
+        "trait table",
+        "age/onset intervals",
+        "family completeness/depth",
+        "kinship covariates"
+      ],
+      "inverse": "Aggregates are many-to-one; preserve source ledger and feature definitions for traceability.",
+      "validation": [
+        "units and temporal selection",
+        "unknown versus negative",
+        "denominator and ascertainment declarations",
+        "no inferred absence from missing data"
+      ]
+    },
+    {
+      "id": "genomic-versus-pedigree-relatedness",
+      "statement": "Expected pedigree A and genotype-estimated genomic relationship matrices are distinct estimands; preserve their model, allele-frequency assumptions and units.",
+      "inverse": "Genotypes/estimated relatedness alone do not supply a verified clinical genealogy.",
+      "validation": [
+        "tag matrix type",
+        "no silent substitution",
+        "explicit data/algorithm version"
+      ]
+    }
+  ],
+  "newStandardAssessment": {
+    "recommendedClaim": "A versioned pedigree interoperability application profile and executable conformance suite.",
+    "notYetEstablished": [
+      "new international standard",
+      "authoritative ontology",
+      "GA4GH/HL7/NSGC endorsement",
+      "complete all-standard compliance"
+    ],
+    "minimalOntologyExtensionPolicy": [
+      "Prefer exact existing terms where axioms match.",
+      "Document an unmet competency question before minting a new predicate.",
+      "Publish stable namespace, definition, domain/range, examples, mapping strength, version/deprecation policy and conformance fixtures.",
+      "Avoid reusing reserved external namespaces for project extensions."
+    ],
+    "pathToStrongerClaim": [
+      "Independent implementations of the same published profile",
+      "reproducible interoperability across vendors/tools",
+      "public specification governance and change process",
+      "external adoption or standards-body engagement beyond the present closed review scope"
+    ],
+    "presentStudyCanClaim": "Currently: a proposed application profile and prospective synthetic technical evaluation. Future evidence may support bounded technical results and disclosed agent review; any owner developer review must be separately logged and is not a human clinical assessment. Novelty requires prior-art comparison."
+  },
+  "studyIntegration": {
+    "singlePublication": true,
+    "streams": [
+      "requirements and standards-mapping study",
+      "synthetic semantic coverage and boundary corpus",
+      "round-trip and loss-diagnostic differential tests",
+      "metamorphic and mutation robustness",
+      "quantitative projection numerical-oracle study",
+      "ontology competency and unintended-inference tests",
+      "deterministic accessibility/reading-alternative checks",
+      "Disclosed agent reviews; owner developer QA only if actually logged, outside human-performance endpoints"
+    ],
+    "importantNegativeFixtures": [
+      "GEDCOM BIRTH must not become genetic parent automatically",
+      "HUSB/WIFE must not assign sex/gender",
+      "Phenopackets and PLINK numeric sex ordering",
+      "gestational carrier excluded from nuclear kinship unless genetic role separately supplied",
+      "adoptive/legal parent excluded from genetic ancestry",
+      "uncertain alternative parents never collapsed into simultaneous parents",
+      "same phi from distinct pedigrees",
+      "missing parent not assumed biologically absent",
+      "MZ twins not treated as ordinary full siblings",
+      "source-preserving notation discordance versus strict conformance"
+    ],
+    "agentReviewDisclosure": [
+      "record model/provider/version and prompts",
+      "separate author-generated expected answers from held-out agent review",
+      "report correlated-agent limitations",
+      "do not present agents as independent human clinical raters"
+    ],
+    "claimsExcluded": [
+      "clinical effectiveness",
+      "patient safety demonstrated",
+      "real-world user usability",
+      "population generalisability",
+      "diagnostic accuracy"
+    ],
+    "publicationScopeNote": "Current programme avoids recruiting participants and uses no new patient data. This is a design boundary, not a declaration by an ethics committee or legal exemption."
+  },
+  "openVerificationItems": [
+    "Pin exact Phenopackets 2.0.2 schema commit and generated artifact before implementation.",
+    "Confirm newest HL7 THO/Family Health History publication before choosing final production profile; verified snapshot and development project are recorded separately.",
+    "Bind current repository commit and implementation coverage to proposed profiles during root integration.",
+    "Resolve KIN pre-alpha axiom incompatibilities with explicit mappings; do not import all ontology entailments blindly.",
+    "Select and independently validate a numerical oracle and special-inheritance scope before any numerical capability claim."
+  ],
+  "implementationBinding": {
+    "repository": "edithatogo/rcagent",
+    "inspectedCommit": "5acd825ce8f3bd702ac6377c339f01e5023e13fd",
+    "auditedPackageCommit": "4531d71676ba3725297b7332cdabbc31e09f7857",
+    "unchangedPackageFilesVerified": 81,
+    "qualificationByThisRegistration": false
+  },
+  "controllingStudyScope": {
+    "status": "proposed_not_executed",
+    "ownerRole": "developer_review_only_if_actually_logged",
+    "humanClinicalAssessment": "not_established",
+    "agentReview": "not_independent_human_validation"
+  }
+}

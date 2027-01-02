@@ -1,0 +1,98 @@
+✖ IR-01: strict founder assumptions cannot erase asserted but unrepresented consanguinity (13.70747ms)
+✖ IR-01: connecting ancestry is assessed in the selected hypothesis and preserves positive cases (7.385574ms)
+✖ IR-02: unrelated founders cannot simultaneously be a monozygotic group (43.259735ms)
+✖ IR-02: null parental slots do not establish shared MZ parent identity; ordinary missing parentage remains allowed (13.261ms)
+✖ IR-03: quantitative import asks admission once for the final representation, retaining zero and missing values (8.509401ms)
+✔ selected source profile preserves literal identity vocabulary and outcome-specific glyph exemption (14.782033ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 591.67432
+
+✖ failing tests:
+
+test at test/profile-integration-regression.test.mjs:14:1
+✖ IR-01: strict founder assumptions cannot erase asserted but unrepresented consanguinity (13.70747ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/profile-integration-regression.test.mjs:17:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/profile-integration-regression.test.mjs:21:1
+✖ IR-01: connecting ancestry is assessed in the selected hypothesis and preserves positive cases (7.385574ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/profile-integration-regression.test.mjs:29:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/profile-integration-regression.test.mjs:33:1
+✖ IR-02: unrelated founders cannot simultaneously be a monozygotic group (43.259735ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/profile-integration-regression.test.mjs:36:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/profile-integration-regression.test.mjs:40:1
+✖ IR-02: null parental slots do not establish shared MZ parent identity; ordinary missing parentage remains allowed (13.261ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/profile-integration-regression.test.mjs:45:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/profile-integration-regression.test.mjs:52:1
+✖ IR-03: quantitative import asks admission once for the final representation, retaining zero and missing values (8.509401ms)
+  Error [PedigreeInterchangeError]: Invalid canonical pedigree
+      at checked (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/interchange.mjs:33:28)
+      at importPedigree (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/interchange.mjs:281:3)
+      at importProfiledPedigree (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/interchange-profiles.mjs:151:47)
+      at importPedigree (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/src/interchange.mjs:226:12)
+      at TestContext.<anonymous> (file:///tmp/pedigree-receiving-recovery-3dbb/packages/mermaid-clinical-diagrams/test/profile-integration-regression.test.mjs:62:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12) {
+    diagnostics: [ { code: 'CLINICAL_ADMISSION_DENIED', path: '/dataClassification', message: 'The host did not explicitly authorise this document and operation.' } ]
+  }
