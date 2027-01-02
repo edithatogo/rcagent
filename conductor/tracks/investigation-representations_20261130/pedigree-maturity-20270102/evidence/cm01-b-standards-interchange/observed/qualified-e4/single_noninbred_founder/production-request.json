@@ -1,0 +1,68 @@
+{
+  "profile": "explicit-diploid-autosomal-v1",
+  "revision": 1,
+  "sourceDocumentId": "FAMILY_single_noninbred_founder",
+  "ids": [
+    "A"
+  ],
+  "edges": [],
+  "founders": [
+    "A"
+  ],
+  "monozygoticGroups": [],
+  "selectedHypothesis": null,
+  "excludedAssertions": [],
+  "assumptions": {
+    "inheritance": "diploid-autosomal",
+    "founderAssumption": "unrelated-noninbred",
+    "missingParentPolicy": "abstain",
+    "genotypeEstimated": false
+  },
+  "canonicalSource": {
+    "schemaVersion": "0.3.0",
+    "kind": "pedigree",
+    "notationProfile": "nsgc-pedigree-2008-2022-2025corr",
+    "dataClassification": "synthetic",
+    "id": "FAMILY_single_noninbred_founder",
+    "title": "[Original synthetic numerical family]",
+    "sources": [
+      {
+        "id": "ORACLE_SOURCE",
+        "kind": "synthetic-fixture",
+        "label": "[Explicit synthetic analytical inputs]"
+      }
+    ],
+    "persons": [
+      {
+        "id": "A",
+        "label": "[A]",
+        "displaySymbol": "diamond",
+        "sourceRefs": [
+          "ORACLE_SOURCE"
+        ]
+      }
+    ],
+    "unions": [],
+    "parentages": []
+  },
+  "limits": "Expected inheritance under supplied assumptions. No inferred social, legal, gestational, sex, phenotype or genotype assertion.",
+  "engine": "kinship2",
+  "engineInterface": "pedigree-object",
+  "requestIdentity": "{\"schemaVersion\":\"pedigree-analysis-request/1\",\"profile\":\"explicit-diploid-autosomal-v1\",\"revision\":1,\"sourceDocumentId\":\"FAMILY_single_noninbred_founder\",\"ids\":[\"A\"],\"edges\":[],\"founders\":[\"A\"],\"selectedHypothesis\":null,\"assumptions\":{\"inheritance\":\"diploid-autosomal\",\"founderAssumption\":\"unrelated-noninbred\",\"missingParentPolicy\":\"abstain\",\"genotypeEstimated\":false},\"rows\":[{\"id\":\"A\",\"father\":null,\"mother\":null,\"sex\":1}],\"relation\":[],\"mappings\":{\"sexByPerson\":{\"A\":\"male\"},\"parentSlots\":{}}}",
+  "rows": [
+    {
+      "id": "A",
+      "father": null,
+      "mother": null,
+      "sex": 1
+    }
+  ],
+  "relation": [],
+  "mappings": {
+    "sexByPerson": {
+      "A": "male"
+    },
+    "parentSlots": {}
+  },
+  "engineBoundary": "External process selected by the host. Request creates no inferred source sex or parental roles."
+}

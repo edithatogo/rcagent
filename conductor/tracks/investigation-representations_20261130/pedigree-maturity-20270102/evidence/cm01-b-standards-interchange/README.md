@@ -1,5 +1,14 @@
 # CM01 lane B: standards and analytical interchange
 
+**Final receiving report:** [final-report.md](final-report.md).
+The qualified local source is `4f3fce928d781fa1d149ade8c2517d48353d1e0e`,
+published with identical tree as `e731a602942d7492257b2ba53e61a9fa41a38a8d`.
+All 521 Node tests pass; coverage is 99.80/97.33/98.50. Both the lane tarball
+and isolated public-API candidate pass their actual package gates. The final
+source-bound numerical/genomic run passes and was independently verified.
+The 685-diagnostic shared typing failure, competing notation contract and
+programme/scientific receiving gates remain explicit in the final report.
+
 This is the lane-owned CM01.8/CM01.10 implementation and development evidence
 for **E1 and E4**, contributing to the programme's single eventual E1–E5 paper.
 Every fixture and genomic example is original synthetic data. No recruited
